@@ -4,8 +4,12 @@ import type { BoardStrategyRule } from './board-strategy'
 
 const CASES_BY_PLACE = [3, 2, 1] as const
 
+/** Past the podium, a right answer still walks: it was right, only later. */
+const CASES_PAST_THE_PODIUM = 1
+
 /**
- * The round's ranking walks the pawns 3, 2 and 1 cases. Ranked the way every
+ * The round's ranking walks the pawns 3, 2 and 1 cases, and every pawn
+ * ranked after them 1. Ranked the way every
  * podium ranks a round — a perfect answer first, then the answer, the clock
  * only between two answers alike (`byBetterAnswer`) — so a tie is two pawns
  * equally right *and* equally quick; a tie shares the better place and the
@@ -28,7 +32,7 @@ export const rank: BoardStrategyRule = (results) => {
     ).length
 
     return {
-      cases: contenders.includes(result) ? (CASES_BY_PLACE[place] ?? 0) : 0,
+      cases: contenders.includes(result) ? (CASES_BY_PLACE[place] ?? CASES_PAST_THE_PODIUM) : 0,
       pawnId: result.pawnId
     }
   })

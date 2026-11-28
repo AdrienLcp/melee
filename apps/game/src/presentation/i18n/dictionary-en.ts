@@ -507,7 +507,7 @@ export const EN_DICTIONARY = defineDictionary({
         hint: {
           onePointOneCase:
             'A right answer moves 3 squares, part of one fewer. Speed never counts.',
-          rank: 'The round’s best moves 3 squares, the second 2, the third 1.'
+          rank: 'The round’s best moves 3 squares, the second 2, the rest 1.'
         },
         label: 'Pawns move',
         onePointOneCase: 'By the answer',

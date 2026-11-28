@@ -514,7 +514,8 @@ see one of them.
   a perfect answer the way its result adds up (`isTeamRoundPerfect`): under a
   sum when any seat gave one, under a mean only when every seat it opened on
   did, and as one when its attempt was. `rank` moves the round's pawns 3, 2
-  and 1 cases in `byBetterAnswer`'s order — a perfect answer first, then the
+  and 1 cases, and every scoring pawn ranked after them 1, in
+  `byBetterAnswer`'s order — a perfect answer first, then the
   answer, the clock only between two answers alike; a tie shares the better
   place and skips the next, and only a pawn whose answer earned something
   stands on the podium — a round's best answer walks however little the

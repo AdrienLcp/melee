@@ -478,7 +478,7 @@ export const FR_DICTIONARY = defineDictionary({
         hint: {
           onePointOneCase:
             'Une bonne réponse avance de 3 cases, une réponse en partie de moins. La vitesse ne compte jamais.',
-          rank: 'Le premier de la manche avance de 3 cases, le deuxième de 2, le troisième de 1.'
+          rank: 'Le premier de la manche avance de 3 cases, le deuxième de 2, les suivants de 1.'
         },
         label: 'Les pions avancent',
         onePointOneCase: 'À la réponse',

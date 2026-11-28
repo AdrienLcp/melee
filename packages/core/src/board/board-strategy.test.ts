@@ -162,7 +162,7 @@ describe('board strategy', () => {
     ])
   })
 
-  it('[board] shares the better place on a tie and skips the next', () => {
+  it('[board] shares the better place on a tie, skips the next and walks the pawns past the podium one case', () => {
     const progress = advanceOnTrack({
       catchUp: false,
       length: LENGTH,
@@ -201,7 +201,7 @@ describe('board strategy', () => {
       { cases: 3, pawnId: 'blue' },
       { cases: 3, pawnId: 'red' },
       { cases: 1, pawnId: 'green' },
-      { cases: 0, pawnId: 'gold' },
+      { cases: 1, pawnId: 'gold' },
       { cases: 0, pawnId: 'pink' }
     ])
   })

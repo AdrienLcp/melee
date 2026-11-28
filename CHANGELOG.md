@@ -238,6 +238,10 @@ one part.
 
 ### Improvements
 
+- `[Shared]` **A right answer past the podium still walks.** On a track that
+  moves _Au classement_, the round's first walks 3 cases, the second 2, and
+  every other pawn whose answer scored 1 — the fourth right answer used to
+  walk nothing.
 - `[Shared]` **Every evening has an end by default.** Buzzer and Challenge
   open on ten rounds, Mêlée générale and Sans frontières on twenty; « until
   the host stops » stays a choice in the panel.

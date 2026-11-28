@@ -5,7 +5,7 @@ import { POINT } from './scoring'
 /**
  * The scoring strategies a track can run, each a file of its own in
  * `@melee/core/board/`: a case per `POINTS_PER_CASE` the round paid, or 3, 2 and
- * 1 cases by the round's team ranking. The next is a new literal here and a
+ * 1 cases by the round's team ranking, 1 past the podium. The next is a new literal here and a
  * new file there, and nothing else learns its name.
  */
 export const boardStrategySchema = z.enum(['onePointOneCase', 'rank'])

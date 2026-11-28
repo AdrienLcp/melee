@@ -540,7 +540,7 @@ const PORTUGUESE = defineDictionary({
         hint: {
           onePointOneCase:
             'Uma resposta certa avança 3 casas; em parte certa, uma a menos. A rapidez nunca conta.',
-          rank: 'O melhor da ronda avança 3 casas, o segundo 2, o terceiro 1.'
+          rank: 'O melhor da ronda avança 3 casas, o segundo 2, os seguintes 1.'
         },
         label: 'Os peões avançam',
         onePointOneCase: 'Pela resposta',
