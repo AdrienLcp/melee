@@ -357,7 +357,7 @@ describe('a mystery-word round through the seam', () => {
       seat: max
     })
     await leanAndWait({
-      answer: { guess: 'BXQZWK', kind: 'word' },
+      answer: { guess: 'B'.padEnd(6, 'Q'), kind: 'word' },
       roundId,
       seat: lou
     })
