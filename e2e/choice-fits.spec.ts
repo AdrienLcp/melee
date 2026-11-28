@@ -44,20 +44,19 @@ const TELEVISION = [960, 540] as const
 
 /**
  * The same browser with its address bar still up: sixty pixels of the 540
- * are the browser's. No TCL was measured — it is a margin. Only the
- * reveals hold to it yet; the room's and the wall's viewports join it once
- * the slate and the wall's team roster fit there.
+ * are the browser's. No TCL was measured — it is a margin.
  */
 const TELEVISION_UNDER_ITS_BAR = [960, 480] as const
 
 /**
- * A 4K panel either way up and a television's browser, beside every viewport
- * above. Only the screen the room reads is held to them: nobody holds a phone
+ * A 4K panel either way up and a television's browser, its bar up or down,
+ * beside every viewport above. Only the screen the room reads is held to them: nobody holds a phone
  * with that many pixels.
  */
 const ROOM_VIEWPORTS = [
   ...VIEWPORTS,
   TELEVISION,
+  TELEVISION_UNDER_ITS_BAR,
   [3840, 2160],
   [2160, 3840]
 ] as const
@@ -65,12 +64,14 @@ const ROOM_VIEWPORTS = [
 /**
  * The wall is a television, a monitor or a tablet hung up for the evening: it
  * is held to every room viewport whose short side is at least 720px, and to a
- * television's own browser.
+ * television's own browser, its bar up or down.
  */
 const WALL_VIEWPORTS = ROOM_VIEWPORTS.filter(
   ([width, height]) =>
     Math.min(width, height) >= 720 ||
-    (width === TELEVISION[0] && height === TELEVISION[1])
+    [TELEVISION, TELEVISION_UNDER_ITS_BAR].some(
+      ([tvWidth, tvHeight]) => width === tvWidth && height === tvHeight
+    )
 )
 
 /** A line in every language a screen reads, the French one standing in for Portuguese. */

@@ -71,7 +71,7 @@
       align-content: start
       display: grid
       gap: clamp(var(--space-2xs), 1.2cqmin, var(--space-s))
-      grid-auto-rows: calc(clamp(4.25rem, var(--fitted-side, 6.5rem), 10rem) * 1.06)
+      grid-auto-rows: calc(clamp(3.5rem, var(--fitted-side, 6.5rem), 10rem) * 1.06)
       grid-template-columns: repeat(var(--fitted-columns, 6), minmax(0, 1fr))
       list-style: none
       min-height: 0
@@ -226,6 +226,12 @@
       min-height: 0
       overflow-y: auto
 
+      // A television's height holds the sheets or the key and the names, not
+      // all three: the game tab keeps its own copy of the two editors.
+      @media (height < 36rem)
+        > :not(.sheets)
+          display: none
+
   .slate-writing .sheets
     display: grid
     gap: var(--space-xs)
@@ -236,6 +242,16 @@
       @include typography.label
 
       color: var(--ink-muted)
+
+      // Under 36rem the header goes and the menu keeps its corner over the
+      // side column: the heading takes the menu's line and stops short of
+      // it, or the menu hides the first sheet.
+      @include layout.wide
+        @media (height < 36rem)
+          align-content: center
+          display: grid
+          min-block-size: var(--control-height)
+          padding-inline-end: calc(var(--menu-width, 7.25rem) + var(--space-xs))
 
     .progress
       display: flex
@@ -509,6 +525,20 @@
 
         .mark-label
           text-box: trim-both cap alphabetic
+
+    // A television's browser under its bar: the key loses its title, the
+    // token its size and the press its height, or the last answer ran under
+    // the presses.
+    @include layout.wide
+      @media (height < 36rem)
+        .token
+          --token-size: clamp(3.5rem, min(20cqh, 18cqi), 9.5rem)
+
+        .key-title
+          @include accessibility.visually-hidden
+
+        .group .toggle-button
+          min-height: 2em
 
     // Below the split each answer is one line — the words, the pawns of who
     // wrote them, the press — so a full table's answers fit a phone; the names

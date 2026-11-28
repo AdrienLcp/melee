@@ -294,6 +294,11 @@
         gap: calc(var(--space-2xs) / 2) var(--space-xs)
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr))
 
+        // A television's browser under its bar has 480px: a chip a line put
+        // the third tray of three under its edge, so a long name gives way.
+        @media (height < 36rem)
+          grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr))
+
       .member
         font-size: var(--text-xs)
         min-height: 0

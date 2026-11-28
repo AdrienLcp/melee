@@ -162,6 +162,11 @@ one part.
   line and its misses go before a rung leaves the ladder, the floor's seats
   give way to the clues, and the final board's presses stand on one row
   with the standings starting beside the menu rather than under it.
+  The slate fits there too: its tiles take four rows, the sheets' heading
+  takes the menu's line instead of hiding the first sheet under it, the key
+  and the names leave the side column for the game tab, and the answer being
+  marked keeps the last one above the presses. On the wall, a team's seats
+  stand two abreast so the third team's tray stays on screen.
 
 - `[Game]` **Your step on the final podium is ringed in ink, not white.**
   The paper step of the seat looking at it took the board's light ink as its
