@@ -123,7 +123,9 @@ which is rarer than a television but real. **A television's own browser** is
 one of them: a 1080p panel at twice the density hands the page **960×540**,
 short and wide, read from three metres and never hovered, and a console runs
 the evening there with no wall as often as a wall does — the room's and the
-wall's viewports both hold it, and a reveal there gives way by size (a smaller
+wall's viewports both hold it, the reveals also at **960×480** (the same
+browser with its address bar up — a margin, not a measured TCL), and a
+reveal there gives way by size (a smaller
 worth, a clue's picture at a line pair, grids dealt into their box) and then
 by whole rows cut (the misses, Most likely's tally), never by a box that
 scrolls or a piece laid over another. The standings' own list

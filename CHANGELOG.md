@@ -140,6 +140,13 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A television's browser with its address bar up.** At 960×480 —
+  the 960×540 a TV browser hands the page, less its bar — Timeline's reveal
+  keeps its winner and counts the rest, Cinq indices' summit stands on one
+  line and its misses go before a rung leaves the ladder, the floor's seats
+  give way to the clues, and the final board's presses stand on one row
+  with the standings starting beside the menu rather than under it.
+
 - `[Game]` **Your step on the final podium is ringed in ink, not white.**
   The paper step of the seat looking at it took the board's light ink as its
   outline, a white rim round a paper card on the dark palette; it now prints

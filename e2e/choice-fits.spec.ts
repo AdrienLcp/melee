@@ -43,6 +43,14 @@ const VIEWPORTS = [
 const TELEVISION = [960, 540] as const
 
 /**
+ * The same browser with its address bar still up: sixty pixels of the 540
+ * are the browser's. No TCL was measured — it is a margin. Only the
+ * reveals hold to it yet; the room's and the wall's viewports join it once
+ * the slate and the wall's team roster fit there.
+ */
+const TELEVISION_UNDER_ITS_BAR = [960, 480] as const
+
+/**
  * A 4K panel either way up and a television's browser, beside every viewport
  * above. Only the screen the room reads is held to them: nobody holds a phone
  * with that many pixels.
@@ -5814,7 +5822,11 @@ const readPanOverRepeatedScrolls = async () => {
  * the first with no wall, and every reveal below drew one text over another — the menu over the head of the standings, the
  * next-round press over the podium, a clue over its neighbour.
  */
-const TV_VIEWPORTS = [TELEVISION, [1280, 720]] as const
+const TV_VIEWPORTS = [
+  TELEVISION,
+  TELEVISION_UNDER_ITS_BAR,
+  [1280, 720]
+] as const
 
 const tvRevealOf = ({
   content,

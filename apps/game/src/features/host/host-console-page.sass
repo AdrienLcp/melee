@@ -674,6 +674,22 @@
       > header:not(.round-chrome)
         +hidden-header
 
+      // The menu keeps its corner over the standings' column: the heading
+      // takes the menu's line and stops short of it, as on the reveal.
+      > .stage.finished .final-board > .standings > .section-heading
+        align-items: center
+        min-block-size: var(--control-height)
+        padding-inline-end: calc(var(--menu-width, 7.25rem) + var(--space-xs))
+
+      // Stacked, the three presses took 204px of a television's height and
+      // ran the page under its edge.
+      @media (width >= 40rem)
+        > footer
+          align-items: center
+          column-gap: var(--space-l)
+          flex-flow: row wrap
+          justify-content: center
+
     // The ready table's wait for the replay takes a row under the board, as
     // the reveal's hold does under its answer.
     > .stage.finished

@@ -250,6 +250,12 @@
         flex-basis: auto
         flex-shrink: 0
 
+      // A television's browser under its address bar: the rungs close up
+      // before the last one runs past the ladder. Read off the screen, since
+      // the ladder is its own container and cannot query itself.
+      @media (height < 31rem)
+        --rung-gap: var(--space-2xs)
+
     // A wall lying down has no height for a face in a rung: the photograph
     // hangs beside the whole ladder instead, at its height, and the rungs
     // draw in to make room for it.

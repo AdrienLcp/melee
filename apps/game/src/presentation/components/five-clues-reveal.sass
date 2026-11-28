@@ -54,6 +54,24 @@
         align-self: center
         font-size: max(var(--text-xs), 0.6em)
 
+    // On a television's browser, under its address bar or on the wall, the
+    // country takes one line beside a smaller flag, so the ladder keeps its
+    // five rungs.
+    @container reveal (height < 28rem)
+      padding-block: var(--space-2xs)
+
+      &[data-flagged]
+        grid-template: 'flag country capital' auto / auto minmax(0, 1fr) auto
+
+      > .flag-picture
+        inline-size: 2.5rem
+
+      .capital
+        align-items: baseline
+        flex-wrap: nowrap
+        font-size: var(--text-m)
+        white-space: nowrap
+
   .five-clues-reveal
     display: flex
     flex-direction: column
@@ -103,6 +121,12 @@
 
       &[data-size='reveal'] .misses
         max-block-size: var(--miss-row)
+
+    // Under a television browser's address bar the misses go whole: the
+    // standings beside still name every seat.
+    @container reveal (height < 24rem)
+      &[data-size='reveal'] .misses
+        display: none
 
     .five-clues-ladder > .rung
       flex: 1 1 auto

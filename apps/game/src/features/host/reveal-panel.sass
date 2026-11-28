@@ -341,6 +341,10 @@
     &[data-game='fiveclues'] .five-clues-summit .name
       font-size: clamp(var(--text-xl), min(11cqi, calc(var(--stage-unit) * 6.4)), 5rem)
 
+      // A television's browser, where the summit stands on one line.
+      @container reveal (height < 28rem)
+        font-size: var(--text-l)
+
     &[data-game='thinkalike'] .head > .think-alike-prompt
       @include typography.question-prompt
 
@@ -611,6 +615,17 @@
           .timeline-card
             --timeline-card-padding: var(--space-2xs) var(--space-s)
             --timeline-year-size: clamp(var(--text-s), 5.6cqh, var(--text-l))
+
+      // Under a television browser's address bar the five cards are already
+      // at the floor: the podium stands down to its winner, the others
+      // counted beside the count.
+      @container reveal (height < 24rem)
+        &[data-game='timeline']
+          .round-podium .podium li:not(:first-child)
+            display: none
+
+          .round-podium .found .others
+            display: inline
 
       // The stage's pieces close up before any of them goes.
       @container reveal (height < 30rem)
