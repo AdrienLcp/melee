@@ -263,7 +263,7 @@ describe('slate', () => {
     await waitFor(() => playerView(bo)?.phase === 'revealed', 'the reveal')
 
     expect(playerView(bo)?.players.map((player) => player.board)).toEqual([
-      { case: 1, move: 1 },
+      { case: 2, move: 2 },
       { case: 0, move: 0 }
     ])
   })

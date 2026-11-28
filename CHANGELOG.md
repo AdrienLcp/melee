@@ -115,6 +115,13 @@ one part.
 
 ### Fixes
 
+- **A round won always walks the board.** On a track, an answer that earned
+  anything walks at least one square, and the round's best answer short of
+  perfect one more: two seats that found three and two answers of a black
+  square of nine walked nothing at all, the sheet paying them under thirty
+  points. _Au classement_ now ranks every seat that scored, not only those
+  past thirty points.
+
 - `[Game]` **The console's reveal holds on a television.** At 960×540 — a
   1080p TV's browser — the menu no longer hides the head of the standings
   (their heading takes the menu's line), the three presses stand on one row,

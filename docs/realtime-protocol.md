@@ -475,14 +475,22 @@ see one of them.
   whole round before the clock took its share (`isPerfectPay`, the same test
   that lets an answer race the clock) — and `onePointOneCase` walks it three;
   any other answer walks a case per whole `POINTS_PER_CASE` (30 printed
-  points), floored, two at most:
+  points), floored, two at most — and one at least once it earned anything,
+  the lone best of the round's imperfect answers a case more:
 
-  | The answer                              | Cases |
-  | --------------------------------------- | ----- |
-  | perfect — clocked or not, quick or slow | 3     |
-  | 60 points or more short of perfect      | 2     |
-  | 30 to 59                                | 1     |
-  | under 30                                | 0     |
+  | The answer                              | Cases         |
+  | --------------------------------------- | ------------- |
+  | perfect — clocked or not, quick or slow | 3             |
+  | 60 points or more short of perfect      | 2             |
+  | 30 to 59                                | 1             |
+  | more than nothing, under 30             | 1             |
+  | nothing                                 | 0             |
+  | the round's lone best imperfect answer  | +1, 2 at most |
+
+  The floor of one and the best's step are what a game whose round is
+  rarely paid whole needs: a black square of nine answers pays three found
+  about seventeen points, and two seats that found three and two walked
+  nothing at all before.
 
   So a timeline walks 3, 2, 1 and 0 for nought, one, two and three pairs
   swapped, a colour a shade off or a pin just short walks 2 beside the exact
@@ -492,10 +500,10 @@ see one of them.
   did, and as one when its attempt was. `rank` moves the round's pawns 3, 2
   and 1 cases in `byBetterAnswer`'s order — a perfect answer first, then the
   answer, the clock only between two answers alike; a tie shares the better
-  place and skips the next, and only a pawn whose answer earned a case's worth
-  stands on the podium — a far-off guess is not walked like a right one for
-  being third of three, and a team waiting for its turn in a set, paid
-  nothing, is never ranked against the one playing.
+  place and skips the next, and only a pawn whose answer earned something
+  stands on the podium — a round's best answer walks however little the
+  round paid it, and a team waiting for its turn in a set, paid nothing, is
+  never ranked against the one playing.
 - **Catch-up is the track's, not a strategy's.** With `catchUp` on,
   `advanceOnTrack` gives one case more to a pawn standing _alone_ on the
   rearmost case, on a round it scored in — a pawn whose answer walked nought

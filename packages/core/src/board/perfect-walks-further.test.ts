@@ -188,7 +188,7 @@ describe('a perfect answer walks further than any other', () => {
     expect(moves).toEqual({ ahead: 2, behind: 3 })
   })
 
-  it('[board] lifts the pawn at the back off nought when it scored and nobody better walked one', () => {
+  it('[board] walks the best answer short of perfect two, catch-up stopping short of the perfect one', () => {
     const moves = movesOf({
       catchUp: true,
       positions: new Map([
@@ -212,6 +212,6 @@ describe('a perfect answer walks further than any other', () => {
       strategy: 'onePointOneCase'
     })
 
-    expect(moves).toEqual({ ahead: 3, behind: 1 })
+    expect(moves).toEqual({ ahead: 3, behind: 2 })
   })
 })

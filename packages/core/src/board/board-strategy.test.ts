@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { type BoardStrategy, POINTS_PER_CASE } from '@melee/protocol/board'
 
+import { pointsForCells } from '../blacksquare/sheet-pay'
 import { advanceOnTrack } from './board-strategy'
 
 const LENGTH = 12
@@ -76,11 +77,11 @@ describe('board strategy', () => {
   it('[board] walks three teams over six rounds to the finish', () => {
     expect(play({ rounds: EVENING, strategy: 'onePointOneCase' })).toEqual([
       { isOver: false, positions: { blue: 2, green: 0, red: 3 } },
-      { isOver: false, positions: { blue: 3, green: 0, red: 4 } },
-      { isOver: false, positions: { blue: 6, green: 2, red: 4 } },
-      { isOver: false, positions: { blue: 6, green: 5, red: 6 } },
-      { isOver: false, positions: { blue: 8, green: 6, red: 9 } },
-      { isOver: true, positions: { blue: 11, green: 9, red: 12 } }
+      { isOver: false, positions: { blue: 4, green: 1, red: 4 } },
+      { isOver: false, positions: { blue: 7, green: 3, red: 4 } },
+      { isOver: false, positions: { blue: 7, green: 6, red: 6 } },
+      { isOver: false, positions: { blue: 9, green: 7, red: 9 } },
+      { isOver: true, positions: { blue: 12, green: 10, red: 12 } }
     ])
   })
 
@@ -103,8 +104,8 @@ describe('board strategy', () => {
     })
 
     expect(progress.moves).toEqual([
-      { cases: 0, pawnId: 'quick' },
-      { cases: 0, pawnId: 'slow' }
+      { cases: 1, pawnId: 'quick' },
+      { cases: 1, pawnId: 'slow' }
     ])
   })
 
@@ -153,11 +154,11 @@ describe('board strategy', () => {
   it('[board] ranks the same evening 3, 2 and 1 cases a round', () => {
     expect(play({ rounds: EVENING, strategy: 'rank' })).toEqual([
       { isOver: false, positions: { blue: 2, green: 0, red: 3 } },
-      { isOver: false, positions: { blue: 5, green: 0, red: 5 } },
-      { isOver: false, positions: { blue: 8, green: 2, red: 5 } },
-      { isOver: false, positions: { blue: 8, green: 5, red: 7 } },
-      { isOver: false, positions: { blue: 10, green: 6, red: 10 } },
-      { isOver: true, positions: { blue: 12, green: 9, red: 12 } }
+      { isOver: false, positions: { blue: 5, green: 1, red: 5 } },
+      { isOver: false, positions: { blue: 8, green: 3, red: 5 } },
+      { isOver: false, positions: { blue: 8, green: 6, red: 7 } },
+      { isOver: false, positions: { blue: 10, green: 7, red: 10 } },
+      { isOver: true, positions: { blue: 12, green: 10, red: 12 } }
     ])
   })
 
@@ -228,7 +229,7 @@ describe('board strategy', () => {
     ])
   })
 
-  it('[board] keeps off the podium a pawn whose answer earned less than a case', () => {
+  it('[board] puts on the podium a pawn whose answer earned less than a case, behind a better one', () => {
     const progress = advanceOnTrack({
       catchUp: false,
       length: LENGTH,
@@ -258,8 +259,8 @@ describe('board strategy', () => {
 
     expect(progress.moves).toEqual([
       { cases: 3, pawnId: 'right' },
-      { cases: 0, pawnId: 'near' },
-      { cases: 0, pawnId: 'far' }
+      { cases: 2, pawnId: 'near' },
+      { cases: 1, pawnId: 'far' }
     ])
   })
 
@@ -268,11 +269,11 @@ describe('board strategy', () => {
       play({ catchUp: true, rounds: EVENING, strategy: 'onePointOneCase' })
     ).toEqual([
       { isOver: false, positions: { blue: 2, green: 0, red: 3 } },
-      { isOver: false, positions: { blue: 3, green: 0, red: 4 } },
-      { isOver: false, positions: { blue: 6, green: 2, red: 4 } },
-      { isOver: false, positions: { blue: 6, green: 6, red: 6 } },
-      { isOver: false, positions: { blue: 8, green: 7, red: 9 } },
-      { isOver: true, positions: { blue: 11, green: 11, red: 12 } }
+      { isOver: false, positions: { blue: 4, green: 1, red: 4 } },
+      { isOver: false, positions: { blue: 7, green: 3, red: 4 } },
+      { isOver: false, positions: { blue: 7, green: 7, red: 6 } },
+      { isOver: false, positions: { blue: 9, green: 8, red: 10 } },
+      { isOver: true, positions: { blue: 12, green: 12, red: 12 } }
     ])
     expect(play({ catchUp: true, rounds: EVENING, strategy: 'rank' })).toEqual([
       { isOver: false, positions: { blue: 2, green: 0, red: 3 } },
@@ -282,5 +283,42 @@ describe('board strategy', () => {
       { isOver: false, positions: { blue: 10, green: 8, red: 10 } },
       { isOver: true, positions: { blue: 12, green: 12, red: 12 } }
     ])
+  })
+
+  it('[board] walks both seats of a black square that found three and two of nine, the better further', () => {
+    const tiers = [1, 1, 1, 2, 2, 2, 3, 3, 3]
+    const sheet = (foundCells: number[]) =>
+      pointsForCells({ cellTiers: tiers, foundCells, hitBlackWord: false })
+
+    for (const strategy of ['onePointOneCase', 'rank'] as const) {
+      const progress = advanceOnTrack({
+        catchUp: false,
+        length: LENGTH,
+        positions: new Map(),
+        results: [
+          {
+            isPerfect: false,
+            pawnId: 'three',
+            points: sheet([0, 1, 2]),
+            speedBonus: 0
+          },
+          {
+            isPerfect: false,
+            pawnId: 'two',
+            points: sheet([0, 1]),
+            speedBonus: 0
+          },
+          { isPerfect: false, pawnId: 'none', points: 0, speedBonus: 0 }
+        ],
+        strategy
+      })
+      const walked = Object.fromEntries(
+        progress.moves.map((move) => [move.pawnId, move.cases])
+      )
+
+      expect(walked.none).toBe(0)
+      expect(walked.two).toBeGreaterThan(0)
+      expect(walked.three).toBeGreaterThan(walked.two ?? 0)
+    }
   })
 })
