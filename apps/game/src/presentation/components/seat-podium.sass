@@ -22,22 +22,28 @@
       gap: 0.25em 0.4em
       grid-auto-columns: minmax(0, 6.5em)
       grid-auto-flow: column
-      grid-template-rows: repeat(3, auto)
+      grid-template-rows: repeat(var(--podium-rows, 3), auto)
       justify-content: center
       list-style: none
       width: 100%
 
     li
       display: grid
-      grid-row: span 3
+      grid-row: span var(--podium-rows, 3)
       grid-template-rows: subgrid
       justify-items: center
       min-width: 0
       text-align: center
 
       .name,
+      .titles,
       .score
         align-self: start
+
+      .titles
+        display: flex
+        justify-content: center
+        min-height: 0
 
       // First stands in the middle, second on its left and the rest on its
       // right — a tie keeps its steps side by side and the same height.

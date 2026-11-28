@@ -2,8 +2,10 @@ import type React from 'react'
 import { useEffect, useRef } from 'react'
 
 import { replayedSettings } from '@melee/core/room/host-preferences'
+import { gameTitlesOf } from '@melee/core/scoring/best-per-game'
 
 import { Button } from '@/presentation/components/button'
+import { PerGameSheet } from '@/presentation/components/per-game-sheet'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { challengePickFor } from './challenge-line'
@@ -73,6 +75,16 @@ export const FinishedActions: React.FC<HostActionsProps> = ({
       {challengeLine !== null && (
         <ChallengeLinePicker isDisabled={!isLive} line={challengeLine} />
       )}
+      <PerGameSheet
+        bests={
+          gameTitlesOf({
+            games: view.playedGames,
+            seatIds: view.players.map((player) => player.id)
+          }).bests
+        }
+        players={view.players}
+        youId={view.youId}
+      />
       <div className='console-ready-group'>
         <ConsoleReady isDisabled={!isLive} send={send} view={view} />
         <Button

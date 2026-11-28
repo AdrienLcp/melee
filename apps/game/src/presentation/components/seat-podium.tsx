@@ -1,11 +1,13 @@
 import type React from 'react'
 
+import type { GameKind } from '@melee/protocol/game'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PublicPlayer } from '@melee/protocol/room'
 
 import { buildScoreboard, standsOnPodium } from '@melee/core/scoring/scoreboard'
 
 import { shownPoints } from '@/helpers/shown-points'
+import { GameTitles } from '@/presentation/components/game-titles'
 import { Pawn } from '@/presentation/components/pawn'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -20,6 +22,11 @@ type SeatPodiumProps = {
    */
   isWinners?: boolean
   players: readonly PublicPlayer[]
+  /**
+   * The games each seat played best, drawn as marks under its name:
+   * the final board of an evening of several games. Omitted, no row has any.
+   */
+  titles?: ReadonlyMap<PlayerId, readonly GameKind[]>
   /** The seat this screen holds, stamped the way the scoreboard stamps it. */
   youId: PlayerId | null
 }
@@ -36,6 +43,7 @@ type SeatPodiumProps = {
 export const SeatPodium: React.FC<SeatPodiumProps> = ({
   isWinners = false,
   players,
+  titles,
   youId
 }) => {
   const translate = useTranslate()
@@ -50,7 +58,7 @@ export const SeatPodium: React.FC<SeatPodiumProps> = ({
       {!isWinners && (
         <h2 className='title'>{translate('team.final.podium')}</h2>
       )}
-      <ol>
+      <ol style={{ '--podium-rows': titles === undefined ? 3 : 4 }}>
         {placed.map(({ player, rank }) => (
           <li
             className={player.id === youId ? 'you' : undefined}
@@ -69,6 +77,11 @@ export const SeatPodium: React.FC<SeatPodiumProps> = ({
                 <VisuallyHidden elementType='span'>{` (${translate('player.you')})`}</VisuallyHidden>
               )}
             </span>
+            {titles !== undefined && (
+              <span className='titles'>
+                <GameTitles kinds={titles.get(player.id) ?? []} />
+              </span>
+            )}
             <span className='score'>
               {player.board === null
                 ? translate('player.score', {

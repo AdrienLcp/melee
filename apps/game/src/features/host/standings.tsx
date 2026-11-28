@@ -2,6 +2,7 @@ import type React from 'react'
 import { useId } from 'react'
 
 import type { BoardSettings } from '@melee/protocol/board'
+import type { GameKind } from '@melee/protocol/game'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PublicPlayer } from '@melee/protocol/room'
 import type { Team, TeamId } from '@melee/protocol/team'
@@ -37,6 +38,8 @@ type StandingsProps = {
   skipsPodium?: boolean
   /** Ranked in the seats' place when the room plays in teams, the seats under them. */
   teams: readonly Team[]
+  /** The games each seat played best, at the end of its row: the final board of an evening of several. */
+  titles?: ReadonlyMap<PlayerId, readonly GameKind[]>
   /** The seated host's own row, highlighted; `null` on a screen nobody sits at. */
   youId: PlayerId | null
 }
@@ -81,6 +84,7 @@ export const Standings: React.FC<StandingsProps> = ({
   rankedBefore,
   skipsPodium,
   teams,
+  titles,
   youId
 }) => {
   const translate = useTranslate()
@@ -139,6 +143,7 @@ export const Standings: React.FC<StandingsProps> = ({
           players={players}
           rankedBefore={rankedBefore?.seats}
           skipsPodium={skipsPodium}
+          titles={titles}
           trackLength={board?.kind === 'track' ? board.length : undefined}
           youId={youId}
         />

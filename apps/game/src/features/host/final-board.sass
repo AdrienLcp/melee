@@ -1,45 +1,6 @@
-@use '@adrienlcp/styles/accessibility'
 @use '../../presentation/styles/layout'
 @use 'boxed-standings'
 @use '../../presentation/styles/typography'
-
-/// Each game of the evening on two lines — its glyph and name over the best
-/// seat — in columns of equal tiles, centred.
-@mixin games-on-two-lines
-  ol
-    display: grid
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr))
-
-  li
-    column-gap: 0.4em
-    grid-template: 'mark name name average' auto 'mark pawns best best' auto / auto auto minmax(0, 1fr) auto
-    justify-items: start
-    text-align: start
-    width: auto
-
-  .game
-    display: contents
-
-  .spine-mark
-    grid-area: mark
-
-  .game-name
-    -webkit-line-clamp: 1
-    grid-area: name
-    line-clamp: 1
-
-  .pawns
-    font-size: var(--text-em-xl)
-    grid-area: pawns
-    margin-block-start: 0
-
-  .best
-    -webkit-line-clamp: 1
-    grid-area: best
-    line-clamp: 1
-
-  .average
-    grid-area: average
 
 /// A wide stage that lies down or stands square: the winner beside the
 /// standings. Read off the stage rather than the screen, because a console
@@ -84,15 +45,15 @@
 
   // A winner named over their pawns — on a track, or a team without its
   // seats' steps — leaves the column under the name free, and the track's
-  // standings need the whole height beside it: across the foot, the games'
-  // tiles sat under the track's last rows.
+  // standings need the whole height beside it: across the foot, the legend
+  // sat under the track's last rows.
   .final-board:not(:has(> .seat-podium, > .podium > .seat-podium))
     @include beside
       grid-template: 'podium standings' minmax(0, 1fr) 'games standings' auto / minmax(0, 1.35fr) minmax(0, 1fr)
 
-  // No games' tiles to stand under the winner: an empty row still kept its
-  // gap, and the team roster beside ran that much past the stage.
-  .final-board:not(:has(> .seat-podium, > .podium > .seat-podium, > .best-per-game))
+  // No legend to stand under the winner: an empty row still kept its gap, and
+  // the team roster beside ran that much past the stage.
+  .final-board:not(:has(> .seat-podium, > .podium > .seat-podium, > .games-legend))
     @include beside
       grid-template: 'podium standings' minmax(0, 1fr) / minmax(0, 1.35fr) minmax(0, 1fr)
 
@@ -107,23 +68,12 @@
     .podium .pawns
       font-size: clamp(2.5rem, calc(min(26cqh, 40cqi) / var(--winner-count, 1)), 14rem)
 
-  // With the games' tiles across the foot, the winning team, its best seats
-  // and the tiles share the column's height: the team's pawn and name give
-  // theirs up, or they ran over the seats' title on a 16:9 wall.
-  .final-board:has(> .seat-podium):has(> .best-per-game)
-    @include beside
-      .podium .pawns
-        font-size: clamp(2rem, calc(min(12cqh, 40cqi) / var(--winner-count, 1)), 10rem)
-
-      .podium .winners
-        font-size: clamp(1.5rem, min(7cqh, calc(160cqi / var(--longest-word-width, 6)), var(--fits-its-length)), 5rem)
-
   .final-board > .seat-podium
     grid-area: seats
 
-  // A console's short box holds the winning team and the games' tiles, not
-  // its best seats too, which pushed the tiles over the replay press: the
-  // console's own roster ranks every seat. Skipped rather than `display:
+  // A console's short box holds the winning team, not its best seats too,
+  // which pushed the board over the replay press: the console's own roster
+  // ranks every seat. Skipped rather than `display:
   // none`, which Chromium applied for a frame on a tall wall too, its pawns
   // entering again six times a second.
   @container (height < 26rem)
@@ -133,15 +83,26 @@
       pointer-events: none
       position: absolute
 
-  .final-board > .best-per-game
+  .final-board > .games-legend
     grid-area: games
+
+  // The first thing the board gives up for room, before a row of the
+  // standings shrinks for it: shown only where the stage is tall enough to
+  // spare its line. Skipped rather than `display: none`, for the reason the
+  // seats' steps above are.
+  @container finished (height < 34rem)
+    .final-board > .games-legend
+      content-visibility: hidden
+      interactivity: inert
+      pointer-events: none
+      position: absolute
 
   // A seat-by-seat evening's steps take the whole column the winner's name
   // would have had.
   .final-board .podium > .seat-podium
     width: 100%
 
-  .final-board > :is(.seat-podium, .best-per-game, .standings, .score-track)
+  .final-board > :is(.seat-podium, .standings, .score-track)
     animation: swap-in var(--transition-fast, 0s) var(--ease-out)
 
   .final-board .podium
@@ -275,8 +236,8 @@
       .final-board:has(> .podium > .seat-podium) > .score-track
         visibility: hidden
 
-  // The board divides the stage's box rather than the screen: the steps and
-  // the games' tiles take their size from its height as well as its width
+  // The board divides the stage's box rather than the screen: the steps take
+  // their size from its height as well as its width
   // (`cqh` is the stage's, both being inline-size containers), so a console
   // beside its panels keeps the rows in view as a wall does.
   .final-board .podium > .seat-podium[data-winners]
@@ -285,39 +246,3 @@
 
     .pawn
       font-size: clamp(var(--text-xl), min(20cqi, 13cqh), 11rem)
-
-  .final-board > .best-per-game ol
-    font-size: clamp(var(--text-xs), min(calc(var(--stage-unit) * 2.2), 2.4cqh), var(--text-xl))
-
-  // Upright, the steps stand over the games and the rows, and give up some of
-  // their height to them, or the last rows ran out of the box on a phone.
-  @include upright
-    .final-board:has(> .best-per-game) .podium > .seat-podium[data-winners]
-      ol
-        font-size: clamp(var(--text-xs), min(6cqi, 3.4cqh), 3.5rem)
-
-      .pawn
-        font-size: clamp(var(--text-xl), min(16cqi, 10cqh), 11rem)
-
-  // A short box — a console beside its panels — and an upright one, the steps
-  // over the games over the rows, lay each game on two lines, its glyph and
-  // name over the best seat, in as many columns as the width holds: tiles
-  // stood up one a row ran the rows out of the box.
-  @container (height < 36rem)
-    .final-board > .best-per-game
-      @include games-on-two-lines
-
-  @include upright
-    .final-board > .best-per-game
-      @include games-on-two-lines
-
-  // Shorter still — a phone lying down running the room — the glyph on its
-  // spine names the game alone, its name kept for a screen reader, and each
-  // tile holds the best seat over what it earned, two to a row.
-  @container (height < 26rem)
-    .final-board > .best-per-game
-      li
-        grid-template: 'mark pawns best' auto 'mark average average' auto / auto auto minmax(0, 1fr)
-
-      .game-name
-        @include accessibility.visually-hidden

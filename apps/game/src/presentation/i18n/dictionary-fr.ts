@@ -2431,7 +2431,10 @@ export const FR_DICTIONARY = defineDictionary({
     awardWithSpeed: '{answer:number} +{speed:number}',
     bestPerGame: {
       average: '{points:number} par manche',
-      title: 'Par jeu'
+      more: '+{count:number}',
+      played: 'Jeux joués',
+      title: 'Par jeu',
+      topped: 'meilleur score à :'
     },
     clock: {
       minutes: defineTranslation('{minutes:number}:{seconds:number}', {

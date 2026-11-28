@@ -680,13 +680,12 @@ floor and the reflex race keep their footer under the stage at every ratio.
   each answer on one line with its pawns.
 - **The final board** keeps the ruled standings while its box is 26rem tall
   and takes the track under that — but a seat-by-seat board, its height spent
-  on the steps and _By game_, draws neither, the console's roster ranking the
-  rest; a team evening drops its best seats' steps there, which pushed the
-  tiles over the replay press — skipped by `content-visibility`, never
-  `display: none`, which Chromium applied for a style pass on a 875px wall
-  and restarted the pawns' entrance six times a second. Under 36rem each _By game_ tile takes two
-  lines, glyph and name over the best seat. A tie stands its pawns over the
-  names.
+  on the steps, draws neither, the console's roster ranking the rest; a team
+  evening drops its best seats' steps there, which pushed the board over the
+  replay press — skipped by `content-visibility`, never `display: none`,
+  which Chromium applied for a style pass on a 875px wall and restarted the
+  pawns' entrance six times a second. Under 34rem the games' legend goes the
+  same way. A tie stands its pawns over the names.
 - **The hold strip** is not drawn; the panel's room tab carries it, and the
   games tab the slate's key and item names while the sheets are open.
 
@@ -1425,21 +1424,34 @@ columns lying down, and so does the final board's on any stage standing up
 **The final board is the same on every screen** — a phone, the console, the
 wall. A seat-by-seat evening on points opens on three steps (`SeatPodium
 isWinners`: no heading, pawns and names sized off the column and the stage
-unit, a name clamped to three lines), the names in a hidden `h1`; then **By
-game** (`BestPerGame`), one tile per line-up entry played — its glyph on its
-spine, the best seats still at the table (a tie shown together) and what they
-earned a round on it, their points over the rounds the room played on it —
-hidden under two entries, across the foot when lying down; then every other seat ranked from the fourth
-(`skipsPodium`), on a phone under _Final standings_ with its own place as the
-aside. A phone scrolls to the rows; no height decides what it shows. A team or
-a track evening keeps the winner's pawn oversize, the name sized by its
-longest run (`answerFitting`), _wins with N points_ under it — a tie stands
-every winner's pawn at one shared size — and lying down _By game_ takes the
-column under the winner, beside the standings, or the foot when a team's
-best seats stand there. Beside or stacked is read off the stage
-(`@container finished`), never the screen's width: a stage taller than wide —
-a console running the room on a panel hung upright, as much as the wall —
-stacks the winner over _By game_ over the rows, as a phone does.
+unit, a name clamped to three lines), the names in a hidden `h1`; then every
+other seat ranked from the fourth (`skipsPodium`), on a phone under _Final
+standings_ with its own place as the aside. A phone scrolls to the rows; no
+height decides what it shows. A team or a track evening keeps the winner's
+pawn oversize, the name sized by its longest run (`answerFitting`), _wins with
+N points_ under it — a tie stands every winner's pawn at one shared size.
+Beside or stacked is read off the stage (`@container finished`), never the
+screen's width: a stage taller than wide — a console running the room on a
+panel hung upright, as much as the wall — stacks the winner over the rows, as
+a phone does.
+
+**Who played each game best is a title on the seat, not a block of its own**
+(`gameTitlesOf`). An evening of two games or more — a game counting once,
+every rubric, mode, variant and replay of one kind folded into it — marks each
+seat with the `SpineMark` of every game it topped (`GameTitles`): under the
+name on the steps, at the end of the seat's row in the standings, a tie
+crowning every seat in it, never on a team's podium. Three marks fit a line,
+and a fourth turns the third into `+n`; the names travel once, hidden, for a
+screen reader. A seat that topped nothing carries nothing. The detail is
+behind _Par jeu_ (`PerGameSheet`), on a player's final board and the console's
+footer, never the wall: a leaflet, one row a game, its best three seats and
+their points a round, and the reader's own place when seated; the press
+carries the reader's own marks. Where the stage has the height to spare —
+34rem and up, a 1080p wall, a console with no wall at 16:9 — a one-line legend
+of the games played (`GamesLegend`, mark and name) stands at the foot, so the
+room can tell the marks apart; it is the first thing the board gives up, before
+a row shrinks for it. It replaced a tile per line-up entry that ran over the
+podium on the wall (2026-11-28).
 
 **In a line-up the round's block is headed by what was played**
 (`ThisRoundHeading`): the entry the round was stamped on, named as the console

@@ -2749,7 +2749,10 @@ const PORTUGUESE = defineDictionary({
     bestPerGame: {
       /** What the best seat earned a round on that game, on average. */
       average: '{points:number} por ronda',
-      title: 'Por jogo'
+      more: '+{count:number}',
+      played: 'Jogos jogados',
+      title: 'Por jogo',
+      topped: 'melhor em:'
     },
     /**
      * The figure beside a round clock. A clock of a minute or more reads

@@ -1,6 +1,8 @@
 import type React from 'react'
 
 import type { PlayerClientMessage } from '@melee/protocol/client-message'
+import type { GameKind } from '@melee/protocol/game'
+import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PlayerRoomView } from '@melee/protocol/room'
 
 import {
@@ -87,7 +89,11 @@ export const LobbyTeams: React.FC<LobbyTeamsProps> = ({ onTeam, view }) => {
  * team's, and their own name is found in the tray. The best three seats
  * stand on their own podium between the two.
  */
-export const TeamFinish: React.FC<{ view: PlayerRoomView }> = ({ view }) => {
+export const TeamFinish: React.FC<{
+  /** The games each seat played best, under its name on the seats' steps. */
+  titles: ReadonlyMap<PlayerId, readonly GameKind[]>
+  view: PlayerRoomView
+}> = ({ titles, view }) => {
   const translate = useTranslate()
   const teamName = useTeamName()
   const { board } = view.settings
@@ -128,7 +134,7 @@ export const TeamFinish: React.FC<{ view: PlayerRoomView }> = ({ view }) => {
         </div>
       )}
       {board.kind === 'points' && !isEveryTeamItsOwnSeat(view) && (
-        <SeatPodium players={view.players} youId={view.youId} />
+        <SeatPodium players={view.players} titles={titles} youId={view.youId} />
       )}
       <SectionHeading>{translate('round.finalStandings')}</SectionHeading>
       <TeamRoster

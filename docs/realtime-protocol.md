@@ -873,7 +873,9 @@ _asking_ belongs to the game asking it. A client that does not recognise a `kind
 rendering that room at all, which is why the shape moving bumps the version.
 
 `playedGames` is the game's history by line-up entry, what the final board
-crowns each game's best seat from (`playedGamesOf`): one item per entry a
+crowns each game's best seat from (`playedGamesOf`, folded by kind on the
+screens by `bestPerGame`, so a game counts once however many entries played
+it): one item per entry a
 round opened on, in the order each was first played, every seat's total over
 its rounds on the board's scale. The server keeps `Room.paidRounds`, what each
 round paid each seat (from `round.awards`, written by `bankRound` as the round

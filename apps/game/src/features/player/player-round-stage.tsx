@@ -7,6 +7,7 @@ import type { BlackSquareLabels } from '@melee/protocol/black-square'
 import type { LeanAnswer } from '@melee/protocol/client-message'
 import type { SentEstimate } from '@melee/protocol/estimate'
 import { FIVE_CLUES_CLUE_COUNT } from '@melee/protocol/five-clues'
+import type { GameKind } from '@melee/protocol/game'
 import { HIGHER_LOWER_PAIR_COUNT } from '@melee/protocol/higher-lower'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { SentMove } from '@melee/protocol/matchsticks'
@@ -26,6 +27,7 @@ import {
   type BuzzBlocker,
   findBuzzBlocker
 } from '@melee/core/round/buzz-eligibility'
+import { gameTitlesOf } from '@melee/core/scoring/best-per-game'
 import {
   buildScoreboard,
   hasAnybodyScored,
@@ -116,7 +118,6 @@ import { slateLabelsOf } from '@/helpers/slate-labels'
 import { buzzFeedback } from '@/infrastructure/browser'
 import { nowMs } from '@/infrastructure/clock'
 import { AskedQuestion } from '@/presentation/components/asked-question'
-import { BestPerGame } from '@/presentation/components/best-per-game'
 import { BlackSquareReveal } from '@/presentation/components/black-square-reveal'
 import { BlackSquareSpoken } from '@/presentation/components/black-square-spoken'
 import { CountedBoard } from '@/presentation/components/counted-board'
@@ -134,6 +135,7 @@ import { MatchsticksPrompt } from '@/presentation/components/matchsticks-prompt'
 import { MostLikelyTally } from '@/presentation/components/most-likely-tally'
 import { NoticeCard } from '@/presentation/components/notice-card'
 import { Pawn } from '@/presentation/components/pawn'
+import { PerGameSheet } from '@/presentation/components/per-game-sheet'
 import { ReactionBoard } from '@/presentation/components/reaction-board'
 import { RebusLine } from '@/presentation/components/rebus-line'
 import { RoundPodium, useWordsOf } from '@/presentation/components/round-podium'
@@ -411,33 +413,38 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
       />
     )
 
+    const { bests, titles } = gameTitlesOf({
+      games: view.playedGames,
+      seatIds: view.players.map((player) => player.id)
+    })
+    const perGame = (
+      <PerGameSheet bests={bests} players={view.players} youId={view.youId} />
+    )
+
     return (
       <section className='player-round finished'>
         <HostAwayFold isHostConnected={view.isHostConnected} />
         {view.teams.length > 0 ? (
           <>
             {again}
-            <TeamFinish view={view} />
-            <BestPerGame
-              lineUp={view.settings.lineUp}
-              playedGames={view.playedGames}
-              players={view.players}
-            />
+            {perGame}
+            <TeamFinish titles={titles} view={view} />
           </>
         ) : (
           <>
             {hasAnybodyScored(view.players) ? (
-              <SeatPodium isWinners players={view.players} youId={view.youId} />
+              <SeatPodium
+                isWinners
+                players={view.players}
+                titles={titles}
+                youId={view.youId}
+              />
             ) : (
               <h1 className='final-nobody'>{translate('host.final.nobody')}</h1>
             )}
-            <BestPerGame
-              lineUp={view.settings.lineUp}
-              playedGames={view.playedGames}
-              players={view.players}
-            />
             {again}
-            <FinalRows view={view} />
+            {perGame}
+            <FinalRows titles={titles} view={view} />
           </>
         )}
       </section>
@@ -1090,7 +1097,10 @@ const YourRound: React.FC<{
  * place — every seat when nobody scored — under a heading that says where
  * this one finished. The page scrolls to it: no height decides what is shown.
  */
-const FinalRows: React.FC<{ view: PlayerRoomView }> = ({ view }) => {
+const FinalRows: React.FC<{
+  titles: ReadonlyMap<PlayerId, readonly GameKind[]>
+  view: PlayerRoomView
+}> = ({ titles, view }) => {
   const translate = useTranslate()
   const titleId = useId()
   const standing = standingOf({ players: view.players, youId: view.youId })
@@ -1123,6 +1133,7 @@ const FinalRows: React.FC<{ view: PlayerRoomView }> = ({ view }) => {
         isResult
         players={view.players}
         skipsPodium
+        titles={titles}
         trackLength={board.kind === 'track' ? board.length : undefined}
         youId={view.youId}
       />

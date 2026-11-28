@@ -2567,7 +2567,13 @@ export const EN_DICTIONARY = defineDictionary({
     bestPerGame: {
       /** What the best seat earned a round on that game, on average. */
       average: '{points:number} a round',
-      title: 'By game'
+      /** The marks a seat carries past what its line holds, counted. */
+      more: '+{count:number}',
+      /** Names the games of the evening laid out under the podium. */
+      played: 'Games played',
+      title: 'By game',
+      /** Names the marks beside a seat: the games it played best. */
+      topped: 'best at:'
     },
     /**
      * The figure beside a round clock. A clock of a minute or more reads

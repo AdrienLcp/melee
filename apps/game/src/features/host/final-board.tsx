@@ -1,12 +1,12 @@
 import type React from 'react'
 
 import type { BoardSettings } from '@melee/protocol/board'
-import type { GameSettings } from '@melee/protocol/game'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PlayedGame } from '@melee/protocol/played-game'
 import type { PublicPlayer } from '@melee/protocol/room'
 import type { Team } from '@melee/protocol/team'
 
+import { gameTitlesOf } from '@melee/core/scoring/best-per-game'
 import {
   buildScoreboard,
   standsOnPodium,
@@ -19,7 +19,7 @@ import {
 
 import { answerFitting } from '@/helpers/answer-fitting'
 import { shownPoints } from '@/helpers/shown-points'
-import { BestPerGame } from '@/presentation/components/best-per-game'
+import { GamesLegend } from '@/presentation/components/games-legend'
 import { Pawn } from '@/presentation/components/pawn'
 import { SeatPodium } from '@/presentation/components/seat-podium'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
@@ -37,8 +37,6 @@ type FinalBoardProps = {
    * order, and the case is the only figure printed.
    */
   board: BoardSettings
-  /** The room's line-up, which names each game the evening played. */
-  lineUp: readonly GameSettings[]
   /** Each game the evening played and what every seat earned on it. */
   playedGames: readonly PlayedGame[]
   players: readonly PublicPlayer[]
@@ -50,7 +48,7 @@ type FinalBoardProps = {
 
 /**
  * A game ends on a podium, not on a table: the best three seats on their
- * steps, who played each game of the evening best, and every other seat
+ * steps, each seat carrying the marks of the games it played best, and every other seat
  * ranked under them for each player to find themselves. A team evening ends
  * on its winning team's name instead, the best three seats under it.
  *
@@ -60,7 +58,6 @@ type FinalBoardProps = {
  */
 export const FinalBoard: React.FC<FinalBoardProps> = ({
   board,
-  lineUp,
   playedGames,
   players,
   teams,
@@ -68,6 +65,10 @@ export const FinalBoard: React.FC<FinalBoardProps> = ({
 }) => {
   const translate = useTranslate()
   const teamName = useTeamName()
+  const { bests, titles } = gameTitlesOf({
+    games: playedGames,
+    seatIds: players.map((player) => player.id)
+  })
   const winners =
     teams.length > 0
       ? teamWinnersOf(teams).map((team) => ({
@@ -110,7 +111,12 @@ export const FinalBoard: React.FC<FinalBoardProps> = ({
         ) : isSeatPodium ? (
           <>
             <VisuallyHidden elementType='h1'>{named}</VisuallyHidden>
-            <SeatPodium isWinners players={players} youId={youId} />
+            <SeatPodium
+              isWinners
+              players={players}
+              titles={titles}
+              youId={youId}
+            />
           </>
         ) : (
           <>
@@ -145,13 +151,9 @@ export const FinalBoard: React.FC<FinalBoardProps> = ({
       {board.kind === 'points' &&
         teams.length > 0 &&
         !isEveryTeamItsOwnSeat({ players, teams }) && (
-          <SeatPodium players={players} youId={youId} />
+          <SeatPodium players={players} titles={titles} youId={youId} />
         )}
-      <BestPerGame
-        lineUp={lineUp}
-        playedGames={playedGames}
-        players={players}
-      />
+      <GamesLegend kinds={bests.map((best) => best.kind)} />
       {players.length > podiumSeats && (
         <Standings
           board={board}
@@ -159,6 +161,7 @@ export const FinalBoard: React.FC<FinalBoardProps> = ({
           players={players}
           skipsPodium={isSeatPodium}
           teams={teams}
+          titles={titles}
           youId={youId}
         />
       )}

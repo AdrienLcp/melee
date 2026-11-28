@@ -8,6 +8,15 @@ one part.
 
 ### Features
 
+- `[Game]` **The final board crowns each game on its seat.** The tile per
+  line-up entry under the podium is gone: a seat that played a game best now
+  carries that game's mark under its name on the steps and at the end of its
+  row in the standings — a game counting once, every rubric, mode and replay
+  of it folded together. _Par jeu_, on a player's final board and on the
+  console, opens the detail: each game's best three and their points a
+  round, and your own place. A wall or a console with height to spare names
+  the games' marks in a one-line legend at the foot.
+
 - `[Shared]` **What a screen holds when the clock runs out is the answer, in
   every game.** A stick laid in Allumettes, the number in Le juste chiffre's
   field, a full row in Mot mystère and the line still being typed in the

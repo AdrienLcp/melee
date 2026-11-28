@@ -1,0 +1,23 @@
+@use '../styles/typography'
+
+@layer components
+  // One line, cut rather than wrapped: the legend is what the board gives up
+  // first, never a row of the standings.
+  .games-legend
+    @include typography.caption
+
+    color: var(--ink-muted)
+    display: flex
+    flex-wrap: wrap
+    gap: 0.3em 1em
+    justify-content: center
+    list-style: none
+    max-height: 1.6em
+    overflow: clip
+
+    li
+      align-items: center
+      animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * (3 + var(--legend-at, 0) * 0.5)) backwards
+      display: flex
+      gap: 0.35em
+      white-space: nowrap

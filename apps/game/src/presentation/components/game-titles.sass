@@ -1,0 +1,25 @@
+@use '../styles/typography'
+
+@layer components
+  // A seat's titles on one line, sized from the line they stand in: under a
+  // name on the podium's steps, at the end of a row of the standings.
+  .game-titles
+    align-items: center
+    display: inline-flex
+    flex: none
+    gap: 0.2em
+    position: relative
+
+    .title
+      animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * (3 + var(--title-at, 0))) backwards
+      display: flex
+
+    .spine-mark-square
+      height: 1.3em
+      width: 1.3em
+
+    .more
+      @include typography.numeric
+
+      color: var(--ink-muted)
+      font-size: var(--text-em-s)

@@ -1,6 +1,7 @@
 import type React from 'react'
 import { useRef } from 'react'
 
+import type { GameKind } from '@melee/protocol/game'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PublicPlayer } from '@melee/protocol/room'
 
@@ -16,6 +17,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { AwayMark } from './away-mark'
 import { CaseMark } from './case-mark'
+import { GameTitles } from './game-titles'
 import { Pawn } from './pawn'
 import { ReadyMark } from './ready-mark'
 import { useLeavingRows } from './use-leaving-rows'
@@ -92,6 +94,11 @@ type ScoreboardProps = {
   /** Only ever CSS custom properties a layout needs at runtime. */
   style?: React.CSSProperties
   /**
+   * The games each seat played best, drawn as marks at the end of its name:
+   * the final board of an evening of several games. Omitted, no row has any.
+   */
+  titles?: ReadonlyMap<PlayerId, readonly GameKind[]>
+  /**
    * The track's length, passed by every ranked list of a room on a track: each
    * seat's case is drawn as the track draws it, its finish flagged. Omitted,
    * a seat walking a pawn prints no case.
@@ -126,6 +133,7 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
   seatedBefore,
   skipsPodium = false,
   style,
+  titles,
   trackLength,
   youId
 }) => {
@@ -197,6 +205,9 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
             </span>
             {marksReady === true && <ReadyMark isReady={player.isReady} />}
             <AwayMark isAway={!player.isConnected} />
+            {titles !== undefined && (
+              <GameTitles kinds={titles.get(player.id) ?? []} />
+            )}
             {isYou && (
               <VisuallyHidden elementType='span'>{` (${translate('player.you')})`}</VisuallyHidden>
             )}
