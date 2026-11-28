@@ -384,8 +384,10 @@ export const PlayingStage: React.FC<PlayingStageProps> = ({
       {isMoving && onAnswer !== null ? (
         <MatchsticksMove
           card={roundCard}
+          closesInMs={closesInMs}
           key={round.id}
           onAnswer={onAnswer}
+          onLean={onLean}
           round={round}
         />
       ) : higherLower !== null && onAnswer !== null ? (

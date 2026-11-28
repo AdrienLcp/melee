@@ -818,8 +818,10 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
                 <RoundClock clock={clock} view={view} />
               </div>
             )}
+            closesInMs={closesInMs}
             key={round.id}
             onAnswer={answerWithRound}
+            onLean={leanWithRound}
             round={round}
           />
         </section>

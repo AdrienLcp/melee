@@ -554,7 +554,7 @@ describe('a five-clues round through the seam', () => {
     )
     await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
 
-    const awardOf = (seat: Guesser) =>
+    const awardOf = (seat: typeof zoe) =>
       hostView(host)?.round?.awards.find(
         (award) => award.playerId === idOf(seat)
       )

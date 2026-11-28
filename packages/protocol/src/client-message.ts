@@ -271,16 +271,16 @@ export const answerMessageSchema = z.object({
 /**
  * What a seat's screen holds and has not sent yet — the colour on the picker,
  * the pawn on the map, the cards in their current order, the stick laid in a
- * new place, the number in the field, the picks on the sheet, the line typed
- * — saved as it moves. It is not an answer: it ends nobody's round and the
- * reveal never draws it unless the round runs out first. Then a seat that
- * never sent is paid on its last lean, with no speed bonus, because it did
- * not answer, it ran out. A pick left untouched is never sent, so it is
- * never a guess.
+ * new place, the number in the field, the line typed — saved as it moves.
+ * It is not an answer: it ends nobody's round and the reveal never draws it
+ * unless the round runs out first. Then a seat that never sent is paid on
+ * its last lean, with no speed bonus, because it did not answer, it ran out.
+ * A pick left untouched is never sent, so it is never a guess.
  *
  * Every answer a seat edits before sending leans, so what the screen holds
  * as the clock runs out is the seat's answer: a player one second short of
- * the press loses nothing. A choice or a vote is one press, and has no draft.
+ * the press loses nothing. A choice, a vote or a higher-or-lower pick is one
+ * press, and has no draft.
  * A typed line still in its field is graded as one last guess, after every
  * try the seat sent, and so is a full-length row of a mystery word: a blank
  * field is no answer. A longest word's row of tiles is built up too: the
@@ -300,7 +300,6 @@ export const leanAnswerSchema = z.discriminatedUnion('kind', [
   moveAnswerSchema,
   numberAnswerSchema,
   orderAnswerSchema,
-  pairsAnswerSchema,
   pointAnswerSchema,
   typedAnswerSchema,
   wordAnswerSchema
