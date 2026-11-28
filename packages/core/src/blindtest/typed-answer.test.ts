@@ -1,3 +1,5 @@
+// cspell:words Amoureuse Remasterisé Garota Ipanema
+
 import { describe, expect, it } from 'vitest'
 
 import { MOST_A_ROUND_PAYS } from '@melee/protocol/scoring'

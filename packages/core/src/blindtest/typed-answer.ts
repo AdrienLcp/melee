@@ -1,3 +1,5 @@
+// cspell:words Amoureuse Remasterisé versão acoustique acústic anniversaire aniversário
+
 import type { HalvesVerdict } from '@melee/protocol/scoring'
 
 import {
