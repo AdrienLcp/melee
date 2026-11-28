@@ -1643,7 +1643,7 @@ export const EN_DICTIONARY = defineDictionary({
       device:
         'Mêlée sets no cookies. What it remembers stays in your browser, for this site only, until you clear it:',
       errorReports:
-        'When something breaks on a screen — a page that will not draw, a clip that stays silent — that screen sends Mêlée a report: the error and where in the code it happened, the page’s address, the browser’s name and version, the screen’s size, the table’s code, its game, phase and round, whether the screen plays the sound and at what volume, and the kinds of the last messages it exchanged, never what they said. It holds no nickname, no answer, nothing you typed and no IP address, and it is deleted after 30 days. It is how a fault seen once on a TV gets fixed, not audience measurement, so the audience switch below does not stop it.',
+        'When something breaks on a screen — a page that will not draw, a clip that stays silent — that screen sends Mêlée a report: the error and where in the code it happened, the page’s address, the browser’s name and version, the screen’s size, the table’s code, its game, phase and round, whether the screen plays the sound, at what volume and what the browser answered when it was turned on, and the kinds of the last messages it exchanged, never what they said. It holds no nickname, no answer, nothing you typed and no IP address, and it is deleted after 30 days. It is how a fault seen once on a TV gets fixed, not audience measurement, so the audience switch below does not stop it.',
       heading: 'What Mêlée keeps',
       hostSetup:
         'How you set up the last table you ran, game by game, so the next one opens the same way.',

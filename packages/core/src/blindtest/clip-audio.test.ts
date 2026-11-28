@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  armingOutcomeOf,
   CLIP_STALL_MS,
   clipRecoveryFor,
   clipRefusalFor,
@@ -169,6 +170,40 @@ describe('clipRefusalFor', () => {
   it('[clip] owns up to a rejection it cannot name', () => {
     expect(clipRefusalFor('QuotaExceededError')).toBe('broken')
     expect(clipRefusalFor(null)).toBe('broken')
+  })
+})
+
+describe('armingOutcomeOf', () => {
+  it('[clip] arms a screen that let both decks play', () => {
+    expect(
+      armingOutcomeOf([{ outcome: 'played' }, { outcome: 'played' }])
+    ).toEqual({ kind: 'armed' })
+  })
+
+  /**
+   * A Samsung television stopped the first deck when the second played, every
+   * press of a whole evening: a refusal there left the console mute for
+   * fifty-four rounds while its cue context ran.
+   */
+  it('[clip] tries the decks one after the other when one cut the other off', () => {
+    expect(
+      armingOutcomeOf([
+        { name: 'AbortError', outcome: 'refused' },
+        { outcome: 'played' }
+      ])
+    ).toEqual({ kind: 'oneAfterTheOther' })
+    expect(
+      armingOutcomeOf([{ outcome: 'unsettled' }, { outcome: 'played' }])
+    ).toEqual({ kind: 'oneAfterTheOther' })
+  })
+
+  it('[clip] takes a policy refusal as final', () => {
+    expect(
+      armingOutcomeOf([
+        { name: 'NotAllowedError', outcome: 'refused' },
+        { name: 'AbortError', outcome: 'refused' }
+      ])
+    ).toEqual({ kind: 'refused', refusal: 'blocked' })
   })
 })
 

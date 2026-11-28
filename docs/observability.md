@@ -37,7 +37,10 @@ the route, the role, whether the screen is the speaker, the browser's family,
 major.minor version and system read off the user agent, the viewport and
 pixel ratio, the room's code, game, phase and round, the cue context's state,
 this device's stored volume (`null` is the 80% default), the last
-`MediaError.code`, and the types of the last 20 frames either way, the clock's
+`MediaError.code`, what the last press arming the clip met short of playing
+(`armingRefusal`: the rejection's name, `unsettled` for a play that never
+answered — a television sounds one element at a time and cuts the other
+off), and the types of the last 20 frames either way, the clock's
 ping and pong left out.
 
 **Never** a nickname, an answer, typed text, a session id, a host token, a

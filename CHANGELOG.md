@@ -140,6 +140,15 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A Samsung television sounds the blind test's clips.** Its
+  browser plays one media element at a time, and the press arming the sound
+  played the console's two clip decks together: the second cut the first
+  off, the press was taken as refused, and a console on a Tizen television
+  stayed silent for a whole evening while its soundtrack ran. A deck cut
+  off that way is now blessed again alone, one after the other, and a
+  television that will not bless a second runs on one. An error report
+  says what the browser answered to that press (`armingRefusal`).
+
 - `[Game]` **A television's browser with its address bar up.** At 960×480 —
   the 960×540 a TV browser hands the page, less its bar — Timeline's reveal
   keeps its winner and counts the rest, Cinq indices' summit stands on one

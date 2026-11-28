@@ -10,11 +10,14 @@ import {
   BUG_REPORT_EVENTS_KEPT,
   REPORT_FRAMES_KEPT,
   REPORT_TEXT_LIMITS,
+  reportArmingRefusals,
   reportAudioContextStates
 } from '@melee/protocol/http'
 import type { RoomCode } from '@melee/protocol/identifiers'
 import type { ProtocolErrorMessage } from '@melee/protocol/server-message'
 import type { ClipFault } from '@melee/protocol/sound'
+
+import type { Blessing } from '@melee/core/blindtest/clip-audio'
 
 import { browserIdentityOf } from '@/helpers/browser-identity'
 import { isBrowserNotice } from '@/helpers/browser-notice'
@@ -55,6 +58,7 @@ type Frame = ErrorReport['frames'][number]
 let room: RoomReportContext | null = null
 let frames: Frame[] = []
 let mediaErrorCode: number | null = null
+let armingRefusal: ErrorReport['audio']['armingRefusal'] = null
 let audioContextState: (() => string) | null = null
 
 const passesGate = createReportGate()
@@ -85,6 +89,20 @@ export const noteFrame = (frame: {
 /** `MediaError.code` of the clip element that last failed. */
 export const noteMediaError = (code: number | null): void => {
   mediaErrorCode = code
+}
+
+/** What the press arming the clip last met, `null` once every deck played. */
+export const noteArmingRefusal = (blessings: readonly Blessing[]): void => {
+  const unplayed = blessings.find((blessing) => blessing.outcome !== 'played')
+
+  if (unplayed === undefined) {
+    armingRefusal = null
+  } else if (unplayed.outcome === 'unsettled') {
+    armingRefusal = 'unsettled'
+  } else {
+    armingRefusal =
+      reportArmingRefusals.find((known) => known === unplayed.name) ?? 'other'
+  }
 }
 
 /** How the cue context reads its state, handed over once the context exists. */
@@ -170,6 +188,7 @@ const reportFault = ({
 
     sendErrorReport({
       audio: {
+        armingRefusal,
         contextState: contextStateNow(),
         mediaErrorCode,
         volume: storedVolume()

@@ -11,7 +11,12 @@ import {
 } from './http'
 
 const VALID_REPORT: ErrorReport = {
-  audio: { contextState: 'running', mediaErrorCode: null, volume: 0 },
+  audio: {
+    armingRefusal: null,
+    contextState: 'running',
+    mediaErrorCode: null,
+    volume: 0
+  },
   browser: { name: 'chrome', system: 'tizen', version: '94.0.4606' },
   build: 'index-B3x9q',
   code: null,

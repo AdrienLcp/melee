@@ -140,6 +140,46 @@ export const clipRefusalFor = (name: string | null): ClipRefusal | null => {
 }
 
 /**
+ * What one blessing `play()` came back with: `played`, `refused` with the
+ * rejection's name (`null` for one that was not a `DOMException`), or
+ * `unsettled` — no answer within the wait, which a play another element cut
+ * off can leave.
+ */
+export type Blessing =
+  | { name: string | null; outcome: 'refused' }
+  | { outcome: 'played' }
+  | { outcome: 'unsettled' }
+
+/**
+ * What a press that blessed both decks at once leaves the screen with:
+ * `armed`, `refused` for a policy that would refuse a second try the same
+ * way, or `oneAfterTheOther`. That last is a Samsung or LG television, which
+ * sounds one media element at a time: the second `play()` stops the first,
+ * and the press that blessed the context beside them was a gesture all along.
+ */
+export type ArmingOutcome =
+  | { kind: 'armed' }
+  | { kind: 'oneAfterTheOther' }
+  | { kind: 'refused'; refusal: ClipRefusal }
+
+export const armingOutcomeOf = (
+  blessings: readonly Blessing[]
+): ArmingOutcome => {
+  if (blessings.every((blessing) => blessing.outcome === 'played')) {
+    return { kind: 'armed' }
+  }
+
+  const isPolicy = blessings.some(
+    (blessing) =>
+      blessing.outcome === 'refused' && blessing.name === 'NotAllowedError'
+  )
+
+  return isPolicy
+    ? { kind: 'refused', refusal: 'blocked' }
+    : { kind: 'oneAfterTheOther' }
+}
+
+/**
  * How long a clip told to play may sit on the same second before its speaker
  * calls it silent. Long enough for a slow connection to buffer the start of a
  * thirty-second preview, short enough to be said while the round still runs.

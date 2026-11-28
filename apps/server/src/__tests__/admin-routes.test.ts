@@ -14,7 +14,12 @@ import { storedClientReport } from '@/infrastructure/reports/report-store'
 const ADMIN_TOKEN = 'a-long-enough-admin-key-for-the-suite-0123'
 
 const REPORT: ErrorReport = {
-  audio: { contextState: 'running', mediaErrorCode: null, volume: null },
+  audio: {
+    armingRefusal: null,
+    contextState: 'running',
+    mediaErrorCode: null,
+    volume: null
+  },
   browser: { name: 'chrome', system: 'windows', version: '131' },
   build: 'index-B3x9q',
   code: null,

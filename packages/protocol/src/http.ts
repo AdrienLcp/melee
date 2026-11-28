@@ -227,6 +227,19 @@ export const reportSystems = [
   'other'
 ] as const
 
+/**
+ * What the last press arming the clip met short of playing: the rejection's
+ * `DOMException` name, `other` for any other, `unsettled` for a play that never
+ * answered.
+ */
+export const reportArmingRefusals = [
+  'AbortError',
+  'NotAllowedError',
+  'NotSupportedError',
+  'other',
+  'unsettled'
+] as const
+
 export const reportAudioContextStates = [
   'suspended',
   'running',
@@ -303,6 +316,7 @@ const reportRouteSchema = z
 
 export const errorReportSchema = z.strictObject({
   audio: z.strictObject({
+    armingRefusal: z.enum(reportArmingRefusals).nullable(),
     contextState: z.enum(reportAudioContextStates).nullable(),
     /** `MediaError.code` of the clip that last failed on this screen. */
     mediaErrorCode: z

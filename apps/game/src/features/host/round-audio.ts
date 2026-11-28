@@ -4,6 +4,8 @@ import type { ClipPlayback, HostRoomView } from '@melee/protocol/room'
 import type { ClipFault, SoundCheckOutcome } from '@melee/protocol/sound'
 
 import {
+  armingOutcomeOf,
+  type Blessing,
   type ClipRefusal,
   clipRecoveryFor,
   clipRefusalFor,
@@ -20,7 +22,7 @@ import {
 
 import { blindtestHostContent } from '@/helpers/round-content'
 import { nowMs } from '@/infrastructure/clock'
-import { noteMediaError } from '@/infrastructure/diagnostics'
+import { noteArmingRefusal, noteMediaError } from '@/infrastructure/diagnostics'
 
 /**
  * `setTimeout` is only accurate to a handful of milliseconds under load, which
@@ -83,10 +85,73 @@ const moveTo = (audio: HTMLAudioElement, positionMs: number): void => {
   audio.currentTime = positionMs / 1_000
 }
 
+/**
+ * How long a blessing `play()` may go unanswered: silence starts at once, and
+ * a play a television cut off for another element may never settle at all.
+ */
+const BLESSING_ANSWER_MS = 2_000
+
+const blessingOf = (deck: HTMLAudioElement): Promise<Blessing> =>
+  new Promise((resolve) => {
+    const unanswered = window.setTimeout(() => {
+      resolve({ outcome: 'unsettled' })
+    }, BLESSING_ANSWER_MS)
+
+    deck.play().then(
+      () => {
+        window.clearTimeout(unanswered)
+        resolve({ outcome: 'played' })
+      },
+      (refused: unknown) => {
+        window.clearTimeout(unanswered)
+        resolve({ name: nameOf(refused), outcome: 'refused' })
+      }
+    )
+  })
+
+/**
+ * Blesses each deck alone, the other paused: a television sounds one element
+ * at a time. The press is behind this by then, which Chromium's sticky
+ * activation allows. A second deck it still refuses leaves one deck doing
+ * both jobs, the next clip loading over the last one's reveal.
+ */
+const blessOneAfterTheOther = async ([first, second]: Decks): Promise<
+  { decks: Decks; kind: 'armed' } | { kind: 'refused'; refusal: ClipRefusal }
+> => {
+  const firstBlessing = await blessingOf(first)
+
+  first.pause()
+
+  if (firstBlessing.outcome !== 'played') {
+    noteArmingRefusal([firstBlessing])
+
+    return {
+      kind: 'refused',
+      refusal:
+        firstBlessing.outcome === 'refused'
+          ? (clipRefusalFor(firstBlessing.name) ?? 'broken')
+          : 'broken'
+    }
+  }
+
+  const secondBlessing = await blessingOf(second)
+
+  second.pause()
+
+  return {
+    decks:
+      secondBlessing.outcome === 'played' ? [first, second] : [first, first],
+    kind: 'armed'
+  }
+}
+
 /** How often a sounding clip's position is looked at to tell it has stalled. */
 const STALL_CHECK_MS = 1_000
 
-/** The two blessed elements a round's clip alternates between. */
+/**
+ * The two blessed elements a round's clip alternates between — the same one
+ * twice on a television that would bless only one.
+ */
 type Decks = readonly [HTMLAudioElement, HTMLAudioElement]
 
 /** A round's clip, on the deck it was loaded into. */
@@ -592,10 +657,11 @@ export const useRoundAudio = ({
     }
 
     const deck = loadedRef.current?.deck ?? decks[0]
-    const other = deck === decks[0] ? decks[1] : decks[0]
+    // None on a screen holding one deck: pausing it would cut the clip it plays.
+    const other = decks.find((each) => each !== deck) ?? null
 
     if (phase === 'playing') {
-      other.pause()
+      other?.pause()
 
       // One hearing: a reload, a resumed pause or a wrong buzz past the
       // window hears nothing more of it, and the reveal picks the track up
@@ -645,7 +711,7 @@ export const useRoundAudio = ({
 
     const startWhenDue = (): void => {
       if (millisecondsUntilStart(startsAt) <= 0) {
-        other.pause()
+        other?.pause()
         play(deck, refuse)
 
         return
@@ -755,27 +821,45 @@ export const useRoundAudio = ({
         deck.volume = volume
       }
 
-      // Kept only once the browser has actually let both play. Storing them
-      // either way is what made a refused first press permanent: the guard
-      // above then answered every later press with a silent no-op, and the tab
-      // was mute for the rest of the evening.
-      void Promise.all(blessed.map((deck) => deck.play())).then(
-        () => {
-          for (const deck of blessed) {
-            deck.pause()
-          }
-
-          setDecks(blessed)
-          setRefusal(null)
-        },
-        (refused: unknown) => {
-          // The branch that swallowed everything, which is why a console could
-          // press all evening and never learn that every press had failed. An
-          // abort cannot happen here — nothing else loads this element — so
-          // there is no rejection this may drop.
-          setRefusal(clipRefusalFor(nameOf(refused)) ?? 'broken')
+      // Both are played inside the press: iOS blesses an element only from
+      // the gesture itself, and a deck tried after an `await` stays mute there.
+      // Kept only once the browser has actually let them play — storing them
+      // either way made a refused first press permanent.
+      void Promise.all(blessed.map(blessingOf)).then(async (blessings) => {
+        for (const deck of blessed) {
+          deck.pause()
         }
-      )
+
+        noteArmingRefusal(blessings)
+
+        const arming = armingOutcomeOf(blessings)
+
+        switch (arming.kind) {
+          case 'armed':
+            setDecks(blessed)
+            setRefusal(null)
+
+            return
+          case 'refused':
+            setRefusal(arming.refusal)
+
+            return
+          case 'oneAfterTheOther': {
+            const decksOneByOne = await blessOneAfterTheOther(blessed)
+
+            if (decksOneByOne.kind === 'refused') {
+              setRefusal(decksOneByOne.refusal)
+            } else {
+              setDecks(decksOneByOne.decks)
+              setRefusal(null)
+            }
+
+            return
+          }
+          default:
+            return arming satisfies never
+        }
+      })
     }
   }
 }

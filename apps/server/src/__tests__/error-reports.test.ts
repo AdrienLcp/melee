@@ -15,7 +15,12 @@ import {
 } from '@/infrastructure/reports/report-store'
 
 const REPORT: ErrorReport = {
-  audio: { contextState: 'suspended', mediaErrorCode: 4, volume: 0.8 },
+  audio: {
+    armingRefusal: 'AbortError',
+    contextState: 'suspended',
+    mediaErrorCode: 4,
+    volume: 0.8
+  },
   browser: { name: 'chrome', system: 'windows', version: '131' },
   build: 'index-B3x9q',
   code: 'blocked',
