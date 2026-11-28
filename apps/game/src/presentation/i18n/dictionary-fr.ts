@@ -798,56 +798,27 @@ export const FR_DICTIONARY = defineDictionary({
     },
     climbing: 'Encore en course : {count:number}',
     clue: {
-      area: 'km²',
+      area: 'superficie',
       capital: 'Capitale',
-      inhabitants: 'habitants'
+      inhabitants: 'habitants',
+      reference: 'Repère'
     },
     clueDuration: 'Temps par indice',
     home: {
       description:
-        'Un pays, une personnalité, un film, un personnage, un animal ou un monument se cache derrière cinq indices, du plus vague au plus évident. Toute la table grimpe l’échelle un indice à la fois, une réponse par indice. Le trouver dès le premier rapporte le plus, attendre le dernier le moins.'
+        'Un pays, une personnalité, un film, un personnage, un animal ou un monument se cache derrière cinq indices, du plus difficile au plus évident. Toute la table grimpe l’échelle un indice à la fois, une réponse par indice. Le trouver dès le premier rapporte le plus, attendre le dernier le moins.'
     },
     kind: {
       cities: 'Villes',
+      comparison: 'Taille comparée',
       flag: 'Drapeau et capitale',
       image: 'Image',
       outline: 'Silhouette',
-      region: 'Région',
-      size: 'Taille',
       text: 'Indice'
     },
     name: 'Cinq indices',
     outCount: 'Éliminés : {count:number}',
     play: 'Jouer à Cinq indices',
-    region: {
-      '002': 'Afrique',
-      '005': 'Amérique du Sud',
-      '009': 'Océanie',
-      '011': 'Afrique de l’Ouest',
-      '013': 'Amérique centrale',
-      '014': 'Afrique de l’Est',
-      '015': 'Afrique du Nord',
-      '017': 'Afrique centrale',
-      '018': 'Afrique australe',
-      '019': 'Amériques',
-      '021': 'Amérique du Nord',
-      '029': 'Caraïbes',
-      '030': 'Asie de l’Est',
-      '034': 'Asie du Sud',
-      '035': 'Asie du Sud-Est',
-      '039': 'Europe du Sud',
-      '053': 'Australie et Nouvelle-Zélande',
-      '054': 'Mélanésie',
-      '057': 'Micronésie',
-      '061': 'Polynésie',
-      '142': 'Asie',
-      '143': 'Asie centrale',
-      '145': 'Asie de l’Ouest',
-      '150': 'Europe',
-      '151': 'Europe de l’Est',
-      '154': 'Europe du Nord',
-      '155': 'Europe de l’Ouest'
-    },
     rung: 'Indice {index:number}, {worth:number} points',
     scoring:
       'Plus tôt tu trouves, plus tu marques : 100 points sur le premier indice, puis 80, 60, 40 et 20 sur le dernier.',

@@ -9,8 +9,16 @@ import {
   answerInEveryLanguage,
   gradeQuizGuess
 } from '@melee/core/quiz/question-answer'
+import { normalizeAnswer } from '@melee/core/round/answer-matching'
 
 import {
+  acceptedCountryNamesInEveryLanguage,
+  localizedCountryName
+} from './country-answers'
+import {
+  COMPARISON_REFERENCES,
+  comparisonReferenceOf,
+  countryFacts,
   drawFiveCluesCard,
   drawFiveCluesCountry,
   type FiveCluesCountry,
@@ -18,23 +26,9 @@ import {
   fiveCluesCountries,
   fiveCluesLadderOf,
   measuredCountries,
-  outlinesDiffer,
   playedFiveCluesId,
-  regionHolds,
-  SIZE_APART,
-  sizeRatioOf
+  sizeGiveawaysOf
 } from './five-clues-bank'
-
-/**
- * Where a region holds no country of a like size drawn clearly otherwise —
- * Western Europe for France, whose like-sized neighbours are all as compact —
- * the outline clue strikes nothing new and the third decoy waits for the flag.
- * A ceiling, so a bank change that thins the staircase shows.
- */
-const MOST_OUTLINE_STAND_INS = 60
-
-/** Luxembourg: nothing outside Western Europe is within three times its size, so its region decoy already fell on the size clue. */
-const REGION_STAND_INS = ['LUX']
 
 const countryOf = (code: string): FiveCluesCountry => {
   const country = fiveCluesCountries().find(
@@ -61,7 +55,7 @@ describe('the five-clues bank', () => {
     }
   })
 
-  it('[fiveclues] deals no country whose size names it on the first clue', () => {
+  it('[fiveclues] deals no country whose size names it', () => {
     const dealt = new Set(fiveCluesCountries().map(({ code }) => code))
 
     for (const code of ['CHN', 'IND', 'RUS', 'USA', 'CAN']) {
@@ -71,18 +65,43 @@ describe('the five-clues bank', () => {
     expect(dealt.has(countryCodeSchema.parse('BRA'))).toBe(true)
   })
 
-  it('[fiveclues] names a region that hides at least four countries, the continent where the group is smaller', () => {
-    const countries = fiveCluesCountries()
+  it('[fiveclues] writes a first clue for every country it could deal, naming none of its own names, its capital or its cities', () => {
+    const giveaways = sizeGiveawaysOf(measuredCountries())
+    const facts = countryFacts()
+    const unwritten = measuredCountries()
+      .filter(({ code }) => !giveaways.has(code) && !facts.has(code))
+      .map(({ code }) => code)
+    const leaks = fiveCluesCountries().flatMap((country) => {
+      const names = [
+        ...Object.values(localizedCountryName(country.code)),
+        ...acceptedCountryNamesInEveryLanguage(country.code),
+        ...Object.values(country.capital),
+        ...country.cities.flatMap((city) => Object.values(city))
+      ].map(normalizeAnswer)
 
-    for (const { region } of countries) {
-      expect(
-        countries.filter((other) => other.region === region).length
-      ).toBeGreaterThanOrEqual(4)
+      return questionLanguages.flatMap((language) => {
+        const fact = normalizeAnswer(country.fact[language])
+
+        return names
+          .filter((name) => fact.includes(name))
+          .map((name) => `${country.code} (${language}): ${name}`)
+      })
+    })
+
+    expect(unwritten).toEqual([])
+    expect(leaks).toEqual([])
+  })
+
+  it('[fiveclues] holds every size beside the known country nearest in land, never itself', () => {
+    for (const country of fiveCluesCountries()) {
+      const reference = comparisonReferenceOf(country)
+
+      expect(reference.code).not.toBe(country.code)
+      expect(COMPARISON_REFERENCES).toContain(reference.code)
     }
 
-    expect(countryOf('PER').region).toBe('005')
-    expect(countryOf('AUS').region).toBe('009')
-    expect(countryOf('MEX').region).toBe('013')
+    expect(comparisonReferenceOf(countryOf('LUX')).code).toBe('BEL')
+    expect(comparisonReferenceOf(countryOf('ESP')).code).toBe('FRA')
   })
 
   it('[fiveclues] never names the capital, nor a city carrying the country name, among its cities', () => {
@@ -103,75 +122,35 @@ describe('the five-clues bank', () => {
     )
   })
 
-  it('[fiveclues] lays its decoys as a staircase: the size, the region and the outline each strike one as they open', () => {
-    const measured = new Map(
+  it('[fiveclues] puts the nearest capitals of its own group beside it, then of its continent', () => {
+    const byCode = new Map(
       measuredCountries().map((country) => [country.code, country])
     )
-    const decoyOf = (code: string) => {
-      const decoy = measured.get(countryCodeSchema.parse(code))
-
-      if (decoy === undefined) {
-        throw new Error(`${code} is not measured`)
-      }
-
-      return decoy
-    }
-    const outlineStandIns: string[] = []
-    const regionStandIns: string[] = []
 
     for (const country of fiveCluesCountries()) {
-      const size = decoyOf(country.decoys.size)
-      const region = decoyOf(country.decoys.region)
-      const outline = decoyOf(country.decoys.outline)
-      const holds = (decoy: typeof size) =>
-        regionHolds({ country: decoy, region: country.region })
-      const survivesSize = (decoy: typeof size) =>
-        sizeRatioOf(country, decoy) < SIZE_APART
+      expect(new Set([country.code, ...country.decoys]).size).toBe(4)
 
-      expect(
-        new Set([size.code, region.code, outline.code, country.code]).size
-      ).toBe(4)
-
-      expect(survivesSize(size)).toBe(false)
-      expect(holds(size)).toBe(true)
-
-      expect(holds(region)).toBe(false)
-      if (!survivesSize(region)) {
-        regionStandIns.push(country.code)
-      }
-
-      expect(holds(outline)).toBe(true)
-      if (
-        !survivesSize(outline) ||
-        !outlinesDiffer(country.outline, outline.outline)
-      ) {
-        outlineStandIns.push(country.code)
-      }
-
-      for (const decoy of [size, region, outline]) {
-        expect(decoy.capital.fr).not.toBe(country.capital.fr)
+      for (const decoy of country.decoys) {
+        expect(byCode.get(decoy)?.groups[0]).toBe(country.groups[0])
       }
     }
 
-    expect(regionStandIns).toEqual(REGION_STAND_INS)
-    expect(outlineStandIns.length).toBeLessThanOrEqual(MOST_OUTLINE_STAND_INS)
-    expect(countryOf('PER').decoys).toEqual({
-      outline: 'CHL',
-      region: 'MLI',
-      size: 'ECU'
-    })
+    expect(countryOf('PER').decoys).toEqual(['ECU', 'BOL', 'COL'])
   })
 
-  it('[fiveclues] writes a ladder from the banks, the names in every language', () => {
-    const [size, region, outline, cities, flag] = fiveCluesLadderOf(
-      countryOf('PER')
-    )
+  it('[fiveclues] climbs a written fact, then rungs composed from the banks, the names in every language', () => {
+    const peru = countryOf('PER')
+    const [fact, comparison, outline, cities, flag] = fiveCluesLadderOf(peru)
     const everywhere = (name: string) => ({ en: name, fr: name, pt: name })
+    const reference = comparisonReferenceOf(peru)
 
-    expect(size).toEqual(
-      expect.objectContaining({ kind: 'size', population: 34_200_000 })
-    )
-    expect(region).toEqual({ kind: 'region', region: '005' })
+    expect(fact).toEqual({ kind: 'text', text: peru.fact })
+    expect(comparison).toEqual({
+      areaRatio: peru.areaSquareKilometres / reference.areaSquareKilometres,
+      kind: 'comparison',
+      populationRatio: peru.population / reference.population,
+      reference: localizedCountryName(reference.code)
+    })
     expect(outline).toEqual({
       kind: 'outline',
       silhouette: expect.stringMatching(/^[0-9a-f]{12}\.svg$/)
@@ -200,8 +179,8 @@ describe('the five-clues bank', () => {
     expect([answer, ...decoys]).toEqual([
       { en: 'Peru', fr: 'Pérou', pt: 'Peru' },
       { en: 'Ecuador', fr: 'Équateur', pt: 'Equador' },
-      { en: 'Mali', fr: 'Mali', pt: 'Mali' },
-      { en: 'Chile', fr: 'Chili', pt: 'Chile' }
+      { en: 'Bolivia', fr: 'Bolivie', pt: 'Bolívia' },
+      { en: 'Colombia', fr: 'Colombie', pt: 'Colômbia' }
     ])
   })
 

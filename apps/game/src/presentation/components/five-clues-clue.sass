@@ -1,4 +1,4 @@
-// Side-effect module: styles `.five-clues-clue`, one rung's clue — two figures, a region, an outline, cities, a flag and its capital, a line or a photograph — sized by the rung it lies on.
+// Side-effect module: styles `.five-clues-clue`, one rung's clue — a written line, a size beside a known country, an outline, cities, a flag and its capital, a line or a photograph — sized by the rung it lies on.
 @use '../styles/typography'
 
 @layer components
@@ -69,7 +69,8 @@
     .flag-picture
       transition: width var(--transition-slow, 0s) var(--ease-out)
 
-    .capital
+    .capital,
+    .reference
       display: grid
       margin: 0
 
@@ -79,3 +80,15 @@
 
         color: var(--ink-muted)
         font-size: max(var(--text-xs), 0.45em)
+
+    &[data-kind='comparison']
+      align-items: var(--clue-justify, start)
+      flex-direction: column
+      gap: 0.15em
+
+    .figures
+      display: flex
+      flex-wrap: wrap
+      gap: 0.1em 0.9em
+      justify-content: var(--clue-justify, start)
+      margin: 0

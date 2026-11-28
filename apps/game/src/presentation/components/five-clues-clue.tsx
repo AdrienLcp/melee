@@ -15,20 +15,24 @@ type FiveCluesClueProps = {
   isNamedBeside?: boolean
 }
 
-/**
- * A figure in the reader's own locale, read by its millions or thousands —
- * _34,2 millions_ — where nobody reads the units. French groups with a narrow
- * no-break space the condensed display face draws next to nothing wide.
- */
-const useLongFigure = (): ((value: number) => string) => {
-  const { locale } = useI18n()
-  const figures = new Intl.NumberFormat(locale, {
-    compactDisplay: 'long',
-    maximumSignificantDigits: 3,
-    notation: 'compact'
-  })
+/** Under this many times, a ratio keeps its first decimal: ×1,8 says more than ×2. */
+const RATIO_DECIMALS_BELOW = 10
 
-  return (value) => figures.format(value).replaceAll(' ', ' ')
+/**
+ * A ratio said the way a table weighs it, in the reader's locale: ×1,8 for
+ * bigger, ÷3 for smaller, since nobody reads ×0,33 as a third.
+ */
+const useRatio = (): ((value: number) => string) => {
+  const { locale } = useI18n()
+  const precise = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 })
+  const whole = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 })
+
+  return (value) => {
+    const factor = value >= 1 ? value : 1 / value
+    const figures = factor < RATIO_DECIMALS_BELOW ? precise : whole
+
+    return `${value >= 1 ? '×' : '÷'}${figures.format(factor)}`
+  }
 }
 
 /**
@@ -41,28 +45,27 @@ export const FiveCluesClue: React.FC<FiveCluesClueProps> = ({
   isNamedBeside = false
 }) => {
   const { locale, translate } = useI18n()
-  const longFigure = useLongFigure()
+  const ratio = useRatio()
 
   switch (clue.kind) {
-    case 'size':
+    case 'comparison':
       return (
-        <p className='five-clues-clue' data-kind='size'>
-          <span className='figure'>
-            {longFigure(clue.population)}
-            <small>{translate('fiveclues.clue.inhabitants')}</small>
-          </span>
-          <span className='figure'>
-            {longFigure(clue.areaSquareKilometres)}
-            <small>{translate('fiveclues.clue.area')}</small>
-          </span>
-        </p>
-      )
-
-    case 'region':
-      return (
-        <p className='five-clues-clue' data-kind='region'>
-          {translate(`fiveclues.region.${clue.region}`)}
-        </p>
+        <div className='five-clues-clue' data-kind='comparison'>
+          <p className='reference'>
+            <small>{translate('fiveclues.clue.reference')}</small>
+            {clue.reference[locale]}
+          </p>
+          <p className='figures'>
+            <span className='figure'>
+              {ratio(clue.areaRatio)}
+              <small>{translate('fiveclues.clue.area')}</small>
+            </span>
+            <span className='figure'>
+              {ratio(clue.populationRatio)}
+              <small>{translate('fiveclues.clue.inhabitants')}</small>
+            </span>
+          </p>
+        </div>
       )
 
     case 'outline':

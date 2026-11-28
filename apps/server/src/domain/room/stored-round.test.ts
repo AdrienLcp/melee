@@ -124,13 +124,9 @@ describe('a five clues round stored while it dealt one language for the table', 
       correctChoiceIndex: 1,
       kind: 'fiveclues' as const,
       ladder: [
-        {
-          areaSquareKilometres: 1_285_216,
-          kind: 'size' as const,
-          population: 34_200_000
-        },
-        { kind: 'region' as const, region: '005' as const },
+        { kind: 'text' as const, text: 'Nazca' },
         { kind: 'text' as const, text: 'Andean' },
+        { kind: 'text' as const, text: 'Titicaca' },
         { cities: ['Cuzco', 'Arequipa'], kind: 'cities' as const },
         {
           capital: 'Lima',
@@ -155,9 +151,9 @@ describe('a five clues round stored while it dealt one language for the table', 
       },
       choices: ['Mali', 'Pérou', 'Chili', 'Équateur'].map(everywhere),
       ladder: [
-        stored.content.ladder[0],
-        stored.content.ladder[1],
+        { kind: 'text', text: everywhere('Nazca') },
         { kind: 'text', text: everywhere('Andean') },
+        { kind: 'text', text: everywhere('Titicaca') },
         { cities: ['Cuzco', 'Arequipa'].map(everywhere), kind: 'cities' },
         { capital: everywhere('Lima'), flag: 'abcdef012345.svg', kind: 'flag' }
       ]

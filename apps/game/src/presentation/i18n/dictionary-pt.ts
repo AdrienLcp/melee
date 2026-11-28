@@ -882,56 +882,27 @@ const PORTUGUESE = defineDictionary({
     },
     climbing: 'Ainda em jogo: {count:number}',
     clue: {
-      area: 'km²',
+      area: 'área',
       capital: 'Capital',
-      inhabitants: 'habitantes'
+      inhabitants: 'habitantes',
+      reference: 'Comparado com'
     },
     clueDuration: 'Tempo por pista',
     home: {
       description:
-        'Um país, uma personalidade, um filme, uma personagem, um animal ou um monumento esconde-se atrás de cinco pistas, da mais vaga à mais óbvia. A mesa inteira sobe a escada uma pista de cada vez, uma resposta por pista. Descobri-lo logo na primeira vale mais, esperar pela última vale menos.'
+        'Um país, uma personalidade, um filme, uma personagem, um animal ou um monumento esconde-se atrás de cinco pistas, da mais difícil à mais óbvia. A mesa inteira sobe a escada uma pista de cada vez, uma resposta por pista. Descobri-lo logo na primeira vale mais, esperar pela última vale menos.'
     },
     kind: {
       cities: 'Cidades',
+      comparison: 'Tamanho comparado',
       flag: 'Bandeira e capital',
       image: 'Imagem',
       outline: 'Silhueta',
-      region: 'Região',
-      size: 'Tamanho',
       text: 'Pista'
     },
     name: 'Cinco pistas',
     outCount: 'Eliminados: {count:number}',
     play: 'Jogar Cinco pistas',
-    region: {
-      '002': 'África',
-      '005': 'América do Sul',
-      '009': 'Oceânia',
-      '011': 'África Ocidental',
-      '013': 'América Central',
-      '014': 'África Oriental',
-      '015': 'Norte de África',
-      '017': 'África Central',
-      '018': 'África Austral',
-      '019': 'Américas',
-      '021': 'América do Norte',
-      '029': 'Caraíbas',
-      '030': 'Ásia Oriental',
-      '034': 'Ásia do Sul',
-      '035': 'Sudeste Asiático',
-      '039': 'Europa do Sul',
-      '053': 'Austrália e Nova Zelândia',
-      '054': 'Melanésia',
-      '057': 'Micronésia',
-      '061': 'Polinésia',
-      '142': 'Ásia',
-      '143': 'Ásia Central',
-      '145': 'Ásia Ocidental',
-      '150': 'Europa',
-      '151': 'Europa de Leste',
-      '154': 'Europa do Norte',
-      '155': 'Europa Ocidental'
-    },
     rung: 'Pista {index:number}, {worth:number} pontos',
     scoring:
       'Quanto mais cedo o encontrares, mais pontos ganhas: 100 na primeira pista, depois 80, 60, 40 e 20 na última.',

@@ -42,7 +42,7 @@ export const GAME_NOTES = {
   estimate:
     'Asks for a number — a population, a height, a length, a price — that every screen estimates, each paid by how close it lands.',
   fiveclues:
-    'Hides a country, a person, a fictional character, a film, an animal or a landmark behind five clues that open one after another, vague to obvious — a country’s size, region, outline, largest cities, flag and capital, every other subject’s written by hand, the last sometimes a photograph; every player answers when they dare, paid more the earlier the clue. On the buzzer, the host judges the country said aloud and the first right answer ends the round.',
+    'Hides a country, a person, a fictional character, a film, an animal or a landmark behind five clues that open one after another, hardest to obvious, each a precise fact — a country’s written fact, its size beside a well-known country, outline, largest cities, flag and capital, every other subject’s written by hand, the last sometimes a photograph; every player answers when they dare, paid more the earlier the clue. On the buzzer, the host judges the country said aloud and the first right answer ends the round.',
   higherlower:
     'The estimate played the other way, picked under its card: deals a pair of those numbers a round — two rivers, two cities — and pays every player who picks the larger one.',
   innerclock:

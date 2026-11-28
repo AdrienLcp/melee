@@ -7,42 +7,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French male singer adored by several generations of fans.",
-          "fr": "Un chanteur français adulé par plusieurs générations.",
-          "pt": "Um cantor francês idolatrado por várias gerações."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He rose with the early-1960s rock’n’roll wave, under an American-sounding stage name.",
-          "fr": "Il a percé avec la vague rock’n’roll du début des années 1960, sous un nom de scène à l’américaine.",
-          "pt": "Surgiu na vaga do rock’n’roll do início dos anos 60, com um nome artístico à americana."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He died in December 2017; crowds lined the Champs-Élysées for his funeral procession.",
-          "fr": "Il est mort en décembre 2017 ; la foule a bordé les Champs-Élysées pour son dernier cortège.",
-          "pt": "Morreu em dezembro de 2017 e uma multidão encheu os Campos Elísios para o cortejo fúnebre."
+          "en": "He took his stage name from his cousin’s American husband, a dancer.",
+          "fr": "Il a pris pour nom de scène celui du mari américain de sa cousine, un danseur.",
+          "pt": "Foi buscar o nome artístico ao marido americano da prima, um bailarino."
         }
       },
       {
         "text": {
-          "en": "His hits include “Que je t’aime”, “Allumer le feu” and “L’envie”.",
-          "fr": "Ses tubes : « Que je t’aime », « Allumer le feu », « L’envie ».",
-          "pt": "Êxitos: «Que je t’aime», «Allumer le feu», «L’envie»."
+          "en": "He is buried on Saint-Barthélemy, in the Caribbean, where he had a villa.",
+          "fr": "Il repose à Saint-Barthélemy, aux Antilles, où il avait une villa.",
+          "pt": "Está sepultado em São Bartolomeu, nas Antilhas, onde tinha uma vivenda."
+        }
+      },
+      {
+        "text": {
+          "en": "In 2000 he played a giant free concert at the foot of the Eiffel Tower.",
+          "fr": "En 2000, il a donné un concert géant au pied de la tour Eiffel.",
+          "pt": "Em 2000 deu um concerto gigante aos pés da Torre Eiffel."
+        }
+      },
+      {
+        "text": {
+          "en": "He married Sylvie Vartan; their son David is a singer too.",
+          "fr": "Il a épousé Sylvie Vartan ; leur fils David est chanteur lui aussi.",
+          "pt": "Casou com Sylvie Vartan; o filho de ambos, David, também é cantor."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Born Jean-Philippe Smet, he was nicknamed “the idol of the young”.",
-          "fr": "Né Jean-Philippe Smet, on l’appelait « l’idole des jeunes ».",
-          "pt": "Nascido Jean-Philippe Smet, chamavam-lhe «o ídolo dos jovens»."
+          "en": "“Que je t’aime”, “Allumer le feu”: the idol of French rock’n’roll.",
+          "fr": "« Que je t’aime », « Allumer le feu » : l’idole des jeunes du rock français.",
+          "pt": "«Que je t’aime», «Allumer le feu»: o ídolo do rock francês."
         }
       }
     ],
@@ -81,42 +78,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French singer-songwriter who broke through by the early 1980s, and is still alive.",
-          "fr": "Un auteur-compositeur français révélé avant le milieu des années 1980, toujours en vie.",
-          "pt": "Um cantautor francês que se revelou até ao início dos anos 80 e continua vivo."
+          "en": "Before going solo he sang and played guitar in the prog-rock band Taï Phong.",
+          "fr": "Avant sa carrière solo, il chantait et jouait de la guitare dans le groupe Taï Phong.",
+          "pt": "Antes da carreira a solo, cantava e tocava guitarra na banda Taï Phong."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "He was born in Paris in the early 1950s.",
-          "fr": "Il est né à Paris au début des années 1950.",
-          "pt": "Nasceu em Paris no início dos anos 50."
+          "en": "A business-school graduate, he has often topped polls of France’s favourite public figure.",
+          "fr": "Diplômé de l’EDHEC, il a souvent été élu personnalité préférée des Français.",
+          "pt": "Formado em gestão, foi muitas vezes eleito a figura preferida dos franceses."
         }
       },
       {
-        "strikes": 2,
         "text": {
-          "en": "He once sang in a trio with Michael Jones and Carole Fredericks.",
+          "en": "He sang in a trio with Michael Jones and Carole Fredericks.",
           "fr": "Il a chanté en trio avec Michael Jones et Carole Fredericks.",
-          "pt": "Cantou num trio com Michael Jones e Carole Fredericks."
+          "pt": "Cantou em trio com Michael Jones e Carole Fredericks."
         }
       },
       {
         "text": {
-          "en": "His hits: “Quand la musique est bonne”, “Je te donne”, “Envole-moi”.",
-          "fr": "Ses tubes : « Quand la musique est bonne », « Je te donne », « Envole-moi ».",
-          "pt": "Êxitos: «Quand la musique est bonne», «Je te donne», «Envole-moi»."
+          "en": "He wrote Céline Dion’s album “D’eux”, including “Pour que tu m’aimes encore”.",
+          "fr": "Il a écrit l’album « D’eux » de Céline Dion, dont « Pour que tu m’aimes encore ».",
+          "pt": "Escreveu o álbum «D’eux» de Céline Dion, com «Pour que tu m’aimes encore»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "He wrote the Restos du cœur anthem and Céline Dion’s album “D’eux”.",
-          "fr": "Il a écrit la chanson des Restos du cœur et l’album « D’eux » de Céline Dion.",
-          "pt": "Escreveu o hino dos Restos du cœur e o álbum «D’eux» de Céline Dion."
+          "en": "His hits: “Quand la musique est bonne”, “Je te donne”, “Envole-moi”.",
+          "fr": "Ses tubes : « Quand la musique est bonne », « Je te donne », « Envole-moi ».",
+          "pt": "Êxitos: «Quand la musique est bonne», «Je te donne», «Envole-moi»."
         }
       }
     ],
@@ -155,42 +149,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French comic who died in the 1980s and is still quoted today.",
-          "fr": "Un humoriste français mort dans les années 1980, qu’on cite encore aujourd’hui.",
-          "pt": "Um humorista francês que morreu nos anos 80 e ainda hoje é citado."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "In 1985 he was one half of a famous mock wedding between two comics.",
-          "fr": "En 1985, il a été l’un des deux mariés d’un faux mariage entre humoristes resté célèbre.",
-          "pt": "Em 1985 foi um dos noivos de um famoso casamento a fingir entre dois humoristas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He ran for president in 1981 before pulling out of the race.",
-          "fr": "Il s’est présenté à la présidentielle de 1981 avant de se retirer.",
-          "pt": "Candidatou-se às presidenciais francesas de 1981 antes de desistir."
+          "en": "He started at the Café de la Gare, Romain Bouteille’s troupe, alongside Miou-Miou and Depardieu.",
+          "fr": "Il a débuté au Café de la Gare, la troupe de Romain Bouteille, avec Miou-Miou et Depardieu.",
+          "pt": "Começou no Café de la Gare, a trupe de Romain Bouteille, com Miou-Miou e Depardieu."
         }
       },
       {
         "text": {
-          "en": "He founded the Restos du cœur and won a César for “Tchao Pantin”.",
-          "fr": "Il a fondé les Restos du cœur et reçu un César pour « Tchao Pantin ».",
-          "pt": "Fundou os Restos du cœur e ganhou um César com «Tchao Pantin»."
+          "en": "He died in a motorbike crash in 1986, in the hills above Cannes.",
+          "fr": "Il est mort en 1986 dans un accident de moto, dans les Alpes-Maritimes.",
+          "pt": "Morreu em 1986 num acidente de mota, nos Alpes Marítimos."
+        }
+      },
+      {
+        "text": {
+          "en": "He stood in the 1981 French presidential race, then withdrew.",
+          "fr": "Candidat à la présidentielle de 1981, il a fini par retirer sa candidature.",
+          "pt": "Candidatou-se às presidenciais de 1981, mas acabou por desistir."
+        }
+      },
+      {
+        "text": {
+          "en": "He won the César for best actor in a dramatic role, in “Tchao Pantin”.",
+          "fr": "Il a reçu le César du meilleur acteur pour un rôle dramatique, dans « Tchao Pantin ».",
+          "pt": "Ganhou o César de melhor ator num papel dramático, em «Tchao Pantin»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The comic in striped dungarees whose sketches began “C’est l’histoire d’un mec…”.",
-          "fr": "L’humoriste en salopette à rayures de « C’est l’histoire d’un mec… ».",
-          "pt": "O humorista de jardineiras às riscas que começava com «C’est l’histoire d’un mec…»."
+          "en": "The founder of the Restos du cœur food banks, in striped dungarees and a red nose.",
+          "fr": "Le fondateur des Restos du cœur, en salopette à rayures et nez rouge.",
+          "pt": "O fundador dos Restos du cœur, de jardineiras às riscas e nariz vermelho."
         }
       }
     ],
@@ -229,42 +220,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French TV presenter, a man, famous for decades.",
-          "fr": "Un animateur de télévision français, un homme, célèbre depuis des décennies.",
-          "pt": "Um apresentador de televisão francês, homem, famoso há décadas."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He was still on air in the 2020s, more than fifty years after his debut.",
-          "fr": "Il était encore à l’antenne dans les années 2020, plus de cinquante ans après ses débuts.",
-          "pt": "Ainda estava no ar nos anos 2020, mais de cinquenta anos depois de se estrear."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "His Sunday afternoon show on France 2 has run for over twenty-five years.",
-          "fr": "Son émission du dimanche après-midi sur France 2 dure depuis plus de vingt-cinq ans.",
-          "pt": "O seu programa de domingo à tarde na France 2 dura há mais de vinte e cinco anos."
+          "en": "He started out at the ORTF in 1964, as a sports journalist.",
+          "fr": "Il a fait ses débuts à l’ORTF en 1964, comme journaliste sportif.",
+          "pt": "Estreou-se na ORTF em 1964, como jornalista desportivo."
         }
       },
       {
         "text": {
-          "en": "He began in sports journalism in the 1960s, then made a red sofa famous.",
-          "fr": "Il a débuté au service des sports dans les années 1960, puis a rendu un canapé rouge célèbre.",
-          "pt": "Começou no jornalismo desportivo nos anos 60 e depois tornou famoso um sofá vermelho."
+          "en": "His niece Marie reads the news; his brother Jean ran the channel M6.",
+          "fr": "Sa nièce Marie présente le journal ; son frère Jean a dirigé M6.",
+          "pt": "A sobrinha, Marie, apresenta noticiários; o irmão, Jean, dirigiu a M6."
+        }
+      },
+      {
+        "text": {
+          "en": "He hosted the Saturday-night show “Champs-Élysées” in the 1980s.",
+          "fr": "Il a animé « Champs-Élysées » le samedi soir dans les années 1980.",
+          "pt": "Apresentou «Champs-Élysées» aos sábados à noite nos anos 80."
+        }
+      },
+      {
+        "text": {
+          "en": "He welcomes his guests on a red sofa every Sunday on France 2.",
+          "fr": "Il reçoit ses invités sur un canapé rouge, chaque dimanche sur France 2.",
+          "pt": "Recebe os convidados num sofá vermelho, todos os domingos na France 2."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Host of “Vivement dimanche”; his brother Jean once ran the channel M6.",
-          "fr": "L’animateur de « Vivement dimanche » ; son frère Jean a dirigé M6.",
-          "pt": "Apresentador de «Vivement dimanche»; o irmão, Jean, dirigiu o canal M6."
+          "en": "The host of “Vivement dimanche”, on air since the 1960s.",
+          "fr": "L’animateur de « Vivement dimanche », à l’antenne depuis les années 1960.",
+          "pt": "O apresentador de «Vivement dimanche», no ar desde os anos 60."
         }
       }
     ],
@@ -303,42 +291,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French athlete with several Olympic gold medals.",
-          "fr": "Un sportif français plusieurs fois champion olympique.",
-          "pt": "Um desportista francês com várias medalhas de ouro olímpicas."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "All of those golds were won after 2010.",
-          "fr": "Tous ces titres olympiques ont été gagnés après 2010.",
-          "pt": "Todos esses ouros foram conquistados depois de 2010."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He shines at the Summer Games, in a combat sport.",
-          "fr": "Il brille aux Jeux d’été, dans un sport de combat.",
-          "pt": "Brilha nos Jogos de verão, num desporto de combate."
+          "en": "Born in Guadeloupe in 1989, he fights for PSG Judo.",
+          "fr": "Né en Guadeloupe en 1989, il combat pour le PSG Judo.",
+          "pt": "Nascido em Guadalupe em 1989, luta pelo PSG Judo."
         }
       },
       {
         "text": {
-          "en": "Standing over two metres tall, he went unbeaten for almost a decade.",
-          "fr": "Plus de deux mètres, et presque dix ans sans perdre un combat.",
-          "pt": "Com mais de dois metros, passou quase uma década sem perder um combate."
+          "en": "He became world champion at just 18, in Rio in 2007.",
+          "fr": "Il a été champion du monde dès 18 ans, à Rio, en 2007.",
+          "pt": "Foi campeão do mundo com apenas 18 anos, no Rio, em 2007."
+        }
+      },
+      {
+        "text": {
+          "en": "From 2010 to 2020 he went unbeaten for more than 150 contests.",
+          "fr": "De 2010 à 2020, il est resté invaincu pendant plus de 150 combats.",
+          "pt": "Entre 2010 e 2020 esteve invicto em mais de 150 combates."
+        }
+      },
+      {
+        "text": {
+          "en": "Olympic over-100 kg champion in London, Rio and Paris.",
+          "fr": "Champion olympique des plus de 100 kg à Londres, Rio et Paris.",
+          "pt": "Campeão olímpico dos +100 kg em Londres, no Rio e em Paris."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The French heavyweight judoka who lit the Paris 2024 cauldron.",
-          "fr": "Le judoka poids lourd qui a allumé la vasque des Jeux de Paris 2024.",
-          "pt": "O judoca peso pesado francês que acendeu a pira olímpica de Paris 2024."
+          "en": "The giant judoka who lit the cauldron at the Paris 2024 Games.",
+          "fr": "Le judoka géant qui a allumé la vasque des Jeux de Paris 2024.",
+          "pt": "O judoca gigante que acendeu a pira dos Jogos de Paris 2024."
         }
       }
     ],
@@ -377,42 +362,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A great French screen comedian who died in the 20th century.",
-          "fr": "Un grand comique du cinéma français, mort au XXe siècle.",
-          "pt": "Um grande cómico do cinema francês que morreu no século XX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He was one of the two stars of “La Grande Vadrouille”.",
-          "fr": "Il est l’une des deux vedettes de « La Grande Vadrouille ».",
-          "pt": "Foi uma das duas estrelas de «A Grande Paródia» («La Grande Vadrouille»)."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He played a hot-headed gendarme in a series of six films.",
-          "fr": "Il a joué un gendarme colérique dans une série de six films.",
-          "pt": "Interpretou um gendarme irascível numa série de seis filmes."
+          "en": "Before films, he made a living as a jazz pianist in the bars of Pigalle.",
+          "fr": "Avant le cinéma, il gagnait sa vie comme pianiste de jazz dans les bars de Pigalle.",
+          "pt": "Antes do cinema, ganhava a vida como pianista de jazz nos bares de Pigalle."
         }
       },
       {
         "text": {
-          "en": "“Oscar”, “L’Aile ou la cuisse”, “Le Corniaud”: grimaces and fits of rage.",
-          "fr": "« Oscar », « L’Aile ou la cuisse », « Le Corniaud » : grimaces et colères.",
-          "pt": "«Oscar», «L’Aile ou la cuisse», «Le Corniaud»: caretas e fúrias."
+          "en": "A rose lover, he gardened at his château near Nantes; a rose is named after him.",
+          "fr": "Fou de roses, il jardinait au château de Clermont, près de Nantes ; une rose porte son nom.",
+          "pt": "Apaixonado por rosas, cuidava do jardim do seu castelo perto de Nantes; há uma rosa com o seu nome."
+        }
+      },
+      {
+        "text": {
+          "en": "His son Olivier acted beside him in “Oscar” and “Les Grandes Vacances”.",
+          "fr": "Son fils Olivier a joué à ses côtés dans « Oscar » et « Les Grandes Vacances ».",
+          "pt": "O filho, Olivier, contracenou com ele em «Oscar» e «Les Grandes Vacances»."
+        }
+      },
+      {
+        "text": {
+          "en": "He was Inspector Juve in “Fantômas” and the unforgettable Rabbi Jacob.",
+          "fr": "Il a été le commissaire Juve de « Fantômas » et l’inoubliable Rabbi Jacob.",
+          "pt": "Foi o comissário Juve de «Fantômas» e o inesquecível Rabbi Jacob."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Commissioner Juve in “Fantômas” and the hero of “The Mad Adventures of Rabbi Jacob”.",
-          "fr": "Le commissaire Juve de « Fantômas » et le héros des « Aventures de Rabbi Jacob ».",
-          "pt": "O comissário Juve de «Fantomas» e o herói de «As Loucas Aventuras do Rabi Jacob»."
+          "en": "The gendarme of Saint-Tropez, king of the grimace and the tantrum.",
+          "fr": "Le gendarme de Saint-Tropez, roi des grimaces et des colères.",
+          "pt": "O gendarme de Saint-Tropez, rei das caretas e das fúrias."
         }
       }
     ],
@@ -451,42 +433,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French singer-songwriter with a rebellious, left-wing streak.",
-          "fr": "Un chanteur français à textes, rebelle et de gauche.",
-          "pt": "Um cantautor francês rebelde e de esquerda."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He is still alive and still recording.",
-          "fr": "Il est toujours en vie et enregistre encore.",
-          "pt": "Continua vivo e ainda grava discos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A Paris street kid in a red bandana, he sang in the city’s slang.",
-          "fr": "Titi parisien au bandana rouge, il chante en argot.",
-          "pt": "Um miúdo das ruas de Paris, de bandana vermelha, que canta em calão parisiense."
+          "en": "The son of a literary translator, he has a twin brother called David.",
+          "fr": "Fils d’un traducteur de romans, il a un frère jumeau prénommé David.",
+          "pt": "Filho de um tradutor de romances, tem um irmão gémeo chamado David."
         }
       },
       {
         "text": {
-          "en": "His hits: “Mistral gagnant”, “Laisse béton”, “Morgane de toi”.",
-          "fr": "Ses tubes : « Mistral gagnant », « Laisse béton », « Morgane de toi ».",
-          "pt": "Êxitos: «Mistral gagnant», «Laisse béton», «Morgane de toi»."
+          "en": "He played the miner Étienne Lantier in Claude Berri’s “Germinal”.",
+          "fr": "Il a joué le mineur Étienne Lantier dans le « Germinal » de Claude Berri.",
+          "pt": "Interpretou o mineiro Étienne Lantier no «Germinal» de Claude Berri."
+        }
+      },
+      {
+        "text": {
+          "en": "In 2016 he came back with a song about having kissed a cop.",
+          "fr": "En 2016, il a fait son retour avec une chanson où il dit avoir embrassé un flic.",
+          "pt": "Em 2016 voltou com uma canção sobre ter beijado um polícia."
+        }
+      },
+      {
+        "text": {
+          "en": "His song “Miss Maggie” took aim at Margaret Thatcher.",
+          "fr": "Sa chanson « Miss Maggie » s’en prenait à Margaret Thatcher.",
+          "pt": "A canção «Miss Maggie» atacava Margaret Thatcher."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The singer of “Dès que le vent soufflera”, “Miss Maggie” and “Hexagone”.",
-          "fr": "Le chanteur de « Dès que le vent soufflera », « Miss Maggie » et « Hexagone ».",
-          "pt": "O cantor de «Dès que le vent soufflera», «Miss Maggie» e «Hexagone»."
+          "en": "Red bandana and Paris street slang: “Mistral gagnant”, “Laisse béton”.",
+          "fr": "Bandana rouge et argot de titi : « Mistral gagnant », « Laisse béton ».",
+          "pt": "Bandana vermelha e calão parisiense: «Mistral gagnant», «Laisse béton»."
         }
       }
     ],
@@ -525,42 +504,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A president of France’s Fifth Republic who held office after 1980.",
-          "fr": "Un président de la Ve République en fonction après 1980.",
-          "pt": "Um presidente da V República francesa em funções depois de 1980."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A president from the right.",
-          "fr": "Un président de droite.",
-          "pt": "Um presidente de direita."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He served two terms: the first seven years long, the second five.",
-          "fr": "Il a fait deux mandats, un septennat puis un quinquennat.",
-          "pt": "Cumpriu dois mandatos: o primeiro de sete anos, o segundo de cinco."
+          "en": "A lover of Japan and sumo, he willed the Quai Branly museum of non-Western art into being.",
+          "fr": "Passionné du Japon et de sumo, il a voulu le musée des arts premiers du quai Branly.",
+          "pt": "Apaixonado pelo Japão e pelo sumo, quis o museu de artes primeiras do Quai Branly."
         }
       },
       {
         "text": {
-          "en": "Mayor of Paris for eighteen years, he said no to the Iraq war in 2003.",
-          "fr": "Maire de Paris pendant dix-huit ans, il a dit non à la guerre en Irak en 2003.",
-          "pt": "Presidente da Câmara de Paris durante dezoito anos, disse não à guerra do Iraque em 2003."
+          "en": "In 1995 he acknowledged France’s responsibility for the Vel’ d’Hiv roundup of Jews.",
+          "fr": "En 1995, il a reconnu la responsabilité de la France dans la rafle du Vél’ d’Hiv.",
+          "pt": "Em 1995 reconheceu a responsabilidade da França na rusga do Vel’ d’Hiv."
+        }
+      },
+      {
+        "text": {
+          "en": "Twice Prime Minister, he was mayor of Paris from 1977 to 1995.",
+          "fr": "Deux fois Premier ministre, il a été maire de Paris de 1977 à 1995.",
+          "pt": "Duas vezes primeiro-ministro, foi presidente da Câmara de Paris de 1977 a 1995."
+        }
+      },
+      {
+        "text": {
+          "en": "Re-elected in 2002 against Jean-Marie Le Pen with over 82% of the vote.",
+          "fr": "Réélu en 2002 face à Jean-Marie Le Pen avec plus de 82 % des voix.",
+          "pt": "Reeleito em 2002 contra Jean-Marie Le Pen com mais de 82% dos votos."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "His 1995 campaign urged “Mangez des pommes”, with Bernadette by his side.",
-          "fr": "« Mangez des pommes » en 1995, et Bernadette à ses côtés.",
-          "pt": "Em 1995 fez campanha com «Mangez des pommes», ao lado de Bernadette."
+          "en": "French president from 1995 to 2007, Bernadette’s husband, the man from Corrèze.",
+          "fr": "Le président corrézien de 1995 à 2007, mari de Bernadette.",
+          "pt": "O presidente francês de 1995 a 2007, marido de Bernadette."
         }
       }
     ],
@@ -599,42 +575,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French comic who became famous in the 1990s.",
-          "fr": "Un humoriste français devenu célèbre dans les années 1990.",
-          "pt": "Um humorista francês que ficou famoso nos anos 90."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He was born in France.",
-          "fr": "Il est né en France.",
-          "pt": "Nasceu em França."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He comes from the North of France, and is proud of it.",
-          "fr": "Il vient du Nord de la France, et en est fier.",
-          "pt": "É do Norte de França e tem orgulho disso."
+          "en": "Born Daniel Hamidou in Armentières, to a Kabyle father.",
+          "fr": "Né Daniel Hamidou à Armentières, d’un père kabyle.",
+          "pt": "Nasceu Daniel Hamidou, em Armentières, filho de pai cabila."
         }
       },
       {
         "text": {
-          "en": "He directed and starred in “Rien à déclarer” and “Raid dingue”.",
-          "fr": "Il a réalisé et joué « Rien à déclarer » et « Raid dingue ».",
-          "pt": "Realizou e protagonizou «Rien à déclarer» e «Raid dingue»."
+          "en": "He played a northern soldier in “Joyeux Noël”, about the 1914 Christmas truce.",
+          "fr": "Il jouait un soldat ch’ti dans « Joyeux Noël », sur la trêve de Noël 1914.",
+          "pt": "Fez de soldado do Norte em «Joyeux Noël», sobre a trégua de Natal de 1914."
+        }
+      },
+      {
+        "text": {
+          "en": "His sketch about pulling on a cagoule in the rain is a French stand-up classic.",
+          "fr": "Son sketch du K-way, enfilé sous la pluie, est un classique du one-man-show.",
+          "pt": "O sketch do impermeável vestido à chuva é um clássico do humor francês."
+        }
+      },
+      {
+        "text": {
+          "en": "He directed and starred in “Supercondriaque” and “Rien à déclarer”.",
+          "fr": "Il a réalisé et joué « Supercondriaque » et « Rien à déclarer ».",
+          "pt": "Realizou e protagonizou «Supercondriaque» e «Rien à déclarer»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Writer-director of “Bienvenue chez les Ch’tis”, a record French box-office hit.",
-          "fr": "Le réalisateur de « Bienvenue chez les Ch’tis », record du box-office français.",
-          "pt": "Realizador de «Bem-vindo ao Norte», recorde de bilheteira em França."
+          "en": "The northerner behind “Bienvenue chez les Ch’tis”, seen by over twenty million in France.",
+          "fr": "Le Ch’ti de « Bienvenue chez les Ch’tis », plus de vingt millions d’entrées.",
+          "pt": "O homem do Norte de «Bienvenue chez les Ch’tis», visto por mais de vinte milhões em França."
         }
       }
     ],
@@ -673,42 +646,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French female pop star who is still alive.",
-          "fr": "Une star de la chanson française, toujours en vie.",
-          "pt": "Uma estrela da canção francesa que continua viva."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Her career took off in the 1980s.",
-          "fr": "Sa carrière a décollé dans les années 1980.",
-          "pt": "A carreira dela arrancou nos anos 80."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Flame-red hair and a mysterious image: she almost never gives interviews.",
-          "fr": "Cheveux roux flamboyants et image mystérieuse : elle ne donne presque jamais d’interview.",
-          "pt": "Cabelo ruivo flamejante e imagem misteriosa: quase nunca dá entrevistas."
+          "en": "She debuted in 1984 with “Maman a tort”, a love story set in a hospital.",
+          "fr": "Elle a débuté en 1984 avec « Maman a tort », une histoire d’amour dans un hôpital.",
+          "pt": "Estreou-se em 1984 com «Maman a tort», uma história de amor num hospital."
         }
       },
       {
         "text": {
-          "en": "Her hits: “Libertine”, “Désenchantée”, “Pourvu qu’elles soient douces”.",
-          "fr": "Ses tubes : « Libertine », « Désenchantée », « Pourvu qu’elles soient douces ».",
-          "pt": "Êxitos: «Libertine», «Désenchantée», «Pourvu qu’elles soient douces»."
+          "en": "In 2019 she played nine nights in a row at Paris La Défense Arena.",
+          "fr": "En 2019, elle a enchaîné neuf concerts à Paris La Défense Arena.",
+          "pt": "Em 2019 deu nove concertos seguidos na Paris La Défense Arena."
+        }
+      },
+      {
+        "text": {
+          "en": "Born in Quebec, she cultivates mystery and almost never gives interviews.",
+          "fr": "Née au Québec, elle cultive le mystère et ne donne presque jamais d’interview.",
+          "pt": "Nascida no Quebeque, cultiva o mistério e quase nunca dá entrevistas."
+        }
+      },
+      {
+        "text": {
+          "en": "A flame-haired redhead, she has sung Laurent Boutonnat’s music since the 1980s.",
+          "fr": "Rousse flamboyante, elle chante les musiques de Laurent Boutonnat depuis les années 1980.",
+          "pt": "Ruiva flamejante, canta a música de Laurent Boutonnat desde os anos 80."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Born in Quebec, she sings Laurent Boutonnat’s music in vast stadium shows.",
-          "fr": "Née au Québec, elle chante les musiques de Laurent Boutonnat dans des stades.",
-          "pt": "Nascida no Quebeque, canta a música de Laurent Boutonnat em espetáculos de estádio."
+          "en": "The singer of “Libertine”, “Désenchantée” and “Pourvu qu’elles soient douces”.",
+          "fr": "La chanteuse de « Libertine », « Désenchantée » et « Pourvu qu’elles soient douces ».",
+          "pt": "A cantora de «Libertine», «Désenchantée» e «Pourvu qu’elles soient douces»."
         }
       }
     ],
@@ -747,42 +717,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French TV news anchor, a man, who fronted a bulletin for years.",
-          "fr": "Un présentateur de journal télévisé français, un homme, resté des années à l’antenne.",
-          "pt": "Um pivô de telejornal francês, homem, que apresentou um noticiário durante anos."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He presented TF1’s 1 pm news, not the evening one.",
-          "fr": "Il présentait le journal de 13 h de TF1, pas celui du soir.",
-          "pt": "Apresentava o noticiário das 13 h da TF1, não o da noite."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He held that slot for over thirty years, from 1988 to 2020.",
-          "fr": "Il a tenu ce créneau plus de trente ans, de 1988 à 2020.",
-          "pt": "Ocupou esse horário durante mais de trinta anos, de 1988 a 2020."
+          "en": "Born in Amiens, he hosted the consumer show “Combien ça coûte ?” on TF1 for years.",
+          "fr": "Né à Amiens, il a présenté pendant des années « Combien ça coûte ? » sur TF1.",
+          "pt": "Nascido em Amiens, apresentou durante anos «Combien ça coûte ?» na TF1."
         }
       },
       {
         "text": {
-          "en": "His bulletin championed villages, local markets and craftsmen.",
-          "fr": "Son journal mettait à l’honneur les villages, les marchés et les artisans.",
+          "en": "He launched “SOS villages” to help villages find a new shopkeeper.",
+          "fr": "Il a lancé « SOS villages » pour aider des communes à retrouver un commerce.",
+          "pt": "Lançou o «SOS villages» para ajudar aldeias a recuperar um comércio."
+        }
+      },
+      {
+        "text": {
+          "en": "He died in 2022, two years after leaving the air.",
+          "fr": "Il est mort en 2022, deux ans après avoir quitté l’antenne.",
+          "pt": "Morreu em 2022, dois anos depois de deixar o ecrã."
+        }
+      },
+      {
+        "text": {
+          "en": "His bulletin put villages, markets and craftsmen centre stage.",
+          "fr": "Son journal faisait la part belle aux villages, aux marchés et aux artisans.",
           "pt": "O seu noticiário dava destaque às aldeias, aos mercados e aos artesãos."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The face of TF1’s lunchtime news, husband of Miss France Nathalie Marquay.",
-          "fr": "Le visage du 13 h de TF1, mari de Miss France Nathalie Marquay.",
-          "pt": "O rosto do noticiário da hora de almoço da TF1, marido da Miss França Nathalie Marquay."
+          "en": "The anchor of TF1’s lunchtime news from 1988 to 2020.",
+          "fr": "Le présentateur du 13 h de TF1 de 1988 à 2020.",
+          "pt": "O pivô do jornal das 13h da TF1 de 1988 a 2020."
         }
       }
     ],
@@ -821,42 +788,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French film actor who also had hit songs.",
-          "fr": "Un acteur de cinéma français qui a aussi eu des chansons à succès.",
-          "pt": "Um ator de cinema francês que também teve canções de sucesso."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A comic actor first and foremost.",
-          "fr": "Un acteur comique avant tout.",
-          "pt": "Um ator cómico acima de tudo."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He was born in Normandy, and played the good-natured country boy.",
-          "fr": "Né en Normandie, il jouait les braves gars de la campagne.",
-          "pt": "Nasceu na Normandia e fazia de bom rapaz do campo."
+          "en": "He won the Volpi Cup in Venice for “La Traversée de Paris”, opposite Jean Gabin.",
+          "fr": "Il a reçu la coupe Volpi à Venise pour « La Traversée de Paris », aux côtés de Gabin.",
+          "pt": "Ganhou a Taça Volpi em Veneza por «La Traversée de Paris», ao lado de Jean Gabin."
         }
       },
       {
         "text": {
-          "en": "He sang “Salade de fruits” and “La Tendresse”, and starred in “Le Corniaud”.",
-          "fr": "Il a chanté « Salade de fruits » et « La Tendresse », et joué dans « Le Corniaud ».",
-          "pt": "Cantou «Salade de fruits» e «La Tendresse» e entrou em «Le Corniaud»."
+          "en": "He took his stage name from the Normandy village where he grew up.",
+          "fr": "Il a pris pour nom de scène celui du village normand de son enfance.",
+          "pt": "Adotou como nome artístico o da aldeia normanda onde cresceu."
+        }
+      },
+      {
+        "text": {
+          "en": "He played the police inspector in Melville’s “Le Cercle rouge”, shortly before his death in 1970.",
+          "fr": "Il a joué le commissaire du « Cercle rouge » de Melville, peu avant sa mort en 1970.",
+          "pt": "Fez de comissário em «Le Cercle rouge» de Melville, pouco antes de morrer, em 1970."
+        }
+      },
+      {
+        "text": {
+          "en": "He sang “Salade de fruits” and “La Tendresse”.",
+          "fr": "Il a chanté « Salade de fruits » et « La Tendresse ».",
+          "pt": "Cantou «Salade de fruits» e «La Tendresse»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Born André Raimbourg, he hid from the Germans beside de Funès in “La Grande Vadrouille”.",
-          "fr": "Né André Raimbourg, il fuyait les Allemands avec de Funès dans « La Grande Vadrouille ».",
-          "pt": "Nascido André Raimbourg, fugia aos alemães com de Funès em «A Grande Paródia»."
+          "en": "Louis de Funès’s partner in “Le Corniaud” and “La Grande Vadrouille”.",
+          "fr": "Le partenaire de Louis de Funès dans « Le Corniaud » et « La Grande Vadrouille ».",
+          "pt": "O parceiro de Louis de Funès em «Le Corniaud» e «La Grande Vadrouille»."
         }
       }
     ],
@@ -895,42 +859,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Frenchwoman in public life who fought for women’s rights.",
-          "fr": "Une femme publique française qui s’est battue pour les droits des femmes.",
-          "pt": "Uma figura pública francesa que lutou pelos direitos das mulheres."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "She served as a government minister in the 1970s.",
-          "fr": "Elle a été membre du gouvernement dans les années 1970.",
-          "pt": "Fez parte do governo francês nos anos 70."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "She survived Auschwitz as a teenager.",
-          "fr": "Adolescente, elle a survécu à Auschwitz.",
-          "pt": "Sobreviveu a Auschwitz ainda adolescente."
+          "en": "Her Académie française sword bears the number tattooed on her arm at Auschwitz.",
+          "fr": "Son épée d’académicienne porte le matricule qu’on lui avait tatoué à Auschwitz.",
+          "pt": "A sua espada de académica tem gravado o número que lhe tatuaram em Auschwitz."
         }
       },
       {
         "text": {
-          "en": "The 1975 law legalising abortion in France carries her name.",
-          "fr": "La loi de 1975 qui dépénalise l’avortement porte son nom.",
-          "pt": "A lei de 1975 que legalizou o aborto em França tem o nome dela."
+          "en": "She sat on the Constitutional Council, then was elected to the Académie française in 2008.",
+          "fr": "Elle a siégé au Conseil constitutionnel, puis a été élue à l’Académie française en 2008.",
+          "pt": "Fez parte do Conselho Constitucional e foi eleita para a Academia Francesa em 2008."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1979 she became the first president of the directly elected European Parliament.",
+          "fr": "Première présidente du Parlement européen élu au suffrage universel, en 1979.",
+          "pt": "Em 1979 foi a primeira presidente do Parlamento Europeu eleito por sufrágio direto."
+        }
+      },
+      {
+        "text": {
+          "en": "She entered the Panthéon in 2018 alongside her husband Antoine.",
+          "fr": "Elle est entrée au Panthéon en 2018 avec son mari Antoine.",
+          "pt": "Entrou no Panteão em 2018, com o marido, Antoine."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "First president of the directly elected European Parliament, she lies in the Panthéon.",
-          "fr": "Première présidente du Parlement européen élu au suffrage direct, elle repose au Panthéon.",
-          "pt": "Primeira presidente do Parlamento Europeu eleito por sufrágio direto; repousa no Panteão."
+          "en": "As health minister she carried the 1975 law legalising abortion in France.",
+          "fr": "Ministre de la Santé, elle a porté la loi de 1975 qui dépénalise l’avortement.",
+          "pt": "Ministra da Saúde, levou avante a lei de 1975 que despenalizou o aborto em França."
         }
       }
     ],
@@ -969,50 +930,47 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French swimmer with an Olympic gold medal.",
-          "fr": "Un grand nom de la natation française, titré aux Jeux olympiques.",
-          "pt": "Um nadador francês com uma medalha de ouro olímpica."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "That gold was won in the 2000s.",
-          "fr": "Ce titre a été gagné dans les années 2000.",
-          "pt": "Esse ouro foi conquistado nos anos 2000."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "She won her Olympic gold as a teenager.",
-          "fr": "Elle a gagné son or olympique encore adolescente.",
-          "pt": "Ganhou o ouro olímpico ainda adolescente."
+          "en": "Born in Villeurbanne, she broke the 400 m freestyle world record in 2006.",
+          "fr": "Née à Villeurbanne, elle a battu en 2006 le record du monde du 400 m nage libre.",
+          "pt": "Nascida em Villeurbanne, bateu em 2006 o recorde do mundo dos 400 m livres."
         }
       },
       {
         "text": {
-          "en": "Coached by the fiery Philippe Lucas, she was France’s swimming darling of the 2000s.",
-          "fr": "Entraînée par le bouillant Philippe Lucas, elle était la reine des bassins des années 2000.",
-          "pt": "Treinada pelo explosivo Philippe Lucas, foi a rainha da natação francesa nos anos 2000."
+          "en": "In 2007 she left her coach to go and swim in Italy.",
+          "fr": "En 2007, elle a quitté son entraîneur pour partir nager en Italie.",
+          "pt": "Em 2007 deixou o treinador para ir nadar para Itália."
+        }
+      },
+      {
+        "text": {
+          "en": "At the Athens Games she also took silver in the 800 m freestyle and bronze in the 100 m backstroke.",
+          "fr": "Aux Jeux d’Athènes, elle a aussi pris l’argent du 800 m nage libre et le bronze du 100 m dos.",
+          "pt": "Nos Jogos de Atenas, ganhou também a prata nos 800 m livres e o bronze nos 100 m costas."
+        }
+      },
+      {
+        "text": {
+          "en": "Coached by the fiery Philippe Lucas, she was France’s queen of the pool in the 2000s.",
+          "fr": "Entraînée par le bouillant Philippe Lucas, elle a été la reine des bassins des années 2000.",
+          "pt": "Treinada pelo explosivo Philippe Lucas, foi a rainha das piscinas francesas nos anos 2000."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Gold in the 400 m freestyle at Athens 2004; her little brother Florent swims too.",
-          "fr": "Or sur 400 m nage libre à Athènes en 2004 ; son petit frère Florent nage aussi.",
-          "pt": "Ouro nos 400 m livres em Atenas 2004; o irmão mais novo, Florent, também nada."
+          "en": "400 m freestyle gold in 2004; her brother Florent won gold in 2012.",
+          "fr": "Or du 400 m nage libre en 2004 ; son frère Florent a été sacré en 2012.",
+          "pt": "Ouro nos 400 m livres em 2004; o irmão, Florent, foi campeão em 2012."
         }
       }
     ],
     "decoys": [
       {
-        "en": "Philippe Lucas",
-        "fr": "Philippe Lucas",
-        "pt": "Philippe Lucas"
+        "en": "Camille Muffat",
+        "fr": "Camille Muffat",
+        "pt": "Camille Muffat"
       },
       {
         "en": "Léon Marchand",
@@ -1043,42 +1001,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French rugby star of the 2020s.",
-          "fr": "Une star du rugby français des années 2020.",
-          "pt": "Uma estrela do râguebi francês dos anos 2020."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He plays his club rugby for Stade Toulousain.",
-          "fr": "En club, il joue au Stade toulousain.",
-          "pt": "No clube, joga no Stade Toulousain."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He plays scrum-half, wearing the number 9.",
-          "fr": "Il joue demi de mêlée, avec le numéro 9.",
-          "pt": "Joga como médio de formação, com o número 9."
+          "en": "He turned professional at Castres Olympique before moving to Toulouse in 2017.",
+          "fr": "Il a débuté en pro au Castres Olympique, avant de partir à Toulouse en 2017.",
+          "pt": "Estreou-se como profissional no Castres Olympique antes de ir para Toulouse em 2017."
         }
       },
       {
         "text": {
-          "en": "World player of the year in 2021, he won Olympic sevens gold at Paris 2024.",
-          "fr": "Meilleur joueur du monde en 2021, champion olympique de rugby à 7 à Paris en 2024.",
-          "pt": "Melhor jogador do mundo em 2021, campeão olímpico de râguebi de sete em Paris 2024."
+          "en": "With a fractured cheekbone at the 2023 World Cup, he played the quarter-final in a scrum cap.",
+          "fr": "Pommette fracturée au Mondial 2023, il a rejoué le quart de finale avec un casque.",
+          "pt": "Com o malar fraturado no Mundial de 2023, jogou os quartos de final de capacete."
+        }
+      },
+      {
+        "text": {
+          "en": "Named World Rugby Player of the Year in 2021.",
+          "fr": "Élu meilleur joueur du monde par World Rugby en 2021.",
+          "pt": "Eleito melhor jogador do mundo pela World Rugby em 2021."
+        }
+      },
+      {
+        "text": {
+          "en": "He became Olympic rugby sevens champion in Paris in 2024.",
+          "fr": "Il est devenu champion olympique de rugby à 7 à Paris en 2024.",
+          "pt": "Sagrou-se campeão olímpico de râguebi de sete em Paris, em 2024."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The scrum-half from Castelnau-Magnoac who captains the French XV.",
-          "fr": "Le demi de mêlée de Castelnau-Magnoac, capitaine du XV de France.",
-          "pt": "O médio de formação de Castelnau-Magnoac, capitão da seleção francesa."
+          "en": "Toulouse’s scrum-half and captain of the French national team.",
+          "fr": "Le demi de mêlée du Stade toulousain, capitaine du XV de France.",
+          "pt": "O médio de formação do Toulouse e capitão da seleção francesa de râguebi."
         }
       }
     ],
@@ -1117,42 +1072,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French tennis player of the 1980s.",
-          "fr": "Un joueur de tennis français des années 1980.",
-          "pt": "Um tenista francês dos anos 80."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He later captained France in the Davis Cup.",
-          "fr": "Il a ensuite été capitaine de l’équipe de France de Coupe Davis.",
-          "pt": "Mais tarde foi capitão da França na Taça Davis."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He went on to become one of France’s best-selling singers.",
-          "fr": "Il est ensuite devenu l’un des chanteurs qui vendent le plus en France.",
-          "pt": "Depois tornou-se um dos cantores que mais vendem em França."
+          "en": "As a boy he was spotted in Cameroon by Arthur Ashe.",
+          "fr": "Enfant, il a été repéré au Cameroun par Arthur Ashe.",
+          "pt": "Em criança foi descoberto nos Camarões por Arthur Ashe."
         }
       },
       {
         "text": {
-          "en": "Roland-Garros champion in 1983, he sang “Saga Africa”.",
-          "fr": "Vainqueur de Roland-Garros en 1983, il a chanté « Saga Africa ».",
-          "pt": "Campeão de Roland-Garros em 1983, cantou «Saga Africa»."
+          "en": "His father Zacharie won the French Cup in football with Sedan in 1961.",
+          "fr": "Son père Zacharie a gagné la Coupe de France de football avec Sedan en 1961.",
+          "pt": "O pai, Zacharie, ganhou a Taça de França de futebol com o Sedan em 1961."
+        }
+      },
+      {
+        "text": {
+          "en": "As captain he led France to the Davis Cup title in 1991.",
+          "fr": "Capitaine, il a mené la France à la victoire en Coupe Davis en 1991.",
+          "pt": "Como capitão, levou a França à vitória na Taça Davis em 1991."
+        }
+      },
+      {
+        "text": {
+          "en": "Turned singer, he got France dancing to “Saga Africa”.",
+          "fr": "Devenu chanteur, il a fait danser la France sur « Saga Africa ».",
+          "pt": "Já cantor, pôs a França a dançar com «Saga Africa»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Father of NBA player Joakim, and still the last Frenchman to win Roland-Garros.",
-          "fr": "Père du basketteur Joakim, et toujours le dernier Français vainqueur à Roland-Garros.",
-          "pt": "Pai do basquetebolista Joakim e ainda o último francês a vencer Roland-Garros."
+          "en": "1983 French Open champion, the last Frenchman to win it.",
+          "fr": "Vainqueur de Roland-Garros en 1983, dernier Français à l’avoir gagné.",
+          "pt": "Vencedor de Roland Garros em 1983, o último francês a ganhá-lo."
         }
       }
     ],
@@ -1191,34 +1143,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French writer who made Provence his great subject.",
-          "fr": "Un écrivain français qui a fait de la Provence son grand sujet.",
-          "pt": "Um escritor francês que fez da Provença o seu grande tema."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He lived and wrote in the 20th century.",
-          "fr": "Il a vécu et écrit au XXe siècle.",
-          "pt": "Viveu e escreveu no século XX."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He was born in Aubagne, near Marseille, and made his own films.",
-          "fr": "Né à Aubagne, près de Marseille, il tournait ses propres films.",
-          "pt": "Nasceu em Aubagne, perto de Marselha, e realizava os seus próprios filmes."
+          "en": "Before success he taught English, notably at the Lycée Condorcet in Paris.",
+          "fr": "Avant le succès, il enseignait l’anglais, notamment au lycée Condorcet à Paris.",
+          "pt": "Antes do sucesso, foi professor de inglês, nomeadamente no liceu Condorcet, em Paris."
         }
       },
       {
         "text": {
-          "en": "His childhood memories: “La Gloire de mon père”, “Le Château de ma mère”.",
-          "fr": "Ses souvenirs d’enfance : « La Gloire de mon père », « Le Château de ma mère ».",
-          "pt": "Memórias de infância: «A Glória do Meu Pai», «O Castelo da Minha Mãe»."
+          "en": "In 1946 he became the first filmmaker elected to the Académie française.",
+          "fr": "Il a été le premier cinéaste élu à l’Académie française, en 1946.",
+          "pt": "Em 1946 foi o primeiro cineasta eleito para a Academia Francesa."
+        }
+      },
+      {
+        "text": {
+          "en": "His play “Topaze” follows an honest schoolmaster turned crooked businessman.",
+          "fr": "Sa pièce « Topaze » suit un instituteur honnête devenu homme d’affaires véreux.",
+          "pt": "A peça «Topaze» segue um professor honesto que se torna um negociante corrupto."
+        }
+      },
+      {
+        "text": {
+          "en": "Born in Aubagne, he told his childhood in “La Gloire de mon père”.",
+          "fr": "Né à Aubagne, il a raconté son enfance dans « La Gloire de mon père ».",
+          "pt": "Nascido em Aubagne, contou a infância em «La Gloire de mon père»."
         }
       },
       {
@@ -1265,42 +1214,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French broadcaster famous for his long conversations with writers.",
-          "fr": "Un homme de radio et de télévision connu pour ses grands entretiens avec des écrivains.",
-          "pt": "Um jornalista francês de rádio e televisão famoso pelas longas conversas com escritores."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "His show was devoted entirely to books.",
-          "fr": "Son émission était entièrement consacrée aux livres.",
-          "pt": "O seu programa era inteiramente dedicado aos livros."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "That Friday-night show ran from 1975 to 1990.",
-          "fr": "Cette émission du vendredi soir a duré de 1975 à 1990.",
-          "pt": "Esse programa de sexta à noite durou de 1975 a 1990."
+          "en": "Charles Bukowski walked off his set drunk in 1978, a cult moment of French TV.",
+          "fr": "Charles Bukowski a quitté son plateau ivre en 1978, une scène restée culte.",
+          "pt": "Charles Bukowski saiu bêbedo do seu estúdio em 1978, um momento de culto."
         }
       },
       {
         "text": {
-          "en": "He ran a famous national dictation, and presided over the Académie Goncourt.",
-          "fr": "Il a lancé une célèbre dictée nationale et présidé l’académie Goncourt.",
-          "pt": "Criou um famoso ditado nacional e presidiu à academia Goncourt."
+          "en": "He co-founded the magazine “Lire” and chaired the Goncourt academy.",
+          "fr": "Il a cofondé le magazine « Lire » et présidé l’académie Goncourt.",
+          "pt": "Cofundou a revista «Lire» e presidiu à academia Goncourt."
+        }
+      },
+      {
+        "text": {
+          "en": "After 1990 he hosted “Bouillon de culture” on France 2.",
+          "fr": "Après 1990, il a animé « Bouillon de culture » sur France 2.",
+          "pt": "Depois de 1990 apresentou «Bouillon de culture» na France 2."
+        }
+      },
+      {
+        "text": {
+          "en": "He launched the Dicos d’or, a nationwide televised dictation contest.",
+          "fr": "Il a lancé les Dicos d’or, la grande dictée télévisée.",
+          "pt": "Lançou os Dicos d’or, o grande ditado televisivo."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The host of “Apostrophes” and of the Dicos d’or dictation.",
-          "fr": "L’animateur d’« Apostrophes » et des Dicos d’or.",
-          "pt": "O apresentador de «Apostrophes» e do ditado Dicos d’or."
+          "en": "The host of “Apostrophes”, the Friday-night book show.",
+          "fr": "L’animateur d’« Apostrophes », l’émission littéraire du vendredi soir.",
+          "pt": "O apresentador de «Apostrophes», o programa literário de sexta à noite."
         }
       }
     ],
@@ -1339,42 +1285,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French cyclist, a man, much loved on the Tour de France.",
-          "fr": "Un coureur cycliste français adoré du public du Tour de France.",
-          "pt": "Um ciclista francês muito querido do público da Volta a França."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He never won the Tour de France.",
-          "fr": "Il n’a jamais gagné le Tour de France.",
-          "pt": "Nunca ganhou a Volta a França."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He raced in the 1960s and 1970s.",
-          "fr": "Il a couru dans les années 1960 et 1970.",
-          "pt": "Correu nos anos 60 e 70."
+          "en": "He won Milan–San Remo in 1961 and the Tour of Spain in 1964.",
+          "fr": "Il a gagné Milan-San Remo en 1961 et le Tour d’Espagne en 1964.",
+          "pt": "Ganhou a Milão-San Remo em 1961 e a Volta a Espanha em 1964."
         }
       },
       {
         "text": {
-          "en": "Eight times on the Tour podium, he never once wore the yellow jersey.",
-          "fr": "Huit fois sur le podium du Tour, il n’a jamais porté le maillot jaune.",
-          "pt": "Oito vezes no pódio da Volta, nunca vestiu a camisola amarela."
+          "en": "In 1964 he climbed the Puy de Dôme shoulder to shoulder with his great rival.",
+          "fr": "En 1964, il a grimpé le puy de Dôme coude à coude avec son grand rival.",
+          "pt": "Em 1964 subiu o Puy de Dôme ombro a ombro com o seu grande rival."
+        }
+      },
+      {
+        "text": {
+          "en": "His grandson Mathieu van der Poel is a world cycling champion.",
+          "fr": "Son petit-fils Mathieu van der Poel est champion du monde de cyclisme.",
+          "pt": "O neto, Mathieu van der Poel, é campeão do mundo de ciclismo."
+        }
+      },
+      {
+        "text": {
+          "en": "Eight Tour de France podiums, and never once the yellow jersey.",
+          "fr": "Huit podiums sur le Tour de France, sans jamais porter le maillot jaune.",
+          "pt": "Oito pódios na Volta a França, sem nunca vestir a camisola amarela."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Jacques Anquetil’s great rival, and grandfather of Mathieu van der Poel.",
-          "fr": "Le grand rival de Jacques Anquetil, grand-père de Mathieu van der Poel.",
-          "pt": "O grande rival de Jacques Anquetil e avô de Mathieu van der Poel."
+          "en": "The eternal runner-up of the Tour, behind Jacques Anquetil.",
+          "fr": "L’éternel second du Tour, face à Jacques Anquetil.",
+          "pt": "O eterno segundo da Volta a França, atrás de Jacques Anquetil."
         }
       }
     ],
@@ -1413,42 +1356,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French female singer who wrote her own songs.",
-          "fr": "Une chanteuse française qui écrivait ses propres chansons.",
-          "pt": "Uma cantora francesa que escrevia as suas próprias canções."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "She is no longer alive.",
-          "fr": "Elle n’est plus de ce monde.",
-          "pt": "Já morreu."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Dressed all in black, she sang at the piano.",
-          "fr": "Tout de noir vêtue, elle chantait au piano.",
-          "pt": "Toda vestida de preto, cantava ao piano."
+          "en": "She made her house in Précy-sur-Marne her refuge.",
+          "fr": "Elle avait fait de sa maison de Précy-sur-Marne son refuge.",
+          "pt": "Fez da sua casa em Précy-sur-Marne o seu refúgio."
         }
       },
       {
         "text": {
-          "en": "Her songs: “L’Aigle noir”, “Göttingen”, “Nantes”.",
-          "fr": "Ses chansons : « L’Aigle noir », « Göttingen », « Nantes ».",
-          "pt": "Canções: «L’Aigle noir», «Göttingen», «Nantes»."
+          "en": "In 1986 she starred on stage in “Lily Passion” with Gérard Depardieu.",
+          "fr": "En 1986, elle a joué « Lily Passion » sur scène avec Gérard Depardieu.",
+          "pt": "Em 1986 subiu ao palco em «Lily Passion» com Gérard Depardieu."
+        }
+      },
+      {
+        "text": {
+          "en": "Her song “Göttingen” became a symbol of Franco-German friendship.",
+          "fr": "Sa chanson « Göttingen » est devenue un symbole de l’amitié franco-allemande.",
+          "pt": "A canção «Göttingen» tornou-se símbolo da amizade franco-alemã."
+        }
+      },
+      {
+        "text": {
+          "en": "She sang “Nantes”, written after her father’s death.",
+          "fr": "Elle a chanté « Nantes », écrite après la mort de son père.",
+          "pt": "Cantou «Nantes», escrita depois da morte do pai."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "“The lady in black”, who sang “Ma plus belle histoire d’amour”.",
-          "fr": "« La dame en noir », qui chantait « Ma plus belle histoire d’amour ».",
-          "pt": "«A senhora de negro», que cantava «Ma plus belle histoire d’amour»."
+          "en": "“The lady in black” at the piano, who sang “L’Aigle noir”.",
+          "fr": "« La dame en noir » au piano, qui chantait « L’Aigle noir ».",
+          "pt": "«A senhora de negro» ao piano, que cantava «L’Aigle noir»."
         }
       }
     ],
@@ -1487,42 +1427,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese footballer who won the Ballon d’Or.",
-          "fr": "Un footballeur portugais lauréat du Ballon d’or.",
-          "pt": "Um futebolista português que ganhou a Bola de Ouro."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He was born outside mainland Portugal.",
-          "fr": "Il est né hors du Portugal continental.",
-          "pt": "Nasceu fora de Portugal continental."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He was the top scorer of the 1966 World Cup.",
-          "fr": "Il a été le meilleur buteur de la Coupe du monde 1966.",
-          "pt": "Foi o melhor marcador do Mundial de 1966."
+          "en": "Arriving from Lourenço Marques in 1960, he was fought over by Benfica and Sporting.",
+          "fr": "Arrivé de Lourenço Marques en 1960, il a été l’enjeu d’une bataille entre Benfica et le Sporting.",
+          "pt": "Chegado de Lourenço Marques em 1960, foi disputado por Benfica e Sporting."
         }
       },
       {
         "text": {
-          "en": "He scored twice as Benfica beat Real Madrid 5–3 in the 1962 European Cup final.",
-          "fr": "Il a marqué deux fois quand Benfica a battu le Real Madrid 5-3 en finale de 1962.",
-          "pt": "Marcou dois golos na final da Taça dos Campeões de 1962, Benfica 5–3 Real Madrid."
+          "en": "In 1966 he scored four as Portugal came back from 3-0 down to beat North Korea 5-3.",
+          "fr": "En 1966, il a marqué quatre buts contre la Corée du Nord, menée 0-3 puis battue 5-3.",
+          "pt": "Em 1966 marcou quatro golos na reviravolta de 0-3 para 5-3 contra a Coreia do Norte."
+        }
+      },
+      {
+        "text": {
+          "en": "The 1965 Ballon d’Or winner, he has lain in the National Pantheon since 2015.",
+          "fr": "Ballon d’or 1965, il repose au Panthéon national depuis 2015.",
+          "pt": "Bola de Ouro em 1965, repousa no Panteão Nacional desde 2015."
+        }
+      },
+      {
+        "text": {
+          "en": "Top scorer at the 1966 World Cup, with nine goals.",
+          "fr": "Meilleur buteur de la Coupe du monde 1966, avec neuf buts.",
+          "pt": "Melhor marcador do Mundial de 1966, com nove golos."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Born in Mozambique, Benfica’s “Black Panther”.",
-          "fr": "Né au Mozambique, la « Panthère noire » de Benfica.",
-          "pt": "Nascido em Moçambique, o «Pantera Negra» do Benfica."
+          "en": "Benfica’s “Black Panther”, whose statue guards the Estádio da Luz.",
+          "fr": "La « Panthère noire » de Benfica, dont la statue garde le stade de la Luz.",
+          "pt": "O «Pantera Negra» do Benfica, cuja estátua guarda o Estádio da Luz."
         }
       }
     ],
@@ -1561,27 +1498,24 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A great fado singer.",
-          "fr": "Une grande voix du fado.",
-          "pt": "Uma grande voz do fado."
+          "en": "As a girl she sold fruit on the Lisbon docks.",
+          "fr": "Enfant, elle vendait des fruits sur les quais de Lisbonne.",
+          "pt": "Em menina vendia fruta no cais de Lisboa."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "Born in Lisbon, in the first half of the 20th century.",
-          "fr": "Née à Lisbonne, dans la première moitié du XXe siècle.",
-          "pt": "Nasceu em Lisboa, na primeira metade do século XX."
+          "en": "She sings in the 1955 French film “Les Amants du Tage”.",
+          "fr": "Elle chante dans le film français « Les Amants du Tage », en 1955.",
+          "pt": "Canta no filme francês «Les Amants du Tage», de 1955."
         }
       },
       {
-        "strikes": 2,
         "text": {
-          "en": "A woman, she was already singing in Lisbon’s fado houses in the 1930s.",
-          "fr": "Une femme, qui chantait déjà dans les maisons de fado de Lisbonne dans les années 1930.",
-          "pt": "Uma mulher que já cantava nas casas de fado de Lisboa nos anos 30."
+          "en": "When she died in 1999, Portugal declared three days of national mourning.",
+          "fr": "À sa mort, en 1999, le Portugal a décrété trois jours de deuil national.",
+          "pt": "Quando morreu, em 1999, o país decretou três dias de luto nacional."
         }
       },
       {
@@ -1594,9 +1528,9 @@
       {
         "photo": true,
         "text": {
-          "en": "The “Queen of Fado”, the first woman laid in Portugal’s National Pantheon.",
-          "fr": "La « reine du fado », première femme inhumée au Panthéon national portugais.",
-          "pt": "A «Rainha do Fado», a primeira mulher sepultada no Panteão Nacional."
+          "en": "The “queen of fado”, the first woman in Portugal’s National Pantheon.",
+          "fr": "La « reine du fado », première femme au Panthéon national portugais.",
+          "pt": "A «rainha do fado», primeira mulher no Panteão Nacional."
         }
       }
     ],
@@ -1635,42 +1569,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A great Portuguese poet.",
-          "fr": "Un grand poète portugais.",
-          "pt": "Um grande poeta português."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He lived before the 19th century.",
-          "fr": "Il a vécu avant le XIXe siècle.",
-          "pt": "Viveu antes do século XIX."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He lived in the 16th century, the age of the Discoveries.",
-          "fr": "Il a vécu au XVIe siècle, en pleines Grandes Découvertes.",
-          "pt": "Viveu no século XVI, em plena época dos Descobrimentos."
+          "en": "He is said to have swum ashore with his manuscript from a shipwreck at the mouth of the Mekong.",
+          "fr": "Il aurait sauvé son manuscrit à la nage, lors d’un naufrage à l’embouchure du Mékong.",
+          "pt": "Terá salvado o manuscrito a nado, num naufrágio na foz do Mekong."
         }
       },
       {
         "text": {
-          "en": "He lost an eye in Ceuta, and saved his manuscript from a shipwreck in the Mekong.",
-          "fr": "Il a perdu un œil à Ceuta et sauvé son manuscrit d’un naufrage dans le Mékong.",
-          "pt": "Perdeu um olho em Ceuta e salvou o manuscrito de um naufrágio no Mekong."
+          "en": "He lost his right eye in combat at Ceuta.",
+          "fr": "Il a perdu l’œil droit au combat, à Ceuta.",
+          "pt": "Perdeu o olho direito em combate, em Ceuta."
+        }
+      },
+      {
+        "text": {
+          "en": "He died poor in Lisbon in 1580, the year Portugal fell to the Spanish crown.",
+          "fr": "Il est mort pauvre à Lisbonne en 1580, l’année où le Portugal passe à l’Espagne.",
+          "pt": "Morreu pobre em Lisboa em 1580, o ano em que Portugal passou para a coroa espanhola."
+        }
+      },
+      {
+        "text": {
+          "en": "His tomb is in the Jerónimos Monastery, facing Vasco da Gama’s.",
+          "fr": "Son tombeau est aux Hiéronymites, face à celui de Vasco de Gama.",
+          "pt": "O seu túmulo está nos Jerónimos, em frente ao de Vasco da Gama."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Author of “The Lusiads”; Portugal’s national day, 10 June, marks his death.",
-          "fr": "L’auteur des « Lusiades » ; la fête nationale portugaise, le 10 juin, marque sa mort.",
-          "pt": "Autor de «Os Lusíadas»; o 10 de Junho, Dia de Portugal, assinala a sua morte."
+          "en": "The author of “The Lusiads”, honoured every 10 June.",
+          "fr": "L’auteur des « Lusiades », fêté chaque 10 juin.",
+          "pt": "O autor de «Os Lusíadas», celebrado a cada 10 de junho."
         }
       }
     ],
@@ -1709,42 +1640,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese writer of the 20th century.",
-          "fr": "Un écrivain portugais du XXe siècle.",
-          "pt": "Um escritor português do século XX."
+          "en": "He earned his living writing foreign letters for Lisbon trading firms.",
+          "fr": "Il gagnait sa vie en rédigeant le courrier étranger de maisons de commerce lisboètes.",
+          "pt": "Ganhava a vida como correspondente comercial em línguas estrangeiras, em Lisboa."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "A poet above all.",
-          "fr": "Un poète avant tout.",
-          "pt": "Um poeta acima de tudo."
+          "en": "He spent his childhood in Durban, South Africa, and also wrote in English.",
+          "fr": "Il a passé son enfance à Durban, en Afrique du Sud, et écrivait aussi en anglais.",
+          "pt": "Passou a infância em Durban, na África do Sul, e também escrevia em inglês."
         }
       },
       {
-        "strikes": 2,
         "text": {
-          "en": "He spent his childhood in Durban, South Africa.",
-          "fr": "Il a passé son enfance à Durban, en Afrique du Sud.",
-          "pt": "Passou a infância em Durban, na África do Sul."
+          "en": "“Message” is the only book in Portuguese he published in his lifetime.",
+          "fr": "« Message » est le seul livre en portugais qu’il ait publié de son vivant.",
+          "pt": "«Mensagem» é o único livro em português que publicou em vida."
         }
       },
       {
         "text": {
           "en": "He also wrote as Alberto Caeiro, Ricardo Reis and Álvaro de Campos.",
           "fr": "Il écrivait aussi sous les noms d’Alberto Caeiro, Ricardo Reis et Álvaro de Campos.",
-          "pt": "Também escreveu como Alberto Caeiro, Ricardo Reis e Álvaro de Campos."
+          "pt": "Também escrevia como Alberto Caeiro, Ricardo Reis e Álvaro de Campos."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Author of “Message” and “The Book of Disquiet”, in bronze outside A Brasileira café.",
-          "fr": "L’auteur de « Message » et du « Livre de l’intranquillité », en bronze devant A Brasileira.",
-          "pt": "Autor de «Mensagem» e do «Livro do Desassossego», em bronze à porta d’A Brasileira."
+          "en": "The author of “The Book of Disquiet”, in bronze outside A Brasileira café.",
+          "fr": "L’auteur du « Livre de l’intranquillité », en bronze à la terrasse d’A Brasileira.",
+          "pt": "O autor do «Livro do Desassossego», em bronze à porta d’A Brasileira."
         }
       }
     ],
@@ -1783,42 +1711,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A President of Portugal elected after the 1974 revolution.",
-          "fr": "Un président de la République portugaise élu après la révolution de 1974.",
-          "pt": "Um Presidente da República eleito depois do 25 de Abril."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He comes from the centre-right PSD.",
-          "fr": "Il vient du PSD, le centre droit.",
-          "pt": "Vem do PSD, o centro-direita."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Before Belém, he was a TV commentator every Sunday night.",
-          "fr": "Avant Belém, il commentait l’actualité à la télévision tous les dimanches soir.",
-          "pt": "Antes de Belém, era comentador na televisão todos os domingos à noite."
+          "en": "His godfather was Marcello Caetano, the last leader of the Estado Novo.",
+          "fr": "Son parrain était Marcello Caetano, dernier chef de l’Estado Novo.",
+          "pt": "O seu padrinho foi Marcello Caetano, o último chefe do Estado Novo."
         }
       },
       {
         "text": {
-          "en": "A law professor famous for selfies, hugs and swims in the sea.",
-          "fr": "Professeur de droit, connu pour ses selfies, ses accolades et ses baignades en mer.",
-          "pt": "Professor de Direito, conhecido pelas selfies, pelos abraços e pelos mergulhos no mar."
+          "en": "Running for mayor of Lisbon in 1989, he dived into the Tagus.",
+          "fr": "En 1989, candidat à la mairie de Lisbonne, il a plongé dans le Tage.",
+          "pt": "Candidato à Câmara de Lisboa em 1989, mergulhou no Tejo."
+        }
+      },
+      {
+        "text": {
+          "en": "For years he gave a Sunday-evening TV commentary on the news.",
+          "fr": "Pendant des années, il a commenté l’actualité à la télévision le dimanche soir.",
+          "pt": "Durante anos comentou a atualidade na televisão ao domingo à noite."
+        }
+      },
+      {
+        "text": {
+          "en": "A law professor known for his selfies and his dips in the sea.",
+          "fr": "Professeur de droit, connu pour ses selfies et ses baignades en mer.",
+          "pt": "Professor de Direito, conhecido pelas selfies e pelos banhos de mar."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Elected President in 2016 and re-elected in 2021: the “president of affection”.",
-          "fr": "Élu président en 2016, réélu en 2021 : le « président des affections ».",
-          "pt": "Eleito Presidente em 2016 e reeleito em 2021: o «Presidente dos afetos»."
+          "en": "President of Portugal from 2016 to 2026, the “president of affection”.",
+          "fr": "Président de la République de 2016 à 2026, le « président des affections ».",
+          "pt": "Presidente da República de 2016 a 2026, o «Presidente dos afetos»."
         }
       }
     ],
@@ -1857,42 +1782,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese TV presenter, a woman.",
-          "fr": "Une animatrice de télévision portugaise.",
-          "pt": "Uma apresentadora de televisão portuguesa."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "She became famous on daytime talk shows.",
-          "fr": "Elle est devenue célèbre grâce aux émissions de la journée.",
-          "pt": "Ficou famosa nos programas de entretenimento diurnos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "She went on to run programming at a TV channel.",
-          "fr": "Elle est ensuite devenue directrice des programmes d’une chaîne.",
-          "pt": "Mais tarde passou a dirigir a programação de um canal."
+          "en": "In 2015 she launched a magazine named after her first name.",
+          "fr": "En 2015, elle a lancé un magazine qui porte son prénom.",
+          "pt": "Em 2015 lançou uma revista com o seu nome próprio."
         }
       },
       {
         "text": {
-          "en": "For years she co-hosted the mornings with Manuel Luís Goucha.",
-          "fr": "Elle a longtemps animé les matinées avec Manuel Luís Goucha.",
-          "pt": "Durante anos apresentou as manhãs com Manuel Luís Goucha."
+          "en": "From Malveira, near Mafra, she likes to recall her rural roots.",
+          "fr": "Originaire de la Malveira, près de Mafra, elle aime rappeler ses racines rurales.",
+          "pt": "Natural da Malveira, perto de Mafra, gosta de lembrar as raízes rurais."
+        }
+      },
+      {
+        "text": {
+          "en": "In 2019 she left TVI for SIC, a move that made headlines.",
+          "fr": "En 2019, elle a quitté TVI pour SIC, un transfert qui a fait la une.",
+          "pt": "Em 2019 trocou a TVI pela SIC, uma transferência que fez manchetes."
+        }
+      },
+      {
+        "text": {
+          "en": "For years she co-hosted the morning show “Você na TV!” with Manuel Luís Goucha.",
+          "fr": "Elle a longtemps animé « Você na TV! » le matin, avec Manuel Luís Goucha.",
+          "pt": "Apresentou durante anos o «Você na TV!» com Manuel Luís Goucha."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "From Malveira, she left TVI for SIC, then came back to run TVI’s shows.",
-          "fr": "Originaire de Malveira, elle a quitté TVI pour SIC, puis est revenue diriger les programmes de TVI.",
-          "pt": "Natural da Malveira, trocou a TVI pela SIC e voltou para dirigir a programação da TVI."
+          "en": "Queen of morning TV, back at TVI in 2020 to run its programming.",
+          "fr": "La reine des matinées télé, revenue diriger les programmes de TVI en 2020.",
+          "pt": "A rainha das manhãs, que regressou à TVI em 2020 para dirigir a programação."
         }
       }
     ],
@@ -1931,42 +1853,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese Olympic champion in athletics.",
-          "fr": "Un champion olympique portugais d’athlétisme.",
-          "pt": "Um campeão olímpico português de atletismo."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A long-distance runner.",
-          "fr": "Un coureur de fond.",
-          "pt": "Um corredor de fundo."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "That Olympic gold came in Seoul, in 1988.",
-          "fr": "Ce titre olympique a été gagné à Séoul, en 1988.",
-          "pt": "Esse ouro olímpico foi conquistado em Seul, em 1988."
+          "en": "She won the Boston Marathon three times: 1987, 1988 and 1990.",
+          "fr": "Elle a gagné trois fois le marathon de Boston, en 1987, 1988 et 1990.",
+          "pt": "Ganhou três vezes a maratona de Boston: 1987, 1988 e 1990."
         }
       },
       {
         "text": {
-          "en": "European marathon champion three times running: 1982, 1986 and 1990.",
-          "fr": "Trois fois de suite championne d’Europe du marathon : 1982, 1986 et 1990.",
-          "pt": "Três vezes seguidas campeã europeia da maratona: 1982, 1986 e 1990."
+          "en": "She was world marathon champion in Rome in 1987.",
+          "fr": "Elle a été championne du monde du marathon à Rome en 1987.",
+          "pt": "Foi campeã do mundo da maratona em Roma, em 1987."
+        }
+      },
+      {
+        "text": {
+          "en": "The pavilion in Porto’s Palácio de Cristal gardens bears her name.",
+          "fr": "Le pavillon du Palácio de Cristal, à Porto, porte son nom.",
+          "pt": "O pavilhão do Palácio de Cristal, no Porto, tem o seu nome."
+        }
+      },
+      {
+        "text": {
+          "en": "Marathon bronze in Los Angeles in 1984, then gold in Seoul in 1988.",
+          "fr": "Bronze à Los Angeles en 1984, puis or à Séoul en 1988 au marathon.",
+          "pt": "Bronze em Los Angeles em 1984 e ouro em Seul em 1988, na maratona."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "From Porto, the first Portuguese woman to win Olympic gold.",
-          "fr": "Originaire de Porto, première Portugaise championne olympique.",
-          "pt": "Natural do Porto, a primeira portuguesa campeã olímpica."
+          "en": "The small marathoner from Porto, Portugal’s first female Olympic champion.",
+          "fr": "La petite marathonienne de Porto, première Portugaise championne olympique.",
+          "pt": "A pequena maratonista do Porto, primeira portuguesa campeã olímpica."
         }
       }
     ],
@@ -2005,42 +1924,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A fado singer performing in the 21st century.",
-          "fr": "Une voix du fado qui chante au XXIe siècle.",
-          "pt": "Uma voz do fado que canta no século XXI."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A woman, a fadista.",
-          "fr": "Une femme, une fadista.",
-          "pt": "Uma mulher, uma fadista."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "She was born in Mozambique.",
-          "fr": "Elle est née au Mozambique.",
-          "pt": "Nasceu em Moçambique."
+          "en": "In 2003 the BBC named her best European artist at its World Music awards.",
+          "fr": "En 2003, la BBC l’a sacrée meilleure artiste européenne de ses prix World Music.",
+          "pt": "Em 2003, a BBC distinguiu-a como melhor artista europeia nos seus prémios World Music."
         }
       },
       {
         "text": {
-          "en": "Short platinum-blonde hair, she grew up in Lisbon’s Mouraria.",
-          "fr": "Cheveux courts blond platine, elle a grandi dans la Mouraria, à Lisbonne.",
-          "pt": "Cabelo curto louro platinado, cresceu na Mouraria, em Lisboa."
+          "en": "Her first album, “Fado em Mim”, came out in 2001.",
+          "fr": "Son premier album, « Fado em Mim », est sorti en 2001.",
+          "pt": "O primeiro álbum, «Fado em Mim», saiu em 2001."
+        }
+      },
+      {
+        "text": {
+          "en": "Born in Mozambique, she grew up in Lisbon’s Mouraria, where her parents ran a tavern.",
+          "fr": "Née au Mozambique, elle a grandi dans la Mouraria, où ses parents tenaient une taverne.",
+          "pt": "Nascida em Moçambique, cresceu na Mouraria, onde os pais tinham uma tasca."
+        }
+      },
+      {
+        "text": {
+          "en": "Hailed as Amália’s heir, she made “Ó Gente da Minha Terra” her own.",
+          "fr": "Saluée comme l’héritière d’Amália, elle a fait sienne « Ó Gente da Minha Terra ».",
+          "pt": "Aclamada como herdeira de Amália, fez seu «Ó Gente da Minha Terra»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Hailed as “the new Amália”, she made “Ó Gente da Minha Terra” her own.",
-          "fr": "Saluée comme « la nouvelle Amália », elle a fait sienne « Ó Gente da Minha Terra ».",
-          "pt": "Aclamada como «a nova Amália», fez sua a «Ó Gente da Minha Terra»."
+          "en": "The fado singer with short platinum-blonde hair.",
+          "fr": "La fadista aux cheveux courts blond platine.",
+          "pt": "A fadista de cabelo curto louro platinado."
         }
       }
     ],
@@ -2079,42 +1995,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese singer who sang for Portugal at Eurovision.",
-          "fr": "Un chanteur portugais qui a représenté le Portugal à l’Eurovision.",
-          "pt": "Um cantor português que representou Portugal na Eurovisão."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "His Eurovision song was a gentle, quiet ballad.",
-          "fr": "Sa chanson de l’Eurovision était une ballade douce et feutrée.",
-          "pt": "A sua canção da Eurovisão era uma balada suave e intimista."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "His was the first Portuguese entry ever to win.",
-          "fr": "Il a offert au Portugal sa toute première victoire.",
-          "pt": "Deu a Portugal a primeira vitória de sempre."
+          "en": "In 2009 he tried his luck on the talent show “Ídolos”.",
+          "fr": "En 2009, il avait tenté sa chance au télé-crochet « Ídolos ».",
+          "pt": "Em 2009 tentou a sorte no concurso «Ídolos»."
         }
       },
       {
         "text": {
-          "en": "Months after his win, he had a heart transplant.",
-          "fr": "Quelques mois après sa victoire, il a subi une greffe du cœur.",
-          "pt": "Meses depois da vitória, fez um transplante de coração."
+          "en": "He studied jazz in Barcelona, at the Taller de Músics.",
+          "fr": "Il a étudié le jazz à Barcelone, au Taller de Músics.",
+          "pt": "Estudou jazz em Barcelona, no Taller de Músics."
+        }
+      },
+      {
+        "text": {
+          "en": "At the end of 2017, months after his triumph, he received a heart transplant.",
+          "fr": "Fin 2017, quelques mois après son triomphe, il a reçu un nouveau cœur.",
+          "pt": "No fim de 2017, meses depois do triunfo, recebeu um coração novo."
+        }
+      },
+      {
+        "text": {
+          "en": "His sister Luísa wrote the song that made him famous.",
+          "fr": "Sa sœur Luísa a écrit la chanson qui l’a rendu célèbre.",
+          "pt": "A irmã, Luísa, escreveu a canção que o tornou famoso."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "“Amar pelos Dois”, Kyiv 2017, a song written by his sister Luísa.",
-          "fr": "« Amar pelos Dois », Kiev 2017, une chanson écrite par sa sœur Luísa.",
-          "pt": "«Amar pelos Dois», Kiev 2017, uma canção escrita pela irmã, Luísa."
+          "en": "“Amar pelos Dois”, Portugal’s first Eurovision win, in 2017.",
+          "fr": "« Amar pelos Dois », première victoire du Portugal à l’Eurovision, en 2017.",
+          "pt": "«Amar pelos Dois», a primeira vitória de Portugal na Eurovisão, em 2017."
         }
       }
     ],
@@ -2153,42 +2066,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese writer of the 20th century.",
-          "fr": "Un écrivain portugais du XXe siècle.",
-          "pt": "Um escritor português do século XX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A novelist above all.",
-          "fr": "Un romancier avant tout.",
-          "pt": "Um romancista acima de tudo."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He won the Nobel Prize in Literature.",
-          "fr": "Il a reçu le prix Nobel de littérature.",
-          "pt": "Ganhou o Prémio Nobel da Literatura."
+          "en": "Before writing he worked as a mechanic, his family too poor to keep him at school.",
+          "fr": "Avant d’écrire, il a été serrurier mécanicien, faute d’argent pour étudier.",
+          "pt": "Antes de escrever foi serralheiro mecânico, por falta de dinheiro para estudar."
         }
       },
       {
         "text": {
-          "en": "“Blindness” and “The Gospel According to Jesus Christ”, with hardly a full stop.",
-          "fr": "« L’Aveuglement » et « L’Évangile selon Jésus-Christ », presque sans ponctuation.",
-          "pt": "«Ensaio sobre a Cegueira» e «O Evangelho segundo Jesus Cristo», quase sem pontuação."
+          "en": "His ashes lie under an olive tree outside the Casa dos Bicos in Lisbon.",
+          "fr": "Ses cendres reposent sous un olivier, devant la Casa dos Bicos à Lisbonne.",
+          "pt": "As cinzas repousam sob uma oliveira, em frente à Casa dos Bicos, em Lisboa."
+        }
+      },
+      {
+        "text": {
+          "en": "He moved to Lanzarote after the government blocked one of his novels from a prize.",
+          "fr": "Il s’est installé à Lanzarote après la censure d’un de ses romans par le gouvernement.",
+          "pt": "Mudou-se para Lanzarote depois de o governo vetar um romance seu."
+        }
+      },
+      {
+        "text": {
+          "en": "“Blindness” and “Baltasar and Blimunda”, novels almost without punctuation.",
+          "fr": "« L’Aveuglement » et « Le Dieu manchot », des romans presque sans ponctuation.",
+          "pt": "«Ensaio sobre a Cegueira» e «Memorial do Convento», quase sem pontuação."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Born in Azinhaga, he moved to Lanzarote after a row with the government.",
-          "fr": "Né à Azinhaga, il s’est installé à Lanzarote après un conflit avec le gouvernement.",
-          "pt": "Nascido na Azinhaga, mudou-se para Lanzarote depois de um conflito com o governo."
+          "en": "The first Portuguese-language winner of the Nobel Prize in Literature, in 1998.",
+          "fr": "Le premier prix Nobel de littérature de langue portugaise, en 1998.",
+          "pt": "O primeiro Prémio Nobel da Literatura em língua portuguesa, em 1998."
         }
       }
     ],
@@ -2227,40 +2137,37 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese figure of the Age of Discoveries.",
-          "fr": "Une figure portugaise des Grandes Découvertes.",
-          "pt": "Uma figura portuguesa dos Descobrimentos."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He never reached India.",
-          "fr": "Il n’a jamais atteint l’Inde.",
-          "pt": "Nunca chegou à Índia."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He never led a great voyage of discovery himself.",
-          "fr": "Il n’a lui-même jamais mené de grand voyage de découverte.",
-          "pt": "Ele próprio nunca comandou uma grande viagem de descoberta."
+          "en": "Master of the Order of Christ, he put its revenues behind the voyages.",
+          "fr": "Grand maître de l’ordre du Christ, il en a mis les revenus au service des expéditions.",
+          "pt": "Administrador da Ordem de Cristo, pôs as suas rendas ao serviço das viagens."
         }
       },
       {
         "text": {
-          "en": "A son of King João I, he sent ships ever further down the coast of Africa.",
-          "fr": "Fils du roi Jean Ier, il a envoyé des navires toujours plus loin le long de l’Afrique.",
-          "pt": "Filho de D. João I, mandou navios cada vez mais longe pela costa de África."
+          "en": "Born in Porto, he was the son of an English princess, Philippa of Lancaster.",
+          "fr": "Né à Porto, il était fils d’une princesse anglaise, Philippa de Lancastre.",
+          "pt": "Nascido no Porto, era filho de uma princesa inglesa, D. Filipa de Lencastre."
+        }
+      },
+      {
+        "text": {
+          "en": "He took part in the conquest of Ceuta in 1415.",
+          "fr": "Il a pris part à la conquête de Ceuta, en 1415.",
+          "pt": "Participou na conquista de Ceuta, em 1415."
+        }
+      },
+      {
+        "text": {
+          "en": "Under his drive, Gil Eanes rounded Cape Bojador in 1434.",
+          "fr": "Sous son impulsion, Gil Eanes a franchi le cap Bojador en 1434.",
+          "pt": "Por seu impulso, Gil Eanes dobrou o cabo Bojador em 1434."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The prince at the prow of Lisbon’s Monument to the Discoveries.",
+          "en": "The prince at the prow of the Monument to the Discoveries in Lisbon.",
           "fr": "Le prince à la proue du monument des Découvertes, à Lisbonne.",
           "pt": "O príncipe à proa do Padrão dos Descobrimentos, em Lisboa."
         }
@@ -2301,42 +2208,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A man who held power in Portugal, though never as king.",
-          "fr": "Un homme qui a tenu le pouvoir au Portugal, sans jamais être roi.",
-          "pt": "Um homem que teve o poder em Portugal sem nunca ser rei."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He lived before 1900.",
-          "fr": "Il a vécu avant 1900.",
-          "pt": "Viveu antes de 1900."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He served King José I, in the 18th century.",
-          "fr": "Il a servi le roi Joseph Ier, au XVIIIe siècle.",
-          "pt": "Serviu D. José I, no século XVIII."
+          "en": "He had the Douro wine region demarcated in 1756, one of the first in the world.",
+          "fr": "Il a fait délimiter la région viticole du Douro en 1756, l’une des premières au monde.",
+          "pt": "Mandou demarcar a região vinhateira do Douro em 1756, uma das primeiras do mundo."
         }
       },
       {
         "text": {
-          "en": "He rebuilt Lisbon’s Baixa after the 1755 earthquake and expelled the Jesuits.",
-          "fr": "Il a reconstruit la Baixa de Lisbonne après le séisme de 1755 et expulsé les jésuites.",
-          "pt": "Reconstruiu a Baixa de Lisboa depois do terramoto de 1755 e expulsou os jesuítas."
+          "en": "Before taking power he was a diplomat in London and Vienna.",
+          "fr": "Avant le pouvoir, il a été diplomate à Londres et à Vienne.",
+          "pt": "Antes do poder foi diplomata em Londres e em Viena."
+        }
+      },
+      {
+        "text": {
+          "en": "He had the Távora family executed for an attempt on the king’s life.",
+          "fr": "Il a fait exécuter les Távora, accusés d’avoir attenté à la vie du roi.",
+          "pt": "Mandou executar os Távoras, acusados de atentar contra a vida do rei."
+        }
+      },
+      {
+        "text": {
+          "en": "He rebuilt Lisbon’s Baixa after the 1755 earthquake.",
+          "fr": "Il a rebâti la Baixa de Lisbonne après le séisme de 1755.",
+          "pt": "Reconstruiu a Baixa de Lisboa depois do terramoto de 1755."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "His statue, with a lion, towers over the Lisbon square named after his title.",
+          "en": "His statue with a lion towers over the Lisbon square named after his title.",
           "fr": "Sa statue au lion domine la grande place de Lisbonne qui porte son titre.",
-          "pt": "A sua estátua com um leão domina a rotunda de Lisboa que tem o seu título."
+          "pt": "A sua estátua com o leão domina a rotunda de Lisboa que tem o seu título."
         }
       }
     ],
@@ -2375,42 +2279,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A king of Portugal.",
-          "fr": "Un roi du Portugal.",
-          "pt": "Um rei de Portugal."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He did not die on a battlefield.",
-          "fr": "Il n’est pas mort sur un champ de bataille.",
-          "pt": "Não morreu num campo de batalha."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He fought his own mother’s army at São Mamede, in 1128.",
-          "fr": "Il a combattu l’armée de sa propre mère à São Mamede, en 1128.",
-          "pt": "Combateu o exército da própria mãe em São Mamede, em 1128."
+          "en": "The Pope only recognised him as king in 1179, with the bull “Manifestis Probatum”.",
+          "fr": "Le pape ne l’a reconnu roi qu’en 1179, par la bulle « Manifestis Probatum ».",
+          "pt": "O Papa só o reconheceu como rei em 1179, pela bula «Manifestis Probatum»."
         }
       },
       {
         "text": {
-          "en": "He won at Ourique and took Lisbon from the Moors in 1147.",
-          "fr": "Vainqueur à Ourique, il a pris Lisbonne aux Maures en 1147.",
-          "pt": "Venceu em Ourique e conquistou Lisboa aos mouros em 1147."
+          "en": "He lies in the Monastery of Santa Cruz in Coimbra.",
+          "fr": "Il repose au monastère de Santa Cruz, à Coimbra.",
+          "pt": "Repousa no Mosteiro de Santa Cruz, em Coimbra."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1128, at São Mamede, he defeated his own mother’s troops.",
+          "fr": "En 1128, à São Mamede, il a battu les troupes de sa propre mère.",
+          "pt": "Em 1128, em São Mamede, venceu as tropas da própria mãe."
+        }
+      },
+      {
+        "text": {
+          "en": "He took Lisbon from the Moors in 1147, with the help of crusaders.",
+          "fr": "Il a pris Lisbonne aux Maures en 1147, avec l’aide de croisés.",
+          "pt": "Conquistou Lisboa aos mouros em 1147, com a ajuda de cruzados."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "“The Conqueror”, Portugal’s first king, born, so legend says, in Guimarães.",
-          "fr": "« Le Conquérant », premier roi du Portugal, né selon la légende à Guimarães.",
-          "pt": "«O Conquistador», primeiro rei de Portugal, nascido, diz a lenda, em Guimarães."
+          "en": "“The Conqueror”, Portugal’s first king, born, tradition says, in Guimarães.",
+          "fr": "« Le Conquérant », premier roi du Portugal, né selon la tradition à Guimarães.",
+          "pt": "«O Conquistador», primeiro rei de Portugal, nascido segundo a tradição em Guimarães."
         }
       }
     ],
@@ -2449,42 +2350,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese comic actor of the 20th century, no longer alive.",
-          "fr": "Un acteur comique portugais du XXe siècle, aujourd’hui disparu.",
-          "pt": "Um ator cómico português do século XX, já desaparecido."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He was a star of Portuguese television.",
-          "fr": "Il a été une vedette de la télévision portugaise.",
-          "pt": "Foi uma estrela da televisão portuguesa."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "His best-known number is a monologue about going off to war.",
-          "fr": "Son numéro le plus célèbre est un monologue sur son départ à la guerre.",
-          "pt": "O seu número mais famoso é um monólogo sobre a ida à guerra."
+          "en": "He founded Lisbon’s Teatro Villaret, named after a great actor.",
+          "fr": "Il a fondé à Lisbonne le théâtre Villaret, baptisé du nom d’un grand acteur.",
+          "pt": "Fundou em Lisboa o Teatro Villaret, batizado com o nome de um grande ator."
         }
       },
       {
         "text": {
-          "en": "In 1969 he presented “Zip-Zip”, a landmark of Portuguese TV.",
-          "fr": "En 1969, il a présenté « Zip-Zip », un monument de la télévision portugaise.",
-          "pt": "Em 1969 apresentou o «Zip-Zip», um marco da televisão portuguesa."
+          "en": "With Armando Cortez he founded the Casa do Artista, a retirement home for performers.",
+          "fr": "Avec Armando Cortez, il a fondé la Casa do Artista, maison de retraite des gens du spectacle.",
+          "pt": "Com Armando Cortez, fundou a Casa do Artista, lar para a gente do espetáculo."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1969 he launched “Zip-Zip” with Carlos Cruz and Fialho Gouveia.",
+          "fr": "En 1969, il a lancé « Zip-Zip » avec Carlos Cruz et Fialho Gouveia.",
+          "pt": "Em 1969 lançou o «Zip-Zip» com Carlos Cruz e Fialho Gouveia."
+        }
+      },
+      {
+        "text": {
+          "en": "His monologue “A Guerra de 1908” is a classic of Portuguese comedy.",
+          "fr": "Son monologue « A Guerra de 1908 » est un classique du rire portugais.",
+          "pt": "O monólogo «A Guerra de 1908» é um clássico do humor português."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "He signed off with “Façam o favor de ser felizes”.",
-          "fr": "Il saluait le public d’un « Façam o favor de ser felizes ».",
-          "pt": "Despedia-se com «Façam o favor de ser felizes»."
+          "en": "“Façam o favor de ser felizes” — please be happy — this great Portuguese comic told his audiences.",
+          "fr": "« Façam o favor de ser felizes », lançait à son public ce grand comique portugais.",
+          "pt": "«Façam o favor de ser felizes», dizia ao público este grande humorista português."
         }
       }
     ],
@@ -2523,27 +2421,17 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese TV comedian who was already a star in the 1980s.",
-          "fr": "Un humoriste de la télévision portugaise déjà star dans les années 1980.",
-          "pt": "Um humorista da televisão portuguesa que já era estrela nos anos 80."
+          "en": "He started out in a double act with Nicolau Breyner in “Sr. Feliz e Sr. Contente”.",
+          "fr": "Il a débuté en duo avec Nicolau Breyner dans « Sr. Feliz e Sr. Contente ».",
+          "pt": "Começou em dupla com Nicolau Breyner no «Sr. Feliz e Sr. Contente»."
         }
       },
       {
-        "strikes": 1,
-        "text": {
-          "en": "Still alive today.",
-          "fr": "Toujours en vie aujourd’hui.",
-          "pt": "Ainda hoje vivo."
-        }
-      },
-      {
-        "strikes": 2,
         "text": {
           "en": "Born in Lisbon, he has a German father.",
           "fr": "Né à Lisbonne, il a un père allemand.",
-          "pt": "Nasceu em Lisboa, filho de pai alemão."
+          "pt": "Nascido em Lisboa, é filho de pai alemão."
         }
       },
       {
@@ -2554,11 +2442,18 @@
         }
       },
       {
+        "text": {
+          "en": "In 1983 he launched “O Tal Canal”, a spoof of a whole TV channel’s schedule.",
+          "fr": "En 1983, il a lancé « O Tal Canal », parodie de toute une grille de télévision.",
+          "pt": "Em 1983, lançou «O Tal Canal», paródia de uma grelha de televisão inteira."
+        }
+      },
+      {
         "photo": true,
         "text": {
-          "en": "The king of Portuguese TV comedy since “O Tal Canal” in 1983.",
-          "fr": "Le roi de l’humour télévisé portugais depuis « O Tal Canal » en 1983.",
-          "pt": "O rei do humor na televisão portuguesa desde «O Tal Canal», em 1983."
+          "en": "The king of Portuguese TV comedy, from RTP to SIC, for over forty years.",
+          "fr": "Le roi de l’humour télévisé portugais, de la RTP à la SIC, depuis plus de quarante ans.",
+          "pt": "O rei do humor televisivo português, da RTP à SIC, há mais de quarenta anos."
         }
       }
     ],
@@ -2597,42 +2492,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A male fado singer.",
-          "fr": "Un chanteur de fado.",
-          "pt": "Um fadista, homem."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He is no longer alive.",
-          "fr": "Il n’est plus de ce monde.",
-          "pt": "Já morreu."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He sang well into the 21st century, saying farewell to the stage in 2019.",
-          "fr": "Il a chanté jusqu’en plein XXIe siècle et fait ses adieux à la scène en 2019.",
-          "pt": "Cantou até bem dentro do século XXI e despediu-se dos palcos em 2019."
+          "en": "He sang for Portugal at Eurovision 1976 with “Uma Flor de Verde Pinho”.",
+          "fr": "Il a représenté le Portugal à l’Eurovision 1976 avec « Uma Flor de Verde Pinho ».",
+          "pt": "Representou Portugal na Eurovisão de 1976 com «Uma Flor de Verde Pinho»."
         }
       },
       {
         "text": {
-          "en": "The son of a famous fadista mother, he sang “Canoas do Tejo”.",
-          "fr": "Fils d’une célèbre fadista, il a chanté « Canoas do Tejo ».",
-          "pt": "Filho de uma fadista célebre, cantou «Canoas do Tejo»."
+          "en": "He studied hotel management in Switzerland, then ran the family fado house.",
+          "fr": "Il a étudié l’hôtellerie en Suisse, puis tenu la maison de fado familiale.",
+          "pt": "Estudou hotelaria na Suíça e depois geriu a casa de fados da família."
+        }
+      },
+      {
+        "text": {
+          "en": "The son of fadista Lucília, he said farewell to the stage in 2019.",
+          "fr": "Fils de la fadista Lucília, il a fait ses adieux à la scène en 2019.",
+          "pt": "Filho da fadista Lucília, despediu-se dos palcos em 2019."
+        }
+      },
+      {
+        "text": {
+          "en": "In 2014 he received a lifetime Latin Grammy, a first for a Portuguese artist.",
+          "fr": "En 2014, il a reçu un Latin Grammy d’honneur, une première pour un Portugais.",
+          "pt": "Em 2014 recebeu um Grammy Latino de carreira, o primeiro para um português."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The voice of “Lisboa, Menina e Moça”, the first Portuguese to win a Latin Grammy.",
-          "fr": "La voix de « Lisboa, Menina e Moça », premier Portugais récompensé d’un Latin Grammy.",
-          "pt": "A voz de «Lisboa, Menina e Moça», o primeiro português a receber um Grammy Latino."
+          "en": "The voice of “Lisboa, Menina e Moça” and “Canoas do Tejo”.",
+          "fr": "La voix de « Lisboa, Menina e Moça » et de « Canoas do Tejo ».",
+          "pt": "A voz de «Lisboa, Menina e Moça» e de «Canoas do Tejo»."
         }
       }
     ],
@@ -2671,42 +2563,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese singer of protest songs against the dictatorship.",
-          "fr": "Un chanteur portugais de chansons engagées contre la dictature.",
-          "pt": "Um cantor português de intervenção contra a ditadura."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He died in the 1980s.",
-          "fr": "Il est mort dans les années 1980.",
-          "pt": "Morreu nos anos 80."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "One of his songs was broadcast as a signal for the Carnation Revolution.",
-          "fr": "L’une de ses chansons a servi de signal radio à la révolution des Œillets.",
-          "pt": "Uma das suas canções foi a senha na rádio para a Revolução dos Cravos."
+          "en": "He recorded “Cantigas do Maio” in France, at the Château d’Hérouville.",
+          "fr": "Il a enregistré « Cantigas do Maio » en France, au château d’Hérouville.",
+          "pt": "Gravou «Cantigas do Maio» em França, no castelo de Hérouville."
         }
       },
       {
         "text": {
-          "en": "Born in Aveiro, he began with Coimbra fado, then wrote “Venham Mais Cinco”.",
-          "fr": "Né à Aveiro, il a débuté dans le fado de Coimbra, puis écrit « Venham Mais Cinco ».",
-          "pt": "Nascido em Aveiro, começou no fado de Coimbra e depois escreveu «Venham Mais Cinco»."
+          "en": "A schoolteacher, he was jailed by the PIDE at Caxias in 1973.",
+          "fr": "Professeur de lycée, il a été emprisonné par la PIDE à Caxias en 1973.",
+          "pt": "Professor do liceu, foi preso pela PIDE em Caxias em 1973."
+        }
+      },
+      {
+        "text": {
+          "en": "He died in Setúbal in 1987, of motor neurone disease.",
+          "fr": "Il est mort en 1987 à Setúbal, emporté par la maladie de Charcot.",
+          "pt": "Morreu em Setúbal em 1987, vítima de esclerose lateral amiotrófica."
+        }
+      },
+      {
+        "text": {
+          "en": "He began in Coimbra fado and wrote “Venham Mais Cinco”.",
+          "fr": "Il a débuté dans le fado de Coimbra et écrit « Venham Mais Cinco ».",
+          "pt": "Começou no fado de Coimbra e escreveu «Venham Mais Cinco»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "He wrote and sang “Grândola, Vila Morena”.",
-          "fr": "Il a écrit et chanté « Grândola, Vila Morena ».",
-          "pt": "Escreveu e cantou «Grândola, Vila Morena»."
+          "en": "He wrote “Grândola, Vila Morena”, the signal for the Carnation Revolution.",
+          "fr": "Il a écrit « Grândola, Vila Morena », signal de la révolution des Œillets.",
+          "pt": "Escreveu «Grândola, Vila Morena», a senha da Revolução dos Cravos."
         }
       }
     ],
@@ -2745,42 +2634,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese comedian who became famous in the 2000s.",
-          "fr": "Un humoriste portugais devenu célèbre dans les années 2000.",
-          "pt": "Um humorista português que ficou famoso nos anos 2000."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He was one of the four members of Gato Fedorento.",
-          "fr": "Il faisait partie des quatre membres de Gato Fedorento.",
-          "pt": "Foi um dos quatro elementos dos Gato Fedorento."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He hosts SIC’s satire show “Isto É Gozar com Quem Trabalha”.",
-          "fr": "Il anime l’émission satirique « Isto É Gozar com Quem Trabalha » sur SIC.",
-          "pt": "Apresenta o programa satírico «Isto É Gozar com Quem Trabalha», na SIC."
+          "en": "He writes the “Boca do Inferno” column in the magazine Visão.",
+          "fr": "Il signe la chronique « Boca do Inferno » dans le magazine Visão.",
+          "pt": "Assina a crónica «Boca do Inferno» na revista Visão."
         }
       },
       {
         "text": {
-          "en": "His radio sketches, “Mixórdia de Temáticas”, ran for years on Rádio Comercial.",
-          "fr": "Ses sketchs radio « Mixórdia de Temáticas » ont duré des années sur Rádio Comercial.",
-          "pt": "Os seus sketches «Mixórdia de Temáticas» passaram anos na Rádio Comercial."
+          "en": "In 2009 he and his partners lampooned the election campaign in “Esmiúça os Sufrágios”.",
+          "fr": "En 2009, avec ses complices, il a parodié la campagne électorale dans « Esmiúça os Sufrágios ».",
+          "pt": "Em 2009, com os parceiros, parodiou a campanha eleitoral no «Esmiúça os Sufrágios»."
+        }
+      },
+      {
+        "text": {
+          "en": "His “Mixórdia de Temáticas” sketches ran for years on Rádio Comercial.",
+          "fr": "Ses sketchs « Mixórdia de Temáticas » ont duré des années sur Rádio Comercial.",
+          "pt": "A «Mixórdia de Temáticas» durou anos na Rádio Comercial."
+        }
+      },
+      {
+        "text": {
+          "en": "He hosts the satirical show “Isto É Gozar com Quem Trabalha” on SIC.",
+          "fr": "Il anime sur SIC l’émission satirique « Isto É Gozar com Quem Trabalha ».",
+          "pt": "Apresenta na SIC o programa satírico «Isto É Gozar com Quem Trabalha»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Gato Fedorento’s best-known face, and a devoted Benfica fan.",
+          "en": "The best-known face of Gato Fedorento, a devoted Benfica fan.",
           "fr": "Le visage le plus connu de Gato Fedorento, grand supporter de Benfica.",
-          "pt": "A cara mais conhecida dos Gato Fedorento e benfiquista ferrenho."
+          "pt": "A cara mais conhecida dos Gato Fedorento, grande adepto do Benfica."
         }
       }
     ],
@@ -2819,42 +2705,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese Olympic champion in athletics.",
-          "fr": "Un champion olympique portugais d’athlétisme.",
-          "pt": "Um campeão olímpico português de atletismo."
+          "en": "He won the European outdoor title in Berlin in 2018.",
+          "fr": "Il a été sacré champion d’Europe en plein air à Berlin, en 2018.",
+          "pt": "Foi campeão da Europa ao ar livre em Berlim, em 2018."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "A jumper.",
-          "fr": "Un sauteur.",
-          "pt": "Um saltador."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He was born in Côte d’Ivoire, to Cape Verdean parents.",
-          "fr": "Il est né en Côte d’Ivoire, de parents cap-verdiens.",
-          "pt": "Nasceu na Costa do Marfim, filho de pais cabo-verdianos."
+          "en": "Born in Abidjan to Cape Verdean parents, he came to Portugal as a child.",
+          "fr": "Né à Abidjan de parents cap-verdiens, il est arrivé au Portugal enfant.",
+          "pt": "Nascido em Abidjan, de pais cabo-verdianos, veio para Portugal em criança."
         }
       },
       {
         "text": {
           "en": "He became world champion in Osaka in 2007.",
-          "fr": "Il a été sacré champion du monde à Osaka en 2007.",
+          "fr": "Il a été sacré champion du monde à Osaka, en 2007.",
           "pt": "Sagrou-se campeão do mundo em Osaka, em 2007."
+        }
+      },
+      {
+        "text": {
+          "en": "This triple jumper was the star of Portuguese athletics in the 2000s.",
+          "fr": "Ce triple sauteur a été la star de l’athlétisme portugais des années 2000.",
+          "pt": "Este triplista foi a estrela do atletismo português nos anos 2000."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Portugal’s Olympic triple-jump champion of Beijing 2008.",
-          "fr": "Le champion olympique portugais du triple saut à Pékin en 2008.",
-          "pt": "O campeão olímpico português do triplo salto em Pequim 2008."
+          "en": "The Portuguese who became Olympic champion in Beijing in 2008, at 17.67 m.",
+          "fr": "Le Portugais sacré champion olympique à Pékin en 2008, à 17,67 m.",
+          "pt": "O português que se sagrou campeão olímpico em Pequim, em 2008, com 17,67 m."
         }
       }
     ],
@@ -2893,34 +2776,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese singer who released records in the 1980s.",
-          "fr": "Un chanteur portugais qui a sorti des disques dans les années 1980.",
-          "pt": "Um cantor português que lançou discos nos anos 80."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He died in the 1980s.",
-          "fr": "Il est mort dans les années 1980.",
-          "pt": "Morreu nos anos 80."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He was a barber before he was a singer.",
-          "fr": "Il était barbier avant d’être chanteur.",
-          "pt": "Era barbeiro antes de ser cantor."
+          "en": "Born near Braga, in Amares, he lived in London and Amsterdam before his break.",
+          "fr": "Né près de Braga, à Amares, il a vécu à Londres et à Amsterdam avant de percer.",
+          "pt": "Nascido em Amares, perto de Braga, viveu em Londres e Amesterdão antes de vingar."
         }
       },
       {
         "text": {
-          "en": "A flamboyant beard and outfits; he died in 1984, aged 39.",
-          "fr": "Barbe et tenues extravagantes ; il est mort en 1984, à 39 ans.",
-          "pt": "Barba e roupas extravagantes; morreu em 1984, aos 39 anos."
+          "en": "A barber in Lisbon, he opened one of the city’s first unisex salons.",
+          "fr": "Barbier à Lisbonne, il y a ouvert l’un des premiers salons de coiffure unisexes.",
+          "pt": "Barbeiro em Lisboa, abriu um dos primeiros salões unissexo da cidade."
+        }
+      },
+      {
+        "text": {
+          "en": "A film about his life came out in 2019, with Sérgio Praia in the lead.",
+          "fr": "Un film sur sa vie est sorti en 2019, avec Sérgio Praia dans le rôle principal.",
+          "pt": "Um filme sobre a sua vida estreou em 2019, com Sérgio Praia como protagonista."
+        }
+      },
+      {
+        "text": {
+          "en": "Bearded and flamboyantly dressed, he died in 1984, aged 39.",
+          "fr": "Barbe et tenues extravagantes, il est mort en 1984, à 39 ans.",
+          "pt": "De barba e roupas extravagantes, morreu em 1984, aos 39 anos."
         }
       },
       {
@@ -2967,40 +2847,37 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An England striker who became a TV football presenter or pundit.",
-          "fr": "Un attaquant anglais devenu présentateur ou consultant football à la télévision.",
-          "pt": "Um avançado inglês que se tornou apresentador ou comentador de futebol na televisão."
+          "en": "He ended his career in Japan, at Nagoya Grampus Eight.",
+          "fr": "Il a fini sa carrière au Japon, chez Nagoya Grampus Eight.",
+          "pt": "Terminou a carreira no Japão, no Nagoya Grampus Eight."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "He scored for England at a World Cup.",
-          "fr": "Il a marqué pour l’Angleterre en Coupe du monde.",
-          "pt": "Marcou pela Inglaterra num Mundial."
+          "en": "At Barcelona he scored a hat-trick against Real Madrid in 1987.",
+          "fr": "Au Barça, il a marqué un triplé contre le Real Madrid en 1987.",
+          "pt": "No Barcelona marcou um hat-trick ao Real Madrid em 1987."
         }
       },
       {
-        "strikes": 2,
         "text": {
-          "en": "He was never once booked in his whole career.",
-          "fr": "Il n’a jamais reçu un seul carton de toute sa carrière.",
+          "en": "He never received a single booking in his whole career.",
+          "fr": "Il n’a jamais reçu le moindre carton de toute sa carrière.",
           "pt": "Nunca viu um único cartão em toda a carreira."
         }
       },
       {
         "text": {
-          "en": "Leicester-born, he played for Everton, Barcelona and Tottenham.",
-          "fr": "Né à Leicester, il a joué à Everton, au Barça et à Tottenham.",
-          "pt": "Nascido em Leicester, jogou no Everton, no Barcelona e no Tottenham."
+          "en": "He has fronted the Walkers crisps adverts since 1995.",
+          "fr": "Il vante depuis 1995 les chips Walkers dans des publicités.",
+          "pt": "Desde 1995 é o rosto dos anúncios das batatas fritas Walkers."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Golden Boot of the 1986 World Cup, long-time host of “Match of the Day”.",
+          "en": "Golden Boot at the 1986 World Cup, long-time host of “Match of the Day”.",
           "fr": "Meilleur buteur du Mondial 1986, longtemps présentateur de « Match of the Day ».",
           "pt": "Melhor marcador do Mundial de 1986, durante anos apresentador do «Match of the Day»."
         }
@@ -3041,42 +2918,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A presenter of the BBC motoring show “Top Gear”.",
-          "fr": "Un présentateur de l’émission automobile de la BBC « Top Gear ».",
-          "pt": "Um apresentador do programa de automóveis da BBC «Top Gear»."
+          "en": "Born in Doncaster, he began on local papers before writing about cars for the Sunday Times.",
+          "fr": "Né à Doncaster, il a débuté dans la presse locale avant de chroniquer l’auto au Sunday Times.",
+          "pt": "Nascido em Doncaster, começou na imprensa local antes de escrever sobre carros no Sunday Times."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "He went on to front Amazon’s “The Grand Tour”.",
-          "fr": "Il a ensuite animé « The Grand Tour » sur Amazon.",
-          "pt": "Depois apresentou «The Grand Tour», na Amazon."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He has a hit show about running his own farm.",
-          "fr": "Il a une émission à succès sur la gestion de sa propre ferme.",
-          "pt": "Tem um programa de sucesso sobre a gestão da sua própria quinta."
+          "en": "Since 2018 he has hosted the British “Who Wants to Be a Millionaire?”.",
+          "fr": "Depuis 2018, il présente la version britannique de « Qui veut gagner des millions ? ».",
+          "pt": "Desde 2018 apresenta a versão britânica de «Quem Quer Ser Milionário?»."
         }
       },
       {
         "text": {
           "en": "The BBC dropped him in 2015 after a fracas with a producer.",
           "fr": "La BBC l’a écarté en 2015 après une altercation avec un producteur.",
-          "pt": "A BBC dispensou-o em 2015 depois de uma altercação com um produtor."
+          "pt": "A BBC afastou-o em 2015 depois de uma agressão a um produtor."
+        }
+      },
+      {
+        "text": {
+          "en": "He runs his Diddly Squat farm in front of Amazon’s cameras.",
+          "fr": "Il exploite sa ferme de Diddly Squat devant les caméras d’Amazon.",
+          "pt": "Gere a quinta Diddly Squat diante das câmaras da Amazon."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The tallest of the Top Gear trio, owner of the Diddly Squat farm shop.",
-          "fr": "Le plus grand du trio de « Top Gear », patron de la ferme Diddly Squat.",
-          "pt": "O mais alto do trio do «Top Gear», dono da quinta Diddly Squat."
+          "en": "The tall one on “Top Gear”, with Richard Hammond and James May.",
+          "fr": "Le grand gaillard de « Top Gear », avec Richard Hammond et James May.",
+          "pt": "O grandalhão do «Top Gear», com Richard Hammond e James May."
         }
       }
     ],
@@ -3115,23 +2989,27 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A judge on a British TV talent show.",
-          "fr": "Un juré d’un télé-crochet britannique.",
-          "pt": "Um jurado de um concurso de talentos britânico."
+          "en": "Starting in EMI’s post room, he turned Robson & Jerome into chart-toppers.",
+          "fr": "Parti du service courrier d’EMI, il a fait de Robson & Jerome des stars du disque.",
+          "pt": "Começou na sala de correio da EMI e fez de Robson & Jerome estrelas das tabelas."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "He is English.",
-          "fr": "Il est anglais.",
-          "pt": "É inglês."
+          "en": "His record label is called Syco.",
+          "fr": "Sa maison de disques s’appelle Syco.",
+          "pt": "A sua editora discográfica chama-se Syco."
         }
       },
       {
-        "strikes": 2,
+        "text": {
+          "en": "On “American Idol” he was the panel’s villain, beside Paula Abdul.",
+          "fr": "Juré d’« American Idol », il était le méchant du jury face à Paula Abdul.",
+          "pt": "No «American Idol» era o mau do júri, ao lado de Paula Abdul."
+        }
+      },
+      {
         "text": {
           "en": "He created “The X Factor” and the “Got Talent” shows.",
           "fr": "Il a créé « The X Factor » et les émissions « Got Talent ».",
@@ -3139,18 +3017,11 @@
         }
       },
       {
-        "text": {
-          "en": "Famous for brutal put-downs on “Pop Idol” and “American Idol”.",
-          "fr": "Célèbre pour ses verdicts assassins dans « Pop Idol » et « American Idol ».",
-          "pt": "Famoso pelas críticas arrasadoras no «Pop Idol» e no «American Idol»."
-        }
-      },
-      {
         "photo": true,
         "text": {
-          "en": "The record boss whose label signed One Direction.",
-          "fr": "Le patron de maison de disques qui a signé One Direction.",
-          "pt": "O patrão discográfico cuja editora contratou os One Direction."
+          "en": "The brutal judge with the high-waisted trousers, who put One Direction together.",
+          "fr": "Le juré aux verdicts assassins et au pantalon remonté, qui a formé One Direction.",
+          "pt": "O jurado das críticas cruéis e das calças subidas, que formou os One Direction."
         }
       }
     ],
@@ -3189,42 +3060,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A judge on “The Great British Bake Off”.",
-          "fr": "Un juré du « Meilleur Pâtissier » britannique, « The Great British Bake Off ».",
-          "pt": "Um jurado do «The Great British Bake Off»."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Born in the 1930s or 1940s.",
-          "fr": "Né dans les années 1930 ou 1940.",
-          "pt": "Nasceu nos anos 30 ou 40."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "She judged the first seven series, on the BBC.",
-          "fr": "Elle a jugé les sept premières saisons, sur la BBC.",
-          "pt": "Foi jurada das sete primeiras temporadas, na BBC."
+          "en": "Struck by polio at 13, she later trained at the Cordon Bleu in Paris.",
+          "fr": "Atteinte de la polio à 13 ans, elle a ensuite étudié au Cordon Bleu à Paris.",
+          "pt": "Teve poliomielite aos 13 anos e mais tarde estudou no Cordon Bleu, em Paris."
         }
       },
       {
         "text": {
-          "en": "Her cakes and sponges have taught Britain to bake for over half a century.",
-          "fr": "Ses gâteaux apprennent la pâtisserie aux Britanniques depuis plus d’un demi-siècle.",
-          "pt": "Os seus bolos ensinam os britânicos a fazer pastelaria há mais de meio século."
+          "en": "She wrote several cookbooks for the Aga cast-iron range.",
+          "fr": "Elle a écrit plusieurs livres de recettes pour l’Aga, la cuisinière en fonte.",
+          "pt": "Escreveu vários livros de receitas para o fogão de ferro fundido Aga."
+        }
+      },
+      {
+        "text": {
+          "en": "She left Bake Off in 2016 when the show moved from the BBC to Channel 4.",
+          "fr": "Elle a quitté Bake Off en 2016, quand l’émission a quitté la BBC pour Channel 4.",
+          "pt": "Saiu do Bake Off em 2016, quando o programa trocou a BBC pelo Channel 4."
+        }
+      },
+      {
+        "text": {
+          "en": "Her books have taught Britain to bake for more than fifty years.",
+          "fr": "Ses livres apprennent la pâtisserie aux Britanniques depuis plus de cinquante ans.",
+          "pt": "Os seus livros ensinam os britânicos a fazer bolos há mais de cinquenta anos."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The original queen of the Bake Off tent, beside Paul Hollywood.",
-          "fr": "La reine historique du chapiteau de Bake Off, aux côtés de Paul Hollywood.",
-          "pt": "A rainha original da tenda do Bake Off, ao lado de Paul Hollywood."
+          "en": "The grande dame of “The Great British Bake Off”, scourge of the soggy bottom.",
+          "fr": "La grande dame de « The Great British Bake Off », ennemie des fonds détrempés.",
+          "pt": "A grande dama do «The Great British Bake Off», inimiga das bases encharcadas."
         }
       }
     ],
@@ -3263,42 +3131,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A British TV cook, a woman.",
-          "fr": "Une cuisinière de la télévision britannique.",
-          "pt": "Uma cozinheira da televisão britânica."
+          "en": "An Oxford graduate, she was deputy literary editor of the Sunday Times.",
+          "fr": "Diplômée d’Oxford, elle a été rédactrice adjointe des pages livres du Sunday Times.",
+          "pt": "Formada em Oxford, foi editora literária adjunta do Sunday Times."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "She has never judged a TV baking contest.",
-          "fr": "Elle n’a jamais été jurée d’un concours de pâtisserie télévisé.",
-          "pt": "Nunca foi jurada de um concurso de pastelaria na televisão."
+          "en": "Her pronunciation of “microwave” went viral in 2020.",
+          "fr": "Sa prononciation de « microwave » a fait le tour d’internet en 2020.",
+          "pt": "A sua pronúncia de «microwave» tornou-se viral em 2020."
         }
       },
       {
-        "strikes": 2,
         "text": {
-          "en": "Her father was Chancellor of the Exchequer under Thatcher.",
-          "fr": "Son père a été ministre des Finances de Margaret Thatcher.",
+          "en": "Her father was Margaret Thatcher’s Chancellor of the Exchequer.",
+          "fr": "Son père a été chancelier de l’Échiquier de Margaret Thatcher.",
           "pt": "O pai foi ministro das Finanças de Margaret Thatcher."
         }
       },
       {
         "text": {
-          "en": "A former food journalist, known for sensual cooking and midnight fridge raids.",
-          "fr": "Ex-journaliste culinaire, connue pour sa cuisine sensuelle et ses razzias nocturnes dans le frigo.",
-          "pt": "Ex-jornalista de gastronomia, conhecida pela cozinha sensual e pelos assaltos noturnos ao frigorífico."
+          "en": "A TV cook known for indulgent food and midnight raids on the fridge.",
+          "fr": "Cuisinière télé connue pour ses plats gourmands et ses razzias nocturnes dans le frigo.",
+          "pt": "Cozinheira televisiva conhecida pela comida gulosa e pelas incursões noturnas ao frigorífico."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Author of “How to Eat” and “How to Be a Domestic Goddess”.",
+          "en": "The author of “How to Eat” and “How to Be a Domestic Goddess”.",
           "fr": "L’autrice de « How to Eat » et « How to Be a Domestic Goddess ».",
-          "pt": "Autora de «How to Eat» e «How to Be a Domestic Goddess»."
+          "pt": "A autora de «How to Eat» e «How to Be a Domestic Goddess»."
         }
       }
     ],
@@ -3337,42 +3202,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A British comedian on TV since the 1980s.",
-          "fr": "Un humoriste britannique à la télévision depuis les années 1980.",
-          "pt": "Um humorista britânico na televisão desde os anos 80."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He made his name in a famous comedy double act.",
-          "fr": "Il s’est fait un nom dans un célèbre duo comique.",
-          "pt": "Fez nome num famoso dueto cómico."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He was the original host of a long-running BBC panel quiz.",
-          "fr": "Il a été le premier animateur d’un jeu-débat de la BBC resté longtemps à l’antenne.",
-          "pt": "Foi o primeiro apresentador de um longo concurso de painel da BBC."
+          "en": "He played the Master of Lake-town in Peter Jackson’s “The Hobbit”.",
+          "fr": "Il a joué le maître de Lacville dans « Le Hobbit » de Peter Jackson.",
+          "pt": "Fez de Senhor da Cidade do Lago em «O Hobbit», de Peter Jackson."
         }
       },
       {
         "text": {
-          "en": "He narrated the Harry Potter audiobooks in Britain and played Oscar Wilde on film.",
-          "fr": "Il a lu les livres audio d’Harry Potter au Royaume-Uni et incarné Oscar Wilde au cinéma.",
-          "pt": "Leu os audiolivros de Harry Potter no Reino Unido e interpretou Oscar Wilde no cinema."
+          "en": "He played Oscar Wilde on screen in 1997.",
+          "fr": "Il a incarné Oscar Wilde au cinéma en 1997.",
+          "pt": "Interpretou Oscar Wilde no cinema em 1997."
+        }
+      },
+      {
+        "text": {
+          "en": "He reads all seven Harry Potter audiobooks in the UK.",
+          "fr": "Il a lu les sept Harry Potter en livres audio au Royaume-Uni.",
+          "pt": "Leu os sete Harry Potter em audiolivro no Reino Unido."
+        }
+      },
+      {
+        "text": {
+          "en": "He hosted the BBC quiz “QI” from 2003 to 2016.",
+          "fr": "Il a présenté le jeu « QI » sur la BBC, de 2003 à 2016.",
+          "pt": "Apresentou o concurso «QI» na BBC de 2003 a 2016."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Jeeves to Hugh Laurie’s Wooster, and the first host of “QI”.",
-          "fr": "Le Jeeves du Wooster de Hugh Laurie, et le premier animateur de « QI ».",
-          "pt": "O Jeeves do Wooster de Hugh Laurie e o primeiro apresentador do «QI»."
+          "en": "Jeeves to Hugh Laurie’s Wooster, his lifelong comedy partner.",
+          "fr": "Le Jeeves du Wooster de Hugh Laurie, son complice de toujours.",
+          "pt": "O Jeeves do Wooster de Hugh Laurie, o seu parceiro de sempre."
         }
       }
     ],
@@ -3411,42 +3273,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A British long-distance runner.",
-          "fr": "Un coureur de fond britannique.",
-          "pt": "Um corredor de fundo britânico."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Never an Olympic champion.",
-          "fr": "Jamais champion olympique.",
-          "pt": "Nunca foi campeão olímpico."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Her marathon world record stood for sixteen years.",
-          "fr": "Son record du monde du marathon a tenu seize ans.",
-          "pt": "O seu recorde mundial da maratona durou dezasseis anos."
+          "en": "She won the New York City Marathon three times.",
+          "fr": "Elle a gagné trois fois le marathon de New York.",
+          "pt": "Ganhou três vezes a maratona de Nova Iorque."
         }
       },
       {
         "text": {
-          "en": "She stopped for a roadside toilet break in the 2005 London Marathon, and still won.",
-          "fr": "Elle s’est arrêtée pour un besoin pressant au bord de la route au marathon de Londres 2005, et a gagné.",
-          "pt": "Parou à beira da estrada para uma necessidade na Maratona de Londres de 2005 e mesmo assim ganhou."
+          "en": "At the 2004 Athens Olympics she dropped out of the marathon in tears.",
+          "fr": "Aux Jeux d’Athènes en 2004, elle a abandonné le marathon en larmes.",
+          "pt": "Nos Jogos de Atenas, em 2004, desistiu da maratona em lágrimas."
+        }
+      },
+      {
+        "text": {
+          "en": "She was world marathon champion in Helsinki in 2005.",
+          "fr": "Elle a été championne du monde du marathon à Helsinki, en 2005.",
+          "pt": "Foi campeã do mundo da maratona em Helsínquia, em 2005."
+        }
+      },
+      {
+        "text": {
+          "en": "At the 2005 London Marathon she stopped at the roadside to relieve herself, and still won.",
+          "fr": "En 2005 à Londres, elle s’est arrêtée au bord de la route pour un besoin pressant, et a gagné.",
+          "pt": "Na maratona de Londres de 2005 parou na berma para uma necessidade urgente, e ganhou."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "2:15:25, the women’s marathon record she set in London in 2003.",
-          "fr": "2 h 15 min 25 s, le record du marathon féminin qu’elle a établi à Londres en 2003.",
-          "pt": "2:15:25, o recorde da maratona feminina que bateu em Londres em 2003."
+          "en": "2:15:25 — her marathon world record, set in London in 2003.",
+          "fr": "2 h 15 min 25 s : son record du monde du marathon, établi à Londres en 2003.",
+          "pt": "2h15m25s: o seu recorde do mundo da maratona, em Londres, em 2003."
         }
       }
     ],
@@ -3485,42 +3344,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A British Olympic champion at London 2012.",
-          "fr": "Un champion olympique britannique des Jeux de Londres 2012.",
-          "pt": "Um campeão olímpico britânico em Londres 2012."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Jumping is part of the event that won this athlete gold.",
-          "fr": "Le saut fait partie de l’épreuve qui a valu l’or à ce champion.",
-          "pt": "Saltar faz parte da prova que deu o ouro a este atleta."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Her event has seven disciplines, spread over two days.",
-          "fr": "Son épreuve compte sept disciplines, sur deux jours.",
-          "pt": "A sua prova tem sete disciplinas, ao longo de dois dias."
+          "en": "World champion in Beijing in 2015, a year after giving birth to her son.",
+          "fr": "Championne du monde à Pékin en 2015, un an après la naissance de son fils.",
+          "pt": "Campeã do mundo em Pequim em 2015, um ano depois de ser mãe."
         }
       },
       {
         "text": {
-          "en": "From Sheffield, she was the face on the London 2012 posters.",
+          "en": "She missed the 2008 Beijing Olympics with stress fractures in her foot.",
+          "fr": "Elle a manqué les Jeux de Pékin 2008, à cause de fractures de fatigue au pied.",
+          "pt": "Falhou os Jogos de Pequim 2008 por fraturas de stress no pé."
+        }
+      },
+      {
+        "text": {
+          "en": "After silver in Rio in 2016, she retired straight away.",
+          "fr": "Médaillée d’argent à Rio en 2016, elle a pris sa retraite dans la foulée.",
+          "pt": "Prata no Rio em 2016, retirou-se logo a seguir."
+        }
+      },
+      {
+        "text": {
+          "en": "From Sheffield, she was the poster girl of London 2012.",
           "fr": "Originaire de Sheffield, elle était le visage des affiches de Londres 2012.",
-          "pt": "Natural de Sheffield, era a cara dos cartazes de Londres 2012."
+          "pt": "Natural de Sheffield, foi a cara dos cartazes de Londres 2012."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The London 2012 heptathlon champion, now a Dame.",
-          "fr": "La championne olympique de l’heptathlon à Londres en 2012, anoblie depuis.",
-          "pt": "A campeã olímpica do heptatlo em Londres 2012, hoje Dame."
+          "en": "The heptathlon Olympic champion at London 2012.",
+          "fr": "La championne olympique de l’heptathlon à Londres en 2012.",
+          "pt": "A campeã olímpica do heptatlo em Londres 2012."
         }
       }
     ],
@@ -3559,42 +3415,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A British TV presenter who died in the 2010s.",
-          "fr": "Un animateur de la télévision britannique mort dans les années 2010.",
-          "pt": "Um apresentador da televisão britânica que morreu na década de 2010."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Born in England.",
-          "fr": "Né en Angleterre.",
-          "pt": "Nasceu em Inglaterra."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He co-hosted a BBC ballroom dancing show into his eighties.",
-          "fr": "Il a coanimé une émission de danse de salon de la BBC passé quatre-vingts ans.",
-          "pt": "Co-apresentou um programa de dança de salão da BBC já depois dos oitenta anos."
+          "en": "In 1958 he was hosting “Sunday Night at the London Palladium”.",
+          "fr": "En 1958, il présentait « Sunday Night at the London Palladium ».",
+          "pt": "Em 1958 apresentava o «Sunday Night at the London Palladium»."
         }
       },
       {
         "text": {
-          "en": "“Nice to see you, to see you… nice!”, and “The Generation Game”.",
-          "fr": "« Nice to see you, to see you… nice! », et « The Generation Game ».",
-          "pt": "«Nice to see you, to see you… nice!» e «The Generation Game»."
+          "en": "He was knighted in 2011, at the age of 83.",
+          "fr": "Il a été fait chevalier en 2011, à 83 ans.",
+          "pt": "Foi feito cavaleiro em 2011, aos 83 anos."
+        }
+      },
+      {
+        "text": {
+          "en": "He co-hosted “Strictly Come Dancing” from 2004 to 2013, until he was 85.",
+          "fr": "Il a coanimé « Strictly Come Dancing » de 2004 à 2013, jusqu’à 85 ans.",
+          "pt": "Coapresentou o «Strictly Come Dancing» de 2004 a 2013, até aos 85 anos."
+        }
+      },
+      {
+        "text": {
+          "en": "He hosted “The Generation Game” and “Play Your Cards Right”.",
+          "fr": "Il a animé « The Generation Game » et « Play Your Cards Right ».",
+          "pt": "Apresentou «The Generation Game» e «Play Your Cards Right»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Strictly’s first host, and the “Didn’t he do well?” man of “Play Your Cards Right”.",
-          "fr": "Le premier animateur de « Strictly », et le « Didn’t he do well? » de « Play Your Cards Right ».",
-          "pt": "O primeiro apresentador do «Strictly» e o «Didn’t he do well?» do «Play Your Cards Right»."
+          "en": "“Nice to see you, to see you… nice!”",
+          "fr": "« Nice to see you, to see you… nice! »",
+          "pt": "«Nice to see you, to see you… nice!»"
         }
       }
     ],
@@ -3633,42 +3486,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A British TV cook, a woman.",
-          "fr": "Une cuisinière de la télévision britannique.",
-          "pt": "Uma cozinheira da televisão britânica."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "She has never judged a TV baking contest.",
-          "fr": "Elle n’a jamais été jurée d’un concours de pâtisserie télévisé.",
-          "pt": "Nunca foi jurada de um concurso de pastelaria na televisão."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "She has been teaching Britain to cook on TV since the 1970s.",
-          "fr": "Elle apprend à cuisiner aux Britanniques à la télévision depuis les années 1970.",
-          "pt": "Ensina os britânicos a cozinhar na televisão desde os anos 70."
+          "en": "She baked the cake on the cover of the Rolling Stones’ “Let It Bleed”.",
+          "fr": "Elle a cuisiné le gâteau de la pochette de « Let It Bleed », des Rolling Stones.",
+          "pt": "Fez o bolo da capa de «Let It Bleed», dos Rolling Stones."
         }
       },
       {
         "text": {
-          "en": "One TV recipe of hers could empty Britain’s shops of an ingredient overnight.",
-          "fr": "Une de ses recettes à la télé pouvait vider les rayons britanniques d’un ingrédient en une nuit.",
-          "pt": "Uma receita sua na televisão podia esgotar um ingrediente nas lojas britânicas de um dia para o outro."
+          "en": "In 2005 she rallied the crowd at half-time: “Let’s be havin’ you!”",
+          "fr": "En 2005, elle a harangué le stade à la mi-temps : « Let’s be havin’ you! »",
+          "pt": "Em 2005 incitou o estádio ao intervalo: «Let’s be havin’ you!»"
+        }
+      },
+      {
+        "text": {
+          "en": "She is a majority shareholder of Norwich City football club.",
+          "fr": "Elle est actionnaire majoritaire du club de football de Norwich City.",
+          "pt": "É acionista maioritária do clube de futebol Norwich City."
+        }
+      },
+      {
+        "text": {
+          "en": "An ingredient she cooked on TV could vanish from the shelves overnight.",
+          "fr": "Un ingrédient qu’elle cuisinait à la télé pouvait disparaître des rayons en une nuit.",
+          "pt": "Um ingrediente que cozinhasse na televisão podia esgotar numa noite."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Majority shareholder of Norwich City, author of “How to Cook”.",
-          "fr": "Actionnaire majoritaire de Norwich City, autrice de « How to Cook ».",
-          "pt": "Acionista maioritária do Norwich City, autora de «How to Cook»."
+          "en": "The author of “How to Cook”, teaching Britain to cook since the 1970s.",
+          "fr": "L’autrice de « How to Cook », qui apprend la cuisine aux Britanniques depuis les années 1970.",
+          "pt": "A autora de «How to Cook», que ensina os britânicos a cozinhar desde os anos 70."
         }
       }
     ],
@@ -3707,42 +3557,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American baseball legend.",
-          "fr": "Une légende américaine du baseball.",
-          "pt": "Uma lenda americana do basebol."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He played for the New York Yankees.",
-          "fr": "Il a joué pour les Yankees de New York.",
-          "pt": "Jogou nos New York Yankees."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He started out as a pitcher for the Boston Red Sox.",
-          "fr": "Il a débuté comme lanceur chez les Red Sox de Boston.",
-          "pt": "Começou como lançador nos Boston Red Sox."
+          "en": "He grew up in a Baltimore reform school, where a brother taught him the game.",
+          "fr": "Il a grandi dans une école de redressement de Baltimore, où un religieux lui a appris le jeu.",
+          "pt": "Cresceu num reformatório de Baltimore, onde um religioso lhe ensinou o jogo."
         }
       },
       {
         "text": {
-          "en": "He hit 60 home runs in 1927, a record that stood for 34 years.",
-          "fr": "Il a frappé 60 home runs en 1927, un record qui a tenu 34 ans.",
-          "pt": "Bateu 60 home runs em 1927, um recorde que durou 34 anos."
+          "en": "Before he was a slugger, he won World Series as a pitcher in Boston.",
+          "fr": "Avant de frapper, il a gagné des Séries mondiales comme lanceur à Boston.",
+          "pt": "Antes de ser batedor, ganhou World Series como lançador em Boston."
+        }
+      },
+      {
+        "text": {
+          "en": "Yankee Stadium was nicknamed the house he built.",
+          "fr": "On a surnommé le Yankee Stadium « la maison qu’il a bâtie ».",
+          "pt": "O Yankee Stadium foi apelidado de «a casa que ele construiu»."
+        }
+      },
+      {
+        "text": {
+          "en": "60 home runs in 1927, 714 in his career: records that stood for decades.",
+          "fr": "60 home runs en 1927, 714 en carrière : des records qui ont tenu des décennies.",
+          "pt": "60 home runs em 1927 e 714 na carreira: recordes que duraram décadas."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "“The Sultan of Swat”, whose sale to New York cursed Boston for 86 years.",
-          "fr": "« The Sultan of Swat », dont la vente à New York a maudit Boston pendant 86 ans.",
-          "pt": "«The Sultan of Swat», cuja venda a Nova Iorque amaldiçoou Boston durante 86 anos."
+          "en": "“The Sultan of Swat”, whose sale to the Yankees supposedly cursed Boston for 86 years.",
+          "fr": "« The Sultan of Swat », dont la vente aux Yankees aurait maudit Boston pendant 86 ans.",
+          "pt": "«The Sultan of Swat», cuja venda aos Yankees terá amaldiçoado Boston durante 86 anos."
         }
       }
     ],
@@ -3781,42 +3628,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American football quarterback.",
-          "fr": "Un quarterback de football américain.",
-          "pt": "Um quarterback de futebol americano."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He won at least four Super Bowls.",
-          "fr": "Il a gagné au moins quatre Super Bowls.",
-          "pt": "Ganhou pelo menos quatro Super Bowls."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He kept playing until he was 45.",
-          "fr": "Il a joué jusqu’à 45 ans.",
-          "pt": "Jogou até aos 45 anos."
+          "en": "He was picked 199th, in the sixth round of the 2000 draft.",
+          "fr": "Il a été choisi en 199e position, au sixième tour de la draft 2000.",
+          "pt": "Foi escolhido em 199.º lugar, na sexta ronda do draft de 2000."
         }
       },
       {
         "text": {
-          "en": "Picked 199th in the 2000 draft, he won six Super Bowls with New England.",
-          "fr": "Choisi en 199e position à la draft 2000, il a gagné six Super Bowls avec New England.",
-          "pt": "Escolhido em 199.º no draft de 2000, ganhou seis Super Bowls com os New England."
+          "en": "He was suspended for four games over the deflated-balls affair.",
+          "fr": "Il a été suspendu quatre matchs pour l’affaire des ballons dégonflés.",
+          "pt": "Foi suspenso quatro jogos no caso das bolas esvaziadas."
+        }
+      },
+      {
+        "text": {
+          "en": "A University of Michigan alumnus, he played until he was 45.",
+          "fr": "Passé par l’université du Michigan, il a joué jusqu’à 45 ans.",
+          "pt": "Formado na Universidade do Michigan, jogou até aos 45 anos."
+        }
+      },
+      {
+        "text": {
+          "en": "He won six Super Bowls with the New England Patriots.",
+          "fr": "Il a gagné six Super Bowls avec les Patriots de New England.",
+          "pt": "Ganhou seis Super Bowls com os New England Patriots."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Seven Super Bowl rings, the last one with Tampa Bay.",
-          "fr": "Sept bagues de Super Bowl, la dernière avec Tampa Bay.",
-          "pt": "Sete anéis de Super Bowl, o último com os Tampa Bay."
+          "en": "Seven Super Bowl rings, the last with Tampa Bay in 2021.",
+          "fr": "Sept bagues de Super Bowl, la dernière avec Tampa Bay en 2021.",
+          "pt": "Sete anéis de Super Bowl, o último com Tampa Bay em 2021."
         }
       }
     ],
@@ -3855,42 +3699,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American children’s TV host.",
-          "fr": "Un animateur américain d’émissions pour enfants.",
-          "pt": "Um apresentador americano de programas infantis."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He died in the early 2000s.",
-          "fr": "Il est mort au début des années 2000.",
-          "pt": "Morreu no início dos anos 2000."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He began every show by changing into a cardigan and sneakers.",
-          "fr": "Il commençait chaque émission en enfilant un gilet et des baskets.",
-          "pt": "Começava cada programa a vestir um casaco de malha e a calçar ténis."
+          "en": "An ordained Presbyterian minister, he saw children’s television as his ministry.",
+          "fr": "Pasteur presbytérien ordonné, il voyait la télévision pour enfants comme son ministère.",
+          "pt": "Pastor presbiteriano ordenado, via a televisão infantil como o seu ministério."
         }
       },
       {
         "text": {
-          "en": "In 1969 his testimony persuaded a US Senate committee to fund public TV.",
-          "fr": "En 1969, son témoignage a convaincu une commission du Sénat de financer la télévision publique.",
-          "pt": "Em 1969, o seu depoimento convenceu uma comissão do Senado a financiar a televisão pública."
+          "en": "The cardigans he wore on air were knitted by his mother.",
+          "fr": "Les gilets qu’il portait à l’antenne étaient tricotés par sa mère.",
+          "pt": "Os casacos de malha que usava no ecrã eram tricotados pela mãe."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1969 his testimony persuaded the Senate to fund public television.",
+          "fr": "En 1969, son témoignage a convaincu le Sénat de financer la télévision publique.",
+          "pt": "Em 1969, o seu testemunho convenceu o Senado a financiar a televisão pública."
+        }
+      },
+      {
+        "text": {
+          "en": "Tom Hanks played him on screen in 2019.",
+          "fr": "Tom Hanks l’a incarné au cinéma en 2019.",
+          "pt": "Tom Hanks interpretou-o no cinema em 2019."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "“Won’t you be my neighbor?”, he asked children for over thirty years.",
-          "fr": "« Won’t you be my neighbor? », demandait-il aux enfants depuis plus de trente ans.",
-          "pt": "«Won’t you be my neighbor?», perguntou às crianças durante mais de trinta anos."
+          "en": "“Won’t you be my neighbor?”, he sang, changing into cardigan and sneakers.",
+          "fr": "« Won’t you be my neighbor? », chantait-il en enfilant gilet et baskets.",
+          "pt": "«Won’t you be my neighbor?», cantava, a vestir o casaco e os ténis."
         }
       }
     ],
@@ -3929,42 +3770,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American TV host of cooking and home shows.",
-          "fr": "Une animatrice américaine d’émissions de cuisine et de maison.",
-          "pt": "Uma apresentadora americana de programas de culinária e de casa."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "She was born in the 1940s or later.",
-          "fr": "Elle est née dans les années 1940 ou après.",
-          "pt": "Nasceu nos anos 40 ou depois."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "She spent five months in prison in 2004–2005.",
-          "fr": "Elle a passé cinq mois en prison en 2004-2005.",
-          "pt": "Passou cinco meses na prisão em 2004–2005."
+          "en": "At 81 she was the cover star of the Sports Illustrated swimsuit issue.",
+          "fr": "À 81 ans, elle a fait la couverture du numéro maillots de bain de Sports Illustrated.",
+          "pt": "Aos 81 anos foi capa da edição de fatos de banho da Sports Illustrated."
         }
       },
       {
         "text": {
-          "en": "A former model and stockbroker who built an empire on homemaking.",
-          "fr": "Ancienne mannequin et agente de change, elle a bâti un empire sur l’art de tenir sa maison.",
-          "pt": "Ex-modelo e corretora da bolsa, construiu um império sobre a arte de cuidar da casa."
+          "en": "Her first book, “Entertaining”, in 1982, launched her hosting empire.",
+          "fr": "Son premier livre, « Entertaining », en 1982, a lancé son empire de l’art de recevoir.",
+          "pt": "O primeiro livro, «Entertaining», em 1982, lançou o seu império da arte de receber."
+        }
+      },
+      {
+        "text": {
+          "en": "She spent five months in prison in 2004–2005 after a stock-trading case.",
+          "fr": "Elle a passé cinq mois en prison en 2004-2005, après une affaire boursière.",
+          "pt": "Passou cinco meses na prisão em 2004-2005, por um caso na bolsa."
+        }
+      },
+      {
+        "text": {
+          "en": "Former model and stockbroker turned America’s queen of home and décor.",
+          "fr": "Ex-mannequin et ex-agente de change, reine américaine de la maison et de la déco.",
+          "pt": "Ex-modelo e ex-corretora, rainha americana da casa e da decoração."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Snoop Dogg’s cooking partner on TV, and founder of “Living” magazine.",
-          "fr": "La complice de Snoop Dogg en cuisine à la télé, fondatrice du magazine « Living ».",
-          "pt": "A parceira de cozinha de Snoop Dogg na televisão, fundadora da revista «Living»."
+          "en": "Snoop Dogg’s cooking partner, founder of the magazine “Living”.",
+          "fr": "La complice de Snoop Dogg en cuisine, fondatrice du magazine « Living ».",
+          "pt": "A parceira de cozinha de Snoop Dogg, fundadora da revista «Living»."
         }
       }
     ],
@@ -4003,42 +3841,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American late-night TV host.",
-          "fr": "Un animateur américain de talk-show de fin de soirée.",
-          "pt": "Um apresentador americano de talk-show da noite."
+          "en": "Before stardom he hosted the game show “Who Do You Trust?” on ABC.",
+          "fr": "Avant la gloire, il animait le jeu « Who Do You Trust? » sur ABC.",
+          "pt": "Antes da fama apresentava o concurso «Who Do You Trust?» na ABC."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "He hosted “The Tonight Show”.",
-          "fr": "Il a présenté « The Tonight Show ».",
-          "pt": "Apresentou o «The Tonight Show»."
+          "en": "He grew up in Nebraska and served in the Navy during the war.",
+          "fr": "Il a grandi dans le Nebraska et servi dans la marine pendant la guerre.",
+          "pt": "Cresceu no Nebraska e serviu na Marinha durante a guerra."
         }
       },
       {
-        "strikes": 2,
         "text": {
-          "en": "He hosted it for thirty years, from 1962 to 1992.",
-          "fr": "Il l’a présenté trente ans, de 1962 à 1992.",
-          "pt": "Apresentou-o durante trinta anos, de 1962 a 1992."
+          "en": "He played Carnac the Magnificent, a turbaned seer.",
+          "fr": "Il incarnait Carnac le Magnifique, devin coiffé d’un turban.",
+          "pt": "Fazia de Carnac, o Magnífico, um vidente de turbante."
         }
       },
       {
         "text": {
           "en": "His sidekick Ed McMahon introduced him every night.",
-          "fr": "Son acolyte Ed McMahon l’annonçait chaque soir.",
+          "fr": "Son acolyte Ed McMahon l’annonçait chaque soir sur le plateau.",
           "pt": "O seu parceiro Ed McMahon anunciava-o todas as noites."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "“The King of Late Night”, who played Carnac the Magnificent.",
-          "fr": "« Le roi de la fin de soirée », interprète de Carnac le Magnifique.",
-          "pt": "«O rei da noite», que interpretava Carnac, o Magnífico."
+          "en": "The “King of Late Night”, thirty years at the helm of “The Tonight Show”.",
+          "fr": "Le « roi de la fin de soirée », trente ans aux commandes du « Tonight Show ».",
+          "pt": "O «rei da noite», trinta anos ao leme do «Tonight Show»."
         }
       }
     ],
@@ -4077,42 +3912,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American country music star.",
-          "fr": "Une star américaine de la musique country.",
-          "pt": "Uma estrela americana da música country."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He became a star in the 1990s.",
-          "fr": "Il est devenu une star dans les années 1990.",
-          "pt": "Tornou-se uma estrela nos anos 90."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He is the best-selling solo artist in US history by album sales.",
-          "fr": "C’est l’artiste solo qui a vendu le plus d’albums de l’histoire aux États-Unis.",
-          "pt": "É o artista a solo com mais álbuns vendidos da história dos Estados Unidos."
+          "en": "He went to Oklahoma State on a javelin scholarship.",
+          "fr": "Il a étudié à Oklahoma State grâce à une bourse de lanceur de javelot.",
+          "pt": "Estudou em Oklahoma State com uma bolsa de lançador de dardo."
         }
       },
       {
         "text": {
-          "en": "He stepped away to raise his daughters, and married Trisha Yearwood.",
-          "fr": "Il s’est retiré pour élever ses filles, et a épousé Trisha Yearwood.",
-          "pt": "Afastou-se para criar as filhas e casou com Trisha Yearwood."
+          "en": "In 2014 his five planned Dublin concerts were cancelled over licensing.",
+          "fr": "En 2014, ses cinq concerts prévus à Dublin ont été annulés, faute d’autorisations.",
+          "pt": "Em 2014 os seus cinco concertos em Dublin foram cancelados por falta de licenças."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1999 he released an album as a fictional rocker, Chris Gaines.",
+          "fr": "En 1999, il a sorti un album dans la peau d’un rockeur fictif, Chris Gaines.",
+          "pt": "Em 1999 lançou um álbum na pele de um roqueiro fictício, Chris Gaines."
+        }
+      },
+      {
+        "text": {
+          "en": "The best-selling solo album artist in US history, married to Trisha Yearwood.",
+          "fr": "L’artiste solo aux plus fortes ventes d’albums aux États-Unis, mari de Trisha Yearwood.",
+          "pt": "O artista a solo com mais álbuns vendidos nos EUA, marido de Trisha Yearwood."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "“Friends in Low Places”, and an alter ego called Chris Gaines.",
-          "fr": "« Friends in Low Places », et un double nommé Chris Gaines.",
-          "pt": "«Friends in Low Places» e um alter ego chamado Chris Gaines."
+          "en": "The country star of “Friends in Low Places”, with headset mic and hat.",
+          "fr": "Le chanteur country de « Friends in Low Places », en micro-casque et chapeau.",
+          "pt": "A estrela country de «Friends in Low Places», de microfone de cabeça e chapéu."
         }
       }
     ],
@@ -4151,42 +3983,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American baseball legend.",
-          "fr": "Une légende américaine du baseball.",
-          "pt": "Uma lenda americana do basebol."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He was African American.",
-          "fr": "Il était afro-américain.",
-          "pt": "Era afro-americano."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He played for the Brooklyn Dodgers.",
-          "fr": "Il a joué pour les Dodgers de Brooklyn.",
-          "pt": "Jogou nos Brooklyn Dodgers."
+          "en": "An Army officer, he was acquitted in 1944 after refusing to move seats on a bus.",
+          "fr": "Officier de l’armée, il a été acquitté en 1944 après avoir refusé de changer de place dans un bus.",
+          "pt": "Oficial do Exército, foi absolvido em 1944 depois de se recusar a mudar de lugar num autocarro."
         }
       },
       {
         "text": {
-          "en": "Every major-league player wears his number 42 on 15 April.",
+          "en": "At UCLA he was the first to letter in four varsity sports.",
+          "fr": "À l’UCLA, il a été le premier à briller dans quatre sports universitaires.",
+          "pt": "Na UCLA foi o primeiro a distinguir-se em quatro modalidades."
+        }
+      },
+      {
+        "text": {
+          "en": "Branch Rickey signed him from the Kansas City Monarchs.",
+          "fr": "Branch Rickey est allé le chercher chez les Kansas City Monarchs.",
+          "pt": "Branch Rickey foi buscá-lo aos Kansas City Monarchs."
+        }
+      },
+      {
+        "text": {
+          "en": "Every 15 April, every major league player wears his number 42.",
           "fr": "Chaque 15 avril, tous les joueurs des ligues majeures portent son numéro 42.",
-          "pt": "Todos os 15 de abril, os jogadores das ligas principais vestem o seu número 42."
+          "pt": "Todos os 15 de abril, os jogadores das ligas principais usam o seu número 42."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "In 1947, the first Black player in modern Major League Baseball.",
-          "fr": "En 1947, le premier joueur noir de l’ère moderne des ligues majeures.",
-          "pt": "Em 1947, o primeiro jogador negro da era moderna da Major League Baseball."
+          "en": "In 1947 he broke baseball’s colour line with the Brooklyn Dodgers.",
+          "fr": "En 1947, il a brisé la barrière raciale du baseball avec les Dodgers de Brooklyn.",
+          "pt": "Em 1947 quebrou a barreira racial do basebol com os Brooklyn Dodgers."
         }
       }
     ],
@@ -4225,42 +4054,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A hero of the American Revolution.",
-          "fr": "Un héros de la révolution américaine.",
-          "pt": "Um herói da Revolução Americana."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He never became president.",
-          "fr": "Il n’est jamais devenu président.",
-          "pt": "Nunca chegou a presidente."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A silversmith by trade, in Boston.",
-          "fr": "Orfèvre de métier, à Boston.",
-          "pt": "Ourives de profissão, em Boston."
+          "en": "His mill rolled the copper that sheathed the hull of the USS Constitution.",
+          "fr": "Son atelier a laminé le cuivre qui a doublé la coque de l’USS Constitution.",
+          "pt": "A sua oficina laminou o cobre que forrou o casco do USS Constitution."
         }
       },
       {
         "text": {
-          "en": "A Longfellow poem made his horseback ride famous.",
-          "fr": "Un poème de Longfellow a rendu sa chevauchée célèbre.",
-          "pt": "Um poema de Longfellow tornou famosa a sua cavalgada."
+          "en": "His engraving of the 1770 Boston Massacre became Patriot propaganda.",
+          "fr": "Sa gravure du massacre de Boston, en 1770, a servi la propagande des insurgés.",
+          "pt": "A sua gravura do massacre de Boston, em 1770, serviu a propaganda dos revoltosos."
+        }
+      },
+      {
+        "text": {
+          "en": "A silversmith by trade, he took part in the Boston Tea Party.",
+          "fr": "Orfèvre de métier, il a pris part à la Boston Tea Party.",
+          "pt": "Ourives de profissão, participou na Boston Tea Party."
+        }
+      },
+      {
+        "text": {
+          "en": "“One if by land, two if by sea”: two lanterns sent him into the night.",
+          "fr": "« One if by land, two if by sea » : deux lanternes l’ont lancé dans la nuit.",
+          "pt": "«One if by land, two if by sea»: duas lanternas lançaram-no noite fora."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "His midnight ride of 18 April 1775 warned that British troops were coming.",
-          "fr": "Sa chevauchée nocturne du 18 avril 1775 a prévenu de l’arrivée des troupes britanniques.",
-          "pt": "A sua cavalgada noturna de 18 de abril de 1775 avisou que as tropas britânicas vinham aí."
+          "en": "His midnight ride in April 1775 warned that the British were coming.",
+          "fr": "Sa chevauchée de minuit, en avril 1775, a prévenu que les Anglais arrivaient.",
+          "pt": "A sua cavalgada da meia-noite, em abril de 1775, avisou que os ingleses vinham aí."
         }
       }
     ],
@@ -4299,27 +4125,24 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American TV news anchor.",
-          "fr": "Un présentateur de journal télévisé américain.",
-          "pt": "Um pivô de telejornal americano."
+          "en": "A United Press war correspondent, he covered the Nuremberg trials.",
+          "fr": "Correspondant de guerre pour United Press, il a couvert le procès de Nuremberg.",
+          "pt": "Correspondente de guerra da United Press, cobriu o julgamento de Nuremberga."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "He anchored the “CBS Evening News”.",
-          "fr": "Il a présenté le « CBS Evening News ».",
-          "pt": "Apresentou o «CBS Evening News»."
+          "en": "In 1968 his on-air verdict of stalemate in Vietnam reportedly shook Lyndon Johnson.",
+          "fr": "En 1968, son éditorial sur l’impasse au Vietnam aurait ébranlé Lyndon Johnson.",
+          "pt": "Em 1968, o seu editorial sobre o impasse no Vietname terá abalado Lyndon Johnson."
         }
       },
       {
-        "strikes": 2,
         "text": {
-          "en": "He anchored it from 1962 to 1981.",
-          "fr": "Il l’a présenté de 1962 à 1981.",
-          "pt": "Apresentou-o de 1962 a 1981."
+          "en": "He anchored the live coverage of the first Moon landing in 1969.",
+          "fr": "Il a commenté en direct le premier pas sur la Lune, en 1969.",
+          "pt": "Comentou em direto o primeiro passo na Lua, em 1969."
         }
       },
       {
@@ -4332,9 +4155,9 @@
       {
         "photo": true,
         "text": {
-          "en": "“The most trusted man in America”: “And that’s the way it is.”",
-          "fr": "« L’homme le plus digne de confiance d’Amérique » : « And that’s the way it is. »",
-          "pt": "«O homem mais digno de confiança da América»: «And that’s the way it is.»"
+          "en": "The anchor of the “CBS Evening News”: “And that’s the way it is.”",
+          "fr": "Le présentateur du « CBS Evening News » : « And that’s the way it is. »",
+          "pt": "O pivô do «CBS Evening News»: «And that’s the way it is.»"
         }
       }
     ],
@@ -4373,42 +4196,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A NASCAR Cup Series champion.",
-          "fr": "Un champion de NASCAR Cup Series.",
-          "pt": "Um campeão da NASCAR Cup Series."
+          "en": "Six of his seven titles came with Richard Childress’s team.",
+          "fr": "Six de ses sept titres ont été gagnés avec l’écurie de Richard Childress.",
+          "pt": "Seis dos seus sete títulos foram conquistados com a equipa de Richard Childress."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "He won seven Cup titles.",
-          "fr": "Il a remporté sept titres en Cup.",
-          "pt": "Ganhou sete títulos da Cup."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He died in a race crash in 2001.",
-          "fr": "Il s’est tué dans un accident de course en 2001.",
-          "pt": "Morreu num acidente em corrida em 2001."
+          "en": "Born in Kannapolis, he was the son of stock-car driver Ralph.",
+          "fr": "Né à Kannapolis, il est le fils d’un pilote de stock-car, Ralph.",
+          "pt": "Nascido em Kannapolis, era filho de um piloto de stock-car, Ralph."
         }
       },
       {
         "text": {
           "en": "He finally won the Daytona 500 in 1998, at his twentieth attempt.",
           "fr": "Il a enfin gagné les 500 miles de Daytona en 1998, à sa vingtième tentative.",
-          "pt": "Ganhou finalmente as 500 Milhas de Daytona em 1998, à vigésima tentativa."
+          "pt": "Venceu finalmente as 500 Milhas de Daytona em 1998, à vigésima tentativa."
+        }
+      },
+      {
+        "text": {
+          "en": "He was killed on the last lap of the 2001 Daytona 500.",
+          "fr": "Il s’est tué dans le dernier tour des 500 miles de Daytona, en 2001.",
+          "pt": "Morreu na última volta das 500 Milhas de Daytona de 2001."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "“The Intimidator” in the black No. 3, father of Dale Jr.",
-          "fr": "« The Intimidator », à la n° 3 noire, père de Dale Jr.",
-          "pt": "«The Intimidator», do n.º 3 preto, pai de Dale Jr."
+          "en": "“The Intimidator” in the black No. 3, Junior’s father.",
+          "fr": "« The Intimidator », la n° 3 noire, père de Junior.",
+          "pt": "«The Intimidator», o n.º 3 preto, pai de Junior."
         }
       }
     ],

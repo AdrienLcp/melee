@@ -380,6 +380,46 @@ stripped. A round stored in the old shape reads its one language in every
 locale (`withLocalizedFiveClues`). A buzz judged right records no line: the
 summit names the answer in the reader's language.
 
+## Step 7 — knowledge clues, hardest first ✅ 28/11/2026
+
+Adrien, 28/11: a clue that strikes a decoy is a clue that sorts, not one that
+teaches — _Lived in the 20th century_ existed only to rule Newton out — and a
+country always opening on its area and population was too dry to play. This
+step **supersedes the staircase of step 4** and the size and region rungs of
+step 1.
+
+- **The rule every ladder is written to**: each clue, on its own, names the
+  answer to whoever knows its fact. What makes clue 1 hard is how few people
+  know the fact, never that it is vague — a vague clue is a lottery, a precise
+  obscure one rewards the table's expert. Then strictly easier, clue 5 the
+  giveaway. All 360 written ladders were rewritten to it, `strikes` and
+  `STRUCK_BY_RUNG` deleted from the schema.
+- **A country climbs** a written fact (`five-clues-country.json`, 147 rows,
+  one per country the bank deals — a test holds that none is missing and that
+  no fact names the country, an accepted name, its capital or its cities in
+  any language), then its size **as a comparison**, its outline, its cities,
+  its flag and capital. A country without a written fact is not dealt.
+- **The comparison** (`comparison` clue) holds the country beside the one of
+  twenty well-known countries nearest in land (`COMPARISON_REFERENCES`,
+  never itself): Luxembourg beside Belgium, Spain beside France, Peru beside
+  South Africa. It travels as two ratios and the reference's name; each
+  screen prints _×1,1 superficie · ÷1,8 habitants_ in its locale, `÷` under
+  one because nobody reads ×0,33 as a third. A ratio needs no grammar where
+  _twice the size of_ would need each language's articles.
+- **The region rung is gone**, and with it the M49 ids in the protocol and the
+  27 region names in every dictionary; the written fact gives context better
+  than a region did.
+- **Decoys are the nearest capitals of the same M49 group, then continent**
+  (Peru: Ecuador, Bolivia, Colombia): plausible on the fact and the size, told
+  apart by the outline and the cities. The outline measure that served the
+  staircase (`scripts/outline-measure.ts`, the silhouettes' `outline` field)
+  is deleted.
+- **The pay stays 100, 80, 60, 40, 20.** Weighed against a harder first
+  clue: in `typed` a wrong guess costs only that clue, so daring early is
+  cheap and +25% is enough reward; in `choice` a blind pick on clue 1 is worth
+  25 on average, below the 60 a sure answer on clue 3 pays. A steeper top
+  would only pay luck more.
+
 ## How to tell it is done
 
 Muted, with `MAX_PLAYERS_PER_ROOM` seats at phone width and a paired wall:

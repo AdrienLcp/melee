@@ -14,21 +14,20 @@ import {
   FlagIcon,
   OutlineIcon,
   PictureIcon,
-  PlayersIcon,
-  WorldIcon
+  PlayersIcon
 } from '@/presentation/components/icons'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import './five-clues-ladder.sass'
 
-/** What every rung of a subject asks, vaguest first: a shut rung shows its kind's glyph, where it has one, before its clue opens. */
+/** What every rung of a subject asks, hardest first: a shut rung shows its kind's glyph, where it has one, before its clue opens. */
 const WRITTEN_RUNGS = ['text', 'text', 'text', 'text', 'text'] as const
 
 const RUNG_KINDS = {
   animal: WRITTEN_RUNGS,
   character: WRITTEN_RUNGS,
-  country: ['size', 'region', 'outline', 'cities', 'flag'],
+  country: ['text', 'comparison', 'outline', 'cities', 'flag'],
   film: WRITTEN_RUNGS,
   landmark: WRITTEN_RUNGS,
   person: WRITTEN_RUNGS
@@ -44,11 +43,10 @@ const RUNGS = ['first', 'second', 'third', 'fourth', 'fifth'] as const
  */
 const KIND_ICONS = {
   cities: CitiesIcon,
+  comparison: PlayersIcon,
   flag: FlagIcon,
   image: PictureIcon,
   outline: OutlineIcon,
-  region: WorldIcon,
-  size: PlayersIcon,
   text: null
 } satisfies Record<Clue['kind'], React.FC | null>
 
@@ -56,7 +54,7 @@ const KIND_ICONS = {
 export type RungState = 'closed' | 'open' | 'past'
 
 type FiveCluesLadderProps = {
-  /** The clues open so far, vaguest first — the whole ladder once revealed. */
+  /** The clues open so far, hardest first — the whole ladder once revealed. */
   clues: readonly Clue[]
   /** The clue open now; ignored once revealed. */
   openClueIndex: number

@@ -33,15 +33,11 @@ const wordedSchema = z.object({
   pt: z.string().min(1)
 })
 
-/** Which of the three decoys a rung rules out as it opens: the first three rungs strike one each, in order. */
-export const STRUCK_BY_RUNG = [0, 1, 2, null, null] as const
-
 /** The rung a photograph may stand in for: the last, the giveaway. */
 const PHOTO_RUNG = FIVE_CLUES_CLUE_COUNT - 1
 
 const authoredClueSchema = z.object({
   photo: z.literal(true).optional(),
-  strikes: z.number().int().min(0).max(2).optional(),
   text: wordedSchema
 })
 
@@ -67,13 +63,6 @@ export const authoredRowSchema = z
   })
   .superRefine((row, context) => {
     row.clues.forEach((clue, index) => {
-      if ((clue.strikes ?? null) !== STRUCK_BY_RUNG[index]) {
-        context.addIssue({
-          code: 'custom',
-          message: `${row.id}: clue ${index + 1} must strike decoy ${STRUCK_BY_RUNG[index]}`
-        })
-      }
-
       if (clue.photo && (index !== PHOTO_RUNG || row.wikidata === null)) {
         context.addIssue({
           code: 'custom',

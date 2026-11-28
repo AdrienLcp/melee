@@ -7,42 +7,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Won a Nobel Prize.",
-          "fr": "A reçu un prix Nobel.",
-          "pt": "Recebeu um Prémio Nobel."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Spent years studying radioactivity.",
-          "fr": "A consacré des années à l’étude de la radioactivité.",
-          "pt": "Dedicou anos ao estudo da radioatividade."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Won two Nobel Prizes, in two different sciences.",
-          "fr": "A remporté deux prix Nobel, dans deux sciences différentes.",
-          "pt": "Ganhou dois Prémios Nobel, em duas ciências diferentes."
+          "en": "During the First World War she fitted out mobile X-ray cars to treat soldiers at the front.",
+          "fr": "Pendant la Grande Guerre, elle a équipé des voitures de radiologie pour soigner les blessés au front.",
+          "pt": "Na Primeira Guerra Mundial, equipou carros de radiologia para tratar os feridos na frente."
         }
       },
       {
         "text": {
-          "en": "Born in Warsaw, she named a newly found element after her homeland.",
-          "fr": "Née à Varsovie, elle a baptisé un nouvel élément du nom de sa patrie.",
-          "pt": "Nascida em Varsóvia, deu a um novo elemento o nome da sua pátria."
+          "en": "The first woman to teach as a professor at the Sorbonne, taking over her late husband’s chair.",
+          "fr": "Première femme professeure à la Sorbonne, où elle a repris la chaire de son mari.",
+          "pt": "Primeira mulher professora na Sorbonne, onde ocupou a cátedra do marido falecido."
+        }
+      },
+      {
+        "text": {
+          "en": "The only person to win Nobel Prizes in two different sciences.",
+          "fr": "Seule personne à avoir reçu un prix Nobel dans deux sciences différentes.",
+          "pt": "A única pessoa a ganhar Prémios Nobel em duas ciências diferentes."
+        }
+      },
+      {
+        "text": {
+          "en": "Born in Warsaw, she named polonium after her homeland.",
+          "fr": "Née à Varsovie, elle a baptisé le polonium en hommage à son pays natal.",
+          "pt": "Nascida em Varsóvia, deu ao polónio o nome da sua pátria."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "First woman to win a Nobel; discovered radium with her husband Pierre.",
-          "fr": "Première femme prix Nobel, elle a découvert le radium avec son mari Pierre.",
-          "pt": "Primeira mulher a ganhar um Nobel, descobriu o rádio com o marido, Pierre."
+          "en": "Radioactivity pioneer who discovered radium with her husband Pierre.",
+          "fr": "Pionnière de la radioactivité, elle a découvert le radium avec son mari Pierre.",
+          "pt": "Pioneira da radioatividade, descobriu o rádio com o marido, Pierre."
         }
       }
     ],
@@ -81,42 +78,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A physicist who changed how we understand the universe.",
-          "fr": "Un physicien qui a changé notre façon de comprendre l’univers.",
-          "pt": "Um físico que mudou a forma como compreendemos o universo."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Lived in the 20th century.",
-          "fr": "A vécu au XXᵉ siècle.",
-          "pt": "Viveu no século XX."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Once worked as a clerk in a Swiss patent office.",
-          "fr": "A été employé dans un bureau des brevets, en Suisse.",
-          "pt": "Trabalhou como funcionário num gabinete de patentes, na Suíça."
+          "en": "Worked at the patent office in Bern while publishing four landmark papers in a single year.",
+          "fr": "Employé au bureau des brevets de Berne, il a publié quatre articles majeurs en une seule année.",
+          "pt": "Trabalhava no gabinete de patentes de Berna quando publicou quatro artigos decisivos num só ano."
         }
       },
       {
         "text": {
-          "en": "His 1921 Nobel was for the photoelectric effect, not for relativity.",
-          "fr": "Son Nobel de 1921 récompense l’effet photoélectrique, pas la relativité.",
-          "pt": "O seu Nobel de 1921 premiou o efeito fotoelétrico, não a relatividade."
+          "en": "His Nobel Prize rewarded the photoelectric effect, not his most famous theory.",
+          "fr": "Son prix Nobel a récompensé l’effet photoélectrique, pas sa théorie la plus célèbre.",
+          "pt": "O seu Nobel premiou o efeito fotoelétrico, não a sua teoria mais famosa."
+        }
+      },
+      {
+        "text": {
+          "en": "Left Europe for Princeton when Hitler came to power, and spent his last years there.",
+          "fr": "A quitté l’Europe pour Princeton à l’arrivée d’Hitler au pouvoir, et y a fini ses jours.",
+          "pt": "Trocou a Europa por Princeton quando Hitler chegou ao poder, e lá passou os últimos anos."
+        }
+      },
+      {
+        "text": {
+          "en": "Father of the theory of relativity.",
+          "fr": "Père de la théorie de la relativité.",
+          "pt": "Pai da teoria da relatividade."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Gave the world the equation E = mc².",
-          "fr": "On lui doit l’équation E = mc².",
-          "pt": "Deu ao mundo a equação E = mc²."
+          "en": "The physicist of E = mc², tongue out in a famous photograph.",
+          "fr": "Le physicien de E = mc², langue tirée sur une photo célèbre.",
+          "pt": "O físico do E = mc², de língua de fora numa fotografia célebre."
         }
       }
     ],
@@ -155,42 +149,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A scientist who lived in the 17th century.",
-          "fr": "Un scientifique qui a vécu au XVIIᵉ siècle.",
-          "pt": "Um cientista que viveu no século XVII."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was English.",
-          "fr": "Était anglais.",
-          "pt": "Era inglês."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Invented calculus at the same time as a German rival.",
-          "fr": "A inventé le calcul infinitésimal en même temps qu’un rival allemand.",
-          "pt": "Inventou o cálculo infinitesimal ao mesmo tempo que um rival alemão."
+          "en": "As head of the Royal Mint, he had counterfeiters prosecuted.",
+          "fr": "A dirigé la Monnaie royale de Londres et fait condamner des faux-monnayeurs.",
+          "pt": "Dirigiu a Casa da Moeda inglesa e mandou julgar falsificadores."
         }
       },
       {
         "text": {
-          "en": "Ran the Royal Mint and personally hunted down counterfeiters.",
-          "fr": "A dirigé la Monnaie royale et traqué lui-même les faux-monnayeurs.",
-          "pt": "Dirigiu a Casa da Moeda inglesa e perseguiu pessoalmente falsificadores."
+          "en": "Fought Leibniz over who invented calculus.",
+          "fr": "S’est disputé avec Leibniz la paternité du calcul infinitésimal.",
+          "pt": "Disputou com Leibniz a paternidade do cálculo infinitesimal."
+        }
+      },
+      {
+        "text": {
+          "en": "Showed with a prism that white light holds every colour.",
+          "fr": "A montré avec un prisme que la lumière blanche mêle toutes les couleurs.",
+          "pt": "Mostrou com um prisma que a luz branca contém todas as cores."
+        }
+      },
+      {
+        "text": {
+          "en": "Set out the law of universal gravitation and the three laws of motion.",
+          "fr": "A énoncé la loi de la gravitation universelle et les trois lois du mouvement.",
+          "pt": "Enunciou a lei da gravitação universal e as três leis do movimento."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A falling apple supposedly inspired his law of universal gravitation.",
-          "fr": "Une pomme qui tombe lui aurait inspiré la loi de la gravitation universelle.",
-          "pt": "Uma maçã a cair ter-lhe-á inspirado a lei da gravitação universal."
+          "en": "An apple falling from a tree is said to have set him thinking about gravity.",
+          "fr": "Une pomme tombée d’un arbre l’aurait mis sur la piste de la gravitation.",
+          "pt": "Uma maçã a cair de uma árvore tê-lo-á posto a pensar na gravidade."
         }
       }
     ],
@@ -229,42 +220,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A naturalist who lived in the 19th century.",
-          "fr": "Un naturaliste qui a vécu au XIXᵉ siècle.",
-          "pt": "Um naturalista que viveu no século XIX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was British.",
-          "fr": "Était britannique.",
-          "pt": "Era britânico."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Sailed around the world for five years aboard HMS Beagle.",
-          "fr": "A fait le tour du monde pendant cinq ans à bord du HMS Beagle.",
-          "pt": "Deu a volta ao mundo durante cinco anos a bordo do HMS Beagle."
+          "en": "His last book was about earthworms.",
+          "fr": "Son dernier livre était consacré aux vers de terre.",
+          "pt": "O seu último livro foi dedicado às minhocas."
         }
       },
       {
         "text": {
-          "en": "The finches and giant tortoises of the Galápagos shaped his ideas.",
-          "fr": "Les pinsons et les tortues géantes des Galápagos ont nourri ses idées.",
-          "pt": "Os tentilhões e as tartarugas-gigantes das Galápagos inspiraram as suas ideias."
+          "en": "Sat on his big idea for twenty years until a letter from Wallace forced his hand.",
+          "fr": "A gardé sa grande idée vingt ans, jusqu’à ce qu’une lettre de Wallace le presse.",
+          "pt": "Guardou a grande ideia durante vinte anos, até uma carta de Wallace o apressar."
+        }
+      },
+      {
+        "text": {
+          "en": "Spent five years aboard the Beagle and studied the finches of the Galápagos.",
+          "fr": "Embarqué cinq ans sur le Beagle, il a étudié les pinsons des Galápagos.",
+          "pt": "Passou cinco anos a bordo do Beagle e estudou os tentilhões das Galápagos."
+        }
+      },
+      {
+        "text": {
+          "en": "Wrote On the Origin of Species, published in 1859.",
+          "fr": "Auteur de « L’Origine des espèces », paru en 1859.",
+          "pt": "Autor de «A Origem das Espécies», publicado em 1859."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Wrote On the Origin of Species and explained natural selection.",
-          "fr": "Auteur de L’Origine des espèces, il a expliqué la sélection naturelle.",
-          "pt": "Escreveu A Origem das Espécies e explicou a seleção natural."
+          "en": "Father of the theory of evolution by natural selection.",
+          "fr": "Le père de la théorie de l’évolution par la sélection naturelle.",
+          "pt": "Pai da teoria da evolução por seleção natural."
         }
       }
     ],
@@ -303,42 +291,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French scientist.",
-          "fr": "Un scientifique français.",
-          "pt": "Um cientista francês."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Lived in the 19th century.",
-          "fr": "A vécu au XIXᵉ siècle.",
-          "pt": "Viveu no século XIX."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Studied microbes and the diseases they cause.",
-          "fr": "A étudié les microbes et les maladies qu’ils provoquent.",
-          "pt": "Estudou os micróbios e as doenças que provocam."
+          "en": "Began by finding that tartaric acid crystals come in two mirror-image forms.",
+          "fr": "A débuté en découvrant que les cristaux d’acide tartrique existent en deux formes, images miroir.",
+          "pt": "Começou por descobrir que os cristais de ácido tartárico têm duas formas, imagens no espelho."
         }
       },
       {
         "text": {
-          "en": "In 1885, saved a boy bitten by a rabid dog with his new vaccine.",
-          "fr": "En 1885, il sauve un garçon mordu par un chien enragé grâce à son vaccin.",
-          "pt": "Em 1885, salvou com a sua vacina um rapaz mordido por um cão raivoso."
+          "en": "Saved the silk industry by studying the diseases of silkworms.",
+          "fr": "A sauvé l’industrie de la soie en étudiant les maladies du ver à soie.",
+          "pt": "Salvou a indústria da seda ao estudar as doenças do bicho-da-seda."
+        }
+      },
+      {
+        "text": {
+          "en": "His swan-necked flasks disproved spontaneous generation.",
+          "fr": "Ses ballons à col de cygne ont réfuté la génération spontanée.",
+          "pt": "Os seus balões de pescoço de cisne refutaram a geração espontânea."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1885 he saved a boy bitten by a rabid dog with a new vaccine.",
+          "fr": "En 1885, il a sauvé grâce à un vaccin un garçon mordu par un chien enragé.",
+          "pt": "Em 1885, salvou com uma vacina nova um rapaz mordido por um cão raivoso."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Heating milk briefly to kill its germs is named after him.",
-          "fr": "Chauffer le lait pour en tuer les germes porte son nom.",
-          "pt": "Aquecer o leite para lhe matar os micróbios tem o seu nome."
+          "en": "French scientist whose name is on a Paris institute and on a way of keeping milk.",
+          "fr": "Le savant français qui a donné son nom à un institut parisien et à un procédé de conservation du lait.",
+          "pt": "Cientista francês que deu nome a um instituto de Paris e a uma forma de conservar o leite."
         }
       }
     ],
@@ -377,42 +362,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A British scientist.",
-          "fr": "Un scientifique britannique.",
-          "pt": "Um cientista britânico."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Lived in the 20th century.",
-          "fr": "A vécu au XXᵉ siècle.",
-          "pt": "Viveu no século XX."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Studied black holes and the birth of the universe.",
-          "fr": "A étudié les trous noirs et la naissance de l’univers.",
-          "pt": "Estudou os buracos negros e o nascimento do universo."
+          "en": "Threw a party for time travellers and sent the invitations only afterwards.",
+          "fr": "A organisé une fête pour voyageurs du temps, et n’a envoyé les invitations qu’après coup.",
+          "pt": "Deu uma festa para viajantes no tempo e só enviou os convites depois."
         }
       },
       {
         "text": {
-          "en": "Wrote A Brief History of Time, a bestseller worldwide.",
-          "fr": "Auteur d’Une brève histoire du temps, best-seller mondial.",
-          "pt": "Escreveu Breve História do Tempo, um êxito mundial."
+          "en": "Held Newton’s old chair at Cambridge, the Lucasian professorship of mathematics.",
+          "fr": "A occupé à Cambridge la chaire lucasienne de mathématiques, celle de Newton.",
+          "pt": "Ocupou em Cambridge a cátedra lucasiana de matemática, a mesma de Newton."
+        }
+      },
+      {
+        "text": {
+          "en": "Predicted that black holes give off radiation, now named after him.",
+          "fr": "A prédit que les trous noirs émettent un rayonnement, qui porte aujourd’hui son nom.",
+          "pt": "Previu que os buracos negros emitem uma radiação, hoje com o seu nome."
+        }
+      },
+      {
+        "text": {
+          "en": "Wrote A Brief History of Time, a worldwide bestseller.",
+          "fr": "Auteur d’« Une brève histoire du temps », best-seller mondial.",
+          "pt": "Autor de «Breve História do Tempo», um êxito mundial."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Paralysed by motor neurone disease, he spoke through a computer voice.",
-          "fr": "Paralysé par la maladie de Charcot, il parlait avec une voix de synthèse.",
-          "pt": "Paralisado por esclerose lateral amiotrófica, falava com uma voz de computador."
+          "en": "The British physicist with motor neurone disease who spoke through a synthesised voice.",
+          "fr": "Le physicien britannique atteint de la maladie de Charcot, qui parlait par une voix de synthèse.",
+          "pt": "O físico britânico com esclerose lateral amiotrófica, que falava por uma voz sintetizada."
         }
       }
     ],
@@ -451,42 +433,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A mathematician of the 19th century.",
-          "fr": "Une figure des mathématiques du XIXᵉ siècle.",
-          "pt": "Uma figura da matemática do século XIX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A woman, in a science almost closed to women.",
-          "fr": "Une femme, dans une science presque fermée aux femmes.",
-          "pt": "Uma mulher, numa ciência quase vedada às mulheres."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Daughter of the poet Lord Byron.",
-          "fr": "Fille du poète Lord Byron.",
-          "pt": "Filha do poeta Lord Byron."
+          "en": "Her mother had her taught mathematics to steer her away from her father’s imagination.",
+          "fr": "Sa mère lui a fait étudier les mathématiques pour l’éloigner de l’imagination de son père.",
+          "pt": "A mãe fê-la estudar matemática para a afastar da imaginação do pai."
         }
       },
       {
         "text": {
-          "en": "Wrote what is seen as the first computer program, for a machine never built.",
-          "fr": "A écrit ce qu’on tient pour le premier programme, pour une machine jamais construite.",
-          "pt": "Escreveu o que se considera o primeiro programa, para uma máquina nunca construída."
+          "en": "A programming language built for the US military bears her first name.",
+          "fr": "Un langage de programmation créé pour l’armée américaine porte son prénom.",
+          "pt": "Uma linguagem de programação criada para o exército americano tem o seu nome próprio."
+        }
+      },
+      {
+        "text": {
+          "en": "The only legitimate child of the poet Lord Byron.",
+          "fr": "Seule enfant légitime du poète Lord Byron.",
+          "pt": "A única filha legítima do poeta Lord Byron."
+        }
+      },
+      {
+        "text": {
+          "en": "Wrote out an algorithm for Charles Babbage’s Analytical Engine.",
+          "fr": "A écrit un algorithme pour la machine analytique de Charles Babbage.",
+          "pt": "Escreveu um algoritmo para a Máquina Analítica de Charles Babbage."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A programming language made for the US military bears her first name.",
-          "fr": "Un langage de programmation de l’armée américaine porte son prénom.",
-          "pt": "Uma linguagem de programação das forças armadas americanas tem o seu nome próprio."
+          "en": "English countess hailed as the first computer programmer in history.",
+          "fr": "Comtesse anglaise considérée comme la première programmeuse de l’histoire.",
+          "pt": "Condessa inglesa vista como a primeira programadora da história."
         }
       }
     ],
@@ -525,42 +504,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A chemist of the 19th century.",
-          "fr": "Un chimiste du XIXᵉ siècle.",
-          "pt": "Um químico do século XIX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A chemical element is named after him.",
-          "fr": "Un élément chimique porte son nom.",
-          "pt": "Um elemento químico tem o seu nome."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Born in Siberia, the youngest of a very large family.",
-          "fr": "Né en Sibérie, benjamin d’une très grande fratrie.",
-          "pt": "Nasceu na Sibéria, o mais novo de uma família muito numerosa."
+          "en": "Born in Tobolsk, Siberia, the youngest of a very large family.",
+          "fr": "Né à Tobolsk, en Sibérie, le cadet d’une très grande fratrie.",
+          "pt": "Nasceu em Tobolsk, na Sibéria, o mais novo de uma família muito numerosa."
         }
       },
       {
         "text": {
-          "en": "Left gaps in his chart for elements nobody had found yet.",
-          "fr": "A laissé des cases vides pour des éléments encore inconnus.",
-          "pt": "Deixou espaços vazios para elementos ainda por descobrir."
+          "en": "Element 101 was named in his honour.",
+          "fr": "L’élément 101 a été baptisé en son honneur.",
+          "pt": "O elemento 101 foi batizado em sua honra."
+        }
+      },
+      {
+        "text": {
+          "en": "Left gaps for elements nobody had found yet, and predicted their properties.",
+          "fr": "A laissé des cases vides pour des éléments encore inconnus, et prédit leurs propriétés.",
+          "pt": "Deixou casas vazias para elementos ainda desconhecidos e previu as suas propriedades."
+        }
+      },
+      {
+        "text": {
+          "en": "Russian chemist who put the chemical elements in order in 1869.",
+          "fr": "Chimiste russe qui a mis de l’ordre dans les éléments chimiques en 1869.",
+          "pt": "Químico russo que pôs ordem nos elementos químicos em 1869."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Drew up the periodic table of the elements.",
-          "fr": "A conçu le tableau périodique des éléments.",
-          "pt": "Criou a tabela periódica dos elementos."
+          "en": "Father of the periodic table of the elements.",
+          "fr": "Le père du tableau périodique des éléments.",
+          "pt": "Pai da tabela periódica dos elementos."
         }
       }
     ],
@@ -599,42 +575,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A leader of France.",
-          "fr": "Un dirigeant de la France.",
-          "pt": "Um dirigente de França."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Rose to power through the army, not by birth.",
-          "fr": "Est arrivé au pouvoir par l’armée, pas par la naissance.",
-          "pt": "Chegou ao poder pelo exército, não por nascimento."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Born in Corsica a year after the island became French.",
-          "fr": "Né en Corse un an après que l’île est devenue française.",
-          "pt": "Nasceu na Córsega um ano depois de a ilha se tornar francesa."
+          "en": "Made his name retaking Toulon from the British in 1793.",
+          "fr": "S’est fait un nom en reprenant Toulon aux Anglais, en 1793.",
+          "pt": "Ganhou fama ao retomar Toulon aos ingleses, em 1793."
         }
       },
       {
         "text": {
-          "en": "Crowned himself emperor in 1804 and gave France its civil code.",
-          "fr": "S’est sacré empereur en 1804 et a donné à la France son Code civil.",
-          "pt": "Coroou-se imperador em 1804 e deu a França o seu Código Civil."
+          "en": "Sold Louisiana to the United States in 1803.",
+          "fr": "A vendu la Louisiane aux États-Unis en 1803.",
+          "pt": "Vendeu a Luisiana aos Estados Unidos em 1803."
+        }
+      },
+      {
+        "text": {
+          "en": "Created the Legion of Honour and the French Civil Code.",
+          "fr": "A créé la Légion d’honneur et fait rédiger le Code civil.",
+          "pt": "Criou a Legião de Honra e o Código Civil francês."
+        }
+      },
+      {
+        "text": {
+          "en": "Defeated at Waterloo in 1815.",
+          "fr": "Vaincu à Waterloo en 1815.",
+          "pt": "Derrotado em Waterloo, em 1815."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Beaten at Waterloo, he died in exile on Saint Helena.",
-          "fr": "Vaincu à Waterloo, il meurt en exil à Sainte-Hélène.",
-          "pt": "Derrotado em Waterloo, morreu exilado em Santa Helena."
+          "en": "Emperor of the French, who died in exile on Saint Helena.",
+          "fr": "Empereur des Français, mort en exil à Sainte-Hélène.",
+          "pt": "Imperador dos franceses, morto no exílio em Santa Helena."
         }
       }
     ],
@@ -673,42 +646,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A queen of the ancient world.",
-          "fr": "Une reine de l’Antiquité.",
-          "pt": "Uma rainha da Antiguidade."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Went to war against Rome.",
-          "fr": "A fait la guerre contre Rome.",
-          "pt": "Fez guerra contra Roma."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Of Greek descent, said to be the first of her dynasty to speak Egyptian.",
-          "fr": "D’origine grecque, la première de sa dynastie à parler égyptien, dit-on.",
-          "pt": "De origem grega, terá sido a primeira da sua dinastia a falar egípcio."
+          "en": "According to Plutarch, the first of her Greek dynasty to speak Egyptian.",
+          "fr": "Selon Plutarque, la première de sa dynastie grecque à parler égyptien.",
+          "pt": "Segundo Plutarco, foi a primeira da sua dinastia grega a falar egípcio."
         }
       },
       {
         "text": {
-          "en": "Had children with Julius Caesar and with Mark Antony.",
-          "fr": "A eu des enfants de Jules César et de Marc Antoine.",
-          "pt": "Teve filhos de Júlio César e de Marco António."
+          "en": "Had a son, Caesarion, by a famous Roman general.",
+          "fr": "A eu un fils, Césarion, d’un célèbre général romain.",
+          "pt": "Teve um filho, Cesarião, de um célebre general romano."
+        }
+      },
+      {
+        "text": {
+          "en": "Defeated at Actium alongside Mark Antony in 31 BC.",
+          "fr": "Vaincue à Actium aux côtés de Marc Antoine, en 31 av. J.-C.",
+          "pt": "Derrotada em Áccio ao lado de Marco António, em 31 a.C."
+        }
+      },
+      {
+        "text": {
+          "en": "Last queen of ancient Egypt before the Roman conquest.",
+          "fr": "Dernière reine de l’Égypte antique avant la conquête romaine.",
+          "pt": "Última rainha do Egito antigo antes da conquista romana."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The last pharaoh of Egypt, said to have died from a snake bite.",
-          "fr": "Dernière pharaonne d’Égypte, morte, dit-on, de la morsure d’un aspic.",
-          "pt": "A última faraó do Egito, terá morrido da mordedura de uma áspide."
+          "en": "The Egyptian queen said to have died from the bite of an asp.",
+          "fr": "La reine d’Égypte qui se serait donné la mort par la morsure d’un aspic.",
+          "pt": "A rainha do Egito que se terá matado com a picada de uma áspide."
         }
       }
     ],
@@ -747,42 +717,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Won the Nobel Peace Prize.",
-          "fr": "A reçu le prix Nobel de la paix.",
-          "pt": "Recebeu o Prémio Nobel da Paz."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Born in South Africa.",
-          "fr": "Né en Afrique du Sud.",
-          "pt": "Nasceu na África do Sul."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Spent 27 years in prison.",
-          "fr": "A passé 27 ans en prison.",
-          "pt": "Passou 27 anos na prisão."
+          "en": "His birth name, Rolihlahla, is often translated as ‘troublemaker’.",
+          "fr": "Son prénom de naissance, Rolihlahla, se traduit souvent par « fauteur de troubles ».",
+          "pt": "O seu nome de nascimento, Rolihlahla, costuma traduzir-se por «desordeiro»."
         }
       },
       {
         "text": {
-          "en": "Became his country’s first Black president in 1994.",
-          "fr": "Devient en 1994 le premier président noir de son pays.",
-          "pt": "Tornou-se em 1994 o primeiro presidente negro do seu país."
+          "en": "Opened South Africa’s first Black law firm with Oliver Tambo.",
+          "fr": "A ouvert avec Oliver Tambo le premier cabinet d’avocats noirs d’Afrique du Sud.",
+          "pt": "Abriu com Oliver Tambo o primeiro escritório de advogados negros da África do Sul."
+        }
+      },
+      {
+        "text": {
+          "en": "Spent eighteen years in prison on Robben Island.",
+          "fr": "A passé dix-huit ans de détention sur l’île de Robben Island.",
+          "pt": "Passou dezoito anos preso na ilha de Robben Island."
+        }
+      },
+      {
+        "text": {
+          "en": "Shared the 1993 Nobel Peace Prize with F. W. de Klerk.",
+          "fr": "A partagé le prix Nobel de la paix 1993 avec Frederik de Klerk.",
+          "pt": "Partilhou o Nobel da Paz de 1993 com Frederik de Klerk."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The face of the fight against apartheid, once held on Robben Island.",
-          "fr": "Visage de la lutte contre l’apartheid, longtemps détenu à Robben Island.",
-          "pt": "Rosto da luta contra o apartheid, esteve preso em Robben Island."
+          "en": "First Black president of South Africa, after 27 years in prison.",
+          "fr": "Premier président noir d’Afrique du Sud, après 27 ans de prison.",
+          "pt": "Primeiro presidente negro da África do Sul, depois de 27 anos de prisão."
         }
       }
     ],
@@ -821,42 +788,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A president of the United States.",
-          "fr": "Un président des États-Unis.",
-          "pt": "Um presidente dos Estados Unidos."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was assassinated while in office.",
-          "fr": "A été assassiné pendant son mandat.",
-          "pt": "Foi assassinado durante o mandato."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Born in a one-room log cabin in Kentucky.",
-          "fr": "Né dans une cabane en rondins d’une seule pièce, au Kentucky.",
-          "pt": "Nasceu numa cabana de troncos de uma só divisão, no Kentucky."
+          "en": "The only US president to hold a patent, for lifting boats over shoals.",
+          "fr": "Seul président américain à avoir déposé un brevet, pour soulever les bateaux échoués.",
+          "pt": "O único presidente americano com uma patente, para erguer barcos encalhados."
         }
       },
       {
         "text": {
-          "en": "Led the Union through the Civil War and ended slavery.",
-          "fr": "A mené le Nord pendant la guerre de Sécession et aboli l’esclavage.",
-          "pt": "Liderou a União na Guerra Civil e aboliu a escravatura."
+          "en": "An Illinois lawyer who debated Stephen Douglas seven times in 1858.",
+          "fr": "Avocat de l’Illinois, il a débattu sept fois face à Stephen Douglas en 1858.",
+          "pt": "Advogado do Illinois que debateu sete vezes com Stephen Douglas em 1858."
+        }
+      },
+      {
+        "text": {
+          "en": "His Gettysburg Address runs to under three hundred words.",
+          "fr": "Son discours de Gettysburg tient en moins de trois cents mots.",
+          "pt": "O seu discurso de Gettysburg tem menos de trezentas palavras."
+        }
+      },
+      {
+        "text": {
+          "en": "Ended slavery and led the North through the Civil War.",
+          "fr": "A aboli l’esclavage et mené le Nord pendant la guerre de Sécession.",
+          "pt": "Aboliu a escravatura e liderou o Norte na Guerra da Secessão."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Gave the Gettysburg Address; his face is on the five-dollar bill.",
-          "fr": "Auteur du discours de Gettysburg, son visage orne le billet de 5 dollars.",
-          "pt": "Fez o discurso de Gettysburg; o seu rosto está na nota de 5 dólares."
+          "en": "The bearded US president shot dead in a theatre in 1865.",
+          "fr": "Le président américain barbu assassiné dans un théâtre en 1865.",
+          "pt": "O presidente americano de barba assassinado num teatro em 1865."
         }
       }
     ],
@@ -895,42 +859,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Led a nation’s struggle for independence.",
-          "fr": "A mené la lutte d’une nation pour son indépendance.",
-          "pt": "Liderou a luta de uma nação pela independência."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Lived in the 20th century.",
-          "fr": "A vécu au XXᵉ siècle.",
-          "pt": "Viveu no século XX."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Never held any office in government.",
-          "fr": "N’a jamais exercé la moindre fonction au gouvernement.",
-          "pt": "Nunca ocupou qualquer cargo no governo."
+          "en": "Wrote to Leo Tolstoy and founded Tolstoy Farm in South Africa.",
+          "fr": "A correspondu avec Tolstoï et fondé en Afrique du Sud la « ferme Tolstoï ».",
+          "pt": "Trocou cartas com Tolstói e fundou na África do Sul a «Quinta Tolstói»."
         }
       },
       {
         "text": {
-          "en": "Walked 24 days to the sea to make salt, defying a British tax.",
-          "fr": "A marché 24 jours jusqu’à la mer pour y faire du sel, contre une taxe britannique.",
-          "pt": "Caminhou 24 dias até ao mar para fazer sal, desafiando um imposto britânico."
+          "en": "Worked as a lawyer in South Africa for some twenty years.",
+          "fr": "A été avocat en Afrique du Sud pendant une vingtaine d’années.",
+          "pt": "Foi advogado na África do Sul durante cerca de vinte anos."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1930 he walked to the sea to defy the British tax on salt.",
+          "fr": "En 1930, il a marché jusqu’à la mer pour défier l’impôt britannique sur le sel.",
+          "pt": "Em 1930, marchou até ao mar para desafiar o imposto britânico sobre o sal."
+        }
+      },
+      {
+        "text": {
+          "en": "Apostle of non-violence who led India to independence.",
+          "fr": "Apôtre de la non-violence, il a mené l’Inde vers l’indépendance.",
+          "pt": "Apóstolo da não-violência que levou a Índia à independência."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Called the ‘Great Soul’, the apostle of non-violence who freed India.",
-          "fr": "Surnommé la « Grande Âme », l’apôtre de la non-violence qui a libéré l’Inde.",
-          "pt": "Chamado «Grande Alma», o apóstolo da não-violência que libertou a Índia."
+          "en": "Father of the Indian nation, spinning his own cotton, assassinated in 1948.",
+          "fr": "Le père de la nation indienne, qui filait son coton au rouet, assassiné en 1948.",
+          "pt": "O pai da nação indiana, que fiava o próprio algodão, assassinado em 1948."
         }
       }
     ],
@@ -969,42 +930,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Led his country through the Second World War.",
-          "fr": "A dirigé son pays pendant la Seconde Guerre mondiale.",
-          "pt": "Liderou o seu país durante a Segunda Guerra Mundial."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Fought as a young soldier and was taken prisoner.",
-          "fr": "Jeune soldat, il a combattu et a été fait prisonnier.",
-          "pt": "Combateu como jovem soldado e foi feito prisioneiro."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Won the Nobel Prize in Literature.",
-          "fr": "A reçu le prix Nobel de littérature.",
-          "pt": "Recebeu o Prémio Nobel da Literatura."
+          "en": "As a war correspondent, escaped from a Boer prisoner-of-war camp in 1899.",
+          "fr": "Correspondant de guerre, il s’est évadé d’un camp de prisonniers des Boers en 1899.",
+          "pt": "Correspondente de guerra, fugiu de um campo de prisioneiros dos bóeres em 1899."
         }
       },
       {
         "text": {
-          "en": "Took office promising only ‘blood, toil, tears and sweat’.",
-          "fr": "A pris ses fonctions en promettant « du sang, de la peine, des larmes et de la sueur ».",
-          "pt": "Tomou posse prometendo apenas «sangue, sofrimento, lágrimas e suor»."
+          "en": "Won the Nobel Prize in Literature in 1953.",
+          "fr": "Prix Nobel de littérature en 1953.",
+          "pt": "Recebeu o Nobel da Literatura em 1953."
+        }
+      },
+      {
+        "text": {
+          "en": "First Lord of the Admiralty at the start of both world wars.",
+          "fr": "Premier lord de l’Amirauté au début des deux guerres mondiales.",
+          "pt": "Primeiro Lorde do Almirantado no início das duas guerras mundiais."
+        }
+      },
+      {
+        "text": {
+          "en": "Offered ‘blood, toil, tears and sweat’ in 1940.",
+          "fr": "A promis « du sang, de la peine, des larmes et de la sueur » en 1940.",
+          "pt": "Prometeu «sangue, trabalho, lágrimas e suor» em 1940."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Britain’s wartime prime minister, cigar in mouth, fingers in a V.",
-          "fr": "Premier ministre britannique de la guerre, cigare aux lèvres et doigts en V.",
-          "pt": "Primeiro-ministro britânico da guerra, de charuto na boca e dedos em V."
+          "en": "Britain’s cigar-chomping prime minister of the Second World War.",
+          "fr": "Le Premier ministre britannique de la Seconde Guerre mondiale, cigare aux lèvres.",
+          "pt": "O primeiro-ministro britânico da Segunda Guerra Mundial, de charuto na boca."
         }
       }
     ],
@@ -1043,42 +1001,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A figure of French history.",
-          "fr": "Une figure de l’histoire de France.",
-          "pt": "Uma figura da história de França."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Lived in the Middle Ages.",
-          "fr": "A vécu au Moyen Âge.",
-          "pt": "Viveu na Idade Média."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A peasant girl who said the voices of saints spoke to her.",
-          "fr": "Une jeune paysanne qui disait entendre la voix de saints.",
-          "pt": "Uma jovem camponesa que dizia ouvir as vozes de santos."
+          "en": "Cleared by a retrial in 1456, twenty-five years after her death.",
+          "fr": "Réhabilitée par un second procès en 1456, vingt-cinq ans après sa mort.",
+          "pt": "Reabilitada por um segundo processo em 1456, vinte e cinco anos após a morte."
         }
       },
       {
         "text": {
-          "en": "At 17, lifted the siege of Orléans and had her king crowned at Reims.",
-          "fr": "À 17 ans, elle délivre Orléans et fait sacrer son roi à Reims.",
-          "pt": "Aos 17 anos, libertou Orleães e fez coroar o seu rei em Reims."
+          "en": "Born in Domrémy, she said she heard the voices of saints.",
+          "fr": "Née à Domrémy, elle disait entendre les voix de saints.",
+          "pt": "Nascida em Domrémy, dizia ouvir as vozes de santos."
+        }
+      },
+      {
+        "text": {
+          "en": "Led Charles VII to his coronation at Reims in 1429.",
+          "fr": "A mené Charles VII jusqu’à son sacre à Reims, en 1429.",
+          "pt": "Levou Carlos VII até à sagração em Reims, em 1429."
+        }
+      },
+      {
+        "text": {
+          "en": "Burned at the stake in Rouen in 1431, handed over to the English.",
+          "fr": "Brûlée vive à Rouen en 1431, livrée aux Anglais.",
+          "pt": "Queimada viva em Ruão, em 1431, entregue aos ingleses."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Burnt at the stake in Rouen in 1431, made a saint in 1920.",
-          "fr": "Brûlée vive à Rouen en 1431, canonisée en 1920.",
-          "pt": "Queimada viva em Ruão em 1431, canonizada em 1920."
+          "en": "The Maid of Orléans, heroine of the Hundred Years’ War.",
+          "fr": "La Pucelle d’Orléans, héroïne de la guerre de Cent Ans.",
+          "pt": "A Donzela de Orleães, heroína da Guerra dos Cem Anos."
         }
       }
     ],
@@ -1117,42 +1072,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Fought to free his homeland from Spain.",
-          "fr": "S’est battu pour libérer sa terre de l’Espagne.",
-          "pt": "Lutou para libertar a sua terra de Espanha."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Fought his wars in South America.",
-          "fr": "A mené ses guerres en Amérique du Sud.",
-          "pt": "Travou as suas guerras na América do Sul."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Born in Caracas to a wealthy family.",
-          "fr": "Né à Caracas dans une famille fortunée.",
-          "pt": "Nasceu em Caracas, numa família abastada."
+          "en": "Swore on the Monte Sacro in Rome to free his homeland.",
+          "fr": "A juré sur le mont Sacré, à Rome, de libérer son pays.",
+          "pt": "Jurou no Monte Sacro, em Roma, libertar a sua terra."
         }
       },
       {
         "text": {
-          "en": "A country and a currency are named after him.",
-          "fr": "Un pays et une monnaie portent son nom.",
-          "pt": "Um país e uma moeda têm o seu nome."
+          "en": "Met San Martín at Guayaquil in 1822, in talks that stayed secret.",
+          "fr": "A rencontré San Martín à Guayaquil en 1822, une entrevue restée secrète.",
+          "pt": "Encontrou-se com San Martín em Guaiaquil, em 1822, numa conversa que ficou secreta."
+        }
+      },
+      {
+        "text": {
+          "en": "Born in Caracas, he dreamed of a united Gran Colombia.",
+          "fr": "Né à Caracas, il a rêvé d’une Grande Colombie unie.",
+          "pt": "Nascido em Caracas, sonhou com uma Grã-Colômbia unida."
+        }
+      },
+      {
+        "text": {
+          "en": "A country and Venezuela’s currency are named after him.",
+          "fr": "Un pays et la monnaie du Venezuela portent son nom.",
+          "pt": "Um país e a moeda da Venezuela têm o seu nome."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Called the Liberator, he freed six of today’s nations from Spanish rule.",
-          "fr": "Surnommé le Libérateur, il a affranchi six pays actuels du joug espagnol.",
-          "pt": "Chamado o Libertador, libertou seis dos atuais países do domínio espanhol."
+          "en": "El Libertador, hero of South American independence.",
+          "fr": "« El Libertador », le héros de l’indépendance de l’Amérique du Sud.",
+          "pt": "«El Libertador», o herói da independência da América do Sul."
         }
       }
     ],
@@ -1191,42 +1143,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A playwright still performed centuries after his death.",
-          "fr": "Un dramaturge encore joué des siècles après sa mort.",
-          "pt": "Um dramaturgo ainda encenado séculos depois da sua morte."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Wrote in English.",
-          "fr": "Écrivait en anglais.",
-          "pt": "Escrevia em inglês."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Born and buried in the same small Warwickshire town.",
-          "fr": "Né et enterré dans la même petite ville du Warwickshire.",
-          "pt": "Nasceu e foi sepultado na mesma pequena cidade do Warwickshire."
+          "en": "His will left his wife his ‘second best bed’.",
+          "fr": "Dans son testament, il a légué à sa femme son « deuxième meilleur lit ».",
+          "pt": "No testamento, deixou à mulher a sua «segunda melhor cama»."
         }
       },
       {
         "text": {
-          "en": "His company played at London’s Globe theatre.",
-          "fr": "Sa troupe jouait au théâtre du Globe, à Londres.",
-          "pt": "A sua companhia atuava no teatro Globe, em Londres."
+          "en": "A part-owner of the Globe Theatre in London.",
+          "fr": "Copropriétaire du théâtre du Globe, à Londres.",
+          "pt": "Coproprietário do teatro Globe, em Londres."
+        }
+      },
+      {
+        "text": {
+          "en": "Born in Stratford-upon-Avon, where he is buried.",
+          "fr": "Né à Stratford-upon-Avon, où il est enterré.",
+          "pt": "Nasceu em Stratford-upon-Avon, onde está sepultado."
+        }
+      },
+      {
+        "text": {
+          "en": "Wrote Macbeth, Othello and King Lear.",
+          "fr": "Auteur de « Macbeth », d’« Othello » et du « Roi Lear ».",
+          "pt": "Escreveu «Macbeth», «Otelo» e «Rei Lear»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Wrote Romeo and Juliet and Hamlet.",
-          "fr": "Auteur de Roméo et Juliette et d’Hamlet.",
-          "pt": "Escreveu Romeu e Julieta e Hamlet."
+          "en": "The English playwright of Romeo and Juliet and Hamlet.",
+          "fr": "Le dramaturge anglais de « Roméo et Juliette » et d’« Hamlet ».",
+          "pt": "O dramaturgo inglês de «Romeu e Julieta» e «Hamlet»."
         }
       }
     ],
@@ -1265,42 +1214,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A man of the Italian Renaissance.",
-          "fr": "Un homme de la Renaissance italienne.",
-          "pt": "Um homem do Renascimento italiano."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A scientist and an inventor.",
-          "fr": "Un scientifique et un inventeur.",
-          "pt": "Um cientista e um inventor."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A painter, though fewer than twenty of his paintings survive.",
-          "fr": "Un peintre, dont moins de vingt tableaux nous sont parvenus.",
-          "pt": "Um pintor, de quem restam menos de vinte quadros."
+          "en": "Filled his notebooks in mirror writing.",
+          "fr": "Remplissait ses carnets d’une écriture inversée, lisible dans un miroir.",
+          "pt": "Escrevia os seus cadernos em escrita espelhada."
         }
       },
       {
         "text": {
-          "en": "Filled notebooks with flying machines, in mirror writing.",
-          "fr": "A rempli ses carnets de machines volantes, en écriture inversée.",
-          "pt": "Encheu cadernos de máquinas voadoras, em escrita espelhada."
+          "en": "Drew flying machines and a tank, none built in his lifetime.",
+          "fr": "A dessiné des machines volantes et un char d’assaut, jamais construits de son vivant.",
+          "pt": "Desenhou máquinas voadoras e um carro de combate, nunca construídos em vida."
+        }
+      },
+      {
+        "text": {
+          "en": "Died at Amboise in France, a guest of King Francis I.",
+          "fr": "Mort à Amboise, invité du roi François Iᵉʳ.",
+          "pt": "Morreu em Amboise, em França, convidado do rei Francisco I."
+        }
+      },
+      {
+        "text": {
+          "en": "Painted The Last Supper and drew the Vitruvian Man.",
+          "fr": "Auteur de « La Cène » et de l’« Homme de Vitruve ».",
+          "pt": "Pintou «A Última Ceia» e desenhou o «Homem Vitruviano»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Painted the Mona Lisa and The Last Supper.",
-          "fr": "A peint La Joconde et La Cène.",
-          "pt": "Pintou a Mona Lisa e A Última Ceia."
+          "en": "The Renaissance genius who painted the Mona Lisa.",
+          "fr": "Le génie de la Renaissance qui a peint « La Joconde ».",
+          "pt": "O génio do Renascimento que pintou a «Mona Lisa»."
         }
       }
     ],
@@ -1339,42 +1285,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A painter born in the 19th century.",
-          "fr": "Un peintre né au XIXᵉ siècle.",
-          "pt": "Um pintor nascido no século XIX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was Dutch.",
-          "fr": "Était néerlandais.",
-          "pt": "Era neerlandês."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Died at 37, having sold almost nothing in his lifetime.",
-          "fr": "Mort à 37 ans sans avoir presque rien vendu de son vivant.",
-          "pt": "Morreu aos 37 anos, quase sem ter vendido nada em vida."
+          "en": "Worked as a preacher among the miners of the Borinage in Belgium.",
+          "fr": "A été prédicateur auprès des mineurs du Borinage, en Belgique.",
+          "pt": "Foi pregador entre os mineiros do Borinage, na Bélgica."
         }
       },
       {
         "text": {
-          "en": "Cut off part of his own ear in Arles.",
-          "fr": "S’est tranché une partie de l’oreille à Arles.",
-          "pt": "Cortou parte da própria orelha em Arles."
+          "en": "Lived in the Yellow House in Arles, where Gauguin joined him.",
+          "fr": "A vécu à Arles dans la Maison jaune, où il a reçu Gauguin.",
+          "pt": "Viveu em Arles na Casa Amarela, onde recebeu Gauguin."
+        }
+      },
+      {
+        "text": {
+          "en": "Wrote hundreds of letters to his brother Theo, an art dealer.",
+          "fr": "A écrit des centaines de lettres à son frère Theo, marchand d’art.",
+          "pt": "Escreveu centenas de cartas ao irmão Theo, negociante de arte."
+        }
+      },
+      {
+        "text": {
+          "en": "Painted Sunflowers and The Starry Night.",
+          "fr": "Le peintre des « Tournesols » et de « La Nuit étoilée ».",
+          "pt": "Pintou «Os Girassóis» e «A Noite Estrelada»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Painted The Starry Night and the Sunflowers.",
-          "fr": "A peint La Nuit étoilée et Les Tournesols.",
-          "pt": "Pintou A Noite Estrelada e Os Girassóis."
+          "en": "The Dutch painter who cut off his own ear.",
+          "fr": "Le peintre néerlandais qui s’est tranché l’oreille.",
+          "pt": "O pintor neerlandês que cortou a própria orelha."
         }
       }
     ],
@@ -1413,42 +1356,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A British woman writer with hundreds of millions of books sold.",
-          "fr": "Une romancière britannique vendue à des centaines de millions d’exemplaires.",
-          "pt": "Uma escritora britânica com centenas de milhões de livros vendidos."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Born in the 19th century.",
-          "fr": "Née au XIXᵉ siècle.",
-          "pt": "Nasceu no século XIX."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Wrote a play that has been on stage in London since 1952.",
-          "fr": "A écrit une pièce à l’affiche à Londres depuis 1952.",
-          "pt": "Escreveu uma peça em cena em Londres desde 1952."
+          "en": "Vanished for eleven days in 1926, found in a Yorkshire hotel under another name.",
+          "fr": "A disparu onze jours en 1926, retrouvée dans un hôtel du Yorkshire sous un autre nom.",
+          "pt": "Desapareceu onze dias em 1926 e foi encontrada num hotel do Yorkshire com outro nome."
         }
       },
       {
         "text": {
-          "en": "Vanished for eleven days in 1926, setting off a nationwide hunt.",
-          "fr": "A disparu onze jours en 1926, déclenchant des recherches dans tout le pays.",
-          "pt": "Desapareceu onze dias em 1926, desencadeando buscas em todo o país."
+          "en": "Worked in a hospital dispensary, where she learned about poisons.",
+          "fr": "A travaillé dans la pharmacie d’un hôpital, où elle a appris les poisons.",
+          "pt": "Trabalhou na farmácia de um hospital, onde aprendeu sobre venenos."
+        }
+      },
+      {
+        "text": {
+          "en": "Her play The Mousetrap has run in London since 1952.",
+          "fr": "Sa pièce « La Souricière » se joue à Londres depuis 1952.",
+          "pt": "A sua peça «A Ratoeira» está em cena em Londres desde 1952."
+        }
+      },
+      {
+        "text": {
+          "en": "Wrote Murder on the Orient Express and Death on the Nile.",
+          "fr": "Autrice du « Crime de l’Orient-Express » et de « Mort sur le Nil ».",
+          "pt": "Escreveu «Um Crime no Expresso do Oriente» e «Morte no Nilo»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Created Hercule Poirot and Miss Marple.",
-          "fr": "A créé Hercule Poirot et Miss Marple.",
-          "pt": "Criou Hercule Poirot e Miss Marple."
+          "en": "The Queen of Crime, creator of Hercule Poirot and Miss Marple.",
+          "fr": "La reine du crime, qui a créé Hercule Poirot et Miss Marple.",
+          "pt": "A Rainha do Crime, criadora de Hercule Poirot e Miss Marple."
         }
       }
     ],
@@ -1487,42 +1427,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Latin American painter of the 20th century.",
-          "fr": "Un grand nom de la peinture latino-américaine du XXᵉ siècle.",
-          "pt": "Um grande nome da pintura latino-americana do século XX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was Mexican.",
-          "fr": "Venait du Mexique.",
-          "pt": "Era do México."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Began painting while bedridden after a bus crash at 18.",
-          "fr": "A commencé à peindre alitée, après un accident de bus à 18 ans.",
-          "pt": "Começou a pintar acamada, após um acidente de autocarro aos 18 anos."
+          "en": "Gave Leon Trotsky shelter in her Blue House in Coyoacán.",
+          "fr": "A hébergé Léon Trotski dans sa Maison bleue de Coyoacán.",
+          "pt": "Acolheu Leon Trótski na sua Casa Azul, em Coyoacán."
         }
       },
       {
         "text": {
-          "en": "Married the muralist Diego Rivera — twice.",
-          "fr": "A épousé le muraliste Diego Rivera, deux fois.",
-          "pt": "Casou com o muralista Diego Rivera, duas vezes."
+          "en": "A bus crash at eighteen left her in pain for the rest of her life.",
+          "fr": "Un accident de bus, à 18 ans, l’a fait souffrir toute sa vie.",
+          "pt": "Um acidente de autocarro, aos dezoito anos, deixou-a com dores para a vida."
+        }
+      },
+      {
+        "text": {
+          "en": "Married the muralist Diego Rivera twice.",
+          "fr": "A épousé deux fois le muraliste Diego Rivera.",
+          "pt": "Casou duas vezes com o muralista Diego Rivera."
+        }
+      },
+      {
+        "text": {
+          "en": "Mexican painter famous for her self-portraits.",
+          "fr": "Peintre mexicaine célèbre pour ses autoportraits.",
+          "pt": "Pintora mexicana célebre pelos autorretratos."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Painted herself with joined eyebrows and flowers in her hair.",
-          "fr": "Se peignait les sourcils joints et des fleurs dans les cheveux.",
-          "pt": "Pintava-se de sobrancelhas unidas e flores no cabelo."
+          "en": "The Mexican artist with the joined eyebrows and flowers in her hair.",
+          "fr": "L’artiste mexicaine aux sourcils joints et aux fleurs dans les cheveux.",
+          "pt": "A artista mexicana das sobrancelhas unidas e flores no cabelo."
         }
       }
     ],
@@ -1561,42 +1498,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An English woman novelist of the 19th century.",
-          "fr": "Une romancière anglaise du XIXᵉ siècle.",
-          "pt": "Uma romancista inglesa do século XIX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Wrote novels about love, courtship and marriage.",
-          "fr": "A écrit des romans d’amour, de séduction et de mariage.",
-          "pt": "Escreveu romances sobre amor, namoro e casamento."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Died in 1817, two years before Queen Victoria was born.",
-          "fr": "Morte en 1817, deux ans avant la naissance de la reine Victoria.",
-          "pt": "Morreu em 1817, dois anos antes do nascimento da rainha Vitória."
+          "en": "Published her novels anonymously, signed ‘By a Lady’.",
+          "fr": "Publiait ses romans anonymement, signés « par une dame ».",
+          "pt": "Publicava os romances anonimamente, assinados «por uma senhora»."
         }
       },
       {
         "text": {
-          "en": "Her portrait appears on the Bank of England’s £10 note.",
-          "fr": "Son portrait figure sur le billet de 10 livres de la Banque d’Angleterre.",
-          "pt": "O seu retrato figura na nota de 10 libras do Banco de Inglaterra."
+          "en": "Dedicated a novel to the Prince Regent at his request.",
+          "fr": "A dédié un roman au prince régent, qui l’en avait priée.",
+          "pt": "Dedicou um romance ao príncipe regente, a pedido dele."
+        }
+      },
+      {
+        "text": {
+          "en": "Her portrait is on the Bank of England’s ten-pound note.",
+          "fr": "Son portrait figure sur le billet de dix livres sterling.",
+          "pt": "O seu retrato está na nota de dez libras."
+        }
+      },
+      {
+        "text": {
+          "en": "Wrote Emma and Sense and Sensibility.",
+          "fr": "Autrice d’« Emma » et de « Raison et Sentiments ».",
+          "pt": "Escreveu «Emma» e «Sensibilidade e Bom Senso»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Wrote Pride and Prejudice.",
-          "fr": "A écrit Orgueil et Préjugés.",
-          "pt": "Escreveu Orgulho e Preconceito."
+          "en": "The English novelist of Pride and Prejudice.",
+          "fr": "La romancière anglaise d’« Orgueil et Préjugés ».",
+          "pt": "A romancista inglesa de «Orgulho e Preconceito»."
         }
       }
     ],
@@ -1635,42 +1569,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French writer of the 19th century.",
-          "fr": "Un écrivain français du XIXᵉ siècle.",
-          "pt": "Um escritor francês do século XIX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Wrote novels set centuries before his own time.",
-          "fr": "A écrit des romans situés des siècles avant son époque.",
-          "pt": "Escreveu romances passados séculos antes do seu tempo."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Spent nearly twenty years in exile, mostly on Jersey and Guernsey.",
-          "fr": "A passé près de vingt ans en exil, surtout à Jersey et Guernesey.",
-          "pt": "Passou quase vinte anos exilado, sobretudo em Jersey e Guernsey."
+          "en": "Left thousands of ink-and-wash drawings, later admired by the Surrealists.",
+          "fr": "A laissé des milliers de dessins à l’encre et au lavis, admirés plus tard par les surréalistes.",
+          "pt": "Deixou milhares de desenhos a tinta e aguada, mais tarde admirados pelos surrealistas."
         }
       },
       {
         "text": {
-          "en": "Created the hunchback Quasimodo.",
-          "fr": "A créé le bossu Quasimodo.",
-          "pt": "Criou o corcunda Quasímodo."
+          "en": "An opponent of Napoleon III, he spent nearly twenty years in exile, mostly on Guernsey.",
+          "fr": "Opposant à Napoléon III, il a passé près de vingt ans en exil, surtout à Guernesey.",
+          "pt": "Opositor de Napoleão III, passou quase vinte anos no exílio, sobretudo em Guernsey."
+        }
+      },
+      {
+        "text": {
+          "en": "Some two million people followed his funeral from the Arc de Triomphe in 1885.",
+          "fr": "Quelque deux millions de personnes ont suivi ses funérailles depuis l’Arc de triomphe, en 1885.",
+          "pt": "Cerca de dois milhões de pessoas seguiram o seu funeral desde o Arco do Triunfo, em 1885."
+        }
+      },
+      {
+        "text": {
+          "en": "Wrote The Hunchback of Notre-Dame.",
+          "fr": "Auteur de « Notre-Dame de Paris » et des « Contemplations ».",
+          "pt": "Escreveu «O Corcunda de Notre-Dame»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Wrote Les Misérables.",
-          "fr": "A écrit Les Misérables.",
-          "pt": "Escreveu Os Miseráveis."
+          "en": "The French writer of Les Misérables.",
+          "fr": "L’écrivain français des « Misérables ».",
+          "pt": "O escritor francês de «Os Miseráveis»."
         }
       }
     ],
@@ -1709,42 +1640,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Won the Nobel Prize in Literature.",
-          "fr": "A reçu le prix Nobel de littérature.",
-          "pt": "Recebeu o Prémio Nobel da Literatura."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Wrote in Spanish.",
-          "fr": "Écrivait en espagnol.",
-          "pt": "Escrevia em espanhol."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Born in a small town on Colombia’s Caribbean coast.",
-          "fr": "Né dans un village de la côte caraïbe colombienne.",
-          "pt": "Nasceu numa pequena vila da costa caribenha da Colômbia."
+          "en": "Mario Vargas Llosa punched him in the face in Mexico City in 1976.",
+          "fr": "Mario Vargas Llosa lui a donné un coup de poing en 1976, à Mexico.",
+          "pt": "Mario Vargas Llosa deu-lhe um murro na Cidade do México, em 1976."
         }
       },
       {
         "text": {
-          "en": "Invented Macondo, a village where the marvellous is everyday.",
-          "fr": "A inventé Macondo, un village où le merveilleux est quotidien.",
-          "pt": "Inventou Macondo, uma aldeia onde o maravilhoso é quotidiano."
+          "en": "Began as a journalist and told a sailor’s ordeal in The Story of a Shipwrecked Sailor.",
+          "fr": "Journaliste à ses débuts, il a raconté l’odyssée d’un marin dans « Récit d’un naufragé ».",
+          "pt": "Começou como jornalista e contou a odisseia de um marinheiro em «Relato de um Náufrago»."
+        }
+      },
+      {
+        "text": {
+          "en": "Born in Aracataca, Colombia, the model for his imaginary village.",
+          "fr": "Né à Aracataca, en Colombie, modèle de son village imaginaire.",
+          "pt": "Nasceu em Aracataca, na Colômbia, modelo da sua aldeia imaginária."
+        }
+      },
+      {
+        "text": {
+          "en": "Nobel laureate in 1982, author of Love in the Time of Cholera.",
+          "fr": "Prix Nobel de littérature 1982, auteur de « L’Amour aux temps du choléra ».",
+          "pt": "Nobel da Literatura em 1982, autor de «O Amor nos Tempos de Cólera»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Wrote One Hundred Years of Solitude.",
-          "fr": "A écrit Cent ans de solitude.",
-          "pt": "Escreveu Cem Anos de Solidão."
+          "en": "The Colombian writer of One Hundred Years of Solitude.",
+          "fr": "L’écrivain colombien de « Cent ans de solitude ».",
+          "pt": "O escritor colombiano de «Cem Anos de Solidão»."
         }
       }
     ],
@@ -1783,42 +1711,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A composer of the 18th century.",
-          "fr": "Un compositeur du XVIIIᵉ siècle.",
-          "pt": "Um compositor do século XVIII."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was Austrian.",
-          "fr": "Était autrichien.",
-          "pt": "Era austríaco."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Died at just 35.",
-          "fr": "Mort à seulement 35 ans.",
-          "pt": "Morreu com apenas 35 anos."
+          "en": "At fourteen he wrote out Allegri’s Miserere from memory, a piece the Vatican guarded.",
+          "fr": "À 14 ans, il a retranscrit de mémoire le « Miserere » d’Allegri, que gardait le Vatican.",
+          "pt": "Aos catorze anos, transcreveu de memória o «Miserere» de Allegri, guardado pelo Vaticano."
         }
       },
       {
         "text": {
-          "en": "Toured Europe’s royal courts as a child prodigy from the age of six.",
-          "fr": "Enfant prodige, il joue dès six ans devant les cours d’Europe.",
-          "pt": "Menino prodígio, tocava desde os seis anos nas cortes da Europa."
+          "en": "His Requiem, commissioned by an anonymous patron, was left unfinished at his death.",
+          "fr": "Son « Requiem », commandé par un inconnu, est resté inachevé à sa mort.",
+          "pt": "O seu «Requiem», encomendado por um desconhecido, ficou inacabado à sua morte."
+        }
+      },
+      {
+        "text": {
+          "en": "A child prodigy from Salzburg, composing by the age of five.",
+          "fr": "Enfant prodige de Salzbourg, il composait dès l’âge de cinq ans.",
+          "pt": "Menino-prodígio de Salzburgo, compunha desde os cinco anos."
+        }
+      },
+      {
+        "text": {
+          "en": "Composed The Magic Flute and The Marriage of Figaro.",
+          "fr": "Compositeur de « La Flûte enchantée » et des « Noces de Figaro ».",
+          "pt": "Compôs «A Flauta Mágica» e «As Bodas de Fígaro»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Composed The Magic Flute and a Requiem he never finished.",
-          "fr": "A composé La Flûte enchantée et un Requiem resté inachevé.",
-          "pt": "Compôs A Flauta Mágica e um Requiem que nunca acabou."
+          "en": "The Austrian composer of Eine kleine Nachtmusik.",
+          "fr": "Le compositeur autrichien de la « Petite Musique de nuit ».",
+          "pt": "O compositor austríaco da «Pequena Serenata Noturna»."
         }
       }
     ],
@@ -1857,42 +1782,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A composer who lived into the 19th century.",
-          "fr": "Un compositeur qui a vécu jusqu’au XIXᵉ siècle.",
-          "pt": "Um compositor que viveu até ao século XIX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Born in Germany.",
-          "fr": "Né en Allemagne.",
-          "pt": "Nasceu na Alemanha."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Wrote only one opera in his whole life.",
-          "fr": "N’a écrit qu’un seul opéra de toute sa vie.",
-          "pt": "Escreveu uma única ópera em toda a vida."
+          "en": "Angrily scratched out his Third Symphony’s dedication to Napoleon once he became emperor.",
+          "fr": "A rayé avec rage la dédicace de sa 3ᵉ symphonie à Napoléon, devenu empereur.",
+          "pt": "Riscou com fúria a dedicatória da sua 3.ª sinfonia a Napoleão, feito imperador."
         }
       },
       {
         "text": {
-          "en": "Kept composing after going completely deaf.",
-          "fr": "A continué à composer après être devenu complètement sourd.",
-          "pt": "Continuou a compor depois de ficar completamente surdo."
+          "en": "Born in Bonn, he spent his whole adult life in Vienna.",
+          "fr": "Né à Bonn, il a passé toute sa vie d’adulte à Vienne.",
+          "pt": "Nasceu em Bona e passou toda a vida adulta em Viena."
+        }
+      },
+      {
+        "text": {
+          "en": "The four notes opening his Fifth Symphony are among the best known in music.",
+          "fr": "Les quatre notes qui ouvrent sa 5ᵉ symphonie sont parmi les plus connues de la musique.",
+          "pt": "As quatro notas que abrem a sua 5.ª sinfonia estão entre as mais conhecidas da música."
+        }
+      },
+      {
+        "text": {
+          "en": "Wrote his last works after he had gone deaf.",
+          "fr": "A composé ses dernières œuvres alors qu’il était devenu sourd.",
+          "pt": "Compôs as últimas obras depois de ficar surdo."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The ‘Ode to Joy’ from his Ninth Symphony is Europe’s anthem.",
-          "fr": "L’« Ode à la joie » de sa 9ᵉ symphonie est l’hymne européen.",
-          "pt": "A «Ode à Alegria» da sua 9.ª Sinfonia é o hino da Europa."
+          "en": "His Ode to Joy became the anthem of Europe.",
+          "fr": "Son « Ode à la joie » est devenue l’hymne européen.",
+          "pt": "O seu «Hino da Alegria» tornou-se o hino da Europa."
         }
       }
     ],
@@ -1931,42 +1853,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American pop star born in 1958.",
-          "fr": "Une star de la pop américaine née en 1958.",
-          "pt": "Uma estrela pop americana nascida em 1958."
+          "en": "His hair caught fire while filming a Pepsi commercial in 1984.",
+          "fr": "Ses cheveux ont pris feu pendant le tournage d’une publicité Pepsi, en 1984.",
+          "pt": "O cabelo pegou fogo durante a gravação de um anúncio da Pepsi, em 1984."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "Died suddenly, in their fifties.",
-          "fr": "Morte brutalement, à la cinquantaine.",
-          "pt": "Morreu de repente, na casa dos cinquenta."
+          "en": "Bought the publishing rights to the Beatles’ songs in 1985.",
+          "fr": "A racheté les droits du catalogue des Beatles en 1985.",
+          "pt": "Comprou os direitos das canções dos Beatles em 1985."
         }
       },
       {
-        "strikes": 2,
         "text": {
-          "en": "Started out as a child star, singing with his brothers.",
-          "fr": "A débuté enfant, en chantant avec ses frères.",
-          "pt": "Começou em criança, a cantar com os irmãos."
+          "en": "Started out as a child with his brothers in a Motown group.",
+          "fr": "A débuté enfant avec ses frères, dans un groupe de la Motown.",
+          "pt": "Começou em criança com os irmãos, num grupo da Motown."
         }
       },
       {
         "text": {
           "en": "His album Thriller is the best-selling of all time.",
-          "fr": "Son album Thriller est le plus vendu de l’histoire.",
-          "pt": "O seu álbum Thriller é o mais vendido de sempre."
+          "fr": "Son album « Thriller » est le plus vendu de l’histoire.",
+          "pt": "O seu álbum «Thriller» é o mais vendido de sempre."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The King of Pop, famous for his moonwalk.",
-          "fr": "Le roi de la pop, célèbre pour son moonwalk.",
-          "pt": "O Rei da Pop, famoso pelo moonwalk."
+          "en": "The King of Pop, who made the moonwalk famous.",
+          "fr": "Le roi de la pop, qui a rendu célèbre le moonwalk.",
+          "pt": "O Rei da Pop, que tornou famoso o moonwalk."
         }
       }
     ],
@@ -2005,42 +1924,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A singer born in the Caribbean.",
-          "fr": "Une voix née dans les Caraïbes.",
-          "pt": "Uma voz nascida nas Caraíbas."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A reggae musician.",
-          "fr": "Un musicien de reggae.",
-          "pt": "Um músico de reggae."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Died of cancer at 36.",
-          "fr": "Mort d’un cancer à 36 ans.",
-          "pt": "Morreu de cancro aos 36 anos."
+          "en": "Survived being shot at home two days before a peace concert in 1976.",
+          "fr": "A survécu à des coups de feu chez lui, deux jours avant un concert pour la paix, en 1976.",
+          "pt": "Sobreviveu a um tiroteio em casa, dois dias antes de um concerto pela paz, em 1976."
         }
       },
       {
         "text": {
-          "en": "Shot in 1976, he still played a concert two days later.",
-          "fr": "Blessé par balle en 1976, il donne un concert deux jours plus tard.",
-          "pt": "Baleado em 1976, deu um concerto dois dias depois."
+          "en": "Brought two rival Jamaican political leaders together on stage in 1978.",
+          "fr": "A réuni sur scène deux chefs politiques jamaïcains rivaux, en 1978.",
+          "pt": "Juntou em palco dois líderes políticos jamaicanos rivais, em 1978."
+        }
+      },
+      {
+        "text": {
+          "en": "A devoted Rastafarian who died at thirty-six.",
+          "fr": "Fervent rastafari, il est mort à 36 ans.",
+          "pt": "Rastafári convicto, morreu aos 36 anos."
+        }
+      },
+      {
+        "text": {
+          "en": "Sang No Woman, No Cry with the Wailers.",
+          "fr": "Chantait « No Woman, No Cry » avec les Wailers.",
+          "pt": "Cantava «No Woman, No Cry» com os Wailers."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Sang ‘No Woman, No Cry’ with the Wailers.",
-          "fr": "Chantait « No Woman, No Cry » avec les Wailers.",
-          "pt": "Cantava «No Woman, No Cry» com os Wailers."
+          "en": "Jamaica’s reggae legend, dreadlocks flying.",
+          "fr": "La légende jamaïcaine du reggae, dreadlocks au vent.",
+          "pt": "A lenda jamaicana do reggae, de rastas ao vento."
         }
       }
     ],
@@ -2079,42 +1995,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A rock ’n’ roll pioneer of the 1950s.",
-          "fr": "Un pionnier du rock ’n’ roll des années 1950.",
-          "pt": "Um pioneiro do rock ’n’ roll dos anos 50."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Died before turning 45.",
-          "fr": "Mort avant ses 45 ans.",
-          "pt": "Morreu antes de fazer 45 anos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Did his military service in Germany, from 1958 to 1960.",
-          "fr": "A fait son service militaire en Allemagne, de 1958 à 1960.",
-          "pt": "Cumpriu o serviço militar na Alemanha, de 1958 a 1960."
+          "en": "Had a twin brother who died at birth.",
+          "fr": "Avait un frère jumeau, mort à la naissance.",
+          "pt": "Tinha um irmão gémeo, que morreu à nascença."
         }
       },
       {
         "text": {
-          "en": "Lived at Graceland, a mansion in Memphis.",
-          "fr": "Vivait à Graceland, un manoir de Memphis.",
-          "pt": "Vivia em Graceland, uma mansão em Memphis."
+          "en": "Did his army service in Germany, where he met his future wife.",
+          "fr": "A fait son service militaire en Allemagne, où il a rencontré sa future femme.",
+          "pt": "Fez o serviço militar na Alemanha, onde conheceu a futura mulher."
+        }
+      },
+      {
+        "text": {
+          "en": "His Memphis mansion, Graceland, became a place of pilgrimage.",
+          "fr": "Son manoir de Graceland, à Memphis, est devenu un lieu de pèlerinage.",
+          "pt": "A sua mansão de Graceland, em Memphis, tornou-se lugar de peregrinação."
+        }
+      },
+      {
+        "text": {
+          "en": "Sang Love Me Tender and Jailhouse Rock.",
+          "fr": "A chanté « Love Me Tender » et « Jailhouse Rock ».",
+          "pt": "Cantou «Love Me Tender» e «Jailhouse Rock»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The King of Rock ’n’ Roll, who sang ‘Jailhouse Rock’.",
-          "fr": "Le King du rock ’n’ roll, qui chantait « Jailhouse Rock ».",
-          "pt": "O Rei do Rock ’n’ Roll, que cantava «Jailhouse Rock»."
+          "en": "The King of Rock ’n’ Roll, famous for his swivelling hips.",
+          "fr": "Le King du rock ’n’ roll, au déhanché célèbre.",
+          "pt": "O Rei do rock ’n’ roll, famoso pelo requebrar das ancas."
         }
       }
     ],
@@ -2153,42 +2066,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "The lead singer of a rock band.",
-          "fr": "Le chanteur d’un groupe de rock.",
-          "pt": "O vocalista de uma banda de rock."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Died in the early 1990s.",
-          "fr": "Mort au début des années 1990.",
-          "pt": "Morreu no início dos anos 90."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Born in Zanzibar, off the coast of East Africa.",
-          "fr": "Né à Zanzibar, au large de l’Afrique de l’Est.",
-          "pt": "Nasceu em Zanzibar, ao largo da África Oriental."
+          "en": "Born in Zanzibar, he went to boarding school near Bombay.",
+          "fr": "Né à Zanzibar, il a étudié en pensionnat près de Bombay.",
+          "pt": "Nascido em Zanzibar, estudou num colégio interno perto de Bombaim."
         }
       },
       {
         "text": {
-          "en": "Sang all six minutes of ‘Bohemian Rhapsody’.",
-          "fr": "Chantait les six minutes de « Bohemian Rhapsody ».",
-          "pt": "Cantava os seis minutos de «Bohemian Rhapsody»."
+          "en": "Designed his band’s logo himself.",
+          "fr": "A dessiné lui-même le logo de son groupe.",
+          "pt": "Desenhou ele próprio o logótipo da sua banda."
+        }
+      },
+      {
+        "text": {
+          "en": "Recorded Barcelona with the soprano Montserrat Caballé.",
+          "fr": "A enregistré « Barcelona » avec la soprano Montserrat Caballé.",
+          "pt": "Gravou «Barcelona» com a soprano Montserrat Caballé."
+        }
+      },
+      {
+        "text": {
+          "en": "Frontman of Queen, the voice of Bohemian Rhapsody.",
+          "fr": "Chanteur de Queen, la voix de « Bohemian Rhapsody ».",
+          "pt": "Vocalista dos Queen, a voz de «Bohemian Rhapsody»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Queen’s moustached frontman, who sang ‘We Are the Champions’.",
-          "fr": "Le leader moustachu de Queen, qui chantait « We Are the Champions ».",
-          "pt": "O vocalista de bigode dos Queen, que cantava «We Are the Champions»."
+          "en": "The moustached singer of We Are the Champions, who died of AIDS in 1991.",
+          "fr": "Le chanteur moustachu de « We Are the Champions », mort du sida en 1991.",
+          "pt": "O cantor de bigode de «We Are the Champions», morto de sida em 1991."
         }
       }
     ],
@@ -2227,42 +2137,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A singer of French chanson.",
-          "fr": "Une voix de la chanson française.",
-          "pt": "Uma voz da canção francesa."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Born in Paris.",
-          "fr": "A vu le jour à Paris.",
-          "pt": "Nasceu em Paris."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Died in 1963, aged just 47.",
-          "fr": "Sa vie s’arrête en 1963, à 47 ans seulement.",
-          "pt": "Morreu em 1963, com apenas 47 anos."
+          "en": "Her great love, the boxer Marcel Cerdan, died in a plane crash in 1949.",
+          "fr": "Son grand amour, le boxeur Marcel Cerdan, est mort dans un accident d’avion en 1949.",
+          "pt": "O seu grande amor, o pugilista Marcel Cerdan, morreu num desastre de avião em 1949."
         }
       },
       {
         "text": {
-          "en": "Her stage name was slang for ‘sparrow’.",
-          "fr": "Son nom de scène veut dire « moineau » en argot.",
-          "pt": "O seu nome artístico significa «pardal» em calão."
+          "en": "Sang in the streets before Louis Leplée discovered her.",
+          "fr": "A chanté dans la rue avant d’être découverte par Louis Leplée.",
+          "pt": "Cantava na rua antes de ser descoberta por Louis Leplée."
+        }
+      },
+      {
+        "text": {
+          "en": "Helped launch Yves Montand and Charles Aznavour.",
+          "fr": "A aidé à lancer Yves Montand et Charles Aznavour.",
+          "pt": "Ajudou a lançar Yves Montand e Charles Aznavour."
+        }
+      },
+      {
+        "text": {
+          "en": "Her stage name is Parisian slang for a sparrow.",
+          "fr": "Son nom de scène veut dire « moineau » en argot parisien.",
+          "pt": "O seu nome artístico quer dizer «pardal» na gíria parisiense."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Sang ‘La Vie en rose’ and ‘Non, je ne regrette rien’.",
-          "fr": "Chantait « La Vie en rose » et « Non, je ne regrette rien ».",
-          "pt": "Cantava «La Vie en rose» e «Non, je ne regrette rien»."
+          "en": "The French singer of La Vie en rose and Non, je ne regrette rien.",
+          "fr": "La chanteuse française de « La Vie en rose » et de « Non, je ne regrette rien ».",
+          "pt": "A cantora francesa de «La Vie en rose» e «Non, je ne regrette rien»."
         }
       }
     ],
@@ -2301,42 +2208,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Baroque composer.",
-          "fr": "Un compositeur baroque.",
-          "pt": "Um compositor barroco."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Born in Germany.",
-          "fr": "Né en Allemagne.",
-          "pt": "Nasceu na Alemanha."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Fathered twenty children, several of them composers.",
-          "fr": "Père de vingt enfants, dont plusieurs compositeurs.",
-          "pt": "Pai de vinte filhos, vários deles compositores."
+          "en": "Walked some 400 km to hear the organist Buxtehude in Lübeck.",
+          "fr": "A marché quelque 400 km pour aller écouter l’organiste Buxtehude à Lübeck.",
+          "pt": "Caminhou cerca de 400 km para ouvir o organista Buxtehude em Lübeck."
         }
       },
       {
         "text": {
-          "en": "Spent his last 27 years as music director in Leipzig.",
-          "fr": "A passé ses 27 dernières années comme cantor à Leipzig.",
-          "pt": "Passou os últimos 27 anos como diretor musical em Leipzig."
+          "en": "Was cantor of St Thomas Church in Leipzig for twenty-seven years.",
+          "fr": "A été cantor de l’église Saint-Thomas de Leipzig pendant 27 ans.",
+          "pt": "Foi cantor da Igreja de São Tomás de Leipzig durante 27 anos."
+        }
+      },
+      {
+        "text": {
+          "en": "Fathered about twenty children, several of them composers.",
+          "fr": "Père d’une vingtaine d’enfants, dont plusieurs compositeurs.",
+          "pt": "Teve cerca de vinte filhos, vários deles compositores."
+        }
+      },
+      {
+        "text": {
+          "en": "Composed the Brandenburg Concertos and the St Matthew Passion.",
+          "fr": "Compositeur des « Concertos brandebourgeois » et de la « Passion selon saint Matthieu ».",
+          "pt": "Compôs os «Concertos Brandeburgueses» e a «Paixão segundo São Mateus»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Composed the Brandenburg Concertos and the Toccata and Fugue in D minor.",
-          "fr": "A composé les Concertos brandebourgeois et la Toccata et fugue en ré mineur.",
-          "pt": "Compôs os Concertos Brandeburgueses e a Tocata e Fuga em Ré menor."
+          "en": "The German Baroque master of the organ, behind the Toccata and Fugue in D minor.",
+          "fr": "Le maître allemand de l’orgue baroque, de la « Toccata et fugue en ré mineur ».",
+          "pt": "O mestre alemão do órgão barroco, da «Tocata e Fuga em Ré Menor»."
         }
       }
     ],
@@ -2375,42 +2279,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Won the World Cup as a player.",
-          "fr": "A gagné la Coupe du monde en tant que joueur.",
-          "pt": "Ganhou o Mundial como jogador."
+          "en": "Scored his thousandth goal from a penalty at the Maracanã, in November 1969.",
+          "fr": "A marqué son millième but sur penalty, au Maracanã, en novembre 1969.",
+          "pt": "Marcou o milésimo golo de penálti, no Maracanã, em novembro de 1969."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "Was Brazilian.",
-          "fr": "Était brésilien.",
-          "pt": "Era brasileiro."
+          "en": "Played almost his whole career for Santos.",
+          "fr": "A joué presque toute sa carrière au Santos FC.",
+          "pt": "Jogou quase toda a carreira no Santos."
         }
       },
       {
-        "strikes": 2,
         "text": {
-          "en": "Won his first World Cup at 17, in 1958.",
+          "en": "Won his first World Cup at seventeen, in 1958.",
           "fr": "A gagné sa première Coupe du monde à 17 ans, en 1958.",
           "pt": "Ganhou o primeiro Mundial aos 17 anos, em 1958."
         }
       },
       {
         "text": {
-          "en": "Spent most of his career at Santos, then joined the New York Cosmos.",
-          "fr": "A joué presque toute sa carrière à Santos, puis au Cosmos de New York.",
-          "pt": "Jogou quase toda a carreira no Santos e acabou no Cosmos de Nova Iorque."
+          "en": "The only player to win three World Cups.",
+          "fr": "Le seul joueur à avoir gagné trois Coupes du monde.",
+          "pt": "O único jogador a ganhar três Mundiais."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The only player to win the World Cup three times.",
-          "fr": "Le seul joueur à avoir gagné trois Coupes du monde.",
-          "pt": "O único jogador a ganhar três Mundiais."
+          "en": "Brazil’s King of football, the Seleção’s number 10.",
+          "fr": "Le Roi du football brésilien, le numéro 10 de la Seleção.",
+          "pt": "O Rei do futebol brasileiro, o número 10 da Seleção."
         }
       }
     ],
@@ -2449,42 +2350,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A sprinter.",
-          "fr": "Un sprinteur.",
-          "pt": "Um velocista."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was born in Jamaica.",
-          "fr": "Est né en Jamaïque.",
-          "pt": "Nasceu na Jamaica."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Became Olympic 100 m champion.",
-          "fr": "A été champion olympique du 100 m.",
-          "pt": "Foi campeão olímpico dos 100 metros."
+          "en": "Lost an Olympic relay gold because a teammate failed a doping test.",
+          "fr": "A perdu un titre olympique de relais à cause du dopage d’un coéquipier.",
+          "pt": "Perdeu um ouro olímpico de estafeta pelo doping de um colega."
         }
       },
       {
         "text": {
-          "en": "Ran the 100 m in 9.58 seconds in Berlin in 2009, a world record.",
-          "fr": "A couru le 100 m en 9 s 58 à Berlin en 2009, un record du monde.",
-          "pt": "Correu os 100 m em 9,58 s em Berlim, em 2009, um recorde mundial."
+          "en": "After athletics he tried professional football in Australia.",
+          "fr": "Après l’athlétisme, il s’est essayé au football professionnel en Australie.",
+          "pt": "Depois do atletismo, experimentou o futebol profissional na Austrália."
+        }
+      },
+      {
+        "text": {
+          "en": "Won the Olympic 100 m and 200 m at three Games in a row.",
+          "fr": "Champion olympique du 100 m et du 200 m à trois Jeux de suite.",
+          "pt": "Ganhou os 100 e os 200 m olímpicos em três Jogos seguidos."
+        }
+      },
+      {
+        "text": {
+          "en": "Has held the 100 m world record of 9.58 seconds since 2009.",
+          "fr": "Détient le record du monde du 100 m, 9 s 58, depuis 2009.",
+          "pt": "Recordista mundial dos 100 m em 9,58 s, desde 2009."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Eight-time Olympic champion, famous for his lightning pose.",
-          "fr": "Huit fois champion olympique, célèbre pour sa pose de l’éclair.",
-          "pt": "Oito vezes campeão olímpico, famoso pela pose do relâmpago."
+          "en": "The Jamaican sprinter who celebrates with an archer’s pose to the sky.",
+          "fr": "Le sprinteur jamaïcain qui fête ses victoires en archer pointé vers le ciel.",
+          "pt": "O velocista jamaicano que festeja com a pose de arqueiro apontada ao céu."
         }
       }
     ],
@@ -2523,42 +2421,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A footballer of the 21st century.",
-          "fr": "Un footballeur du XXIᵉ siècle.",
-          "pt": "Um futebolista do século XXI."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Played for both Manchester United and Real Madrid.",
-          "fr": "A joué à Manchester United et au Real Madrid.",
-          "pt": "Jogou no Manchester United e no Real Madrid."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Born on the island of Madeira.",
-          "fr": "Né sur l’île de Madère.",
-          "pt": "Nasceu na ilha da Madeira."
+          "en": "Joined Manchester United after starring against them for Sporting in a 2003 friendly.",
+          "fr": "Recruté par Manchester United après avoir brillé contre eux avec le Sporting, en 2003.",
+          "pt": "Contratado pelo Manchester United depois de brilhar contra eles pelo Sporting, em 2003."
         }
       },
       {
         "text": {
-          "en": "Won five Ballon d’Or awards and Euro 2016.",
-          "fr": "A remporté cinq Ballons d’or et l’Euro 2016.",
-          "pt": "Ganhou cinco Bolas de Ouro e o Euro 2016."
+          "en": "Born in Funchal, on the island of Madeira.",
+          "fr": "Né à Funchal, sur l’île de Madère.",
+          "pt": "Nascido no Funchal, na ilha da Madeira."
+        }
+      },
+      {
+        "text": {
+          "en": "All-time top scorer in the Champions League.",
+          "fr": "Meilleur buteur de l’histoire de la Ligue des champions.",
+          "pt": "O melhor marcador de sempre da Liga dos Campeões."
+        }
+      },
+      {
+        "text": {
+          "en": "Won Euro 2016 with Portugal.",
+          "fr": "A remporté l’Euro 2016 avec le Portugal.",
+          "pt": "Ganhou o Euro 2016 com Portugal."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Portugal’s captain and top scorer in men’s international football.",
-          "fr": "Capitaine du Portugal, meilleur buteur de l’histoire des sélections masculines.",
-          "pt": "Capitão de Portugal e melhor marcador de sempre em seleções masculinas."
+          "en": "Portugal’s superstar, once of Real Madrid, famous for his ‘Siuuu’.",
+          "fr": "La star portugaise passée par le Real Madrid, célèbre pour son « Siuuu ».",
+          "pt": "A estrela portuguesa que passou pelo Real Madrid, famosa pelo «Siuuu»."
         }
       }
     ],
@@ -2597,42 +2492,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A champion of women’s tennis.",
-          "fr": "Une championne de tennis.",
-          "pt": "Uma campeã de ténis."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was born in the United States.",
-          "fr": "Est née aux États-Unis.",
-          "pt": "Nasceu nos Estados Unidos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Won 23 Grand Slam singles titles.",
-          "fr": "A gagné 23 titres du Grand Chelem en simple.",
-          "pt": "Ganhou 23 torneios do Grand Slam em singulares."
+          "en": "Won the 2017 Australian Open while two months pregnant.",
+          "fr": "A gagné l’Open d’Australie 2017 alors qu’elle était enceinte de deux mois.",
+          "pt": "Ganhou o Open da Austrália de 2017 grávida de dois meses."
         }
       },
       {
         "text": {
-          "en": "Won the 2017 Australian Open while pregnant.",
-          "fr": "A remporté l’Open d’Australie 2017 en étant enceinte.",
-          "pt": "Venceu o Open da Austrália de 2017 grávida."
+          "en": "Four-time Olympic champion, three of them in doubles with her sister.",
+          "fr": "Quatre fois championne olympique, dont trois en double avec sa sœur.",
+          "pt": "Quatro vezes campeã olímpica, três delas em pares com a irmã."
+        }
+      },
+      {
+        "text": {
+          "en": "Twenty-three Grand Slam singles titles, a record of the Open era.",
+          "fr": "Vingt-trois titres du Grand Chelem en simple, record de l’ère Open.",
+          "pt": "Vinte e três títulos do Grand Slam em singulares, recorde da era Open."
+        }
+      },
+      {
+        "text": {
+          "en": "American tennis player, world number one for over 300 weeks.",
+          "fr": "Joueuse de tennis américaine, numéro un mondiale pendant plus de 300 semaines.",
+          "pt": "Tenista americana, número um mundial durante mais de 300 semanas."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Coached by her father in Compton, alongside her older sister Venus.",
-          "fr": "Entraînée par son père à Compton, avec sa grande sœur Venus.",
-          "pt": "Treinada pelo pai em Compton, com a irmã mais velha, Venus."
+          "en": "The American queen of tennis, Venus’s younger sister.",
+          "fr": "La reine américaine du tennis, petite sœur de Venus.",
+          "pt": "A rainha americana do ténis, irmã mais nova de Venus."
         }
       }
     ],
@@ -2671,42 +2563,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A world heavyweight boxing champion.",
-          "fr": "Un champion du monde de boxe des poids lourds.",
-          "pt": "Um campeão mundial de boxe de pesos-pesados."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Won an Olympic gold medal.",
-          "fr": "A remporté une médaille d’or olympique.",
-          "pt": "Ganhou uma medalha de ouro olímpica."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Was stripped of his title for refusing to fight in Vietnam.",
-          "fr": "Déchu de son titre pour avoir refusé d’aller combattre au Vietnam.",
-          "pt": "Perdeu o título por se recusar a combater no Vietname."
+          "en": "Olympic light-heavyweight champion in Rome in 1960.",
+          "fr": "Champion olympique des mi-lourds à Rome, en 1960.",
+          "pt": "Campeão olímpico de meios-pesados em Roma, em 1960."
         }
       },
       {
         "text": {
-          "en": "Beat George Foreman in the ‘Rumble in the Jungle’ in Kinshasa, 1974.",
-          "fr": "A battu George Foreman lors du « combat du siècle » à Kinshasa, en 1974.",
-          "pt": "Venceu George Foreman no «Rumble in the Jungle», em Kinshasa, em 1974."
+          "en": "Stripped of his titles for refusing to be drafted for Vietnam.",
+          "fr": "Privé de ses titres pour avoir refusé d’aller combattre au Vietnam.",
+          "pt": "Perdeu os títulos por recusar ir combater no Vietname."
+        }
+      },
+      {
+        "text": {
+          "en": "Beat George Foreman in Zaire in the 1974 Rumble in the Jungle.",
+          "fr": "A battu George Foreman au Zaïre, lors du « Rumble in the Jungle » de 1974.",
+          "pt": "Venceu George Foreman no Zaire, no «Rumble in the Jungle» de 1974."
+        }
+      },
+      {
+        "text": {
+          "en": "‘Float like a butterfly, sting like a bee.’",
+          "fr": "« Vole comme le papillon, pique comme l’abeille. »",
+          "pt": "«Voa como uma borboleta, pica como uma abelha.»"
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "‘Float like a butterfly, sting like a bee’ was his motto.",
-          "fr": "« Vole comme un papillon, pique comme une abeille », disait-il.",
-          "pt": "«Flutua como uma borboleta, pica como uma abelha», dizia ele."
+          "en": "The American boxer known as The Greatest, later struck by Parkinson’s.",
+          "fr": "Le boxeur américain surnommé « The Greatest », atteint plus tard de la maladie de Parkinson.",
+          "pt": "O pugilista americano conhecido como «The Greatest», mais tarde atingido pela doença de Parkinson."
         }
       }
     ],
@@ -2745,42 +2634,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A gymnast.",
-          "fr": "Une figure de la gymnastique.",
-          "pt": "Uma figura da ginástica."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Competes for the United States.",
-          "fr": "Concourt pour les États-Unis.",
-          "pt": "Compete pelos Estados Unidos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Has several gymnastics moves named after her.",
-          "fr": "Plusieurs figures de gymnastique portent son nom.",
-          "pt": "Vários elementos da ginástica têm o seu nome."
+          "en": "Five skills in the Code of Points bear her name, including a Yurchenko double pike on vault.",
+          "fr": "Cinq éléments du code de pointage portent son nom, dont un Yurchenko double carpé au saut.",
+          "pt": "Cinco elementos do código de pontuação têm o seu nome, entre eles um Yurchenko duplo encarpado no salto."
         }
       },
       {
         "text": {
-          "en": "Pulled out of finals at the Tokyo Games to protect her mental health.",
-          "fr": "S’est retirée de finales aux JO de Tokyo pour protéger sa santé mentale.",
-          "pt": "Desistiu de finais nos Jogos de Tóquio para proteger a saúde mental."
+          "en": "Withdrew from several finals in Tokyo to protect her mental health.",
+          "fr": "S’est retirée de plusieurs finales à Tokyo pour protéger sa santé mentale.",
+          "pt": "Desistiu de várias finais em Tóquio para proteger a saúde mental."
+        }
+      },
+      {
+        "text": {
+          "en": "The most decorated gymnast in World Championships history.",
+          "fr": "La gymnaste la plus titrée de l’histoire des championnats du monde.",
+          "pt": "A ginasta mais medalhada da história dos Mundiais."
+        }
+      },
+      {
+        "text": {
+          "en": "Won four Olympic golds at Rio 2016.",
+          "fr": "A remporté quatre titres olympiques aux Jeux de Rio, en 2016.",
+          "pt": "Ganhou quatro ouros olímpicos no Rio, em 2016."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The most decorated gymnast in history, with over 30 world medals.",
-          "fr": "La gymnaste la plus titrée de l’histoire, avec plus de 30 médailles mondiales.",
-          "pt": "A ginasta mais medalhada da história, com mais de 30 medalhas mundiais."
+          "en": "The American gymnast widely seen as the greatest of all time.",
+          "fr": "La gymnaste américaine tenue pour la plus grande de tous les temps.",
+          "pt": "A ginasta americana vista como a melhor de todos os tempos."
         }
       }
     ],
@@ -2819,42 +2705,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Won a Formula One world title in the 1980s.",
-          "fr": "A été champion du monde de Formule 1 dans les années 1980.",
-          "pt": "Foi campeão do mundo de Fórmula 1 nos anos 80."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was Brazilian.",
-          "fr": "Était brésilien.",
-          "pt": "Era brasileiro."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Won all three of his titles with McLaren.",
-          "fr": "A gagné ses trois titres avec McLaren.",
-          "pt": "Ganhou os três títulos com a McLaren."
+          "en": "Took his first Grand Prix win in pouring rain at Estoril in 1985.",
+          "fr": "A gagné son premier Grand Prix sous une pluie battante, à Estoril, en 1985.",
+          "pt": "Ganhou o primeiro Grande Prémio debaixo de chuva forte, no Estoril, em 1985."
         }
       },
       {
         "text": {
-          "en": "Won the Monaco Grand Prix a record six times.",
-          "fr": "A remporté le Grand Prix de Monaco six fois, un record.",
-          "pt": "Venceu o Grande Prémio do Mónaco seis vezes, um recorde."
+          "en": "Won the Monaco Grand Prix six times, a record.",
+          "fr": "A gagné six fois le Grand Prix de Monaco, un record.",
+          "pt": "Venceu seis vezes o Grande Prémio do Mónaco, um recorde."
+        }
+      },
+      {
+        "text": {
+          "en": "His rivalry with Alain Prost at McLaren is legendary.",
+          "fr": "Sa rivalité avec Alain Prost chez McLaren est légendaire.",
+          "pt": "A sua rivalidade com Alain Prost na McLaren é lendária."
+        }
+      },
+      {
+        "text": {
+          "en": "Three-time Formula One world champion: 1988, 1990 and 1991.",
+          "fr": "Triple champion du monde de Formule 1, en 1988, 1990 et 1991.",
+          "pt": "Tricampeão mundial de Fórmula 1, em 1988, 1990 e 1991."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Brazil’s racing hero, killed at Imola in 1994.",
-          "fr": "Héros brésilien de la course, tué à Imola en 1994.",
-          "pt": "Herói brasileiro das corridas, morto em Ímola em 1994."
+          "en": "The Brazilian driver killed at Imola in 1994.",
+          "fr": "Le pilote brésilien mort à Imola en 1994.",
+          "pt": "O piloto brasileiro que morreu em Ímola, em 1994."
         }
       }
     ],
@@ -2893,40 +2776,37 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A star of silent films.",
-          "fr": "Une star du cinéma muet.",
-          "pt": "Uma estrela do cinema mudo."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was born in England.",
-          "fr": "Né en Angleterre.",
-          "pt": "Nasceu em Inglaterra."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Wrote, directed and scored his own feature films.",
-          "fr": "Écrivait, réalisait et composait la musique de ses propres films.",
-          "pt": "Escrevia, realizava e compunha a música dos seus próprios filmes."
+          "en": "His coffin was stolen from a Swiss cemetery for ransom in 1978.",
+          "fr": "Son cercueil a été volé dans un cimetière suisse contre une rançon, en 1978.",
+          "pt": "O seu caixão foi roubado de um cemitério suíço, por resgate, em 1978."
         }
       },
       {
         "text": {
-          "en": "Mocked Hitler in The Great Dictator in 1940.",
-          "fr": "A ridiculisé Hitler dans Le Dictateur, en 1940.",
-          "pt": "Ridicularizou Hitler em O Grande Ditador, em 1940."
+          "en": "Barred from returning to the United States in 1952, he settled in Switzerland.",
+          "fr": "Interdit de retour aux États-Unis en 1952, il s’est installé en Suisse.",
+          "pt": "Impedido de voltar aos Estados Unidos em 1952, instalou-se na Suíça."
+        }
+      },
+      {
+        "text": {
+          "en": "Made The Great Dictator, a send-up of Hitler, in 1940.",
+          "fr": "A tourné « Le Dictateur », une charge contre Hitler, en 1940.",
+          "pt": "Realizou «O Grande Ditador», uma sátira a Hitler, em 1940."
+        }
+      },
+      {
+        "text": {
+          "en": "Silent film star and director of Modern Times.",
+          "fr": "Star du cinéma muet, réalisateur des « Temps modernes ».",
+          "pt": "Estrela do cinema mudo e realizador de «Tempos Modernos»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The Tramp, with bowler hat, cane and toothbrush moustache.",
+          "en": "The Tramp with the bowler hat, cane and little moustache.",
           "fr": "Le vagabond au chapeau melon, à la canne et à la petite moustache.",
           "pt": "O vagabundo de chapéu de coco, bengala e bigodinho."
         }
@@ -2967,42 +2847,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American film director born in the 1940s.",
-          "fr": "Un réalisateur américain né dans les années 1940.",
-          "pt": "Um realizador americano nascido nos anos 40."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Has won the Oscar for best director.",
-          "fr": "A reçu l’Oscar du meilleur réalisateur.",
-          "pt": "Ganhou o Óscar de melhor realizador."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Became famous at 28 with a film about a man-eating shark.",
-          "fr": "Célèbre à 28 ans grâce à un film de requin mangeur d’hommes.",
-          "pt": "Ficou famoso aos 28 anos com um filme sobre um tubarão assassino."
+          "en": "Finished his college degree in 2002, more than thirty years after leaving.",
+          "fr": "A décroché son diplôme universitaire en 2002, plus de trente ans après avoir quitté la fac.",
+          "pt": "Acabou o curso universitário em 2002, mais de trinta anos depois de o abandonar."
         }
       },
       {
         "text": {
-          "en": "Won best director for Schindler’s List and Saving Private Ryan.",
-          "fr": "Oscarisé pour La Liste de Schindler et Il faut sauver le soldat Ryan.",
-          "pt": "Óscar de realização por A Lista de Schindler e O Resgate do Soldado Ryan."
+          "en": "Co-founded the DreamWorks studio.",
+          "fr": "A cofondé le studio DreamWorks.",
+          "pt": "Cofundou o estúdio DreamWorks."
+        }
+      },
+      {
+        "text": {
+          "en": "His mechanical shark broke down so often that he had to keep it off screen.",
+          "fr": "Son requin mécanique tombait si souvent en panne qu’il a dû le montrer le moins possible.",
+          "pt": "O seu tubarão mecânico avariava tanto que teve de o mostrar o menos possível."
+        }
+      },
+      {
+        "text": {
+          "en": "Directed Schindler’s List and Saving Private Ryan.",
+          "fr": "Réalisateur de « La Liste de Schindler » et d’« Il faut sauver le soldat Ryan ».",
+          "pt": "Realizou «A Lista de Schindler» e «O Resgate do Soldado Ryan»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Directed E.T. and Jurassic Park.",
-          "fr": "A réalisé E.T. l’extra-terrestre et Jurassic Park.",
-          "pt": "Realizou E.T. – O Extraterrestre e Parque Jurássico."
+          "en": "The director of E.T. and Jurassic Park.",
+          "fr": "Le réalisateur d’« E.T. » et de « Jurassic Park ».",
+          "pt": "O realizador de «E.T.» e «Parque Jurássico»."
         }
       }
     ],
@@ -3041,42 +2918,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Hollywood star of the 1950s.",
-          "fr": "Une star hollywoodienne des années 1950.",
-          "pt": "Uma estrela de Hollywood dos anos 50."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Married more than once.",
-          "fr": "S’est mariée plus d’une fois.",
-          "pt": "Casou-se mais de uma vez."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Died in 1962, aged just 36.",
-          "fr": "Morte en 1962, à seulement 36 ans.",
-          "pt": "Morreu em 1962, com apenas 36 anos."
+          "en": "Spotted in 1945 by an army photographer while working in an aircraft factory.",
+          "fr": "Repérée en 1945 par un photographe de l’armée, dans une usine d’aviation.",
+          "pt": "Descoberta em 1945 por um fotógrafo do exército, numa fábrica de aviação."
         }
       },
       {
         "text": {
-          "en": "Sang ‘Happy Birthday, Mr. President’ to John F. Kennedy.",
-          "fr": "A chanté « Happy Birthday, Mr. President » à John F. Kennedy.",
-          "pt": "Cantou «Happy Birthday, Mr. President» a John F. Kennedy."
+          "en": "Married baseball star Joe DiMaggio, then the playwright Arthur Miller.",
+          "fr": "A épousé le joueur de baseball Joe DiMaggio, puis le dramaturge Arthur Miller.",
+          "pt": "Casou com o basebolista Joe DiMaggio e depois com o dramaturgo Arthur Miller."
+        }
+      },
+      {
+        "text": {
+          "en": "Sang ‘Happy Birthday, Mr. President’ to John F. Kennedy in 1962.",
+          "fr": "A chanté « Happy Birthday, Mr. President » à John F. Kennedy en 1962.",
+          "pt": "Cantou «Happy Birthday, Mr. President» a John F. Kennedy em 1962."
+        }
+      },
+      {
+        "text": {
+          "en": "Starred in Some Like It Hot and Gentlemen Prefer Blondes.",
+          "fr": "Star de « Certains l’aiment chaud » et des « Hommes préfèrent les blondes ».",
+          "pt": "Estrela de «Quanto Mais Quente Melhor» e «Os Homens Preferem as Loiras»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Her white dress billowed over a subway grate in The Seven Year Itch.",
-          "fr": "Sa robe blanche se soulève au-dessus d’une bouche de métro dans Sept ans de réflexion.",
-          "pt": "O seu vestido branco esvoaça sobre a grelha do metro em O Pecado Mora ao Lado."
+          "en": "The blonde icon whose white dress billows over a subway grate.",
+          "fr": "L’icône blonde dont la robe blanche se soulève au-dessus d’une bouche de métro.",
+          "pt": "A loira icónica cujo vestido branco esvoaça sobre a grelha do metro."
         }
       }
     ],
@@ -3115,42 +2989,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A film director who began in the silent era.",
-          "fr": "Un réalisateur qui a débuté au temps du muet.",
-          "pt": "Um realizador que começou na era do cinema mudo."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Best known for thrillers.",
-          "fr": "Surtout connu pour ses films à suspense.",
-          "pt": "Mais conhecido pelos filmes de suspense."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Was born in London.",
-          "fr": "Né à Londres.",
-          "pt": "Nasceu em Londres."
+          "en": "Never won the Oscar for Best Director, despite five nominations.",
+          "fr": "N’a jamais gagné l’Oscar du meilleur réalisateur, malgré cinq nominations.",
+          "pt": "Nunca ganhou o Óscar de Melhor Realizador, apesar de cinco nomeações."
         }
       },
       {
         "text": {
-          "en": "Slipped a brief cameo of himself into most of his films.",
-          "fr": "Faisait une brève apparition dans la plupart de ses films.",
-          "pt": "Fazia uma breve aparição na maioria dos seus filmes."
+          "en": "Gave François Truffaut a famous book-length interview.",
+          "fr": "A accordé à François Truffaut un livre d’entretiens resté célèbre.",
+          "pt": "Deu a François Truffaut uma célebre entrevista em livro."
+        }
+      },
+      {
+        "text": {
+          "en": "Made a fleeting cameo in almost every one of his films.",
+          "fr": "Faisait une brève apparition dans presque chacun de ses films.",
+          "pt": "Fazia uma breve aparição em quase todos os seus filmes."
+        }
+      },
+      {
+        "text": {
+          "en": "Directed Vertigo, The Birds and Rear Window.",
+          "fr": "Réalisateur de « Sueurs froides », des « Oiseaux » et de « Fenêtre sur cour ».",
+          "pt": "Realizou «A Mulher Que Viveu Duas Vezes», «Os Pássaros» e «A Janela Indiscreta»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Directed Psycho and The Birds.",
-          "fr": "A réalisé Psychose et Les Oiseaux.",
-          "pt": "Realizou Psico e Os Pássaros."
+          "en": "The Master of Suspense, director of Psycho.",
+          "fr": "Le maître du suspense, réalisateur de « Psychose ».",
+          "pt": "O mestre do suspense, realizador de «Psico»."
         }
       }
     ],
@@ -3189,42 +3060,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A martial arts film star.",
-          "fr": "Une star du cinéma d’arts martiaux.",
-          "pt": "Uma estrela do cinema de artes marciais."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was born in the United States.",
-          "fr": "Né aux États-Unis.",
-          "pt": "Nasceu nos Estados Unidos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Died at 32, weeks before his biggest film came out.",
-          "fr": "Mort à 32 ans, quelques semaines avant la sortie de son plus grand film.",
-          "pt": "Morreu aos 32 anos, semanas antes da estreia do seu maior filme."
+          "en": "Won a cha-cha dance championship in Hong Kong as a teenager.",
+          "fr": "Adolescent, il a remporté un championnat de cha-cha-cha à Hong Kong.",
+          "pt": "Em adolescente, ganhou um campeonato de chá-chá-chá em Hong Kong."
         }
       },
       {
         "text": {
-          "en": "Created his own martial art, Jeet Kune Do.",
-          "fr": "A créé son propre art martial, le Jeet Kune Do.",
-          "pt": "Criou a sua própria arte marcial, o Jeet Kune Do."
+          "en": "Founded his own fighting philosophy, Jeet Kune Do.",
+          "fr": "A fondé sa propre philosophie de combat, le jeet kune do.",
+          "pt": "Criou a sua própria filosofia de combate, o jeet kune do."
+        }
+      },
+      {
+        "text": {
+          "en": "Fought Chuck Norris in Rome’s Colosseum in The Way of the Dragon.",
+          "fr": "A affronté Chuck Norris au Colisée de Rome dans « La Fureur du dragon ».",
+          "pt": "Enfrentou Chuck Norris no Coliseu de Roma, num dos seus filmes."
+        }
+      },
+      {
+        "text": {
+          "en": "Martial arts star who died at 32, just before Enter the Dragon came out.",
+          "fr": "Star des arts martiaux, mort à 32 ans juste avant la sortie d’« Opération Dragon ».",
+          "pt": "Ícone das artes marciais, morto aos 32 anos, semanas antes da estreia do seu maior êxito."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Starred in Enter the Dragon, Hong Kong’s ‘Little Dragon’.",
-          "fr": "Star d’Opération Dragon, le « Petit Dragon » de Hong Kong.",
-          "pt": "Estrela de O Dragão Ataca, o «Pequeno Dragão» de Hong Kong."
+          "en": "The kung fu legend in the yellow jumpsuit: ‘Be water, my friend.’",
+          "fr": "La légende du kung-fu en combinaison jaune : « Be water, my friend ».",
+          "pt": "A lenda do kung-fu de fato-macaco amarelo: «Be water, my friend»."
         }
       }
     ],
@@ -3263,42 +3131,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A film star born in Europe.",
-          "fr": "Une star de cinéma née en Europe.",
-          "pt": "Uma estrela de cinema nascida na Europa."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Made her name in Hollywood films.",
-          "fr": "S’est fait un nom dans les films hollywoodiens.",
-          "pt": "Fez nome em filmes de Hollywood."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Born in Brussels, she grew up in the occupied Netherlands.",
-          "fr": "Née à Bruxelles, elle a grandi aux Pays-Bas sous l’Occupation.",
-          "pt": "Nascida em Bruxelas, cresceu nos Países Baixos ocupados."
+          "en": "Born in Brussels, she went hungry in the occupied Netherlands in the winter of 1944.",
+          "fr": "Née à Bruxelles, elle a connu la faim aux Pays-Bas occupés pendant l’hiver 1944.",
+          "pt": "Nascida em Bruxelas, passou fome nos Países Baixos ocupados no inverno de 1944."
         }
       },
       {
         "text": {
-          "en": "Won an Oscar for Roman Holiday, then became a UNICEF ambassador.",
-          "fr": "Oscarisée pour Vacances romaines, puis ambassadrice de l’UNICEF.",
-          "pt": "Ganhou o Óscar com Férias em Roma e foi embaixadora da UNICEF."
+          "en": "Spent her last years as a UNICEF ambassador.",
+          "fr": "A consacré ses dernières années à l’UNICEF, comme ambassadrice.",
+          "pt": "Dedicou os últimos anos à UNICEF, como embaixadora."
+        }
+      },
+      {
+        "text": {
+          "en": "Won an Oscar for Roman Holiday, the film that made her name.",
+          "fr": "A gagné l’Oscar pour « Vacances romaines », le film qui l’a révélée.",
+          "pt": "Ganhou um Óscar com «Férias em Roma», o filme que a revelou."
+        }
+      },
+      {
+        "text": {
+          "en": "Starred in My Fair Lady and Sabrina.",
+          "fr": "Héroïne de « My Fair Lady » et de « Sabrina ».",
+          "pt": "Protagonizou «My Fair Lady» e «Sabrina»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The little black dress and long cigarette holder of Breakfast at Tiffany’s.",
-          "fr": "La petite robe noire et le long fume-cigarette de Diamants sur canapé.",
-          "pt": "O vestidinho preto e a longa boquilha de Boneca de Luxo."
+          "en": "The actress in the little black dress and sunglasses of Breakfast at Tiffany’s.",
+          "fr": "L’actrice à la petite robe noire et aux lunettes de soleil de « Diamants sur canapé ».",
+          "pt": "A atriz do vestido preto e óculos escuros de «Boneca de Luxo»."
         }
       }
     ],
@@ -3337,42 +3202,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An Asian film director.",
-          "fr": "Un réalisateur asiatique.",
-          "pt": "Um realizador asiático."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was Japanese.",
-          "fr": "Était japonais.",
-          "pt": "Era japonês."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Shot live-action samurai epics starring Toshiro Mifune.",
-          "fr": "A tourné des fresques de samouraïs avec l’acteur Toshirō Mifune.",
-          "pt": "Filmou épicos de samurais com o ator Toshiro Mifune."
+          "en": "Trained as a painter before joining a film studio as an assistant director.",
+          "fr": "A étudié la peinture avant d’entrer dans un studio comme assistant réalisateur.",
+          "pt": "Estudou pintura antes de entrar num estúdio como assistente de realização."
         }
       },
       {
         "text": {
-          "en": "One of his films was remade as the western The Magnificent Seven.",
-          "fr": "Un de ses films a été refait en western : Les Sept Mercenaires.",
-          "pt": "Um dos seus filmes foi refeito como o western Os Sete Magníficos."
+          "en": "George Lucas and Francis Ford Coppola helped fund his Kagemusha.",
+          "fr": "George Lucas et Francis Ford Coppola ont aidé à financer son « Kagemusha ».",
+          "pt": "George Lucas e Francis Ford Coppola ajudaram a financiar o seu «Kagemusha»."
+        }
+      },
+      {
+        "text": {
+          "en": "His Ran moves King Lear to feudal Japan.",
+          "fr": "Son « Ran » transpose « Le Roi Lear » dans le Japon féodal.",
+          "pt": "O seu «Ran» leva o «Rei Lear» para o Japão feudal."
+        }
+      },
+      {
+        "text": {
+          "en": "His Seven Samurai inspired The Magnificent Seven.",
+          "fr": "Ses « Sept Samouraïs » ont inspiré « Les Sept Mercenaires ».",
+          "pt": "Os seus «Sete Samurais» inspiraram «Os Sete Magníficos»."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Japan’s master director of Seven Samurai, Rashomon and Ran.",
-          "fr": "Le maître japonais des Sept Samouraïs, de Rashōmon et de Ran.",
-          "pt": "O mestre japonês de Os Sete Samurais, Rashomon e Ran."
+          "en": "The great Japanese director of Rashomon.",
+          "fr": "Le grand cinéaste japonais de « Rashōmon ».",
+          "pt": "O grande cineasta japonês de «Rashomon»."
         }
       }
     ],
@@ -3411,42 +3273,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A navigator of the Age of Discovery.",
-          "fr": "Un navigateur des grandes découvertes.",
-          "pt": "Um navegador da época dos Descobrimentos."
+          "en": "His remains travelled so much that Seville and Santo Domingo both claim them.",
+          "fr": "Sa dépouille a tant voyagé que Séville et Saint-Domingue la revendiquent toutes deux.",
+          "pt": "Os seus restos andaram tanto que Sevilha e São Domingos os reclamam."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "Sailed west across the Atlantic.",
-          "fr": "A traversé l’Atlantique vers l’ouest.",
-          "pt": "Atravessou o Atlântico rumo a oeste."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Died believing he had reached Asia.",
-          "fr": "Est mort persuadé d’avoir atteint l’Asie.",
+          "en": "Died convinced he had reached Asia.",
+          "fr": "Est mort convaincu d’avoir atteint l’Asie.",
           "pt": "Morreu convencido de ter chegado à Ásia."
         }
       },
       {
         "text": {
-          "en": "Landed in the Bahamas in October 1492.",
-          "fr": "A débarqué aux Bahamas en octobre 1492.",
-          "pt": "Desembarcou nas Baamas em outubro de 1492."
+          "en": "A Genoese sailing for the Catholic Monarchs of Spain.",
+          "fr": "Génois au service des Rois catholiques d’Espagne.",
+          "pt": "Genovês ao serviço dos Reis Católicos de Espanha."
+        }
+      },
+      {
+        "text": {
+          "en": "Crossed the Atlantic with the Niña, the Pinta and the Santa María.",
+          "fr": "A traversé l’Atlantique avec la Niña, la Pinta et la Santa María.",
+          "pt": "Atravessou o Atlântico com a Niña, a Pinta e a Santa María."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A Genoese sailor with the Niña, the Pinta and the Santa María.",
-          "fr": "Marin génois de la Niña, de la Pinta et de la Santa María.",
-          "pt": "Marinheiro genovês da Niña, da Pinta e da Santa María."
+          "en": "The navigator who reached the Americas in 1492.",
+          "fr": "Le navigateur qui a atteint l’Amérique en 1492.",
+          "pt": "O navegador que chegou à América em 1492."
         }
       }
     ],
@@ -3485,42 +3344,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Flew into space.",
-          "fr": "Est allé dans l’espace.",
-          "pt": "Foi ao espaço."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was American.",
-          "fr": "Était américain.",
-          "pt": "Era americano."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Commanded the Apollo 11 mission.",
-          "fr": "Commandait la mission Apollo 11.",
-          "pt": "Comandou a missão Apollo 11."
+          "en": "Saved the Gemini 8 mission when it spun out of control in orbit.",
+          "fr": "A sauvé la mission Gemini 8, partie en vrille incontrôlée en orbite.",
+          "pt": "Salvou a missão Gemini 8 quando entrou em rotação descontrolada em órbita."
         }
       },
       {
         "text": {
-          "en": "A former test pilot who flew the X-15 rocket plane.",
-          "fr": "Ancien pilote d’essai, il a volé sur l’avion-fusée X-15.",
-          "pt": "Antigo piloto de testes, voou no avião-foguete X-15."
+          "en": "Carried a piece of the Wright brothers’ plane to the Moon.",
+          "fr": "A emporté sur la Lune un morceau de l’avion des frères Wright.",
+          "pt": "Levou para a Lua um pedaço do avião dos irmãos Wright."
+        }
+      },
+      {
+        "text": {
+          "en": "Flew with Buzz Aldrin and Michael Collins.",
+          "fr": "A volé avec Buzz Aldrin et Michael Collins.",
+          "pt": "Voou com Buzz Aldrin e Michael Collins."
+        }
+      },
+      {
+        "text": {
+          "en": "‘One small step for man, one giant leap for mankind.’",
+          "fr": "« C’est un petit pas pour l’homme, un bond de géant pour l’humanité. »",
+          "pt": "«Um pequeno passo para o homem, um salto gigante para a humanidade.»"
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The first person to walk on the Moon, in July 1969.",
-          "fr": "Le premier homme à marcher sur la Lune, en juillet 1969.",
-          "pt": "O primeiro homem a andar na Lua, em julho de 1969."
+          "en": "The first man to walk on the Moon.",
+          "fr": "Le premier homme à avoir marché sur la Lune.",
+          "pt": "O primeiro homem a andar na Lua."
         }
       }
     ],
@@ -3559,42 +3415,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An inventor of the 19th century.",
-          "fr": "Un inventeur du XIXᵉ siècle.",
-          "pt": "Um inventor do século XIX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Grew rich from his inventions.",
-          "fr": "S’est enrichi grâce à ses inventions.",
-          "pt": "Enriqueceu com as suas invenções."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Born in Ohio, he was schooled mostly by his mother.",
-          "fr": "Né dans l’Ohio, il a surtout été instruit par sa mère.",
-          "pt": "Nascido no Ohio, foi educado sobretudo pela mãe."
+          "en": "Nicknamed his first two children Dot and Dash, as in Morse code.",
+          "fr": "A surnommé ses deux premiers enfants « Dot » et « Dash », comme en morse.",
+          "pt": "Pôs aos dois primeiros filhos as alcunhas «Dot» e «Dash», como no código Morse."
         }
       },
       {
         "text": {
-          "en": "Invented the phonograph and held over a thousand US patents.",
-          "fr": "A inventé le phonographe et déposé plus de mille brevets américains.",
-          "pt": "Inventou o fonógrafo e registou mais de mil patentes americanas."
+          "en": "His Menlo Park laboratory earned him the nickname ‘the Wizard’.",
+          "fr": "Son laboratoire de Menlo Park lui a valu le surnom de « sorcier ».",
+          "pt": "O seu laboratório de Menlo Park valeu-lhe a alcunha de «Feiticeiro»."
+        }
+      },
+      {
+        "text": {
+          "en": "Fought Tesla in the War of the Currents.",
+          "fr": "S’est opposé à Tesla dans la « guerre des courants ».",
+          "pt": "Enfrentou Tesla na «guerra das correntes»."
+        }
+      },
+      {
+        "text": {
+          "en": "Invented the phonograph and held more than a thousand patents.",
+          "fr": "Inventeur du phonographe, il a déposé plus de mille brevets.",
+          "pt": "Inventou o fonógrafo e registou mais de mil patentes."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Made the electric light bulb a practical, everyday object.",
-          "fr": "A fait de l’ampoule électrique un objet du quotidien.",
-          "pt": "Tornou a lâmpada elétrica um objeto do dia a dia."
+          "en": "The American inventor of the electric light bulb.",
+          "fr": "L’inventeur américain de l’ampoule électrique.",
+          "pt": "O inventor americano da lâmpada elétrica."
         }
       }
     ],
@@ -3633,42 +3486,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Soviet space traveller.",
-          "fr": "Une figure de la conquête spatiale soviétique.",
-          "pt": "Uma figura da conquista espacial soviética."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was a fighter pilot before going into space.",
-          "fr": "Était pilote de chasse avant de partir dans l’espace.",
-          "pt": "Era piloto de caça antes de ir ao espaço."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Made only one spaceflight, lasting 108 minutes.",
-          "fr": "N’a volé qu’une fois dans l’espace, pendant 108 minutes.",
-          "pt": "Voou uma única vez no espaço, durante 108 minutos."
+          "en": "Trained as a foundry worker and learned to fly at a flying club.",
+          "fr": "Ouvrier fondeur de formation, il a appris à piloter dans un aéroclub.",
+          "pt": "Formou-se como fundidor e aprendeu a pilotar num aeroclube."
         }
       },
       {
         "text": {
-          "en": "Died at 34 when his training jet crashed in 1968.",
-          "fr": "Mort à 34 ans dans l’accident de son avion d’entraînement, en 1968.",
-          "pt": "Morreu aos 34 anos na queda do seu avião de treino, em 1968."
+          "en": "Died in 1968 on a MiG training flight.",
+          "fr": "Est mort en 1968, lors d’un vol d’entraînement en MiG.",
+          "pt": "Morreu em 1968, num voo de treino num MiG."
+        }
+      },
+      {
+        "text": {
+          "en": "His flight lasted just 108 minutes.",
+          "fr": "Son vol n’a duré que 108 minutes.",
+          "pt": "O seu voo durou apenas 108 minutos."
+        }
+      },
+      {
+        "text": {
+          "en": "Called out ‘Poyekhali!’ (‘Let’s go!’) as Vostok 1 lifted off.",
+          "fr": "A lancé « Poyekhali ! » (« On y va ! ») au décollage de Vostok 1.",
+          "pt": "Gritou «Poyekhali!» («Vamos!») na descolagem da Vostok 1."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The first human in space, aboard Vostok 1 in 1961.",
-          "fr": "Le premier humain dans l’espace, à bord de Vostok 1 en 1961.",
-          "pt": "O primeiro ser humano no espaço, a bordo da Vostok 1, em 1961."
+          "en": "The Soviet cosmonaut who became the first man in space in 1961.",
+          "fr": "Le cosmonaute soviétique, premier homme dans l’espace en 1961.",
+          "pt": "O cosmonauta soviético que foi o primeiro homem no espaço, em 1961."
         }
       }
     ],
@@ -3707,42 +3557,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An inventor active around the year 1900.",
-          "fr": "Un inventeur actif autour de 1900.",
-          "pt": "Um inventor ativo por volta de 1900."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was born in Europe.",
-          "fr": "Né en Europe.",
-          "pt": "Nasceu na Europa."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Died poor and alone in a New York hotel room.",
-          "fr": "Mort pauvre et seul dans une chambre d’hôtel new-yorkaise.",
-          "pt": "Morreu pobre e sozinho num quarto de hotel em Nova Iorque."
+          "en": "Died alone and broke in a New York hotel room, devoted to pigeons.",
+          "fr": "Mort seul et ruiné dans une chambre d’hôtel new-yorkaise, il adorait les pigeons.",
+          "pt": "Morreu sozinho e arruinado num quarto de hotel de Nova Iorque, apaixonado por pombos."
         }
       },
       {
         "text": {
-          "en": "Championed alternating current against Edison’s direct current.",
-          "fr": "A défendu le courant alternatif contre le courant continu d’Edison.",
-          "pt": "Defendeu a corrente alternada contra a corrente contínua de Edison."
+          "en": "His alternating current powered the Niagara Falls power station.",
+          "fr": "Son courant alternatif a équipé la centrale des chutes du Niagara.",
+          "pt": "A sua corrente alternada alimentou a central das cataratas do Niágara."
+        }
+      },
+      {
+        "text": {
+          "en": "An engineer born in today’s Croatia to Serbian parents.",
+          "fr": "Ingénieur né dans l’actuelle Croatie, de parents serbes.",
+          "pt": "Engenheiro nascido na atual Croácia, filho de pais sérvios."
+        }
+      },
+      {
+        "text": {
+          "en": "Champion of alternating current and rival of Edison.",
+          "fr": "Champion du courant alternatif, rival d’Edison.",
+          "pt": "Defensor da corrente alternada, rival de Edison."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "An electric car brand and the unit of magnetic field bear his name.",
-          "fr": "Une marque de voitures électriques et l’unité de champ magnétique portent son nom.",
-          "pt": "Uma marca de carros elétricos e a unidade de campo magnético têm o seu nome."
+          "en": "The inventor whose name is on a unit of magnetic field and a brand of electric cars.",
+          "fr": "L’inventeur qui a donné son nom à une unité de champ magnétique et à une marque de voitures électriques.",
+          "pt": "O inventor que deu nome a uma unidade de campo magnético e a uma marca de carros elétricos."
         }
       }
     ],
@@ -3781,42 +3628,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A traveller who reached Asia.",
-          "fr": "Un voyageur parvenu jusqu’en Asie.",
-          "pt": "Um viajante que chegou à Ásia."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Lived in the 13th and 14th centuries.",
-          "fr": "A vécu aux XIIIᵉ et XIVᵉ siècles.",
-          "pt": "Viveu nos séculos XIII e XIV."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A Venetian merchant who set out with his father and uncle.",
-          "fr": "Un marchand vénitien parti avec son père et son oncle.",
-          "pt": "Um mercador veneziano que partiu com o pai e o tio."
+          "en": "Dictated his travels to Rustichello of Pisa, his cellmate in Genoa.",
+          "fr": "A dicté ses voyages à Rustichello de Pise, son compagnon de cellule à Gênes.",
+          "pt": "Ditou as suas viagens a Rustichello de Pisa, companheiro de cela em Génova."
         }
       },
       {
         "text": {
-          "en": "Served the Mongol emperor Kublai Khan for some seventeen years.",
-          "fr": "A servi l’empereur mongol Kubilai Khan pendant quelque dix-sept ans.",
-          "pt": "Serviu o imperador mongol Kublai Khan durante cerca de dezassete anos."
+          "en": "By his own account he served the emperor Kublai Khan for seventeen years.",
+          "fr": "Selon son récit, il a servi l’empereur Kubilai Khan pendant dix-sept ans.",
+          "pt": "Segundo o seu relato, serviu o imperador Kublai Khan durante dezassete anos."
+        }
+      },
+      {
+        "text": {
+          "en": "A Venetian merchant who set out for Asia with his father and uncle.",
+          "fr": "Marchand vénitien parti vers l’Asie avec son père et son oncle.",
+          "pt": "Mercador veneziano que partiu para a Ásia com o pai e o tio."
+        }
+      },
+      {
+        "text": {
+          "en": "His Book of the Marvels of the World made Europe dream of China.",
+          "fr": "Son « Livre des merveilles » a fait rêver l’Europe de la Chine.",
+          "pt": "O seu «Livro das Maravilhas» fez a Europa sonhar com a China."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Dictated the tale of his travels from a prison cell in Genoa.",
-          "fr": "A dicté le récit de ses voyages dans une prison de Gênes.",
-          "pt": "Ditou o relato das suas viagens numa prisão de Génova."
+          "en": "The Venetian traveller who reached China along the Silk Road in the 13th century.",
+          "fr": "Le voyageur vénitien qui a rejoint la Chine par la route de la soie, au XIIIᵉ siècle.",
+          "pt": "O viajante veneziano que chegou à China pela Rota da Seda no século XIII."
         }
       }
     ],
@@ -3855,42 +3699,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An aviation pioneer of the 1920s and 1930s.",
-          "fr": "Une figure pionnière de l’aviation des années 1920 et 1930.",
-          "pt": "Uma figura pioneira da aviação dos anos 20 e 30."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A woman in the cockpit when few were allowed there.",
-          "fr": "Une femme aux commandes, quand si peu l’étaient.",
-          "pt": "Uma mulher aos comandos, quando tão poucas o eram."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Was born in Kansas.",
-          "fr": "Née au Kansas.",
-          "pt": "Nasceu no Kansas."
+          "en": "Advised women students at Purdue University, which funded her last plane.",
+          "fr": "Conseillait les étudiantes de l’université Purdue, qui a financé son dernier avion.",
+          "pt": "Aconselhava as alunas da Universidade de Purdue, que lhe financiou o último avião."
         }
       },
       {
         "text": {
-          "en": "First woman to fly solo across the Atlantic, in 1932.",
-          "fr": "Première femme à traverser l’Atlantique seule en avion, en 1932.",
-          "pt": "Primeira mulher a atravessar o Atlântico sozinha de avião, em 1932."
+          "en": "Married the publisher George Putnam, who ran her publicity.",
+          "fr": "A épousé l’éditeur George Putnam, qui orchestrait sa publicité.",
+          "pt": "Casou com o editor George Putnam, que tratava da sua publicidade."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1928, the first woman to fly across the Atlantic, as a mere passenger.",
+          "fr": "En 1928, première femme à traverser l’Atlantique en avion, comme simple passagère.",
+          "pt": "Em 1928, a primeira mulher a atravessar o Atlântico de avião, como simples passageira."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1932, the first woman to fly solo across the Atlantic.",
+          "fr": "En 1932, première femme à traverser l’Atlantique seule aux commandes.",
+          "pt": "Em 1932, a primeira mulher a atravessar o Atlântico sozinha aos comandos."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Vanished over the Pacific in 1937 while flying around the world.",
-          "fr": "Disparue au-dessus du Pacifique en 1937, en plein tour du monde.",
-          "pt": "Desapareceu sobre o Pacífico em 1937, a meio de uma volta ao mundo."
+          "en": "The American aviator who vanished over the Pacific in 1937, flying around the world.",
+          "fr": "L’aviatrice américaine disparue au-dessus du Pacifique en 1937, en plein tour du monde.",
+          "pt": "A aviadora americana que desapareceu sobre o Pacífico em 1937, a meio da volta ao mundo."
         }
       }
     ],
@@ -3929,42 +3770,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Co-founded a computer company.",
-          "fr": "A cofondé une entreprise d’informatique.",
-          "pt": "Cofundou uma empresa de informática."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Grew up in California.",
-          "fr": "A grandi en Californie.",
-          "pt": "Cresceu na Califórnia."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Was pushed out of his own company, then came back to save it.",
-          "fr": "Évincé de sa propre entreprise, il y est revenu pour la sauver.",
-          "pt": "Foi afastado da própria empresa e voltou para a salvar."
+          "en": "A calligraphy class he sat in on shaped the fonts of his computers.",
+          "fr": "Un cours de calligraphie suivi en auditeur libre a inspiré les polices de ses ordinateurs.",
+          "pt": "Uma aula de caligrafia que frequentou como ouvinte inspirou as letras dos seus computadores."
         }
       },
       {
         "text": {
-          "en": "Also ran Pixar, the studio behind Toy Story.",
-          "fr": "A aussi dirigé Pixar, le studio de Toy Story.",
-          "pt": "Também dirigiu a Pixar, o estúdio de Toy Story."
+          "en": "Forced out of his company in 1985, he bought Pixar from George Lucas.",
+          "fr": "Évincé de son entreprise en 1985, il a racheté Pixar à George Lucas.",
+          "pt": "Afastado da empresa em 1985, comprou a Pixar a George Lucas."
+        }
+      },
+      {
+        "text": {
+          "en": "Started his company in a garage with Steve Wozniak.",
+          "fr": "A fondé sa société dans un garage avec Steve Wozniak.",
+          "pt": "Fundou a empresa numa garagem com Steve Wozniak."
+        }
+      },
+      {
+        "text": {
+          "en": "Unveiled the iPhone in 2007, in a black turtleneck.",
+          "fr": "A présenté l’iPhone en 2007, en col roulé noir.",
+          "pt": "Apresentou o iPhone em 2007, de camisola preta de gola alta."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Unveiled the iPhone in 2007, in his black turtleneck.",
-          "fr": "A présenté l’iPhone en 2007, en col roulé noir.",
-          "pt": "Apresentou o iPhone em 2007, de camisola de gola alta preta."
+          "en": "The co-founder of Apple.",
+          "fr": "Le cofondateur d’Apple.",
+          "pt": "O cofundador da Apple."
         }
       }
     ],
@@ -4003,42 +3841,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Co-founded a computer company.",
-          "fr": "A cofondé une entreprise d’informatique.",
-          "pt": "Cofundou uma empresa de informática."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Grew up in Seattle.",
-          "fr": "A grandi à Seattle.",
-          "pt": "Cresceu em Seattle."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Left Harvard without a degree to start his company.",
-          "fr": "A quitté Harvard sans diplôme pour lancer son entreprise.",
-          "pt": "Deixou Harvard sem diploma para fundar a sua empresa."
+          "en": "His 1977 mugshot from New Mexico is famous.",
+          "fr": "Sa photo d’identité judiciaire, prise au Nouveau-Mexique en 1977, est célèbre.",
+          "pt": "A sua fotografia policial de 1977, no Novo México, é famosa."
         }
       },
       {
         "text": {
-          "en": "Has given much of his fortune to fight malaria and polio.",
-          "fr": "A consacré une grande part de sa fortune à combattre le paludisme et la polio.",
-          "pt": "Deu grande parte da fortuna para combater a malária e a poliomielite."
+          "en": "Dropped out of Harvard to start his company with Paul Allen.",
+          "fr": "A quitté Harvard pour fonder son entreprise avec Paul Allen.",
+          "pt": "Deixou Harvard para fundar a empresa com Paul Allen."
+        }
+      },
+      {
+        "text": {
+          "en": "His foundation, set up with his ex-wife, fights polio and malaria.",
+          "fr": "Sa fondation, créée avec son ex-femme, combat la polio et le paludisme.",
+          "pt": "A sua fundação, criada com a ex-mulher, combate a poliomielite e a malária."
+        }
+      },
+      {
+        "text": {
+          "en": "For years the richest man in the world.",
+          "fr": "Longtemps l’homme le plus riche du monde.",
+          "pt": "Durante anos, o homem mais rico do mundo."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Co-founded Microsoft and put Windows on the world’s computers.",
-          "fr": "A cofondé Microsoft et mis Windows sur les ordinateurs du monde entier.",
-          "pt": "Cofundou a Microsoft e pôs o Windows nos computadores do mundo inteiro."
+          "en": "The founder of Microsoft.",
+          "fr": "Le fondateur de Microsoft.",
+          "pt": "O fundador da Microsoft."
         }
       }
     ],
@@ -4077,23 +3912,13 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A pioneer of animated films.",
-          "fr": "Un pionnier du cinéma d’animation.",
-          "pt": "Um pioneiro do cinema de animação."
+          "en": "His first star character, Oswald the Lucky Rabbit, was taken from him by his distributor.",
+          "fr": "Son premier personnage vedette, Oswald le lapin chanceux, lui a été pris par son distributeur.",
+          "pt": "A sua primeira personagem estrela, o coelho Oswald, foi-lhe tirada pelo distribuidor."
         }
       },
       {
-        "strikes": 1,
-        "text": {
-          "en": "Was American.",
-          "fr": "Était américain.",
-          "pt": "Era americano."
-        }
-      },
-      {
-        "strikes": 2,
         "text": {
           "en": "Holds the record for the most Oscars won by one person.",
           "fr": "Détient le record d’Oscars remportés par une seule personne.",
@@ -4102,17 +3927,24 @@
       },
       {
         "text": {
-          "en": "Voiced a famous mouse himself for nearly twenty years.",
-          "fr": "A prêté sa propre voix à une célèbre souris pendant près de vingt ans.",
-          "pt": "Deu a própria voz a um rato famoso durante quase vinte anos."
+          "en": "Produced Snow White and the Seven Dwarfs in 1937.",
+          "fr": "A produit « Blanche-Neige et les Sept Nains », en 1937.",
+          "pt": "Produziu «Branca de Neve e os Sete Anões», em 1937."
+        }
+      },
+      {
+        "text": {
+          "en": "Was the original voice of Mickey Mouse.",
+          "fr": "A été la première voix de Mickey Mouse.",
+          "pt": "Foi a voz original do Rato Mickey."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Created Mickey Mouse and opened a theme park in California in 1955.",
-          "fr": "Créateur de Mickey, il ouvre un parc d’attractions en Californie en 1955.",
-          "pt": "Criou o Rato Mickey e abriu um parque temático na Califórnia em 1955."
+          "en": "The creator of Mickey and of the theme parks that bear his name.",
+          "fr": "Le créateur de Mickey et des parcs à thème qui portent son nom.",
+          "pt": "O criador do Mickey e dos parques temáticos com o seu nome."
         }
       }
     ],
@@ -4151,42 +3983,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A woman fashion designer.",
-          "fr": "Une créatrice de mode.",
-          "pt": "Uma criadora de moda."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A star of Paris fashion in the 1930s.",
-          "fr": "Une reine de la mode parisienne dans les années 1930.",
-          "pt": "Uma estrela da moda parisiense nos anos 30."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Born in France, she grew up in a convent orphanage.",
-          "fr": "Née en France, elle a grandi dans un orphelinat tenu par des religieuses.",
-          "pt": "Nascida em França, cresceu num orfanato de freiras."
+          "en": "Grew up in the orphanage of Aubazine Abbey.",
+          "fr": "A grandi à l’orphelinat de l’abbaye d’Aubazine.",
+          "pt": "Cresceu no orfanato da abadia de Aubazine."
         }
       },
       {
         "text": {
-          "en": "Freed women from the corset and made the little black dress chic.",
-          "fr": "A libéré les femmes du corset et rendu chic la petite robe noire.",
-          "pt": "Libertou as mulheres do espartilho e tornou chique o vestido preto."
+          "en": "Her nickname is said to come from a song she sang in a café-concert in Moulins.",
+          "fr": "Son surnom viendrait d’une chanson qu’elle chantait au café-concert, à Moulins.",
+          "pt": "A alcunha virá de uma canção que cantava num café-concerto, em Moulins."
+        }
+      },
+      {
+        "text": {
+          "en": "Made the tweed suit and the quilted chain-strap bag into classics.",
+          "fr": "A imposé le tailleur en tweed et le sac matelassé à chaîne.",
+          "pt": "Impôs o fato de tweed e a mala acolchoada de corrente."
+        }
+      },
+      {
+        "text": {
+          "en": "Popularised the little black dress.",
+          "fr": "A popularisé la petite robe noire.",
+          "pt": "Popularizou o vestidinho preto."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Her No. 5 is the world’s most famous perfume.",
-          "fr": "Son N° 5 est le parfum le plus célèbre du monde.",
-          "pt": "O seu N.º 5 é o perfume mais famoso do mundo."
+          "en": "The French designer behind the No. 5 perfume.",
+          "fr": "La créatrice française du parfum N° 5.",
+          "pt": "A estilista francesa do perfume N.º 5."
         }
       }
     ],
@@ -4225,42 +4054,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Founded a car company.",
-          "fr": "A fondé une marque automobile.",
-          "pt": "Fundou uma marca de automóveis."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Designed a cheap car for ordinary families.",
-          "fr": "A conçu une voiture bon marché pour les familles ordinaires.",
-          "pt": "Concebeu um carro barato para as famílias comuns."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Was born on a farm in Michigan.",
-          "fr": "Né dans une ferme du Michigan.",
-          "pt": "Nasceu numa quinta no Michigan."
+          "en": "Built a rubber company town deep in the Amazon, and it failed.",
+          "fr": "A bâti une ville du caoutchouc en pleine Amazonie, qui a échoué.",
+          "pt": "Construiu uma cidade da borracha em plena Amazónia, que fracassou."
         }
       },
       {
         "text": {
-          "en": "Brought in the moving assembly line and paid workers $5 a day.",
-          "fr": "A lancé la chaîne de montage mobile et payé ses ouvriers 5 dollars par jour.",
-          "pt": "Introduziu a linha de montagem móvel e pagou 5 dólares por dia aos operários."
+          "en": "Doubled his workers’ pay to five dollars a day in 1914.",
+          "fr": "A doublé la paie de ses ouvriers en 1914, à cinq dollars par jour.",
+          "pt": "Dobrou o salário dos operários para cinco dólares por dia em 1914."
+        }
+      },
+      {
+        "text": {
+          "en": "Worked as an engineer for an Edison company before turning to cars.",
+          "fr": "A été ingénieur dans une compagnie d’Edison avant de passer à l’automobile.",
+          "pt": "Foi engenheiro numa empresa de Edison antes de se dedicar aos automóveis."
+        }
+      },
+      {
+        "text": {
+          "en": "Launched the Model T and the moving assembly line.",
+          "fr": "A lancé la Model T et la chaîne de montage mobile.",
+          "pt": "Lançou o Modelo T e a linha de montagem móvel."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Sold the Model T in ‘any colour, so long as it is black’.",
-          "fr": "Vendait la Model T « de n’importe quelle couleur, pourvu qu’elle soit noire ».",
-          "pt": "Vendia o Modelo T «em qualquer cor, desde que seja preto»."
+          "en": "The American carmaker of ‘any colour, so long as it’s black’.",
+          "fr": "L’industriel américain de « n’importe quelle couleur, pourvu qu’elle soit noire ».",
+          "pt": "O industrial americano do «qualquer cor, desde que seja preto»."
         }
       }
     ],
@@ -4299,42 +4125,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American TV talk show host.",
-          "fr": "Une figure américaine des talk-shows télévisés.",
-          "pt": "Uma figura americana dos talk shows televisivos."
+          "en": "Her first name comes from a misspelling of Orpah, a biblical figure.",
+          "fr": "Son prénom vient d’une faute d’orthographe sur Orpah, un personnage biblique.",
+          "pt": "O seu nome próprio vem de um erro de grafia de Orpa, figura bíblica."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "Started out on local TV news.",
-          "fr": "A débuté au journal télévisé d’une chaîne locale.",
-          "pt": "Começou no noticiário de uma televisão local."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Hosted a daytime talk show from Chicago for 25 years.",
-          "fr": "A animé une émission de jour depuis Chicago pendant 25 ans.",
-          "pt": "Apresentou um programa diurno a partir de Chicago durante 25 anos."
+          "en": "Was Oscar-nominated for her role in The Color Purple.",
+          "fr": "Nommée à l’Oscar pour son rôle dans « La Couleur pourpre ».",
+          "pt": "Nomeada para o Óscar pelo papel em «A Cor Púrpura»."
         }
       },
       {
         "text": {
           "en": "Gave every member of her studio audience a car in 2004.",
-          "fr": "A offert une voiture à chaque spectateur de son plateau en 2004.",
-          "pt": "Ofereceu um carro a cada pessoa da plateia em 2004."
+          "fr": "A offert une voiture à chaque spectateur de son émission, en 2004.",
+          "pt": "Ofereceu um carro a cada espectador do seu programa, em 2004."
+        }
+      },
+      {
+        "text": {
+          "en": "The first African American woman to become a billionaire.",
+          "fr": "Première femme afro-américaine milliardaire.",
+          "pt": "A primeira mulher afro-americana a tornar-se multimilionária."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The queen of talk shows, America’s first Black woman billionaire.",
-          "fr": "La reine des talk-shows, première milliardaire noire des États-Unis.",
-          "pt": "A rainha dos talk shows, primeira mulher negra a juntar mil milhões de dólares nos EUA."
+          "en": "America’s queen of the TV talk show.",
+          "fr": "La reine américaine des talk-shows télévisés.",
+          "pt": "A rainha americana dos talk-shows televisivos."
         }
       }
     ],
@@ -4373,42 +4196,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American tycoon of the 19th century.",
-          "fr": "Un magnat américain du XIXᵉ siècle.",
-          "pt": "Um magnata americano do século XIX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Was born in the United States.",
-          "fr": "Né aux États-Unis.",
-          "pt": "Nasceu nos Estados Unidos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Built his fortune by refining oil.",
-          "fr": "A bâti sa fortune sur le raffinage du pétrole.",
-          "pt": "Construiu a fortuna com a refinação de petróleo."
+          "en": "Founded the University of Chicago.",
+          "fr": "A fondé l’université de Chicago.",
+          "pt": "Fundou a Universidade de Chicago."
         }
       },
       {
         "text": {
-          "en": "His company was broken up by the US Supreme Court in 1911.",
-          "fr": "Son entreprise a été démantelée par la Cour suprême américaine en 1911.",
-          "pt": "A sua empresa foi desmantelada pelo Supremo Tribunal americano em 1911."
+          "en": "A bookkeeper at sixteen, he logged every cent he spent in a ledger.",
+          "fr": "Comptable à 16 ans, il notait chacune de ses dépenses dans un carnet.",
+          "pt": "Guarda-livros aos dezasseis anos, anotava cada cêntimo que gastava."
+        }
+      },
+      {
+        "text": {
+          "en": "His Standard Oil was broken up into 34 companies in 1911.",
+          "fr": "Sa Standard Oil a été démantelée en 34 sociétés en 1911.",
+          "pt": "A sua Standard Oil foi desmantelada em 34 empresas em 1911."
+        }
+      },
+      {
+        "text": {
+          "en": "Often called the richest man in modern history.",
+          "fr": "Souvent tenu pour l’homme le plus riche de l’histoire moderne.",
+          "pt": "Muitas vezes visto como o homem mais rico da história moderna."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Founder of Standard Oil, often called the richest American ever.",
-          "fr": "Fondateur de la Standard Oil, souvent dit l’Américain le plus riche de l’histoire.",
-          "pt": "Fundador da Standard Oil, muitas vezes tido como o americano mais rico de sempre."
+          "en": "The American oil tycoon whose name is on a great New York centre.",
+          "fr": "Le magnat américain du pétrole dont le nom orne un grand centre new-yorkais.",
+          "pt": "O magnata americano do petróleo cujo nome está num grande centro de Nova Iorque."
         }
       }
     ],

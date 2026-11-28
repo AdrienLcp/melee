@@ -5,14 +5,14 @@ import { playerIdSchema } from './identifiers'
 import { localizedTextSchema } from './locale'
 import { flagFileSchema, silhouetteFileSchema } from './question'
 
-/** Every round climbs five rungs, vaguest first. */
+/** Every round climbs five rungs, the hardest first: each names the answer to whoever knows its fact. */
 export const FIVE_CLUES_CLUE_COUNT = 5
 
 /**
  * What a round hides, which the screens name in their prompt: a country
- * climbs its own rich rungs — its size, its region, its outline, its cities,
- * its flag — and every other subject climbs `text` and `image` ones, written
- * by hand.
+ * climbs a written fact, then rungs composed from the other games' banks —
+ * its size beside a known country, its outline, its cities, its flag — and
+ * every other subject climbs `text` and `image` ones, written by hand.
  */
 export const fiveCluesSubjects = [
   'country',
@@ -42,60 +42,16 @@ export const MAX_CLUE_DURATION_MS = 30_000
 export const DEFAULT_CLUE_DURATION_MS = 10_000
 
 /**
- * The UN M49 groups a region clue may name, which the screens translate: the
- * five continents — `002` Africa, `009` Oceania, `019` the Americas, `142`
- * Asia, `150` Europe — and the groups finest-but-one beneath them, `005` South
- * America to `155` Western Europe.
+ * Rung 2: its land and its people beside a country every table knows, the
+ * nearest in land among a few — each the hidden one's over the reference's,
+ * so 0.5 is half of it and 2 twice. A ratio reads in any language where a
+ * phrase _twice the size of_ would need each one's grammar.
  */
-export const m49Regions = [
-  '002',
-  '005',
-  '009',
-  '011',
-  '013',
-  '014',
-  '015',
-  '017',
-  '018',
-  '019',
-  '021',
-  '029',
-  '030',
-  '034',
-  '035',
-  '039',
-  '053',
-  '054',
-  '057',
-  '061',
-  '142',
-  '143',
-  '145',
-  '150',
-  '151',
-  '154',
-  '155'
-] as const
-
-export const m49RegionSchema = z.enum(m49Regions)
-
-export type M49Region = z.infer<typeof m49RegionSchema>
-
-/** Rung 1: two numbers the screen prints in its own locale. */
-export const sizeClueSchema = z.object({
-  areaSquareKilometres: z.number().positive(),
-  kind: z.literal('size'),
-  population: z.number().int().positive()
-})
-
-/**
- * Rung 2: where on the globe, as narrow as still leaves four countries
- * standing — the group finest-but-one, or its continent where that group is
- * too small to hide one.
- */
-export const regionClueSchema = z.object({
-  kind: z.literal('region'),
-  region: m49RegionSchema
+export const comparisonClueSchema = z.object({
+  areaRatio: z.number().positive(),
+  kind: z.literal('comparison'),
+  populationRatio: z.number().positive(),
+  reference: localizedTextSchema
 })
 
 /** Rung 3: the outline the silhouettes rubric draws, never named after the country. */
@@ -137,8 +93,7 @@ export const imageClueSchema = z.object({
 })
 
 export const fiveCluesClueSchema = z.discriminatedUnion('kind', [
-  sizeClueSchema,
-  regionClueSchema,
+  comparisonClueSchema,
   outlineClueSchema,
   citiesClueSchema,
   flagClueSchema,
@@ -155,7 +110,7 @@ export const fiveCluesLadderSchema = z
 
 export type FiveCluesLadder = readonly FiveCluesClue[]
 
-/** Which rung, the first clue 0 and the flag 4. */
+/** Which rung, the first clue 0 and the last 4. */
 export const clueIndexSchema = z
   .number()
   .int()

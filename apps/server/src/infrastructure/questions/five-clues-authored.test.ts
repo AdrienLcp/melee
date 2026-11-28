@@ -16,7 +16,6 @@ import {
   type AuthoredRow,
   type AuthoredSubject,
   authoredLadderOf,
-  authoredRowSchema,
   authoredRowsOf,
   isDealtAt,
   playedAuthoredId
@@ -154,25 +153,6 @@ describe.each(AUTHORED_SUBJECTS)('the %s ladders', (subject) => {
     })
 
     expect(misgraded).toEqual([])
-  })
-})
-
-describe('the staircase', () => {
-  it('[fiveclues] refuses a ladder whose first rungs strike the decoys out of order', () => {
-    const [row] = authoredRowsOf('film')
-
-    if (row === undefined) {
-      throw new Error('no film to break')
-    }
-
-    const [first, second, ...rest] = row.clues
-    const swapped = {
-      ...row,
-      clues: [{ ...first, strikes: 1 }, { ...second, strikes: 0 }, ...rest]
-    }
-
-    expect(authoredRowSchema.safeParse(row).success).toBe(true)
-    expect(authoredRowSchema.safeParse(swapped).success).toBe(false)
   })
 })
 

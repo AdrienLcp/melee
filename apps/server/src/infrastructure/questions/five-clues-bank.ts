@@ -1,14 +1,17 @@
+import { z } from 'zod'
+
 import type { GeoPoint } from '@melee/protocol/atlas'
-import type { CountryCode } from '@melee/protocol/country-code'
+import {
+  type CountryCode,
+  countryCodeSchema
+} from '@melee/protocol/country-code'
 import type { Difficulty } from '@melee/protocol/difficulty'
 import {
   type FiveCluesLadder,
   type FiveCluesSubject,
-  type M49Region,
-  MOST_CLUE_CITIES,
-  m49RegionSchema
+  MOST_CLUE_CITIES
 } from '@melee/protocol/five-clues'
-import type { LocalizedText } from '@melee/protocol/locale'
+import { type LocalizedText, localizedTextSchema } from '@melee/protocol/locale'
 import {
   type FlagFile,
   questionLanguages,
@@ -36,28 +39,12 @@ import {
   drawAuthoredRow,
   playedAuthoredId
 } from './five-clues-authored'
+import writtenFacts from './five-clues-country.json' with { type: 'json' }
 import { countryTierOf, flagFileOf } from './flag-questions'
 import { bankedQuantities } from './quantity-bank'
-import {
-  type SilhouetteOutline,
-  silhouetteFileOf,
-  silhouetteOutlineOf
-} from './silhouette-questions'
+import { silhouetteFileOf } from './silhouette-questions'
 
-/**
- * The three countries `choice` puts beside the answer, one struck off by each
- * of the first three clues as it opens: the size clue rules out one of the
- * same region `SIZE_APART` times bigger or smaller, the region clue one of a
- * like size from elsewhere, the outline clue one of the same region and a
- * like size whose silhouette is drawn clearly otherwise.
- */
-export type StaircaseDecoys = {
-  outline: CountryCode
-  region: CountryCode
-  size: CountryCode
-}
-
-/** A country with the numbers a decoy is chosen on. */
+/** A country with every composed rung's data. */
 export type MeasuredCountry = {
   areaSquareKilometres: number
   capital: LocalizedText
@@ -66,17 +53,18 @@ export type MeasuredCountry = {
   cities: readonly LocalizedText[]
   code: CountryCode
   flag: FlagFile
-  /** Its M49 continent and the group beneath it: a region clue naming either leaves it standing. */
+  /** Its M49 continent and the group beneath it, which the decoys are drawn from. */
   groups: readonly [string, string]
-  outline: SilhouetteOutline
   population: number
   silhouette: SilhouetteFile
 }
 
-/** One country with every rung of its ladder, composed from the banks the other games deal. */
+type Decoys = readonly [CountryCode, CountryCode, CountryCode]
+
+/** One country a round may hide: its composed rungs, the fact written for its first, and `choice`'s three decoys. */
 export type FiveCluesCountry = MeasuredCountry & {
-  decoys: StaircaseDecoys
-  region: M49Region
+  decoys: Decoys
+  fact: LocalizedText
 }
 
 /**
@@ -93,56 +81,54 @@ export type FiveCluesCard = {
 }
 
 /**
- * The countries whose size names them on the first clue: a population of
- * 1.4 billion is China or India, 17 million km² is Russia. The first clue is
- * worth the whole round, and a round every seat wins on it is not played.
+ * The countries whose size names them on the second clue: China's people
+ * beside anyone's, Russia's land. A round every seat wins there is not
+ * played: the three largest by population and by area are left out.
  */
 const SIZE_RANKS_THAT_GIVE_IT_AWAY = 3
 
 /**
- * A region clue must leave at least as many countries standing as `choice`
- * shows: Northern America is two, so Canada's clue names the Americas.
+ * The countries a size is measured against, ones every table places: the
+ * nearest in land to the hidden one is named, so a small country is held
+ * beside Belgium and a vast one beside Brazil.
  */
-const FEWEST_COUNTRIES_A_REGION_HIDES = 4
+export const COMPARISON_REFERENCES: readonly CountryCode[] = [
+  'ARG',
+  'AUS',
+  'BEL',
+  'BRA',
+  'CAN',
+  'CHE',
+  'CHN',
+  'DEU',
+  'EGY',
+  'ESP',
+  'FRA',
+  'GBR',
+  'IND',
+  'ITA',
+  'JPN',
+  'MEX',
+  'PRT',
+  'RUS',
+  'USA',
+  'ZAF'
+]
 
-/** Bigger or smaller by this much, in its people or its land, and the size clue rules a country out. */
-export const SIZE_APART = 3
+const writtenFactsSchema = z.array(
+  z.object({ code: countryCodeSchema, fact: localizedTextSchema })
+)
 
-/** Within this much on both numbers, a decoy is one the size clue plainly leaves standing. */
-const SIZE_ALIKE = 2
+let facts: ReadonlyMap<CountryCode, LocalizedText> | null = null
 
-/** Silhouettes this much more stretched, or this much more compact, are told apart at a glance. */
-export const OUTLINE_STRETCH_APART = 1.6
-export const OUTLINE_COMPACTNESS_APART = 2
-
-type Sized = Pick<MeasuredCountry, 'areaSquareKilometres' | 'population'>
-
-const ratioOf = (one: number, other: number): number =>
-  Math.max(one, other) / Math.min(one, other)
-
-/** The larger of the two ratios between their people and their land, 1 for twins. */
-export const sizeRatioOf = (one: Sized, other: Sized): number =>
-  Math.max(
-    ratioOf(one.population, other.population),
-    ratioOf(one.areaSquareKilometres, other.areaSquareKilometres)
+/** The first rung of every country that has one, written by hand: a country without one is not dealt. */
+export const countryFacts = (): ReadonlyMap<CountryCode, LocalizedText> => {
+  facts ??= new Map(
+    writtenFactsSchema.parse(writtenFacts).map(({ code, fact }) => [code, fact])
   )
 
-/** Whether a region clue naming `region` leaves `country` standing. */
-export const regionHolds = ({
-  country,
-  region
-}: {
-  country: Pick<MeasuredCountry, 'groups'>
-  region: M49Region
-}): boolean => country.groups.includes(region)
-
-/** Whether a table looking at both silhouettes tells them apart at once. */
-export const outlinesDiffer = (
-  one: SilhouetteOutline,
-  other: SilhouetteOutline
-): boolean =>
-  ratioOf(one.elongation, other.elongation) >= OUTLINE_STRETCH_APART ||
-  ratioOf(one.compactness, other.compactness) >= OUTLINE_COMPACTNESS_APART
+  return facts
+}
 
 const countryValuesOf = (
   family: 'area.country' | 'population.country'
@@ -177,8 +163,8 @@ const namesTheCountry = ({
 let measured: readonly MeasuredCountry[] | null = null
 
 /**
- * Every country with every rung's data, the size giveaways included: those
- * are never dealt, but a decoy may be one, since being one costs nothing.
+ * Every country with every composed rung's data, the size giveaways and the
+ * references included: those may be a decoy or a yardstick, never dealt.
  */
 export const measuredCountries = (): readonly MeasuredCountry[] => {
   if (measured !== null) {
@@ -195,7 +181,6 @@ export const measuredCountries = (): readonly MeasuredCountry[] => {
     const areaSquareKilometres = areas.get(code)
     const flag = flagFileOf(code)
     const silhouette = silhouetteFileOf(code)
-    const outline = silhouetteOutlineOf(code)
     const cities =
       capitalRow?.largestCities
         .filter((city) => !namesTheCountry({ city, code }))
@@ -208,7 +193,6 @@ export const measuredCountries = (): readonly MeasuredCountry[] => {
       areaSquareKilometres === undefined ||
       flag === null ||
       silhouette === null ||
-      outline === null ||
       cities.length === 0
     ) {
       return []
@@ -223,7 +207,6 @@ export const measuredCountries = (): readonly MeasuredCountry[] => {
         code,
         flag,
         groups: [capitalRow.region, capitalRow.subregion] as const,
-        outline,
         population,
         silhouette
       }
@@ -245,10 +228,11 @@ const largestBy = ({
     .slice(0, SIZE_RANKS_THAT_GIVE_IT_AWAY)
     .map(({ code }) => code)
 
-const withoutSizeGiveaways = (
+/** The countries whose size alone names them, never dealt. */
+export const sizeGiveawaysOf = (
   countries: readonly MeasuredCountry[]
-): MeasuredCountry[] => {
-  const givenAway = new Set([
+): ReadonlySet<CountryCode> =>
+  new Set([
     ...largestBy({ countries, measure: ({ population }) => population }),
     ...largestBy({
       countries,
@@ -256,134 +240,41 @@ const withoutSizeGiveaways = (
     })
   ])
 
-  return countries.filter(({ code }) => !givenAway.has(code))
-}
-
-const countOf = (values: readonly string[]): ReadonlyMap<string, number> => {
-  const counts = new Map<string, number>()
-
-  for (const value of values) {
-    counts.set(value, (counts.get(value) ?? 0) + 1)
-  }
-
-  return counts
-}
-
 /**
- * The nearest capital among the countries that fit, those plainly alike in
- * size first: a decoy is a country a table hesitates over until its clue opens.
+ * Choice's three decoys: the nearest capitals of the same group, then of the
+ * same continent, then anywhere — countries a table hesitates over on the
+ * fact and the size, which the outline and the cities tell apart.
  */
-const nearestFitting = ({
+const decoysOf = ({
   candidates,
-  country,
-  fits,
-  taken
+  country
 }: {
   candidates: readonly MeasuredCountry[]
   country: MeasuredCountry
-  fits: (candidate: MeasuredCountry) => boolean
-  taken: ReadonlySet<CountryCode>
-}): CountryCode | null => {
-  const [alike, nearest] = [
-    (candidate: MeasuredCountry) =>
-      sizeRatioOf(country, candidate) <= SIZE_ALIKE,
-    () => true
-  ].map(
-    (prefers) =>
-      candidates
-        .filter(
-          (candidate) =>
-            candidate.code !== country.code &&
-            !taken.has(candidate.code) &&
-            fits(candidate) &&
-            prefers(candidate)
-        )
-        .toSorted(
-          (one, other) =>
-            greatCircleKm(country.capitalPoint, one.capitalPoint) -
-            greatCircleKm(country.capitalPoint, other.capitalPoint)
-        )[0]
-  )
-
-  return (alike ?? nearest)?.code ?? null
-}
-
-/** The country from elsewhere nearest in size, where none elsewhere is a like size: Luxembourg's is still a small one. */
-const mostAlikeOutside = ({
-  candidates,
-  country
-}: {
-  candidates: readonly MeasuredCountry[]
-  country: MeasuredCountry & { region: M49Region }
-}): CountryCode | null =>
-  candidates
-    .filter(
-      (candidate) =>
-        !regionHolds({ country: candidate, region: country.region })
-    )
-    .toSorted(
-      (one, other) => sizeRatioOf(country, one) - sizeRatioOf(country, other)
-    )[0]?.code ?? null
-
-/**
- * Choice's three decoys, a staircase down the first three clues. Where the
- * region is too thin to hold one of them, the nearest capital of the region
- * stands in and that clue strikes nothing new — `five-clues-bank.test.ts`
- * names every country it happens to.
- */
-const staircaseOf = ({
-  candidates,
-  country
-}: {
-  candidates: readonly MeasuredCountry[]
-  country: MeasuredCountry & { region: M49Region }
-}): StaircaseDecoys => {
-  const taken = new Set<CountryCode>()
-  const pick = (fits: (candidate: MeasuredCountry) => boolean) => {
-    const code = nearestFitting({ candidates, country, fits, taken })
-
-    if (code !== null) {
-      taken.add(code)
+}): Decoys => {
+  const [continent, group] = country.groups
+  const closeness = ({ groups }: MeasuredCountry): number => {
+    if (groups[1] === group) {
+      return 0
     }
 
-    return code
+    return groups[0] === continent ? 1 : 2
   }
-  const inRegion = (candidate: MeasuredCountry) =>
-    regionHolds({ country: candidate, region: country.region })
-  const survivesSize = (candidate: MeasuredCountry) =>
-    sizeRatioOf(country, candidate) < SIZE_APART
+  const [first, second, third] = candidates
+    .filter(({ code }) => code !== country.code)
+    .toSorted(
+      (one, other) =>
+        closeness(one) - closeness(other) ||
+        greatCircleKm(country.capitalPoint, one.capitalPoint) -
+          greatCircleKm(country.capitalPoint, other.capitalPoint)
+    )
+    .map(({ code }) => code)
 
-  const size = pick(
-    (candidate) => inRegion(candidate) && !survivesSize(candidate)
-  )
-  const region = pick(
-    (candidate) => !inRegion(candidate) && survivesSize(candidate)
-  )
-  const outline = pick(
-    (candidate) =>
-      inRegion(candidate) &&
-      survivesSize(candidate) &&
-      outlinesDiffer(country.outline, candidate.outline)
-  )
-  const decoys = {
-    outline: outline ?? pick(inRegion),
-    region: region ?? mostAlikeOutside({ candidates, country }),
-    size: size ?? pick(inRegion)
-  }
-
-  if (
-    decoys.outline === null ||
-    decoys.region === null ||
-    decoys.size === null
-  ) {
+  if (first === undefined || second === undefined || third === undefined) {
     throw new Error(`${country.code} found fewer than three decoys`)
   }
 
-  return {
-    outline: decoys.outline,
-    region: decoys.region,
-    size: decoys.size
-  }
+  return [first, second, third]
 }
 
 let pool: readonly FiveCluesCountry[] | null = null
@@ -395,23 +286,15 @@ export const fiveCluesCountries = (): readonly FiveCluesCountry[] => {
   }
 
   const candidates = measuredCountries()
-  const countries = withoutSizeGiveaways(candidates)
-  const subregionCounts = countOf(
-    countries.map(({ groups: [, subregion] }) => subregion)
-  )
-  const regionOf = ({
-    groups: [continent, subregion]
-  }: MeasuredCountry): M49Region =>
-    m49RegionSchema.parse(
-      (subregionCounts.get(subregion) ?? 0) >= FEWEST_COUNTRIES_A_REGION_HIDES
-        ? subregion
-        : continent
-    )
+  const givenAway = sizeGiveawaysOf(candidates)
+  const written = countryFacts()
 
-  pool = countries.map((country) => {
-    const placed = { ...country, region: regionOf(country) }
+  pool = candidates.flatMap((country) => {
+    const fact = written.get(country.code)
 
-    return { ...placed, decoys: staircaseOf({ candidates, country: placed }) }
+    return fact === undefined || givenAway.has(country.code)
+      ? []
+      : [{ ...country, decoys: decoysOf({ candidates, country }), fact }]
   })
 
   return pool
@@ -444,20 +327,50 @@ export const drawFiveCluesCountry = ({
   })
 }
 
+const logDistance = (one: number, other: number): number =>
+  Math.abs(Math.log(one / other))
+
+/** The reference nearest the country in land, never the country itself. */
+export const comparisonReferenceOf = (
+  country: Pick<MeasuredCountry, 'areaSquareKilometres' | 'code'>
+): MeasuredCountry => {
+  const [nearest] = measuredCountries()
+    .filter(
+      ({ code }) =>
+        code !== country.code && COMPARISON_REFERENCES.includes(code)
+    )
+    .toSorted(
+      (one, other) =>
+        logDistance(country.areaSquareKilometres, one.areaSquareKilometres) -
+        logDistance(country.areaSquareKilometres, other.areaSquareKilometres)
+    )
+
+  if (nearest === undefined) {
+    throw new Error('No comparison reference is measured')
+  }
+
+  return nearest
+}
+
 /** The five clues in the order they open, the names in every language a screen reads. */
 export const fiveCluesLadderOf = (
   country: FiveCluesCountry
-): FiveCluesLadder => [
-  {
-    areaSquareKilometres: country.areaSquareKilometres,
-    kind: 'size',
-    population: country.population
-  },
-  { kind: 'region', region: country.region },
-  { kind: 'outline', silhouette: country.silhouette },
-  { cities: country.cities.map((names) => ({ ...names })), kind: 'cities' },
-  { capital: { ...country.capital }, flag: country.flag, kind: 'flag' }
-]
+): FiveCluesLadder => {
+  const reference = comparisonReferenceOf(country)
+
+  return [
+    { kind: 'text', text: { ...country.fact } },
+    {
+      areaRatio: country.areaSquareKilometres / reference.areaSquareKilometres,
+      kind: 'comparison',
+      populationRatio: country.population / reference.population,
+      reference: localizedCountryName(reference.code)
+    },
+    { kind: 'outline', silhouette: country.silhouette },
+    { cities: country.cities.map((names) => ({ ...names })), kind: 'cities' },
+    { capital: { ...country.capital }, flag: country.flag, kind: 'flag' }
+  ]
+}
 
 /**
  * The country's name and the three `choice` puts beside it, in every
@@ -466,15 +379,11 @@ export const fiveCluesLadderOf = (
  */
 export const fiveCluesAnswerOf = (
   country: FiveCluesCountry
-): LocalizedQuestionAnswer => {
-  const { outline, region, size } = country.decoys
-
-  return {
-    accepted: acceptedCountryNamesInEveryLanguage(country.code),
-    answer: localizedCountryName(country.code),
-    decoys: localizedCountryNames([size, region, outline])
-  }
-}
+): LocalizedQuestionAnswer => ({
+  accepted: acceptedCountryNamesInEveryLanguage(country.code),
+  answer: localizedCountryName(country.code),
+  decoys: localizedCountryNames(country.decoys)
+})
 
 const countryCardOf = ({
   difficulty,

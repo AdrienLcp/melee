@@ -7,41 +7,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Disney animated feature released in the 1990s.",
-          "fr": "Un long métrage d’animation Disney sorti dans les années 1990.",
-          "pt": "Uma longa-metragem de animação da Disney estreada nos anos 1990."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its story takes place in Africa.",
-          "fr": "Son histoire se déroule en Afrique.",
-          "pt": "A história passa-se em África."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Not one human being appears in it: every character is an animal.",
-          "fr": "Pas un seul humain à l’écran : tous les personnages sont des animaux.",
-          "pt": "Não aparece um único ser humano: todas as personagens são animais."
+          "en": "Its score won Hans Zimmer his first Oscar, his only one until Dune.",
+          "fr": "Sa musique vaut à Hans Zimmer son premier Oscar, le seul avant Dune.",
+          "pt": "A banda sonora deu a Hans Zimmer o primeiro Óscar, o único até Dune."
         }
       },
       {
         "text": {
-          "en": "Songs by Elton John; a young heir runs away, sure he caused his father’s death.",
-          "fr": "Chansons d’Elton John ; un jeune héritier s’enfuit, persuadé d’avoir causé la mort de son père.",
-          "pt": "Canções de Elton John; um jovem herdeiro foge, convencido de que causou a morte do pai."
+          "en": "Its plot borrows from Hamlet: an uncle kills the king, his brother, and takes the throne.",
+          "fr": "Son intrigue emprunte à Hamlet : un oncle tue le roi, son frère, et prend le trône.",
+          "pt": "A intriga inspira-se em Hamlet: um tio mata o rei, seu irmão, e fica com o trono."
         }
       },
       {
         "text": {
-          "en": "Simba, Mufasa, Scar, Timon, Pumbaa — and Hakuna Matata.",
-          "fr": "Simba, Mufasa, Scar, Timon, Pumbaa… et Hakuna Matata.",
-          "pt": "Simba, Mufasa, Scar, Timon, Pumba… e Hakuna Matata."
+          "en": "Elton John wrote its songs, among them Can You Feel the Love Tonight.",
+          "fr": "Elton John en signe les chansons, dont L’amour brille sous les étoiles.",
+          "pt": "Elton John compôs as canções, entre elas Can You Feel the Love Tonight."
+        }
+      },
+      {
+        "text": {
+          "en": "A young heir runs away, convinced he caused his father’s death; his uncle Scar takes over.",
+          "fr": "Un jeune héritier s’enfuit, persuadé d’avoir causé la mort de son père ; son oncle Scar règne.",
+          "pt": "Um jovem herdeiro foge, convencido de que causou a morte do pai, e o tio Scar toma o poder."
+        }
+      },
+      {
+        "text": {
+          "en": "Simba, Timon, Pumbaa and Hakuna Matata.",
+          "fr": "Simba, Timon, Pumbaa et Hakuna Matata.",
+          "pt": "Simba, Timon, Pumba e Hakuna Matata."
         }
       }
     ],
@@ -80,41 +77,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A sweeping romance released in the 1990s.",
-          "fr": "Une grande fresque romantique sortie dans les années 1990.",
-          "pt": "Um grande romance épico estreado nos anos 1990."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It won the Oscar for Best Picture.",
-          "fr": "Il a remporté l’Oscar du meilleur film.",
-          "pt": "Venceu o Óscar de Melhor Filme."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Leonardo DiCaprio plays the male lead.",
-          "fr": "Leonardo DiCaprio y tient le premier rôle masculin.",
-          "pt": "Leonardo DiCaprio é o protagonista masculino."
+          "en": "Gloria Stuart, 87, was Oscar-nominated for playing the heroine at a hundred.",
+          "fr": "Gloria Stuart, 87 ans, y est nommée à l’Oscar pour l’héroïne devenue centenaire.",
+          "pt": "Gloria Stuart, aos 87 anos, foi nomeada para o Óscar no papel da heroína centenária."
         }
       },
       {
         "text": {
-          "en": "James Cameron directs; Kate Winslet is Rose, engaged to a rich man she does not love.",
-          "fr": "Réalisé par James Cameron ; Kate Winslet joue Rose, fiancée à un riche qu’elle n’aime pas.",
-          "pt": "Realizado por James Cameron; Kate Winslet é Rose, noiva de um rico que não ama."
+          "en": "Its eleven Oscars tied the record set by Ben-Hur.",
+          "fr": "Ses onze Oscars égalent le record de Ben-Hur.",
+          "pt": "Os seus onze Óscares igualaram o recorde de Ben-Hur."
         }
       },
       {
         "text": {
-          "en": "A liner on her maiden voyage strikes an iceberg in April 1912.",
-          "fr": "Un paquebot heurte un iceberg lors de sa traversée inaugurale, en avril 1912.",
-          "pt": "Um paquete choca com um icebergue na viagem inaugural, em abril de 1912."
+          "en": "Céline Dion sings its theme, My Heart Will Go On.",
+          "fr": "Céline Dion en chante le thème, My Heart Will Go On.",
+          "pt": "Céline Dion canta o tema, My Heart Will Go On."
+        }
+      },
+      {
+        "text": {
+          "en": "Leonardo DiCaprio and Kate Winslet aboard a liner that sinks in 1912.",
+          "fr": "Leonardo DiCaprio et Kate Winslet sur un paquebot qui sombre en 1912.",
+          "pt": "Leonardo DiCaprio e Kate Winslet a bordo de um paquete que se afunda em 1912."
+        }
+      },
+      {
+        "text": {
+          "en": "Arms spread at the bow: “I’m the king of the world!”",
+          "fr": "Bras écartés à la proue : « Je suis le roi du monde ! »",
+          "pt": "De braços abertos na proa: “Sou o rei do mundo!”"
         }
       }
     ],
@@ -153,41 +147,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A science-fiction film from the 1970s.",
-          "fr": "Un film de science-fiction des années 1970.",
-          "pt": "Um filme de ficção científica dos anos 1970."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A family adventure with no gore, made for children too.",
-          "fr": "Une aventure familiale, sans horreur, faite pour les enfants aussi.",
-          "pt": "Uma aventura familiar, sem horror, feita também para crianças."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Not one scene takes place on Earth.",
-          "fr": "Aucune scène ne se passe sur Terre.",
-          "pt": "Nenhuma cena se passa na Terra."
+          "en": "Its sabres’ hum mixes an old projector motor with a television’s buzz.",
+          "fr": "Le bourdonnement de ses sabres mêle un vieux moteur de projecteur et un téléviseur.",
+          "pt": "O zumbido dos sabres mistura o motor de um velho projetor e o ruído de um televisor."
         }
       },
       {
         "text": {
-          "en": "George Lucas: a farm boy, a princess, a smuggler and his furry co-pilot against an empire.",
-          "fr": "George Lucas : un garçon de ferme, une princesse, un contrebandier et son copilote poilu contre un empire.",
-          "pt": "George Lucas: um rapaz do campo, uma princesa, um contrabandista e o copiloto peludo contra um império."
+          "en": "Sir Alec Guinness plays an old hermit living in the desert.",
+          "fr": "Sir Alec Guinness y joue un vieil ermite du désert.",
+          "pt": "Sir Alec Guinness faz de velho eremita do deserto."
         }
       },
       {
         "text": {
-          "en": "Luke Skywalker, Princess Leia, Han Solo, Darth Vader and the Force.",
-          "fr": "Luke Skywalker, la princesse Leia, Han Solo, Dark Vador et la Force.",
-          "pt": "Luke Skywalker, a princesa Leia, Han Solo, Darth Vader e a Força."
+          "en": "George Lucas made it in 1977, four years after American Graffiti.",
+          "fr": "George Lucas le tourne en 1977, quatre ans après American Graffiti.",
+          "pt": "George Lucas realizou-o em 1977, quatro anos depois de American Graffiti."
+        }
+      },
+      {
+        "text": {
+          "en": "A farm boy, a princess and a smuggler blow up the Empire’s battle station.",
+          "fr": "Un garçon de ferme, une princesse et un contrebandier font sauter la station de combat de l’Empire.",
+          "pt": "Um rapaz do campo, uma princesa e um contrabandista fazem explodir a estação de combate do Império."
+        }
+      },
+      {
+        "text": {
+          "en": "Darth Vader, Luke Skywalker, Han Solo and R2-D2.",
+          "fr": "Dark Vador, Luke Skywalker, Han Solo et R2-D2.",
+          "pt": "Darth Vader, Luke Skywalker, Han Solo e R2-D2."
         }
       }
     ],
@@ -226,41 +217,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A suspense film from the 1970s.",
-          "fr": "Un film à suspense des années 1970.",
-          "pt": "Um filme de suspense dos anos 1970."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Directed by Steven Spielberg.",
-          "fr": "Réalisé par Steven Spielberg.",
-          "pt": "Realizado por Steven Spielberg."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "The menace comes from the ocean, off a seaside town in high summer.",
-          "fr": "La menace vient de l’océan, au large d’une station balnéaire en plein été.",
-          "pt": "A ameaça vem do oceano, ao largo de uma vila balnear em pleno verão."
+          "en": "Its mechanical star, nicknamed Bruce after the director’s lawyer, kept breaking down.",
+          "fr": "Sa star mécanique, surnommée Bruce comme l’avocat du réalisateur, tombait sans cesse en panne.",
+          "pt": "A estrela mecânica, alcunhada Bruce como o advogado do realizador, avariava sem parar."
         }
       },
       {
         "text": {
-          "en": "Two notes of John Williams’ score are enough to empty a beach.",
-          "fr": "Deux notes de la musique de John Williams suffisent à vider une plage.",
-          "pt": "Duas notas da música de John Williams bastam para esvaziar uma praia."
+          "en": "Adapted from Peter Benchley’s novel and shot off Martha’s Vineyard.",
+          "fr": "Adapté du roman de Peter Benchley, tourné au large de Martha’s Vineyard.",
+          "pt": "Adaptado do romance de Peter Benchley e filmado ao largo de Martha’s Vineyard."
         }
       },
       {
         "text": {
-          "en": "Chief Brody, Amity Island and a giant great white: he’ll need a bigger boat.",
-          "fr": "Le chef Brody, l’île d’Amity et un grand requin blanc géant.",
-          "pt": "O chefe Brody, a ilha de Amity e um gigantesco grande-branco."
+          "en": "Two notes by John Williams are enough to announce the danger.",
+          "fr": "Deux notes de John Williams suffisent à annoncer le danger.",
+          "pt": "Bastam duas notas de John Williams para anunciar o perigo."
+        }
+      },
+      {
+        "text": {
+          "en": "Police chief Brody hunts the great white terrorising the resort of Amity.",
+          "fr": "Le chef Brody traque le requin blanc qui terrorise la station balnéaire d’Amity.",
+          "pt": "O chefe Brody persegue o monstro marinho que aterroriza a estância de Amity."
+        }
+      },
+      {
+        "text": {
+          "en": "“You’re gonna need a bigger boat.”",
+          "fr": "« Il va nous falloir un plus gros bateau. »",
+          "pt": "“Vamos precisar de um barco maior.”"
         }
       }
     ],
@@ -299,41 +287,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A family adventure from the 1980s.",
-          "fr": "Une aventure familiale des années 1980.",
-          "pt": "Uma aventura familiar dos anos 1980."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its heroes are children, and the grown-ups mostly get in the way.",
-          "fr": "Ses héros sont des enfants ; les adultes y sont surtout des obstacles.",
-          "pt": "Os heróis são crianças; os adultos são sobretudo um obstáculo."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A boy hides a creature from another planet in his bedroom closet.",
-          "fr": "Un garçon cache dans son placard une créature venue d’une autre planète.",
-          "pt": "Um rapaz esconde no armário do quarto uma criatura vinda de outro planeta."
+          "en": "Harrison Ford shot a scene as the school headmaster, cut from the final edit.",
+          "fr": "Harrison Ford y tournait le directeur d’école, scène coupée au montage.",
+          "pt": "Harrison Ford filmou uma cena como diretor da escola, cortada na montagem."
         }
       },
       {
         "text": {
-          "en": "Spielberg, 1982: a bike flies across the moon, and sweets lure a stranded visitor.",
-          "fr": "Spielberg, 1982 : un vélo passe devant la lune, et des bonbons servent d’appât à un visiteur perdu.",
-          "pt": "Spielberg, 1982: uma bicicleta voa diante da lua, e uns rebuçados atraem um visitante perdido."
+          "en": "Drew Barrymore, aged six, plays the little sister Gertie.",
+          "fr": "Drew Barrymore, six ans, y joue la petite sœur Gertie.",
+          "pt": "Drew Barrymore, com seis anos, faz de irmã mais nova, Gertie."
         }
       },
       {
         "text": {
-          "en": "Elliott, a glowing fingertip, and a visitor who wants to phone home.",
-          "fr": "Elliott, un doigt qui s’illumine et un visiteur qui veut « téléphone maison ».",
-          "pt": "Elliott, um dedo que se ilumina e um visitante que quer telefonar para casa."
+          "en": "Reese’s Pieces sweets lure a lost visitor out of hiding.",
+          "fr": "Des bonbons Reese’s Pieces servent d’appât à un visiteur perdu.",
+          "pt": "Uns doces Reese’s Pieces servem de isco a um visitante perdido."
+        }
+      },
+      {
+        "text": {
+          "en": "Elliott hides a creature from another planet in his bedroom closet.",
+          "fr": "Elliott cache dans son placard une créature venue d’une autre planète.",
+          "pt": "Elliott esconde no roupeiro uma criatura vinda de outro planeta."
+        }
+      },
+      {
+        "text": {
+          "en": "A bicycle flying across the full moon, and a glowing fingertip.",
+          "fr": "Un vélo qui vole devant la pleine lune et un doigt qui s’illumine.",
+          "pt": "Uma bicicleta a voar diante da lua cheia e um dedo que se ilumina."
         }
       }
     ],
@@ -372,41 +357,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A blockbuster from the 1990s.",
-          "fr": "Un blockbuster des années 1990.",
-          "pt": "Um êxito de bilheteira dos anos 1990."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its monsters are animals: no aliens, no machines.",
-          "fr": "Ses monstres sont des animaux : ni extraterrestres, ni machines.",
-          "pt": "Os monstros são animais: nem extraterrestres, nem máquinas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Directed by Steven Spielberg, from a Michael Crichton novel.",
-          "fr": "Réalisé par Steven Spielberg, d’après un roman de Michael Crichton.",
-          "pt": "Realizado por Steven Spielberg, a partir de um romance de Michael Crichton."
+          "en": "Its creatures were to be stop-motion until ILM’s computer images won out.",
+          "fr": "Ses créatures devaient être animées image par image avant que l’ordinateur de l’ILM l’emporte.",
+          "pt": "As criaturas iam ser animadas imagem a imagem até a ILM impor as imagens de computador."
         }
       },
       {
         "text": {
-          "en": "Scientists clone extinct creatures from blood found in mosquitoes trapped in amber.",
-          "fr": "Des savants clonent des espèces disparues grâce au sang de moustiques piégés dans l’ambre.",
-          "pt": "Cientistas clonam espécies extintas com sangue de mosquitos presos em âmbar."
+          "en": "Adapted from Michael Crichton’s 1990 novel.",
+          "fr": "Adapté d’un roman de Michael Crichton paru en 1990.",
+          "pt": "Adaptado de um romance de Michael Crichton publicado em 1990."
         }
       },
       {
         "text": {
-          "en": "A T. rex, velociraptors and an island attraction off Costa Rica gone badly wrong.",
-          "fr": "Un T. rex, des vélociraptors et une île au large du Costa Rica où tout tourne mal.",
-          "pt": "Um T. rex, velociraptores e uma ilha ao largo da Costa Rica onde tudo corre mal."
+          "en": "Richard Attenborough plays a billionaire who builds a park on an island off Costa Rica.",
+          "fr": "Richard Attenborough y joue un milliardaire qui bâtit un parc sur une île du Costa Rica.",
+          "pt": "Richard Attenborough faz de milionário que constrói um parque numa ilha ao largo da Costa Rica."
+        }
+      },
+      {
+        "text": {
+          "en": "Dinosaurs brought back from DNA found in mosquitoes trapped in amber.",
+          "fr": "Des dinosaures recréés à partir d’ADN trouvé dans des moustiques pris dans l’ambre.",
+          "pt": "Dinossauros recriados a partir de ADN de mosquitos presos em âmbar."
+        }
+      },
+      {
+        "text": {
+          "en": "A glass of water rippling as the T. rex approaches.",
+          "fr": "Un verre d’eau qui frémit à l’approche du T. rex.",
+          "pt": "Um copo de água que estremece quando o T. rex se aproxima."
         }
       }
     ],
@@ -445,41 +427,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A science-fiction comedy from the 1980s.",
-          "fr": "Une comédie de science-fiction des années 1980.",
-          "pt": "Uma comédia de ficção científica dos anos 1980."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Set in a small American town, not a big city.",
-          "fr": "L’action se passe dans une petite ville américaine, pas une métropole.",
-          "pt": "A ação passa-se numa pequena cidade americana, não numa metrópole."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its teenage hero travels through time, by accident.",
-          "fr": "Son héros adolescent voyage dans le temps, par accident.",
-          "pt": "O herói adolescente viaja no tempo, por acidente."
+          "en": "Eric Stoltz played the lead for weeks before being replaced.",
+          "fr": "Eric Stoltz a tenu le rôle principal plusieurs semaines avant d’être remplacé.",
+          "pt": "Eric Stoltz foi o protagonista durante semanas antes de ser substituído."
         }
       },
       {
         "text": {
-          "en": "He must make his own parents fall in love in 1955, or he will fade away.",
-          "fr": "Il doit faire tomber ses propres parents amoureux en 1955, sinon il s’efface.",
-          "pt": "Tem de fazer os próprios pais apaixonarem-se em 1955, ou desaparece."
+          "en": "Huey Lewis sings The Power of Love on its soundtrack.",
+          "fr": "Huey Lewis y chante The Power of Love.",
+          "pt": "Huey Lewis canta The Power of Love na banda sonora."
         }
       },
       {
         "text": {
-          "en": "Marty McFly, Doc Brown and a DeLorean that must hit 88 miles per hour.",
-          "fr": "Marty McFly, Doc Brown et une DeLorean qui doit atteindre 88 miles à l’heure.",
-          "pt": "Marty McFly, Doc Brown e um DeLorean que tem de chegar às 88 milhas por hora."
+          "en": "1.21 gigawatts and a lightning bolt on the Hill Valley clock tower.",
+          "fr": "1,21 gigowatts, un éclair sur l’horloge de Hill Valley.",
+          "pt": "1,21 gigawatts e um relâmpago no relógio de Hill Valley."
+        }
+      },
+      {
+        "text": {
+          "en": "A teenager sent to 1955 must make his own parents fall in love.",
+          "fr": "Un ado projeté en 1955 doit faire tomber ses propres parents amoureux.",
+          "pt": "Um adolescente enviado para 1955 tem de fazer os pais apaixonarem-se."
+        }
+      },
+      {
+        "text": {
+          "en": "Marty McFly, Doc Brown and the DeLorean at 88 miles an hour.",
+          "fr": "Marty McFly, Doc et la DeLorean lancée à 88 miles à l’heure.",
+          "pt": "Marty McFly, o Doc e o DeLorean a 88 milhas por hora."
         }
       }
     ],
@@ -518,41 +497,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An animated film made on computers, not drawn by hand.",
-          "fr": "Un film d’animation fait par ordinateur, pas dessiné à la main.",
-          "pt": "Um filme de animação feito em computador, não desenhado à mão."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Made by the Pixar studio.",
-          "fr": "Produit par le studio Pixar.",
-          "pt": "Produzido pelo estúdio Pixar."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Released in 1995, the first feature film animated entirely by computer.",
-          "fr": "Sorti en 1995, c’est le premier long métrage entièrement animé par ordinateur.",
-          "pt": "Estreado em 1995, foi a primeira longa-metragem inteiramente animada por computador."
+          "en": "Billy Crystal turned down the space ranger, a refusal he called his biggest regret.",
+          "fr": "Billy Crystal a refusé le rôle du ranger de l’espace, son plus grand regret.",
+          "pt": "Billy Crystal recusou o patrulheiro espacial, o seu maior arrependimento."
         }
       },
       {
         "text": {
-          "en": "When Andy gets a new space ranger for his birthday, his favourite cowboy turns jealous.",
-          "fr": "Quand Andy reçoit un ranger de l’espace pour son anniversaire, son cow-boy préféré devient jaloux.",
-          "pt": "Quando o Andy recebe um patrulheiro espacial nos anos, o seu cowboy preferido fica com ciúmes."
+          "en": "The first feature film made entirely of computer-generated images, in 1995.",
+          "fr": "Le premier long métrage entièrement en images de synthèse, en 1995.",
+          "pt": "A primeira longa-metragem feita só com imagens de computador, em 1995."
         }
       },
       {
         "text": {
-          "en": "Woody and Buzz Lightyear: to infinity and beyond!",
-          "fr": "Woody et Buzz l’Éclair : vers l’infini et au-delà !",
-          "pt": "Woody e Buzz Lightyear: até ao infinito e mais além!"
+          "en": "Randy Newman wrote its song You’ve Got a Friend in Me.",
+          "fr": "Randy Newman en signe la chanson Je suis ton ami.",
+          "pt": "Randy Newman compôs a canção You’ve Got a Friend in Me."
+        }
+      },
+      {
+        "text": {
+          "en": "A cowboy doll grows jealous of the new space ranger in Andy’s room.",
+          "fr": "Un cowboy en jouet jaloux du nouveau ranger de l’espace dans la chambre d’Andy.",
+          "pt": "Um cowboy de brincar fica com ciúmes do novo patrulheiro espacial no quarto do Andy."
+        }
+      },
+      {
+        "text": {
+          "en": "Woody and Buzz Lightyear: “To infinity and beyond!”",
+          "fr": "Woody et Buzz l’Éclair : « Vers l’infini et au-delà ! »",
+          "pt": "Woody e Buzz Lightyear: “Para o infinito e mais além!”"
         }
       }
     ],
@@ -591,41 +567,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Disney animated musical from the 2010s.",
-          "fr": "Une comédie musicale animée de Disney, des années 2010.",
-          "pt": "Um musical de animação da Disney dos anos 2010."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its heroine is a princess of a fairy-tale European kingdom.",
-          "fr": "Son héroïne est une princesse d’un royaume européen de conte de fées.",
-          "pt": "A heroína é uma princesa de um país europeu de conto de fadas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "At its heart are two royal sisters, one hiding a dangerous power.",
-          "fr": "Au cœur de l’histoire, deux sœurs princesses, dont l’une cache un pouvoir dangereux.",
-          "pt": "No centro da história, duas irmãs princesas, uma delas a esconder um poder perigoso."
+          "en": "Jennifer Lee became the first woman to co-direct a Disney animated classic.",
+          "fr": "Jennifer Lee y devient la première femme à coréaliser un classique d’animation Disney.",
+          "pt": "Jennifer Lee tornou-se a primeira mulher a correalizar um clássico de animação da Disney."
         }
       },
       {
         "text": {
-          "en": "Released in 2013, it became the highest-grossing animated film yet made.",
-          "fr": "Sorti en 2013, il devient alors le film d’animation le plus rentable de l’histoire.",
-          "pt": "Estreado em 2013, tornou-se então o filme de animação mais visto de sempre."
+          "en": "Loosely drawn from an Andersen tale that Disney shelved for decades.",
+          "fr": "Librement tiré d’un conte d’Andersen que Disney a laissé de côté des décennies.",
+          "pt": "Inspirado num conto de Andersen que a Disney adiou durante décadas."
         }
       },
       {
         "text": {
-          "en": "Elsa, Anna, Olaf the snowman and the song “Let It Go”.",
-          "fr": "Elsa, Anna, Olaf et la chanson « Libérée, délivrée ».",
-          "pt": "Elsa, Anna, Olaf e a canção “Let It Go”."
+          "en": "An ice harvester and his reindeer Sven set off with a princess into the mountains.",
+          "fr": "Un vendeur de glace et son renne Sven partent avec une princesse dans la montagne.",
+          "pt": "Um vendedor de blocos congelados e a sua rena Sven partem com uma princesa pelas montanhas."
+        }
+      },
+      {
+        "text": {
+          "en": "A young ruler with icy powers freezes her kingdom, and her sister Anna goes after her.",
+          "fr": "Une souveraine aux pouvoirs glacés fige son royaume, et sa sœur Anna part la chercher.",
+          "pt": "Uma soberana com poderes gelados congela o país, e a irmã Anna vai atrás dela."
+        }
+      },
+      {
+        "text": {
+          "en": "Elsa, Olaf the snowman and “Let It Go”.",
+          "fr": "Elsa, le bonhomme de neige Olaf et « Libérée, délivrée ».",
+          "pt": "Elsa, o boneco de neve Olaf e a canção “Let It Go”."
         }
       }
     ],
@@ -664,41 +637,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A computer-animated film from the 2000s.",
-          "fr": "Un film d’animation en images de synthèse des années 2000.",
-          "pt": "Um filme de animação digital dos anos 2000."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Made by the Pixar studio.",
-          "fr": "Produit par le studio Pixar.",
-          "pt": "Produzido pelo estúdio Pixar."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It takes place almost entirely in the ocean.",
-          "fr": "Il se passe presque entièrement dans l’océan.",
-          "pt": "Passa-se quase inteiramente no oceano."
+          "en": "Its director, Andrew Stanton, voices the sea turtle Crush himself.",
+          "fr": "Son réalisateur, Andrew Stanton, double lui-même la tortue Crush en VO.",
+          "pt": "O realizador, Andrew Stanton, dá ele próprio voz à tartaruga Crush na versão original."
         }
       },
       {
         "text": {
-          "en": "An anxious father crosses the sea to Sydney to find his son, taken by a diver.",
-          "fr": "Un père anxieux traverse l’océan jusqu’à Sydney pour retrouver son fils, capturé par un plongeur.",
-          "pt": "Um pai ansioso atravessa o oceano até Sydney para encontrar o filho, apanhado por um mergulhador."
+          "en": "P. Sherman, 42 Wallaby Way, Sydney: the address repeated over and over.",
+          "fr": "P. Sherman, 42 Wallaby Way, Sydney : l’adresse qu’on répète en boucle.",
+          "pt": "P. Sherman, 42 Wallaby Way, Sydney: a morada repetida vezes sem conta."
         }
       },
       {
         "text": {
-          "en": "Marlin the clownfish, and Dory, who forgets everything.",
-          "fr": "Marin le poisson-clown, et Dory, qui oublie tout.",
-          "pt": "Marlin, o peixe-palhaço, e a Dory, que se esquece de tudo."
+          "en": "A forgetful blue tang helps an anxious father.",
+          "fr": "Un poisson-chirurgien bleu sans mémoire aide un père inquiet.",
+          "pt": "Um peixe-cirurgião azul sem memória ajuda um pai aflito."
+        }
+      },
+      {
+        "text": {
+          "en": "A clownfish crosses the ocean to find his son, taken by a diver.",
+          "fr": "Un poisson-clown traverse l’océan pour retrouver son fils, capturé par un plongeur.",
+          "pt": "Um peixe-palhaço atravessa o oceano para encontrar o filho, apanhado por um mergulhador."
+        }
+      },
+      {
+        "text": {
+          "en": "Marlin, Dory and “Just keep swimming”.",
+          "fr": "Marin, Dory et « Continue de nager ».",
+          "pt": "Marlin, Dory e “Continua a nadar”."
         }
       }
     ],
@@ -737,41 +707,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A computer-animated comedy from the 2000s.",
-          "fr": "Une comédie d’animation en images de synthèse des années 2000.",
-          "pt": "Uma comédia de animação digital dos anos 2000."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Made by DreamWorks, not Disney or Pixar.",
-          "fr": "Produit par DreamWorks, ni Disney ni Pixar.",
-          "pt": "Produzido pela DreamWorks, nem Disney nem Pixar."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It pokes fun at fairy tales: a princess, a dragon, a tower, a castle.",
-          "fr": "Il se moque des contes de fées : une princesse, un dragon, une tour, un château.",
-          "pt": "Goza com os contos de fadas: uma princesa, um dragão, uma torre, um castelo."
+          "en": "Chris Farley had recorded most of the lead role before he died.",
+          "fr": "Chris Farley avait enregistré presque tout le rôle principal avant sa mort.",
+          "pt": "Chris Farley tinha gravado quase todo o papel principal antes de morrer."
         }
       },
       {
         "text": {
-          "en": "In 2002 it won the very first Oscar for Best Animated Feature.",
-          "fr": "En 2002, il remporte le tout premier Oscar du meilleur film d’animation.",
-          "pt": "Em 2002, venceu o primeiro Óscar de sempre de Melhor Filme de Animação."
+          "en": "Adapted from a picture book by William Steig.",
+          "fr": "Adapté d’un album illustré de William Steig.",
+          "pt": "Adaptado de um livro ilustrado de William Steig."
         }
       },
       {
         "text": {
-          "en": "A grumpy green ogre, a chatty donkey and Princess Fiona.",
-          "fr": "Un ogre vert grognon, un âne bavard et la princesse Fiona.",
-          "pt": "Um ogre verde e rabugento, um burro falador e a princesa Fiona."
+          "en": "The first winner of the Oscar for Best Animated Feature, in 2002.",
+          "fr": "Premier lauréat de l’Oscar du meilleur film d’animation, en 2002.",
+          "pt": "O primeiro vencedor do Óscar de Melhor Filme de Animação, em 2002."
+        }
+      },
+      {
+        "text": {
+          "en": "To win back his swamp, he must rescue Princess Fiona from a dragon’s keep.",
+          "fr": "Pour récupérer son marais, il doit délivrer la princesse Fiona gardée par un dragon.",
+          "pt": "Para recuperar o pântano, tem de salvar a princesa Fiona, guardada por um dragão."
+        }
+      },
+      {
+        "text": {
+          "en": "A green ogre, a chatty Donkey and Lord Farquaad.",
+          "fr": "Un ogre vert, l’Âne bavard et Lord Farquaad.",
+          "pt": "Um ogre verde, o Burro tagarela e Lorde Farquaad."
         }
       }
     ],
@@ -815,41 +782,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A fantasy film from the 2000s.",
-          "fr": "Un film de fantasy des années 2000.",
-          "pt": "Um filme de fantasia dos anos 2000."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Adapted from a British novel written for children.",
-          "fr": "Adapté d’un roman britannique écrit pour la jeunesse.",
-          "pt": "Adaptado de um romance britânico escrito para os mais novos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "An orphan learns on his eleventh birthday that he can do magic.",
-          "fr": "Un orphelin apprend, le jour de ses onze ans, qu’il a des pouvoirs magiques.",
-          "pt": "Um órfão descobre, no dia em que faz onze anos, que tem poderes mágicos."
+          "en": "Chris Columbus directs; the novelist insisted on an all-British cast.",
+          "fr": "Chris Columbus le réalise ; la romancière a exigé une distribution entièrement britannique.",
+          "pt": "Chris Columbus realiza; a autora exigiu um elenco todo britânico."
         }
       },
       {
         "text": {
-          "en": "Daniel Radcliffe, Emma Watson and Rupert Grint, released in 2001.",
-          "fr": "Daniel Radcliffe, Emma Watson et Rupert Grint, sorti en 2001.",
-          "pt": "Daniel Radcliffe, Emma Watson e Rupert Grint, estreado em 2001."
+          "en": "Richard Harris plays the headmaster, a role he held for two films before dying.",
+          "fr": "Richard Harris y joue Dumbledore, un rôle qu’il tient deux films avant sa mort.",
+          "pt": "Richard Harris faz de diretor da escola, papel que teve em dois filmes antes de morrer."
         }
       },
       {
         "text": {
-          "en": "Platform 9¾, Hogwarts, Quidditch and a lightning-shaped scar.",
-          "fr": "Le quai 9¾, Poudlard, le Quidditch et une cicatrice en forme d’éclair.",
-          "pt": "A plataforma 9¾, Hogwarts, o Quidditch e uma cicatriz em forma de raio."
+          "en": "Adapted from the first of J. K. Rowling’s seven novels.",
+          "fr": "Adapté du premier tome d’une saga de sept romans de J. K. Rowling.",
+          "pt": "Adaptado do primeiro dos sete romances de J. K. Rowling."
+        }
+      },
+      {
+        "text": {
+          "en": "An orphan learns at eleven that he is a wizard and leaves for Hogwarts.",
+          "fr": "Un orphelin apprend à onze ans qu’il est sorcier et part pour Poudlard.",
+          "pt": "Um órfão descobre aos onze anos que é feiticeiro e parte para Hogwarts."
+        }
+      },
+      {
+        "text": {
+          "en": "Platform 9 ¾, Hagrid and a lightning-bolt scar.",
+          "fr": "Le quai 9 ¾, Hagrid et une cicatrice en forme d’éclair.",
+          "pt": "A plataforma 9 ¾, o Hagrid e uma cicatriz em forma de raio."
         }
       }
     ],
@@ -888,41 +852,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A family comedy from the 1990s.",
-          "fr": "Une comédie familiale des années 1990.",
-          "pt": "Uma comédia familiar dos anos 1990."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its hero is a child who outwits the adults.",
-          "fr": "Son héros est un enfant qui se joue des adultes.",
-          "pt": "O herói é uma criança que engana os adultos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It takes place over the Christmas holidays.",
-          "fr": "L’histoire se déroule pendant les fêtes de Noël.",
-          "pt": "A história passa-se durante as festas de Natal."
+          "en": "The gangster film the boy watches, Angels with Filthy Souls, was shot just for it.",
+          "fr": "Le film de gangsters que regarde le héros, Angels with Filthy Souls, a été tourné pour lui.",
+          "pt": "O filme de gangsters que o rapaz vê, Angels with Filthy Souls, foi filmado de propósito."
         }
       },
       {
         "text": {
-          "en": "Forgotten when his family flies to Paris, an eight-year-old defends the house from two burglars.",
-          "fr": "Oublié quand sa famille s’envole pour Paris, un garçon de huit ans défend la maison contre deux cambrioleurs.",
-          "pt": "Esquecido quando a família voa para Paris, um miúdo de oito anos defende a moradia de dois ladrões."
+          "en": "Joe Pesci and Daniel Stern play two clumsy burglars.",
+          "fr": "Joe Pesci et Daniel Stern y jouent deux cambrioleurs maladroits.",
+          "pt": "Joe Pesci e Daniel Stern fazem de dois assaltantes desastrados."
         }
       },
       {
         "text": {
-          "en": "Macaulay Culkin as Kevin, screaming as he slaps aftershave on his cheeks.",
-          "fr": "Macaulay Culkin en Kevin, qui hurle en se tapotant les joues d’après-rasage.",
-          "pt": "Macaulay Culkin é o Kevin, que grita ao pôr loção nas bochechas."
+          "en": "Macaulay Culkin, aged ten, became a world star with it.",
+          "fr": "Macaulay Culkin, dix ans, en devient une star mondiale.",
+          "pt": "Macaulay Culkin, com dez anos, tornou-se uma estrela mundial."
+        }
+      },
+      {
+        "text": {
+          "en": "A family flies to Paris for Christmas and forgets its youngest.",
+          "fr": "Une famille part à Paris pour Noël et oublie son petit dernier.",
+          "pt": "Uma família parte para Paris no Natal e esquece-se do filho mais novo."
+        }
+      },
+      {
+        "text": {
+          "en": "Hands on his cheeks, Kevin screams at the mirror after the aftershave.",
+          "fr": "Mains sur les joues, Kevin hurle devant le miroir après l’après-rasage.",
+          "pt": "Com as mãos nas bochechas, Kevin grita ao espelho depois da loção."
         }
       }
     ],
@@ -961,41 +922,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A science-fiction blockbuster of the 21st century.",
-          "fr": "Un blockbuster de science-fiction du XXIe siècle.",
-          "pt": "Um êxito de ficção científica do século XXI."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Almost all of it takes place on another world, far from Earth.",
-          "fr": "Presque tout se passe sur un autre monde, loin de la Terre.",
-          "pt": "Quase tudo se passa noutro mundo, longe da Terra."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Directed by James Cameron, twelve years after his previous feature.",
-          "fr": "Réalisé par James Cameron, douze ans après son film précédent.",
-          "pt": "Realizado por James Cameron, doze anos depois do filme anterior."
+          "en": "The linguist Paul Frommer invented a whole language for it, Na’vi.",
+          "fr": "Le linguiste Paul Frommer y a inventé une langue entière, le na’vi.",
+          "pt": "O linguista Paul Frommer inventou uma língua inteira para ele, o na’vi."
         }
       },
       {
         "text": {
-          "en": "Released in 2009, it became the highest-grossing film of all time.",
-          "fr": "Sorti en 2009, il devient le plus gros succès de l’histoire au box-office.",
-          "pt": "Estreado em 2009, tornou-se o filme com maior bilheteira de sempre."
+          "en": "It dethroned Titanic at the box office and took first place back in 2021.",
+          "fr": "Il a détrôné Titanic au box-office, et repris la tête en 2021.",
+          "pt": "Destronou Titanic nas bilheteiras e voltou ao primeiro lugar em 2021."
         }
       },
       {
         "text": {
-          "en": "A paralysed marine lives among the tall blue Na’vi of Pandora.",
-          "fr": "Un marine paraplégique vit parmi les grands Na’vi bleus de Pandora.",
-          "pt": "Um fuzileiro paraplégico vive entre os altos Na’vi azuis de Pandora."
+          "en": "James Cameron’s big 3D spectacle, released in 2009.",
+          "fr": "Le grand spectacle en 3D de James Cameron, sorti en 2009.",
+          "pt": "O grande espetáculo em 3D de James Cameron, estreado em 2009."
+        }
+      },
+      {
+        "text": {
+          "en": "A paraplegic marine drives a tall blue body to infiltrate a people of Pandora.",
+          "fr": "Un marine paraplégique pilote un grand corps bleu pour infiltrer un peuple de Pandora.",
+          "pt": "Um fuzileiro paraplégico controla um grande corpo azul para se infiltrar num povo de Pandora."
+        }
+      },
+      {
+        "text": {
+          "en": "Jake Sully, the blue-skinned Na’vi and the Tree of Souls.",
+          "fr": "Jake Sully, les Na’vi à la peau bleue et l’Arbre des âmes.",
+          "pt": "Jake Sully, os Na’vi de pele azul e a Árvore das Almas."
         }
       }
     ],
@@ -1034,41 +992,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A science-fiction action film of the 1990s.",
-          "fr": "Un film d’action et de science-fiction des années 1990.",
-          "pt": "Um filme de ação e ficção científica dos anos 1990."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its hero discovers that the world he lives in is not real.",
-          "fr": "Son héros découvre que le monde où il vit n’est pas réel.",
-          "pt": "O herói descobre que o mundo em que vive não é real."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "That hero is a computer hacker who works in an office by day.",
-          "fr": "Ce héros est un pirate informatique qui travaille dans un bureau le jour.",
-          "pt": "Esse herói é um pirata informático que trabalha num escritório durante o dia."
+          "en": "Will Smith turned down the lead to make Wild Wild West.",
+          "fr": "Will Smith a refusé le rôle principal pour tourner Wild Wild West.",
+          "pt": "Will Smith recusou o papel principal para fazer Wild Wild West."
         }
       },
       {
         "text": {
-          "en": "Bullet time: Keanu Reeves bends backwards as the bullets slow to a crawl.",
-          "fr": "Keanu Reeves se cambre en arrière tandis que les balles ralentissent : le « bullet time ».",
-          "pt": "Keanu Reeves dobra-se para trás enquanto as balas abrandam: o “bullet time”."
+          "en": "Its falling green code was built from Japanese sushi recipes.",
+          "fr": "Son code vert qui défile vient de recettes de sushis en caractères japonais.",
+          "pt": "O código verde que cai foi feito a partir de receitas japonesas de sushi."
         }
       },
       {
         "text": {
-          "en": "Neo, Morpheus, Trinity, and a choice between the red pill and the blue.",
-          "fr": "Neo, Morpheus, Trinity et le choix entre la pilule rouge et la bleue.",
-          "pt": "Neo, Morpheus, Trinity e a escolha entre o comprimido vermelho e o azul."
+          "en": "The Wachowskis made bullet time famous with it in 1999.",
+          "fr": "Les Wachowski y popularisent le bullet time en 1999.",
+          "pt": "As Wachowski popularizaram o bullet time com ele, em 1999."
+        }
+      },
+      {
+        "text": {
+          "en": "A hacker learns his world is a simulation run by machines.",
+          "fr": "Un hacker découvre que son monde est une simulation tenue par des machines.",
+          "pt": "Um hacker descobre que o seu mundo é uma simulação controlada por máquinas."
+        }
+      },
+      {
+        "text": {
+          "en": "Neo, Morpheus and the choice between the red pill and the blue.",
+          "fr": "Neo, Morpheus et le choix entre la pilule rouge et la bleue.",
+          "pt": "Neo, Morpheus e a escolha entre o comprimido vermelho e o azul."
         }
       }
     ],
@@ -1107,41 +1062,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A hand-drawn Disney feature from before 1960.",
-          "fr": "Un long métrage Disney dessiné à la main, antérieur à 1960.",
-          "pt": "Uma longa-metragem da Disney desenhada à mão, anterior a 1960."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its heroine is a young woman persecuted by her stepmother.",
-          "fr": "Son héroïne est une jeune fille persécutée par sa belle-mère.",
-          "pt": "A heroína é uma jovem perseguida pela madrasta."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Released in 1937, it was Walt Disney’s very first feature film.",
-          "fr": "Sorti en 1937, c’est le tout premier long métrage de Walt Disney.",
-          "pt": "Estreado em 1937, foi a primeira longa-metragem de Walt Disney."
+          "en": "Adriana Caselotti, the heroine’s voice, was paid under a thousand dollars.",
+          "fr": "Adriana Caselotti, voix de l’héroïne, fut payée moins de mille dollars.",
+          "pt": "Adriana Caselotti, a voz da heroína, recebeu menos de mil dólares."
         }
       },
       {
         "text": {
-          "en": "A huntsman spares her in the forest; a poisoned apple sends her to sleep.",
-          "fr": "Un chasseur l’épargne dans la forêt ; une pomme empoisonnée l’endort.",
-          "pt": "Um caçador poupa-a na floresta; uma maçã envenenada adormece-a."
+          "en": "Hollywood called it “Disney’s Folly” before it came out.",
+          "fr": "Hollywood l’avait surnommé « la folie de Disney » avant sa sortie.",
+          "pt": "Hollywood chamou-lhe “a loucura de Disney” antes da estreia."
         }
       },
       {
         "text": {
-          "en": "Mirror, mirror on the wall… Doc, Grumpy, Happy, Sleepy, Bashful, Sneezy and Dopey.",
-          "fr": "Miroir, mon beau miroir… Prof, Grincheux, Joyeux, Dormeur, Timide, Atchoum et Simplet.",
-          "pt": "Espelho meu, espelho meu… uma rainha má e uns pequenos mineiros que cantam a caminho do trabalho."
+          "en": "Disney’s first animated feature, in 1937.",
+          "fr": "Le premier long métrage d’animation de Disney, en 1937.",
+          "pt": "A primeira longa-metragem de animação da Disney, em 1937."
+        }
+      },
+      {
+        "text": {
+          "en": "A queen jealous of her stepdaughter’s beauty; seven miners take the girl in.",
+          "fr": "Une reine jalouse de la beauté de sa belle-fille ; sept mineurs recueillent la jeune fille.",
+          "pt": "Uma rainha invejosa da beleza da enteada; sete mineiros acolhem a rapariga."
+        }
+      },
+      {
+        "text": {
+          "en": "“Mirror, mirror on the wall”, a poisoned apple and Dopey.",
+          "fr": "« Miroir, mon beau miroir », une pomme empoisonnée et Simplet.",
+          "pt": "“Espelho meu, espelho meu” e uma maçã envenenada."
         }
       }
     ],
@@ -1180,41 +1132,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An adventure blockbuster from the 2000s.",
-          "fr": "Un film d’aventure à grand spectacle des années 2000.",
-          "pt": "Um filme de aventuras de grande espetáculo dos anos 2000."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its villains are undead creatures out of legend.",
-          "fr": "Ses méchants sont des morts-vivants sortis de la légende.",
-          "pt": "Os vilões são mortos-vivos saídos da lenda."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Most of it takes place at sea, among sailing ships and islands.",
-          "fr": "L’essentiel se passe en mer, entre voiliers et îles.",
-          "pt": "Quase tudo se passa no mar, entre veleiros e ilhas."
+          "en": "Its hero modelled his swagger on Rolling Stone Keith Richards.",
+          "fr": "Son héros calque sa démarche et son allure sur Keith Richards.",
+          "pt": "O herói copiou o andar e o estilo de Keith Richards."
         }
       },
       {
         "text": {
-          "en": "Inspired by a Disneyland ride; Johnny Depp sways on deck like a rock star.",
-          "fr": "Inspiré d’une attraction de Disneyland ; Johnny Depp titube sur le pont comme une rock star.",
-          "pt": "Inspirado numa diversão da Disneyland; Johnny Depp cambaleia no convés como uma estrela de rock."
+          "en": "Geoffrey Rush plays a cursed captain who turns skeleton by moonlight.",
+          "fr": "Geoffrey Rush y joue un capitaine maudit, squelette au clair de lune.",
+          "pt": "Geoffrey Rush faz de capitão amaldiçoado que vira esqueleto ao luar."
         }
       },
       {
         "text": {
-          "en": "Captain Jack Sparrow, Will Turner and Elizabeth Swann.",
-          "fr": "Le capitaine Jack Sparrow, Will Turner et Elizabeth Swann.",
-          "pt": "O capitão Jack Sparrow, Will Turner e Elizabeth Swann."
+          "en": "Based on a Disneyland theme-park ride.",
+          "fr": "Tiré d’une attraction de Disneyland.",
+          "pt": "Inspirado numa diversão da Disneyland."
+        }
+      },
+      {
+        "text": {
+          "en": "Johnny Depp as an eccentric eyelinered captain, beside Orlando Bloom and Keira Knightley.",
+          "fr": "Johnny Depp en capitaine excentrique, khôl aux yeux, aux côtés d’Orlando Bloom et Keira Knightley.",
+          "pt": "Johnny Depp num capitão excêntrico de olhos pintados, com Orlando Bloom e Keira Knightley."
+        }
+      },
+      {
+        "text": {
+          "en": "Captain Jack Sparrow and the ship Barbossa stole from him.",
+          "fr": "Le capitaine Jack Sparrow et son navire volé par Barbossa.",
+          "pt": "O capitão Jack Sparrow e o navio que Barbossa lhe roubou."
         }
       }
     ],
@@ -1253,41 +1202,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Pixar film from the 2000s.",
-          "fr": "Un film Pixar des années 2000.",
-          "pt": "Um filme da Pixar dos anos 2000."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its hero is a human: not an animal, a toy or a robot.",
-          "fr": "Son héros est un humain : ni animal, ni jouet, ni robot.",
-          "pt": "O herói é um humano: nem animal, nem brinquedo, nem robô."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "That hero is a grumpy widower pushing eighty.",
-          "fr": "Ce héros est un veuf bougon de près de quatre-vingts ans.",
-          "pt": "Esse herói é um viúvo rabugento de quase oitenta anos."
+          "en": "The first animated film to open the Cannes Festival, in 2009.",
+          "fr": "Premier film d’animation à ouvrir le Festival de Cannes, en 2009.",
+          "pt": "O primeiro filme de animação a abrir o Festival de Cannes, em 2009."
         }
       },
       {
         "text": {
-          "en": "Its opening, a whole married life told without a word, leaves audiences in tears.",
-          "fr": "Son ouverture, toute une vie de couple racontée sans un mot, fait pleurer les salles.",
-          "pt": "A abertura, uma vida de casal contada sem uma palavra, faz chorar as salas."
+          "en": "Only the second animated film nominated for the Best Picture Oscar.",
+          "fr": "Le deuxième film d’animation nommé à l’Oscar du meilleur film.",
+          "pt": "Só o segundo filme de animação nomeado para o Óscar de Melhor Filme."
         }
       },
       {
         "text": {
-          "en": "Thousands of balloons carry Carl’s house towards Paradise Falls, a boy scout aboard.",
-          "fr": "Des milliers de ballons emportent la maison de Carl vers les chutes du Paradis, un scout à bord.",
-          "pt": "Milhares de balões levam a casa do Carl rumo às Cataratas do Paraíso, com um escuteiro a bordo."
+          "en": "The explorer Charles Muntz hunts a giant bird in South America.",
+          "fr": "L’explorateur Charles Muntz y traque un oiseau géant d’Amérique du Sud.",
+          "pt": "O explorador Charles Muntz caça uma ave gigante na América do Sul."
+        }
+      },
+      {
+        "text": {
+          "en": "A widower flies his house away beneath thousands of balloons.",
+          "fr": "Un veuf fait s’envoler sa maison sous des milliers de ballons.",
+          "pt": "Um viúvo faz voar a casa com milhares de balões."
+        }
+      },
+      {
+        "text": {
+          "en": "Carl, the scout Russell and Dug the dog: “Squirrel!”",
+          "fr": "Carl, le scout Russell et le chien Doug : « Écureuil ! »",
+          "pt": "Carl, o escuteiro Russell e o cão Dug: “Esquilo!”"
         }
       }
     ],
@@ -1326,41 +1272,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Hollywood comedy from the 1980s.",
-          "fr": "Une comédie hollywoodienne des années 1980.",
-          "pt": "Uma comédia de Hollywood dos anos 1980."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Set in New York City.",
-          "fr": "L’action se passe à New York.",
-          "pt": "A ação passa-se em Nova Iorque."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its heroes take on the supernatural.",
-          "fr": "Ses héros s’attaquent au surnaturel.",
-          "pt": "Os heróis enfrentam o sobrenatural."
+          "en": "Dan Aykroyd first wrote it for John Belushi, who died before shooting.",
+          "fr": "Dan Aykroyd l’avait d’abord écrit pour John Belushi, mort avant le tournage.",
+          "pt": "Dan Aykroyd escreveu-o para John Belushi, que morreu antes da rodagem."
         }
       },
       {
         "text": {
-          "en": "Bill Murray, Dan Aykroyd and Harold Ramis start a business armed with proton packs.",
-          "fr": "Bill Murray, Dan Aykroyd et Harold Ramis montent une entreprise, armés de packs à protons.",
-          "pt": "Bill Murray, Dan Aykroyd e Harold Ramis montam uma empresa armados com mochilas de protões."
+          "en": "Its theme by Ray Parker Jr. went to number one in the US.",
+          "fr": "Sa chanson par Ray Parker Jr. a été numéro un aux États-Unis.",
+          "pt": "O tema de Ray Parker Jr. chegou ao primeiro lugar nos Estados Unidos."
         }
       },
       {
         "text": {
-          "en": "A giant marshmallow man stomps through Manhattan, and a theme tune asks who you’re gonna call.",
-          "fr": "Un bonhomme en guimauve géant écrase Manhattan, et la chanson demande qui appeler.",
-          "pt": "Um gigante de marshmallow esmaga Manhattan, e a canção pergunta a quem vais ligar."
+          "en": "Sigourney Weaver plays a cellist possessed by Zuul.",
+          "fr": "Sigourney Weaver joue une violoncelliste possédée par Zuul.",
+          "pt": "Sigourney Weaver faz de violoncelista possuída por Zuul."
+        }
+      },
+      {
+        "text": {
+          "en": "Bill Murray and three scientists start a business catching spectres in New York.",
+          "fr": "Bill Murray et trois scientifiques montent une entreprise qui capture des spectres à New York.",
+          "pt": "Bill Murray e três cientistas abrem uma empresa que apanha espíritos em Nova Iorque."
+        }
+      },
+      {
+        "text": {
+          "en": "The Stay Puft Marshmallow Man and “Who you gonna call?”",
+          "fr": "Le géant en guimauve de Stay Puft et « Who you gonna call? »",
+          "pt": "O gigante de marshmallow Stay Puft e “Who you gonna call?”"
         }
       }
     ],
@@ -1399,41 +1342,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French comedy of the 2010s.",
-          "fr": "Une comédie française des années 2010.",
-          "pt": "Uma comédia francesa dos anos 2010."
+          "en": "Inspired by Philippe Pozzo di Borgo’s memoir, A Second Wind.",
+          "fr": "Inspiré du livre Le Second Souffle de Philippe Pozzo di Borgo.",
+          "pt": "Inspirado no livro de memórias de Philippe Pozzo di Borgo."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "Based on a true story.",
-          "fr": "Inspiré d’une histoire vraie.",
-          "pt": "Inspirado numa história verdadeira."
+          "en": "Omar Sy won the César for Best Actor in it, beating Jean Dujardin.",
+          "fr": "Omar Sy y remporte le César du meilleur acteur face à Jean Dujardin.",
+          "pt": "Omar Sy ganhou com ele o César de Melhor Ator, à frente de Jean Dujardin."
         }
       },
       {
-        "strikes": 2,
         "text": {
-          "en": "Omar Sy plays one of its two leads.",
-          "fr": "Omar Sy y tient l’un des deux rôles principaux.",
-          "pt": "Omar Sy é um dos dois protagonistas."
+          "en": "Music by Ludovico Einaudi; over 19 million tickets sold in France.",
+          "fr": "Musique de Ludovico Einaudi ; plus de 19 millions d’entrées en France.",
+          "pt": "Música de Ludovico Einaudi; mais de 19 milhões de espectadores em França."
         }
       },
       {
         "text": {
           "en": "A rich quadriplegic hires a young man from the projects as his carer.",
-          "fr": "Un riche tétraplégique engage comme aide à domicile un jeune de banlieue.",
-          "pt": "Um tetraplégico rico contrata como cuidador um jovem dos subúrbios."
+          "fr": "Un riche tétraplégique engage comme aide un jeune de banlieue sans expérience.",
+          "pt": "Um milionário tetraplégico contrata como cuidador um jovem dos subúrbios."
         }
       },
       {
         "text": {
-          "en": "François Cluzet, Earth, Wind & Fire, and over 19 million tickets sold in France.",
-          "fr": "François Cluzet, Earth, Wind & Fire et plus de 19 millions d’entrées en France.",
-          "pt": "François Cluzet, Earth, Wind & Fire e mais de 19 milhões de espectadores em França."
+          "en": "François Cluzet and Omar Sy; Driss dances to Boogie Wonderland.",
+          "fr": "François Cluzet et Omar Sy ; Driss danse sur Boogie Wonderland.",
+          "pt": "François Cluzet e Omar Sy; Driss dança ao som de Boogie Wonderland."
         }
       }
     ],
@@ -1472,41 +1412,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French comedy from the 2000s.",
-          "fr": "Une comédie française des années 2000.",
-          "pt": "Uma comédia francesa dos anos 2000."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Set in Antiquity, adapted from a comic book.",
-          "fr": "L’action se passe dans l’Antiquité, d’après une bande dessinée.",
-          "pt": "Passa-se na Antiguidade, adaptado de uma banda desenhada."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Written and directed by Alain Chabat, who also plays Julius Caesar.",
-          "fr": "Écrit et réalisé par Alain Chabat, qui joue aussi Jules César.",
-          "pt": "Escrito e realizado por Alain Chabat, que também faz de Júlio César."
+          "en": "Its director, Alain Chabat, plays Julius Caesar himself.",
+          "fr": "Son réalisateur, Alain Chabat, y joue lui-même Jules César.",
+          "pt": "O realizador, Alain Chabat, faz ele próprio de Júlio César."
         }
       },
       {
         "text": {
-          "en": "Jamel Debbouze as the architect Numerobis, who must build a palace in three months.",
-          "fr": "Jamel Debbouze en architecte Numérobis, qui doit bâtir un palais en trois mois.",
-          "pt": "Jamel Debbouze é o arquiteto Numerobis, que tem de construir um palácio em três meses."
+          "en": "Jamel Debbouze plays the architect Numerobis.",
+          "fr": "Jamel Debbouze y joue l’architecte Numérobis.",
+          "pt": "Jamel Debbouze faz de arquiteto Numerobis."
         }
       },
       {
         "text": {
-          "en": "Christian Clavier, Gérard Depardieu, and Monica Bellucci as the queen of Egypt.",
-          "fr": "Christian Clavier, Gérard Depardieu, et Monica Bellucci en reine d’Égypte.",
-          "pt": "Christian Clavier, Gérard Depardieu, e Monica Bellucci como rainha do Egito."
+          "en": "Monica Bellucci plays the queen of Egypt.",
+          "fr": "Monica Bellucci y incarne la reine d’Égypte.",
+          "pt": "Monica Bellucci interpreta a rainha do Egito."
+        }
+      },
+      {
+        "text": {
+          "en": "Christian Clavier and Gérard Depardieu help build a palace in three months.",
+          "fr": "Christian Clavier et Gérard Depardieu aident à bâtir un palais en trois mois.",
+          "pt": "Christian Clavier e Gérard Depardieu ajudam a construir um palácio em três meses."
+        }
+      },
+      {
+        "text": {
+          "en": "The scribe Otis: “It’s a good job, being a scribe, isn’t it?”",
+          "fr": "Le scribe Otis : « C’est une bonne situation, ça, scribe ? »",
+          "pt": "O escriba Otis: «É uma boa situação, essa de escriba?»"
         }
       }
     ],
@@ -1545,41 +1482,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French comedy from the 2000s.",
-          "fr": "Une comédie française des années 2000.",
-          "pt": "Uma comédia francesa dos anos 2000."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Set in present-day France, far from Paris.",
-          "fr": "L’action se passe dans la France d’aujourd’hui, loin de Paris.",
-          "pt": "Passa-se na França atual, longe de Paris."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Dany Boon wrote it, directed it and stars in it.",
-          "fr": "Dany Boon l’a écrit, réalisé, et y joue.",
-          "pt": "Dany Boon escreveu-o, realizou-o e entra nele."
+          "en": "Its hero, who dreamt of Sanary-sur-Mer, is posted to Bergues.",
+          "fr": "Son héros, qui rêvait de Sanary-sur-Mer, est muté à Bergues.",
+          "pt": "O herói, que sonhava com Sanary-sur-Mer, é colocado em Bergues."
         }
       },
       {
         "text": {
-          "en": "A post office manager is sent, as a punishment, from Provence to the far north.",
-          "fr": "Un directeur de La Poste est muté, par sanction, de la Provence vers le Nord.",
-          "pt": "Um diretor dos correios é transferido, como castigo, da Provença para junto da fronteira belga."
+          "en": "Dany Boon plays the postman and bell-ringer Antoine Bailleul.",
+          "fr": "Dany Boon y joue le facteur carillonneur Antoine Bailleul.",
+          "pt": "Dany Boon faz de carteiro e tocador de carrilhão Antoine Bailleul."
         }
       },
       {
         "text": {
-          "en": "Kad Merad, the belfry of Bergues, maroilles cheese and over 20 million tickets.",
-          "fr": "Kad Merad, le beffroi de Bergues, le maroilles et plus de 20 millions d’entrées.",
-          "pt": "Kad Merad, o campanário de Bergues, queijo maroilles e mais de 20 milhões de espectadores."
+          "en": "Over 20 million tickets sold: a record for a French film.",
+          "fr": "Plus de 20 millions d’entrées : un record pour un film français.",
+          "pt": "Mais de 20 milhões de espectadores: um recorde para um filme francês."
+        }
+      },
+      {
+        "text": {
+          "en": "A post office manager is sent to northern France, which he imagines frozen.",
+          "fr": "Un directeur de La Poste muté dans le Nord, qu’il imagine glacial.",
+          "pt": "Um diretor dos correios é transferido para o Nord-Pas-de-Calais, que imagina gelado."
+        }
+      },
+      {
+        "text": {
+          "en": "Kad Merad, Dany Boon, Maroilles cheese and the Ch’ti dialect.",
+          "fr": "Kad Merad, Dany Boon, le maroilles et « biloute ».",
+          "pt": "Kad Merad, Dany Boon, o queijo Maroilles e o dialeto ch’ti."
         }
       }
     ],
@@ -1618,41 +1552,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An animated film from the 2010s.",
-          "fr": "Un film d’animation des années 2010.",
-          "pt": "Um filme de animação dos anos 2010."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Made by the Pixar studio.",
-          "fr": "Produit par le studio Pixar.",
-          "pt": "Produzido pelo estúdio Pixar."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Set in Mexico, on the Day of the Dead.",
-          "fr": "L’histoire se déroule au Mexique, le jour des Morts.",
-          "pt": "Passa-se no México, no Dia dos Mortos."
+          "en": "Disney tried to trademark “Día de los Muertos”, then backed down.",
+          "fr": "Disney a tenté de déposer « Día de los Muertos » avant d’y renoncer.",
+          "pt": "A Disney tentou registar “Día de los Muertos” como marca e recuou."
         }
       },
       {
         "text": {
-          "en": "A boy who dreams of music, in a family that bans it, crosses into the Land of the Dead.",
-          "fr": "Un garçon qui rêve de musique, dans une famille qui l’interdit, passe au pays des morts.",
-          "pt": "Um rapaz que sonha com música, numa família que a proíbe, passa para a Terra dos Mortos."
+          "en": "Its song Remember Me won the Oscar.",
+          "fr": "Sa chanson Remember Me a remporté l’Oscar.",
+          "pt": "A canção Remember Me ganhou o Óscar."
         }
       },
       {
         "text": {
-          "en": "Miguel, a white guitar, Ernesto de la Cruz and a lullaby sung to a great-grandmother.",
-          "fr": "Miguel, une guitare blanche, Ernesto de la Cruz et une berceuse chantée à une arrière-grand-mère.",
-          "pt": "Miguel, uma guitarra branca, Ernesto de la Cruz e uma canção de embalar cantada a uma bisavó."
+          "en": "A street dog named Dante follows a boy among marigolds.",
+          "fr": "Un chien des rues, Dante, suit un garçon parmi les fleurs de souci.",
+          "pt": "Um cão vadio, Dante, segue um rapaz entre flores de cravo-de-defunto."
+        }
+      },
+      {
+        "text": {
+          "en": "A Mexican boy who dreams of music crosses into the Land of the Dead on the Day of the Dead.",
+          "fr": "Un petit Mexicain qui rêve de musique passe au pays des morts le jour des morts.",
+          "pt": "Um menino mexicano que sonha com música passa à Terra dos Mortos no Dia dos Mortos."
+        }
+      },
+      {
+        "text": {
+          "en": "Miguel, the skeleton Héctor and Ernesto de la Cruz.",
+          "fr": "Miguel, le squelette Héctor et Ernesto de la Cruz.",
+          "pt": "Miguel, o esqueleto Héctor e Ernesto de la Cruz."
         }
       }
     ],
@@ -1691,41 +1622,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A box-office hit released in 2023.",
-          "fr": "Un succès du box-office sorti en 2023.",
-          "pt": "Um êxito de bilheteira estreado em 2023."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A comedy bathed in candy-bright colours.",
-          "fr": "Une comédie baignée de couleurs acidulées.",
-          "pt": "Uma comédia banhada em cores vivas de rebuçado."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Directed by Greta Gerwig.",
-          "fr": "Réalisé par Greta Gerwig.",
-          "pt": "Realizado por Greta Gerwig."
+          "en": "Its sets used so much pink paint that a supplier ran short.",
+          "fr": "Ses décors ont englouti tant de peinture rose qu’un fabricant en a manqué.",
+          "pt": "Os cenários gastaram tanta tinta cor-de-rosa que um fornecedor ficou sem stock."
         }
       },
       {
         "text": {
-          "en": "Released the same day as Oppenheimer, it topped the world box office for the year.",
-          "fr": "Sorti le même jour qu’Oppenheimer, il domine le box-office mondial de l’année.",
-          "pt": "Estreado no mesmo dia que Oppenheimer, liderou a bilheteira mundial desse ano."
+          "en": "Greta Gerwig made it the top-grossing film by a solo woman director.",
+          "fr": "Greta Gerwig y signe le plus gros succès d’une réalisatrice seule.",
+          "pt": "Greta Gerwig fez dele o maior êxito de sempre de uma realizadora a solo."
         }
       },
       {
         "text": {
-          "en": "Margot Robbie leaves her pink dream house for the real world, with Ryan Gosling as Ken.",
-          "fr": "Margot Robbie quitte sa maison rose de rêve pour le monde réel, avec Ryan Gosling en Ken.",
-          "pt": "Margot Robbie deixa a casa cor-de-rosa de sonho pelo mundo real, com Ryan Gosling no papel de Ken."
+          "en": "Billie Eilish won the Oscar for its song What Was I Made For?",
+          "fr": "Billie Eilish y gagne l’Oscar pour What Was I Made For?",
+          "pt": "Billie Eilish ganhou o Óscar com a canção What Was I Made For?"
+        }
+      },
+      {
+        "text": {
+          "en": "Ryan Gosling sings “I’m Just Ken”.",
+          "fr": "Ryan Gosling y chante « I’m Just Ken ».",
+          "pt": "Ryan Gosling canta “I’m Just Ken”."
+        }
+      },
+      {
+        "text": {
+          "en": "Margot Robbie as the famous Mattel doll leaving her all-pink world.",
+          "fr": "Margot Robbie en célèbre poupée Mattel quitte son monde tout rose.",
+          "pt": "Margot Robbie como a famosa boneca da Mattel que deixa o seu mundo cor-de-rosa."
         }
       }
     ],
@@ -1764,41 +1692,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A crime film from the 1970s.",
-          "fr": "Un film criminel des années 1970.",
-          "pt": "Um filme de crime dos anos 1970."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its world is organised crime, seen from the inside.",
-          "fr": "Son univers est celui du crime organisé, vu de l’intérieur.",
-          "pt": "O seu mundo é o do crime organizado, visto por dentro."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Marlon Brando plays the ageing head of a Mafia family.",
-          "fr": "Marlon Brando y joue le vieux chef d’une famille mafieuse.",
-          "pt": "Marlon Brando faz de velho chefe de uma família mafiosa."
+          "en": "The cat in Brando’s lap was a stray found on the studio lot.",
+          "fr": "Le chat sur les genoux de Brando était un chat errant trouvé dans les studios.",
+          "pt": "O gato no colo de Brando era um gato vadio encontrado nos estúdios."
         }
       },
       {
         "text": {
-          "en": "Francis Ford Coppola; Al Pacino as the son who never wanted the family business.",
-          "fr": "Francis Ford Coppola ; Al Pacino en fils qui ne voulait pas des affaires familiales.",
-          "pt": "Francis Ford Coppola; Al Pacino é o filho que nunca quis os negócios da família."
+          "en": "Adapted from Mario Puzo’s novel, with Puzo co-writing the script.",
+          "fr": "Adapté du roman de Mario Puzo, qui coécrit le scénario.",
+          "pt": "Adaptado do romance de Mario Puzo, que coescreveu o argumento."
         }
       },
       {
         "text": {
-          "en": "Vito and Michael Corleone, a horse’s head in a bed, and an offer he can’t refuse.",
-          "fr": "Vito et Michael Corleone, une tête de cheval dans un lit, une offre qu’on ne refuse pas.",
-          "pt": "Vito e Michael Corleone, uma cabeça de cavalo na cama, uma proposta irrecusável."
+          "en": "Marlon Brando refused his Oscar and sent Sacheen Littlefeather instead.",
+          "fr": "Marlon Brando refuse son Oscar et envoie Sacheen Littlefeather à sa place.",
+          "pt": "Marlon Brando recusou o Óscar e enviou Sacheen Littlefeather no seu lugar."
+        }
+      },
+      {
+        "text": {
+          "en": "Coppola: a Mafia patriarch hands his empire to his youngest son, Michael.",
+          "fr": "Coppola : un patriarche de la Mafia transmet son empire à son fils cadet, Michael.",
+          "pt": "Coppola: um patriarca da Máfia passa o império ao filho mais novo, Michael."
+        }
+      },
+      {
+        "text": {
+          "en": "Don Vito Corleone: “I’m gonna make him an offer he can’t refuse.”",
+          "fr": "Don Vito Corleone : « Je vais lui faire une offre qu’il ne pourra pas refuser. »",
+          "pt": "Don Vito Corleone: “Vou fazer-lhe uma proposta que ele não pode recusar.”"
         }
       }
     ],
@@ -1837,41 +1762,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Hollywood classic from the 1930s.",
-          "fr": "Un classique hollywoodien des années 1930.",
-          "pt": "Um clássico de Hollywood dos anos 1930."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A family musical full of magic and songs.",
-          "fr": "Un film musical familial, plein de magie et de chansons.",
-          "pt": "Um musical familiar cheio de magia e canções."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Played by real actors, not drawn — even if one is a lion and one is made of tin.",
-          "fr": "Joué par de vrais acteurs, pas dessiné — même si l’un est un lion et l’autre en fer-blanc.",
-          "pt": "Com atores de carne e osso, não desenhado — mesmo que um seja leão e outro de lata."
+          "en": "Buddy Ebsen, the first Tin Man, was poisoned by his aluminium make-up.",
+          "fr": "Buddy Ebsen, premier homme de fer-blanc, fut intoxiqué par son maquillage à l’aluminium.",
+          "pt": "Buddy Ebsen, o primeiro Homem de Lata, foi intoxicado pela maquilhagem de alumínio."
         }
       },
       {
         "text": {
-          "en": "Judy Garland, aged 16, sings of a land somewhere over the rainbow.",
-          "fr": "Judy Garland, 16 ans, chante un pays quelque part au-delà de l’arc-en-ciel.",
-          "pt": "Judy Garland, com 16 anos, canta um lugar algures para lá do arco-íris."
+          "en": "Adapted from L. Frank Baum’s 1900 children’s novel.",
+          "fr": "Adapté d’un roman pour enfants de L. Frank Baum paru en 1900.",
+          "pt": "Adaptado de um romance infantil de L. Frank Baum de 1900."
         }
       },
       {
         "text": {
-          "en": "Dorothy, Toto, ruby slippers and a yellow brick road far from Kansas.",
-          "fr": "Dorothy, Toto, des souliers de rubis et une route de briques jaunes loin du Kansas.",
-          "pt": "Dorothy, Toto, sapatos de rubi e uma estrada de tijolos amarelos longe do Kansas."
+          "en": "Judy Garland sings Over the Rainbow.",
+          "fr": "Judy Garland y chante Over the Rainbow.",
+          "pt": "Judy Garland canta Over the Rainbow."
+        }
+      },
+      {
+        "text": {
+          "en": "Black-and-white Kansas gives way to colour when a twister carries Dorothy off.",
+          "fr": "Le Kansas en noir et blanc laisse place à la couleur quand une tornade emporte Dorothy.",
+          "pt": "O Kansas a preto e branco dá lugar à cor quando um tornado leva Dorothy."
+        }
+      },
+      {
+        "text": {
+          "en": "The ruby slippers and the yellow brick road.",
+          "fr": "Les souliers de rubis et la route de briques jaunes.",
+          "pt": "Os sapatos de rubi e a estrada de tijolos amarelos."
         }
       }
     ],
@@ -1910,41 +1832,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Hollywood epic from the 1930s.",
-          "fr": "Une fresque hollywoodienne des années 1930.",
-          "pt": "Um épico de Hollywood dos anos 1930."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its story unfolds during a war.",
-          "fr": "Son histoire se déroule pendant une guerre.",
-          "pt": "A história decorre durante uma guerra."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its heroine is a headstrong Southern belle.",
-          "fr": "Son héroïne est une jeune femme du Sud, belle et obstinée.",
-          "pt": "A heroína é uma jovem do Sul, bela e obstinada."
+          "en": "Victor Fleming directed it the same year as The Wizard of Oz.",
+          "fr": "Victor Fleming le réalise la même année que Le Magicien d’Oz.",
+          "pt": "Victor Fleming realizou-o no mesmo ano que O Feiticeiro de Oz."
         }
       },
       {
         "text": {
-          "en": "Eight Oscars in 1940; Hattie McDaniel becomes the first Black performer to win one.",
-          "fr": "Huit Oscars en 1940 ; Hattie McDaniel est la première actrice noire récompensée.",
-          "pt": "Oito Óscares em 1940; Hattie McDaniel é a primeira atriz negra premiada."
+          "en": "Hattie McDaniel became the first Black performer to win an Oscar for it.",
+          "fr": "Hattie McDaniel y devient la première actrice noire oscarisée.",
+          "pt": "Hattie McDaniel tornou-se a primeira atriz negra a ganhar um Óscar."
         }
       },
       {
         "text": {
-          "en": "Scarlett O’Hara, Rhett Butler, Tara — and tomorrow is another day.",
-          "fr": "Scarlett O’Hara, Rhett Butler, Tara — et demain est un autre jour.",
-          "pt": "Scarlett O’Hara, Rhett Butler, Tara — e amanhã é outro dia."
+          "en": "Adapted from Margaret Mitchell’s Pulitzer-winning novel.",
+          "fr": "Adapté du roman de Margaret Mitchell, prix Pulitzer.",
+          "pt": "Adaptado do romance de Margaret Mitchell, vencedor do Pulitzer."
+        }
+      },
+      {
+        "text": {
+          "en": "Scarlett O’Hara and Rhett Butler during the American Civil War.",
+          "fr": "Scarlett O’Hara et Rhett Butler pendant la guerre de Sécession.",
+          "pt": "Scarlett O’Hara e Rhett Butler durante a Guerra Civil Americana."
+        }
+      },
+      {
+        "text": {
+          "en": "“Frankly, my dear, I don’t give a damn.”",
+          "fr": "« Franchement, ma chère, c’est le cadet de mes soucis. »",
+          "pt": "“Frankly, my dear, I don’t give a damn”, diz Rhett a Scarlett."
         }
       }
     ],
@@ -1983,41 +1902,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A suspense classic from before 1965.",
-          "fr": "Un classique du suspense antérieur à 1965.",
-          "pt": "Um clássico do suspense anterior a 1965."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Shot in black and white.",
-          "fr": "Tourné en noir et blanc.",
-          "pt": "Filmado a preto e branco."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Directed by Alfred Hitchcock.",
-          "fr": "Réalisé par Alfred Hitchcock.",
-          "pt": "Realizado por Alfred Hitchcock."
+          "en": "Hitchcock bought up copies of Robert Bloch’s novel to keep the ending secret.",
+          "fr": "Hitchcock a racheté les exemplaires du roman de Robert Bloch pour garder la fin secrète.",
+          "pt": "Hitchcock comprou exemplares do romance de Robert Bloch para manter o final em segredo."
         }
       },
       {
         "text": {
-          "en": "Its star is killed off early on, a shock audiences had never seen before.",
-          "fr": "Sa vedette meurt dès le début du film, un choc inédit pour le public.",
-          "pt": "A estrela morre logo no início do filme, um choque inédito para o público."
+          "en": "Bernard Herrmann’s score is played by strings alone.",
+          "fr": "La musique de Bernard Herrmann n’est jouée que par des cordes.",
+          "pt": "A música de Bernard Herrmann é tocada só por cordas."
         }
       },
       {
         "text": {
-          "en": "Norman Bates, his mother, a motel, and a shower scene with shrieking violins.",
-          "fr": "Norman Bates, sa mère, un motel et une scène de douche aux violons stridents.",
-          "pt": "Norman Bates, a mãe, um motel e uma cena de duche com violinos estridentes."
+          "en": "Janet Leigh, who steals $40,000, dies a third of the way in.",
+          "fr": "Janet Leigh, qui vole 40 000 dollars, meurt au premier tiers du film.",
+          "pt": "Janet Leigh, que rouba 40 mil dólares, morre a um terço do filme."
+        }
+      },
+      {
+        "text": {
+          "en": "Anthony Perkins runs the Bates Motel and lives with his mother.",
+          "fr": "Anthony Perkins tient le Bates Motel et vit avec sa mère.",
+          "pt": "Anthony Perkins gere o Bates Motel e vive com a mãe."
+        }
+      },
+      {
+        "text": {
+          "en": "The shower murder to shrieking violins.",
+          "fr": "Le meurtre sous la douche, sur des violons stridents.",
+          "pt": "O assassinato no chuveiro, ao som de violinos estridentes."
         }
       }
     ],
@@ -2056,41 +1972,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Hollywood classic of the 1940s.",
-          "fr": "Un classique hollywoodien des années 1940.",
-          "pt": "Um clássico de Hollywood dos anos 1940."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "At its heart is a love story that cannot end well.",
-          "fr": "Au cœur du film, une histoire d’amour impossible.",
-          "pt": "No centro do filme, uma história de amor impossível."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Humphrey Bogart plays the lead.",
-          "fr": "Humphrey Bogart y tient le rôle principal.",
-          "pt": "Humphrey Bogart é o protagonista."
+          "en": "Conrad Veidt, who had fled Nazi Germany, plays a Nazi major.",
+          "fr": "Conrad Veidt, qui avait fui l’Allemagne nazie, y joue un major nazi.",
+          "pt": "Conrad Veidt, que fugira da Alemanha nazi, faz de major nazi."
         }
       },
       {
         "text": {
-          "en": "Morocco, 1941: refugees wait in an American’s nightclub for papers to reach Lisbon.",
-          "fr": "Maroc, 1941 : des réfugiés attendent, dans le club d’un Américain, de quoi rejoindre Lisbonne.",
-          "pt": "Marrocos, 1941: refugiados esperam, no bar de um americano, os papéis para chegar a Lisboa."
+          "en": "Its script was rewritten during shooting, the ending still undecided.",
+          "fr": "Son scénario était réécrit pendant le tournage, sans fin arrêtée.",
+          "pt": "O argumento foi reescrito durante a rodagem, sem final decidido."
         }
       },
       {
         "text": {
-          "en": "Rick, Ilsa, “As Time Goes By” — and they’ll always have Paris.",
-          "fr": "Rick, Ilsa, « As Time Goes By », et ils auront toujours Paris.",
-          "pt": "Rick, Ilsa, “As Time Goes By”, e terão sempre Paris."
+          "en": "Directed by Michael Curtiz, it won the Best Picture Oscar.",
+          "fr": "Michael Curtiz le réalise ; Oscar du meilleur film.",
+          "pt": "Realizado por Michael Curtiz, ganhou o Óscar de Melhor Filme."
+        }
+      },
+      {
+        "text": {
+          "en": "Humphrey Bogart runs Rick’s Café in Vichy-ruled Morocco.",
+          "fr": "Humphrey Bogart tient le Rick’s Café au Maroc sous Vichy.",
+          "pt": "Humphrey Bogart gere o Rick’s Café em Marrocos, sob Vichy."
+        }
+      },
+      {
+        "text": {
+          "en": "Ingrid Bergman: “Play it, Sam”, and As Time Goes By.",
+          "fr": "Ingrid Bergman : « Joue-la, Sam », et As Time Goes By.",
+          "pt": "Ingrid Bergman: “Play it, Sam”, e As Time Goes By."
         }
       }
     ],
@@ -2129,41 +2042,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An action film from the 1980s.",
-          "fr": "Un film d’action des années 1980.",
-          "pt": "Um filme de ação dos anos 1980."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Set in the 1930s.",
-          "fr": "L’action se situe dans les années 1930.",
-          "pt": "A ação situa-se nos anos 1930."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Directed by Steven Spielberg, produced by George Lucas.",
-          "fr": "Réalisé par Steven Spielberg, produit par George Lucas.",
-          "pt": "Realizado por Steven Spielberg, produzido por George Lucas."
+          "en": "Tom Selleck was cast first, but his Magnum contract held him back.",
+          "fr": "Tom Selleck devait jouer le héros, mais son contrat Magnum l’en a empêché.",
+          "pt": "Tom Selleck foi a primeira escolha, mas o contrato de Magnum impediu-o."
         }
       },
       {
         "text": {
-          "en": "An archaeology professor races the Nazis for a biblical relic.",
-          "fr": "Un professeur d’archéologie affronte les nazis pour une relique biblique.",
-          "pt": "Um professor de arqueologia enfrenta os nazis por uma relíquia bíblica."
+          "en": "Ill on set, Harrison Ford shot a swordsman instead of fighting him.",
+          "fr": "Malade, Harrison Ford abat un sabreur d’un coup de revolver au lieu de le combattre.",
+          "pt": "Doente, Harrison Ford abate um espadachim a tiro em vez de lutar com ele."
         }
       },
       {
         "text": {
-          "en": "Harrison Ford, a whip, a fedora, snakes, and a giant boulder rolling after him.",
-          "fr": "Harrison Ford, un fouet, un chapeau mou, des serpents et un énorme rocher qui le poursuit.",
-          "pt": "Harrison Ford, um chicote, um chapéu de feltro, serpentes e uma enorme rocha a persegui-lo."
+          "en": "Spielberg directs a story by George Lucas, in 1981.",
+          "fr": "Spielberg réalise une histoire de George Lucas, en 1981.",
+          "pt": "Spielberg realiza uma história de George Lucas, em 1981."
+        }
+      },
+      {
+        "text": {
+          "en": "An archaeologist races the Nazis to the chest that held the Ten Commandments.",
+          "fr": "Un archéologue devance les nazis pour retrouver le coffre qui contenait les Tables de la Loi.",
+          "pt": "Um arqueólogo tenta chegar antes dos nazis ao cofre que guardava as Tábuas da Lei."
+        }
+      },
+      {
+        "text": {
+          "en": "The whip, the fedora and a huge boulder rolling after him.",
+          "fr": "Le fouet, le chapeau et un énorme rocher qui roule derrière lui.",
+          "pt": "O chicote, o chapéu e uma enorme pedra a rolar atrás dele."
         }
       }
     ],
@@ -2202,41 +2112,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Japanese animated feature from the 21st century.",
-          "fr": "Un long métrage d’animation japonais du XXIe siècle.",
-          "pt": "Uma longa-metragem de animação japonesa do século XXI."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Made by Studio Ghibli, directed by Hayao Miyazaki.",
-          "fr": "Produit par le studio Ghibli, réalisé par Hayao Miyazaki.",
-          "pt": "Produzido pelo Studio Ghibli, realizado por Hayao Miyazaki."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its heroine is a sulky ten-year-old girl.",
-          "fr": "Son héroïne est une fillette boudeuse de dix ans.",
-          "pt": "A heroína é uma menina amuada de dez anos."
+          "en": "It shared the Berlin Golden Bear with Bloody Sunday.",
+          "fr": "Il partage l’Ours d’or de Berlin avec Bloody Sunday.",
+          "pt": "Partilhou o Urso de Ouro de Berlim com Bloody Sunday."
         }
       },
       {
         "text": {
-          "en": "Her parents are turned into pigs; she must work in a bathhouse for spirits to save them.",
-          "fr": "Ses parents sont changés en cochons ; elle doit travailler dans des bains pour esprits.",
-          "pt": "Os pais transformam-se em porcos; ela tem de trabalhar numas termas para espíritos."
+          "en": "The first non-English film to win the Oscar for Best Animated Feature.",
+          "fr": "Premier film en langue étrangère à remporter l’Oscar du film d’animation.",
+          "pt": "O primeiro filme não falado em inglês a ganhar o Óscar de Animação."
         }
       },
       {
         "text": {
-          "en": "No-Face, the witch Yubaba, Haku the dragon, and the 2003 Oscar for animation.",
-          "fr": "Le Sans-Visage, la sorcière Yubaba, le dragon Haku et l’Oscar 2003 du film d’animation.",
-          "pt": "O Sem-Rosto, a bruxa Yubaba, o dragão Haku e o Óscar de 2003 de filme de animação."
+          "en": "Miyazaki’s film long held Japan’s box-office record.",
+          "fr": "Le film de Miyazaki a longtemps détenu le record du box-office au Japon.",
+          "pt": "O filme de Miyazaki deteve durante anos o recorde de bilheteira no Japão."
+        }
+      },
+      {
+        "text": {
+          "en": "Her parents turned into pigs, a girl works in a bathhouse for spirits.",
+          "fr": "Ses parents changés en cochons, une fillette travaille dans des bains pour esprits.",
+          "pt": "Com os pais transformados em porcos, uma menina trabalha numas termas para espíritos."
+        }
+      },
+      {
+        "text": {
+          "en": "Haku the dragon, No-Face and the witch Yubaba.",
+          "fr": "Haku le dragon, le Sans-Visage et la sorcière Yubaba.",
+          "pt": "Haku, o dragão, o Sem-Rosto e a bruxa Yubaba."
         }
       }
     ],
@@ -2275,41 +2182,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A mind-bending thriller from the 2010s.",
-          "fr": "Un thriller vertigineux des années 2010.",
-          "pt": "Um thriller vertiginoso dos anos 2010."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Leonardo DiCaprio plays a man haunted by his dead wife.",
-          "fr": "Leonardo DiCaprio joue un homme hanté par sa femme disparue.",
-          "pt": "Leonardo DiCaprio é um homem assombrado pela mulher morta."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Directed by Christopher Nolan.",
-          "fr": "Réalisé par Christopher Nolan.",
-          "pt": "Realizado por Christopher Nolan."
+          "en": "Its spinning hotel corridor was a real rotating set.",
+          "fr": "Son couloir d’hôtel qui tourne était un vrai décor pivotant.",
+          "pt": "O corredor de hotel que gira era um cenário rotativo verdadeiro."
         }
       },
       {
         "text": {
-          "en": "A team of thieves enters people’s dreams to plant an idea, layer within layer.",
-          "fr": "Une équipe de voleurs entre dans les rêves pour y implanter une idée, niveau après niveau.",
-          "pt": "Uma equipa de ladrões entra nos sonhos para implantar uma ideia, nível após nível."
+          "en": "Hans Zimmer built its score from a slowed-down Édith Piaf song.",
+          "fr": "Hans Zimmer bâtit sa musique sur une chanson d’Édith Piaf ralentie.",
+          "pt": "Hans Zimmer construiu a banda sonora com uma canção de Édith Piaf abrandada."
         }
       },
       {
         "text": {
-          "en": "A spinning top that may never fall, and Paris folding over on itself.",
-          "fr": "Une toupie qui ne tombe peut-être jamais, et Paris qui se replie sur elle-même.",
-          "pt": "Um pião que talvez nunca caia, e Paris a dobrar-se sobre si própria."
+          "en": "Christopher Nolan directs Leonardo DiCaprio and Marion Cotillard, in 2010.",
+          "fr": "Christopher Nolan dirige Leonardo DiCaprio et Marion Cotillard, en 2010.",
+          "pt": "Christopher Nolan dirige Leonardo DiCaprio e Marion Cotillard, em 2010."
+        }
+      },
+      {
+        "text": {
+          "en": "A thief plants an idea in a mind through dreams within dreams.",
+          "fr": "Un voleur implante une idée dans un esprit, de rêve en rêve.",
+          "pt": "Um ladrão implanta uma ideia numa mente, de sonho em sonho."
+        }
+      },
+      {
+        "text": {
+          "en": "A spinning top that may or may not fall in the last shot.",
+          "fr": "Une toupie qui tourne encore, ou non, au dernier plan.",
+          "pt": "Um pião que talvez caia, ou não, no último plano."
         }
       }
     ],
@@ -2348,41 +2252,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A superhero film from the 2000s.",
-          "fr": "Un film de super-héros des années 2000.",
-          "pt": "Um filme de super-heróis dos anos 2000."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its hero comes from DC Comics, not Marvel.",
-          "fr": "Son héros vient de DC Comics, pas de Marvel.",
-          "pt": "O herói vem da DC Comics, não da Marvel."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its hero has no superpowers: just money, gadgets and training.",
-          "fr": "Son héros n’a aucun superpouvoir : de l’argent, des gadgets, de l’entraînement.",
-          "pt": "O herói não tem superpoderes: só dinheiro, engenhocas e treino."
+          "en": "A real truck was flipped end over end in downtown Chicago for it.",
+          "fr": "Un vrai semi-remorque y fait un tonneau en plein Chicago.",
+          "pt": "Um camião verdadeiro deu uma cambalhota no centro de Chicago."
         }
       },
       {
         "text": {
-          "en": "Christopher Nolan, 2008: Heath Ledger wins a posthumous Oscar for his villain.",
-          "fr": "Christopher Nolan, 2008 : Heath Ledger reçoit un Oscar posthume pour son méchant.",
-          "pt": "Christopher Nolan, 2008: Heath Ledger recebe um Óscar póstumo pelo seu vilão."
+          "en": "Aaron Eckhart plays prosecutor Harvey Dent, the future Two-Face.",
+          "fr": "Aaron Eckhart y joue le procureur Harvey Dent, futur Double-Face.",
+          "pt": "Aaron Eckhart faz de procurador Harvey Dent, o futuro Duas-Caras."
         }
       },
       {
         "text": {
-          "en": "Christian Bale, Gotham City, Harvey Dent, and the Joker asking why so serious.",
-          "fr": "Christian Bale, Gotham City, Harvey Dent, et le Joker qui demande pourquoi tant de sérieux.",
-          "pt": "Christian Bale, Gotham City, Harvey Dent, e o Joker a perguntar porquê tão sério."
+          "en": "Heath Ledger won a posthumous Oscar for it.",
+          "fr": "Heath Ledger y gagne un Oscar à titre posthume.",
+          "pt": "Heath Ledger ganhou com ele um Óscar póstumo."
+        }
+      },
+      {
+        "text": {
+          "en": "Christian Bale as Bruce Wayne, the second of Nolan’s trilogy.",
+          "fr": "Christian Bale en Bruce Wayne, deuxième volet de la trilogie de Nolan.",
+          "pt": "Christian Bale como Bruce Wayne, o segundo da trilogia de Nolan."
+        }
+      },
+      {
+        "text": {
+          "en": "The Joker: “Why so serious?”",
+          "fr": "Le Joker : « Pourquoi tant de sérieux ? »",
+          "pt": "O Joker: “Porquê tão sério?”"
         }
       }
     ],
@@ -2421,41 +2322,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A historical epic from the 2000s.",
-          "fr": "Une fresque historique des années 2000.",
-          "pt": "Um épico histórico dos anos 2000."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Directed by Ridley Scott.",
-          "fr": "Réalisé par Ridley Scott.",
-          "pt": "Realizado por Ridley Scott."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Set in the Roman Empire.",
-          "fr": "L’action se passe dans l’Empire romain.",
-          "pt": "A ação passa-se no Império Romano."
+          "en": "Oliver Reed died during shooting; a digital double finished his role.",
+          "fr": "Oliver Reed meurt pendant le tournage ; un double numérique achève son rôle.",
+          "pt": "Oliver Reed morreu durante a rodagem; um duplo digital acabou o papel."
         }
       },
       {
         "text": {
-          "en": "A betrayed general, sold as a slave, fights his way to the Colosseum to face the emperor.",
-          "fr": "Un général trahi, vendu comme esclave, combat jusqu’au Colisée pour affronter l’empereur.",
-          "pt": "Um general traído, vendido como escravo, combate até ao Coliseu para enfrentar o imperador."
+          "en": "Joaquin Phoenix plays an emperor who kills his father, Marcus Aurelius.",
+          "fr": "Joaquin Phoenix y joue un empereur qui tue son père, Marc Aurèle.",
+          "pt": "Joaquin Phoenix faz de imperador que mata o pai, Marco Aurélio."
         }
       },
       {
         "text": {
-          "en": "Russell Crowe as Maximus, Joaquin Phoenix as Commodus: are you not entertained?",
-          "fr": "Russell Crowe en Maximus, Joaquin Phoenix en Commode : n’êtes-vous pas divertis ?",
-          "pt": "Russell Crowe é Maximus, Joaquin Phoenix é Cómodo: não estão entretidos?"
+          "en": "Ridley Scott, 2000: Oscars for Best Picture and for Russell Crowe.",
+          "fr": "Ridley Scott, 2000 : Oscars du meilleur film et du meilleur acteur pour Russell Crowe.",
+          "pt": "Ridley Scott, 2000: Óscares de Melhor Filme e de Melhor Ator para Russell Crowe."
+        }
+      },
+      {
+        "text": {
+          "en": "A betrayed Roman general, sold as a slave, takes revenge in the arena.",
+          "fr": "Un général romain trahi et réduit en esclavage se venge dans l’arène.",
+          "pt": "Um general romano traído e feito escravo vinga-se na arena."
+        }
+      },
+      {
+        "text": {
+          "en": "Maximus facing Commodus in the Colosseum.",
+          "fr": "Maximus face à Commode dans le Colisée.",
+          "pt": "Maximus frente a Cómodo no Coliseu."
         }
       }
     ],
@@ -2494,41 +2392,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A crime film from the 1990s.",
-          "fr": "Un film criminel des années 1990.",
-          "pt": "Um filme de crime dos anos 1990."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Written and directed by Quentin Tarantino.",
-          "fr": "Écrit et réalisé par Quentin Tarantino.",
-          "pt": "Escrito e realizado por Quentin Tarantino."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "John Travolta and Uma Thurman share the screen.",
-          "fr": "John Travolta et Uma Thurman se partagent l’affiche.",
-          "pt": "John Travolta e Uma Thurman partilham o ecrã."
+          "en": "Palme d’Or 1994, from a jury chaired by Clint Eastwood.",
+          "fr": "Palme d’or 1994, décernée par le jury de Clint Eastwood.",
+          "pt": "Palma de Ouro de 1994, de um júri presidido por Clint Eastwood."
         }
       },
       {
         "text": {
-          "en": "Palme d’Or 1994; its stories run out of order and cross in a diner.",
-          "fr": "Palme d’or 1994 ; ses histoires s’entrecroisent dans le désordre, jusque dans un diner.",
-          "pt": "Palma de Ouro em 1994; as histórias cruzam-se fora de ordem, até num restaurante."
+          "en": "Samuel L. Jackson recites Ezekiel 25:17 before he shoots.",
+          "fr": "Samuel L. Jackson y récite Ézéchiel 25:17 avant de tirer.",
+          "pt": "Samuel L. Jackson recita Ezequiel 25:17 antes de disparar."
         }
       },
       {
         "text": {
-          "en": "A twist contest, a glowing briefcase, and a royale with cheese.",
-          "fr": "Un concours de twist, une mallette qui brille et un « Royale with cheese ».",
-          "pt": "Um concurso de twist, uma mala que brilha e um “Royale with cheese”."
+          "en": "Quentin Tarantino’s second feature.",
+          "fr": "Le deuxième long métrage de Quentin Tarantino.",
+          "pt": "A segunda longa-metragem de Quentin Tarantino."
+        }
+      },
+      {
+        "text": {
+          "en": "Two hitmen, Vincent and Jules, a boxer and a gangster’s wife in Los Angeles.",
+          "fr": "Deux tueurs, Vincent et Jules, un boxeur et la femme d’un caïd à Los Angeles.",
+          "pt": "Dois assassinos, Vincent e Jules, um pugilista e a mulher de um gangster em Los Angeles."
+        }
+      },
+      {
+        "text": {
+          "en": "Uma Thurman in a black bob dancing the twist with John Travolta.",
+          "fr": "Uma Thurman, carré noir, danse le twist avec John Travolta.",
+          "pt": "Uma Thurman, de cabelo preto curto, dança o twist com John Travolta."
         }
       }
     ],
@@ -2567,41 +2462,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Second World War drama from the 1990s.",
-          "fr": "Un drame de la Seconde Guerre mondiale, sorti dans les années 1990.",
-          "pt": "Um drama da Segunda Guerra Mundial, estreado nos anos 1990."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Directed by Steven Spielberg.",
-          "fr": "Réalisé par Steven Spielberg.",
-          "pt": "Realizado por Steven Spielberg."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Shot almost entirely in black and white.",
-          "fr": "Tourné presque entièrement en noir et blanc.",
-          "pt": "Filmado quase todo a preto e branco."
+          "en": "Spielberg refused any salary, calling it blood money.",
+          "fr": "Spielberg a refusé tout salaire, parlant d’« argent du sang ».",
+          "pt": "Spielberg recusou qualquer salário, chamando-lhe dinheiro de sangue."
         }
       },
       {
         "text": {
-          "en": "A German industrialist saves over a thousand Jews by employing them in his factories.",
-          "fr": "Un industriel allemand sauve plus d’un millier de Juifs en les employant dans ses usines.",
-          "pt": "Um industrial alemão salva mais de mil judeus ao empregá-los nas suas fábricas."
+          "en": "Adapted from Thomas Keneally’s Booker Prize novel.",
+          "fr": "Adapté d’un roman de Thomas Keneally, prix Booker.",
+          "pt": "Adaptado de um romance de Thomas Keneally, vencedor do Booker."
         }
       },
       {
         "text": {
-          "en": "Liam Neeson, Ben Kingsley, Ralph Fiennes, and a little girl in a red coat.",
-          "fr": "Liam Neeson, Ben Kingsley, Ralph Fiennes et une petite fille au manteau rouge.",
-          "pt": "Liam Neeson, Ben Kingsley, Ralph Fiennes e uma menina de casaco vermelho."
+          "en": "John Williams’ theme is played on the violin by Itzhak Perlman.",
+          "fr": "Le thème de John Williams est joué au violon par Itzhak Perlman.",
+          "pt": "O tema de John Williams é tocado ao violino por Itzhak Perlman."
+        }
+      },
+      {
+        "text": {
+          "en": "A German industrialist saves over a thousand Jews by employing them.",
+          "fr": "Un industriel allemand sauve plus d’un millier de Juifs en les employant.",
+          "pt": "Um industrial alemão salva mais de mil judeus ao empregá-los."
+        }
+      },
+      {
+        "text": {
+          "en": "Liam Neeson, Ben Kingsley and the girl in the red coat.",
+          "fr": "Liam Neeson, Ben Kingsley et la fillette au manteau rouge.",
+          "pt": "Liam Neeson, Ben Kingsley e a menina do casaco vermelho."
         }
       }
     ],
@@ -2640,41 +2532,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French film from the 2000s, a hit far beyond France.",
-          "fr": "Un film français des années 2000, un succès bien au-delà de la France.",
-          "pt": "Um filme francês dos anos 2000, um êxito muito para lá de França."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Set in Paris.",
-          "fr": "L’histoire se passe à Paris.",
-          "pt": "A história passa-se em Paris."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its heroine is a shy waitress in a café.",
-          "fr": "Son héroïne est une serveuse timide dans un café.",
-          "pt": "A heroína é uma empregada de café tímida."
+          "en": "The title role was written for Emily Watson.",
+          "fr": "Le rôle-titre avait été écrit pour Emily Watson.",
+          "pt": "O papel principal foi escrito para Emily Watson."
         }
       },
       {
         "text": {
-          "en": "Jean-Pierre Jeunet; she secretly mends strangers’ lives while a garden gnome travels the world.",
-          "fr": "Jean-Pierre Jeunet ; elle arrange en secret la vie des autres, et un nain de jardin voyage.",
-          "pt": "Jean-Pierre Jeunet; ela arranja em segredo a vida dos outros, e um anão de jardim viaja pelo mundo."
+          "en": "Yann Tiersen wrote its music, on piano and accordion.",
+          "fr": "Yann Tiersen en signe la musique, au piano et à l’accordéon.",
+          "pt": "Yann Tiersen compôs a música, ao piano e ao acordeão."
         }
       },
       {
         "text": {
-          "en": "Audrey Tautou in Montmartre, cracking crème brûlée with a spoon.",
-          "fr": "Audrey Tautou à Montmartre, qui casse la croûte des crèmes brûlées à la cuillère.",
-          "pt": "Audrey Tautou em Montmartre, a partir com a colher a crosta do crème brûlée."
+          "en": "Jean-Pierre Jeunet shot it in Montmartre, at the Café des Deux Moulins.",
+          "fr": "Jean-Pierre Jeunet tourne à Montmartre, au café des Deux Moulins.",
+          "pt": "Jean-Pierre Jeunet filmou em Montmartre, no Café des Deux Moulins."
+        }
+      },
+      {
+        "text": {
+          "en": "Audrey Tautou, a shy waitress who sets out to mend other people’s lives.",
+          "fr": "Audrey Tautou, serveuse timide qui décide de réparer la vie des autres.",
+          "pt": "Audrey Tautou, empregada tímida que decide consertar a vida dos outros."
+        }
+      },
+      {
+        "text": {
+          "en": "A travelling garden gnome, an album of photo-booth pictures and crème brûlée.",
+          "fr": "Un nain de jardin qui voyage, un album de photomatons et la crème brûlée.",
+          "pt": "Um anão de jardim que viaja, um álbum de fotografias tipo passe e crème brûlée."
         }
       }
     ],
@@ -2713,41 +2602,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An American boxing film.",
-          "fr": "Un film américain sur la boxe.",
-          "pt": "Um filme americano sobre boxe."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Released in the 1970s.",
-          "fr": "Sorti dans les années 1970.",
-          "pt": "Estreado nos anos 1970."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its unknown star wrote the script and refused to sell it unless he played the lead.",
-          "fr": "Sa vedette, inconnue, en a écrit le scénario et refusé de le vendre sans y jouer.",
-          "pt": "A estrela, desconhecida, escreveu o argumento e recusou vendê-lo sem ser o protagonista."
+          "en": "Sylvester Stallone would not sell his script unless he played the lead.",
+          "fr": "Sylvester Stallone refusait de vendre son scénario s’il ne tenait pas le rôle.",
+          "pt": "Sylvester Stallone só vendia o argumento se fosse o protagonista."
         }
       },
       {
         "text": {
-          "en": "A Philadelphia nobody gets a shot at the world heavyweight title; Best Picture 1977.",
-          "fr": "Un boxeur obscur de Philadelphie a sa chance face au champion du monde ; Oscar du meilleur film 1977.",
-          "pt": "Um pugilista obscuro de Filadélfia tem uma oportunidade contra o campeão; Óscar de Melhor Filme em 1977."
+          "en": "Shot in 28 days for about a million dollars, it won Best Picture.",
+          "fr": "Tourné en 28 jours pour environ un million de dollars, Oscar du meilleur film.",
+          "pt": "Filmado em 28 dias por cerca de um milhão de dólares, ganhou o Óscar de Melhor Filme."
         }
       },
       {
         "text": {
-          "en": "Sylvester Stallone runs up the museum steps, punches sides of beef and yells for Adrian.",
-          "fr": "Sylvester Stallone gravit les marches du musée, frappe des carcasses et hurle « Adrian ! ».",
-          "pt": "Sylvester Stallone sobe a escadaria do museu, esmurra carcaças e grita por Adrian."
+          "en": "Its theme, Gonna Fly Now, is by Bill Conti.",
+          "fr": "Son thème, Gonna Fly Now, est signé Bill Conti.",
+          "pt": "O tema, Gonna Fly Now, é de Bill Conti."
+        }
+      },
+      {
+        "text": {
+          "en": "A small-time Philadelphia boxer gets a shot at champion Apollo Creed.",
+          "fr": "Un boxeur de seconde zone de Philadelphie affronte le champion Apollo Creed.",
+          "pt": "Um pugilista menor de Filadélfia tem a sua oportunidade contra o campeão Apollo Creed."
+        }
+      },
+      {
+        "text": {
+          "en": "Running up the museum steps, fists raised, and “Adrian!”",
+          "fr": "Il gravit les marches du musée, poings levés, et crie « Adrian ! »",
+          "pt": "Sobe a escadaria do museu de punhos no ar e grita “Adrian!”"
         }
       }
     ],
@@ -2786,41 +2672,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A science-fiction film set in deep space.",
-          "fr": "Un film de science-fiction qui se passe dans l’espace lointain.",
-          "pt": "Um filme de ficção científica passado no espaço profundo."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A horror film: its creature hunts the crew one by one.",
-          "fr": "Un film d’horreur : sa créature traque l’équipage un par un.",
-          "pt": "Um filme de terror: a criatura caça a tripulação um a um."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Released in 1979.",
-          "fr": "Sorti en 1979.",
-          "pt": "Estreado em 1979."
+          "en": "H. R. Giger designed its creature from his painting Necronom IV.",
+          "fr": "H. R. Giger dessine sa créature d’après son tableau Necronom IV.",
+          "pt": "H. R. Giger desenhou a criatura a partir do quadro Necronom IV."
         }
       },
       {
         "text": {
-          "en": "Ridley Scott; the creature bursts out of a crewman’s chest at dinner.",
-          "fr": "Ridley Scott ; la créature jaillit de la poitrine d’un membre d’équipage en plein repas.",
-          "pt": "Ridley Scott; a criatura irrompe do peito de um tripulante ao jantar."
+          "en": "The ship’s computer is called “Mother”.",
+          "fr": "L’ordinateur de bord du vaisseau s’appelle « Maman ».",
+          "pt": "O computador da nave chama-se “Mãe”."
         }
       },
       {
         "text": {
-          "en": "Sigourney Weaver as Ripley aboard the Nostromo: in space, no one can hear you scream.",
-          "fr": "Sigourney Weaver en Ripley, à bord du Nostromo : dans l’espace, personne ne vous entend crier.",
-          "pt": "Sigourney Weaver é Ripley, a bordo da Nostromo: no espaço, ninguém nos ouve gritar."
+          "en": "“In space no one can hear you scream”, said its poster.",
+          "fr": "« Dans l’espace, personne ne vous entend crier », disait l’affiche.",
+          "pt": "“No espaço ninguém te ouve gritar”, dizia o cartaz."
+        }
+      },
+      {
+        "text": {
+          "en": "The Nostromo’s crew hunted by a creature hatched from an egg.",
+          "fr": "L’équipage du Nostromo traqué par une créature sortie d’un œuf.",
+          "pt": "A tripulação do Nostromo caçada por uma criatura saída de um ovo."
+        }
+      },
+      {
+        "text": {
+          "en": "Sigourney Weaver as Ripley, and a creature bursting from a chest.",
+          "fr": "Sigourney Weaver en Ripley, et une créature qui jaillit d’une poitrine.",
+          "pt": "Sigourney Weaver como Ripley e uma criatura a sair de um peito."
         }
       }
     ],
@@ -2859,41 +2742,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A musical from the 1960s.",
-          "fr": "Une comédie musicale des années 1960.",
-          "pt": "Um musical dos anos 1960."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Made by the Walt Disney studio.",
-          "fr": "Produit par le studio Walt Disney.",
-          "pt": "Produzido pelo estúdio Walt Disney."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Real actors share the screen with cartoon animals.",
-          "fr": "De vrais acteurs y partagent l’écran avec des animaux de dessin animé.",
-          "pt": "Atores reais partilham o ecrã com animais de desenho animado."
+          "en": "Its author, P. L. Travers, loathed the animated sequences.",
+          "fr": "Sa romancière, P. L. Travers, détestait les séquences animées.",
+          "pt": "A autora, P. L. Travers, detestava as sequências animadas."
         }
       },
       {
         "text": {
-          "en": "Julie Andrews wins an Oscar as a magical nanny in 1910 London.",
-          "fr": "Julie Andrews gagne un Oscar en nounou magique dans le Londres de 1910.",
-          "pt": "Julie Andrews ganha um Óscar como ama mágica na Londres de 1910."
+          "en": "Dick Van Dyke plays both Bert the chimney sweep and the old banker.",
+          "fr": "Dick Van Dyke y joue le ramoneur Bert et le vieux banquier.",
+          "pt": "Dick Van Dyke faz de limpa-chaminés Bert e de velho banqueiro."
         }
       },
       {
         "text": {
-          "en": "A flying umbrella, Bert the chimney sweep, and a spoonful of sugar.",
-          "fr": "Un parapluie volant, Bert le ramoneur et supercalifragilisticexpidélilicieux.",
-          "pt": "Um guarda-chuva voador, Bert, o limpa-chaminés, e uma colher de açúcar."
+          "en": "Julie Andrews won the Oscar for her first film role.",
+          "fr": "Julie Andrews y gagne l’Oscar pour son premier rôle au cinéma.",
+          "pt": "Julie Andrews ganhou o Óscar com o seu primeiro papel no cinema."
+        }
+      },
+      {
+        "text": {
+          "en": "A magical nanny arrives in London on the east wind.",
+          "fr": "Une nounou magique arrive à Londres avec le vent d’est.",
+          "pt": "Uma ama mágica chega a Londres com o vento de leste."
+        }
+      },
+      {
+        "text": {
+          "en": "An umbrella, “A Spoonful of Sugar” and “Supercalifragilisticexpialidocious”.",
+          "fr": "Un parapluie, « Un morceau de sucre » et « Supercalifragilisticexpialidocious ».",
+          "pt": "Um guarda-chuva e “Supercalifragilisticexpialidocious”."
         }
       }
     ],
@@ -2932,41 +2812,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A computer-animated film from the 2000s.",
-          "fr": "Un film d’animation en images de synthèse des années 2000.",
-          "pt": "Um filme de animação digital dos anos 2000."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Made by the Pixar studio.",
-          "fr": "Produit par le studio Pixar.",
-          "pt": "Produzido pelo estúdio Pixar."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Set in Paris.",
-          "fr": "L’histoire se déroule à Paris.",
-          "pt": "A história passa-se em Paris."
+          "en": "Jan Pinkava started it before Brad Bird took over as director.",
+          "fr": "Jan Pinkava l’a lancé avant que Brad Bird reprenne la réalisation.",
+          "pt": "Jan Pinkava começou-o antes de Brad Bird assumir a realização."
         }
       },
       {
         "text": {
-          "en": "Anyone can cook, said the late chef Gusteau; a feared critic named Ego is about to find out.",
-          "fr": "Tout le monde peut cuisiner, disait feu le chef Gusteau ; le redoutable critique Ego va le vérifier.",
-          "pt": "Qualquer um pode cozinhar, dizia o falecido chef Gusteau; o temível crítico Ego vai pô-lo à prova."
+          "en": "Chef Thomas Keller designed the dish served to the critic.",
+          "fr": "Le chef Thomas Keller a conçu le plat servi au critique.",
+          "pt": "O chefe Thomas Keller criou o prato servido ao crítico."
         }
       },
       {
         "text": {
-          "en": "Remy the rat cooks by tugging the hair of a clumsy kitchen boy.",
-          "fr": "Rémy le rat cuisine en tirant les cheveux d’un commis maladroit.",
-          "pt": "Remy, o rato, cozinha a puxar os cabelos de um ajudante desajeitado."
+          "en": "The critic Anton Ego, undone by a dish from his childhood.",
+          "fr": "Le critique Anton Ego, terrassé par un plat de son enfance.",
+          "pt": "O crítico Anton Ego, rendido a um prato da infância."
+        }
+      },
+      {
+        "text": {
+          "en": "A rat who dreams of cooking in Paris steers a clumsy kitchen boy from under his hat.",
+          "fr": "Un rat qui rêve d’être chef à Paris guide un commis maladroit, caché sous sa toque.",
+          "pt": "Um rato que sonha ser chefe em Paris guia um ajudante desastrado escondido no chapéu."
+        }
+      },
+      {
+        "text": {
+          "en": "Rémy, Linguini and “Anyone can cook”.",
+          "fr": "Rémy, Linguini et « Tout le monde peut cuisiner ».",
+          "pt": "Rémy, Linguini e “Qualquer um pode cozinhar”."
         }
       }
     ],
@@ -3005,41 +2882,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A thriller from the 1990s.",
-          "fr": "Un thriller des années 1990.",
-          "pt": "Um thriller dos anos 1990."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "The investigation is led by a woman.",
-          "fr": "L’enquête est menée par une femme.",
-          "pt": "Quem investiga é uma mulher."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "To catch a serial killer, she seeks help from another one, behind glass.",
-          "fr": "Pour attraper un tueur en série, elle demande l’aide d’un autre, derrière une vitre.",
-          "pt": "Para apanhar um assassino em série, ela pede ajuda a outro, atrás de um vidro."
+          "en": "Anthony Hopkins is on screen for about sixteen minutes, and won the Oscar.",
+          "fr": "Anthony Hopkins n’y apparaît qu’environ seize minutes, et gagne l’Oscar.",
+          "pt": "Anthony Hopkins aparece cerca de dezasseis minutos e ganhou o Óscar."
         }
       },
       {
         "text": {
-          "en": "In 1992 it swept the five top Oscars: film, director, actor, actress, screenplay.",
-          "fr": "En 1992, il rafle les cinq Oscars majeurs : film, réalisateur, acteur, actrice, scénario.",
-          "pt": "Em 1992, arrebatou os cinco Óscares principais: filme, realização, ator, atriz, argumento."
+          "en": "One of only three films to win all five major Oscars.",
+          "fr": "L’un des trois films à remporter les cinq grands Oscars.",
+          "pt": "Um dos três únicos filmes a ganhar os cinco grandes Óscares."
         }
       },
       {
         "text": {
-          "en": "Jodie Foster as Clarice Starling, Anthony Hopkins as Hannibal Lecter.",
-          "fr": "Jodie Foster en Clarice Starling, Anthony Hopkins en Hannibal Lecter.",
-          "pt": "Jodie Foster é Clarice Starling, Anthony Hopkins é Hannibal Lecter."
+          "en": "Jonathan Demme adapts a novel by Thomas Harris.",
+          "fr": "Jonathan Demme adapte un roman de Thomas Harris.",
+          "pt": "Jonathan Demme adapta um romance de Thomas Harris."
+        }
+      },
+      {
+        "text": {
+          "en": "FBI trainee Clarice Starling consults a cannibal to catch Buffalo Bill.",
+          "fr": "Une stagiaire du FBI, Clarice Starling, consulte un cannibale pour attraper Buffalo Bill.",
+          "pt": "A estagiária do FBI Clarice Starling consulta um canibal para apanhar Buffalo Bill."
+        }
+      },
+      {
+        "text": {
+          "en": "Hannibal Lecter in his mask: liver, fava beans and a nice Chianti.",
+          "fr": "Hannibal Lecter et son masque : un foie, des fèves et un bon chianti.",
+          "pt": "Hannibal Lecter e a sua máscara: fígado, favas e um bom Chianti."
         }
       }
     ],
@@ -3078,41 +2952,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A South Korean film from the 2010s.",
-          "fr": "Un film sud-coréen des années 2010.",
-          "pt": "Um filme sul-coreano dos anos 2010."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A thriller about the gulf between rich and poor.",
-          "fr": "Un thriller sur le fossé entre riches et pauvres.",
-          "pt": "Um thriller sobre o fosso entre ricos e pobres."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It won both the Palme d’Or and the Oscar for Best Picture.",
-          "fr": "Il a remporté la Palme d’or et l’Oscar du meilleur film.",
-          "pt": "Venceu a Palma de Ouro e o Óscar de Melhor Filme."
+          "en": "The rich family’s architect-designed house is only a built set.",
+          "fr": "La maison d’architecte de la famille riche n’est qu’un décor construit.",
+          "pt": "A casa de arquiteto da família rica é só um cenário construído."
         }
       },
       {
         "text": {
-          "en": "Bong Joon-ho’s film, the first not in English to win Best Picture.",
-          "fr": "Signé Bong Joon-ho, premier film non anglophone sacré meilleur film aux Oscars.",
-          "pt": "De Bong Joon-ho, o primeiro filme não falado em inglês a ganhar o Óscar de Melhor Filme."
+          "en": "Unanimous Palme d’Or in 2019, South Korea’s first.",
+          "fr": "Palme d’or 2019 à l’unanimité, la première pour la Corée du Sud.",
+          "pt": "Palma de Ouro de 2019 por unanimidade, a primeira da Coreia do Sul."
         }
       },
       {
         "text": {
-          "en": "A poor family infiltrates a rich family’s house, one fake job at a time — then, a basement.",
-          "fr": "Une famille pauvre infiltre la maison d’une famille riche, emploi après emploi… puis, un sous-sol.",
-          "pt": "Uma família pobre infiltra-se na casa de uma família rica, emprego a emprego… e depois, uma cave."
+          "en": "The first non-English-language film to win Best Picture.",
+          "fr": "Premier film non anglophone à remporter l’Oscar du meilleur film.",
+          "pt": "O primeiro filme não falado em inglês a ganhar o Óscar de Melhor Filme."
+        }
+      },
+      {
+        "text": {
+          "en": "Bong Joon-ho: a poor family infiltrates a rich household, one job at a time.",
+          "fr": "Bong Joon-ho : une famille pauvre infiltre une maison riche, un emploi après l’autre.",
+          "pt": "Bong Joon-ho: uma família pobre infiltra-se numa casa rica, um emprego de cada vez."
+        }
+      },
+      {
+        "text": {
+          "en": "The Kims, their flooded semi-basement and a secret bunker under the villa.",
+          "fr": "Les Kim, leur semi-sous-sol inondé et un bunker secret sous la villa.",
+          "pt": "Os Kim, a cave inundada e um bunker secreto debaixo da moradia."
         }
       }
     ],
@@ -3151,41 +3022,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French film from the 2000s.",
-          "fr": "Un film français des années 2000.",
-          "pt": "Um filme francês dos anos 2000."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Music is at the heart of its story.",
-          "fr": "La musique est au cœur de son histoire.",
-          "pt": "A música está no centro da história."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Set in a boarding school for troubled boys, just after the war.",
-          "fr": "L’action se passe dans un internat pour garçons difficiles, juste après la guerre.",
-          "pt": "Passa-se num internato para rapazes difíceis, logo depois da guerra."
+          "en": "A remake of A Cage of Nightingales, made with Noël-Noël in 1945.",
+          "fr": "Remake de La Cage aux rossignols, tourné avec Noël-Noël en 1945.",
+          "pt": "Remake de La Cage aux rossignols, filmado com Noël-Noël em 1945."
         }
       },
       {
         "text": {
-          "en": "Gérard Jugnot plays a failed musician turned supervisor, who gets the tearaways singing.",
-          "fr": "Gérard Jugnot joue un musicien raté devenu surveillant, qui fait chanter les cancres.",
-          "pt": "Gérard Jugnot é um músico falhado feito vigilante, que põe os rufias a cantar."
+          "en": "The singing voices are those of Lyon’s Petits Chanteurs de Saint-Marc.",
+          "fr": "Les voix sont celles des Petits Chanteurs de Saint-Marc, de Lyon.",
+          "pt": "As vozes são dos Petits Chanteurs de Saint-Marc, de Lyon."
         }
       },
       {
         "text": {
-          "en": "Fond de l’Étang, Clément Mathieu, and a boy soloist singing “Vois sur ton chemin”.",
-          "fr": "Fond de l’Étang, Clément Mathieu et « Vois sur ton chemin » chanté par un jeune soliste.",
-          "pt": "Fond de l’Étang, Clément Mathieu e “Vois sur ton chemin” cantada por um jovem solista."
+          "en": "At the Fond de l’Étang boarding school, in 1949, under a tyrannical head.",
+          "fr": "Au pensionnat du Fond de l’Étang, en 1949, sous un directeur tyrannique.",
+          "pt": "No colégio interno Fond de l’Étang, em 1949, sob um diretor tirano."
+        }
+      },
+      {
+        "text": {
+          "en": "Gérard Jugnot, a supervisor who forms a choir of troubled boys.",
+          "fr": "Gérard Jugnot, surveillant qui forme une chorale d’enfants difficiles.",
+          "pt": "Gérard Jugnot, vigilante que forma um coro de rapazes difíceis."
+        }
+      },
+      {
+        "text": {
+          "en": "Pierre Morhange and “Vois sur ton chemin”.",
+          "fr": "Pierre Morhange et « Vois sur ton chemin ».",
+          "pt": "Pierre Morhange e “Vois sur ton chemin”."
         }
       }
     ],
@@ -3224,41 +3092,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French film from the 1990s.",
-          "fr": "Un film français des années 1990.",
-          "pt": "Um filme francês dos anos 1990."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Set in France.",
-          "fr": "L’action se passe en France.",
-          "pt": "A ação passa-se em França."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Shot entirely in black and white.",
-          "fr": "Tourné entièrement en noir et blanc.",
-          "pt": "Filmado inteiramente a preto e branco."
+          "en": "Shot at Chanteloup-les-Vignes, on the La Noé estate.",
+          "fr": "Tourné à Chanteloup-les-Vignes, dans la cité de la Noé.",
+          "pt": "Filmado em Chanteloup-les-Vignes, no bairro de La Noé."
         }
       },
       {
         "text": {
-          "en": "Mathieu Kassovitz; 24 hours in the lives of three friends from the banlieue after a riot.",
-          "fr": "Mathieu Kassovitz ; vingt-quatre heures dans la vie de trois amis de banlieue après une émeute.",
-          "pt": "Mathieu Kassovitz; vinte e quatro horas na vida de três amigos dos subúrbios depois de um motim."
+          "en": "Best Director at Cannes in 1995, shot in black and white.",
+          "fr": "Prix de la mise en scène à Cannes en 1995, en noir et blanc.",
+          "pt": "Prémio de Realização em Cannes em 1995, a preto e branco."
         }
       },
       {
         "text": {
-          "en": "Vincent Cassel, a lost police revolver, and a man falling: so far, so good.",
-          "fr": "Vincent Cassel, un revolver de policier perdu, et « jusqu’ici tout va bien ».",
-          "pt": "Vincent Cassel, um revólver de polícia perdido e um homem a cair: até aqui, tudo bem."
+          "en": "Mathieu Kassovitz follows three friends from an estate for 24 hours after a riot.",
+          "fr": "Mathieu Kassovitz suit 24 heures de trois amis d’une cité après une émeute.",
+          "pt": "Mathieu Kassovitz segue três amigos de um bairro durante 24 horas após um motim."
+        }
+      },
+      {
+        "text": {
+          "en": "Vincent Cassel finds the revolver a policeman lost.",
+          "fr": "Vincent Cassel trouve le revolver perdu par un policier.",
+          "pt": "Vincent Cassel encontra o revólver que um polícia perdeu."
+        }
+      },
+      {
+        "text": {
+          "en": "“So far so good…”",
+          "fr": "« Jusqu’ici tout va bien… »",
+          "pt": "“Até aqui tudo bem…”"
         }
       }
     ],
@@ -3297,41 +3162,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Portuguese box-office hit of the 2010s.",
-          "fr": "Un succès du box-office portugais des années 2010.",
-          "pt": "Um êxito de bilheteira português dos anos 2010."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A family comedy.",
-          "fr": "Une comédie familiale.",
-          "pt": "Uma comédia familiar."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Set mostly in Paris, among Portuguese emigrants.",
-          "fr": "L’histoire se déroule surtout à Paris, chez des immigrés portugais.",
-          "pt": "Passa-se sobretudo em Paris, entre emigrantes portugueses."
+          "en": "Ruben Alves drew it from his own parents, Portuguese immigrants in Paris.",
+          "fr": "Ruben Alves s’inspire de ses propres parents, immigrés portugais à Paris.",
+          "pt": "Ruben Alves inspirou-se nos próprios pais, emigrantes portugueses em Paris."
         }
       },
       {
         "text": {
-          "en": "A concierge and a builder inherit a house back home, if they agree to leave France.",
-          "fr": "Une concierge et un maçon héritent d’une maison au pays… s’ils acceptent de quitter la France.",
-          "pt": "Uma porteira e um pedreiro herdam uma casa na terra… se aceitarem deixar França."
+          "en": "Rita Blanco and Joaquim de Almeida play the couple.",
+          "fr": "Rita Blanco et Joaquim de Almeida jouent le couple.",
+          "pt": "Rita Blanco e Joaquim de Almeida fazem do casal."
         }
       },
       {
         "text": {
-          "en": "Rita Blanco and Joaquim de Almeida, directed by Ruben Alves, a son of Portuguese emigrants.",
-          "fr": "Rita Blanco et Joaquim de Almeida, réalisé par Ruben Alves, fils d’immigrés portugais.",
-          "pt": "Rita Blanco e Joaquim de Almeida, realização de Ruben Alves, filho de emigrantes portugueses."
+          "en": "A 2013 French-Portuguese comedy; Chantal Lauby and Roland Giraud play the employers.",
+          "fr": "Comédie franco-portugaise de 2013 ; Chantal Lauby et Roland Giraud jouent les patrons.",
+          "pt": "Comédia franco-portuguesa de 2013; Chantal Lauby e Roland Giraud fazem dos patrões."
+        }
+      },
+      {
+        "text": {
+          "en": "A concierge and a building foreman in Paris inherit an estate in Portugal.",
+          "fr": "Une concierge et un chef de chantier à Paris héritent d’une propriété au Portugal.",
+          "pt": "Uma porteira e um mestre de obras em Paris herdam uma propriedade em Portugal."
+        }
+      },
+      {
+        "text": {
+          "en": "Maria and José Ribeiro, a Portuguese couple in Paris who dare not go home.",
+          "fr": "Maria et José Ribeiro, couple portugais de Paris qui n’ose pas rentrer.",
+          "pt": "Maria e José Ribeiro, o casal português de Paris que não se atreve a voltar."
         }
       }
     ],
@@ -3370,41 +3232,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A black-and-white Portuguese comedy, still rerun on television.",
-          "fr": "Une comédie portugaise en noir et blanc, encore rediffusée à la télévision.",
-          "pt": "Uma comédia portuguesa a preto e branco, ainda hoje repetida na televisão."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Released in the 1940s.",
-          "fr": "Sortie dans les années 1940.",
-          "pt": "Estreada nos anos 1940."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Remade for the cinema in 2015 by Leonel Vieira.",
-          "fr": "Refaite au cinéma en 2015 par Leonel Vieira.",
-          "pt": "Refeita para cinema em 2015 por Leonel Vieira."
+          "en": "Directed in 1942 by Francisco Ribeiro, known as Ribeirinho.",
+          "fr": "Réalisé en 1942 par Francisco Ribeiro, dit Ribeirinho.",
+          "pt": "Realizado em 1942 por Francisco Ribeiro, o Ribeirinho."
         }
       },
       {
         "text": {
-          "en": "Neighbours squabble and fall in love in a Lisbon quarter, with Vasco Santana and António Silva.",
-          "fr": "Des voisins se chamaillent et s’aiment dans un quartier de Lisbonne, avec Vasco Santana et António Silva.",
-          "pt": "Vizinhos discutem e apaixonam-se num bairro de Lisboa, com Vasco Santana e António Silva."
+          "en": "Its 2015 remake by Leonel Vieira became the most-watched Portuguese film in cinemas.",
+          "fr": "Son remake de 2015, signé Leonel Vieira, est devenu le film portugais le plus vu en salles.",
+          "pt": "O remake de 2015, de Leonel Vieira, tornou-se o filme português mais visto nas salas."
         }
       },
       {
         "text": {
-          "en": "Directed by Ribeirinho, 1942: “Ó Evaristo, tens cá disto?”",
-          "fr": "Réalisé par Ribeirinho, 1942 : « Ó Evaristo, tens cá disto ? »",
-          "pt": "Realização de Ribeirinho, 1942: “Ó Evaristo, tens cá disto?”"
+          "en": "Vasco Santana and António Silva in a Lisbon neighbourhood in festival time.",
+          "fr": "Vasco Santana et António Silva dans un quartier de Lisbonne en fête.",
+          "pt": "Vasco Santana e António Silva num bairro de Lisboa em festa."
+        }
+      },
+      {
+        "text": {
+          "en": "Lisbon neighbours’ quarrels and loves during the Saint Anthony festivities.",
+          "fr": "Querelles et amours de voisins lisboètes pendant les fêtes de la Saint-Antoine.",
+          "pt": "Zangas e amores de vizinhos lisboetas nas festas de Santo António."
+        }
+      },
+      {
+        "text": {
+          "en": "A drunk Narciso talks to a lamp-post; “Ó Evaristo, tens cá disto?”",
+          "fr": "Narciso, ivre, parle à un réverbère ; « Ó Evaristo, tens cá disto ? »",
+          "pt": "O Narciso bêbedo a falar com o candeeiro e “Ó Evaristo, tens cá disto?”"
         }
       }
     ],
@@ -3443,41 +3302,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "John Travolta sings or dances his way through it.",
-          "fr": "John Travolta y chante ou y danse.",
-          "pt": "John Travolta canta ou dança ao longo do filme."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Released in the 1970s.",
-          "fr": "Sorti dans les années 1970.",
-          "pt": "Estreado nos anos 1970."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Set in an American high school in the 1950s.",
-          "fr": "L’action se passe dans un lycée américain des années 1950.",
-          "pt": "Passa-se num liceu americano dos anos 1950."
+          "en": "Stockard Channing was 33 when she played the high-schooler Rizzo.",
+          "fr": "Stockard Channing avait 33 ans quand elle jouait la lycéenne Rizzo.",
+          "pt": "Stockard Channing tinha 33 anos quando fez da liceal Rizzo."
         }
       },
       {
         "text": {
-          "en": "A leather-jacketed rebel and a sweet Australian girl had a summer fling; senior year tests it.",
-          "fr": "Un blouson noir et une gentille Australienne ont vécu un amour d’été ; la rentrée le met à l’épreuve.",
-          "pt": "Um rebelde de blusão de cabedal e uma doce australiana tiveram um amor de verão; as aulas põem-no à prova."
+          "en": "Drawn from a Broadway musical set at Rydell High.",
+          "fr": "Tiré d’une comédie musicale de Broadway située au lycée Rydell.",
+          "pt": "Baseado num musical da Broadway passado no liceu Rydell."
         }
       },
       {
         "text": {
-          "en": "Danny, Sandy, the T-Birds, the Pink Ladies and “You’re the One That I Want”.",
-          "fr": "Danny, Sandy, les T-Birds, les Pink Ladies et « You’re the One That I Want ».",
-          "pt": "Danny, Sandy, os T-Birds, as Pink Ladies e “You’re the One That I Want”."
+          "en": "John Travolta and Olivia Newton-John in a 1978 musical.",
+          "fr": "John Travolta et Olivia Newton-John dans une comédie musicale de 1978.",
+          "pt": "John Travolta e Olivia Newton-John num musical de 1978."
+        }
+      },
+      {
+        "text": {
+          "en": "Danny of the T-Birds, Sandy the good girl and the Pink Ladies.",
+          "fr": "Danny des T-Birds, Sandy la gentille et les Pink Ladies.",
+          "pt": "Danny dos T-Birds, Sandy, a boa rapariga, e as Pink Ladies."
+        }
+      },
+      {
+        "text": {
+          "en": "“You’re the One That I Want” and Sandy in black leather.",
+          "fr": "« You’re the One That I Want » et Sandy en cuir noir.",
+          "pt": "“You’re the One That I Want” e Sandy de cabedal preto."
         }
       }
     ],
@@ -3516,41 +3372,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A black-and-white Hollywood film from the early 1940s.",
-          "fr": "Un film hollywoodien en noir et blanc du début des années 1940.",
-          "pt": "Um filme de Hollywood a preto e branco do início dos anos 1940."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its director also plays the lead.",
-          "fr": "Son réalisateur en tient aussi le rôle principal.",
-          "pt": "O realizador é também o protagonista."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "After a newspaper tycoon dies, a reporter pieces his life together.",
-          "fr": "Après la mort d’un magnat de la presse, un journaliste reconstitue sa vie.",
-          "pt": "Depois da morte de um magnata da imprensa, um jornalista reconstitui a sua vida."
+          "en": "Louis B. Mayer offered to buy its negative to destroy it.",
+          "fr": "Louis B. Mayer a proposé de racheter son négatif pour le détruire.",
+          "pt": "Louis B. Mayer ofereceu-se para comprar o negativo e destruí-lo."
         }
       },
       {
         "text": {
-          "en": "Orson Welles made it at 25; for decades it was voted the greatest film ever made.",
-          "fr": "Orson Welles l’a tourné à 25 ans ; il a été élu des décennies durant meilleur film de tous les temps.",
-          "pt": "Orson Welles fê-lo aos 25 anos; durante décadas foi eleito o melhor filme de sempre."
+          "en": "Gregg Toland shot it in deep focus, ceilings in view.",
+          "fr": "Gregg Toland le photographie en grande profondeur de champ, plafonds visibles.",
+          "pt": "Gregg Toland filmou-o em grande profundidade de campo, com os tetos à vista."
         }
       },
       {
         "text": {
-          "en": "Xanadu, a last word whispered — “Rosebud” — and a sled thrown into the fire.",
-          "fr": "Xanadu, un dernier mot murmuré, « Rosebud », et une luge jetée au feu.",
-          "pt": "Xanadu, uma última palavra sussurrada, “Rosebud”, e um trenó atirado ao fogo."
+          "en": "Orson Welles, aged 25, directs and stars in his first feature.",
+          "fr": "Orson Welles, 25 ans, réalise et joue son premier long métrage.",
+          "pt": "Orson Welles, com 25 anos, realiza e protagoniza a sua primeira longa-metragem."
+        }
+      },
+      {
+        "text": {
+          "en": "A reporter digs into the last word of a dead press baron.",
+          "fr": "Un journaliste enquête sur le dernier mot d’un magnat de la presse.",
+          "pt": "Um jornalista investiga a última palavra de um magnata da imprensa."
+        }
+      },
+      {
+        "text": {
+          "en": "“Rosebud” and a sled thrown into the fire.",
+          "fr": "« Rosebud » et une luge jetée au feu.",
+          "pt": "“Rosebud” e um trenó atirado ao fogo."
         }
       }
     ],
@@ -3589,41 +3442,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Hollywood thriller in colour from the 1950s.",
-          "fr": "Un thriller hollywoodien en couleurs des années 1950.",
-          "pt": "Um thriller de Hollywood a cores dos anos 1950."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "James Stewart plays the lead.",
-          "fr": "James Stewart y tient le rôle principal.",
-          "pt": "James Stewart é o protagonista."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Set in San Francisco.",
-          "fr": "L’action se passe à San Francisco.",
-          "pt": "A ação passa-se em São Francisco."
+          "en": "It dethroned Citizen Kane in Sight and Sound’s 2012 critics’ poll.",
+          "fr": "Il a détrôné Citizen Kane au classement des critiques de Sight and Sound en 2012.",
+          "pt": "Destronou Citizen Kane na votação dos críticos da Sight and Sound em 2012."
         }
       },
       {
         "text": {
-          "en": "Hitchcock: a detective afraid of heights falls for the woman he is paid to follow.",
-          "fr": "Hitchcock : un détective qui a peur du vide s’éprend de la femme qu’il est payé pour suivre.",
-          "pt": "Hitchcock: um detetive com medo das alturas apaixona-se pela senhora que é pago para seguir."
+          "en": "Adapted from Boileau-Narcejac’s novel D’entre les morts.",
+          "fr": "Adapté de D’entre les morts, de Boileau-Narcejac.",
+          "pt": "Adaptado de D’entre les morts, de Boileau-Narcejac."
         }
       },
       {
         "text": {
-          "en": "Kim Novak, a spiral bun, a bell tower — and in 2012 critics ranked it above Citizen Kane.",
-          "fr": "Kim Novak, un chignon en spirale, un clocher, et en 2012 la critique le place devant Citizen Kane.",
-          "pt": "Kim Novak, um carrapito em espiral, uma torre sineira e, em 2012, a crítica pô-lo à frente de Citizen Kane."
+          "en": "Its dolly zoom, tracking back while zooming in, makes the floor drop away.",
+          "fr": "Son travelling compensé — on recule en zoomant — donne le vertige.",
+          "pt": "O seu travelling compensado, a recuar com zoom, dá a sensação de queda."
+        }
+      },
+      {
+        "text": {
+          "en": "James Stewart, a detective afraid of heights, follows Kim Novak around San Francisco.",
+          "fr": "James Stewart, policier qui a peur du vide, suit Kim Novak dans San Francisco.",
+          "pt": "James Stewart, detetive com medo das alturas, segue Kim Novak por São Francisco."
+        }
+      },
+      {
+        "text": {
+          "en": "Hitchcock: Scottie, Madeleine and the mission bell tower.",
+          "fr": "Hitchcock : Scottie, Madeleine et le clocher de la mission.",
+          "pt": "Hitchcock: Scottie, Madeleine e a torre sineira da missão."
         }
       }
     ],
@@ -3662,41 +3512,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A science-fiction film from the 1960s.",
-          "fr": "Un film de science-fiction des années 1960.",
-          "pt": "Um filme de ficção científica dos anos 1960."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Released in 1968, a year before men walked on the Moon.",
-          "fr": "Sorti en 1968, un an avant les premiers pas sur la Lune.",
-          "pt": "Estreado em 1968, um ano antes de o homem pisar a Lua."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Directed by Stanley Kubrick.",
-          "fr": "Réalisé par Stanley Kubrick.",
-          "pt": "Realizado por Stanley Kubrick."
+          "en": "Arthur C. Clarke wrote the novel alongside the script, from his story The Sentinel.",
+          "fr": "Arthur C. Clarke écrit le roman en même temps que le scénario, d’après sa nouvelle La Sentinelle.",
+          "pt": "Arthur C. Clarke escreveu o romance com o argumento, a partir do conto A Sentinela."
         }
       },
       {
         "text": {
-          "en": "Apes discover the tool beside a black monolith; a bone flung skyward becomes a satellite.",
-          "fr": "Des singes découvrent l’outil près d’un monolithe noir ; un os lancé en l’air devient un satellite.",
-          "pt": "Macacos descobrem a ferramenta junto a um monólito negro; um osso atirado ao ar torna-se um satélite."
+          "en": "Its only Oscar, for special effects, went to its director.",
+          "fr": "Son seul Oscar, celui des effets spéciaux, est allé à son réalisateur.",
+          "pt": "O seu único Óscar, de efeitos especiais, foi para o realizador."
         }
       },
       {
         "text": {
-          "en": "HAL 9000, the computer that won’t open the pod bay doors, Dave.",
-          "fr": "HAL 9000, l’ordinateur qui refuse d’ouvrir la porte à Dave.",
-          "pt": "HAL 9000, o computador que se recusa a abrir a porta ao Dave."
+          "en": "Stanley Kubrick goes from the dawn of man to Jupiter, to Strauss.",
+          "fr": "Stanley Kubrick va de l’aube de l’humanité jusqu’à Jupiter, sur du Strauss.",
+          "pt": "Stanley Kubrick vai da aurora da humanidade até Júpiter, ao som de Strauss."
+        }
+      },
+      {
+        "text": {
+          "en": "A black monolith and the computer HAL 9000.",
+          "fr": "Un monolithe noir et l’ordinateur HAL 9000.",
+          "pt": "Um monólito negro e o computador HAL 9000."
+        }
+      },
+      {
+        "text": {
+          "en": "A bone tossed in the air becomes a spaceship; “I’m sorry, Dave.”",
+          "fr": "Un os lancé en l’air devient un vaisseau ; « Je suis désolé, Dave. »",
+          "pt": "Um osso atirado ao ar torna-se nave espacial; “Lamento, Dave.”"
         }
       }
     ],
@@ -3735,41 +3582,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Hollywood musical of the 1950s.",
-          "fr": "Une comédie musicale hollywoodienne des années 1950.",
-          "pt": "Um musical de Hollywood dos anos 1950."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Gene Kelly sings and dances in it.",
-          "fr": "Gene Kelly y chante et y danse.",
-          "pt": "Gene Kelly canta e dança."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Set in Hollywood as silent films give way to talkies.",
-          "fr": "L’action se passe à Hollywood, au passage du muet au parlant.",
-          "pt": "Passa-se em Hollywood, na passagem do mudo para o sonoro."
+          "en": "Debbie Reynolds, 19, had never danced professionally.",
+          "fr": "Debbie Reynolds, 19 ans, n’avait jamais dansé professionnellement.",
+          "pt": "Debbie Reynolds, com 19 anos, nunca tinha dançado profissionalmente."
         }
       },
       {
         "text": {
-          "en": "A silent star’s shrill voice must be secretly dubbed by a young chorus girl.",
-          "fr": "La voix criarde d’une star du muet doit être doublée en secret par une jeune choriste.",
-          "pt": "A voz estridente de uma estrela do mudo tem de ser dobrada em segredo por uma jovem corista."
+          "en": "Its plot follows Hollywood’s switch to talkies in 1927.",
+          "fr": "Son intrigue suit le passage de Hollywood au parlant, en 1927.",
+          "pt": "A intriga segue a passagem de Hollywood ao sonoro, em 1927."
         }
       },
       {
         "text": {
-          "en": "Debbie Reynolds, and Gene Kelly swinging round a lamppost, soaked and happy.",
-          "fr": "Debbie Reynolds, et Gene Kelly qui tourne autour d’un réverbère, trempé et heureux.",
-          "pt": "Debbie Reynolds, e Gene Kelly a rodar à volta de um candeeiro, encharcado e feliz."
+          "en": "Lina Lamont, a silent star with an unbearable voice, has to be dubbed.",
+          "fr": "Lina Lamont, star du muet à la voix insupportable, doit être doublée.",
+          "pt": "Lina Lamont, estrela do mudo com uma voz insuportável, tem de ser dobrada."
+        }
+      },
+      {
+        "text": {
+          "en": "Gene Kelly co-directs and stars, with Debbie Reynolds, in 1952.",
+          "fr": "Gene Kelly le coréalise et le joue avec Debbie Reynolds, en 1952.",
+          "pt": "Gene Kelly correaliza e protagoniza, com Debbie Reynolds, em 1952."
+        }
+      },
+      {
+        "text": {
+          "en": "Gene Kelly dancing and singing, soaked, swinging from a lamppost.",
+          "fr": "Gene Kelly danse et chante, trempé, accroché à un réverbère.",
+          "pt": "Gene Kelly dança e canta, encharcado, agarrado a um candeeiro."
         }
       }
     ],
@@ -3808,41 +3652,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Hollywood comedy from the 1930s.",
-          "fr": "Une comédie hollywoodienne des années 1930.",
-          "pt": "Uma comédia de Hollywood dos anos 1930."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Written, directed by and starring Charlie Chaplin.",
-          "fr": "Écrit, réalisé et interprété par Charlie Chaplin.",
-          "pt": "Escrito, realizado e interpretado por Charlie Chaplin."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its hero is a factory worker driven mad by the assembly line.",
-          "fr": "Son héros est un ouvrier rendu fou par le travail à la chaîne.",
-          "pt": "O herói é um operário enlouquecido pela linha de montagem."
+          "en": "Its star’s voice is heard for the first time, singing gibberish.",
+          "fr": "On y entend pour la première fois la voix de sa star, dans une chanson en charabia.",
+          "pt": "Ouve-se pela primeira vez a voz da estrela, numa canção sem sentido."
         }
       },
       {
         "text": {
-          "en": "The Tramp’s last outing, and the first time audiences heard his voice, singing gibberish.",
-          "fr": "Dernière apparition de Charlot, et la première fois qu’on entend sa voix, dans une chanson en charabia.",
-          "pt": "A última aparição de Charlot e a primeira vez que se ouve a sua voz, numa canção sem sentido."
+          "en": "Paulette Goddard plays a street gamine.",
+          "fr": "Paulette Goddard y joue une gamine des rues.",
+          "pt": "Paulette Goddard faz de rapariga da rua."
         }
       },
       {
         "text": {
-          "en": "Swallowed by giant gears, fed by a machine, tightening bolts without end.",
-          "fr": "Avalé par des engrenages géants, nourri par une machine, serrant des boulons sans fin.",
-          "pt": "Engolido por engrenagens gigantes, alimentado por uma máquina, a apertar parafusos sem parar."
+          "en": "Chaplin’s 1936 satire of the assembly line.",
+          "fr": "La satire du travail à la chaîne de Chaplin, en 1936.",
+          "pt": "A sátira de Chaplin ao trabalho em linha de montagem, em 1936."
+        }
+      },
+      {
+        "text": {
+          "en": "The Tramp’s last appearance, in a factory, a prison and a department store.",
+          "fr": "La dernière apparition de Charlot, entre une usine, une prison et un grand magasin.",
+          "pt": "A última aparição de Charlot, entre uma fábrica, uma prisão e um armazém."
+        }
+      },
+      {
+        "text": {
+          "en": "The Tramp swallowed by the cogs of a giant machine.",
+          "fr": "Charlot avalé par les engrenages d’une machine géante.",
+          "pt": "Charlot engolido pelas engrenagens de uma máquina gigante."
         }
       }
     ],
@@ -3881,41 +3722,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Japanese film from the 1950s.",
-          "fr": "Un film japonais des années 1950.",
-          "pt": "Um filme japonês dos anos 1950."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Directed by Akira Kurosawa.",
-          "fr": "Réalisé par Akira Kurosawa.",
-          "pt": "Realizado por Akira Kurosawa."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Poor farmers hire warriors to defend their village from bandits.",
-          "fr": "De pauvres paysans engagent des guerriers pour défendre leur village contre des bandits.",
-          "pt": "Camponeses pobres contratam guerreiros para defender a aldeia de bandidos."
+          "en": "Toho’s most expensive film at the time, running over three and a quarter hours.",
+          "fr": "Le film le plus cher de la Toho à l’époque, plus de trois heures vingt.",
+          "pt": "O filme mais caro da Toho na época, com mais de três horas e um quarto."
         }
       },
       {
         "text": {
-          "en": "Toshiro Mifune; over three hours long, with a final battle in pouring rain.",
-          "fr": "Toshiro Mifune ; plus de trois heures, et une bataille finale sous une pluie battante.",
-          "pt": "Toshiro Mifune; mais de três horas, e uma batalha final sob chuva torrencial."
+          "en": "Hollywood remade it as a western, The Magnificent Seven.",
+          "fr": "Hollywood l’a refait en western : Les Sept Mercenaires.",
+          "pt": "Hollywood refê-lo em western: Os Sete Magníficos."
         }
       },
       {
         "text": {
-          "en": "Hollywood remade it as a western with Yul Brynner and Steve McQueen.",
-          "fr": "Hollywood en a fait un western avec Yul Brynner et Steve McQueen.",
-          "pt": "Hollywood refê-lo como western com Yul Brynner e Steve McQueen."
+          "en": "Akira Kurosawa directs Toshirō Mifune and Takashi Shimura, in 1954.",
+          "fr": "Akira Kurosawa dirige Toshirō Mifune et Takashi Shimura, en 1954.",
+          "pt": "Akira Kurosawa dirige Toshirō Mifune e Takashi Shimura, em 1954."
+        }
+      },
+      {
+        "text": {
+          "en": "Peasants hire masterless warriors to defend their village from bandits.",
+          "fr": "Des paysans engagent des guerriers sans maître pour défendre leur village des bandits.",
+          "pt": "Camponeses contratam guerreiros sem senhor para defender a aldeia dos bandidos."
+        }
+      },
+      {
+        "text": {
+          "en": "Kurosawa’s seven ronin and the final battle in the rain.",
+          "fr": "Sept rōnins de Kurosawa et la bataille finale sous la pluie.",
+          "pt": "Os sete ronins de Kurosawa e a batalha final à chuva."
         }
       }
     ],
@@ -3954,41 +3792,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Hollywood comedy from the 1950s.",
-          "fr": "Une comédie hollywoodienne des années 1950.",
-          "pt": "Uma comédia de Hollywood dos anos 1950."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Directed by Billy Wilder, starring Marilyn Monroe.",
-          "fr": "Réalisé par Billy Wilder, avec Marilyn Monroe.",
-          "pt": "Realizado por Billy Wilder, com Marilyn Monroe."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Two musicians on the run disguise themselves as women.",
-          "fr": "Deux musiciens en fuite se déguisent en femmes.",
-          "pt": "Dois músicos em fuga disfarçam-se de mulheres."
+          "en": "Shot in black and white, as the actors’ make-up looked green in colour.",
+          "fr": "Tourné en noir et blanc, le maquillage des acteurs virant au vert en couleur.",
+          "pt": "Filmado a preto e branco porque a maquilhagem dos atores ficava verde a cores."
         }
       },
       {
         "text": {
-          "en": "Witnesses to the St Valentine’s Day massacre, they hide in an all-girl band bound for Florida.",
-          "fr": "Témoins du massacre de la Saint-Valentin, ils se cachent dans un orchestre de femmes parti pour la Floride.",
-          "pt": "Testemunhas do massacre do Dia de São Valentim, escondem-se numa orquestra feminina a caminho da Florida."
+          "en": "Tony Curtis does a Cary Grant impression to woo a singer.",
+          "fr": "Tony Curtis y imite Cary Grant pour séduire une chanteuse.",
+          "pt": "Tony Curtis imita Cary Grant para seduzir uma cantora."
         }
       },
       {
         "text": {
-          "en": "Tony Curtis, Jack Lemmon, and the last line: well, nobody’s perfect.",
-          "fr": "Tony Curtis, Jack Lemmon, et la réplique finale : personne n’est parfait.",
-          "pt": "Tony Curtis, Jack Lemmon, e a última fala: ninguém é perfeito."
+          "en": "Billy Wilder, 1959, set during Prohibition.",
+          "fr": "Billy Wilder, 1959, en pleine Prohibition.",
+          "pt": "Billy Wilder, 1959, em plena Lei Seca."
+        }
+      },
+      {
+        "text": {
+          "en": "Two musicians who witness the St Valentine’s Day massacre flee dressed as women.",
+          "fr": "Deux musiciens témoins du massacre de la Saint-Valentin fuient déguisés en femmes.",
+          "pt": "Dois músicos que assistem ao massacre do Dia dos Namorados fogem vestidos de mulher."
+        }
+      },
+      {
+        "text": {
+          "en": "Marilyn Monroe, and the last line: “Nobody’s perfect!”",
+          "fr": "Marilyn Monroe, et la dernière réplique : « Personne n’est parfait ! »",
+          "pt": "Marilyn Monroe e a última fala: “Ninguém é perfeito!”"
         }
       }
     ],
@@ -4027,41 +3862,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A historical epic from the 1960s.",
-          "fr": "Une fresque historique des années 1960.",
-          "pt": "Um épico histórico dos anos 1960."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Directed by David Lean.",
-          "fr": "Réalisé par David Lean.",
-          "pt": "Realizado por David Lean."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Set in the desert, during the First World War.",
-          "fr": "L’action se passe dans le désert, pendant la Première Guerre mondiale.",
-          "pt": "Passa-se no deserto, durante a Primeira Guerra Mundial."
+          "en": "Not one woman has a speaking line in nearly four hours.",
+          "fr": "Aucune femme n’y a de réplique en près de quatre heures.",
+          "pt": "Nenhuma mulher tem uma fala em quase quatro horas."
         }
       },
       {
         "text": {
-          "en": "Peter O’Toole as a British officer who leads a revolt against the Ottomans.",
-          "fr": "Peter O’Toole en officier britannique qui mène une révolte contre les Ottomans.",
-          "pt": "Peter O’Toole é um oficial britânico que lidera uma revolta contra os otomanos."
+          "en": "A blown-out match cuts to a sunrise over the desert.",
+          "fr": "Une allumette soufflée enchaîne sur un lever de soleil dans le désert.",
+          "pt": "Um fósforo apagado dá lugar a um nascer do sol no deserto."
         }
       },
       {
         "text": {
-          "en": "Omar Sharif rides out of a mirage; a match blown out cuts to a desert sunrise.",
-          "fr": "Omar Sharif surgit d’un mirage ; une allumette soufflée laisse place au soleil levant sur le désert.",
-          "pt": "Omar Sharif surge de uma miragem; um fósforo apagado dá lugar ao nascer do sol no deserto."
+          "en": "David Lean, 1962, seven Oscars including Best Picture.",
+          "fr": "David Lean, 1962, sept Oscars dont celui du meilleur film.",
+          "pt": "David Lean, 1962, sete Óscares, entre eles o de Melhor Filme."
+        }
+      },
+      {
+        "text": {
+          "en": "A British officer leads the Arab Revolt against the Ottomans.",
+          "fr": "Un officier britannique mène la révolte arabe contre les Ottomans.",
+          "pt": "Um oficial britânico lidera a revolta árabe contra os otomanos."
+        }
+      },
+      {
+        "text": {
+          "en": "Peter O’Toole in white robes in the desert, with Omar Sharif.",
+          "fr": "Peter O’Toole en robe blanche dans le désert, avec Omar Sharif.",
+          "pt": "Peter O’Toole de túnica branca no deserto, com Omar Sharif."
         }
       }
     ],
@@ -4100,41 +3932,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A romantic comedy from the 1960s.",
-          "fr": "Une comédie romantique des années 1960.",
-          "pt": "Uma comédia romântica dos anos 1960."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Audrey Hepburn plays the lead.",
-          "fr": "Audrey Hepburn y tient le rôle principal.",
-          "pt": "Audrey Hepburn é a protagonista."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Set in New York, adapted from a Truman Capote novella.",
-          "fr": "L’action se passe à New York, d’après un court roman de Truman Capote.",
-          "pt": "Passa-se em Nova Iorque, adaptado de uma novela de Truman Capote."
+          "en": "Truman Capote wanted Marilyn Monroe for the lead.",
+          "fr": "Truman Capote voulait Marilyn Monroe pour le rôle principal.",
+          "pt": "Truman Capote queria Marilyn Monroe como protagonista."
         }
       },
       {
         "text": {
-          "en": "Holly Golightly, a cat with no name, and “Moon River” sung at the window.",
-          "fr": "Holly Golightly, un chat sans nom, et « Moon River » chantée à la fenêtre.",
-          "pt": "Holly Golightly, um gato sem nome e “Moon River” cantada à janela."
+          "en": "Henry Mancini’s Moon River won the Oscar.",
+          "fr": "Moon River, de Henry Mancini, y remporte l’Oscar.",
+          "pt": "Moon River, de Henry Mancini, ganhou o Óscar."
         }
       },
       {
         "text": {
-          "en": "A black Givenchy dress, a cigarette holder, and a pastry eaten at a Fifth Avenue jeweller’s window.",
-          "fr": "Une robe noire Givenchy, un fume-cigarette et un croissant devant la vitrine d’un joaillier de la Cinquième Avenue.",
-          "pt": "Um vestido preto Givenchy, uma boquilha e um croissant diante da montra de um joalheiro da Quinta Avenida."
+          "en": "Blake Edwards, 1961: its heroine is Holly Golightly.",
+          "fr": "Blake Edwards, 1961 : l’héroïne s’appelle Holly Golightly.",
+          "pt": "Blake Edwards, 1961: a heroína chama-se Holly Golightly."
+        }
+      },
+      {
+        "text": {
+          "en": "Audrey Hepburn, a carefree New Yorker, and her nameless cat.",
+          "fr": "Audrey Hepburn, New-Yorkaise insouciante, et son chat sans nom.",
+          "pt": "Audrey Hepburn, nova-iorquina despreocupada, e o seu gato sem nome."
+        }
+      },
+      {
+        "text": {
+          "en": "Audrey Hepburn in a black dress, pastry in hand, at a jeweller’s window.",
+          "fr": "Audrey Hepburn en robe noire, croissant à la main, devant la vitrine d’un joaillier.",
+          "pt": "Audrey Hepburn de vestido preto, croissant na mão, diante da montra de um joalheiro."
         }
       }
     ],
@@ -4173,41 +4002,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A black-and-white classic of Portuguese comedy.",
-          "fr": "Un classique de la comédie portugaise, en noir et blanc.",
-          "pt": "Um clássico da comédia portuguesa, a preto e branco."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Released in the 1930s.",
-          "fr": "Sortie dans les années 1930.",
-          "pt": "Estreada nos anos 1930."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "The first sound film shot and recorded entirely in Portugal.",
-          "fr": "Le premier film parlant tourné et enregistré entièrement au Portugal.",
-          "pt": "O primeiro filme sonoro rodado e gravado inteiramente em Portugal."
+          "en": "Directed by the architect Cottinelli Telmo.",
+          "fr": "Réalisé par l’architecte Cottinelli Telmo.",
+          "pt": "Realizado pelo arquiteto Cottinelli Telmo."
         }
       },
       {
         "text": {
-          "en": "A medical student who keeps failing his exams must fool the rich aunts who pay for them.",
-          "fr": "Un étudiant en médecine qui rate ses examens doit tromper les riches tantes qui les lui paient.",
-          "pt": "Um estudante de medicina que chumba nos exames tem de enganar as tias ricas que lhe pagam o curso."
+          "en": "The first talkie made entirely in Portugal, in 1933.",
+          "fr": "Premier film parlant entièrement tourné au Portugal, en 1933.",
+          "pt": "O primeiro filme sonoro feito inteiramente em Portugal, em 1933."
         }
       },
       {
         "text": {
-          "en": "Vasco Santana, Beatriz Costa, 1933 — “chapéus há muitos, seu palerma!”",
-          "fr": "Vasco Santana, Beatriz Costa, 1933 — « chapéus há muitos, seu palerma ! »",
-          "pt": "Vasco Santana, Beatriz Costa, 1933 — “chapéus há muitos, seu palerma!”"
+          "en": "Beatriz Costa plays Alice, the seamstress the hero loves.",
+          "fr": "Beatriz Costa y joue Alice, la couturière dont le héros est amoureux.",
+          "pt": "Beatriz Costa faz de Alice, a costureira por quem o herói está apaixonado."
+        }
+      },
+      {
+        "text": {
+          "en": "A medical student who fails his exams hides it from his aunts in the provinces.",
+          "fr": "Un étudiant en médecine qui rate ses examens le cache à ses tantes de province.",
+          "pt": "Um estudante de medicina que chumba nos exames esconde-o das tias da província."
+        }
+      },
+      {
+        "text": {
+          "en": "Vasco Santana: “Chapéus há muitos, seu palerma!”",
+          "fr": "Vasco Santana : « Chapéus há muitos, seu palerma ! »",
+          "pt": "Vasco Santana: “Chapéus há muitos, seu palerma!”"
         }
       }
     ],
@@ -4246,41 +4072,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A black-and-white Portuguese film.",
-          "fr": "Un film portugais en noir et blanc.",
-          "pt": "Um filme português a preto e branco."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Directed by Manoel de Oliveira, in the city where he was born.",
-          "fr": "Réalisé par Manoel de Oliveira, dans sa ville natale.",
-          "pt": "Realizado por Manoel de Oliveira, na cidade onde nasceu."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its heroes are a gang of children by the river.",
-          "fr": "Ses héros sont une bande d’enfants au bord du fleuve.",
-          "pt": "Os heróis são um bando de crianças à beira-rio."
+          "en": "Based on Rodrigo de Freitas’s short story Meninos Milionários.",
+          "fr": "Tiré de la nouvelle Meninos Milionários de Rodrigo de Freitas.",
+          "pt": "Baseado no conto Meninos Milionários, de Rodrigo de Freitas."
         }
       },
       {
         "text": {
-          "en": "1942, his first feature: two boys vie for Teresinha, and a doll is stolen from a shop.",
-          "fr": "1942, son premier long métrage : deux garçons se disputent Teresinha, et une poupée est volée.",
-          "pt": "1942, a sua primeira longa-metragem: dois rapazes disputam a Teresinha, e uma boneca é roubada."
+          "en": "Its title comes from a children’s counting-out rhyme.",
+          "fr": "Son titre vient d’une comptine d’enfants pour désigner qui commence.",
+          "pt": "O título vem de uma lengalenga infantil para escolher quem começa."
         }
       },
       {
         "text": {
-          "en": "Carlitos, Eduardinho, the Ribeira of Porto, and a children’s counting rhyme for a title.",
-          "fr": "Carlitos, Eduardinho, la Ribeira de Porto, et une comptine pour titre.",
-          "pt": "Carlitos, Eduardinho, a Ribeira do Porto, e uma lengalenga infantil como título."
+          "en": "Manoel de Oliveira’s first feature film.",
+          "fr": "Le premier long métrage de Manoel de Oliveira.",
+          "pt": "A primeira longa-metragem de Manoel de Oliveira."
+        }
+      },
+      {
+        "text": {
+          "en": "A gang of children in Porto’s Ribeira, by the Douro, in 1942.",
+          "fr": "Une bande d’enfants dans la Ribeira de Porto, au bord du Douro, en 1942.",
+          "pt": "Um grupo de miúdos na Ribeira do Porto, junto ao Douro, em 1942."
+        }
+      },
+      {
+        "text": {
+          "en": "Carlitos steals the doll from the Loja das Tentações for Teresinha.",
+          "fr": "Carlitos vole la poupée de la Loja das Tentações pour Teresinha.",
+          "pt": "Carlitos rouba a boneca da Loja das Tentações para a Teresinha."
         }
       }
     ],
@@ -4319,41 +4142,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French film from the 1980s.",
-          "fr": "Un film français des années 1980.",
-          "pt": "Um filme francês dos anos 1980."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Directed by Luc Besson.",
-          "fr": "Réalisé par Luc Besson.",
-          "pt": "Realizado por Luc Besson."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its heroes are free divers, holding their breath ever deeper.",
-          "fr": "Ses héros sont des apnéistes qui descendent toujours plus profond.",
-          "pt": "Os heróis são mergulhadores em apneia, cada vez mais fundo."
+          "en": "Opening film of Cannes 1988, savaged by the critics.",
+          "fr": "Film d’ouverture du Festival de Cannes 1988, éreinté par la critique.",
+          "pt": "Filme de abertura de Cannes em 1988, arrasado pela crítica."
         }
       },
       {
         "text": {
-          "en": "Two childhood rivals, a Frenchman and a Sicilian, compete off Greece and Taormina.",
-          "fr": "Deux rivaux d’enfance, un Français et un Sicilien, s’affrontent en Grèce et à Taormine.",
-          "pt": "Dois rivais de infância, um francês e um siciliano, defrontam-se na Grécia e em Taormina."
+          "en": "Inspired by the freedivers Jacques Mayol and Enzo Maiorca.",
+          "fr": "Inspiré des apnéistes Jacques Mayol et Enzo Maiorca.",
+          "pt": "Inspirado nos apneístas Jacques Mayol e Enzo Maiorca."
         }
       },
       {
         "text": {
-          "en": "Jean-Marc Barr as Jacques Mayol, Jean Reno as Enzo, and dolphins.",
-          "fr": "Jean-Marc Barr en Jacques Mayol, Jean Reno en Enzo, et des dauphins.",
-          "pt": "Jean-Marc Barr é Jacques Mayol, Jean Reno é Enzo, e golfinhos."
+          "en": "Luc Besson, 1988, with music by Éric Serra.",
+          "fr": "Luc Besson, 1988, sur une musique d’Éric Serra.",
+          "pt": "Luc Besson, 1988, com música de Éric Serra."
+        }
+      },
+      {
+        "text": {
+          "en": "Jean-Marc Barr and Jean Reno, rival freedivers.",
+          "fr": "Jean-Marc Barr et Jean Reno, rivaux de la plongée en apnée.",
+          "pt": "Jean-Marc Barr e Jean Reno, rivais no mergulho em apneia."
+        }
+      },
+      {
+        "text": {
+          "en": "Jacques dives down to join the dolphins in the deep.",
+          "fr": "Jacques plonge rejoindre les dauphins dans les profondeurs.",
+          "pt": "Jacques mergulha para se juntar aos golfinhos nas profundezas."
         }
       }
     ],

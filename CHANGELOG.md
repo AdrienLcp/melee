@@ -254,6 +254,15 @@ one part.
 
 ### Improvements
 
+- `[Shared]` **Cinq indices: every clue a fact, the hardest first.** A clue
+  no longer exists to rule a choice out: each one names the answer to whoever
+  knows it, the first a precise fact few know, the fifth the giveaway — all
+  360 written ladders rewritten. A country now opens on a written fact (147
+  written), then its size beside a well-known country — _Repère : France,
+  ×0,8 superficie, ÷1,4 habitants_ — instead of raw figures and a region,
+  then its outline, cities, flag and capital. Its three decoys are its
+  nearest neighbours.
+
 - `[Shared]` **A right answer past the podium still walks.** On a track that
   moves _Au classement_, the round's first walks 3 cases, the second 2, and
   every other pawn whose answer scored 1 — the fourth right answer used to

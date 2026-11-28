@@ -837,56 +837,27 @@ export const EN_DICTIONARY = defineDictionary({
     },
     climbing: 'Still climbing: {count:number}',
     clue: {
-      area: 'km²',
+      area: 'land',
       capital: 'Capital',
-      inhabitants: 'inhabitants'
+      inhabitants: 'inhabitants',
+      reference: 'Compared with'
     },
     clueDuration: 'Time per clue',
     home: {
       description:
-        'A country, a person, a film, a character, an animal or a landmark hides behind five clues, from the vaguest to the most obvious. The whole table climbs the ladder a clue at a time, one answer a clue. Find it on the first and it pays the most; wait for the last and it pays the least.'
+        'A country, a person, a film, a character, an animal or a landmark hides behind five clues, from the hardest to the most obvious. The whole table climbs the ladder a clue at a time, one answer a clue. Find it on the first and it pays the most; wait for the last and it pays the least.'
     },
     kind: {
       cities: 'Cities',
+      comparison: 'Compared size',
       flag: 'Flag and capital',
       image: 'Picture',
       outline: 'Outline',
-      region: 'Region',
-      size: 'Size',
       text: 'Clue'
     },
     name: 'Five clues',
     outCount: 'Out: {count:number}',
     play: 'Play Five clues',
-    region: {
-      '002': 'Africa',
-      '005': 'South America',
-      '009': 'Oceania',
-      '011': 'Western Africa',
-      '013': 'Central America',
-      '014': 'Eastern Africa',
-      '015': 'Northern Africa',
-      '017': 'Middle Africa',
-      '018': 'Southern Africa',
-      '019': 'The Americas',
-      '021': 'Northern America',
-      '029': 'The Caribbean',
-      '030': 'Eastern Asia',
-      '034': 'Southern Asia',
-      '035': 'South-eastern Asia',
-      '039': 'Southern Europe',
-      '053': 'Australia and New Zealand',
-      '054': 'Melanesia',
-      '057': 'Micronesia',
-      '061': 'Polynesia',
-      '142': 'Asia',
-      '143': 'Central Asia',
-      '145': 'Western Asia',
-      '150': 'Europe',
-      '151': 'Eastern Europe',
-      '154': 'Northern Europe',
-      '155': 'Western Europe'
-    },
     rung: 'Clue {index:number}, worth {worth:number}',
     scoring:
       'The earlier the clue you find it on, the more you score: 100 points on the first, then 80, 60, 40 and 20 on the last.',

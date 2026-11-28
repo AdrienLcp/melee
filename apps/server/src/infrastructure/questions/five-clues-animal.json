@@ -7,42 +7,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A big cat you can meet in the wild in Africa.",
-          "fr": "Un grand félin qu’on croise à l’état sauvage en Afrique.",
-          "pt": "Um grande felino que se encontra em estado selvagem em África."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Fast, but nowhere near the fastest animal on land.",
-          "fr": "Rapide, mais loin d’être l’animal le plus rapide sur terre.",
-          "pt": "É rápido, mas está longe de ser o animal mais rápido em terra."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "The only truly social cat: it lives in groups.",
-          "fr": "Le seul félin vraiment social : il vit en groupe.",
-          "pt": "O único felino verdadeiramente social: vive em grupo."
+          "en": "Its roar can be heard up to 8 km away.",
+          "fr": "Son rugissement s’entend jusqu’à 8 km à la ronde.",
+          "pt": "O seu rugido ouve-se até 8 km de distância."
         }
       },
       {
         "text": {
-          "en": "The females do most of the hunting, and the males can rest up to 20 hours a day.",
-          "fr": "Les femelles font l’essentiel de la chasse ; les mâles peuvent se reposer 20 heures par jour.",
-          "pt": "As fêmeas fazem quase toda a caça; os machos chegam a descansar 20 horas por dia."
+          "en": "The only cat whose tail ends in a dark tuft of hair.",
+          "fr": "Le seul félin dont la queue se termine par une touffe de poils sombres.",
+          "pt": "O único felino com um tufo de pelo escuro na ponta da cauda."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives in prides of related females, guarded by one or two males.",
+          "fr": "Il vit en troupe de femelles apparentées, défendue par un ou deux mâles.",
+          "pt": "Vive em grupos de fêmeas aparentadas, defendidos por um ou dois machos."
+        }
+      },
+      {
+        "text": {
+          "en": "Three of them are on the England football shirt.",
+          "fr": "Trois d’entre eux ornent le maillot de l’équipe d’Angleterre de football.",
+          "pt": "Três deles estão na camisola da seleção inglesa de futebol."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Simba is one, and the male wears a great shaggy mane.",
-          "fr": "Simba en est un, et le mâle porte une grande crinière.",
-          "pt": "O Simba é um, e o macho tem uma grande juba."
+          "en": "The king of the beasts, like Simba; the male wears a great mane.",
+          "fr": "Le roi des animaux, comme Simba ; le mâle porte une grande crinière.",
+          "pt": "O rei dos animais, como o Simba; o macho tem uma grande juba."
         }
       }
     ],
@@ -81,42 +78,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A hoofed plant-eater that lives wild in Africa.",
-          "fr": "Un herbivore à sabots qui vit à l’état sauvage en Afrique.",
-          "pt": "Um herbívoro com cascos que vive em estado selvagem em África."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It has short, horn-like knobs covered in skin on its head.",
-          "fr": "Il porte sur la tête de petites cornes recouvertes de peau.",
-          "pt": "Tem na cabeça pequenos cornos cobertos de pele."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It roams the open savannah, not the dense rainforest.",
-          "fr": "Il vit dans la savane ouverte, pas dans la forêt dense.",
-          "pt": "Vive na savana aberta, não na floresta densa."
+          "en": "Its closest living relative is the okapi of the Congo forests.",
+          "fr": "Son plus proche parent vivant est l’okapi, des forêts du Congo.",
+          "pt": "O seu parente vivo mais próximo é o ocapi, das florestas do Congo."
         }
       },
       {
         "text": {
-          "en": "Its dark purple tongue is about 50 cm long, and its neck has seven bones, like ours.",
-          "fr": "Sa langue violet foncé mesure près de 50 cm, et son cou a sept vertèbres, comme le nôtre.",
-          "pt": "A língua, roxa-escura, mede cerca de 50 cm, e o pescoço tem sete vértebras, como o nosso."
+          "en": "Its neck has only seven vertebrae, just like ours.",
+          "fr": "Son cou ne compte que sept vertèbres, comme le nôtre.",
+          "pt": "O seu pescoço tem só sete vértebras, tal como o nosso."
+        }
+      },
+      {
+        "text": {
+          "en": "Its blue-black tongue, about 50 cm long, strips acacia leaves.",
+          "fr": "Sa langue bleu-noir, longue d’environ 50 cm, arrache les feuilles d’acacia.",
+          "pt": "A sua língua negro-azulada, com cerca de 50 cm, arranca as folhas das acácias."
+        }
+      },
+      {
+        "text": {
+          "en": "To drink, it has to splay its front legs wide apart.",
+          "fr": "Pour boire, ce ruminant doit écarter largement les pattes avant.",
+          "pt": "Para beber, tem de afastar muito as patas da frente."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The tallest animal on Earth, thanks to a neck up to 2 m long.",
-          "fr": "L’animal le plus grand du monde, grâce à un cou de près de 2 m.",
-          "pt": "O animal mais alto do mundo, graças a um pescoço de quase 2 m."
+          "en": "The tallest animal on land, with an enormous neck.",
+          "fr": "Le plus grand animal terrestre, perché sur un cou immense.",
+          "pt": "O animal terrestre mais alto, com um pescoço enorme."
         }
       }
     ],
@@ -155,42 +149,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A grey giant with thick skin and almost no hair.",
-          "fr": "Un géant gris à la peau épaisse, presque sans poils.",
-          "pt": "Um gigante cinzento de pele grossa, quase sem pelo."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It has no horn on its face.",
-          "fr": "Il n’a aucune corne sur le visage.",
-          "pt": "Não tem nenhum corno na cara."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It lives wild in Asia as well as in Africa.",
-          "fr": "Il vit à l’état sauvage en Asie comme en Afrique.",
-          "pt": "Vive em estado selvagem tanto na Ásia como em África."
+          "en": "Its closest living relatives are manatees, dugongs and hyraxes.",
+          "fr": "Ses plus proches parents vivants sont les lamantins, les dugongs et les damans.",
+          "pt": "Os seus parentes vivos mais próximos são os manatins, os dugongos e os hírax."
         }
       },
       {
         "text": {
-          "en": "A pregnancy lasts nearly two years, and it can recognise itself in a mirror.",
-          "fr": "Sa gestation dure près de deux ans, et il se reconnaît dans un miroir.",
-          "pt": "A gestação dura quase dois anos, e reconhece-se ao espelho."
+          "en": "Its pregnancy, about 22 months, is the longest of any mammal.",
+          "fr": "Sa gestation, d’environ 22 mois, est la plus longue de tous les mammifères.",
+          "pt": "A sua gestação, de cerca de 22 meses, é a mais longa de todos os mamíferos."
+        }
+      },
+      {
+        "text": {
+          "en": "Its feet pick up ground vibrations from kilometres away.",
+          "fr": "Ses pieds captent les vibrations du sol venues de kilomètres à la ronde.",
+          "pt": "As suas patas captam vibrações do solo vindas de quilómetros de distância."
+        }
+      },
+      {
+        "text": {
+          "en": "Its ivory tusks are incisors that grow throughout its life.",
+          "fr": "Ses défenses d’ivoire sont des incisives qui poussent toute sa vie.",
+          "pt": "As suas presas de marfim são incisivos que crescem a vida inteira."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The largest land animal, with a trunk and ivory tusks.",
-          "fr": "Le plus grand animal terrestre, avec une trompe et des défenses en ivoire.",
-          "pt": "O maior animal terrestre, com tromba e presas de marfim."
+          "en": "The largest land animal, with its trunk; Dumbo is one.",
+          "fr": "Le plus gros animal terrestre, avec sa trompe ; Dumbo en est un.",
+          "pt": "O maior animal terrestre, com a sua tromba; o Dumbo é um."
         }
       }
     ],
@@ -229,42 +220,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A true bear.",
-          "fr": "Un véritable ours.",
-          "pt": "Um verdadeiro urso."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives in the forests of Asia.",
-          "fr": "Il vit dans les forêts d’Asie.",
-          "pt": "Vive nas florestas da Ásia."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It eats almost nothing but bamboo.",
-          "fr": "Il ne mange presque que du bambou.",
-          "pt": "Quase só come bambu."
+          "en": "An enlarged wrist bone works as a sixth finger for gripping stems.",
+          "fr": "Un os du poignet allongé lui sert de sixième doigt pour saisir les tiges.",
+          "pt": "Um osso do pulso alongado serve-lhe de sexto dedo para agarrar caules."
         }
       },
       {
         "text": {
-          "en": "It grips stems with a ‘false thumb’, a wrist bone, and eats up to 14 hours a day.",
-          "fr": "Il tient les tiges avec un « faux pouce », un os du poignet, et mange jusqu’à 14 heures par jour.",
-          "pt": "Agarra os caules com um «falso polegar», um osso do pulso, e come até 14 horas por dia."
+          "en": "Though classed as a carnivore, it lives almost entirely on one plant.",
+          "fr": "Classé parmi les carnivores, il se nourrit pourtant presque d’une seule plante.",
+          "pt": "Classificado entre os carnívoros, alimenta-se quase só de uma planta."
+        }
+      },
+      {
+        "text": {
+          "en": "China lends them to foreign zoos as a token of friendship.",
+          "fr": "La Chine en prête aux zoos étrangers en gage d’amitié.",
+          "pt": "A China empresta-os a jardins zoológicos estrangeiros em sinal de amizade."
+        }
+      },
+      {
+        "text": {
+          "en": "It spends about twelve hours a day chewing bamboo.",
+          "fr": "Il passe une douzaine d’heures par jour à mâcher du bambou.",
+          "pt": "Passa cerca de doze horas por dia a mastigar bambu."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Black and white, it is a symbol of China and the logo of the WWF.",
-          "fr": "Noir et blanc, symbole de la Chine et logo du WWF.",
-          "pt": "Preto e branco, símbolo da China e logótipo do WWF."
+          "en": "The black-and-white bear of China, on the WWF logo.",
+          "fr": "L’ours noir et blanc de Chine, logo du WWF.",
+          "pt": "O urso preto e branco da China, símbolo do WWF."
         }
       }
     ],
@@ -303,42 +291,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "It gets around mainly by hopping on its two hind legs.",
-          "fr": "Il se déplace surtout en sautant sur ses deux pattes arrière.",
-          "pt": "Desloca-se sobretudo aos saltos, nas duas patas traseiras."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "The mother carries her young in a pouch.",
-          "fr": "La mère porte son petit dans une poche.",
-          "pt": "A mãe transporta a cria numa bolsa."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "The biggest males stand taller than a grown man.",
-          "fr": "Les plus grands mâles, debout, dépassent un homme adulte.",
-          "pt": "Os maiores machos, de pé, são mais altos do que um homem adulto."
+          "en": "The female can make two different milks at once, for two young of different ages.",
+          "fr": "La femelle peut produire deux laits différents à la fois, pour deux petits d’âges différents.",
+          "pt": "A fêmea consegue produzir dois leites diferentes ao mesmo tempo, para crias de idades diferentes."
         }
       },
       {
         "text": {
-          "en": "It can cover 8 m in a single bound, balancing on its thick tail.",
-          "fr": "Il peut franchir 8 m d’un seul bond, en s’équilibrant avec sa grosse queue.",
-          "pt": "Consegue percorrer 8 m num só salto, equilibrando-se na cauda grossa."
+          "en": "When it moves slowly, its thick tail works as a fifth leg.",
+          "fr": "Quand il avance lentement, sa grosse queue lui sert de cinquième patte.",
+          "pt": "Quando avança devagar, a cauda grossa serve-lhe de quinta pata."
+        }
+      },
+      {
+        "text": {
+          "en": "The males fight by boxing, propped up on their tails.",
+          "fr": "Les mâles se battent en boxant, appuyés sur leur queue.",
+          "pt": "Os machos lutam ao murro, apoiados na cauda."
+        }
+      },
+      {
+        "text": {
+          "en": "It stands beside the emu on Australia’s coat of arms.",
+          "fr": "Il figure avec l’émeu sur les armoiries de l’Australie.",
+          "pt": "Figura com o emu no brasão de armas da Austrália."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Australia’s boxer, on the national coat of arms beside the emu.",
-          "fr": "Le boxeur de l’Australie, sur ses armoiries à côté de l’émeu.",
-          "pt": "O pugilista da Austrália, no brasão do país ao lado da ema."
+          "en": "The big Australian marsupial that hops along, its baby in a pouch.",
+          "fr": "Le grand marsupial australien qui avance par bonds, son petit dans la poche.",
+          "pt": "O grande marsupial australiano que anda aos saltos, com a cria na bolsa."
         }
       }
     ],
@@ -377,42 +362,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An Australian marsupial.",
-          "fr": "Un marsupial d’Australie.",
-          "pt": "Um marsupial da Austrália."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It spends almost its whole life up in the trees.",
-          "fr": "Il passe presque toute sa vie dans les arbres.",
-          "pt": "Passa quase a vida inteira nas árvores."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It eats almost nothing but eucalyptus leaves.",
-          "fr": "Il ne mange presque que des feuilles d’eucalyptus.",
-          "pt": "Quase só come folhas de eucalipto."
+          "en": "Its hands have two opposable thumbs, and its fingerprints look like ours.",
+          "fr": "Ses mains ont deux pouces opposables, et ses empreintes digitales ressemblent aux nôtres.",
+          "pt": "As suas mãos têm dois polegares oponíveis e as impressões digitais parecem as nossas."
         }
       },
       {
         "text": {
-          "en": "It sleeps up to 20 hours a day, and its fingerprints look almost like ours.",
-          "fr": "Il dort jusqu’à 20 heures par jour, et ses empreintes digitales ressemblent aux nôtres.",
-          "pt": "Dorme até 20 horas por dia, e as impressões digitais são quase iguais às nossas."
+          "en": "Its baby eats a soft dung made by its mother to gain the bacteria that digest leaves.",
+          "fr": "Son petit mange une bouillie d’excréments de sa mère pour acquérir les bactéries qui digèrent les feuilles.",
+          "pt": "A cria come excrementos moles da mãe para ganhar as bactérias que digerem as folhas."
+        }
+      },
+      {
+        "text": {
+          "en": "It hardly drinks: leaves give it most of its water.",
+          "fr": "Il boit très peu : les feuilles lui fournissent l’essentiel de son eau.",
+          "pt": "Bebe muito pouco: as folhas dão-lhe quase toda a água de que precisa."
+        }
+      },
+      {
+        "text": {
+          "en": "A marsupial that sleeps up to 20 hours a day, clinging to a tree.",
+          "fr": "Un marsupial qui dort jusqu’à 20 heures par jour, agrippé à un arbre.",
+          "pt": "Um marsupial que dorme até 20 horas por dia, agarrado a uma árvore."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A grey, fluffy-eared tree-hugger, often wrongly called a bear.",
-          "fr": "Une boule grise aux oreilles duveteuses, souvent appelée ours à tort.",
-          "pt": "Uma bola cinzenta de orelhas felpudas, muitas vezes chamada urso por engano."
+          "en": "Australia’s little grey “bear” that eats nothing but eucalyptus.",
+          "fr": "Le petit « ours » gris d’Australie qui ne mange que de l’eucalyptus.",
+          "pt": "O pequeno «urso» cinzento da Austrália que só come eucalipto."
         }
       }
     ],
@@ -451,42 +433,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "It lives in the Arctic.",
-          "fr": "Il vit en Arctique.",
-          "pt": "Vive no Ártico."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "An adult weighs hundreds of kilograms.",
-          "fr": "Un adulte pèse plusieurs centaines de kilos.",
-          "pt": "Um adulto pesa centenas de quilos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It is covered in thick fur, with no tusks.",
-          "fr": "Il est couvert d’une épaisse fourrure, sans défenses.",
-          "pt": "Está coberto de pelo espesso e não tem presas."
+          "en": "Counted as a marine mammal; one female swam nine days straight, covering almost 700 km.",
+          "fr": "Classé parmi les mammifères marins, une femelle a nagé neuf jours d’affilée, sur près de 700 km.",
+          "pt": "Considerado um mamífero marinho, uma fêmea nadou nove dias seguidos, quase 700 km."
         }
       },
       {
         "text": {
-          "en": "Its fur is not really white but see-through, over black skin.",
-          "fr": "Sa fourrure n’est pas vraiment blanche mais transparente, sur une peau noire.",
-          "pt": "O pelo não é bem branco, mas transparente, sobre uma pele preta."
+          "en": "Under its fur, its skin is black and its hairs are see-through.",
+          "fr": "Sous sa fourrure, sa peau est noire et ses poils sont transparents.",
+          "pt": "Por baixo do pelo, a pele é preta e os pelos são transparentes."
+        }
+      },
+      {
+        "text": {
+          "en": "It waits for seals at their breathing holes in the sea ice.",
+          "fr": "Il guette les phoques au bord des trous de respiration dans la banquise.",
+          "pt": "Espera as focas junto aos buracos de respiração no gelo."
+        }
+      },
+      {
+        "text": {
+          "en": "The largest carnivore on land.",
+          "fr": "Le plus grand carnivore terrestre.",
+          "pt": "O maior carnívoro terrestre."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The Arctic’s top predator, hunting seals from the sea ice.",
-          "fr": "Le grand prédateur de l’Arctique, qui chasse le phoque sur la banquise.",
-          "pt": "O grande predador do Ártico, que caça focas no gelo marinho."
+          "en": "The Arctic’s bear, threatened as the sea ice melts.",
+          "fr": "L’ours de l’Arctique, menacé par la fonte de la banquise.",
+          "pt": "O urso do Ártico, ameaçado pelo degelo."
         }
       }
     ],
@@ -525,34 +504,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A sea mammal that comes up to breathe air.",
-          "fr": "Un mammifère marin qui remonte respirer de l’air.",
-          "pt": "Um mamífero marinho que vem à superfície respirar ar."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It has no teeth: it filters its food through baleen plates.",
-          "fr": "Il n’a pas de dents : il filtre sa nourriture avec des fanons.",
-          "pt": "Não tem dentes: filtra o alimento com barbas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It can reach about 30 m, longer than a basketball court.",
-          "fr": "Il peut atteindre 30 m, plus long qu’un terrain de basket.",
-          "pt": "Pode chegar aos 30 m, mais comprido do que um campo de basquetebol."
+          "en": "Its calf gains about 90 kg a day on milk.",
+          "fr": "Son petit prend environ 90 kg par jour en tétant.",
+          "pt": "A sua cria ganha cerca de 90 kg por dia a mamar."
         }
       },
       {
         "text": {
-          "en": "It swallows several tonnes of tiny krill a day.",
-          "fr": "Il avale plusieurs tonnes de minuscules krills par jour.",
-          "pt": "Engole várias toneladas de minúsculo krill por dia."
+          "en": "This giant lives almost entirely on krill, several tonnes a day.",
+          "fr": "Ce géant se nourrit presque uniquement de krill, plusieurs tonnes par jour.",
+          "pt": "Este gigante alimenta-se quase só de krill, várias toneladas por dia."
+        }
+      },
+      {
+        "text": {
+          "en": "Its tongue alone weighs as much as an elephant.",
+          "fr": "Sa langue pèse à elle seule autant qu’un éléphant.",
+          "pt": "Só a sua língua pesa tanto como um elefante."
+        }
+      },
+      {
+        "text": {
+          "en": "Its heart is the size of a small car.",
+          "fr": "Son cœur a la taille d’une petite voiture.",
+          "pt": "O seu coração tem o tamanho de um carro pequeno."
         }
       },
       {
@@ -599,42 +575,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A soft-bodied sea creature with no shell to hide in.",
-          "fr": "Un animal marin au corps mou, sans carapace où se cacher.",
-          "pt": "Um animal marinho de corpo mole, sem carapaça onde se esconder."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It has a brain and a pair of sharp eyes.",
-          "fr": "Il a un cerveau et deux yeux perçants.",
-          "pt": "Tem cérebro e dois olhos de vista apurada."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It lives alone on the sea floor, hiding in a den.",
-          "fr": "Il vit seul au fond de la mer, caché dans un abri.",
-          "pt": "Vive sozinho no fundo do mar, escondido numa toca."
+          "en": "Two thirds of its neurons are in its arms.",
+          "fr": "Les deux tiers de ses neurones se trouvent dans ses bras.",
+          "pt": "Dois terços dos seus neurónios estão nos braços."
         }
       },
       {
         "text": {
-          "en": "It has three hearts and blue blood.",
-          "fr": "Il a trois cœurs et le sang bleu.",
-          "pt": "Tem três corações e sangue azul."
+          "en": "The female guards her eggs without eating, then dies soon after they hatch.",
+          "fr": "La femelle veille ses œufs sans manger, puis meurt peu après l’éclosion.",
+          "pt": "A fêmea guarda os ovos sem comer e morre pouco depois de eclodirem."
+        }
+      },
+      {
+        "text": {
+          "en": "With no skeleton, it squeezes through a hole barely bigger than its beak.",
+          "fr": "Sans squelette, il se faufile par un trou à peine plus grand que son bec.",
+          "pt": "Sem esqueleto, passa por um buraco pouco maior do que o bico."
+        }
+      },
+      {
+        "text": {
+          "en": "Paul, one of them, “predicted” the matches of the 2010 World Cup.",
+          "fr": "Paul, l’un d’eux, « prédisait » les matchs de la Coupe du monde 2010.",
+          "pt": "O Paul, um deles, «adivinhava» os jogos do Mundial de 2010."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Eight arms covered in suckers, and a cloud of ink to escape.",
-          "fr": "Huit bras couverts de ventouses, et un nuage d’encre pour fuir.",
-          "pt": "Oito braços cheios de ventosas e uma nuvem de tinta para fugir."
+          "en": "The mollusc with eight arms covered in suckers.",
+          "fr": "Le mollusque aux huit bras couverts de ventouses.",
+          "pt": "O molusco de oito braços cobertos de ventosas."
         }
       }
     ],
@@ -673,42 +646,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An insect that lives in a big colony.",
-          "fr": "Un insecte qui vit en grande colonie.",
-          "pt": "Um inseto que vive numa grande colónia."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "The workers fly from place to place.",
-          "fr": "Les ouvrières se déplacent en volant.",
-          "pt": "As obreiras deslocam-se a voar."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A worker usually dies after stinging a person.",
-          "fr": "Une ouvrière meurt en général après avoir piqué un humain.",
-          "pt": "Uma obreira costuma morrer depois de picar uma pessoa."
+          "en": "Workers show the others where flowers are with a figure-of-eight dance.",
+          "fr": "Les ouvrières indiquent où sont les fleurs par une danse en forme de huit.",
+          "pt": "As obreiras indicam onde estão as flores com uma dança em forma de oito."
         }
       },
       {
         "text": {
-          "en": "It shows its sisters where the flowers are by dancing a figure of eight.",
-          "fr": "Elle indique à ses sœurs où sont les fleurs en dansant en forme de huit.",
-          "pt": "Mostra às irmãs onde estão as flores dançando em forma de oito."
+          "en": "Its barbed sting stays stuck in our skin, and the worker dies of it.",
+          "fr": "Son dard barbelé reste planté dans notre peau, et l’ouvrière en meurt.",
+          "pt": "O seu ferrão farpado fica espetado na nossa pele, e a obreira morre."
+        }
+      },
+      {
+        "text": {
+          "en": "The workers are all female; the males are called drones.",
+          "fr": "Les ouvrières sont toutes des femelles ; les mâles s’appellent des faux bourdons.",
+          "pt": "As obreiras são todas fêmeas; os machos chamam-se zangões."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives in a colony around a queen, in six-sided wax cells.",
+          "fr": "Elle vit en colonie autour d’une reine, dans des alvéoles de cire hexagonales.",
+          "pt": "Vive em colónia à volta de uma rainha, em alvéolos de cera hexagonais."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "It lives in a hive with a queen, and makes honey and wax.",
-          "fr": "Elle vit dans une ruche avec une reine, et fabrique le miel et la cire.",
-          "pt": "Vive numa colmeia com uma rainha e produz mel e cera."
+          "en": "The yellow-and-black striped insect that makes honey, like Maya.",
+          "fr": "L’insecte rayé jaune et noir qui fabrique le miel, comme Maya.",
+          "pt": "O inseto às riscas amarelas e pretas que faz o mel, como a Maia."
         }
       }
     ],
@@ -747,42 +717,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A seabird of the Southern Hemisphere.",
-          "fr": "Un oiseau marin de l’hémisphère Sud.",
-          "pt": "Uma ave marinha do hemisfério sul."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It cannot fly.",
-          "fr": "Il ne sait pas voler.",
-          "pt": "Não consegue voar."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "The tallest and heaviest of its whole family, at over a metre.",
-          "fr": "Le plus grand et le plus lourd de toute sa famille, à plus d’un mètre.",
-          "pt": "O mais alto e pesado de toda a sua família, com mais de um metro."
+          "en": "It dives deeper than 500 metres, the depth record among birds.",
+          "fr": "Il plonge à plus de 500 mètres, record de profondeur chez les oiseaux.",
+          "pt": "Mergulha a mais de 500 metros, o recorde de profundidade entre as aves."
         }
       },
       {
         "text": {
-          "en": "The father keeps the egg on his feet for two months of polar night, eating nothing.",
-          "fr": "Le père garde l’œuf sur ses pattes pendant deux mois de nuit polaire, sans manger.",
-          "pt": "O pai guarda o ovo nas patas durante dois meses de noite polar, sem comer."
+          "en": "The only bird that breeds in the depths of the Antarctic winter.",
+          "fr": "Le seul oiseau qui se reproduit en plein hiver antarctique.",
+          "pt": "A única ave que se reproduz em pleno inverno antártico."
+        }
+      },
+      {
+        "text": {
+          "en": "The male incubates the egg on his feet, two months without eating.",
+          "fr": "Le mâle couve l’œuf posé sur ses pattes, deux mois sans manger.",
+          "pt": "O macho choca o ovo pousado nas patas, dois meses sem comer."
+        }
+      },
+      {
+        "text": {
+          "en": "The largest of all penguins, more than a metre tall.",
+          "fr": "Le plus grand des manchots, haut de plus d’un mètre.",
+          "pt": "O maior de todos os pinguins, com mais de um metro de altura."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Antarctica’s biggest flightless bird, huddling by the thousands through winter.",
-          "fr": "Le plus grand oiseau de l’Antarctique, serré par milliers contre l’hiver.",
-          "pt": "A maior ave do Antártico, aos milhares, encostadas contra o inverno."
+          "en": "Huddled in colonies against the blizzard; Mumble from Happy Feet is one.",
+          "fr": "Serrés en colonie contre le blizzard ; Mumble, de Happy Feet, en est un.",
+          "pt": "Apertados em colónia contra o vento gelado; o Mumble, de Happy Feet, é um."
         }
       }
     ],
@@ -821,42 +788,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A long-legged bird that wades in shallow water.",
-          "fr": "Un oiseau aux longues pattes qui marche dans l’eau peu profonde.",
-          "pt": "Uma ave de patas compridas que caminha em águas pouco profundas."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its feathers are pink.",
-          "fr": "Ses plumes sont roses.",
-          "pt": "As penas são cor-de-rosa."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its bill bends sharply downwards in the middle.",
-          "fr": "Son bec se coude brusquement vers le bas en son milieu.",
-          "pt": "O bico dobra bruscamente para baixo a meio."
+          "en": "Both parents feed the chick a bright red milk secreted in their throat.",
+          "fr": "Les deux parents nourrissent le poussin d’un « lait » rouge vif sécrété dans leur gorge.",
+          "pt": "Os dois progenitores alimentam a cria com um «leite» vermelho vivo segregado na garganta."
         }
       },
       {
         "text": {
-          "en": "Its colour comes from the algae and shrimp it eats; a group is called a flamboyance.",
-          "fr": "Sa couleur vient des algues et des crevettes qu’il mange.",
-          "pt": "A cor vem das algas e dos camarões que come."
+          "en": "It filters its food with its head upside down, bill in the water.",
+          "fr": "Il filtre sa nourriture la tête à l’envers, le bec plongé dans l’eau.",
+          "pt": "Filtra a comida de cabeça para baixo, com o bico mergulhado na água."
+        }
+      },
+      {
+        "text": {
+          "en": "Its colour comes from pigments in the tiny shrimp and algae it eats.",
+          "fr": "Sa couleur vient des pigments des petites crevettes et des algues qu’il mange.",
+          "pt": "A sua cor vem dos pigmentos dos pequenos camarões e das algas que come."
+        }
+      },
+      {
+        "text": {
+          "en": "It often sleeps balanced on one leg.",
+          "fr": "Il dort souvent en équilibre sur une seule patte.",
+          "pt": "Dorme muitas vezes equilibrado numa só pata."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A pink bird that often sleeps standing on one leg.",
-          "fr": "Un oiseau rose qui dort souvent sur une seule patte.",
-          "pt": "Uma ave cor-de-rosa que dorme muitas vezes apoiada numa só pata."
+          "en": "The big pink wading bird of the Camargue lagoons.",
+          "fr": "Le grand échassier rose des étangs de Camargue.",
+          "pt": "A grande ave pernalta cor-de-rosa das salinas e lagoas."
         }
       }
     ],
@@ -895,42 +859,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A hoofed animal found wild only in Africa.",
-          "fr": "Un animal à sabots qu’on ne trouve à l’état sauvage qu’en Afrique.",
-          "pt": "Um animal com cascos que só vive em estado selvagem em África."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its coat is striped black and white.",
-          "fr": "Son pelage est rayé de noir et de blanc.",
-          "pt": "A pelagem tem riscas pretas e brancas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It belongs to the horse family.",
-          "fr": "Il appartient à la famille du cheval.",
-          "pt": "Pertence à família do cavalo."
+          "en": "Its stripes seem mainly to confuse biting flies.",
+          "fr": "Ses rayures semblent surtout servir à dérouter les mouches piqueuses.",
+          "pt": "As suas riscas parecem servir sobretudo para confundir as moscas que picam."
         }
       },
       {
         "text": {
-          "en": "No two share the same pattern, and its stripes seem to put off biting flies.",
-          "fr": "Il n’y en a pas deux au motif identique, et ses rayures semblent repousser les mouches.",
-          "pt": "Não há dois com o mesmo padrão, e as riscas parecem afastar as moscas."
+          "en": "Unlike its cousin the horse, it has never been domesticated.",
+          "fr": "Contrairement à son cousin le cheval, il n’a jamais été domestiqué.",
+          "pt": "Ao contrário do primo cavalo, nunca foi domesticado."
+        }
+      },
+      {
+        "text": {
+          "en": "Each one’s pattern is unique, like a fingerprint.",
+          "fr": "Le motif de chacun est unique, comme une empreinte digitale.",
+          "pt": "O padrão de cada um é único, como uma impressão digital."
+        }
+      },
+      {
+        "text": {
+          "en": "It migrates in its thousands with the wildebeest across the Serengeti.",
+          "fr": "Il migre par milliers avec les gnous à travers le Serengeti.",
+          "pt": "Migra aos milhares com os gnus pelo Serengeti."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Africa’s striped wild horse, grazing in huge herds on the savannah.",
-          "fr": "Le cheval sauvage rayé d’Afrique, qui broute en grands troupeaux.",
-          "pt": "O cavalo selvagem às riscas de África, que pasta em grandes manadas."
+          "en": "Africa’s black-and-white striped wild horse, like Marty in Madagascar.",
+          "fr": "Le cheval sauvage d’Afrique rayé noir et blanc, comme Marty dans Madagascar.",
+          "pt": "O cavalo selvagem africano às riscas pretas e brancas, como o Marty de Madagáscar."
         }
       }
     ],
@@ -969,41 +930,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A big cat of the African savannah.",
-          "fr": "Un grand félin de la savane africaine.",
-          "pt": "Um grande felino da savana africana."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its coat is covered in black spots.",
-          "fr": "Son pelage est couvert de taches noires.",
-          "pt": "A pelagem está coberta de manchas pretas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Black ‘tear lines’ run from its eyes down to its mouth.",
-          "fr": "Des « larmes » noires coulent de ses yeux jusqu’à sa bouche.",
-          "pt": "Tem «lágrimas» pretas que descem dos olhos até à boca."
+          "en": "Its claws only half retract and grip the ground like spikes.",
+          "fr": "Ses griffes ne se rétractent qu’à moitié et lui servent de crampons.",
+          "pt": "As garras só recolhem em parte e servem-lhe de pitons."
         }
       },
       {
         "text": {
-          "en": "It hunts by day, and its claws never fully retract, like a sprinter’s spikes.",
-          "fr": "Il chasse de jour, et ses griffes ne se rétractent jamais tout à fait, comme des pointes de sprinteur.",
-          "pt": "Caça de dia, e as garras nunca recolhem por completo, como os pitons de um velocista."
+          "en": "It cannot roar: it chirps, almost like a bird.",
+          "fr": "Il ne rugit pas : il pépie, presque comme un oiseau.",
+          "pt": "Não ruge: chilreia, quase como um pássaro."
+        }
+      },
+      {
+        "text": {
+          "en": "Two black lines run like tears from its eyes to its mouth.",
+          "fr": "Deux lignes noires coulent comme des larmes de ses yeux à sa gueule.",
+          "pt": "Duas linhas pretas descem como lágrimas dos olhos até à boca."
+        }
+      },
+      {
+        "text": {
+          "en": "It hunts by day in a sprint, and tires after a few hundred metres.",
+          "fr": "Il chasse de jour en sprint, et s’essouffle après quelques centaines de mètres.",
+          "pt": "Caça de dia em corrida, e cansa-se ao fim de umas centenas de metros."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The fastest land animal, sprinting at over 100 km/h.",
-          "fr": "L’animal terrestre le plus rapide, à plus de 100 km/h en pointe.",
+          "en": "The fastest land animal, at over 100 km/h.",
+          "fr": "L’animal terrestre le plus rapide, à plus de 100 km/h.",
           "pt": "O animal terrestre mais rápido, a mais de 100 km/h."
         }
       }
@@ -1043,42 +1001,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A mammal that lives in the sea.",
-          "fr": "Un mammifère qui vit dans la mer.",
-          "pt": "Um mamífero que vive no mar."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It spends its whole life in the water, never hauling out onto land.",
-          "fr": "Il passe toute sa vie dans l’eau, sans jamais monter à terre.",
-          "pt": "Passa a vida inteira na água, sem nunca subir a terra."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It has a long, beak-like snout.",
-          "fr": "Il a un long museau en forme de bec.",
-          "pt": "Tem um focinho comprido em forma de bico."
+          "en": "Each one has a signature whistle that works as its name.",
+          "fr": "Chacun a un sifflement signature qui lui sert de prénom.",
+          "pt": "Cada um tem um assobio próprio que lhe serve de nome."
         }
       },
       {
         "text": {
-          "en": "It sleeps with one half of its brain at a time, and each has its own signature whistle.",
-          "fr": "Il dort avec une moitié du cerveau à la fois, et chacun a son propre sifflement.",
-          "pt": "Dorme com metade do cérebro de cada vez, e cada um tem o seu próprio assobio."
+          "en": "It sleeps one half of its brain at a time, so it keeps breathing.",
+          "fr": "Il dort une moitié du cerveau à la fois, pour continuer à respirer.",
+          "pt": "Dorme com metade do cérebro de cada vez, para continuar a respirar."
+        }
+      },
+      {
+        "text": {
+          "en": "It finds its prey by sending out clicks, using echolocation.",
+          "fr": "Il repère ses proies en émettant des clics, par écholocation.",
+          "pt": "Localiza as presas emitindo estalidos, por ecolocalização."
+        }
+      },
+      {
+        "text": {
+          "en": "A playful marine mammal, famed for its intelligence, that leaps out of the water.",
+          "fr": "Un mammifère marin joueur, réputé très intelligent, qui bondit hors de l’eau.",
+          "pt": "Um mamífero marinho brincalhão, famoso pela inteligência, que salta fora de água."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Flipper was one: a grey, ever-smiling sea mammal that loves to leap.",
-          "fr": "Flipper en était un : un mammifère marin gris, souriant, qui adore sauter.",
-          "pt": "O Flipper era um: um mamífero marinho cinzento, sorridente, que adora saltar."
+          "en": "The famous Flipper is one.",
+          "fr": "Le célèbre Flipper en est un.",
+          "pt": "O famoso Flipper é um."
         }
       }
     ],
@@ -1117,42 +1072,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A huge grey plant-eater of Africa.",
-          "fr": "Un énorme herbivore gris d’Afrique.",
-          "pt": "Um enorme herbívoro cinzento de África."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It has no horn on its face.",
-          "fr": "Il n’a aucune corne sur le visage.",
-          "pt": "Não tem nenhum corno na cara."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It spends its days in rivers and lakes and comes out at night to graze.",
-          "fr": "Il passe ses journées dans les fleuves et les lacs, et sort la nuit pour brouter.",
-          "pt": "Passa os dias em rios e lagos e sai à noite para pastar."
+          "en": "Its closest living relatives are whales and dolphins.",
+          "fr": "Ses plus proches parents vivants sont les baleines et les dauphins.",
+          "pt": "Os seus parentes vivos mais próximos são as baleias e os golfinhos."
         }
       },
       {
         "text": {
-          "en": "Its skin oozes a reddish fluid that acts as sunscreen, and it doesn’t really swim.",
-          "fr": "Sa peau suinte un liquide rougeâtre qui sert de crème solaire, et il ne nage pas vraiment.",
-          "pt": "A pele liberta um líquido avermelhado que serve de protetor solar, e não nada a sério."
+          "en": "Its skin oozes a reddish fluid that acts as sunscreen.",
+          "fr": "Sa peau sécrète un liquide rougeâtre qui lui sert de crème solaire.",
+          "pt": "A pele segrega um líquido avermelhado que lhe serve de protetor solar."
+        }
+      },
+      {
+        "text": {
+          "en": "It cannot swim: it walks and bounces along the riverbed.",
+          "fr": "Il ne sait pas nager : il marche et rebondit au fond de l’eau.",
+          "pt": "Não sabe nadar: caminha e salta no fundo da água."
+        }
+      },
+      {
+        "text": {
+          "en": "It spends the day in the water and comes out to graze at night.",
+          "fr": "Il passe la journée dans l’eau et sort brouter l’herbe la nuit.",
+          "pt": "Passa o dia dentro de água e sai à noite para pastar."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The Greeks’ ‘river horse’: a three-tonne African grazer with a gaping mouth.",
-          "fr": "Le « cheval du fleuve » des Grecs : un colosse africain à la gueule immense.",
-          "pt": "O «cavalo do rio» dos gregos: um colosso africano de boca enorme."
+          "en": "The huge African plant-eater with an enormous mouth, like Gloria in Madagascar.",
+          "fr": "L’énorme herbivore africain à la gueule immense, comme Gloria dans Madagascar.",
+          "pt": "O enorme herbívoro africano de boca imensa, como a Glória de Madagáscar."
         }
       }
     ],
@@ -1191,42 +1143,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A desert animal of Africa or Asia.",
-          "fr": "Un animal du désert, en Afrique ou en Asie.",
-          "pt": "Um animal do deserto, em África ou na Ásia."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "People tamed it long ago to carry loads and riders.",
-          "fr": "L’homme l’a domestiqué il y a longtemps pour porter charges et cavaliers.",
-          "pt": "O homem domesticou-o há muito para levar cargas e cavaleiros."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It has just one hump.",
-          "fr": "Il n’a qu’une seule bosse.",
-          "pt": "Tem uma só bossa."
+          "en": "Australia has hundreds of thousands running wild, descended from imported animals.",
+          "fr": "L’Australie en compte des centaines de milliers à l’état sauvage, venus d’animaux importés.",
+          "pt": "A Austrália tem centenas de milhares em estado selvagem, descendentes de animais importados."
         }
       },
       {
         "text": {
-          "en": "It can drink over 100 litres in about ten minutes, and its hump stores fat, not water.",
-          "fr": "Il peut boire plus de 100 litres en dix minutes, et sa bosse stocke de la graisse, pas de l’eau.",
-          "pt": "Consegue beber mais de 100 litros em dez minutos, e a bossa guarda gordura, não água."
+          "en": "Its body temperature can swing by six degrees in a day to save water.",
+          "fr": "Sa température peut varier de six degrés dans la journée pour économiser l’eau.",
+          "pt": "A sua temperatura pode variar seis graus num dia para poupar água."
+        }
+      },
+      {
+        "text": {
+          "en": "For centuries it has carried the caravans of the Sahara and Arabia.",
+          "fr": "Il porte depuis des siècles les caravanes du Sahara et d’Arabie.",
+          "pt": "Há séculos que transporta as caravanas do Sara e da Arábia."
+        }
+      },
+      {
+        "text": {
+          "en": "In the Gulf’s camel races, it runs with a robot jockey on its back.",
+          "fr": "Dans les courses de chameaux du Golfe, il galope avec un jockey-robot sur le dos.",
+          "pt": "Nas corridas de camelos do Golfo, galopa com um jóquei-robô no dorso."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The ‘ship of the desert’ of the Sahara and Arabia.",
-          "fr": "Le « vaisseau du désert » du Sahara et de l’Arabie.",
-          "pt": "O «navio do deserto» do Sara e da Arábia."
+          "en": "The camel with a single hump.",
+          "fr": "Le chameau à une seule bosse.",
+          "pt": "O camelo de uma só bossa."
         }
       }
     ],
@@ -1265,42 +1214,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A fish whose skeleton is made of cartilage, not bone.",
-          "fr": "Un poisson dont le squelette est en cartilage, pas en os.",
-          "pt": "Um peixe cujo esqueleto é de cartilagem, não de osso."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A hunter with rows of big, sharp teeth.",
-          "fr": "Un chasseur aux rangées de grandes dents acérées.",
-          "pt": "Um caçador com filas de dentes grandes e afiados."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its snout is a pointed cone.",
-          "fr": "Son museau forme un cône pointu.",
-          "pt": "O focinho é um cone pontiagudo."
+          "en": "A female named Nicole swam from South Africa to Australia and back in about nine months.",
+          "fr": "Une femelle, Nicole, a nagé de l’Afrique du Sud à l’Australie et retour en neuf mois environ.",
+          "pt": "Uma fêmea, Nicole, nadou da África do Sul à Austrália e voltou em cerca de nove meses."
         }
       },
       {
         "text": {
-          "en": "It must keep swimming to breathe, and grows new teeth all its life.",
-          "fr": "Il doit nager sans cesse pour respirer, et ses dents repoussent toute sa vie.",
-          "pt": "Tem de nadar sempre para respirar, e os dentes crescem-lhe a vida toda."
+          "en": "Orcas hunt it to eat its liver.",
+          "fr": "Des orques le chassent pour lui dévorer le foie.",
+          "pt": "As orcas caçam-no para lhe comer o fígado."
+        }
+      },
+      {
+        "text": {
+          "en": "It leaps clear of the water to strike seals off South Africa.",
+          "fr": "Il bondit hors de l’eau pour attaquer les otaries au large de l’Afrique du Sud.",
+          "pt": "Salta fora de água para atacar as focas ao largo da África do Sul."
+        }
+      },
+      {
+        "text": {
+          "en": "The fish behind the most recorded attacks on humans.",
+          "fr": "Le poisson responsable du plus grand nombre d’attaques recensées sur l’homme.",
+          "pt": "O peixe responsável pelo maior número de ataques registados a pessoas."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The villain of Jaws, the largest predatory fish on Earth.",
-          "fr": "Le monstre des Dents de la mer, le plus grand poisson prédateur.",
-          "pt": "O vilão do filme de Spielberg de 1975, o maior peixe predador do mundo."
+          "en": "The predator of Spielberg’s Jaws.",
+          "fr": "Le prédateur des Dents de la mer, de Spielberg.",
+          "pt": "O monstro do filme de Spielberg de 1975, com música de John Williams."
         }
       }
     ],
@@ -1339,42 +1285,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A reptile that lives in trees.",
-          "fr": "Un reptile qui vit dans les arbres.",
-          "pt": "Um réptil que vive nas árvores."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its eyes swivel independently, each looking its own way.",
-          "fr": "Ses yeux pivotent chacun de leur côté, indépendamment.",
-          "pt": "Os olhos rodam de forma independente, cada um para o seu lado."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It catches insects by firing out a tongue longer than its body.",
-          "fr": "Il attrape les insectes en projetant une langue plus longue que son corps.",
-          "pt": "Apanha insetos disparando uma língua mais comprida do que o corpo."
+          "en": "Nearly half of its species live in Madagascar.",
+          "fr": "Près de la moitié de ses espèces vivent à Madagascar.",
+          "pt": "Quase metade das suas espécies vive em Madagáscar."
         }
       },
       {
         "text": {
-          "en": "It changes colour mostly to show its mood or warm up, not to hide.",
-          "fr": "Il change de couleur surtout pour montrer son humeur ou se réchauffer, pas pour se cacher.",
-          "pt": "Muda de cor sobretudo para mostrar o humor ou aquecer, não para se esconder."
+          "en": "Its toes are fused into two bundles that grip branches like tongs.",
+          "fr": "Ses doigts soudés en deux groupes forment des pinces pour agripper les branches.",
+          "pt": "Os dedos fundidos em dois grupos formam pinças para agarrar os ramos."
+        }
+      },
+      {
+        "text": {
+          "en": "Each of its eyes moves on its own, independently.",
+          "fr": "Ses yeux bougent chacun de leur côté, indépendamment.",
+          "pt": "Cada um dos olhos mexe-se para seu lado, de forma independente."
+        }
+      },
+      {
+        "text": {
+          "en": "Its sticky tongue shoots out farther than its own body length.",
+          "fr": "Sa langue collante jaillit à plus d’une fois la longueur de son corps.",
+          "pt": "A língua pegajosa dispara a mais do que o comprimento do corpo."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The colour-changing lizard, many of them from Madagascar.",
-          "fr": "Le lézard qui change de couleur, souvent originaire de Madagascar.",
-          "pt": "O lagarto que muda de cor, muitos deles de Madagáscar."
+          "en": "The lizard that changes colour, like Pascal in Tangled.",
+          "fr": "Le lézard qui change de couleur, comme Pascal dans Raiponce.",
+          "pt": "O lagarto que muda de cor, como o Pascal de Entrelaçados."
         }
       }
     ],
@@ -1413,42 +1356,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A mammal found wild in Europe.",
-          "fr": "Un mammifère qui vit à l’état sauvage en Europe.",
-          "pt": "Um mamífero que vive em estado selvagem na Europa."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its back is covered in spines.",
-          "fr": "Son dos est couvert de piquants.",
-          "pt": "Tem o dorso coberto de espinhos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It rolls into a tight ball when threatened.",
-          "fr": "Il se roule en boule serrée quand il se sent menacé.",
-          "pt": "Enrola-se numa bola apertada quando se sente ameaçado."
+          "en": "It smears its spines with its own frothy spit, and nobody is quite sure why.",
+          "fr": "Il s’enduit les piquants de sa propre salive mousseuse, sans qu’on sache vraiment pourquoi.",
+          "pt": "Unta os espinhos com a própria saliva espumosa, sem se saber bem porquê."
         }
       },
       {
         "text": {
-          "en": "It carries 5,000 to 7,000 spines and sleeps through the winter.",
-          "fr": "Il porte de 5 000 à 7 000 piquants et hiberne tout l’hiver.",
-          "pt": "Tem entre 5000 e 7000 espinhos e hiberna durante o inverno."
+          "en": "It is partly resistant to adder venom.",
+          "fr": "Il résiste en partie au venin de la vipère.",
+          "pt": "Resiste em parte ao veneno da víbora."
+        }
+      },
+      {
+        "text": {
+          "en": "Gardeners love it: it eats slugs and insects at night.",
+          "fr": "Les jardiniers l’aiment : il mange limaces et insectes la nuit.",
+          "pt": "Os jardineiros gostam dele: come lesmas e insetos à noite."
+        }
+      },
+      {
+        "text": {
+          "en": "It hibernates in winter, curled up under a pile of leaves.",
+          "fr": "Il hiberne l’hiver, roulé en boule sous un tas de feuilles.",
+          "pt": "Hiberna no inverno, enrolado num monte de folhas."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Sonic is one: a little spiny ball snuffling through gardens at night.",
-          "fr": "Sonic en est un : une petite boule piquante qui fouine dans les jardins la nuit.",
-          "pt": "O Sonic é um: uma bolinha de espinhos que fuça nos jardins à noite."
+          "en": "The small spiny mammal that rolls into a ball, like Sonic.",
+          "fr": "Le petit mammifère couvert de piquants qui se roule en boule, comme Sonic.",
+          "pt": "O pequeno mamífero coberto de espinhos que se enrola numa bola, como o Sonic."
         }
       }
     ],
@@ -1487,42 +1427,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An ape: a primate with no tail.",
-          "fr": "Un grand singe : un primate sans queue.",
-          "pt": "Um grande símio: um primata sem cauda."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives in Africa.",
-          "fr": "Il vit en Afrique.",
-          "pt": "Vive em África."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Adult males can weigh over 150 kg.",
-          "fr": "Les mâles adultes peuvent dépasser 150 kg.",
-          "pt": "Os machos adultos podem passar dos 150 kg."
+          "en": "Dian Fossey devoted her life to its mountain subspecies in Rwanda.",
+          "fr": "Dian Fossey a consacré sa vie à sa sous-espèce des montagnes du Rwanda.",
+          "pt": "Dian Fossey dedicou a vida à sua subespécie das montanhas do Ruanda."
         }
       },
       {
         "text": {
-          "en": "Older males grow a saddle of silver hair, and it walks on its knuckles.",
-          "fr": "Les vieux mâles ont le dos argenté, et il marche en appui sur les phalanges.",
-          "pt": "Os machos mais velhos ganham o dorso prateado, e anda apoiado nos nós dos dedos."
+          "en": "Koko, a female of its species, communicated in sign language.",
+          "fr": "Koko, une femelle de son espèce, communiquait en langue des signes.",
+          "pt": "A Koko, uma fêmea da sua espécie, comunicava em língua gestual."
+        }
+      },
+      {
+        "text": {
+          "en": "The dominant male is known by his silver back.",
+          "fr": "Le mâle dominant se reconnaît à son dos argenté.",
+          "pt": "O macho dominante reconhece-se pelo dorso prateado."
+        }
+      },
+      {
+        "text": {
+          "en": "The largest of the primates, the one that beats its chest.",
+          "fr": "Le plus grand des primates, qui se frappe la poitrine.",
+          "pt": "O maior dos primatas, que bate no peito."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "King Kong’s kind: the biggest ape, drumming on its chest.",
-          "fr": "L’espèce de King Kong : le plus grand des singes, qui se frappe la poitrine.",
-          "pt": "A espécie do King Kong: o maior dos símios, que bate no peito."
+          "en": "King Kong is a giant one.",
+          "fr": "King Kong en est un, géant.",
+          "pt": "O King Kong é um, gigante."
         }
       }
     ],
@@ -1561,42 +1498,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A wild member of the dog family from the Northern Hemisphere.",
-          "fr": "Un canidé sauvage de l’hémisphère Nord.",
-          "pt": "Um canídeo selvagem do hemisfério norte."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It hunts in packs.",
-          "fr": "Il chasse en meute.",
-          "pt": "Caça em grupo."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It roams Europe and Asia as well as North America.",
-          "fr": "Il vit en Europe et en Asie comme en Amérique du Nord.",
-          "pt": "Vive na Europa e na Ásia, tal como na América do Norte."
+          "en": "Bringing it back to Yellowstone in 1995 reshaped the park’s whole ecosystem.",
+          "fr": "Sa réintroduction à Yellowstone en 1995 a transformé tout l’écosystème du parc.",
+          "pt": "A sua reintrodução em Yellowstone, em 1995, transformou todo o ecossistema do parque."
         }
       },
       {
         "text": {
-          "en": "Every dog on Earth descends from it, and it howls to rally its pack.",
-          "fr": "Tous les chiens descendent de lui, et il hurle pour rassembler sa meute.",
-          "pt": "Todos os cães descendem dele, e uiva para reunir o grupo."
+          "en": "Every domestic dog descends from it.",
+          "fr": "Tous les chiens domestiques descendent de lui.",
+          "pt": "Todos os cães domésticos descendem dele."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives in a pack led by a breeding pair.",
+          "fr": "Il vit en meute menée par un couple reproducteur.",
+          "pt": "Vive numa alcateia liderada por um casal reprodutor."
+        }
+      },
+      {
+        "text": {
+          "en": "Romulus and Remus were suckled by a female of its kind.",
+          "fr": "Romulus et Rémus ont été allaités par une femelle de son espèce.",
+          "pt": "Rómulo e Remo foram amamentados por uma fêmea da sua espécie."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The big bad villain of Little Red Riding Hood.",
-          "fr": "Le grand méchant du Petit Chaperon rouge.",
-          "pt": "O mau da história do Capuchinho Vermelho."
+          "en": "It howls at the moon and gobbles up Little Red Riding Hood.",
+          "fr": "Il hurle à la lune et dévore le Petit Chaperon rouge.",
+          "pt": "Uiva à lua e come o Capuchinho Vermelho."
         }
       }
     ],
@@ -1635,42 +1569,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A bird that cannot fly.",
-          "fr": "Un oiseau qui ne sait pas voler.",
-          "pt": "Uma ave que não consegue voar."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives on dry land and never goes to sea.",
-          "fr": "Il vit sur la terre ferme et ne va jamais en mer.",
-          "pt": "Vive em terra firme e nunca vai ao mar."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It lives wild in Africa.",
-          "fr": "Il vit à l’état sauvage en Afrique.",
-          "pt": "Vive em estado selvagem em África."
+          "en": "The only bird with just two toes on each foot.",
+          "fr": "Le seul oiseau qui n’a que deux doigts à chaque patte.",
+          "pt": "A única ave com só dois dedos em cada pata."
         }
       },
       {
         "text": {
-          "en": "It lays the biggest egg of any living bird, and has just two toes on each foot.",
-          "fr": "Il pond le plus gros œuf de tous les oiseaux vivants, et n’a que deux doigts par patte.",
-          "pt": "Põe o maior ovo de todas as aves vivas e tem só dois dedos em cada pata."
+          "en": "Its eye is bigger than its brain.",
+          "fr": "Son œil est plus gros que son cerveau.",
+          "pt": "O seu olho é maior do que o cérebro."
+        }
+      },
+      {
+        "text": {
+          "en": "It lays the largest egg of any living animal.",
+          "fr": "Le plus gros œuf du monde vivant est le sien.",
+          "pt": "Põe o maior ovo de todos os animais vivos."
+        }
+      },
+      {
+        "text": {
+          "en": "The world’s biggest bird, unable to fly but very fast on foot.",
+          "fr": "Le plus grand oiseau du monde, incapable de voler mais très rapide à la course.",
+          "pt": "A maior ave do mundo, incapaz de voar mas muito rápida a correr."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The largest living bird, up to 2.7 m tall and running at 70 km/h.",
-          "fr": "Le plus grand oiseau vivant, jusqu’à 2,7 m, qui court à 70 km/h.",
-          "pt": "A maior ave viva, até 2,7 m de altura, a correr a 70 km/h."
+          "en": "The giant African bird said to bury its head in the sand.",
+          "fr": "L’oiseau géant d’Afrique qui, dit-on, cache sa tête dans le sable.",
+          "pt": "A ave gigante de África que, diz-se, esconde a cabeça na areia."
         }
       }
     ],
@@ -1709,42 +1640,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "It lives in the rainforests of Central and South America.",
-          "fr": "Il vit dans les forêts tropicales d’Amérique centrale et du Sud.",
-          "pt": "Vive nas florestas tropicais da América Central e do Sul."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It moves very slowly.",
-          "fr": "Il se déplace très lentement.",
-          "pt": "Move-se muito devagar."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It spends almost its whole life hanging upside down in trees.",
-          "fr": "Il passe presque toute sa vie suspendu la tête en bas dans les arbres.",
-          "pt": "Passa quase a vida inteira pendurado de cabeça para baixo nas árvores."
+          "en": "Green algae grow in its fur and camouflage it.",
+          "fr": "Des algues vertes poussent dans son pelage et le camouflent.",
+          "pt": "Crescem algas verdes no seu pelo, que o camuflam."
         }
       },
       {
         "text": {
-          "en": "Algae grow in its fur, and it climbs down only about once a week to relieve itself.",
-          "fr": "Des algues poussent dans sa fourrure, et il ne descend qu’une fois par semaine pour faire ses besoins.",
-          "pt": "Crescem algas no pelo, e só desce cerca de uma vez por semana para fazer as necessidades."
+          "en": "It climbs down from its tree only about once a week, to relieve itself.",
+          "fr": "Il ne descend de son arbre qu’environ une fois par semaine, pour faire ses besoins.",
+          "pt": "Só desce da árvore cerca de uma vez por semana, para fazer as necessidades."
+        }
+      },
+      {
+        "text": {
+          "en": "It digests so slowly that one meal can take it weeks.",
+          "fr": "Il digère si lentement qu’un repas peut lui prendre des semaines.",
+          "pt": "Digere tão devagar que uma refeição pode levar semanas."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives hanging upside down in the forests of tropical America.",
+          "fr": "Il vit suspendu la tête en bas dans les forêts d’Amérique tropicale.",
+          "pt": "Vive pendurado de cabeça para baixo nas florestas da América tropical."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The slowest mammal on Earth, dangling from branches by long curved claws.",
-          "fr": "Le mammifère le plus lent du monde, accroché aux branches par de longues griffes.",
-          "pt": "O mamífero mais lento do mundo, pendurado nos ramos por garras compridas."
+          "en": "The slowest mammal on Earth, like Flash in Zootopia.",
+          "fr": "Le mammifère le plus lent du monde, comme Flash dans Zootopie.",
+          "pt": "O mamífero mais lento do mundo, como o Flash de Zootrópolis."
         }
       }
     ],
@@ -1783,42 +1711,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An Australian mammal.",
-          "fr": "Un mammifère d’Australie.",
-          "pt": "Um mamífero da Austrália."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lays eggs.",
-          "fr": "Il pond des œufs.",
-          "pt": "Põe ovos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It hunts underwater in rivers, with its eyes shut.",
-          "fr": "Il chasse sous l’eau dans les rivières, les yeux fermés.",
-          "pt": "Caça debaixo de água nos rios, de olhos fechados."
+          "en": "Its bill senses the electric fields of its prey underwater.",
+          "fr": "Son bec capte sous l’eau les champs électriques de ses proies.",
+          "pt": "O seu bico deteta debaixo de água os campos elétricos das presas."
         }
       },
       {
         "text": {
-          "en": "The male has a venomous spur on each hind ankle.",
-          "fr": "Le mâle porte un éperon venimeux à chaque cheville arrière.",
-          "pt": "O macho tem um esporão venenoso em cada tornozelo traseiro."
+          "en": "The male carries a venomous spur on its hind legs.",
+          "fr": "Le mâle porte un ergot venimeux sur les pattes arrière.",
+          "pt": "O macho tem um esporão venenoso nas patas traseiras."
+        }
+      },
+      {
+        "text": {
+          "en": "The first European naturalists thought it was a hoax stitched together.",
+          "fr": "Les premiers naturalistes européens ont cru à un canular cousu de toutes pièces.",
+          "pt": "Os primeiros naturalistas europeus julgaram que era uma fraude cosida à mão."
+        }
+      },
+      {
+        "text": {
+          "en": "An egg-laying mammal that swims in Australia’s rivers.",
+          "fr": "Mammifère qui pond des œufs, il nage dans les rivières d’Australie.",
+          "pt": "Mamífero que põe ovos e nada nos rios da Austrália."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A furry mammal with a duck’s bill and a beaver’s tail.",
-          "fr": "Un mammifère à fourrure avec un bec de canard et une queue de castor.",
-          "pt": "Um mamífero peludo com bico de pato e cauda de castor."
+          "en": "A duck’s bill and a beaver’s tail, like Perry in Phineas and Ferb.",
+          "fr": "Bec de canard et queue de castor, comme Perry dans Phinéas et Ferb.",
+          "pt": "Bico de pato e cauda de castor, como o Perry de Phineas e Ferb."
         }
       }
     ],
@@ -1857,42 +1782,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An amphibian.",
-          "fr": "Un amphibien.",
-          "pt": "Um anfíbio."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It keeps its tail as an adult.",
-          "fr": "Il garde sa queue à l’âge adulte.",
-          "pt": "Mantém a cauda em adulto."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It never leaves the water and keeps its feathery gills all its life.",
-          "fr": "Il ne quitte jamais l’eau et garde ses branchies en plumeau toute sa vie.",
-          "pt": "Nunca sai da água e mantém as guelras em penacho a vida toda."
+          "en": "It keeps its larval features for life and breeds that way: neoteny.",
+          "fr": "Il garde ses traits de larve toute sa vie et se reproduit ainsi : c’est la néoténie.",
+          "pt": "Mantém as feições de larva a vida toda e reproduz-se assim: é a neotenia."
         }
       },
       {
         "text": {
-          "en": "It can regrow a lost leg, and even parts of its heart and brain.",
-          "fr": "Il peut faire repousser une patte perdue, et même des morceaux de cœur et de cerveau.",
-          "pt": "Consegue regenerar uma pata perdida, e até partes do coração e do cérebro."
+          "en": "It can regrow a leg, and even parts of its heart and brain.",
+          "fr": "Il peut faire repousser une patte, et même des morceaux de cœur et de cerveau.",
+          "pt": "Consegue regenerar uma pata, e até partes do coração e do cérebro."
+        }
+      },
+      {
+        "text": {
+          "en": "In the wild it survives only in the canals of Xochimilco, in Mexico City.",
+          "fr": "À l’état sauvage, il ne survit plus que dans les canaux de Xochimilco, à Mexico.",
+          "pt": "Na natureza, só sobrevive nos canais de Xochimilco, na Cidade do México."
+        }
+      },
+      {
+        "text": {
+          "en": "Its feathery gills circle its head like a crown.",
+          "fr": "Ses branchies en plumeau entourent sa tête comme une couronne.",
+          "pt": "As guelras em penacho rodeiam-lhe a cabeça como uma coroa."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A smiling pink salamander from the canals of Mexico City.",
-          "fr": "Une salamandre rose et souriante des canaux de Mexico.",
-          "pt": "Uma salamandra cor-de-rosa e sorridente dos canais da Cidade do México."
+          "en": "The smiling pink salamander that became a Minecraft star.",
+          "fr": "La salamandre rose et souriante, devenue star de Minecraft.",
+          "pt": "A salamandra cor-de-rosa e sorridente que virou estrela do Minecraft."
         }
       }
     ],
@@ -1931,42 +1853,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "It lives in icy Arctic waters.",
-          "fr": "Il vit dans les eaux glacées de l’Arctique.",
-          "pt": "Vive nas águas geladas do Ártico."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A toothed whale that never comes out onto land.",
-          "fr": "Un cétacé à dents qui ne monte jamais à terre.",
-          "pt": "Um cetáceo com dentes que nunca sobe a terra."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its grey skin is mottled with dark spots.",
-          "fr": "Sa peau grise est marbrée de taches sombres.",
-          "pt": "A pele cinzenta é salpicada de manchas escuras."
+          "en": "Its closest relative is the beluga.",
+          "fr": "Son plus proche parent est le béluga.",
+          "pt": "O seu parente mais próximo é a beluga."
         }
       },
       {
         "text": {
-          "en": "It dives deeper than 1,500 m, and its tusk is a tooth packed with nerve endings.",
-          "fr": "Il plonge à plus de 1 500 m, et sa défense est une dent bourrée de terminaisons nerveuses.",
-          "pt": "Mergulha a mais de 1500 m, e a presa é um dente cheio de terminações nervosas."
+          "en": "It dives deeper than 1,500 metres beneath the Arctic ice.",
+          "fr": "Il plonge à plus de 1 500 mètres sous la banquise arctique.",
+          "pt": "Mergulha a mais de 1500 metros sob o gelo do Ártico."
+        }
+      },
+      {
+        "text": {
+          "en": "In the Middle Ages, its tusk was sold as unicorn horn.",
+          "fr": "Au Moyen Âge, sa défense se vendait comme corne de licorne.",
+          "pt": "Na Idade Média, a sua presa vendia-se como chifre de unicórnio."
+        }
+      },
+      {
+        "text": {
+          "en": "The male grows a spiral tooth that can top two metres.",
+          "fr": "Le mâle porte une dent en spirale qui peut dépasser deux mètres.",
+          "pt": "O macho tem um dente em espiral que pode passar dos dois metros."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The unicorn of the sea, with one long spiral tusk.",
-          "fr": "La licorne des mers, avec sa longue défense en spirale.",
-          "pt": "O unicórnio do mar, com uma longa presa em espiral."
+          "en": "The “unicorn of the sea”.",
+          "fr": "La « licorne des mers ».",
+          "pt": "O «unicórnio do mar»."
         }
       }
     ],
@@ -2005,42 +1924,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A big lizard.",
-          "fr": "Un grand lézard.",
-          "pt": "Um grande lagarto."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A meat-eater.",
-          "fr": "Un carnivore.",
-          "pt": "Um carnívoro."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It lives only on a handful of Indonesian islands.",
-          "fr": "Il ne vit que sur une poignée d’îles indonésiennes.",
-          "pt": "Só vive num punhado de ilhas da Indonésia."
+          "en": "The female can lay viable eggs with no male, by parthenogenesis.",
+          "fr": "La femelle peut pondre des œufs viables sans mâle, par parthénogenèse.",
+          "pt": "A fêmea pode pôr ovos viáveis sem macho, por partenogénese."
         }
       },
       {
         "text": {
-          "en": "Its bite delivers venom, and a female can lay fertile eggs with no male.",
-          "fr": "Sa morsure injecte du venin, et une femelle peut pondre des œufs viables sans mâle.",
-          "pt": "A mordida injeta veneno, e uma fêmea pode pôr ovos viáveis sem macho."
+          "en": "Its bite delivers venom that stops blood from clotting.",
+          "fr": "Sa morsure injecte un venin qui empêche le sang de coaguler.",
+          "pt": "A sua mordida injeta um veneno que impede o sangue de coagular."
+        }
+      },
+      {
+        "text": {
+          "en": "In the wild it lives only on a few Indonesian islands.",
+          "fr": "Il ne vit à l’état sauvage que sur quelques îles d’Indonésie.",
+          "pt": "Na natureza, só vive em algumas ilhas da Indonésia."
+        }
+      },
+      {
+        "text": {
+          "en": "The largest lizard in the world, up to three metres long.",
+          "fr": "Le plus grand lézard du monde, jusqu’à trois mètres.",
+          "pt": "O maior lagarto do mundo, até três metros."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The largest lizard on Earth, up to 3 m long.",
-          "fr": "Le plus grand lézard du monde, jusqu’à 3 m de long.",
-          "pt": "O maior lagarto do mundo, até 3 m de comprimento."
+          "en": "The giant monitor lizard named after a fire-breathing beast of legend.",
+          "fr": "Le varan géant qui porte le nom d’une créature de légende cracheuse de feu.",
+          "pt": "O varano gigante com o nome de uma criatura lendária que cospe fogo."
         }
       }
     ],
@@ -2079,42 +1995,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A mammal that lives in the sea.",
-          "fr": "Un mammifère qui vit dans la mer.",
-          "pt": "Um mamífero que vive no mar."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "On land, it walks on all four limbs.",
-          "fr": "À terre, il marche sur ses quatre membres.",
-          "pt": "Em terra, anda sobre os quatro membros."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It floats on its back to eat.",
-          "fr": "Il flotte sur le dos pour manger.",
-          "pt": "Flutua de costas para comer."
+          "en": "Its fur is the densest in the whole animal kingdom.",
+          "fr": "Sa fourrure est la plus dense de tout le règne animal.",
+          "pt": "O seu pelo é o mais denso de todo o reino animal."
         }
       },
       {
         "text": {
-          "en": "It has the densest fur of any animal, and holds paws with others while it sleeps.",
-          "fr": "Il a la fourrure la plus dense du monde animal, et se tient la patte avec d’autres en dormant.",
-          "pt": "Tem o pelo mais denso do reino animal, e dorme de patas dadas com outros."
+          "en": "A fold of skin under each foreleg serves as a pocket for food.",
+          "fr": "Un repli de peau sous chaque patte avant lui sert de poche à provisions.",
+          "pt": "Uma prega de pele debaixo de cada pata dianteira serve-lhe de bolso."
+        }
+      },
+      {
+        "text": {
+          "en": "It wraps itself in giant kelp forests so it does not drift away.",
+          "fr": "Ce mammifère s’enroule dans les forêts d’algues géantes pour ne pas dériver.",
+          "pt": "Enrola-se nas florestas de algas gigantes para não ir à deriva."
+        }
+      },
+      {
+        "text": {
+          "en": "Floating on its back, it cracks shells on a stone resting on its belly.",
+          "fr": "Flottant sur le dos, ce mammifère casse les coquillages sur une pierre posée sur son ventre.",
+          "pt": "A boiar de costas, parte as conchas numa pedra pousada na barriga."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A Pacific swimmer that cracks shellfish on a stone balanced on its belly.",
-          "fr": "Un nageur du Pacifique qui casse ses coquillages sur une pierre posée sur son ventre.",
-          "pt": "Um nadador do Pacífico que parte marisco numa pedra pousada na barriga."
+          "en": "The marine weasel cousin that sleeps on its back holding a neighbour’s paw.",
+          "fr": "Le mustélidé marin qui dort sur le dos en tenant la patte de son voisin.",
+          "pt": "O mustelídeo marinho que dorme de costas de mão dada com o vizinho."
         }
       }
     ],
@@ -2153,42 +2066,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An Australian marsupial.",
-          "fr": "Un marsupial d’Australie.",
-          "pt": "Um marsupial da Austrália."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A meat-eater.",
-          "fr": "Un carnivore.",
-          "pt": "Um carnívoro."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It still lives in the wild today.",
-          "fr": "Il vit encore à l’état sauvage aujourd’hui.",
-          "pt": "Ainda hoje vive em estado selvagem."
+          "en": "A contagious cancer, spread by bites, has ravaged its species.",
+          "fr": "Un cancer contagieux, transmis par morsure, a décimé son espèce.",
+          "pt": "Um cancro contagioso, transmitido pela mordida, dizimou a sua espécie."
         }
       },
       {
         "text": {
-          "en": "It has one of the strongest bites for its size, and screeches fiercely at night.",
-          "fr": "Il a l’une des morsures les plus puissantes pour sa taille, et pousse des cris terribles la nuit.",
-          "pt": "Tem uma das mordidas mais fortes para o seu tamanho, e solta guinchos terríveis à noite."
+          "en": "Its bite is one of the strongest in the world for its size.",
+          "fr": "Sa morsure est l’une des plus puissantes du monde pour sa taille.",
+          "pt": "A sua mordida é das mais fortes do mundo para o seu tamanho."
+        }
+      },
+      {
+        "text": {
+          "en": "The largest carnivorous marsupial still alive.",
+          "fr": "Le plus grand marsupial carnivore encore vivant.",
+          "pt": "O maior marsupial carnívoro ainda vivo."
+        }
+      },
+      {
+        "text": {
+          "en": "It screeches terrifyingly at night and eats everything, bones included.",
+          "fr": "Il pousse des cris terrifiants la nuit et dévore tout, os compris.",
+          "pt": "Solta guinchos assustadores à noite e come tudo, ossos incluídos."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Taz, the spinning tornado of the Looney Tunes, is one.",
-          "fr": "Taz, la tornade tourbillonnante des Looney Tunes, en est un.",
-          "pt": "O Taz, o tornado rodopiante dos Looney Tunes, é um."
+          "en": "Taz, the Looney Tunes whirlwind, is one.",
+          "fr": "Taz, le tourbillon des Looney Tunes, en est un.",
+          "pt": "O Taz, o furacão dos Looney Tunes, é um."
         }
       }
     ],
@@ -2227,42 +2137,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An African mammal that shelters in burrows.",
-          "fr": "Un mammifère africain qui s’abrite dans des terriers.",
-          "pt": "Um mamífero africano que se abriga em tocas."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives in large family groups.",
-          "fr": "Il vit en grands groupes familiaux.",
-          "pt": "Vive em grandes grupos familiares."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "An adult weighs less than a kilo.",
-          "fr": "Un adulte pèse moins d’un kilo.",
-          "pt": "Um adulto pesa menos de um quilo."
+          "en": "Adults teach their young to eat scorpions, first served with the sting removed.",
+          "fr": "Les adultes apprennent aux petits à manger des scorpions, d’abord privés de dard.",
+          "pt": "Os adultos ensinam as crias a comer escorpiões, primeiro já sem ferrão."
         }
       },
       {
         "text": {
-          "en": "While the group feeds, one stands guard on its hind legs, ready to bark an alarm.",
-          "fr": "Pendant que le groupe mange, l’un d’eux monte la garde debout, prêt à donner l’alerte.",
-          "pt": "Enquanto o grupo come, um deles fica de sentinela em pé, pronto a dar o alarme."
+          "en": "A small mongoose of the Kalahari desert.",
+          "fr": "Une petite mangouste du désert du Kalahari.",
+          "pt": "Um pequeno mangusto do deserto do Kalahari."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives in a gang where a sentry calls out when a bird of prey comes.",
+          "fr": "Il vit en bande, où une sentinelle crie à l’approche d’un rapace.",
+          "pt": "Vive em grupo, onde uma sentinela grita quando se aproxima uma ave de rapina."
+        }
+      },
+      {
+        "text": {
+          "en": "It stands guard upright on its hind legs.",
+          "fr": "Il monte la garde dressé sur ses pattes arrière.",
+          "pt": "Faz de sentinela de pé nas patas traseiras."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Timon in The Lion King is one.",
-          "fr": "Timon, dans Le Roi lion, en est un.",
-          "pt": "O Timon, de O Rei Leão, é um."
+          "en": "Timon, Pumbaa’s friend in The Lion King, is one.",
+          "fr": "Timon, l’ami de Pumbaa dans Le Roi lion, en est un.",
+          "pt": "O Timon, amigo do Pumba em O Rei Leão, é um."
         }
       }
     ],
@@ -2301,42 +2208,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A butterfly.",
-          "fr": "Un papillon.",
-          "pt": "Uma borboleta."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives in the Americas.",
-          "fr": "Il vit sur le continent américain.",
-          "pt": "Vive no continente americano."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its wings are orange with black veins.",
-          "fr": "Ses ailes sont orange, veinées de noir.",
-          "pt": "As asas são cor de laranja com nervuras pretas."
+          "en": "Its caterpillar eats milkweed and keeps its poison.",
+          "fr": "Sa chenille mange de l’asclépiade et en garde le poison.",
+          "pt": "A sua lagarta come asclépias e guarda o veneno delas."
         }
       },
       {
         "text": {
-          "en": "Each autumn it flies up to 4,500 km to winter in the mountain forests of Mexico.",
-          "fr": "Chaque automne, il parcourt jusqu’à 4 500 km pour hiverner dans les forêts de montagne du Mexique.",
-          "pt": "Todos os outonos voa até 4500 km para passar o inverno nas florestas de montanha do México."
+          "en": "The viceroy butterfly wears almost the same colours.",
+          "fr": "Le papillon vice-roi arbore presque les mêmes couleurs que lui.",
+          "pt": "A borboleta vice-rei exibe quase as mesmas cores."
+        }
+      },
+      {
+        "text": {
+          "en": "It steers by the sun on a migration of more than 4,000 km.",
+          "fr": "Il se guide au soleil sur une migration de plus de 4 000 km.",
+          "pt": "Orienta-se pelo sol numa migração de mais de 4000 km."
+        }
+      },
+      {
+        "text": {
+          "en": "Millions spend the winter clustered on fir trees in Mexico’s mountains.",
+          "fr": "Des millions hivernent agglutinés sur les sapins des montagnes du Mexique.",
+          "pt": "Milhões passam o inverno amontoados nos abetos das montanhas do México."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The orange-and-black butterfly that gathers by the million in Mexico; its caterpillar eats milkweed.",
-          "fr": "Le papillon orange et noir qui se rassemble par millions au Mexique ; sa chenille mange l’asclépiade.",
-          "pt": "A borboleta laranja e preta que se junta aos milhões no México; a lagarta come asclépias."
+          "en": "The orange-and-black butterfly that migrates from Canada to Mexico.",
+          "fr": "Le papillon orange et noir qui migre du Canada au Mexique.",
+          "pt": "A borboleta laranja e preta que migra do Canadá ao México."
         }
       }
     ],
@@ -2375,42 +2279,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A bird of prey of the United States and Canada.",
-          "fr": "Un rapace des États-Unis et du Canada.",
-          "pt": "Uma ave de rapina dos Estados Unidos e do Canadá."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Adults have a white head.",
-          "fr": "Les adultes ont la tête blanche.",
-          "pt": "Os adultos têm a cabeça branca."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "No dark stripe runs across its eyes: its head is pure white.",
-          "fr": "Aucun bandeau sombre ne lui barre les yeux : sa tête est d’un blanc pur.",
-          "pt": "Nenhuma risca escura lhe atravessa os olhos: a cabeça é branca pura."
+          "en": "It builds the largest tree nests of any bird, up to two tonnes.",
+          "fr": "Il bâtit les plus grands nids d’oiseaux perchés dans les arbres, jusqu’à deux tonnes.",
+          "pt": "Constrói os maiores ninhos de ave nas árvores, até duas toneladas."
         }
       },
       {
         "text": {
-          "en": "Its nest, reused and enlarged for years, can weigh over a tonne.",
-          "fr": "Son nid, réutilisé et agrandi d’année en année, peut dépasser une tonne.",
-          "pt": "O ninho, reutilizado e aumentado ano após ano, pode passar de uma tonelada."
+          "en": "Nearly wiped out by DDT, it came off the endangered list in 2007.",
+          "fr": "Presque disparu à cause du DDT, il a quitté la liste des espèces menacées en 2007.",
+          "pt": "Quase extinto pelo DDT, saiu da lista de espécies ameaçadas em 2007."
+        }
+      },
+      {
+        "text": {
+          "en": "Benjamin Franklin preferred the turkey as the national symbol.",
+          "fr": "Benjamin Franklin lui préférait le dindon comme symbole national.",
+          "pt": "Benjamin Franklin preferia o peru como símbolo nacional."
+        }
+      },
+      {
+        "text": {
+          "en": "It appears on the Great Seal of the United States, on the back of the dollar bill.",
+          "fr": "Il figure sur le grand sceau des États-Unis, au dos du billet d’un dollar.",
+          "pt": "Figura no grande selo dos Estados Unidos, no verso da nota de um dólar."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The national bird of the United States.",
-          "fr": "L’oiseau national des États-Unis.",
-          "pt": "A ave nacional dos Estados Unidos."
+          "en": "The bird of prey that is the emblem of the United States, with a snowy-feathered head.",
+          "fr": "Le rapace emblème des États-Unis, au capuchon de plumes neigeuses.",
+          "pt": "A ave de rapina símbolo dos Estados Unidos, com um capuz de penas cor de neve."
         }
       }
     ],
@@ -2449,42 +2350,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An owl.",
-          "fr": "Une chouette.",
-          "pt": "Uma coruja."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives in temperate Europe, far from the Arctic.",
-          "fr": "Elle vit dans l’Europe tempérée, loin de l’Arctique.",
-          "pt": "Vive na Europa temperada, longe do Ártico."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its face is a white, heart-shaped disc.",
-          "fr": "Son visage forme un disque blanc en forme de cœur.",
-          "pt": "A cara é um disco branco em forma de coração."
+          "en": "Its ears, set at different heights, let it pinpoint a mouse in total darkness.",
+          "fr": "Ses oreilles, placées à des hauteurs différentes, lui font localiser une souris dans le noir complet.",
+          "pt": "Os ouvidos, a alturas diferentes, deixam-na localizar um rato na escuridão total."
         }
       },
       {
         "text": {
-          "en": "It can catch a mouse in total darkness by sound alone.",
-          "fr": "Elle peut attraper une souris dans le noir complet, rien qu’à l’oreille.",
-          "pt": "Consegue apanhar um rato na escuridão total, só pelo som."
+          "en": "Its pellets, full of rodent bones, are dissected in classrooms.",
+          "fr": "Ses pelotes de réjection, pleines d’os de rongeurs, se dissèquent en classe.",
+          "pt": "As suas egagrópilas, cheias de ossos de roedores, dissecam-se nas aulas."
+        }
+      },
+      {
+        "text": {
+          "en": "Its call is no hoot but a shrill hissing screech.",
+          "fr": "Son cri n’est pas un hululement mais un chuintement strident.",
+          "pt": "O seu grito não é um piar mas um silvo estridente."
+        }
+      },
+      {
+        "text": {
+          "en": "This nocturnal raptor readily nests in haylofts and old buildings.",
+          "fr": "Ce rapace nocturne niche volontiers dans les granges et les vieux bâtiments.",
+          "pt": "Esta ave noturna gosta de fazer ninho em celeiros e edifícios antigos."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The ghostly pale owl that screeches from church towers and barns.",
-          "fr": "La dame blanche au masque en cœur, qui niche dans les granges et les églises.",
-          "pt": "A coruja clara e fantasmagórica que guincha dos campanários e celeiros."
+          "en": "The pale owl with a white, heart-shaped face.",
+          "fr": "La chouette pâle au disque facial blanc en forme de cœur.",
+          "pt": "A coruja clara de cara branca em forma de coração."
         }
       }
     ],
@@ -2523,42 +2421,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A bird native to Asia.",
-          "fr": "Un oiseau originaire d’Asie.",
-          "pt": "Uma ave originária da Ásia."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "The male trails tail feathers longer than its whole body.",
-          "fr": "Le mâle traîne des plumes de queue plus longues que tout son corps.",
-          "pt": "O macho arrasta penas da cauda mais compridas do que o corpo inteiro."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "The male’s train is covered in shimmering eye-spots.",
-          "fr": "La traîne du mâle est couverte d’ocelles chatoyants.",
-          "pt": "A cauda do macho está coberta de ocelos cintilantes."
+          "en": "Darwin wrote that the sight of its feathers made him sick.",
+          "fr": "Darwin écrivait que la vue de ses plumes le rendait malade.",
+          "pt": "Darwin escreveu que a visão das suas penas o deixava doente."
         }
       },
       {
         "text": {
-          "en": "The male’s train holds up to 200 feathers, shed and regrown every year.",
-          "fr": "La traîne du mâle compte jusqu’à 200 plumes, qui tombent et repoussent chaque année.",
-          "pt": "A cauda do macho tem até 200 penas, que caem e voltam a crescer todos os anos."
+          "en": "Its feathers hold no blue pigment: their shine comes from their structure.",
+          "fr": "Ses plumes n’ont aucun pigment bleu : leur éclat vient de leur structure.",
+          "pt": "As suas penas não têm pigmento azul: o brilho vem da estrutura."
+        }
+      },
+      {
+        "text": {
+          "en": "The national bird of India.",
+          "fr": "L’oiseau national de l’Inde.",
+          "pt": "A ave nacional da Índia."
+        }
+      },
+      {
+        "text": {
+          "en": "The male’s train is scattered with blue-green “eyes”.",
+          "fr": "La traîne du mâle est parsemée de « yeux » bleu-vert.",
+          "pt": "A cauda do macho está salpicada de «olhos» azul-esverdeados."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "India’s national bird, fanning a blue-green train to court the females.",
-          "fr": "L’oiseau national de l’Inde, qui fait la roue pour séduire les femelles.",
-          "pt": "A ave nacional da Índia, que abre a cauda em leque para seduzir as fêmeas."
+          "en": "The male fans out his huge train to show off.",
+          "fr": "Le mâle fait la roue en déployant son immense traîne pour séduire.",
+          "pt": "O macho abre a enorme cauda em leque para seduzir."
         }
       }
     ],
@@ -2597,42 +2492,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A deer of the northern forests.",
-          "fr": "Un cervidé des forêts du Nord.",
-          "pt": "Um cervídeo das florestas do norte."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Only the males grow antlers.",
-          "fr": "Seuls les mâles portent des bois.",
-          "pt": "Só os machos têm hastes."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its antlers are broad and flat, like giant open hands.",
-          "fr": "Ses bois sont larges et plats, comme d’immenses mains ouvertes.",
-          "pt": "As hastes são largas e achatadas, como enormes mãos abertas."
+          "en": "It can dive more than five metres down to graze on water plants.",
+          "fr": "Il peut plonger à plus de cinq mètres pour brouter des plantes aquatiques.",
+          "pt": "Consegue mergulhar a mais de cinco metros para comer plantas aquáticas."
         }
       },
       {
         "text": {
-          "en": "The largest deer of all, it wades into lakes to feed on water plants.",
-          "fr": "Le plus grand des cervidés, il entre dans les lacs pour brouter les plantes aquatiques.",
-          "pt": "O maior dos cervídeos, entra nos lagos para comer plantas aquáticas."
+          "en": "A flap of skin called the bell hangs from its throat.",
+          "fr": "Un repli de peau, la « cloche », pend sous sa gorge.",
+          "pt": "Uma prega de pele, o «sino», pende-lhe da garganta."
+        }
+      },
+      {
+        "text": {
+          "en": "Its shovel antlers can span over 1.8 m and regrow every year.",
+          "fr": "Ses bois en pelle peuvent dépasser 1,80 m d’envergure et repoussent chaque année.",
+          "pt": "As suas hastes em pá podem passar 1,80 m de envergadura e voltam a crescer todos os anos."
+        }
+      },
+      {
+        "text": {
+          "en": "The largest deer in the world.",
+          "fr": "Le plus grand cervidé du monde.",
+          "pt": "O maior cervídeo do mundo."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The long-faced giant of Canada and Scandinavia, with a hanging flap of skin under its chin.",
-          "fr": "Le géant au long museau du Canada et de la Scandinavie, avec un fanon sous le menton.",
-          "pt": "O gigante de focinho comprido do Canadá e da Escandinávia, com uma barbela sob o queixo."
+          "en": "The giant of the northern forests, with a drooping nose and broad flat antlers.",
+          "fr": "Le géant des forêts du Nord, au nez busqué et aux larges bois plats.",
+          "pt": "O gigante das florestas do Norte, de focinho comprido e hastes largas e espalmadas."
         }
       }
     ],
@@ -2671,42 +2563,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A deer that lives in herds.",
-          "fr": "Un cervidé qui vit en troupeaux.",
-          "pt": "Um cervídeo que vive em manadas."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives on the Arctic tundra.",
-          "fr": "Il vit dans la toundra arctique.",
-          "pt": "Vive na tundra do Ártico."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "The females grow antlers too.",
-          "fr": "Les femelles portent aussi des bois.",
-          "pt": "As fêmeas também têm hastes."
+          "en": "Its eyes turn from gold in summer to blue in winter, to see in the polar night.",
+          "fr": "Ses yeux passent du doré l’été au bleu l’hiver, pour mieux voir dans la nuit polaire.",
+          "pt": "Os olhos passam de dourados no verão a azuis no inverno, para ver na noite polar."
         }
       },
       {
         "text": {
-          "en": "Its eyes turn from gold in summer to deep blue in winter.",
-          "fr": "Ses yeux passent du doré en été au bleu profond en hiver.",
-          "pt": "Os olhos passam de dourados no verão a azul-escuro no inverno."
+          "en": "Its knees click as it walks, a sound that helps the herd stay together.",
+          "fr": "Ses genoux claquent en marchant, un bruit qui aide le troupeau à rester groupé.",
+          "pt": "Os joelhos estalam quando anda, um som que ajuda a manada a manter-se junta."
+        }
+      },
+      {
+        "text": {
+          "en": "The only deer whose females grow antlers too.",
+          "fr": "Le seul cervidé dont les femelles portent aussi des bois.",
+          "pt": "O único cervídeo cujas fêmeas também têm hastes."
+        }
+      },
+      {
+        "text": {
+          "en": "The Sami herd it in Lapland for its meat and hide.",
+          "fr": "Les Samis l’élèvent en Laponie pour sa viande et sa peau.",
+          "pt": "Os Sami criam-no na Lapónia pela carne e pela pele."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Rudolph is one: it pulls Santa’s sleigh.",
-          "fr": "Rudolph en est un : il tire le traîneau du père Noël.",
-          "pt": "O Rudolfo é um deles: puxa o trenó do Pai Natal."
+          "en": "It pulls Santa’s sleigh, like red-nosed Rudolph.",
+          "fr": "Il tire le traîneau du père Noël, comme Rudolph au nez rouge.",
+          "pt": "Puxa o trenó do Pai Natal, como o Rudolfo do nariz vermelho."
         }
       }
     ],
@@ -2745,42 +2634,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A rodent of South America.",
-          "fr": "Un rongeur d’Amérique du Sud.",
-          "pt": "Um roedor da América do Sul."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives in lowland grasslands, not high in the mountains.",
-          "fr": "Il vit dans les prairies de plaine, pas en haute montagne.",
-          "pt": "Vive nas pradarias de planície, não no alto das montanhas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "An adult weighs about as much as a person.",
-          "fr": "Un adulte pèse à peu près autant qu’un humain.",
-          "pt": "Um adulto pesa mais ou menos o mesmo que uma pessoa."
+          "en": "In Venezuela, the Church allows its meat during Lent by counting it as fish.",
+          "fr": "Au Venezuela, l’Église autorise sa viande pendant le Carême en la comptant comme un poisson.",
+          "pt": "Na Venezuela, a Igreja permite a sua carne na Quaresma, contando-a como peixe."
         }
       },
       {
         "text": {
-          "en": "It can stay underwater for five minutes, and other animals happily perch on its back.",
-          "fr": "Il peut rester cinq minutes sous l’eau, et d’autres animaux se posent volontiers sur son dos.",
-          "pt": "Aguenta cinco minutos debaixo de água, e outros animais pousam-lhe no dorso sem problemas."
+          "en": "Its feet are slightly webbed and it can stay underwater for five minutes.",
+          "fr": "Ses pattes sont légèrement palmées et il peut rester cinq minutes sous l’eau.",
+          "pt": "Tem as patas ligeiramente palmadas e aguenta cinco minutos debaixo de água."
+        }
+      },
+      {
+        "text": {
+          "en": "The largest rodent in the world.",
+          "fr": "Le plus grand rongeur du monde.",
+          "pt": "O maior roedor do mundo."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives in groups along the rivers and marshes of South America.",
+          "fr": "Il vit en groupe au bord des rivières et des marais d’Amérique du Sud.",
+          "pt": "Vive em grupo junto aos rios e pântanos da América do Sul."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The world’s largest rodent, famously calm with everyone.",
-          "fr": "Le plus grand rongeur du monde, réputé zen avec tout le monde.",
-          "pt": "O maior roedor do mundo, famoso por ser calmo com toda a gente."
+          "en": "The placid rodent that birds and monkeys sit on, a social media star.",
+          "fr": "Le rongeur placide sur lequel oiseaux et singes viennent s’asseoir, star des réseaux sociaux.",
+          "pt": "O roedor plácido onde aves e macacos se sentam, estrela das redes sociais."
         }
       }
     ],
@@ -2819,42 +2705,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "It lives in the mountains of Asia.",
-          "fr": "Il vit dans les montagnes d’Asie.",
-          "pt": "Vive nas montanhas da Ásia."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It has a long, bushy tail.",
-          "fr": "Il a une longue queue touffue.",
-          "pt": "Tem uma cauda comprida e farfalhuda."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It is about the size of a house cat.",
-          "fr": "Il a à peu près la taille d’un chat domestique.",
-          "pt": "Tem mais ou menos o tamanho de um gato doméstico."
+          "en": "The only living member of its family, the Ailuridae.",
+          "fr": "Le seul membre vivant de sa famille, les Ailuridés.",
+          "pt": "O único membro vivo da sua família, os ailurídeos."
         }
       },
       {
         "text": {
-          "en": "It feeds mainly on bamboo, gripping it with an extra wrist ‘thumb’.",
-          "fr": "Il se nourrit surtout de bambou, qu’il tient avec un « pouce » en plus au poignet.",
-          "pt": "Alimenta-se sobretudo de bambu, que agarra com um «polegar» extra no pulso."
+          "en": "It sleeps in Himalayan trees, wrapped in its tail like a blanket.",
+          "fr": "Il dort dans les arbres de l’Himalaya, enroulé dans sa queue comme dans une couverture.",
+          "pt": "Dorme nas árvores dos Himalaias, enrolado na cauda como num cobertor."
+        }
+      },
+      {
+        "text": {
+          "en": "Despite its carnivore’s fangs, it lives mostly on bamboo shoots.",
+          "fr": "Malgré ses crocs de carnivore, il se nourrit surtout de pousses de bambou.",
+          "pt": "Apesar dos dentes de carnívoro, alimenta-se sobretudo de rebentos de bambu."
+        }
+      },
+      {
+        "text": {
+          "en": "Its white-and-russet face and ringed tail make it look like a raccoon.",
+          "fr": "Sa face blanche et rousse et sa queue annelée lui donnent un air de raton laveur.",
+          "pt": "A cara branca e ruiva e a cauda com anéis dão-lhe ar de guaxinim."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A rusty-red tree climber with a ringed tail; Pixar’s Mei turns into one.",
-          "fr": "Un grimpeur roux à queue annelée ; Mei, l’héroïne de Pixar, se change en l’un d’eux.",
-          "pt": "Um trepador ruivo de cauda anelada; a Mei, heroína da Pixar, transforma-se num deles."
+          "en": "Mei, the heroine of Pixar’s Turning Red, turns into one.",
+          "fr": "Mei, l’héroïne d’Alerte rouge de Pixar, se transforme en l’un d’eux.",
+          "pt": "A Mei, heroína do filme da Pixar «Red: Crescer É uma Confusão», transforma-se num."
         }
       }
     ],
@@ -2893,42 +2776,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "It lives in Africa or Asia.",
-          "fr": "Il vit en Afrique ou en Asie.",
-          "pt": "Vive em África ou na Ásia."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It feeds on ants and termites.",
-          "fr": "Il se nourrit de fourmis et de termites.",
-          "pt": "Alimenta-se de formigas e térmitas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It is covered in hard, overlapping scales.",
-          "fr": "Il est couvert d’écailles dures qui se chevauchent.",
-          "pt": "Está coberto de escamas duras e sobrepostas."
+          "en": "Its tongue, longer than its body, is anchored near its pelvis.",
+          "fr": "Sa langue, plus longue que son corps, s’ancre tout près de son bassin.",
+          "pt": "A sua língua, mais comprida do que o corpo, prende-se perto da bacia."
         }
       },
       {
         "text": {
-          "en": "It has no teeth, and curls into an armoured ball when threatened.",
-          "fr": "Il n’a pas de dents, et se roule en boule cuirassée quand il est menacé.",
-          "pt": "Não tem dentes e enrola-se numa bola blindada quando ameaçado."
+          "en": "Its scales are made of keratin, like our fingernails.",
+          "fr": "Ses écailles sont faites de kératine, comme nos ongles.",
+          "pt": "As suas escamas são de queratina, como as nossas unhas."
+        }
+      },
+      {
+        "text": {
+          "en": "The most trafficked mammal in the world, for traditional Chinese medicine.",
+          "fr": "Le mammifère le plus braconné au monde, pour la médecine traditionnelle chinoise.",
+          "pt": "O mamífero mais traficado do mundo, para a medicina tradicional chinesa."
+        }
+      },
+      {
+        "text": {
+          "en": "Faced with a lion, it rolls up into a ball inside its armour.",
+          "fr": "Face au lion, il se roule en boule dans son armure.",
+          "pt": "Perante um leão, enrola-se numa bola dentro da armadura."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The only mammal clad in scales, and the most trafficked in the world.",
-          "fr": "Le seul mammifère couvert d’écailles, et le plus braconné au monde.",
-          "pt": "O único mamífero coberto de escamas, e o mais traficado do mundo."
+          "en": "The only mammal covered in scales, like an artichoke on legs.",
+          "fr": "Le seul mammifère couvert d’écailles, comme un artichaut sur pattes.",
+          "pt": "O único mamífero coberto de escamas, como uma alcachofra com patas."
         }
       }
     ],
@@ -2967,42 +2847,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A brightly coloured bird of tropical forests.",
-          "fr": "Un oiseau aux couleurs vives des forêts tropicales.",
-          "pt": "Uma ave de cores vivas das florestas tropicais."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives only in the Americas.",
-          "fr": "Il ne vit que sur le continent américain.",
-          "pt": "Só vive no continente americano."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It weighs just a few grams.",
-          "fr": "Il ne pèse que quelques grammes.",
-          "pt": "Pesa apenas alguns gramas."
+          "en": "Its heart can beat more than 1,200 times a minute.",
+          "fr": "Son cœur peut battre plus de 1 200 fois par minute.",
+          "pt": "O seu coração pode bater mais de 1200 vezes por minuto."
         }
       },
       {
         "text": {
-          "en": "Its heart can beat over 1,000 times a minute, and it can fly backwards.",
-          "fr": "Son cœur peut battre plus de 1 000 fois par minute, et il sait voler en marche arrière.",
-          "pt": "O coração pode bater mais de 1000 vezes por minuto, e consegue voar para trás."
+          "en": "At night it drops into torpor, lowering its temperature to save energy.",
+          "fr": "La nuit, il tombe en torpeur et baisse sa température pour économiser son énergie.",
+          "pt": "À noite entra em torpor e baixa a temperatura para poupar energia."
+        }
+      },
+      {
+        "text": {
+          "en": "The only bird that can fly backwards.",
+          "fr": "Le seul oiseau capable de voler en marche arrière.",
+          "pt": "A única ave capaz de voar para trás."
+        }
+      },
+      {
+        "text": {
+          "en": "The world’s smallest bird belongs to its family.",
+          "fr": "Le plus petit oiseau du monde appartient à sa famille.",
+          "pt": "A ave mais pequena do mundo pertence à sua família."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A tiny nectar-sipper whose wings beat up to 80 times a second.",
-          "fr": "Un minuscule buveur de nectar dont les ailes battent jusqu’à 80 fois par seconde.",
-          "pt": "Um minúsculo bebedor de néctar cujas asas batem até 80 vezes por segundo."
+          "en": "The tiny bird that hovers on humming wings to sip nectar.",
+          "fr": "Le minuscule oiseau qui butine le nectar en vol stationnaire, ailes vrombissantes.",
+          "pt": "O minúsculo pássaro que paira no ar, de asas a zumbir, a sugar o néctar."
         }
       }
     ],
@@ -3041,42 +2918,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A sea fish.",
-          "fr": "Un poisson de mer.",
-          "pt": "Um peixe do mar."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A slow, clumsy swimmer.",
-          "fr": "Un nageur lent et maladroit.",
-          "pt": "Um nadador lento e desajeitado."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It swims upright, pushed along by a tiny fin on its back.",
-          "fr": "Il nage à la verticale, poussé par une minuscule nageoire dorsale.",
-          "pt": "Nada na vertical, impulsionado por uma barbatana minúscula nas costas."
+          "en": "It has no stomach, so it must eat almost nonstop.",
+          "fr": "Sans estomac, il doit manger presque sans arrêt.",
+          "pt": "Não tem estômago, por isso tem de comer quase sem parar."
         }
       },
       {
         "text": {
-          "en": "Here it is the male who carries the eggs in a pouch and gives birth.",
-          "fr": "Chez lui, c’est le mâle qui porte les œufs dans une poche et met au monde les petits.",
-          "pt": "Aqui é o macho que transporta os ovos numa bolsa e dá à luz."
+          "en": "Couples meet every morning for a greeting dance.",
+          "fr": "Les couples se retrouvent chaque matin pour une danse de salutation.",
+          "pt": "Os casais encontram-se todas as manhãs para uma dança de saudação."
+        }
+      },
+      {
+        "text": {
+          "en": "This fish anchors itself to seagrass with its gripping tail.",
+          "fr": "Ce poisson s’accroche aux herbiers avec sa queue préhensile.",
+          "pt": "Este peixe agarra-se às ervas marinhas com a cauda preênsil."
+        }
+      },
+      {
+        "text": {
+          "en": "It is the male that carries the eggs in his pouch and gives birth.",
+          "fr": "C’est le mâle qui porte les œufs dans sa poche et met les petits au monde.",
+          "pt": "É o macho que transporta os ovos na bolsa e dá à luz as crias."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A little fish whose head looks like a horse’s.",
-          "fr": "Un petit poisson à tête de cheval.",
-          "pt": "Um peixinho com cabeça de cavalo."
+          "en": "The little fish that swims upright, shaped like a chess knight.",
+          "fr": "Le petit poisson qui nage à la verticale, en forme de cavalier d’échecs.",
+          "pt": "O peixinho que nada na vertical, com a silhueta de uma peça de xadrez."
         }
       }
     ],
@@ -3115,42 +2989,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A small, brightly coloured fish.",
-          "fr": "Un petit poisson aux couleurs vives.",
-          "pt": "Um peixe pequeno de cores vivas."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives in the sea.",
-          "fr": "Il vit dans la mer.",
-          "pt": "Vive no mar."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It lives among the stinging tentacles of an anemone, unharmed.",
-          "fr": "Il vit parmi les tentacules urticants d’une anémone, sans se faire piquer.",
-          "pt": "Vive entre os tentáculos urticantes de uma anémona, sem se magoar."
+          "en": "They are all born male, and the biggest in the group turns female.",
+          "fr": "Tous naissent mâles, et le plus gros du groupe devient femelle.",
+          "pt": "Nascem todos machos, e o maior do grupo torna-se fêmea."
         }
       },
       {
         "text": {
-          "en": "All are born male; when a group’s female dies, the biggest male turns female.",
-          "fr": "Tous naissent mâles ; quand la femelle du groupe meurt, le plus gros mâle devient femelle.",
-          "pt": "Todos nascem machos; quando a fêmea do grupo morre, o macho maior torna-se fêmea."
+          "en": "A mucus on its skin shields it from its host’s stinging tentacles.",
+          "fr": "Un mucus sur sa peau le protège des tentacules urticants de son hôte.",
+          "pt": "Um muco na pele protege-o dos tentáculos urticantes do seu hospedeiro."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives hidden among the tentacles of sea anemones.",
+          "fr": "Il vit caché parmi les tentacules des anémones de mer.",
+          "pt": "Vive escondido entre os tentáculos das anémonas."
+        }
+      },
+      {
+        "text": {
+          "en": "Orange with white bands, it lives on coral reefs.",
+          "fr": "Orange à bandes blanches, il habite les récifs de corail.",
+          "pt": "Cor de laranja com riscas brancas, vive nos recifes de coral."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Nemo is one: orange with three white stripes.",
-          "fr": "Nemo en est un : orange, avec trois bandes blanches.",
-          "pt": "O Nemo é um: cor de laranja, com três riscas brancas."
+          "en": "Nemo and his father Marlin are two of them.",
+          "fr": "Nemo et son père Marin en sont.",
+          "pt": "O Nemo e o pai, Marlin, são dois deles."
         }
       }
     ],
@@ -3189,42 +3060,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A sea mammal.",
-          "fr": "Un mammifère marin.",
-          "pt": "Um mamífero marinho."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It has teeth.",
-          "fr": "Il a des dents.",
-          "pt": "Tem dentes."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It can grow longer than 8 m and weigh several tonnes.",
-          "fr": "Il peut dépasser 8 m de long et peser plusieurs tonnes.",
-          "pt": "Pode passar dos 8 m de comprimento e pesar várias toneladas."
+          "en": "Females go through menopause and live for decades after, as we do.",
+          "fr": "Les femelles connaissent la ménopause et vivent des décennies après, comme nous.",
+          "pt": "As fêmeas passam pela menopausa e vivem décadas depois, como nós."
         }
       },
       {
         "text": {
-          "en": "It hunts in family pods with their own dialects, and even takes on great white sharks.",
-          "fr": "Il chasse en groupes familiaux qui ont leur propre dialecte, et s’attaque même au grand requin blanc.",
-          "pt": "Caça em grupos familiares com dialeto próprio, e ataca até o tubarão-branco."
+          "en": "It is in fact the largest of the dolphins.",
+          "fr": "En réalité, c’est le plus grand des dauphins.",
+          "pt": "Na verdade, é o maior dos golfinhos."
+        }
+      },
+      {
+        "text": {
+          "en": "Each pod has its own dialect and hunting tricks, passed down by the mothers.",
+          "fr": "Chaque groupe a son dialecte et ses techniques de chasse, transmis par les mères.",
+          "pt": "Cada grupo tem o seu dialeto e as suas técnicas de caça, passados pelas mães."
+        }
+      },
+      {
+        "text": {
+          "en": "In Patagonia, it beaches itself on purpose to grab sea lions.",
+          "fr": "En Patagonie, il s’échoue exprès sur la plage pour attraper des otaries.",
+          "pt": "Na Patagónia, encalha de propósito na praia para apanhar leões-marinhos."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The largest member of the dolphin family, boldly black and white: Free Willy’s kind.",
-          "fr": "Le plus grand de la famille des dauphins, en noir et blanc : l’espèce de Sauvez Willy.",
-          "pt": "O maior da família dos golfinhos, preto e branco: a espécie de Libertem Willy."
+          "en": "The big black-and-white whale from Free Willy.",
+          "fr": "Le grand cétacé noir et blanc de Sauvez Willy.",
+          "pt": "O grande cetáceo preto e branco de Libertem Willy."
         }
       }
     ],
@@ -3263,42 +3131,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A reptile that lives on land.",
-          "fr": "Un reptile qui vit sur la terre ferme.",
-          "pt": "Um réptil que vive em terra firme."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It carries a shell on its back.",
-          "fr": "Il porte une carapace sur le dos.",
-          "pt": "Tem uma carapaça às costas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It lives on volcanic islands off Ecuador.",
-          "fr": "Il vit sur des îles volcaniques au large de l’Équateur.",
-          "pt": "Vive em ilhas vulcânicas ao largo do Equador."
+          "en": "Its shell, domed or saddle-backed, changes shape from one island to the next.",
+          "fr": "Sa carapace, en dôme ou en selle de cheval, change de forme d’une île à l’autre.",
+          "pt": "A sua carapaça, em cúpula ou em sela, muda de forma de ilha para ilha."
         }
       },
       {
         "text": {
-          "en": "It can live over 150 years and survive a year without eating or drinking.",
-          "fr": "Il peut vivre plus de 150 ans et tenir un an sans boire ni manger.",
-          "pt": "Pode viver mais de 150 anos e aguentar um ano sem comer nem beber."
+          "en": "In the 19th century, Pacific whalers stacked thousands of them, alive, in their holds.",
+          "fr": "Au XIXe siècle, les baleiniers du Pacifique en entassaient des milliers, vivantes, dans leurs cales.",
+          "pt": "No século XIX, os baleeiros do Pacífico amontoavam milhares delas, vivas, nos porões."
+        }
+      },
+      {
+        "text": {
+          "en": "Lonesome George, who died in 2012, was the last of his subspecies.",
+          "fr": "Le Solitaire George, mort en 2012, était le dernier de sa sous-espèce.",
+          "pt": "O Solitário George, morto em 2012, era o último da sua subespécie."
+        }
+      },
+      {
+        "text": {
+          "en": "Darwin studied it during the voyage of the Beagle.",
+          "fr": "Darwin l’a observée pendant le voyage du Beagle.",
+          "pt": "Darwin observou-a durante a viagem do Beagle."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Darwin studied it; Lonesome George was the last of his line.",
-          "fr": "Darwin l’a étudié ; George le Solitaire était le dernier de sa lignée.",
-          "pt": "Darwin estudou-a; o Solitário George foi o último da sua linhagem."
+          "en": "The giant tortoise of the Ecuadorian archipelago that lives over a hundred years.",
+          "fr": "La tortue géante de l’archipel équatorien, qui vit plus de cent ans.",
+          "pt": "A tartaruga gigante do arquipélago equatoriano, que vive mais de cem anos."
         }
       }
     ],
@@ -3337,42 +3202,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A bird that cannot fly.",
-          "fr": "Un oiseau qui ne sait pas voler.",
-          "pt": "Uma ave que não consegue voar."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It never swims in the sea and finds all its food on land.",
-          "fr": "Il ne nage jamais en mer et trouve toute sa nourriture sur terre.",
-          "pt": "Nunca nada no mar e encontra toda a comida em terra."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It lives only in New Zealand.",
-          "fr": "Il ne vit qu’en Nouvelle-Zélande.",
-          "pt": "Só vive na Nova Zelândia."
+          "en": "Its nostrils open at the tip of its long bill, unique among birds.",
+          "fr": "Ses narines s’ouvrent au bout de son long bec, un cas unique chez les oiseaux.",
+          "pt": "As narinas abrem-se na ponta do bico comprido, um caso único entre as aves."
         }
       },
       {
         "text": {
-          "en": "The only bird with nostrils at the tip of its beak; its egg weighs a fifth of the mother.",
-          "fr": "Le seul oiseau aux narines au bout du bec ; son œuf pèse un cinquième de la mère.",
-          "pt": "A única ave com narinas na ponta do bico; o ovo pesa um quinto da mãe."
+          "en": "The female lays a huge egg, up to a fifth of her weight.",
+          "fr": "La femelle pond un œuf énorme, jusqu’à un cinquième de son poids.",
+          "pt": "A fêmea põe um ovo enorme, até um quinto do seu peso."
+        }
+      },
+      {
+        "text": {
+          "en": "A flightless night bird whose feathers look like hair.",
+          "fr": "Un oiseau nocturne incapable de voler, aux plumes qui ressemblent à des poils.",
+          "pt": "Uma ave noturna que não voa, com penas que parecem pelos."
+        }
+      },
+      {
+        "text": {
+          "en": "New Zealand’s emblem, it gave New Zealanders their nickname.",
+          "fr": "Emblème de la Nouvelle-Zélande, il a donné son surnom aux Néo-Zélandais.",
+          "pt": "Símbolo da Nova Zelândia, deu a alcunha aos neozelandeses."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "New Zealand’s national symbol, which lent its name to New Zealanders.",
-          "fr": "L’emblème de la Nouvelle-Zélande, qui a donné leur surnom aux Néo-Zélandais.",
-          "pt": "O emblema da Nova Zelândia, que deu a alcunha aos neozelandeses."
+          "en": "The small round brown bird that shares its name with a green fruit.",
+          "fr": "Le petit oiseau rond et brun qui partage son nom avec un fruit vert.",
+          "pt": "A pequena ave redonda e castanha com o mesmo nome de um fruto verde."
         }
       }
     ],
@@ -3411,41 +3273,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A beetle.",
-          "fr": "Un coléoptère.",
-          "pt": "Um escaravelho."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its wing cases are usually black or brown, never red with spots.",
-          "fr": "Ses élytres sont le plus souvent noirs ou bruns, jamais rouges à pois.",
-          "pt": "Os élitros são quase sempre pretos ou castanhos, nunca vermelhos às pintas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Ancient Egyptians saw the sun god Khepri in it.",
-          "fr": "Les anciens Égyptiens voyaient en lui le dieu solaire Khépri.",
-          "pt": "Os antigos egípcios viam nele o deus solar Khepri."
+          "en": "Some find their way at night by the Milky Way.",
+          "fr": "Certains s’orientent la nuit grâce à la Voie lactée.",
+          "pt": "Alguns orientam-se à noite pela Via Láctea."
         }
       },
       {
         "text": {
-          "en": "It steers by the Milky Way, and some can pull over 1,000 times their own weight.",
-          "fr": "Il s’oriente grâce à la Voie lactée, et certains tirent plus de 1 000 fois leur poids.",
-          "pt": "Orienta-se pela Via Láctea, e alguns puxam mais de 1000 vezes o próprio peso."
+          "en": "One of its species can pull over a thousand times its own weight.",
+          "fr": "Une de ses espèces tire plus de mille fois son propre poids.",
+          "pt": "Uma das suas espécies puxa mais de mil vezes o próprio peso."
         }
       },
       {
         "text": {
-          "en": "It rolls balls of dung across the savannah to eat or to lay its eggs in.",
-          "fr": "Il roule des boules de bouse à travers la savane pour s’en nourrir ou y pondre.",
-          "pt": "Rola bolas de estrume pela savana para comer ou pôr lá os ovos."
+          "en": "The Egyptians worshipped the sacred scarab, one of its species.",
+          "fr": "Les Égyptiens vénéraient le scarabée sacré, l’une de ses espèces.",
+          "pt": "Os egípcios veneravam o escaravelho sagrado, uma das suas espécies."
+        }
+      },
+      {
+        "text": {
+          "en": "Australia imported them to clear its pastures of cattle droppings.",
+          "fr": "L’Australie en a importé pour nettoyer ses prairies des excréments du bétail.",
+          "pt": "A Austrália importou-os para limpar as pastagens dos excrementos do gado."
+        }
+      },
+      {
+        "text": {
+          "en": "The insect that rolls a ball of droppings bigger than itself.",
+          "fr": "L’insecte qui roule une boule d’excréments plus grosse que lui.",
+          "pt": "O inseto que rola uma bola de excrementos maior do que ele."
         }
       }
     ],
@@ -3484,42 +3343,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A small mammal that comes out at night.",
-          "fr": "Un petit mammifère qui sort la nuit.",
-          "pt": "Um pequeno mamífero que sai à noite."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives in Central and South America.",
-          "fr": "Il vit en Amérique centrale et du Sud.",
-          "pt": "Vive na América Central e do Sul."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It can fly.",
-          "fr": "Il sait voler.",
-          "pt": "Consegue voar."
+          "en": "It regurgitates blood to feed a hungry roost-mate, who will return the favour.",
+          "fr": "Il régurgite du sang pour nourrir un congénère affamé, qui le lui rendra.",
+          "pt": "Regurgita sangue para alimentar um companheiro esfomeado, que lhe retribuirá."
         }
       },
       {
         "text": {
-          "en": "It feeds only on blood, lapping it from a tiny bite, and shares meals with hungry roostmates.",
-          "fr": "Il ne se nourrit que de sang, lapé sur une petite morsure, et partage ses repas avec ses voisins affamés.",
-          "pt": "Só se alimenta de sangue, lambido de uma pequena mordida, e partilha refeições com os vizinhos esfomeados."
+          "en": "Heat sensors on its nose find the blood vessels under the skin.",
+          "fr": "Des capteurs de chaleur sur son nez repèrent les vaisseaux sous la peau.",
+          "pt": "Sensores de calor no nariz detetam os vasos sanguíneos sob a pele."
+        }
+      },
+      {
+        "text": {
+          "en": "It walks and runs on the ground to creep up on sleeping cattle.",
+          "fr": "Il marche et court au sol pour approcher le bétail endormi.",
+          "pt": "Anda e corre no chão para se aproximar do gado adormecido."
+        }
+      },
+      {
+        "text": {
+          "en": "This Latin American mammal feeds on nothing but blood.",
+          "fr": "Ce mammifère d’Amérique latine se nourrit uniquement de sang.",
+          "pt": "Este mamífero da América Latina alimenta-se só de sangue."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Dracula’s creature of the night: a small bat that drinks blood.",
-          "fr": "L’animal de Dracula : une petite chauve-souris qui boit du sang.",
-          "pt": "O animal do Drácula: um pequeno morcego que bebe sangue."
+          "en": "Dracula takes its shape to fly to his victims.",
+          "fr": "Dracula prend sa forme pour voler jusqu’à ses victimes.",
+          "pt": "Drácula toma a sua forma para voar até às vítimas."
         }
       }
     ],
@@ -3558,42 +3414,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A hoofed animal of Africa.",
-          "fr": "Un animal à sabots d’Afrique.",
-          "pt": "Um animal com cascos de África."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives hidden in dense rainforest.",
-          "fr": "Il vit caché dans la forêt tropicale dense.",
-          "pt": "Vive escondido na floresta tropical densa."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its closest living relative is the giraffe.",
-          "fr": "Son plus proche parent vivant est la girafe.",
-          "pt": "O parente vivo mais próximo é a girafa."
+          "en": "Its tongue is long enough to clean its own ears.",
+          "fr": "Sa langue est assez longue pour se nettoyer les oreilles.",
+          "pt": "A língua é comprida o suficiente para limpar as próprias orelhas."
         }
       },
       {
         "text": {
-          "en": "Its tongue is long enough to clean its own ears, and it lives only in Congo.",
-          "fr": "Sa langue est assez longue pour se nettoyer les oreilles, et il ne vit qu’au Congo.",
-          "pt": "A língua é tão comprida que limpa as próprias orelhas, e só vive no Congo."
+          "en": "Science only described it in 1901, hence its nickname “African unicorn”.",
+          "fr": "La science ne l’a décrit qu’en 1901, d’où son surnom de « licorne africaine ».",
+          "pt": "A ciência só o descreveu em 1901, daí a alcunha de «unicórnio africano»."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives only in the Democratic Republic of the Congo, which has it as an emblem.",
+          "fr": "Il ne vit qu’en République démocratique du Congo, dont il est un emblème.",
+          "pt": "Só vive na República Democrática do Congo, de que é um símbolo."
+        }
+      },
+      {
+        "text": {
+          "en": "Its closest relative is the giraffe.",
+          "fr": "Son plus proche parent est la girafe.",
+          "pt": "O seu parente mais próximo é a girafa."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "The ‘forest giraffe’, with zebra-striped legs.",
-          "fr": "La « girafe des forêts », aux pattes rayées comme un zèbre.",
-          "pt": "A «girafa da floresta», com patas às riscas de zebra."
+          "en": "Half giraffe, half zebra, with stripes on its legs.",
+          "fr": "Mi-girafe mi-zèbre, avec des rayures sur les pattes.",
+          "pt": "Meio girafa, meio zebra, com riscas nas patas."
         }
       }
     ],
@@ -3632,42 +3485,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An African mammal that shelters in burrows.",
-          "fr": "Un mammifère africain qui s’abrite dans des terriers.",
-          "pt": "Um mamífero africano que se abriga em tocas."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its skin is almost bare, with no scales.",
-          "fr": "Sa peau est presque nue, sans écailles.",
-          "pt": "A pele é quase nua, sem escamas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It eats ants and termites.",
-          "fr": "Il mange des fourmis et des termites.",
-          "pt": "Come formigas e térmitas."
+          "en": "The sole survivor of a whole order of mammals, the Tubulidentata.",
+          "fr": "Le seul survivant de tout un ordre de mammifères, les Tubulidentés.",
+          "pt": "O único sobrevivente de toda uma ordem de mamíferos, os tubulidentados."
         }
       },
       {
         "text": {
-          "en": "It digs a burrow in minutes, and its old holes shelter many other animals.",
-          "fr": "Il creuse un terrier en quelques minutes, et ses anciens trous abritent bien d’autres animaux.",
-          "pt": "Cava uma toca em minutos, e os buracos antigos abrigam muitos outros animais."
+          "en": "Its teeth have no enamel and grow throughout its life.",
+          "fr": "Ses dents sans émail poussent toute sa vie.",
+          "pt": "Os seus dentes não têm esmalte e crescem a vida inteira."
+        }
+      },
+      {
+        "text": {
+          "en": "Its abandoned burrows become homes for warthogs and jackals.",
+          "fr": "Ses terriers abandonnés abritent ensuite phacochères et chacals.",
+          "pt": "As suas tocas abandonadas servem depois de abrigo a facocheros e chacais."
+        }
+      },
+      {
+        "text": {
+          "en": "Pig’s snout, rabbit’s ears and kangaroo’s tail, it digs into termite mounds at night.",
+          "fr": "Groin de porc, oreilles de lapin et queue de kangourou, il fouille les termitières la nuit.",
+          "pt": "Focinho de suíno, orelhas de coelho e cauda de canguru, escava termiteiras de noite."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Its name means ‘earth pig’ in Afrikaans: a long snout, rabbit ears and a taste for termites.",
-          "fr": "Son nom afrikaans signifie « cochon de terre » : long groin, oreilles de lapin, fou de termites.",
-          "pt": "O nome em africânder significa «porco da terra»: focinho comprido, orelhas de coelho, louco por térmitas."
+          "en": "Arthur, the bespectacled cartoon hero, is one.",
+          "fr": "Arthur, le héros du dessin animé à lunettes, en est un.",
+          "pt": "O Arthur, o herói de óculos dos desenhos animados, é um."
         }
       }
     ],
@@ -3706,42 +3556,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A tiny animal you can barely see without a lens.",
-          "fr": "Un minuscule animal qu’on voit à peine sans loupe.",
-          "pt": "Um animal minúsculo que mal se vê sem lupa."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives in moss and water, never on another animal.",
-          "fr": "Il vit dans la mousse et l’eau, jamais sur un autre animal.",
-          "pt": "Vive no musgo e na água, nunca em cima de outro animal."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It plods along on eight stubby legs.",
-          "fr": "Il avance lentement sur huit pattes trapues.",
-          "pt": "Avança devagar sobre oito patas atarracadas."
+          "en": "Dried out almost completely, it survives for years in cryptobiosis.",
+          "fr": "Desséché presque entièrement, il survit des années en cryptobiose.",
+          "pt": "Quase totalmente desidratado, sobrevive anos em criptobiose."
         }
       },
       {
         "text": {
-          "en": "Dried out, it survives boiling, near absolute zero, radiation and even open space.",
-          "fr": "Desséché, il survit à l’ébullition, au quasi-zéro absolu, aux radiations et même au vide spatial.",
-          "pt": "Desidratado, sobrevive à fervura, ao quase zero absoluto, à radiação e até ao vácuo do espaço."
+          "en": "In 2007, some survived a stay in the vacuum of space.",
+          "fr": "En 2007, certains ont survécu à un séjour dans le vide spatial.",
+          "pt": "Em 2007, alguns sobreviveram a uma estadia no vácuo do espaço."
+        }
+      },
+      {
+        "text": {
+          "en": "It is less than a millimetre long and lives in damp moss.",
+          "fr": "Il mesure moins d’un millimètre et vit dans les mousses humides.",
+          "pt": "Mede menos de um milímetro e vive nos musgos húmidos."
+        }
+      },
+      {
+        "text": {
+          "en": "Plump, with eight clawed legs, it looks like a cuddly toy under the microscope.",
+          "fr": "Dodu, à huit pattes griffues, il a l’air d’une peluche vue au microscope.",
+          "pt": "Rechonchudo, com oito patas com garras, parece um peluche ao microscópio."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Nicknamed the ‘moss piglet’: the toughest animal known.",
-          "fr": "Surnommé le « porcelet des mousses » : l’animal le plus résistant connu.",
-          "pt": "Alcunhado «leitão-do-musgo»: o animal mais resistente que se conhece."
+          "en": "The microscopic animal famed for being almost indestructible.",
+          "fr": "L’animal microscopique réputé quasi indestructible.",
+          "pt": "O animal microscópico famoso por ser quase indestrutível."
         }
       }
     ],
@@ -3780,42 +3627,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A crustacean.",
-          "fr": "Un crustacé.",
-          "pt": "Um crustáceo."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It stuns its prey with a lightning-fast strike.",
-          "fr": "Il assomme ses proies d’un coup fulgurant.",
-          "pt": "Atordoa as presas com um golpe fulminante."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It strikes with a club-like limb, not a snapping claw.",
-          "fr": "Il frappe avec un membre en forme de massue, pas avec une pince qui claque.",
-          "pt": "Ataca com um membro em forma de maça, não com uma pinça que estala."
+          "en": "Its eyes detect circularly polarised light, almost uniquely.",
+          "fr": "Ses yeux perçoivent la lumière polarisée circulaire, un cas presque unique.",
+          "pt": "Os seus olhos captam luz com polarização circular, um caso quase único."
         }
       },
       {
         "text": {
-          "en": "Its punch accelerates like a bullet and can crack aquarium glass.",
-          "fr": "Son coup accélère comme une balle et peut fêler la vitre d’un aquarium.",
-          "pt": "O soco acelera como uma bala e pode rachar o vidro de um aquário."
+          "en": "Its eyes hold a dozen kinds of colour receptors, against our three.",
+          "fr": "Ses yeux comptent une douzaine de types de photorécepteurs, contre trois pour nous.",
+          "pt": "Os seus olhos têm uma dúzia de tipos de fotorrecetores, contra três nos nossos."
+        }
+      },
+      {
+        "text": {
+          "en": "Its club strike is violent enough to crack aquarium glass.",
+          "fr": "Son coup de massue est assez violent pour fêler la vitre d’un aquarium.",
+          "pt": "O seu golpe é tão violento que pode rachar o vidro de um aquário."
+        }
+      },
+      {
+        "text": {
+          "en": "This colourful reef crustacean smashes shells like a boxer.",
+          "fr": "Ce crustacé coloré des récifs fracasse les coquillages comme un boxeur.",
+          "pt": "Este crustáceo colorido dos recifes esmaga conchas como um pugilista."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Its eyes hold up to 16 kinds of colour receptors, against our three.",
-          "fr": "Ses yeux comptent jusqu’à 16 types de récepteurs de couleur, contre trois chez nous.",
-          "pt": "Os olhos têm até 16 tipos de recetores de cor, contra os nossos três."
+          "en": "The rainbow crustacean that folds its front limbs like a praying insect.",
+          "fr": "Le crustacé arc-en-ciel qui replie ses pattes avant comme un insecte en prière.",
+          "pt": "O crustáceo arco-íris que dobra as patas da frente como um inseto a rezar."
         }
       }
     ],
@@ -3854,42 +3698,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A flightless bird that is now extinct.",
-          "fr": "Un oiseau incapable de voler, aujourd’hui disparu.",
-          "pt": "Uma ave que não voava, hoje extinta."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lived on an island in the Indian Ocean.",
-          "fr": "Il vivait sur une île de l’océan Indien.",
-          "pt": "Vivia numa ilha do oceano Índico."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It was a giant cousin of the pigeon.",
-          "fr": "C’était un cousin géant du pigeon.",
-          "pt": "Era um primo gigante do pombo."
+          "en": "Its closest living relative is the Nicobar pigeon.",
+          "fr": "Son plus proche parent vivant est le pigeon de Nicobar.",
+          "pt": "O seu parente vivo mais próximo é o pombo-de-nicobar."
         }
       },
       {
         "text": {
-          "en": "It lived only on Mauritius and was gone within a century of sailors arriving.",
-          "fr": "Il ne vivait qu’à l’île Maurice et a disparu moins d’un siècle après l’arrivée des marins.",
-          "pt": "Só vivia na Maurícia e desapareceu menos de um século depois da chegada dos marinheiros."
+          "en": "Dutch sailors found it around 1598; less than a century later it was gone.",
+          "fr": "Les marins hollandais l’ont découvert vers 1598 ; moins d’un siècle plus tard, il avait disparu.",
+          "pt": "Os marinheiros holandeses descobriram-no por volta de 1598; menos de um século depois, tinha desaparecido."
+        }
+      },
+      {
+        "text": {
+          "en": "It lived only on the island of Mauritius.",
+          "fr": "Il ne vivait que sur l’île Maurice.",
+          "pt": "Só vivia na ilha Maurícia."
+        }
+      },
+      {
+        "text": {
+          "en": "It runs an absurd race in Alice’s Adventures in Wonderland.",
+          "fr": "Il organise une course absurde dans Alice au pays des merveilles.",
+          "pt": "Organiza uma corrida absurda em Alice no País das Maravilhas."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "‘As dead as a …’, says the idiom; Alice meets one in Wonderland.",
-          "fr": "Alice en croise un au Pays des merveilles : le symbole même de l’espèce éteinte par l’homme.",
-          "pt": "A Alice cruza-se com um no País das Maravilhas: o símbolo da extinção causada pelo homem."
+          "en": "The plump flightless bird, symbol of species wiped out by humans.",
+          "fr": "Le gros oiseau incapable de voler, symbole des espèces exterminées par l’homme.",
+          "pt": "A ave gorda que não voava, símbolo das espécies exterminadas pelo homem."
         }
       }
     ],
@@ -3928,42 +3769,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A large wading bird of Africa.",
-          "fr": "Un grand échassier d’Afrique.",
-          "pt": "Uma grande ave pernalta de África."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It hunts fish in swamps.",
-          "fr": "Il chasse le poisson dans les marais.",
-          "pt": "Caça peixe nos pântanos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Its bill is about as wide as its head.",
-          "fr": "Son bec est presque aussi large que sa tête.",
-          "pt": "O bico é quase tão largo como a cabeça."
+          "en": "It mostly hunts lungfish, fish that breathe air, in the swamps of South Sudan.",
+          "fr": "Il chasse surtout le protoptère, un poisson qui respire l’air, dans les marais du Soudan du Sud.",
+          "pt": "Caça sobretudo peixes pulmonados, que respiram ar, nos pântanos do Sudão do Sul."
         }
       },
       {
         "text": {
-          "en": "It stands still for hours, then lunges to swallow lungfish or even baby crocodiles.",
-          "fr": "Il reste immobile des heures, puis fond sur des dipneustes, voire des bébés crocodiles.",
-          "pt": "Fica imóvel durante horas e depois lança-se sobre peixes-pulmonados, ou até crocodilos bebés."
+          "en": "To cool its eggs, it pours over them water carried in its bill.",
+          "fr": "Pour rafraîchir ses œufs, il les arrose d’eau rapportée dans son bec.",
+          "pt": "Para refrescar os ovos, rega-os com água que traz na boca."
+        }
+      },
+      {
+        "text": {
+          "en": "To greet, it clatters its bill like a machine gun.",
+          "fr": "Pour saluer, il claque du bec comme une mitrailleuse.",
+          "pt": "Para cumprimentar, bate as mandíbulas como uma metralhadora."
+        }
+      },
+      {
+        "text": {
+          "en": "This big grey wading bird of East Africa looks like a dinosaur.",
+          "fr": "Ce grand échassier gris d’Afrique de l’Est a un air de dinosaure.",
+          "pt": "Esta grande ave pernalta cinzenta da África Oriental tem ar de dinossauro."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A towering grey bird of the Nile swamps, with a bill like a giant clog.",
-          "fr": "Un grand oiseau gris des marais du Nil, au bec en forme de sabot géant.",
-          "pt": "Uma enorme ave cinzenta dos pântanos do Nilo, com um bico em forma de sapato gigante."
+          "en": "The big grey bird with the unblinking stare, whose beak looks like a wooden clog.",
+          "fr": "Le grand oiseau gris au regard fixe, dont la mandibule évoque une chaussure de bois.",
+          "pt": "A grande ave cinzenta de olhar fixo, cuja mandíbula lembra um tamanco."
         }
       }
     ],
@@ -4002,42 +3840,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An Australian marsupial.",
-          "fr": "Un marsupial d’Australie.",
-          "pt": "Um marsupial da Austrália."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It gets around by hopping.",
-          "fr": "Il se déplace en sautant.",
-          "pt": "Desloca-se aos saltos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Most of them live on one small island off Perth.",
-          "fr": "La plupart vivent sur une petite île au large de Perth.",
-          "pt": "A maioria vive numa pequena ilha ao largo de Perth."
+          "en": "A Dutch explorer took it for a big rat and named its island “rats’ nest”.",
+          "fr": "Un explorateur hollandais, le prenant pour un gros rat, a nommé son île « nid de rats ».",
+          "pt": "Um explorador holandês, julgando-o um rato grande, chamou à sua ilha «ninho de ratos»."
         }
       },
       {
         "text": {
-          "en": "Dutch sailors took it for a giant rat and named its island ‘rat’s nest’.",
-          "fr": "Des marins hollandais l’ont pris pour un gros rat et ont baptisé son île « nid de rats ».",
-          "pt": "Marinheiros holandeses julgaram-no um rato gigante e chamaram à ilha «ninho de ratos»."
+          "en": "It lives mainly on Rottnest Island, off Perth.",
+          "fr": "Il vit surtout sur l’île de Rottnest, au large de Perth.",
+          "pt": "Vive sobretudo na ilha de Rottnest, ao largo de Perth."
+        }
+      },
+      {
+        "text": {
+          "en": "A small plant-eating cousin of the kangaroo, the size of a cat.",
+          "fr": "Petit cousin herbivore du kangourou, de la taille d’un chat.",
+          "pt": "Pequeno primo herbívoro do canguru, do tamanho de um gato."
+        }
+      },
+      {
+        "text": {
+          "en": "It is protected: touching one can earn you a fine.",
+          "fr": "Il est protégé : le toucher peut coûter une amende.",
+          "pt": "É protegido: tocar-lhe pode dar multa."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Its permanent grin makes it the selfie star of Rottnest Island.",
-          "fr": "Son sourire permanent en fait la star des selfies de l’île Rottnest.",
-          "pt": "O sorriso permanente faz dele a estrela das selfies da ilha de Rottnest."
+          "en": "“The happiest animal in the world”, a selfie star thanks to its smile.",
+          "fr": "« L’animal le plus heureux du monde », star des selfies grâce à son sourire.",
+          "pt": "«O animal mais feliz do mundo», estrela das selfies graças ao sorriso."
         }
       }
     ],
@@ -4076,42 +3911,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A mammal of North America.",
-          "fr": "Un mammifère d’Amérique du Nord.",
-          "pt": "Um mamífero da América do Norte."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It lives in tunnels it digs underground.",
-          "fr": "Il vit dans des galeries qu’il creuse sous terre.",
-          "pt": "Vive em galerias que escava debaixo da terra."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It hunts worms and insects.",
-          "fr": "Il chasse les vers et les insectes.",
-          "pt": "Caça minhocas e insetos."
+          "en": "The fastest-eating mammal: it judges a prey in under a quarter of a second.",
+          "fr": "Le mammifère qui mange le plus vite : il juge une proie en moins d’un quart de seconde.",
+          "pt": "O mamífero que come mais depressa: avalia uma presa em menos de um quarto de segundo."
         }
       },
       {
         "text": {
-          "en": "It finds and swallows a worm in a quarter of a second: the fastest eater among mammals.",
-          "fr": "Il repère et avale un ver en un quart de seconde : le mangeur le plus rapide des mammifères.",
-          "pt": "Encontra e engole uma minhoca num quarto de segundo: o mamífero que come mais depressa."
+          "en": "Underwater, it smells by blowing out air bubbles and sniffing them back.",
+          "fr": "Sous l’eau, il flaire en soufflant puis en réaspirant des bulles d’air.",
+          "pt": "Debaixo de água, fareja soprando bolhas de ar e voltando a inspirá-las."
+        }
+      },
+      {
+        "text": {
+          "en": "This mammal of North American wetlands digs tunnels and swims.",
+          "fr": "Ce mammifère des marais d’Amérique du Nord creuse des galeries et nage.",
+          "pt": "Este mamífero dos pântanos da América do Norte escava galerias e nada."
+        }
+      },
+      {
+        "text": {
+          "en": "Its snout is the most sensitive touch organ known in any mammal.",
+          "fr": "Son museau est l’organe tactile le plus sensible connu chez les mammifères.",
+          "pt": "O seu focinho é o órgão tátil mais sensível que se conhece num mamífero."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A digger whose snout ends in 22 pink, fleshy tentacles arranged like a star.",
-          "fr": "Un fouisseur dont le museau finit en 22 tentacules roses disposés en étoile.",
-          "pt": "Um escavador cujo focinho acaba em 22 tentáculos cor-de-rosa dispostos em estrela."
+          "en": "The little digger whose nose blooms into a pink, 22-fingered flower.",
+          "fr": "Le petit fouisseur dont le nez s’épanouit en fleur rose à 22 doigts.",
+          "pt": "O pequeno escavador cujo focinho se abre numa flor cor-de-rosa de 22 dedos."
         }
       }
     ],
@@ -4150,42 +3982,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A burrowing mammal of Africa.",
-          "fr": "Un mammifère fouisseur d’Afrique.",
-          "pt": "Um mamífero escavador de África."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It spends its whole life underground, almost blind.",
-          "fr": "Il passe toute sa vie sous terre, presque aveugle.",
-          "pt": "Passa a vida inteira debaixo da terra, quase cego."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A rodent with huge front teeth.",
-          "fr": "Un rongeur aux énormes incisives.",
-          "pt": "Um roedor com enormes dentes da frente."
+          "en": "It survives 18 minutes without oxygen by burning fructose, like a plant.",
+          "fr": "Il survit 18 minutes sans oxygène en brûlant du fructose, comme une plante.",
+          "pt": "Sobrevive 18 minutos sem oxigénio queimando frutose, como uma planta."
         }
       },
       {
         "text": {
-          "en": "It can live over 30 years, hardly ever gets cancer, and each colony has a single queen.",
-          "fr": "Il vit plus de 30 ans, n’a presque jamais de cancer, et chaque colonie a une seule reine.",
-          "pt": "Vive mais de 30 anos, quase nunca tem cancro, e cada colónia tem uma única rainha."
+          "en": "It almost never gets cancer and lives over 30 years.",
+          "fr": "Il ne développe presque jamais de cancer et vit plus de 30 ans.",
+          "pt": "Quase nunca tem cancro e vive mais de 30 anos."
+        }
+      },
+      {
+        "text": {
+          "en": "In its colony a single queen breeds, as among ants.",
+          "fr": "Dans sa colonie, une seule reine se reproduit, comme chez les fourmis.",
+          "pt": "Na sua colónia, só uma rainha se reproduz, como nas formigas."
+        }
+      },
+      {
+        "text": {
+          "en": "This nearly blind East African rodent lives underground and barely feels pain.",
+          "fr": "Ce rongeur presque aveugle d’Afrique de l’Est vit sous terre et sent à peine la douleur.",
+          "pt": "Este roedor quase cego da África Oriental vive debaixo da terra e quase não sente dor."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A pink, wrinkled, hairless rodent whose teeth stick out through its closed lips.",
-          "fr": "Un rongeur rose, ridé et sans poils, dont les dents dépassent de ses lèvres fermées.",
-          "pt": "Um roedor cor-de-rosa, enrugado e sem pelo, com os dentes de fora dos lábios fechados."
+          "en": "The pink, wrinkled, hairless rodent with big protruding front teeth.",
+          "fr": "Le rongeur rose, ridé et sans poils, aux grandes incisives qui dépassent.",
+          "pt": "O roedor cor-de-rosa, enrugado e sem pelo, de grandes incisivos salientes."
         }
       }
     ],
@@ -4224,42 +4053,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A fish often called a living fossil.",
-          "fr": "Un poisson souvent qualifié de fossile vivant.",
-          "pt": "Um peixe muitas vezes chamado fóssil vivo."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Its fins are fleshy lobes, almost like little legs.",
-          "fr": "Ses nageoires sont des lobes charnus, presque de petites pattes.",
-          "pt": "As barbatanas são lobos carnudos, quase pequenas patas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It lives in deep-sea caves off East Africa and Indonesia.",
-          "fr": "Il vit dans des grottes sous-marines profondes, au large de l’Afrique de l’Est et de l’Indonésie.",
-          "pt": "Vive em grutas submarinas profundas, ao largo da África Oriental e da Indonésia."
+          "en": "Its fleshy fins move in turn, like the legs of a walking animal.",
+          "fr": "Ses nageoires charnues bougent en alternance, comme les pattes d’un animal qui marche.",
+          "pt": "As barbatanas carnudas mexem-se alternadamente, como as patas de um animal a andar."
         }
       },
       {
         "text": {
-          "en": "Its pregnancy may last five years, and it can live for about a century.",
-          "fr": "Sa gestation dure peut-être cinq ans, et il peut vivre près d’un siècle.",
-          "pt": "A gestação pode durar cinco anos, e pode viver cerca de um século."
+          "en": "A second species was spotted at an Indonesian fish market in 1997.",
+          "fr": "Une seconde espèce a été repérée sur un marché d’Indonésie en 1997.",
+          "pt": "Uma segunda espécie foi descoberta num mercado da Indonésia em 1997."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives in the undersea caves of the Comoros.",
+          "fr": "Il vit dans les grottes sous-marines des Comores.",
+          "pt": "Vive nas grutas submarinas das Comores."
+        }
+      },
+      {
+        "text": {
+          "en": "One was caught alive in 1938, when it was thought extinct for 66 million years.",
+          "fr": "On en a pêché un vivant en 1938, alors qu’on le croyait éteint depuis 66 millions d’années.",
+          "pt": "Pescou-se um vivo em 1938, quando se julgava extinto há 66 milhões de anos."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Thought gone with the dinosaurs, it turned up alive in a South African fishing net in 1938.",
-          "fr": "Qu’on croyait éteint avec les dinosaures, il est réapparu dans un filet sud-africain en 1938.",
-          "pt": "Julgado extinto com os dinossauros, apareceu vivo numa rede de pesca sul-africana em 1938."
+          "en": "The most famous “living fossil” fish.",
+          "fr": "Le plus célèbre des poissons « fossiles vivants ».",
+          "pt": "O mais famoso peixe «fóssil vivo»."
         }
       }
     ],
@@ -4298,42 +4124,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "It lives only in Madagascar.",
-          "fr": "Il ne vit qu’à Madagascar.",
-          "pt": "Só vive em Madagáscar."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It is mostly active at night.",
-          "fr": "Il est surtout actif la nuit.",
-          "pt": "É ativo sobretudo à noite."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It is a primate, a kind of lemur.",
-          "fr": "C’est un primate, une sorte de lémurien.",
-          "pt": "É um primata, uma espécie de lémure."
+          "en": "It taps on wood and listens for the echo to find grubs, like a woodpecker.",
+          "fr": "Il tapote le bois et écoute l’écho pour trouver les larves, comme un pic.",
+          "pt": "Bate na madeira e escuta o eco para encontrar larvas, como um pica-pau."
         }
       },
       {
         "text": {
-          "en": "It taps on wood with a long, bony middle finger, then hooks out the grubs inside.",
-          "fr": "Il tapote le bois avec un long majeur osseux, puis en extrait les larves.",
-          "pt": "Bate na madeira com um dedo médio comprido e ossudo, e depois tira as larvas lá de dentro."
+          "en": "Its long, bony middle finger swivels on a ball-and-socket joint.",
+          "fr": "Son majeur, long et squelettique, pivote sur une articulation en rotule.",
+          "pt": "O dedo médio, comprido e esquelético, roda numa articulação esférica."
+        }
+      },
+      {
+        "text": {
+          "en": "In Madagascar, some believe it brings bad luck and kill it on sight.",
+          "fr": "À Madagascar, certains le croient porteur de malheur et le tuent à vue.",
+          "pt": "Em Madagáscar, há quem acredite que dá azar e o mate à vista."
+        }
+      },
+      {
+        "text": {
+          "en": "The world’s largest nocturnal primate, with huge eyes and ears.",
+          "fr": "Le plus grand primate nocturne du monde, aux yeux et aux oreilles immenses.",
+          "pt": "O maior primata noturno do mundo, de olhos e orelhas enormes."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "A wide-eyed, bat-eared lemur that many villagers fear as an omen of death.",
-          "fr": "Un lémurien aux yeux ronds et aux oreilles de chauve-souris, que beaucoup de villageois croient porteur de mort.",
-          "pt": "Um lémure de olhos esbugalhados e orelhas de morcego, que muitos aldeões temem como presságio de morte."
+          "en": "The lemur with a long hooked finger, like Maurice in the film Madagascar.",
+          "fr": "Le lémurien au long doigt crochu, comme Maurice dans le film Madagascar.",
+          "pt": "O lémure de dedo comprido e torto, como o Maurice do filme Madagáscar."
         }
       }
     ],
@@ -4372,42 +4195,39 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A primate of the forests of Borneo.",
-          "fr": "Un primate des forêts de Bornéo.",
-          "pt": "Um primata das florestas do Bornéu."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It has a long tail.",
-          "fr": "Il a une longue queue.",
-          "pt": "Tem uma cauda comprida."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Adult males have a huge nose that droops over the mouth.",
-          "fr": "Les mâles adultes ont un énorme nez qui pend sur la bouche.",
-          "pt": "Os machos adultos têm um nariz enorme que lhes cai sobre a boca."
+          "en": "Its chambered stomach digests leaves, and it sometimes chews the cud.",
+          "fr": "Son estomac à compartiments digère les feuilles, et il lui arrive de ruminer.",
+          "pt": "O estômago com compartimentos digere folhas, e às vezes rumina."
         }
       },
       {
         "text": {
-          "en": "It swims well on partly webbed feet, leaping into rivers from the treetops.",
-          "fr": "Il nage bien grâce à ses pieds en partie palmés, et plonge dans les rivières depuis la cime des arbres.",
-          "pt": "Nada bem com os pés em parte palmados, e salta para os rios do cimo das árvores."
+          "en": "A fine swimmer with webbed feet, it dives from trees into rivers.",
+          "fr": "Excellent nageur aux pieds palmés, il plonge du haut des arbres dans les rivières.",
+          "pt": "Excelente nadador de pés palmados, mergulha das árvores para os rios."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives only on Borneo, in mangroves and riverside forests.",
+          "fr": "Il ne vit qu’à Bornéo, dans les mangroves et les forêts des rivières.",
+          "pt": "Só vive no Bornéu, nos mangais e nas florestas junto aos rios."
+        }
+      },
+      {
+        "text": {
+          "en": "The bigger the male’s nose, the more the females like him.",
+          "fr": "Plus le nez du mâle est grand, plus il plaît aux femelles.",
+          "pt": "Quanto maior o nariz do macho, mais agrada às fêmeas."
         }
       },
       {
         "photo": true,
         "text": {
-          "en": "Borneo’s pot-bellied, orange-brown monkey, the males sporting a banana-shaped nose.",
-          "fr": "Le singe ventru et roux de Bornéo, dont les mâles arborent un nez en forme de banane.",
-          "pt": "O macaco barrigudo e ruivo do Bornéu, cujos machos exibem um nariz em forma de banana."
+          "en": "The reddish pot-bellied monkey with an enormous nose hanging over its mouth.",
+          "fr": "Le singe roux au ventre rond et au nez démesuré qui pend sur la bouche.",
+          "pt": "O macaco ruivo de barriga redonda e nariz enorme pendurado sobre a boca."
         }
       }
     ],

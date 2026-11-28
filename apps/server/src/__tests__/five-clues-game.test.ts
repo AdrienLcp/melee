@@ -87,10 +87,8 @@ const PERU_NAME = ANSWER.answer.fr
 
 const marksOf = (clue: FiveCluesClue): readonly string[] => {
   switch (clue.kind) {
-    case 'size':
-      return [`"population":${clue.population}`]
-    case 'region':
-      return [`"region":"${clue.region}"`]
+    case 'comparison':
+      return [`"areaRatio":${clue.areaRatio}`]
     case 'outline':
       return [clue.silhouette]
     case 'cities':

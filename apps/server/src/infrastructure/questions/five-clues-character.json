@@ -7,34 +7,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A boy wizard who catches a train from a London station every September.",
-          "fr": "Un garçon sorcier qui prend un train dans une gare de Londres chaque mois de septembre.",
-          "pt": "Um rapaz feiticeiro que apanha um comboio numa estação de Londres todos os setembros."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "The Sorting Hat put him in Gryffindor.",
-          "fr": "Le Choixpeau l’a envoyé à Gryffondor.",
-          "pt": "O Chapéu Seletor colocou-o nos Gryffindor."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "His parents were murdered when he was one year old.",
-          "fr": "Ses parents ont été assassinés quand il avait un an.",
-          "pt": "Os pais foram assassinados quando ele tinha um ano."
+          "en": "Born on 31 July, the same birthday as his author.",
+          "fr": "Né un 31 juillet, le même jour que sa créatrice.",
+          "pt": "Nasceu a 31 de julho, no mesmo dia que a sua autora."
         }
       },
       {
         "text": {
-          "en": "He grew up in a cupboard under the stairs at his aunt and uncle’s.",
-          "fr": "Il a grandi dans un placard sous l’escalier, chez son oncle et sa tante.",
-          "pt": "Cresceu num armário debaixo das escadas, em casa dos tios."
+          "en": "His holly wand holds a feather from the same phoenix as Voldemort’s.",
+          "fr": "Sa baguette en houx renferme une plume du même phénix que celle de Voldemort.",
+          "pt": "A varinha de azevinho tem uma pena da mesma fénix que a de Voldemort."
+        }
+      },
+      {
+        "text": {
+          "en": "Gryffindor Seeker in his first year, the youngest in a century.",
+          "fr": "Attrapeur de Gryffondor dès sa première année, le plus jeune depuis un siècle.",
+          "pt": "Apanhador dos Gryffindor logo no primeiro ano, o mais novo num século."
+        }
+      },
+      {
+        "text": {
+          "en": "He grew up in a cupboard under the stairs at the Dursleys’.",
+          "fr": "Il a grandi dans un placard sous l’escalier, chez les Dursley.",
+          "pt": "Cresceu num armário debaixo das escadas, em casa dos Dursley."
         }
       },
       {
@@ -80,41 +77,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A famous fictional detective.",
-          "fr": "Un célèbre détective de fiction.",
-          "pt": "Um célebre detetive de ficção."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A character English to the bone.",
-          "fr": "Un personnage anglais jusqu’au bout des ongles.",
-          "pt": "Uma personagem inglesa até à medula."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A man living in a London flat, who plays the violin to help him think.",
-          "fr": "Un homme qui vit dans un appartement londonien et joue du violon pour mieux réfléchir.",
-          "pt": "Um homem que vive num apartamento em Londres e toca violino para pensar melhor."
+          "en": "First appeared in 1887 in a novel called A Study in Scarlet.",
+          "fr": "Apparu en 1887 dans un roman intitulé « Une étude en rouge ».",
+          "pt": "Surgiu em 1887 num romance chamado Um Estudo em Vermelho."
         }
       },
       {
         "text": {
-          "en": "His address, 221B Baker Street, still receives letters from readers.",
-          "fr": "Son adresse, le 221B Baker Street, reçoit encore des lettres de lecteurs.",
-          "pt": "A sua morada, 221B Baker Street, ainda recebe cartas de leitores."
+          "en": "Killed off at the Reichenbach Falls, then brought back at readers’ demand.",
+          "fr": "Tué aux chutes du Reichenbach, il est ressuscité à la demande des lecteurs.",
+          "pt": "Morto nas cataratas de Reichenbach, regressou a pedido dos leitores."
         }
       },
       {
         "text": {
-          "en": "Deerstalker hat, pipe, and the loyal Dr Watson at his side.",
-          "fr": "Casquette à rabats, pipe, et le fidèle docteur Watson à ses côtés.",
-          "pt": "Boné de caçador, cachimbo e o fiel Dr. Watson ao seu lado."
+          "en": "He plays the violin; his arch-enemy is Professor Moriarty.",
+          "fr": "Il joue du violon et a pour ennemi juré le professeur Moriarty.",
+          "pt": "Toca violino e o seu arqui-inimigo é o professor Moriarty."
+        }
+      },
+      {
+        "text": {
+          "en": "The detective who lives at 221B Baker Street.",
+          "fr": "Le détective qui habite au 221B Baker Street.",
+          "pt": "O detetive que mora no 221B de Baker Street."
+        }
+      },
+      {
+        "text": {
+          "en": "Deerstalker, pipe and magnifying glass, with the faithful Dr Watson at his side.",
+          "fr": "Casquette à rabats, pipe et loupe, avec le fidèle docteur Watson à ses côtés.",
+          "pt": "Boné de caçador, cachimbo e lupa, com o fiel Dr. Watson ao seu lado."
         }
       }
     ],
@@ -153,34 +147,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "He was trained as a Jedi in his youth.",
-          "fr": "Il a été formé comme Jedi dans sa jeunesse.",
-          "pt": "Foi treinado como Jedi na juventude."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He turned to the dark side of the Force.",
-          "fr": "Il a basculé du côté obscur de la Force.",
-          "pt": "Passou para o lado negro da Força."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He is the father of twins, separated at birth.",
-          "fr": "Il est le père de jumeaux, séparés à la naissance.",
-          "pt": "É pai de gémeos, separados à nascença."
+          "en": "His voice is James Earl Jones’s, not that of the actor inside the suit.",
+          "fr": "En version originale, sa voix est celle de James Earl Jones, pas de l’acteur sous le casque.",
+          "pt": "Na versão original, a voz é de James Earl Jones, e não do ator dentro do fato."
         }
       },
       {
         "text": {
-          "en": "Born a slave on Tatooine, he once won a podrace as a boy.",
-          "fr": "Né esclave sur Tatooine, il a gagné une course de modules quand il était enfant.",
-          "pt": "Nascido escravo em Tatooine, venceu uma corrida de pods em criança."
+          "en": "Born a slave on Tatooine, he was found there as a boy by Qui-Gon Jinn.",
+          "fr": "Né esclave sur Tatooine, il y est découvert enfant par Qui-Gon Jinn.",
+          "pt": "Nascido escravo em Tatooine, foi lá descoberto em criança por Qui-Gon Jinn."
+        }
+      },
+      {
+        "text": {
+          "en": "Badly burned on Mustafar after a duel with Obi-Wan Kenobi.",
+          "fr": "Gravement brûlé sur Mustafar après un duel contre Obi-Wan Kenobi.",
+          "pt": "Gravemente queimado em Mustafar após um duelo com Obi-Wan Kenobi."
+        }
+      },
+      {
+        "text": {
+          "en": "The Sith Lord with the red lightsaber, the Emperor’s right hand.",
+          "fr": "Le Seigneur Sith au sabre laser rouge, bras droit de l’Empereur.",
+          "pt": "O Lorde Sith do sabre de luz vermelho, braço direito do Imperador."
         }
       },
       {
@@ -226,41 +217,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A video game hero who sets out to rescue a princess.",
-          "fr": "Un héros de jeu vidéo parti sauver une princesse.",
-          "pt": "Um herói de videojogo que parte para salvar uma princesa."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He wears a cap and a thick moustache.",
-          "fr": "Il porte une casquette et une grosse moustache.",
-          "pt": "Usa boné e um bigode farfalhudo."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Dressed in red, with an M on his cap.",
-          "fr": "Habillé de rouge, avec un M sur sa casquette.",
-          "pt": "Vestido de vermelho, com um M no boné."
+          "en": "In Donkey Kong, in 1981, he was still called Jumpman.",
+          "fr": "Dans Donkey Kong, en 1981, on l’appelait encore Jumpman.",
+          "pt": "Em Donkey Kong, em 1981, ainda se chamava Jumpman."
         }
       },
       {
         "text": {
-          "en": "He first appeared in 1981, in Donkey Kong, under the name Jumpman.",
-          "fr": "Apparu en 1981 dans Donkey Kong, il s’appelait alors Jumpman.",
-          "pt": "Estreou em 1981, em Donkey Kong, então com o nome Jumpman."
+          "en": "Shigeru Miyamoto made him a carpenter before he became a plumber.",
+          "fr": "Shigeru Miyamoto en a fait un charpentier avant d’en faire un plombier.",
+          "pt": "Shigeru Miyamoto fê-lo carpinteiro antes de o tornar canalizador."
         }
       },
       {
         "text": {
-          "en": "Nintendo’s plumber, who grows when he eats a mushroom.",
-          "fr": "Le plombier de Nintendo, qui grandit en mangeant un champignon.",
-          "pt": "O canalizador da Nintendo, que cresce quando come um cogumelo."
+          "en": "His younger brother, taller than him, dresses in green.",
+          "fr": "Son frère cadet, plus grand que lui, s’habille en vert.",
+          "pt": "O irmão mais novo, mais alto do que ele, veste de verde."
+        }
+      },
+      {
+        "text": {
+          "en": "He keeps rescuing Princess Peach from Bowser’s clutches.",
+          "fr": "Il délivre sans relâche la princesse Peach des griffes de Bowser.",
+          "pt": "Salva vezes sem conta a princesa Peach das garras de Bowser."
+        }
+      },
+      {
+        "text": {
+          "en": "Nintendo’s moustached plumber, in a red cap marked with an M.",
+          "fr": "Le plombier moustachu de Nintendo, casquette rouge marquée d’un M.",
+          "pt": "O canalizador bigodudo da Nintendo, de boné vermelho com um M."
         }
       }
     ],
@@ -299,39 +287,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A creature that trainers catch and carry around in a ball.",
-          "fr": "Une créature que les dresseurs capturent et transportent dans une balle.",
-          "pt": "Uma criatura que os treinadores capturam e transportam numa bola."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "It is an Electric type.",
-          "fr": "Il est de type Électrik.",
-          "pt": "É do tipo Elétrico."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Expose it to a Thunder Stone and it evolves.",
-          "fr": "Au contact d’une Pierre Foudre, il évolue.",
-          "pt": "Em contacto com uma Pedra Trovão, evolui."
+          "en": "Its Japanese name blends the sound of a spark with a mouse’s squeak.",
+          "fr": "Son nom japonais mêle le bruit d’une étincelle et le cri d’une souris.",
+          "pt": "O nome japonês junta o som de uma faísca ao guincho de um rato."
         }
       },
       {
         "text": {
-          "en": "Its red cheeks store electricity, and its own name is all it can say.",
-          "fr": "Ses joues rouges stockent l’électricité, et il ne sait dire que son propre nom.",
-          "pt": "As bochechas vermelhas armazenam eletricidade e só sabe dizer o próprio nome."
+          "en": "Number 25 in the National Pokédex.",
+          "fr": "Le numéro 25 du Pokédex national.",
+          "pt": "O número 25 da Pokédex Nacional."
         }
       },
       {
         "text": {
-          "en": "The yellow mouse that won’t go in its Poké Ball, riding on Ash’s shoulder.",
+          "en": "It evolves when exposed to a Thunder Stone.",
+          "fr": "Il évolue au contact d’une Pierre Foudre.",
+          "pt": "Evolui em contacto com uma Pedra Trovão."
+        }
+      },
+      {
+        "text": {
+          "en": "The red-cheeked Electric-type, mascot of the whole franchise.",
+          "fr": "Le Pokémon électrique aux joues rouges, mascotte de toute la saga.",
+          "pt": "O Pokémon elétrico de bochechas vermelhas, mascote de toda a saga."
+        }
+      },
+      {
+        "text": {
+          "en": "The yellow mouse that refuses its Poké Ball, riding on Ash’s shoulder.",
           "fr": "La souris jaune qui refuse sa Poké Ball, perchée sur l’épaule de Sacha.",
           "pt": "O rato amarelo que recusa a Poké Bola, sempre ao ombro do Ash."
         }
@@ -372,34 +357,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "Her tale ends with a wedding to a prince.",
-          "fr": "Son conte se termine par un mariage avec un prince.",
-          "pt": "O seu conto termina com um casamento com um príncipe."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Her stepmother cannot bear her.",
-          "fr": "Sa belle-mère ne la supporte pas.",
-          "pt": "A madrasta não a suporta."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "The queen orders a huntsman to kill her in the woods.",
-          "fr": "La reine ordonne à un chasseur de la tuer dans la forêt.",
-          "pt": "A rainha manda um caçador matá-la na floresta."
+          "en": "In the Grimms’ tale she wakes when one of her coffin bearers stumbles.",
+          "fr": "Chez les Grimm, elle revient à la vie quand un porteur de son cercueil trébuche.",
+          "pt": "Nos Grimm, volta à vida quando um dos que levam o caixão tropeça."
         }
       },
       {
         "text": {
-          "en": "A magic mirror tells the queen that this girl is fairer than she is.",
-          "fr": "Un miroir magique affirme à la reine que la jeune fille est plus belle qu’elle.",
-          "pt": "Um espelho mágico diz à rainha que a jovem é mais bela do que ela."
+          "en": "Her story became Disney’s first animated feature, in 1937.",
+          "fr": "Son histoire a donné le premier long métrage d’animation de Disney, en 1937.",
+          "pt": "A sua história deu a primeira longa-metragem de animação da Disney, em 1937."
+        }
+      },
+      {
+        "text": {
+          "en": "Her stepmother asks a magic mirror who is the fairest of them all.",
+          "fr": "Sa belle-mère demande à un miroir magique qui est la plus belle.",
+          "pt": "A madrasta pergunta a um espelho mágico quem é a mais bela."
+        }
+      },
+      {
+        "text": {
+          "en": "Her mother wished for a child with lips as red as blood and hair as black as ebony.",
+          "fr": "Sa mère rêvait d’une enfant aux lèvres rouges comme le sang et aux cheveux noirs comme l’ébène.",
+          "pt": "A mãe sonhava com uma filha de lábios vermelhos como o sangue e cabelo negro como o ébano."
         }
       },
       {
@@ -445,41 +427,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A superhero from DC Comics.",
-          "fr": "Un super-héros de l’écurie DC Comics.",
-          "pt": "Um super-herói da DC Comics."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He has no superpowers whatsoever.",
-          "fr": "Il n’a aucun superpouvoir.",
-          "pt": "Não tem qualquer superpoder."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He watches over Gotham City by night.",
-          "fr": "Il veille sur Gotham City la nuit.",
-          "pt": "Vigia Gotham City durante a noite."
+          "en": "Created in 1939 by Bob Kane and Bill Finger, in Detective Comics #27.",
+          "fr": "Créé en 1939 par Bob Kane et Bill Finger, dans Detective Comics n° 27.",
+          "pt": "Criado em 1939 por Bob Kane e Bill Finger, na Detective Comics n.º 27."
         }
       },
       {
         "text": {
-          "en": "Orphaned as a boy when a mugger shot his parents in an alley.",
-          "fr": "Devenu orphelin enfant, quand un voleur a abattu ses parents dans une ruelle.",
-          "pt": "Ficou órfão em criança, quando um assaltante matou os pais num beco."
+          "en": "As a boy he saw his parents shot by a mugger outside a cinema.",
+          "fr": "Enfant, il a vu ses parents abattus par un voleur à la sortie d’un cinéma.",
+          "pt": "Em criança, viu os pais serem mortos por um assaltante à saída de um cinema."
         }
       },
       {
         "text": {
-          "en": "Billionaire by day, masked vigilante by night, sworn enemy of the Joker.",
-          "fr": "Milliardaire le jour, justicier masqué la nuit, ennemi juré du Joker.",
-          "pt": "Milionário de dia, justiceiro mascarado à noite, arqui-inimigo do Joker."
+          "en": "His butler is Alfred Pennyworth.",
+          "fr": "Son majordome s’appelle Alfred Pennyworth.",
+          "pt": "O seu mordomo chama-se Alfred Pennyworth."
+        }
+      },
+      {
+        "text": {
+          "en": "Gotham City’s vigilante, without a single superpower.",
+          "fr": "Le justicier de Gotham City, sans le moindre superpouvoir.",
+          "pt": "O justiceiro de Gotham City, sem um único superpoder."
+        }
+      },
+      {
+        "text": {
+          "en": "The caped crusader with the bat symbol, arch-enemy of the Joker.",
+          "fr": "Le justicier à cape noire au symbole de chauve-souris, ennemi juré du Joker.",
+          "pt": "O justiceiro de capa negra com o símbolo do morcego, arqui-inimigo do Joker."
         }
       }
     ],
@@ -518,41 +497,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Marvel superhero.",
-          "fr": "Un super-héros Marvel.",
-          "pt": "Um super-herói da Marvel."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "His powers come from an accident involving a science experiment.",
-          "fr": "Ses pouvoirs viennent d’un accident lié à une expérience scientifique.",
-          "pt": "Os poderes vêm de um acidente ligado a uma experiência científica."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It happened to him when he was just a teenager from Queens.",
-          "fr": "Ça lui est arrivé quand il n’était qu’un ado du Queens.",
-          "pt": "Aconteceu-lhe quando era apenas um adolescente de Queens."
+          "en": "First appeared in 1962 in Amazing Fantasy #15, by Stan Lee and Steve Ditko.",
+          "fr": "Apparu en 1962 dans Amazing Fantasy n° 15, signé Stan Lee et Steve Ditko.",
+          "pt": "Surgiu em 1962 na Amazing Fantasy n.º 15, de Stan Lee e Steve Ditko."
         }
       },
       {
         "text": {
-          "en": "Raised by his Aunt May, he takes photos for a newspaper.",
-          "fr": "Élevé par sa tante May, il est photographe pour un journal.",
-          "pt": "Criado pela tia May, é fotógrafo de um jornal."
+          "en": "His uncle taught him that with great power comes great responsibility.",
+          "fr": "Son oncle lui a appris qu’un grand pouvoir implique de grandes responsabilités.",
+          "pt": "O tio ensinou-lhe que um grande poder traz uma grande responsabilidade."
         }
       },
       {
         "text": {
-          "en": "Bitten by a radioactive spider, he swings between New York’s skyscrapers.",
-          "fr": "Mordu par une araignée radioactive, il se balance entre les gratte-ciel de New York.",
-          "pt": "Mordido por uma aranha radioativa, balança-se entre os arranha-céus de Nova Iorque."
+          "en": "He sells his photos to J. Jonah Jameson’s Daily Bugle.",
+          "fr": "Il vend ses photos au Daily Bugle de J. Jonah Jameson.",
+          "pt": "Vende as suas fotografias ao Daily Bugle de J. Jonah Jameson."
+        }
+      },
+      {
+        "text": {
+          "en": "Raised by his Aunt May in Queens, he can climb walls.",
+          "fr": "Élevé par sa tante May dans le Queens, il grimpe aux murs.",
+          "pt": "Criado pela tia May em Queens, sobe pelas paredes."
+        }
+      },
+      {
+        "text": {
+          "en": "Bitten by a radioactive arachnid, he swings between New York’s skyscrapers.",
+          "fr": "Mordu par un arachnide radioactif, il se balance entre les gratte-ciel de New York.",
+          "pt": "Mordido por um aracnídeo radioativo, balança-se entre os arranha-céus de Nova Iorque."
         }
       }
     ],
@@ -591,41 +567,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A grown man from the town of Springfield.",
-          "fr": "Un homme adulte de la ville de Springfield.",
-          "pt": "Um homem adulto da cidade de Springfield."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A married father of a family.",
-          "fr": "Un père de famille marié.",
-          "pt": "Um pai de família casado."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He works at the town’s nuclear power plant.",
-          "fr": "Il travaille à la centrale nucléaire de la ville.",
-          "pt": "Trabalha na central nuclear da cidade."
+          "en": "Matt Groening named him after his own father.",
+          "fr": "Matt Groening lui a donné le prénom de son propre père.",
+          "pt": "Matt Groening deu-lhe o nome do próprio pai."
         }
       },
       {
         "text": {
-          "en": "His three great loves: Duff beer, doughnuts and the couch.",
-          "fr": "Ses trois grandes passions : la bière Duff, les donuts et le canapé.",
-          "pt": "As suas três grandes paixões: cerveja Duff, donuts e o sofá."
+          "en": "Safety inspector in Sector 7G of the nuclear power plant.",
+          "fr": "Inspecteur de la sécurité au secteur 7G de la centrale nucléaire.",
+          "pt": "Inspetor de segurança no Setor 7G da central nuclear."
         }
       },
       {
         "text": {
-          "en": "Bald and yellow, Marge’s husband and Bart’s dad: “D’oh!”",
-          "fr": "Chauve et jaune, mari de Marge et père de Bart : « D’oh ! »",
-          "pt": "Careca e amarelo, marido da Marge e pai do Bart: «D’oh!»"
+          "en": "Drinks Duff at Moe’s and can never resist a doughnut.",
+          "fr": "Il boit de la Duff chez Moe et ne résiste jamais à un donut.",
+          "pt": "Bebe Duff no bar do Moe e nunca resiste a um donut."
+        }
+      },
+      {
+        "text": {
+          "en": "Father of Bart, Lisa and Maggie, in Springfield.",
+          "fr": "Le père de Bart, Lisa et Maggie, à Springfield.",
+          "pt": "Pai do Bart, da Lisa e da Maggie, em Springfield."
+        }
+      },
+      {
+        "text": {
+          "en": "Bald, yellow and married to Marge: “D’oh!”",
+          "fr": "Chauve, jaune et mari de Marge : « D’oh ! »",
+          "pt": "Careca, amarelo e marido da Marge: «D’oh!»"
         }
       }
     ],
@@ -664,41 +637,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A character from a DreamWorks animated film.",
-          "fr": "Un personnage d’un film d’animation DreamWorks.",
-          "pt": "Uma personagem de um filme de animação da DreamWorks."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Green from head to toe.",
-          "fr": "Vert de la tête aux pieds.",
-          "pt": "Verde dos pés à cabeça."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A grumpy loner who wants his swamp all to himself.",
-          "fr": "Un ronchon solitaire qui veut garder son marais pour lui tout seul.",
-          "pt": "Um rabugento solitário que quer o pântano só para si."
+          "en": "Born in a 1990 picture book by William Steig.",
+          "fr": "Il est né dans un album pour enfants de William Steig, paru en 1990.",
+          "pt": "Nasceu num livro ilustrado de William Steig, de 1990."
         }
       },
       {
         "text": {
-          "en": "A chatterbox donkey follows him everywhere.",
-          "fr": "Un âne bavard le suit partout.",
-          "pt": "Um burro tagarela segue-o para todo o lado."
+          "en": "His first film won the very first Oscar for animated feature.",
+          "fr": "Son premier film a remporté le tout premier Oscar du film d’animation.",
+          "pt": "O seu primeiro filme ganhou o primeiro Óscar de longa-metragem de animação."
         }
       },
       {
         "text": {
-          "en": "The ogre who rescues Princess Fiona on behalf of Lord Farquaad.",
-          "fr": "L’ogre qui délivre la princesse Fiona pour le compte de Lord Farquaad.",
-          "pt": "O ogre que salva a princesa Fiona a mando de Lord Farquaad."
+          "en": "Lives alone in a swamp and hates anyone disturbing it.",
+          "fr": "Il vit seul dans un marais et déteste qu’on vienne l’y déranger.",
+          "pt": "Vive sozinho num pântano e detesta que o venham incomodar."
+        }
+      },
+      {
+        "text": {
+          "en": "A chatty donkey will not leave his side.",
+          "fr": "Un âne bavard ne le lâche plus d’une semelle.",
+          "pt": "Um burro tagarela não o larga um segundo."
+        }
+      },
+      {
+        "text": {
+          "en": "The green ogre who rescues Princess Fiona for Lord Farquaad.",
+          "fr": "L’ogre vert qui délivre la princesse Fiona pour le compte de Lord Farquaad.",
+          "pt": "O ogre verde que salva a princesa Fiona a mando de Lord Farquaad."
         }
       }
     ],
@@ -737,41 +707,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A little boy, the hero of a classic tale.",
-          "fr": "Un petit garçon, héros d’un conte classique.",
-          "pt": "Um rapazinho, herói de um conto clássico."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "His father is a poor man.",
-          "fr": "Son père est un homme pauvre.",
-          "pt": "O pai é um homem pobre."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He was carved out of a piece of wood.",
-          "fr": "Il a été taillé dans un morceau de bois.",
-          "pt": "Foi esculpido num pedaço de madeira."
+          "en": "Serialised from 1881 by the Italian writer Carlo Collodi.",
+          "fr": "Ses aventures paraissent en feuilleton à partir de 1881, sous la plume de Carlo Collodi.",
+          "pt": "Publicado em folhetim a partir de 1881 pelo italiano Carlo Collodi."
         }
       },
       {
         "text": {
-          "en": "A talking cricket tries to act as his conscience.",
-          "fr": "Un grillon qui parle tente de lui servir de conscience.",
-          "pt": "Um grilo falante tenta ser a sua consciência."
+          "en": "In the book he kills the lecturing Talking Cricket with a mallet.",
+          "fr": "Dans le livre, il tue d’un coup de maillet le grillon qui lui fait la morale.",
+          "pt": "No livro, mata à martelada o Grilo Falante que lhe dá lições."
         }
       },
       {
         "text": {
-          "en": "The puppet whose nose grows every time he tells a lie.",
+          "en": "In the Land of Toys he slowly turns into a donkey.",
+          "fr": "Au Pays des jouets, il se change peu à peu en âne.",
+          "pt": "Na Terra dos Brinquedos, transforma-se pouco a pouco num burro."
+        }
+      },
+      {
+        "text": {
+          "en": "Carved from a piece of wood by old Geppetto.",
+          "fr": "Sculpté dans un morceau de bois par le vieux Geppetto.",
+          "pt": "Esculpido num pedaço de madeira pelo velho Geppetto."
+        }
+      },
+      {
+        "text": {
+          "en": "The puppet whose nose grows with every lie.",
           "fr": "La marionnette dont le nez s’allonge à chaque mensonge.",
-          "pt": "O boneco cujo nariz cresce sempre que mente."
+          "pt": "O boneco de madeira cujo nariz cresce a cada mentira."
         }
       }
     ],
@@ -810,34 +777,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Disney heroine from a computer-animated film.",
-          "fr": "Une héroïne Disney d’un film en images de synthèse.",
-          "pt": "Uma heroína da Disney de um filme de animação por computador."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Her parents, the king and queen, died in a shipwreck.",
-          "fr": "Ses parents, le roi et la reine, ont péri dans un naufrage.",
-          "pt": "Os pais, o rei e a rainha, morreram num naufrágio."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "She was born with a magical power.",
-          "fr": "Elle est née avec un pouvoir magique.",
-          "pt": "Nasceu com um poder mágico."
+          "en": "First written as a villain, until one song changed the whole script.",
+          "fr": "Pensée d’abord comme une méchante, jusqu’à ce qu’une chanson change tout le scénario.",
+          "pt": "Pensada primeiro como vilã, até uma canção mudar o argumento todo."
         }
       },
       {
         "text": {
-          "en": "For years she hid her gift behind gloves and a closed door.",
-          "fr": "Pendant des années, elle a caché son don derrière des gants et une porte close.",
-          "pt": "Durante anos escondeu o dom atrás de luvas e de uma porta fechada."
+          "en": "Voiced in the original by Idina Menzel.",
+          "fr": "En version originale, elle a la voix d’Idina Menzel.",
+          "pt": "Na versão original, tem a voz de Idina Menzel."
+        }
+      },
+      {
+        "text": {
+          "en": "Flees on her coronation night after freezing the whole kingdom.",
+          "fr": "Elle s’enfuit le soir de son couronnement après avoir gelé tout le royaume.",
+          "pt": "Foge na noite da coroação depois de gelar o reino inteiro."
+        }
+      },
+      {
+        "text": {
+          "en": "Anna’s older sister, she brought Olaf the snowman to life.",
+          "fr": "Sœur aînée d’Anna, elle a donné vie à Olaf, le bonhomme de neige.",
+          "pt": "Irmã mais velha da Anna, deu vida ao boneco de neve Olaf."
         }
       },
       {
@@ -883,34 +847,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A young Disney animal who loses a parent in the course of the film.",
-          "fr": "Un jeune animal Disney qui perd un parent au fil du film.",
-          "pt": "Um jovem animal da Disney que perde um dos pais ao longo do filme."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A mammal.",
-          "fr": "Un mammifère.",
-          "pt": "Um mamífero."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "His father is killed before his eyes.",
-          "fr": "Son père est tué sous ses yeux.",
-          "pt": "O pai é morto diante dos seus olhos."
+          "en": "His name means “lion” in Swahili.",
+          "fr": "Son nom veut dire « lion » en swahili.",
+          "pt": "O nome significa «leão» em suaíli."
         }
       },
       {
         "text": {
-          "en": "A meerkat and a warthog raise him to the tune of “Hakuna Matata”.",
-          "fr": "Un suricate et un phacochère l’élèvent au son de « Hakuna Matata ».",
-          "pt": "Um suricata e um javali criam-no ao som de «Hakuna Matata»."
+          "en": "His mother is Sarabi and his childhood friend is Nala.",
+          "fr": "Sa mère s’appelle Sarabi et son amie d’enfance, Nala.",
+          "pt": "A mãe chama-se Sarabi e a amiga de infância, Nala."
+        }
+      },
+      {
+        "text": {
+          "en": "Rafiki holds him up before all the animals from Pride Rock.",
+          "fr": "Rafiki le brandit du haut d’un rocher, devant tous les animaux du royaume.",
+          "pt": "Rafiki ergue-o perante todos os animais do reino, no alto do rochedo."
+        }
+      },
+      {
+        "text": {
+          "en": "Taken in by Timon and Pumbaa, he grows up to “Hakuna Matata”.",
+          "fr": "Recueilli par Timon et Pumbaa, il grandit au son de « Hakuna Matata ».",
+          "pt": "Acolhido pelo Timon e pelo Pumbaa, cresce ao som de «Hakuna Matata»."
         }
       },
       {
@@ -956,34 +917,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A girl, the heroine of a fairy tale.",
-          "fr": "Une jeune fille, héroïne d’un conte.",
-          "pt": "Uma rapariga, heroína de um conto tradicional."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "She ventures into the woods on her own.",
-          "fr": "Elle s’aventure seule dans les bois.",
-          "pt": "Aventura-se sozinha pelo bosque."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "On the way, she meets a wolf.",
-          "fr": "En chemin, elle rencontre un loup.",
-          "pt": "Pelo caminho, encontra um lobo."
+          "en": "In Perrault’s 1697 version the wolf eats her, and that is the end.",
+          "fr": "Chez Perrault, en 1697, le loup la mange et l’histoire s’arrête là.",
+          "pt": "Na versão de Perrault, de 1697, o lobo come-a e a história acaba aí."
         }
       },
       {
         "text": {
-          "en": "She is taking a cake and a little pot of butter to her grandmother.",
-          "fr": "Elle apporte une galette et un petit pot de beurre à sa mère-grand.",
-          "pt": "Leva um bolo e um potinho de manteiga à avó."
+          "en": "In the Grimms’ version a huntsman cuts her out of the wolf’s belly alive.",
+          "fr": "Chez les Grimm, un chasseur la tire vivante du ventre du loup.",
+          "pt": "Na versão dos Grimm, um caçador tira-a viva da barriga do lobo."
+        }
+      },
+      {
+        "text": {
+          "en": "She carries a cake and a little pot of butter.",
+          "fr": "Elle porte une galette et un petit pot de beurre.",
+          "pt": "Leva um bolo e um potinho de manteiga."
+        }
+      },
+      {
+        "text": {
+          "en": "On the way to her grandmother’s she stops to chat with a wolf.",
+          "fr": "En chemin vers chez sa grand-mère, elle bavarde avec le loup.",
+          "pt": "A caminho de casa da avó, para a conversar com o lobo."
         }
       },
       {
@@ -1029,41 +987,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A spy from the big screen.",
-          "fr": "Un espion du grand écran.",
-          "pt": "Um espião do grande ecrã."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A British agent.",
-          "fr": "Un agent britannique.",
-          "pt": "Um agente britânico."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He first appeared in the novels of Ian Fleming.",
-          "fr": "Il est né dans les romans de Ian Fleming.",
-          "pt": "Nasceu nos romances de Ian Fleming."
+          "en": "Ian Fleming took his name from an American ornithologist.",
+          "fr": "Ian Fleming lui a pris le nom d’un ornithologue américain.",
+          "pt": "Ian Fleming tirou-lhe o nome de um ornitólogo americano."
         }
       },
       {
         "text": {
-          "en": "He takes his martini shaken, not stirred.",
-          "fr": "Il veut sa vodka-martini « au shaker, pas à la cuillère ».",
-          "pt": "Gosta do martini «agitado, não mexido»."
+          "en": "He made his debut in 1953 in the novel Casino Royale.",
+          "fr": "Il fait ses débuts en 1953 dans le roman « Casino Royale ».",
+          "pt": "Estreou-se em 1953 no romance Casino Royale."
         }
       },
       {
         "text": {
-          "en": "The MI6 agent with a licence to kill, played by Connery, Moore and Craig.",
-          "fr": "L’agent du MI6 au permis de tuer, joué par Connery, Moore et Craig.",
-          "pt": "O agente do MI6 com licença para matar, interpretado por Connery, Moore e Craig."
+          "en": "He takes his vodka martini “shaken, not stirred”.",
+          "fr": "Il boit sa vodka-martini « au shaker, pas à la cuillère ».",
+          "pt": "Pede o vodka martini «agitado, não mexido»."
+        }
+      },
+      {
+        "text": {
+          "en": "He gets his orders from M and his gadgets from Q.",
+          "fr": "Il reçoit ses ordres de M et ses gadgets de Q.",
+          "pt": "Recebe ordens de M e engenhocas de Q."
+        }
+      },
+      {
+        "text": {
+          "en": "The spy with a licence to kill, played by Sean Connery, Roger Moore and Daniel Craig.",
+          "fr": "L’espion au permis de tuer, joué par Sean Connery, Roger Moore puis Daniel Craig.",
+          "pt": "O espião com licença para matar, interpretado por Sean Connery, Roger Moore e Daniel Craig."
         }
       }
     ],
@@ -1102,34 +1057,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "He lives in the one Gaulish village still holding out against Rome.",
-          "fr": "Il vit dans le seul village gaulois qui résiste encore à Rome.",
-          "pt": "Vive na única aldeia gaulesa que ainda resiste a Roma."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A warrior, always first in line when there are Romans to thump.",
-          "fr": "Un guerrier, toujours le premier pour aller taper du Romain.",
-          "pt": "Um guerreiro, sempre o primeiro a ir dar pancada nos romanos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He has to drink the magic potion to get his strength.",
-          "fr": "Il doit boire la potion magique pour avoir sa force.",
-          "pt": "Precisa de beber a poção mágica para ter força."
+          "en": "Born in 1959 in the very first issue of the French magazine Pilote.",
+          "fr": "Né en 1959 dans le tout premier numéro du journal Pilote.",
+          "pt": "Nasceu em 1959 no primeiro número da revista Pilote."
         }
       },
       {
         "text": {
-          "en": "Small and sharp-witted, with a winged helmet and a blond moustache.",
-          "fr": "Petit et malin, casque ailé et moustache blonde.",
-          "pt": "Pequeno e astuto, de capacete com asas e bigode loiro."
+          "en": "France’s first satellite, launched in 1965, was named after him.",
+          "fr": "Le premier satellite français, lancé en 1965, a reçu son nom.",
+          "pt": "O primeiro satélite francês, lançado em 1965, recebeu o seu nome."
+        }
+      },
+      {
+        "text": {
+          "en": "He draws his strength from a magic potion brewed by the village druid.",
+          "fr": "Il tire sa force d’une potion magique préparée par le druide du village.",
+          "pt": "Tira a força de uma poção mágica preparada pelo druida da aldeia."
+        }
+      },
+      {
+        "text": {
+          "en": "The little moustached Gaul in a winged helmet whose village holds out against Rome.",
+          "fr": "Le petit Gaulois moustachu au casque ailé dont le village résiste à Rome.",
+          "pt": "O pequeno gaulês de bigode e capacete alado cuja aldeia resiste a Roma."
         }
       },
       {
@@ -1175,27 +1127,10 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A character from a Belgian comic.",
-          "fr": "Un personnage de bande dessinée belge.",
-          "pt": "Uma personagem de banda desenhada belga."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Drawn by Hergé.",
-          "fr": "Dessiné par Hergé.",
-          "pt": "Desenhado por Hergé."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A young reporter who is hardly ever seen writing.",
-          "fr": "Un jeune reporter qu’on ne voit presque jamais écrire.",
-          "pt": "Um jovem repórter que quase nunca se vê a escrever."
+          "en": "His first adventure, in 1929, took him to the land of the Soviets.",
+          "fr": "Sa première aventure, en 1929, l’envoie au pays des Soviets.",
+          "pt": "A primeira aventura, em 1929, levou-o ao país dos Sovietes."
         }
       },
       {
@@ -1207,9 +1142,23 @@
       },
       {
         "text": {
-          "en": "A quiff, plus-fours, and his little white dog Snowy.",
+          "en": "A reporter by trade who is hardly ever seen writing a story.",
+          "fr": "Reporter de métier, on ne le voit presque jamais écrire un article.",
+          "pt": "Repórter de profissão que quase nunca se vê a escrever."
+        }
+      },
+      {
+        "text": {
+          "en": "Hergé’s hero, friend of Captain Haddock and Professor Calculus.",
+          "fr": "Le héros d’Hergé, ami du capitaine Haddock et du professeur Tournesol.",
+          "pt": "O herói de Hergé, amigo do capitão Haddock e do professor Girassol."
+        }
+      },
+      {
+        "text": {
+          "en": "A quiff, plus-fours and his little white dog, Snowy.",
           "fr": "Une houppe, un pantalon de golf et son petit chien blanc, Milou.",
-          "pt": "Uma poupa, calças de golfe e o seu cãozinho branco, Milu."
+          "pt": "Uma poupa, calças de golfe e o seu cãozinho branco, o Milu."
         }
       }
     ],
@@ -1248,34 +1197,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "An old wizard with a long beard and a staff.",
-          "fr": "Un vieux magicien à longue barbe, bâton à la main.",
-          "pt": "Um velho feiticeiro de barba comprida e cajado na mão."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He roams the lands of Middle-earth.",
-          "fr": "Il arpente les terres du Milieu.",
-          "pt": "Percorre as terras da Terra Média."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He never betrays the fight against Sauron.",
-          "fr": "Il ne trahit jamais la lutte contre Sauron.",
-          "pt": "Nunca trai a luta contra Sauron."
+          "en": "Tolkien took his name from a list of dwarves in the Norse Edda.",
+          "fr": "Tolkien lui a pris son nom dans une liste de nains de l’Edda.",
+          "pt": "Tolkien tirou-lhe o nome de uma lista de anões da Edda nórdica."
         }
       },
       {
         "text": {
-          "en": "He falls fighting a Balrog in the mines of Moria… and comes back.",
-          "fr": "Il tombe face à un Balrog dans la Moria… et revient.",
-          "pt": "Cai a combater um Balrog nas minas de Moria… e regressa."
+          "en": "He secretly bears Narya, the Ring of Fire, given him by Círdan.",
+          "fr": "Il porte en secret Narya, l’Anneau du feu, que lui a confié Círdan.",
+          "pt": "Guarda em segredo Narya, o Anel do Fogo, que Círdan lhe confiou."
+        }
+      },
+      {
+        "text": {
+          "en": "He sent Bilbo on his adventure by scratching a mark on his door.",
+          "fr": "Il a lancé Bilbon dans l’aventure en gravant un signe sur sa porte.",
+          "pt": "Lançou Bilbo na aventura ao gravar um sinal na sua porta."
+        }
+      },
+      {
+        "text": {
+          "en": "The wizard who faces the Balrog on the bridge of Khazad-dûm.",
+          "fr": "Le magicien qui affronte le Balrog sur le pont de Khazad-dûm.",
+          "pt": "O feiticeiro que enfrenta o Balrog na ponte de Khazad-dûm."
         }
       },
       {
@@ -1321,41 +1267,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A hobbit from the Shire.",
-          "fr": "Un hobbit de la Comté.",
-          "pt": "Um hobbit do Condado."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He sets out on the quest to destroy the One Ring.",
-          "fr": "Il part en quête pour détruire l’Anneau unique.",
-          "pt": "Parte na demanda para destruir o Anel Único."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "The Council of Elrond names him the Ring-bearer.",
-          "fr": "Le Conseil d’Elrond fait de lui le Porteur de l’Anneau.",
-          "pt": "O Conselho de Elrond nomeia-o Portador do Anel."
+          "en": "He comes of age at 33 on the night Bilbo vanishes from the Shire.",
+          "fr": "Il devient majeur, à 33 ans, le soir où Bilbon disparaît de la Comté.",
+          "pt": "Torna-se adulto aos 33 anos, na noite em que Bilbo desaparece do Condado."
         }
       },
       {
         "text": {
-          "en": "He loses a finger to Gollum on the edge of Mount Doom.",
-          "fr": "Il perd un doigt, arraché par Gollum au bord de la Montagne du Destin.",
-          "pt": "Perde um dedo, arrancado pelo Gollum à beira do vulcão de Mordor."
+          "en": "The Witch-king stabs him with a Morgul blade on Weathertop.",
+          "fr": "Le roi-sorcier d’Angmar le poignarde d’une lame de Morgul au mont Venteux.",
+          "pt": "O Rei-Bruxo apunhala-o com uma lâmina de Morgul."
         }
       },
       {
         "text": {
-          "en": "Bilbo’s heir, who carries the Ring all the way to Mordor with Sam.",
-          "fr": "L’héritier de Bilbon, qui porte l’Anneau jusqu’au Mordor avec Sam.",
-          "pt": "O herdeiro de Bilbo, que leva o Anel até Mordor com o Sam."
+          "en": "Gollum bites off one of his fingers.",
+          "fr": "Gollum lui arrache un doigt d’un coup de dents.",
+          "pt": "Gollum arranca-lhe um dedo à dentada."
+        }
+      },
+      {
+        "text": {
+          "en": "The hobbit of Bag End to whom Bilbo leaves the Ring.",
+          "fr": "Le Hobbit de Cul-de-Sac à qui Bilbon lègue l’Anneau.",
+          "pt": "O hobbit a quem Bilbo deixa o Anel."
+        }
+      },
+      {
+        "text": {
+          "en": "The Ring-bearer who carries it to Mount Doom, Sam at his side.",
+          "fr": "Le Porteur de l’Anneau, qui le mène jusqu’à la Montagne du Destin, Sam à ses côtés.",
+          "pt": "O Portador do Anel, que o leva até ao fogo de Mordor com o Sam ao lado."
         }
       }
     ],
@@ -1394,39 +1337,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A video game character who fights with a sword.",
-          "fr": "Un personnage de jeu vidéo qui se bat à l’épée.",
-          "pt": "Uma personagem de videojogo que luta com espada."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Born in a Nintendo series.",
-          "fr": "Issu d’une série Nintendo.",
-          "pt": "Saído de uma série da Nintendo."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He is on the side of good.",
-          "fr": "Il est du côté des gentils.",
-          "pt": "Está do lado dos bons."
+          "en": "Left-handed in most of his games, he was mirrored right-handed on the Wii.",
+          "fr": "Gaucher dans la plupart de ses jeux, il est devenu droitier sur Wii.",
+          "pt": "Canhoto na maior parte dos jogos, ficou destro na versão Wii."
         }
       },
       {
         "text": {
-          "en": "Green tunic, pointed ears, and hardly ever a word.",
-          "fr": "Tunique verte, oreilles pointues, et presque jamais un mot.",
-          "pt": "Túnica verde, orelhas pontiagudas e quase nunca uma palavra."
+          "en": "He plays an ocarina to travel through time.",
+          "fr": "Il joue de l’ocarina pour voyager dans le temps.",
+          "pt": "Toca ocarina para viajar no tempo."
         }
       },
       {
         "text": {
-          "en": "Hyrule’s hero with the Master Sword — and no, he isn’t called Zelda.",
+          "en": "His sworn enemy, Ganondorf, covets the Triforce.",
+          "fr": "Son ennemi juré, Ganondorf, convoite la Triforce.",
+          "pt": "O seu arqui-inimigo, Ganondorf, cobiça a Triforce."
+        }
+      },
+      {
+        "text": {
+          "en": "Nintendo’s young hero in a green tunic and pointed cap.",
+          "fr": "Le jeune héros de Nintendo en tunique verte et bonnet pointu.",
+          "pt": "O jovem herói da Nintendo de túnica verde e gorro pontiagudo."
+        }
+      },
+      {
+        "text": {
+          "en": "Hyrule’s hero with the Master Sword — and no, his name is not Zelda.",
           "fr": "Le héros d’Hyrule à l’Épée de légende — et non, il ne s’appelle pas Zelda.",
           "pt": "O herói de Hyrule com a Espada Mestra — e não, não se chama Zelda."
         }
@@ -1467,41 +1407,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A character from Sega’s video games.",
-          "fr": "Un personnage des jeux vidéo Sega.",
-          "pt": "Uma personagem dos videojogos da Sega."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A hedgehog.",
-          "fr": "Un hérisson.",
-          "pt": "Um ouriço."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Blue from his spines to his tail.",
-          "fr": "Bleu des piquants jusqu’à la queue.",
-          "pt": "Azul dos espinhos até à cauda."
+          "en": "His red and white shoes were inspired by Michael Jackson’s boots.",
+          "fr": "Ses chaussures rouges et blanches s’inspirent des bottes de Michael Jackson.",
+          "pt": "Os ténis vermelhos e brancos inspiram-se nas botas de Michael Jackson."
         }
       },
       {
         "text": {
-          "en": "He collects golden rings and cannot swim.",
-          "fr": "Il ramasse des anneaux d’or et ne sait pas nager.",
-          "pt": "Apanha anéis dourados e não sabe nadar."
+          "en": "Created in 1991 to take on Mario on the Mega Drive.",
+          "fr": "Créé en 1991 pour tenir tête à Mario sur la Mega Drive.",
+          "pt": "Criado em 1991 para fazer frente a Mario na Mega Drive."
         }
       },
       {
         "text": {
-          "en": "Sega’s super-fast mascot, sworn enemy of Doctor Eggman.",
-          "fr": "La mascotte ultrarapide de Sega, ennemi juré du docteur Robotnik.",
-          "pt": "A mascote super-rápida da Sega, inimiga jurada do Dr. Eggman."
+          "en": "He collects gold rings and curls into a ball to attack.",
+          "fr": "Il ramasse des anneaux d’or et se roule en boule pour attaquer.",
+          "pt": "Apanha anéis dourados e enrola-se numa bola para atacar."
+        }
+      },
+      {
+        "text": {
+          "en": "His loyal friend is a two-tailed fox called Tails.",
+          "fr": "Son fidèle ami est un renard à deux queues, Tails.",
+          "pt": "O seu fiel amigo é uma raposa de duas caudas, o Tails."
+        }
+      },
+      {
+        "text": {
+          "en": "Sega’s super-fast blue mascot, sworn enemy of Dr Robotnik.",
+          "fr": "La mascotte bleue ultrarapide de Sega, ennemie jurée du docteur Robotnik.",
+          "pt": "A mascote azul ultrarrápida da Sega, inimiga jurada do Dr. Robotnik."
         }
       }
     ],
@@ -1540,39 +1477,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A video game heroine.",
-          "fr": "Une héroïne de jeu vidéo.",
-          "pt": "Uma heroína de videojogo."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "She explores ancient ruins, bow or pistol in hand.",
-          "fr": "Elle explore des ruines antiques, arc ou pistolet en main.",
-          "pt": "Explora ruínas antigas, de arco ou pistola na mão."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A British aristocrat with a manor house.",
-          "fr": "Une aristocrate britannique, propriétaire d’un manoir.",
-          "pt": "Uma aristocrata britânica, dona de uma mansão."
+          "en": "Designed by Toby Gard for the British studio Core Design.",
+          "fr": "Dessinée par Toby Gard pour le studio britannique Core Design.",
+          "pt": "Desenhada por Toby Gard para o estúdio britânico Core Design."
         }
       },
       {
         "text": {
-          "en": "Played on screen by Angelina Jolie, then by Alicia Vikander.",
-          "fr": "Incarnée au cinéma par Angelina Jolie, puis par Alicia Vikander.",
+          "en": "First sketched as a man, then changed to avoid copying Indiana Jones.",
+          "fr": "D’abord pensée comme un homme, puis changée pour ne pas copier Indiana Jones.",
+          "pt": "Pensada primeiro como homem, mudou para não copiar Indiana Jones."
+        }
+      },
+      {
+        "text": {
+          "en": "An English aristocrat living in a manor with her butler.",
+          "fr": "Aristocrate anglaise, elle vit dans un manoir avec son majordome.",
+          "pt": "Aristocrata inglesa, vive numa mansão com o mordomo."
+        }
+      },
+      {
+        "text": {
+          "en": "Played on screen by Angelina Jolie, then Alicia Vikander.",
+          "fr": "Angelina Jolie, puis Alicia Vikander, l’ont incarnée au cinéma.",
           "pt": "Interpretada no cinema por Angelina Jolie e depois por Alicia Vikander."
         }
       },
       {
         "text": {
-          "en": "The heroine of Tomb Raider, with twin pistols and a long braid.",
+          "en": "The Tomb Raider heroine, twin pistols and a long braid.",
           "fr": "L’héroïne de Tomb Raider, deux pistolets et une longue tresse.",
           "pt": "A heroína de Tomb Raider, com duas pistolas e uma longa trança."
         }
@@ -1613,41 +1547,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Disney cartoon character.",
-          "fr": "Un personnage de dessin animé Disney.",
-          "pt": "Uma personagem de desenhos animados da Disney."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A mouse.",
-          "fr": "Une souris.",
-          "pt": "Um roedor da família dos ratos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He wears red shorts with two big white buttons.",
-          "fr": "Il porte une culotte rouge à deux gros boutons blancs.",
-          "pt": "Usa calções vermelhos com dois grandes botões brancos."
+          "en": "Walt Disney wanted to call him Mortimer until his wife objected.",
+          "fr": "Walt Disney voulait l’appeler Mortimer, jusqu’à ce que sa femme s’y oppose.",
+          "pt": "Walt Disney queria chamar-lhe Mortimer, até a mulher se opor."
         }
       },
       {
         "text": {
-          "en": "Walt Disney himself was his voice for nearly twenty years.",
-          "fr": "Walt Disney lui-même lui a prêté sa voix pendant près de vingt ans.",
+          "en": "He broke through in 1928 in Steamboat Willie, one of the first cartoons with sound.",
+          "fr": "Il perce en 1928 dans « Steamboat Willie », l’un des premiers dessins animés sonores.",
+          "pt": "Ganhou fama em 1928 com Steamboat Willie, um dos primeiros desenhos animados sonoros."
+        }
+      },
+      {
+        "text": {
+          "en": "Walt Disney voiced him himself for nearly twenty years.",
+          "fr": "Walt Disney lui a prêté sa propre voix pendant près de vingt ans.",
           "pt": "O próprio Walt Disney deu-lhe voz durante quase vinte anos."
         }
       },
       {
         "text": {
-          "en": "Disney’s mascot with the round ears, Minnie’s sweetheart.",
-          "fr": "La mascotte aux oreilles rondes de Disney, l’amoureux de Minnie.",
-          "pt": "A mascote de orelhas redondas da Disney, o namorado da Minnie."
+          "en": "His dog is called Pluto.",
+          "fr": "Son chien s’appelle Pluto.",
+          "pt": "O cão dele chama-se Pluto."
+        }
+      },
+      {
+        "text": {
+          "en": "Disney’s rodent with big round ears, sweetheart of Minnie.",
+          "fr": "Le rongeur aux grandes oreilles rondes de Disney, amoureux de Minnie.",
+          "pt": "O roedor de grandes orelhas redondas da Disney, namorado da Minnie."
         }
       }
     ],
@@ -1686,41 +1617,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A toy that comes to life when nobody is looking.",
-          "fr": "Un jouet qui s’anime dès qu’on a le dos tourné.",
-          "pt": "Um brinquedo que ganha vida quando ninguém está a ver."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A space-themed toy.",
-          "fr": "Un jouet sur le thème de l’espace.",
-          "pt": "Um brinquedo com tema espacial."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He fights on the side of good.",
-          "fr": "Il se bat du côté des gentils.",
-          "pt": "Luta do lado dos bons."
+          "en": "His name honours an Apollo 11 astronaut.",
+          "fr": "Son nom rend hommage à un astronaute d’Apollo 11.",
+          "pt": "O seu nome homenageia um astronauta da Apollo 11."
         }
       },
       {
         "text": {
-          "en": "At first he is sure he is a real space ranger, not a toy.",
-          "fr": "Au début, il est persuadé d’être un vrai ranger de l’espace, pas un jouet.",
-          "pt": "No início, está convencido de que é um verdadeiro patrulheiro espacial e não um brinquedo."
+          "en": "For a long time he refuses to believe he is only a toy.",
+          "fr": "Il refuse longtemps de croire qu’il n’est qu’un jouet.",
+          "pt": "Durante muito tempo recusa acreditar que é só um brinquedo."
         }
       },
       {
         "text": {
-          "en": "Woody’s rival turned friend: “To infinity and beyond!”",
-          "fr": "Le rival devenu ami de Woody : « Vers l’infini et au-delà ! »",
-          "pt": "O rival que se torna amigo do Woody: «Até ao infinito e mais além!»"
+          "en": "His wings pop out and his wrist fires a laser.",
+          "fr": "Ses ailes se déploient et son poignet tire un rayon laser.",
+          "pt": "Abre as asas e dispara um laser do pulso."
+        }
+      },
+      {
+        "text": {
+          "en": "The new toy at Andy’s who steals Woody’s place.",
+          "fr": "Le nouveau jouet d’Andy qui vole la vedette à Woody.",
+          "pt": "O brinquedo novo do Andy que rouba o lugar ao Woody."
+        }
+      },
+      {
+        "text": {
+          "en": "Toy Story’s space ranger: “To infinity and beyond!”",
+          "fr": "Le ranger de l’espace de Toy Story : « Vers l’infini et au-delà ! »",
+          "pt": "O patrulheiro espacial de Toy Story: «Até ao infinito e mais além!»"
         }
       }
     ],
@@ -1759,41 +1687,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "He lives in the undersea town of Bikini Bottom.",
-          "fr": "Il vit dans la ville sous-marine de Bikini Bottom.",
-          "pt": "Vive na cidade submarina de Bikini Bottom."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He works at the Krusty Krab restaurant.",
-          "fr": "Il travaille au restaurant le Crabe Croustillant.",
-          "pt": "Trabalha no restaurante Krusty Krab."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Relentlessly cheerful, he laughs at everything.",
-          "fr": "D’une bonne humeur à toute épreuve, il rit de tout.",
-          "pt": "Sempre bem-disposto, ri-se de tudo."
+          "en": "His creator, Stephen Hillenburg, was a marine biologist.",
+          "fr": "Son créateur, Stephen Hillenburg, était biologiste marin.",
+          "pt": "O seu criador, Stephen Hillenburg, era biólogo marinho."
         }
       },
       {
         "text": {
-          "en": "He lives in a pineapple and flips Krabby Patties.",
-          "fr": "Il habite dans un ananas et prépare des pâtés de crabe.",
-          "pt": "Mora num ananás e prepara hambúrgueres de caranguejo."
+          "en": "He flips Krabby Patties at Mr Krabs’s Krusty Krab.",
+          "fr": "Il fait cuire les pâtés de crabe au Crabe Croustillant de M. Krabs.",
+          "pt": "Prepara hambúrgueres de caranguejo no Krusty Krab do Sr. Krabs."
         }
       },
       {
         "text": {
-          "en": "A yellow sea sponge in square trousers, Patrick’s best friend.",
-          "fr": "Une éponge de mer jaune en pantalon carré, meilleure amie de Patrick.",
-          "pt": "Uma esponja-do-mar amarela de calças quadradas, a melhor amiga do Patrick."
+          "en": "He lives in a pineapple under the sea, in Bikini Bottom.",
+          "fr": "Il habite un ananas au fond de l’océan, à Bikini Bottom.",
+          "pt": "Mora num ananás no fundo do mar, em Bikini Bottom."
+        }
+      },
+      {
+        "text": {
+          "en": "His grumpy neighbour Squidward cannot stand him.",
+          "fr": "Son voisin grincheux, Carlo Tentacule, ne le supporte pas.",
+          "pt": "O vizinho rabugento, o Squidward, não o suporta."
+        }
+      },
+      {
+        "text": {
+          "en": "The little yellow square sea-dweller in brown trousers, Patrick’s best friend.",
+          "fr": "Le petit habitant jaune et carré de l’océan, en pantalon brun, meilleur ami de Patrick.",
+          "pt": "O pequeno habitante amarelo e quadrado do oceano, de calções castanhos, melhor amigo do Patrick."
         }
       }
     ],
@@ -1832,39 +1757,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A child, the hero of a classic story.",
-          "fr": "Un enfant, héros d’un récit classique.",
-          "pt": "Uma criança, protagonista de uma história clássica."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Can fly through the night sky.",
-          "fr": "Capable de voler dans le ciel nocturne.",
-          "pt": "Consegue voar pelo céu noturno."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A boy who leads a gang of lost children.",
-          "fr": "Un garçon à la tête d’une bande d’enfants perdus.",
-          "pt": "Um rapaz que lidera um bando de crianças perdidas."
+          "en": "He first appeared in 1902 in a novel for adults, The Little White Bird.",
+          "fr": "Il apparaît d’abord en 1902 dans un roman pour adultes, avant la pièce qui le rend célèbre.",
+          "pt": "Surgiu em 1902 num romance para adultos, The Little White Bird."
         }
       },
       {
         "text": {
-          "en": "His fairy, Tinker Bell, is jealous of every girl he meets.",
-          "fr": "Sa fée, la fée Clochette, est jalouse de toutes les filles qu’il croise.",
-          "pt": "A sua fada, a Sininho, tem ciúmes de todas as raparigas que ele conhece."
+          "en": "His author left the rights to a children’s hospital in London.",
+          "fr": "Son auteur en a légué les droits à un hôpital pour enfants de Londres.",
+          "pt": "O autor deixou os direitos a um hospital pediátrico de Londres."
         }
       },
       {
         "text": {
-          "en": "The boy who never grows up, Captain Hook’s enemy in Neverland.",
+          "en": "He loses his shadow, and Wendy sews it back on.",
+          "fr": "Il a perdu son ombre, et Wendy la lui recoud.",
+          "pt": "Perde a sombra, e a Wendy cose-lha de volta."
+        }
+      },
+      {
+        "text": {
+          "en": "He leads the Lost Boys, with the fairy Tinker Bell.",
+          "fr": "Il mène les Garçons perdus, avec la fée Clochette.",
+          "pt": "Lidera os Rapazes Perdidos, com a fada Sininho."
+        }
+      },
+      {
+        "text": {
+          "en": "The boy who wouldn’t grow up, Captain Hook’s foe in Neverland.",
           "fr": "Le garçon qui ne voulait pas grandir, ennemi du capitaine Crochet au Pays imaginaire.",
           "pt": "O rapaz que nunca cresce, inimigo do Capitão Gancho na Terra do Nunca."
         }
@@ -1905,39 +1827,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A character from Spanish literature.",
-          "fr": "Un personnage de la littérature espagnole.",
-          "pt": "Uma personagem da literatura espanhola."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He takes to the roads of La Mancha in search of adventure.",
-          "fr": "Il court les routes de la Manche en quête d’aventures.",
-          "pt": "Percorre as estradas da Mancha em busca de aventuras."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A lanky gentleman who has read far too many tales of chivalry.",
-          "fr": "Un hidalgo dégingandé qui a lu bien trop de romans de chevalerie.",
-          "pt": "Um fidalgo esguio que leu romances de cavalaria a mais."
+          "en": "His real name may be Alonso Quijano, a gentleman from a village in La Mancha.",
+          "fr": "Son vrai nom serait Alonso Quichano, un hidalgo d’un village de la Manche.",
+          "pt": "O verdadeiro nome seria Alonso Quijano, fidalgo de uma aldeia da Mancha."
         }
       },
       {
         "text": {
-          "en": "He charges at windmills, convinced they are giants.",
-          "fr": "Il charge des moulins à vent, persuadé que ce sont des géants.",
-          "pt": "Investe contra moinhos de vento, convencido de que são gigantes."
+          "en": "He renames a peasant girl he barely knows Dulcinea del Toboso.",
+          "fr": "Il rebaptise Dulcinée du Toboso une paysanne qu’il connaît à peine.",
+          "pt": "Chama Dulcineia del Toboso a uma camponesa que mal conhece."
         }
       },
       {
         "text": {
-          "en": "Cervantes’ Knight of the Sorrowful Countenance, on his horse Rocinante.",
+          "en": "Driven mad by tales of chivalry, he has himself knighted at an inn.",
+          "fr": "Rendu fou par les romans de chevalerie, il se fait armer chevalier dans une auberge.",
+          "pt": "Enlouquecido pelos romances de cavalaria, faz-se armar cavaleiro numa estalagem."
+        }
+      },
+      {
+        "text": {
+          "en": "He charges at windmills he takes for giants.",
+          "fr": "Il charge des moulins à vent qu’il prend pour des géants.",
+          "pt": "Investe contra moinhos de vento que julga serem gigantes."
+        }
+      },
+      {
+        "text": {
+          "en": "Cervantes’ Knight of the Sorrowful Countenance, riding Rocinante.",
           "fr": "Le chevalier à la triste figure de Cervantès, monté sur Rossinante.",
           "pt": "O Cavaleiro da Triste Figura, de Cervantes, montado no Rocinante."
         }
@@ -1978,39 +1897,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A famous fictional detective.",
-          "fr": "Un célèbre détective de fiction.",
-          "pt": "Um célebre detetive de ficção."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "French is his mother tongue.",
-          "fr": "Le français est sa langue maternelle.",
-          "pt": "O francês é a sua língua materna."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A Belgian who is forever being mistaken for a Frenchman.",
-          "fr": "Un Belge qu’on prend sans cesse pour un Français.",
-          "pt": "Um belga que estão sempre a confundir com um francês."
+          "en": "A former policeman who came to England as a refugee in the First World War.",
+          "fr": "Ancien policier, il arrive en Angleterre comme réfugié pendant la Grande Guerre.",
+          "pt": "Antigo polícia, chegou a Inglaterra como refugiado na Primeira Guerra Mundial."
         }
       },
       {
         "text": {
-          "en": "He trusts his “little grey cells” and pampers his moustache.",
-          "fr": "Il se fie à ses « petites cellules grises » et bichonne sa moustache.",
-          "pt": "Confia nas suas «pequenas células cinzentas» e trata do bigode com esmero."
+          "en": "The only fictional character given a front-page obituary in The New York Times.",
+          "fr": "Seul personnage de fiction à avoir eu sa nécrologie en une du New York Times.",
+          "pt": "A única personagem de ficção com obituário na primeira página do New York Times."
         }
       },
       {
         "text": {
-          "en": "Agatha Christie’s sleuth, aboard the Orient Express.",
+          "en": "He puts his “little grey cells” to work.",
+          "fr": "Il fait travailler ses « petites cellules grises ».",
+          "pt": "Põe a trabalhar as suas «pequenas células cinzentas»."
+        }
+      },
+      {
+        "text": {
+          "en": "The Belgian sleuth with an immaculate moustache, played by David Suchet.",
+          "fr": "Le détective belge à la moustache impeccable, campé par David Suchet.",
+          "pt": "O detetive belga de bigode impecável, interpretado por David Suchet."
+        }
+      },
+      {
+        "text": {
+          "en": "Agatha Christie’s detective, aboard the Orient Express.",
           "fr": "Le détective d’Agatha Christie, à bord de l’Orient-Express.",
           "pt": "O detetive de Agatha Christie, a bordo do Expresso do Oriente."
         }
@@ -2051,34 +1967,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "He drinks human blood.",
-          "fr": "Il boit du sang humain.",
-          "pt": "Bebe sangue humano."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He was created more than a hundred years ago.",
-          "fr": "Il a été créé il y a plus de cent ans.",
-          "pt": "Foi criado há mais de cem anos."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He was born in a novel, not on film.",
-          "fr": "Il est né dans un roman, pas au cinéma.",
-          "pt": "Nasceu num romance, não no cinema."
+          "en": "His novel is told entirely through letters, diaries and press cuttings.",
+          "fr": "Son roman est raconté tout entier par des lettres, des journaux intimes et des coupures de presse.",
+          "pt": "O seu romance é contado só por cartas, diários e recortes de jornal."
         }
       },
       {
         "text": {
-          "en": "A nobleman who lives in a castle in Transylvania.",
-          "fr": "Un noble qui vit dans un château de Transylvanie.",
-          "pt": "Um nobre que vive num castelo na Transilvânia."
+          "en": "He lands in England at Whitby in the shape of a large black dog.",
+          "fr": "Il débarque en Angleterre à Whitby, sous la forme d’un grand chien noir.",
+          "pt": "Desembarca em Inglaterra, em Whitby, na forma de um grande cão negro."
+        }
+      },
+      {
+        "text": {
+          "en": "Professor Van Helsing hunts him all the way home.",
+          "fr": "Le professeur Van Helsing le traque jusque chez lui.",
+          "pt": "O professor Van Helsing persegue-o até casa."
+        }
+      },
+      {
+        "text": {
+          "en": "The Transylvanian nobleman who sleeps by day in a coffin.",
+          "fr": "L’aristocrate de Transylvanie qui dort le jour dans un cercueil.",
+          "pt": "O aristocrata da Transilvânia que dorme de dia num caixão."
         }
       },
       {
@@ -2124,27 +2037,24 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A legendary hero of England.",
-          "fr": "Un héros légendaire d’Angleterre.",
-          "pt": "Um herói lendário de Inglaterra."
+          "en": "The oldest ballads make him a mere yeoman, with no Maid Marian.",
+          "fr": "Les plus anciennes ballades en font un simple yeoman, sans Marianne à ses côtés.",
+          "pt": "As baladas mais antigas fazem dele um simples camponês livre, sem Marian."
         }
       },
       {
-        "strikes": 1,
         "text": {
-          "en": "An outlaw hiding out in the forest.",
-          "fr": "Un hors-la-loi caché dans la forêt.",
-          "pt": "Um fora da lei escondido na floresta."
+          "en": "In disguise, he wins an archery contest under the sheriff’s nose.",
+          "fr": "Déguisé, il remporte un concours de tir à l’arc au nez du shérif.",
+          "pt": "Disfarçado, ganha um torneio de tiro com arco nas barbas do xerife."
         }
       },
       {
-        "strikes": 2,
         "text": {
-          "en": "He leads a band of merry men.",
-          "fr": "Il mène une joyeuse bande de compagnons.",
-          "pt": "Lidera um alegre bando de companheiros."
+          "en": "Friar Tuck is one of his band of Merry Men.",
+          "fr": "Frère Tuck fait partie de sa bande de joyeux compagnons.",
+          "pt": "Frei Tuck faz parte do seu alegre bando."
         }
       },
       {
@@ -2197,32 +2107,29 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A character from Belgian comics.",
-          "fr": "Un personnage de la BD belge.",
-          "pt": "Uma personagem da banda desenhada belga."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He spends his days in the offices of a comics magazine.",
-          "fr": "Il passe ses journées dans les bureaux d’un journal de BD.",
-          "pt": "Passa os dias nos escritórios de uma revista de banda desenhada."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "An office boy who takes more naps than he does work.",
-          "fr": "Un garçon de bureau qui fait plus de siestes qu’il ne travaille.",
-          "pt": "Um paquete que dorme mais sestas do que trabalha."
+          "en": "He first turned up in 1957 in the margins of Spirou magazine, with no story at all.",
+          "fr": "Il apparaît en 1957 dans les marges du journal Spirou, sans la moindre histoire.",
+          "pt": "Surgiu em 1957 nas margens da revista Spirou, sem história nenhuma."
         }
       },
       {
         "text": {
-          "en": "His inventions blow up, and his favourite cry is “M’enfin !”",
+          "en": "Officer Longtarin keeps ticketing his old Fiat 509.",
+          "fr": "L’agent Longtarin verbalise sans relâche sa vieille Fiat 509.",
+          "pt": "O agente Longtarin multa sem parar o seu velho Fiat 509."
+        }
+      },
+      {
+        "text": {
+          "en": "Office boy at Spirou magazine, he naps more than he works.",
+          "fr": "Garçon de bureau au journal Spirou, il fait plus de siestes qu’il ne travaille.",
+          "pt": "Paquete na revista Spirou, dorme mais sestas do que trabalha."
+        }
+      },
+      {
+        "text": {
+          "en": "His inventions blow up, and his favourite cry is “M’enfin!”",
           "fr": "Ses inventions explosent, et son cri favori est « M’enfin ! »",
           "pt": "As invenções dele explodem, e o seu grito favorito é «M’enfin!»"
         }
@@ -2270,41 +2177,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A comics character from the Wild West.",
-          "fr": "Un personnage de BD du Far West.",
-          "pt": "Uma personagem de banda desenhada do Faroeste."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Created by the Belgian cartoonist Morris.",
-          "fr": "Né sous le crayon du Belge Morris.",
-          "pt": "Criado pelo desenhador belga Morris."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He is on the side of the law.",
-          "fr": "Il est du côté de la loi.",
-          "pt": "Está do lado da lei."
+          "en": "Created by Morris, he had René Goscinny as his writer for over twenty years.",
+          "fr": "Créé par Morris, il a eu René Goscinny pour scénariste pendant plus de vingt ans.",
+          "pt": "Criado por Morris, teve René Goscinny como argumentista durante mais de vinte anos."
         }
       },
       {
         "text": {
-          "en": "In 1983 he swapped his cigarette for a blade of grass.",
-          "fr": "En 1983, il a troqué sa cigarette contre un brin d’herbe.",
+          "en": "In 1983 he swapped his cigarette for a piece of straw.",
+          "fr": "En 1983, il a troqué sa cigarette contre un brin de paille.",
           "pt": "Em 1983 trocou o cigarro por uma palhinha."
         }
       },
       {
         "text": {
-          "en": "The cowboy who shoots faster than his shadow, on his horse Jolly Jumper.",
-          "fr": "L’homme qui tire plus vite que son ombre, sur son cheval Jolly Jumper.",
-          "pt": "O cowboy que dispara mais rápido do que a própria sombra, no cavalo Jolly Jumper."
+          "en": "His dog Rantanplan is the dimmest in the whole West.",
+          "fr": "Son chien Rantanplan est le plus bête de tout l’Ouest.",
+          "pt": "O seu cão Rantanplan é o mais tolo de todo o Oeste."
+        }
+      },
+      {
+        "text": {
+          "en": "He keeps taking the Dalton brothers back to jail.",
+          "fr": "Il ramène sans cesse les frères Dalton en prison.",
+          "pt": "Leva vezes sem conta os irmãos Dalton de volta à prisão."
+        }
+      },
+      {
+        "text": {
+          "en": "The lonesome cowboy who shoots faster than his shadow, riding Jolly Jumper.",
+          "fr": "Le cow-boy solitaire qui tire plus vite que son ombre, sur Jolly Jumper.",
+          "pt": "O cowboy solitário que dispara mais rápido do que a sombra, no Jolly Jumper."
         }
       }
     ],
@@ -2343,39 +2247,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A schoolboy.",
-          "fr": "Un écolier.",
-          "pt": "Um aluno da escola primária."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He first appeared in the 1990s.",
-          "fr": "Il est apparu dans les années 1990.",
-          "pt": "Apareceu pela primeira vez nos anos 1990."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Drawn by the Swiss cartoonist Zep.",
-          "fr": "Dessiné par le Suisse Zep.",
-          "pt": "Desenhado pelo suíço Zep."
+          "en": "His creator, Zep from Geneva, brought him to life in 1992.",
+          "fr": "Son créateur, le Genevois Zep, l’a fait naître en 1992.",
+          "pt": "O seu criador, o genebrino Zep, deu-lhe vida em 1992."
         }
       },
       {
         "text": {
-          "en": "He has a thousand questions about love, sex, and Nadia, who ignores him.",
-          "fr": "Il se pose mille questions sur l’amour, le zizi et Nadia, qui l’ignore.",
-          "pt": "Tem mil perguntas sobre o amor, o sexo e a Nadia, que não lhe liga."
+          "en": "His best mate is called Manu.",
+          "fr": "Son meilleur copain s’appelle Manu.",
+          "pt": "O seu melhor amigo chama-se Manu."
         }
       },
       {
         "text": {
-          "en": "The kid with the tuft of yellow hair who says “Tchô !”",
+          "en": "He is madly in love with Nadia, who ignores him.",
+          "fr": "Il est fou amoureux de Nadia, qui ne le regarde pas.",
+          "pt": "Está perdido de amores pela Nadia, que não lhe liga."
+        }
+      },
+      {
+        "text": {
+          "en": "He finds everything “pô juste” — not fair.",
+          "fr": "Il trouve que tout est « pô juste ».",
+          "pt": "Acha que tudo é «pô juste» — injusto."
+        }
+      },
+      {
+        "text": {
+          "en": "The kid with the yellow quiff who says “Tchô!”",
           "fr": "Le gamin à la mèche jaune qui dit « Tchô ! »",
           "pt": "O miúdo da madeixa amarela que diz «Tchô!»"
         }
@@ -2416,41 +2317,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A schemer who dreams of seizing power.",
-          "fr": "Un comploteur qui rêve de prendre le pouvoir.",
-          "pt": "Um conspirador que sonha tomar o poder."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Born in a French-language comic.",
-          "fr": "Né dans une BD franco-belge.",
-          "pt": "Nascido na banda desenhada franco-belga."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He lives in the Baghdad of the caliphs.",
-          "fr": "Il vit dans la Bagdad des califes.",
-          "pt": "Vive na Bagdade dos califas."
+          "en": "Drawn by Jean Tabary, he was born in 1962 in the magazine Record.",
+          "fr": "Dessiné par Jean Tabary, il naît en 1962 dans le journal Record.",
+          "pt": "Desenhado por Jean Tabary, nasceu em 1962 na revista Record."
         }
       },
       {
         "text": {
-          "en": "A grand vizier, caught every time in his own traps.",
-          "fr": "Un grand vizir, pris à chaque fois à ses propres pièges.",
-          "pt": "Um grão-vizir, sempre apanhado nas próprias armadilhas."
+          "en": "His faithful henchman is called Dilat Larath.",
+          "fr": "Son fidèle homme de main s’appelle Dilat Larath.",
+          "pt": "O seu fiel capanga chama-se Dilat Larath."
         }
       },
       {
         "text": {
-          "en": "Goscinny’s villain who wants to be caliph instead of the caliph.",
-          "fr": "Le méchant de Goscinny qui veut devenir calife à la place du calife.",
-          "pt": "O vilão de Goscinny que quer ser califa no lugar do califa."
+          "en": "He serves Caliph Haroun El Poussah, in Baghdad.",
+          "fr": "Il sert le calife Haroun El Poussah, à Bagdad.",
+          "pt": "Serve o califa Haroun El Poussah, em Bagdade."
+        }
+      },
+      {
+        "text": {
+          "en": "The small, nasty grand vizier, always caught in his own traps.",
+          "fr": "Le grand vizir petit et méchant, toujours pris à ses propres pièges.",
+          "pt": "O grão-vizir baixinho e maldoso, sempre apanhado nas próprias armadilhas."
+        }
+      },
+      {
+        "text": {
+          "en": "“I want to be caliph instead of the caliph!”",
+          "fr": "« Je veux être calife à la place du calife ! »",
+          "pt": "«Quero ser califa no lugar do califa!»"
         }
       }
     ],
@@ -2489,34 +2387,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A little boy, the hero of an animated film.",
-          "fr": "Un petit garçon, héros d’un film d’animation.",
-          "pt": "Um rapazinho, herói de um filme de animação."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Created by the animator Michel Ocelot.",
-          "fr": "Créé par Michel Ocelot.",
-          "pt": "Criado pelo realizador de animação Michel Ocelot."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A tiny boy from a West African village.",
-          "fr": "Un tout petit garçon d’un village d’Afrique de l’Ouest.",
-          "pt": "Um rapazinho pequenino de uma aldeia da África Ocidental."
+          "en": "His creator, Michel Ocelot, spent his childhood in Guinea.",
+          "fr": "Son créateur, Michel Ocelot, a passé son enfance en Guinée.",
+          "pt": "O seu criador, Michel Ocelot, passou a infância na Guiné."
         }
       },
       {
         "text": {
-          "en": "He delivered himself at birth and stands up to the sorceress Karaba.",
-          "fr": "Il s’est mis au monde tout seul et tient tête à la sorcière Karaba.",
-          "pt": "Nasceu sozinho e enfrenta a feiticeira Karaba."
+          "en": "He delivers himself from his mother’s womb, already talking.",
+          "fr": "Il naît tout seul, en parlant déjà, du ventre de sa mère.",
+          "pt": "Nasce sozinho da barriga da mãe, já a falar."
+        }
+      },
+      {
+        "text": {
+          "en": "He takes on the sorceress Karaba, who dried up the village spring.",
+          "fr": "Il affronte la sorcière Karaba, qui a asséché la source du village.",
+          "pt": "Enfrenta a feiticeira Karaba, que secou a nascente da aldeia."
+        }
+      },
+      {
+        "text": {
+          "en": "The tiny naked boy from a West African village, smarter than everyone.",
+          "fr": "Le petit garçon tout nu d’un village d’Afrique de l’Ouest, plus malin que tous.",
+          "pt": "O rapazinho nu de uma aldeia da África Ocidental, mais esperto do que todos."
         }
       },
       {
@@ -2562,41 +2457,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A schoolboy.",
-          "fr": "Un écolier.",
-          "pt": "Um menino em idade escolar."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He first appeared in the 1950s.",
-          "fr": "Il est apparu dans les années 1950.",
-          "pt": "Apareceu pela primeira vez nos anos 1950."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A little French boy with a gang of inseparable pals.",
-          "fr": "Un petit Français entouré d’une bande de copains inséparables.",
-          "pt": "Um pequeno francês com uma turma de amigos inseparáveis."
+          "en": "His stories ran from 1959 in the newspaper Sud-Ouest Dimanche.",
+          "fr": "Ses histoires paraissent à partir de 1959 dans « Sud-Ouest Dimanche ».",
+          "pt": "As suas histórias saíram a partir de 1959 no jornal Sud-Ouest Dimanche."
         }
       },
       {
         "text": {
-          "en": "His pal Alceste never stops eating, and Agnan is teacher’s pet.",
+          "en": "The supervisor at his school is nicknamed Le Bouillon.",
+          "fr": "Le surveillant de son école est surnommé le Bouillon.",
+          "pt": "O vigilante da escola tem a alcunha de Le Bouillon."
+        }
+      },
+      {
+        "text": {
+          "en": "His friend Alceste never stops eating, and Agnan is teacher’s pet.",
           "fr": "Son copain Alceste mange sans arrêt, et Agnan est le chouchou de la maîtresse.",
-          "pt": "Um dos amigos não para de comer, e outro é o queridinho da professora."
+          "pt": "O amigo Alceste não para de comer, e o Agnan é o queridinho da professora."
+        }
+      },
+      {
+        "text": {
+          "en": "In the 2009 film, Kad Merad plays his dad.",
+          "fr": "Au cinéma en 2009, Kad Merad joue son papa.",
+          "pt": "No filme de 2009, Kad Merad faz de pai dele."
         }
       },
       {
         "text": {
           "en": "The schoolboy dreamed up by Goscinny and Sempé.",
           "fr": "L’écolier imaginé par Goscinny et Sempé.",
-          "pt": "O menino imaginado por Goscinny e Sempé."
+          "pt": "O aluno imaginado por Goscinny e Sempé."
         }
       }
     ],
@@ -2635,39 +2527,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "He makes his living by stealing.",
-          "fr": "Il vit du vol.",
-          "pt": "Vive de roubos."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "French through and through.",
-          "fr": "Français jusqu’au bout des ongles.",
-          "pt": "Francês dos pés à cabeça."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A gentleman who never kills anyone.",
-          "fr": "Un gentleman qui ne tue jamais personne.",
-          "pt": "Um cavalheiro que nunca mata ninguém."
+          "en": "Born in 1905 in the magazine Je sais tout, he is arrested in his very first story.",
+          "fr": "Né en 1905 dans le magazine « Je sais tout », il y est arrêté dès sa première aventure.",
+          "pt": "Nasceu em 1905 na revista Je sais tout, e é preso logo na primeira aventura."
         }
       },
       {
         "text": {
-          "en": "He crossed swords with an English detective renamed Herlock Sholmès.",
-          "fr": "Il a croisé le fer avec un détective anglais rebaptisé Herlock Sholmès.",
-          "pt": "Mediu forças com um detetive inglês rebatizado Herlock Sholmès."
+          "en": "He crosses swords with an English detective renamed Herlock Sholmès.",
+          "fr": "Il se mesure à un détective anglais rebaptisé Herlock Sholmès.",
+          "pt": "Mede forças com um detetive inglês rebatizado Herlock Sholmès."
         }
       },
       {
         "text": {
-          "en": "Maurice Leblanc’s gentleman burglar, in top hat and monocle.",
+          "en": "He unlocks the secret of the Hollow Needle at Étretat.",
+          "fr": "Il perce le secret de l’Aiguille creuse d’Étretat.",
+          "pt": "Desvenda o segredo da Agulha Oca de Étretat."
+        }
+      },
+      {
+        "text": {
+          "en": "A Netflix series starring Omar Sy brought him back into fashion.",
+          "fr": "Une série Netflix avec Omar Sy l’a remis à la mode.",
+          "pt": "Uma série da Netflix com Omar Sy voltou a pô-lo na moda."
+        }
+      },
+      {
+        "text": {
+          "en": "Maurice Leblanc’s gentleman thief, in top hat and monocle.",
           "fr": "Le gentleman cambrioleur de Maurice Leblanc, haut-de-forme et monocle.",
           "pt": "O ladrão de casaca de Maurice Leblanc, de cartola e monóculo."
         }
@@ -2708,34 +2597,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A character born from Victor Hugo’s pen.",
-          "fr": "Un personnage né sous la plume de Victor Hugo.",
-          "pt": "Uma personagem nascida da pena de Victor Hugo."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He appears in Les Misérables.",
-          "fr": "Il apparaît dans Les Misérables.",
-          "pt": "Aparece em Os Miseráveis."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A former convict.",
-          "fr": "Un ancien bagnard.",
-          "pt": "Um ex-presidiário."
+          "en": "His convict number at the Toulon prison: 24601.",
+          "fr": "Son matricule au bagne de Toulon : 24601.",
+          "pt": "O seu número de forçado na prisão de Toulon: 24601."
         }
       },
       {
         "text": {
-          "en": "Nineteen years of hard labour, all for stealing a loaf of bread.",
-          "fr": "Dix-neuf ans de bagne, tout ça pour avoir volé un pain.",
-          "pt": "Dezanove anos de trabalhos forçados, tudo por ter roubado um pão."
+          "en": "Bishop Myriel gives him his candlesticks instead of turning him in for theft.",
+          "fr": "L’évêque Myriel lui offre ses chandeliers au lieu de le dénoncer pour vol.",
+          "pt": "O bispo Myriel oferece-lhe os castiçais em vez de o denunciar pelo roubo."
+        }
+      },
+      {
+        "text": {
+          "en": "As Monsieur Madeleine, he becomes mayor of Montreuil-sur-Mer.",
+          "fr": "Sous le nom de M. Madeleine, il devient maire de Montreuil-sur-Mer.",
+          "pt": "Sob o nome de senhor Madeleine, torna-se presidente da câmara de Montreuil-sur-Mer."
+        }
+      },
+      {
+        "text": {
+          "en": "He spent nineteen years in prison for stealing a loaf of bread.",
+          "fr": "Il a passé dix-neuf ans au bagne pour avoir volé un pain.",
+          "pt": "Passou dezanove anos na prisão por ter roubado um pão."
         }
       },
       {
@@ -2781,34 +2667,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A character from a 19th-century French novel.",
-          "fr": "Un personnage d’un roman français du XIXe siècle.",
-          "pt": "Uma personagem de um romance francês do século XIX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Born from Victor Hugo’s pen.",
-          "fr": "Né sous la plume de Victor Hugo.",
-          "pt": "Nascido da pena de Victor Hugo."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He was abandoned as a baby in a church.",
-          "fr": "Il a été abandonné bébé dans une église.",
-          "pt": "Foi abandonado em bebé numa igreja."
+          "en": "He is named after the Sunday he was found on, the first after Easter.",
+          "fr": "Il tient son nom du dimanche où on l’a trouvé, le premier après Pâques.",
+          "pt": "Deve o nome ao domingo em que foi encontrado, o primeiro depois da Páscoa."
         }
       },
       {
         "text": {
-          "en": "Ringing the bells has made him deaf.",
-          "fr": "À force de sonner les cloches, il est devenu sourd.",
-          "pt": "De tanto tocar os sinos, ficou surdo."
+          "en": "He is crowned Pope of Fools for the ugliness of his grimace.",
+          "fr": "Il est élu pape des fous pour la laideur de sa grimace.",
+          "pt": "É eleito Papa dos Loucos pela fealdade da sua careta."
+        }
+      },
+      {
+        "text": {
+          "en": "He went deaf from ringing the bells.",
+          "fr": "Il est devenu sourd à force de sonner les cloches.",
+          "pt": "Ficou surdo de tanto tocar os sinos."
+        }
+      },
+      {
+        "text": {
+          "en": "Archdeacon Frollo took him in as a baby and raised him.",
+          "fr": "L’archidiacre Frollo l’a recueilli bébé et l’a élevé.",
+          "pt": "O arcediago Frollo acolheu-o em bebé e criou-o."
         }
       },
       {
@@ -2854,34 +2737,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A hero of Alexandre Dumas.",
-          "fr": "Un héros d’Alexandre Dumas.",
-          "pt": "Um herói de Alexandre Dumas."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He serves the king as a musketeer.",
-          "fr": "Il sert le roi comme mousquetaire.",
-          "pt": "Serve o rei como mosqueteiro."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A young Gascon who rides up to Paris to make his fortune.",
-          "fr": "Un jeune Gascon monté à Paris pour faire fortune.",
-          "pt": "Um jovem gascão que parte para Paris em busca de fortuna."
+          "en": "He takes his name from a real musketeer captain, Charles de Batz de Castelmore.",
+          "fr": "Il emprunte son nom à un vrai capitaine des mousquetaires, Charles de Batz de Castelmore.",
+          "pt": "Herda o nome de um verdadeiro capitão dos mosqueteiros, Charles de Batz de Castelmore."
         }
       },
       {
         "text": {
-          "en": "On his very first day, he challenges three men to three duels.",
-          "fr": "Dès son premier jour, il provoque trois hommes en duel.",
-          "pt": "Logo no primeiro dia, desafia três homens para três duelos."
+          "en": "He rides into Paris on an old yellow horse, a letter from his father in his pocket.",
+          "fr": "Il arrive à Paris sur un vieux cheval jaune, une lettre de son père en poche.",
+          "pt": "Chega a Paris num velho cavalo amarelo, com uma carta do pai no bolso."
+        }
+      },
+      {
+        "text": {
+          "en": "On his first day he challenges three men to duels, and they become his friends.",
+          "fr": "Le premier jour, il défie en duel trois hommes qui deviennent ses amis.",
+          "pt": "No primeiro dia desafia para duelo três homens que se tornam seus amigos."
+        }
+      },
+      {
+        "text": {
+          "en": "Dumas’s young Gascon who dreams of joining the King’s Musketeers.",
+          "fr": "Le jeune Gascon de Dumas qui rêve d’entrer chez les mousquetaires du roi.",
+          "pt": "O jovem gascão de Dumas que sonha entrar nos mosqueteiros do rei."
         }
       },
       {
@@ -2937,41 +2817,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A French novel’s hero who spends long years behind bars.",
-          "fr": "Un héros de roman français qui passe de longues années derrière les barreaux.",
-          "pt": "Um herói de romance francês que passa longos anos atrás das grades."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Born from the pen of Alexandre Dumas.",
-          "fr": "Né sous la plume d’Alexandre Dumas.",
-          "pt": "Saído da pena de Alexandre Dumas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A young sailor from Marseille, arrested at his own betrothal feast.",
-          "fr": "Un jeune marin marseillais, arrêté en plein repas de fiançailles.",
-          "pt": "Um jovem marinheiro de Marselha, preso em pleno banquete de noivado."
+          "en": "Dumas drew on a true crime: the case of the shoemaker Pierre Picaud.",
+          "fr": "Dumas s’est inspiré d’un fait divers : l’affaire du cordonnier Pierre Picaud.",
+          "pt": "Dumas inspirou-se num caso verídico: o do sapateiro Pierre Picaud."
         }
       },
       {
         "text": {
-          "en": "He escapes the Château d’If sewn into a dead man’s shroud.",
-          "fr": "Il s’évade du château d’If cousu dans le linceul d’un mort.",
-          "pt": "Foge do Castelo de If cosido na mortalha de um morto."
+          "en": "He takes revenge on Fernand, Danglars and Villefort one by one.",
+          "fr": "Il se venge un à un de Fernand, Danglars et Villefort.",
+          "pt": "Vinga-se um a um de Fernand, Danglars e Villefort."
         }
       },
       {
         "text": {
-          "en": "Made rich by a hidden treasure, he returns under a noble title for revenge.",
-          "fr": "Enrichi par un trésor caché, il revient sous un titre de noblesse pour se venger.",
-          "pt": "Enriquecido por um tesouro escondido, regressa com um título nobre para se vingar."
+          "en": "Abbé Faria, his cell neighbour, tells him where a treasure lies.",
+          "fr": "L’abbé Faria, son voisin de cellule, lui révèle l’emplacement d’un trésor.",
+          "pt": "O abade Faria, vizinho de cela, revela-lhe onde está um tesouro."
+        }
+      },
+      {
+        "text": {
+          "en": "Arrested on the day of his engagement, he spends fourteen years in the Château d’If.",
+          "fr": "Arrêté le jour de ses fiançailles, il passe quatorze ans au château d’If.",
+          "pt": "Preso no dia do noivado, passa catorze anos no Castelo de If."
+        }
+      },
+      {
+        "text": {
+          "en": "Dumas’s hero who returns rich and titled, under a false name, to take revenge.",
+          "fr": "Le héros de Dumas qui revient riche et titré, sous un faux nom, pour se venger.",
+          "pt": "O herói de Dumas que regressa rico e com título, sob nome falso, para se vingar."
         }
       }
     ],
@@ -3010,34 +2887,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A character from Shakespeare.",
-          "fr": "Un personnage de Shakespeare.",
-          "pt": "Uma personagem de Shakespeare."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He never sits on a throne.",
-          "fr": "Il ne monte jamais sur le trône.",
-          "pt": "Nunca chega a sentar-se no trono."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A prince in mourning for his father, the late king.",
-          "fr": "Un prince en deuil de son père, le roi défunt.",
-          "pt": "Um príncipe de luto pelo pai, o falecido rei."
+          "en": "His story goes back to Amleth, a Danish prince in Saxo Grammaticus’s chronicle.",
+          "fr": "Sa légende vient d’Amleth, un prince danois du chroniqueur Saxo Grammaticus.",
+          "pt": "A sua lenda vem de Amleth, um príncipe dinamarquês do cronista Saxo Gramático."
         }
       },
       {
         "text": {
-          "en": "His father’s ghost tells him that his uncle is the murderer.",
-          "fr": "Le spectre de son père lui révèle que son oncle est l’assassin.",
-          "pt": "O fantasma do pai revela-lhe que o tio é o assassino."
+          "en": "He stages The Mousetrap before his uncle to catch him out.",
+          "fr": "Il fait jouer « La Souricière » devant son oncle pour le démasquer.",
+          "pt": "Manda representar A Ratoeira diante do tio para o desmascarar."
+        }
+      },
+      {
+        "text": {
+          "en": "He kills Polonius, hidden behind a tapestry.",
+          "fr": "Il tue Polonius, caché derrière une tapisserie.",
+          "pt": "Mata Polónio, escondido atrás de uma tapeçaria."
+        }
+      },
+      {
+        "text": {
+          "en": "His father’s ghost tells him his uncle murdered him.",
+          "fr": "Le spectre de son père lui révèle que son oncle l’a assassiné.",
+          "pt": "O fantasma do pai revela-lhe que o tio o assassinou."
         }
       },
       {
@@ -3083,39 +2957,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A hero of the Trojan War.",
-          "fr": "Un héros de la guerre de Troie.",
-          "pt": "Um herói da Guerra de Troia."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He comes out of the war alive.",
-          "fr": "Il sort vivant de la guerre.",
-          "pt": "Sai vivo da guerra."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "It then takes him ten years to get home.",
-          "fr": "Il met ensuite dix ans à rentrer chez lui.",
-          "pt": "Depois demora dez anos a regressar a casa."
+          "en": "He feigns madness by sowing his furrows with salt, to dodge the war.",
+          "fr": "Il simule la folie en semant du sel dans ses sillons, pour échapper à la guerre.",
+          "pt": "Finge-se louco, a semear sal nos sulcos, para fugir à guerra."
         }
       },
       {
         "text": {
-          "en": "He blinds a Cyclops and has himself tied to the mast to hear the Sirens.",
-          "fr": "Il aveugle un cyclope et se fait attacher au mât pour entendre les sirènes.",
-          "pt": "Cega um ciclope e faz-se amarrar ao mastro para ouvir as sereias."
+          "en": "His old dog Argos knows him after twenty years away, then dies.",
+          "fr": "Son vieux chien Argos le reconnaît après vingt ans d’absence, puis meurt.",
+          "pt": "O velho cão Argos reconhece-o ao fim de vinte anos, e morre."
         }
       },
       {
         "text": {
-          "en": "The king of Ithaca behind the wooden horse, awaited by Penelope.",
+          "en": "He has himself tied to the mast to hear the Sirens sing.",
+          "fr": "Il se fait attacher au mât pour entendre le chant des sirènes.",
+          "pt": "Faz-se amarrar ao mastro para ouvir o canto das sereias."
+        }
+      },
+      {
+        "text": {
+          "en": "He blinds the Cyclops Polyphemus after calling himself Nobody.",
+          "fr": "Il crève l’œil du cyclope Polyphème en se faisant appeler Personne.",
+          "pt": "Cega o ciclope Polifemo depois de se apresentar como Ninguém."
+        }
+      },
+      {
+        "text": {
+          "en": "The king of Ithaca, deviser of the Trojan Horse, awaited by Penelope.",
           "fr": "Le roi d’Ithaque, inventeur du cheval de Troie, que Pénélope attend.",
           "pt": "O rei de Ítaca, autor do cavalo de Troia, por quem Penélope espera."
         }
@@ -3156,39 +3027,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A monster of Greek mythology.",
-          "fr": "Un monstre de la mythologie grecque.",
-          "pt": "Um monstro da mitologia grega."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "She has the face of a woman.",
-          "fr": "Elle a un visage de femme.",
-          "pt": "Tem rosto de mulher."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A hero cuts off her head.",
-          "fr": "Un héros lui tranche la tête.",
-          "pt": "Um herói corta-lhe a cabeça."
+          "en": "The only mortal of three sisters, beside Stheno and Euryale.",
+          "fr": "Seule mortelle de trois sœurs, avec Sthéno et Euryale.",
+          "pt": "A única mortal de três irmãs, com Esteno e Euríale."
         }
       },
       {
         "text": {
-          "en": "Perseus beheads her, using a polished shield as a mirror.",
-          "fr": "Persée la décapite en se servant d’un bouclier poli comme d’un miroir.",
-          "pt": "Perseu decapita-a usando um escudo polido como espelho."
+          "en": "Pegasus and Chrysaor spring from her severed neck.",
+          "fr": "De son cou tranché naissent Pégase et Chrysaor.",
+          "pt": "Do seu pescoço cortado nascem Pégaso e Crisaor."
         }
       },
       {
         "text": {
-          "en": "The Gorgon with snakes for hair, whose gaze turns you to stone.",
+          "en": "In Ovid, Athena transforms her as punishment for an outrage suffered in her temple.",
+          "fr": "Chez Ovide, Athéna la transforme pour la punir d’un outrage subi dans son temple.",
+          "pt": "Em Ovídio, Atena transforma-a para a castigar de um ultraje sofrido no seu templo."
+        }
+      },
+      {
+        "text": {
+          "en": "Perseus cuts off her head while watching her in a polished shield.",
+          "fr": "Persée lui tranche la tête en la regardant dans un bouclier poli.",
+          "pt": "Perseu corta-lhe a cabeça olhando-a num escudo polido."
+        }
+      },
+      {
+        "text": {
+          "en": "The Gorgon with snakes for hair, whose gaze turns people to stone.",
           "fr": "La Gorgone à la chevelure de serpents, dont le regard pétrifie.",
           "pt": "A Górgona de cabelos de serpentes, cujo olhar transforma em pedra."
         }
@@ -3229,40 +3097,37 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A great master of magic.",
-          "fr": "Un grand maître de la magie.",
-          "pt": "Um grande mestre da magia."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A figure of Arthurian legend.",
-          "fr": "Une figure de la légende arthurienne.",
-          "pt": "Uma figura das lendas arturianas."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A man, and the king’s wise counsellor.",
-          "fr": "Un homme, sage conseiller du roi.",
-          "pt": "Um homem, sábio conselheiro do rei."
+          "en": "Geoffrey of Monmouth makes him the son of a princess and an incubus.",
+          "fr": "Geoffroy de Monmouth en fait le fils d’une princesse et d’un incube.",
+          "pt": "Geoffrey de Monmouth fá-lo filho de uma princesa e de um íncubo."
         }
       },
       {
         "text": {
-          "en": "He ends up imprisoned by Viviane, the Lady of the Lake, whom he loved.",
-          "fr": "Il finit prisonnier de Viviane, la Dame du Lac, qu’il aimait.",
-          "pt": "Acaba prisioneiro de Viviana, a Dama do Lago, que amava."
+          "en": "He is said to have brought the stones of Stonehenge from Ireland.",
+          "fr": "Il aurait fait venir d’Irlande les pierres de Stonehenge.",
+          "pt": "Teria trazido da Irlanda as pedras de Stonehenge."
         }
       },
       {
         "text": {
-          "en": "The enchanter who raised young Arthur, the boy who drew the sword from the stone.",
-          "fr": "L’enchanteur qui a élevé le jeune Arthur, l’enfant qui tira l’épée du rocher.",
+          "en": "Viviane, the Lady of the Lake whom he loved, ends up imprisoning him.",
+          "fr": "Viviane, la Dame du Lac, qu’il aimait, finit par l’emprisonner.",
+          "pt": "Viviana, a Dama do Lago que amava, acaba por aprisioná-lo."
+        }
+      },
+      {
+        "text": {
+          "en": "The wizard of Arthurian legend, wise counsellor to the king.",
+          "fr": "Le mage des légendes arthuriennes, sage conseiller du roi.",
+          "pt": "O mago das lendas arturianas, sábio conselheiro do rei."
+        }
+      },
+      {
+        "text": {
+          "en": "The wizard who raised young Arthur, the boy who drew the sword from the stone.",
+          "fr": "Le magicien qui a élevé le jeune Arthur, l’enfant qui tira l’épée du rocher.",
           "pt": "O feiticeiro que educou o jovem Artur, o rapaz que tirou a espada da pedra."
         }
       }
@@ -3302,39 +3167,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A TV series character with blood on his hands.",
-          "fr": "Un personnage de série qui a du sang sur les mains.",
-          "pt": "Uma personagem de série com sangue nas mãos."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He cooks methamphetamine.",
-          "fr": "Il fabrique de la méthamphétamine.",
-          "pt": "Fabrica metanfetamina."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A high-school chemistry teacher.",
-          "fr": "Un professeur de chimie au lycée.",
-          "pt": "Um professor de química do secundário."
+          "en": "His drug-lord alias honours a German physicist.",
+          "fr": "Son nom de baron de la drogue rend hommage à un physicien allemand.",
+          "pt": "O seu nome de barão da droga homenageia um físico alemão."
         }
       },
       {
         "text": {
-          "en": "Diagnosed with lung cancer, he wants to leave money for his family.",
-          "fr": "Atteint d’un cancer du poumon, il veut laisser de l’argent à sa famille.",
-          "pt": "Com cancro do pulmão, quer deixar dinheiro à família."
+          "en": "He sold his share of Gray Matter for $5,000 before it made billions.",
+          "fr": "Il a revendu pour 5 000 dollars ses parts de Gray Matter, devenue un empire.",
+          "pt": "Vendeu por 5000 dólares a sua parte da Gray Matter, que se tornou um império."
         }
       },
       {
         "text": {
-          "en": "Breaking Bad’s bald chemist: “I am the one who knocks.”",
+          "en": "A high-school chemistry teacher in Albuquerque, with lung cancer.",
+          "fr": "Professeur de chimie au lycée à Albuquerque, atteint d’un cancer du poumon.",
+          "pt": "Professor de química do secundário em Albuquerque, com cancro do pulmão."
+        }
+      },
+      {
+        "text": {
+          "en": "He cooks a blue methamphetamine of record purity.",
+          "fr": "Il fabrique une méthamphétamine bleue d’une pureté record.",
+          "pt": "Fabrica uma metanfetamina azul de pureza recorde."
+        }
+      },
+      {
+        "text": {
+          "en": "The bald chemist of Breaking Bad: “I am the one who knocks.”",
           "fr": "Le chimiste chauve de Breaking Bad : « C’est moi qui frappe. »",
           "pt": "O químico careca de Breaking Bad: «Eu sou aquele que bate à porta.»"
         }
@@ -3375,41 +3237,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A woman from Game of Thrones.",
-          "fr": "Une femme de Game of Thrones.",
-          "pt": "Uma mulher de A Guerra dos Tronos."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "She is crowned queen.",
-          "fr": "Elle est couronnée reine.",
-          "pt": "Chega a ser coroada rainha."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "She grew up in exile, far from Westeros.",
-          "fr": "Elle a grandi en exil, loin de Westeros.",
-          "pt": "Cresceu no exílio, longe de Westeros."
+          "en": "Born on Dragonstone during a storm, which gave her one of her titles.",
+          "fr": "Née sur Peyredragon un soir de tempête, d’où l’un de ses titres.",
+          "pt": "Nasceu em Pedra do Dragão numa noite de tempestade, daí um dos seus títulos."
         }
       },
       {
         "text": {
-          "en": "She walks into a funeral pyre and comes out unburnt.",
-          "fr": "Elle entre dans un bûcher funéraire et en ressort indemne.",
-          "pt": "Entra numa pira funerária e sai ilesa."
+          "en": "She frees the Unsullied of Astapor and makes them her army.",
+          "fr": "Elle libère les Immaculés d’Astapor et en fait son armée.",
+          "pt": "Liberta os Imaculados de Astapor e faz deles o seu exército."
         }
       },
       {
         "text": {
-          "en": "The silver-haired Mother of Dragons.",
-          "fr": "La Mère des dragons aux cheveux d’argent.",
-          "pt": "A Mãe dos Dragões de cabelo prateado."
+          "en": "Her brother Viserys marries her to Khal Drogo for the promise of an army.",
+          "fr": "Son frère Viserys la marie à Khal Drogo contre la promesse d’une armée.",
+          "pt": "O irmão Viserys casa-a com Khal Drogo em troca de um exército."
+        }
+      },
+      {
+        "text": {
+          "en": "She walks unharmed out of a funeral pyre, three hatched eggs beside her.",
+          "fr": "Elle sort indemne d’un bûcher funéraire, trois œufs éclos à ses côtés.",
+          "pt": "Sai ilesa de uma pira funerária, com três ovos chocados ao lado."
+        }
+      },
+      {
+        "text": {
+          "en": "The silver-haired Mother of Dragons of Game of Thrones.",
+          "fr": "La Mère des dragons aux cheveux d’argent, du Trône de fer.",
+          "pt": "A Mãe dos Dragões de cabelo prateado, de A Guerra dos Tronos."
         }
       }
     ],
@@ -3448,40 +3307,37 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A serial killer of page and screen.",
-          "fr": "Un tueur en série du roman et du cinéma.",
-          "pt": "Um assassino em série dos livros e do cinema."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Polished, well-off and always impeccably dressed.",
-          "fr": "Distingué, aisé, toujours tiré à quatre épingles.",
-          "pt": "Distinto, abastado e sempre impecavelmente vestido."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A brilliant psychiatrist.",
-          "fr": "Un psychiatre brillant.",
-          "pt": "Um psiquiatra brilhante."
+          "en": "He first appeared in 1981 in Red Dragon, by Thomas Harris.",
+          "fr": "Il apparaît en 1981 dans « Dragon rouge », de Thomas Harris.",
+          "pt": "Surgiu em 1981 em Dragão Vermelho, de Thomas Harris."
         }
       },
       {
         "text": {
-          "en": "He helps FBI trainee Clarice Starling from behind the glass of his cell.",
-          "fr": "Il aide la jeune recrue du FBI Clarice Starling, derrière la vitre de sa cellule.",
-          "pt": "Ajuda a estagiária do FBI Clarice Starling, por detrás do vidro da cela."
+          "en": "He says he ate a census taker’s liver with fava beans and a nice Chianti.",
+          "fr": "Il dit avoir mangé le foie d’un recenseur avec des fèves et un bon chianti.",
+          "pt": "Diz ter comido o fígado de um recenseador com favas e um bom Chianti."
+        }
+      },
+      {
+        "text": {
+          "en": "A brilliant psychiatrist held behind glass in a high-security asylum.",
+          "fr": "Psychiatre brillant, enfermé derrière une vitre dans un asile de haute sécurité.",
+          "pt": "Psiquiatra brilhante, fechado atrás de um vidro num asilo de alta segurança."
+        }
+      },
+      {
+        "text": {
+          "en": "He helps FBI trainee Clarice Starling hunt down Buffalo Bill.",
+          "fr": "Il aide l’agent du FBI Clarice Starling à traquer Buffalo Bill.",
+          "pt": "Ajuda a agente do FBI Clarice Starling a apanhar Buffalo Bill."
         }
       },
       {
         "text": {
           "en": "The cannibal of The Silence of the Lambs, played by Anthony Hopkins.",
-          "fr": "Le cannibale du Silence des agneaux, joué par Anthony Hopkins.",
+          "fr": "Le cannibale du « Silence des agneaux », joué par Anthony Hopkins.",
           "pt": "O canibal de O Silêncio dos Inocentes, interpretado por Anthony Hopkins."
         }
       }
@@ -3521,39 +3377,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Jules Verne character.",
-          "fr": "Un personnage de Jules Verne.",
-          "pt": "Uma personagem de Júlio Verne."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He travels aboard a machine he built himself.",
-          "fr": "Il voyage à bord d’une machine qu’il a lui-même conçue.",
-          "pt": "Viaja numa máquina que ele próprio concebeu."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "His journeys take him beneath the waves.",
-          "fr": "Ses voyages l’emmènent sous les mers.",
-          "pt": "As suas viagens levam-no ao fundo dos mares."
+          "en": "In The Mysterious Island we learn he is the Indian prince Dakkar.",
+          "fr": "Dans « L’Île mystérieuse », on apprend qu’il est le prince indien Dakkar.",
+          "pt": "Em A Ilha Misteriosa, descobre-se que é o príncipe indiano Dakkar."
         }
       },
       {
         "text": {
-          "en": "An Indian prince who turned his back on the world of men.",
-          "fr": "Un prince indien qui a tourné le dos au monde des hommes.",
-          "pt": "Um príncipe indiano que virou costas ao mundo dos homens."
+          "en": "His motto is “Mobilis in mobili”.",
+          "fr": "Sa devise est « Mobilis in mobili ».",
+          "pt": "O seu lema é «Mobilis in mobili»."
         }
       },
       {
         "text": {
-          "en": "Commander of the Nautilus in “Twenty Thousand Leagues Under the Sea”.",
+          "en": "He keeps Professor Aronnax prisoner aboard his vessel.",
+          "fr": "Il garde le professeur Aronnax prisonnier à son bord.",
+          "pt": "Mantém o professor Aronnax prisioneiro a bordo."
+        }
+      },
+      {
+        "text": {
+          "en": "Jules Verne’s officer who turned his back on mankind to live under the sea.",
+          "fr": "L’officier de Jules Verne qui a tourné le dos à l’humanité pour vivre sous les mers.",
+          "pt": "O oficial de Júlio Verne que virou costas à humanidade para viver debaixo do mar."
+        }
+      },
+      {
+        "text": {
+          "en": "Commander of the Nautilus, in Twenty Thousand Leagues Under the Seas.",
           "fr": "Le commandant du Nautilus, dans « Vingt mille lieues sous les mers ».",
           "pt": "O comandante do Nautilus, em «Vinte Mil Léguas Submarinas»."
         }
@@ -3594,34 +3447,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A Jules Verne hero.",
-          "fr": "Un héros de Jules Verne.",
-          "pt": "Um herói de Júlio Verne."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He gets around by the ordinary means of his day, nothing invented.",
-          "fr": "Il voyage avec les moyens de transport ordinaires de son époque.",
-          "pt": "Viaja com os meios de transporte comuns da sua época."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A wealthy English gentleman, obsessively punctual.",
-          "fr": "Un riche gentleman anglais, d’une ponctualité maniaque.",
-          "pt": "Um rico cavalheiro inglês, de uma pontualidade obsessiva."
+          "en": "He sacks his manservant for bringing shaving water two degrees too cold.",
+          "fr": "Il renvoie son domestique pour une eau de rasage trop froide de deux degrés.",
+          "pt": "Despede o criado por lhe trazer a água da barba dois graus fria demais."
         }
       },
       {
         "text": {
-          "en": "He bets twenty thousand pounds at his London club, the Reform Club.",
-          "fr": "Il parie vingt mille livres à son club londonien, le Reform Club.",
-          "pt": "Aposta vinte mil libras no seu clube londrino, o Reform Club."
+          "en": "He bets £20,000 with his whist partners at the Reform Club.",
+          "fr": "Il parie 20 000 livres avec ses partenaires de whist du Reform Club.",
+          "pt": "Aposta 20 000 libras com os parceiros de whist do Reform Club."
+        }
+      },
+      {
+        "text": {
+          "en": "In India he saves the young widow Aouda from the pyre, then marries her.",
+          "fr": "En Inde, il sauve la jeune veuve Aouda du bûcher, puis l’épouse.",
+          "pt": "Na Índia, salva a jovem viúva Aouda da fogueira, e depois casa com ela."
+        }
+      },
+      {
+        "text": {
+          "en": "The English gentleman obsessed with punctuality, hero of Jules Verne.",
+          "fr": "Le gentleman anglais maniaque de la ponctualité, héros de Jules Verne.",
+          "pt": "O cavalheiro inglês obcecado pela pontualidade, herói de Júlio Verne."
         }
       },
       {
@@ -3667,39 +3517,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A seafarer from a classic novel.",
-          "fr": "Un marin d’un roman classique.",
-          "pt": "Um homem do mar de um romance clássico."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He stumps about on an artificial leg.",
-          "fr": "Il se déplace sur une jambe artificielle.",
-          "pt": "Anda com uma perna artificial."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He commands a whaling ship.",
-          "fr": "Il commande un baleinier.",
-          "pt": "Comanda um baleeiro."
+          "en": "He bears the name of an idolatrous king of Israel from the Bible.",
+          "fr": "Il porte le nom d’un roi d’Israël idolâtre de la Bible.",
+          "pt": "Tem o nome de um rei idólatra de Israel, saído da Bíblia."
         }
       },
       {
         "text": {
-          "en": "His ship, the Pequod, sails out of Nantucket.",
-          "fr": "Son navire, le Pequod, part de Nantucket.",
-          "pt": "O seu navio, o Pequod, parte de Nantucket."
+          "en": "He nails a gold doubloon to the mast for the first man to sight the whale.",
+          "fr": "Il cloue un doublon d’or au mât, promis au premier qui verra la baleine.",
+          "pt": "Prega um dobrão de ouro ao mastro para o primeiro que avistar a baleia."
         }
       },
       {
         "text": {
-          "en": "Melville’s skipper, hunting the white whale Moby Dick.",
+          "en": "His peg leg is carved from a sperm whale’s jaw.",
+          "fr": "Sa jambe de bois est taillée dans une mâchoire de cachalot.",
+          "pt": "A sua perna de pau foi talhada numa mandíbula de cachalote."
+        }
+      },
+      {
+        "text": {
+          "en": "He commands the whaler Pequod, out of Nantucket.",
+          "fr": "Il commande le baleinier Pequod, parti de Nantucket.",
+          "pt": "Comanda o baleeiro Pequod, saído de Nantucket."
+        }
+      },
+      {
+        "text": {
+          "en": "Melville’s captain, in pursuit of the white whale Moby Dick.",
           "fr": "Le commandant de Melville, lancé à la poursuite de la baleine blanche Moby Dick.",
           "pt": "O comandante de Melville, obcecado pela baleia branca Moby Dick."
         }
@@ -3740,39 +3587,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A character from American literature.",
-          "fr": "Un personnage de la littérature américaine.",
-          "pt": "Uma personagem da literatura norte-americana."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A grown man of immense wealth.",
-          "fr": "Un homme fait, immensément riche.",
-          "pt": "Um homem feito, imensamente rico."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Born poor, he made his fortune in murky ways.",
-          "fr": "Né pauvre, il a bâti sa fortune par des voies troubles.",
-          "pt": "Nascido pobre, fez fortuna por caminhos duvidosos."
+          "en": "Born James Gatz, the son of North Dakota farmers.",
+          "fr": "Il est né James Gatz, fils de fermiers du Dakota du Nord.",
+          "pt": "Nasceu James Gatz, filho de agricultores do Dakota do Norte."
         }
       },
       {
         "text": {
-          "en": "He throws lavish parties on Long Island, hoping Daisy will come.",
-          "fr": "Il donne des fêtes somptueuses à Long Island, en espérant que Daisy viendra.",
-          "pt": "Dá festas sumptuosas em Long Island, na esperança de que Daisy apareça."
+          "en": "He throws lavish parties at his West Egg mansion on Long Island.",
+          "fr": "Il donne des fêtes somptueuses dans sa villa de West Egg, sur Long Island.",
+          "pt": "Dá festas sumptuosas na sua mansão de West Egg, em Long Island."
         }
       },
       {
         "text": {
-          "en": "Fitzgerald’s hero, gazing at a green light across the bay.",
+          "en": "He lives only to win back Daisy, the love of his youth.",
+          "fr": "Il ne vit que pour reconquérir Daisy, son amour de jeunesse.",
+          "pt": "Vive só para reconquistar Daisy, o seu amor de juventude."
+        }
+      },
+      {
+        "text": {
+          "en": "Played on screen by Robert Redford, then Leonardo DiCaprio.",
+          "fr": "Robert Redford puis Leonardo DiCaprio l’ont incarné au cinéma.",
+          "pt": "Interpretado no cinema por Robert Redford e depois por Leonardo DiCaprio."
+        }
+      },
+      {
+        "text": {
+          "en": "Fitzgerald’s hero, his eyes fixed on a green light across the bay.",
           "fr": "Le héros de Fitzgerald, les yeux fixés sur une lumière verte de l’autre côté de la baie.",
           "pt": "O herói de Fitzgerald, de olhos fixos numa luz verde do outro lado da baía."
         }
@@ -3813,41 +3657,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A teenager who narrates his own story.",
-          "fr": "Un adolescent qui raconte sa propre histoire.",
-          "pt": "Um adolescente que narra a própria história."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "His story is set in the 20th century.",
-          "fr": "Son histoire se déroule au XXe siècle.",
-          "pt": "A sua história passa-se no século XX."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Expelled from his prep school, he drifts around New York.",
-          "fr": "Renvoyé de son pensionnat, il erre dans New York.",
-          "pt": "Expulso do colégio interno, vagueia por Nova Iorque."
+          "en": "He wears a red hunting cap back to front.",
+          "fr": "Il porte à l’envers une casquette de chasse rouge.",
+          "pt": "Usa um boné de caça vermelho virado para trás."
         }
       },
       {
         "text": {
-          "en": "He wonders where the ducks in Central Park go in winter.",
-          "fr": "Il se demande où vont les canards de Central Park en hiver.",
+          "en": "Expelled from Pencey Prep, he wanders New York alone.",
+          "fr": "Renvoyé du pensionnat de Pencey, il erre seul dans New York.",
+          "pt": "Expulso do colégio de Pencey, vagueia sozinho por Nova Iorque."
+        }
+      },
+      {
+        "text": {
+          "en": "He wonders where the Central Park ducks go in winter.",
+          "fr": "Il se demande où vont les canards de Central Park l’hiver.",
           "pt": "Pergunta-se para onde vão os patos do Central Park no inverno."
         }
       },
       {
         "text": {
-          "en": "Salinger’s narrator in The Catcher in the Rye.",
-          "fr": "Le narrateur de L’Attrape-cœurs, de Salinger.",
-          "pt": "O narrador de À Espera no Centeio, de Salinger."
+          "en": "He dreams of catching children playing near a cliff in a field of rye.",
+          "fr": "Il rêve de rattraper les enfants qui jouent au bord d’une falaise, dans un champ de seigle.",
+          "pt": "Sonha apanhar as crianças que brincam à beira de um precipício, num campo de centeio."
+        }
+      },
+      {
+        "text": {
+          "en": "The narrator of The Catcher in the Rye, by J. D. Salinger.",
+          "fr": "Le narrateur de « L’Attrape-cœurs », de J. D. Salinger.",
+          "pt": "O narrador de À Espera no Centeio, de J. D. Salinger."
         }
       }
     ],
@@ -3886,41 +3727,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A romantic hero of 19th-century English literature.",
-          "fr": "Un héros romantique de la littérature anglaise du XIXe siècle.",
-          "pt": "Um herói romântico da literatura inglesa do século XIX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Born from Jane Austen’s pen.",
-          "fr": "Né sous la plume de Jane Austen.",
-          "pt": "Nascido da pena de Jane Austen."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Proud, cold and aloof when we first meet him.",
-          "fr": "Fier, froid et distant au premier abord.",
-          "pt": "Orgulhoso, frio e distante à primeira vista."
+          "en": "He has ten thousand pounds a year.",
+          "fr": "Il jouit de dix mille livres de rente par an.",
+          "pt": "Tem um rendimento de dez mil libras por ano."
         }
       },
       {
         "text": {
-          "en": "His first proposal of marriage is turned down flat.",
-          "fr": "Sa première demande en mariage est sèchement refusée.",
+          "en": "His young sister Georgiana almost eloped with Wickham.",
+          "fr": "Sa jeune sœur Georgiana a failli s’enfuir avec Wickham.",
+          "pt": "A irmã mais nova, Georgiana, quase fugiu com Wickham."
+        }
+      },
+      {
+        "text": {
+          "en": "At the first ball he finds Elizabeth merely tolerable and will not dance with her.",
+          "fr": "Au premier bal, il juge Elizabeth tout juste passable et refuse de danser avec elle.",
+          "pt": "No primeiro baile acha Elizabeth apenas tolerável e recusa dançar com ela."
+        }
+      },
+      {
+        "text": {
+          "en": "His first proposal is turned down flat.",
+          "fr": "Sa première demande en mariage est repoussée sans détour.",
           "pt": "O primeiro pedido de casamento é recusado sem rodeios."
         }
       },
       {
         "text": {
-          "en": "The master of Pemberley, who wins over Elizabeth Bennet.",
-          "fr": "Le maître de Pemberley, qui finit par conquérir Elizabeth Bennet.",
-          "pt": "O senhor de Pemberley, que acaba por conquistar Elizabeth Bennet."
+          "en": "Jane Austen’s master of Pemberley, who at last wins Elizabeth Bennet.",
+          "fr": "Le maître de Pemberley, chez Jane Austen, qui finit par conquérir Elizabeth Bennet.",
+          "pt": "O senhor de Pemberley, de Jane Austen, que acaba por conquistar Elizabeth Bennet."
         }
       }
     ],
@@ -3959,39 +3797,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A swordsman from French literature.",
-          "fr": "Une fine lame de la littérature française.",
-          "pt": "Um espadachim da literatura francesa."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He was born on stage, in a play.",
-          "fr": "Il est né sur scène, dans une pièce de théâtre.",
-          "pt": "Nasceu em palco, numa peça de teatro."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "He loves one woman alone and never dares tell her.",
-          "fr": "Il aime une seule femme et n’ose jamais le lui dire.",
-          "pt": "Ama uma só mulher e nunca se atreve a dizer-lho."
+          "en": "The real writer whose name he bears imagined a journey to the Moon.",
+          "fr": "L’écrivain réel dont il porte le nom avait imaginé un voyage dans la Lune.",
+          "pt": "O escritor real cujo nome usa imaginou uma viagem à Lua."
         }
       },
       {
         "text": {
-          "en": "He writes love letters to Roxane on behalf of a handsomer man.",
-          "fr": "Il écrit des lettres d’amour à Roxane pour le compte d’un autre, plus beau que lui.",
-          "pt": "Escreve cartas de amor a Roxane em nome de outro, mais bonito do que ele."
+          "en": "He fights a duel while composing a ballade, and strikes home on its last line.",
+          "fr": "Il se bat en duel en composant une ballade, et touche à la fin de l’envoi.",
+          "pt": "Bate-se em duelo enquanto compõe uma balada, e acerta no último verso."
         }
       },
       {
         "text": {
-          "en": "Edmond Rostand’s Gascon poet with an enormous nose.",
+          "en": "He writes love letters to Roxane in the name of handsome Christian.",
+          "fr": "Il écrit à Roxane des lettres d’amour au nom du beau Christian.",
+          "pt": "Escreve cartas de amor a Roxane em nome do belo Christian."
+        }
+      },
+      {
+        "text": {
+          "en": "His speech about his nose is one of the most famous in French theatre.",
+          "fr": "Sa tirade du nez est l’une des plus célèbres du théâtre français.",
+          "pt": "O seu monólogo do nariz é um dos mais célebres do teatro francês."
+        }
+      },
+      {
+        "text": {
+          "en": "Edmond Rostand’s Gascon poet, with an enormous nose.",
           "fr": "Le poète gascon d’Edmond Rostand, au nez immense.",
           "pt": "O poeta gascão de Edmond Rostand, de nariz enorme."
         }
@@ -4032,39 +3867,36 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "The heroine of a 19th-century novel.",
-          "fr": "L’héroïne d’un roman du XIXe siècle.",
-          "pt": "A heroína de um romance do século XIX."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A Frenchwoman.",
-          "fr": "Une Française.",
-          "pt": "Uma francesa."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Bored with her marriage, she takes lovers.",
-          "fr": "Lassée de son mariage, elle prend des amants.",
-          "pt": "Entediada com o casamento, arranja amantes."
+          "en": "Her novel put its author on trial for offending public morals in 1857.",
+          "fr": "Son roman a valu à son auteur un procès pour outrage aux bonnes mœurs, en 1857.",
+          "pt": "O seu romance levou o autor a tribunal por ofensa à moral pública, em 1857."
         }
       },
       {
         "text": {
-          "en": "Married to a country doctor in Normandy, she drowns in debt.",
-          "fr": "Épouse d’un médecin de campagne normand, elle se noie sous les dettes.",
-          "pt": "Casada com um médico de província na Normandia, afunda-se em dívidas."
+          "en": "She ruins herself buying from the merchant Lheureux.",
+          "fr": "Elle se ruine en achats auprès du marchand Lheureux.",
+          "pt": "Arruína-se em compras ao comerciante Lheureux."
         }
       },
       {
         "text": {
-          "en": "Flaubert’s dreamer, who poisons herself with arsenic.",
+          "en": "A Norman farmer’s daughter, she marries Charles, a dull country doctor.",
+          "fr": "Fille de fermier normand, elle épouse Charles, un médiocre officier de santé.",
+          "pt": "Filha de um lavrador normando, casa com Charles, um médico de província sem brilho."
+        }
+      },
+      {
+        "text": {
+          "en": "Bored with her marriage, she takes Rodolphe, then Léon, as lovers.",
+          "fr": "Lassée de son mariage, elle prend pour amants Rodolphe puis Léon.",
+          "pt": "Entediada com o casamento, tem como amantes Rodolphe e depois Léon."
+        }
+      },
+      {
+        "text": {
+          "en": "Flaubert’s daydreamer, who poisons herself with arsenic.",
           "fr": "La rêveuse de Flaubert, qui s’empoisonne à l’arsenic.",
           "pt": "A sonhadora de Flaubert, que se envenena com arsénio."
         }
@@ -4105,34 +3937,31 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A hero of European comics.",
-          "fr": "Un héros de la bande dessinée européenne.",
-          "pt": "Um herói da banda desenhada europeia."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "Created by an Italian author.",
-          "fr": "Créé par un auteur italien.",
-          "pt": "Criado por um autor italiano."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A sailor of fortune, never far from the sea.",
-          "fr": "Un marin aventurier, jamais loin de la mer.",
-          "pt": "Um marinheiro aventureiro, nunca longe do mar."
+          "en": "The son of a Gypsy woman from Seville and a sailor from Cornwall.",
+          "fr": "Fils d’une gitane de Séville et d’un marin de Cornouailles.",
+          "pt": "Filho de uma cigana de Sevilha e de um marinheiro da Cornualha."
         }
       },
       {
         "text": {
-          "en": "As a boy, he carved his own line of fate into his palm with a razor.",
-          "fr": "Enfant, il s’est tracé lui-même sa ligne de chance au rasoir dans la paume.",
+          "en": "He first appeared in 1967 in The Ballad of the Salty Sea.",
+          "fr": "Il apparaît en 1967 dans « La Ballade de la mer salée ».",
+          "pt": "Surgiu em 1967 em A Balada do Mar Salgado."
+        }
+      },
+      {
+        "text": {
+          "en": "As a boy he carved his own line of fortune into his palm with a razor.",
+          "fr": "Enfant, il s’est tracé lui-même la ligne de chance dans la main, au rasoir.",
           "pt": "Em criança, traçou ele próprio a linha da sorte na palma da mão, com uma navalha."
+        }
+      },
+      {
+        "text": {
+          "en": "An ironic, romantic adventurer of the seas, drawn by an Italian.",
+          "fr": "Marin aventurier, ironique et romantique, né sous le crayon d’un Italien.",
+          "pt": "Marinheiro aventureiro, irónico e romântico, desenhado por um italiano."
         }
       },
       {
@@ -4178,41 +4007,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A soldier from video games.",
-          "fr": "Un soldat de jeu vidéo.",
-          "pt": "Um soldado de videojogo."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He would rather sneak past than be seen.",
-          "fr": "Il préfère passer en douce que se faire repérer.",
-          "pt": "Prefere passar despercebido a ser visto."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "Created by the Japanese designer Hideo Kojima.",
-          "fr": "Créé par le Japonais Hideo Kojima.",
-          "pt": "Criado pelo japonês Hideo Kojima."
+          "en": "In English he was long voiced by David Hayter.",
+          "fr": "En anglais, il a longtemps eu la voix de David Hayter.",
+          "pt": "Em inglês, teve durante muito tempo a voz de David Hayter."
         }
       },
       {
         "text": {
-          "en": "He hides under a cardboard box; an exclamation mark over a guard means he’s spotted.",
-          "fr": "Il se cache sous un carton ; un point d’exclamation au-dessus d’un garde, et il est repéré.",
-          "pt": "Esconde-se debaixo de uma caixa de cartão; um ponto de exclamação sobre um guarda e foi descoberto."
+          "en": "He is a clone, born of the Les Enfants Terribles project.",
+          "fr": "Il est un clone, né du projet « Les Enfants terribles ».",
+          "pt": "É um clone, nascido do projeto Les Enfants Terribles."
         }
       },
       {
         "text": {
-          "en": "The bandana-wearing hero of Metal Gear Solid.",
-          "fr": "Le héros au bandana de Metal Gear Solid.",
-          "pt": "O herói de bandana de Metal Gear Solid."
+          "en": "He hides under a cardboard box to slip past the guards.",
+          "fr": "Il se cache sous un carton pour échapper aux gardes.",
+          "pt": "Esconde-se debaixo de uma caixa de cartão para escapar aos guardas."
+        }
+      },
+      {
+        "text": {
+          "en": "The stealth soldier dreamed up by Hideo Kojima.",
+          "fr": "Le soldat d’infiltration imaginé par Hideo Kojima.",
+          "pt": "O soldado de infiltração criado por Hideo Kojima."
+        }
+      },
+      {
+        "text": {
+          "en": "The bandana-wearing hero of the Metal Gear saga.",
+          "fr": "Le héros au bandana de la saga Metal Gear.",
+          "pt": "O herói de bandana da saga Metal Gear."
         }
       }
     ],
@@ -4251,41 +4077,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A literary character who undergoes a monstrous transformation.",
-          "fr": "Un personnage littéraire qui subit une transformation monstrueuse.",
-          "pt": "Uma personagem literária que sofre uma transformação monstruosa."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "He is turned into an animal.",
-          "fr": "Il se retrouve changé en animal.",
-          "pt": "Acaba transformado num animal."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A humble travelling salesman.",
-          "fr": "Un modeste représentant de commerce.",
-          "pt": "Um modesto caixeiro-viajante."
+          "en": "His father wounds him with an apple that stays lodged in his back.",
+          "fr": "Son père le blesse d’une pomme qui reste fichée dans son dos.",
+          "pt": "O pai fere-o com uma maçã que lhe fica cravada nas costas."
         }
       },
       {
         "text": {
-          "en": "One morning he wakes up on a hard shell, unable to get out of bed.",
-          "fr": "Un matin, il se réveille couché sur une carapace, incapable de se lever.",
-          "pt": "Certa manhã acorda deitado sobre uma carapaça, incapaz de se levantar."
+          "en": "A travelling salesman who alone supports his parents and his sister Grete.",
+          "fr": "Voyageur de commerce, il fait vivre seul ses parents et sa sœur Grete.",
+          "pt": "Caixeiro-viajante, sustenta sozinho os pais e a irmã Grete."
         }
       },
       {
         "text": {
-          "en": "Kafka’s hero who wakes up as a giant insect in The Metamorphosis.",
-          "fr": "Le héros de Kafka qui se réveille en insecte géant dans La Métamorphose.",
-          "pt": "O herói de Kafka que acorda transformado num inseto gigante em A Metamorfose."
+          "en": "His sister, devoted at first, ends up insisting the family get rid of him.",
+          "fr": "Sa sœur, d’abord dévouée, finit par exiger que la famille se débarrasse de lui.",
+          "pt": "A irmã, de início dedicada, acaba por exigir que a família se livre dele."
+        }
+      },
+      {
+        "text": {
+          "en": "The hero of Franz Kafka’s most famous novella.",
+          "fr": "Le héros de la nouvelle la plus célèbre de Franz Kafka.",
+          "pt": "O herói da novela mais célebre de Franz Kafka."
+        }
+      },
+      {
+        "text": {
+          "en": "The man who wakes up as a giant insect in The Metamorphosis.",
+          "fr": "Celui qui se réveille changé en insecte géant dans « La Métamorphose ».",
+          "pt": "O homem que acorda transformado num inseto gigante em A Metamorfose."
         }
       }
     ],
@@ -4324,41 +4147,38 @@
     },
     "clues": [
       {
-        "strikes": 0,
         "text": {
-          "en": "A character from American literature.",
-          "fr": "Un personnage de la littérature américaine.",
-          "pt": "Uma personagem da literatura norte-americana."
-        }
-      },
-      {
-        "strikes": 1,
-        "text": {
-          "en": "A lawyer who pleads in court.",
-          "fr": "Un avocat qui plaide au tribunal.",
-          "pt": "Um advogado que pleiteia em tribunal."
-        }
-      },
-      {
-        "strikes": 2,
-        "text": {
-          "en": "A widower raising two children in a small Alabama town.",
-          "fr": "Un veuf qui élève deux enfants dans une petite ville d’Alabama.",
-          "pt": "Um viúvo que cria dois filhos numa pequena cidade do Alabama."
+          "en": "Harper Lee based him on her own father, an Alabama lawyer.",
+          "fr": "Harper Lee s’est inspirée de son propre père, avocat en Alabama.",
+          "pt": "Harper Lee inspirou-se no próprio pai, advogado no Alabama."
         }
       },
       {
         "text": {
-          "en": "In the 1930s, he defends a Black man falsely accused of rape.",
-          "fr": "Dans les années 1930, il défend un homme noir accusé à tort de viol.",
-          "pt": "Nos anos 1930, defende um homem negro falsamente acusado de violação."
+          "en": "He shoots a rabid dog with a single bullet, to his children’s amazement.",
+          "fr": "Il abat un chien enragé d’une seule balle, à la stupeur de ses enfants.",
+          "pt": "Abate um cão raivoso com uma só bala, para espanto dos filhos."
         }
       },
       {
         "text": {
-          "en": "Scout’s father in Harper Lee’s novel, played on screen by Gregory Peck.",
-          "fr": "Le père de Scout dans le roman de Harper Lee, joué à l’écran par Gregory Peck.",
-          "pt": "O pai de Scout no romance de Harper Lee, interpretado no cinema por Gregory Peck."
+          "en": "A widower raising Jem and Scout alone in Maycomb, Alabama.",
+          "fr": "Veuf, il élève seul Jem et Scout à Maycomb, en Alabama.",
+          "pt": "Viúvo, cria sozinho o Jem e a Scout em Maycomb, no Alabama."
+        }
+      },
+      {
+        "text": {
+          "en": "A lawyer who defends Tom Robinson, a Black man falsely accused of rape.",
+          "fr": "Avocat, il défend Tom Robinson, un Noir accusé à tort de viol.",
+          "pt": "Advogado, defende Tom Robinson, um homem negro falsamente acusado de violação."
+        }
+      },
+      {
+        "text": {
+          "en": "The hero of To Kill a Mockingbird, played on screen by Gregory Peck.",
+          "fr": "Le héros de « Ne tirez pas sur l’oiseau moqueur », joué à l’écran par Gregory Peck.",
+          "pt": "O herói do romance de Harper Lee, interpretado no cinema por Gregory Peck."
         }
       }
     ],
