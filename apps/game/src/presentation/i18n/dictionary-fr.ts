@@ -992,6 +992,11 @@ export const FR_DICTIONARY = defineDictionary({
     arrival: '<name>{nickname}</name> arrive',
     autoAdvance: 'Temps avant la manche suivante',
     backToRoom: 'Retour à la table',
+    changeGame: {
+      confirm: 'Oui, on change',
+      label: 'Changer de partie',
+      warning: 'Tout le monde garde sa place, et les scores repartent de zéro.'
+    },
     closeRoom: {
       confirm: 'Oui, on ferme',
       label: 'Fermer la table',
@@ -1166,6 +1171,8 @@ export const FR_DICTIONARY = defineDictionary({
       host: 'L’hôte juge',
       you: 'Tu juges sans jouer'
     },
+    judgesGames:
+      'Tu juges {games} toi-même : si tu joues aussi, tu passes ces manches.',
     lineUp: {
       takeOut: 'Retirer'
     },
@@ -2331,7 +2338,7 @@ export const FR_DICTIONARY = defineDictionary({
         name: 'Culture générale'
       },
       grandMix: {
-        caption: 'Un peu de tout, sans juge, aussi longtemps que vous voulez.',
+        caption: 'Un peu de tout, sans juge, en vingt manches.',
         name: 'Mêlée générale'
       },
       international: {

@@ -42,6 +42,11 @@ export type RoomActions = {
    * alone.
    */
   adjustScore: ((target: ScoreTarget, change: ScoreChange) => void) | null
+  /**
+   * Back to the lobby with the seats kept, the scores at zero and nothing
+   * planned, from any moment of a game. `null` while no game is in play.
+   */
+  changeGame: (() => void) | null
   /** Everyone out and the room gone for good. The host console's alone. */
   closeRoom: (() => void) | null
   /** Ends the game and puts the final board up. `null` while no game is in play. */
@@ -133,6 +138,7 @@ export const NOBODY: readonly never[] = []
 
 const NO_ACTIONS: RoomActions = {
   adjustScore: null,
+  changeGame: null,
   closeRoom: null,
   endGame: null,
   handOver: null,
@@ -225,6 +231,7 @@ const useKeptWhileSame = <Data,>(next: Data): Data => {
  */
 export const useReportRoomActions = ({
   adjustScore,
+  changeGame,
   closeRoom,
   endGame,
   handOver,
@@ -256,6 +263,7 @@ export const useReportRoomActions = ({
   useEffect(() => {
     report({
       adjustScore,
+      changeGame,
       closeRoom,
       endGame,
       handOver,
@@ -285,6 +293,7 @@ export const useReportRoomActions = ({
     }
   }, [
     adjustScore,
+    changeGame,
     closeRoom,
     endGame,
     handOver,

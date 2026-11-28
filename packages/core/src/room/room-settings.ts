@@ -20,19 +20,20 @@ import { homeCountryFor } from './home-country'
 import { dealtOrder } from './running-order'
 
 /**
- * How many rounds a game opens on, and `null` where the honest answer is "until
- * you stop". A blind test runs a playlist to its end; a charade evening runs
- * until the room has had enough, and a ten the host has to notice and clear is
- * the blind test's shape wearing the room's name.
+ * How many rounds a game opens on — a number for every one. `null`, "until the
+ * host stops", stays a choice in the panel and is never a default: a table
+ * asked for an end it can see coming, and a game the host brings still ends
+ * early on their word or plays on from the final board.
  */
-const DEFAULT_ROUND_COUNT: Record<GameKind, number | null> = {
+const DEFAULT_ROUND_COUNT: Record<GameKind, number> = {
   atlas: 10,
   /** A sheet is a minute of nine answers and a black word, and six of them are an evening's game. */
   blacksquare: 6,
   blindtest: 10,
-  buzzer: null,
-  /** Challenges are the evening's interludes, played until the host moves on. */
-  challenge: null,
+  /** The host brings the question, so ten are ten of theirs and the board says when. */
+  buzzer: 10,
+  /** Challenges are the evening's interludes; ten of them, and the host plays on if the table asks. */
+  challenge: 10,
   /** A number is half a minute of weighing it, so ten of them are a short game. */
   estimate: 10,
   /** A country is under a minute of five clues and a reveal, so ten of them are a short game. */

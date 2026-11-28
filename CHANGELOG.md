@@ -8,6 +8,16 @@ one part.
 
 ### Features
 
+- `[Shared]` **Change game without closing the room.** The console's menu
+  offers _Changer de partie_ while a game is on, a round in play included:
+  asked twice, it goes back to the lobby with every seat kept, the scores at
+  zero and nothing planned, the picker and the ready-made evenings in the
+  panel. A table that ticked the wrong games no longer closes the room and
+  has everyone join again. `host.changeGame`, refused in the lobby.
+- `[Game]` **The start press names the games the host judges.** An evening
+  of several games holding Buzzer, Challenge or Slate says under _À table !_
+  that the host judges those, and sits their rounds out when seated.
+
 - `[Shared]` **« Cette manche » lists every seat on a player's screen.** The
   seats the round paid come first, by points, then everyone else at nought —
   what each said, or _Pas de réponse_ — and the list is never cut for
@@ -180,6 +190,10 @@ one part.
   rather than running past it.
 
 ### Improvements
+
+- `[Shared]` **Every evening has an end by default.** Buzzer and Challenge
+  open on ten rounds, Mêlée générale and Sans frontières on twenty; « until
+  the host stops » stays a choice in the panel.
 
 - `[Game]` **Petit Bac and Slate open with the field to write in already
   focused**, like every other game whose first act is typing: Petit Bac's

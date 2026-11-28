@@ -1020,8 +1020,14 @@ export const beginRound = async (
     return
   }
 
-  // Whatever moved the hold re-armed nothing while the draw was in flight.
-  if (!isStillWanted) {
+  // Whatever moved the hold re-armed nothing while the draw was in flight, and
+  // a host who ended the game or went back to choose another one during it
+  // left nothing to open the track on.
+  if (
+    !isStillWanted ||
+    room.phase === 'finished' ||
+    room.settings.game?.kind !== 'blindtest'
+  ) {
     commitRoom(engine)
 
     return

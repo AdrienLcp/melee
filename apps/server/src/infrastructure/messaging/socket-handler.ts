@@ -19,7 +19,11 @@ import { PROTOCOL_VERSION } from '@melee/protocol/version'
 import { deckProblems } from '@melee/core/room/evening-decks'
 import { isPlayableWithTeams } from '@melee/core/room/game-capabilities'
 import { offersAnswerMode } from '@melee/core/room/game-modes'
-import { followedByLineUp, lineUpHolds } from '@melee/core/room/line-up'
+import {
+  followedByLineUp,
+  lineUpHolds,
+  withNothingPlanned
+} from '@melee/core/room/line-up'
 import { isRoundInPlay } from '@melee/core/room/room-phase'
 import { reshapesRound } from '@melee/core/room/room-settings'
 import { newSessionId } from '@melee/core/room/session-id'
@@ -928,6 +932,10 @@ const dispatch = ({
     }
     case 'host.playAgain': {
       replay(outbound, engine)
+      break
+    }
+    case 'host.changeGame': {
+      changeGame(outbound, engine)
       break
     }
     case 'host.removePlayer': {
@@ -2236,6 +2244,34 @@ const replay = (outbound: Outbound, engine: RoomEngine): void => {
   }
 
   restartGame(engine.room, engine.now())
+  publishRoom(engine)
+}
+
+/**
+ * `restartGame` from any phase but the lobby, then nothing planned. A round in
+ * play goes with `room.round`, its clocks and its pause with it; the deadlines
+ * read the round, so nothing is left to fire. The line-up goes too: what the
+ * host came back for is the picker, and a lobby still holding the evening they
+ * fled would ask them to untick it first.
+ */
+const changeGame = (outbound: Outbound, engine: RoomEngine): void => {
+  const { room } = engine
+
+  if (room.phase === 'lobby') {
+    sendError(outbound, {
+      code: 'wrong_phase',
+      fatal: false,
+      message: 'The room is already choosing its game'
+    })
+
+    return
+  }
+
+  const now = engine.now()
+
+  restartGame(room, now)
+  updateSettings(room, withNothingPlanned(room.settings), now)
+  discardPoolIfStale({ previousGame: null, room })
   publishRoom(engine)
 }
 

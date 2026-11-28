@@ -135,6 +135,7 @@ const PlayerScreen: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
 
   useReportRoomActions({
     adjustScore: null,
+    changeGame: null,
     closeRoom: null,
     endGame: null,
     handOver: null,

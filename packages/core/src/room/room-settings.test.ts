@@ -152,10 +152,13 @@ describe('roomSettingsFor', () => {
     ).toBe(40)
   })
 
-  it('[room-settings] leaves a game with no natural end running until the host stops it', () => {
+  it('[room-settings] opens every game on a last round, the ones the host brings included', () => {
     expect(
       roomSettingsFor({ games: ['buzzer'], locale: 'fr' }).roundCount
-    ).toBeNull()
+    ).toBe(10)
+    expect(
+      roomSettingsFor({ games: ['challenge'], locale: 'fr' }).roundCount
+    ).toBe(10)
     expect(
       roomSettingsFor({ games: ['blindtest'], locale: 'fr' }).roundCount
     ).toBe(10)

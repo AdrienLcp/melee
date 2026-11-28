@@ -438,8 +438,9 @@ const familyFor = (locale: Locale): SavedEntry[] => {
  * variant — a blind test on one source, a quiz on one subject — is spelled out.
  * Every game is answered the way it opens (`rememberedOnReadyMade`).
  * *First game* leaves out most likely: it falls flat with two players.
- * *Free-for-all* is a bit of every game nobody has to judge, with no last
- * round, and *Without borders* the same with nothing from one country.
+ * *Free-for-all* is a bit of every game nobody has to judge, and *Without
+ * borders* the same with nothing from one country — twenty rounds each, like
+ * the others: an evening with no last round was one nobody saw ending.
  */
 export const readyMadeLineUpsFor = (
   locale: Locale
@@ -448,14 +449,14 @@ export const readyMadeLineUpsFor = (
     id: 'grandMix',
     lineUp: grandMixFor(locale),
     lineUpDeals: [],
-    roundCount: null,
+    roundCount: 20,
     runningOrder: []
   },
   {
     id: 'international',
     lineUp: internationalFor(locale),
     lineUpDeals: [],
-    roundCount: null,
+    roundCount: 20,
     runningOrder: []
   },
   {

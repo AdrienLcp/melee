@@ -341,7 +341,8 @@ which is why a user-visible string written into a component is a bug — see
   `halves` for the blind test's title and artist, a point each and judged
   independently, `single` for one claim worth one point everywhere else
 - **Exits** — three nested scopes, never one "back". `player.leave` gives up a
-  **seat**, `host.endGame` ends a **game** and puts the final board up,
+  **seat**, `host.endGame` ends a **game** and puts the final board up
+  (`host.changeGame` drops it mid-round for the picker, seats kept),
   `host.closeRoom` disbands the **room**: everyone is sent a fatal `room_closed`
   and the code stops resolving. The stage carries the exit the moment asks for
   and nothing else, so the ones that must be reachable mid-round live in

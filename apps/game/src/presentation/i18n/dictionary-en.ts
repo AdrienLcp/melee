@@ -1041,6 +1041,12 @@ export const EN_DICTIONARY = defineDictionary({
     arrival: '<name>{nickname}</name> joins',
     autoAdvance: 'Time before the next round',
     backToRoom: 'Back to the table',
+    changeGame: {
+      confirm: 'Yes, change',
+      label: 'Change game',
+      warning:
+        'Everyone keeps their seat, and the scores start again from zero.'
+    },
     closeRoom: {
       confirm: 'Yes, close it',
       label: 'Close the table',
@@ -1210,6 +1216,8 @@ export const EN_DICTIONARY = defineDictionary({
       host: 'Host judges',
       you: 'You judge, sitting out'
     },
+    judgesGames:
+      'You judge {games} yourself: if you play too, you sit those rounds out.',
     lineUp: {
       takeOut: 'Take it out'
     },
@@ -2454,7 +2462,7 @@ export const EN_DICTIONARY = defineDictionary({
         name: 'General knowledge'
       },
       grandMix: {
-        caption: 'A bit of everything, no judge, for as long as you like.',
+        caption: 'A bit of everything, no judge, twenty rounds.',
         name: 'Free-for-all'
       },
       international: {

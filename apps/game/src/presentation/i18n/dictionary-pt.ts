@@ -1098,6 +1098,11 @@ const PORTUGUESE = defineDictionary({
     arrival: '<name>{nickname}</name> chega à mesa',
     autoAdvance: 'Tempo até à ronda seguinte',
     backToRoom: 'Voltar à mesa',
+    changeGame: {
+      confirm: 'Sim, mudar',
+      label: 'Mudar de jogo',
+      warning: 'Todos ficam no seu lugar, e as pontuações recomeçam do zero.'
+    },
     closeRoom: {
       confirm: 'Sim, fechar',
       label: 'Fechar a mesa',
@@ -1287,6 +1292,8 @@ const PORTUGUESE = defineDictionary({
       host: 'O anfitrião decide',
       you: 'Tu decides, sem jogar'
     },
+    judgesGames:
+      'Arbitras {games} tu mesmo: se também jogares, ficas de fora dessas rondas.',
     lineUp: {
       takeOut: 'Retirar'
     },
@@ -2623,7 +2630,7 @@ const PORTUGUESE = defineDictionary({
         name: 'Cultura geral'
       },
       grandMix: {
-        caption: 'Um pouco de tudo, sem juiz, enquanto quiserem.',
+        caption: 'Um pouco de tudo, sem juiz, em vinte rondas.',
         name: 'Vale tudo'
       },
       international: {

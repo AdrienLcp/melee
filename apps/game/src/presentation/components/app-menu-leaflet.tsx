@@ -75,12 +75,14 @@ const MENU_MAX_HEIGHT_PX = 520
  * a leaflet, where it cannot be pressed by a player aiming at the game.
  *
  * Closing asks twice, because it is the only one that cannot be undone: the
- * code stops resolving, so a player cannot reload their way back in.
+ * code stops resolving, so a player cannot reload their way back in. Changing
+ * the game asks twice too, because it wipes every score on one press.
  */
 const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const { locale } = useI18n()
-  const { closeRoom, endGame, leaveSeat } = useRoomActions()
+  const { changeGame, closeRoom, endGame, leaveSeat } = useRoomActions()
   const [isConfirmingClose, setIsConfirmingClose] = useState(false)
+  const [isConfirmingChange, setIsConfirmingChange] = useState(false)
   const connection = useConnection()
   const translate = useTranslate()
   const isOnHome = useIsCurrentPath(homePathFor(locale))
@@ -93,6 +95,12 @@ const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   // rung that does nothing when it is pressed.
   if (isOnHome) {
     return null
+  }
+
+  // A game that ends under an open menu folds the press away, and it must come
+  // back asking rather than already confirming.
+  if (changeGame === null && isConfirmingChange) {
+    setIsConfirmingChange(false)
   }
 
   // Leaving the room is what pressing this *means* on a screen that holds a
@@ -150,13 +158,50 @@ const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         </Button>
       </HeldPress>
 
+      {/*
+        Beside ending the game, and asked twice like closing the room: it
+        wipes the scores mid-round, and a press meant for the one above must
+        not cost the table its evening.
+      */}
+      <HeldPress isOpen={changeGame !== null}>
+        <div
+          className='asked-twice'
+          data-confirming={isConfirmingChange || undefined}
+        >
+          <div className='presses'>
+            <Button
+              className='ask'
+              isDisabled={!isLive || isConfirmingChange}
+              onPress={() => {
+                setIsConfirmingChange(true)
+              }}
+              variant='outlined'
+            >
+              {translate('host.changeGame.label')}
+            </Button>
+            <Button
+              className='confirm'
+              isDisabled={!isLive || !isConfirmingChange}
+              onPress={() => {
+                changeGame?.()
+                setIsConfirmingChange(false)
+                onDone()
+              }}
+            >
+              {translate('host.changeGame.confirm')}
+            </Button>
+          </div>
+          <p className='warning'>{translate('host.changeGame.warning')}</p>
+        </div>
+      </HeldPress>
+
       <div
-        className='close-room'
+        className='asked-twice'
         data-confirming={isConfirmingClose || undefined}
       >
-        <div className='close-presses'>
+        <div className='presses'>
           <Button
-            className='close-ask'
+            className='ask'
             isDisabled={!isLive || isConfirmingClose}
             onPress={() => {
               setIsConfirmingClose(true)
@@ -166,7 +211,7 @@ const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             {translate('host.closeRoom.label')}
           </Button>
           <Link
-            className='close-confirm'
+            className='confirm'
             href={homePathFor(locale)}
             onPress={() => {
               closeRoom()

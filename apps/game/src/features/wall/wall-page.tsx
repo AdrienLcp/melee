@@ -142,6 +142,7 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   useAmbientMusic({ isTestingSound, view: speakingView, volume })
   useReportRoomActions({
     adjustScore: null,
+    changeGame: null,
     closeRoom: null,
     endGame: null,
     handOver: null,

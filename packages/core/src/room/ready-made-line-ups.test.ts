@@ -222,8 +222,8 @@ describe.each(LOCALES)('the grand mix in %s', (locale) => {
     )
   })
 
-  it('[ready-made] leaves the evening open-ended and its order to the dealer', () => {
-    expect(grandMix.roundCount).toBeNull()
+  it('[ready-made] ends the evening at twenty rounds, its order left to the dealer', () => {
+    expect(grandMix.roundCount).toBe(20)
     expect(grandMix.runningOrder).toEqual([])
     expect(grandMix.lineUp.length).toBeLessThanOrEqual(LINE_UP_MAX_ENTRIES)
   })

@@ -785,6 +785,17 @@ export const playAgainMessageSchema = z.object({
   type: z.literal('host.playAgain')
 })
 
+/**
+ * Back to the lobby from any phase of a game, a round in play included, with
+ * the same seats, the scores at zero and nothing planned: the picker is what
+ * the host came back for. Not `host.playAgain`, which keeps the evening and
+ * is refused mid-round — a table that ticked the wrong games should not have
+ * to play one round of them, or close the room, to choose again.
+ */
+export const changeGameMessageSchema = z.object({
+  type: z.literal('host.changeGame')
+})
+
 export const removePlayerMessageSchema = z.object({
   playerId: playerIdSchema,
   type: z.literal('host.removePlayer')
@@ -901,6 +912,7 @@ export const hostClientMessageSchema = z.discriminatedUnion('type', [
   nextRoundMessageSchema,
   endGameMessageSchema,
   playAgainMessageSchema,
+  changeGameMessageSchema,
   removePlayerMessageSchema,
   closeRoomMessageSchema,
   dismissWallMessageSchema,
@@ -997,6 +1009,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   nextRoundMessageSchema,
   endGameMessageSchema,
   playAgainMessageSchema,
+  changeGameMessageSchema,
   removePlayerMessageSchema,
   closeRoomMessageSchema,
   dismissWallMessageSchema,
@@ -1059,6 +1072,7 @@ export const HOST_ONLY_MESSAGE_TYPES = new Set<ClientMessageType>([
   'host.nextRound',
   'host.endGame',
   'host.playAgain',
+  'host.changeGame',
   'host.removePlayer',
   'host.closeRoom',
   'host.dismissWall',

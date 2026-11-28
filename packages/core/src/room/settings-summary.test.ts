@@ -107,7 +107,10 @@ describe('settingsSummary', () => {
 
   it('[settings-summary] carries a game with no last round as a count of none', () => {
     expect(
-      settingsSummary(roomSettingsFor({ games: ['buzzer'], locale: 'fr' }))
+      settingsSummary({
+        ...roomSettingsFor({ games: ['buzzer'], locale: 'fr' }),
+        roundCount: null
+      })
     ).toContainEqual({ count: null, kind: 'roundCount' })
   })
 })

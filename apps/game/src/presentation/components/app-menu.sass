@@ -353,11 +353,11 @@
     // than jumping to its new height.
     // The warning opens under the presses, so the confirm lands where the
     // press asking for it was and the pointer never has to follow it.
-    .close-room
+    .asked-twice
       @include fold.opens-row('.warning', $rows-before: auto, $gap: var(--space-s), $open: '&[data-confirming]')
 
-      .close-presses
-        @include swap.swaps-in-one-cell('.close-ask', '.close-confirm', '&:is(.close-room[data-confirming] *)')
+      .presses
+        @include swap.swaps-in-one-cell('.ask', '.confirm', '&:is(.asked-twice[data-confirming] *)')
 
     .build-fold
       @include fold.opens-in-column(var(--space-m))

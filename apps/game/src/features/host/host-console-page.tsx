@@ -381,6 +381,10 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     send({ type: 'host.endGame' })
   }, [send])
 
+  const changeGame = useCallback(() => {
+    send({ type: 'host.changeGame' })
+  }, [send])
+
   // The frame goes first: navigating away closes the socket, and a room closed
   // after that is a room nobody was told about. The stored claim goes with it —
   // it is worth nothing once the code stops resolving.
@@ -525,6 +529,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
 
   useReportRoomActions({
     adjustScore: view === null ? null : adjustScore,
+    changeGame: view !== null && isGameInPlay(view.phase) ? changeGame : null,
     closeRoom,
     endGame: view !== null && isGameInPlay(view.phase) ? endGame : null,
     handOver,

@@ -2,12 +2,14 @@ import type React from 'react'
 
 import { MAX_PLAYERS_PER_ROOM } from '@melee/protocol/room'
 
+import { isJudgedInEveryMode } from '@melee/core/room/game-modes'
 import { launchesWithHostSeated } from '@melee/core/room/play-right-away'
 
 import { Button } from '@/presentation/components/button'
 import { PlayRightAway } from '@/presentation/components/play-right-away'
 import { useLastShown } from '@/presentation/components/use-last-shown'
-import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
+import { gameNameKey } from '@/presentation/i18n/translation'
 
 import { challengePickFor } from './challenge-line'
 import { ChallengeLinePicker } from './challenge-line-picker'
@@ -28,17 +30,36 @@ export const LobbyActions: React.FC<HostActionsProps> = ({
   view
 }) => {
   const translate = useTranslate()
+  const { locale } = useI18n()
   const playsAloud = view.settings.teams.kind === 'aloud'
   const isRoomEmpty = view.players.length === 0 && !playsAloud
   const hasNoGame = view.settings.game === null
   // The game first when both are missing: it is the decision the panel opens
   // on, where the roster fills itself as players arrive. The server refuses
   // either way — see `no_game_chosen`.
+  //
+  // Past both, an evening of several games that holds one only the host can
+  // judge says so under the press that starts it: ticking every game is how
+  // a table found its host sitting rounds out with nobody having said why.
+  const judgedGames = [
+    ...new Set(
+      view.settings.lineUp
+        .map((entry) => entry.kind)
+        .filter((kind) => isJudgedInEveryMode(kind))
+    )
+  ]
   const reason = hasNoGame
-    ? ('host.needsGame' as const)
+    ? translate('host.needsGame')
     : isRoomEmpty
-      ? ('host.needsPlayer' as const)
-      : null
+      ? translate('host.needsPlayer')
+      : view.settings.lineUp.length > 1 && judgedGames.length > 0
+        ? translate('host.judgesGames', {
+            games: new Intl.ListFormat(locale, {
+              style: 'long',
+              type: 'conjunction'
+            }).format(judgedGames.map((kind) => translate(gameNameKey(kind))))
+          })
+        : null
   const shownReason = useLastShown(reason)
 
   // An empty table's launch seats its host and starts, which is the one press
@@ -112,9 +133,7 @@ export const LobbyActions: React.FC<HostActionsProps> = ({
         data-open={reason !== null || undefined}
         inert={reason === null}
       >
-        <p className='reason'>
-          {shownReason === null ? null : translate(shownReason)}
-        </p>
+        <p className='reason'>{shownReason}</p>
       </div>
     </div>
   )
