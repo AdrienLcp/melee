@@ -32,7 +32,9 @@ export const rank: BoardStrategyRule = (results) => {
     ).length
 
     return {
-      cases: contenders.includes(result) ? (CASES_BY_PLACE[place] ?? CASES_PAST_THE_PODIUM) : 0,
+      cases: contenders.includes(result)
+        ? (CASES_BY_PLACE[place] ?? CASES_PAST_THE_PODIUM)
+        : 0,
       pawnId: result.pawnId
     }
   })
