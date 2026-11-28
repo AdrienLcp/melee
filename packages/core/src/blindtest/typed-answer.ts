@@ -27,7 +27,37 @@ type TrackAnswer = {
  * moves, which is why the verdict keeps one shape either way.
  */
 export const whatTheRoomNames = (track: TrackAnswer): string =>
-  track.film ?? track.title
+  track.film ?? shownTitle(track.title)
+
+/**
+ * A word that says which recording a catalogue row is, never what the song is
+ * called — in the languages Deezer localises its suffixes into, because it
+ * served _Amoureuse (Remasterisé en 2008)_ to a French room.
+ */
+const RECORDING_WORD =
+  /(?<!\p{L})(?:remaster\p{L}*|edit|version|versão|live|en direct|en public|ao vivo|mono|st[eé]r[eé]o|remix|mix|deluxe|bonus|explicit|radio|single|acoustic|acoustique|acústic\p{L}*|instrumental|anniversary|anniversaire|aniversário)(?!\p{L})/iu
+
+const TRAILING_SEGMENT = /\s*(?:\(([^()]*)\)|\[([^[\]]*)\]|\s-\s(.*))\s*$/u
+
+/**
+ * The title as the room reads it: a trailing `(Remastered 2011)` or
+ * `- Live at Wembley` is the catalogue's, and printed across the reveal it ran
+ * the answer into the standings. Only a segment naming a recording goes —
+ * `(feat. …)` and `(I Can't Get No) Satisfaction` are the song's — and the
+ * grading folds every bracket anyway (`withoutCatalogueNoise`).
+ */
+export const shownTitle = (title: string): string => {
+  const segment = TRAILING_SEGMENT.exec(title)
+  const words = segment?.[1] ?? segment?.[2] ?? segment?.[3]
+
+  if (segment === null || words === undefined || !RECORDING_WORD.test(words)) {
+    return title
+  }
+
+  const rest = title.slice(0, segment.index)
+
+  return rest.trim() === '' ? title : shownTitle(rest)
+}
 
 /**
  * The piece that actually played, for the one line the reveal has left once the

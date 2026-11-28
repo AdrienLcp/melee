@@ -10,6 +10,52 @@ Adrien: « ma sœur a lancé la partie sur le navigateur d'une télé très réc
 ça marche pas trop mal, mais ça nous a fait remarquer pas mal de soucis de UI,
 des textes qui se chevauchent etc, je te laisse voir les screens ».
 
+## Landed (2026-11-28)
+
+The photos never reached the session; everything below reproduced in
+Chromium at 960×540 from the description, through the new e2e block at the
+end of `e2e/choice-fits.spec.ts` (`TV_REVEALS`, `tvRevealOf`, `underTheMenu`;
+`MELEE_TV_SHOTS=<dir>` writes a screenshot per reveal and size).
+
+- 1 (menu over the standings): fixed — under 36rem the standings' heading
+  takes the menu's line (`host-console-page.sass`, wide `.stage.revealed`).
+- Footer presses on one row when short (`reveal-footer` container, 40–66rem).
+- `.opening-refusal` (wave 1) had no grid area and sat over the hold bar on
+  every wide reveal, and over the podium lying down — now a row of its own.
+  This also turned the existing "reveal of a full table with no wall" test
+  green again.
+- 3 (timeline): fits, cards sized on `cqh` under 30rem of stage.
+- 5 (blind test): fits in Chromium; the shown title drops a trailing
+  recording segment (`shownTitle`, `packages/core/src/blindtest/typed-answer.ts`).
+- Safety net: the console's wide reveal panel scrolls inside itself rather
+  than run under the presses.
+
+## Still owed
+
+1. **Most likely** (`test.fixme`, `STILL_OWED_ON_A_TELEVISION`): compact
+   one-line tally rows in two columns are in (`reveal-panel.sass`,
+   `@media (height < 50rem)`), but line + tally + podium still overrun the
+   panel at 960×540 and 1280×720, so the panel scrolls. Ideas: the podium
+   beside the tally when the panel is wide, or the tally clipped in whole rows.
+   At 1280×720 the open host panel means the stage is no `reveal` container —
+   check why before writing more `@container reveal` rules.
+2. **Five clues**: the e2e block passes but the screenshot shows the ladder's
+   rungs 20 and 40 drawn over each other (the capital's flag and the cities)
+   and the summit over the round's heading. Add a rung-overlap check to the
+   TV test (the rungs are inside `.five-clues-reveal`, one panel child, so
+   `collisionsOnTheConsole` never compares them), then size the rungs.
+3. **Mot mystère** (`test.fixme`): the grids scroll in `ol.mystery-word-grids`;
+   shrink them to fit 7 and 24 seats per `screen-roles.md`.
+4. Then: drop the fixme set, add 960×540 and 1280×720 to `ROOM_VIEWPORTS`
+   (it feeds many tests — run the layouts project), a line on TVs in
+   `screen-roles.md` (short, wide, three metres, no hover), check the same
+   reveals on a wall, film one entrance per game, both palettes.
+5. `ol.scoreboard` (host panel) is excluded from the TV test's scroll check —
+   confirm it is the panel's own scroll box, allowed.
+6. TV engine: unknown (no photos). A recent TV runs Chromium ≥ 105, which
+   has `:has()` and container queries; `docs/browser-support.md` already
+   accepts plainer layouts below that.
+
 ## What the photos show
 
 The **console with no wall**, seven seats, landscape, the setup rail on the

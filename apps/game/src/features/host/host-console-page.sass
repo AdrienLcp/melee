@@ -391,6 +391,12 @@
 
             flex-direction: column
 
+          // A television is short and wide: stacked, the three presses took
+          // the room's podium a line and a half, and drew over it.
+          @media (height < 36rem)
+            @container reveal-footer (40rem <= width < 66rem)
+              flex-direction: row
+
   // A piece opens on one line, and the keeper wrapping under the team as the
   // opening ended was a jump. On one line, two long names in it, the turn
   // pushed the join reminder onto a line of its own at 1280px, and the stage
@@ -699,11 +705,35 @@
         container: reveal / size
         display: grid
         gap: var(--reveal-gap)
-        grid-template: 'panel standings' minmax(0, 1fr) / minmax(0, 1.75fr) minmax(0, 1fr)
+        // Why a ready table saw nothing open takes a row of its own, folded to
+        // nothing until it is said: placed by nobody, it fell into the hold
+        // bar's cell and was drawn over it. The row gap is carried by the
+        // pieces under the panel, so a folded row costs none.
+        grid-template: 'panel standings' minmax(0, 1fr) 'refusal refusal' auto / minmax(0, 1.75fr) minmax(0, 1fr)
+        row-gap: 0
 
         &.holding
-          grid-template: 'panel standings' minmax(0, 1fr) 'hold hold' auto / minmax(0, 1.75fr) minmax(0, 1fr)
-          row-gap: var(--space-s)
+          grid-template: 'panel standings' minmax(0, 1fr) 'refusal refusal' auto 'hold hold' auto / minmax(0, 1.75fr) minmax(0, 1fr)
+
+          > .round-progress
+            margin-block-start: var(--space-s)
+
+        > .opening-refusal
+          grid-area: refusal
+          margin-block-start: 0
+
+          &[data-open]
+            margin-block-start: var(--space-s)
+
+        // Under 36rem the header goes and the menu keeps its corner over the
+        // standings' column: the heading takes the menu's line and stops
+        // short of it, and the rows start under it. On a television the menu
+        // hid the leader's score on every reveal.
+        @media (height < 36rem)
+          > .standings > .section-heading
+            align-items: center
+            min-block-size: var(--control-height)
+            padding-inline-end: calc(var(--menu-width, 7.25rem) + var(--space-xs))
 
         > .round-progress
           grid-area: hold
@@ -712,6 +742,12 @@
 
         > .reveal-panel
           grid-area: panel
+
+        // The last resort, and only where somebody holds the screen: a head
+        // taller than its share scrolls inside the panel rather than run
+        // under the presses. The wall fits its panel to the box instead.
+        &:not(.wall-page *) > .reveal-panel
+          overflow-y: auto
 
         > .standings
           @include boxed-standings.dividing-its-box
@@ -876,6 +912,13 @@
 
               > .round-progress
                 align-self: end
+                grid-area: hold
+
+              // Over the hold bar it shares the column with, at its own
+              // height: placed by nobody, it took a cell of the answer's
+              // column and stretched across the podium.
+              > .opening-refusal
+                align-self: start
                 grid-area: hold
 
       > .stage.revealed

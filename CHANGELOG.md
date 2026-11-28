@@ -115,6 +115,17 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The console's reveal holds on a television.** At 960×540 — a
+  1080p TV's browser — the menu no longer hides the head of the standings
+  (their heading takes the menu's line), the three presses stand on one row,
+  the timeline's cards shrink to the stage, and a head taller than its share
+  scrolls inside the panel instead of running under the next-round press.
+  Why a ready table saw nothing open takes a row of its own, where it had
+  fallen into the hold bar's cell. The blind test shows _Amoureuse_ rather
+  than _Amoureuse (Remasterisé en 2008)_: a trailing segment naming a
+  recording is the catalogue's (`shownTitle`). An e2e check holds the
+  reveals at 960×540 and 1280×720; Most likely and Mot mystère are still owed.
+
 - `[Game]` **Pense comme la table shows where to write.** The answer card's
   field keeps a field's edge and says _Écris ton mot ici_ before it is
   touched: bare on the card, it read as decoration and a table looked for

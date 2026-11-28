@@ -5780,3 +5780,278 @@ const readPanOverRepeatedScrolls = async () => {
 
   return readings
 }
+
+/**
+ * A television's browser: a 1080p panel at twice the density is 960×540 CSS
+ * pixels, short and wide, read from three metres and never hovered. The
+ * console ran a family evening there with no wall, and every reveal below
+ * drew one text over another — the menu over the head of the standings, the
+ * next-round press over the podium, a clue over its neighbour.
+ */
+const TV_VIEWPORTS = [
+  [960, 540],
+  [1280, 720]
+] as const
+
+const tvRevealOf = ({
+  content,
+  game,
+  mode,
+  players
+}: {
+  content: object
+  game: object
+  mode: object
+  players: readonly { id: string }[]
+}) => {
+  const view = consoleView(LONGEST_PROMPT)
+  const paid = players.slice(0, Math.min(players.length, 5))
+
+  return {
+    ...view,
+    phase: 'revealed',
+    players,
+    round: {
+      ...view.round,
+      advancesAt: SERVER_TIME + 20_000,
+      answers: [],
+      awards: paid.map(({ id }, order) => ({
+        isPerfect: true,
+        isUnsent: false,
+        playerId: id,
+        points: (90 - order * 10) * 1_000,
+        scoredAfterMs: 2_400 + order * 800,
+        speedBonus: (6 - order) * 1_000,
+        verdict: { isCorrect: true, kind: 'single' }
+      })),
+      content,
+      isFinal: false,
+      isReadyHold: false,
+      openedWithPlayerIds: players.map(({ id }) => id),
+      revealedAnswers: []
+    },
+    settings: {
+      ...view.settings,
+      autoAdvanceMs: 25_000,
+      game,
+      lineUp: [game],
+      lineUpAt: 0,
+      mode
+    },
+    wallCount: 0,
+    youId: null
+  }
+}
+
+const MYSTERY_TRIES = [
+  ['MAISON', ['placed', 'present', 'absent', 'absent', 'present', 'absent']],
+  ['MARINE', ['placed', 'placed', 'present', 'absent', 'absent', 'placed']],
+  ['MARGES', ['placed', 'placed', 'placed', 'absent', 'present', 'absent']],
+  ['MARCHE', ['placed', 'placed', 'placed', 'placed', 'placed', 'placed']]
+] as const
+
+const TV_REVEALS = [
+  {
+    content: (players: readonly { id: string }[]) => ({
+      kind: 'mostlikely',
+      labels: inEveryLocale(
+        'Qui a le plus de chances de finir de monter un meuble avec des vis en trop ?',
+        'Who is most likely to finish building furniture with screws left over?'
+      ),
+      tally: players.slice(0, 4).map(({ id }, at) => ({
+        playerId: id,
+        voterIds: players
+          .filter((_, seat) => seat % 4 === at)
+          .map((voter) => voter.id)
+      })),
+      yourBallot: null
+    }),
+    game: { kind: 'mostlikely', roundDurationMs: 30_000 },
+    mode: { kind: 'vote' },
+    name: 'most likely'
+  },
+  {
+    content: () => ({
+      events: LONG_TIMELINE_EVENTS,
+      kind: 'timeline',
+      revealedEvents: LONG_TIMELINE_EVENTS.map((event, at) => ({
+        ...event,
+        year: 1824 + at * 40
+      })).toReversed()
+    }),
+    game: { homeCountry: 'FRA', kind: 'timeline', roundDurationMs: 45_000 },
+    mode: { kind: 'order' },
+    name: 'timeline'
+  },
+  {
+    content: (players: readonly { id: string }[]) => ({
+      ...fiveCluesContent({ mode: 'choice', players }),
+      answer: FIVE_CLUES_ANSWER,
+      nextClueAt: null,
+      standings: players.map(({ id }, seat) =>
+        seat % 5 === 4
+          ? { playerId: id, status: 'out' }
+          : { clueIndex: seat % 4, playerId: id, status: 'found' }
+      ),
+      yourStanding: null
+    }),
+    game: FIVE_CLUES_GAME,
+    mode: { kind: 'choice' },
+    name: 'five clues'
+  },
+  {
+    content: () => ({
+      asksForAFilm: false,
+      choices: [],
+      clip: { startMs: 0, windowMs: null },
+      kind: 'blindtest',
+      revealedTrack: {
+        artist: 'Véronique Sanson',
+        coverUrl: null,
+        film: null,
+        id: 't1',
+        title: 'Amoureuse (Remasterisé en 2008)'
+      }
+    }),
+    game: {
+      difficulty: 'mixed',
+      homeCountry: 'FRA',
+      kind: 'blindtest',
+      roundDurationMs: 30_000,
+      source: {
+        charts: [],
+        decades: null,
+        hasFilmScores: false,
+        kind: 'catalogue'
+      }
+    },
+    mode: { kind: 'choice' },
+    name: 'blind test'
+  },
+  {
+    content: (players: readonly { id: string }[]) => ({
+      firstLetter: 'M',
+      grids: [],
+      kind: 'mysteryword',
+      language: 'fr',
+      length: 6,
+      revealedGrids: players.map(({ id }, seat) => ({
+        playerId: id,
+        tries: MYSTERY_TRIES.slice(0, (seat % 4) + 1).map(([word, marks]) => ({
+          marks: [...marks],
+          word
+        }))
+      })),
+      revealedWord: 'MARCHE',
+      yourTries: null
+    }),
+    game: {
+      difficulty: 'mixed',
+      kind: 'mysteryword',
+      language: 'fr',
+      roundDurationMs: 120_000,
+      wordLength: 6
+    },
+    mode: { kind: 'typed' },
+    name: 'mot mystère'
+  }
+]
+
+/** The menu's trigger drawn over a row of the standings or a press. */
+const underTheMenu = (): string[] => {
+  const trigger = document
+    .querySelector('.app-menu .trigger')
+    ?.getBoundingClientRect()
+
+  if (trigger === undefined) {
+    return []
+  }
+
+  return [
+    ...document.querySelectorAll<HTMLElement>(
+      '.stage .standings li, .stage .section-heading > h2, .reveal-panel > *, main > footer :is(button, a)'
+    )
+  ]
+    .filter((element) => element.checkVisibility())
+    .filter((element) => {
+      const box = element.getBoundingClientRect()
+      const across =
+        Math.min(box.right, trigger.right) - Math.max(box.left, trigger.left)
+      const down =
+        Math.min(box.bottom, trigger.bottom) - Math.max(box.top, trigger.top)
+
+      return across > 1 && down > 1
+    })
+    .map(
+      (element) =>
+        `menu over ${element.tagName.toLowerCase()}.${String(element.className).replaceAll(' ', '.')}`
+    )
+}
+
+/**
+ * Reveals that still overrun their panel on a television: Most likely's
+ * tally and the podium under it, and the mystery word's grids, which scroll
+ * inside their box (`handoffs/console-on-a-tv.md`).
+ */
+const STILL_OWED_ON_A_TELEVISION = new Set(['most likely', 'mot mystère'])
+
+const TV_TABLES = [
+  { name: 'seven seats', players: table.slice(0, 7) },
+  { name: 'a full table', players: fullTable }
+]
+
+for (const reveal of TV_REVEALS) {
+  for (const seats of TV_TABLES) {
+    test(`[layout] room, ${reveal.name} reveal with ${seats.name} on a television, no wall: nothing drawn over anything, nothing scrolls`, async ({
+      page
+    }) => {
+      test.fixme(
+        STILL_OWED_ON_A_TELEVISION.has(reveal.name),
+        'still overruns its panel on a television'
+      )
+
+      await serveRoom({
+        page,
+        view: tvRevealOf({
+          content: reveal.content(seats.players),
+          game: reveal.game,
+          mode: reveal.mode,
+          players: seats.players
+        })
+      })
+      await page.addInitScript(() => {
+        localStorage.setItem('melee:locale', 'fr')
+        localStorage.setItem('melee:volume', '0')
+      })
+      await page.setViewportSize({ height: 540, width: 960 })
+      await page.goto(`/host/${ROOM_CODE}`)
+      await expect(page.locator('.stage.revealed')).toBeVisible()
+
+      const faults: string[] = []
+
+      for (const [width, height] of TV_VIEWPORTS) {
+        await resizeTo({ height, page, width })
+
+        if (process.env.MELEE_TV_SHOTS !== undefined) {
+          await page.screenshot({
+            path: `${process.env.MELEE_TV_SHOTS}/${reveal.name}-${seats.players.length}-${width}.png`
+          })
+        }
+
+        const found = [
+          ...(await page.evaluate(collisionsOnTheConsole)),
+          ...(await page.evaluate(underTheMenu)),
+          ...(await page.evaluate(scrollingBoxes)).filter(
+            (box) => !box.startsWith('ol.scoreboard')
+          )
+        ]
+
+        if (found.length > 0) {
+          faults.push(`${width}×${height} ${found.join(', ')}`)
+        }
+      }
+
+      expect(faults).toEqual([])
+    })
+  }
+}

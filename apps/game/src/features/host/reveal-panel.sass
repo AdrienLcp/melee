@@ -535,6 +535,67 @@
       &[data-game='matchsticks'] .matchsticks-prompt
         --sticks-max-height: 44cqh
 
+      // A short stage — a television, 960×540 — holds the line, the tally and
+      // the round's podium only once each seat's row is one line: two
+      // columns of them, the room's choice across both, the ballots in pawns
+      // beside the count rather than under the name.
+      //
+      // On the screen's height rather than the stage's: beside the host's
+      // open panel at 1280×720 the stage is no `reveal` container.
+      @media (height < 50rem)
+        &[data-game='mostlikely']
+          .most-likely-line
+            font-size: clamp(var(--text-s), 5.6cqh, 2.6rem)
+            padding-block: var(--space-2xs)
+
+          .most-likely-tally
+            gap: var(--space-2xs)
+
+            ol
+              gap: var(--space-2xs) var(--space-xs)
+              grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr))
+
+            .verdict
+              font-size: clamp(var(--text-xs), 4cqh, var(--text-l))
+
+            ol > li,
+            ol > li[data-yours]
+              font-size: clamp(var(--text-xs), 4cqh, var(--text-m))
+              grid-template-areas: 'pawn name voters count'
+              grid-template-columns: auto minmax(0, 1fr) auto auto
+              padding-block: var(--space-2xs)
+
+            ol > li[data-chosen]
+              grid-column: 1 / -1
+
+            .voters
+              flex-wrap: nowrap
+              overflow: hidden
+
+            .your-vote
+              display: none
+
+            .count
+              min-inline-size: 0
+
+      @container reveal (height < 30rem)
+        // Five dated cards at the height of what the stage holds: sized on the
+        // screen's width, they took the whole panel and the podium ran under
+        // the next-round press.
+        &[data-game='timeline'] .head .timeline-strip
+          --timeline-label-size: clamp(var(--text-xs), 3.6cqh, 1.5rem)
+
+          > ol
+            gap: var(--space-2xs)
+
+          .timeline-card
+            --timeline-card-padding: var(--space-2xs) var(--space-s)
+            --timeline-year-size: clamp(var(--text-s), 5.6cqh, var(--text-l))
+
+      // The stage's pieces close up before any of them goes.
+      @container reveal (height < 30rem)
+        --panel-gap: var(--space-xs)
+
       // The map is the reveal here, so it takes the room and the list keeps
       // what its rows need, its chips at a size of their own.
       &[data-game='atlas']

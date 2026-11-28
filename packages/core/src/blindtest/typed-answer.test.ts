@@ -7,6 +7,7 @@ import {
   cueOf,
   gradeGuess,
   NOTHING_BANKED,
+  shownTitle,
   withGuessBanked
 } from './typed-answer'
 
@@ -150,5 +151,21 @@ describe('cueOf', () => {
     expect(
       cueOf({ artist: 'Daft Punk', film: null, title: 'One More Time' })
     ).toBeNull()
+  })
+})
+
+describe('shownTitle', () => {
+  it.each([
+    ['Amoureuse (Remasterisé en 2008)', 'Amoureuse'],
+    ['Wonderwall - Remastered 2014', 'Wonderwall'],
+    ['Bohemian Rhapsody - Live Aid [Remastered]', 'Bohemian Rhapsody'],
+    ['Thriller (Radio Edit)', 'Thriller'],
+    ['Garota de Ipanema (Ao Vivo)', 'Garota de Ipanema'],
+    ['Umbrella (feat. JAY-Z)', 'Umbrella (feat. JAY-Z)'],
+    ["(I Can't Get No) Satisfaction", "(I Can't Get No) Satisfaction"],
+    ['(Live)', '(Live)'],
+    ['Liverpool (Mono)', 'Liverpool']
+  ])('[reveal] %s is shown as %s', (title, shown) => {
+    expect(shownTitle(title)).toBe(shown)
   })
 })
