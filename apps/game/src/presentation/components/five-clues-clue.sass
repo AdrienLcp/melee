@@ -69,9 +69,11 @@
     .flag-picture
       transition: width var(--transition-slow, 0s) var(--ease-out)
 
+    .capital
+      display: grid
+
     .capital,
     .reference
-      display: grid
       margin: 0
 
       > small
@@ -81,14 +83,13 @@
         color: var(--ink-muted)
         font-size: max(var(--text-xs), 0.45em)
 
-    &[data-kind='comparison']
-      align-items: var(--clue-justify, start)
-      flex-direction: column
-      gap: 0.15em
+    // The reference and its two figures share the row the size once held, and
+    // wrap only as a whole piece each: a rung shrunk past keeps one line.
+    &[data-kind='comparison'] > .reference
+      align-items: baseline
+      display: inline-flex
+      gap: 0 0.3em
+      white-space: nowrap
 
     .figures
-      display: flex
-      flex-wrap: wrap
-      gap: 0.1em 0.9em
-      justify-content: var(--clue-justify, start)
-      margin: 0
+      display: contents

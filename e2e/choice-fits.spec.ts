@@ -3792,8 +3792,20 @@ const FIVE_CLUES_GAME = {
  * the longest name the four choices print.
  */
 const FIVE_CLUES_LADDER = [
-  { areaSquareKilometres: 48_700, kind: 'size', population: 10_800_000 },
-  { kind: 'region', region: '029' },
+  {
+    kind: 'text',
+    text: {
+      en: 'The oldest cathedral in the Americas, completed in 1541, stands here.',
+      fr: 'La plus ancienne cathédrale des Amériques, achevée en 1541, s’y dresse.',
+      pt: 'A catedral mais antiga das Américas, concluída em 1541, ergue-se aqui.'
+    }
+  },
+  {
+    areaRatio: 1.18,
+    kind: 'comparison',
+    populationRatio: 1.21,
+    reference: { en: 'Switzerland', fr: 'Suisse', pt: 'Suíça' }
+  },
   { kind: 'outline', silhouette: 'd6d7418b2b37.svg' },
   {
     cities: [
