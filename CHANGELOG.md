@@ -140,6 +140,13 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Production error reports keep to faults.** A view transition
+  Chromium 157 skipped on a viewport resize no longer files an `uncaught`
+  report (React matched its old wording only), a `room_not_found` is filed
+  only from a screen that was playing in that room — never from a QR code
+  scanned after the table broke up — and an `Error` built in another realm
+  keeps its name, message and stack instead of arriving as `NonError`.
+
 - `[Game]` **A Samsung television sounds the blind test's clips.** Its
   browser plays one media element at a time, and the press arming the sound
   played the console's two clip decks together: the second cut the first

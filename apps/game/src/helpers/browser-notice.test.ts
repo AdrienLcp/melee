@@ -32,4 +32,42 @@ describe('browser notice', () => {
       isBrowserNotice('A ResizeObserver loop completed elsewhere')
     ]).toEqual([false, false, false])
   })
+
+  it('[reports] takes a view transition the browser skipped', () => {
+    const skipped = (message: string): DOMException =>
+      new DOMException(message, 'InvalidStateError')
+
+    expect([
+      isBrowserNotice(
+        skipped(
+          'Transition was aborted because of invalid state. Viewport size changed'
+        )
+      ),
+      isBrowserNotice(
+        skipped('Skipping view transition because viewport size changed.')
+      ),
+      isBrowserNotice(
+        skipped(
+          'View transition was skipped because document visibility state is hidden.'
+        )
+      )
+    ]).toEqual([true, true, true])
+  })
+
+  it('[reports] keeps reporting any other invalid state', () => {
+    expect([
+      isBrowserNotice(
+        new DOMException(
+          'The object is in an invalid state.',
+          'InvalidStateError'
+        )
+      ),
+      isBrowserNotice(
+        new DOMException(
+          'Transition was aborted because of invalid state',
+          'AbortError'
+        )
+      )
+    ]).toEqual([false, false])
+  })
 })

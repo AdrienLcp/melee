@@ -22,6 +22,7 @@ import type { Blessing } from '@melee/core/blindtest/clip-audio'
 import { browserIdentityOf } from '@/helpers/browser-identity'
 import { isBrowserNotice } from '@/helpers/browser-notice'
 import { createEventRing } from '@/helpers/event-ring'
+import { faultShapeOf } from '@/helpers/fault-shape'
 import { createReportGate } from '@/helpers/report-gate'
 import { sendErrorReport } from '@/infrastructure/api/melee-api'
 import {
@@ -142,10 +143,7 @@ const buildOfThisBundle = (): string => {
 type Fault = NonNullable<ErrorReport['error']>
 
 const faultOf = (error: unknown): Fault => {
-  const raw =
-    error instanceof Error
-      ? { message: error.message, name: error.name, stack: error.stack ?? null }
-      : { message: String(error), name: 'NonError', stack: null }
+  const raw = faultShapeOf(error)
 
   return {
     message: raw.message.slice(0, REPORT_TEXT_LIMITS.errorMessage),
@@ -280,9 +278,19 @@ const CHOSEN_EXITS: ReadonlySet<ProtocolErrorMessage['code']> = new Set([
   'wall_dismissed'
 ])
 
-/** A fatal refusal ending this screen's session for a reason nobody chose. */
+/**
+ * A fatal refusal ending this screen's session for a reason nobody chose.
+ *
+ * A room nobody finds is a fault only for a screen that was playing in it: a
+ * QR code scanned or a console reopened after the table broke up never held
+ * one, and twelve of the first fourteen reports were that.
+ */
 export const reportFatalRefusal = (error: ProtocolErrorMessage): void => {
   if (CHOSEN_EXITS.has(error.code)) {
+    return
+  }
+
+  if (error.code === 'room_not_found' && room === null) {
     return
   }
 

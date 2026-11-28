@@ -51,11 +51,23 @@ if one is accepted. `/legal` says this in both dictionaries
 (`legal.storage.errorReports`).
 
 A `window` `error` that is a browser's notice rather than a fault — the
-`ResizeObserver` loop notice, a bare message with no `Error` behind it — goes
-into the trail as an `uncaught` event and is never sent as a report
+`ResizeObserver` loop notice, a bare message with no `Error` behind it, and a
+view transition the browser skipped, its own `InvalidStateError` — goes into
+the trail as an `uncaught` event and is never sent as a report
 (`helpers/browser-notice.ts`). The loop itself is still a fault to fix where
 it starts: the menu's leaflet sized to its content raised it on every
-disclosure opened inside, until it took a width.
+disclosure opened inside, until it took a width. The skipped transition
+reaches `window` because React swallows it by its exact wording and
+Chromium 157 added a sentence to it, so React hands it to `reportError`.
+
+What was thrown is read by its fields, not by `instanceof Error`
+(`helpers/fault-shape.ts`): an `Error` from another realm — Chrome on iOS
+rejects one into the page from a script it injects — kept its stack that
+way, where it once arrived as `NonError` _Error: Na_ with nothing to trace.
+
+A `room_not_found` is reported only from a screen that was in that room. A
+QR code scanned or a console reopened after the table broke up never held
+one: twelve of the first fourteen were that, and said nothing.
 
 Limits: identical faults are sent once and ten at most per page load
 (`helpers/report-gate.ts`); the body is refused past 16 KiB before parsing; the
