@@ -656,6 +656,14 @@
     gap: var(--space-stage-rows)
     grid-template-rows: auto minmax(min(18rem, 50dvh), 1fr) auto
 
+    // A television's 540px gives the header's line to the board, as the
+    // reveal before it does: kept, it ran the page three pixels long.
+    @media (height < 36rem)
+      grid-template-rows: minmax(min(18rem, 50dvh), 1fr) auto
+
+      > header:not(.round-chrome)
+        +hidden-header
+
     // The ready table's wait for the replay takes a row under the board, as
     // the reveal's hold does under its answer.
     > .stage.finished

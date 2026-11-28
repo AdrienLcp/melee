@@ -90,6 +90,12 @@
     @include beside
       grid-template: 'podium standings' minmax(0, 1fr) 'games standings' auto / minmax(0, 1.35fr) minmax(0, 1fr)
 
+  // No games' tiles to stand under the winner: an empty row still kept its
+  // gap, and the team roster beside ran that much past the stage.
+  .final-board:not(:has(> .seat-podium, > .podium > .seat-podium, > .best-per-game))
+    @include beside
+      grid-template: 'podium standings' minmax(0, 1fr) / minmax(0, 1.35fr) minmax(0, 1fr)
+
   // A team evening stands its best seats under the winning team, which gives
   // up some of its height to them.
   .final-board:has(> .seat-podium)

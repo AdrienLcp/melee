@@ -1,4 +1,5 @@
 import type React from 'react'
+import type { Ref } from 'react'
 
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { MostLikelyCount } from '@melee/protocol/most-likely'
@@ -21,6 +22,8 @@ type MostLikelyTallyProps = {
    */
   isVoterNamed?: boolean
   players: readonly PublicPlayer[]
+  /** The list of rows, for a screen that cuts it in whole rows rather than scroll it. */
+  ref?: Ref<HTMLOListElement>
   /** Who voted for each seat, most voted first, as the server counted them. */
   tally: readonly MostLikelyCount[]
   /** The seat this screen voted for, marked on its row; `null` on a screen that cast none. */
@@ -36,6 +39,7 @@ type MostLikelyTallyProps = {
 export const MostLikelyTally: React.FC<MostLikelyTallyProps> = ({
   isVoterNamed = false,
   players,
+  ref,
   tally,
   yourBallot
 }) => {
@@ -57,7 +61,7 @@ export const MostLikelyTally: React.FC<MostLikelyTallyProps> = ({
             : 'mostlikely.reveal.nobody'
         )}
       </p>
-      <ol>
+      <ol ref={ref}>
         {tally.map(({ playerId, voterIds }) => (
           <li
             data-chosen={chosen.includes(playerId) || undefined}

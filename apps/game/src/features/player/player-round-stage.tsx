@@ -319,13 +319,6 @@ const RevealedRound: React.FC<RevealedRoundProps> = ({
         <Revealed round={round} view={view} />
         <ThisRoundHeading lineUp={view.settings.lineUp} round={round} />
         <YourRound round={round} view={view} />
-        <RoundPodium
-          isEverySeat
-          players={view.players}
-          round={round}
-          wordsOf={wordsOf}
-          youId={view.youId}
-        />
       </div>
       {/* The server stops the hold while the console is away, so the slot
         that counted down to the next round closes with it: the card at the top
@@ -358,6 +351,16 @@ const RevealedRound: React.FC<RevealedRoundProps> = ({
         hold={readyHold}
         onReady={onReady}
         view={view}
+      />
+      {/* Every seat the round opened on, after the press rather than over
+        it: twenty-four rows under the seat's own result pushed the hold and
+        Ready a whole screen down. */}
+      <RoundPodium
+        isEverySeat
+        players={view.players}
+        round={round}
+        wordsOf={wordsOf}
+        youId={view.youId}
       />
       <TableColours round={round} view={view} />
       <OverallStandings view={view} />

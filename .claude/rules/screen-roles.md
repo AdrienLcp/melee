@@ -34,11 +34,12 @@ Two floors hold on every role:
   past eight seats keeps the score track to one line that swipes sideways.
 
 A player's reveal scrolls, and its first viewport owes the answer, the
-round's block (_This round_: the seat's own result and the podium, which
-lists every seat the round opened on — the paid ones first, then the rest at
-nought — and is never cut for height), the hold
-and the Ready press, all in the flow — never positioned over a row. The
-overall standings come after them, at a fixed legible size, and the page
+round's block's head (_This round_ and the seat's own result), the hold and
+the Ready press, all in the flow — never positioned over a row. The round's
+podium comes right after the press: it lists every seat the round opened on —
+the paid ones first, then the rest at nought — and is never cut for height,
+so above the press twenty-four rows pushed Ready a whole screen down. The
+overall standings come after it, at a fixed legible size, and the page
 scrolls to the last row; nothing divides the screen by the room's size. Lying
 down, the standings take a column beside the round instead.
 
@@ -118,6 +119,15 @@ focused the question, the field and the send press still sit in it: at
 ## The shapes every screen is checked at
 
 16:9 and 9:16, small and large, for each role — the wall included at 9:16,
-which is rarer than a television but real. At `MAX_PLAYERS_PER_ROOM` seats with
+which is rarer than a television but real. **A television's own browser** is
+one of them: a 1080p panel at twice the density hands the page **960×540**,
+short and wide, read from three metres and never hovered, and a console runs
+the evening there with no wall as often as a wall does — the room's and the
+wall's viewports both hold it, and a reveal there gives way by size (a smaller
+worth, a clue's picture at a line pair, grids dealt into their box) and then
+by whole rows cut (the misses, Most likely's tally), never by a box that
+scrolls or a piece laid over another. The standings' own list
+(`ol.scoreboard`) is the one box of the console's reveal made to scroll, past
+about fourteen seats. At `MAX_PLAYERS_PER_ROOM` seats with
 long names, both palettes, French (it runs longest). `e2e/choice-fits.spec.ts`
 holds the viewport list and the overflow checks; a new screen joins it.

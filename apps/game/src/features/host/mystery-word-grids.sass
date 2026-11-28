@@ -1,6 +1,13 @@
 // Side-effect module: styles `.mystery-word-grids`, every grid spelled out at the reveal.
+@use '../../presentation/styles/layout'
 @use '../../presentation/styles/piece'
 @use '../../presentation/styles/typography'
+
+@mixin dealt-into-the-box
+  --card-side: min(var(--fitted-side, 9rem), 16rem)
+
+  grid-template-columns: repeat(var(--fitted-columns, 6), var(--card-side))
+  overflow-y: clip
 
 @layer components
   .mystery-word-grids
@@ -20,12 +27,14 @@
     padding: 0
 
     // Nobody scrolls the wall: the cards take what the box deals, in the
-    // columns it dealt them.
+    // columns it dealt them. Neither does a console lying down — a
+    // television, a laptop — which is the wall of a room that has none: seven
+    // grids at 960×540 were cut at their second row in a box that scrolled.
     &:is(.wall-page *)
-      --card-side: min(var(--fitted-side, 9rem), 16rem)
+      +dealt-into-the-box
 
-      grid-template-columns: repeat(var(--fitted-columns, 6), var(--card-side))
-      overflow-y: clip
+    @media #{layout.$lying-down}
+      +dealt-into-the-box
 
   // Laid down one after the other in the order the room reads them, and
   // each grid's letters turned over once its card is down.

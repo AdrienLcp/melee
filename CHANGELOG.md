@@ -139,8 +139,24 @@ one part.
   Why a ready table saw nothing open takes a row of its own, where it had
   fallen into the hold bar's cell. The blind test shows _Amoureuse_ rather
   than _Amoureuse (Remasterisé en 2008)_: a trailing segment naming a
-  recording is the catalogue's (`shownTitle`). An e2e check holds the
-  reveals at 960×540 and 1280×720; Most likely and Mot mystère are still owed.
+  recording is the catalogue's (`shownTitle`). Most likely's tally gives up
+  its last rows whole so the round's podium keeps the panel, Cinq indices'
+  rungs close up round smaller worths and pictures and never shrink under
+  their clue — the capital's flag, the cities and the summit were drawn over
+  one another — and Mot mystère deals its grids into their box on any
+  console lying down instead of scrolling them. An e2e check holds the five
+  reveals at 960×540 and 1280×720, seven seats and twenty-four, the ladder's
+  rungs included, and 960×540 joins the room's and the wall's viewports;
+  the console's final board gives up its header's line there too.
+- `[Game]` **Ready is back on a player's first screen.** With every seat
+  listed under _Cette manche_, a full table pushed the hold and the Ready
+  press a whole screen down: the seat's own result, the hold and Ready now
+  come first, the round's list right after them.
+- `[Game]` **A team evening's final board stays on the stage.** Why a ready
+  table saw nothing open, folded away, took a fixed gap back where the
+  stage's was smaller, and the team roster ran 8px past the stage at every
+  size; it now hands back its column's own gap, and a board with no games'
+  tiles keeps no empty row for them.
 
 - `[Game]` **Pense comme la table shows where to write.** The answer card's
   field keeps a field's edge and says _Écris ton mot ici_ before it is

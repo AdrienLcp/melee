@@ -490,33 +490,14 @@ export const RevealPanel: React.FC<RevealPanelProps> = ({
 
   const tallied = mostLikelyContent(round)
 
-  // The line read again over the count, and who voted with the table under
-  // it: the scoreline, since no seat's words were ever its answer. A table
-  // that chose nobody is said by the count, not a second time under it.
   if (tallied?.tally != null) {
     return (
-      <section className='reveal-panel' data-game='mostlikely'>
-        <div className='head'>
-          <p className='most-likely-line'>{tallied.labels[locale]}</p>
-          <MostLikelyTally
-            players={players}
-            tally={tallied.tally}
-            yourBallot={tallied.yourBallot}
-          />
-        </div>
-
-        {round.awards.some((award) => award.points > 0) && (
-          <>
-            <ThisRoundHead
-              lineUp={lineUp}
-              players={players}
-              round={round}
-              youId={youId}
-            />
-            <RoundPodium players={players} round={round} youId={youId} />
-          </>
-        )}
-      </section>
+      <MostLikelyOutcome
+        lineUp={lineUp}
+        players={players}
+        round={round}
+        youId={youId}
+      />
     )
   }
 
@@ -671,6 +652,54 @@ const FittedGuesses: React.FC<
       round={round}
       youId={youId}
     />
+  )
+}
+
+/**
+ * The line read again over the count, and who voted with the table under it:
+ * the scoreline, since no seat's words were ever its answer. A table that
+ * chose nobody is said by the count, not a second time under it. Where the
+ * stage is short, the count gives up its last rows whole before the round's
+ * podium under it leaves the panel: on a television the podium ran under the
+ * hold bar.
+ */
+const MostLikelyOutcome: React.FC<
+  Omit<RevealPanelProps, 'isWallShowing' | 'onRegroup' | 'onStrike'>
+> = ({ lineUp, players, round, youId }) => {
+  const { locale } = useI18n()
+  const rows = useRef<HTMLOListElement>(null)
+  const tallied = mostLikelyContent(round)
+
+  useWholeChips({ list: rows })
+
+  if (tallied?.tally == null) {
+    return null
+  }
+
+  return (
+    <section className='reveal-panel' data-game='mostlikely'>
+      <div className='head'>
+        <p className='most-likely-line'>{tallied.labels[locale]}</p>
+        <MostLikelyTally
+          players={players}
+          ref={rows}
+          tally={tallied.tally}
+          yourBallot={tallied.yourBallot}
+        />
+      </div>
+
+      {round.awards.some((award) => award.points > 0) && (
+        <>
+          <ThisRoundHead
+            lineUp={lineUp}
+            players={players}
+            round={round}
+            youId={youId}
+          />
+          <RoundPodium players={players} round={round} youId={youId} />
+        </>
+      )}
+    </section>
   )
 }
 

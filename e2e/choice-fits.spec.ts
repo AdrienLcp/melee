@@ -36,17 +36,33 @@ const VIEWPORTS = [
 ] as const
 
 /**
- * A 4K panel either way up, beside every viewport above. Only the screen the
- * room reads is held to it: nobody holds a phone with that many pixels.
+ * A television's own browser: a 1080p panel at twice the density hands the
+ * page 960×540 CSS pixels — short, wide, read from three metres and never
+ * hovered. A family evening ran its console there with no wall.
  */
-const ROOM_VIEWPORTS = [...VIEWPORTS, [3840, 2160], [2160, 3840]] as const
+const TELEVISION = [960, 540] as const
+
+/**
+ * A 4K panel either way up and a television's browser, beside every viewport
+ * above. Only the screen the room reads is held to them: nobody holds a phone
+ * with that many pixels.
+ */
+const ROOM_VIEWPORTS = [
+  ...VIEWPORTS,
+  TELEVISION,
+  [3840, 2160],
+  [2160, 3840]
+] as const
 
 /**
  * The wall is a television, a monitor or a tablet hung up for the evening: it
- * is held to every room viewport whose short side is at least 720px.
+ * is held to every room viewport whose short side is at least 720px, and to a
+ * television's own browser.
  */
 const WALL_VIEWPORTS = ROOM_VIEWPORTS.filter(
-  ([width, height]) => Math.min(width, height) >= 720
+  ([width, height]) =>
+    Math.min(width, height) >= 720 ||
+    (width === TELEVISION[0] && height === TELEVISION[1])
 )
 
 /** A line in every language a screen reads, the French one standing in for Portuguese. */
@@ -5782,16 +5798,11 @@ const readPanOverRepeatedScrolls = async () => {
 }
 
 /**
- * A television's browser: a 1080p panel at twice the density is 960×540 CSS
- * pixels, short and wide, read from three metres and never hovered. The
- * console ran a family evening there with no wall, and every reveal below
- * drew one text over another — the menu over the head of the standings, the
+ * A television's browser and a 720p one. The console ran a family evening on
+ * the first with no wall, and every reveal below drew one text over another — the menu over the head of the standings, the
  * next-round press over the podium, a clue over its neighbour.
  */
-const TV_VIEWPORTS = [
-  [960, 540],
-  [1280, 720]
-] as const
+const TV_VIEWPORTS = [TELEVISION, [1280, 720]] as const
 
 const tvRevealOf = ({
   content,
@@ -5989,11 +6000,71 @@ const underTheMenu = (): string[] => {
 }
 
 /**
- * Reveals that still overrun their panel on a television: Most likely's
- * tally and the podium under it, and the mystery word's grids, which scroll
- * inside their box (`handoffs/console-on-a-tv.md`).
+ * A rung of the five clues' ladder drawn over its neighbour, or a clue or a
+ * finder spilling out of its rung: the ladder is one piece of the panel, so
+ * `collisionsOnTheConsole` never compares what is inside it.
  */
-const STILL_OWED_ON_A_TELEVISION = new Set(['most likely', 'mot mystère'])
+const rungsOverlap = (): string[] => {
+  const rungs = [
+    ...document.querySelectorAll<HTMLElement>('.five-clues-ladder > .rung')
+  ]
+  const crossed = rungs.flatMap((rung, at) => {
+    const next = rungs[at + 1]
+
+    if (next === undefined) {
+      return []
+    }
+
+    const below = rung.getBoundingClientRect()
+    const above = next.getBoundingClientRect()
+
+    return above.bottom > below.top + 1
+      ? [`rung ${at + 2} over rung ${at + 1}`]
+      : []
+  })
+  const spilt = rungs.flatMap((rung, at) => {
+    const box = rung.getBoundingClientRect()
+
+    return [...rung.querySelectorAll<HTMLElement>('.clue > *, .finder, .worth')]
+      .filter((piece) => piece.checkVisibility())
+      .filter((piece) => {
+        const inner = piece.getBoundingClientRect()
+
+        return inner.top < box.top - 1 || inner.bottom > box.bottom + 1
+      })
+      .map((piece) => `${piece.className} out of rung ${at + 1}`)
+  })
+  const summit = document
+    .querySelector('.five-clues-summit')
+    ?.getBoundingClientRect()
+  const heading = document
+    .querySelector('.this-round-head')
+    ?.getBoundingClientRect()
+  const ladder = document
+    .querySelector('.five-clues-ladder')
+    ?.getBoundingClientRect()
+  const stacked =
+    summit !== undefined &&
+    ladder !== undefined &&
+    [heading, ladder].some(
+      (under) => under !== undefined && under.top < summit.bottom - 1
+    )
+      ? ['the summit over the ladder']
+      : []
+
+  const outOfTheLadder =
+    ladder === undefined
+      ? []
+      : rungs
+          .filter((rung) => {
+            const box = rung.getBoundingClientRect()
+
+            return box.top < ladder.top - 1 || box.bottom > ladder.bottom + 1
+          })
+          .map((rung) => `rung ${rungs.indexOf(rung) + 1} out of the ladder`)
+
+  return [...crossed, ...spilt, ...stacked, ...outOfTheLadder]
+}
 
 const TV_TABLES = [
   { name: 'seven seats', players: table.slice(0, 7) },
@@ -6005,11 +6076,6 @@ for (const reveal of TV_REVEALS) {
     test(`[layout] room, ${reveal.name} reveal with ${seats.name} on a television, no wall: nothing drawn over anything, nothing scrolls`, async ({
       page
     }) => {
-      test.fixme(
-        STILL_OWED_ON_A_TELEVISION.has(reveal.name),
-        'still overruns its panel on a television'
-      )
-
       await serveRoom({
         page,
         view: tvRevealOf({
@@ -6041,6 +6107,8 @@ for (const reveal of TV_REVEALS) {
         const found = [
           ...(await page.evaluate(collisionsOnTheConsole)),
           ...(await page.evaluate(underTheMenu)),
+          ...(await page.evaluate(rungsOverlap)),
+          // The standings' own list is the one box made to scroll there.
           ...(await page.evaluate(scrollingBoxes)).filter(
             (box) => !box.startsWith('ol.scoreboard')
           )

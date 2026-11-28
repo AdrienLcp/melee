@@ -535,6 +535,26 @@
       &[data-game='matchsticks'] .matchsticks-prompt
         --sticks-max-height: 44cqh
 
+      // The count gives up its last rows whole (`useWholeChips`) before the
+      // round's podium under it leaves the panel: the line, the tally and the
+      // podium ran under the hold bar on a television.
+      &[data-game='mostlikely']
+        align-content: start
+        grid-template-rows: minmax(0, auto) auto auto
+
+        > .head
+          min-block-size: 0
+
+          .most-likely-line
+            flex: none
+
+          .most-likely-tally
+            grid-template-rows: auto minmax(0, auto)
+
+            > ol
+              min-block-size: 0
+              overflow-y: clip
+
       // A short stage — a television, 960×540 — holds the line, the tally and
       // the round's podium only once each seat's row is one line: two
       // columns of them, the room's choice across both, the ballots in pawns

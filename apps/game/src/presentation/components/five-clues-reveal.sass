@@ -73,8 +73,43 @@
 
       container-type: size
 
+      // A television's ladder, a quarter of a 540px screen: the rungs close
+      // up, the clue takes half the rung beside the finders so a city list
+      // keeps to two lines, and a picture stands at the height of a line
+      // pair — the summit above prints the flag at full size anyway.
+      @container (height < 22rem)
+        > .rung
+          --rung-columns: var(--worth-size) minmax(0, 1fr) minmax(0, 1fr)
+          --rung-pad-block: 0.125rem
+
+        .five-clues-clue
+          --clue-picture: calc(var(--clue-size, 1.5rem) * 2.2)
+
+        .five-clues-clue[data-kind='cities']
+          column-gap: 0.5em
+
+        // A full table's chips stand two rows a rung: each rung gives up the
+        // space between them before it runs past the ladder.
+        .ranked
+          row-gap: 0.125rem
+
+    // On a stage a television leaves, the misses keep one row and the
+    // ladder's rungs close up round smaller worths: five rungs a line pair
+    // tall is all a 540px screen holds under the summit.
+    @container reveal (height < 30rem)
+      &[data-size='reveal'] > .five-clues-ladder
+        --rung-gap: var(--space-2xs)
+        --worth-size: 2rem
+
+      &[data-size='reveal'] .misses
+        max-block-size: var(--miss-row)
+
     .five-clues-ladder > .rung
       flex: 1 1 auto
+      // A rung is never shorter than its clue: shrunk to a share of a
+      // television's height, the capital's flag and the cities were drawn
+      // over each other and the summit.
+      min-block-size: min-content
       animation: page-enter var(--transition-base, 0s) var(--ease-out) backwards
       --travel-offset: 0 1rem
 

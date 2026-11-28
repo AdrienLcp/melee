@@ -17,15 +17,19 @@
     align-items: start
     column-gap: var(--space-xl)
     display: grid
-    grid-template-areas: 'outcome overall' 'hold overall' 'ready overall'
+    grid-template-areas: 'outcome overall' 'hold overall' 'ready overall' 'podium overall'
     grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.9fr)
-    // The last row takes what the standings leave, so the round's three
+    // The last row takes what the standings leave, so the round's pieces
     // stay packed at the top whatever the standings' height.
-    grid-template-rows: auto auto 1fr
+    grid-template-rows: auto auto auto 1fr
 
     &:has(> .table-colours)
-      grid-template-areas: 'outcome overall' 'hold overall' 'ready overall' 'colours overall'
-      grid-template-rows: auto auto auto 1fr
+      grid-template-areas: 'outcome overall' 'hold overall' 'ready overall' 'podium overall' 'colours overall'
+      grid-template-rows: auto auto auto auto 1fr
+
+    > .round-podium
+      align-self: start
+      grid-area: podium
 
     .table-colours
       grid-area: colours
@@ -602,7 +606,7 @@
 
     // What surrounds the payout settles once the card has struck, rather
     // than cutting in beside a card still striking.
-    > :is(.hold, .back-at-the-table, .table-colours, .overall)
+    > :is(.hold, .back-at-the-table, .round-podium, .table-colours, .overall)
       animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-slow, 0s) * 0.6) backwards
 
     :is(.overall, .table-colours)

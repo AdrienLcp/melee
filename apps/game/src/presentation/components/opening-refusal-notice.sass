@@ -1,7 +1,10 @@
 @use '../styles/fold'
 
 @layer components
+  // Closed, it hands back the gap of the column it lies in, as the ready
+  // table's wait beside it does: a fixed one took 8px too many from the
+  // final board and ran the team roster past the stage.
   .opening-refusal
-    @include fold.opens-in-column(var(--space-m))
+    @include fold.opens-in-column(var(--table-start-gap, var(--space-m)))
 
     align-self: stretch
