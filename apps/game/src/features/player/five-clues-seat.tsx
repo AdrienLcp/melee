@@ -212,11 +212,7 @@ export const FiveCluesSeat: React.FC<FiveCluesSeatProps> = ({
             youId={youId}
           />
         ) : (
-          <div
-            className='fold'
-            data-open={!isDone || undefined}
-            inert={isDone}
-          >
+          <div className='fold' data-open={!isDone || undefined} inert={isDone}>
             <FiveCluesGuess
               closesInMs={closesInMs}
               content={content}
