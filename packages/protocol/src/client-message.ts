@@ -189,6 +189,9 @@ const matchAnswerSchema = z.object({
   kind: z.literal('match')
 })
 
+/** The longest typed line a seat may send, or leave in its field as the clock runs out. */
+export const TYPED_GUESS_MAX_LENGTH = 120
+
 const typedAnswerSchema = z.object({
   /**
    * One claim, graded against the title and the artist independently —
@@ -196,7 +199,7 @@ const typedAnswerSchema = z.object({
    * half they were holding before they could say it, and a typed round is
    * won by firing the moment something surfaces.
    */
-  guess: z.string().min(1).max(120),
+  guess: z.string().min(1).max(TYPED_GUESS_MAX_LENGTH),
   kind: z.literal('typed')
 })
 

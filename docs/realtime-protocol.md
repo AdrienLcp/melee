@@ -157,7 +157,7 @@ reconnect on the token it still holds.
 | `player.ready`             | any seat         | `isReady` — between two rounds; dropped in a countdown or under `hostOpensNextRound`, refused `wrong_phase` once the round plays                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `player.buzz`              | player           | `roundId`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `player.answer`            | player           | `roundId`, `answer` — `{kind:'choice', choiceIndex}`, `{kind:'typed', guess}` or `{kind:'point', point}` — a marker on the world map, `{ latitude, longitude }` in degrees                                                                                                                                                                                                                                                                                                                                                           |
-| `player.lean`              | any seat         | `roundId`, `answer` — `{kind:'colour'}`, `{kind:'point'}`, `{kind:'order'}`, `{kind:'letters'}` `{kind:'calculation'}` or `{kind:'match'}` in `player.answer`'s shape, or `null` to take it back: what the screen holds and has not sent, see _A lean is not an answer_                                                                                                                                                                                                                                                              |
+| `player.lean`              | any seat         | `roundId`, `answer` — `{kind:'colour'}`, `{kind:'point'}`, `{kind:'order'}`, `{kind:'move'}`, `{kind:'number'}`, `{kind:'typed'}`, `{kind:'word'}`, `{kind:'letters'}`, `{kind:'calculation'}` or `{kind:'match'}` in `player.answer`'s shape, or `null` to take it back: what the screen holds and has not sent, see _A lean is not an answer_                                                                                                                                                                                      |
 | `slate.write`              | player           | `roundId`, `itemIndex`, `answer` — an upsert of one line; `''` clears it                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `petitbac.write`           | player           | `roundId`, `categoryIndex`, `answer` — an upsert of one line of the sheet, at most 60 characters; `''` clears it                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `petitbac.stop`            | player           | `roundId` — a full sheet closing everyone's, `PETIT_BAC_STOP_GRACE_MS` later                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
@@ -216,7 +216,9 @@ neither is in `HOST_ONLY_MESSAGE_TYPES` and why both guard on
 ### A lean is not an answer
 
 `player.lean` saves what a seat's screen holds before it is sent — the colour
-on the picker, the pawn on the map, the cards in their order — on a trailing
+on the picker, the pawn on the map, the cards in their order, the stick laid
+in a new place, the number in the field, the line typed, a full row of a
+mystery word — on a trailing
 throttle as it moves, which gives way as the round's clock runs out
 (`leanDelayMs`): a change held back is sent `LAST_LEAN_LEAD_MS` before the
 screen's close, and every change after that goes at once, because the screen's
@@ -234,6 +236,20 @@ the target on a make-the-number rack replaces it when nearer, both flagged
 `isUnsent`. A calculation lean no screen could build is refused
 `invalid_calculation`. A picker never
 touched sends nothing, so the neutral grey is never a guess.
+
+**What the screen holds as the clock runs out is the seat's answer**, in
+every game whose answer is edited before a press sends it: a player who
+found it one second short of the press loses nothing. That reaches the
+games a seat tries as often as it likes too. A typed line still in its field
+— quiz, blind test, black square — and a full-length mystery-word row are
+graded at the close as **one last try**, after every try the seat sent: a
+lean is accepted between two tries, graded against what the seat already
+holds, and deleted by the next try it sends. A row that is not a word holds
+no lean and is refused nothing, since nothing was sent. Five clues takes the
+line at the end of each clue's window, guessed on that clue
+(`takeUnsentFiveCluesLines`); a seat held until the next clue leans nothing
+until it opens. A blank field is no answer. A choice, a vote and a
+higher-or-lower pick are one press and have no draft.
 
 A lean is refused wherever an answer would be, and answered with no frame when
 kept: no view draws it, so it is committed and never broadcast — every seat

@@ -3,6 +3,10 @@ import { useRef, useState } from 'react'
 import { Form } from 'react-aria-components'
 
 import type { GeoPoint } from '@melee/protocol/atlas'
+import {
+  type LeanAnswer,
+  TYPED_GUESS_MAX_LENGTH
+} from '@melee/protocol/client-message'
 import type { HigherLowerPicks } from '@melee/protocol/higher-lower'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { Locale } from '@melee/protocol/locale'
@@ -26,6 +30,8 @@ import { Button } from '@/presentation/components/button'
 import { TextField } from '@/presentation/components/text-field'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import type { PlainTranslationKey } from '@/presentation/i18n/translation'
+
+import { useLean } from './use-lean'
 
 import './answer-forms.sass'
 
@@ -53,6 +59,20 @@ export type PlayerAnswer =
   | { guess: string; kind: 'letters' }
   | { kind: 'calculation'; steps: Calculation }
   | { answer: string; kind: 'match' }
+
+/**
+ * A typed line still in its field, as the round would take it if the clock
+ * ran out: trimmed, and nothing at all while blank or longer than a guess.
+ */
+export const typedLeanOf = (
+  text: string
+): Extract<LeanAnswer, { kind: 'typed' }> | null => {
+  const guess = text.trim()
+
+  return guess.length > 0 && guess.length <= TYPED_GUESS_MAX_LENGTH
+    ? { guess, kind: 'typed' }
+    : null
+}
 
 /**
  * Every arm of a choice round in the one shape a column of buttons needs. A
@@ -191,6 +211,10 @@ type TypedAnswerProps = AnswerFormProps & {
    * the player is not sent the track while the answer can still be typed.
    */
   asksForAFilm: boolean
+  /** What is left of the round's clock on the last snapshot, `null` while nothing counts down. */
+  closesInMs: number | null
+  /** Holds the line still in the field, graded as one last guess if the clock runs out first. */
+  onLean: ((answer: LeanAnswer | null) => boolean) | null
   /**
    * What the server has banked for this player, and `null` before their first
    * guess. Two halves in the blind test, one claim everywhere else — and the
@@ -207,11 +231,14 @@ type TypedAnswerProps = AnswerFormProps & {
  */
 export const TypedAnswer: React.FC<TypedAnswerProps> = ({
   asksForAFilm,
+  closesInMs,
   onAnswer,
+  onLean,
   round,
   verdict
 }) => {
   const translate = useTranslate()
+  const leaning = useLean({ closesInMs, onLean })
   const [guess, setGuess] = useState('')
   const field = useRef<HTMLElement>(null)
 
@@ -234,6 +261,7 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
           // trip is 20–80ms, and a field that holds a spent guess that long is
           // where the next one gets typed onto the end of the last.
           if (!isEmpty && onAnswer({ guess: guess.trim(), kind: 'typed' })) {
+            leaning.cancel()
             setGuess('')
           }
         }}
@@ -256,7 +284,10 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
           inputRef={field}
           isDisabled={isDone}
           label={translate('round.answer.label')}
-          onChange={setGuess}
+          onChange={(text) => {
+            setGuess(text)
+            leaning.lean(typedLeanOf(text))
+          }}
           // Shown only where the label above the field has given way.
           placeholder={translate('round.answer.label')}
           value={guess}

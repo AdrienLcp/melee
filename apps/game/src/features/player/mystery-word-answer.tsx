@@ -1,6 +1,7 @@
 import type React from 'react'
-import { useEffect, useEffectEvent, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
+import type { LeanAnswer } from '@melee/protocol/client-message'
 import type { ProtocolErrorCode } from '@melee/protocol/error-code'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
@@ -25,6 +26,7 @@ import { RefusalNote } from '@/presentation/components/refusal-note'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 
 import type { PlayerAnswer } from './answer-forms'
+import { useLean } from './use-lean'
 import { WordKeyboard } from './word-keyboard'
 
 import './mystery-word-answer.sass'
@@ -47,8 +49,12 @@ const isTypingTarget = (target: EventTarget | null): boolean =>
     target.closest('input, textarea, select') !== null)
 
 type MysteryWordAnswerProps = {
+  /** What is left of the round's clock on the last snapshot, `null` while nothing counts down. */
+  closesInMs: number | null
   /** `false` from the socket means the frame was never written. */
   onAnswer: (answer: PlayerAnswer) => boolean
+  /** Holds a full row not sent yet, which the round takes as one last try if the clock runs out first. */
+  onLean: ((answer: LeanAnswer | null) => boolean) | null
   /** Prices a found word as the room will: the clock's tenth is paid at the reveal only where the room pays for speed. */
   paysForSpeed: boolean
   /** The table, whose seats still looking stand under a found word. */
@@ -69,7 +75,9 @@ type MysteryWordAnswerProps = {
  * Mounted under `key={round.id}`, so a round always opens on an empty row.
  */
 export const MysteryWordAnswer: React.FC<MysteryWordAnswerProps> = ({
+  closesInMs,
   onAnswer,
+  onLean,
   paysForSpeed,
   players,
   refusal,
@@ -77,6 +85,8 @@ export const MysteryWordAnswer: React.FC<MysteryWordAnswerProps> = ({
   youId
 }) => {
   const { translate } = useI18n()
+  const leaning = useLean({ closesInMs, onLean })
+  const leaned = useRef<string | null>(null)
   const content = mysteryWordContent(round)
   const firstLetter = content?.firstLetter ?? ''
   const tries = content?.yourTries ?? []
@@ -123,6 +133,9 @@ export const MysteryWordAnswer: React.FC<MysteryWordAnswerProps> = ({
 
   const send = (): void => {
     if (canSend && onAnswer({ guess: typed, kind: 'word' })) {
+      leaning.cancel()
+      // The server drops the lean with the try it sent.
+      leaned.current = null
       setAnswered(refusal)
       setSent(typed)
     }
@@ -160,6 +173,20 @@ export const MysteryWordAnswer: React.FC<MysteryWordAnswerProps> = ({
       type(letter)
     }
   })
+
+  // Only a full row is a try: a row still short of the word holds no lean.
+  const draft = !isDone && typed.length === length ? typed : null
+
+  const leanDraft = useEffectEvent((word: string | null) => {
+    if (word !== leaned.current) {
+      leaned.current = word
+      leaning.lean(word === null ? null : { guess: word, kind: 'word' })
+    }
+  })
+
+  useEffect(() => {
+    leanDraft(draft)
+  }, [draft])
 
   useEffect(() => {
     const listener = (event: KeyboardEvent): void => {

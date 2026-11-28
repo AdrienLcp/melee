@@ -1,7 +1,8 @@
 import type React from 'react'
-import { useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Form } from 'react-aria-components'
 
+import type { LeanAnswer } from '@melee/protocol/client-message'
 import { FIVE_CLUES_CLUE_COUNT } from '@melee/protocol/five-clues'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type {
@@ -12,7 +13,12 @@ import type {
 
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
-import { ChoiceAnswer, type PlayerAnswer } from '@/features/player/answer-forms'
+import {
+  ChoiceAnswer,
+  type PlayerAnswer,
+  typedLeanOf
+} from '@/features/player/answer-forms'
+import { useLean } from '@/features/player/use-lean'
 import { fiveCluesContent } from '@/helpers/round-content'
 import { Button } from '@/presentation/components/button'
 import { FiveCluesLadder } from '@/presentation/components/five-clues-ladder'
@@ -126,8 +132,12 @@ const standingLine = ({
 
 type FiveCluesSeatProps = {
   clock: ClockEstimate | null
+  /** What is left of the open clue's window on the last snapshot, `null` while nothing counts down. */
+  closesInMs: number | null
   /** Sends the answer, and says whether the socket took it. */
   onAnswer: (answer: PlayerAnswer) => boolean
+  /** Holds the line still in the field, guessed on the clue whose window runs out first. */
+  onLean: ((answer: LeanAnswer | null) => boolean) | null
   players: readonly PublicPlayer[]
   round: RoundView
   youId: PlayerId | null
@@ -141,7 +151,9 @@ type FiveCluesSeatProps = {
  */
 export const FiveCluesSeat: React.FC<FiveCluesSeatProps> = ({
   clock,
+  closesInMs,
   onAnswer,
+  onLean,
   players,
   round,
   youId
@@ -194,9 +206,11 @@ export const FiveCluesSeat: React.FC<FiveCluesSeatProps> = ({
           />
         ) : (
           <FiveCluesGuess
+            closesInMs={closesInMs}
             content={content}
             key={round.id}
             onAnswer={onAnswer}
+            onLean={onLean}
           />
         )}
       </div>
@@ -210,10 +224,14 @@ export const FiveCluesSeat: React.FC<FiveCluesSeatProps> = ({
  * the next guess can be typed ahead; it closes once the seat found or is out.
  */
 const FiveCluesGuess: React.FC<{
+  closesInMs: number | null
   content: FiveCluesContent
   onAnswer: (answer: PlayerAnswer) => boolean
-}> = ({ content, onAnswer }) => {
+  onLean: ((answer: LeanAnswer | null) => boolean) | null
+}> = ({ closesInMs, content, onAnswer, onLean }) => {
   const translate = useTranslate()
+  const leaning = useLean({ closesInMs, onLean })
+  const leaned = useRef<string | null>(null)
   const [guess, setGuess] = useState('')
   const field = useRef<HTMLElement>(null)
   const standing = content.yourStanding
@@ -222,6 +240,21 @@ const FiveCluesGuess: React.FC<{
     standing?.status === 'racing' &&
     standing.guessedOnClue === content.openClueIndex
   const isEmpty = guess.trim() === ''
+  // A seat held until the next clue has guessed on this one: the line it
+  // types ahead leans once that clue opens, and the server refuses it before.
+  const mayLean = !(isClosed || isHeld)
+  const draft = typedLeanOf(guess)?.guess ?? null
+
+  const leanDraft = useEffectEvent((line: string | null, isOpen: boolean) => {
+    if (isOpen && line !== leaned.current) {
+      leaned.current = line
+      leaning.lean(line === null ? null : { guess: line, kind: 'typed' })
+    }
+  })
+
+  useEffect(() => {
+    leanDraft(draft, mayLean)
+  }, [draft, mayLean])
 
   return (
     <Form
@@ -235,6 +268,9 @@ const FiveCluesGuess: React.FC<{
           !isHeld &&
           onAnswer({ guess: guess.trim(), kind: 'typed' })
         ) {
+          leaning.cancel()
+          // The server drops the lean with the guess it sent.
+          leaned.current = null
           setGuess('')
         }
       }}

@@ -156,7 +156,9 @@ export const PlayingStage: React.FC<PlayingStageProps> = ({
         ) : (
           <FiveCluesSeat
             clock={clock}
+            closesInMs={closesInMs}
             onAnswer={onAnswer}
+            onLean={onLean}
             players={view.players}
             round={round}
             youId={answersAs}
@@ -428,8 +430,10 @@ export const PlayingStage: React.FC<PlayingStageProps> = ({
           asksForAFilm={
             round.content.kind === 'blindtest' && round.content.asksForAFilm
           }
+          closesInMs={closesInMs}
           key={round.id}
           onAnswer={onAnswer}
+          onLean={onLean}
           round={round}
           verdict={view.yourVerdict}
         />
@@ -475,8 +479,10 @@ export const PlayingStage: React.FC<PlayingStageProps> = ({
       )}
       {estimate !== null && onAnswer !== null && (
         <EstimateAnswer
+          closesInMs={closesInMs}
           key={round.id}
           onAnswer={onAnswer}
+          onLean={onLean}
           round={round}
           youId={answersAs}
         />
@@ -496,8 +502,10 @@ export const PlayingStage: React.FC<PlayingStageProps> = ({
           </>
         ) : (
           <MysteryWordAnswer
+            closesInMs={closesInMs}
             key={round.id}
             onAnswer={onAnswer}
+            onLean={onLean}
             paysForSpeed={view.settings.paysForSpeed}
             players={view.players}
             refusal={refusal}
@@ -572,8 +580,10 @@ export const PlayingStage: React.FC<PlayingStageProps> = ({
           />
         ) : (
           <BlackSquareAnswer
+            closesInMs={closesInMs}
             key={round.id}
             onAnswer={onAnswer}
+            onLean={onLean}
             round={round}
             verdict={view.yourVerdict}
           />

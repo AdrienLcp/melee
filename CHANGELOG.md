@@ -8,6 +8,15 @@ one part.
 
 ### Features
 
+- `[Shared]` **What a screen holds when the clock runs out is the answer, in
+  every game.** A stick laid in Allumettes, the number in Le juste chiffre's
+  field, a full row in Mot mystère and the line still being typed in the
+  quiz, the blind test, Black square and Cinq indices are now taken as the
+  seat's answer when time is up before the press — paid without the speed
+  share and flagged unsent on the podium, as the map, Shades and Timeline
+  already were. A typed line counts as one last try after the ones sent; a
+  blank field is no answer. Protocol 82: `player.lean` carries `move`,
+  `number`, `typed` and `word`.
 - `[Shared]` **Change game without closing the room.** The console's menu
   offers _Changer de partie_ while a game is on, a round in play included:
   asked twice, it goes back to the lobby with every seat kept, the scores at

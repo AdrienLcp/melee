@@ -6,7 +6,6 @@ words, points at the code, says what is decided and how to verify. Delete a
 file once everything in it has landed, and its row here with it; delete this
 folder when the table is empty.
 
-| File                                           | Topic                                                                | Wave |
-| ---------------------------------------------- | -------------------------------------------------------------------- | ---- |
-| [console-on-a-tv.md](console-on-a-tv.md)       | The console's reveals on a TV: texts drawn over texts (seven photos) | 2    |
-| [answer-at-time-out.md](answer-at-time-out.md) | An unsent answer still counts when the clock runs out, in every game | 3    |
+| File                                     | Topic                                                                | Wave |
+| ---------------------------------------- | -------------------------------------------------------------------- | ---- |
+| [console-on-a-tv.md](console-on-a-tv.md) | The console's reveals on a TV: texts drawn over texts (seven photos) | 2    |

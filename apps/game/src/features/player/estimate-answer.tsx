@@ -2,6 +2,7 @@ import type React from 'react'
 import { useState } from 'react'
 import { Form } from 'react-aria-components'
 
+import type { LeanAnswer } from '@melee/protocol/client-message'
 import { MAX_ESTIMATE } from '@melee/protocol/estimate'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { RoundView } from '@melee/protocol/room'
@@ -17,12 +18,17 @@ import {
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import type { PlayerAnswer } from './answer-forms'
+import { useLean } from './use-lean'
 
 import './estimate-answer.sass'
 
 type EstimateAnswerProps = {
+  /** What is left of the round's clock on the last snapshot, `null` while nothing counts down. */
+  closesInMs: number | null
   /** `false` from the socket means the frame was never written. */
   onAnswer: (answer: PlayerAnswer) => boolean
+  /** Holds the number still in the field, which the round sends for the seat if the clock runs out first. */
+  onLean: ((answer: LeanAnswer | null) => boolean) | null
   round: RoundView
   /** The seat answering: a player's, a seated console's, or the wall's team. */
   youId: PlayerId | null
@@ -35,11 +41,14 @@ type EstimateAnswerProps = {
  * Mounted under `key={round.id}`, so every round opens on an empty slot.
  */
 export const EstimateAnswer: React.FC<EstimateAnswerProps> = ({
+  closesInMs,
   onAnswer,
+  onLean,
   round,
   youId
 }) => {
   const translate = useTranslate()
+  const leaning = useLean({ closesInMs, onLean })
   const quantityWords = useQuantityWords()
   const unitName = useUnitName()
   const [guess, setGuess] = useState(Number.NaN)
@@ -69,6 +78,15 @@ export const EstimateAnswer: React.FC<EstimateAnswerProps> = ({
     )
   }
 
+  const write = (value: number): void => {
+    setGuess(value)
+    leaning.lean(
+      value > 0 && value <= MAX_ESTIMATE
+        ? { guess: value, kind: 'number' }
+        : null
+    )
+  }
+
   return (
     <section className='answer-form estimate-answer'>
       <Form
@@ -76,6 +94,7 @@ export const EstimateAnswer: React.FC<EstimateAnswerProps> = ({
           event.preventDefault()
 
           if (guess > 0 && onAnswer({ guess, kind: 'number' })) {
+            leaning.cancel()
             fadeOffACopyOfTheForm(event.currentTarget)
             setSentGuess(guess)
           }
@@ -89,7 +108,7 @@ export const EstimateAnswer: React.FC<EstimateAnswerProps> = ({
           label={translate('estimate.answer.label')}
           maximumFractionDigits={2}
           maxValue={MAX_ESTIMATE}
-          onChange={setGuess}
+          onChange={write}
           unit={unitName(question)}
         />
         <Button size='large' type='submit'>

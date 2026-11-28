@@ -324,10 +324,18 @@ the map, the cards in their order — and all three lose it the same way, so the
 fix is the shell's: `player.lean`, one frame carrying any of those three shapes,
 saved as it moves and paid on close without the speed bonus
 (`realtime-protocol.md`, _A lean is not an answer_). Not a frame per game: three
-cases of one rule were already on the table. A choice, a vote and a typed line
-stay out — one press is the whole answer, and a typed line is a guess only once
-sent. The estimate's number and higher or lower's pick are the next candidates,
-settled before `settleSimultaneousRound`, so they need their own close first.
+cases of one rule were already on the table.
+
+The rule was then widened to what Adrien asked after an evening of
+Allumettes: **whatever a seat changed and did not send is its answer when the
+clock runs out, in every game.** The stick laid, the estimate's number, a
+full mystery-word row and every typed line — quiz, blind test, black square,
+five clues — lean as well, beside the longest word and the make-the-number
+rack. A typed line used to be a guess only once sent; it is now graded at
+the close as one last try after the ones sent, because a player one second
+short of the press had found it. A choice, a vote and higher or lower's pick
+stay out: one press is the whole answer, and higher or lower deals one pair,
+so its pick is the send.
 
 Every seat's reveal says when it was paid that way, and the room's tally names
 those seats, so nobody wonders why a round they never answered scored.

@@ -632,8 +632,10 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
             <RoundClock clock={clock} view={view} />
           </div>
           <EstimateAnswer
+            closesInMs={closesInMs}
             key={round.id}
             onAnswer={answerWithRound}
+            onLean={leanWithRound}
             round={round}
             youId={view.youId}
           />
@@ -665,8 +667,10 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
         <section className='player-round mystery-word-round'>
           <RoundClock clock={clock} view={view} />
           <MysteryWordAnswer
+            closesInMs={closesInMs}
             key={round.id}
             onAnswer={answerWithRound}
+            onLean={leanWithRound}
             paysForSpeed={view.settings.paysForSpeed}
             players={view.players}
             refusal={refusal}
@@ -779,8 +783,10 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
           />
           {blackSquare.spoken === null ? (
             <BlackSquareAnswer
+              closesInMs={closesInMs}
               key={round.id}
               onAnswer={answerWithRound}
+              onLean={leanWithRound}
               round={round}
               verdict={view.yourVerdict}
             />
@@ -832,7 +838,9 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
       return (
         <FiveCluesSeat
           clock={clock}
+          closesInMs={closesInMs}
           onAnswer={answerWithRound}
+          onLean={leanWithRound}
           players={view.players}
           round={round}
           youId={view.youId}
@@ -863,8 +871,10 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
             asksForAFilm={
               round.content.kind === 'blindtest' && round.content.asksForAFilm
             }
+            closesInMs={closesInMs}
             key={round.id}
             onAnswer={answerWithRound}
+            onLean={leanWithRound}
             round={round}
             verdict={view.yourVerdict}
           />
