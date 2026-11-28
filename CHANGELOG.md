@@ -124,6 +124,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Your step on the final podium is ringed in ink, not white.**
+  The paper step of the seat looking at it took the board's light ink as its
+  outline, a white rim round a paper card on the dark palette; it now prints
+  the card's own ink inside its edge, as the track's podium does.
 - **A round won always walks the board.** On a track, an answer that earned
   anything walks at least one square, and the round's best answer short of
   perfect one more: two seats that found three and two answers of a black

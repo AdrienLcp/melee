@@ -106,9 +106,12 @@
       color: var(--ink-muted)
       font-size: var(--text-em-s)
 
-    // *This one is yours* in the keyline the track's podium draws round its step.
+    // *This one is yours* in the keyline the track's podium prints inside its
+    // step: the paper's own ink, never the board's, which ringed a paper step
+    // in white on the dark palette.
     .you .step
-      outline: var(--stroke-bold) solid var(--ink)
+      outline: var(--stroke-bold) solid var(--card-ink)
+      outline-offset: calc(var(--stroke-bold) * -1)
 
   // The game's own result: the steps are the first thing the final board
   // says, sized from the column it is given and the screen's short side, so
