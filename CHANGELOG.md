@@ -206,6 +206,10 @@ one part.
   open on ten rounds, Mêlée générale and Sans frontières on twenty; « until
   the host stops » stays a choice in the panel.
 
+- `[Game]` **A played line-up of many games is named by its first three.**
+  On the home page's _Tes parties_, a table that played fifteen games read as
+  the whole shelf; it now reads _Atlas · Case noire · Blind test et 12
+  autres_, and four games or fewer are still named in full.
 - `[Game]` **Petit Bac and Slate open with the field to write in already
   focused**, like every other game whose first act is typing: Petit Bac's
   first empty line, Slate's open item.

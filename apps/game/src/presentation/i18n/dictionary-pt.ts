@@ -1049,6 +1049,9 @@ const PORTUGUESE = defineDictionary({
     yourLineUps: {
       /** Folds the row back over the tickets past its first six. */
       fewer: 'Menos',
+      gamesAndMore: defineTranslation('{games} e {count:plural}', {
+        plural: { count: { other: 'mais {?}' } }
+      }),
       hint: 'Primeiro as partidas guardadas, depois as que jogaste, da mais recente para a mais antiga.',
       /** Unfolds the tickets the folded row hides, after its first six. */
       more: defineTranslation('e {count:plural}', {

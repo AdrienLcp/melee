@@ -951,6 +951,9 @@ export const FR_DICTIONARY = defineDictionary({
     untickAll: 'Tout décocher',
     yourLineUps: {
       fewer: 'Moins',
+      gamesAndMore: defineTranslation('{games} et {count:plural}', {
+        plural: { count: { one: '{?} autre', other: '{?} autres' } }
+      }),
       hint: 'Tes parties enregistrées d’abord, puis celles que tu as jouées, la plus récente en premier.',
       more: defineTranslation('et {count:plural}', {
         plural: { count: { one: '{?} autre', other: '{?} autres' } }

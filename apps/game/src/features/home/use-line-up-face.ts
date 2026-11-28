@@ -9,6 +9,12 @@ const DAYS_IN_A_WEEK = 7
 const DAYS_TOLD_IN_WEEKS = 35
 const DAYS_IN_A_MONTH = 30
 
+/** How many games a played line-up's name spells out before _and N more_. */
+const GAMES_NAMED_IN_FULL = 3
+
+/** The fewest games _and N more_ may stand for: one more is shorter named. */
+const FEWEST_GAMES_LEFT_UNNAMED = 2
+
 /** How long a line-up runs, as a saved line-up's page prints it. */
 export const useRoundsText = () => {
   const translate = useTranslate()
@@ -23,10 +29,23 @@ export const useRoundsText = () => {
 export const useLineUpFace = () => {
   const translate = useTranslate()
 
+  const gamesText = (games: readonly ShelvedGame[]): string =>
+    games.map((game) => translate(gameNameKey(game))).join(' · ')
+
   return {
+    /**
+     * A played line-up's name: its games, or past a few of them the first
+     * ones and how many more, so a ticket holds a name rather than the shelf.
+     */
+    gamesName: (games: readonly ShelvedGame[]): string =>
+      games.length - GAMES_NAMED_IN_FULL < FEWEST_GAMES_LEFT_UNNAMED
+        ? gamesText(games)
+        : translate('home.yourLineUps.gamesAndMore', {
+            count: games.length - GAMES_NAMED_IN_FULL,
+            games: gamesText(games.slice(0, GAMES_NAMED_IN_FULL))
+          }),
     /** The games, named in the order they first come up. */
-    gamesText: (games: readonly ShelvedGame[]): string =>
-      games.map((game) => translate(gameNameKey(game))).join(' · '),
+    gamesText,
     /** When it was last played, `daysAgo` whole calendar days back. */
     playedAgo: (daysAgo: number): string => {
       if (daysAgo < DAYS_IN_A_WEEK) {

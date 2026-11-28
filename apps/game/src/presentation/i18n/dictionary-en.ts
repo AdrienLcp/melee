@@ -998,6 +998,10 @@ export const EN_DICTIONARY = defineDictionary({
     yourLineUps: {
       /** Folds the row back over the tickets past its first six. */
       fewer: 'Fewer',
+      /** A played line-up's name, its first games then how many it leaves out. */
+      gamesAndMore: defineTranslation('{games} and {count:plural}', {
+        plural: { count: { other: '{?} more' } }
+      }),
       hint: 'Your saved line-ups first, then what you played, latest first.',
       /** Unfolds the tickets the folded row hides, after its first six. */
       more: defineTranslation('and {count:plural}', {

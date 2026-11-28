@@ -300,7 +300,7 @@ const OwnTickets: React.FC<OwnLineUpsProps> = ({ createRoom }) => {
 
   const ticketOf = (lineUp: HomeLineUp, index: number) => {
     const played: PlayedLineUp = lineUp.evening ?? lineUp.recent
-    const name = nameOf(lineUp, face.gamesText(gamesOfPlayedLineUp(played)))
+    const name = nameOf(lineUp, face.gamesName(gamesOfPlayedLineUp(played)))
     const { recent } = lineUp
     const key =
       lineUp.evening === null
