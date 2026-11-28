@@ -169,6 +169,13 @@ export const FiveCluesSeat: React.FC<FiveCluesSeatProps> = ({
 
   const standing = content.yourStanding
   const isFound = standing?.status === 'found'
+  // Found, out, or held with no clue left to open: nothing more goes out
+  // this round, and the field folds away to hand its rows to the climb.
+  const isDone =
+    standing !== null &&
+    (standing.status !== 'racing' ||
+      (standing.guessedOnClue === LAST_CLUE_INDEX &&
+        content.openClueIndex === LAST_CLUE_INDEX))
 
   return (
     <section
@@ -205,13 +212,19 @@ export const FiveCluesSeat: React.FC<FiveCluesSeatProps> = ({
             youId={youId}
           />
         ) : (
-          <FiveCluesGuess
-            closesInMs={closesInMs}
-            content={content}
-            key={round.id}
-            onAnswer={onAnswer}
-            onLean={onLean}
-          />
+          <div
+            className='fold'
+            data-open={!isDone || undefined}
+            inert={isDone}
+          >
+            <FiveCluesGuess
+              closesInMs={closesInMs}
+              content={content}
+              key={round.id}
+              onAnswer={onAnswer}
+              onLean={onLean}
+            />
+          </div>
         )}
       </div>
     </section>

@@ -542,8 +542,10 @@
         // A seat's own climb keeps the whole height of the start, and the
         // press giving the answer away goes under its field at the end, both
         // under the menu: under the footer's row, five rungs were cut short.
+        // It takes the wider column and drops the pawn's lane, as the player's
+        // does lying down: a written fact climbed past wraps to its width.
         &:has(> .stage.playing > .five-clues-seat)
-          grid-template: 'ladder ground' minmax(0, 1fr) 'ladder footer' auto / minmax(0, 1.25fr) minmax(0, 1fr)
+          grid-template: 'ladder ground' minmax(0, 1fr) 'ladder footer' auto / minmax(0, 1.5fr) minmax(0, 1fr)
 
           > .stage.playing,
           > .stage.playing > .five-clues-seat
@@ -551,6 +553,14 @@
 
           > footer
             grid-area: footer
+
+          > .stage.playing > .five-clues-seat > .five-clues-ladder
+            --lane-width: 0rem
+            --rung-columns: var(--worth-size) minmax(0, 1fr)
+            --rail-x: calc(var(--rung-pad-start) + var(--worth-size) / 2)
+
+            .lane
+              display: none
 
           > .stage.playing > .five-clues-seat > .ground
             padding-block-start: calc(var(--control-height) + var(--space-xs))

@@ -74,11 +74,14 @@
         font-size: clamp(var(--text-xs), calc(var(--stage-unit) * 4.4), var(--text-l))
         min-block-size: max(var(--target), 3.25rem)
 
+    // Positioned so its fold clips the hidden label too: absolute, it
+    // hung under the page once the field had folded away.
     .five-clues-guess
       align-items: end
       display: grid
       gap: var(--space-xs)
       grid-template-columns: minmax(0, 1fr) auto
+      position: relative
 
       .react-aria-Label
         @include accessibility.visually-hidden
@@ -90,14 +93,23 @@
       > .ground
         justify-content: center
 
+      // The send goes under its field: beside it, the column the climb
+      // leaves crushed the field to a letter.
+      .five-clues-guess
+        grid-template-columns: minmax(0, 1fr)
+
   // Lying down, the chrome over the climb left five rungs the height of a
   // phone held sideways less a row: the ladder takes the whole height of the
   // start, and the chrome and the answer — the names, the field or the
   // buzzer — stand at the end under the menu, in every mode alike.
+  //
+  // The climb takes the wider column, and the pawn's lane goes first, as
+  // decoration does: a written fact climbed past wraps to as many lines as
+  // its width allows, and four of them cut the open rung at 568×320.
   .player-page.playing:is(:has(> .five-clues-seat), :has(> .buzzer-area > .five-clues-ladder))
     @include framed.lying-down
       column-gap: clamp(var(--space-s), calc(var(--stage-unit) * 3), var(--space-l))
-      grid-template: 'ladder chrome' auto 'ladder ground' minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr)
+      grid-template: 'ladder chrome' auto 'ladder ground' minmax(0, 1fr) / minmax(0, 1.35fr) minmax(0, 1fr)
 
       > .round-chrome
         grid-area: chrome
@@ -117,6 +129,14 @@
 
       .five-clues-guess .button.large
         min-block-size: var(--control-height)
+
+      .five-clues-ladder
+        --lane-width: 0rem
+        --rung-columns: var(--worth-size) minmax(0, 1fr)
+        --rail-x: calc(var(--rung-pad-start) + var(--worth-size) / 2)
+
+        .lane
+          display: none
 
   // The buzzer under the climb: the ladder takes the card's place, and the
   // press keeps what it leaves.

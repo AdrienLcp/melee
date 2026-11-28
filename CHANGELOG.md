@@ -261,7 +261,10 @@ one part.
   written), then its size beside a well-known country — _Repère : France,
   ×0,8 superficie, ÷1,4 habitants_ — instead of raw figures and a region,
   then its outline, cities, flag and capital. Its three decoys are its
-  nearest neighbours.
+  nearest neighbours. On a phone lying down the ladder takes the wider half
+  of the screen and the send goes under its field, and once a seat has
+  nothing left to send — found, out, or wrong on the last clue — the field
+  folds away and hands its height to the climb.
 
 - `[Shared]` **A right answer past the podium still walks.** On a track that
   moves _Au classement_, the round's first walks 3 cases, the second 2, and
