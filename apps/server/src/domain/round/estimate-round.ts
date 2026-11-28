@@ -20,9 +20,10 @@ export const estimateContent = ({
 
 /**
  * Pays every guess by how far it fell from the truth, before the round is
- * revealed, and rewrites each seat's verdict to match. A seat that never sent holds no award, as
- * in any other game, and no speed bonus is paid — rushing an estimate is
- * guessing.
+ * revealed, and rewrites each seat's verdict to match — the number left in a
+ * seat's field among them, flagged unsent. A seat that never sent nor typed
+ * holds no award, as in any other game, and no speed bonus is paid — rushing
+ * an estimate is guessing.
  */
 export const payEstimates = (room: Room): void => {
   const round = room.round
@@ -51,7 +52,7 @@ export const payEstimates = (room: Room): void => {
 
     round.awards.push({
       isPerfect: isPerfectPay(points),
-      isUnsent: false,
+      isUnsent: attempts?.isUnsent ?? false,
       playerId,
       points,
       scoredAfterMs: null,

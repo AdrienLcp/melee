@@ -14,6 +14,7 @@ import {
   halves,
   hostContent,
   hostView,
+  leanAndWait,
   playerView,
   type RoomHarness,
   sleep,
@@ -349,6 +350,62 @@ describe('answering all at once', () => {
     ).toBe(answerShareOf(MOST_A_ROUND_PAYS))
     expect(scores.get('Zoe')).toBeGreaterThan(scores.get('Max') ?? 0)
     expect(scores.get('Max')).toBeGreaterThan(answerShareOf(MOST_A_ROUND_PAYS))
+  })
+
+  it('[typed] grades the line left in a field as one last guess, banking the half it holds, and a guess sent after a lean as sent', async () => {
+    const { host, max, zoe } = await roundInPlay(TYPED_GAME)
+
+    const roundId = playerView(zoe)?.round?.id ?? ''
+    const track = hostContent(host)?.track
+
+    if (track === undefined || track === null) {
+      throw new Error('the host should hold the track')
+    }
+
+    zoe.send({
+      answer: { guess: track.title, kind: 'typed' },
+      roundId,
+      type: 'player.answer'
+    })
+    await waitFor(
+      () => bankedHalves(playerView(zoe))?.titleCorrect === true,
+      'Zoe’s title to be banked'
+    )
+    await leanAndWait({
+      answer: { guess: track.artist, kind: 'typed' },
+      roundId,
+      seat: zoe
+    })
+    await leanAndWait({
+      answer: { guess: 'nothing like it', kind: 'typed' },
+      roundId,
+      seat: max
+    })
+    max.send({
+      answer: { guess: track.title, kind: 'typed' },
+      roundId,
+      type: 'player.answer'
+    })
+    await waitFor(
+      () => bankedHalves(playerView(max))?.titleCorrect === true,
+      'Max’s title to be banked'
+    )
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const awardOf = (seat: typeof zoe) =>
+      hostView(host)?.round?.awards.find(
+        (award) => award.playerId === playerView(seat)?.youId
+      )
+
+    expect(awardOf(zoe)).toMatchObject({
+      isUnsent: true,
+      verdict: { artistCorrect: true, kind: 'halves', titleCorrect: true }
+    })
+    expect(awardOf(max)).toMatchObject({
+      isUnsent: false,
+      verdict: { artistCorrect: false, kind: 'halves', titleCorrect: true }
+    })
   })
 
   it('[typed] keeps a player in the round after a guess that lands nothing', async () => {

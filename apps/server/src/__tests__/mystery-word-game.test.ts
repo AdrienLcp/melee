@@ -28,6 +28,7 @@ import {
   basePointsFor,
   errorsIn,
   hostView,
+  leanAndWait,
   type Peer,
   playerView,
   type RoomHarness,
@@ -339,6 +340,46 @@ describe('a mystery-word round through the seam', () => {
         ?.revealedGrids?.find(({ playerId }) => playerId === idOf(max))
         ?.tries.map(({ word }) => word)
     ).toEqual(['BELLES', 'BALLES', 'BOUCLE'])
+  })
+
+  it('[mysteryword] takes a full row left unsent as one last try, after the tries sent, with no speed bonus', async () => {
+    const { host, lou, max, roundId, zoe } = await roundInPlay()
+
+    await leanAndWait({
+      answer: { guess: 'BOUCLE', kind: 'word' },
+      roundId,
+      seat: zoe
+    })
+    await sendTry({ guess: 'BELLES', roundId, seat: max })
+    await leanAndWait({
+      answer: { guess: 'BOUCLE', kind: 'word' },
+      roundId,
+      seat: max
+    })
+    await leanAndWait({
+      answer: { guess: 'BXQZWK', kind: 'word' },
+      roundId,
+      seat: lou
+    })
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const view = hostView(host)
+    const awardOf = (seat: Peer<PlayerServerMessage>) =>
+      view?.round?.awards.find((award) => award.playerId === idOf(seat))
+
+    expect(awardOf(zoe)).toMatchObject({
+      isUnsent: true,
+      speedBonus: 0,
+      verdict: { foundOnTry: 1, kind: 'word' }
+    })
+    expect(awardOf(max)).toMatchObject({
+      isUnsent: true,
+      speedBonus: 0,
+      verdict: { foundOnTry: 2, kind: 'word' }
+    })
+    expect(awardOf(lou)).toBeUndefined()
+    expect(errorsIn(lou)).toEqual([])
   })
 
   it('[mysteryword] times a found word at the try that found it, not the first', async () => {

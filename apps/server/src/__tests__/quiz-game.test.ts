@@ -16,6 +16,7 @@ import {
   errorsIn,
   hostQuestion,
   hostView,
+  leanAndWait,
   playerView,
   QUESTIONS,
   quizRound,
@@ -224,6 +225,64 @@ describe('a quiz through the seam', () => {
    * player who is already right keeps typing, and the refusal reads as a
    * lockout rather than as a win.
    */
+  it('[quiz] grades the line left in a field as one last guess, after a miss sent, with no speed bonus', async () => {
+    const { code, host } = await harness.openRoom(TYPED_QUIZ)
+    const zoe = await harness.seat({ code, nickname: 'Zoe' })
+    const max = await harness.seat({ code, nickname: 'Max' })
+    const lou = await harness.seat({ code, nickname: 'Lou' })
+
+    host.send({ type: 'host.startRound' })
+    await waitFor(
+      () => playerView(zoe)?.phase === 'playing',
+      'the question to open'
+    )
+
+    const roundId = playerView(zoe)?.round?.id ?? ''
+
+    await leanAndWait({
+      answer: { guess: 'le cervin', kind: 'typed' },
+      roundId,
+      seat: zoe
+    })
+    max.send({
+      answer: { guess: 'mont blanc', kind: 'typed' },
+      roundId,
+      type: 'player.answer'
+    })
+    await waitFor(
+      () => playerView(max)?.yourVerdict !== null,
+      'the miss to be graded'
+    )
+    await leanAndWait({
+      answer: { guess: 'cervin', kind: 'typed' },
+      roundId,
+      seat: max
+    })
+    await leanAndWait({
+      answer: { guess: 'cervin', kind: 'typed' },
+      roundId,
+      seat: lou
+    })
+    await leanAndWait({ answer: null, roundId, seat: lou })
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const awardOf = (seat: typeof zoe) =>
+      hostView(host)?.round?.awards.find(
+        (award) => award.playerId === playerView(seat)?.youId
+      )
+
+    for (const seat of [zoe, max]) {
+      expect(awardOf(seat)).toMatchObject({
+        isUnsent: true,
+        points: answerShareOf(MOST_A_ROUND_PAYS),
+        speedBonus: 0,
+        verdict: { isCorrect: true, kind: 'single' }
+      })
+    }
+    expect(awardOf(lou)?.points ?? 0).toBe(0)
+  })
+
   it('[quiz] tells a player they already hold the answer', async () => {
     const { zoe } = await roundInPlay(TYPED_QUIZ)
 

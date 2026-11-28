@@ -100,8 +100,10 @@ import {
   clueWindowEndsAtElapsedMs,
   isFiveCluesSettled,
   judgeFiveCluesBuzz,
+  leanFiveCluesLine,
   payFiveClues,
-  registerFiveCluesGuess
+  registerFiveCluesGuess,
+  takeUnsentFiveCluesLines
 } from '@/domain/round/five-clues-round'
 import { gradePicks } from '@/domain/round/higher-lower-round'
 import { payInnerclockCounts } from '@/domain/round/innerclock-round'
@@ -716,7 +718,14 @@ export const registerLean = ({
     })
   }
 
-  if (round.attempts.some((entry) => entry.playerId === playerId)) {
+  if (round.content.kind === 'fiveclues') {
+    return leanFiveCluesLine({ attempt, now, playerId, room, round })
+  }
+
+  const held = round.attempts.find((entry) => entry.playerId === playerId)
+
+  // A typed line or a mystery word leans between two tries, as a last one.
+  if (held !== undefined && (!takesRetries(round.mode) || isDone(held))) {
     return Result.failure('already_buzzed')
   }
 
@@ -727,17 +736,31 @@ export const registerLean = ({
     return Result.success()
   }
 
-  const graded = grade({ attempt, held: undefined, round, shapeOf })
+  const accepted = acceptedTry({ attempt, isWord, round })
 
-  if (graded === null) {
+  // A full row that is not a word of the dictionary is a draft, never sent:
+  // it drops the lean and is refused nothing.
+  if (accepted.status === 'failure') {
+    round.leans.delete(playerId)
+    touch(room, now)
+
+    return Result.success()
+  }
+
+  const graded = grade({ attempt: accepted.data, held, round, shapeOf })
+
+  if (graded === null || !isLeanAnswer(accepted.data)) {
     return Result.failure('invalid_message')
   }
 
-  round.leans.set(playerId, { attempt, graded })
+  round.leans.set(playerId, { attempt: accepted.data, graded })
   touch(room, now)
 
   return Result.success()
 }
+
+const isLeanAnswer = (attempt: Attempt): attempt is LeanAnswer =>
+  attempt.kind !== 'choice' && attempt.kind !== 'seat'
 
 /**
  * A longest word's draft, kept while it is a word of the draw and the seat
@@ -861,6 +884,7 @@ const takeUnsentLeans = (room: Room, now: number): void => {
 
     if (held === undefined) {
       bank({ graded, held, isUnsent: true, now, playerId, round })
+      keepBlackSquareLine({ attempt, before: null, graded, playerId, round })
       keepAnswer({ attempt, playerId, round })
 
       continue
@@ -870,8 +894,11 @@ const takeUnsentLeans = (room: Room, now: number): void => {
       takesRetries(round.mode) &&
       raisesVerdict({ after: graded.verdict, before: held.verdict })
     ) {
+      const before = held.verdict
+
       bank({ graded, held, isUnsent: true, now, playerId, round })
       held.isUnsent = true
+      keepBlackSquareLine({ attempt, before, graded, playerId, round })
       keepAnswer({ attempt, playerId, round })
     }
   }
@@ -953,7 +980,32 @@ export const registerAnswer = ({
   const heldBefore = held?.verdict ?? null
 
   bank({ graded, held, isUnsent: false, now, playerId, round })
+  keepBlackSquareLine({ attempt, before: heldBefore, graded, playerId, round })
+  keepAnswer({ attempt, playerId, round })
+  // The line the lean held is the one just sent: what the field holds next
+  // leans again, graded after this try.
+  round.leans.delete(playerId)
+  touch(room, now)
 
+  return Result.success()
+}
+
+const isDone = (attempts: PlayerAttempts): boolean => isFinal(attempts.verdict)
+
+/** The black-square line that banked cells, written on the seat's sheet for the reveal. */
+const keepBlackSquareLine = ({
+  attempt,
+  before,
+  graded,
+  playerId,
+  round
+}: {
+  attempt: Attempt
+  before: Verdict | null
+  graded: { said: string; verdict: Verdict }
+  playerId: PlayerId
+  round: Round
+}): void => {
   if (
     round.content.kind === 'blacksquare' &&
     attempt.kind === 'typed' &&
@@ -961,20 +1013,13 @@ export const registerAnswer = ({
   ) {
     keepSheetLine({
       after: graded.verdict,
-      before: heldBefore,
+      before,
       content: round.content,
       line: attempt.guess,
       playerId
     })
   }
-
-  keepAnswer({ attempt, playerId, round })
-  touch(room, now)
-
-  return Result.success()
 }
-
-const isDone = (attempts: PlayerAttempts): boolean => isFinal(attempts.verdict)
 
 /**
  * The modes a seat sends more than once in: typing until both halves land, a
@@ -2276,6 +2321,7 @@ export const closeRound = (room: Room, now: number): void => {
   }
 
   if (round.content.kind === 'estimate') {
+    takeUnsentLeans(room, now)
     payEstimates(room)
     revealRound(room, now)
 
@@ -2291,6 +2337,7 @@ export const closeRound = (room: Room, now: number): void => {
   }
 
   if (round.content.kind === 'fiveclues') {
+    takeUnsentFiveCluesLines(room, now)
     payFiveClues(room)
     revealRound(room, now)
 

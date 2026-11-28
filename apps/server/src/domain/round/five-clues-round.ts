@@ -1,5 +1,6 @@
 import { Result } from '@adrienlcp/result'
 
+import type { LeanAnswer } from '@melee/protocol/client-message'
 import type {
   CluesStanding,
   FiveCluesLadder,
@@ -161,6 +162,7 @@ export const climbOnTime = (room: Room, now: number): boolean => {
     return false
   }
 
+  takeUnsentFiveCluesLines(room, now)
   openNextClue({
     content,
     openedAtElapsedMs: content.clueOpenedAtElapsedMs + content.clueDurationMs,
@@ -274,11 +276,114 @@ export const registerFiveCluesGuess = ({
       openClueIndex: content.openClueIndex
     })
   )
-  keepAttempt({ elapsedMs, graded, now, playerId, round })
+  keepAttempt({ elapsedMs, graded, isUnsent: false, now, playerId, round })
+  round.leans.delete(playerId)
   climbWhenEveryoneGuessed(room, now)
   touch(room, now)
 
   return Result.success()
+}
+
+/**
+ * A typed line still in a seat's field — see `player.lean` — kept as the guess
+ * the open clue's window running out takes for the seat. A seat that may not
+ * guess on the open clue has no line to lean.
+ */
+export const leanFiveCluesLine = ({
+  attempt,
+  now,
+  playerId,
+  room,
+  round
+}: {
+  attempt: LeanAnswer | null
+  now: number
+  playerId: PlayerId
+  room: Room
+  round: Round
+}): Result<void, AnswerRejection> => {
+  const content = round.content
+
+  if (
+    content.kind !== 'fiveclues' ||
+    round.mode.kind !== 'typed' ||
+    (attempt !== null && attempt.kind !== 'typed')
+  ) {
+    return Result.failure('invalid_message')
+  }
+
+  const seat = content.seats.get(playerId) ?? RACING_SEAT
+
+  if (!mayGuess({ openClueIndex: content.openClueIndex, seat })) {
+    return Result.failure(
+      seat.status === 'out' ? 'player_locked_out' : 'already_buzzed'
+    )
+  }
+
+  if (attempt === null) {
+    round.leans.delete(playerId)
+  } else {
+    const graded = gradeGuess({ content, guess: attempt })
+
+    round.leans.set(playerId, {
+      attempt,
+      graded: {
+        said: attempt.guess,
+        verdict: { isCorrect: graded?.isCorrect ?? false, kind: 'single' }
+      }
+    })
+  }
+
+  touch(room, now)
+
+  return Result.success()
+}
+
+/**
+ * Every line left in a field as the open clue's window runs out, guessed for
+ * its seat on that clue at the window's end — so it races nothing, the clock
+ * having run out — and flagged unsent. Run before the next clue opens and as
+ * the round closes; the lines go with the clue that took them.
+ */
+export const takeUnsentFiveCluesLines = (room: Room, now: number): void => {
+  const round = room.round
+  const content = fiveCluesOf(room)
+
+  if (round === null || content === null) {
+    return
+  }
+
+  const elapsedMs = Math.min(
+    elapsedRoundMs(round, now),
+    clueWindowEndsAtElapsedMs(content)
+  )
+
+  for (const [playerId, { attempt }] of round.leans) {
+    const seat = content.seats.get(playerId) ?? RACING_SEAT
+    const graded =
+      attempt.kind === 'typed' ? gradeGuess({ content, guess: attempt }) : null
+
+    if (
+      graded === null ||
+      !room.players.has(playerId) ||
+      !mayGuess({ openClueIndex: content.openClueIndex, seat })
+    ) {
+      continue
+    }
+
+    content.seats.set(
+      playerId,
+      seatAfterGuess({
+        elapsedInClueMs: elapsedMs - content.clueOpenedAtElapsedMs,
+        isCorrect: graded.isCorrect,
+        mode: 'typed',
+        openClueIndex: content.openClueIndex
+      })
+    )
+    keepAttempt({ elapsedMs, graded, isUnsent: true, now, playerId, round })
+  }
+
+  round.leans.clear()
 }
 
 const isAnsweredOnScreen = (
@@ -333,6 +438,7 @@ export const judgeFiveCluesBuzz = ({
   keepAttempt({
     elapsedMs,
     graded: { isCorrect, said: null },
+    isUnsent: false,
     now: buzzedAt,
     playerId,
     round
@@ -348,12 +454,15 @@ export const judgeFiveCluesBuzz = ({
 const keepAttempt = ({
   elapsedMs,
   graded,
+  isUnsent,
   now,
   playerId,
   round
 }: {
   elapsedMs: number
   graded: { isCorrect: boolean; said: string | null }
+  /** Taken from the line left in the seat's field as the clue's window ran out. */
+  isUnsent: boolean
   now: number
   playerId: PlayerId
   round: Round
@@ -370,6 +479,7 @@ const keepAttempt = ({
   }
 
   if (graded.isCorrect) {
+    entry.isUnsent = isUnsent
     entry.landed = graded.said === null ? [] : [graded.said]
     entry.scoredAfterMs = elapsedMs
     entry.verdict = { isCorrect: true, kind: 'single' }
@@ -415,7 +525,7 @@ export const payFiveClues = (room: Room): void => {
       clueDurationMs: content.clueDurationMs,
       clueIndex: seat.clueIndex,
       elapsedInClueMs: seat.elapsedInClueMs,
-      paysForSpeed: round.paysForSpeed
+      paysForSpeed: round.paysForSpeed && !attempts.isUnsent
     })
     const participant = room.players.get(attempts.playerId)
 
@@ -425,7 +535,7 @@ export const payFiveClues = (room: Room): void => {
 
     return {
       isPerfect: isPerfectPay(worthOfClue(seat.clueIndex)),
-      isUnsent: false,
+      isUnsent: attempts.isUnsent,
       playerId: attempts.playerId,
       points,
       scoredAfterMs: attempts.scoredAfterMs,

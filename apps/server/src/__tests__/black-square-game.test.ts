@@ -21,6 +21,7 @@ import { startRoomHarness } from './node-room-harness'
 import {
   errorsIn,
   hostView,
+  leanAndWait,
   type Peer,
   playerView,
   type RoomHarness,
@@ -299,6 +300,43 @@ describe('a black-square round through the seam', () => {
     expect(blackSquareRound(playerView(max))?.yourLines).toEqual([
       { cells: [1], hitBlackWord: false, line: 'Venus' }
     ])
+  })
+
+  it('[blacksquare] grades the line left in a field as one last line on the sheet, after the lines sent', async () => {
+    const { host, max, roundId, type, zoe } = await roundInPlay()
+
+    type(zoe, 'Venus')
+    await waitFor(
+      () => blackSquareRound(playerView(zoe))?.yourLines?.length === 1,
+      'the sent line to land'
+    )
+    await leanAndWait({
+      answer: { guess: 'jupiter', kind: 'typed' },
+      roundId,
+      seat: zoe
+    })
+    await leanAndWait({
+      answer: { guess: 'Not a planet', kind: 'typed' },
+      roundId,
+      seat: max
+    })
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const awardOf = (seat: typeof zoe) =>
+      hostView(host)?.round?.awards.find(
+        (award) => award.playerId === playerView(seat)?.youId
+      )
+
+    expect(awardOf(zoe)).toMatchObject({
+      isUnsent: true,
+      speedBonus: 0,
+      verdict: { foundCells: [1, 4], kind: 'cells' }
+    })
+    expect(awardOf(max)?.points ?? 0).toBe(0)
+    expect(
+      blackSquareRound(playerView(zoe))?.yourLines?.map(({ line }) => line)
+    ).toEqual(['Venus', 'jupiter'])
   })
 
   it('[blacksquare] closes and voids a sheet on the black word', async () => {

@@ -23,6 +23,7 @@ import {
   basePointsFor,
   errorsIn,
   hostView,
+  leanAndWait,
   type Peer,
   playerView,
   type RoomHarness,
@@ -224,6 +225,50 @@ describe('an estimate round through the seam', () => {
       'already_buzzed'
     ])
     expect(estimateRound(playerView(zoe))?.yourGuess).toBe(100)
+  })
+
+  it('[estimate] pays the number left in a field as it stood, flagged unsent, and a guess sent after a lean as sent', async () => {
+    const { host, lou, max, roundId, zoe } = await roundInPlay()
+
+    await leanAndWait({
+      answer: { guess: TRUTH * 2, kind: 'number' },
+      roundId,
+      seat: zoe
+    })
+    await leanAndWait({
+      answer: { guess: TRUTH, kind: 'number' },
+      roundId,
+      seat: zoe
+    })
+    await leanAndWait({
+      answer: { guess: TRUTH * 5, kind: 'number' },
+      roundId,
+      seat: max
+    })
+    guess({ roundId, seat: max, value: TRUTH })
+    await waitFor(
+      () => (playerView(lou)?.round?.answers.length ?? 0) === 1,
+      'the sent guess to land'
+    )
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const awardOf = (seat: Peer<PlayerServerMessage>) =>
+      hostView(host)?.round?.awards.find(
+        (award) => award.playerId === playerView(seat)?.youId
+      )
+
+    expect(awardOf(zoe)).toMatchObject({
+      isPerfect: true,
+      isUnsent: true,
+      speedBonus: 0,
+      verdict: { kind: 'number', ratio: 1 }
+    })
+    expect(awardOf(max)).toMatchObject({
+      isUnsent: false,
+      verdict: { kind: 'number', ratio: 1 }
+    })
+    expect(awardOf(lou)).toBeUndefined()
   })
 
   it('[estimate] pays each guess for how far it fell, with no speed bonus, and nothing three times off', async () => {

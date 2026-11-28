@@ -189,6 +189,47 @@ const matchAnswerSchema = z.object({
   kind: z.literal('match')
 })
 
+const typedAnswerSchema = z.object({
+  /**
+   * One claim, graded against the title and the artist independently —
+   * whichever it matches is banked. Two fields asked a player to know which
+   * half they were holding before they could say it, and a typed round is
+   * won by firing the moment something surfaces.
+   */
+  guess: z.string().min(1).max(120),
+  kind: z.literal('typed')
+})
+
+const moveAnswerSchema = z.object({
+  kind: z.literal('move'),
+  /**
+   * One stick of the puzzle picked up and put down. One shot, like a pick;
+   * a move the sticks cannot make is refused and spends nothing.
+   */
+  move: stickMoveSchema
+})
+
+const numberAnswerSchema = z.object({
+  /** The estimate, in the question's unit. One shot, like a pick. */
+  guess: estimateGuessSchema,
+  kind: z.literal('number')
+})
+
+const pairsAnswerSchema = z.object({
+  kind: z.literal('pairs'),
+  /** One pick per pair, the whole sheet at once. One shot, like a pick. */
+  picks: higherLowerPicksSchema
+})
+
+const wordAnswerSchema = z.object({
+  /**
+   * One try at the hidden word, sent once per try. A line the server
+   * refuses — not a word, the wrong length or first letter — costs no try.
+   */
+  guess: wordGuessSchema,
+  kind: z.literal('word')
+})
+
 /**
  * The other two modes' answer, and it carries no timestamp for the same reason
  * `player.buzz` does not: the server stamps arrival, because the speed bonus is
@@ -202,26 +243,10 @@ export const answerMessageSchema = z.object({
       choiceIndex: z.number().int().nonnegative(),
       kind: z.literal('choice')
     }),
-    z.object({
-      /**
-       * One claim, graded against the title and the artist independently —
-       * whichever it matches is banked. Two fields asked a player to know which
-       * half they were holding before they could say it, and a typed round is
-       * won by firing the moment something surfaces.
-       */
-      guess: z.string().min(1).max(120),
-      kind: z.literal('typed')
-    }),
+    typedAnswerSchema,
     pointAnswerSchema,
     orderAnswerSchema,
-    z.object({
-      kind: z.literal('move'),
-      /**
-       * One stick of the puzzle picked up and put down. One shot, like a pick;
-       * a move the sticks cannot make is refused and spends nothing.
-       */
-      move: stickMoveSchema
-    }),
+    moveAnswerSchema,
     colourAnswerSchema,
     z.object({
       kind: z.literal('seat'),
@@ -232,24 +257,9 @@ export const answerMessageSchema = z.object({
        */
       playerId: playerIdSchema
     }),
-    z.object({
-      /** The estimate, in the question's unit. One shot, like a pick. */
-      guess: estimateGuessSchema,
-      kind: z.literal('number')
-    }),
-    z.object({
-      kind: z.literal('pairs'),
-      /** One pick per pair, the whole sheet at once. One shot, like a pick. */
-      picks: higherLowerPicksSchema
-    }),
-    z.object({
-      /**
-       * One try at the hidden word, sent once per try. A line the server
-       * refuses — not a word, the wrong length or first letter — costs no try.
-       */
-      guess: wordGuessSchema,
-      kind: z.literal('word')
-    }),
+    numberAnswerSchema,
+    pairsAnswerSchema,
+    wordAnswerSchema,
     lettersAnswerSchema,
     calculationAnswerSchema,
     matchAnswerSchema
@@ -260,31 +270,40 @@ export const answerMessageSchema = z.object({
 
 /**
  * What a seat's screen holds and has not sent yet — the colour on the picker,
- * the pawn on the map, the cards in their current order — saved as it moves.
- * It is not an answer: it ends nobody's round and the reveal never draws it
- * unless the round runs out first. Then a seat that never sent is paid on its
- * last lean, with no speed bonus, because it did not answer, it ran out. A
- * pick left untouched is never sent, so it is never a guess.
+ * the pawn on the map, the cards in their current order, the stick laid in a
+ * new place, the number in the field, the picks on the sheet, the line typed
+ * — saved as it moves. It is not an answer: it ends nobody's round and the
+ * reveal never draws it unless the round runs out first. Then a seat that
+ * never sent is paid on its last lean, with no speed bonus, because it did
+ * not answer, it ran out. A pick left untouched is never sent, so it is
+ * never a guess.
  *
- * Only the answers a seat builds up on screen before sending: a choice or a
- * vote is one press, and a typed line is a guess only once it is sent. A
- * longest word's row of tiles is built up too: the word left on it is judged
- * like a sent one, and paid only if it beats what the seat already sent. A
- * row that is not a word yet — every word is spelled through some — holds no
- * lean, and is refused nothing, since nothing was sent. So is a make-the-
- * number rack: the calculation of its made tile nearest the target counts at
- * the close like a sent one, and replaces what the seat sent only when nearer.
- * A think-alike line still in its field is sent for the seat as the clock runs
- * out: the first thing that came to mind is the game, whether or not the send
- * was pressed.
+ * Every answer a seat edits before sending leans, so what the screen holds
+ * as the clock runs out is the seat's answer: a player one second short of
+ * the press loses nothing. A choice or a vote is one press, and has no draft.
+ * A typed line still in its field is graded as one last guess, after every
+ * try the seat sent, and so is a full-length row of a mystery word: a blank
+ * field is no answer. A longest word's row of tiles is built up too: the
+ * word left on it is judged like a sent one, and paid only if it beats what
+ * the seat already sent. A row that is not a word yet — every word is
+ * spelled through some — holds no lean, and is refused nothing, since
+ * nothing was sent. So is a make-the-number rack: the calculation of its
+ * made tile nearest the target counts at the close like a sent one, and
+ * replaces what the seat sent only when nearer. A five-clues line still in
+ * its field is one last guess on the clue whose window runs out.
  */
 export const leanAnswerSchema = z.discriminatedUnion('kind', [
   calculationAnswerSchema,
   colourAnswerSchema,
   lettersAnswerSchema,
   matchAnswerSchema,
+  moveAnswerSchema,
+  numberAnswerSchema,
   orderAnswerSchema,
-  pointAnswerSchema
+  pairsAnswerSchema,
+  pointAnswerSchema,
+  typedAnswerSchema,
+  wordAnswerSchema
 ])
 
 export const leanMessageSchema = z.object({

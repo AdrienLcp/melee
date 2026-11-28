@@ -28,6 +28,7 @@ import {
   basePointsFor,
   errorsIn,
   hostView,
+  leanAndWait,
   type Peer,
   playerView,
   type RoomHarness,
@@ -235,6 +236,47 @@ describe('a higher-or-lower round through the seam', () => {
       'already_buzzed'
     ])
     expect(pairsRound(playerView(zoe))?.yourPicks).toEqual(RIGHT)
+  })
+
+  it('[higherlower] pays the picks left on a sheet as they stood, with no speed bonus, and a sheet sent after a lean as sent', async () => {
+    const { host, lou, max, roundId, zoe } = await roundInPlay()
+
+    await leanAndWait({
+      answer: { kind: 'pairs', picks: ['right'] },
+      roundId,
+      seat: zoe
+    })
+    await leanAndWait({
+      answer: { kind: 'pairs', picks: RIGHT },
+      roundId,
+      seat: zoe
+    })
+    await leanAndWait({
+      answer: { kind: 'pairs', picks: ['right'] },
+      roundId,
+      seat: max
+    })
+    sendSheet({ picks: RIGHT, roundId, seat: max })
+    await waitFor(
+      () => (playerView(lou)?.round?.answers.length ?? 0) === 1,
+      'the sent sheet to land'
+    )
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const awardOf = (seat: Peer<PlayerServerMessage>) =>
+      hostView(host)?.round?.awards.find(
+        (award) => award.playerId === playerView(seat)?.youId
+      )
+
+    expect(awardOf(zoe)).toMatchObject({
+      isUnsent: true,
+      points: answerShareOf(MOST_A_ROUND_PAYS),
+      speedBonus: 0
+    })
+    expect(awardOf(max)?.isUnsent).toBe(false)
+    expect(awardOf(max)?.speedBonus).toBeGreaterThan(0)
+    expect(awardOf(lou)).toBeUndefined()
   })
 
   it('[higherlower] pays a right pick alone in a room that does not pay for speed', async () => {

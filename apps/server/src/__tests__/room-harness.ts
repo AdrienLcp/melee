@@ -1,7 +1,7 @@
 import { vi } from 'vitest'
 import type { z } from 'zod'
 
-import type { ClientMessage } from '@melee/protocol/client-message'
+import type { ClientMessage, LeanAnswer } from '@melee/protocol/client-message'
 import { DEFAULT_BLINDTEST_SETTINGS, shelvedGames } from '@melee/protocol/game'
 import { createRoomResponseSchema } from '@melee/protocol/http'
 import type { HostToken } from '@melee/protocol/identifiers'
@@ -318,6 +318,34 @@ export const waitFor = async (
   }
 
   throw new Error(`Timed out waiting for ${label}`)
+}
+
+/**
+ * A seat's draft saved, read back once the server has read it: a kept lean is
+ * answered with no frame, so a ping sent behind it on the same socket is what
+ * says it landed.
+ */
+export const leanAndWait = async ({
+  answer,
+  roundId,
+  seat
+}: {
+  answer: LeanAnswer | null
+  roundId: string
+  seat: Peer<PlayerServerMessage>
+}): Promise<void> => {
+  const clientSentAt = seat.frames.length + 1
+
+  seat.send({ answer, roundId, type: 'player.lean' })
+  seat.send({ clientSentAt, type: 'time.ping' })
+  await waitFor(
+    () =>
+      seat.frames.some(
+        ({ message }) =>
+          message.type === 'time.pong' && message.clientSentAt === clientSentAt
+      ),
+    'the lean to be read'
+  )
 }
 
 export const hostView = (host: Peer<HostServerMessage>) => {

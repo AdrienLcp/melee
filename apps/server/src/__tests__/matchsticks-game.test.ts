@@ -31,6 +31,7 @@ import {
   basePointsFor,
   errorsIn,
   hostView,
+  leanAndWait,
   type Peer,
   playerView,
   type RoomHarness,
@@ -321,6 +322,57 @@ describe('matchsticks answered by moving a stick', () => {
       awardOf(max)?.speedBonus ?? 0
     )
     expect(view?.round?.lockedOutPlayerIds).toEqual([])
+  })
+
+  it('[matchsticks] pays a stick laid and never sent as it lies, with no speed bonus, and a move sent after a lean as sent', async () => {
+    const { host, lea, max, moves, roundId, zoe } = await movesInPlay()
+
+    await leanAndWait({
+      answer: { kind: 'move', move: moves.wrong.move },
+      roundId,
+      seat: zoe
+    })
+    await leanAndWait({
+      answer: { kind: 'move', move: moves.right.move },
+      roundId,
+      seat: zoe
+    })
+    await leanAndWait({
+      answer: { kind: 'move', move: moves.wrong.move },
+      roundId,
+      seat: max
+    })
+    sendMove({ move: moves.right.move, roundId, seat: max })
+    await leanAndWait({
+      answer: { kind: 'move', move: moves.right.move },
+      roundId,
+      seat: lea
+    })
+    await leanAndWait({ answer: null, roundId, seat: lea })
+    await waitFor(
+      () => (playerView(zoe)?.round?.answers.length ?? 0) === 1,
+      'the sent move to land'
+    )
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const view = hostView(host)
+    const awardOf = (seat: Peer<PlayerServerMessage>) =>
+      view?.round?.awards.find(
+        (award) => award.playerId === playerView(seat)?.youId
+      )
+
+    expect(awardOf(zoe)).toMatchObject({
+      isUnsent: true,
+      points: answerShareOf(MOST_A_ROUND_PAYS),
+      speedBonus: 0,
+      verdict: { kind: 'move', placesFromBest: 0 }
+    })
+    expect(awardOf(max)).toMatchObject({
+      isUnsent: false,
+      verdict: { kind: 'move', placesFromBest: 0 }
+    })
+    expect(awardOf(lea)).toBeUndefined()
   })
 
   it('[matchsticks] takes a move whose sticks read as nothing, pays it nothing and draws it on the reveal', async () => {

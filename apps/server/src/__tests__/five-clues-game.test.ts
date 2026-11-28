@@ -31,6 +31,7 @@ import { startRoomHarness } from './node-room-harness'
 import {
   errorsIn,
   hostView,
+  leanAndWait,
   type Peer,
   playerView,
   type RoomHarness,
@@ -516,6 +517,57 @@ describe('a five-clues round through the seam', () => {
     expect(errorsIn(late).map(({ code }) => code)).toEqual(['joined_mid_round'])
     expect(cluesRound(playerView(late))?.yourStanding).toBeNull()
   })
+
+  it('[fiveclues] guesses the line left in a field as the clue runs out, on that clue and with no speed bonus, and a guess sent after a lean as sent', async () => {
+    const { host, max, roundId, zoe } = await roundInPlay({
+      clueDurationMs: 5_000,
+      mode: 'typed'
+    })
+
+    await leanAndWait({
+      answer: { guess: PERU_NAME, kind: 'typed' },
+      roundId,
+      seat: zoe
+    })
+    await leanAndWait({
+      answer: { guess: 'Cuba', kind: 'typed' },
+      roundId,
+      seat: max
+    })
+    await waitFor(
+      () => openClueOf(zoe) === 1,
+      'the second clue to open on time',
+      7_000
+    )
+
+    expect(cluesRound(playerView(zoe))?.yourStanding?.status).toBe('found')
+
+    await leanAndWait({
+      answer: { guess: 'Cuba', kind: 'typed' },
+      roundId,
+      seat: max
+    })
+    type({ guess: PERU_NAME, roundId, seat: max })
+    await waitFor(
+      () => cluesRound(playerView(max))?.yourStanding?.status === 'found',
+      'the sent guess to land'
+    )
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const awardOf = (seat: Guesser) =>
+      hostView(host)?.round?.awards.find(
+        (award) => award.playerId === idOf(seat)
+      )
+
+    expect(cluesRound(playerView(max))?.standings).toContainEqual({
+      clueIndex: 0,
+      playerId: idOf(zoe),
+      status: 'found'
+    })
+    expect(awardOf(zoe)).toMatchObject({ isUnsent: true, speedBonus: 0 })
+    expect(awardOf(max)?.isUnsent).toBe(false)
+    expect(awardOf(max)?.speedBonus).toBeGreaterThan(0)
+  }, 15_000)
 
   it('[fiveclues] opens the next clue as the window runs out, its clock stopped by a pause', async () => {
     const { host, roundId, zoe } = await roundInPlay({ mode: 'typed' })
