@@ -2319,7 +2319,7 @@ export const FR_DICTIONARY = defineDictionary({
         'Tout le monde tape sa réponse en même temps. La bonne rapporte 100 points.'
     },
     silhouette: {
-      alt: 'La forme du pays à reconnaître'
+      alt: 'La silhouette à reconnaître'
     },
     tagline: 'Une question, et le premier qui sait.'
   },

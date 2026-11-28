@@ -23,7 +23,8 @@ import { localizedTextSchema, sameInEveryLocale } from './locale'
  * different game from one that ticks cinema. `flags` is another: a flag on
  * every screen, and the room names whose it is. `rebus` the third: a title
  * written in emojis. `capitals` the fourth: the room names a country's capital.
- * `silhouettes` the fifth: a country's outline alone, and the room names it.
+ * `silhouettes` the fifth: a country's outline alone, or a landmark, a
+ * character or an animal drawn as one, and the room names it.
  * `kids` names who it is for rather than a subject: questions a ten-year-old
  * answers beside the adults, because the bank's `easy` is a subject the room
  * has heard of, not a question a child can answer. Written in each language
@@ -108,8 +109,9 @@ export const questionSchema = z.object({
 export const flagFileSchema = z.string().regex(/^[0-9a-f]{12}\.svg$/)
 
 /**
- * A country's outline the app serves under `/silhouettes/`, named after its
- * own content for the flag's reason.
+ * An outline the app serves under `/silhouettes/` — a country's, or a
+ * hand-drawn landmark, character or animal — named after its own content for
+ * the flag's reason.
  */
 export const silhouetteFileSchema = z.string().regex(/^[0-9a-f]{12}\.svg$/)
 
@@ -131,7 +133,7 @@ export const questionPromptSchema = z.object({
    * prompt is the sentence asking what to name and this is the thing to read.
    */
   rebus: z.string().min(1).max(64).nullable(),
-  /** The country outline the question is about, drawn beside the prompt; `null` on every other question. */
+  /** The outline the question is about — a country's or a drawing's — beside the prompt; `null` on every other question. */
   silhouette: silhouetteFileSchema.nullable()
 })
 

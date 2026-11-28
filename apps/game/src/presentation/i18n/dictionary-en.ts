@@ -2444,7 +2444,7 @@ export const EN_DICTIONARY = defineDictionary({
         'Everyone types their answer at once. The right one scores 100 points.'
     },
     silhouette: {
-      alt: 'The country outline to name'
+      alt: 'The silhouette to name'
     },
     tagline: 'A question, and the first one who knows it.'
   },

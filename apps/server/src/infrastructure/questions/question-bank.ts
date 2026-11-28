@@ -28,7 +28,10 @@ import { bankedFlagQuestions } from './flag-questions'
 import { bankedKidsQuestions } from './kids-questions'
 import bank from './question-bank.json' with { type: 'json' }
 import { bankedRebusQuestions } from './rebus-questions'
-import { bankedSilhouetteQuestions } from './silhouette-questions'
+import {
+  bankedSilhouetteDrawingQuestions,
+  bankedSilhouetteQuestions
+} from './silhouette-questions'
 
 /**
  * The one module that knows where the questions came from. Everything above it
@@ -143,7 +146,8 @@ export const bankedQuestions = (): BankedQuestion[] => {
     ...bankedCapitalQuestions(),
     ...bankedRebusQuestions(),
     ...bankedKidsQuestions(),
-    ...bankedSilhouetteQuestions()
+    ...bankedSilhouetteQuestions(),
+    ...bankedSilhouetteDrawingQuestions()
   ]
 
   return parsedBank
@@ -229,6 +233,15 @@ const tierOfQuestion = ({ isWellKnown, tier }: BankedQuestion): ContentTier =>
   tier ?? (isWellKnown ? 'easy' : 'hard')
 
 /**
+ * The rubrics that hold several kinds of picture, one `theme` each, and deal
+ * each kind an equal share: the silhouettes hold a hundred and seventy
+ * countries beside a few dozen landmarks, characters and animals, and a draw
+ * over rows made the drawings a round in five. Nowhere else, because a theme
+ * is an upstream pack everywhere else, not something a table chose.
+ */
+const RUBRICS_DEALT_BY_THEME = new Set<QuestionCategory>(['silhouettes'])
+
+/**
  * One question the room has not had yet. `playedIds` is the room's memory
  * rather than this module's: two rooms playing at once must be able to draw the
  * same question, and a bank that remembered would leak one party into another.
@@ -290,9 +303,14 @@ export const drawQuestion = ({
       previousCategory !== null && stocked.length > 1
         ? stocked.filter(([category]) => category !== previousCategory)
         : stocked
-    const [, rows] = pickRandom(fresh) ?? [null, []]
+    const [category, rows] = pickRandom(fresh) ?? [null, []]
+    const eligibleRows = rows.filter(canBeDealt)
 
-    return rows.filter(canBeDealt)
+    return category !== null && RUBRICS_DEALT_BY_THEME.has(category)
+      ? (pickRandom([
+          ...Map.groupBy(eligibleRows, ({ theme }) => theme).values()
+        ]) ?? [])
+      : eligibleRows
   }
 
   if (settings.difficulty === 'mixed') {

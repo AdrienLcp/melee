@@ -102,7 +102,7 @@ export const SETTING_NOTES = {
   mysteryword: null,
   petitbac:
     '`categories` is null to draw `categoryCount` categories every round, or a fixed list of 3 to 10 played every round, each `{ "kind": "own", "label": "…" }` (40 characters at most) or `{ "kind": "bank", "key": "…" }` (one of the bank’s keys, in the defaults). `categoryCount` is ignored for a fixed list, and `difficulty` applies to drawn categories only. `excludedLetters` are never dealt; `stopsWhenFull` lets a player whose every line is filled close everyone’s sheet.',
-  quiz: '`categories` lists the subjects a round may be drawn from, the rubrics among them — "flags", "capitals", "silhouettes" (a country’s outline), "rebus" (a title in emojis), "kids" (questions a ten-year-old answers beside the adults); empty is every subject. `language` is the bank the questions are dealt from, "fr", "en" or "pt"; the flags, capitals and outlines are dealt whatever it is, each screen reading them in its own language.',
+  quiz: '`categories` lists the subjects a round may be drawn from, the rubrics among them — "flags", "capitals", "silhouettes" (a country’s outline, or a landmark, character or animal drawn as one), "rebus" (a title in emojis), "kids" (questions a ten-year-old answers beside the adults); empty is every subject. `language` is the bank the questions are dealt from, "fr", "en" or "pt"; the flags, capitals and outlines are dealt whatever it is, each screen reading them in its own language.',
   reflex: null,
   slate:
     '`labels` names the sheet’s items, by index — public on every screen, 12 characters at most, unique, null for a plain number. `itemCount` is how many items a sheet opens with, not a cap: the host adds more during the round.',

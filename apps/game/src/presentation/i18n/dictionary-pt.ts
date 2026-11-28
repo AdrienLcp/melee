@@ -2611,7 +2611,7 @@ const PORTUGUESE = defineDictionary({
         'Toda a gente escreve a resposta ao mesmo tempo. A certa vale 100 pontos.'
     },
     silhouette: {
-      alt: 'O contorno do país a identificar'
+      alt: 'A silhueta a identificar'
     },
     tagline: 'Uma pergunta, e quem a sabe primeiro.'
   },

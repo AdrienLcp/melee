@@ -4,6 +4,8 @@
 
 What reality settled: no `--silhouette-ink` token — the outline is a mask over `--card-ink`, which both palettes already own; the mainland is a rule, not a list (a piece is kept within 1.6× the largest piece's reach of its centre, or at a quarter of its area), with Antarctica and two austral territories left out; outlines are thinned to a 0.6-unit step, 16 kB at most; the decoys are the nearest banked countries; `--flag-height` became `--prompt-picture-height`, shared by both pictures.
 
+**Drawings beside the countries** 28/11/2026 — landmarks, characters and animals drawn by hand, one SVG each in `apps/server/scripts/silhouette-drawings/`, named and decoyed in `silhouette-drawings.json`, copied under their content's name by `silhouettes:drawings` (which `silhouettes:build` also runs, since it empties the folder). The prompt names the kind (_which landmark has this silhouette?_) and the decoys are three drawings of the same kind. Inside the rubric each kind — countries, landmarks, characters, animals — is dealt an equal share (`RUBRICS_DEALT_BY_THEME` in `question-bank.ts`, the kind being the row's `theme`), or the drawings would have come up a round in five. Characters are folklore, literature and history only: a company's character design (Mickey, Mario) is not ours to draw.
+
 A country's outline goes up alone, filled, no map around it, no neighbour, no
 label — _which country is this?_ Four names on a pick, a field on a typed
 round, a buzz on the buzzer.

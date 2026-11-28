@@ -16,6 +16,7 @@ import {
   drawQuestion,
   hostQuestionOf
 } from './question-bank'
+import { bankedSilhouetteDrawingQuestions } from './silhouette-questions'
 import { drawCapital } from './world-capitals'
 
 const TIERED_RUBRICS = [
@@ -28,8 +29,16 @@ const TIERED_RUBRICS = [
 /** Fewer than any rubric's easy share in either language, so a fall-through would not hide a leak. */
 const DRAWS = 40
 
+const DRAWN_SILHOUETTES = new Set(
+  bankedSilhouetteDrawingQuestions().map(({ id }) => id)
+)
+
+/** The rubric's rows about a country: the silhouettes' drawings ask about none. */
 const rowsOf = (category: QuestionCategory): BankedQuestion[] =>
-  bankedQuestions().filter((question) => question.category === category)
+  bankedQuestions().filter(
+    (question) =>
+      question.category === category && !DRAWN_SILHOUETTES.has(question.id)
+  )
 
 describe('a tiered country rubric', () => {
   it.each(TIERED_RUBRICS)(

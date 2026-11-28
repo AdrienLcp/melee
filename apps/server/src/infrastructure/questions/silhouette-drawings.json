@@ -1,0 +1,1218 @@
+[
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Ant",
+      "fr": "Fourmi",
+      "pt": "Formiga"
+    },
+    "decoys": ["scorpion", "crab", "butterfly"],
+    "file": "b9d3909d06a9.svg",
+    "id": "ant",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Arch of Triumph", "Arc de Triomphe de l’Étoile"],
+      "fr": ["Arc de l’Étoile", "Arc de Triomphe de l’Étoile"],
+      "pt": ["Arc de Triomphe"]
+    },
+    "answer": {
+      "en": "Arc de Triomphe",
+      "fr": "Arc de Triomphe",
+      "pt": "Arco do Triunfo"
+    },
+    "decoys": ["brandenburg-gate", "notre-dame", "parthenon"],
+    "file": "e722adaab3af.svg",
+    "id": "arc-de-triomphe",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Atomium",
+      "fr": "Atomium",
+      "pt": "Atomium"
+    },
+    "decoys": ["space-needle", "cn-tower", "sydney-opera-house"],
+    "file": "7965a60c0eb7.svg",
+    "id": "atomium",
+    "kind": "landmark",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Bat",
+      "fr": "Chauve-souris",
+      "pt": "Morcego"
+    },
+    "decoys": ["butterfly", "owl", "crab"],
+    "file": "3e972362cde8.svg",
+    "id": "bat",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Elizabeth Tower"],
+      "fr": ["Elizabeth Tower", "Tour Elizabeth"],
+      "pt": ["Torre Elizabeth", "Elizabeth Tower"]
+    },
+    "answer": {
+      "en": "Big Ben",
+      "fr": "Big Ben",
+      "pt": "Big Ben"
+    },
+    "decoys": [
+      "leaning-tower-of-pisa",
+      "empire-state-building",
+      "eiffel-tower"
+    ],
+    "file": "80993326377c.svg",
+    "id": "big-ben",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Brandenburger Tor"],
+      "fr": ["Brandenburger Tor"],
+      "pt": ["Brandenburger Tor"]
+    },
+    "answer": {
+      "en": "Brandenburg Gate",
+      "fr": "Porte de Brandebourg",
+      "pt": "Porta de Brandemburgo"
+    },
+    "decoys": ["parthenon", "arc-de-triomphe", "notre-dame"],
+    "file": "d917e52b5510.svg",
+    "id": "brandenburg-gate",
+    "kind": "landmark",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Burj Dubai"],
+      "fr": ["Burj Dubaï", "Burj Dubai"],
+      "pt": ["Burj Dubai"]
+    },
+    "answer": {
+      "en": "Burj Khalifa",
+      "fr": "Burj Khalifa",
+      "pt": "Burj Khalifa"
+    },
+    "decoys": ["empire-state-building", "petronas-towers", "cn-tower"],
+    "file": "203c6e798def.svg",
+    "id": "burj-khalifa",
+    "kind": "landmark",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Butterfly",
+      "fr": "Papillon",
+      "pt": "Borboleta"
+    },
+    "decoys": ["bat", "peacock", "crab"],
+    "file": "23bb4e7fa175.svg",
+    "id": "butterfly",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Bactrian camel"],
+      "fr": ["Chameau de Bactriane"],
+      "pt": ["Camelo-bactriano"]
+    },
+    "answer": {
+      "en": "Camel",
+      "fr": "Chameau",
+      "pt": "Camelo"
+    },
+    "decoys": ["dromedary", "giraffe", "moose"],
+    "file": "24fbef2cd5b9.svg",
+    "id": "camel",
+    "kind": "animal",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Cristo Redentor", "Christ of Corcovado"],
+      "fr": ["Cristo Redentor", "Christ du Corcovado"],
+      "pt": ["Cristo do Corcovado"]
+    },
+    "answer": {
+      "en": "Christ the Redeemer",
+      "fr": "Christ Rédempteur",
+      "pt": "Cristo Redentor"
+    },
+    "decoys": ["statue-of-liberty", "moai", "mont-saint-michel"],
+    "file": "5a9ed21626b2.svg",
+    "id": "christ-the-redeemer",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["CN Tower"],
+      "pt": ["CN Tower"]
+    },
+    "answer": {
+      "en": "CN Tower",
+      "fr": "Tour CN",
+      "pt": "Torre CN"
+    },
+    "decoys": ["space-needle", "burj-khalifa", "eiffel-tower"],
+    "file": "4e0489f898dd.svg",
+    "id": "cn-tower",
+    "kind": "landmark",
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": ["Coliseum", "Flavian Amphitheatre"],
+      "fr": ["Amphithéâtre flavien", "Colosseum"],
+      "pt": ["Coliseu de Roma", "Anfiteatro Flaviano"]
+    },
+    "answer": {
+      "en": "Colosseum",
+      "fr": "Colisée",
+      "pt": "Coliseu"
+    },
+    "decoys": ["parthenon", "arc-de-triomphe", "leaning-tower-of-pisa"],
+    "file": "4d780b19ff75.svg",
+    "id": "colosseum",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Crab",
+      "fr": "Crabe",
+      "pt": "Caranguejo"
+    },
+    "decoys": ["scorpion", "octopus", "ant"],
+    "file": "11ea186f71c9.svg",
+    "id": "crab",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Alligator", "Croc"],
+      "fr": ["Alligator", "Caïman"],
+      "pt": ["Jacaré", "Aligátor"]
+    },
+    "answer": {
+      "en": "Crocodile",
+      "fr": "Crocodile",
+      "pt": "Crocodilo"
+    },
+    "decoys": ["t-rex", "stegosaurus", "shark"],
+    "file": "d2c8235df57a.svg",
+    "id": "crocodile",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Eros"],
+      "fr": ["Éros", "Eros"],
+      "pt": ["Eros"]
+    },
+    "answer": {
+      "en": "Cupid",
+      "fr": "Cupidon",
+      "pt": "Cupido"
+    },
+    "decoys": ["robin-hood", "medusa", "pinocchio"],
+    "file": "203915587225.svg",
+    "id": "cupid",
+    "kind": "character",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Quixote", "Don Quijote"],
+      "fr": ["Quichotte", "Don Quixote"],
+      "pt": ["Quixote", "Don Quixote"]
+    },
+    "answer": {
+      "en": "Don Quixote",
+      "fr": "Don Quichotte",
+      "pt": "Dom Quixote"
+    },
+    "decoys": ["robin-hood", "napoleon", "dracula"],
+    "file": "368ab169cfd2.svg",
+    "id": "don-quixote",
+    "kind": "character",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Count Dracula", "Vampire"],
+      "fr": ["Comte Dracula", "Vampire"],
+      "pt": ["Dracula", "Conde Drácula", "Vampiro"]
+    },
+    "answer": {
+      "en": "Dracula",
+      "fr": "Dracula",
+      "pt": "Drácula"
+    },
+    "decoys": ["grim-reaper", "witch", "medusa"],
+    "file": "c6a087d5de21.svg",
+    "id": "dracula",
+    "kind": "character",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Arabian camel"],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Dromedary",
+      "fr": "Dromadaire",
+      "pt": "Dromedário"
+    },
+    "decoys": ["camel", "giraffe", "moose"],
+    "file": "bb745c402aa0.svg",
+    "id": "dromedary",
+    "kind": "animal",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Eiffel"],
+      "fr": ["Eiffel"],
+      "pt": ["Eiffel"]
+    },
+    "answer": {
+      "en": "Eiffel Tower",
+      "fr": "Tour Eiffel",
+      "pt": "Torre Eiffel"
+    },
+    "decoys": ["tower-bridge", "cn-tower", "space-needle"],
+    "file": "a8543a3eecba.svg",
+    "id": "eiffel-tower",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Elephant",
+      "fr": "Éléphant",
+      "pt": "Elefante"
+    },
+    "decoys": ["rhinoceros", "moose", "giraffe"],
+    "file": "c9c80d4ebaf0.svg",
+    "id": "elephant",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Empire State"],
+      "fr": ["Empire State"],
+      "pt": ["Empire State"]
+    },
+    "answer": {
+      "en": "Empire State Building",
+      "fr": "Empire State Building",
+      "pt": "Empire State Building"
+    },
+    "decoys": ["burj-khalifa", "petronas-towers", "big-ben"],
+    "file": "beb4012c78e6.svg",
+    "id": "empire-state-building",
+    "kind": "landmark",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Flamant"],
+      "pt": []
+    },
+    "answer": {
+      "en": "Flamingo",
+      "fr": "Flamant rose",
+      "pt": "Flamingo"
+    },
+    "decoys": ["swan", "ostrich", "peacock"],
+    "file": "259648ea16d3.svg",
+    "id": "flamingo",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Giraffe",
+      "fr": "Girafe",
+      "pt": "Girafa"
+    },
+    "decoys": ["dromedary", "camel", "ostrich"],
+    "file": "4e78af71a315.svg",
+    "id": "giraffe",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Golden Gate"],
+      "fr": ["Golden Gate", "Golden Gate Bridge"],
+      "pt": ["Golden Gate", "Golden Gate Bridge"]
+    },
+    "answer": {
+      "en": "Golden Gate Bridge",
+      "fr": "Pont du Golden Gate",
+      "pt": "Ponte Golden Gate"
+    },
+    "decoys": ["tower-bridge", "eiffel-tower", "sydney-opera-house"],
+    "file": "174513860e97.svg",
+    "id": "golden-gate-bridge",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Gorilla",
+      "fr": "Gorille",
+      "pt": "Gorila"
+    },
+    "decoys": ["kangaroo", "elephant", "owl"],
+    "file": "3eaa78227083.svg",
+    "id": "gorilla",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Sphinx", "Great Sphinx"],
+      "fr": ["Sphinx", "Grand Sphinx"],
+      "pt": ["Esfinge", "Grande Esfinge", "Esfinge de Gizé"]
+    },
+    "answer": {
+      "en": "Great Sphinx of Giza",
+      "fr": "Grand Sphinx de Gizeh",
+      "pt": "Grande Esfinge de Gizé"
+    },
+    "decoys": ["pyramids-of-giza", "moai", "statue-of-liberty"],
+    "file": "9d0f2dd7ff0b.svg",
+    "id": "great-sphinx",
+    "kind": "landmark",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Reaper", "Death"],
+      "fr": ["Faucheuse", "La Mort"],
+      "pt": ["Ceifeira", "Morte"]
+    },
+    "answer": {
+      "en": "Grim Reaper",
+      "fr": "La Faucheuse",
+      "pt": "A Morte"
+    },
+    "decoys": ["dracula", "witch", "merlin"],
+    "file": "b02aeeac6a10.svg",
+    "id": "grim-reaper",
+    "kind": "character",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Kangaroo",
+      "fr": "Kangourou",
+      "pt": "Canguru"
+    },
+    "decoys": ["rabbit", "t-rex", "squirrel"],
+    "file": "8ff752caa965.svg",
+    "id": "kangaroo",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Tower of Pisa", "Pisa Tower", "Pisa"],
+      "fr": ["Pise", "Tour penchée de Pise", "Tour penchée"],
+      "pt": ["Pisa", "Torre inclinada de Pisa", "Torre inclinada"]
+    },
+    "answer": {
+      "en": "Leaning Tower of Pisa",
+      "fr": "Tour de Pise",
+      "pt": "Torre de Pisa"
+    },
+    "decoys": ["big-ben", "colosseum", "eiffel-tower"],
+    "file": "82605d386627.svg",
+    "id": "leaning-tower-of-pisa",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Red Riding Hood"],
+      "fr": ["Petit Chaperon rouge", "Chaperon rouge"],
+      "pt": ["Capuchinho"]
+    },
+    "answer": {
+      "en": "Little Red Riding Hood",
+      "fr": "Le Petit Chaperon rouge",
+      "pt": "Capuchinho Vermelho"
+    },
+    "decoys": ["witch", "grim-reaper", "santa-claus"],
+    "file": "44c10420f5c3.svg",
+    "id": "little-red-riding-hood",
+    "kind": "character",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Gorgon"],
+      "fr": ["Gorgone"],
+      "pt": ["Górgona"]
+    },
+    "answer": {
+      "en": "Medusa",
+      "fr": "Méduse",
+      "pt": "Medusa"
+    },
+    "decoys": ["witch", "cupid", "dracula"],
+    "file": "41f5b954b237.svg",
+    "id": "medusa",
+    "kind": "character",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Wizard", "Merlin the Wizard"],
+      "fr": ["Merlin l’Enchanteur", "Enchanteur", "Magicien"],
+      "pt": ["Merlin", "Feiticeiro", "Mago"]
+    },
+    "answer": {
+      "en": "Merlin",
+      "fr": "Merlin",
+      "pt": "Merlim"
+    },
+    "decoys": ["witch", "santa-claus", "grim-reaper"],
+    "file": "38cedbd775c3.svg",
+    "id": "merlin",
+    "kind": "character",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Moai", "Moais", "Easter Island statues", "Easter Island"],
+      "fr": ["Moaï", "Moai", "Moaïs", "Île de Pâques"],
+      "pt": ["Moai", "Moais", "Ilha de Páscoa"]
+    },
+    "answer": {
+      "en": "Moai of Easter Island",
+      "fr": "Moaïs de l’île de Pâques",
+      "pt": "Moais da Ilha de Páscoa"
+    },
+    "decoys": ["great-sphinx", "stonehenge", "christ-the-redeemer"],
+    "file": "8fb982b329f4.svg",
+    "id": "moai",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Mont Saint Michel"],
+      "fr": ["Mont Saint Michel"],
+      "pt": ["Mont Saint-Michel", "Mont-Saint-Michel"]
+    },
+    "answer": {
+      "en": "Mont-Saint-Michel",
+      "fr": "Mont-Saint-Michel",
+      "pt": "Monte Saint-Michel"
+    },
+    "decoys": ["pyramids-of-giza", "notre-dame", "eiffel-tower"],
+    "file": "6ba2b7424153.svg",
+    "id": "mont-saint-michel",
+    "kind": "landmark",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Elk"],
+      "fr": ["Orignal"],
+      "pt": []
+    },
+    "answer": {
+      "en": "Moose",
+      "fr": "Élan",
+      "pt": "Alce"
+    },
+    "decoys": ["dromedary", "camel", "giraffe"],
+    "file": "ac723dc75a1d.svg",
+    "id": "moose",
+    "kind": "animal",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Bonaparte", "Napoleon Bonaparte"],
+      "fr": ["Bonaparte", "Napoléon Bonaparte", "Napoléon Ier"],
+      "pt": ["Bonaparte", "Napoleão Bonaparte"]
+    },
+    "answer": {
+      "en": "Napoleon",
+      "fr": "Napoléon",
+      "pt": "Napoleão"
+    },
+    "decoys": ["pirate", "sherlock-holmes", "dracula"],
+    "file": "fdacf29bbe9c.svg",
+    "id": "napoleon",
+    "kind": "character",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Notre-Dame", "Notre Dame", "Notre Dame Cathedral"],
+      "fr": ["Notre-Dame", "Notre Dame"],
+      "pt": ["Notre-Dame", "Notre Dame"]
+    },
+    "answer": {
+      "en": "Notre-Dame de Paris",
+      "fr": "Notre-Dame de Paris",
+      "pt": "Notre-Dame de Paris"
+    },
+    "decoys": ["sagrada-familia", "arc-de-triomphe", "tower-bridge"],
+    "file": "c34ffd7d85fb.svg",
+    "id": "notre-dame",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Poulpe"],
+      "pt": []
+    },
+    "answer": {
+      "en": "Octopus",
+      "fr": "Pieuvre",
+      "pt": "Polvo"
+    },
+    "decoys": ["crab", "scorpion", "seahorse"],
+    "file": "ea8d88cffc02.svg",
+    "id": "octopus",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Ostrich",
+      "fr": "Autruche",
+      "pt": "Avestruz"
+    },
+    "decoys": ["flamingo", "giraffe", "peacock"],
+    "file": "7a390a923288.svg",
+    "id": "ostrich",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Chouette"],
+      "pt": ["Mocho"]
+    },
+    "answer": {
+      "en": "Owl",
+      "fr": "Hibou",
+      "pt": "Coruja"
+    },
+    "decoys": ["penguin", "bat", "peacock"],
+    "file": "58f180bb619c.svg",
+    "id": "owl",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Parthenon",
+      "fr": "Parthénon",
+      "pt": "Pártenon"
+    },
+    "decoys": ["brandenburg-gate", "colosseum", "stonehenge"],
+    "file": "4240736afc1f.svg",
+    "id": "parthenon",
+    "kind": "landmark",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Peafowl"],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Peacock",
+      "fr": "Paon",
+      "pt": "Pavão"
+    },
+    "decoys": ["ostrich", "butterfly", "owl"],
+    "file": "9ade632d6bb1.svg",
+    "id": "peacock",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Pingouin"],
+      "pt": []
+    },
+    "answer": {
+      "en": "Penguin",
+      "fr": "Manchot",
+      "pt": "Pinguim"
+    },
+    "decoys": ["owl", "ostrich", "swan"],
+    "file": "d1fe2c215f7d.svg",
+    "id": "penguin",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Petronas"],
+      "fr": ["Petronas"],
+      "pt": ["Petronas"]
+    },
+    "answer": {
+      "en": "Petronas Towers",
+      "fr": "Tours Petronas",
+      "pt": "Torres Petronas"
+    },
+    "decoys": ["burj-khalifa", "empire-state-building", "tower-bridge"],
+    "file": "2e8a97ee02bb.svg",
+    "id": "petronas-towers",
+    "kind": "landmark",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Pinocchio"]
+    },
+    "answer": {
+      "en": "Pinocchio",
+      "fr": "Pinocchio",
+      "pt": "Pinóquio"
+    },
+    "decoys": ["sherlock-holmes", "cupid", "dracula"],
+    "file": "9d4cb89006a3.svg",
+    "id": "pinocchio",
+    "kind": "character",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Pirate captain", "Captain Hook"],
+      "fr": ["Capitaine pirate", "Capitaine Crochet"],
+      "pt": ["Capitão pirata", "Capitão Gancho"]
+    },
+    "answer": {
+      "en": "Pirate",
+      "fr": "Pirate",
+      "pt": "Pirata"
+    },
+    "decoys": ["napoleon", "robin-hood", "dracula"],
+    "file": "90f9a9d72687.svg",
+    "id": "pirate",
+    "kind": "character",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Pyramids", "Giza", "Great Pyramid", "Giza pyramids"],
+      "fr": ["Pyramides", "Gizeh", "Grande Pyramide", "Pyramides d’Égypte"],
+      "pt": ["Pirâmides", "Gizé", "Grande Pirâmide", "Pirâmides do Egito"]
+    },
+    "answer": {
+      "en": "Pyramids of Giza",
+      "fr": "Pyramides de Gizeh",
+      "pt": "Pirâmides de Gizé"
+    },
+    "decoys": ["great-sphinx", "mont-saint-michel", "stonehenge"],
+    "file": "4bc2b5bc01c9.svg",
+    "id": "pyramids-of-giza",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Bunny", "Hare"],
+      "fr": ["Lièvre"],
+      "pt": ["Lebre"]
+    },
+    "answer": {
+      "en": "Rabbit",
+      "fr": "Lapin",
+      "pt": "Coelho"
+    },
+    "decoys": ["kangaroo", "squirrel", "owl"],
+    "file": "e381bfe77cd1.svg",
+    "id": "rabbit",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Rhino"],
+      "fr": ["Rhino"],
+      "pt": []
+    },
+    "answer": {
+      "en": "Rhinoceros",
+      "fr": "Rhinocéros",
+      "pt": "Rinoceronte"
+    },
+    "decoys": ["elephant", "stegosaurus", "giraffe"],
+    "file": "9e329346a8ac.svg",
+    "id": "rhinoceros",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Robin Hood"],
+      "pt": ["Robin Hood"]
+    },
+    "answer": {
+      "en": "Robin Hood",
+      "fr": "Robin des Bois",
+      "pt": "Robin dos Bosques"
+    },
+    "decoys": ["cupid", "don-quixote", "dracula"],
+    "file": "6889ff1f1e3e.svg",
+    "id": "robin-hood",
+    "kind": "character",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Sagrada Família",
+      "fr": "Sagrada Família",
+      "pt": "Sagrada Família"
+    },
+    "decoys": ["notre-dame", "saint-basils-cathedral", "eiffel-tower"],
+    "file": "7c3ad32e2f94.svg",
+    "id": "sagrada-familia",
+    "kind": "landmark",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [
+        "St Basil’s",
+        "Saint Basil’s",
+        "St Basil’s Cathedral",
+        "Saint Basil"
+      ],
+      "fr": ["Saint-Basile", "Basile-le-Bienheureux"],
+      "pt": ["São Basílio"]
+    },
+    "answer": {
+      "en": "Saint Basil’s Cathedral",
+      "fr": "Cathédrale Saint-Basile",
+      "pt": "Catedral de São Basílio"
+    },
+    "decoys": ["taj-mahal", "sagrada-familia", "eiffel-tower"],
+    "file": "7449be48d84a.svg",
+    "id": "saint-basils-cathedral",
+    "kind": "landmark",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Santa", "Father Christmas"],
+      "fr": ["Papa Noël"],
+      "pt": []
+    },
+    "answer": {
+      "en": "Santa Claus",
+      "fr": "Père Noël",
+      "pt": "Pai Natal"
+    },
+    "decoys": ["merlin", "pirate", "little-red-riding-hood"],
+    "file": "a8a8fd607211.svg",
+    "id": "santa-claus",
+    "kind": "character",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Scorpion",
+      "fr": "Scorpion",
+      "pt": "Escorpião"
+    },
+    "decoys": ["crab", "ant", "octopus"],
+    "file": "de8f8d0c5a7f.svg",
+    "id": "scorpion",
+    "kind": "animal",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Sea horse"],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Seahorse",
+      "fr": "Hippocampe",
+      "pt": "Cavalo-marinho"
+    },
+    "decoys": ["snail", "octopus", "shark"],
+    "file": "206e5b1c9f03.svg",
+    "id": "seahorse",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Shark",
+      "fr": "Requin",
+      "pt": "Tubarão"
+    },
+    "decoys": ["whale", "crocodile", "seahorse"],
+    "file": "a8268bd45574.svg",
+    "id": "shark",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Sherlock", "Holmes"],
+      "fr": ["Sherlock", "Holmes"],
+      "pt": ["Sherlock", "Holmes"]
+    },
+    "answer": {
+      "en": "Sherlock Holmes",
+      "fr": "Sherlock Holmes",
+      "pt": "Sherlock Holmes"
+    },
+    "decoys": ["pinocchio", "napoleon", "dracula"],
+    "file": "e833b8856c53.svg",
+    "id": "sherlock-holmes",
+    "kind": "character",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Limaçon"],
+      "pt": []
+    },
+    "answer": {
+      "en": "Snail",
+      "fr": "Escargot",
+      "pt": "Caracol"
+    },
+    "decoys": ["turtle", "octopus", "seahorse"],
+    "file": "7a1dc85a2e76.svg",
+    "id": "snail",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Space Needle",
+      "fr": "Space Needle",
+      "pt": "Space Needle"
+    },
+    "decoys": ["cn-tower", "atomium", "eiffel-tower"],
+    "file": "ef96fc632b82.svg",
+    "id": "space-needle",
+    "kind": "landmark",
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Squirrel",
+      "fr": "Écureuil",
+      "pt": "Esquilo"
+    },
+    "decoys": ["rabbit", "kangaroo", "owl"],
+    "file": "56df721a4cbe.svg",
+    "id": "squirrel",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Lady Liberty"],
+      "fr": ["La Liberté éclairant le monde"],
+      "pt": []
+    },
+    "answer": {
+      "en": "Statue of Liberty",
+      "fr": "Statue de la Liberté",
+      "pt": "Estátua da Liberdade"
+    },
+    "decoys": ["christ-the-redeemer", "moai", "great-sphinx"],
+    "file": "483118efb85d.svg",
+    "id": "statue-of-liberty",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Stegosaurus",
+      "fr": "Stégosaure",
+      "pt": "Estegossauro"
+    },
+    "decoys": ["t-rex", "crocodile", "rhinoceros"],
+    "file": "ce8786e6e93c.svg",
+    "id": "stegosaurus",
+    "kind": "animal",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Stonehenge",
+      "fr": "Stonehenge",
+      "pt": "Stonehenge"
+    },
+    "decoys": ["parthenon", "brandenburg-gate", "moai"],
+    "file": "14c5865b48c8.svg",
+    "id": "stonehenge",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Swan",
+      "fr": "Cygne",
+      "pt": "Cisne"
+    },
+    "decoys": ["flamingo", "ostrich", "penguin"],
+    "file": "58a3a0c92ab8.svg",
+    "id": "swan",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Opera House"],
+      "fr": ["Opera House", "Sydney Opera House"],
+      "pt": ["Sydney Opera House", "Opera House"]
+    },
+    "answer": {
+      "en": "Sydney Opera House",
+      "fr": "Opéra de Sydney",
+      "pt": "Ópera de Sydney"
+    },
+    "decoys": ["atomium", "golden-gate-bridge", "mont-saint-michel"],
+    "file": "96ceec0f5279.svg",
+    "id": "sydney-opera-house",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["T-rex", "Tyrannosaurus rex"],
+      "fr": ["T-rex", "Tyrannosaurus"],
+      "pt": ["T-rex", "Tiranossauro rex"]
+    },
+    "answer": {
+      "en": "Tyrannosaurus",
+      "fr": "Tyrannosaure",
+      "pt": "Tiranossauro"
+    },
+    "decoys": ["stegosaurus", "kangaroo", "crocodile"],
+    "file": "5ff63f0af193.svg",
+    "id": "t-rex",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": ["Taj"],
+      "fr": ["Taj"],
+      "pt": ["Taj"]
+    },
+    "answer": {
+      "en": "Taj Mahal",
+      "fr": "Taj Mahal",
+      "pt": "Taj Mahal"
+    },
+    "decoys": ["saint-basils-cathedral", "notre-dame", "sagrada-familia"],
+    "file": "657beac589ac.svg",
+    "id": "taj-mahal",
+    "kind": "landmark",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Tower Bridge",
+      "fr": "Tower Bridge",
+      "pt": "Tower Bridge"
+    },
+    "decoys": ["golden-gate-bridge", "big-ben", "notre-dame"],
+    "file": "df6cca9f2c84.svg",
+    "id": "tower-bridge",
+    "kind": "landmark",
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": ["Tortoise"],
+      "fr": [],
+      "pt": ["Cágado"]
+    },
+    "answer": {
+      "en": "Turtle",
+      "fr": "Tortue",
+      "pt": "Tartaruga"
+    },
+    "decoys": ["snail", "crab", "elephant"],
+    "file": "ac4c5275d2cd.svg",
+    "id": "turtle",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Whale",
+      "fr": "Baleine",
+      "pt": "Baleia"
+    },
+    "decoys": ["shark", "crocodile", "seahorse"],
+    "file": "a63768e81616.svg",
+    "id": "whale",
+    "kind": "animal",
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Witch",
+      "fr": "Sorcière",
+      "pt": "Bruxa"
+    },
+    "decoys": ["merlin", "grim-reaper", "little-red-riding-hood"],
+    "file": "a5d0811b3485.svg",
+    "id": "witch",
+    "kind": "character",
+    "tier": "easy"
+  }
+]

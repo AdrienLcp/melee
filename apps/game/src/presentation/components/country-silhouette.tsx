@@ -17,7 +17,8 @@ type CountrySilhouetteProps = {
 }
 
 /**
- * A country's outline printed in the card's ink, square like every file is
+ * A country's outline — or, in the quiz, a landmark, character or animal
+ * drawn by hand — printed in the card's ink, square like every file is
  * drawn. The file is a mask, so the outline takes the palette's ink rather
  * than the black it was drawn in. The caller sizes it through
  * `--prompt-picture-height`.

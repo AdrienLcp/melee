@@ -17,6 +17,13 @@ one part.
   already were. A typed line counts as one last try after the ones sent; a
   blank field is no answer. Protocol 82: `player.lean` carries `move`,
   `number`, `typed` and `word`.
+- `[Server]` **Silhouettes beyond the map.** The quiz's _Silhouettes_ rubric
+  now also deals 27 landmarks (the Eiffel Tower, the Colosseum, the Sydney
+  Opera House…), 14 characters of folklore, literature and history (Sherlock
+  Holmes, Pinocchio, Napoléon, Santa Claus…) and 30 animals, each drawn by
+  hand, asked with its own prompt (_Quel monument a cette silhouette ?_) and
+  set beside three drawings of its kind. Countries, landmarks, characters
+  and animals come up in equal shares.
 - `[Shared]` **Change game without closing the room.** The console's menu
   offers _Changer de partie_ while a game is on, a round in play included:
   asked twice, it goes back to the lobby with every seat kept, the scores at

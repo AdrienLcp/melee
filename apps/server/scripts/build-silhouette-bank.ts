@@ -22,6 +22,7 @@ import { contentTiers } from '@melee/core/round/difficulty-draw'
 import { countryGeometryOf } from '../src/infrastructure/map/world-atlas'
 import { orStop, readJsonFile } from './json-file'
 import { outlineMeasureOf } from './outline-measure'
+import { writeSilhouetteDrawings } from './silhouette-drawings'
 
 /**
  * Writes the silhouettes rubric's two halves from the atlas's 1:50m outlines:
@@ -290,6 +291,7 @@ const main = async () => {
   }
 
   await writeFile(BANK_PATH, `${JSON.stringify(rows, null, 2)}\n`, 'utf8')
+  await writeSilhouetteDrawings()
   console.info(
     `${rows.length} silhouettes of ${flags.length} flags, ${rows.filter((row) => row.tier === 'easy').length} easy`
   )
