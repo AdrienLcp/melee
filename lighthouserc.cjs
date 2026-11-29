@@ -43,10 +43,11 @@ module.exports = {
             // A scanned QR code on a mid-range phone over a venue's Wi-Fi,
             // with the table waiting: set just above the 327 kB measured on
             // 18/11/2026, the name form and the menu, and below the front
-            // doors'.
+            // doors'. Raised to 345 kB on 29/11/2026 for each game's rules,
+            // which ride the English dictionary every screen loads (340.1 kB).
             'resource-summary:script:size': [
               'error',
-              { maxNumericValue: 340_000 }
+              { maxNumericValue: 345_000 }
             ]
           },
           matchingUrlPattern: '/PLAY/'
