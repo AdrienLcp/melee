@@ -163,7 +163,18 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'A country, a capital or a city of France or Portugal comes up, and everyone puts a pawn down on a map they zoom with their fingers: on it scores in full, off it is paid by the kilometre. At the reveal, every pawn draws its line to the place. Or the other way round: the map lights a place up, and the table names it.'
+        'A country, a capital or a city of France or Portugal comes up, and everyone puts a pawn down on a map they zoom with their fingers: on it scores in full, off it is paid by the kilometre. At the reveal, every pawn draws its line to the place. Or the other way round: the map lights a place up, and the table names it.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'A place comes up on every screen: a country, a capital, or a city in France or Portugal.',
+        points:
+          'A pawn inside the place scores the full 100. Outside, it is paid by the kilometre to the border, less and less, so a near miss still scores. The closer pawn always earns more, and speed only splits perfect answers.',
+        second:
+          'Everyone puts a pawn on a map they can zoom into, where they think the place is.',
+        third:
+          'At the answer, every pawn draws its line to the real place, and the whole table sees who was closest. The other way round, the map lights up a place and everyone names it.'
+      }
     },
     map: {
       hint: 'Zoom in, then put your pawn down on it',
@@ -256,7 +267,18 @@ export const EN_DICTIONARY = defineDictionary({
     grid: 'The answers',
     home: {
       description:
-        'A theme comes up — Quentin Tarantino’s films, the countries bordering France — and four answers hide behind it — up to nine if you like — the less obvious paying more. Everyone fires answers from their own screen, as many as they like. Hidden with them is one black word: an answer that sounds right and is not, and whoever lands on it loses the round.'
+        'A theme comes up — Quentin Tarantino’s films, the countries bordering France — and four answers hide behind it — up to nine if you like — the less obvious paying more. Everyone fires answers from their own screen, as many as they like. Hidden with them is one black word: an answer that sounds right and is not, and whoever lands on it loses the round.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'A theme comes up, such as Quentin Tarantino’s films or the countries bordering France. Behind it hide four answers, or anywhere from three to nine, and one black word.',
+        points:
+          'A full grid is worth 100 points. A rare answer weighs three times an obvious one, and an answer nobody else found counts double. Landing on the black word scores nothing for the round.',
+        second:
+          'Everyone fires answers from their own screen, as many as they like. The black word sounds right and is not: land on it and you lose the round.',
+        third:
+          'The answer turns over every hidden square, the black word with them. Teams can also play it out loud: one team speaks while a player from another ticks the answers.'
+      }
     },
     lone: {
       doubled: '×2',
@@ -399,7 +421,18 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Three notes are sometimes enough, and the whole table is already hunting. Title, artist, or both: the quickest to know takes the round.'
+        'Three notes are sometimes enough, and the whole table is already hunting. Title, artist, or both: the quickest to know takes the round.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'A 30-second extract plays on the screen that carries the table’s sound. The host picks where the music comes from: the charts, the decades, film scores, the classics or any Deezer playlist.',
+        points:
+          'The title or the artist alone is worth 40 points, both together the round’s full 100. Being right comes first: speed only pays the last tenth, enough to split two players who both knew. The host can switch speed off for a table of children and grandparents.',
+        second:
+          'Everyone answers on their own screen: type the title and the artist, pick from four suggestions, or buzz and say it out loud for the host to judge. For a film score, name the film.',
+        third:
+          'Then the answer goes up with the cover, the title and the artist, and the board moves on. Played as a flash, the track plays for a second or two and you answer in silence.'
+      }
     },
     listening: 'Listening…',
     name: 'Blind test',
@@ -547,7 +580,18 @@ export const EN_DICTIONARY = defineDictionary({
     clearLockouts: 'Let everyone back in',
     home: {
       description:
-        'You bring the questions — a charade, a quiz off a sheet of paper, a lesson, whatever the table is up for. Only one thing gets settled here: who was in first. And that is never in doubt.'
+        'You bring the questions — a charade, a quiz off a sheet of paper, a lesson, whatever the table is up for. Only one thing gets settled here: who was in first. And that is never in doubt.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'The host brings the content: a charade, a quiz off a sheet of paper, a lesson, a game of their own. Here there is only the buzzer.',
+        points:
+          'A right answer takes the round’s 100 points. The round has no clock, since the host sets the pace, and the board keeps everyone’s score.',
+        second:
+          'Everyone’s screen becomes a buzzer. Who was first is settled the moment the presses arrive, so there is nothing to argue about.',
+        third:
+          'Whoever has the floor answers out loud, and the host says right or wrong. The host decides whether a wrong answer sits out the rest of the round, and can reopen the race.'
+      }
     },
     lockout: 'A wrong answer sits you out',
     name: 'Buzzer',
@@ -576,7 +620,18 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Cut a vegetable into two halves of the same weight, stack the most raclette potatoes: the challenge is played at the table, away from every screen. The host puts it up on the wall, says who came first, second and third, and the points land on the board like any round’s.'
+        'Cut a vegetable into two halves of the same weight, stack the most raclette potatoes: the challenge is played at the table, away from every screen. The host puts it up on the wall, says who came first, second and third, and the points land on the board like any round’s.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'The host puts a challenge up on the screen everyone sees, typed in or drawn from a list: cut a vegetable into two halves of the same weight, stack the most raclette potatoes.',
+        points:
+          'First place takes 100 points, second two thirds of that, third one third. In teams, the host places the teams. A challenge slots into a line-up between any other games.',
+        second:
+          'The table plays it for real, away from every screen. Everyone watches, cheers and argues.',
+        third:
+          'The host says who came first, second and third, and the points land on the board like any other round’s.'
+      }
     },
     line: {
       aloud: 'Left empty, you say it aloud.',
@@ -767,7 +822,17 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'A question whose answer is a number — how many people live in Japan, how high is Mont Blanc, what a PlayStation 5 cost at launch — and everyone types an estimate. Nobody has to know: the closer, the more it pays, and the reveal lines every guess up against the truth. Or two at once — two cities, two rivers — and all it takes is saying which one is bigger.'
+        'A question whose answer is a number — how many people live in Japan, how high is Mont Blanc, what a PlayStation 5 cost at launch — and everyone types an estimate. Nobody has to know: the closer, the more it pays, and the reveal lines every guess up against the truth. Or two at once — two cities, two rivers — and all it takes is saying which one is bigger.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'A question whose answer is a number comes up: how many people live in Japan, how high Mont Blanc is, what a PlayStation 5 cost at launch.',
+        points:
+          'The exact figure is worth 100 points, and the further off, the less it pays, as a proportion, so missing by half weighs the same on a population as on a height. Three times too high or too low scores nothing. In Higher or lower, every right pick scores.',
+        second: 'Everyone types an estimate. Nobody has to know.',
+        third:
+          'The answer lines every guess up against the true figure. Higher or lower is played from the same box: two cities, two rivers, and all you say is which one is bigger.'
+      }
     },
     line: {
       divided: '÷{factor}',
@@ -845,7 +910,18 @@ export const EN_DICTIONARY = defineDictionary({
     clueDuration: 'Time per clue',
     home: {
       description:
-        'A country, a person, a film, a character, an animal or a landmark hides behind five clues, from the hardest to the most obvious. The whole table climbs the ladder a clue at a time, one answer a clue. Find it on the first and it pays the most; wait for the last and it pays the least.'
+        'A country, a person, a film, a character, an animal or a landmark hides behind five clues, from the hardest to the most obvious. The whole table climbs the ladder a clue at a time, one answer a clue. Find it on the first and it pays the most; wait for the last and it pays the least.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'Something is hidden: a country, a person, a character, a film, an animal or a landmark.',
+        points:
+          'Found on the first clue it pays 100 points, then 80, 60, 40 and 20. Players who find it on the same clue are split by speed, but the slowest on one clue still beats the quickest on the next.',
+        second:
+          'Five clues open one after another on every screen, from the hardest to the most obvious. You get one answer per clue.',
+        third:
+          'A wrong answer only costs you that clue: wait for the next one and try again.'
+      }
     },
     kind: {
       cities: 'Cities',
@@ -879,6 +955,16 @@ export const EN_DICTIONARY = defineDictionary({
       lockedUntil: 'Wrong. You buzz again on clue {index:number}',
       out: 'Out: wrong pick'
     }
+  },
+  /** What every game’s own page says around that game’s rules. */
+  gamePage: {
+    howToPlay: 'How to play',
+    needs: 'What you need',
+    needsText:
+      'One screen everyone can see shows the game and its QR code: a TV, a laptop or a projector. Everyone else joins from whatever they have to hand, a phone, a tablet or a computer, by scanning the QR code or typing the four-character code. Nothing to install and no account to create. Up to 24 players, on their own or in teams, and the host can take a seat and play too.',
+    otherGames: 'The other games',
+    points: 'Points',
+    round: 'A round, step by step'
   },
   higherlower: {
     answer: {
@@ -931,6 +1017,8 @@ export const EN_DICTIONARY = defineDictionary({
   home: {
     /** The press that ticks every game of one family, or unticks them once all are. */
     allOfFamily: 'All',
+    /** Over the links to every game’s own page, at the foot of the front door. */
+    everyGame: 'The rules of every game',
     /** The rows the shelf groups its games into. */
     families: {
       culture: 'Culture',
@@ -1518,7 +1606,16 @@ export const EN_DICTIONARY = defineDictionary({
     hint: 'One press, when you think you are there. Nothing will move until the end.',
     home: {
       description:
-        'The wall gives a number of seconds, then every screen goes still: no clock, nothing that moves. Count in your head and press once when you think you are there — the closer you stop, the more you score. The table is welcome to put you off out loud.'
+        'The wall gives a number of seconds, then every screen goes still: no clock, nothing that moves. Count in your head and press once when you think you are there — the closer you stop, the more you score. The table is welcome to put you off out loud.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first: 'A number of seconds comes up: count them in your head.',
+        points:
+          'On the dot is worth 100 points, falling to nothing a quarter of the target away, early or late alike. One press, no second chance.',
+        second:
+          'Every screen goes still: no clock, nothing moving. Press once when you think you are there. The table is welcome to put you off out loud.',
+        third: 'The answer shows how far off each press landed, early or late.'
+      }
     },
     name: 'Inner clock',
     nobody: 'Nobody pressed',
@@ -1736,7 +1833,17 @@ export const EN_DICTIONARY = defineDictionary({
     erase: 'Erase',
     home: {
       description:
-        'Nine letters go up on every screen. Everyone types the longest word they can make from them, each letter used once, as many words as they like: only the longest counts. The room sees how long everyone’s word is, never the word, until the reveal names the longest the draw held.'
+        'Nine letters go up on every screen. Everyone types the longest word they can make from them, each letter used once, as many words as they like: only the longest counts. The room sees how long everyone’s word is, never the word, until the reveal names the longest the draw held.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first: 'Nine letters go up on every screen.',
+        points:
+          'A word as long as the longest possible takes the full 100 points. A shorter one is paid by its length against that best, so a hard draw is not a lost round.',
+        second:
+          'Everyone types the longest word they can make from them, each letter used once. Try as many words as you like: only your longest counts.',
+        third:
+          'The screen everyone sees shows how long each word is, never the word, until the answer names the longest word the draw held.'
+      }
     },
     kept: ', the word kept',
     language: 'Words in',
@@ -1780,7 +1887,17 @@ export const EN_DICTIONARY = defineDictionary({
     hint: 'Tap a tile, a sign, then another tile.',
     home: {
       description:
-        'Six number tiles and a target go up on every screen. Everyone merges the tiles two at a time — add, subtract, multiply, divide — towards the target, as many calculations as they like: only the nearest counts. The room sees everyone’s number, never how they made it, until the reveal shows the shortest way the tiles allowed.'
+        'Six number tiles and a target go up on every screen. Everyone merges the tiles two at a time — add, subtract, multiply, divide — towards the target, as many calculations as they like: only the nearest counts. The room sees everyone’s number, never how they made it, until the reveal shows the shortest way the tiles allowed.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first: 'Six number tiles and a target go up on every screen.',
+        points:
+          'Hitting the target exactly pays the full 100 points. Each unit away takes a tenth off, and ten away scores nothing. Only an exact hit races the clock for the last tenth.',
+        second:
+          'Everyone merges the tiles two at a time, adding, subtracting, multiplying or dividing, to get as close to the target as they can. Only your nearest result counts.',
+        third:
+          'The screen everyone sees shows each player’s number, never how they got there, until the answer writes out the shortest way the tiles allowed.'
+      }
     },
     kept: ', the calculation kept',
     made: ', a calculated tile',
@@ -1842,7 +1959,18 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'A false equation drawn in matches — or a number to make as big, or as small, as one match allows. Everyone picks a match up on their own screen and lays it somewhere else: the answer pays most, the next best numbers a little less. Or play it aloud: first to buzz says which match moves and where, and the host says right or wrong. Every puzzle is dealt fresh, so the game never runs out, and every one has an answer.'
+        'A false equation drawn in matches — or a number to make as big, or as small, as one match allows. Everyone picks a match up on their own screen and lays it somewhere else: the answer pays most, the next best numbers a little less. Or play it aloud: first to buzz says which match moves and where, and the host says right or wrong. Every puzzle is dealt fresh, so the game never runs out, and every one has an answer.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'A false equation drawn in matches comes up, or a number to make as big, or as small, as one move allows.',
+        points:
+          'The right answer pays the full 100 points, and the next two best numbers still score. Only a perfect move races the clock for the last tenth.',
+        second:
+          'Everyone picks up a match on their own screen and lays it somewhere else, until the equation is true or the number is the best they can find.',
+        third:
+          'Or play it out loud: first to buzz says which match moves and where, and the host says right or wrong. Every puzzle is dealt fresh, and every one has an answer.'
+      }
     },
     move: {
       groove:
@@ -1961,7 +2089,17 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'A line goes up — who is most likely to talk to their plants? — and everyone votes for one of the people at the table, themselves included. Nobody sees a vote until the reveal, which shows who voted for whom, and everyone who voted with the table scores.'
+        'A line goes up — who is most likely to talk to their plants? — and everyone votes for one of the people at the table, themselves included. Nobody sees a vote until the reveal, which shows who voted for whom, and everyone who voted with the table scores.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'A line goes up about the people at the table: who is most likely to talk to their plants?',
+        points:
+          'Everyone who voted with the table, for the person with the most votes, scores 100 points. When every vote goes somewhere different, the table chose nobody.',
+        second:
+          'Everyone votes for one person at the table, themselves included. Nobody sees a vote before the answer.',
+        third: 'The answer shows who voted for whom, and who the table chose.'
+      }
     },
     name: 'Most likely',
     own: {
@@ -2006,7 +2144,18 @@ export const EN_DICTIONARY = defineDictionary({
     grid: 'Your tries',
     home: {
       description:
-        'A word is hidden, its first letter and its length on every screen. Six tries each to find it, every letter coloured: in place, elsewhere in the word, or not in it. The table sees every grid in colours, never the letters.'
+        'A word is hidden, its first letter and its length on every screen. Six tries each to find it, every letter coloured: in place, elsewhere in the word, or not in it. The table sees every grid in colours, never the letters.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'A word is hidden. Every screen shows its first letter and its length.',
+        points:
+          'Finding the word on the first or second try pays the full 100 points. Each try after that pays less, and a word never found scores nothing. The table plays in one language at a time.',
+        second:
+          'Everyone has six tries. After each one, every letter is coloured: in the right place, elsewhere in the word, or not in it.',
+        third:
+          'The screen everyone sees shows each player’s grid in colours, never the letters, so the table follows the race without spoiling it.'
+      }
     },
     keyboard: {
       erase: 'Erase',
@@ -2173,7 +2322,18 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'A letter comes up and every screen gets the same sheet — a country, an animal, a first name — to fill with words starting with it. The first to fill theirs can call stop. Then the room votes on each category, and a word nobody else wrote pays double.'
+        'A letter comes up and every screen gets the same sheet — a country, an animal, a first name — to fill with words starting with it. The first to fill theirs can call stop. Then the room votes on each category, and a word nobody else wrote pays double.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'A letter comes up, and every screen gets the same sheet of categories: a country, an animal, a first name, and more.',
+        points:
+          'The sheet is worth 100 points, shared between its categories. A word nobody else wrote takes the whole share, and a word someone else wrote too takes half. The classic pen-and-paper game, without the pen or the paper.',
+        second:
+          'Everyone fills their own sheet with words starting with that letter. The first to finish can call stop.',
+        third:
+          'Then the table votes, category by category, on which words count.'
+      }
     },
     host: {
       callStop: 'Call stop',
@@ -2395,7 +2555,18 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'History, science, sport, and questions nobody sees coming. Everyone answers at once, and the fastest right answer takes the round.'
+        'History, science, sport, and questions nobody sees coming. Everyone answers at once, and the fastest right answer takes the round.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'A question comes up on every screen: history, geography, science, arts, film and TV, sport, video games, everyday life. Some rubrics show a flag, a country’s outline, a capital to find or a title written in emojis.',
+        points:
+          'A right answer is worth up to 100 points, typed or picked alike. Nine tenths pay for being right and the last tenth for being quick, so the fastest right answer takes the most. A wrong one scores nothing. The questions come in English, French and Portuguese.',
+        second:
+          'Everyone answers at once, picking one of four choices or typing the answer. In buzzer mode, the first to buzz answers out loud and the host says whether it is right.',
+        third:
+          'The answer goes up for the whole table, then the next question comes. A kids’ rubric lets a ten-year-old play beside the adults.'
+      }
     },
     language: 'Question language',
     name: 'Quiz',
@@ -2474,7 +2645,17 @@ export const EN_DICTIONARY = defineDictionary({
     hold: 'Press before it changes and you sit the round out.',
     home: {
       description:
-        'Nothing to know and nothing to say. The screen holds still, then it changes — and the three quickest score, the first the most. Go before it changes and you watch that one from the bench. Or nine lights, one lit at a time: twenty seconds to hit as many as your hands can.'
+        'Nothing to know and nothing to say. The screen holds still, then it changes — and the three quickest score, the first the most. Go before it changes and you watch that one from the bench. Or nine lights, one lit at a time: twenty seconds to hit as many as your hands can.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'Every screen shows one colour and holds still. Nothing to know and nothing to answer: you wait.',
+        points:
+          'The three quickest score: 100 points for the fastest, then 60 and 30. Lights is played from the same box: nine lights, one lit at a time, twenty seconds to hit as many as you can, and a trap that freezes your board for a second. The most hits takes the full 100.',
+        second: 'Then the screen changes colour. Press as fast as you can.',
+        third:
+          'Press before it changes and it is a false start: you watch the rest of the round from the bench.'
+      }
     },
     landed: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} player in', other: '{?} players in' } }
@@ -2647,7 +2828,18 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Numbered things to guess — cups to taste, photos, prices — and everyone writes on a sheet nobody else can see, in any order they like. Then the host marks the papers one number at a time, and every answer they accept earns its share of the sheet’s 100 points.'
+        'Numbered things to guess — cups to taste, photos, prices — and everyone writes on a sheet nobody else can see, in any order they like. Then the host marks the papers one number at a time, and every answer they accept earns its share of the sheet’s 100 points.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'The host prepares numbered things to guess: cups to taste, photos, prices, questions read out from a sheet of paper. Everyone gets a sheet on their own screen.',
+        points:
+          'A sheet is one round worth 100 points, shared between its numbers, and every answer the host accepts earns its number’s share. No clock and no race, so take your time.',
+        second:
+          'Everyone writes on their own sheet, in any order, and nobody else sees it. When the table is done, the host collects the sheets.',
+        third:
+          'On the screen everyone sees, the host marks one number at a time, everyone’s answers side by side, accepting or refusing each one.'
+      }
     },
     item: 'No. {index:number}',
     itemOf: 'No. {index:number} of {count:number}',
@@ -2737,7 +2929,17 @@ export const EN_DICTIONARY = defineDictionary({
     hidden: 'Gone. Rebuild it from memory.',
     home: {
       description:
-        'A colour comes up on every screen — a dusty teal, a warm ochre — for a few seconds, then hides. Everyone rebuilds it on their own screen, and the reveal lays every guess beside the real one, nearest first. Spot on pays the most, and close still scores.'
+        'A colour comes up on every screen — a dusty teal, a warm ochre — for a few seconds, then hides. Everyone rebuilds it on their own screen, and the reveal lays every guess beside the real one, nearest first. Spot on pays the most, and close still scores.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'A colour comes up on every screen, a dusty teal or a warm ochre, for a few seconds, then hides.',
+        points:
+          'The exact colour is worth 100 points, and less the further off you land, so close still scores. Nothing to know, only an eye and a memory.',
+        second: 'Everyone rebuilds it from memory on their own screen.',
+        third:
+          'The answer lays every guess beside the real colour, nearest first.'
+      }
     },
     name: 'Shades',
     play: 'Play Shades',
@@ -2876,7 +3078,18 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'A prompt goes up on every screen — a red fruit, something you find in a fridge — and everyone writes the first thing that comes to mind, once, before the clock runs out. Nobody sees a word until the reveal turns the answers over, from the lone ones up to the biggest crowd, and each answer is paid by how many of the others wrote it too.'
+        'A prompt goes up on every screen — a red fruit, something you find in a fridge — and everyone writes the first thing that comes to mind, once, before the clock runs out. Nobody sees a word until the reveal turns the answers over, from the lone ones up to the biggest crowd, and each answer is paid by how many of the others wrote it too.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'A prompt goes up on every screen: a red fruit, something you find in a fridge.',
+        points:
+          'Each answer is paid by how many of the others wrote it too. If everyone else wrote your word, you take the full 100 points; alone, you score nothing. Think like the table, not like yourself.',
+        second:
+          'Everyone writes one word, the first that comes to mind, before the clock runs out.',
+        third:
+          'The answer turns the words over, from the lone ones up to the biggest crowd. The host can merge two answers that mean the same thing, like fridge and refrigerator.'
+      }
     },
     language: 'Prompts in',
     name: 'Great minds',
@@ -2942,7 +3155,18 @@ export const EN_DICTIONARY = defineDictionary({
     duration: 'Time per round',
     home: {
       description:
-        'Five events come up at once — the first steps on the Moon, the fall of the Berlin Wall, the first iPhone, a World Cup final. Everyone puts them in order, earliest first, and the years come out at the reveal. All five right pays the most, and one pair the wrong way round still scores.'
+        'Five events come up at once — the first steps on the Moon, the fall of the Berlin Wall, the first iPhone, a World Cup final. Everyone puts them in order, earliest first, and the years come out at the reveal. All five right pays the most, and one pair the wrong way round still scores.',
+      /** A round of it in three steps and what it pays, on the game’s own page. */
+      rules: {
+        first:
+          'Five dated events come up at once: the first steps on the Moon, the fall of the Berlin Wall, the first iPhone, a World Cup final.',
+        points:
+          'All five in order is worth 100 points. One pair the wrong way round still scores, while an order only half right, no better than chance, scores nothing. Speed only splits perfect orders.',
+        second:
+          'Everyone puts them in order on their own screen, earliest first. The years stay hidden.',
+        third:
+          'The answer brings the years out and shows the true order beside everyone’s.'
+      }
     },
     name: 'Before & after',
     play: 'Play Before & after',

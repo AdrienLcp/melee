@@ -40,6 +40,12 @@
     <title></title>
     <meta content="" name="description" />
     <!--
+      The shell answers every URL no document is written for — a room, a
+      pairing code, a typo — with a 200, so it keeps them all out of an index.
+      Each prerendered document drops this tag.
+    -->
+    <meta content="noindex" name="robots" />
+    <!--
       Absolute, because most scrapers refuse to resolve a relative one. Both
       this and `og:url` are the deployment's origin: they change the day a
       custom domain does, and nothing else in the app hardcodes a host.

@@ -3,6 +3,12 @@ import { z } from 'zod'
 /** Written by the game's build, beside the documents it lists. */
 export const PRERENDER_MANIFEST = 'prerendered.json'
 
+/**
+ * Where the asset server answers the root's own document, `root.html` with its
+ * extension dropped the way it serves every page.
+ */
+export const ROOT_DOCUMENT = '/root'
+
 export const prerenderManifestSchema = z.array(
   z.object({ file: z.string(), url: z.string() })
 )

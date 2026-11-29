@@ -1,0 +1,48 @@
+// Side-effect module: the component's rules, in the components layer.
+
+@use '../../presentation/styles/typography'
+
+@layer components
+  // Every box's name on one printed list, as the back of a box lists the
+  // rest of the collection: a chip of each spine and its name, underlined.
+  .game-index
+    display: grid
+    gap: var(--space-s)
+    min-width: 0
+
+    .index-title
+      @include typography.title
+
+      align-items: center
+      display: flex
+      gap: var(--space-s)
+
+      &::after
+        border-top: var(--hairline)
+        content: ''
+        flex: 1 1 0
+        min-width: var(--space-m)
+
+    .index-list
+      display: grid
+      gap: 0 var(--space-m)
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr))
+      list-style: none
+      margin: 0
+      padding: 0
+
+      > li
+        display: flex
+        min-width: 0
+
+      .link
+        justify-content: start
+        min-height: var(--target)
+        white-space: normal
+
+    .index-spine
+      background: var(--spine)
+      border-radius: var(--radius-xs)
+      flex: none
+      height: 0.75rem
+      width: 0.75rem

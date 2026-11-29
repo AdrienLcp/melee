@@ -49,8 +49,8 @@ const firstShelfIndexOf = (family: ShelfFamily): number =>
  * the next press landing on another game.
  *
  * A spine is a toggle and not a link to the game's own page: that page is for
- * the visitor arriving from a search or a group chat, and the sitemap is what
- * hands it to a crawler.
+ * the visitor arriving from a search or a group chat, and the list of every
+ * game's rules under the shelf is what links to it.
  */
 export const GameShelf: React.FC<GameShelfProps> = ({
   door,

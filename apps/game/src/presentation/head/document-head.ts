@@ -14,9 +14,12 @@ export type IndexedPage =
   | ShelvedGame
 
 export type PageHead = {
-  /** The search snippet, and the line a link unfurls with in a group chat. */
+  /**
+   * The search snippet, and the line a link unfurls with in a group chat. At
+   * most 155 characters: a search result cuts the rest.
+   */
   description: string
-  /** The browser tab, the search result, the unfurl. */
+  /** The browser tab, the search result, the unfurl. At most 60 characters, for the same reason. */
   title: string
 }
 
@@ -37,32 +40,32 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
   en: {
     assistant: {
       description:
-        'Connect Claude or another AI assistant to Mêlée in three steps, describe the table in your own words, and open the line-up it puts together, every game chosen and ready to play.',
+        'Connect Claude or another AI assistant to Mêlée in three steps, describe your table in your own words and open the line-up it builds, ready to play.',
       title: 'Plan with an assistant — Mêlée'
     },
     atlas: {
       description:
-        'A place comes up and everyone puts a pawn on the map, from their own screen — or the map lights a place up and everyone names it. On it scores in full, off it is paid by the kilometre, and the reveal draws every pawn its line. Scan the QR code and play — no install, no account.',
+        'A map game for the whole room: drop a pin on the map from your own screen, or name the place it lights up. Paid by the kilometre. No install, no account.',
       title: 'Atlas — Mêlée'
     },
     blacksquare: {
       description:
-        'A theme comes up and up to nine answers hide behind it, the less obvious paying more. Everyone fires answers from their own screen, as many as they like — and one answer that sounds right is the black word that costs the round. Scan the QR code and play — no install, no account.',
+        'A theme hides up to nine answers, the less obvious paying more, and one black word costs you the round. Scan the QR code and play, no install, no account.',
       title: 'Black square — Mêlée'
     },
     blindtest: {
       description:
-        'One screen plays the track and everyone else buzzes from whatever screen they have to hand. First to name the title and the artist takes the points. Scan the QR code and play — no install, no account.',
+        'A blind test for the whole room: one screen plays the track, everyone buzzes from their own. First to name title and artist scores. No install, no account.',
       title: 'Blind test — Mêlée'
     },
     buzzer: {
       description:
-        'A buzzer for the whole room and nothing else: you bring the charade, the quiz on paper or the lesson, and the screen settles who was first. Every buzz is stamped by the server, so the race cannot be argued with.',
+        'An online buzzer for the whole room: bring the charade or the paper quiz, and the server stamps every buzz to settle who was first. No install, no account.',
       title: 'Buzzer — Mêlée'
     },
     challenge: {
       description:
-        'A challenge played at the table, away from every screen: the wall shows what it is, the host says who came first, second and third, and the points land on the board with every other round played.',
+        'Challenges played at the table, away from the screens: the big screen shows the challenge, the host names the top three, and the points go on the board.',
       title: 'Challenge — Mêlée'
     },
     credits: {
@@ -72,27 +75,27 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     estimate: {
       description:
-        'A question whose answer is a number — how many people live in Japan, how high is Mont Blanc, how long is the Loire — and the whole room types an estimate on their own screens. Nobody has to know: the closest three score, and the reveal lines every guess up against the truth. Scan the QR code and play — no install, no account.',
+        'A number-guessing party game: how many people live in Japan, how high is Mont Blanc? Everyone types a guess, the closest score. No install, no account.',
       title: 'Close enough — Mêlée'
     },
     fiveclues: {
       description:
-        'A country is hidden behind five clues, from the vaguest to the most obvious — its size, its region, its outline, three of its cities, then its flag and capital — and the whole room climbs the ladder a clue at a time on their own screens. Find it on the first clue for the most points, wait for the flag and it pays the least. Scan the QR code and play — no install, no account.',
+        'Guess the country from five clues, vaguest first: its size, region, outline, cities, then flag and capital. The sooner you find it, the more it pays.',
       title: 'Five clues — Mêlée'
     },
     higherlower: {
       description:
-        'Two cities, two rivers, two mountains: which one has more people, which is longer, which is higher? Five pairs on everyone’s own screen, one pick each, and the reveal puts all ten numbers up at once. Scan the QR code and play — no install, no account.',
+        'Higher or lower: two cities, two rivers, two mountains, which is bigger? Five pairs on your screen, every number at the reveal. No install, no account.',
       title: 'Higher or lower — Mêlée'
     },
     home: {
       description:
-        'One screen runs the game, everyone joins by scanning a QR code or typing the room code — no install, no account. A whole evening of party games in the same room: blind test, quiz, categories, a map to point at, a timeline to put in order, guesses at a number, and more.',
+        'Party games for the whole room: blind test, quiz, categories, map, timeline and more. One screen hosts, everyone joins by QR code. No install, no account.',
       title: 'Mêlée — party games for one screen and the whole room'
     },
     innerclock: {
       description:
-        'The wall gives a number of seconds, then every screen goes still: no clock, nothing that moves. Everyone counts in their head and presses once, and the closest to the count takes the most points.',
+        'Count the seconds in your head: the big screen gives a number, every screen goes still, you press once. Closest to the count wins. No install, no account.',
       title: 'Inner clock — Mêlée'
     },
     legal: {
@@ -102,99 +105,99 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     lights: {
       description:
-        'Nine lights on everyone’s own screen, one lit at a time: hit it and the next one lights somewhere else. Twenty seconds to hit as many as your hands can, a trap now and then that darkens your board for a second, and the big screen shows the race as bars climbing side by side. Scan the QR code and play — no install, no account.',
+        'A reflex game: nine lights on your screen, one lit at a time. Hit as many as you can in twenty seconds and mind the trap. No install, no account.',
       title: 'Lights — Mêlée'
     },
     longestword: {
       description:
-        'Nine letters go up on every screen, and everyone has the clock to make the longest word they can from them, each letter once. The room sees how long everyone’s word is, never the word, until the reveal names the longest the draw held. Scan the QR code and play — no install, no account.',
+        'A word game: nine letters, one clock, and everyone makes the longest word they can. The room sees each length, never the word. No install, no account.',
       title: 'Longest word — Mêlée'
     },
     makenumber: {
       description:
-        'Six number tiles and a target go up on every screen, and everyone has the clock to merge the tiles two at a time — add, subtract, multiply, divide — as near the target as they can. The room sees everyone’s number, never how they made it, until the reveal shows the shortest way the tiles allowed. Scan the QR code and play — no install, no account.',
+        'A numbers game: six tiles and a target. Add, subtract, multiply and divide your way as close as you can, and the reveal shows the shortest solution.',
       title: 'Make the number — Mêlée'
     },
     matchsticks: {
       description:
-        'A false equation drawn in matches, or a number to make as big or as small as it can be: one match moves. Everyone moves it on their own screen and the best move pays most, or the first to buzz says which and the host says right or wrong. Every puzzle is dealt fresh and every one has an answer.',
+        'Matchstick puzzles: move one match to fix a false equation or make the biggest number, right on your own screen. Every puzzle has an answer.',
       title: 'Matchsticks — Mêlée'
     },
     mostlikely: {
       description:
-        'A line goes up — who is most likely to talk to their plants? — and the whole room votes for one of the people at the table on their own screens. The reveal shows who voted for whom. Scan the QR code and play — no install, no account.',
+        'Who is most likely to talk to their plants? A line goes up, everyone votes for someone at the table, and the reveal shows who voted for whom. No install.',
       title: 'Most likely — Mêlée'
     },
     mysteryword: {
       description:
-        'A word is hidden, its first letter and its length on every screen, and everyone has six tries to find it on their own. Each try comes back letter by letter: in place, elsewhere in the word, or not in it. The room watches every grid fill in colours, never the letters, until the reveal spells them out. Scan the QR code and play — no install, no account.',
+        'Find the hidden word in six tries from its first letter and length, each try marked letter by letter. The room sees the colours, never the letters.',
       title: 'Mystery word — Mêlée'
     },
     petitbac: {
       description:
-        'A letter comes up and everyone fills the same sheet on their own screen — a country, an animal, a first name, all starting with it. The first to finish calls stop, the room votes on what counts, and a word nobody else wrote pays double. Scan the QR code and play — no install, no account.',
+        'Categories, the party game: a letter comes up and everyone fills the same sheet, a country, an animal, a name. A word nobody else wrote pays double.',
       title: 'Categories — Mêlée'
     },
     quiz: {
       description:
-        'Thousands of questions across nine subjects, in French and in English, answered by the whole room at once on their own screens. Scan the QR code and play — no install, no account.',
+        'A party quiz for the whole room: thousands of questions across nine subjects, answered at once on every screen. Scan the QR code, no install, no account.',
       title: 'Quiz — Mêlée'
     },
     reflex: {
       description:
-        "The screen changes colour and the first in wins. Every device times the flip on its own clock, so the race measures a reflex and not the room's Wi-Fi. Going early costs the round.",
+        'A reaction game: the screen changes colour, first to press wins. Each device times the flip itself, so Wi-Fi lag never counts. Going early costs the round.',
       title: 'Reflex — Mêlée'
     },
     slate: {
       description:
-        'Numbered things to guess and a private answer sheet on every screen. Nobody copies the loudest voice; the host marks the papers one number at a time on the big screen.',
+        'Numbered things to guess and a private answer sheet on every screen, so nobody copies the loudest voice. The host marks each answer on the big screen.',
       title: 'Slate — Mêlée'
     },
     swatch: {
       description:
-        'A colour comes up on every screen for a few seconds, then hides, and the whole room rebuilds it from memory on their own screens. The reveal lays every guess beside the real one, nearest first. Scan the QR code and play — no install, no account.',
+        'A colour memory game: a colour shows for a few seconds, then everyone rebuilds it on their own screen. The closer, the more it pays. No install.',
       title: 'Shades — Mêlée'
     },
     thinkalike: {
       description:
-        'A prompt goes up on every screen — a red fruit, something you find in a fridge — and everyone writes the first thing that comes to mind before the clock runs out. Nobody sees a word until the reveal turns the answers over, and each one is paid by how many of the others wrote it too. Scan the QR code and play — no install, no account.',
+        'A prompt like “a red fruit” goes up and everyone writes one word. Each answer scores for every other player who wrote the same. No install, no account.',
       title: 'Great minds — Mêlée'
     },
     timeline: {
       description:
-        'Five events come up at once — the Moon landing, the fall of the Berlin Wall, the first iPhone — and the whole room puts them in order on their own screens, earliest first. The years come out at the reveal. Scan the QR code and play — no install, no account.',
+        'A timeline game: five events, from the Moon landing to the first iPhone, to put in order on your own screen. The years come out at the reveal. No install.',
       title: 'Before & after — Mêlée'
     }
   },
   fr: {
     assistant: {
       description:
-        'Branchez Claude ou un autre assistant IA sur Mêlée en trois étapes, décrivez la table avec vos mots, et ouvrez la partie qu’il compose, chaque jeu choisi et prête à jouer.',
+        'Branchez Claude ou un autre assistant IA sur Mêlée en trois étapes, décrivez la table avec vos mots et ouvrez la partie qu’il compose, prête à jouer.',
       title: 'Préparer avec un assistant — Mêlée'
     },
     atlas: {
       description:
-        "Un lieu s'affiche et chacun pose son pion sur la carte, depuis son propre écran — ou la carte allume un lieu et chacun le nomme. Dessus, c'est le plein de points ; à côté, ça se paie au kilomètre, et le dévoilement trace le trait de chaque pion. Scannez le QR code et jouez — sans installation, sans compte.",
+        'Un jeu de géographie : posez votre pion sur la carte depuis votre écran, ou nommez le lieu qui s’allume. Chaque kilomètre d’écart coûte. Sans compte.',
       title: 'Atlas — Mêlée'
     },
     blacksquare: {
       description:
-        'Un thème tombe et jusqu’à neuf réponses se cachent derrière, les moins évidentes rapportant le plus. Chacun tire ses réponses depuis son écran, autant qu’il veut — et une réponse qui sonne juste est le mot noir qui coûte la manche. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Un thème cache jusqu’à neuf réponses, les moins évidentes rapportent le plus, et un mot noir fait perdre la manche. Sans installation ni compte.',
       title: 'Case noire — Mêlée'
     },
     blindtest: {
       description:
-        "Un écran joue le morceau, tout le monde buzze depuis l'écran qu'il a sous la main. Le premier à donner le titre et l'artiste marque. Scannez le QR code et jouez — sans installation, sans compte.",
+        'Un blind test pour toute la salle : un écran joue le morceau, chacun buzze depuis le sien. Le premier à trouver titre et artiste marque. Sans compte.',
       title: 'Blind test — Mêlée'
     },
     buzzer: {
       description:
-        "Un buzzer pour toute la salle et rien d'autre : vous apportez la charade, le quiz sur papier ou la leçon, l'écran tranche qui a été le premier. Chaque buzz est horodaté par le serveur, la course ne se discute pas.",
+        'Un buzzer en ligne pour toute la salle : apportez la charade ou le quiz sur papier, le serveur horodate chaque buzz et désigne le premier. Sans compte.',
       title: 'Buzzer — Mêlée'
     },
     challenge: {
       description:
-        "Un défi qui se joue à table, loin des écrans : le mur affiche ce qu'il faut faire, l'hôte dit qui finit premier, deuxième et troisième, et les points arrivent au tableau avec toutes les autres manches de la partie.",
+        'Des défis joués à table, loin des écrans : le grand écran affiche le défi, l’hôte désigne les trois premiers et les points rejoignent le tableau.',
       title: 'Défi — Mêlée'
     },
     credits: {
@@ -204,27 +207,27 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     estimate: {
       description:
-        'Une question dont la réponse est un nombre — combien d’habitants au Japon, quelle altitude pour le mont Blanc, quelle longueur pour la Loire — et toute la salle tape son estimation depuis son écran. Personne n’a besoin de savoir : les trois plus proches marquent, et le dévoilement aligne chaque essai face à la vraie valeur. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Un jeu d’estimation : combien d’habitants au Japon, quelle altitude pour le mont Blanc ? Chacun tape son chiffre, les plus proches marquent. Sans compte.',
       title: 'Le juste chiffre — Mêlée'
     },
     fiveclues: {
       description:
-        'Un pays se cache derrière cinq indices, du plus vague au plus évident — sa taille, sa région, sa silhouette, trois de ses villes, puis son drapeau et sa capitale — et toute la salle grimpe l’échelle un indice à la fois depuis son écran. Le trouver dès le premier rapporte le plus, attendre le drapeau le moins. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Devinez le pays en cinq indices, du plus vague au plus évident : taille, région, silhouette, villes, puis drapeau. Plus vous trouvez tôt, plus ça rapporte.',
       title: 'Cinq indices — Mêlée'
     },
     higherlower: {
       description:
-        'Deux villes, deux fleuves, deux sommets : lequel compte le plus d’habitants, lequel est le plus long, lequel est le plus haut ? Cinq paires sur l’écran de chacun, un choix par paire, et le dévoilement affiche les dix chiffres d’un coup. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Plus ou moins : deux villes, deux fleuves, deux sommets, lequel l’emporte ? Cinq paires sur votre écran, tous les chiffres au dévoilement. Sans compte.',
       title: 'Plus ou moins — Mêlée'
     },
     home: {
       description:
-        'Un écran fait tourner le jeu, tout le monde rejoint en scannant un QR code ou en tapant le code de la salle — sans installation, sans compte. Toute une soirée de jeux dans la même salle : blind test, quiz, Petit Bac, une carte où poser son pion, une frise à remettre dans l’ordre, un chiffre à estimer, et bien d’autres.',
+        'Jeux de soirée à plusieurs : blind test, quiz, Petit Bac, carte, frise et bien d’autres. Un écran mène le jeu, chacun rejoint par QR code. Sans compte.',
       title: 'Mêlée — des jeux à plusieurs pour un écran et toute la salle'
     },
     innerclock: {
       description:
-        "Le mur annonce un nombre de secondes, puis tous les écrans se figent : pas d'horloge, rien qui bouge. Chacun compte dans sa tête et appuie une fois, et le plus proche du compte prend le plus de points.",
+        'Comptez les secondes dans votre tête : le grand écran donne un nombre, les écrans se figent, chacun appuie une fois. Le plus proche gagne. Sans compte.',
       title: 'Horloge interne — Mêlée'
     },
     legal: {
@@ -234,99 +237,99 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     lights: {
       description:
-        'Neuf lumières sur l’écran de chacun, une seule allumée à la fois : touchez-la et la suivante s’allume ailleurs. Vingt secondes pour en toucher autant que vos mains le peuvent, un piège de temps en temps qui éteint votre plateau une seconde, et le grand écran montre la course en barres qui montent côte à côte. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Un jeu de réflexes : neuf lumières sur votre écran, une seule allumée à la fois. Touchez-en le plus possible en vingt secondes, gare au piège. Sans compte.',
       title: 'Lumières — Mêlée'
     },
     longestword: {
       description:
-        'Neuf lettres s’affichent sur tous les écrans, et chacun a le temps du sablier pour en tirer le mot le plus long, chaque lettre une fois. La salle voit la longueur du mot de chacun, jamais le mot, jusqu’au dévoilement qui donne le plus long que cachait le tirage. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Le mot le plus long : neuf lettres, un sablier, et chacun forme le plus long mot possible. La salle voit les longueurs, jamais les mots. Sans compte.',
       title: 'Mot le plus long — Mêlée'
     },
     makenumber: {
       description:
-        'Six plaques et un nombre à trouver s’affichent sur tous les écrans, et chacun a le temps du sablier pour assembler les plaques deux à deux — addition, soustraction, multiplication, division — au plus près du compte. La salle voit le nombre de chacun, jamais son calcul, jusqu’au dévoilement qui montre le plus court chemin que permettaient les plaques. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Le compte est bon : six plaques, un nombre à atteindre et les quatre opérations pour s’en approcher. Le dévoilement montre la solution la plus courte.',
       title: 'Le compte est bon — Mêlée'
     },
     matchsticks: {
       description:
-        'Une égalité fausse dessinée en allumettes, ou un nombre à rendre le plus grand ou le plus petit possible : une seule allumette bouge. Chacun la déplace sur son écran et le meilleur coup rapporte le plus, ou le premier à buzzer dit laquelle et l’hôte tranche. Chaque énigme est tirée à neuf et toutes ont une réponse.',
+        'Des énigmes d’allumettes : déplacez une seule allumette pour corriger une égalité fausse ou obtenir le plus grand nombre. Chaque énigme a sa solution.',
       title: 'Allumettes — Mêlée'
     },
     mostlikely: {
       description:
-        'Une phrase s’affiche — qui a le plus de chances de parler à ses plantes ? — et toute la salle vote pour quelqu’un de la table depuis son écran. Le dévoilement montre qui a voté pour qui. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Qui a le plus de chances de parler à ses plantes ? Une phrase s’affiche, chacun vote pour quelqu’un de la table, le dévoilement montre qui a voté pour qui.',
       title: 'Qui de nous ? — Mêlée'
     },
     mysteryword: {
       description:
-        'Un mot est caché, sa première lettre et sa longueur sur tous les écrans, et chacun a six essais pour le trouver depuis le sien. Chaque essai revient lettre par lettre : bien placée, ailleurs dans le mot, ou absente. La salle voit toutes les grilles se remplir en couleurs, jamais les lettres, jusqu’au dévoilement qui les épelle. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Trouvez le mot caché en six essais, avec sa première lettre et sa longueur. La salle voit les grilles en couleurs, jamais les lettres. Sans compte.',
       title: 'Mot mystère — Mêlée'
     },
     petitbac: {
       description:
-        'Une lettre tombe et chacun remplit la même grille sur son écran — un pays, un animal, un prénom, tous commençant par elle. Le premier qui a fini crie stop, la salle vote sur ce qui compte, et un mot que personne d’autre n’a écrit rapporte double. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Le Petit Bac en ligne : une lettre tombe, chacun remplit la grille sur son écran, la salle vote, et un mot que personne d’autre n’a écrit rapporte double.',
       title: 'Petit Bac — Mêlée'
     },
     quiz: {
       description:
-        'Des milliers de questions sur neuf thèmes, en français et en anglais, auxquelles toute la salle répond en même temps depuis son écran. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Un quiz pour toute la salle : des milliers de questions sur neuf thèmes, chacun répond depuis son écran. Scannez le QR code, sans installation ni compte.',
       title: 'Quiz — Mêlée'
     },
     reflex: {
       description:
-        "L'écran change de couleur, le plus rapide gagne. Chaque appareil programme le basculement sur sa propre horloge : la course mesure un réflexe, pas le Wi-Fi de la salle. Partir trop tôt coûte la manche.",
+        'Un jeu de réflexes : l’écran change de couleur, le plus rapide gagne. Chaque appareil chronomètre seul, le Wi-Fi ne compte pas. Trop tôt, c’est perdu.',
       title: 'Réflexe — Mêlée'
     },
     slate: {
       description:
-        "Des choses numérotées à deviner et une feuille de réponses privée sur chaque écran. Personne ne copie la voix la plus forte ; l'hôte corrige les copies numéro par numéro sur le grand écran.",
+        'Des choses numérotées à deviner et une feuille de réponses privée sur chaque écran : personne ne copie. L’hôte corrige chaque numéro sur le grand écran.',
       title: "L'Ardoise — Mêlée"
     },
     swatch: {
       description:
-        'Une couleur s’affiche sur tous les écrans quelques secondes, puis disparaît, et toute la salle la refait de mémoire depuis son écran. Le dévoilement pose chaque essai à côté de la vraie, la plus proche en premier. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Un jeu de couleurs : une teinte s’affiche quelques secondes, puis chacun la refait de mémoire. Plus c’est proche, plus ça rapporte. Sans compte.',
       title: 'Nuancier — Mêlée'
     },
     thinkalike: {
       description:
-        'Une consigne s’affiche sur tous les écrans — un fruit rouge, un truc qu’on trouve dans un frigo — et chacun écrit la première chose qui lui vient avant la fin du temps. Personne ne voit un mot avant la révélation, et chaque réponse rapporte selon le nombre des autres qui ont écrit la même. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Une consigne, un fruit rouge par exemple, et chacun écrit un mot. Chaque réponse rapporte autant que d’autres l’ont écrite aussi. Sans compte.',
       title: 'Pense comme la table — Mêlée'
     },
     timeline: {
       description:
-        'Cinq événements tombent d’un coup — les premiers pas sur la Lune, la chute du mur de Berlin, le premier iPhone — et toute la salle les remet dans l’ordre depuis son écran, du plus ancien au plus récent. Les années tombent au dévoilement. Scannez le QR code et jouez — sans installation, sans compte.',
+        'Une frise chronologique à remettre dans l’ordre : cinq événements, des premiers pas sur la Lune au premier iPhone. Les années tombent au dévoilement.',
       title: 'Frise chronologique — Mêlée'
     }
   },
   pt: {
     assistant: {
       description:
-        'Liga o Claude ou outro assistente de IA ao Mêlée em três passos, descreve a mesa por palavras tuas e abre a partida que ele monta, cada jogo escolhido e pronto a jogar.',
+        'Liga o Claude ou outro assistente de IA ao Mêlée em três passos, descreve a mesa por palavras tuas e abre a partida que ele monta, pronta a jogar.',
       title: 'Preparar com um assistente — Mêlée'
     },
     atlas: {
       description:
-        'Aparece um lugar e cada um põe o seu peão no mapa, no próprio ecrã — ou o mapa acende um lugar e cada um diz qual é. Em cheio leva os pontos todos; ao lado, paga-se ao quilómetro, e a revelação traça a linha de cada peão. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Um jogo de geografia: põe o teu peão no mapa, no teu ecrã, ou diz que lugar se acende. Cada quilómetro de erro custa pontos. Sem instalar nada, sem conta.',
       title: 'Atlas — Mêlée'
     },
     blacksquare: {
       description:
-        'Sai um tema e até nove respostas escondem-se atrás dele, as menos óbvias a valer mais. Cada um dispara respostas do seu ecrã, quantas quiser — e uma resposta que parece certa é a palavra negra que custa a ronda. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Um tema esconde até nove respostas, as menos óbvias valem mais, e uma palavra negra faz perder a ronda. Lê o código QR, sem instalar nada, sem conta.',
       title: 'Casa negra — Mêlée'
     },
     blindtest: {
       description:
-        'Um ecrã põe a música a tocar e toda a gente carrega na campainha no ecrã que tiver à mão. O primeiro a dizer o título e o artista leva os pontos. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Adivinha a música com a sala inteira: um ecrã toca a canção e cada um carrega na campainha no seu. Quem disser título e artista primeiro pontua. Sem conta.',
       title: 'Adivinha a música — Mêlée'
     },
     buzzer: {
       description:
-        'Uma campainha para a sala inteira e mais nada: tu trazes a charada, o quiz em papel ou a lição, e o ecrã decide quem foi primeiro. A hora de cada toque é marcada pelo servidor, por isso a corrida não se discute.',
+        'Uma campainha online para a sala inteira: traz a charada ou o quiz em papel, e o servidor marca cada toque para decidir quem foi primeiro. Sem conta.',
       title: 'Campainha — Mêlée'
     },
     challenge: {
       description:
-        'Um desafio jogado à mesa, longe dos ecrãs: o ecrã da sala mostra o que é, o anfitrião diz quem ficou em primeiro, segundo e terceiro, e os pontos entram na classificação com todas as outras rondas da partida.',
+        'Desafios jogados à mesa, longe dos ecrãs: o ecrã grande mostra o desafio, o anfitrião escolhe os três primeiros e os pontos entram na classificação.',
       title: 'Desafio — Mêlée'
     },
     credits: {
@@ -336,27 +339,27 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     estimate: {
       description:
-        'Uma pergunta cuja resposta é um número — quantas pessoas vivem no Japão, que altura tem o Monte Branco, quanto mede o Loire — e a sala inteira escreve uma estimativa no seu ecrã. Ninguém precisa de saber: os três mais próximos pontuam, e a revelação alinha cada palpite com o valor real. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Um jogo de estimativas: quantas pessoas vivem no Japão, que altura tem o Monte Branco? Cada um escreve um número e os mais próximos pontuam. Sem conta.',
       title: 'O número certo — Mêlée'
     },
     fiveclues: {
       description:
-        'Um país esconde-se atrás de cinco pistas, da mais vaga à mais óbvia — o tamanho, a região, a silhueta, três das suas cidades, depois a bandeira e a capital — e a sala inteira sobe a escada uma pista de cada vez no seu ecrã. Descobri-lo logo na primeira vale mais, esperar pela bandeira vale menos. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Adivinha o país em cinco pistas, da mais vaga à mais óbvia: tamanho, região, silhueta, cidades, depois a bandeira e a capital. Quanto mais cedo, mais vale.',
       title: 'Cinco pistas — Mêlée'
     },
     higherlower: {
       description:
-        'Duas cidades, dois rios, duas montanhas: qual tem mais gente, qual é mais comprido, qual é mais alta? Cinco pares no ecrã de cada um, uma escolha por par, e a revelação mostra os dez números de uma vez. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Mais ou menos: duas cidades, dois rios, duas montanhas, qual ganha? Cinco pares no teu ecrã e todos os números na revelação. Sem instalar nada, sem conta.',
       title: 'Mais ou menos — Mêlée'
     },
     home: {
       description:
-        'Um ecrã conduz o jogo e toda a gente entra pelo código QR ou pelo código da mesa — sem instalar nada, sem conta. Uma noite inteira de jogos na mesma sala: adivinha a música, quiz, Stop, um mapa onde pôr o peão, uma linha do tempo para ordenar, um número para estimar e muito mais.',
+        'Jogos de grupo para a sala inteira: adivinha a música, quiz, Stop, mapa, linha do tempo e muito mais. Um ecrã conduz o jogo, todos entram pelo código QR.',
       title: 'Mêlée — jogos de grupo para um ecrã e a sala inteira'
     },
     innerclock: {
       description:
-        'O ecrã da sala dá um número de segundos e depois todos os ecrãs ficam parados: nenhum relógio, nada que mexa. Cada um conta de cabeça e carrega uma vez, e quem ficar mais perto leva mais pontos.',
+        'Conta os segundos de cabeça: o ecrã grande dá um número, todos os ecrãs ficam parados e cada um carrega uma vez. Quem ficar mais perto ganha. Sem conta.',
       title: 'Relógio interno — Mêlée'
     },
     legal: {
@@ -366,67 +369,67 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     lights: {
       description:
-        'Nove luzes no ecrã de cada um, só uma acesa de cada vez: toca-lhe e a seguinte acende-se noutro sítio. Vinte segundos para tocar em tantas quantas as tuas mãos conseguirem, de vez em quando uma armadilha que apaga o teu tabuleiro por um segundo, e o ecrã grande mostra a corrida em barras que sobem lado a lado. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Um jogo de reflexos: nove luzes no teu ecrã, só uma acesa de cada vez. Toca em quantas conseguires em vinte segundos e foge da armadilha. Sem conta.',
       title: 'Luzes — Mêlée'
     },
     longestword: {
       description:
-        'Nove letras aparecem em todos os ecrãs, e cada um tem o tempo do relógio para formar a palavra mais longa que conseguir, cada letra uma vez. A sala vê o tamanho da palavra de cada um, nunca a palavra, até a revelação mostrar a mais longa que o sorteio escondia. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Palavra mais longa: nove letras, um relógio, e cada um forma a palavra mais longa que conseguir. A sala vê os tamanhos, nunca as palavras. Sem conta.',
       title: 'Palavra mais longa — Mêlée'
     },
     makenumber: {
       description:
-        'Seis números e um alvo aparecem em todos os ecrãs, e cada um tem o tempo do relógio para juntar os números dois a dois — somar, subtrair, multiplicar, dividir — o mais perto possível do alvo. A sala vê o número de cada um, nunca como lá chegou, até a revelação mostrar o caminho mais curto que os números permitiam. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Conta certa: seis números, um alvo e as quatro operações para lá chegar o mais perto possível. A revelação mostra a solução mais curta. Sem instalar nada.',
       title: 'Conta certa — Mêlée'
     },
     matchsticks: {
       description:
-        'Uma igualdade falsa desenhada com fósforos, ou um número a tornar o maior ou o menor possível: mexe-se um só fósforo. Cada um mexe-o no seu ecrã e a melhor jogada vale mais, ou o primeiro a tocar a campainha diz qual e o anfitrião decide. Cada enigma é sorteado de novo e todos têm resposta.',
+        'Enigmas de fósforos: mexe um só fósforo para corrigir uma igualdade falsa ou formar o maior número, no teu ecrã. Todos os enigmas têm resposta.',
       title: 'Fósforos — Mêlée'
     },
     mostlikely: {
       description:
-        'Aparece uma frase — quem é mais capaz de falar com as plantas? — e a sala inteira vota numa das pessoas à mesa, cada um no seu ecrã. A revelação mostra quem votou em quem. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Quem é mais capaz de falar com as plantas? Aparece uma frase, cada um vota numa pessoa da mesa e a revelação mostra quem votou em quem. Sem instalar nada.',
       title: 'Quem de nós? — Mêlée'
     },
     mysteryword: {
       description:
-        'Uma palavra está escondida, com a primeira letra e o tamanho em todos os ecrãs, e cada um tem seis tentativas para a descobrir no seu. Cada tentativa volta letra a letra: no sítio, noutro sítio da palavra, ou fora dela. A sala vê cada grelha encher-se de cores, nunca as letras, até a revelação as soletrar. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Descobre a palavra escondida em seis tentativas, a partir da primeira letra e do tamanho. A sala vê as grelhas a cores, nunca as letras. Sem instalar nada.',
       title: 'Palavra mistério — Mêlée'
     },
     petitbac: {
       description:
-        'Sai uma letra e cada um preenche a mesma folha no seu ecrã — um país, um animal, um nome próprio, todos a começar por ela. O primeiro a acabar grita stop, a sala vota no que conta, e uma palavra que mais ninguém escreveu vale o dobro. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Stop, o jogo das categorias: sai uma letra, cada um preenche a folha no seu ecrã, a sala vota, e uma palavra que mais ninguém escreveu vale o dobro.',
       title: 'Stop — Mêlée'
     },
     quiz: {
       description:
-        'Milhares de perguntas sobre nove temas, em francês e em inglês, respondidas pela sala inteira ao mesmo tempo, cada um no seu ecrã. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Um quiz para a sala inteira: milhares de perguntas sobre nove temas, cada um responde no seu ecrã. Lê o código QR e joga, sem instalar nada, sem conta.',
       title: 'Quiz — Mêlée'
     },
     reflex: {
       description:
-        'O ecrã muda de cor e o primeiro a carregar ganha. Cada aparelho marca a mudança no seu próprio relógio, por isso a corrida mede um reflexo e não o Wi-Fi da sala. Uma partida em falso custa a ronda.',
+        'Um jogo de reflexos: o ecrã muda de cor e o primeiro a carregar ganha. Cada aparelho cronometra sozinho, o Wi-Fi não conta. Quem parte antes perde a ronda.',
       title: 'Reflexo — Mêlée'
     },
     slate: {
       description:
-        'Coisas numeradas para adivinhar e uma folha de respostas privada em cada ecrã. Ninguém copia a voz mais alta; o anfitrião corrige as folhas número a número no ecrã grande.',
+        'Coisas numeradas para adivinhar e uma folha de respostas privada em cada ecrã: ninguém copia. O anfitrião corrige número a número no ecrã grande.',
       title: 'A Ardósia — Mêlée'
     },
     swatch: {
       description:
-        'Uma cor aparece em todos os ecrãs durante uns segundos, depois esconde-se, e a sala inteira refá-la de memória, cada um no seu ecrã. A revelação põe cada tentativa ao lado da verdadeira, a mais próxima primeiro. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Um jogo de memória de cores: uma cor aparece uns segundos e cada um refá-la no seu ecrã. Quanto mais perto, mais pontos. Lê o código QR, sem instalar nada.',
       title: 'Tons — Mêlée'
     },
     thinkalike: {
       description:
-        'Aparece um tema em todos os ecrãs — uma fruta vermelha, algo que se encontra num frigorífico — e cada um escreve a primeira coisa que lhe vem à cabeça antes de o tempo acabar. Ninguém vê uma palavra até a revelação virar as respostas, e cada uma vale conforme quantos outros a escreveram também. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Aparece um tema, uma fruta vermelha por exemplo, e cada um escreve uma palavra. Quantos mais escreverem o mesmo, mais vale. Sem instalar nada, sem conta.',
       title: 'Pensa como a mesa — Mêlée'
     },
     timeline: {
       description:
-        'Cinco acontecimentos aparecem de uma vez — a chegada à Lua, a queda do Muro de Berlim, o primeiro iPhone — e a sala inteira põe-nos por ordem, cada um no seu ecrã, do mais antigo ao mais recente. Os anos só saem na revelação. Lê o código QR e joga — sem instalar nada, sem conta.',
+        'Cinco acontecimentos para pôr por ordem no teu ecrã, da chegada à Lua ao primeiro iPhone. Os anos só saem na revelação. Lê o código QR, sem instalar nada.',
       title: 'Linha do tempo — Mêlée'
     }
   }

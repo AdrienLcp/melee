@@ -9,6 +9,7 @@ import type { PawnHead } from '@melee/protocol/team'
 
 import type { ClipRefusal } from '@melee/core/blindtest/clip-audio'
 import type { TrackAnswers } from '@melee/core/blindtest/track-answers'
+import type { ShelfCard } from '@melee/core/room/shelf-cards'
 import type { BuzzBlocker } from '@melee/core/round/buzz-eligibility'
 
 import type { ApiError } from '@/infrastructure/api/melee-api'
@@ -292,6 +293,28 @@ export const gameTaglineKey = (
 export const gameDescriptionKey = (
   game: ShelvedGame
 ): BuiltKey<`${ShelvedGame}.home.description`> => `${game}.home.description`
+
+/** The steps of a round a game's own page lists, in their order. */
+export const roundSteps = ['first', 'second', 'third'] as const
+
+type RoundStep = (typeof roundSteps)[number]
+
+/**
+ * A game's rules, owed by every card and by no format: a format is played
+ * from its card's page, whose rules name it.
+ */
+export const roundStepKey = ({
+  game,
+  step
+}: {
+  game: ShelfCard
+  step: RoundStep
+}): BuiltKey<`${ShelfCard}.home.rules.${RoundStep}`> =>
+  `${game}.home.rules.${step}`
+
+export const roundPointsKey = (
+  game: ShelfCard
+): BuiltKey<`${ShelfCard}.home.rules.points`> => `${game}.home.rules.points`
 
 /**
  * The home press with one game ticked. A whole sentence per game rather than

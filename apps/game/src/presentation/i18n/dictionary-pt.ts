@@ -168,7 +168,17 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'Aparece um país, uma capital ou uma cidade de Portugal ou de França, e toda a gente pousa um peão num mapa que se amplia com os dedos: em cima, conta por inteiro; fora, paga-se ao quilómetro. Na revelação, cada peão traça a sua linha até ao local. Ou ao contrário: o mapa assinala um local, e a mesa diz o nome.'
+        'Aparece um país, uma capital ou uma cidade de Portugal ou de França, e toda a gente pousa um peão num mapa que se amplia com os dedos: em cima, conta por inteiro; fora, paga-se ao quilómetro. Na revelação, cada peão traça a sua linha até ao local. Ou ao contrário: o mapa assinala um local, e a mesa diz o nome.',
+      rules: {
+        first:
+          'Aparece um lugar em cada ecrã: um país, uma capital, ou uma cidade de França ou de Portugal.',
+        points:
+          'Um peão dentro do lugar vale os 100 pontos. Fora, é pago ao quilómetro até à fronteira, cada vez menos, por isso falhar por pouco ainda pontua. O mais perto ganha sempre mais, e a rapidez só desempata respostas perfeitas.',
+        second:
+          'Cada um põe o seu peão num mapa com zoom, onde acha que fica o lugar.',
+        third:
+          'Na resposta, cada peão traça a sua linha até ao lugar verdadeiro, e a mesa toda vê quem ficou mais perto. Ao contrário, o mapa acende um lugar e toda a gente o nomeia.'
+      }
     },
     map: {
       hint: 'Amplia e pousa o teu peão em cima',
@@ -277,7 +287,17 @@ const PORTUGUESE = defineDictionary({
     grid: 'As respostas',
     home: {
       description:
-        'Sai um tema — os filmes de Quentin Tarantino, os países que fazem fronteira com a França — e quatro respostas escondem-se atrás dele — até nove, se quiseres —, as menos óbvias a valer mais. Toda a gente dispara respostas do seu ecrã, quantas quiser. Escondida entre elas está uma palavra negra: uma resposta que parece certa e não é, e quem cair nela perde a ronda.'
+        'Sai um tema — os filmes de Quentin Tarantino, os países que fazem fronteira com a França — e quatro respostas escondem-se atrás dele — até nove, se quiseres —, as menos óbvias a valer mais. Toda a gente dispara respostas do seu ecrã, quantas quiser. Escondida entre elas está uma palavra negra: uma resposta que parece certa e não é, e quem cair nela perde a ronda.',
+      rules: {
+        first:
+          'Aparece um tema, como os filmes de Quentin Tarantino ou os países que fazem fronteira com França. Atrás dele escondem-se quatro respostas, ou de três a nove, e uma palavra negra.',
+        points:
+          'Uma grelha completa vale 100 pontos. Uma resposta rara pesa três vezes uma óbvia, e uma que mais ninguém encontrou conta a dobrar. Cair na palavra negra não vale nada nessa ronda.',
+        second:
+          'Cada um envia respostas do seu ecrã, quantas quiser. A palavra negra parece certa e não é: cai nela e perdes a ronda.',
+        third:
+          'A resposta vira todas as casas escondidas, e a palavra negra com elas. Em equipas, também se pode jogar em voz alta: uma equipa fala, um jogador de outra marca as respostas.'
+      }
     },
     lone: {
       doubled: '×2',
@@ -420,7 +440,17 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'Às vezes bastam três notas, e a mesa inteira já anda à procura. Título, artista, ou os dois: quem souber primeiro leva a ronda.'
+        'Às vezes bastam três notas, e a mesa inteira já anda à procura. Título, artista, ou os dois: quem souber primeiro leva a ronda.',
+      rules: {
+        first:
+          'Um excerto de 30 segundos toca no ecrã que dá o som à mesa. O anfitrião escolhe de onde vem a música: os tops, as décadas, as bandas sonoras de filmes, os grandes clássicos ou qualquer playlist do Deezer.',
+        points:
+          'O título ou o artista sozinho vale 40 pontos, os dois juntos os 100 da ronda. Acertar vem primeiro: a rapidez só paga a última décima parte, o suficiente para separar dois jogadores que sabiam os dois. O anfitrião pode desligar a rapidez para uma mesa de crianças e avós.',
+        second:
+          'Cada um responde no seu ecrã: escreve o título e o artista, escolhe entre quatro sugestões, ou toca na campainha e diz em voz alta, e o anfitrião decide. Numa banda sonora, é o filme que tens de adivinhar.',
+        third:
+          'Depois aparece a resposta, com a capa, o título e o artista, e o tabuleiro avança. Em modo flash, a música toca só um segundo ou dois, e respondes em silêncio.'
+      }
     },
     listening: 'A ouvir…',
     name: 'Adivinha a música',
@@ -582,7 +612,17 @@ const PORTUGUESE = defineDictionary({
     clearLockouts: 'Pôr toda a gente em jogo',
     home: {
       description:
-        'As perguntas trazes tu — uma charada, um quiz numa folha, uma lição, o que a mesa quiser. Aqui só se decide uma coisa: quem foi o mais rápido. E isso nunca está em dúvida.'
+        'As perguntas trazes tu — uma charada, um quiz numa folha, uma lição, o que a mesa quiser. Aqui só se decide uma coisa: quem foi o mais rápido. E isso nunca está em dúvida.',
+      rules: {
+        first:
+          'O anfitrião traz o conteúdo: uma charada, um quiz em papel, uma aula, um jogo seu. Aqui só há a campainha.',
+        points:
+          'Uma resposta certa leva os 100 pontos da ronda. A ronda não tem relógio, é o anfitrião que marca o ritmo, e o tabuleiro guarda a pontuação de todos.',
+        second:
+          'O ecrã de cada um passa a ser uma campainha. Quem tocou primeiro decide-se no instante em que os toques chegam, por isso não há discussão possível.',
+        third:
+          'Quem tem a palavra responde em voz alta, e o anfitrião diz se está certo ou errado. O anfitrião decide se uma resposta errada fica de fora o resto da ronda, e pode reabrir a corrida.'
+      }
     },
     lockout: 'Uma resposta errada deixa-te fora',
     name: 'Campainha',
@@ -615,7 +655,17 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'Cortar um legume em duas metades com o mesmo peso, empilhar o maior número de batatas: o desafio joga-se à mesa, longe dos ecrãs. O anfitrião mostra-o no ecrã da sala, diz quem ficou em primeiro, segundo e terceiro, e os pontos entram na classificação como os de qualquer ronda.'
+        'Cortar um legume em duas metades com o mesmo peso, empilhar o maior número de batatas: o desafio joga-se à mesa, longe dos ecrãs. O anfitrião mostra-o no ecrã da sala, diz quem ficou em primeiro, segundo e terceiro, e os pontos entram na classificação como os de qualquer ronda.',
+      rules: {
+        first:
+          'O anfitrião mostra um desafio no ecrã que todos veem, escrito ou tirado de uma lista: cortar um legume em duas metades com o mesmo peso, empilhar o maior número de batatas de raclette.',
+        points:
+          'O primeiro leva 100 pontos, o segundo dois terços, o terceiro um terço. Em equipas, o anfitrião ordena as equipas. Um desafio encaixa numa partida entre quaisquer outros jogos.',
+        second:
+          'A mesa joga-o a sério, longe dos ecrãs. Toda a gente assiste, torce e contesta.',
+        third:
+          'O anfitrião diz quem ficou em primeiro, segundo e terceiro, e os pontos chegam ao tabuleiro como em qualquer outra ronda.'
+      }
     },
     line: {
       aloud: 'Se ficar vazio, dizes-o em voz alta.',
@@ -812,7 +862,16 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'Uma pergunta cuja resposta é um número — quantas pessoas vivem no Japão, qual a altitude do Monte Branco, quanto custava uma PlayStation 5 no lançamento — e toda a gente escreve a sua estimativa. Ninguém precisa de saber: quanto mais perto, mais pontos, e a revelação põe cada palpite lado a lado com o valor real. Ou dois de uma vez — duas cidades, dois rios — e basta dizer qual é o maior.'
+        'Uma pergunta cuja resposta é um número — quantas pessoas vivem no Japão, qual a altitude do Monte Branco, quanto custava uma PlayStation 5 no lançamento — e toda a gente escreve a sua estimativa. Ninguém precisa de saber: quanto mais perto, mais pontos, e a revelação põe cada palpite lado a lado com o valor real. Ou dois de uma vez — duas cidades, dois rios — e basta dizer qual é o maior.',
+      rules: {
+        first:
+          'Aparece uma pergunta cuja resposta é um número: quantas pessoas vivem no Japão, qual é a altura do Monte Branco, quanto custava uma PlayStation 5 quando saiu.',
+        points:
+          'O número exato vale 100 pontos, e quanto mais longe, menos paga, em proporção, por isso falhar por metade pesa o mesmo numa população e numa altura. Três vezes acima ou abaixo não vale nada. No Mais ou menos, cada escolha certa pontua.',
+        second: 'Cada um escreve uma estimativa. Ninguém precisa de saber.',
+        third:
+          'A resposta alinha cada estimativa com o número verdadeiro. Mais ou menos joga-se a partir da mesma caixa: duas cidades, dois rios, e basta dizer qual é o maior.'
+      }
     },
     line: {
       divided: '÷{factor}',
@@ -890,7 +949,17 @@ const PORTUGUESE = defineDictionary({
     clueDuration: 'Tempo por pista',
     home: {
       description:
-        'Um país, uma personalidade, um filme, uma personagem, um animal ou um monumento esconde-se atrás de cinco pistas, da mais difícil à mais óbvia. A mesa inteira sobe a escada uma pista de cada vez, uma resposta por pista. Descobri-lo logo na primeira vale mais, esperar pela última vale menos.'
+        'Um país, uma personalidade, um filme, uma personagem, um animal ou um monumento esconde-se atrás de cinco pistas, da mais difícil à mais óbvia. A mesa inteira sobe a escada uma pista de cada vez, uma resposta por pista. Descobri-lo logo na primeira vale mais, esperar pela última vale menos.',
+      rules: {
+        first:
+          'Há algo escondido: um país, uma pessoa, uma personagem, um filme, um animal ou um monumento.',
+        points:
+          'Descoberto à primeira pista vale 100 pontos, depois 80, 60, 40 e 20. Quem descobrir na mesma pista é desempatado pela rapidez, mas o mais lento numa pista ganha sempre ao mais rápido na seguinte.',
+        second:
+          'Cinco pistas abrem-se umas atrás das outras em cada ecrã, da mais difícil à mais óbvia. Uma resposta por pista.',
+        third:
+          'Uma resposta errada só te custa essa pista: espera pela seguinte e tenta outra vez.'
+      }
     },
     kind: {
       cities: 'Cidades',
@@ -924,6 +993,15 @@ const PORTUGUESE = defineDictionary({
       lockedUntil: 'Erraste. Voltas a carregar na pista {index:number}',
       out: 'Eliminado: escolha errada'
     }
+  },
+  gamePage: {
+    howToPlay: 'Como jogar',
+    needs: 'O que é preciso',
+    needsText:
+      'Um ecrã que todos vejam mostra o jogo e o seu código QR: uma televisão, um portátil ou um projetor. Os outros entram com o que tiverem à mão, telemóvel, tablet ou computador, lendo o código QR ou escrevendo o código de quatro caracteres. Nada para instalar, nenhuma conta para criar. Até 24 jogadores, sozinhos ou em equipas, e o anfitrião também pode sentar-se e jogar.',
+    otherGames: 'Os outros jogos',
+    points: 'Pontos',
+    round: 'Uma ronda, passo a passo'
   },
   higherlower: {
     answer: {
@@ -980,6 +1058,7 @@ const PORTUGUESE = defineDictionary({
   home: {
     /** The press that ticks every game of one family, or unticks them once all are. */
     allOfFamily: 'Tudo',
+    everyGame: 'As regras de cada jogo',
     /** The rows the shelf groups its games into. */
     families: {
       culture: 'Cultura',
@@ -1636,7 +1715,16 @@ const PORTUGUESE = defineDictionary({
     hint: 'Carrega uma só vez, quando achares que lá estás. Nada se mexe até ao fim.',
     home: {
       description:
-        'O ecrã da sala dá um número de segundos e depois todos os ecrãs ficam parados: sem relógio, nada que se mexa. Conta de cabeça e carrega uma só vez quando achares que lá estás — quanto mais perto parares, mais pontos fazes. A mesa pode à vontade distrair-te em voz alta.'
+        'O ecrã da sala dá um número de segundos e depois todos os ecrãs ficam parados: sem relógio, nada que se mexa. Conta de cabeça e carrega uma só vez quando achares que lá estás — quanto mais perto parares, mais pontos fazes. A mesa pode à vontade distrair-te em voz alta.',
+      rules: {
+        first: 'Aparece um número de segundos: conta-os de cabeça.',
+        points:
+          'Em cheio vale 100 pontos, descendo até zero a um quarto do alvo, adiantado ou atrasado. Um só toque, sem segunda oportunidade.',
+        second:
+          'Todos os ecrãs ficam parados: sem relógio, nada a mexer. Carrega uma vez quando achares que chegaste. A mesa pode distrair-te em voz alta à vontade.',
+        third:
+          'A resposta mostra a distância de cada toque, adiantado ou atrasado.'
+      }
     },
     name: 'Relógio interno',
     nobody: 'Ninguém carregou',
@@ -1861,7 +1949,16 @@ const PORTUGUESE = defineDictionary({
     erase: 'Apagar',
     home: {
       description:
-        'Nove letras aparecem em todos os ecrãs. Cada um escreve a palavra mais longa que consegue formar com elas, cada letra usada uma vez, quantas palavras quiser: só vale a mais longa. A sala vê o comprimento da palavra de cada um, nunca a palavra, até a revelação mostrar a mais longa que o sorteio escondia.'
+        'Nove letras aparecem em todos os ecrãs. Cada um escreve a palavra mais longa que consegue formar com elas, cada letra usada uma vez, quantas palavras quiser: só vale a mais longa. A sala vê o comprimento da palavra de cada um, nunca a palavra, até a revelação mostrar a mais longa que o sorteio escondia.',
+      rules: {
+        first: 'Aparecem nove letras em cada ecrã.',
+        points:
+          'Uma palavra tão longa como a mais longa possível leva os 100 pontos. Uma mais curta é paga pelo tamanho face a esse recorde, por isso um sorteio difícil não é uma ronda perdida.',
+        second:
+          'Cada um escreve a palavra mais longa que consegue formar com elas, cada letra uma só vez. Tenta quantas palavras quiseres: só a mais longa conta.',
+        third:
+          'O ecrã que todos veem mostra o tamanho da palavra de cada um, nunca a palavra, até a resposta revelar a mais longa que o sorteio permitia.'
+      }
     },
     kept: ', a palavra guardada',
     language: 'Palavras em',
@@ -1913,7 +2010,16 @@ const PORTUGUESE = defineDictionary({
     hint: 'Toca numa peça, num sinal, depois noutra peça.',
     home: {
       description:
-        'Seis peças com números e um alvo aparecem em todos os ecrãs. Cada um junta as peças duas a duas — somar, subtrair, multiplicar, dividir — rumo ao alvo, quantas contas quiser: só vale a mais próxima. A sala vê o número de cada um, nunca como lá chegou, até a revelação mostrar o caminho mais curto que as peças permitiam.'
+        'Seis peças com números e um alvo aparecem em todos os ecrãs. Cada um junta as peças duas a duas — somar, subtrair, multiplicar, dividir — rumo ao alvo, quantas contas quiser: só vale a mais próxima. A sala vê o número de cada um, nunca como lá chegou, até a revelação mostrar o caminho mais curto que as peças permitiam.',
+      rules: {
+        first: 'Aparecem seis placas numeradas e um alvo em cada ecrã.',
+        points:
+          'Acertar no alvo vale os 100 pontos. Cada unidade de diferença tira uma décima parte, e a dez de distância não se pontua. Só uma conta exata corre contra o relógio pela última décima parte.',
+        second:
+          'Cada um junta as placas duas a duas, a somar, subtrair, multiplicar ou dividir, para chegar o mais perto possível do alvo. Só o teu melhor resultado conta.',
+        third:
+          'O ecrã que todos veem mostra o número de cada um, nunca a conta, até a resposta escrever o caminho mais curto que as placas permitiam.'
+      }
     },
     kept: ', a conta guardada',
     made: ', uma peça calculada',
@@ -1974,7 +2080,17 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'Uma igualdade falsa desenhada com fósforos — ou um número a tornar o maior, ou o menor, possível. Cada um pega num fósforo no seu ecrã e pousa-o noutro sítio: a resposta certa vale mais, os números logo a seguir um pouco menos. Ou joga-se em voz alta: o primeiro a tocar a campainha diz que fósforo se move e para onde, e o anfitrião decide. Cada enigma é gerado na hora, por isso o jogo nunca se esgota, e todos têm resposta.'
+        'Uma igualdade falsa desenhada com fósforos — ou um número a tornar o maior, ou o menor, possível. Cada um pega num fósforo no seu ecrã e pousa-o noutro sítio: a resposta certa vale mais, os números logo a seguir um pouco menos. Ou joga-se em voz alta: o primeiro a tocar a campainha diz que fósforo se move e para onde, e o anfitrião decide. Cada enigma é gerado na hora, por isso o jogo nunca se esgota, e todos têm resposta.',
+      rules: {
+        first:
+          'Aparece uma igualdade falsa desenhada com fósforos, ou um número para tornar o maior, ou o menor, possível com um só movimento.',
+        points:
+          'A resposta certa vale os 100 pontos, e os dois melhores números seguintes ainda pontuam. Só um movimento perfeito corre contra o relógio pela última décima parte.',
+        second:
+          'Cada um pega num fósforo no seu ecrã e pousa-o noutro sítio, até a igualdade ficar certa ou encontrar o melhor número.',
+        third:
+          'Ou em voz alta: quem tocar primeiro diz que fósforo se mexe e para onde, e o anfitrião diz se está certo. Cada enigma é tirado de novo, e todos têm solução.'
+      }
     },
     move: {
       groove: 'Espaço vazio {slot}, no {glyph} na posição {position:number}',
@@ -2096,7 +2212,16 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'Aparece uma frase — quem de nós seria capaz de falar com as plantas? — e cada um vota numa das pessoas da mesa, incluindo em si. Ninguém vê os votos antes da revelação, que mostra quem votou em quem, e quem votou com a mesa ganha pontos.'
+        'Aparece uma frase — quem de nós seria capaz de falar com as plantas? — e cada um vota numa das pessoas da mesa, incluindo em si. Ninguém vê os votos antes da revelação, que mostra quem votou em quem, e quem votou com a mesa ganha pontos.',
+      rules: {
+        first:
+          'Aparece uma frase sobre as pessoas à mesa: quem tem mais probabilidade de falar com as plantas?',
+        points:
+          'Todos os que votaram com a mesa, na pessoa com mais votos, ganham 100 pontos. Se cada voto for para um lado diferente, a mesa não escolheu ninguém.',
+        second:
+          'Cada um vota numa pessoa da mesa, incluindo em si próprio. Ninguém vê os votos antes da resposta.',
+        third: 'A resposta mostra quem votou em quem, e quem a mesa escolheu.'
+      }
     },
     name: 'Quem de nós?',
     own: {
@@ -2149,7 +2274,17 @@ const PORTUGUESE = defineDictionary({
     grid: 'As tuas tentativas',
     home: {
       description:
-        'Uma palavra está escondida, com a primeira letra e o comprimento em todos os ecrãs. Seis tentativas cada um para a encontrar, cada letra colorida: no sítio, noutro sítio da palavra, ou ausente. A mesa vê todas as grelhas a cores, nunca as letras.'
+        'Uma palavra está escondida, com a primeira letra e o comprimento em todos os ecrãs. Seis tentativas cada um para a encontrar, cada letra colorida: no sítio, noutro sítio da palavra, ou ausente. A mesa vê todas as grelhas a cores, nunca as letras.',
+      rules: {
+        first:
+          'Há uma palavra escondida. Cada ecrã mostra a primeira letra e o tamanho.',
+        points:
+          'Encontrar a palavra à primeira ou à segunda tentativa vale os 100 pontos. Cada tentativa a seguir vale menos, e uma palavra nunca encontrada não vale nada. A mesa joga numa só língua de cada vez.',
+        second:
+          'Cada um tem seis tentativas. Depois de cada uma, cada letra ganha uma cor: no sítio certo, noutro sítio da palavra, ou fora dela.',
+        third:
+          'O ecrã que todos veem mostra a grelha de cada um em cores, nunca as letras, e a mesa segue a corrida sem estragar nada.'
+      }
     },
     keyboard: {
       erase: 'Apagar',
@@ -2331,7 +2466,17 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'Sai uma letra e cada ecrã recebe a mesma folha — um país, um animal, um nome próprio — para preencher com palavras começadas por ela. Quem acabar a sua primeiro pode dizer stop. Depois a mesa vota categoria a categoria, e uma palavra que mais ninguém escreveu vale o dobro.'
+        'Sai uma letra e cada ecrã recebe a mesma folha — um país, um animal, um nome próprio — para preencher com palavras começadas por ela. Quem acabar a sua primeiro pode dizer stop. Depois a mesa vota categoria a categoria, e uma palavra que mais ninguém escreveu vale o dobro.',
+      rules: {
+        first:
+          'Aparece uma letra, e cada ecrã recebe a mesma folha de categorias: um país, um animal, um nome próprio, e outras.',
+        points:
+          'A folha vale 100 pontos, repartidos pelas categorias. Uma palavra que mais ninguém escreveu leva a parte toda, uma que outro também escreveu leva metade. O Stop de sempre, sem papel nem lápis.',
+        second:
+          'Cada um preenche a sua folha com palavras começadas por essa letra. Quem acabar primeiro pode dizer stop.',
+        third:
+          'Depois a mesa vota, categoria a categoria, nas palavras que contam.'
+      }
     },
     host: {
       callStop: 'Dizer stop',
@@ -2562,7 +2707,17 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'História, ciência, desporto e perguntas que ninguém vê chegar. Toda a gente responde ao mesmo tempo, e a resposta certa mais rápida leva a ronda.'
+        'História, ciência, desporto e perguntas que ninguém vê chegar. Toda a gente responde ao mesmo tempo, e a resposta certa mais rápida leva a ronda.',
+      rules: {
+        first:
+          'Aparece uma pergunta em cada ecrã: história, geografia, ciência, artes, cinema e televisão, desporto, videojogos, dia a dia. Algumas rubricas mostram uma bandeira, o contorno de um país, uma capital para descobrir ou um título escrito em emojis.',
+        points:
+          'Uma resposta certa vale até 100 pontos, escrita ou escolhida. Nove décimas partes pagam acertar e a última paga a rapidez, por isso a resposta certa mais rápida leva mais. Uma errada não vale nada. As perguntas existem em português, francês e inglês.',
+        second:
+          'Toda a gente responde ao mesmo tempo, escolhendo entre quatro respostas ou escrevendo a sua. No modo campainha, quem tocar primeiro responde em voz alta e o anfitrião diz se está certo.',
+        third:
+          'A resposta aparece para a mesa toda, e segue-se a pergunta seguinte. Uma rubrica para miúdos deixa uma criança de dez anos jogar ao lado dos adultos.'
+      }
     },
     language: 'Língua das perguntas',
     name: 'Quiz',
@@ -2644,7 +2799,16 @@ const PORTUGUESE = defineDictionary({
     hold: 'Carrega antes de mudar e ficas fora da ronda.',
     home: {
       description:
-        'Nada para saber, nada para dizer. O ecrã fica parado, depois muda — e os três mais rápidos pontuam, o primeiro mais do que todos. Carrega antes de mudar e essa vês do banco. Ou nove luzes, só uma acesa de cada vez: vinte segundos para acertar em tantas quantas as tuas mãos conseguirem.'
+        'Nada para saber, nada para dizer. O ecrã fica parado, depois muda — e os três mais rápidos pontuam, o primeiro mais do que todos. Carrega antes de mudar e essa vês do banco. Ou nove luzes, só uma acesa de cada vez: vinte segundos para acertar em tantas quantas as tuas mãos conseguirem.',
+      rules: {
+        first:
+          'Cada ecrã mostra uma cor e fica parado. Nada para saber, nada para responder: é só esperar.',
+        points:
+          'Os três mais rápidos pontuam: 100 pontos para o primeiro, depois 60 e 30. Luzes joga-se a partir da mesma caixa: nove luzes, uma acesa de cada vez, vinte segundos para acertar no maior número possível, e uma armadilha que congela o teu tabuleiro durante um segundo. Quem acertar mais leva os 100 pontos.',
+        second: 'Depois o ecrã muda de cor. Carrega o mais depressa possível.',
+        third:
+          'Carrega antes de mudar e é uma falsa partida: ficas a ver o resto da ronda do banco.'
+      }
     },
     landed: defineTranslation('{count:plural}', {
       plural: {
@@ -2832,7 +2996,17 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'Coisas numeradas para adivinhar — copos para provar, fotos, preços — e cada um escreve numa folha que mais ninguém vê, pela ordem que quiser. Depois o anfitrião corrige as folhas número a número, e cada resposta que aceita vale a sua parte dos 100 pontos da folha.'
+        'Coisas numeradas para adivinhar — copos para provar, fotos, preços — e cada um escreve numa folha que mais ninguém vê, pela ordem que quiser. Depois o anfitrião corrige as folhas número a número, e cada resposta que aceita vale a sua parte dos 100 pontos da folha.',
+      rules: {
+        first:
+          'O anfitrião prepara coisas numeradas para adivinhar: copos para provar, fotografias, preços, perguntas lidas de uma folha. Cada um recebe uma ardósia no seu ecrã.',
+        points:
+          'Uma ardósia é uma ronda de 100 pontos, repartidos pelos seus números: cada resposta aceite vale a parte do seu número. Sem relógio nem corrida, por isso não há pressa.',
+        second:
+          'Cada um escreve na sua ardósia, pela ordem que quiser, e mais ninguém a vê. Quando a mesa acaba, o anfitrião recolhe as ardósias.',
+        third:
+          'No ecrã que todos veem, o anfitrião corrige um número de cada vez, com as respostas de todos lado a lado, e aceita ou recusa cada uma.'
+      }
     },
     item: 'N.º {index:number}',
     itemOf: 'N.º {index:number} de {count:number}',
@@ -2937,7 +3111,16 @@ const PORTUGUESE = defineDictionary({
     hidden: 'Desapareceu. Refá-la de memória.',
     home: {
       description:
-        'Uma cor aparece em todos os ecrãs — um azul-petróleo desbotado, um ocre quente — durante uns segundos, e depois esconde-se. Cada um refá-la no seu ecrã, e a revelação põe cada tentativa ao lado da verdadeira, a mais próxima primeiro. Em cheio vale mais, e perto ainda pontua.'
+        'Uma cor aparece em todos os ecrãs — um azul-petróleo desbotado, um ocre quente — durante uns segundos, e depois esconde-se. Cada um refá-la no seu ecrã, e a revelação põe cada tentativa ao lado da verdadeira, a mais próxima primeiro. Em cheio vale mais, e perto ainda pontua.',
+      rules: {
+        first:
+          'Aparece uma cor em cada ecrã, um verde-azulado desbotado ou um ocre quente, durante alguns segundos, e depois esconde-se.',
+        points:
+          'A cor exata vale 100 pontos, e cada vez menos à medida que te afastas, por isso chegar perto ainda pontua. Nada para saber, só olho e memória.',
+        second: 'Cada um refá-la de memória no seu ecrã.',
+        third:
+          'A resposta põe cada tentativa ao lado da cor verdadeira, da mais próxima para a mais afastada.'
+      }
     },
     name: 'Tons',
     play: 'Jogar aos Tons',
@@ -3081,7 +3264,17 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'Um tema aparece em todos os ecrãs — uma fruta vermelha, algo que se encontra num frigorífico — e cada um escreve a primeira coisa que lhe vem à cabeça, uma só vez, antes de o tempo acabar. Ninguém vê uma palavra antes da revelação, que vira as respostas das mais raras às mais repetidas, e cada resposta vale conforme quantos outros a escreveram também.'
+        'Um tema aparece em todos os ecrãs — uma fruta vermelha, algo que se encontra num frigorífico — e cada um escreve a primeira coisa que lhe vem à cabeça, uma só vez, antes de o tempo acabar. Ninguém vê uma palavra antes da revelação, que vira as respostas das mais raras às mais repetidas, e cada resposta vale conforme quantos outros a escreveram também.',
+      rules: {
+        first:
+          'Aparece uma pista em cada ecrã: um fruto vermelho, uma coisa que se encontra no frigorífico.',
+        points:
+          'Cada resposta é paga pelo número de outros jogadores que escreveram a mesma. Se todos os outros escreveram a tua palavra, levas os 100 pontos; sozinho, não pontuas. Pensa como a mesa, não como tu.',
+        second:
+          'Cada um escreve uma só palavra, a primeira que lhe vem à cabeça, antes de o tempo acabar.',
+        third:
+          'A resposta vira as palavras, das solitárias até ao maior grupo. O anfitrião pode juntar duas respostas que querem dizer o mesmo, como carro e automóvel.'
+      }
     },
     language: 'Temas em',
     name: 'Pensa como a mesa',
@@ -3160,7 +3353,17 @@ const PORTUGUESE = defineDictionary({
     duration: 'Tempo por ronda',
     home: {
       description:
-        'Cinco acontecimentos aparecem de uma vez — os primeiros passos na Lua, a queda do Muro de Berlim, o primeiro iPhone, uma final do Mundial. Cada um põe-nos por ordem, do mais antigo ao mais recente, e os anos saem na revelação. Tudo certo vale o máximo, e um par trocado ainda pontua.'
+        'Cinco acontecimentos aparecem de uma vez — os primeiros passos na Lua, a queda do Muro de Berlim, o primeiro iPhone, uma final do Mundial. Cada um põe-nos por ordem, do mais antigo ao mais recente, e os anos saem na revelação. Tudo certo vale o máximo, e um par trocado ainda pontua.',
+      rules: {
+        first:
+          'Aparecem cinco acontecimentos datados de uma vez: os primeiros passos na Lua, a queda do Muro de Berlim, o primeiro iPhone, uma final do Mundial.',
+        points:
+          'Os cinco por ordem valem 100 pontos. Um par trocado ainda pontua, mas uma ordem certa só a metade, tal como o acaso, não vale nada. A rapidez só desempata ordens perfeitas.',
+        second:
+          'Cada um ordena-os no seu ecrã, do mais antigo ao mais recente. Os anos ficam escondidos.',
+        third:
+          'A resposta revela os anos e a ordem certa ao lado da de cada um.'
+      }
     },
     name: 'Linha do tempo',
     play: 'Jogar Linha do tempo',

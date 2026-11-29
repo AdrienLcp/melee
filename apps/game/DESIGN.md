@@ -1168,8 +1168,22 @@ under every answer mode a verdict is owed in.
   stored opens on every family's game, so a first visit reads as a rule and
   a tool is only ever the host's choice. A tool ticked alone opens a table on
   it like any one game; beside games, it joins the line-up. A spine is no
-  longer a link to its game's page: the sitemap hands those pages to a
-  crawler.
+  longer a link to its game's page: the **game index** at the page's foot is.
+- **The game index** (`GameIndex`, `features/shelf`): _The rules of every
+  game_ under the shelf, and _The other games_ on a game's own page — a
+  heading ruled off by a hairline, then every card in the shelf's order as a
+  small underlined `Link`, its name after a 0.75rem chip of its spine,
+  `auto-fill` columns of 10rem at least: two on a phone, seven on a desktop
+  home. Real `<a href>`s in the served page, so a crawler reaches every
+  game's page from the front door and from each other; nothing on it moves
+  but the page it sits on.
+- **A game's rules** (`GameRules`, under its lid): _How to play_ ruled off
+  like the index, a round in three steps each numbered by a 2.25rem token in
+  `--spine` with its digit in `--spine-ink` (silent to a reader, the `<ol>`
+  numbers them), then _Points_ and _What you need_ side by side from a 38rem
+  column. Printed on the board, not on a paper lid: it is the leaflet inside
+  the box, read once by a visitor from a search, and a second lid would
+  compete with the one that opens a table.
 - **The masthead** (`features/home`): the wordmark and, under it while the
   last table this device opened is still open, _Back to table K7PX_ — an
   underlined link a `--target` tall, the code in the title face, its line

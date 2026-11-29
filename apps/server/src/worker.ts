@@ -18,6 +18,7 @@ import { registerHttpRoutes } from '@/infrastructure/http/routes'
 import {
   PRERENDER_MANIFEST,
   prerenderManifestSchema,
+  ROOT_DOCUMENT,
   robotsTxt,
   sitemapXml
 } from '@/infrastructure/http/site-index'
@@ -68,6 +69,17 @@ const readAsset = async (url: URL, path: string): Promise<string | null> => {
 app.get(HASHED_ASSET_ROUTE, async (context) =>
   servedHashedAsset(await env.ASSETS.fetch(context.req.raw))
 )
+
+/**
+ * The root is the language chooser the build writes apart from the shell, which
+ * the asset server would answer `/` with: the shell is `noindex`, and the root
+ * is the one address every link to the site carries.
+ */
+app.get('/', async (context) => {
+  const url = new URL(context.req.url)
+
+  return env.ASSETS.fetch(new URL(ROOT_DOCUMENT, url))
+})
 
 app.get('/sitemap.xml', async (context) => {
   const url = new URL(context.req.url)

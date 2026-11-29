@@ -158,7 +158,17 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Un pays, une capitale ou une ville de France ou du Portugal s’affiche, et chacun pose son pion sur la carte, zoomée du bout des doigts : dessus, c’est le plein de points ; à côté, ça se paie au kilomètre. Au dévoilement, chaque pion tire son trait jusqu’au lieu. Ou dans l’autre sens : la carte allume un lieu, et la table le nomme.'
+        'Un pays, une capitale ou une ville de France ou du Portugal s’affiche, et chacun pose son pion sur la carte, zoomée du bout des doigts : dessus, c’est le plein de points ; à côté, ça se paie au kilomètre. Au dévoilement, chaque pion tire son trait jusqu’au lieu. Ou dans l’autre sens : la carte allume un lieu, et la table le nomme.',
+      rules: {
+        first:
+          'Un lieu s’affiche sur chaque écran\u00a0: un pays, une capitale, ou une ville de France ou du Portugal.',
+        points:
+          'Un pion dans le lieu rapporte les 100 points. À côté, il est payé au kilomètre jusqu’à la frontière, de moins en moins, si bien qu’un pion tout près marque encore. Le plus proche gagne toujours plus, et la vitesse ne départage que les réponses parfaites.',
+        second:
+          'Chacun pose son pion sur une carte qu’il peut zoomer, là où il pense que se trouve le lieu.',
+        third:
+          'À la réponse, chaque pion trace sa ligne jusqu’au vrai lieu, et toute la table voit qui était le plus près. Dans l’autre sens, la carte allume un lieu et tout le monde le nomme.'
+      }
     },
     map: {
       hint: 'Zoome, puis pose ton pion dessus',
@@ -256,7 +266,17 @@ export const FR_DICTIONARY = defineDictionary({
     grid: 'Les réponses',
     home: {
       description:
-        'Un thème tombe — les films de Quentin Tarantino, les pays qui bordent la France — et quatre réponses se cachent derrière — jusqu’à neuf si tu veux —, les moins évidentes rapportant le plus. Chacun tire ses réponses depuis son écran, autant qu’il veut. Caché parmi elles, un mot noir : une réponse qui sonne juste et ne l’est pas, et qui tombe dessus perd sa manche.'
+        'Un thème tombe — les films de Quentin Tarantino, les pays qui bordent la France — et quatre réponses se cachent derrière — jusqu’à neuf si tu veux —, les moins évidentes rapportant le plus. Chacun tire ses réponses depuis son écran, autant qu’il veut. Caché parmi elles, un mot noir : une réponse qui sonne juste et ne l’est pas, et qui tombe dessus perd sa manche.',
+      rules: {
+        first:
+          'Un thème s’affiche, comme les films de Quentin Tarantino ou les pays qui bordent la France. Derrière lui se cachent quatre réponses, ou de trois à neuf, et un mot noir.',
+        points:
+          'Une grille complète vaut 100 points. Une réponse rare pèse trois fois une évidente, et une réponse que personne d’autre n’a trouvée compte double. Tomber sur le mot noir ne rapporte rien pour la manche.',
+        second:
+          'Chacun envoie des réponses depuis son écran, autant qu’il veut. Le mot noir a l’air juste et ne l’est pas\u00a0: tombe dessus et tu perds la manche.',
+        third:
+          'La réponse retourne chaque case cachée, et le mot noir avec. En équipes, on peut aussi jouer à voix haute\u00a0: une équipe parle, un joueur d’une autre coche les réponses.'
+      }
     },
     lone: {
       doubled: '×2',
@@ -370,7 +390,17 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Trois notes suffisent parfois, et toute la table cherche déjà. Titre, artiste, ou les deux : le plus rapide à savoir rafle la manche.'
+        'Trois notes suffisent parfois, et toute la table cherche déjà. Titre, artiste, ou les deux : le plus rapide à savoir rafle la manche.',
+      rules: {
+        first:
+          'Un extrait de 30 secondes passe sur l’écran qui porte le son de la table. L’hôte choisit d’où vient la musique\u00a0: les classements, les décennies, les musiques de film, les grands classiques ou n’importe quelle playlist Deezer.',
+        points:
+          'Le titre ou l’artiste seul rapporte 40 points, les deux ensemble les 100 de la manche. La bonne réponse passe d’abord\u00a0: la vitesse ne paie que le dernier dixième, juste de quoi départager deux joueurs qui savaient tous les deux. L’hôte peut couper la vitesse pour une table d’enfants et de grands-parents.',
+        second:
+          'Chacun répond sur son écran\u00a0: tape le titre et l’artiste, choisis parmi quatre propositions, ou buzze et dis-le à voix haute, et l’hôte tranche. Pour une musique de film, c’est le film qu’il faut trouver.',
+        third:
+          'Puis la réponse s’affiche avec la pochette, le titre et l’artiste, et le plateau avance. En flash, le morceau ne passe qu’une seconde ou deux, et tu réponds dans le silence.'
+      }
     },
     listening: 'À l’écoute…',
     name: 'Blind test',
@@ -515,7 +545,17 @@ export const FR_DICTIONARY = defineDictionary({
     clearLockouts: 'Remettre tout le monde en jeu',
     home: {
       description:
-        'Les questions, c’est toi qui les apportes — une charade, un quiz sur une feuille, une leçon, ce que la table veut. Ici on ne tranche qu’une chose : qui a été le plus rapide. Et là-dessus, jamais de discussion.'
+        'Les questions, c’est toi qui les apportes — une charade, un quiz sur une feuille, une leçon, ce que la table veut. Ici on ne tranche qu’une chose : qui a été le plus rapide. Et là-dessus, jamais de discussion.',
+      rules: {
+        first:
+          'L’hôte apporte le contenu\u00a0: une charade, un quiz sur papier, un cours, un jeu à lui. Ici, il n’y a que le buzzer.',
+        points:
+          'Une bonne réponse prend les 100 points de la manche. La manche n’a pas de chrono, c’est l’hôte qui donne le rythme, et le plateau tient les scores de tout le monde.',
+        second:
+          'L’écran de chacun devient un buzzer. Qui a buzzé le premier se tranche à l’instant où les appuis arrivent\u00a0: pas de contestation possible.',
+        third:
+          'Celui qui a la main répond à voix haute, et l’hôte dit juste ou faux. L’hôte décide si une mauvaise réponse sort pour le reste de la manche, et peut relancer la course.'
+      }
     },
     lockout: 'Une mauvaise réponse met hors-jeu',
     name: 'Buzzer',
@@ -542,7 +582,17 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Couper un légume en deux moitiés du même poids, empiler le plus de pommes de terre à raclette : le défi se joue à table, loin des écrans. L’hôte l’affiche au mur, dit qui finit premier, deuxième et troisième, et les points arrivent au tableau comme ceux de n’importe quelle manche.'
+        'Couper un légume en deux moitiés du même poids, empiler le plus de pommes de terre à raclette : le défi se joue à table, loin des écrans. L’hôte l’affiche au mur, dit qui finit premier, deuxième et troisième, et les points arrivent au tableau comme ceux de n’importe quelle manche.',
+      rules: {
+        first:
+          'L’hôte affiche un défi sur l’écran que tout le monde voit, tapé ou tiré d’une liste\u00a0: couper un légume en deux moitiés du même poids, empiler le plus de pommes de terre à raclette.',
+        points:
+          'Le premier prend 100 points, le deuxième les deux tiers, le troisième un tiers. En équipes, l’hôte classe les équipes. Un défi se glisse dans une partie entre n’importe quels autres jeux.',
+        second:
+          'La table le joue pour de vrai, loin des écrans. Tout le monde regarde, encourage et conteste.',
+        third:
+          'L’hôte désigne le premier, le deuxième et le troisième, et les points arrivent au tableau comme pour n’importe quelle manche.'
+      }
     },
     line: {
       aloud: 'Vide, tu l’annonces à voix haute.',
@@ -732,7 +782,16 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Une question dont la réponse est un nombre — combien d’habitants au Japon, quelle altitude pour le mont Blanc, combien coûtait une PlayStation 5 à sa sortie — et chacun tape son estimation. Personne n’a besoin de savoir : plus on tombe près, plus ça paie, et le dévoilement aligne chaque essai face à la vraie valeur. Ou bien deux à la fois — deux villes, deux fleuves — et il suffit de dire lequel l’emporte.'
+        'Une question dont la réponse est un nombre — combien d’habitants au Japon, quelle altitude pour le mont Blanc, combien coûtait une PlayStation 5 à sa sortie — et chacun tape son estimation. Personne n’a besoin de savoir : plus on tombe près, plus ça paie, et le dévoilement aligne chaque essai face à la vraie valeur. Ou bien deux à la fois — deux villes, deux fleuves — et il suffit de dire lequel l’emporte.',
+      rules: {
+        first:
+          'Une question dont la réponse est un nombre s’affiche\u00a0: combien d’habitants au Japon, quelle hauteur pour le mont Blanc, combien coûtait une PlayStation 5 à sa sortie.',
+        points:
+          'Le chiffre exact rapporte 100 points, et plus on s’éloigne, moins ça paie, en proportion\u00a0: se tromper de moitié pèse pareil sur une population que sur une hauteur. Trois fois trop ou trois fois trop peu ne rapporte rien. À Plus ou moins, chaque bon choix marque.',
+        second: 'Chacun tape une estimation. Personne n’est obligé de savoir.',
+        third:
+          'La réponse aligne chaque estimation face au vrai chiffre. Plus ou moins se joue depuis la même boîte\u00a0: deux villes, deux fleuves, et il suffit de dire lequel est le plus grand.'
+      }
     },
     line: {
       divided: '÷{factor}',
@@ -806,7 +865,17 @@ export const FR_DICTIONARY = defineDictionary({
     clueDuration: 'Temps par indice',
     home: {
       description:
-        'Un pays, une personnalité, un film, un personnage, un animal ou un monument se cache derrière cinq indices, du plus difficile au plus évident. Toute la table grimpe l’échelle un indice à la fois, une réponse par indice. Le trouver dès le premier rapporte le plus, attendre le dernier le moins.'
+        'Un pays, une personnalité, un film, un personnage, un animal ou un monument se cache derrière cinq indices, du plus difficile au plus évident. Toute la table grimpe l’échelle un indice à la fois, une réponse par indice. Le trouver dès le premier rapporte le plus, attendre le dernier le moins.',
+      rules: {
+        first:
+          'Quelque chose se cache\u00a0: un pays, une personne, un personnage, un film, un animal ou un monument.',
+        points:
+          'Trouvé au premier indice, il rapporte 100 points, puis 80, 60, 40 et 20. Ceux qui trouvent sur le même indice sont départagés par la vitesse, mais le plus lent sur un indice bat toujours le plus rapide sur le suivant.',
+        second:
+          'Cinq indices s’ouvrent l’un après l’autre sur chaque écran, du plus difficile au plus évident. Une réponse par indice.',
+        third:
+          'Une mauvaise réponse ne te coûte que cet indice\u00a0: attends le suivant et retente.'
+      }
     },
     kind: {
       cities: 'Villes',
@@ -840,6 +909,15 @@ export const FR_DICTIONARY = defineDictionary({
       lockedUntil: 'Raté. Tu rebuzzes à l’indice {index:number}',
       out: 'Éliminé : mauvais choix'
     }
+  },
+  gamePage: {
+    howToPlay: 'Comment jouer',
+    needs: 'Ce qu’il faut',
+    needsText:
+      'Un écran que tout le monde voit affiche le jeu et son QR code\u00a0: une télé, un ordinateur portable ou un vidéoprojecteur. Les autres rejoignent la table avec ce qu’ils ont sous la main, téléphone, tablette ou ordinateur, en scannant le QR code ou en tapant le code à quatre caractères. Rien à installer, aucun compte à créer. Jusqu’à 24 joueurs, seuls ou en équipes, et l’hôte peut aussi prendre une place et jouer.',
+    otherGames: 'Les autres jeux',
+    points: 'Les points',
+    round: 'Une manche, pas à pas'
   },
   higherlower: {
     answer: {
@@ -891,6 +969,7 @@ export const FR_DICTIONARY = defineDictionary({
   },
   home: {
     allOfFamily: 'Tout',
+    everyGame: 'Les règles de chaque jeu',
     families: {
       culture: 'Culture',
       instinct: 'Instinct',
@@ -1444,7 +1523,17 @@ export const FR_DICTIONARY = defineDictionary({
     hint: 'Une seule pression, quand tu penses y être. Rien ne bougera avant la fin.',
     home: {
       description:
-        'Le mur annonce un nombre de secondes, puis tous les écrans se figent : pas d’horloge, rien qui bouge. Compte dans ta tête et appuie une seule fois quand tu penses y être — plus tu tombes près, plus tu marques. La table a le droit de te déconcentrer à voix haute.'
+        'Le mur annonce un nombre de secondes, puis tous les écrans se figent : pas d’horloge, rien qui bouge. Compte dans ta tête et appuie une seule fois quand tu penses y être — plus tu tombes près, plus tu marques. La table a le droit de te déconcentrer à voix haute.',
+      rules: {
+        first:
+          'Un nombre de secondes s’affiche\u00a0: compte-les dans ta tête.',
+        points:
+          'Pile à l’heure rapporte 100 points, puis de moins en moins jusqu’à zéro à un quart de la cible, en avance comme en retard. Un seul appui, pas de seconde chance.',
+        second:
+          'Chaque écran se fige\u00a0: pas d’horloge, rien qui bouge. Appuie une fois quand tu penses y être. La table a le droit de te déconcentrer à voix haute.',
+        third:
+          'La réponse montre l’écart de chaque appui, en avance ou en retard.'
+      }
     },
     name: 'Horloge interne',
     nobody: 'Personne n’a appuyé',
@@ -1655,7 +1744,16 @@ export const FR_DICTIONARY = defineDictionary({
     erase: 'Effacer',
     home: {
       description:
-        'Neuf lettres s’affichent sur tous les écrans. Chacun tape le mot le plus long qu’il peut en tirer, chaque lettre une fois, autant de mots qu’il veut : seul le plus long compte. La pièce voit la longueur du mot de chacun, jamais le mot, jusqu’à ce que la révélation donne le plus long que cachait le tirage.'
+        'Neuf lettres s’affichent sur tous les écrans. Chacun tape le mot le plus long qu’il peut en tirer, chaque lettre une fois, autant de mots qu’il veut : seul le plus long compte. La pièce voit la longueur du mot de chacun, jamais le mot, jusqu’à ce que la révélation donne le plus long que cachait le tirage.',
+      rules: {
+        first: 'Neuf lettres s’affichent sur chaque écran.',
+        points:
+          'Un mot aussi long que le plus long possible prend les 100 points. Un plus court est payé selon sa longueur face à ce record, si bien qu’un tirage difficile n’est pas une manche perdue.',
+        second:
+          'Chacun tape le mot le plus long qu’il peut former avec, chaque lettre une seule fois. Essaie autant de mots que tu veux\u00a0: seul le plus long compte.',
+        third:
+          'L’écran que tout le monde voit montre la longueur du mot de chacun, jamais le mot, jusqu’à ce que la réponse donne le plus long que le tirage permettait.'
+      }
     },
     kept: ', le mot gardé',
     language: 'Mots en',
@@ -1697,7 +1795,17 @@ export const FR_DICTIONARY = defineDictionary({
     hint: 'Touche une plaque, un signe, puis une autre plaque.',
     home: {
       description:
-        'Six plaques et un nombre à trouver s’affichent sur tous les écrans. Chacun assemble les plaques deux à deux — addition, soustraction, multiplication, division — vers le nombre, autant de calculs qu’il veut : seul le plus proche compte. La pièce voit le nombre de chacun, jamais comment il l’a fait, jusqu’à ce que la révélation montre le plus court chemin que permettaient les plaques.'
+        'Six plaques et un nombre à trouver s’affichent sur tous les écrans. Chacun assemble les plaques deux à deux — addition, soustraction, multiplication, division — vers le nombre, autant de calculs qu’il veut : seul le plus proche compte. La pièce voit le nombre de chacun, jamais comment il l’a fait, jusqu’à ce que la révélation montre le plus court chemin que permettaient les plaques.',
+      rules: {
+        first:
+          'Six plaques et un nombre à atteindre s’affichent sur chaque écran.',
+        points:
+          'Le compte exact rapporte les 100 points. Chaque unité d’écart en retire un dixième, et à dix d’écart on ne marque rien. Seul un compte exact court après le chrono pour le dernier dixième.',
+        second:
+          'Chacun combine les plaques deux par deux, en additionnant, soustrayant, multipliant ou divisant, pour s’approcher le plus possible du but. Seul ton meilleur résultat compte.',
+        third:
+          'L’écran que tout le monde voit montre le nombre de chacun, jamais le calcul, jusqu’à ce que la réponse écrive le chemin le plus court que les plaques permettaient.'
+      }
     },
     kept: ', le calcul gardé',
     made: ', plaque calculée',
@@ -1758,7 +1866,17 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Une égalité fausse dessinée en allumettes — ou un nombre à rendre le plus grand, ou le plus petit, possible. Chacun prend une allumette sur son écran et la pose ailleurs : la bonne réponse rapporte le plus, les nombres suivants un peu moins. Ou à voix haute : le premier à buzzer dit quelle allumette bouge et où, et l’hôte tranche. Chaque énigme est tirée à neuf, la partie ne s’épuise jamais, et toutes ont une réponse.'
+        'Une égalité fausse dessinée en allumettes — ou un nombre à rendre le plus grand, ou le plus petit, possible. Chacun prend une allumette sur son écran et la pose ailleurs : la bonne réponse rapporte le plus, les nombres suivants un peu moins. Ou à voix haute : le premier à buzzer dit quelle allumette bouge et où, et l’hôte tranche. Chaque énigme est tirée à neuf, la partie ne s’épuise jamais, et toutes ont une réponse.',
+      rules: {
+        first:
+          'Une égalité fausse dessinée en allumettes s’affiche, ou un nombre à rendre le plus grand, ou le plus petit, possible en un seul geste.',
+        points:
+          'La bonne réponse rapporte les 100 points, et les deux meilleurs nombres suivants marquent encore. Seul un déplacement parfait court après le chrono pour le dernier dixième.',
+        second:
+          'Chacun prend une allumette sur son écran et la pose ailleurs, jusqu’à rendre l’égalité juste ou trouver le meilleur nombre.',
+        third:
+          'Ou à voix haute\u00a0: le premier qui buzze dit quelle allumette bouge et où, et l’hôte dit juste ou faux. Chaque énigme est tirée à neuf, et chacune a une solution.'
+      }
     },
     move: {
       groove:
@@ -1866,7 +1984,17 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Une phrase s’affiche — qui a le plus de chances de parler à ses plantes ? — et chacun vote pour quelqu’un de la table, soi-même compris. Personne ne voit les votes avant le dévoilement, qui montre qui a voté pour qui, et tous ceux qui ont voté comme la table marquent.'
+        'Une phrase s’affiche — qui a le plus de chances de parler à ses plantes ? — et chacun vote pour quelqu’un de la table, soi-même compris. Personne ne voit les votes avant le dévoilement, qui montre qui a voté pour qui, et tous ceux qui ont voté comme la table marquent.',
+      rules: {
+        first:
+          'Une phrase s’affiche sur les gens autour de la table\u00a0: qui est le plus susceptible de parler à ses plantes\u00a0?',
+        points:
+          'Tous ceux qui ont voté comme la table, pour la personne qui a eu le plus de voix, marquent 100 points. Si chaque vote part ailleurs, la table n’a choisi personne.',
+        second:
+          'Chacun vote pour une personne de la table, soi-même compris. Personne ne voit les votes avant la réponse.',
+        third:
+          'La réponse montre qui a voté pour qui, et qui la table a choisi.'
+      }
     },
     name: 'Qui de nous ?',
     own: {
@@ -1906,7 +2034,17 @@ export const FR_DICTIONARY = defineDictionary({
     grid: 'Tes essais',
     home: {
       description:
-        'Un mot est caché, sa première lettre et sa longueur sur tous les écrans. Six essais chacun pour le trouver, chaque lettre colorée : bien placée, ailleurs dans le mot, ou absente. La table voit toutes les grilles en couleurs, jamais les lettres.'
+        'Un mot est caché, sa première lettre et sa longueur sur tous les écrans. Six essais chacun pour le trouver, chaque lettre colorée : bien placée, ailleurs dans le mot, ou absente. La table voit toutes les grilles en couleurs, jamais les lettres.',
+      rules: {
+        first:
+          'Un mot est caché. Chaque écran affiche sa première lettre et sa longueur.',
+        points:
+          'Trouver le mot au premier ou au deuxième essai rapporte les 100 points. Chaque essai suivant rapporte moins, et un mot jamais trouvé ne rapporte rien. La table joue dans une seule langue à la fois.',
+        second:
+          'Chacun a six essais. Après chacun, chaque lettre se colore\u00a0: bien placée, ailleurs dans le mot, ou absente.',
+        third:
+          'L’écran que tout le monde voit montre la grille de chacun en couleurs, jamais les lettres\u00a0: la table suit la course sans rien gâcher.'
+      }
     },
     keyboard: {
       erase: 'Effacer',
@@ -2064,7 +2202,17 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Une lettre tombe et chaque écran reçoit la même grille — un pays, un animal, un prénom — à remplir de mots qui commencent par elle. Le premier qui a tout rempli peut crier stop. Puis la salle vote catégorie par catégorie, et un mot que personne d’autre n’a écrit rapporte double.'
+        'Une lettre tombe et chaque écran reçoit la même grille — un pays, un animal, un prénom — à remplir de mots qui commencent par elle. Le premier qui a tout rempli peut crier stop. Puis la salle vote catégorie par catégorie, et un mot que personne d’autre n’a écrit rapporte double.',
+      rules: {
+        first:
+          'Une lettre s’affiche, et chaque écran reçoit la même grille de catégories\u00a0: un pays, un animal, un prénom, et d’autres.',
+        points:
+          'La grille vaut 100 points, partagés entre ses catégories. Un mot que personne d’autre n’a écrit prend toute la part, un mot écrit aussi par un autre en prend la moitié. Le petit bac de toujours, sans papier ni crayon.',
+        second:
+          'Chacun remplit sa grille avec des mots qui commencent par cette lettre. Le premier qui a fini peut dire stop.',
+        third:
+          'Puis la table vote, catégorie par catégorie, sur les mots qui comptent.'
+      }
     },
     host: {
       callStop: 'Dire stop',
@@ -2270,7 +2418,17 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'De l’histoire, des sciences, du sport, et des questions que personne ne voit venir. Tout le monde répond en même temps, et la bonne réponse la plus rapide rafle la manche.'
+        'De l’histoire, des sciences, du sport, et des questions que personne ne voit venir. Tout le monde répond en même temps, et la bonne réponse la plus rapide rafle la manche.',
+      rules: {
+        first:
+          'Une question s’affiche sur chaque écran\u00a0: histoire, géographie, sciences, arts, cinéma et séries, sport, jeux vidéo, vie quotidienne. Certaines rubriques montrent un drapeau, la silhouette d’un pays, une capitale à trouver ou un titre écrit en emojis.',
+        points:
+          'Une bonne réponse rapporte jusqu’à 100 points, tapée ou choisie. Les neuf dixièmes paient la justesse et le dernier la rapidité\u00a0: la bonne réponse la plus rapide prend le plus. Une mauvaise ne rapporte rien. Les questions existent en français, en anglais et en portugais.',
+        second:
+          'Tout le monde répond en même temps, en choisissant parmi quatre réponses ou en tapant la sienne. En mode buzzer, le premier qui buzze répond à voix haute et l’hôte dit si c’est juste.',
+        third:
+          'La réponse s’affiche pour toute la table, puis la question suivante arrive. Une rubrique enfants permet à un enfant de dix ans de jouer à côté des adultes.'
+      }
     },
     language: 'Langue des questions',
     name: 'Quiz',
@@ -2350,7 +2508,16 @@ export const FR_DICTIONARY = defineDictionary({
     hold: 'Appuie avant qu’il change et tu passes la manche.',
     home: {
       description:
-        'Rien à savoir, rien à dire. L’écran reste immobile, puis il change — et les trois plus rapides marquent, le premier le plus. Pars avant qu’il change et celle-là, tu la regardes depuis le banc. Ou bien neuf lumières, une seule allumée à la fois : vingt secondes pour en toucher autant que tes mains le peuvent.'
+        'Rien à savoir, rien à dire. L’écran reste immobile, puis il change — et les trois plus rapides marquent, le premier le plus. Pars avant qu’il change et celle-là, tu la regardes depuis le banc. Ou bien neuf lumières, une seule allumée à la fois : vingt secondes pour en toucher autant que tes mains le peuvent.',
+      rules: {
+        first:
+          'Chaque écran affiche une couleur et ne bouge plus. Rien à savoir, rien à répondre\u00a0: il faut attendre.',
+        points:
+          'Les trois plus rapides marquent\u00a0: 100 points pour le premier, puis 60 et 30. Lumières se joue depuis la même boîte\u00a0: neuf lumières, une seule allumée à la fois, vingt secondes pour en toucher le plus possible, et un piège qui gèle ton plateau une seconde. Le plus de touches prend les 100 points.',
+        second: 'Puis l’écran change de couleur. Appuie le plus vite possible.',
+        third:
+          'Appuie avant qu’il change et c’est un faux départ\u00a0: tu regardes la fin de la manche depuis le banc.'
+      }
     },
     landed: defineTranslation('{count:plural}', {
       plural: {
@@ -2474,7 +2641,17 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Des choses numérotées à deviner — des verres à goûter, des photos, des prix — et chacun écrit sur une feuille que personne ne voit, dans l’ordre qu’il veut. Puis l’hôte corrige les copies numéro par numéro, et chaque réponse qu’il accepte rapporte sa part des 100 points de la feuille.'
+        'Des choses numérotées à deviner — des verres à goûter, des photos, des prix — et chacun écrit sur une feuille que personne ne voit, dans l’ordre qu’il veut. Puis l’hôte corrige les copies numéro par numéro, et chaque réponse qu’il accepte rapporte sa part des 100 points de la feuille.',
+      rules: {
+        first:
+          'L’hôte prépare des choses numérotées à deviner\u00a0: des verres à goûter, des photos, des prix, des questions lues sur une feuille. Chacun reçoit une ardoise sur son écran.',
+        points:
+          'Une ardoise est une manche de 100 points, partagés entre ses numéros\u00a0: chaque réponse acceptée rapporte la part de son numéro. Pas de chrono, pas de course, prends ton temps.',
+        second:
+          'Chacun écrit sur son ardoise, dans l’ordre qu’il veut, et personne d’autre ne la voit. Quand la table a fini, l’hôte ramasse les ardoises.',
+        third:
+          'Sur l’écran que tout le monde voit, l’hôte corrige un numéro à la fois, les réponses de chacun côte à côte, et accepte ou refuse chacune.'
+      }
     },
     item: 'N° {index:number}',
     itemOf: 'N° {index:number} sur {count:number}',
@@ -2567,7 +2744,16 @@ export const FR_DICTIONARY = defineDictionary({
     hidden: 'Disparue. Refais-la de mémoire.',
     home: {
       description:
-        'Une couleur s’affiche sur tous les écrans — un bleu canard passé, un ocre chaud — quelques secondes, puis disparaît. Chacun la refait sur son écran, et le dévoilement pose chaque essai à côté de la vraie, la plus proche en premier. Pile dessus rapporte le plus, et de près, ça marque encore.'
+        'Une couleur s’affiche sur tous les écrans — un bleu canard passé, un ocre chaud — quelques secondes, puis disparaît. Chacun la refait sur son écran, et le dévoilement pose chaque essai à côté de la vraie, la plus proche en premier. Pile dessus rapporte le plus, et de près, ça marque encore.',
+      rules: {
+        first:
+          'Une couleur s’affiche sur chaque écran, un bleu-vert passé ou un ocre chaud, pendant quelques secondes, puis disparaît.',
+        points:
+          'La couleur exacte rapporte 100 points, puis de moins en moins à mesure qu’on s’éloigne\u00a0: s’en approcher marque encore. Rien à savoir, juste l’œil et la mémoire.',
+        second: 'Chacun la refait de mémoire sur son écran.',
+        third:
+          'La réponse pose chaque essai à côté de la vraie couleur, du plus proche au plus loin.'
+      }
     },
     name: 'Nuancier',
     play: 'Jouer au Nuancier',
@@ -2699,7 +2885,17 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Une consigne s’affiche sur tous les écrans — un fruit rouge, un truc qu’on trouve dans un frigo — et chacun écrit la première chose qui lui vient, une seule fois, avant la fin du temps. Personne ne voit un mot avant la révélation, qui retourne les réponses des plus seules jusqu’à la plus grande foule, et chaque réponse est payée selon le nombre des autres qui ont écrit la même.'
+        'Une consigne s’affiche sur tous les écrans — un fruit rouge, un truc qu’on trouve dans un frigo — et chacun écrit la première chose qui lui vient, une seule fois, avant la fin du temps. Personne ne voit un mot avant la révélation, qui retourne les réponses des plus seules jusqu’à la plus grande foule, et chaque réponse est payée selon le nombre des autres qui ont écrit la même.',
+      rules: {
+        first:
+          'Une consigne s’affiche sur chaque écran\u00a0: un fruit rouge, quelque chose qu’on trouve dans un frigo.',
+        points:
+          'Chaque réponse est payée selon le nombre d’autres joueurs qui ont écrit la même. Si tous les autres ont écrit ton mot, tu prends les 100 points\u00a0; seul, tu ne marques rien. Pense comme la table, pas comme toi.',
+        second:
+          'Chacun écrit un seul mot, le premier qui lui vient, avant la fin du chrono.',
+        third:
+          'La réponse retourne les mots, des isolés jusqu’au plus gros groupe. L’hôte peut réunir deux réponses qui veulent dire la même chose, comme frigo et réfrigérateur.'
+      }
     },
     language: 'Consignes en',
     name: 'Pense comme la table',
@@ -2764,7 +2960,17 @@ export const FR_DICTIONARY = defineDictionary({
     duration: 'Temps par manche',
     home: {
       description:
-        'Cinq événements tombent d’un coup — les premiers pas sur la Lune, la chute du mur de Berlin, le premier iPhone, une finale de Coupe du monde. Chacun les remet dans l’ordre, du plus ancien au plus récent, et les années tombent au dévoilement. Tout juste rapporte le plus, et une paire inversée marque encore.'
+        'Cinq événements tombent d’un coup — les premiers pas sur la Lune, la chute du mur de Berlin, le premier iPhone, une finale de Coupe du monde. Chacun les remet dans l’ordre, du plus ancien au plus récent, et les années tombent au dévoilement. Tout juste rapporte le plus, et une paire inversée marque encore.',
+      rules: {
+        first:
+          'Cinq événements datés s’affichent d’un coup\u00a0: les premiers pas sur la Lune, la chute du mur de Berlin, le premier iPhone, une finale de Coupe du monde.',
+        points:
+          'Les cinq dans l’ordre rapportent 100 points. Une paire inversée marque encore, alors qu’un ordre juste à moitié, pas mieux que le hasard, ne rapporte rien. La vitesse ne départage que les ordres parfaits.',
+        second:
+          'Chacun les range sur son écran, du plus ancien au plus récent. Les années restent cachées.',
+        third:
+          'La réponse dévoile les années et l’ordre exact à côté de celui de chacun.'
+      }
     },
     name: 'Frise chronologique',
     play: 'Jouer à la Frise chronologique',

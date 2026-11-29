@@ -8,6 +8,15 @@ one part.
 
 ### Features
 
+- `[Shared]` **A search engine can find the site.** `/` is now a language
+  chooser of its own, served by the worker: it sends a browser to the language
+  it chose last or its system's before anything paints, and leaves a crawler
+  the three homes. Every game page explains a round in three steps, how points
+  are paid and what a table needs, and links to every other game; the home
+  lists the rules of every game. The shell answering rooms and unknown URLs is
+  `noindex`, every description fits a search result (155 characters), and
+  only a home describes the site in its structured data.
+
 - `[Game]` **The final board crowns each game on its seat.** The tile per
   line-up entry under the podium is gone: a seat that played a game best now
   carries that game's mark under its name on the steps and at the end of its

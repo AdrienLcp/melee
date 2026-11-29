@@ -1,8 +1,10 @@
-import type { ShelvedGame } from '@melee/protocol/game'
+import { isShelfCard, type ShelfCard } from '@melee/core/room/shelf-cards'
 
 import { useCreateRoom } from '@/features/home/use-create-room'
 import { NotFoundPage } from '@/features/not-found/not-found-page'
-import { useGameParam } from '@/infrastructure/router/navigation'
+import { homePathFor, useGameParam } from '@/infrastructure/router/navigation'
+import { Link } from '@/presentation/components/link'
+import { Main } from '@/presentation/components/main'
 import { PAGE_HEADS } from '@/presentation/head/document-head'
 import { DocumentTitle } from '@/presentation/head/document-title'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -13,9 +15,10 @@ import {
 } from '@/presentation/i18n/translation'
 
 import { GameDoors } from './game-doors'
+import { GameIndex } from './game-index'
+import { GameRules } from './game-rules'
 
 import './game-home-page.sass'
-import { Main } from '@/presentation/components/main'
 
 /**
  * A game's own front door, and a shortcut rather than the way in: the room is
@@ -25,28 +28,32 @@ import { Main } from '@/presentation/components/main'
  * It is a page with a button rather than a link that opens a room, because a
  * GET that mutates is a link preview in a group chat opening rooms.
  *
- * The lid of that game's box alone, banded in its colour the way the spine
- * on the shelf is.
+ * The lid of that game's box, banded in its colour the way the spine on the
+ * shelf is, then the rules folded inside it and the way to every other box.
  *
  * One component for every game, because they have the same shape: a name, a
- * pitch and its doors. Split it when one genuinely needs something the others
+ * pitch, its doors and its rules. Split it when one genuinely needs something the others
  * do not, and not to pre-empt that.
  */
 export const GameHomePage: React.FC = () => {
   const game = useGameParam()
 
-  return game === null ? <NotFoundPage /> : <GameHome game={game} />
+  return game === null || !isShelfCard(game) ? (
+    <NotFoundPage />
+  ) : (
+    <GameHome game={game} />
+  )
 }
 
-const GameHome: React.FC<{ game: ShelvedGame }> = ({ game }) => {
+const GameHome: React.FC<{ game: ShelfCard }> = ({ game }) => {
   const { locale } = useI18n()
   const translate = useTranslate()
   const createRoom = useCreateRoom()
 
   return (
-    <Main className='game-home-page'>
+    <Main className='game-home-page' style={spineStyle(game)}>
       <DocumentTitle>{PAGE_HEADS[locale][game].title}</DocumentTitle>
-      <section className='lid' style={lidStyle(game)}>
+      <section className='lid'>
         <span aria-hidden='true' className='band' />
         <p className='wordmark'>{translate(gameNameKey(game))}</p>
         <h1>{translate(gameTaglineKey(game))}</h1>
@@ -54,11 +61,19 @@ const GameHome: React.FC<{ game: ShelvedGame }> = ({ game }) => {
 
         <GameDoors createRoom={createRoom} game={game} />
       </section>
+
+      <GameRules game={game} />
+
+      <GameIndex current={game} title={translate('gamePage.otherGames')} />
+
+      <Link className='back-home' href={homePathFor(locale)} variant='outlined'>
+        {translate('navigation.back')}
+      </Link>
     </Main>
   )
 }
 
-const lidStyle = (game: ShelvedGame): React.CSSProperties => ({
+const spineStyle = (game: ShelfCard): React.CSSProperties => ({
   '--spine': `var(--spine-${game})`,
   '--spine-ink': `var(--on-spine-${game})`
 })

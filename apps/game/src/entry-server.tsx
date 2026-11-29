@@ -20,6 +20,7 @@ import {
   paths
 } from '@/infrastructure/router/navigation'
 import { pageModuleFor, routes } from '@/infrastructure/router/routes'
+import { ROOT_REDIRECT_SCRIPT } from '@/infrastructure/storage/stored-locale-redirect'
 import { STORED_SHELVES_SCRIPT } from '@/infrastructure/storage/stored-shelf-marks'
 import { AppProviders } from '@/presentation/app-providers'
 import {
@@ -31,6 +32,7 @@ import {
   SHARE_IMAGE_PATH
 } from '@/presentation/head/document-head'
 import { i18n } from '@/presentation/i18n/i18n'
+import { LANGUAGE_NAMES } from '@/presentation/i18n/language-names'
 import { ROUTE_FALLBACK_CLASS } from '@/presentation/route-fallback'
 
 export type PrerenderedPage = {
@@ -54,7 +56,10 @@ export type RenderedPage = Pick<PageHead, 'description'> & {
  */
 export {
   IMAGE_ALTS as imageAlts,
+  LANGUAGE_NAMES as languageNames,
   OPEN_GRAPH_LOCALES as openGraphLocales,
+  PAGE_HEADS as pageHeads,
+  ROOT_REDIRECT_SCRIPT as rootRedirectScript,
   SHARE_IMAGE_PATH as shareImagePath
 }
 
