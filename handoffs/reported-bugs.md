@@ -22,7 +22,7 @@ The raw extract is git-ignored on Adrien's machine:
      reads the count without the hold; a press refused during the pause
      leaves the button pressable.
    - `/fr`, create a table: on `/host/XXXX` the root gains `translate="no"`
-     and the head Google's `notranslate`; back on the home both go; a cold
+     and the head Google's no-translate tag; back on the home both go; a cold
      load of `/play/XXXX` carries both before and after hydration.
    - behind the Worker (wrangler on the built `dist`, or staging):
      `curl -H "Accept-Language: fr-FR,fr;q=0.9,en;q=0.8"` on `/play/ABCD`,
@@ -43,7 +43,7 @@ The raw extract is git-ignored on Adrien's machine:
      `.claude/rules/privacy.md`. Log the path without its query.
    - `privacy.md` says a log line carries "codes, counts and paths"; the new
      lines also carry ids, timestamps and durations. Say so there.
-   - `.claude/rules/i18n.md`: the frontmatter `paths:` entry and the
+   - `.claude/rules/i18n.md`: the front matter's `paths:` entry and the
      `translator.test.ts` pointer still name `packages/core/src/i18n/`, a
      folder that no longer exists.
    - a round dropped before its reveal (`host.changeGame`, a game ended
