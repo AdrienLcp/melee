@@ -1,143 +1,156 @@
-# Three bugs a table reported, and the logs that would have named them
+# Three bugs a table reported — fixes written, not validated, not committed
 
-Feedback of 30/11/2026, relayed by Adrien from people who played without
-him. Production ran `7f34944`, same code as `main` for all three.
+Feedback of 30/11/2026 on room `B4KH` (played 28/11). The four fixes below
+sit **uncommitted in the working tree of `C:/git/melee`** since 30/11: no
+`pnpm validate`, no build, no e2e and no browser has run over them. Unit
+tests, `pnpm typecheck` and `pnpm lint:ci` were green when the session
+stopped.
 
-## What the logs of room `B4KH` established (read 30/11, nothing fixed yet)
+The raw extract is git-ignored on Adrien's machine:
+`.playwright-mcp/b4kh/timeline.md` and `reports.json`.
 
-The raw extract is on Adrien's machine, git-ignored:
-`.playwright-mcp/b4kh/timeline.md` (sockets, closes, every alarm, the arrival
-time of all 3736 frames) and `reports.json` (the 22 `reports` rows). Workers
-Logs answers the Cloudflare API, not the dashboard alone:
-`POST /accounts/{id}/workers/observability/telemetry/query`, filtered on
-`$workers.durableObjectId`.
+## What is left, in order
 
-- **The console never dropped.** One `host` join at 19:25:45 (a Samsung
-  television, Tizen 5.5, Chrome 94) and none after: the trigger section 1
-  guessed is cleared. A `host.pause` is the one hold left, and nothing logs
-  one.
-- **The television refused the clip of all twelve blind test rounds**
-  (`clip-reported blocked` at each countdown: rounds 1, 6, 12, 18, 24, 30,
-  36, 42, 48, 54, 59, 66), cue context `running`, no media error, no
-  `armingRefusal`. It was the room's speaker. Lead 5 of section 3 goes
-  first: find what that screen sounds after a refused clip — the last clip
-  a press armed, played again, is "the same song all the time".
-- **Twelve blind test rounds of a hundred-track pool** cannot exhaust it, and
-  no track-draw failure was logged (every line was `info`).
-- **Whether the "countdown" was Inner clock is not established.** The games
-  seen at a join are blindtest, blacksquare, petitbac, higherlower and atlas,
-  plus one Lumières board (52 alarms in 19 s at 19:57:06); a round opening
-  logs nothing, so the line-up is not known. 66 rounds in 50 minutes, three
-  seats (iPhones), eleven closes, none of them the host's before 20:15.
+1. **`pnpm validate`, once**, and fix what it finds.
+2. **Browser checks, muted** (`docs/browser-driving.md`):
+   - a blind test over three rounds, then another game, then a blind test
+     again: each clip sounds, the reveal keeps it, nothing sounds under the
+     next game; a console reloaded mid-round and pressed once picks the clip
+     up. No television was at hand: the change to `round-audio.ts` has run in
+     no browser at all.
+   - Inner clock: pause ten seconds mid-count, resume, press — the reveal
+     reads the count without the hold; a press refused during the pause
+     leaves the button pressable.
+   - `/fr`, create a table: on `/host/XXXX` the root gains `translate="no"`
+     and the head Google's `notranslate`; back on the home both go; a cold
+     load of `/play/XXXX` carries both before and after hydration.
+   - behind the Worker (wrangler on the built `dist`, or staging):
+     `curl -H "Accept-Language: fr-FR,fr;q=0.9,en;q=0.8"` on `/play/ABCD`,
+     `/PLAY/ABCD`, `/host/ABCD`, `/wall`, `/pair/XXXX` answers
+     `<html lang="fr" translate="no">` with `Vary: Accept-Language`,
+     `Cache-Control: no-cache`, `X-Robots-Tag: noindex` and no `ETag`;
+     `pt-BR` gives `lang="pt"`, no header `lang="en"`; `/fr` and `/en/quiz`
+     keep their build `lang` and their `ETag`; `/api/nope` is still a 404.
+     The glob semantics of `run_worker_first` (`/wall` beside `/wall/*`,
+     case) were taken from Cloudflare's docs, never observed.
+3. **Loose ends the fixes turned up**:
+   - `apps/game/src/features/host/innerclock-stage.tsx` (the seated
+     console) locks its press after a refusal the way the player's did:
+     give it `isPressBelieved` (`helpers/believed-press.ts`) too.
+   - a blind test fault's `path` for a search source is
+     `/search?q=<typed query>`, and the existing warn/error lines log
+     `faults` whole: a typed search in a log line, against
+     `.claude/rules/privacy.md`. Log the path without its query.
+   - `privacy.md` says a log line carries "codes, counts and paths"; the new
+     lines also carry ids, timestamps and durations. Say so there.
+   - `.claude/rules/i18n.md`: the frontmatter `paths:` entry and the
+     `translator.test.ts` pointer still name `packages/core/src/i18n/`, a
+     folder that no longer exists.
+   - a round dropped before its reveal (`host.changeGame`, a game ended
+     mid-round) writes no `Round revealed` line, so its refusals are never
+     logged.
+4. **The seventies draw is still not explained** — see below; leads 1 to 4
+   were not measured.
+5. **`CHANGELOG.md`** (drafts below), delete this file, commit by path
+   (`.claude/rules/committing.md` — the new files need `git add` first),
+   push.
 
-## What Adrien said
+## The same song: what was established, and what was not
 
-> ils ont eu plusieurs fois (ils ont utilisé le terme "tout le temps") la même
-> chanson en "blind test des années 70" […] apparemment ils ont eu du "Jane
-> Birkin" en boucle.
+The television ran the build **before** `3c74c0d8` (_Sound the blind test on
+a Samsung television_, committed 28/11 23:36 UTC, the evening ended 20:57
+UTC): the client's `clip-fault` rows carry no `audio.armingRefusal` key, a
+field that commit added. On that build the press arming the sound was
+refused on a browser that plays one media element at a time, so the console
+held **no deck all evening** — which is what `blocked` at the start of all
+twelve countdowns, one row a round, says. `round-audio.ts` therefore sounded
+no clip that night, stale or not, and the soundtrack gives way through a
+blind test round (`ambientMoodOf`): those rounds were silent on that screen.
+The sound check's sample is Daft Punk and is offered in the lobby alone.
+The server swaps no track on a `blocked` report.
 
-> Ils ont eu un "compte à rebours", je pense qu'ils parlent du jeu "horloge
-> interne", apparemment il y a eu un gros décalage de plus de 10 secondes
-> entre tous les joueurs qui ont cliqué à peu près en même temps, et le
-> résultat, qui leur mettait tous plus de 10 secondes d'écart.
+So "the same song" was **not** a clip that screen replayed. What is left is
+leads 1 to 4 of the draw, unmeasured, lead 2 first: in `choice` mode the
+decoys are read from the pool without being spent
+(`apps/server/src/infrastructure/music/track-pool.ts` ~310–333), so one name
+can sit among the four picks round after round — and a silent round is read
+off its four picks.
 
-> ils ont eu une question "silhouettes" avec comme question "Quel paie une
-> cette forme", ça ne veut rien dire.
-
-> Si tu vois des soucis, n'hésite pas à améliorer les logs au passage pour
-> remonter des problèmes avec plus de contexte.
-
-## 1. Inner clock: a hold is counted as part of the count — cause read in code
-
-A count is `press.atServerTime − round.startsAt`
-(`apps/server/src/domain/round/innerclock-round.ts:120`, and
-`packages/core/src/innerclock/counted-board.ts:44` on the reveal). `host.pause`
-and a host socket closing both stop the round
-(`round-service.ts:1959`, `round-conductor.ts:1436`) and refuse every press
-with `room_paused` / `host_away` (`socket-handler.ts:517-535`), but
-`startsAt` never moves (`round-service.ts:2041-2059`). Everyone presses as
-the host comes back and carries the hold's length.
-
-- Reproduce: `pnpm dev`, muted, a host and two players, target 20; pause ten
-  seconds mid-count (then the same with the host tab offline); the reveal
-  reads about +10 s for everyone. Write it as a failing test in
-  `innerclock-game.test.ts` first.
-- Fix where the round resumes: the time held leaves the count. Then ask
-  whether a count interrupted at all is still a fair round — a head that was
-  counting cannot resume at 12 — and whether the round should rather be dealt
-  again.
-- Beside it: a refused press still locks the button
-  (`apps/game/src/features/player/innerclock-press.tsx:48-51`), so that seat
-  shows as silent.
-- Every other game clocked from `startsAt` has the same question: check what
-  a hold does to `clockedPay` and to the reflex race.
-
-## 2. A French question translated by the browser
-
-The source is right: `'Quel pays a cette forme ?'`
-(`apps/server/src/infrastructure/questions/silhouette-questions.ts:48`) and
-`Centrafrique` (`packages/core/src/countries/country-names-fr.ts:47`); the
-photo showed that name respelled with a hyphen, which exists nowhere. A room page is served
-`<html lang="en">` (`apps/game/index.html:2`; `/play/ABCD` in production) and
-the locale is stamped by script afterwards (`initial-locale.ts:47`), with no
-`translate="no"` anywhere: a browser translating "English" into French turns
-_pays_ into _paie_ and _a_ into _une_.
-
-Fix: the Worker serves a room page with the `lang` it will render in
-(`apps/server/src/worker.ts`), and the game's text is marked not to be
-translated — a translated answer is a wrong answer in a game matched on
-words. Verify on a phone browser set to offer translation, and that the
-prerendered pages still carry their own `lang`.
-
-## 3. The same seventies song — not reproduced
-
-No hole inside one room: `playedContentIds` and `trackHistory` are checked at
-`track-pool.ts:277-292`, survive a replay (`round-service.ts:2391-2406`) and
-reset only with a new room (`new-room.ts:56,65`). The pool measured on
-Deezer today is 100 tracks (70 international, 50 French,
-`deezer-client.ts:413-441`), one of them Jane Birkin's.
-
-Leads, in the order to check:
-
-1. The draw across rooms. Nothing is remembered between two rooms, so deal
-   the first five seventies tracks of a thousand new rooms and count: a draw
-   that favours the head of a list makes every evening open on the same
-   songs.
-2. Decoys are read from the pool without being spent
-   (`track-pool.ts:310-333`): in `choice` mode a name can sit among the four
-   picks round after round. "Du Jane Birkin en boucle" may be a choice, not
-   the answer.
+1. The draw across rooms: deal the first five seventies tracks of a thousand
+   new rooms and count.
+2. Decoys never spent (above).
 3. A Deezer list that fails thins the pool without a word.
-4. Playlist and search sources skip the artist guard (`:290-292`).
-5. The speaker replaying a stale clip on that television
-   (`round-audio.ts`): read, not shown.
+4. Playlist and search sources skip the artist guard (`track-pool.ts`
+   ~290–292).
 
-## 4. Logs
+What changed in `round-audio.ts` is a guard, not a reproduced fix: a deck
+the round on screen no longer plays is emptied back to the silence it was
+blessed on (`emptyDeck`) instead of paused holding its clip, and a press
+taken while an arming is still being answered is ignored (`isArmingRef`) —
+a second pair of decks left the clip playing from the first, which no later
+round reached.
 
-Today: `Socket joined` (code, game, phase, role), rejected frames, track-draw
-failures, abandoned rooms — three days in Workers Logs, dashboard only; the
-`reports` table (D1) holds errors and clip faults, read with `pnpm reports`
-(`scripts/operations/reports.ts`, SELECT only, works with the wrangler login
-on Adrien's machine). Read `docs/observability.md` before adding.
+## What is in the working tree
 
-Missing, and what each bug needed:
+**Audio** — `apps/game/src/features/host/round-audio.ts`,
+`apps/game/public/_headers` (comment).
 
-- a round opening: round id, game, `startsAt`, the target or the content id
-  dealt, the pool's size after filtering and which lists answered;
-- a hold: pause and resume, the host's socket closing and coming back, with
-  how long it lasted;
-- a refusal that changes what a seat sees (`host_away`, `room_paused`,
-  `joined_mid_round`), counted per round rather than one line a press;
-- a room and round id on every line, so one evening reads as one thread.
+**Inner clock, the reflex race and the log lines** —
+`apps/server/src/domain/room/room.ts`, `domain/room/stored-round.ts` and its
+test, `domain/round/round-service.ts` and its test,
+`infrastructure/logging/room-log-fields.ts`,
+`infrastructure/messaging/connection.ts`, `outbound.ts`, `room-engine.ts`,
+`round-conductor.ts`, `socket-handler.ts`,
+`infrastructure/worker/room-object.ts`, `__tests__/innerclock-game.test.ts`,
+`__tests__/reflex-game.test.ts`,
+`apps/game/src/features/player/innerclock-press.tsx`,
+`player-round-stage.tsx`, `docs/observability.md`,
+`docs/realtime-protocol.md`. New: `apps/server/src/domain/round/round-refusals.ts`,
+`apps/server/src/__tests__/round-logging.test.ts`,
+`apps/game/src/helpers/believed-press.ts` and its test.
 
-One line per event, no name and no answer in any of them
-(`.claude/rules/privacy.md`, and the /legal page stays true).
+A resume in `playing` moves `round.startsAt` forward by the hold
+(`takeHoldOutOfRound`), with the presses already recorded, so scoring, the
+counted board and every screen read the same clock. The Inner clock test was
+red first: `expected 2036 to be less than 1500`. The reflex race had the
+same fault (`flipsAt` is `startsAt + flipDelayMs`) and Shades' `hidesAt`
+too; `clockedPay` did not, being paid from the round's own stopped clock.
+New lines: `Round opened`, `Round revealed` (with the refusals counted),
+`Host paused the round`, `Host resumed the round`, `Host left the room`,
+`Host came back`; `roomLogFields` adds `roundId` and `roundIndex`.
 
-## Done when
+**The room page** — `apps/game/index.html`, `apps/game/scripts/prerender.ts`,
+`apps/game/src/infrastructure/browser.ts`,
+`apps/game/src/presentation/app-shell.tsx`,
+`presentation/i18n/initial-locale.ts`, `apps/server/src/worker.ts`,
+`apps/server/wrangler.jsonc`, `apps/server/package.json`, `pnpm-lock.yaml`,
+`packages/protocol/src/routes.ts`, `.claude/rules/i18n.md`. New:
+`apps/game/src/helpers/page-translation.ts` and its test,
+`apps/game/src/presentation/use-untranslated-rooms.ts`,
+`apps/game/src/infrastructure/router/locale-free-pages.test.ts`,
+`apps/server/src/infrastructure/http/shell-document.ts` and its test.
 
-The Inner clock test fails then passes, the three leads of the seventies
-draw are each measured and written down (found or cleared), a room page is
-served in its own language and marked untranslatable, the new log lines are
-in `docs/observability.md`, and `CHANGELOG.md` says what a table will notice.
+The cost: every room-page document load now invokes the Worker
+(`run_worker_first`), and is a full fetch rather than a possible 304.
+
+## Changelog drafts (Fixes)
+
+- `[Shared]` **A pause no longer counts against anyone.** In Inner clock a
+  pause, or the host's screen dropping out, was counted into every count: a
+  table that pressed together read ten seconds off. The count now picks up
+  where it stopped. The reflex race waits out the hold the same way, and a
+  press that landed as the room paused no longer leaves that button stuck
+  for the round.
+- `[Shared]` **A phone no longer translates a table's screens.** A browser
+  that took the page for English rewrote French questions and country names
+  into words nobody wrote. A table's page says it is not to be translated
+  and is served in the language the device asks for; the site's own pages
+  can still be translated.
+- `[Game]` **A speaker keeps no earlier round's clip.** A deck the round no
+  longer plays is emptied instead of paused, and a second press while the
+  sound is being armed is ignored.
+- `[Server]` Internal: a round opening and revealing, a pause, the host
+  leaving and coming back are each one log line carrying the room and the
+  round.
 
 <!-- cspell:locale en,en-GB,fr -->
