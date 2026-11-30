@@ -4,14 +4,15 @@ Everything needed to run Melee without help: one page per action, each with
 its prerequisites, the exact command, what a good run prints, and the errors
 met most often.
 
-| Action                          | Command                                  | Page                                                 |
-| ------------------------------- | ---------------------------------------- | ---------------------------------------------------- |
-| Deploy to staging               | `pnpm ship`                              | [deploying.md](deploying.md)                         |
-| Deploy to production            | `gh workflow run deploy-production.yaml` | [deploying.md](deploying.md)                         |
-| Update the dependencies         | `pnpm deps:upgrade`                      | [updating-dependencies.md](updating-dependencies.md) |
-| Look up or recreate the hosting | —                                        | [hosting.md](hosting.md)                             |
-| Set or renew the secrets        | `pnpm secrets:sync`                      | [secrets.md](secrets.md)                             |
-| A step broke                    | —                                        | [troubleshooting.md](troubleshooting.md)             |
+| Action                          | Command                  | Page                                                 |
+| ------------------------------- | ------------------------ | ---------------------------------------------------- |
+| Deploy to staging               | `pnpm ship`              | [deploying.md](deploying.md)                         |
+| Deploy to production            | `pnpm deploy:production` | [deploying.md](deploying.md)                         |
+| Update the dependencies         | `pnpm deps:upgrade`      | [updating-dependencies.md](updating-dependencies.md) |
+| Look up or recreate the hosting | —                        | [hosting.md](hosting.md)                             |
+| Set or renew the secrets        | `pnpm secrets:sync`      | [secrets.md](secrets.md)                             |
+| Read the error reports          | `pnpm reports`           | [observability.md](../observability.md)              |
+| A step broke                    | —                        | [troubleshooting.md](troubleshooting.md)             |
 
 ## Where things live
 

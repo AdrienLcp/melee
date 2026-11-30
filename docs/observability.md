@@ -126,28 +126,14 @@ the note or the view.
 
 ### Reading them
 
-On `/admin`, _Reports_ filtered by the kind `bug-report`. From `apps/server`:
+On `/admin`, _Reports_ filtered by the kind `bug-report`. From the
+repository root:
 
 ```sh
-# The last twenty sent, newest first, with their notes
-pnpm exec wrangler d1 execute OBSERVABILITY --remote --command \
-  "SELECT id, datetime(received_at / 1000, 'unixepoch') AS at, role, game, phase,
-          room_code, browser_name, browser_version, system, error_message AS note
-   FROM reports WHERE kind = 'bug-report' ORDER BY received_at DESC LIMIT 20"
-
-# One report whole: device, room, view and the event trail
-pnpm exec wrangler d1 execute OBSERVABILITY --remote --json --command \
-  "SELECT context FROM reports WHERE id = 42"
-
-# The trail alone, oldest first, of the last report from an in-app browser
-pnpm exec wrangler d1 execute OBSERVABILITY --remote --json --command \
-  "SELECT json_extract(e.value, '$.ago') AS ago, json_extract(e.value, '$.type') AS type,
-          json_extract(e.value, '$.count') AS n, json_extract(e.value, '$.detail') AS detail
-   FROM reports, json_each(reports.context, '$.events') AS e
-   WHERE reports.id = (SELECT id FROM reports WHERE kind = 'bug-report'
-               AND json_extract(context, '$.inAppBrowser') IS NOT NULL
-               ORDER BY received_at DESC LIMIT 1)
-   ORDER BY ago DESC"
+pnpm reports bugs        # the last twenty sent, newest first, with their notes
+pnpm reports show 42     # one report whole: device, room, view and the event trail
+pnpm reports trail       # the trail alone, oldest first, of the last report from an in-app browser
+pnpm reports trail 42    # the trail of that report
 ```
 
 Add `--env staging` for staging, and `--local` for the copy `pnpm dev`
@@ -184,30 +170,20 @@ is not enabled on the account, so the bearer key stands in.
 ## Reading them in SQL
 
 The databases are `melee-observability` (production) and
-`melee-staging-observability` (staging), bound as `OBSERVABILITY`. From
-`apps/server`, with the wrangler login on the machine:
+`melee-staging-observability` (staging), bound as `OBSERVABILITY`.
+`pnpm reports` (`scripts/operations/reports.ts`) runs the usual SELECTs
+through `wrangler d1 execute`, with the wrangler login on the machine:
 
 ```sh
-# The last twenty, newest first
-pnpm exec wrangler d1 execute OBSERVABILITY --remote --command \
-  "SELECT id, datetime(received_at / 1000, 'unixepoch') AS at, source, kind, code,
-          error_name, error_message, browser_name, browser_version, system, role,
-          game, phase, room_code
-   FROM reports ORDER BY received_at DESC LIMIT 20"
-
-# One report's whole context
-pnpm exec wrangler d1 execute OBSERVABILITY --remote --command \
-  "SELECT context FROM reports WHERE id = 42"
-
-# What broke most this week, by browser
-pnpm exec wrangler d1 execute OBSERVABILITY --remote --command \
-  "SELECT kind, error_message, browser_name, browser_version, count(*) AS n
-   FROM reports WHERE received_at > (unixepoch() - 7 * 86400) * 1000
-   GROUP BY 1, 2, 3, 4 ORDER BY n DESC LIMIT 20"
+pnpm reports             # the last twenty, newest first
+pnpm reports show 42     # one report's whole context
+pnpm reports top         # what broke most this week, by browser
 ```
 
-Add `--env staging` for staging, and `--local` instead of `--remote` for the
-copy `pnpm dev` writes to (`apps/server/.wrangler/state`).
+`--env staging` reads staging, `--local` the copy `pnpm dev` writes to
+(`apps/server/.wrangler/state`), `--limit` changes the row count and
+`--dry-run` prints the wrangler command — the starting point for a query of
+your own, run from `apps/server`.
 
 ## Schema and retention
 

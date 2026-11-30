@@ -52,51 +52,43 @@ curl.exe -s https://staging.melee.adrienlcp.com/api/health
 Production gets nothing on a push. Once staging has been tried:
 
 ```powershell
-gh workflow run deploy-production.yaml
+pnpm deploy:production
 ```
 
 deploys the commit staging runs, and
 
 ```powershell
-gh workflow run deploy-production.yaml -f commit=abc1234
+pnpm deploy:production --commit abc1234
 ```
 
-any commit of `main`. Or on GitHub: **Actions → Deploy production → Run
-workflow**, leaving the field empty for the commit staging runs.
+any commit of `main`. `--dry-run` prints what it would start and starts
+nothing. It runs `deploy-production.yaml` (the same as **Actions → Deploy
+production → Run workflow** on GitHub), follows the run, then reads
+`/api/health`.
 
 The workflow refuses a commit that is not on `main` or has no green `validate`
 run, then builds that commit, applies the D1 migrations and deploys it — about
-two minutes. Follow it:
+two minutes.
 
-```powershell
-gh run list --workflow deploy-production.yaml --limit 1
-```
-
-```powershell
-gh run watch <id> --exit-status
-```
-
-Expected: every step green, then `/api/health` reports the commit:
-
-```powershell
-curl.exe -s https://melee.adrienlcp.com/api/health
-```
+Expected: the run's steps ticking green, then
+`deploy:production: production serves <commit>: https://melee.adrienlcp.com`.
 
 A room in progress survives a deploy: its Durable Object keeps its state and
 the screens reconnect.
 
 | Error                                | Fix                                                                                     |
 | ------------------------------------ | --------------------------------------------------------------------------------------- |
+| `production serves …, expected …`    | A newer run deployed after this one: `gh run list --workflow deploy-production.yaml`.   |
 | `<sha> is not on main`               | Only a commit of `main` goes to production: push it there first.                        |
 | `<sha> has no green validate run`    | Its CI run failed or is still running: wait, or fix and ship again.                     |
 | `Authentication error [code: 10000]` | The Cloudflare token expired or lost a permission: renew it ([secrets.md](secrets.md)). |
 
 ## Roll back
 
-The same workflow, with the last good commit:
+The same command, with the last good commit:
 
 ```powershell
-gh workflow run deploy-production.yaml -f commit=<last good commit>
+pnpm deploy:production --commit <last good commit>
 ```
 
 When even two minutes is too long, `pnpm exec wrangler rollback` from

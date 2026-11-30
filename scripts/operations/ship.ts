@@ -73,7 +73,4 @@ if (
 }
 
 printStep(SCOPE, `deployed to https://${HOSTING.stagingDomain}`)
-printStep(
-  SCOPE,
-  `production, once tried there: gh workflow run deploy-production.yaml -R ${HOSTING.githubRepository}`
-)
+printStep(SCOPE, 'production, once tried there: pnpm deploy:production')

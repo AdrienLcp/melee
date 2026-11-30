@@ -27,7 +27,7 @@ Almost nothing by hand: the CI's deploy step runs `wrangler deploy` (with
 uploads a new version on each run after, creates its Durable Object classes
 from `migrations`, and attaches the custom domain in `routes`, with its DNS
 record and certificate. A Worker deleted by mistake comes back with the next
-deploy — `pnpm ship` for staging, `gh workflow run deploy-production.yaml` for
+deploy — `pnpm ship` for staging, `pnpm deploy:production` for
 production — its rooms gone with it. The custom domain answers once its
 certificate is issued, a few minutes later.
 
