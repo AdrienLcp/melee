@@ -58,7 +58,7 @@ kept dropping.
 The source is right: `'Quel pays a cette forme ?'`
 (`apps/server/src/infrastructure/questions/silhouette-questions.ts:48`) and
 `Centrafrique` (`packages/core/src/countries/country-names-fr.ts:47`); the
-photo showed _Centre-afrique_, which exists nowhere. A room page is served
+photo showed that name respelled with a hyphen, which exists nowhere. A room page is served
 `<html lang="en">` (`apps/game/index.html:2`; `/play/ABCD` in production) and
 the locale is stamped by script afterwards (`initial-locale.ts:47`), with no
 `translate="no"` anywhere: a browser translating "English" into French turns
