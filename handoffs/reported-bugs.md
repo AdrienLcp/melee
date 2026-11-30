@@ -3,9 +3,32 @@
 Feedback of 30/11/2026, relayed by Adrien from people who played without
 him. Production ran `7f34944`, same code as `main` for all three.
 
-**Run this one first**: the only trace of their evening is in Workers Logs,
-kept three days — the lines for room `B4KH` (28/11, 19:26–20:13 UTC) expire
-around 1/12 20:00 UTC.
+## What the logs of room `B4KH` established (read 30/11, nothing fixed yet)
+
+The raw extract is on Adrien's machine, git-ignored:
+`.playwright-mcp/b4kh/timeline.md` (sockets, closes, every alarm, the arrival
+time of all 3736 frames) and `reports.json` (the 22 `reports` rows). Workers
+Logs answers the Cloudflare API, not the dashboard alone:
+`POST /accounts/{id}/workers/observability/telemetry/query`, filtered on
+`$workers.durableObjectId`.
+
+- **The console never dropped.** One `host` join at 19:25:45 (a Samsung
+  television, Tizen 5.5, Chrome 94) and none after: the trigger section 1
+  guessed is cleared. A `host.pause` is the one hold left, and nothing logs
+  one.
+- **The television refused the clip of all twelve blind test rounds**
+  (`clip-reported blocked` at each countdown: rounds 1, 6, 12, 18, 24, 30,
+  36, 42, 48, 54, 59, 66), cue context `running`, no media error, no
+  `armingRefusal`. It was the room's speaker. Lead 5 of section 3 goes
+  first: find what that screen sounds after a refused clip — the last clip
+  a press armed, played again, is "the same song all the time".
+- **Twelve blind test rounds of a hundred-track pool** cannot exhaust it, and
+  no track-draw failure was logged (every line was `info`).
+- **Whether the "countdown" was Inner clock is not established.** The games
+  seen at a join are blindtest, blacksquare, petitbac, higherlower and atlas,
+  plus one Lumières board (52 alarms in 19 s at 19:57:06); a round opening
+  logs nothing, so the line-up is not known. 66 rounds in 50 minutes, three
+  seats (iPhones), eleven closes, none of them the host's before 20:15.
 
 ## What Adrien said
 
@@ -34,10 +57,6 @@ and a host socket closing both stop the round
 with `room_paused` / `host_away` (`socket-handler.ts:517-535`), but
 `startsAt` never moves (`round-service.ts:2041-2059`). Everyone presses as
 the host comes back and carries the hold's length.
-
-Likely trigger: room `B4KH` was hosted from a Samsung television that
-reported `clip-fault blocked` on twelve countdowns in a row — a console that
-kept dropping.
 
 - Reproduce: `pnpm dev`, muted, a host and two players, target 20; pause ten
   seconds mid-count (then the same with the host tab offline); the reveal

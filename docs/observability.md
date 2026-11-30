@@ -8,6 +8,14 @@ What the deployed game tells us about itself, and where to read it.
 | `reports` (D1)    | each screen's errors, the server's own, reported clips, reports sent from the menu | 30 days | `wrangler d1 execute` (below)                 |
 | `rooms_live` (D1) | one row per open room: game, phase, seats, walls                                   | 1 day   | written by every room as it changes           |
 
+Workers Logs answers the Cloudflare API as well as the dashboard:
+`POST /accounts/{account_id}/workers/observability/telemetry/query`, with
+`view: 'events'`, a `timeframe` in epoch milliseconds and `parameters.filters`.
+One room's whole evening is the filter `$workers.durableObjectId` — read the
+id off any line carrying the room's `code` (a `needle`) — and it holds what no
+`logger` line does: each socket's close with its code, every alarm, and the
+arrival time of every frame (never its payload).
+
 ## Error reports
 
 A screen sends one with `navigator.sendBeacon` to `POST /api/reports`
