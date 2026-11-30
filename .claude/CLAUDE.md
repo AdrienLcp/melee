@@ -188,6 +188,10 @@ which is why a user-visible string written into a component is a bug — see
 
 ## Domain vocabulary
 
+[`docs/glossary.md`](../docs/glossary.md) is the one-table version, with the
+French word each screen shows and which screen may scroll; the entries below
+are the reasons.
+
 - **Room** — one game, addressed by a 4-character code from an alphabet with no
   confusable glyphs (`O`/`0`, `I`/`1`, `S`/`5`, `Z`/`2` are all excluded)
 - **Host** — the screen running the room. Shows the QR code, plays the audio,
