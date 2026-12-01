@@ -17,7 +17,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { AwayMark } from './away-mark'
 import { CaseMark } from './case-mark'
-import { GameTitles } from './game-titles'
+import { GameTitles, ROW_SHOWN_TITLES } from './game-titles'
 import { Pawn } from './pawn'
 import { ReadyMark } from './ready-mark'
 import { useLeavingRows } from './use-leaving-rows'
@@ -206,7 +206,10 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
             {marksReady === true && <ReadyMark isReady={player.isReady} />}
             <AwayMark isAway={!player.isConnected} />
             {titles !== undefined && (
-              <GameTitles kinds={titles.get(player.id) ?? []} />
+              <GameTitles
+                kinds={titles.get(player.id) ?? []}
+                shown={ROW_SHOWN_TITLES}
+              />
             )}
             {isYou && (
               <VisuallyHidden elementType='span'>{` (${translate('player.you')})`}</VisuallyHidden>

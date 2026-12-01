@@ -1,0 +1,171 @@
+@use '../styles/piece'
+@use '../styles/typography'
+
+@layer components
+  // Every length is in the list's em, which the caller sets from the box the
+  // podium is given, so the same cards read from across the room and in a hand.
+  .podium-cards
+    --podium-gap: 0.45em
+
+    column-gap: var(--podium-gap)
+    display: grid
+    font-size: clamp(var(--text-m), 6cqi, var(--text-xl))
+    grid-auto-columns: minmax(0, 1fr)
+    grid-auto-flow: column
+    grid-template-rows: repeat(var(--podium-rows, 1), auto)
+    inline-size: min(100%, calc(var(--podium-count, 3) * 7em + (var(--podium-count, 3) - 1) * var(--podium-gap)))
+    list-style: none
+    margin-inline: auto
+    row-gap: 0.55em
+
+    // One row for the pawn on its card and one for the titles, shared by every
+    // place so a card that wraps its name cannot lift another off the floor.
+    > li
+      display: grid
+      grid-row: span var(--podium-rows, 1)
+      grid-template-columns: minmax(0, 1fr)
+      grid-template-rows: subgrid
+      justify-items: center
+      min-width: 0
+
+      // First stands in the middle, second on its left and the third on its
+      // right; the markup stays in rank order for a reader.
+      &:first-child
+        order: 1
+
+      &:nth-child(n + 3)
+        order: 2
+
+    // Every card fills the row the tallest one sets, and each place below the
+    // first stands that much lower: the first is the highest whatever length
+    // of name each card carries.
+    .stand
+      display: grid
+      grid-template: auto 1fr / minmax(0, 1fr)
+      justify-items: center
+      min-width: 0
+      width: 100%
+
+    [data-rank='2'] .stand
+      padding-block-start: 0.7em
+
+    [data-rank='3'] .stand
+      padding-block-start: 1.3em
+
+    .pawn
+      --travel-offset: 0 -0.5em
+      --travel-scale: 1.06
+
+      animation: page-enter calc(var(--transition-fast, 0s) * 5) var(--ease-out) calc(var(--transition-fast, 0s) * (2 - min(var(--podium-at, 0), 2))) both
+      filter: drop-shadow(0 0.06em 0 var(--chipboard-dark))
+      font-size: calc(var(--text-em-xl) * 1.85)
+      margin-block-end: -0.08em
+      position: relative
+      z-index: 1
+
+    // The pawn's base sits on the card's top edge: one piece, rank, name and
+    // score printed on it.
+    .card
+      @include piece.card(var(--radius-m))
+
+      align-content: center
+      animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * (1 + var(--podium-at, 0) * 0.5)) backwards
+      display: grid
+      gap: 0.15em
+      grid-template-columns: minmax(0, 1fr)
+      justify-items: center
+      min-block-size: 4.4em
+      min-width: 0
+      padding: 0.45em 0.4em 0.55em
+      text-align: center
+      width: 100%
+
+    .rank
+      @include typography.score
+      @include typography.solid
+
+      font-size: var(--text-em-xl)
+
+    // A winner is named in full: at a card's width a twenty-character name
+    // with a hyphen in it takes three lines, and two cut the surname off.
+    .name
+      @include typography.label
+      @include typography.typed
+
+      -webkit-box-orient: vertical
+      -webkit-line-clamp: 3
+      display: -webkit-box
+      font-size: clamp(var(--text-xs), 5cqi, 1em)
+      line-clamp: 3
+      max-width: 100%
+      overflow: hidden
+      text-overflow: ellipsis
+      text-wrap: balance
+
+    .score
+      @include typography.numeric
+
+      color: var(--card-muted)
+      font-size: var(--text-em-s)
+
+    // *This one is yours* drawn inside the card, in the paper's own ink: a
+    // ring that changes no card's size beside a tied one.
+    [data-you] .card
+      box-shadow: inset 0 0 0 var(--stroke-bold) var(--card-ink), 0 var(--edge) 0 var(--chipboard), var(--shadow-card)
+
+    // Set under the card's own type, so a card a third of a wall wide still
+    // names three games on a line.
+    .titles
+      align-self: start
+      display: grid
+      font-size: max(var(--text-xs), 0.55em)
+      grid-template-columns: minmax(0, 1fr)
+      justify-items: center
+      width: 100%
+
+      // The named list and the marks share one cell, so the one leaving fades
+      // over the one arriving rather than pushing it.
+      > *
+        grid-area: 1 / 1
+        width: 100%
+        transition: opacity var(--transition-base, 0s) var(--ease-out), visibility 0s linear var(--transition-base, 0s)
+
+    .titles .game-titles
+      display: flex
+      flex-wrap: wrap
+      justify-content: center
+      row-gap: 0.3em
+
+    // Two lines of the card's width at most: past them, or past its width, a
+    // name is never cut — the marks alone take over.
+    .named
+      @include typography.strong
+
+      display: flex
+      flex-wrap: wrap
+      gap: 0.3em 0.35em
+      justify-content: center
+      list-style: none
+      max-block-size: calc(2 * 1.8em + 0.3em)
+      overflow: clip
+      position: relative
+      width: 100%
+
+      li
+        align-items: center
+        animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * (3 + var(--title-at, 0) * 0.5)) backwards
+        background: var(--well)
+        border-radius: var(--radius-full)
+        display: inline-flex
+        gap: 0.35em
+        padding: 0.15em 0.6em 0.15em 0.2em
+        white-space: nowrap
+
+    .titles:not([data-folded]) > .marks,
+    .titles[data-folded] > .named
+      opacity: 0
+      visibility: hidden
+
+    .titles:not([data-folded]) > .named,
+    .titles[data-folded] > .marks
+      transition: opacity var(--transition-base, 0s) var(--ease-out), visibility 0s

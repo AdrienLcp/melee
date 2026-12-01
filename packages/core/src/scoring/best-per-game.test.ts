@@ -20,7 +20,7 @@ const quiz = (totals: PlayedGame['totals'], roundCount = 4): PlayedGame =>
   played({ roundCount, totals })
 
 describe('bestPerGame', () => {
-  it('[best-per-game] crowns the highest total and averages it over every round the room played', () => {
+  it('[best-per-game] crowns the highest total', () => {
     const [best] = bestPerGame({
       games: [
         quiz([
@@ -32,7 +32,6 @@ describe('bestPerGame', () => {
     })
 
     expect(best?.bestIds).toEqual(['bo'])
-    expect(best?.average).toBe(60_000)
   })
 
   it('[best-per-game] does not crown a latecomer on the one round it played', () => {
@@ -68,7 +67,6 @@ describe('bestPerGame', () => {
     const [best] = bestPerGame({ games: [quiz([])], seatIds: ['ada'] })
 
     expect(best?.bestIds).toEqual([])
-    expect(best?.average).toBe(0)
   })
 
   it('[best-per-game] passes over a seat that has left the table', () => {
@@ -113,7 +111,6 @@ describe('bestPerGame', () => {
 
     expect(bests.map((best) => best.kind)).toEqual(['quiz', 'reflex'])
     expect(bests[0]?.bestIds).toEqual(['bo'])
-    expect(bests[0]?.average).toBe(36_000)
   })
 
   it('[best-per-game] ranks every paid seat on a game, a tie sharing its place', () => {

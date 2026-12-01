@@ -4,8 +4,6 @@ import type { PlayedGame } from '@melee/protocol/played-game'
 
 /** One seat's place on one game of the evening. */
 export type GamePlace = {
-  /** Its points a round on that game, on the board's scale. */
-  average: number
   playerId: PlayerId
   /** Standard competition ranking: two seats level in 2nd are both 2nd. */
   rank: number
@@ -13,12 +11,9 @@ export type GamePlace = {
 
 export type GameBest = {
   /**
-   * The best seats' points a round on that game, on the board's scale:
-   * their total over every round the room played on it, so a seat that sat
-   * down late is not crowned by the one round it played.
+   * Every seat sharing the best total over every round the room played on
+   * that game, in the order the game paid them; empty when it paid nobody.
    */
-  average: number
-  /** Every seat sharing the best total, in the order the game paid them; empty when it paid nobody. */
   bestIds: PlayerId[]
   kind: GameKind
   /** Every seat still at the table that the game paid, best first. */
@@ -30,8 +25,8 @@ export type GameBest = {
  * table: the highest total on its rounds, a tie crowning every seat in it.
  * A game counts once — every rubric, mode, variant and replay of one kind is
  * folded into it, its rounds and totals summed — in the order each was first
- * played. Ranking by the average is ranking by the total, every seat sharing
- * the one round count.
+ * played. A total, never a share of the rounds a seat sat in for: a seat that
+ * sat down late is not crowned by the one round it played.
  */
 export const bestPerGame = ({
   games,
@@ -40,19 +35,17 @@ export const bestPerGame = ({
   games: readonly PlayedGame[]
   seatIds: readonly PlayerId[]
 }): GameBest[] =>
-  foldedByKind(games).map(({ kind, roundCount, totals }) => {
+  foldedByKind(games).map(({ kind, totals }) => {
     const ordered = [...totals.entries()]
       .filter(([playerId, points]) => points > 0 && seatIds.includes(playerId))
       .toSorted(([, left], [, right]) => right - left)
     const places = ordered.map(([playerId, points]) => ({
-      average: points / roundCount,
       playerId,
       rank: ordered.findIndex(([, other]) => other === points) + 1
     }))
     const best = places.filter((place) => place.rank === 1)
 
     return {
-      average: best[0]?.average ?? 0,
       bestIds: best.map((place) => place.playerId),
       kind,
       places
@@ -98,20 +91,17 @@ export const gameTitlesOf = ({
 
 const foldedByKind = (
   games: readonly PlayedGame[]
-): { kind: GameKind; roundCount: number; totals: Map<PlayerId, number> }[] => {
+): { kind: GameKind; totals: Map<PlayerId, number> }[] => {
   const folded = new Map<
     GameKind,
-    { kind: GameKind; roundCount: number; totals: Map<PlayerId, number> }
+    { kind: GameKind; totals: Map<PlayerId, number> }
   >()
 
   for (const game of games) {
     const fold = folded.get(game.kind) ?? {
       kind: game.kind,
-      roundCount: 0,
       totals: new Map<PlayerId, number>()
     }
-
-    fold.roundCount += game.roundCount
 
     for (const { playerId, points } of game.totals) {
       fold.totals.set(playerId, (fold.totals.get(playerId) ?? 0) + points)

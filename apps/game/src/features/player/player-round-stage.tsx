@@ -27,7 +27,7 @@ import {
   type BuzzBlocker,
   findBuzzBlocker
 } from '@melee/core/round/buzz-eligibility'
-import { gameTitlesOf } from '@melee/core/scoring/best-per-game'
+import { type GameBest, gameTitlesOf } from '@melee/core/scoring/best-per-game'
 import {
   buildScoreboard,
   hasAnybodyScored,
@@ -135,7 +135,7 @@ import { MatchsticksPrompt } from '@/presentation/components/matchsticks-prompt'
 import { MostLikelyTally } from '@/presentation/components/most-likely-tally'
 import { NoticeCard } from '@/presentation/components/notice-card'
 import { Pawn } from '@/presentation/components/pawn'
-import { PerGameSheet } from '@/presentation/components/per-game-sheet'
+import { PerGameList } from '@/presentation/components/per-game-list'
 import { ReactionBoard } from '@/presentation/components/reaction-board'
 import { RebusLine } from '@/presentation/components/rebus-line'
 import { RoundPodium, useWordsOf } from '@/presentation/components/round-podium'
@@ -418,7 +418,7 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
       seatIds: view.players.map((player) => player.id)
     })
     const perGame = (
-      <PerGameSheet bests={bests} players={view.players} youId={view.youId} />
+      <PerGame bests={bests} players={view.players} youId={view.youId} />
     )
 
     return (
@@ -427,8 +427,8 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
         {view.teams.length > 0 ? (
           <>
             {again}
-            {perGame}
             <TeamFinish titles={titles} view={view} />
+            {perGame}
           </>
         ) : (
           <>
@@ -437,14 +437,15 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
                 isWinners
                 players={view.players}
                 titles={titles}
+                titlesShown='marks'
                 youId={view.youId}
               />
             ) : (
               <h1 className='final-nobody'>{translate('host.final.nobody')}</h1>
             )}
             {again}
-            {perGame}
             <FinalRows titles={titles} view={view} />
+            {perGame}
           </>
         )}
       </section>
@@ -1091,6 +1092,32 @@ const YourRound: React.FC<{
         )}
       </div>
     </div>
+  )
+}
+
+/**
+ * Who played each game best, every game of the evening one line under its
+ * heading: the screen scrolls to it, after where this seat finished.
+ */
+const PerGame: React.FC<{
+  bests: readonly GameBest[]
+  players: readonly PublicPlayer[]
+  youId: PlayerId | null
+}> = ({ bests, players, youId }) => {
+  const translate = useTranslate()
+  const titleId = useId()
+
+  if (bests.length === 0) {
+    return null
+  }
+
+  return (
+    <section aria-labelledby={titleId} className='per-game'>
+      <SectionHeading id={titleId}>
+        {translate('round.bestPerGame.title')}
+      </SectionHeading>
+      <PerGameList bests={bests} players={players} youId={youId} />
+    </section>
   )
 }
 

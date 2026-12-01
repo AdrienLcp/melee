@@ -7,10 +7,10 @@ import type { PublicPlayer } from '@melee/protocol/room'
 import { buildScoreboard, standsOnPodium } from '@melee/core/scoring/scoreboard'
 
 import { shownPoints } from '@/helpers/shown-points'
-import { GameTitles } from '@/presentation/components/game-titles'
 import { Pawn } from '@/presentation/components/pawn'
-import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+
+import { Podium, type PodiumTitles } from './podium'
 
 import './seat-podium.sass'
 
@@ -21,29 +21,34 @@ type SeatPodiumProps = {
    * says.
    */
   isWinners?: boolean
+  /** Hears the games whose marks are printed with no name beside them. */
+  onUnnamedChange?: (unnamed: ReadonlySet<GameKind>) => void
   players: readonly PublicPlayer[]
   /**
-   * The games each seat played best, drawn as marks under its name:
-   * the final board of an evening of several games. Omitted, no row has any.
+   * The games each seat played best, printed under its card: the final board
+   * of an evening of several games. Omitted, no seat has any.
    */
   titles?: ReadonlyMap<PlayerId, readonly GameKind[]>
-  /** The seat this screen holds, stamped the way the scoreboard stamps it. */
+  /** How the titles are printed: named while they fit (the default), or as marks. */
+  titlesShown?: PodiumTitles
+  /** The seat this screen holds, ringed inside its card. */
   youId: PlayerId | null
 }
 
 /**
- * The best three seats, each pawn standing on its step: the final board of a
+ * The best three seats, each pawn standing on its card: the final board of a
  * seat-by-seat evening, and on a team evening the seats under the winning
  * team, whose scores kept counting.
  *
- * Ranked as the scoreboard ranks, so a tie shares its step and the next place
- * is skipped; a seat on nought never climbs one. The markup stays in rank
- * order for a reader, and the stylesheet stands the first in the middle.
+ * Ranked as the scoreboard ranks, so a tie shares its place and the next one
+ * is skipped; a seat on nought never climbs one.
  */
 export const SeatPodium: React.FC<SeatPodiumProps> = ({
   isWinners = false,
+  onUnnamedChange,
   players,
   titles,
+  titlesShown = 'named',
   youId
 }) => {
   const translate = useTranslate()
@@ -58,40 +63,22 @@ export const SeatPodium: React.FC<SeatPodiumProps> = ({
       {!isWinners && (
         <h2 className='title'>{translate('team.final.podium')}</h2>
       )}
-      <ol style={{ '--podium-rows': titles === undefined ? 3 : 4 }}>
-        {placed.map(({ player, rank }) => (
-          <li
-            className={player.id === youId ? 'you' : undefined}
-            data-rank={rank}
-            key={player.id}
-          >
-            <span className='stand'>
-              <Pawn seat={players.indexOf(player)} />
-              <span className='step'>
-                {translate('player.final.rank', { rank })}
-              </span>
-            </span>
-            <span className='name'>
-              {player.nickname}
-              {player.id === youId && (
-                <VisuallyHidden elementType='span'>{` (${translate('player.you')})`}</VisuallyHidden>
-              )}
-            </span>
-            {titles !== undefined && (
-              <span className='titles'>
-                <GameTitles kinds={titles.get(player.id) ?? []} />
-              </span>
-            )}
-            <span className='score'>
-              {player.board === null
-                ? translate('player.score', {
-                    points: shownPoints(player.score)
-                  })
-                : translate('board.at', { case: player.board.case })}
-            </span>
-          </li>
-        ))}
-      </ol>
+      <Podium
+        entries={placed.map(({ player, rank }) => ({
+          id: player.id,
+          isYou: player.id === youId,
+          name: player.nickname,
+          pawn: <Pawn seat={players.indexOf(player)} />,
+          rank,
+          score:
+            player.board === null
+              ? translate('player.score', { points: shownPoints(player.score) })
+              : translate('board.at', { case: player.board.case }),
+          titles: titles?.get(player.id) ?? []
+        }))}
+        onUnnamedChange={onUnnamedChange}
+        titles={titlesShown}
+      />
     </section>
   )
 }

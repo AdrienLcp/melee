@@ -134,7 +134,12 @@ export const TeamFinish: React.FC<{
         </div>
       )}
       {board.kind === 'points' && !isEveryTeamItsOwnSeat(view) && (
-        <SeatPodium players={view.players} titles={titles} youId={view.youId} />
+        <SeatPodium
+          players={view.players}
+          titles={titles}
+          titlesShown='marks'
+          youId={view.youId}
+        />
       )}
       <SectionHeading>{translate('round.finalStandings')}</SectionHeading>
       <TeamRoster

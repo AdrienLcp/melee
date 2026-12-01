@@ -1187,25 +1187,7 @@ export const FR_DICTIONARY = defineDictionary({
       summaryOff: 'questions pour adultes comprises'
     },
     final: {
-      nobody: 'Personne n’a marqué',
-      tied: defineTranslation('{points:plural}', {
-        plural: {
-          points: {
-            one: 'à égalité avec {?} point',
-            other: 'à égalité avec {?} points'
-          }
-        }
-      }),
-      tiedOnCase: 'à égalité case {case:number}',
-      wins: defineTranslation('{points:plural}', {
-        plural: {
-          points: {
-            one: 'gagne avec {?} point',
-            other: 'gagne avec {?} points'
-          }
-        }
-      }),
-      winsOnCase: 'gagne case {case:number}'
+      nobody: 'Personne n’a marqué'
     },
     game: {
       label: 'À quoi on joue',
@@ -2565,7 +2547,6 @@ export const FR_DICTIONARY = defineDictionary({
     },
     awardWithSpeed: '{answer:number} +{speed:number}',
     bestPerGame: {
-      average: '{points:number} par manche',
       more: '+{count:number}',
       played: 'Jeux joués',
       title: 'Par jeu',
@@ -2802,16 +2783,7 @@ export const FR_DICTIONARY = defineDictionary({
     },
     empty: 'Personne pour l’instant',
     final: {
-      podium: 'Podium individuel',
-      wins: defineTranslation('{points:plural}', {
-        plural: {
-          points: {
-            one: 'victoire avec {?} point',
-            other: 'victoire avec {?} points'
-          }
-        }
-      }),
-      winsOnCase: 'victoire case {case:number}'
+      podium: 'Podium individuel'
     },
     join: 'Rejoindre',
     move: {

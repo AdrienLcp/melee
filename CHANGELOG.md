@@ -356,6 +356,19 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The final board stands each winner as one piece, and names its
+  titles in words.** A pawn stands on a card carrying its rank, name and
+  score, so two tied names no longer run in a line apart from their pawns;
+  the first stands highest whatever the names' lengths, and _this one is
+  yours_ is a ring inside the card that changes no card's size. Each seat's
+  best games are named under its card on the wall and the console, folding
+  to their marks alone when they outgrow it, those marks named once at the
+  board's foot — measured with all 22 games played and 24 seats. A phone
+  lists every game under _Par jeu_ below the standings; the console opens
+  the same list from its press. _N par manche_ is gone: no figure is printed
+  per game. The console's three presses stand in one row on a short screen,
+  where stacked they ran over the board.
+
 - `[Shared]` **Cinq indices: every clue a fact, the hardest first.** A clue
   no longer exists to rule a choice out: each one names the answer to whoever
   knows it, the first a precise fact few know, the fifth the giveaway — all

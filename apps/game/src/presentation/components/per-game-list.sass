@@ -1,0 +1,51 @@
+@use '../styles/typography'
+
+@layer components
+  // A ruled list, one game a line: the mark and the name hold their width,
+  // the champions take the rest and wrap a tie onto a second line.
+  .per-game-list
+    display: grid
+    list-style: none
+
+    > li
+      align-items: center
+      animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * (1 + min(var(--game-at, 0), 12) * 0.25)) backwards
+      border-block-end: var(--hairline)
+      column-gap: var(--space-xs)
+      display: grid
+      grid-template-columns: auto auto minmax(0, 1fr)
+      padding-block: var(--space-xs)
+
+    .game
+      @include typography.label
+      @include typography.strong
+
+      white-space: nowrap
+
+    .champions
+      @include typography.label
+
+      align-items: center
+      color: var(--ink-muted)
+      display: flex
+      flex-wrap: wrap
+      gap: 0.2em 0.9em
+      justify-content: end
+      min-width: 0
+
+    .champion
+      align-items: center
+      display: flex
+      gap: 0.35em
+      min-width: 0
+
+      .pawn
+        flex: none
+        font-size: var(--text-em-l)
+
+    .name
+      @include typography.typed
+
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap

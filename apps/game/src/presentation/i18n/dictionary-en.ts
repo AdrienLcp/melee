@@ -1244,22 +1244,7 @@ export const EN_DICTIONARY = defineDictionary({
       summaryOff: 'adult questions in'
     },
     final: {
-      nobody: 'Nobody scored',
-      tied: defineTranslation('{points:plural}', {
-        plural: {
-          points: {
-            one: 'share first place on {?} point',
-            other: 'share first place on {?} points'
-          }
-        }
-      }),
-      tiedOnCase: 'share first place on square {case:number}',
-      wins: defineTranslation('{points:plural}', {
-        plural: {
-          points: { one: 'wins with {?} point', other: 'wins with {?} points' }
-        }
-      }),
-      winsOnCase: 'wins on square {case:number}'
+      nobody: 'Nobody scored'
     },
     game: {
       label: 'What we’re playing',
@@ -2713,8 +2698,6 @@ export const EN_DICTIONARY = defineDictionary({
     awardWithSpeed: '{answer:number} +{speed:number}',
     /** The final board's strip of each game the evening played and who played it best. */
     bestPerGame: {
-      /** What the best seat earned a round on that game, on average. */
-      average: '{points:number} a round',
       /** The marks a seat carries past what its line holds, counted. */
       more: '+{count:number}',
       /** Names the games of the evening laid out under the podium. */
@@ -2993,16 +2976,7 @@ export const EN_DICTIONARY = defineDictionary({
     },
     empty: 'Nobody yet',
     final: {
-      podium: 'Individual podium',
-      wins: defineTranslation('{points:plural}', {
-        plural: {
-          points: {
-            one: 'victory with {?} point',
-            other: 'victory with {?} points'
-          }
-        }
-      }),
-      winsOnCase: 'victory on square {case:number}'
+      podium: 'Individual podium'
     },
     join: 'Join',
     move: {

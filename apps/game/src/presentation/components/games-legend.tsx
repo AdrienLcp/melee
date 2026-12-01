@@ -10,14 +10,13 @@ import { SpineMark } from './spine-mark'
 import './games-legend.sass'
 
 type GamesLegendProps = {
-  /** The games the evening played, in the order each was first played. */
+  /** The games whose marks the board prints with no name beside them, in the order each was first played. */
   kinds: readonly GameKind[]
 }
 
 /**
- * The games of the evening on one line, each mark beside its name, so the
- * room tells apart the marks the seats carry. The first thing the final board
- * gives up for room.
+ * The final board's foot: each mark printed bare above, beside its name, read
+ * once for the room. A game named on a card is not repeated here.
  */
 export const GamesLegend: React.FC<GamesLegendProps> = ({ kinds }) => {
   const translate = useTranslate()

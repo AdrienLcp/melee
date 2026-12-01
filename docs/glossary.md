@@ -34,7 +34,7 @@ a screen shows, read off `apps/game/src/presentation/i18n/dictionary-fr.ts`.
 | Speed bonus        | `paysForSpeed`, `clockedPay`                | Bonus de vitesse                                                                                                           | The last tenth of a perfect answer, paid by the clock                                                              | `packages/core/src/scoring/speed-bonus.ts`                                |
 | Standings          | `round.overallStandings`                    | Classement général                                                                                                         | The reveal's block ranking the whole game so far                                                                   | `.claude/rules/screen-roles.md`                                           |
 | Final board        | phase `finished`                            | Classement final                                                                                                           | The last screen of a game, with the final standings                                                                | `apps/game/src/features/host/final-board.tsx`                             |
-| Per game           | `bestPerGame`                               | Par jeu                                                                                                                    | The final board's sheet of each game's best seats                                                                  | `packages/core/src/scoring/best-per-game.ts`                              |
+| Per game           | `bestPerGame`                               | Par jeu                                                                                                                    | The final board's list of each game's best seats, one line a game                                                  | `packages/core/src/scoring/best-per-game.ts`                              |
 
 ## Screens
 
@@ -122,9 +122,9 @@ How far a round walks a pawn is one rule for every game and every table
 - In teams, a team's round is its seats' sum, or their mean under
   _Équilibré_ (`teamRoundResult`).
 
-**_N par manche_** is on the final board's _Par jeu_ sheet, drawn once two
-different games were played: a seat's total on that game divided by the
-rounds the room played on it, in points (`bestPerGame`). The track's rules
+**_Par jeu_** names, once two different games were played, who played each
+game best — the highest total on its rounds (`bestPerGame`) — and prints no
+figure: the title is the prize, on points as on a track. The track's rules
 are in `docs/realtime-protocol.md` (_A room plays on points or on the board_).
 
 ## Open / inconsistent
@@ -145,13 +145,9 @@ are in `docs/realtime-protocol.md` (_A room plays on points or on the board_).
   texts and Lumières' nine cells; the track is also _parcours_, and the
   challenge says _tableau_ for the scores.
 - **`onePointOneCase` is not one point a case** (see the table above).
-- **Points on a track.** `docs/realtime-protocol.md` says no screen prints a
-  figure on a track and the setting says _Pas de points_, yet
-  `per-game-sheet.tsx` prints _N par manche_ whatever `board.kind`. Read in
-  code, not checked in a browser.
 - **No entry in `.claude/CLAUDE.md`'s vocabulary** for console, judge, board,
   track, square, pawn, card, standings or final board.
-- **No screen explains** the unit of _N par manche_, nor how many squares an
-  imperfect answer walks (_une réponse en partie de moins_).
+- **No screen explains** how many squares an imperfect answer walks (_une
+  réponse en partie de moins_).
 
 <!-- cspell:locale en,en-GB,fr -->

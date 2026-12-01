@@ -1,7 +1,9 @@
 # A seat's row may say more on a player's screen
 
-Feedback of 30/11/2026. Runs after `handoffs/final-board.md`: both edit
-`apps/game/src/presentation/components/scoreboard.*`.
+Feedback of 30/11/2026. The final board's redesign it waited on landed on
+01/12: a row of the standings now carries two title marks at most
+(`ROW_SHOWN_TITLES` in `game-titles.tsx`), which a richer player row may
+revisit.
 
 ## What Adrien said
 

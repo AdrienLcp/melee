@@ -1304,27 +1304,7 @@ const PORTUGUESE = defineDictionary({
       summaryOff: 'com perguntas para adultos'
     },
     final: {
-      nobody: 'Ninguém pontuou',
-      tied: defineTranslation('{points:plural}', {
-        plural: {
-          points: {
-            one: 'partilham o primeiro lugar com {?} ponto',
-            other: 'partilham o primeiro lugar com {?} pontos',
-            zero: 'partilham o primeiro lugar com {?} pontos'
-          }
-        }
-      }),
-      tiedOnCase: 'partilham o primeiro lugar na casa {case:number}',
-      wins: defineTranslation('{points:plural}', {
-        plural: {
-          points: {
-            one: 'ganha com {?} ponto',
-            other: 'ganha com {?} pontos',
-            zero: 'ganha com {?} pontos'
-          }
-        }
-      }),
-      winsOnCase: 'ganha na casa {case:number}'
+      nobody: 'Ninguém pontuou'
     },
     game: {
       label: 'A que jogamos',
@@ -2878,8 +2858,6 @@ const PORTUGUESE = defineDictionary({
     awardWithSpeed: '{answer:number} +{speed:number}',
     /** The final board's strip of each game the evening played and who played it best. */
     bestPerGame: {
-      /** What the best seat earned a round on that game, on average. */
-      average: '{points:number} por ronda',
       more: '+{count:number}',
       played: 'Jogos jogados',
       title: 'Por jogo',
@@ -3174,17 +3152,7 @@ const PORTUGUESE = defineDictionary({
     },
     empty: 'Ainda ninguém',
     final: {
-      podium: 'Pódio individual',
-      wins: defineTranslation('{points:plural}', {
-        plural: {
-          points: {
-            one: 'vitória com {?} ponto',
-            other: 'vitória com {?} pontos',
-            zero: 'vitória com {?} pontos'
-          }
-        }
-      }),
-      winsOnCase: 'vitória na casa {case:number}'
+      podium: 'Pódio individual'
     },
     join: 'Entrar',
     move: {

@@ -1015,7 +1015,7 @@ const measureReveal = (): RevealOverflow => {
     element.checkVisibility({ visibilityProperty: true })
   const rows = [
     ...document.querySelectorAll<HTMLElement>(
-      '.stage.revealed .reveal-panel li, .stage:is(.revealed, .finished, .slate-correcting) .standings li, .slate-correcting .groups li, .final-board :is(.seat-podium, .best-per-game) li, .slate-writing :is(.items, .progress) li'
+      '.stage.revealed .reveal-panel li, .stage:is(.revealed, .finished, .slate-correcting) .standings li, .slate-correcting .groups li, .final-board :is(.podium-cards > li, .podium-cards .named li, .games-legend li), .slate-writing :is(.items, .progress) li'
     )
   ].filter(isDrawn)
   // The host's panel scrolls inside its own box, so nothing in it reaches
@@ -1211,8 +1211,8 @@ const BOARD_POINT = 1_000
  * Four games of an evening, each paying the seats by turns, so the "by game"
  * strip holds a tile per game and the longest name tops one of them.
  */
-const PLAYED_GAMES = (['quiz', 'blindtest', 'reflex', 'atlas'] as const).map(
-  (kind, at) => ({
+const playedGamesOf = (kinds: readonly string[]) =>
+  kinds.map((kind, at) => ({
     kind,
     lineUpAt: null,
     roundCount: 4,
@@ -1220,22 +1220,62 @@ const PLAYED_GAMES = (['quiz', 'blindtest', 'reflex', 'atlas'] as const).map(
       playerId: player.id,
       points: ((seat + at * 3) % table.length) * 40 * BOARD_POINT
     }))
-  })
-)
+  }))
+
+const PLAYED_GAMES = playedGamesOf(['quiz', 'blindtest', 'reflex', 'atlas'])
+
+/**
+ * Every game on the shelf, the first seat topping all but the few another
+ * seat takes: its titles outgrow its card, and the board names their marks
+ * once at its foot.
+ */
+const EVERY_GAME_PLAYED = playedGamesOf([
+  'blindtest',
+  'buzzer',
+  'challenge',
+  'blacksquare',
+  'innerclock',
+  'matchsticks',
+  'petitbac',
+  'quiz',
+  'reflex',
+  'slate',
+  'timeline',
+  'atlas',
+  'swatch',
+  'mostlikely',
+  'estimate',
+  'higherlower',
+  'mysteryword',
+  'longestword',
+  'makenumber',
+  'thinkalike',
+  'fiveclues',
+  'lights'
+]).map((game, at) => ({
+  ...game,
+  totals: game.totals.map((total, seat) => ({
+    ...total,
+    points: seat === (at % 6 === 5 ? 1 : 0) ? 990 * BOARD_POINT : total.points
+  }))
+}))
 
 /**
  * The final board on the screen the room reads: the best three on their
- * steps, who played each of four games best, and every other seat ranked
- * under them. The longest legal nickname winning alone, and three sharing
- * first place.
+ * cards, the games each played best under it, and every other seat ranked
+ * under them. The longest legal nickname winning alone, three sharing first
+ * place, and a seat that topped nearly every game on the shelf.
  */
-const finishedView = (scores: number[]) => {
+const finishedView = (
+  scores: number[],
+  playedGames: readonly unknown[] = PLAYED_GAMES
+) => {
   const view = consoleView(LONGEST_PROMPT)
 
   return {
     ...view,
     phase: 'finished',
-    playedGames: PLAYED_GAMES,
+    playedGames,
     players: table.map((player, seat) => ({
       ...player,
       score: (scores[seat] ?? 0) * BOARD_POINT
@@ -1248,21 +1288,29 @@ const LONG_NAME_WINNING = [30, 3, 6, 9, 12, 15, 18, 21]
 
 const FINALS = [
   { name: 'a long name winning', scores: LONG_NAME_WINNING },
-  { name: 'a three-way tie', scores: [21, 21, 6, 9, 12, 15, 21, 0] }
+  { name: 'a three-way tie', scores: [21, 21, 6, 9, 12, 15, 21, 0] },
+  {
+    name: 'every game played',
+    playedGames: EVERY_GAME_PLAYED,
+    scores: LONG_NAME_WINNING
+  }
 ]
 
 for (const final of FINALS) {
   test(`[layout] room, final board with ${final.name}: never scrolls`, async ({
     page
   }) => {
-    await serveRoom({ page, view: finishedView(final.scores) })
+    await serveRoom({
+      page,
+      view: finishedView(final.scores, final.playedGames)
+    })
     await page.addInitScript(() => {
       localStorage.setItem('melee:locale', 'fr')
     })
     await page.setViewportSize({ height: 720, width: 1280 })
     await page.goto(`/host/${ROOM_CODE}`)
-    // The steps stand the best three and the standings rank the rest.
-    await expect(page.locator('.final-board .seat-podium li')).toHaveCount(3)
+    // The podium stands the best three and the standings rank the rest.
+    await expect(page.locator('.final-board .podium-cards > li')).toHaveCount(3)
     await expect(page.locator('.final-board .standings li')).toHaveCount(5)
 
     const faults: string[] = []
@@ -1797,6 +1845,15 @@ const PLAYER_PAGE_SCREENS = [
     name: 'the final board of a full table',
     ready: '.final-rows .scoreboard li',
     view: { ...finishedView(LONG_NAME_WINNING), youId: 'p1', yourVerdict: null }
+  },
+  {
+    name: 'the final board of every game played',
+    ready: '.per-game-list > li',
+    view: {
+      ...finishedView(LONG_NAME_WINNING, EVERY_GAME_PLAYED),
+      youId: 'p1',
+      yourVerdict: null
+    }
   }
 ]
 
@@ -1804,7 +1861,7 @@ const measurePage = (): { page: number; spills: string[] } => {
   const root = document.scrollingElement ?? document.documentElement
   const pieces = [
     ...document.querySelectorAll<HTMLElement>(
-      '.round-chrome, .up-next, .room-invitation, .seats li, .asked-question, .answer-form, .answer-card, .your-round, .round-podium li, .your-placing, .seat-podium li, .best-per-game li, .scoreboard li, .scoreboard .nickname, .slate-sheet .writing, .slate-sheet .tile, .slate-on-the-wall .said, .slate-on-the-wall .key, .slate-whole-sheet li'
+      '.round-chrome, .up-next, .room-invitation, .seats li, .asked-question, .answer-form, .answer-card, .your-round, .round-podium li, .your-placing, .podium-cards > li, .podium-cards .card, .per-game-list > li, .scoreboard li, .scoreboard .nickname, .slate-sheet .writing, .slate-sheet .tile, .slate-on-the-wall .said, .slate-on-the-wall .key, .slate-whole-sheet li'
     )
   ]
 

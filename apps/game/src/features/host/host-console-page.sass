@@ -681,14 +681,16 @@
         min-block-size: var(--control-height)
         padding-inline-end: calc(var(--menu-width, 7.25rem) + var(--space-xs))
 
-      // Stacked, the three presses took 204px of a television's height and
-      // ran the page under its edge.
-      @media (width >= 40rem)
-        > footer
-          align-items: center
-          column-gap: var(--space-l)
-          flex-flow: row wrap
-          justify-content: center
+
+    // Stacked, the three presses took 204px of a television's height and ran
+    // the page under its edge, and of a 600px laptop's the height the titles
+    // under the podium needed.
+    @media (height < 45rem) and (width >= 40rem)
+      > footer
+        align-items: center
+        column-gap: var(--space-l)
+        flex-flow: row wrap
+        justify-content: center
 
     // The ready table's wait for the replay takes a row under the board, as
     // the reveal's hold does under its answer.

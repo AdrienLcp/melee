@@ -13,12 +13,28 @@ import './game-titles.sass'
 /** How many marks a seat's line holds before the rest are counted. */
 const SHOWN_TITLES = 3
 
+/** How many a row of the standings holds: its name, figures and marks share one line. */
+export const ROW_SHOWN_TITLES = 2
+
 type GameTitlesProps = {
   /** The games the seat played best, in the evening's order; none draws nothing. */
   kinds: readonly GameKind[]
   /** Marks drawn before the rest are counted on `+n`. */
   shown?: number
 }
+
+/**
+ * The marks a line draws before the rest are counted: a count stands in for
+ * one mark at least, never for the mark it replaces.
+ */
+export const drawnTitlesOf = ({
+  kinds,
+  shown = SHOWN_TITLES
+}: {
+  kinds: readonly GameKind[]
+  shown?: number
+}): readonly GameKind[] =>
+  kinds.length > shown ? kinds.slice(0, shown - 1) : kinds
 
 /**
  * The games a seat played best, each as its spine mark beside the seat's name,
@@ -35,8 +51,7 @@ export const GameTitles: React.FC<GameTitlesProps> = ({
     return null
   }
 
-  // A count stands in for one mark at least, never for the mark it replaces.
-  const drawn = kinds.length > shown ? kinds.slice(0, shown - 1) : kinds
+  const drawn = drawnTitlesOf({ kinds, shown })
   const counted = kinds.slice(drawn.length)
 
   // Spans rather than a list: the marks stand inside a row of the standings,

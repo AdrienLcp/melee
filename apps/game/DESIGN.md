@@ -684,8 +684,8 @@ floor and the reflex race keep their footer under the stage at every ratio.
   evening drops its best seats' steps there, which pushed the board over the
   replay press — skipped by `content-visibility`, never `display: none`,
   which Chromium applied for a style pass on a 875px wall and restarted the
-  pawns' entrance six times a second. Under 34rem the games' legend goes the
-  same way. A tie stands its pawns over the names.
+  pawns' entrance six times a second. Under 20rem the titles under the cards and
+  the legend naming their marks go the same way.
 - **The hold strip** is not drawn; the panel's room tab carries it, and the
   games tab the slate's key and item names while the sheets are open.
 
@@ -1437,36 +1437,52 @@ columns lying down, and so does the final board's on any stage standing up
 `TrackPodium`: three steps and a heap of chips, in one column that scrolls.
 
 **The final board is the same on every screen** — a phone, the console, the
-wall. A seat-by-seat evening on points opens on three steps (`SeatPodium
-isWinners`: no heading, pawns and names sized off the column and the stage
-unit, a name clamped to three lines), the names in a hidden `h1`; then every
-other seat ranked from the fourth (`skipsPodium`), on a phone under _Final
-standings_ with its own place as the aside. A phone scrolls to the rows; no
-height decides what it shows. A team or a track evening keeps the winner's
-pawn oversize, the name sized by its longest run (`answerFitting`), _wins with
-N points_ under it — a tie stands every winner's pawn at one shared size.
-Beside or stacked is read off the stage (`@container finished`), never the
-screen's width: a stage taller than wide — a console running the room on a
-panel hung upright, as much as the wall — stacks the winner over the rows, as
-a phone does.
+wall. A seat-by-seat evening on points opens on one podium (`Podium`, through
+`SeatPodium isWinners`): each of the best three is **one piece**, its pawn
+standing on a paper card (`piece.card`) that carries the rank, the name and
+the score, so a name can never sit apart from its pawn — on 30/11/2026 two
+tied names ran in one line under two pawns and read askew. The first stands in
+the middle; every card fills the row the tallest one sets and the second and
+third stand 0.7em and 1.3em lower, so the first is the highest whatever the
+names' lengths, and a tie keeps its cards the same height side by side. The
+names go in a hidden `h1`; a name is clamped to three lines. A team or a track
+evening stands its winners on the same cards (a team's pawn, rank 1, its
+points or its case), a tie side by side, the best three seats' podium under a
+winning team. _This one is yours_ is a ring inside the card in the paper's
+ink (`inset` shadow), never a border, which made a tied card read a size
+apart. Then every other seat ranked from the fourth (`skipsPodium`), on a
+phone under _Final standings_ with its own place as the aside. Beside or
+stacked is read off the stage (`@container finished`), never the screen's
+width; with no row to rank beside it (two seats) the podium takes the whole
+width. The cards take their em from the column and the stage's height —
+`min(6.5cqi, 5.5cqh)` beside the standings, `3cqh` stacked over them, `2.6cqh`
+for a team's two podiums.
 
-**Who played each game best is a title on the seat, not a block of its own**
+**Who played each game best is named where it was won, never a figure**
 (`gameTitlesOf`). An evening of two games or more — a game counting once,
-every rubric, mode, variant and replay of one kind folded into it — marks each
-seat with the `SpineMark` of every game it topped (`GameTitles`): under the
-name on the steps, at the end of the seat's row in the standings, a tie
-crowning every seat in it, never on a team's podium. Three marks fit a line,
-and a fourth turns the third into `+n`; the names travel once, hidden, for a
-screen reader. A seat that topped nothing carries nothing. The detail is
-behind _Par jeu_ (`PerGameSheet`), on a player's final board and the console's
-footer, never the wall: a leaflet, one row a game, its best three seats and
-their points a round, and the reader's own place when seated; the press
-carries the reader's own marks. Where the stage has the height to spare —
-34rem and up, a 1080p wall, a console with no wall at 16:9 — a one-line legend
-of the games played (`GamesLegend`, mark and name) stands at the foot, so the
-room can tell the marks apart; it is the first thing the board gives up, before
-a row shrinks for it. It replaced a tile per line-up entry that ran over the
-podium on the wall (2026-11-28).
+every rubric, mode, variant and replay of one kind folded into it — prints
+under each card the games that seat topped. On the wall and the console they
+are named: each `SpineMark` beside the game's name on a `--well` pill, while
+the pills fit two lines of the card's width. Past that, or past its width, the
+names fold away for the marks alone (`NamedTitles`, read off the chips' layout
+boxes — a scroll size counted a chip still rising into place and folded for
+good), as many as two lines hold, the rest counted `+n`; a row of the
+standings carries two marks at most (`ROW_SHOWN_TITLES`). Every mark printed
+bare is named once at the board's foot (`GamesLegend`), and only those: a game
+named on a card is not repeated, and with nothing bare there is no legend.
+Measured at 22 games with one seat topping 19, 24 seats with long names: 1080p
+and 960×540 walls, 9:16, a 1366×600 console — never a scroll, never a cut name.
+A phone prints the marks alone (`titlesShown='marks'`) and lists every game
+below the standings under _Par jeu_ (`PerGameList`): one ruled line a game,
+its mark, its name and who played it best, a tie naming every seat, _Toi_ for
+the reader. The console's _Par jeu_ press opens the same list in a leaflet
+that scrolls (`PerGameSheet`); the wall has nothing to press. No screen
+prints a figure per game — _N par manche_, an average over the rounds, read as
+a percentage and went on 01/12/2026. Under 20rem of stage (the console's card
+beside a wall, 256px at 1366×600) the titles and the legend give their height
+to the cards, skipped by `content-visibility`, and _Par jeu_ under the board
+names them. The console's three presses stand in one row there and under
+45rem of screen: stacked they took 204px and ran over the board.
 
 **In a line-up the round's block is headed by what was played**
 (`ThisRoundHeading`): the entry the round was stamped on, named as the console
@@ -1838,9 +1854,9 @@ size container, and on an `auto` basis it collapsed under the list.
 
 **A name breaks between words and nowhere else.** A podium step clamps its
 name to two lines and ends a word longer than the step with an ellipsis —
-`overflow-wrap: anywhere` cut a two-word name into four lines on a portrait wall. The best seats under a winning team do the same; a final board's own
-steps clamp at three, since two cut the surname off _Marie-Charlotte Smith_
-on every screen. Two pawns stand on two steps
+`overflow-wrap: anywhere` cut a two-word name into four lines on a portrait wall. A final board's cards — its own and the best seats' under a winning team —
+clamp at three, since two cut the surname off _Marie-Charlotte Smith_ on every
+screen. Two pawns stand on two steps
 and one on one, rather than beside an empty step, and a Petit Bac seat's name
 yields its width (8rem) before a category does.
 

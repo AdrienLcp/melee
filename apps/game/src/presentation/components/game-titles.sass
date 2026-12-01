@@ -11,7 +11,7 @@
     position: relative
 
     .title
-      animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * (3 + var(--title-at, 0))) backwards
+      animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * (3 + min(var(--title-at, 0), 6))) backwards
       display: flex
 
     .spine-mark-square

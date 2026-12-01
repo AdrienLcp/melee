@@ -105,6 +105,19 @@
               max-block-size: 30cqh
               overflow-y: auto
 
+        // The final board's presses stand in one row under it: stacked they
+        // took 204px of a 384px card, ran past its foot and over the order
+        // beneath.
+        &:has(> .stage.finished)
+          grid-template-rows: auto minmax(0, 1fr) auto
+
+          > footer
+            align-items: center
+            column-gap: var(--space-l)
+            flex-flow: row wrap
+            justify-content: center
+            row-gap: var(--space-xs)
+
         // Every seat's guess is drawn at a size of its own, so the colours
         // take the map's height rather than the card's.
         &:has(> .stage.revealed > .reveal-panel:is([data-game='atlas'], [data-game='swatch']))
