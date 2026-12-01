@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 
+import { BLACK_SQUARE_DEFAULT_ANSWER_COUNT } from '@melee/protocol/black-square'
 import { LOCALES } from '@melee/protocol/locale'
 
 import { franchiseStemOf } from '@melee/core/blacksquare/franchise-stem'
@@ -323,6 +324,19 @@ describe('the authored black-square themes', () => {
     )
 
     expect(repeated).toEqual([])
+  })
+
+  it('[blacksquare] fills a default grid at easy from obvious answers alone, so a child meets no rare cell', () => {
+    const short = authoredBlackSquareThemes()
+      .filter(({ tier }) => tier === 'easy')
+      .filter(
+        ({ answers }) =>
+          answers.filter(({ tier }) => tier === 'easy').length <
+          BLACK_SQUARE_DEFAULT_ANSWER_COUNT
+      )
+      .map(({ id }) => id)
+
+    expect(short).toEqual([])
   })
 })
 

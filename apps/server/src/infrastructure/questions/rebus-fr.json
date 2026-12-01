@@ -7,7 +7,7 @@
     "kind": "film",
     "note": "James Cameron, 1997.",
     "rebus": "🧊🚢💔",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["The Lion King"],
@@ -67,7 +67,7 @@
     "kind": "film",
     "note": "Steven Spielberg, 1975.",
     "rebus": "🦈🦷🌊",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["Harry Potter"],
@@ -111,7 +111,7 @@
     "kind": "film",
     "note": "James Cameron, 2009.",
     "rebus": "🔵👽🌳",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -267,7 +267,7 @@
     "kind": "film",
     "note": "Chris Columbus, 1990.",
     "rebus": "👩 ✈️💨😱",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -451,7 +451,7 @@
     "kind": "film",
     "note": "Ivan Reitman, 1984.",
     "rebus": "🆘👻",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["E.T.", "ET"],
@@ -465,7 +465,7 @@
     "kind": "film",
     "note": "Steven Spielberg, 1982.",
     "rebus": "👽🚲🌕☎️",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["Pirates of the Caribbean"],
@@ -475,7 +475,7 @@
     "kind": "film",
     "note": "Gore Verbinski, 2003.",
     "rebus": "☠️⛵🏝️🦜",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["Aristochats"],
@@ -1211,7 +1211,7 @@
     "kind": "song",
     "note": "Henri Salvador, 1962.",
     "rebus": "🦁💀 🌙",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["Papa où t’es", "Papa où t'es"],

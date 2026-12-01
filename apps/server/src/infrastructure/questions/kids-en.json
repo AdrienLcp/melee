@@ -557,7 +557,7 @@
     "id": "kids-en-earth-around-sun",
     "note": null,
     "prompt": "How long does the Earth take to go once around the Sun?",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -607,7 +607,7 @@
     "id": "kids-en-olympic-rings",
     "note": null,
     "prompt": "How many rings are there on the Olympic flag?",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -747,7 +747,7 @@
     "id": "kids-en-sleeping-beauty",
     "note": null,
     "prompt": "In \"Sleeping Beauty\", what does the princess prick her finger on?",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],

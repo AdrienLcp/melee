@@ -7,7 +7,7 @@
     "kind": "film",
     "note": "James Cameron, 1997.",
     "rebus": "🚢🧊💔",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["The Lion King", "Rei Leão"],
@@ -67,7 +67,7 @@
     "kind": "film",
     "note": "Steven Spielberg, 1975.",
     "rebus": "🦈🌊🏊",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["Harry Potter", "Harry Potter and the Philosopher's Stone"],
@@ -121,7 +121,7 @@
     "kind": "film",
     "note": "Chris Columbus, 1990.",
     "rebus": "👦🏠🎄😱",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["Toy Story - Os Rivais"],
@@ -245,7 +245,7 @@
     "kind": "film",
     "note": "Pete Docter, 2001.",
     "rebus": "👾👁️🚪😱",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": [],
@@ -255,7 +255,7 @@
     "kind": "film",
     "note": "Lee Unkrich, 2017.",
     "rebus": "💀🎸🌼",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["The Jungle Book", "Livro da Selva"],
@@ -265,7 +265,7 @@
     "kind": "film",
     "note": "Wolfgang Reitherman, 1967.",
     "rebus": "📖🌴🐻🐍",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["Aladino"],
@@ -275,7 +275,7 @@
     "kind": "film",
     "note": "Ron Clements e John Musker, 1992.",
     "rebus": "🧞🪔🐒",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["The Little Mermaid", "Pequena Sereia"],
@@ -285,7 +285,7 @@
     "kind": "film",
     "note": "Ron Clements e John Musker, 1989.",
     "rebus": "🤏🧜‍♀️🐚🦀",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["101 Dálmatas", "101 Dalmatians"],
@@ -295,7 +295,7 @@
     "kind": "film",
     "note": "Wolfgang Reitherman, Hamilton Luske e Clyde Geronimi, 1961.",
     "rebus": "1️⃣0️⃣1️⃣🐕",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["The Aristocats", "Aristogatos"],
@@ -315,7 +315,7 @@
     "kind": "film",
     "note": "Mark Osborne e John Stevenson, 2008.",
     "rebus": "🐼🥋",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": [],
@@ -325,7 +325,7 @@
     "kind": "film",
     "note": "Clyde Geronimi, Wilfred Jackson e Hamilton Luske, 1953.",
     "rebus": "🧚‍♀️👦🐊⏰",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["Zootopia"],
@@ -335,7 +335,7 @@
     "kind": "film",
     "note": "Byron Howard e Rich Moore, 2016.",
     "rebus": "🐰👮‍♀️🦊🏙️",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["Moana"],
@@ -345,7 +345,7 @@
     "kind": "film",
     "note": "Ron Clements e John Musker, 2016.",
     "rebus": "🌊🛶🐔🌺",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["Wall E", "Walle"],
@@ -453,7 +453,7 @@
     "kind": "film",
     "note": "Chris Miller, 2011.",
     "rebus": "🐱👢⚔️",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["Alice in Wonderland", "Alice"],
@@ -483,7 +483,7 @@
     "kind": "film",
     "note": "Pierre Coffin e Chris Renaud, 2010.",
     "rebus": "👨‍🦲😠🍌🌙",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["Ghostbusters", "Caça-Fantasmas", "Caca-Fantasmas"],
@@ -783,7 +783,7 @@
     "kind": "series",
     "note": "David Benioff e D. B. Weiss (HBO), 2011.",
     "rebus": "⚔️👑🪑🐉",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["Casa de Papel", "Money Heist"],
@@ -793,7 +793,7 @@
     "kind": "series",
     "note": "Álex Pina (Antena 3), 2017.",
     "rebus": "🏠📄💰🎭",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -803,7 +803,7 @@
     "kind": "series",
     "note": "Matt e Ross Duffer (Netflix), 2016.",
     "rebus": "🧇🚲🔦👾",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["The Simpsons", "Simpsons"],
@@ -823,7 +823,7 @@
     "kind": "series",
     "note": "David Crane e Marta Kauffman (NBC), 1994.",
     "rebus": "👫👬👭☕",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -833,7 +833,7 @@
     "kind": "series",
     "note": "Hwang Dong-hyuk (Netflix), 2021.",
     "rebus": "🦑🎮🔺⚪",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [
@@ -887,7 +887,7 @@
     "kind": "series",
     "note": "TVI, 2003.",
     "rebus": "🍓🍓🍬",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["The Big Bang Theory", "Teoria do Big Bang"],
@@ -1217,7 +1217,7 @@
     "kind": "song",
     "note": "Dulce Pontes, 1993.",
     "rebus": "🎶🌊",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["Desfolhada"],
@@ -1237,7 +1237,7 @@
     "kind": "song",
     "note": "Manuela Bravo, 1979.",
     "rebus": "🎈⬆️⬆️",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1267,7 +1267,7 @@
     "kind": "song",
     "note": "Lúcia Moniz, 1996.",
     "rebus": "❤️🚫🎨",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1277,7 +1277,7 @@
     "kind": "song",
     "note": "Salvador Sobral, 2017.",
     "rebus": "❤️ ✖️ 2️⃣",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1287,7 +1287,7 @@
     "kind": "song",
     "note": "Conan Osiris, 2019.",
     "rebus": "📱📱📱",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["Jardim"],
@@ -1297,7 +1297,7 @@
     "kind": "song",
     "note": "Cláudia Pascoal, 2018.",
     "rebus": "🌷🌻🌳",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1461,7 +1461,7 @@
     "kind": "song",
     "note": "Quim Barreiros, 2000.",
     "rebus": "🚗🏠 👩",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1481,7 +1481,7 @@
     "kind": "song",
     "note": "UHF, 1980.",
     "rebus": "🐎🐎🏁",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1515,7 +1515,7 @@
     "kind": "song",
     "note": "Queen, 1977.",
     "rebus": "🏆🥇🎤",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1535,7 +1535,7 @@
     "kind": "song",
     "note": "Michael Jackson, 1982.",
     "rebus": "🧟🌕🕺",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1579,7 +1579,7 @@
     "kind": "song",
     "note": "Prince, 1984.",
     "rebus": "🟣🌧️",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1599,7 +1599,7 @@
     "kind": "song",
     "note": "ABBA, 1976.",
     "rebus": "💃👑",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1629,7 +1629,7 @@
     "kind": "song",
     "note": "Rihanna, 2007.",
     "rebus": "☂️💃",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["África"],
@@ -1659,7 +1659,7 @@
     "kind": "song",
     "note": "Shakira, 2010.",
     "rebus": "⚽🌍💃",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1774,7 +1774,7 @@
     "kind": "saying",
     "note": "Lamentar o que já não tem remédio.",
     "rebus": "😭🥛💦",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["A faca e o queijo na mão"],
@@ -1788,7 +1788,7 @@
     "kind": "saying",
     "note": "Ter todo o poder para decidir.",
     "rebus": "🔪🧀✋",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1858,7 +1858,7 @@
     "kind": "saying",
     "note": "Garantir a honestidade de alguém.",
     "rebus": "🙌🔥",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],

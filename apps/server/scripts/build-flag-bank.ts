@@ -361,88 +361,46 @@ const LOOK_ALIKE_GROUPS: readonly (readonly CountryCode[])[] = [
 ]
 
 /**
- * The flags a table can be expected to have seen — the `easy` tier. Chosen by
- * hand: a flag is known from a football pitch, a beach towel or the evening
- * news, which no traffic count measures — the burst a country takes in the
- * news put Burkina Faso above Thailand over sixty days.
+ * The flags a child of eight has seen — the `easy` tier, because `easy`
+ * promises a table with children (`host.difficulty.hint.easy`). Chosen by
+ * hand: a flag is known from a football pitch, a beach towel or a cartoon,
+ * which no traffic count measures — the burst a country takes in the news
+ * put Burkina Faso above Thailand over sixty days. A flag an adult table
+ * knows and a child does not — Qatar's, Latvia's — is `medium`.
  */
-const SEEN_BY_EVERY_TABLE: ReadonlySet<CountryCode> = new Set([
-  'ALB',
-  'ARE',
-  'ARG',
+const KNOWN_TO_A_CHILD: ReadonlySet<CountryCode> = new Set([
   'AUS',
-  'AUT',
+  'ARG',
   'BEL',
-  'BGR',
-  'BOL',
   'BRA',
   'CAN',
   'CHE',
-  'CHL',
   'CHN',
-  'CIV',
-  'CMR',
-  'COL',
-  'CUB',
-  'CZE',
   'DEU',
   'DNK',
   'DZA',
-  'ECU',
   'EGY',
   'ESP',
-  'EST',
-  'FIN',
   'FRA',
   'GBR',
-  'GHA',
   'GRC',
   'HRV',
-  'HUN',
-  'IDN',
   'IND',
   'IRL',
-  'IRN',
-  'IRQ',
-  'ISL',
-  'ISR',
   'ITA',
   'JAM',
   'JPN',
-  'KEN',
   'KOR',
-  'LBN',
-  'LTU',
-  'LUX',
-  'LVA',
   'MAR',
   'MEX',
-  'NGA',
   'NLD',
   'NOR',
-  'NZL',
-  'PAK',
-  'PER',
-  'PHL',
-  'POL',
   'PRT',
-  'QAT',
-  'ROU',
   'RUS',
-  'SAU',
   'SEN',
-  'SRB',
-  'SVK',
-  'SVN',
   'SWE',
-  'THA',
-  'TUN',
   'TUR',
-  'UKR',
-  'URY',
   'USA',
-  'VEN',
-  'VNM',
   'ZAF'
 ])
 
@@ -585,7 +543,7 @@ const main = async () => {
   ])
   const tiers = await countryTiers({
     codes: [...flags.keys()],
-    seenByEveryTable: SEEN_BY_EVERY_TABLE,
+    knownToAChild: KNOWN_TO_A_CHILD,
     sovereign
   })
   const regionOf = (code: CountryCode): string | undefined =>

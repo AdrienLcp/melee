@@ -362,6 +362,8 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
     roundDurationMs: z.number().int().min(30_000).max(120_000)
   }),
   z.object({
+    /** How hard the banked prompts are: `easy` deals the ones a child of eight answers. */
+    difficulty: difficultySchema.default('mixed'),
     kind: z.literal('thinkalike'),
     /** The wording every prompt is dealt in: a table matches words, so every seat writes in one language whatever its screen speaks. */
     language: questionLanguageSchema,
@@ -607,6 +609,7 @@ export const DEFAULT_MAKE_NUMBER_SETTINGS: MakeNumberSettings = {
 
 /** Twenty seconds: the first word that comes to mind is the game, and a long clock lets a table out-think itself. */
 export const DEFAULT_THINK_ALIKE_SETTINGS: ThinkAlikeSettings = {
+  difficulty: 'mixed',
   kind: 'thinkalike',
   language: 'fr',
   roundDurationMs: 20_000

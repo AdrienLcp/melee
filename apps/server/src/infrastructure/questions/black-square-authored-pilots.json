@@ -340,7 +340,7 @@
           "fr": "Litchi",
           "pt": "Líchia"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {
@@ -812,7 +812,7 @@
       "fr": "Genres de films",
       "pt": "Géneros de filmes"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -879,7 +879,7 @@
           "fr": "Cheval",
           "pt": "Cavalo"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {
@@ -905,7 +905,7 @@
           "fr": "Canard",
           "pt": "Pato"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {
@@ -931,7 +931,7 @@
           "fr": "Âne",
           "pt": "Burro"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {

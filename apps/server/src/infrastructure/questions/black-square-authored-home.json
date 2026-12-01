@@ -2140,7 +2140,7 @@
           "fr": "Foie",
           "pt": "Fígado"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -2166,7 +2166,7 @@
           "fr": "Reins",
           "pt": "Rins"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -5903,7 +5903,7 @@
           "fr": "Réchaud",
           "pt": "Fogareiro"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -5981,7 +5981,7 @@
           "fr": "Hamac",
           "pt": "Rede"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {

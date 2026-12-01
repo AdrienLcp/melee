@@ -71,6 +71,18 @@ _Plus ou moins_ — set on its page, and the whole line-up's from one strip.
      catalogue's _Which games take a level_ says why, and what makes a new game
      take one.
 
+6. **`easy` kept its promise** (family-evening feedback of 30/11): the
+   picker says _de quoi jouer avec des enfants_, and the flags, the map and
+   black square dealt what a quiz table knows. The flags and the map share
+   thirty-three countries a child of eight knows (`KNOWN_TO_A_CHILD`, down
+   from 78 — the G20 and France's neighbours no longer count), their easy
+   decoys redrawn among them. Black square's easy level deals no rare cell,
+   and thirty-seven easy themes moved to medium on an answer or a black word a
+   child cannot say (percussion and its _didgeridoo_, spices, cheeses,
+   Australian animals); red fruits lost _groseille_ from its obvious answers.
+   _Pense comme la table_ took a level, its prompts filed easy or medium.
+   A fourth level below `easy` was turned down: the word already promised it.
+
 ## Turned down
 
 - **A room-wide level** beside the games': two values for one thing, and a
@@ -79,3 +91,5 @@ _Plus ou moins_ — set on its page, and the whole line-up's from one strip.
   a setting, and the pay curve must not move with a level.
 - **Sitelinks as a tier for places**: bot-made stubs make them useless;
   `frwiki-notability.ts` records why.
+
+<!-- cspell:locale en,en-GB,fr -->

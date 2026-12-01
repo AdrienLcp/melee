@@ -1,5 +1,8 @@
 import type { CountryCode } from '@melee/protocol/country-code'
-import type { WikidataQuantityFamily } from '@melee/protocol/estimate'
+import type {
+  QuantityFamily,
+  WikidataQuantityFamily
+} from '@melee/protocol/estimate'
 
 import { BANKED_CITIES } from './city-bank'
 import { FAMOUS_IN_PORTUGAL } from './famous-in-portugal'
@@ -283,5 +286,104 @@ export const isFamousQuantity = ({
       return false
   }
 }
+
+const COUNTRIES_A_CHILD_PICTURES = [
+  'France',
+  'Allemagne',
+  'Espagne',
+  'Italie',
+  'Royaume-Uni',
+  'Belgique',
+  'Suisse',
+  'Portugal',
+  'Luxembourg',
+  'Grèce',
+  'Russie',
+  'États-Unis',
+  'Canada',
+  'Mexique',
+  'Brésil',
+  'Argentine',
+  'Chine',
+  'Japon',
+  'Inde',
+  'Australie',
+  'Égypte',
+  'Maroc',
+  'Algérie',
+  'Afrique du Sud'
+]
+
+/**
+ * The famous rows a French child of eight has heard of and can rank by
+ * reasoning — China against France, the Nile against the Seine — picked by
+ * hand from `FAMOUS_QUANTITY_NAMES`. A region, a town's area, a summit or a
+ * tower the child has never seen are an adult's famous rows, not theirs.
+ */
+export const QUANTITY_NAMES_KNOWN_TO_CHILDREN: Record<
+  WikidataQuantityFamily,
+  readonly string[]
+> = {
+  'area.city': [],
+  'area.country': COUNTRIES_A_CHILD_PICTURES,
+  'area.department': [],
+  'area.region': [],
+  'elevation.mountain': [
+    'Everest',
+    'mont Blanc',
+    'mont Fuji',
+    'Etna',
+    'Vésuve',
+    'Mont Ventoux'
+  ],
+  'height.building': [
+    'tour Eiffel',
+    'statue de la Liberté',
+    'Tour Montparnasse',
+    'Burj Khalifa',
+    'Empire State Building'
+  ],
+  'length.river': [
+    'Seine',
+    'Loire',
+    'Rhône',
+    'Garonne',
+    'Rhin',
+    'Nil',
+    'Amazone'
+  ],
+  'population.city': [
+    'Paris',
+    'Marseille',
+    'Lyon',
+    'Toulouse',
+    'Nice',
+    'Nantes',
+    'Bordeaux',
+    'Lille',
+    'Strasbourg',
+    'Montpellier',
+    'Londres',
+    'New York',
+    'Tokyo',
+    'Rome',
+    'Madrid',
+    'Berlin'
+  ],
+  'population.country': COUNTRIES_A_CHILD_PICTURES,
+  'population.department': [],
+  'population.region': []
+}
+
+/** Whether a French child of eight can rank the row, read off the names picked for them — never a price. */
+export const isKnownToChildren = ({
+  family,
+  names
+}: {
+  family: QuantityFamily
+  names: { fr: string }
+}): boolean =>
+  family !== 'price.item' &&
+  QUANTITY_NAMES_KNOWN_TO_CHILDREN[family].includes(names.fr)
 
 // cspell:words portugal

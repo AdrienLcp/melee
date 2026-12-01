@@ -30,29 +30,6 @@ export const NEIGHBOURS_OF_FRANCE: ReadonlySet<CountryCode> = new Set([
   'MCO'
 ])
 
-/** The G20's member states, on the evening news every week. */
-const G20: ReadonlySet<CountryCode> = new Set([
-  'ARG',
-  'AUS',
-  'BRA',
-  'CAN',
-  'CHN',
-  'DEU',
-  'FRA',
-  'GBR',
-  'IDN',
-  'IND',
-  'ITA',
-  'JPN',
-  'KOR',
-  'MEX',
-  'RUS',
-  'SAU',
-  'TUR',
-  'USA',
-  'ZAF'
-])
-
 /** The atlas calls Kosovo `XKX`; Wikidata files it under the user-assigned `XKS`. */
 const ISO_OF_ATLAS_CODE: Readonly<Partial<Record<CountryCode, string>>> = {
   XKX: 'XKS'
@@ -136,7 +113,7 @@ const entitiesOf = async (
 
 /**
  * How well a French table knows each country, as a tier. `easy` is decided
- * by hand — `seenByEveryTable`, France's neighbours and the G20 — because
+ * by hand — `knownToAChild`, a table with children's level — because
  * sixty days of traffic follow the news: a coup put Burkina Faso above
  * Thailand. The rest is ranked by the traffic of its French Wikipedia article
  * and cut in halves, `medium` then `hard`, which is all that signal is fit
@@ -144,11 +121,11 @@ const entitiesOf = async (
  */
 export const countryTiers = async ({
   codes,
-  seenByEveryTable,
+  knownToAChild,
   sovereign
 }: {
   codes: readonly CountryCode[]
-  seenByEveryTable: ReadonlySet<CountryCode>
+  knownToAChild: ReadonlySet<CountryCode>
   sovereign: ReadonlySet<CountryCode>
 }): Promise<Map<CountryCode, ContentTier>> => {
   const entities = await entitiesOf(codes)
@@ -157,10 +134,7 @@ export const countryTiers = async ({
     label: 'countries'
   })
   const isEasy = (code: CountryCode) =>
-    sovereign.has(code) &&
-    (seenByEveryTable.has(code) ||
-      NEIGHBOURS_OF_FRANCE.has(code) ||
-      G20.has(code))
+    sovereign.has(code) && knownToAChild.has(code)
   const ranked = [...codes]
     .filter((code) => !isEasy(code))
     .map((code) => ({

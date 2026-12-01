@@ -14,6 +14,14 @@ import bank from './most-likely-bank.json' with { type: 'json' }
  */
 const bankedMostLikelyLineSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]{1,64}$/),
+  /**
+   * Kept from a room that is `isFamilyFriendly`, as the quiz keeps its adult
+   * rows: read at a table with an eight-year-old, a line about money, a
+   * wedding, a phone, a car, a house of one's own or a trip booked alone has a
+   * seat nobody can vote for, a line about Father Christmas tells a child the
+   * secret, and a line a table would aim at its youngest is not kind.
+   */
+  isAdult: z.boolean(),
   labels: mostLikelyLabelsSchema
 })
 
@@ -31,16 +39,22 @@ export const bankedMostLikelyLines = (): readonly BankedMostLikelyLine[] => {
 export const playedMostLikelyLineId = (id: string): string => `mostlikely:${id}`
 
 /**
- * A line the room has not been dealt, or any line once the bank is spent: a
+ * A line the room has not been dealt, or any line once the bank is spent — the
+ * family-friendly bank for a family-friendly room, spent or not: a
  * line heard again is still a line about the people at the table, where a
  * quiz question heard again is its answer.
  */
 export const drawMostLikelyLine = ({
+  isFamilyFriendly,
   playedIds
 }: {
+  /** The room's own setting: no adult-rated line is drawn while it holds. */
+  isFamilyFriendly: boolean
   playedIds: ReadonlySet<string>
 }): BankedMostLikelyLine | null => {
-  const lines = bankedMostLikelyLines()
+  const lines = bankedMostLikelyLines().filter(
+    ({ isAdult }) => !(isFamilyFriendly && isAdult)
+  )
 
   return (
     pickRandom(

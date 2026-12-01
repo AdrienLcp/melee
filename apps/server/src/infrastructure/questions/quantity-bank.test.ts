@@ -10,7 +10,11 @@ import { WIDE_PAIR_BAND } from '@melee/core/higherlower/pair-deal'
 import { contentTiers } from '@melee/core/round/difficulty-draw'
 
 import { FAMOUS_IN_PORTUGAL } from './famous-in-portugal'
-import { FAMOUS_QUANTITY_NAMES, isFamousQuantity } from './famous-quantities'
+import {
+  FAMOUS_QUANTITY_NAMES,
+  isFamousQuantity,
+  isKnownToChildren
+} from './famous-quantities'
 import priceBank from './price-bank.json' with { type: 'json' }
 import {
   bankedPrices,
@@ -28,6 +32,9 @@ import bank from './quantity-bank.json' with { type: 'json' }
 
 /** Four evenings of twenty rounds, which a level dealt from one tier alone must last. */
 const TIER_FLOOR = 80
+
+/** Rounds of pairs a child can rank a table must get at easy; a French child's rows deal thirty-two to thirty-eight. */
+const CHILD_PAIR_ROUNDS = 24
 
 /** France's thirteen metropolitan regions and its five overseas ones. */
 const FRENCH_REGIONS = 18
@@ -223,12 +230,18 @@ describe('the quantity bank', () => {
     ).toEqual([])
   })
 
-  it.each(['FRA', 'PRT'] as const)(
-    '[difficulty] holds %s on one side of every pair at easy, never a near tie',
-    (homeCountry) => {
+  // A French child's rows hold a French side for eleven to thirteen rounds
+  // (measured over a thousand evenings), and a pair a child can rank comes
+  // before a French one nobody at the table could.
+  it.each([
+    { homeCountry: 'FRA', rounds: 8 },
+    { homeCountry: 'PRT', rounds: 48 }
+  ] as const)(
+    '[difficulty] holds $homeCountry on one side of every pair at easy, never a near tie',
+    ({ homeCountry, rounds }) => {
       const playedIds = new Set<string>()
 
-      for (let round = 0; round < 48; round++) {
+      for (let round = 0; round < rounds; round++) {
         for (const { left, right } of drawPairs({
           difficulty: 'easy',
           homeCountry,
@@ -241,6 +254,30 @@ describe('the quantity bank', () => {
           expect([...left.liesIn, ...right.liesIn]).toContain(homeCountry)
           expect(ratio).toBeGreaterThanOrEqual(WIDE_PAIR_BAND.min)
           expect(ratio).toBeLessThanOrEqual(WIDE_PAIR_BAND.max)
+
+          playedIds.add(playedPairedQuantityId(left))
+          playedIds.add(playedPairedQuantityId(right))
+        }
+      }
+    }
+  )
+
+  it.each(['FRA', null] as const)(
+    '[difficulty] deals a table of children of %s two dozen pairs a child can rank before any other',
+    (homeCountry) => {
+      const playedIds = new Set<string>()
+
+      for (let round = 0; round < CHILD_PAIR_ROUNDS; round++) {
+        for (const { left, right } of drawPairs({
+          difficulty: 'easy',
+          homeCountry,
+          playedIds
+        }) ?? []) {
+          expect(
+            [left, right]
+              .filter((row) => !isKnownToChildren(row))
+              .map(({ names }) => names.fr)
+          ).toEqual([])
 
           playedIds.add(playedPairedQuantityId(left))
           playedIds.add(playedPairedQuantityId(right))

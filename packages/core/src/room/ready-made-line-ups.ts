@@ -423,7 +423,11 @@ const familyFor = (locale: Locale): SavedEntry[] => {
     { ...DEFAULT_ATLAS_SETTINGS, difficulty: 'easy', places: ['countries'] },
     { ...DEFAULT_PETIT_BAC_SETTINGS, categoryCount: 4, difficulty: 'easy' },
     { ...DEFAULT_BLACK_SQUARE_SETTINGS, difficulty: 'easy', homeCountry },
-    { ...DEFAULT_THINK_ALIKE_SETTINGS, language: questionLanguageFor(locale) },
+    {
+      ...DEFAULT_THINK_ALIKE_SETTINGS,
+      difficulty: 'easy',
+      language: questionLanguageFor(locale)
+    },
     'mostlikely',
     'reflex',
     'lights',

@@ -47,10 +47,41 @@ describe('the most-likely bank', () => {
 
     const allButOne = new Set(rest.map(({ id }) => playedMostLikelyLineId(id)))
 
-    expect(drawMostLikelyLine({ playedIds: allButOne })?.id).toBe(kept.id)
+    expect(
+      drawMostLikelyLine({ isFamilyFriendly: false, playedIds: allButOne })?.id
+    ).toBe(kept.id)
 
     const all = new Set(lines.map(({ id }) => playedMostLikelyLineId(id)))
 
-    expect(drawMostLikelyLine({ playedIds: all })).not.toBeNull()
+    expect(
+      drawMostLikelyLine({ isFamilyFriendly: false, playedIds: all })
+    ).not.toBeNull()
+  })
+
+  it('[mostlikely] never deals an adult line to a family-friendly room, the bank spent or not', () => {
+    const lines = bankedMostLikelyLines()
+    const adult = lines.filter(({ isAdult }) => isAdult)
+    const family = lines.filter(({ isAdult }) => !isAdult)
+
+    expect(adult.length).toBeGreaterThan(0)
+    expect(family.length).toBeGreaterThanOrEqual(100)
+
+    const familyPlayed = new Set(
+      family.map(({ id }) => playedMostLikelyLineId(id))
+    )
+    const all = new Set(lines.map(({ id }) => playedMostLikelyLineId(id)))
+
+    for (let draw = 0; draw < 200; draw += 1) {
+      for (const playedIds of [new Set<string>(), familyPlayed, all]) {
+        expect(
+          drawMostLikelyLine({ isFamilyFriendly: true, playedIds })?.isAdult
+        ).toBe(false)
+      }
+    }
+
+    expect(
+      drawMostLikelyLine({ isFamilyFriendly: false, playedIds: familyPlayed })
+        ?.isAdult
+    ).toBe(true)
   })
 })

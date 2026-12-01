@@ -38,7 +38,7 @@
           "fr": "Sécateur",
           "pt": "Tesoura de poda"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -301,7 +301,7 @@
           "fr": "Ferry",
           "pt": "Ferry"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -314,7 +314,7 @@
           "fr": "Yacht",
           "pt": "Iate"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -340,7 +340,7 @@
           "fr": "Barque",
           "pt": "Barco a remos"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {
@@ -353,7 +353,7 @@
           "fr": "Pédalo",
           "pt": "Gaivota"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {
@@ -1030,7 +1030,7 @@
       "fr": "Pièces de voiture",
       "pt": "Peças de carro"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -1334,7 +1334,7 @@
           "fr": "Menuisier",
           "pt": "Carpinteiro"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -1477,7 +1477,7 @@
           "fr": "Pâtissier",
           "pt": "Pasteleiro"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {
@@ -1806,7 +1806,7 @@
       "fr": "Contenants",
       "pt": "Recipientes"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -3123,7 +3123,7 @@
           "fr": "Canari",
           "pt": "Canário"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -3175,7 +3175,7 @@
           "fr": "Maïs",
           "pt": "Milho"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {
@@ -5060,7 +5060,7 @@
       "fr": "Maquillage",
       "pt": "Maquilhagem"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -5526,7 +5526,7 @@
       "fr": "Le ménage",
       "pt": "Limpezas"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -6078,7 +6078,7 @@
       "fr": "Mariage",
       "pt": "Casamento"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [

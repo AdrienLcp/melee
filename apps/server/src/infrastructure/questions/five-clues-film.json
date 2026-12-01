@@ -276,7 +276,7 @@
       "fr": "Les Dents de la mer",
       "pt": "Tubarão"
     },
-    "tier": "easy",
+    "tier": "medium",
     "wikidata": null
   },
   {
@@ -486,7 +486,7 @@
       "fr": "Retour vers le futur",
       "pt": "Regresso ao Futuro"
     },
-    "tier": "easy",
+    "tier": "medium",
     "wikidata": null
   },
   {
@@ -1051,7 +1051,7 @@
       "fr": "Matrix",
       "pt": "Matrix"
     },
-    "tier": "easy",
+    "tier": "medium",
     "wikidata": null
   },
   {
@@ -1401,7 +1401,7 @@
       "fr": "Intouchables",
       "pt": "Amigos Improváveis"
     },
-    "tier": "easy",
+    "tier": "medium",
     "wikidata": null
   },
   {
@@ -1541,7 +1541,7 @@
       "fr": "Bienvenue chez les Ch’tis",
       "pt": "Bem-vindo ao Norte"
     },
-    "tier": "easy",
+    "tier": "medium",
     "wikidata": null
   },
   {

@@ -208,7 +208,7 @@
       "fr": "Légumes racines",
       "pt": "Legumes de raiz"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -266,7 +266,7 @@
           "fr": "Groseille",
           "pt": "Groselha"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -595,7 +595,7 @@
       "fr": "Agrumes",
       "pt": "Citrinos"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -858,7 +858,7 @@
       "fr": "Fromages",
       "pt": "Queijos"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -1134,7 +1134,7 @@
       "fr": "Épices",
       "pt": "Especiarias"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -1675,7 +1675,7 @@
           "fr": "Tiramisu",
           "pt": "Tiramisu"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -1688,7 +1688,7 @@
           "fr": "Crème brûlée",
           "pt": "Crème brûlée"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -1701,7 +1701,7 @@
           "fr": "Cheesecake",
           "pt": "Cheesecake"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -1766,7 +1766,7 @@
           "fr": "Éclair",
           "pt": "Éclair"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {
@@ -1779,7 +1779,7 @@
           "fr": "Macaron",
           "pt": "Macaron"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {
@@ -2616,7 +2616,7 @@
       "fr": "Fruits à coque",
       "pt": "Frutos de casca rija"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -2879,7 +2879,7 @@
       "fr": "Fruits de mer",
       "pt": "Marisco"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -3142,7 +3142,7 @@
       "fr": "Poissons qu'on mange",
       "pt": "Peixes que se comem"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -4439,7 +4439,7 @@
       "fr": "Spécialités italiennes",
       "pt": "Pratos italianos"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -5504,7 +5504,7 @@
       "fr": "Garnitures de pizza",
       "pt": "Ingredientes de pizza"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -6043,6 +6043,6 @@
       "fr": "Plats français",
       "pt": "Pratos franceses"
     },
-    "tier": "easy"
+    "tier": "medium"
   }
 ]

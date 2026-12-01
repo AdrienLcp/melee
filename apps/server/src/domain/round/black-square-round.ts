@@ -10,6 +10,7 @@ import type {
   BlackSquareSentLine,
   BlackSquareTheme
 } from '@melee/protocol/black-square'
+import type { Difficulty } from '@melee/protocol/difficulty'
 import type { PlayerId, RoundId } from '@melee/protocol/identifiers'
 import type { RoundContent } from '@melee/protocol/room'
 import type { CellsVerdict, Verdict } from '@melee/protocol/scoring'
@@ -55,15 +56,19 @@ const namesOf = ({ aliases, labels }: Named): string[] => [
  */
 export const blackSquareContent = ({
   answerCount,
+  difficulty,
   doublesLoneFinds,
   theme
 }: {
   answerCount: BlackSquareAnswerCount
+  /** The room's level: `easy` deals no rare cell (`dealBlackSquareAnswers`). */
+  difficulty: Difficulty
   doublesLoneFinds: boolean
   theme: Pick<PooledBlackSquareTheme, 'answers' | 'blackWord' | 'labels'>
 }): BlackSquareContent => {
   const dealt = dealBlackSquareAnswers({
     count: answerCount,
+    difficulty,
     pool: theme.answers
   })
 

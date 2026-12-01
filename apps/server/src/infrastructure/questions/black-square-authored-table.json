@@ -2399,7 +2399,7 @@
       "fr": "Ingrédients de pâtisserie",
       "pt": "Ingredientes de pastelaria"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -4603,7 +4603,7 @@
       "fr": "Plats de pommes de terre",
       "pt": "Pratos de batata"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -4859,7 +4859,7 @@
       "fr": "Charcuterie",
       "pt": "Charcutaria"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [

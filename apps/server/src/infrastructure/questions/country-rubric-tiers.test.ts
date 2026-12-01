@@ -27,7 +27,14 @@ const TIERED_RUBRICS = [
 ] as const satisfies readonly QuestionCategory[]
 
 /** Fewer than any rubric's easy share in either language, so a fall-through would not hide a leak. */
-const DRAWS = 40
+const DRAWS = 30
+
+/**
+ * The flags a child of eight knows, few by design (`KNOWN_TO_A_CHILD`): the
+ * one tier no fifth of the rubric bounds, and still more than an evening of
+ * twenty rounds replayed several times deals.
+ */
+const FLAGS_A_CHILD_KNOWS = 30
 
 const DRAWN_SILHOUETTES = new Set(
   bankedSilhouetteDrawingQuestions().map(({ id }) => id)
@@ -48,8 +55,12 @@ describe('a tiered country rubric', () => {
 
       expect([...tiers.keys()].toSorted()).toEqual(['easy', 'hard', 'medium'])
 
-      for (const share of tiers.values()) {
-        expect(share.length).toBeGreaterThan(rowsOf(category).length / 5)
+      for (const [tier, share] of tiers) {
+        expect(share.length).toBeGreaterThan(
+          category === 'flags' && tier === 'easy'
+            ? FLAGS_A_CHILD_KNOWS
+            : rowsOf(category).length / 5
+        )
       }
     }
   )
@@ -80,22 +91,26 @@ describe('a tiered country rubric', () => {
     }
   )
 
-  it('[difficulty] never files a territory easy, nor a neighbour of France anything else', () => {
+  it('[difficulty] never files a territory easy, nor a flag a child knows anything else', () => {
     const sovereign = new Set(bankedCapitals().map(({ code }) => code))
     const easyFlags = rowsOf('flags').filter(({ tier }) => tier === 'easy')
 
     expect(easyFlags.length).toBeGreaterThan(0)
 
     for (const code of [
-      'AND',
       'BEL',
+      'BRA',
       'CHE',
       'DEU',
       'ESP',
       'ITA',
-      'LUX'
+      'JPN'
     ] as const) {
       expect(countryTierOf(code)).toBe('easy')
+    }
+
+    for (const code of ['AND', 'LUX', 'QAT', 'LVA'] as const) {
+      expect(countryTierOf(code)).toBe('medium')
     }
 
     for (const code of ['ABW', 'PRI', 'HKG', 'GRL'] as const) {

@@ -400,7 +400,12 @@ describe('the think-alike setup', () => {
     const zoe = await harness.seat({ code, nickname: 'Zoe' })
     host.send({
       settings: withSetup({
-        game: { kind: 'thinkalike', language: 'en', roundDurationMs: 60_000 },
+        game: {
+          difficulty: 'mixed',
+          kind: 'thinkalike',
+          language: 'en',
+          roundDurationMs: 60_000
+        },
         host
       }),
       type: 'host.updateSettings'

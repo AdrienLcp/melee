@@ -7,7 +7,7 @@
     "kind": "film",
     "note": "James Cameron, 1997.",
     "rebus": "🧊🚢💔",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["Lion King"],
@@ -37,7 +37,7 @@
     "kind": "film",
     "note": "Chris Columbus, 1990.",
     "rebus": "🏠😱👦",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -131,7 +131,7 @@
     "kind": "film",
     "note": "Victor Fleming, 1939.",
     "rebus": "🧙‍♂️🌪️👠🟨🧱",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -141,7 +141,7 @@
     "kind": "film",
     "note": "Ivan Reitman, 1984.",
     "rebus": "👻🚫",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -165,7 +165,7 @@
     "kind": "film",
     "note": "Gore Verbinski, 2003.",
     "rebus": "☠️⛵🏝️🌊",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["Matrix"],
@@ -185,7 +185,7 @@
     "kind": "film",
     "note": "Steven Spielberg, 1982.",
     "rebus": "👽📞🏠",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -409,7 +409,7 @@
     "kind": "film",
     "note": "Merian C. Cooper and Ernest B. Schoedsack, 1933.",
     "rebus": "🦍🏙️",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -1817,7 +1817,7 @@
     "kind": "saying",
     "note": "Don't risk everything on a single plan.",
     "rebus": "🥚🥚🥚🧺",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": ["Ball is in your court"],

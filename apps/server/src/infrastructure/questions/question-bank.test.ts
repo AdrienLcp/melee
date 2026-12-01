@@ -509,6 +509,8 @@ describe('drawQuestion', () => {
    */
   it('[bank] leaves every subject an evening of well-known questions', () => {
     const ENOUGH_FOR_AN_EVENING = 40
+    /** The flags a child of eight knows, few by design (`KNOWN_TO_A_CHILD`). */
+    const ENOUGH_FLAGS_FOR_AN_EVENING = 30
 
     const thin: string[] = []
 
@@ -521,7 +523,12 @@ describe('drawQuestion', () => {
             isReadIn(question, language)
         )
 
-        if (rows.length < ENOUGH_FOR_AN_EVENING) {
+        if (
+          rows.length <
+          (category === 'flags'
+            ? ENOUGH_FLAGS_FOR_AN_EVENING
+            : ENOUGH_FOR_AN_EVENING)
+        ) {
           thin.push(`${language}/${category}: ${rows.length}`)
         }
       }

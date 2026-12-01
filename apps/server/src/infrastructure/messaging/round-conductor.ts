@@ -599,6 +599,7 @@ const dealAndOpenRound = async (
     openRound({
       content: blackSquareContent({
         answerCount: game.answerCount,
+        difficulty: game.difficulty,
         doublesLoneFinds:
           game.doublesLoneFinds && room.settings.mode.kind === 'typed',
         theme: dealt.theme
@@ -691,7 +692,10 @@ const dealAndOpenRound = async (
     })[0]
     const line =
       fromEvening === undefined
-        ? drawMostLikelyLine({ playedIds: room.playedContentIds })
+        ? drawMostLikelyLine({
+            isFamilyFriendly: room.settings.isFamilyFriendly,
+            playedIds: room.playedContentIds
+          })
         : {
             labels: byLocale(() => fromEvening.text),
             playedId: fromEvening.id
@@ -770,6 +774,7 @@ const dealAndOpenRound = async (
     const drawn =
       fromEvening === undefined
         ? drawThinkAlikePrompt({
+            difficulty: game.difficulty,
             language: game.language,
             playedIds: room.playedContentIds
           })

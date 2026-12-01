@@ -5,7 +5,8 @@
       "en": "A red fruit",
       "fr": "Un fruit rouge",
       "pt": "Uma fruta vermelha"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "yellow-fruit",
@@ -13,7 +14,8 @@
       "en": "A yellow fruit",
       "fr": "Un fruit jaune",
       "pt": "Uma fruta amarela"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "green-vegetable",
@@ -21,7 +23,8 @@
       "en": "A green vegetable",
       "fr": "Un légume vert",
       "pt": "Um legume verde"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "in-a-fridge",
@@ -29,7 +32,8 @@
       "en": "Something you find in a fridge",
       "fr": "Quelque chose qu'on trouve dans un frigo",
       "pt": "Algo que se encontra no frigorífico"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "in-a-handbag",
@@ -37,7 +41,8 @@
       "en": "Something you find in a handbag",
       "fr": "Quelque chose qu'on trouve dans un sac à main",
       "pt": "Algo que se encontra numa mala de senhora"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "in-a-pocket",
@@ -45,7 +50,8 @@
       "en": "Something you keep in your pocket",
       "fr": "Quelque chose qu'on a dans la poche",
       "pt": "Algo que se traz no bolso"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "on-a-desk",
@@ -53,7 +59,8 @@
       "en": "Something on a desk",
       "fr": "Un objet sur un bureau",
       "pt": "Um objeto em cima de uma secretária"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "in-a-bathroom",
@@ -61,7 +68,8 @@
       "en": "Something in a bathroom",
       "fr": "Un objet de la salle de bain",
       "pt": "Um objeto da casa de banho"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "in-a-toolbox",
@@ -69,7 +77,8 @@
       "en": "A tool in a toolbox",
       "fr": "Un outil dans une boîte à outils",
       "pt": "Uma ferramenta da caixa de ferramentas"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "in-a-pencil-case",
@@ -77,7 +86,8 @@
       "en": "Something in a pencil case",
       "fr": "Quelque chose dans une trousse",
       "pt": "Algo que há num estojo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "on-a-beach",
@@ -85,7 +95,8 @@
       "en": "Something you take to the beach",
       "fr": "Quelque chose qu'on emporte à la plage",
       "pt": "Algo que se leva para a praia"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "in-a-suitcase",
@@ -93,7 +104,8 @@
       "en": "The first thing you pack in a suitcase",
       "fr": "La première chose qu'on met dans une valise",
       "pt": "A primeira coisa que se põe na mala de viagem"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "farm-animal",
@@ -101,7 +113,8 @@
       "en": "A farm animal",
       "fr": "Un animal de la ferme",
       "pt": "Um animal da quinta"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "pet",
@@ -109,7 +122,8 @@
       "en": "A pet",
       "fr": "Un animal de compagnie",
       "pt": "Um animal de estimação"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "african-animal",
@@ -117,7 +131,8 @@
       "en": "An African animal",
       "fr": "Un animal d'Afrique",
       "pt": "Um animal africano"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "sea-animal",
@@ -125,7 +140,8 @@
       "en": "A sea animal",
       "fr": "Un animal de la mer",
       "pt": "Um animal do mar"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "bird",
@@ -133,7 +149,8 @@
       "en": "A bird",
       "fr": "Un oiseau",
       "pt": "Um pássaro"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "insect",
@@ -141,7 +158,8 @@
       "en": "An insect",
       "fr": "Un insecte",
       "pt": "Um inseto"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "slow-animal",
@@ -149,7 +167,8 @@
       "en": "A slow animal",
       "fr": "Un animal lent",
       "pt": "Um animal lento"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "big-animal",
@@ -157,7 +176,8 @@
       "en": "A very big animal",
       "fr": "Un très gros animal",
       "pt": "Um animal muito grande"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "scary-animal",
@@ -165,7 +185,8 @@
       "en": "A scary animal",
       "fr": "Un animal qui fait peur",
       "pt": "Um animal que mete medo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "striped-animal",
@@ -173,7 +194,8 @@
       "en": "An animal with stripes",
       "fr": "Un animal à rayures",
       "pt": "Um animal às riscas"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "dog-breed",
@@ -181,7 +203,8 @@
       "en": "A breed of dog",
       "fr": "Une race de chien",
       "pt": "Uma raça de cão"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "fast-animal",
@@ -189,7 +212,8 @@
       "en": "A fast animal",
       "fr": "Un animal rapide",
       "pt": "Um animal rápido"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "flower",
@@ -197,7 +221,8 @@
       "en": "A flower",
       "fr": "Une fleur",
       "pt": "Uma flor"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "tree",
@@ -205,7 +230,8 @@
       "en": "A tree",
       "fr": "Un arbre",
       "pt": "Uma árvore"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "colour",
@@ -213,7 +239,8 @@
       "en": "A colour",
       "fr": "Une couleur",
       "pt": "Uma cor"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "warm-colour",
@@ -221,7 +248,8 @@
       "en": "A warm colour",
       "fr": "Une couleur chaude",
       "pt": "Uma cor quente"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "cheese",
@@ -229,7 +257,8 @@
       "en": "A cheese",
       "fr": "Un fromage",
       "pt": "Um queijo"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "breakfast",
@@ -237,7 +266,8 @@
       "en": "Something you eat for breakfast",
       "fr": "Quelque chose qu'on mange au petit-déjeuner",
       "pt": "Algo que se come ao pequeno-almoço"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "pizza-topping",
@@ -245,7 +275,8 @@
       "en": "A pizza topping",
       "fr": "Un ingrédient sur une pizza",
       "pt": "Um ingrediente de pizza"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "dessert",
@@ -253,7 +284,8 @@
       "en": "A dessert",
       "fr": "Un dessert",
       "pt": "Uma sobremesa"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "sandwich-filling",
@@ -261,7 +293,8 @@
       "en": "Something you put in a sandwich",
       "fr": "Ce qu'on met dans un sandwich",
       "pt": "Algo que se põe numa sandes"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "hot-drink",
@@ -269,7 +302,8 @@
       "en": "A hot drink",
       "fr": "Une boisson chaude",
       "pt": "Uma bebida quente"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "cocktail",
@@ -277,7 +311,8 @@
       "en": "A cocktail",
       "fr": "Un cocktail",
       "pt": "Um cocktail"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "soft-drink",
@@ -285,7 +320,8 @@
       "en": "A soft drink",
       "fr": "Une boisson sans alcool",
       "pt": "Um refrigerante"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "spice",
@@ -293,7 +329,8 @@
       "en": "A spice",
       "fr": "Une épice",
       "pt": "Uma especiaria"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "sweet",
@@ -301,7 +338,8 @@
       "en": "A sweet",
       "fr": "Un bonbon",
       "pt": "Uma guloseima"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "ice-cream-flavour",
@@ -309,7 +347,8 @@
       "en": "An ice cream flavour",
       "fr": "Un parfum de glace",
       "pt": "Um sabor de gelado"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "crepe-filling",
@@ -317,7 +356,8 @@
       "en": "Something you put on a pancake",
       "fr": "Ce qu'on met sur une crêpe",
       "pt": "Algo que se põe num crepe"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "sauce",
@@ -325,7 +365,8 @@
       "en": "A sauce",
       "fr": "Une sauce",
       "pt": "Um molho"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "christmas-food",
@@ -333,7 +374,8 @@
       "en": "A Christmas dish",
       "fr": "Un plat de Noël",
       "pt": "Um prato de Natal"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "cake",
@@ -341,7 +383,8 @@
       "en": "A cake",
       "fr": "Un gâteau",
       "pt": "Um bolo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "pasta",
@@ -349,7 +392,8 @@
       "en": "A kind of pasta",
       "fr": "Une sorte de pâtes",
       "pt": "Um tipo de massa"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "nut",
@@ -357,7 +401,8 @@
       "en": "A nut",
       "fr": "Un fruit à coque",
       "pt": "Um fruto seco"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "barbecue",
@@ -365,7 +410,8 @@
       "en": "Something you grill on a barbecue",
       "fr": "Quelque chose qu'on fait griller au barbecue",
       "pt": "Algo que se põe a grelhar no churrasco"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "cinema-snack",
@@ -373,7 +419,8 @@
       "en": "Something you eat at the cinema",
       "fr": "Ce qu'on mange au cinéma",
       "pt": "Algo que se come no cinema"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "soup",
@@ -381,7 +428,8 @@
       "en": "A soup",
       "fr": "Une soupe",
       "pt": "Uma sopa"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "country-europe",
@@ -389,7 +437,8 @@
       "en": "A country in Europe",
       "fr": "Un pays d'Europe",
       "pt": "Um país da Europa"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "country-big",
@@ -397,7 +446,8 @@
       "en": "A very big country",
       "fr": "Un très grand pays",
       "pt": "Um país muito grande"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "capital",
@@ -405,7 +455,8 @@
       "en": "A capital city",
       "fr": "Une capitale",
       "pt": "Uma capital"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "city-holiday",
@@ -413,7 +464,8 @@
       "en": "A city for a weekend break",
       "fr": "Une ville où partir en week-end",
       "pt": "Uma cidade para ir passar o fim de semana"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "island",
@@ -421,7 +473,8 @@
       "en": "An island",
       "fr": "Une île",
       "pt": "Uma ilha"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "mountain",
@@ -429,7 +482,8 @@
       "en": "A mountain",
       "fr": "Une montagne",
       "pt": "Uma montanha"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "river",
@@ -437,7 +491,8 @@
       "en": "A river",
       "fr": "Un fleuve",
       "pt": "Um rio"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "monument",
@@ -445,7 +500,8 @@
       "en": "A famous monument",
       "fr": "Un monument célèbre",
       "pt": "Um monumento famoso"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "cold-country",
@@ -453,7 +509,8 @@
       "en": "A cold country",
       "fr": "Un pays froid",
       "pt": "Um país frio"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "hot-country",
@@ -461,7 +518,8 @@
       "en": "A hot country",
       "fr": "Un pays chaud",
       "pt": "Um país quente"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "sport",
@@ -469,7 +527,8 @@
       "en": "A sport",
       "fr": "Un sport",
       "pt": "Um desporto"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "ball-sport",
@@ -477,7 +536,8 @@
       "en": "A ball sport",
       "fr": "Un sport de balle",
       "pt": "Um desporto com bola"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "winter-sport",
@@ -485,7 +545,8 @@
       "en": "A winter sport",
       "fr": "Un sport d'hiver",
       "pt": "Um desporto de inverno"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "olympic-sport",
@@ -493,7 +554,8 @@
       "en": "An Olympic sport",
       "fr": "Un sport olympique",
       "pt": "Um desporto olímpico"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "board-game",
@@ -501,7 +563,8 @@
       "en": "A board game",
       "fr": "Un jeu de société",
       "pt": "Um jogo de tabuleiro"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "card-game",
@@ -509,7 +572,8 @@
       "en": "A card game",
       "fr": "Un jeu de cartes",
       "pt": "Um jogo de cartas"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "video-game",
@@ -517,7 +581,8 @@
       "en": "A video game",
       "fr": "Un jeu vidéo",
       "pt": "Um videojogo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "toy",
@@ -525,7 +590,8 @@
       "en": "A toy",
       "fr": "Un jouet",
       "pt": "Um brinquedo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "instrument",
@@ -533,7 +599,8 @@
       "en": "A musical instrument",
       "fr": "Un instrument de musique",
       "pt": "Um instrumento musical"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "music-genre",
@@ -541,7 +608,8 @@
       "en": "A kind of music",
       "fr": "Un style de musique",
       "pt": "Um estilo de música"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "dance",
@@ -549,7 +617,8 @@
       "en": "A dance",
       "fr": "Une danse",
       "pt": "Uma dança"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "hobby",
@@ -557,7 +626,8 @@
       "en": "A hobby",
       "fr": "Un loisir",
       "pt": "Um passatempo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "job",
@@ -565,7 +635,8 @@
       "en": "A job",
       "fr": "Un métier",
       "pt": "Uma profissão"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "job-uniform",
@@ -573,7 +644,8 @@
       "en": "A job with a uniform",
       "fr": "Un métier en uniforme",
       "pt": "Uma profissão com farda"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "dream-job",
@@ -581,7 +653,8 @@
       "en": "A job children dream of",
       "fr": "Le métier dont rêvent les enfants",
       "pt": "Uma profissão com que as crianças sonham"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "dangerous-job",
@@ -589,7 +662,8 @@
       "en": "A dangerous job",
       "fr": "Un métier dangereux",
       "pt": "Uma profissão perigosa"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "vehicle",
@@ -597,7 +671,8 @@
       "en": "A means of transport",
       "fr": "Un moyen de transport",
       "pt": "Um meio de transporte"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "car-brand",
@@ -605,7 +680,8 @@
       "en": "A car brand",
       "fr": "Une marque de voiture",
       "pt": "Uma marca de carros"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "clothes",
@@ -613,7 +689,8 @@
       "en": "An item of clothing",
       "fr": "Un vêtement",
       "pt": "Uma peça de roupa"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "winter-clothes",
@@ -621,7 +698,8 @@
       "en": "Something you wear in winter",
       "fr": "Un vêtement d'hiver",
       "pt": "Uma peça de roupa de inverno"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "shoes",
@@ -629,7 +707,8 @@
       "en": "A kind of shoe",
       "fr": "Un type de chaussures",
       "pt": "Um tipo de calçado"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "accessory",
@@ -637,7 +716,8 @@
       "en": "A fashion accessory",
       "fr": "Un accessoire de mode",
       "pt": "Um acessório de moda"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "jewel",
@@ -645,7 +725,8 @@
       "en": "A piece of jewellery",
       "fr": "Un bijou",
       "pt": "Uma joia"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "face",
@@ -653,7 +734,8 @@
       "en": "A part of the face",
       "fr": "Une partie du visage",
       "pt": "Uma parte da cara"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "organ",
@@ -661,7 +743,8 @@
       "en": "An organ of the body",
       "fr": "Un organe",
       "pt": "Um órgão do corpo"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "furniture",
@@ -669,7 +752,8 @@
       "en": "A piece of furniture",
       "fr": "Un meuble",
       "pt": "Um móvel"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "kitchen",
@@ -677,7 +761,8 @@
       "en": "A kitchen utensil",
       "fr": "Un ustensile de cuisine",
       "pt": "Um utensílio de cozinha"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "appliance",
@@ -685,7 +770,8 @@
       "en": "A household appliance",
       "fr": "Un appareil électroménager",
       "pt": "Um eletrodoméstico"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "room",
@@ -693,7 +779,8 @@
       "en": "A room in a house",
       "fr": "Une pièce de la maison",
       "pt": "Uma divisão da casa"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "garden",
@@ -701,7 +788,8 @@
       "en": "Something in a garden",
       "fr": "Quelque chose dans un jardin",
       "pt": "Algo que há num jardim"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "school-subject",
@@ -709,7 +797,8 @@
       "en": "A school subject",
       "fr": "Une matière à l'école",
       "pt": "Uma disciplina da escola"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "school-bag",
@@ -717,7 +806,8 @@
       "en": "Something in a school bag",
       "fr": "Quelque chose dans un cartable",
       "pt": "Algo que há numa mochila da escola"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "weather",
@@ -725,7 +815,8 @@
       "en": "A kind of weather",
       "fr": "Un temps qu'il fait",
       "pt": "Um estado do tempo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "summer",
@@ -733,7 +824,8 @@
       "en": "Something you do in summer",
       "fr": "Quelque chose qu'on fait en été",
       "pt": "Algo que se faz no verão"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "autumn",
@@ -741,7 +833,8 @@
       "en": "Something that makes you think of autumn",
       "fr": "Quelque chose qui fait penser à l'automne",
       "pt": "Algo que faz lembrar o outono"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "winter",
@@ -749,7 +842,8 @@
       "en": "Something that makes you think of winter",
       "fr": "Quelque chose qui fait penser à l'hiver",
       "pt": "Algo que faz lembrar o inverno"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "christmas",
@@ -757,7 +851,8 @@
       "en": "Something that makes you think of Christmas",
       "fr": "Quelque chose qui fait penser à Noël",
       "pt": "Algo que faz lembrar o Natal"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "halloween",
@@ -765,7 +860,8 @@
       "en": "A Halloween costume",
       "fr": "Un déguisement d'Halloween",
       "pt": "Um disfarce de Halloween"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "costume",
@@ -773,7 +869,8 @@
       "en": "A fancy dress costume",
       "fr": "Un déguisement",
       "pt": "Um disfarce de Carnaval"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "birthday",
@@ -781,7 +878,8 @@
       "en": "Something at a birthday party",
       "fr": "Quelque chose à un anniversaire",
       "pt": "Algo que há numa festa de anos"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "wedding",
@@ -789,7 +887,8 @@
       "en": "Something at a wedding",
       "fr": "Quelque chose à un mariage",
       "pt": "Algo que há num casamento"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "superhero",
@@ -797,7 +896,8 @@
       "en": "A superhero",
       "fr": "Un super-héros",
       "pt": "Um super-herói"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "superpower",
@@ -805,7 +905,8 @@
       "en": "A superpower",
       "fr": "Un super-pouvoir",
       "pt": "Um superpoder"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "cartoon",
@@ -813,7 +914,8 @@
       "en": "A cartoon",
       "fr": "Un dessin animé",
       "pt": "Um desenho animado"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "animated-film",
@@ -821,7 +923,8 @@
       "en": "An animated film",
       "fr": "Un film d'animation",
       "pt": "Um filme de animação"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "fairy-tale",
@@ -829,7 +932,8 @@
       "en": "A fairy tale",
       "fr": "Un conte de fées",
       "pt": "Um conto de fadas"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "fairy-tale-character",
@@ -837,7 +941,8 @@
       "en": "A fairy tale character",
       "fr": "Un personnage de conte",
       "pt": "Uma personagem de conto de fadas"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "villain",
@@ -845,7 +950,8 @@
       "en": "A film villain",
       "fr": "Un grand méchant de cinéma",
       "pt": "Um vilão de cinema"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "monster",
@@ -853,7 +959,8 @@
       "en": "A monster",
       "fr": "Un monstre",
       "pt": "Um monstro"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "magic",
@@ -861,7 +968,8 @@
       "en": "Something magical",
       "fr": "Quelque chose de magique",
       "pt": "Algo mágico"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "planet",
@@ -869,7 +977,8 @@
       "en": "A planet",
       "fr": "Une planète",
       "pt": "Um planeta"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "in-the-sky",
@@ -877,7 +986,8 @@
       "en": "Something in the sky",
       "fr": "Quelque chose dans le ciel",
       "pt": "Algo que se vê no céu"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "in-space",
@@ -885,7 +995,8 @@
       "en": "Something in space",
       "fr": "Quelque chose dans l'espace",
       "pt": "Algo que há no espaço"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "round-thing",
@@ -893,7 +1004,8 @@
       "en": "Something round",
       "fr": "Un objet rond",
       "pt": "Um objeto redondo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "red-thing",
@@ -901,7 +1013,8 @@
       "en": "Something red",
       "fr": "Quelque chose de rouge",
       "pt": "Algo vermelho"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "white-thing",
@@ -909,7 +1022,8 @@
       "en": "Something white",
       "fr": "Quelque chose de blanc",
       "pt": "Algo branco"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "yellow-thing",
@@ -917,7 +1031,8 @@
       "en": "Something yellow",
       "fr": "Quelque chose de jaune",
       "pt": "Algo amarelo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "cold-thing",
@@ -925,7 +1040,8 @@
       "en": "Something cold",
       "fr": "Quelque chose de froid",
       "pt": "Algo frio"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "sticky-thing",
@@ -933,7 +1049,8 @@
       "en": "Something sticky",
       "fr": "Quelque chose qui colle",
       "pt": "Algo que cola"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "soft-thing",
@@ -941,7 +1058,8 @@
       "en": "Something soft",
       "fr": "Quelque chose de doux",
       "pt": "Algo macio"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "loud-thing",
@@ -949,7 +1067,8 @@
       "en": "Something loud",
       "fr": "Quelque chose de bruyant",
       "pt": "Algo barulhento"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "smelly-thing",
@@ -957,7 +1076,8 @@
       "en": "Something that smells bad",
       "fr": "Quelque chose qui sent mauvais",
       "pt": "Algo que cheira mal"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "good-smell",
@@ -965,7 +1085,8 @@
       "en": "A nice smell",
       "fr": "Une bonne odeur",
       "pt": "Um cheiro bom"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "sharp-thing",
@@ -973,7 +1094,8 @@
       "en": "Something sharp",
       "fr": "Quelque chose qui pique",
       "pt": "Algo que pica"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "thing-with-wheels",
@@ -981,7 +1103,8 @@
       "en": "Something with wheels",
       "fr": "Quelque chose avec des roues",
       "pt": "Algo com rodas"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "thing-with-buttons",
@@ -989,7 +1112,8 @@
       "en": "Something with buttons",
       "fr": "Quelque chose avec des boutons",
       "pt": "Algo com botões"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "thing-that-flies",
@@ -997,7 +1121,8 @@
       "en": "Something that flies",
       "fr": "Quelque chose qui vole",
       "pt": "Algo que voa"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "thing-that-melts",
@@ -1005,7 +1130,8 @@
       "en": "Something that melts",
       "fr": "Quelque chose qui fond",
       "pt": "Algo que derrete"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "thing-that-breaks",
@@ -1013,7 +1139,8 @@
       "en": "Something that breaks easily",
       "fr": "Quelque chose qui se casse facilement",
       "pt": "Algo que se parte facilmente"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "thing-that-rings",
@@ -1021,7 +1148,8 @@
       "en": "Something that rings",
       "fr": "Quelque chose qui sonne",
       "pt": "Algo que toca"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "thing-you-lose",
@@ -1029,7 +1157,8 @@
       "en": "Something you always lose",
       "fr": "Quelque chose qu'on perd tout le temps",
       "pt": "Algo que se está sempre a perder"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "thing-you-forget",
@@ -1037,7 +1166,8 @@
       "en": "Something you forget when you go on holiday",
       "fr": "Quelque chose qu'on oublie en partant en vacances",
       "pt": "Algo que se esquece quando se vai de férias"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "thing-you-never-lend",
@@ -1045,7 +1175,8 @@
       "en": "Something you never lend",
       "fr": "Quelque chose qu'on ne prête jamais",
       "pt": "Algo que nunca se empresta"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "thing-you-collect",
@@ -1053,7 +1184,8 @@
       "en": "Something people collect",
       "fr": "Quelque chose qu'on collectionne",
       "pt": "Algo que se coleciona"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "gift-for-mother",
@@ -1061,7 +1193,8 @@
       "en": "A present for your mother",
       "fr": "Un cadeau qu'on offre à sa mère",
       "pt": "Uma prenda para a mãe"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "bad-gift",
@@ -1069,7 +1202,8 @@
       "en": "A present nobody wants",
       "fr": "Un cadeau qu'on n'aime pas recevoir",
       "pt": "Uma prenda que ninguém quer receber"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "boy-name",
@@ -1077,7 +1211,8 @@
       "en": "A boy's name",
       "fr": "Un prénom de garçon",
       "pt": "Um nome de rapaz"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "girl-name",
@@ -1085,7 +1220,8 @@
       "en": "A girl's name",
       "fr": "Un prénom de fille",
       "pt": "Um nome de rapariga"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "cat-name",
@@ -1093,7 +1229,8 @@
       "en": "A name for a cat",
       "fr": "Un nom de chat",
       "pt": "Um nome para um gato"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "dog-name",
@@ -1101,7 +1238,8 @@
       "en": "A name for a dog",
       "fr": "Un nom de chien",
       "pt": "Um nome para um cão"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "famous-painter",
@@ -1109,7 +1247,8 @@
       "en": "A famous painter",
       "fr": "Un peintre célèbre",
       "pt": "Um pintor famoso"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "famous-scientist",
@@ -1117,7 +1256,8 @@
       "en": "A famous scientist",
       "fr": "Un scientifique célèbre",
       "pt": "Um cientista famoso"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "famous-singer",
@@ -1125,7 +1265,8 @@
       "en": "A famous singer",
       "fr": "Un chanteur ou une chanteuse célèbre",
       "pt": "Um cantor ou uma cantora famosa"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "band",
@@ -1133,7 +1274,8 @@
       "en": "A band",
       "fr": "Un groupe de musique",
       "pt": "Uma banda"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "footballer",
@@ -1141,7 +1283,8 @@
       "en": "A footballer",
       "fr": "Un footballeur",
       "pt": "Um jogador de futebol"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "famous-monarch",
@@ -1149,7 +1292,8 @@
       "en": "A famous king or queen",
       "fr": "Un roi ou une reine célèbre",
       "pt": "Um rei ou uma rainha famosa"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "social-network",
@@ -1157,7 +1301,8 @@
       "en": "A social network",
       "fr": "Un réseau social",
       "pt": "Uma rede social"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "phone-app",
@@ -1165,7 +1310,8 @@
       "en": "An app on a phone",
       "fr": "Une appli sur un téléphone",
       "pt": "Uma aplicação do telemóvel"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "tv-series",
@@ -1173,7 +1319,8 @@
       "en": "A TV series",
       "fr": "Une série télé",
       "pt": "Uma série de televisão"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "fast-food",
@@ -1181,7 +1328,8 @@
       "en": "A fast food chain",
       "fr": "Une chaîne de fast-food",
       "pt": "Uma cadeia de fast food"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "shop",
@@ -1189,7 +1337,8 @@
       "en": "A kind of shop",
       "fr": "Un magasin",
       "pt": "Um tipo de loja"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "weekly-shopping",
@@ -1197,7 +1346,8 @@
       "en": "Something you buy every week",
       "fr": "Ce qu'on achète toutes les semaines",
       "pt": "Algo que se compra todas as semanas"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "emotion",
@@ -1205,7 +1355,8 @@
       "en": "An emotion",
       "fr": "Une émotion",
       "pt": "Uma emoção"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "good-quality",
@@ -1213,7 +1364,8 @@
       "en": "A good quality in a person",
       "fr": "Une qualité",
       "pt": "Uma qualidade numa pessoa"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "fear",
@@ -1221,7 +1373,8 @@
       "en": "Something people are afraid of",
       "fr": "Une peur",
       "pt": "Algo de que as pessoas têm medo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "late-excuse",
@@ -1229,7 +1382,8 @@
       "en": "An excuse for being late",
       "fr": "Une excuse pour être en retard",
       "pt": "Uma desculpa para chegar atrasado"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "sunday",
@@ -1237,7 +1391,8 @@
       "en": "Something you do on a Sunday",
       "fr": "Ce qu'on fait le dimanche",
       "pt": "Algo que se faz ao domingo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "morning",
@@ -1245,7 +1400,8 @@
       "en": "The first thing you do in the morning",
       "fr": "La première chose qu'on fait le matin",
       "pt": "A primeira coisa que se faz de manhã"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "bedtime",
@@ -1253,7 +1409,8 @@
       "en": "The last thing you do before bed",
       "fr": "La dernière chose qu'on fait avant de dormir",
       "pt": "A última coisa que se faz antes de dormir"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "rainy-day",
@@ -1261,7 +1418,8 @@
       "en": "Something to do on a rainy day",
       "fr": "Ce qu'on fait un jour de pluie",
       "pt": "Algo que se faz num dia de chuva"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "desert-island",
@@ -1269,7 +1427,8 @@
       "en": "Something you take to a desert island",
       "fr": "Ce qu'on emporte sur une île déserte",
       "pt": "Algo que se leva para uma ilha deserta"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "lottery",
@@ -1277,7 +1436,8 @@
       "en": "What you buy when you win the lottery",
       "fr": "Ce qu'on achète en gagnant au loto",
       "pt": "Algo que se compra quando se ganha o Euromilhões"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "number",
@@ -1285,7 +1445,8 @@
       "en": "A number from 1 to 10",
       "fr": "Un chiffre entre 1 et 10",
       "pt": "Um número de 1 a 10"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "lucky-number",
@@ -1293,7 +1454,8 @@
       "en": "A lucky number",
       "fr": "Un chiffre porte-bonheur",
       "pt": "Um número da sorte"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "letter",
@@ -1301,7 +1463,8 @@
       "en": "A letter of the alphabet",
       "fr": "Une lettre de l'alphabet",
       "pt": "Uma letra do alfabeto"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "day",
@@ -1309,7 +1472,8 @@
       "en": "A day of the week",
       "fr": "Un jour de la semaine",
       "pt": "Um dia da semana"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "month",
@@ -1317,7 +1481,8 @@
       "en": "A month of the year",
       "fr": "Un mois de l'année",
       "pt": "Um mês do ano"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "shape",
@@ -1325,7 +1490,8 @@
       "en": "A shape",
       "fr": "Une forme géométrique",
       "pt": "Uma forma geométrica"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "rhyme",
@@ -1333,7 +1499,8 @@
       "en": "A word that rhymes with “cat”",
       "fr": "Un mot qui rime avec « amour »",
       "pt": "Uma palavra que rima com «amor»"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-chocolate",
@@ -1341,7 +1508,8 @@
       "en": "A word you link with chocolate",
       "fr": "Un mot qu'on associe au chocolat",
       "pt": "Uma palavra que se associa ao chocolate"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-sea",
@@ -1349,7 +1517,8 @@
       "en": "A word you link with the sea",
       "fr": "Un mot qu'on associe à la mer",
       "pt": "Uma palavra que se associa ao mar"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-paris",
@@ -1357,7 +1526,8 @@
       "en": "A word you link with Paris",
       "fr": "Un mot qu'on associe à Paris",
       "pt": "Uma palavra que se associa a Lisboa"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "word-night",
@@ -1365,7 +1535,8 @@
       "en": "A word you link with the night",
       "fr": "Un mot qu'on associe à la nuit",
       "pt": "Uma palavra que se associa à noite"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-holiday",
@@ -1373,7 +1544,8 @@
       "en": "A word you link with holidays",
       "fr": "Un mot qu'on associe aux vacances",
       "pt": "Uma palavra que se associa às férias"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-school",
@@ -1381,7 +1553,8 @@
       "en": "A word you link with school",
       "fr": "Un mot qu'on associe à l'école",
       "pt": "Uma palavra que se associa à escola"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-hospital",
@@ -1389,7 +1562,8 @@
       "en": "A word you link with hospital",
       "fr": "Un mot qu'on associe à l'hôpital",
       "pt": "Uma palavra que se associa ao hospital"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "word-fire",
@@ -1397,7 +1571,8 @@
       "en": "A word you link with fire",
       "fr": "Un mot qu'on associe au feu",
       "pt": "Uma palavra que se associa ao fogo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-music",
@@ -1405,7 +1580,8 @@
       "en": "A word you link with music",
       "fr": "Un mot qu'on associe à la musique",
       "pt": "Uma palavra que se associa à música"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-money",
@@ -1413,7 +1589,8 @@
       "en": "A word you link with money",
       "fr": "Un mot qu'on associe à l'argent",
       "pt": "Uma palavra que se associa ao dinheiro"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "word-forest",
@@ -1421,7 +1598,8 @@
       "en": "A word you link with a forest",
       "fr": "Un mot qu'on associe à la forêt",
       "pt": "Uma palavra que se associa à floresta"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-snow",
@@ -1429,7 +1607,8 @@
       "en": "A word you link with snow",
       "fr": "Un mot qu'on associe à la neige",
       "pt": "Uma palavra que se associa à neve"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-castle",
@@ -1437,7 +1616,8 @@
       "en": "A word you link with a castle",
       "fr": "Un mot qu'on associe à un château",
       "pt": "Uma palavra que se associa a um castelo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-pirate",
@@ -1445,7 +1625,8 @@
       "en": "A word you link with pirates",
       "fr": "Un mot qu'on associe aux pirates",
       "pt": "Uma palavra que se associa aos piratas"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-circus",
@@ -1453,7 +1634,8 @@
       "en": "A word you link with the circus",
       "fr": "Un mot qu'on associe au cirque",
       "pt": "Uma palavra que se associa ao circo"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-cowboy",
@@ -1461,7 +1643,8 @@
       "en": "A word you link with cowboys",
       "fr": "Un mot qu'on associe aux cow-boys",
       "pt": "Uma palavra que se associa aos cowboys"
-    }
+    },
+    "tier": "easy"
   },
   {
     "id": "word-egypt",
@@ -1469,7 +1652,8 @@
       "en": "A word you link with Egypt",
       "fr": "Un mot qu'on associe à l'Égypte",
       "pt": "Uma palavra que se associa ao Egito"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "word-italy",
@@ -1477,7 +1661,8 @@
       "en": "A word you link with Italy",
       "fr": "Un mot qu'on associe à l'Italie",
       "pt": "Uma palavra que se associa à Itália"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "word-japan",
@@ -1485,7 +1670,8 @@
       "en": "A word you link with Japan",
       "fr": "Un mot qu'on associe au Japon",
       "pt": "Uma palavra que se associa ao Japão"
-    }
+    },
+    "tier": "medium"
   },
   {
     "id": "farm-noise",
@@ -1493,6 +1679,7 @@
       "en": "A farmyard noise",
       "fr": "Un bruit de la ferme",
       "pt": "Um som de animal da quinta"
-    }
+    },
+    "tier": "easy"
   }
 ]

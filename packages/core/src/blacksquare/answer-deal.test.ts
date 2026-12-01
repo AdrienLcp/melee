@@ -18,6 +18,7 @@ describe('dealing a black-square round from a pool', () => {
   it('[blacksquare] deals four cells one easy, two medium and one hard', () => {
     const dealt = dealBlackSquareAnswers({
       count: 4,
+      difficulty: 'mixed',
       pool: poolOf({ easy: 5, hard: 5, medium: 5 })
     })
 
@@ -38,7 +39,11 @@ describe('dealing a black-square round from a pool', () => {
 
   it('[blacksquare] deals each answer once, from the pool', () => {
     const pool = poolOf({ easy: 3, hard: 3, medium: 3 })
-    const dealt = dealBlackSquareAnswers({ count: 9, pool })
+    const dealt = dealBlackSquareAnswers({
+      count: 9,
+      difficulty: 'mixed',
+      pool
+    })
 
     expect(new Set(dealt).size).toBe(9)
     expect(dealt.every((answer) => pool.includes(answer))).toBe(true)
@@ -49,13 +54,18 @@ describe('dealing a black-square round from a pool', () => {
       tiersOf(
         dealBlackSquareAnswers({
           count: 4,
+          difficulty: 'mixed',
           pool: poolOf({ easy: 4, medium: 4 })
         })
       )
     ).toEqual(['easy', 'medium', 'medium', 'medium'])
     expect(
       tiersOf(
-        dealBlackSquareAnswers({ count: 4, pool: poolOf({ easy: 4, hard: 4 }) })
+        dealBlackSquareAnswers({
+          count: 4,
+          difficulty: 'mixed',
+          pool: poolOf({ easy: 4, hard: 4 })
+        })
       )
     ).toEqual(['easy', 'easy', 'easy', 'hard'])
   })
@@ -64,12 +74,36 @@ describe('dealing a black-square round from a pool', () => {
     const pool = poolOf({ easy: 4, hard: 4, medium: 8 })
     const deals = new Set(
       Array.from({ length: 20 }, () =>
-        dealBlackSquareAnswers({ count: 4, pool })
+        dealBlackSquareAnswers({ count: 4, difficulty: 'mixed', pool })
           .map(({ name }) => name)
           .join()
       )
     )
 
     expect(deals.size).toBeGreaterThan(1)
+  })
+
+  it('[blacksquare] deals every cell from the obvious answers at easy', () => {
+    expect(
+      tiersOf(
+        dealBlackSquareAnswers({
+          count: 4,
+          difficulty: 'easy',
+          pool: poolOf({ easy: 5, hard: 5, medium: 5 })
+        })
+      )
+    ).toEqual(['easy', 'easy', 'easy', 'easy'])
+  })
+
+  it('[blacksquare] fills a grid at easy from the middle tier before a rare one', () => {
+    expect(
+      tiersOf(
+        dealBlackSquareAnswers({
+          count: 6,
+          difficulty: 'easy',
+          pool: poolOf({ easy: 3, hard: 5, medium: 2 })
+        })
+      )
+    ).toEqual(['easy', 'easy', 'easy', 'medium', 'medium', 'hard'])
   })
 })

@@ -1062,7 +1062,7 @@
       "fr": "Animaux d'Australie",
       "pt": "Animais da Austrália"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -2981,7 +2981,7 @@
       "fr": "Pays d'Asie",
       "pt": "Países da Ásia"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -3166,7 +3166,7 @@
       "fr": "Pays d'Amérique du Sud",
       "pt": "Países da América do Sul"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -3824,7 +3824,7 @@
           "fr": "Taj Mahal",
           "pt": "Taj Mahal"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -4270,7 +4270,7 @@
       "fr": "Catastrophes naturelles",
       "pt": "Catástrofes naturais"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -6387,7 +6387,7 @@
       "fr": "Animaux de montagne",
       "pt": "Animais de montanha"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [

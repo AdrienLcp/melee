@@ -29,7 +29,7 @@ import {
   drawByDifficulty
 } from '@melee/core/round/difficulty-draw'
 
-import { isFamousQuantity } from './famous-quantities'
+import { isFamousQuantity, isKnownToChildren } from './famous-quantities'
 import { photoOf } from './picture-bank'
 import priceBank from './price-bank.json' with { type: 'json' }
 import bank from './quantity-bank.json' with { type: 'json' }
@@ -304,6 +304,32 @@ const dealPairsForChildrenAt =
       }
     })
 
+/**
+ * A pair's tier at a table with children: the rows a French child of eight
+ * can rank first, then the adults' famous ones, then the rest — so Paris
+ * against Brest comes before Brest against Grenoble. Only France's table has
+ * names picked for a child; any other keeps its own tiers.
+ */
+const childTierOfQuantity = ({
+  homeCountry,
+  row
+}: {
+  homeCountry: CountryCode | null
+  row: QuantityRow
+}): ContentTier => {
+  const tier = tierOfQuantity({ homeCountry, row })
+
+  if ((homeCountry ?? TIERS_OF_A_TABLE_WITH_NO_COUNTRY) !== 'FRA') {
+    return tier
+  }
+
+  if (isKnownToChildren(row)) {
+    return 'easy'
+  }
+
+  return tier === 'easy' ? 'medium' : 'hard'
+}
+
 export const playedPairedQuantityId = perRow(
   ({ entity, family }) => `higherlower:${family}:${entity}`
 )
@@ -333,6 +359,9 @@ export const drawPairs = ({
     pool: bankedQuantities().filter(
       (row) => isDealtHere(row) && !playedIds.has(playedPairedQuantityId(row))
     ),
-    tierOf: (row) => tierOfQuantity({ homeCountry, row })
+    tierOf: (row) =>
+      difficulty === 'easy'
+        ? childTierOfQuantity({ homeCountry, row })
+        : tierOfQuantity({ homeCountry, row })
   })
 }

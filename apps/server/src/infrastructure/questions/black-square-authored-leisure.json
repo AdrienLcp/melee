@@ -208,7 +208,7 @@
       "fr": "Percussions",
       "pt": "Percussão"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -3572,7 +3572,7 @@
       "fr": "Géants de la tech",
       "pt": "Gigantes da tecnologia"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -4124,7 +4124,7 @@
       "fr": "Grandes inventions",
       "pt": "Grandes invenções"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -4686,7 +4686,7 @@
       "fr": "Fêtes et célébrations",
       "pt": "Festas e celebrações"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -6316,7 +6316,7 @@
       "fr": "Sports extrêmes",
       "pt": "Desportos radicais"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -7183,6 +7183,6 @@
       "fr": "Marques de sport",
       "pt": "Marcas de desporto"
     },
-    "tier": "easy"
+    "tier": "medium"
   }
 ]

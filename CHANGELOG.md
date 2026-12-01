@@ -8,6 +8,17 @@ one part.
 
 ### Features
 
+- `[Shared]` **_Facile_ is a table with an eight-year-old at it, as it
+  promised.** The flags and the map deal 33 countries a child knows instead
+  of 78; black square deals no rare cell at that level and 37 themes with a
+  word a child cannot say left it (_didgeridoo_, spices, Australian
+  animals), red fruits keeping the ones a child names; _Pense comme la
+  table_ takes a level, its prompts filed easy or medium, and _En famille_
+  plays it easy. The quiz for children, the rebuses, five clues, the
+  timeline and _Plus ou moins_ moved what a child does not know out of their
+  easy pools, and most likely keeps lines about money, phones or driving
+  away from a family-friendly table.
+
 - `[Shared]` **The track rewards the quickest right answer, and helps the
   last pawn by default.** Of two or more perfect answers, the one that
   arrived more than 0.3 s before the next walks 4 squares instead of 3 —

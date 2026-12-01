@@ -467,8 +467,11 @@ easy evening does circle them.
 **Which games take a level, and why the others do not.** A level belongs to
 a game whose server deals content that can be easier or harder for a table
 with children: the blind test, the quiz, the map, the timeline, black
-square, Petit Bac, _Le juste chiffre_ and _Plus ou moins_. Each reads the
-three words its own way where tiering every item would mean nothing:
+square, Petit Bac, _Le juste chiffre_, _Plus ou moins_ and _Pense comme la
+table_. **`easy` is a table with an eight-year-old at it**, as the picker
+says, never "easy for a quiz table": a child's level is not a fourth word,
+because the one below `mixed` already promised it. Each reads the three
+words its own way where tiering every item would mean nothing:
 
 - **The timeline** leaves `mixed` and `hard` alone — close dates are the
   game — and `easy` deals events a child has heard of (`knownToChildren`
@@ -478,6 +481,14 @@ three words its own way where tiering every item would mean nothing:
   already out by default and the host's own letter picker owns them, so a
   level there would be a second control for one thing. A host's own list is
   played as written and counts for no level in the evening's strip.
+- **Black square** deals no quotas at `easy`: every cell from the obvious
+  answers, the middle tier only if a theme runs short, so the cells all pay
+  alike — the rare quarter is what an adult finds and a child has never
+  heard of. An easy theme holds four obvious answers, the default grid.
+- **Pense comme la table** files a prompt `easy` when a child answers it — a
+  red fruit — and `medium` when it asks what an adult knows or lives — a
+  cocktail, an excuse for being late. Nothing is `hard`: a table split by
+  obscurity is a quiz.
 
 The rest take none, on purpose:
 

@@ -565,7 +565,7 @@
     "id": "kids-fr-earth-around-sun",
     "note": null,
     "prompt": "Combien de temps faut-il à la Terre pour tourner une fois autour du Soleil ?",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -615,7 +615,7 @@
     "id": "kids-fr-olympic-rings",
     "note": null,
     "prompt": "Combien d’anneaux y a-t-il sur le drapeau olympique ?",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -755,7 +755,7 @@
     "id": "kids-fr-sleeping-beauty",
     "note": null,
     "prompt": "Dans « La Belle au bois dormant », sur quoi la princesse se pique-t-elle le doigt ?",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],

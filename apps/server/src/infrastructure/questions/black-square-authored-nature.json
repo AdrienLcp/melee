@@ -3905,7 +3905,7 @@
           "fr": "Bouleau",
           "pt": "Bétula"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -4022,7 +4022,7 @@
           "fr": "Olivier",
           "pt": "Oliveira"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {
@@ -4403,7 +4403,7 @@
       "fr": "Pierres précieuses",
       "pt": "Pedras preciosas"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -4679,7 +4679,7 @@
       "fr": "Métaux",
       "pt": "Metais"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [

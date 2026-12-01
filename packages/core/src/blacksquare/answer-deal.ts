@@ -1,4 +1,5 @@
 import type { BlackSquareTier } from '@melee/protocol/black-square'
+import type { Difficulty } from '@melee/protocol/difficulty'
 
 import { shuffled } from '../helpers/random'
 import { type ContentTier, contentTiers } from '../round/difficulty-draw'
@@ -28,18 +29,36 @@ export const blackSquareTierQuotas = (
 }
 
 /**
+ * At `easy` — a table with children — every cell is an answer a child names:
+ * the obvious tier, then the middle one if a theme runs short, and a rare one
+ * only to fill a grid larger than both: every easy theme holds four obvious
+ * answers, the grid's default.
+ */
+const EASY_FALL_THROUGH: readonly ContentTier[] = ['easy', 'medium', 'hard']
+
+/**
  * `count` answers of a theme's pool, obvious first. Stratified rather than
  * uniform: a uniform draw over fifteen answers often deals four obvious ones
  * or four obscure ones. A tier the pool runs short of takes from the nearest
  * one, and an answer dealt in its place keeps its own tier — and its own pay.
+ * `easy` is the exception (`EASY_FALL_THROUGH`): no quotas, every cell from
+ * the obvious answers, so the cells all pay alike.
  */
 export const dealBlackSquareAnswers = <TAnswer extends { tier: ContentTier }>({
   count,
+  difficulty,
   pool
 }: {
   count: number
+  difficulty: Difficulty
   pool: readonly TAnswer[]
 }): TAnswer[] => {
+  if (difficulty === 'easy') {
+    return EASY_FALL_THROUGH.flatMap((tier) =>
+      shuffled(pool.filter((answer) => answer.tier === tier))
+    ).slice(0, count)
+  }
+
   const left = new Map(
     contentTiers.map((tier) => [
       tier,

@@ -37,6 +37,18 @@
   },
   {
     "homeCountry": null,
+    "id": "notre-dame-construction",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Building of Notre-Dame de Paris begins",
+      "fr": "Début de la construction de Notre-Dame de Paris",
+      "pt": "Começa a construção de Notre-Dame de Paris"
+    },
+    "theme": "history",
+    "year": 1163
+  },
+  {
+    "homeCountry": null,
     "id": "magna-carta",
     "knownToChildren": false,
     "labels": {
@@ -50,7 +62,7 @@
   {
     "homeCountry": null,
     "id": "black-death",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "The Black Death reaches Europe",
       "fr": "La peste noire arrive en Europe",
@@ -98,7 +110,7 @@
   {
     "homeCountry": "FRA",
     "id": "marignan",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "Battle of Marignano",
       "fr": "Bataille de Marignan",
@@ -122,7 +134,7 @@
   {
     "homeCountry": null,
     "id": "galileo-telescope",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "Galileo turns his telescope to the sky",
       "fr": "Galilée pointe sa lunette vers le ciel",
@@ -142,6 +154,18 @@
     },
     "theme": "history",
     "year": 1666
+  },
+  {
+    "homeCountry": "FRA",
+    "id": "la-fontaine-fables",
+    "knownToChildren": true,
+    "labels": {
+      "en": "La Fontaine publishes his first Fables",
+      "fr": "La Fontaine publie ses premières Fables",
+      "pt": "La Fontaine publica as suas primeiras Fábulas"
+    },
+    "theme": "culture",
+    "year": 1668
   },
   {
     "homeCountry": "FRA",
@@ -168,9 +192,21 @@
     "year": 1687
   },
   {
+    "homeCountry": null,
+    "id": "perrault-tales",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Perrault publishes Cinderella and Little Red Riding Hood",
+      "fr": "Perrault publie Cendrillon et Le Petit Chaperon rouge",
+      "pt": "Perrault publica a Cinderela e o Capuchinho Vermelho"
+    },
+    "theme": "culture",
+    "year": 1697
+  },
+  {
     "homeCountry": "FRA",
     "id": "louis-xiv-dies",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "Death of Louis XIV",
       "fr": "Mort de Louis XIV",
@@ -182,7 +218,7 @@
   {
     "homeCountry": null,
     "id": "mozart-born",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "Mozart is born",
       "fr": "Naissance de Mozart",
@@ -194,7 +230,7 @@
   {
     "homeCountry": null,
     "id": "us-independence",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "US Declaration of Independence",
       "fr": "Déclaration d'indépendance des États-Unis",
@@ -265,6 +301,18 @@
   },
   {
     "homeCountry": null,
+    "id": "grimm-tales",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The Brothers Grimm publish their fairy tales",
+      "fr": "Les frères Grimm publient leurs contes",
+      "pt": "Os irmãos Grimm publicam os seus contos"
+    },
+    "theme": "culture",
+    "year": 1812
+  },
+  {
+    "homeCountry": null,
     "id": "waterloo",
     "knownToChildren": false,
     "labels": {
@@ -274,6 +322,18 @@
     },
     "theme": "history",
     "year": 1815
+  },
+  {
+    "homeCountry": null,
+    "id": "draisine",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Drais rides the draisine, ancestor of the bicycle",
+      "fr": "Drais invente la draisienne, ancêtre du vélo",
+      "pt": "Drais inventa a draisiana, antepassada da bicicleta"
+    },
+    "theme": "tech",
+    "year": 1817
   },
   {
     "homeCountry": null,
@@ -298,6 +358,18 @@
     },
     "theme": "music",
     "year": 1824
+  },
+  {
+    "homeCountry": null,
+    "id": "first-passenger-railway",
+    "knownToChildren": true,
+    "labels": {
+      "en": "First railway to carry passengers by steam",
+      "fr": "Premier train à vapeur transportant des voyageurs",
+      "pt": "Primeiro comboio a vapor a transportar passageiros"
+    },
+    "theme": "tech",
+    "year": 1825
   },
   {
     "homeCountry": "FRA",
@@ -349,6 +421,18 @@
   },
   {
     "homeCountry": null,
+    "id": "alice-in-wonderland",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Alice's Adventures in Wonderland is published",
+      "fr": "Publication d'Alice au pays des merveilles",
+      "pt": "Alice no País das Maravilhas é publicado"
+    },
+    "theme": "culture",
+    "year": 1865
+  },
+  {
+    "homeCountry": null,
     "id": "suez-canal",
     "knownToChildren": false,
     "labels": {
@@ -362,7 +446,7 @@
   {
     "homeCountry": null,
     "id": "around-the-world-in-80-days",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "Jules Verne publishes Around the World in Eighty Days",
       "fr": "Jules Verne publie Le Tour du monde en quatre-vingts jours",
@@ -398,7 +482,7 @@
   {
     "homeCountry": null,
     "id": "rabies-vaccine",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "Pasteur's rabies vaccine saves a boy",
       "fr": "Pasteur vaccine un enfant contre la rage",
@@ -422,7 +506,7 @@
   {
     "homeCountry": null,
     "id": "statue-of-liberty",
-    "knownToChildren": false,
+    "knownToChildren": true,
     "labels": {
       "en": "Statue of Liberty dedicated",
       "fr": "Inauguration de la statue de la Liberté",
@@ -446,7 +530,7 @@
   {
     "homeCountry": null,
     "id": "lumiere-screening",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "The Lumière brothers' first public screening",
       "fr": "Première projection publique des frères Lumière",
@@ -482,7 +566,7 @@
   {
     "homeCountry": "FRA",
     "id": "paris-metro",
-    "knownToChildren": false,
+    "knownToChildren": true,
     "labels": {
       "en": "First Paris Metro line opens",
       "fr": "Première ligne du métro de Paris",
@@ -781,6 +865,18 @@
   },
   {
     "homeCountry": null,
+    "id": "superman",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Superman's first appearance",
+      "fr": "Première apparition de Superman",
+      "pt": "Primeira aparição do Super-Homem"
+    },
+    "theme": "culture",
+    "year": 1938
+  },
+  {
+    "homeCountry": null,
     "id": "gone-with-the-wind",
     "knownToChildren": false,
     "labels": {
@@ -878,7 +974,7 @@
   {
     "homeCountry": null,
     "id": "everest-summit",
-    "knownToChildren": false,
+    "knownToChildren": true,
     "labels": {
       "en": "First ascent of Mount Everest",
       "fr": "Première ascension de l'Everest",
@@ -949,6 +1045,18 @@
   },
   {
     "homeCountry": null,
+    "id": "smurfs",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The Smurfs' first appearance",
+      "fr": "Première apparition des Schtroumpfs",
+      "pt": "Primeira aparição dos Estrunfes"
+    },
+    "theme": "culture",
+    "year": 1958
+  },
+  {
+    "homeCountry": null,
     "id": "barbie-doll",
     "knownToChildren": true,
     "labels": {
@@ -998,7 +1106,7 @@
   {
     "homeCountry": null,
     "id": "gagarin",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "Yuri Gagarin, first person in space",
       "fr": "Youri Gagarine, premier homme dans l'espace",
@@ -1622,7 +1730,7 @@
   {
     "homeCountry": null,
     "id": "berlin-wall-falls",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "Fall of the Berlin Wall",
       "fr": "Chute du mur de Berlin",
@@ -1634,7 +1742,7 @@
   {
     "homeCountry": null,
     "id": "game-boy",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "The Game Boy is released",
       "fr": "Sortie de la Game Boy",
@@ -1658,7 +1766,7 @@
   {
     "homeCountry": null,
     "id": "the-simpsons",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "First episode of The Simpsons",
       "fr": "Premier épisode des Simpson",
@@ -1778,7 +1886,7 @@
   {
     "homeCountry": null,
     "id": "jurassic-park",
-    "knownToChildren": false,
+    "knownToChildren": true,
     "labels": {
       "en": "Jurassic Park opens",
       "fr": "Sortie de Jurassic Park",
@@ -1970,7 +2078,7 @@
   {
     "homeCountry": null,
     "id": "titanic-film",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "Titanic, the film, opens",
       "fr": "Sortie du film Titanic",
@@ -2054,7 +2162,7 @@
   {
     "homeCountry": null,
     "id": "september-11",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "September 11 attacks",
       "fr": "Attentats du 11 septembre",
@@ -2078,7 +2186,7 @@
   {
     "homeCountry": null,
     "id": "euro-cash",
-    "knownToChildren": true,
+    "knownToChildren": false,
     "labels": {
       "en": "Euro notes and coins enter circulation",
       "fr": "Arrivée des pièces et billets en euros",

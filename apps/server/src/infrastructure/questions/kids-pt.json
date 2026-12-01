@@ -561,7 +561,7 @@
     "id": "kids-pt-earth-around-sun",
     "note": null,
     "prompt": "Quanto tempo demora a Terra a dar uma volta ao Sol?",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -611,7 +611,7 @@
     "id": "kids-pt-olympic-rings",
     "note": null,
     "prompt": "Quantos anéis tem a bandeira olímpica?",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],
@@ -751,7 +751,7 @@
     "id": "kids-pt-sleeping-beauty",
     "note": null,
     "prompt": "Em «A Bela Adormecida», em que pica a princesa o dedo?",
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "accepted": [],

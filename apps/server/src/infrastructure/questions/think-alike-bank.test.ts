@@ -49,7 +49,11 @@ describe('the think-alike bank', () => {
     )
 
     expect(
-      drawThinkAlikePrompt({ language: 'en', playedIds: allButOne })
+      drawThinkAlikePrompt({
+        difficulty: 'mixed',
+        language: 'en',
+        playedIds: allButOne
+      })
     ).toEqual({
       playedId: playedThinkAlikePromptId(kept.id),
       prompt: kept.labels.en
@@ -58,7 +62,32 @@ describe('the think-alike bank', () => {
     const all = new Set(prompts.map(({ id }) => playedThinkAlikePromptId(id)))
 
     expect(
-      drawThinkAlikePrompt({ language: 'fr', playedIds: all })
+      drawThinkAlikePrompt({
+        difficulty: 'mixed',
+        language: 'fr',
+        playedIds: all
+      })
     ).not.toBeNull()
+  })
+
+  it('[thinkalike] deals a child only the prompts filed easy, enough for many tables', () => {
+    const easy = bankedThinkAlikePrompts().filter(({ tier }) => tier === 'easy')
+    const played = new Set<string>()
+
+    for (const _ of easy) {
+      const drawn = drawThinkAlikePrompt({
+        difficulty: 'easy',
+        language: 'fr',
+        playedIds: played
+      })
+      const row = bankedThinkAlikePrompts().find(
+        ({ id }) => drawn?.playedId === playedThinkAlikePromptId(id)
+      )
+
+      expect(row?.tier).toBe('easy')
+      played.add(drawn?.playedId ?? '')
+    }
+
+    expect(easy.length).toBeGreaterThan(100)
   })
 })

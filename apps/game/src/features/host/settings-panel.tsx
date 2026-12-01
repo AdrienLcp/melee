@@ -871,6 +871,13 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             }}
             value={game.language}
           />
+          <DifficultyChoice
+            isDisabled={isDisabled}
+            onChange={(difficulty) => {
+              onChange({ ...settings, game: { ...game, difficulty } })
+            }}
+            value={game.difficulty}
+          />
           <NumberChoice
             isDisabled={isDisabled}
             label={translate('thinkalike.roundDuration')}

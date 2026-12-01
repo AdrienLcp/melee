@@ -368,7 +368,7 @@
           "fr": "Bobsleigh",
           "pt": "Bobsleigh"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -598,7 +598,7 @@
           "fr": "Lutte",
           "pt": "Luta"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -822,7 +822,7 @@
           "fr": "Trivial Pursuit",
           "pt": "Trivial Pursuit"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -861,7 +861,7 @@
           "fr": "Petits chevaux",
           "pt": "Ludo"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {
@@ -1783,7 +1783,7 @@
           "fr": "Contrebasse",
           "pt": "Contrabaixo"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -1796,7 +1796,7 @@
           "fr": "Basse",
           "pt": "Baixo"
         },
-        "tier": "easy"
+        "tier": "medium"
       },
       {
         "aliases": {
@@ -1835,7 +1835,7 @@
           "fr": "Ukulélé",
           "pt": "Ukulele"
         },
-        "tier": "medium"
+        "tier": "easy"
       },
       {
         "aliases": {
@@ -2242,7 +2242,7 @@
       "fr": "Genres musicaux",
       "pt": "Géneros musicais"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -3911,7 +3911,7 @@
       "fr": "Danses",
       "pt": "Danças"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -5256,7 +5256,7 @@
       "fr": "Marques de voitures",
       "pt": "Marcas de carros"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -5990,7 +5990,7 @@
       "fr": "Signes du zodiaque",
       "pt": "Signos do zodíaco"
     },
-    "tier": "easy"
+    "tier": "medium"
   },
   {
     "answers": [
@@ -6253,6 +6253,6 @@
       "fr": "Réseaux sociaux",
       "pt": "Redes sociais"
     },
-    "tier": "easy"
+    "tier": "medium"
   }
 ]
