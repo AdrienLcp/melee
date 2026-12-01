@@ -18,6 +18,11 @@ type ThisRoundHeadingProps = {
   /** Printed at the rule's far end: what the round paid the seat this screen holds. */
   aside?: React.ReactNode
   className?: string
+  /**
+   * The screen already names the game at its head (`RoundGame`), so the
+   * heading reads *This round* instead of saying it twice.
+   */
+  isGameNamedAbove?: boolean
   /** The room's line-up, which names the entry the round was opened from. */
   lineUp: readonly GameSettings[]
   round: PlayedRound
@@ -27,16 +32,19 @@ type ThisRoundHeadingProps = {
  * The round's block on every reveal, headed by what was just played: in a
  * line-up, where the next round may be another game, its glyph on the game's
  * spine and the entry's name — *Blind test · 70s* — and *This round* in a room
- * of one entry, which knows what it is playing.
+ * of one entry, which knows what it is playing, or on a screen whose header
+ * already names it.
  */
 export const ThisRoundHeading: React.FC<ThisRoundHeadingProps> = ({
   aside,
   className,
+  isGameNamedAbove = false,
   lineUp,
   round
 }) => {
   const translate = useTranslate()
-  const name = usePlayedRoundName({ lineUp, round })
+  const playedName = usePlayedRoundName({ lineUp, round })
+  const name = isGameNamedAbove ? null : playedName
   const { kind } = round.content
 
   return (

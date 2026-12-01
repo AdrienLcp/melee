@@ -282,6 +282,10 @@ changes:
   foot where the thumb is, under a one-line instruction also shown over the
   countdown, since nobody knew what to press. A screen too short for the
   square, held sideways, keeps the width and gives up height, then the line.
+  _Widened 01/12/2026_: at 17rem a thumb found the cells too small. The cap
+  is 19.5rem, the 313px a 360px phone leaves the board, so every phone still
+  plays the same square; the lit light's hit area takes the half of each gap
+  around it.
 - **A trap lays the seat's pawn down on its wall bar for the second it
   freezes**, borrowed from the pawn race, so the room sees who fell in.
 

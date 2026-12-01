@@ -47,7 +47,7 @@ export const InnerclockStage: React.FC<InnerclockStageProps> = ({
     content.hasPressed || isPressBelieved({ refusal, roundId: round.id, sent })
 
   return (
-    <div className='innerclock-stage'>
+    <div className='innerclock-stage' data-seated={youId !== null || undefined}>
       <CountPrompt targetSeconds={content.targetSeconds} />
       <p className='go'>{translate('innerclock.go')}</p>
       {youId !== null && (

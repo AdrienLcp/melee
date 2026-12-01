@@ -171,6 +171,18 @@ one part.
 
 ### Fixes
 
+- `[Game]` **What a table playing Lumières, Pense comme la table and
+  Horloge interne on a wall pointed out.** A reveal in a line-up names the
+  game once, at the head of the console and the wall, its block reading
+  _Cette manche_. Pense comme la table's field is one line tall, the word and
+  the invitation centred in it, and a seated console lying down sets the
+  prompt beside its card so _Envoyer_ stays on screen. Lumières' board is
+  the width a 360px phone gives it on every phone, its cells larger, the lit
+  light taking the half of each gap around it; its ranking says nothing for
+  a seat that pressed no trap and stamps _2 pièges_ in red for one that did.
+  Horloge interne on a screen with no seat sets _Compte._ under the target,
+  in the middle, instead of alone at the top of an empty column.
+
 - `[Game]` **The home shelf keeps the ticks your hand made.** Running an
   evening of several games — a ready-made one like _En famille_, a saved one,
   a shared link — no longer rewrites the shelf's ticks with its games. Every

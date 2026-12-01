@@ -779,6 +779,33 @@
           > .matchsticks-move:not([data-sent]) .hint
             @include accessibility.visually-hidden
 
+    // Lying down, a seated console's prompt takes the start and the whole
+    // height, and its card the foot of the other side, clear of the corner
+    // menu: stacked, a phone held sideways put the send press under the fold.
+    @media #{layout.$lying-down}
+      &[data-think-alike='answering']
+        column-gap: clamp(var(--space-s), 3cqi, var(--space-l))
+        display: grid
+        grid-template: 'card answer' minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr)
+
+        > .round-card
+          align-self: stretch
+          grid-area: card
+
+        > .think-alike-answer
+          align-self: end
+          grid-area: answer
+          inline-size: 100%
+
+        > .answered-pawns
+          display: none
+
+        // A phone held sideways: the seat's pawn and the count left give
+        // their row back to the field, clear of the corner menu.
+        @media (height < 22rem)
+          .think-alike-answer .card-head
+            display: none
+
     @media #{layout.$lying-down}
       &[data-answering],
       &[data-estimate='answering'],

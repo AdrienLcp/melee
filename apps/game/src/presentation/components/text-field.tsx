@@ -41,6 +41,12 @@ type TextFieldProps = ReactAriaTextFieldProps & {
   isMultiline?: boolean
   label: string
   placeholder?: string
+  /**
+   * The rows a multiline field opens on where `field-sizing` is unknown, and
+   * grows from where it is. `2` by default; `1` for a word, which a taller
+   * field leaves sitting at its top.
+   */
+  rows?: number
 }
 
 export const TextField: React.FC<TextFieldProps> = ({
@@ -54,6 +60,7 @@ export const TextField: React.FC<TextFieldProps> = ({
   isMultiline = false,
   label,
   placeholder,
+  rows = 2,
   ...props
 }) => {
   const leavingError = useLastShown(isInvalid ? (errorMessage ?? null) : null)
@@ -77,7 +84,7 @@ export const TextField: React.FC<TextFieldProps> = ({
           onKeyDown={refuseLineBreak}
           placeholder={placeholder}
           ref={holdInput}
-          rows={2}
+          rows={rows}
           spellCheck={false}
         />
       ) : (

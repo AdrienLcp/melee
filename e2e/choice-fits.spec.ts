@@ -3904,6 +3904,25 @@ const fiveCluesLockedScreen = () => {
   return { ...view, round: { ...view.round, lockedOutPlayerIds: ['p1'] } }
 }
 
+const THINK_ALIKE_GAME = {
+  difficulty: 'mixed',
+  kind: 'thinkalike',
+  language: 'fr',
+  roundDurationMs: 20_000
+}
+
+const thinkAlikeScreen = () =>
+  answeringView({
+    content: {
+      groups: null,
+      kind: 'thinkalike',
+      prompt: 'Un fruit rouge',
+      yourAnswer: null
+    },
+    game: THINK_ALIKE_GAME,
+    mode: { kind: 'match' }
+  })
+
 const LIGHTS_GAME = { hasTraps: true, kind: 'lights', windowMs: 30_000 }
 const TAP_MODE = { kind: 'tap' }
 
@@ -3982,6 +4001,15 @@ type AnsweringScreen = {
 }
 
 const ANSWERING_SCREENS: AnsweringScreen[] = [
+  {
+    name: 'think alike match, writing',
+    ready: '.think-alike-answer textarea',
+    seated: {
+      currentContent: { kind: 'thinkalike' },
+      ready: '.think-alike-answer textarea'
+    },
+    view: thinkAlikeScreen()
+  },
   {
     name: 'lights tap, every seat racing',
     ready: '.lights-tray',
@@ -4883,6 +4911,225 @@ for (const role of LIGHTS_ROOM_ROLES) {
       expect(faults).toEqual([])
     })
   }
+}
+
+test('[layout] wall, lights, the ranking of a two-game line-up: the game is named once, at the head', async ({
+  page
+}) => {
+  const view = lightsRoomView('revealed')
+
+  await serveRoom({
+    page,
+    view: {
+      ...view,
+      settings: {
+        ...view.settings,
+        lineUp: [LIGHTS_GAME, { kind: 'reflex' }]
+      },
+      wallCount: 1,
+      wallNumber: 1
+    }
+  })
+  await page.addInitScript(() => {
+    localStorage.setItem('melee:locale', 'fr')
+    localStorage.setItem('melee:volume', '0')
+  })
+  await page.setViewportSize({ height: 1080, width: 1920 })
+  await page.goto(`/wall/${ROOM_CODE}`)
+  await expect(
+    page.locator('.lights-race[data-ranked] .lane').first()
+  ).toBeVisible()
+
+  await expect(page.locator('header .round-game')).toHaveText('Lumières')
+  await expect(page.locator('.reveal-panel .this-round-heading')).toHaveText(
+    /^Cette manche/
+  )
+})
+
+test('[layout] lights, the ranking: a lane that pressed no trap says nothing, one that did says how many', async ({
+  page
+}) => {
+  await serveRoom({ page, view: lightsRoomView('revealed') })
+  await page.addInitScript(() => {
+    localStorage.setItem('melee:locale', 'fr')
+    localStorage.setItem('melee:volume', '0')
+  })
+  await page.setViewportSize({ height: 1080, width: 1920 })
+  await page.goto(`/host/${ROOM_CODE}`)
+  await expect(
+    page.locator('.lights-race[data-ranked] .lane').first()
+  ).toBeVisible()
+
+  // `lightsContent` puts `seat % 5` traps on each seat, best first.
+  const traps = await page
+    .locator('.lights-race[data-ranked] .lane .traps')
+    .evaluateAll((cells) => cells.map((cell) => cell.textContent))
+
+  expect(traps.slice(0, 5)).toEqual([
+    '',
+    '1 piège',
+    '2 pièges',
+    '3 pièges',
+    '4 pièges'
+  ])
+})
+
+test('[layout] player, lights: on a 360px phone the board takes the width a thumb needs, and every phone the same', async ({
+  page
+}) => {
+  await serveRoom({ page, view: lightsScreen() })
+  await page.addInitScript(() => {
+    localStorage.setItem('melee:locale', 'fr')
+    localStorage.setItem('melee:volume', '0')
+  })
+  await page.setViewportSize({ height: 640, width: 360 })
+  await page.goto(`/play/${ROOM_CODE}`)
+  await expect(page.locator('.lights-tray')).toBeVisible()
+
+  const trayWidth = () =>
+    page
+      .locator('.lights-tray')
+      .evaluate((tray) => tray.getBoundingClientRect().width)
+  const small = await trayWidth()
+  const cell = await page
+    .locator('.lights-cell')
+    .first()
+    .evaluate((button) => button.getBoundingClientRect().width)
+
+  await resizeTo({ height: 932, page, width: 430 })
+
+  expect(cell).toBeGreaterThanOrEqual(84)
+  expect(await trayWidth()).toBe(small)
+})
+
+test('[layout] player, think alike: the field is one line tall, empty and with a word in it', async ({
+  page
+}) => {
+  await serveRoom({ page, view: thinkAlikeScreen() })
+  await page.addInitScript(() => {
+    localStorage.setItem('melee:locale', 'fr')
+    localStorage.setItem('melee:volume', '0')
+  })
+  await page.setViewportSize({ height: 844, width: 390 })
+  await page.goto(`/play/${ROOM_CODE}`)
+
+  const field = page.locator('.think-alike-answer textarea')
+
+  await expect(field).toBeVisible()
+
+  // The lines the field's box holds, past its padding: one, or the word
+  // sits at the top of a taller box.
+  const linesHeld = () =>
+    field.evaluate((textarea) => {
+      const style = getComputedStyle(textarea)
+      const inner =
+        textarea.clientHeight -
+        Number.parseFloat(style.paddingTop) -
+        Number.parseFloat(style.paddingBottom)
+
+      return inner / Number.parseFloat(style.lineHeight)
+    })
+
+  expect(await linesHeld()).toBeLessThan(1.1)
+  await field.fill('fraise')
+  expect(await linesHeld()).toBeLessThan(1.1)
+})
+
+/** An inner clock round on a screen with no seat: no press, only the target and the word. */
+const innerclockRoomView = () => {
+  const view = consoleView(LONGEST_PROMPT)
+
+  return {
+    ...view,
+    currentContent: { kind: 'innerclock' },
+    phase: 'playing',
+    round: {
+      ...view.round,
+      answers: [],
+      awards: [],
+      content: {
+        hasPressed: false,
+        kind: 'innerclock',
+        revealedPresses: null,
+        targetSeconds: 180
+      },
+      openedWithPlayerIds: view.players.map(({ id }) => id)
+    },
+    settings: {
+      ...view.settings,
+      game: { kind: 'innerclock' },
+      lineUp: [{ kind: 'innerclock' }],
+      lineUpAt: 0,
+      mode: BUZZER_MODE
+    }
+  }
+}
+
+/** The word's centre off the target card's, and whether it sits under the card. */
+const innerclockBalance = () => {
+  const card = document.querySelector('.count-prompt')?.getBoundingClientRect()
+  const word = document
+    .querySelector('.innerclock-stage .go')
+    ?.getBoundingClientRect()
+
+  return card === undefined || word === undefined
+    ? null
+    : {
+        isUnder: word.top >= card.bottom,
+        offCentre: Math.abs(
+          word.left + word.width / 2 - (card.left + card.width / 2)
+        )
+      }
+}
+
+const INNERCLOCK_ROOM_ROLES = [
+  { path: `/wall/${ROOM_CODE}`, role: 'wall', viewports: WALL_VIEWPORTS },
+  { path: `/host/${ROOM_CODE}`, role: 'room', viewports: ROOM_VIEWPORTS }
+] as const
+
+for (const role of INNERCLOCK_ROOM_ROLES) {
+  test(`[layout] ${role.role}, inner clock, counting with no seat: the word under the target, nothing scrolls`, async ({
+    page
+  }) => {
+    const view = innerclockRoomView()
+
+    await serveRoom({
+      page,
+      view:
+        role.role === 'wall' ? { ...view, wallCount: 1, wallNumber: 1 } : view
+    })
+    await page.addInitScript(() => {
+      localStorage.setItem('melee:locale', 'fr')
+      localStorage.setItem('melee:volume', '0')
+    })
+    await page.setViewportSize({ height: 1080, width: 1920 })
+    await page.goto(role.path)
+    await expect(page.locator('.innerclock-stage .go')).toBeVisible()
+
+    const faults: string[] = []
+
+    for (const [width, height] of role.viewports) {
+      await resizeTo({ height, page, width })
+
+      const overflow = await page.evaluate(measureReveal)
+      const balance = await page.evaluate(innerclockBalance)
+
+      if (
+        overflow.furthest !== null ||
+        overflow.page > 0 ||
+        overflow.spills.length > 0 ||
+        balance === null ||
+        !balance.isUnder ||
+        balance.offCentre > 1
+      ) {
+        faults.push(
+          `${width}×${height} ${JSON.stringify({ ...overflow, balance })}`
+        )
+      }
+    }
+
+    expect(faults).toEqual([])
+  })
 }
 
 const fiveCluesRoomView = ({

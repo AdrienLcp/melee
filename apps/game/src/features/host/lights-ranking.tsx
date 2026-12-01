@@ -5,9 +5,7 @@ import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 import { lightsContent } from '@/helpers/round-content'
 import { shownPoints } from '@/helpers/shown-points'
 import { usePlaysOnTrack } from '@/presentation/components/board-kind'
-import { CrossIcon } from '@/presentation/components/icons'
 import { Pawn } from '@/presentation/components/pawn'
-import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { MOST_LANES_IN_ONE_COLUMN } from './lights-race'
@@ -21,7 +19,8 @@ type LightsRankingProps = {
 
 /**
  * The race stopped and ranked: the lanes of the window, most hits first, each
- * with its traps under the cross and what the round paid it. Ties share a
+ * with the traps it pressed — said only when there were some — and what the
+ * round paid it. Ties share a
  * place, because two seats on the same count did the same thing.
  */
 export const LightsRanking: React.FC<LightsRankingProps> = ({
@@ -83,11 +82,11 @@ export const LightsRanking: React.FC<LightsRankingProps> = ({
               <b className='count'>{count.hits}</b>
             </span>
             <span className='traps'>
-              <CrossIcon aria-hidden='true' />
-              <span aria-hidden='true'>{count.traps}</span>
-              <VisuallyHidden elementType='span'>
-                {translate('lights.traps', { count: count.traps })}
-              </VisuallyHidden>
+              {count.traps > 0 && (
+                <span className='stamp'>
+                  {translate('lights.traps', { count: count.traps })}
+                </span>
+              )}
             </span>
             {!isOnTrack && (
               <span className='paid'>

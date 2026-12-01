@@ -52,7 +52,9 @@ places, a seat's own `+35` — in filled pieces; _Overall standings_
 and the movement stamp, in ruled rows, and no figure of the round. Each opens
 on the same ruled heading (`SectionHeading`), on every role — the round's
 named after the entry it was played on once the line-up holds two
-(`ThisRoundHeading`).
+(`ThisRoundHeading`) on a player's screen, and _This round_ on the console
+and the wall, whose header already names the game (`RoundGame`): both
+named it, and the wall read the game twice.
 
 ## When the wall runs out of room
 

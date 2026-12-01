@@ -2,9 +2,10 @@
 @use '../../presentation/styles/typography'
 
 @layer components
-  // The tray is one square of one size on every screen, at the foot of the
+  // The tray is one square of one size on every phone, at the foot of the
   // room the seat's screen leaves: filling it made a big phone's thumb travel
-  // further than a small one's, which is a handicap in a race of reaches.
+  // further than a small one's, a handicap in a race of reaches. The size is
+  // the width a 360px phone has, which every larger screen is held to.
   .lights-board
     display: grid
     gap: clamp(var(--space-xs), 2cqmin, var(--space-s))
@@ -31,7 +32,7 @@
     transform-origin: 0 100%
 
   // The instruction stands on the tray's top edge, both at the foot of the
-  // room. The tray is a square of at most 17rem; a room too short for it, a
+  // room. The tray is a square of at most 19.5rem; a room too short for it, a
   // phone held sideways, keeps its width and gives up height, and a room too
   // short for nine cells and the line gives up the line.
   .lights-tray-wrap
@@ -48,7 +49,7 @@
   .lights-tray,
   .lights-foot
     --instruction-room: calc(var(--text-m) * var(--instruction-line) + var(--space-s))
-    --tray-inline: min(100cqi, 17rem)
+    --tray-inline: min(100cqi, 19.5rem)
 
     @container (height < 13rem)
       --instruction-room: 0rem
@@ -116,6 +117,14 @@
     position: relative
     touch-action: none
     -webkit-tap-highlight-color: transparent
+
+    // The lit light takes the half of each gap around it: a thumb landing
+    // between it and a neighbour meant it. Never past a gap's middle, so it
+    // reaches no trap's own face.
+    &[data-state='lit']::before
+      content: ''
+      inset: calc(var(--tray-gap) / -2)
+      position: absolute
 
     &::after
       border: var(--stroke-thin) dashed var(--socket-line)

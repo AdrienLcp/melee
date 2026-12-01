@@ -164,18 +164,18 @@
 
         color: var(--board-muted)
 
-      .traps
+      // A lane that pressed no trap says nothing; one that did is stamped,
+      // the way the round's pay beside it is.
+      .traps > .stamp
         @include typography.numeric
 
-        align-items: center
-        color: var(--board-muted)
-        display: inline-flex
-        gap: 0.2em
-        min-width: 2.4em
-
-        svg
-          height: 0.9em
-          width: 0.9em
+        background: var(--danger)
+        border-radius: var(--radius-full)
+        color: var(--danger-ink)
+        display: block
+        font-size: var(--text-em-s)
+        padding: 0.15em 0.6em
+        white-space: nowrap
 
       .paid
         @include typography.numeric

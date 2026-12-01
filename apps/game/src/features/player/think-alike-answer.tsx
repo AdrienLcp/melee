@@ -133,6 +133,7 @@ export const ThinkAlikeAnswer: React.FC<ThinkAlikeAnswerProps> = ({
             onChange={write}
             onKeyDown={sendOnEnter}
             placeholder={translate('thinkalike.answer.placeholder')}
+            rows={1}
             value={draft}
           />
         </div>

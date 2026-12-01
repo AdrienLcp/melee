@@ -54,20 +54,26 @@
       .react-aria-TextArea
         @include typography.billboard-wrapping
 
+        --answer-size: clamp(var(--text-xl), calc(var(--stage-unit) * 7.5), var(--text-3xl))
+
         block-size: auto
-        font-size: clamp(var(--text-xl), calc(var(--stage-unit) * 7.5), var(--text-3xl))
+        font-size: var(--answer-size)
         hyphens: auto
-        min-block-size: 2.4em
-        padding: var(--space-xs) var(--space-s)
+        // Padded up to the control's height rather than floored at it: the
+        // floor's extra room fell under the word and lifted it off centre.
+        padding: max(var(--space-xs), (var(--control-height) - var(--answer-size) * 1.1) / 2) var(--space-s)
         transition: box-shadow var(--transition-fast, 0s) var(--ease-out)
         user-select: text
 
         &:is([data-focus-visible], :focus-visible)
           outline: none
 
-        // An invitation, not the answer: smaller than the line it stands for.
+        // An invitation, not the answer: smaller than the line it stands for,
+        // on that line's whole height — `billboard-wrapping`'s 1.1 of the
+        // answer's size — or it sits at the top of the field.
         &::placeholder
           font-size: var(--text-l)
+          line-height: calc(var(--answer-size) * 1.1)
 
     // Sent: the card turned over and laid down a little askew, the seat's
     // pawn on its back and its own line under it, over the table.

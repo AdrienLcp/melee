@@ -794,8 +794,8 @@ const Outcome: React.FC<
 }
 
 /**
- * The round's block opening under the answer: its name ruled across the
- * panel, the seated host's own result at the rule's end — the way a player's
+ * The round's block opening under the answer: *This round* ruled across the
+ * panel — the console's and the wall's header already name the game — the seated host's own result at the rule's end — the way a player's
  * screen says theirs, which a host who also plays reads nowhere else — and in
  * the heading's row, so it costs the stage no line of its own.
  */
@@ -820,6 +820,7 @@ const ThisRoundHead: React.FC<
         )
       }
       className='this-round-head'
+      isGameNamedAbove
       lineUp={lineUp}
       round={round}
     />

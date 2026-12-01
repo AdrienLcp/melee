@@ -16,24 +16,28 @@
     justify-content: center
     text-align: center
 
-    // Lying down, the target beside the word and the press: stacked, a phone
-    // held sideways put the press under the fold.
+    // Lying down, a seated console sets the target beside the word and the
+    // press: stacked, a phone held sideways put the press under the fold. A
+    // screen with no seat — the wall, a console only running the room — has
+    // no press, and keeps the two stacked in the middle: beside the target,
+    // the word stood alone at the top of an empty column.
     @include framed.lying-down
-      column-gap: var(--space-l)
-      display: grid
-      grid-template: 'prompt go' auto 'prompt yours' auto / auto auto
-      row-gap: var(--space-s)
+      &[data-seated]
+        column-gap: var(--space-l)
+        display: grid
+        grid-template: 'prompt go' auto 'prompt yours' auto / auto auto
+        row-gap: var(--space-s)
 
-      .count-prompt
-        grid-area: prompt
+        .count-prompt
+          grid-area: prompt
 
-      .go
-        align-self: end
-        grid-area: go
+        .go
+          align-self: end
+          grid-area: go
 
-      .yours
-        align-self: start
-        grid-area: yours
+        .yours
+          align-self: start
+          grid-area: yours
 
     .go
       @include typography.poster-word
