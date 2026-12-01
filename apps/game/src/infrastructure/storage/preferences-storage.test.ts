@@ -18,20 +18,21 @@ import type { RecentTable } from '@melee/core/room/recent-tables'
 
 import {
   HOST_SETUP_KEY,
-  LINE_UP_GAMES_KEY,
   PANEL_SIDE_KEY,
   RECENT_TABLES_KEY,
   readStoredHostPreferences,
-  readStoredLineUpGames,
   readStoredPanelFolded,
   readStoredPanelSide,
   readStoredRecentTables,
   readStoredSavedEvenings,
+  readStoredShelfChanges,
   SAVED_EVENINGS_KEY,
+  SHELF_CHANGES_KEY,
   savedEveningSchema,
   writeStoredPanelFolded,
   writeStoredPanelSide,
-  writeStoredRecentTables
+  writeStoredRecentTables,
+  writeStoredShelfChanges
 } from './preferences-storage'
 
 const storedBeforeTheBoard = (teams: object) => {
@@ -180,7 +181,7 @@ describe('readStoredPanelFolded', () => {
   })
 })
 
-describe('readStoredLineUpGames', () => {
+describe('readStoredShelfChanges', () => {
   let store: Map<string, string>
 
   beforeEach(() => {
@@ -196,35 +197,36 @@ describe('readStoredLineUpGames', () => {
     vi.unstubAllGlobals()
   })
 
-  it('[line-up] holds nothing before any game was ticked', () => {
-    expect(readStoredLineUpGames()).toEqual({ data: null, status: 'success' })
+  it('[shelf] holds nothing before the hand changed a tick', () => {
+    expect(readStoredShelfChanges()).toEqual({ data: null, status: 'success' })
   })
 
-  it('[line-up] keeps a shelf unticked to the last game', () => {
-    store.set(LINE_UP_GAMES_KEY, JSON.stringify([]))
+  it('[shelf] reads back what the hand changed', () => {
+    writeStoredShelfChanges({ ticked: ['buzzer'], unticked: ['quiz'] })
 
-    expect(readStoredLineUpGames()).toEqual({ data: [], status: 'success' })
+    expect(readStoredShelfChanges()).toEqual({
+      data: { ticked: ['buzzer'], unticked: ['quiz'] },
+      status: 'success'
+    })
   })
 
-  it('[line-up] keeps the shelved games in their order and drops the rest', () => {
+  it('[shelf] drops a game no longer shelved and reads an old id as the game it names today', () => {
     store.set(
-      LINE_UP_GAMES_KEY,
-      JSON.stringify(['quiz', 'chess', 'blindtest', 'quiz'])
+      SHELF_CHANGES_KEY,
+      JSON.stringify({ ticked: [], unticked: ['chess', 'guessnine', 'quiz'] })
     )
 
-    expect(readStoredLineUpGames()).toEqual({
-      data: ['quiz', 'blindtest'],
+    expect(readStoredShelfChanges()).toEqual({
+      data: { ticked: [], unticked: ['blacksquare', 'quiz'] },
       status: 'success'
     })
   })
 
-  it('[line-up] reads a game stored under its old id as the game it names today', () => {
-    store.set(LINE_UP_GAMES_KEY, JSON.stringify(['guessnine', 'worldmap']))
+  it('[shelf] drops the ticked set an evening could have written, and starts on the default', () => {
+    store.set('melee:line-up-games', JSON.stringify(['quiz', 'blindtest']))
 
-    expect(readStoredLineUpGames()).toEqual({
-      data: ['blacksquare', 'atlas'],
-      status: 'success'
-    })
+    expect(readStoredShelfChanges()).toEqual({ data: null, status: 'success' })
+    expect(store.has('melee:line-up-games')).toBe(false)
   })
 })
 

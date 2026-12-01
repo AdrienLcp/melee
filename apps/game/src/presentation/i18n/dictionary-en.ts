@@ -1746,8 +1746,6 @@ export const EN_DICTIONARY = defineDictionary({
         'How you set up the last table you ran, game by game, so the next one opens the same way.',
       hostTokens:
         'The key to each table you opened, which lets you take it back from another screen. Forgotten after a day.',
-      lineUpGames:
-        'The games of the last table you ran, ticked again on the next table you open.',
       locale: 'The language you picked.',
       logs: 'Cloudflare keeps a log of each request for three days, to find what broke: it holds your IP address and your browser’s name beside the table’s code, and never a nickname or an answer.',
       mostlikelyLines:
@@ -1770,6 +1768,8 @@ export const EN_DICTIONARY = defineDictionary({
         'While a table is played, Cloudflare’s servers hold it: the nicknames at it, the answers given, the scores, the settings, and any questions or lines the line-up and the host brought. All of it is deleted when the host closes the table, or an hour after the last screen leaves it. There are no accounts, and nothing about you outlives the table.',
       session:
         'Two more are kept for the open tab alone, and go when it closes:',
+      shelfChanges:
+        'The games you ticked or unticked on the home page’s shelf; every other game stays ticked.',
       slateKeys:
         'The answers to a slate the host typed in advance, before the table opens.',
       theme: 'The theme you picked: light, dark or your system’s.',

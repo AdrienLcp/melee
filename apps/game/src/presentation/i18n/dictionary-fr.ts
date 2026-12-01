@@ -1660,8 +1660,6 @@ export const FR_DICTIONARY = defineDictionary({
         'Comment tu as réglé la dernière table que tu as tenue, jeu par jeu, pour que la suivante s’ouvre pareil.',
       hostTokens:
         'La clé de chaque table que tu as ouverte, qui te permet de la reprendre depuis un autre écran. Oubliée au bout d’un jour.',
-      lineUpGames:
-        'Les jeux de la dernière partie que tu as tenue, cochés à nouveau sur la prochaine table que tu ouvres.',
       locale: 'La langue que tu as choisie.',
       logs: 'Cloudflare garde un journal de chaque requête pendant trois jours, pour trouver ce qui a cassé : il contient ton adresse IP et le nom de ton navigateur à côté du code de la table, jamais un pseudo ni une réponse.',
       mostlikelyLines:
@@ -1684,6 +1682,8 @@ export const FR_DICTIONARY = defineDictionary({
         'Tant qu’une table est jouée, les serveurs de Cloudflare la gardent : les pseudos autour, les réponses données, les scores, les réglages, et les questions ou les phrases que la partie et l’hôte ont apportées. Tout est supprimé quand l’hôte ferme la table, ou une heure après que le dernier écran l’a quittée. Il n’y a pas de compte, et rien de ce qui te concerne ne survit à la table.',
       session:
         'Deux autres sont gardées pour l’onglet ouvert seulement, et partent quand il se ferme :',
+      shelfChanges:
+        'Les jeux que tu as cochés ou décochés sur l’étagère de l’accueil ; tous les autres restent cochés.',
       slateKeys:
         'Les réponses d’une ardoise que l’hôte a tapées à l’avance, avant d’ouvrir la table.',
       theme:

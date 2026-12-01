@@ -2,39 +2,54 @@ import { useState } from 'react'
 
 import type { ShelvedGame } from '@melee/protocol/game'
 
-import { familyGames } from '@melee/core/room/shelf-families'
+import { familyGames, hostTools } from '@melee/core/room/shelf-families'
 
 import {
-  readStoredLineUpGames,
-  writeStoredLineUpGames
+  readStoredShelfChanges,
+  type ShelfChanges,
+  writeStoredShelfChanges
 } from '@/infrastructure/storage/preferences-storage'
+
+const NO_CHANGES: ShelfChanges = { ticked: [], unticked: [] }
+
+const tickedOf = ({ ticked, unticked }: ShelfChanges): ShelvedGame[] => [
+  ...familyGames.filter((game) => !unticked.includes(game)),
+  ...ticked.filter((game) => hostTools.includes(game))
+]
+
+const changesOf = (ticked: readonly ShelvedGame[]): ShelfChanges => ({
+  ticked: ticked.filter((game) => hostTools.includes(game)),
+  unticked: familyGames.filter((game) => !ticked.includes(game))
+})
 
 /**
  * The games ticked on the home shelf, which the host's door opens a table on.
- * A device that never ticked one opens on every family's games — what _Tick
- * all_ ticks, the host's tools left out — so a first visit reads as a rule
- * rather than a handful picked for it. Every change is written at once, an
- * empty shelf included: unticking everything is a choice the next visit keeps.
+ * Every family's game is ticked — what _Tick all_ ticks, the host's tools left
+ * out — until this device's hand unticks it, so a first visit reads as a rule
+ * rather than a handful picked for it, and a game shipped since arrives
+ * ticked. Only the hand writes them, at once and an empty shelf included: an
+ * evening the console ran never does.
  */
 export const useShelfTicks = () => {
   const [ticked, setTicked] = useState<readonly ShelvedGame[]>(() => {
-    const stored = readStoredLineUpGames()
+    const stored = readStoredShelfChanges()
 
-    return stored.status === 'success' && stored.data !== null
-      ? stored.data
-      : familyGames
+    return tickedOf(
+      stored.status === 'success' && stored.data !== null
+        ? stored.data
+        : NO_CHANGES
+    )
   })
 
   const tickOnly = (games: readonly ShelvedGame[]): void => {
-    setTicked(games)
-    writeStoredLineUpGames(games)
+    const changes = changesOf(games)
+
+    setTicked(tickedOf(changes))
+    writeStoredShelfChanges(changes)
   }
 
   return {
-    /**
-     * Ticks or unticks `games` and leaves every other tick as it was; a game
-     * ticked joins the end, in the order the table will meet them.
-     */
+    /** Ticks or unticks `games` and leaves every other tick as it was. */
     tick: ({
       games,
       isTicked
@@ -47,6 +62,7 @@ export const useShelfTicks = () => {
           ? [...ticked, ...games.filter((game) => !ticked.includes(game))]
           : ticked.filter((tickedGame) => !games.includes(tickedGame))
       ),
+    /** Family games in shelf order, then the host's tools in the order ticked. */
     ticked,
     /** Ticks `games` and nothing else. */
     tickOnly

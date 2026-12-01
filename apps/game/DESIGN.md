@@ -1163,10 +1163,11 @@ under every answer mode a verdict is owed in.
   `--board-ink` and its tick box printed solid in `--spine-ink`; once
   anything is ticked the rest sit back on `--socket`. Two underlined presses
   over it, _Tick all_ and _Untick all_: the first ticks every family's games
-  and leaves the tools as they were. Ticks live in `melee:line-up-games`,
-  written on every change, an empty list included; a device with nothing
-  stored opens on every family's game, so a first visit reads as a rule and
-  a tool is only ever the host's choice. A tool ticked alone opens a table on
+  and leaves the tools as they were. Every family's game is ticked
+  until the hand unticks it, so a first visit reads as a rule, a game shipped
+  since arrives ticked and a tool is only ever the host's choice:
+  `melee:shelf-changes` keeps what the hand unticked and the tools it ticked,
+  written on every press and never by an evening the console ran. A tool ticked alone opens a table on
   it like any one game; beside games, it joins the line-up. A spine is no
   longer a link to its game's page: the **game index** at the page's foot is.
 - **The game index** (`GameIndex`, `features/shelf`): _The rules of every

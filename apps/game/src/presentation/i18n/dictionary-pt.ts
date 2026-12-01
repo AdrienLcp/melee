@@ -1858,8 +1858,6 @@ const PORTUGUESE = defineDictionary({
         'Como configuraste a última mesa que conduziste, jogo a jogo, para que a próxima abra da mesma maneira.',
       hostTokens:
         'A chave de cada mesa que abriste, que te deixa retomá-la a partir de outro ecrã. Esquecida ao fim de um dia.',
-      lineUpGames:
-        'Os jogos da última mesa que conduziste, novamente assinalados na próxima mesa que abrires.',
       locale: 'O idioma que escolheste.',
       logs: 'A Cloudflare guarda um registo de cada pedido durante três dias, para descobrir o que avariou: contém o teu endereço IP e o nome do teu navegador ao lado do código da mesa, e nunca um nome nem uma resposta.',
       mostlikelyLines:
@@ -1882,6 +1880,8 @@ const PORTUGUESE = defineDictionary({
         'Enquanto uma mesa está a ser jogada, os servidores da Cloudflare guardam-na: os nomes de quem lá está, as respostas dadas, as pontuações, as definições e as perguntas ou frases que a partida e o anfitrião trouxeram. Tudo é apagado quando o anfitrião fecha a mesa, ou uma hora depois de o último ecrã a deixar. Não há contas, e nada sobre ti sobrevive à mesa.',
       session:
         'Mais dois são guardados apenas para o separador aberto, e desaparecem quando ele fecha:',
+      shelfChanges:
+        'Os jogos que assinalaste ou desmarcaste na prateleira da página inicial; todos os outros ficam assinalados.',
       slateKeys:
         'As respostas de uma ardósia que o anfitrião escreveu antecipadamente, antes de a mesa abrir.',
       theme: 'O tema que escolheste: claro, escuro ou o do teu sistema.',

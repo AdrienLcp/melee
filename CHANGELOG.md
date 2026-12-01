@@ -149,6 +149,14 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The home shelf keeps the ticks your hand made.** Running an
+  evening of several games — a ready-made one like _En famille_, a saved one,
+  a shared link — no longer rewrites the shelf's ticks with its games. Every
+  family's game is ticked until you untick it, a game added since arrives
+  ticked, and the host's tools stay unticked until you tick them. The ticks
+  stored before this change are dropped once, since an evening's could not
+  be told from yours.
+
 - `[Shared]` **A pause no longer counts against anyone.** In Inner clock a
   pause, or the host's screen dropping out, was counted into every count: a
   table that pressed together read ten seconds off. The count now picks up

@@ -6,7 +6,6 @@ import { ANALYTICS_OPT_OUT_KEY } from '@/infrastructure/storage/analytics-opt-ou
 import { OWN_LINES_KEYS } from '@/infrastructure/storage/own-lines-storage'
 import {
   HOST_SETUP_KEY,
-  LINE_UP_GAMES_KEY,
   LOCALE_KEY,
   NICKNAME_KEY,
   OWN_LINE_UPS_HEIGHT_KEY,
@@ -15,6 +14,7 @@ import {
   PAWN_KEY,
   RECENT_TABLES_KEY,
   SAVED_EVENINGS_KEY,
+  SHELF_CHANGES_KEY,
   VOLUME_KEY
 } from '@/infrastructure/storage/preferences-storage'
 import { PREPARED_KEYS_KEY } from '@/infrastructure/storage/prepared-keys-storage'
@@ -58,7 +58,7 @@ const LOCAL_KEYS: StoredKey[] = [
   { key: SEATS_KEY, what: 'legal.storage.seats' },
   { key: HOST_TOKENS_KEY, what: 'legal.storage.hostTokens' },
   { key: HOST_SETUP_KEY, what: 'legal.storage.hostSetup' },
-  { key: LINE_UP_GAMES_KEY, what: 'legal.storage.lineUpGames' },
+  { key: SHELF_CHANGES_KEY, what: 'legal.storage.shelfChanges' },
   { key: SAVED_EVENINGS_KEY, what: 'legal.storage.savedEvenings' },
   { key: RECENT_TABLES_KEY, what: 'legal.storage.recentTables' },
   { key: OWN_LINE_UPS_HEIGHT_KEY, what: 'legal.storage.ownLineUpsHeight' },

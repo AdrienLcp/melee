@@ -138,7 +138,6 @@ import { useLineUpDraw } from './use-line-up-draw'
 import { useOwnLines } from './use-own-lines'
 import { useOwnLinesInRoom } from './use-own-lines-in-room'
 import { useRecordRecentTable } from './use-record-recent-table'
-import { useRememberLineUpGames } from './use-remember-line-up-games'
 import { useRestoreStoredSetup } from './use-restore-stored-setup'
 import { useSlateWall } from './use-slate-wall'
 
@@ -319,7 +318,6 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     setPreferences(filed)
   }
 
-  useRememberLineUpGames(view)
   useRestoreStoredSetup({
     onLoadDecks: loadDecks,
     onReadyMadeLoaded: markReadyMade,

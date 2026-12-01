@@ -60,7 +60,6 @@ import {
 } from './read-stored-with-schema'
 
 export const HOST_SETUP_KEY = 'melee:host-setup'
-export const LINE_UP_GAMES_KEY = 'melee:line-up-games'
 export const LOCALE_KEY = 'melee:locale'
 export const NICKNAME_KEY = 'melee:nickname'
 export const OWN_LINE_UPS_HEIGHT_KEY = 'melee:own-line-ups-height'
@@ -69,6 +68,7 @@ export const PANEL_SIDE_KEY = 'melee:panel-side'
 export const PAWN_KEY = 'melee:pawn'
 export const RECENT_TABLES_KEY = 'melee:recent-tables'
 export const SAVED_EVENINGS_KEY = 'melee:saved-evenings'
+export const SHELF_CHANGES_KEY = 'melee:shelf-changes'
 export const VOLUME_KEY = 'melee:volume'
 
 /** Stored JSON read under today's game ids and settings, whatever build wrote it. */
@@ -378,43 +378,62 @@ export const writeStoredHostPreferences = (
   writeStoredJson({ key: HOST_SETUP_KEY, value: preferences })
 
 /**
- * Game by game, so one this build no longer shelves costs its own tick and not
- * the evening's, and a format that lost its card ticks the card instead.
+ * Game by game, so one this build no longer shelves costs its own entry and
+ * not the shelf's, and a format that lost its card names the card instead.
  */
-const lineUpGamesSchema = z.preprocess(
-  withCurrentGameKinds,
-  z.array(z.unknown()).transform((stored) => [
-    ...new Set(
-      stored.flatMap((game) => {
-        const shelved = shelvedGameSchema.safeParse(
-          typeof game === 'string' ? (cardOfFormat(game) ?? game) : game
-        )
+const storedGamesSchema = z.array(z.unknown()).transform((stored) => [
+  ...new Set(
+    stored.flatMap((game) => {
+      const shelved = shelvedGameSchema.safeParse(
+        typeof game === 'string' ? (cardOfFormat(game) ?? game) : game
+      )
 
-        return shelved.success ? [shelved.data] : []
-      })
-    )
-  ])
+      return shelved.success ? [shelved.data] : []
+    })
+  )
+])
+
+const shelfChangesSchema = z.preprocess(
+  withCurrentGameKinds,
+  z.object({ ticked: storedGamesSchema, unticked: storedGamesSchema })
 )
 
 /**
- * The games ticked on the home shelf, or of the last evening this host ran —
- * what the host's door opens a table on. `null` when this device never ticked
- * any, which is what lets the shelf open on its first-visit ticks; an empty
- * list is a host who unticked everything.
+ * What the hand changed on the home shelf from what it opens on: the games it
+ * unticked, and the host's tools it ticked. Everything else stays ticked, so a
+ * game shipped after the last visit arrives ticked like the rest.
  */
-export const readStoredLineUpGames = (): Result<
-  readonly ShelvedGame[] | null,
-  StorageReadError
-> =>
-  readStoredWithSchema({
-    key: LINE_UP_GAMES_KEY,
-    schema: lineUpGamesSchema
-  })
+export type ShelfChanges = {
+  /** The games ticked that the shelf leaves unticked until asked — the host's tools. */
+  ticked: readonly ShelvedGame[]
+  /** The games unticked that the shelf ticks until asked. */
+  unticked: readonly ShelvedGame[]
+}
 
-export const writeStoredLineUpGames = (
-  games: readonly ShelvedGame[]
+/**
+ * Where the build before kept the ticked set whole, rewritten by every evening
+ * the console ran: a set ticked by hand cannot be told from one an evening
+ * wrote, so it is dropped rather than read.
+ */
+const TICKED_SET_KEY = 'melee:line-up-games'
+
+/** `null` when this device's hand never changed a tick. */
+export const readStoredShelfChanges = (): Result<
+  ShelfChanges | null,
+  StorageReadError
+> => {
+  removeStored(TICKED_SET_KEY)
+
+  return readStoredWithSchema({
+    key: SHELF_CHANGES_KEY,
+    schema: shelfChangesSchema
+  })
+}
+
+export const writeStoredShelfChanges = (
+  changes: ShelfChanges
 ): Result<void, StorageWriteError> =>
-  writeStoredJson({ key: LINE_UP_GAMES_KEY, value: games })
+  writeStoredJson({ key: SHELF_CHANGES_KEY, value: changes })
 
 /** Its settings gone, or saved already as its game alone — what `SavedEntry` writes back. */
 const entryKindSchema = z.union([

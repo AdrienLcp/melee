@@ -27,9 +27,9 @@ export type HostPreferences = {
   /**
    * Everything no game answers — the teams and the board among it —
    * so it survives every switch and opens every table, one game or several.
-   * Not the line-up nor its order, which are this evening's: the games of the
-   * last evening are kept apart, by the home tray that opens on them, and its
-   * variants and running order are dealt again tonight.
+   * Not the line-up nor its order, which are this evening's: the home shelf
+   * ticks the next table's games, and its variants and running order are
+   * dealt again tonight.
    */
   room: Omit<
     RoomSettings,
