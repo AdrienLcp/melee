@@ -16,6 +16,10 @@ import {
 } from '@/infrastructure/http/rate-limit'
 import { registerHttpRoutes } from '@/infrastructure/http/routes'
 import {
+  shellLocaleFor,
+  shellServedIn
+} from '@/infrastructure/http/shell-document'
+import {
   PRERENDER_MANIFEST,
   prerenderManifestSchema,
   ROOT_DOCUMENT,
@@ -100,6 +104,31 @@ app.get('/robots.txt', async (context) => {
   return context.text(
     robotsTxt({ isIndexable: serverEnv.INDEXABLE, origin: url.origin, rules })
   )
+})
+
+/**
+ * A page that names no language — a room's screens, a wall being paired — is
+ * the shell, which the build writes `lang="en"`: served as built, a French
+ * table's browser is told the page is English until the app's script says
+ * otherwise. Asked from the asset server by its address alone, so no
+ * condition of the request's turns the answer into a 304 with nothing to
+ * write the language into.
+ */
+app.get('*', async (context, next) => {
+  const url = new URL(context.req.url)
+  const locale = shellLocaleFor({
+    acceptLanguage: context.req.header('Accept-Language') ?? null,
+    pathname: url.pathname
+  })
+
+  if (locale === null) {
+    return next()
+  }
+
+  return shellServedIn({
+    locale,
+    shell: await env.ASSETS.fetch(new URL(url.pathname, url))
+  })
 })
 
 /**

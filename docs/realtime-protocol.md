@@ -305,6 +305,14 @@ stopped, a countdown given back whole, a reveal's hold restarted — and a
 console that reloads while paused comes back to a room still paused, because
 the pause lives on the round, apart from the host's presence.
 
+**A hold while a round plays moves `startsAt` on by its length**
+(`takeHoldOutOfRound`, with the presses already in). The round's own clock
+stands still under a hold, but an Inner clock count, the reflex flip and a
+swatch's showing are measured from `startsAt` in server time: left where it
+was, ten seconds of pause were ten seconds on every count, and a flip due
+during the hold was behind the room when it came back. A screen reads the
+moved `startsAt`, `flipsAt` and `hidesAt` off the snapshot that lifts the hold.
+
 **No round waits forever on a press.** Every game with a clock ends on it; the
 ones without one end on the host: the bare buzzer and every timed game offer
 `host.reveal` mid-round — Petit Bac's calls stop on the sheets, and its
@@ -621,7 +629,8 @@ anyone is still counting. The host and wall arms carry the kind alone, and
 `innerclockRoundDurationMs`, the target and a quarter — lives on the server's
 `openPhaseDurationMs`, as the reflex heat's does. A press is `player.buzz`,
 routed on the content: one per seat (`already_buzzed` after), stamped on
-arrival, and the count is `atServerTime − round.startsAt`. The round closes
+arrival, and the count is `atServerTime − round.startsAt` — both moved on by
+a hold, so neither a pause nor the console away is counted. The round closes
 once every seat it opened on has pressed, or at the cap.
 
 **Matchsticks carry the puzzle to everyone and the moves to the host

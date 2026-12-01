@@ -1,10 +1,46 @@
-import type { Room } from '@/domain/room/room'
+import type { Room, Round } from '@/domain/room/room'
 
-/** What every log line about a room carries, so Workers Logs can filter on a game or a phase. */
-export const roomLogFields = (
-  room: Room
-): { code: string; game: string | null; phase: string } => ({
+type RoomLogFields = {
+  code: string
+  game: string | null
+  phase: string
+  /** With `roundIndex`, on every line written while the room holds a round: from its countdown to the end of its reveal. */
+  roundId?: string
+  roundIndex?: number
+}
+
+/**
+ * What every log line about a room carries, so Workers Logs can filter on a
+ * game or a phase, and one evening reads as one thread: its code, then each
+ * round's id.
+ */
+export const roomLogFields = (room: Room): RoomLogFields => ({
   code: room.code,
   game: room.settings.game?.kind ?? null,
-  phase: room.phase
+  phase: room.phase,
+  ...(room.round === null
+    ? {}
+    : { roundId: room.round.id, roundIndex: room.round.index })
 })
+
+/**
+ * What a round was dealt, as far as a log may say it: an id or a number,
+ * never the words of an answer. Nothing for a game whose content carries
+ * neither.
+ */
+export const dealtLogFields = (
+  content: Round['content']
+): Record<string, number | string> => {
+  switch (content.kind) {
+    case 'blindtest':
+      return { contentId: content.track.id }
+    case 'quiz':
+      return { contentId: content.question.id }
+    case 'innerclock':
+      return { targetSeconds: content.targetSeconds }
+    case 'reflex':
+      return { flipDelayMs: content.flipDelayMs }
+    default:
+      return {}
+  }
+}

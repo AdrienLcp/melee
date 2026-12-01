@@ -4,6 +4,9 @@
     "binding": "ASSETS",
     "directory": "../game/dist",
     "not_found_handling": "single-page-application",
+    // The last block is every page that names no language (`LOCALE_FREE_PAGES`),
+    // which the Worker serves with the `lang` the request asks for. The match
+    // is case-sensitive, and a QR code encodes its link in upper case.
     "run_worker_first": [
       "/",
       "/api/*",
@@ -11,7 +14,21 @@
       "/mcp",
       "/ws/*",
       "/robots.txt",
-      "/sitemap.xml"
+      "/sitemap.xml",
+      "/admin",
+      "/admin/*",
+      "/host",
+      "/host/*",
+      "/invite",
+      "/invite/*",
+      "/pair",
+      "/pair/*",
+      "/PAIR/*",
+      "/play",
+      "/play/*",
+      "/PLAY/*",
+      "/wall",
+      "/wall/*"
     ]
   },
   "compatibility_date": "2026-11-05",

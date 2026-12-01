@@ -20,6 +20,7 @@ import {
   playerView,
   type RoomHarness,
   reflexRound,
+  sleep,
   waitFor
 } from './room-harness'
 
@@ -321,6 +322,100 @@ describe('a player who went too early', () => {
     await waitFor(() => errorsIn(alice).length > 1, 'the second refusal')
 
     expect(errorsIn(alice)[1]?.code).toBe('player_locked_out')
+  })
+})
+
+describe('a heat the room was held in the middle of', () => {
+  const HELD_MS = 400
+
+  const hold = async ({
+    heldMs = HELD_MS,
+    host,
+    roundId
+  }: {
+    heldMs?: number
+    host: Awaited<ReturnType<RoomHarness['openRoom']>>['host']
+    roundId: string
+  }): Promise<void> => {
+    host.send({ isPaused: true, roundId, type: 'host.pause' })
+    await waitFor(() => hostView(host)?.isPaused === true, 'the pause')
+    await sleep(heldMs)
+    host.send({ isPaused: false, roundId, type: 'host.pause' })
+    await waitFor(() => hostView(host)?.isPaused === false, 'the resume')
+  }
+
+  describe('before the flip', () => {
+    const SHORT_WAIT_MS = timings.flipDelayMs
+    const LONG_WAIT_MS = 500
+    /** Past the wait, so a flip left where it was is behind the room once it is let go. */
+    const HELD_PAST_THE_FLIP_MS = LONG_WAIT_MS + 200
+
+    beforeEach(() => {
+      timings.flipDelayMs = LONG_WAIT_MS
+    })
+
+    afterEach(() => {
+      timings.flipDelayMs = SHORT_WAIT_MS
+    })
+
+    it('[reflex] gives the wait back what the hold took, and still refuses a press ahead of the flip', async () => {
+      const { alice, host, round } = await openPlayingRound()
+      const firstFlip = reflexRound(hostView(host))?.flipsAt ?? 0
+
+      await hold({ heldMs: HELD_PAST_THE_FLIP_MS, host, roundId: round.id })
+
+      const flipsAt = reflexRound(hostView(host))?.flipsAt ?? 0
+
+      expect(flipsAt).toBeGreaterThanOrEqual(firstFlip + HELD_PAST_THE_FLIP_MS)
+      expect(flipsAt).toBeGreaterThan(nowMs())
+      expect(flipsAt).toBe(reflexRound(playerView(alice))?.flipsAt)
+
+      alice.send({ roundId: round.id, type: 'player.buzz' })
+      await waitFor(() => errorsIn(alice).length > 0, 'the refusal')
+
+      expect(errorsIn(alice)[0]?.code).toBe('false_start')
+    })
+  })
+
+  it('[reflex] takes a hold after the flip out of the reaction', async () => {
+    const { alice, aliceId, bob, host, round } = await openPlayingRound()
+
+    await untilTheFlipIsFair(host)
+    await hold({ host, roundId: round.id })
+    alice.send({ roundId: round.id, type: 'player.buzz' })
+    bob.send({ roundId: round.id, type: 'player.buzz' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const content = reflexRound(hostView(host))
+    const press = content?.presses.find(({ playerId }) => playerId === aliceId)
+
+    expect((press?.atServerTime ?? 0) - (content?.flipsAt ?? 0)).toBeLessThan(
+      HELD_MS
+    )
+  })
+
+  it('[reflex] keeps a press from before the hold at the reaction it had', async () => {
+    const { alice, aliceId, bob, host, round } = await openPlayingRound()
+
+    await untilTheFlipIsFair(host)
+    alice.send({ roundId: round.id, type: 'player.buzz' })
+    await waitFor(
+      () => (reflexRound(hostView(host))?.presses.length ?? 0) === 1,
+      "Alice's press"
+    )
+
+    const before = reflexRound(hostView(host))
+    const reaction =
+      (before?.presses[0]?.atServerTime ?? 0) - (before?.flipsAt ?? 0)
+
+    await hold({ host, roundId: round.id })
+    bob.send({ roundId: round.id, type: 'player.buzz' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const content = reflexRound(hostView(host))
+    const press = content?.presses.find(({ playerId }) => playerId === aliceId)
+
+    expect((press?.atServerTime ?? 0) - (content?.flipsAt ?? 0)).toBe(reaction)
   })
 })
 

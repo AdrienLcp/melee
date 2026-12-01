@@ -86,6 +86,20 @@ const moveTo = (audio: HTMLAudioElement, positionMs: number): void => {
 }
 
 /**
+ * Stops a deck the round on screen no longer plays and hands it back the
+ * silence it was blessed on. A paused deck still holds its clip, and a
+ * television that sounds one element at a time may resume the one it cut off:
+ * what it would play then is an earlier round's track, under every round after.
+ */
+const emptyDeck = (deck: HTMLAudioElement): void => {
+  deck.pause()
+
+  if (!deck.src.startsWith('data:')) {
+    loadClip(deck, SILENCE)
+  }
+}
+
+/**
  * How long a blessing `play()` may go unanswered: silence starts at once, and
  * a play a television cut off for another element may never settle at all.
  */
@@ -335,6 +349,13 @@ export const useRoundAudio = ({
    * pause has to be that change.
    */
   const heldRef = useRef(false)
+  /**
+   * Whether a press is still being answered. A television takes seconds to
+   * bless its decks one after the other, and a second press meanwhile would
+   * bless a second pair: the clip then plays on from the first, which no
+   * later round reaches to stop.
+   */
+  const isArmingRef = useRef(false)
   const [decks, setDecks] = useState<Decks | null>(null)
   const [refusal, setRefusal] = useState<ClipRefusal | null>(null)
   const [clipFault, setClipFault] = useState<{
@@ -364,11 +385,11 @@ export const useRoundAudio = ({
   }, [decks, volume])
 
   // On the way out, and on the way to a disarmed screen: an element nobody is
-  // going to reach again must not go on sounding.
+  // going to reach again must not go on sounding, nor keep a clip to sound.
   useEffect(
     () => () => {
       for (const deck of decks ?? []) {
-        deck.pause()
+        emptyDeck(deck)
       }
     },
     [decks]
@@ -557,8 +578,10 @@ export const useRoundAudio = ({
     }
 
     if (phase === 'lobby' || phase === 'finished') {
+      loadedRef.current = null
+
       for (const deck of decks) {
-        deck.pause()
+        emptyDeck(deck)
       }
 
       return
@@ -624,13 +647,15 @@ export const useRoundAudio = ({
     }
 
     // Past its reveal, a round's clip has had its moment: the next countdown,
-    // or a game with no clip at all, must not play under it.
+    // or a game with no clip at all, must not play under it. Emptied here,
+    // before the next clip loads, and never while one sounds: a television
+    // may cut the deck that plays for the one that loads.
     for (const deck of decks) {
       if (
         deck !== loadedRef.current?.deck ||
         loadedRef.current.roundId !== roundId
       ) {
-        deck.pause()
+        emptyDeck(deck)
       }
     }
 
@@ -810,9 +835,11 @@ export const useRoundAudio = ({
         : null,
     refusal,
     unlock: () => {
-      if (decks !== null) {
+      if (decks !== null || isArmingRef.current) {
         return
       }
+
+      isArmingRef.current = true
 
       const blessed: Decks = [new Audio(SILENCE), new Audio(SILENCE)]
 
@@ -825,41 +852,45 @@ export const useRoundAudio = ({
       // the gesture itself, and a deck tried after an `await` stays mute there.
       // Kept only once the browser has actually let them play — storing them
       // either way made a refused first press permanent.
-      void Promise.all(blessed.map(blessingOf)).then(async (blessings) => {
-        for (const deck of blessed) {
-          deck.pause()
-        }
-
-        noteArmingRefusal(blessings)
-
-        const arming = armingOutcomeOf(blessings)
-
-        switch (arming.kind) {
-          case 'armed':
-            setDecks(blessed)
-            setRefusal(null)
-
-            return
-          case 'refused':
-            setRefusal(arming.refusal)
-
-            return
-          case 'oneAfterTheOther': {
-            const decksOneByOne = await blessOneAfterTheOther(blessed)
-
-            if (decksOneByOne.kind === 'refused') {
-              setRefusal(decksOneByOne.refusal)
-            } else {
-              setDecks(decksOneByOne.decks)
-              setRefusal(null)
-            }
-
-            return
+      void Promise.all(blessed.map(blessingOf))
+        .then(async (blessings) => {
+          for (const deck of blessed) {
+            deck.pause()
           }
-          default:
-            return arming satisfies never
-        }
-      })
+
+          noteArmingRefusal(blessings)
+
+          const arming = armingOutcomeOf(blessings)
+
+          switch (arming.kind) {
+            case 'armed':
+              setDecks(blessed)
+              setRefusal(null)
+
+              return
+            case 'refused':
+              setRefusal(arming.refusal)
+
+              return
+            case 'oneAfterTheOther': {
+              const decksOneByOne = await blessOneAfterTheOther(blessed)
+
+              if (decksOneByOne.kind === 'refused') {
+                setRefusal(decksOneByOne.refusal)
+              } else {
+                setDecks(decksOneByOne.decks)
+                setRefusal(null)
+              }
+
+              return
+            }
+            default:
+              return arming satisfies never
+          }
+        })
+        .finally(() => {
+          isArmingRef.current = false
+        })
     }
   }
 }

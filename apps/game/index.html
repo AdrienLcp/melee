@@ -1,8 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
   <head>
     <meta charset="UTF-8" />
     <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" name="viewport" />
+    <!--
+      The shell is what a room is played in, and a room matches words: a
+      browser that translates the page hands a table a question nobody wrote
+      and an answer the server refuses. The attribute is the standard's, the
+      tag is the one Chrome's translator reads. Each prerendered document
+      drops both (`scripts/prerender.ts`), and the app puts them back on a
+      room reached from one (`presentation/use-untranslated-rooms.ts`).
+    -->
+    <meta content="notranslate" name="google" />
 
     <!--
       The board, in each palette, because it is what a cold load paints before

@@ -256,7 +256,7 @@ describe('fetchTracksFor', () => {
       {
         detail: '502',
         kind: 'http_error',
-        path: '/chart/152/tracks?limit=100'
+        path: '/chart/152/tracks'
       }
     ])
   })
@@ -276,17 +276,30 @@ describe('fetchTracksFor', () => {
           {
             detail: '502',
             kind: 'http_error',
-            path: '/chart/132/tracks?limit=100'
+            path: '/chart/132/tracks'
           },
           {
             detail: '502',
             kind: 'http_error',
-            path: '/chart/152/tracks?limit=100'
+            path: '/chart/152/tracks'
           }
         ]
       },
       status: 'failure'
     })
+  })
+
+  it('[search] names a failing search by its path, never by what was typed', async () => {
+    catalogueByPath({})
+
+    const found = await fetchTracksFor({
+      difficulty: 'easy',
+      source: { kind: 'search', query: 'something somebody typed' }
+    })
+
+    expect(found.status === 'failure' && found.error.faults).toEqual([
+      { detail: '502', kind: 'http_error', path: '/search' }
+    ])
   })
 
   it('[playlist] reads an id Deezer does not know as a typo, not an outage', async () => {
@@ -313,7 +326,7 @@ describe('fetchTracksFor', () => {
           {
             detail: 'DataException',
             kind: 'not_found',
-            path: '/playlist/404/tracks?limit=100'
+            path: '/playlist/404/tracks'
           }
         ]
       },

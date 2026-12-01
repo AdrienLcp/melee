@@ -19,6 +19,7 @@ import {
 import type { Locale } from '@melee/protocol/locale'
 
 import type { PrerenderedPage, RenderedPage } from '../src/entry-server'
+import { allowTranslation } from '../src/helpers/page-translation'
 import type {
   IndexedPage,
   PageHead
@@ -174,6 +175,7 @@ const documentFor = async (page: PrerenderedPage): Promise<string> => {
 
   document.documentElement.setAttribute('lang', page.locale)
   document.querySelector(SHELL_NOINDEX)?.remove()
+  allowTranslation(document)
   setMetaContents({
     document,
     metaContents: {
@@ -226,6 +228,7 @@ const rootDocument = (): string => {
   const homes = siblingsOf('home')
 
   document.querySelector(SHELL_NOINDEX)?.remove()
+  allowTranslation(document)
   for (const node of document.querySelectorAll(
     'script, link[rel="stylesheet"], link[rel="modulepreload"]'
   )) {

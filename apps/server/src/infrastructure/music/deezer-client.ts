@@ -27,13 +27,18 @@ import {
   NOTHING_PLAYABLE
 } from '@/infrastructure/music/music-source'
 
+/**
+ * A fault names its path without the query: a search's query is what the
+ * host typed, and every fault ends up in a log line, which keeps no typed
+ * search (`.claude/rules/privacy.md`).
+ */
 const failed = (fault: MusicSourceFault): FailureResult<MusicSourceFailure> =>
   Result.failure({
     code:
       fault.kind === 'not_found'
         ? 'no_content_available'
         : 'music_source_unavailable',
-    faults: [fault]
+    faults: [{ ...fault, path: fault.path.split('?')[0] ?? fault.path }]
   })
 
 const REQUEST_TIMEOUT_MS = 6_000

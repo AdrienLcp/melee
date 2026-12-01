@@ -129,6 +129,7 @@ import {
   type IsWord
 } from '@/domain/round/mystery-word-round'
 import { settleEveryCategory } from '@/domain/round/petit-bac-round'
+import { noRefusals } from '@/domain/round/round-refusals'
 import { markEveryItem } from '@/domain/round/slate-round'
 import { gradeColour, isColourShown } from '@/domain/round/swatch-round'
 import { payThinkAlike } from '@/domain/round/think-alike-round'
@@ -262,17 +263,20 @@ export const openRound = ({
     duel,
     durationMs: roundDurationMsOf(room.settings.game),
     elapsedMs: 0,
+    heldSince: null,
     id,
     index: (room.round?.index ?? 0) + 1,
     isHoldWaived: false,
     isPaused: false,
     isReadyHold: false,
+    isRevealLogged: false,
     leans: new Map(),
     lineUpAt: room.settings.lineUpAt,
     lockedOutPlayerIds: new Set(),
     mode: room.settings.mode,
     openedWithPlayerIds: null,
     paysForSpeed: room.settings.paysForSpeed,
+    refusals: noRefusals(),
     revealed: false,
     runningSince: null,
     settingHoldEndsAt: null,
@@ -1963,6 +1967,9 @@ export const holdRoundClock = (room: Room, now: number): void => {
 
   freezeAnswerWindow(room.round, now)
   pauseRoundClock(room.round, now)
+  // A console leaving a round its host already paused is one hold, counted
+  // from the pause.
+  room.round.heldSince ??= now
   // Nothing is counting the reveal down any more, and a deadline left standing
   // would have every player's screen drain a bar against a timer that was just
   // cancelled.
@@ -2045,6 +2052,10 @@ export const resumeRoundClock = (room: Room, now: number): void => {
     return
   }
 
+  const heldMs = round.heldSince === null ? 0 : now - round.heldSince
+
+  round.heldSince = null
+
   if (room.phase === 'countdown') {
     round.startsAt = now + room.settings.countdownMs
     touch(room, now)
@@ -2057,6 +2068,7 @@ export const resumeRoundClock = (room: Room, now: number): void => {
   // answer as if the round had just opened.
   if (room.phase === 'playing' && round.runningSince === null) {
     round.runningSince = now
+    takeHoldOutOfRound(round, heldMs)
     touch(room, now)
 
     return
@@ -2076,6 +2088,25 @@ export const resumeRoundClock = (room: Room, now: number): void => {
   if (room.phase === 'revealed') {
     startAutoAdvanceHold(room, now)
     touch(room, now)
+  }
+}
+
+/**
+ * A round held while it plays is the same round started that much later. The
+ * round's own clock already stands still under a hold; this is the other
+ * clock, the server time a count, a flip or a colour's showing is measured
+ * from. The presses already in move with it, or a count stopped before the
+ * hold would come out shorter by it.
+ */
+const takeHoldOutOfRound = (round: Round, heldMs: number): void => {
+  if (round.startsAt !== null) {
+    round.startsAt += heldMs
+  }
+
+  if (round.content.kind === 'innerclock' || round.content.kind === 'reflex') {
+    for (const press of round.content.presses) {
+      press.atServerTime += heldMs
+    }
   }
 }
 

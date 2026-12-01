@@ -29,6 +29,11 @@ const storedLocaleOrNone = (): Locale | null => {
  * browser that finds the attribute over French text offers to **translate the
  * page** — an Xbox did — and the i18n provider's effect arrives a paint too
  * late. Deciding and stamping are one call so the order cannot be got wrong.
+ *
+ * Two things hold before this runs. The shell says `translate="no"`, and the
+ * Worker serves a room's document with the `lang` its request asks for
+ * (`shell-document.ts` on the server). Neither knows what this device chose
+ * last, which no request carries, so this call still has the last word.
  */
 export const applyInitialLocale = (): Locale => {
   const inUrl = localeInPath(servedPath())

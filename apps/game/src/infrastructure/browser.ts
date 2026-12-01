@@ -1,5 +1,6 @@
 import { Result } from '@adrienlcp/result'
 
+import { allowTranslation, forbidTranslation } from '@/helpers/page-translation'
 import { usableLocaleTags } from '@/helpers/usable-locale-tags'
 
 /**
@@ -20,6 +21,20 @@ export const preferredLocales = (): readonly string[] =>
  * attribute on `<html>` has to be right before the router exists.
  */
 export const servedPath = (): string => location.pathname
+
+/**
+ * Closes the page to a browser's translator, or hands it back. The shell is
+ * served closed and a prerendered document open, but a room is also reached
+ * from the shelf with no document loaded, and left for it the same way — so
+ * the page being drawn says which, whatever document it was served in.
+ */
+export const setPageTranslatable = (isTranslatable: boolean): void => {
+  if (isTranslatable) {
+    allowTranslation(document)
+  } else {
+    forbidTranslation(document)
+  }
+}
 
 export { canShareLinks, reloadPage, shareLink } from '@adrienlcp/browser'
 

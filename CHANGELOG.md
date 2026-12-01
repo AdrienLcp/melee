@@ -149,6 +149,29 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **A pause no longer counts against anyone.** In Inner clock a
+  pause, or the host's screen dropping out, was counted into every count: a
+  table that pressed together read ten seconds off. The count now picks up
+  where it stopped. The reflex race and Shades wait out the hold the same
+  way, and a press that landed as the room paused no longer leaves that
+  button stuck for the round — on a player's screen and on a seated console.
+- `[Shared]` **A phone no longer translates a table's screens.** A browser
+  that took the page for English rewrote French questions and country names
+  into words nobody wrote. A table's page says it is not to be translated
+  and is served in the language the device asks for; the site's own pages
+  can still be translated.
+- `[Server]` **A blind test no longer plays a song it showed as a decoy.** A
+  title read among the four picks came back rounds later as the answer, and
+  the table heard the same song twice: nine seventies evenings in ten of
+  twelve rounds did. A round now opens on a work no earlier round offered,
+  while the pool holds one.
+- `[Game]` **A speaker keeps no earlier round's clip.** A deck the round no
+  longer plays is emptied instead of paused, and a second press while the
+  sound is being armed is ignored.
+- `[Server]` Internal: a round opening, revealing or dropped before its
+  reveal, a pause, the host leaving and coming back are each one log line
+  carrying the room and the round, and a catalogue fault's path no longer
+  carries the search a host typed.
 - `[Game]` **Production error reports keep to faults.** A view transition
   Chromium 157 skipped on a viewport resize no longer files an `uncaught`
   report (React matched its old wording only), a `room_not_found` is filed

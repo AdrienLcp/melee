@@ -35,6 +35,7 @@ export const sendError = (
       type: 'error'
     })
   )
+  outbound.onRefusal?.(code)
 }
 
 /** A wall frame that is not a view: the sound check's start and stop. */

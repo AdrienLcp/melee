@@ -84,7 +84,9 @@ never stores it.
 ## Logs keep no more than the page claims
 
 `observability` is on, so Cloudflare logs every request with its IP and user
-agent, kept three days. A log line written here carries codes, counts and
-paths — a room code, a fault, a reason — never a nickname, an answer or a
-search the user typed. `legal.storage.logs` states this; a log that needs more
+agent, kept three days. A log line written here carries codes, counts, paths,
+the ids the server minted and its own clock — a room code, a round's id, a
+fault, a reason, a timestamp, a duration — never a nickname, an answer or a
+search the user typed: a fault's path drops its query (`failed` in
+`deezer-client.ts`). `legal.storage.logs` states this; a log that needs more
 changes the page first.

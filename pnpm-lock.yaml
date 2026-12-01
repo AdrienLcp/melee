@@ -326,6 +326,9 @@ importers:
 
   apps/server:
     dependencies:
+      '@adrienlcp/i18n':
+        specifier: ^0.7.0
+        version: 0.7.0
       '@adrienlcp/result':
         specifier: ^0.1.1
         version: 0.1.1

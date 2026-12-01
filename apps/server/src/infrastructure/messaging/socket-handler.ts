@@ -80,6 +80,7 @@ import {
   votePetitBacRow,
   writePetitBacLine
 } from '@/domain/round/petit-bac-round'
+import { countRefusal } from '@/domain/round/round-refusals'
 import {
   applyVerdict,
   clearLockouts,
@@ -269,6 +270,7 @@ const introduce = ({
 
   const sessionId = message.sessionId ?? newSessionId()
   const hostWasConnected = isHostConnected(engine)
+  const hostLeftAt = engine.room.hostLeftAt
   const seated =
     message.role === 'host'
       ? seatHost({ engine, hostWasConnected, message, outbound, sessionId, ws })
@@ -297,6 +299,13 @@ const introduce = ({
     ...roomLogFields(engine.room),
     role: seated.role
   })
+
+  if (seated.role === 'host' && !hostWasConnected && hostLeftAt !== null) {
+    logger.info('Host came back', {
+      ...roomLogFields(engine.room),
+      awayMs: engine.now() - hostLeftAt
+    })
+  }
 
   return seated
 }
@@ -1816,12 +1825,10 @@ const pause = (
   outbound: Outbound,
   engine: RoomEngine
 ): void => {
-  const paused = pauseRound({
-    isPaused,
-    now: engine.now(),
-    room: engine.room,
-    roundId
-  })
+  const now = engine.now()
+  const wasPaused = engine.room.round?.isPaused === true
+  const heldSince = engine.room.round?.heldSince ?? null
+  const paused = pauseRound({ isPaused, now, room: engine.room, roundId })
 
   if (paused.status === 'failure') {
     sendError(outbound, {
@@ -1831,6 +1838,18 @@ const pause = (
     })
 
     return
+  }
+
+  // A second press of the same switch changed nothing, and says nothing.
+  if (isPaused && !wasPaused) {
+    logger.info('Host paused the round', roomLogFields(engine.room))
+  }
+
+  if (!isPaused && wasPaused) {
+    logger.info('Host resumed the round', {
+      ...roomLogFields(engine.room),
+      heldMs: heldSince === null ? null : now - heldSince
+    })
   }
 
   publishRoom(engine)
@@ -2607,6 +2626,7 @@ const leave = (engine: RoomEngine, connection: Connection): void => {
   if (connection.role === 'host' && !isHostConnected(engine)) {
     holdRoundWhileHostIsAway(engine)
     markHostAway(room, now)
+    logger.info('Host left the room', roomLogFields(room))
   }
 
   publishRoom(engine)
@@ -2716,12 +2736,28 @@ export const receiveFrame = ({
     active: joined.connection,
     engine: joined.engine,
     message,
-    outbound: socket,
+    outbound: countingRefusals(socket, joined.engine),
     ws: socket
   })
 
   return joined
 }
+
+/**
+ * The frame's own socket, telling the round each refusal it is answered. The
+ * count is committed with no broadcast: a refused press changes nothing a
+ * screen draws, and a held room may be evicted before anything else is kept.
+ */
+const countingRefusals = (socket: Socket, engine: RoomEngine): Outbound => ({
+  onRefusal: (code) => {
+    if (countRefusal(engine.room, code)) {
+      commitRoom(engine)
+    }
+  },
+  send: (payload) => {
+    socket.send(payload)
+  }
+})
 
 export const closeSocket = (joined: JoinedSocket | null): void => {
   if (joined !== null) {

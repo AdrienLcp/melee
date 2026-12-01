@@ -12,6 +12,7 @@ import type { ChallengeLabels } from '@melee/protocol/challenge'
 import type { LeanAnswer } from '@melee/protocol/client-message'
 import type { CountryCode } from '@melee/protocol/country-code'
 import type { Deck, OwnLines } from '@melee/protocol/deck'
+import type { ProtocolErrorCode } from '@melee/protocol/error-code'
 import type { EstimateQuestion, SentEstimate } from '@melee/protocol/estimate'
 import type {
   FiveCluesLadder,
@@ -366,6 +367,15 @@ export type StampedPress = {
   playerId: PlayerId
 }
 
+/**
+ * The refusals that change what a seat sees while a round plays: the room
+ * held, or a seat that arrived after the round's start.
+ */
+export type SeatRefusal = Extract<
+  ProtocolErrorCode,
+  'host_away' | 'joined_mid_round' | 'room_paused'
+>
+
 export type Round = {
   activeBuzz: {
     atServerTime: number
@@ -674,6 +684,13 @@ export type Round = {
    * buzzer — still winds it, and nothing ever reads the total.
    */
   elapsedMs: number
+  /**
+   * Server time the round was held from — `host.pause`, or the last console
+   * going — and `null` while nothing holds it. The first hold stamps it and
+   * the resume that lets the round go clears it, taking that long out of
+   * everything measured from `startsAt`.
+   */
+  heldSince: number | null
   id: RoundId
   index: number
   /**
@@ -682,6 +699,11 @@ export type Round = {
    * of a pause it asked for.
    */
   isPaused: boolean
+  /**
+   * Whether the reveal's log line is written. On the round rather than beside
+   * it, so an object woken after the reveal does not write a second.
+   */
+  isRevealLogged: boolean
   /** The line-up entry the round was opened from — see `RoundView['lineUpAt']`. */
   lineUpAt: number | null
   lockedOutPlayerIds: Set<PlayerId>
@@ -703,8 +725,19 @@ export type Round = {
   openedWithPlayerIds: RoundRoster
   /** The room's `paysForSpeed` as the round opened, so turning it mid-round decides the next one. */
   paysForSpeed: boolean
+  /**
+   * How many of each `SeatRefusal` the round answered before its reveal, kept
+   * for the one log line the reveal writes rather than logged a press at a
+   * time.
+   */
+  refusals: Record<SeatRefusal, number>
   revealed: boolean
   /** Server time the round last started or resumed running; `null` while paused. */
   runningSince: number | null
+  /**
+   * When the round's clip, count or wait starts. A round held while it plays
+   * is the same round started that much later, so a resume moves this on by
+   * the hold — see `takeHoldOutOfRound`.
+   */
   startsAt: number | null
 }

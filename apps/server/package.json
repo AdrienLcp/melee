@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@adrienlcp/i18n": "^0.7.0",
     "@adrienlcp/result": "^0.1.1",
     "@hono/zod-validator": "^0.9.1",
     "@melee/core": "workspace:*",

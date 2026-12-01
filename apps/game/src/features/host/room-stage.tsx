@@ -262,6 +262,7 @@ const PhaseStage: React.FC<RoomStageProps> = ({
           onPress={(roundId) =>
             controls?.send({ roundId, type: 'player.buzz' }) ?? false
           }
+          refusal={controls?.lastRefusal ?? null}
           round={round}
           youId={youId}
         />

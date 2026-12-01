@@ -1,5 +1,7 @@
 # Read by Cloudflare's asset server, which matches the request rather than the
-# file served, so the SPA fallback answering a room's address is covered too.
+# file served. The Worker answers a room's address itself and sets this header
+# on what it serves (shell-document.ts in apps/server): these rules are the
+# floor under it, for an address the asset server would still answer.
 # A room's screens last one evening and carry a code shared by hand. The match
 # is case-sensitive, and the QR code encodes its link in upper case.
 /host/*

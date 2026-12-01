@@ -206,6 +206,44 @@ for `LIVE_ROOM_STALE_MS`.
 ## Log lines
 
 `logger` lines about a room carry `code`, `game` and `phase`
-(`roomLogFields`), and `role` where a socket is known. They are searchable
-in Workers Logs for three days; never put a nickname, an answer or a raw frame
-in one (`logger.ts`).
+(`roomLogFields`), `roundId` and `roundIndex` while the room holds a round —
+from its countdown to the end of its reveal, never in the lobby or on the
+final board — and `role` where a socket is known. One evening reads as one thread: filter on `code`, then on `roundId`.
+They are searchable in Workers Logs for three days; never put a nickname, an
+answer, typed text or a raw frame in one (`logger.ts`).
+
+What a round and a hold write, each an `info` line beside the fields above:
+
+| Message                  | Written when                                                                      | Fields of its own                      |
+| ------------------------ | --------------------------------------------------------------------------------- | -------------------------------------- |
+| `Round opened`           | a round opens, whichever path opened it (`beginRound`); `phase` is `countdown`    | `startsAt`, and what was dealt (below) |
+| `Round revealed`         | the round's reveal is first published (`publishRoom`), once a round               | `ranMs`, `refusals`                    |
+| `Round dropped`          | a round left before its reveal — a game changed or ended under it (`publishRoom`) | `ranMs`, `refusals`                    |
+| `Host paused the round`  | `host.pause` takes hold; a second press of the same switch writes nothing         | —                                      |
+| `Host resumed the round` | `host.pause` lets go                                                              | `heldMs`                               |
+| `Host left the room`     | the last console's socket closes, a round on screen or not                        | —                                      |
+| `Host came back`         | a console joins a room that had lost its last one; never for the first to arrive  | `awayMs`                               |
+
+- **What was dealt** (`dealtLogFields`) is an id or a number, never an
+  answer's words: `contentId` for a blind test (the track's id) and a quiz
+  (the question's), `targetSeconds` for Inner clock, `flipDelayMs` for the
+  reflex race, nothing for the other games. A blind test adds `poolSize`,
+  the tracks left in the room's pool once this one is drawn. The lists that
+  failed while the pool was refilled are on the line written just before,
+  `Drew a track past failing catalogue paths`, which has no `roundId` yet.
+- **`startsAt`** is the round's as it opened. A hold while the round plays
+  moves the round's own on by the hold (`takeHoldOutOfRound`), so a count or
+  a reaction read off a later view is measured from `startsAt` plus every
+  `heldMs` and `awayMs` that followed.
+- **`ranMs`** is the round's own clock at its reveal, holds left out.
+- **`refusals`** counts the three refusals that change what a seat sees —
+  `host_away`, `room_paused`, `joined_mid_round` — sent while the round
+  played, `{ host_away: 0, joined_mid_round: 1, room_paused: 3 }`. They are
+  counted on the round (`countRefusal`) and written once rather than a line
+  a press; a refusal after the reveal is not counted, and a round dropped
+  before its reveal (`host.changeGame`, a game ended mid-round) writes no
+  line.
+- **`heldMs`** runs from the first hold the round was under — a console that
+  left a round already paused started none — and **`awayMs`** from the last
+  console's socket closing. A console back in a round its host paused writes
+  `Host came back` and the round stays held until `Host resumed the round`.

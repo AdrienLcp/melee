@@ -34,6 +34,21 @@ export const MCP_ROUTE = '/mcp'
  */
 export const EVENING_PAGE_ROUTE = '/:locale/evening'
 
+/**
+ * The first segment of every page whose address names no language: a room's
+ * screens, the two ends of pairing a wall, the back office. The app routes
+ * them, and the Worker serves their document in the language the request asks
+ * for, so both ends read this one list.
+ */
+export const LOCALE_FREE_PAGES = [
+  'admin',
+  'host',
+  'invite',
+  'pair',
+  'play',
+  'wall'
+] as const
+
 type RouteParam<TRoute extends string> =
   TRoute extends `${string}:${infer Param}/${infer Rest}`
     ? Param | RouteParam<Rest>

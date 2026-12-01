@@ -6,6 +6,7 @@ import { drawPlayableNumbers } from '@melee/core/makenumber/playable-draw'
 import { generateHostToken } from '@melee/core/room/host-token'
 
 import { newRoom } from '@/domain/room/new-room'
+import type { Round } from '@/domain/room/room'
 import { joinAsPlayer } from '@/domain/room/room-service'
 
 import {
@@ -17,7 +18,10 @@ import {
   closeRound,
   controlClip,
   elapsedRoundMs,
+  flipsAtOf,
+  holdRoundClock,
   openRound,
+  pauseRound,
   registerLean,
   remainingRoundMs,
   resumeRoundClock,
@@ -25,6 +29,7 @@ import {
   startRoundClock,
   TRACK_DRAW_LEAD_MS
 } from './round-service'
+import { hidesAtOf } from './swatch-round'
 
 const OPENED_AT = 1_000_000
 const COUNTDOWN_MS = 3_000
@@ -202,6 +207,110 @@ describe('resumeRoundClock', () => {
     expect(room.round && elapsedRoundMs(room.round, backAt)).toBe(
       RESTARTED_AFTER_MS
     )
+  })
+})
+
+describe('a round held while it plays', () => {
+  const PLAYING_AT = OPENED_AT + COUNTDOWN_MS
+  const HELD_AT = PLAYING_AT + 1_000
+  const HELD_MS = 10_000
+  const FLIP_DELAY_MS = 4_000
+  const SHOW_MS = 3_000
+
+  const playingRound = (content: Round['content']) => {
+    const room = newRoom({
+      code: 'ABCD',
+      games: ['buzzer'],
+      hostToken: generateHostToken(),
+      locale: 'fr',
+      now: OPENED_AT
+    })
+
+    room.settings.countdownMs = COUNTDOWN_MS
+
+    const round = openRound({ content, id: 'round-1', now: OPENED_AT, room })
+
+    startRoundClock({ now: PLAYING_AT, room, roundId: 'round-1' })
+
+    return { room, round }
+  }
+
+  const reflexHeat = () =>
+    playingRound({ flipDelayMs: FLIP_DELAY_MS, kind: 'reflex', presses: [] })
+
+  it('[clock] starts that much later, and flips that much later, once the console is back', () => {
+    const { room, round } = reflexHeat()
+
+    holdRoundClock(room, HELD_AT)
+
+    expect(flipsAtOf(round)).toBe(PLAYING_AT + FLIP_DELAY_MS)
+
+    resumeRoundClock(room, HELD_AT + HELD_MS)
+
+    expect(round.startsAt).toBe(PLAYING_AT + HELD_MS)
+    expect(flipsAtOf(round)).toBe(PLAYING_AT + FLIP_DELAY_MS + HELD_MS)
+    expect(elapsedRoundMs(round, HELD_AT + HELD_MS)).toBe(HELD_AT - PLAYING_AT)
+  })
+
+  it('[clock] gives a colour the showing a pause took from it', () => {
+    const { room, round } = playingRound({
+      colour: '#3a7bd5',
+      kind: 'swatch',
+      sent: [],
+      showMs: SHOW_MS
+    })
+
+    pauseRound({ isPaused: true, now: HELD_AT, room, roundId: 'round-1' })
+    pauseRound({
+      isPaused: false,
+      now: HELD_AT + HELD_MS,
+      room,
+      roundId: 'round-1'
+    })
+
+    expect(hidesAtOf(round)).toBe(PLAYING_AT + SHOW_MS + HELD_MS)
+  })
+
+  it('[clock] counts one hold, from the pause, when the console leaves a round already paused', () => {
+    const { room, round } = reflexHeat()
+    const LEFT_AFTER_MS = 2_000
+    const BACK_AFTER_MS = 5_000
+
+    pauseRound({ isPaused: true, now: HELD_AT, room, roundId: 'round-1' })
+    holdRoundClock(room, HELD_AT + LEFT_AFTER_MS)
+    resumeRoundClock(room, HELD_AT + BACK_AFTER_MS)
+
+    expect(round.startsAt).toBe(PLAYING_AT)
+
+    pauseRound({
+      isPaused: false,
+      now: HELD_AT + HELD_MS,
+      room,
+      roundId: 'round-1'
+    })
+
+    expect(round.startsAt).toBe(PLAYING_AT + HELD_MS)
+  })
+
+  it('[clock] leaves the start where it was when nothing held the round', () => {
+    const { room, round } = reflexHeat()
+
+    resumeRoundClock(room, HELD_AT + HELD_MS)
+
+    expect(round.startsAt).toBe(PLAYING_AT)
+  })
+
+  it('[clock] takes a second hold out as well as the first', () => {
+    const { room, round } = reflexHeat()
+    const SECOND_HELD_AT = HELD_AT + HELD_MS + 500
+    const SECOND_HELD_MS = 3_000
+
+    holdRoundClock(room, HELD_AT)
+    resumeRoundClock(room, HELD_AT + HELD_MS)
+    holdRoundClock(room, SECOND_HELD_AT)
+    resumeRoundClock(room, SECOND_HELD_AT + SECOND_HELD_MS)
+
+    expect(round.startsAt).toBe(PLAYING_AT + HELD_MS + SECOND_HELD_MS)
   })
 })
 

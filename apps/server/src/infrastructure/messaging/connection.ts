@@ -1,3 +1,4 @@
+import type { ProtocolErrorCode } from '@melee/protocol/error-code'
 import type { PlayerId, SessionId } from '@melee/protocol/identifiers'
 
 /**
@@ -6,6 +7,12 @@ import type { PlayerId, SessionId } from '@melee/protocol/identifiers'
  * can still be sent an error.
  */
 export type Outbound = {
+  /**
+   * Told the code of each error sent through it. Set on the socket a room
+   * frame arrived on, where the round counts the refusals it answers; every
+   * other outbound leaves it out.
+   */
+  onRefusal?: (code: ProtocolErrorCode) => void
   send: (payload: string) => void
 }
 

@@ -18,6 +18,7 @@ import type { Room } from '@/domain/room/room'
 import {
   withClipSpan,
   withHoldFields,
+  withHoldRecord,
   withLocalizedFiveClues,
   withLocalizedQuiz
 } from '@/domain/room/stored-round'
@@ -153,7 +154,9 @@ export class RoomObject extends DurableObject<Env> {
           stored.round === null
             ? null
             : withLocalizedFiveClues(
-                withLocalizedQuiz(withClipSpan(withHoldFields(stored.round)))
+                withLocalizedQuiz(
+                  withClipSpan(withHoldRecord(withHoldFields(stored.round)))
+                )
               ),
         trackHistory: stored.trackHistory ?? NOTHING_HEARD
       })

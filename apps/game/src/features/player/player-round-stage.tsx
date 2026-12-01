@@ -569,7 +569,9 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
     const closesInMs = currentDeadline({ clock, view })?.remainingMs ?? null
 
     if (round.content.kind === 'innerclock') {
-      return <InnerclockPress onPress={onBuzz} round={round} />
+      return (
+        <InnerclockPress onPress={onBuzz} refusal={refusal} round={round} />
+      )
     }
 
     if (round.content.kind === 'lights') {

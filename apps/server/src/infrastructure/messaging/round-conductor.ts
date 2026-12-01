@@ -85,7 +85,10 @@ import {
 } from '@/domain/round/track-pool'
 import { newRoundId } from '@/infrastructure/ids'
 import { logger } from '@/infrastructure/logging/logger'
-import { roomLogFields } from '@/infrastructure/logging/room-log-fields'
+import {
+  dealtLogFields,
+  roomLogFields
+} from '@/infrastructure/logging/room-log-fields'
 import { countryShapeOf } from '@/infrastructure/map/world-atlas'
 import { isOutage, NOTHING_PLAYABLE } from '@/infrastructure/music/music-source'
 import {
@@ -359,17 +362,46 @@ const dealNextEntryIfUndrawn = (engine: RoomEngine): void => {
  */
 export const beginRound = async (
   engine: RoomEngine,
+  press: RoundPress = {}
+): Promise<void> => {
+  const { room } = engine
+  const previousRoundId = room.round?.id ?? null
+
+  await dealAndOpenRound(engine, press)
+
+  const round = room.round
+
+  // One line whichever game opened it, and none for a press that opened
+  // nothing: a refusal, a draw that failed, a room closed meanwhile.
+  if (engine.isClosed || round === null || round.id === previousRoundId) {
+    return
+  }
+
+  logger.info('Round opened', {
+    ...roomLogFields(room),
+    startsAt: round.startsAt,
+    ...dealtLogFields(round.content),
+    ...(round.content.kind === 'blindtest'
+      ? { poolSize: room.trackPool.length }
+      : {})
+  })
+}
+
+type RoundPress = {
+  challenge?: ChallengePick
+  heldUntil?: number | null
+  innerclockTargetSeconds?: number
+  slateKeys?: readonly (string | null)[]
+}
+
+const dealAndOpenRound = async (
+  engine: RoomEngine,
   {
     challenge = {},
     heldUntil = null,
     innerclockTargetSeconds,
     slateKeys = []
-  }: {
-    challenge?: ChallengePick
-    heldUntil?: number | null
-    innerclockTargetSeconds?: number
-    slateKeys?: readonly (string | null)[]
-  } = {}
+  }: RoundPress
 ): Promise<void> => {
   const { room } = engine
   const startsAtOf = (now: number): number | undefined =>

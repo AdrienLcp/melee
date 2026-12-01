@@ -8,6 +8,8 @@ import {
 import { clipSpanFor } from '@melee/core/blindtest/clip-audio'
 import type { QuestionAnswer } from '@melee/core/quiz/question-answer'
 
+import { noRefusals } from '@/domain/round/round-refusals'
+
 import type { Round } from './room'
 
 type HoldFields = Pick<
@@ -28,6 +30,23 @@ export const withHoldFields = <T extends Pick<Round, 'advancesAt'>>(
   isHoldWaived: round.isHoldWaived ?? false,
   isReadyHold: round.isReadyHold ?? false,
   settingHoldEndsAt: round.settingHoldEndsAt ?? round.advancesAt
+})
+
+type HoldRecord = Pick<Round, 'heldSince' | 'isRevealLogged' | 'refusals'>
+
+/**
+ * A round stored before a hold was timed and its refusals counted. A hold it
+ * is under is taken as starting nowhere — its length is not known, so nothing
+ * is taken out of a count for it — and a reveal already up has written
+ * whatever line it was going to.
+ */
+export const withHoldRecord = <T extends Pick<Round, 'revealed'>>(
+  round: T & Partial<HoldRecord>
+): T & HoldRecord => ({
+  ...round,
+  heldSince: round.heldSince ?? null,
+  isRevealLogged: round.isRevealLogged ?? round.revealed,
+  refusals: round.refusals ?? noRefusals()
 })
 
 type BlindtestContent = Extract<Round['content'], { kind: 'blindtest' }>

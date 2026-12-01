@@ -1,12 +1,18 @@
 import type { RoundId } from '@melee/protocol/identifiers'
 
-import type { Room } from '@/domain/room/room'
+import type { Room, Round } from '@/domain/room/room'
 import {
   earliestDeadline,
   type RoomDeadline,
   roomDeadlines
 } from '@/domain/room/room-deadlines'
-import { settleReadyHold, settleTableStart } from '@/domain/round/round-service'
+import {
+  elapsedRoundMs,
+  settleReadyHold,
+  settleTableStart
+} from '@/domain/round/round-service'
+import { logger } from '@/infrastructure/logging/logger'
+import { roomLogFields } from '@/infrastructure/logging/room-log-fields'
 import {
   liveRoomFactsOf,
   liveRoomRowToWrite,
@@ -57,6 +63,12 @@ export type RoomEngine = RoomPorts & {
   liveRoomWritten: WrittenLiveRoom | null
   room: Room
   /**
+   * The round the last publish saw, so one dropped before its reveal — a game
+   * changed or ended under it — still writes its line. Not persisted: a woken
+   * object starts from the round it stored.
+   */
+  roundOnWatch: Round | null
+  /**
    * The sound check last handed to the speaking wall, whose report alone is
    * kept. Not persisted: a sample lasts seconds, and a woken object asks again.
    */
@@ -70,6 +82,7 @@ export const createRoomEngine = (room: Room, ports: RoomPorts): RoomEngine => ({
   isDrawing: false,
   liveRoomWritten: null,
   room,
+  roundOnWatch: room.round,
   soundCheckSent: null
 })
 
@@ -114,6 +127,53 @@ export const commitRoom = (engine: RoomEngine): void => {
 }
 
 /**
+ * A round's one line as it reveals, with what it refused meanwhile. Written
+ * here because every path to a reveal ends in `publishRoom`, and before the
+ * commit, which keeps the mark that it is written.
+ */
+const logRevealOnce = (engine: RoomEngine): void => {
+  const round = engine.room.round
+
+  if (round === null || !round.revealed || round.isRevealLogged) {
+    return
+  }
+
+  round.isRevealLogged = true
+  logger.info('Round revealed', {
+    ...roomLogFields(engine.room),
+    ranMs: elapsedRoundMs(round, engine.now()),
+    refusals: { ...round.refusals }
+  })
+}
+
+/**
+ * The line of a round that left before its reveal, which `logRevealOnce`
+ * never reaches: its refusals would otherwise go unsaid.
+ */
+const logDropOnce = (engine: RoomEngine): void => {
+  const watched = engine.roundOnWatch
+
+  engine.roundOnWatch = engine.room.round
+
+  if (
+    watched === null ||
+    watched === engine.room.round ||
+    watched.isRevealLogged
+  ) {
+    return
+  }
+
+  watched.isRevealLogged = true
+  logger.info('Round dropped', {
+    ...roomLogFields(engine.room),
+    ranMs: elapsedRoundMs(watched, engine.now()),
+    refusals: { ...watched.refusals },
+    roundId: watched.id,
+    roundIndex: watched.index
+  })
+}
+
+/**
  * Where every state change ends: the room is kept, then each socket is sent its
  * view. In that order because a Durable Object holds a frame back only behind a
  * write already issued — sent first, a view could reach a screen and the room
@@ -132,6 +192,8 @@ export const publishRoom = (engine: RoomEngine): void => {
   settleReadyHold(settling)
   settleTableStart(settling)
   electSpeakerWall(engine)
+  logDropOnce(engine)
+  logRevealOnce(engine)
   commitRoom(engine)
   broadcastRoom(engine)
 }

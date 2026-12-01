@@ -63,7 +63,7 @@ export const drawPlayableTrack = async ({
 
     faults.push(...refilled.data)
 
-    const candidate = pickRandom(room.trackPool)
+    const candidate = answerDrawnFrom(room)
 
     if (candidate === null) {
       return Result.failure({ ...NOTHING_PLAYABLE, faults })
@@ -95,6 +95,19 @@ export const drawPlayableTrack = async ({
 
   return Result.failure({ ...NOTHING_PLAYABLE, faults })
 }
+
+/**
+ * A work the evening has not shown as a decoy first. A table that read a
+ * title among four picks and hears it as the answer rounds later says it had
+ * the same song again: drawn from the whole pool, nine seventies evenings in
+ * ten of twelve rounds did, measured 1 December 2026.
+ */
+const answerDrawnFrom = (room: Room) =>
+  pickRandom(
+    room.trackPool.filter(
+      (track) => !room.trackHistory.decoyWorks.has(workOf(track))
+    )
+  ) ?? pickRandom(room.trackPool)
 
 /**
  * What a round whose clip would not load opens on instead. A preview URL is

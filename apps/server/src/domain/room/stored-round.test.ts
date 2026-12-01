@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   withClipSpan,
   withHoldFields,
+  withHoldRecord,
   withLocalizedFiveClues,
   withLocalizedQuiz
 } from './stored-round'
@@ -26,6 +27,32 @@ describe('a round stored before the ready hold', () => {
     }
 
     expect(withHoldFields(current)).toEqual(current)
+  })
+})
+
+describe('a round stored before a hold was timed', () => {
+  it('[stored] reads as held from nowhere, with nothing refused and its reveal still to log', () => {
+    expect(withHoldRecord({ revealed: false })).toEqual({
+      heldSince: null,
+      isRevealLogged: false,
+      refusals: { host_away: 0, joined_mid_round: 0, room_paused: 0 },
+      revealed: false
+    })
+  })
+
+  it('[stored] writes no line for a reveal that was already up', () => {
+    expect(withHoldRecord({ revealed: true }).isRevealLogged).toBe(true)
+  })
+
+  it('[stored] keeps the record a current round already carries', () => {
+    const current = {
+      heldSince: 42_000,
+      isRevealLogged: false,
+      refusals: { host_away: 1, joined_mid_round: 0, room_paused: 2 },
+      revealed: true
+    }
+
+    expect(withHoldRecord(current)).toEqual(current)
   })
 })
 

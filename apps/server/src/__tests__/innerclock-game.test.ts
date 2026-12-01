@@ -6,7 +6,10 @@ import {
   DEFAULT_ROOM_SETTINGS,
   type RoomSettings
 } from '@melee/protocol/room'
+import { hostServerMessageSchema } from '@melee/protocol/server-message'
+import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
+import { buildCountedBoard } from '@melee/core/innerclock/counted-board'
 import {
   MAX_DRAWN_TARGET_SECONDS,
   MIN_DRAWN_TARGET_SECONDS
@@ -21,6 +24,7 @@ import {
   innerclockRound,
   playerView,
   type RoomHarness,
+  sessionIdOf,
   sleep,
   waitFor
 } from './room-harness'
@@ -106,6 +110,7 @@ const openCountingRound = async (
     aliceId: playerView(alice)?.youId ?? '',
     bob,
     bobId: playerView(bob)?.youId ?? '',
+    code,
     host,
     round,
     startsAt: round.startsAt
@@ -221,6 +226,128 @@ describe('a count nobody judges', () => {
     expect(
       hostView(host)?.round?.awards.some((award) => award.playerId === bobId)
     ).toBe(false)
+  })
+})
+
+describe('a count the room was held in the middle of', () => {
+  /** Ten seconds of the count, which a count of ten paid as twenty pays nothing for. */
+  const HELD_REAL_MS = 10_000 / TIME_WARP
+  const HELD_FROM_REAL_MS = TARGET_REAL_MS * 0.4
+
+  /** Each seat's count as a screen reads it off a revealed view, in real milliseconds. */
+  const countsOn = (
+    view: ReturnType<typeof hostView> | ReturnType<typeof playerView>
+  ): Map<string, number> => {
+    const round = view?.round ?? null
+    const content = innerclockRound(view)
+
+    return new Map(
+      buildCountedBoard({
+        openedWithPlayerIds: round?.openedWithPlayerIds ?? [],
+        presses: content?.revealedPresses ?? [],
+        startsAt: round?.startsAt ?? null,
+        targetSeconds: TARGET_SECONDS
+      }).flatMap((row) =>
+        row.kind === 'counted' ? [[row.playerId, row.countedMs]] : []
+      )
+    )
+  }
+
+  it('[innerclock] takes a pause out of every count, on the score and on the board', async () => {
+    const { alice, aliceId, bob, bobId, host, round, startsAt } =
+      await openCountingRound()
+
+    await untilCounted(startsAt, HELD_FROM_REAL_MS)
+
+    const pausedAt = nowMs()
+
+    host.send({ isPaused: true, roundId: round.id, type: 'host.pause' })
+    await waitFor(() => playerView(alice)?.isPaused === true, 'the pause')
+    await sleep(HELD_REAL_MS)
+
+    const heldMs = nowMs() - pausedAt
+
+    host.send({ isPaused: false, roundId: round.id, type: 'host.pause' })
+    await waitFor(() => playerView(alice)?.isPaused === false, 'the resume')
+    await untilCounted(startsAt + heldMs, TARGET_REAL_MS)
+    alice.send({ roundId: round.id, type: 'player.buzz' })
+    bob.send({ roundId: round.id, type: 'player.buzz' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const counts = countsOn(hostView(host))
+
+    expect(counts.get(aliceId)).toBeLessThan(TARGET_REAL_MS + HELD_REAL_MS / 2)
+    expect(counts.get(bobId)).toBeLessThan(TARGET_REAL_MS + HELD_REAL_MS / 2)
+    expect(counts.get(aliceId)).toBeGreaterThan(TARGET_REAL_MS / 2)
+    expect(countsOn(playerView(bob))).toEqual(counts)
+    expect(scoreOf(host, 'Alice')).toBeGreaterThan(0)
+    expect(scoreOf(host, 'Bob')).toBeGreaterThan(0)
+  })
+
+  it('[innerclock] leaves a count stopped before the pause where it stopped', async () => {
+    const { alice, aliceId, bob, host, round, startsAt } =
+      await openCountingRound()
+
+    await untilCounted(startsAt, TARGET_REAL_MS * 0.9)
+    alice.send({ roundId: round.id, type: 'player.buzz' })
+    await waitFor(
+      () => innerclockRound(playerView(alice))?.hasPressed === true,
+      "Alice's press"
+    )
+    host.send({ isPaused: true, roundId: round.id, type: 'host.pause' })
+    await waitFor(() => playerView(bob)?.isPaused === true, 'the pause')
+    await sleep(HELD_REAL_MS)
+    host.send({ isPaused: false, roundId: round.id, type: 'host.pause' })
+    await waitFor(() => playerView(bob)?.isPaused === false, 'the resume')
+    bob.send({ roundId: round.id, type: 'player.buzz' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const counted = countsOn(hostView(host)).get(aliceId) ?? 0
+
+    expect(scoreOf(host, 'Alice')).toBeGreaterThan(0)
+    expect(counted).toBeGreaterThan(TARGET_REAL_MS * 0.8)
+    expect(counted).toBeLessThan(TARGET_REAL_MS * 1.1)
+  })
+
+  it('[innerclock] takes the console being away out of every count', async () => {
+    const { alice, aliceId, bob, bobId, code, host, round, startsAt } =
+      await openCountingRound()
+
+    await untilCounted(startsAt, HELD_FROM_REAL_MS)
+
+    const leftAt = nowMs()
+
+    host.close()
+    await waitFor(
+      () => playerView(alice)?.isHostConnected === false,
+      'the room to hear the host leave'
+    )
+    await sleep(HELD_REAL_MS)
+
+    const returned = await room.connect(code, hostServerMessageSchema)
+    const heldMs = nowMs() - leftAt
+
+    returned.send({
+      protocolVersion: PROTOCOL_VERSION,
+      role: 'host',
+      sessionId: sessionIdOf(host),
+      type: 'hello'
+    })
+    await waitFor(
+      () => playerView(alice)?.isHostConnected === true,
+      'the host to reclaim the room'
+    )
+    await untilCounted(startsAt + heldMs, TARGET_REAL_MS)
+    alice.send({ roundId: round.id, type: 'player.buzz' })
+    bob.send({ roundId: round.id, type: 'player.buzz' })
+    await waitFor(() => hostView(returned)?.phase === 'revealed', 'the reveal')
+
+    const counts = countsOn(hostView(returned))
+
+    expect(counts.get(aliceId)).toBeLessThan(TARGET_REAL_MS + HELD_REAL_MS / 2)
+    expect(counts.get(bobId)).toBeLessThan(TARGET_REAL_MS + HELD_REAL_MS / 2)
+    expect(scoreOf(returned, 'Alice')).toBeGreaterThan(0)
+    expect(scoreOf(returned, 'Bob')).toBeGreaterThan(0)
   })
 })
 

@@ -9,7 +9,7 @@ import { generateHostToken } from '@melee/core/room/host-token'
 
 import { newRoom } from '@/domain/room/new-room'
 
-import { drawPlayableTrack } from './track-pool'
+import { drawChoices, drawPlayableTrack } from './track-pool'
 
 /**
  * One composer whose whole catalogue is a single work, the shape that served
@@ -78,5 +78,37 @@ describe('an evening of the curated catalogue', () => {
           .map((artist) => artists.filter((one) => one === artist).length)
       )
     ).toBeLessThanOrEqual(2)
+  })
+
+  it('[pool] never opens a round on a track an earlier round offered as a decoy', async () => {
+    const room = newRoom({
+      code: 'ABCD',
+      games: ['blindtest'],
+      hostToken: generateHostToken(),
+      locale: 'en',
+      now: 0
+    })
+    const settings = { ...DEFAULT_BLINDTEST_SETTINGS, source: EVERY_STRAND }
+    const offered = new Set<string>()
+    const answersOfferedBefore: string[] = []
+
+    for (let round = 0; round < 12; round++) {
+      const drawn = await drawPlayableTrack({ room, settings })
+
+      if (drawn.status === 'failure') {
+        throw new Error(`round ${round} found nothing: ${drawn.error.code}`)
+      }
+
+      if (offered.has(drawn.data.track.id)) {
+        answersOfferedBefore.push(drawn.data.track.id)
+      }
+
+      for (const choice of drawChoices({ room, track: drawn.data.track })
+        .choices) {
+        offered.add(choice.id)
+      }
+    }
+
+    expect(answersOfferedBefore).toEqual([])
   })
 })
