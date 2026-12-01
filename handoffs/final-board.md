@@ -73,6 +73,17 @@ longer matches anything.
   with long names, teams, a phone, a 1366×600 console, a television wall.
 - The fit specs live in `e2e/choice-fits.spec.ts:1232-1266,1797,1831`.
 
+## Where it stands (01/12)
+
+Steps 1 and 2 are done and wait on Adrien's pick. The mock-ups live in
+`apps/game/.impeccable/directions/final-board/` (git-ignored): `node
+serve.mjs` serves the index on `http://127.0.0.1:5392/` (`maquette-final-board`
+in `.claude/launch.json`), `today.html` holds today's captures, and
+`dir.html?d=a|b|c` the three directions — A one podium with titles named and no
+figure per game, B standings then a palmarès of _N manches sur 4_, C a screen
+per reader with each game's points. Today's captures come from
+`.playwright-mcp/fb-today.mjs` (`SEATS`, `GAMES`, `TIE`, `SHEET`).
+
 ## Order
 
 1. Screens as they are today, at the sizes above; list what still breaks.
