@@ -8,6 +8,8 @@ import { trackAnswersOf } from '@melee/core/blindtest/track-answers'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { isClockPaid, scoringKey } from '@/presentation/i18n/translation'
 
+import { TrackRule } from './track-rule'
+
 type ScoringRuleProps = {
   className: string
   game: GameSettings
@@ -33,9 +35,7 @@ export const ScoringRule: React.FC<ScoringRuleProps> = ({
 
   if (settings.board.kind === 'track') {
     return (
-      <p className={className}>
-        {translate(`board.setting.strategy.hint.${settings.board.strategy}`)}
-      </p>
+      <TrackRule className={className} paysForSpeed={settings.paysForSpeed} />
     )
   }
 

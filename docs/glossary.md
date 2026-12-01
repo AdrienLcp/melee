@@ -101,16 +101,21 @@ rounded point (`shownPoints`).
 in the lobby). On points the biggest total wins. On a track every pawn walks
 squares at each reveal and its standing is its square: _Case 44_ is a pawn on
 square 44, and _gagne case 100_ is the final board naming the winner's square.
-How far a round walks a pawn is the track's strategy:
+How far a round walks a pawn is one rule for every game and every table
+(`onePointOneCase`, _À la réponse_; `rank` was retired on 01/12/2026):
 
-| Strategy                    | French        | Squares a round walks                                                                                                                                              |
-| --------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `onePointOneCase` (default) | À la réponse  | Perfect answer: 3. Any other: one per whole 30 points of the answer, 1 at least, 2 at most; the round's lone best imperfect answer one more, 2 at most. Nothing: 0 |
-| `rank`                      | Au classement | First of the round 3, second 2, third 1, every later scoring pawn 1                                                                                                |
+| The answer                                                                  | Squares       |
+| --------------------------------------------------------------------------- | ------------- |
+| Perfect                                                                     | 3             |
+| Perfect, and over 0.3 s before the next perfect one (`TRACK_TIE_WINDOW_MS`) | 4             |
+| Short of perfect: one per whole 30 points, 1 at least, 2 at most            | 1–2           |
+| The round's lone best imperfect answer                                      | +1, 2 at most |
+| Nothing                                                                     | 0             |
 
-- The clock's share never walks a pawn: two answers alike walk alike.
-- **Catch-up** (_Coup de pouce au dernier_, off by default): the pawn alone on
-  the rearmost square walks one more on a round it scored in, never level
+- The clock walks that one square and no other: the quickest of two or more
+  perfect answers, and never in a room with `paysForSpeed` off.
+- **Catch-up** (_Coup de pouce au dernier_, **on** by default): the pawn alone
+  on the rearmost square walks one more on a round it scored in, never level
   with or past a better answer.
 - A pawn stops on the last square. A track with no round count and
   `endsAtFinish` ends when a pawn gets there.

@@ -2,7 +2,6 @@ import type React from 'react'
 
 import {
   type BoardSettings,
-  boardStrategySchema,
   DEFAULT_BOARD_LENGTH,
   DEFAULT_BOARD_SETTINGS,
   DEFAULT_TRACK_SETTINGS,
@@ -12,8 +11,8 @@ import {
 } from '@melee/protocol/board'
 import type { RoomSettings } from '@melee/protocol/room'
 
-import { SegmentedControl } from '@/presentation/components/segmented-control'
 import { Switch } from '@/presentation/components/switch'
+import { TrackRule } from '@/presentation/components/track-rule'
 import { useLastShown } from '@/presentation/components/use-last-shown'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -50,7 +49,8 @@ type BoardSetupProps = {
 
 /**
  * What the room plays for — points, or pawns raced round a track, never both —
- * how long the track is and how they walk it: one strip from *Points* to the
+ * how long the track is, the one rule they walk by and the catch-up switch:
+ * one strip from *Points* to the
  * longest track, whatever the teams — without them every seat walks a pawn. A
  * new length keeps the track's rules.
  */
@@ -111,25 +111,9 @@ export const BoardSetup: React.FC<BoardSetupProps> = ({
         inert={!isOnTrack}
       >
         <div className='rules'>
-          <SegmentedControl
-            className='board-strategy'
-            description={translate(
-              `board.setting.strategy.hint.${track.strategy}`
-            )}
-            isDisabled={isDisabled}
-            label={translate('board.setting.strategy.label')}
-            onChange={(next) => {
-              const strategy = boardStrategySchema.safeParse(next)
-
-              if (strategy.success) {
-                changeTrack({ ...track, strategy: strategy.data })
-              }
-            }}
-            options={boardStrategySchema.options.map((strategy) => ({
-              label: translate(`board.setting.strategy.${strategy}`),
-              value: strategy
-            }))}
-            value={track.strategy}
+          <TrackRule
+            className='track-rule'
+            paysForSpeed={settings.paysForSpeed}
           />
           <Switch
             description={translate('board.setting.catchUp.hint')}

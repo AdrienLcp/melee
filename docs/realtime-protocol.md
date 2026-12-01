@@ -490,11 +490,16 @@ see one of them.
   rule for who arrived first.
 
 - **The server walks the pawns.** As a round settles, the strategy named in the
-  setting (`@melee/core/board/`, one file each) turns every team's round result
-  into a number of cases; `advanceOnTrack` stops each pawn on the last case.
-  Cases are counted on the **answer's** share of the round and never the
-  clock's (`answerPointsOf`, the award's `speedBonus` taken out), so two pawns
-  that answered alike walk alike whoever was quicker. **The top step is a
+  setting (`@melee/core/board/`, one file each — `onePointOneCase` alone since
+  `rank` was retired, a stored `rank` read as it) turns every team's round
+  result into a number of cases; `advanceOnTrack` stops each pawn on the last
+  case. Cases are counted on the **answer's** share of the round
+  (`answerPointsOf`, the award's `speedBonus` taken out), and the clock walks
+  one case only: **the first of two or more perfect answers walks a fourth
+  when it arrived more than `TRACK_TIE_WINDOW_MS` (300 ms) before the next**,
+  on the award's `scoredAfterMs` — a team's quickest perfect seat's — so a
+  room that does not pay for speed, whose awards carry no time, never races.
+  **The top step is a
   perfect answer's alone**: every award carries `isPerfect` — it earned the
   whole round before the clock took its share (`isPerfectPay`, the same test
   that lets an answer race the clock) — and `onePointOneCase` walks it three;
@@ -502,14 +507,15 @@ see one of them.
   points), floored, two at most — and one at least once it earned anything,
   the lone best of the round's imperfect answers a case more:
 
-  | The answer                              | Cases         |
-  | --------------------------------------- | ------------- |
-  | perfect — clocked or not, quick or slow | 3             |
-  | 60 points or more short of perfect      | 2             |
-  | 30 to 59                                | 1             |
-  | more than nothing, under 30             | 1             |
-  | nothing                                 | 0             |
-  | the round's lone best imperfect answer  | +1, 2 at most |
+  | The answer                             | Cases         |
+  | -------------------------------------- | ------------- |
+  | perfect, clearly first of two or more  | 4             |
+  | perfect — any other                    | 3             |
+  | 60 points or more short of perfect     | 2             |
+  | 30 to 59                               | 1             |
+  | more than nothing, under 30            | 1             |
+  | nothing                                | 0             |
+  | the round's lone best imperfect answer | +1, 2 at most |
 
   The floor of one and the best's step are what a game whose round is
   rarely paid whole needs: a black square of nine answers pays three found
@@ -521,14 +527,28 @@ see one of them.
   one's 3, and a five-clues find walks 3 on the first clue alone. A team holds
   a perfect answer the way its result adds up (`isTeamRoundPerfect`): under a
   sum when any seat gave one, under a mean only when every seat it opened on
-  did, and as one when its attempt was. `rank` moves the round's pawns 3, 2
-  and 1 cases, and every scoring pawn ranked after them 1, in
-  `byBetterAnswer`'s order — a perfect answer first, then the
-  answer, the clock only between two answers alike; a tie shares the better
-  place and skips the next, and only a pawn whose answer earned something
-  stands on the podium — a round's best answer walks however little the
-  round paid it, and a team waiting for its turn in a set, paid nothing, is
-  never ranked against the one playing.
+  did, and as one when its attempt was.
+
+  **Why one rule, measured** (01/12/2026, 10 000 simulated evenings per rule
+  on a 40-case track, tables of 2 to 24, one strong seat at 0.9 among 0.5,
+  everyone at 0.7, a child at 0.3 among 0.7, right-or-wrong and graded
+  games). No rule changed who wins — the strong seat took 92–100 % under
+  each — nor the lead relative to the track: after ten rounds at two seats
+  the leader was ahead by 19–22 % of its own walk under all four. What they
+  changed is the evening's length. This rule ends one in 15 to 21 rounds at
+  every table; `rank` took 15 at two seats and 37 at twenty-four, and the
+  rule of _cases by the number of right answers_ (1–0 for right against
+  wrong at two seats, 2–1 for two right) 37 rounds at two for the same lead
+  in cases a third the size. Catch-up is the one lever that shrank the lead
+  without stretching the evening — at two seats of 0.7, 19 % → 15 %, the
+  round-10 leader caught 14 % → 21 % of the time, a child finishing at 57 %
+  of the winner's walk instead of 50 % — so it is on by default. The quickest
+  perfect answer's case left the balance as it was (the lead 19 % → 19 %).
+
+  The window is the spread of arrival two presses made together can show: a
+  wired link to the edge measured 18–26 ms a round trip (p99), 66 at worst,
+  and a phone's bad seconds on 4G run several times that; 300 ms covers them
+  and is under what a table can tell apart.
 - **Catch-up is the track's, not a strategy's.** With `catchUp` on,
   `advanceOnTrack` gives one case more to a pawn standing _alone_ on the
   rearmost case, on a round it scored in — a pawn whose answer walked nought
@@ -536,7 +556,7 @@ see one of them.
   answer beat it**: a better answer always walks further. A pawn that
   answered alike may be passed, which is what catch-up is for. Two pawns level
   at the back are a race, not a team left behind. The field defaults to
-  `false`, so a track stored by a host before it existed still parses.
+  `true`, a track stored by a host before it existed included.
 - **A reveal ranks the round on the answer, never on the squares.** The
   finish stops a perfect answer one case from home at +1, beside a near one
   that walked +1 honestly, so `roundScorers` orders a track's round by

@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-import { type BoardStrategy, POINTS_PER_CASE } from '@melee/protocol/board'
+import {
+  type BoardStrategy,
+  POINTS_PER_CASE,
+  TRACK_TIE_WINDOW_MS
+} from '@melee/protocol/board'
 
 import { pointsForCells } from '../blacksquare/sheet-pay'
-import { advanceOnTrack } from './board-strategy'
+import { advanceOnTrack, type PawnRoundResult } from './board-strategy'
 
 const LENGTH = 12
 
@@ -96,9 +100,16 @@ describe('board strategy', () => {
           isPerfect: false,
           pawnId: 'quick',
           points: answer + 0.1 * POINTS_PER_CASE,
+          scoredAfterMs: null,
           speedBonus: 0.1 * POINTS_PER_CASE
         },
-        { isPerfect: false, pawnId: 'slow', points: answer, speedBonus: 0 }
+        {
+          isPerfect: false,
+          pawnId: 'slow',
+          points: answer,
+          scoredAfterMs: null,
+          speedBonus: 0
+        }
       ],
       strategy: 'onePointOneCase'
     })
@@ -106,6 +117,49 @@ describe('board strategy', () => {
     expect(progress.moves).toEqual([
       { cases: 1, pawnId: 'quick' },
       { cases: 1, pawnId: 'slow' }
+    ])
+  })
+
+  it('[board] walks the clearly quickest of two perfect answers a case further', () => {
+    const perfect = (pawnId: string, scoredAfterMs: number | null) => ({
+      isPerfect: true,
+      pawnId,
+      points: 3 * POINTS_PER_CASE,
+      scoredAfterMs,
+      speedBonus: 0
+    })
+    const walk = (results: PawnRoundResult[]) =>
+      advanceOnTrack({
+        catchUp: false,
+        length: LENGTH,
+        positions: new Map(),
+        results,
+        strategy: 'onePointOneCase'
+      }).moves.map((move) => move.cases)
+    const wrong = {
+      isPerfect: false,
+      pawnId: 'wrong',
+      points: 0,
+      scoredAfterMs: null,
+      speedBonus: 0
+    }
+
+    expect(
+      walk([
+        perfect('slow', 4_000 + TRACK_TIE_WINDOW_MS + 1),
+        perfect('quick', 4_000),
+        wrong
+      ])
+    ).toEqual([3, 4, 0])
+    expect(
+      walk([
+        perfect('slow', 4_000 + TRACK_TIE_WINDOW_MS),
+        perfect('quick', 4_000)
+      ])
+    ).toEqual([3, 3])
+    expect(walk([perfect('alone', 4_000), wrong])).toEqual([3, 0])
+    expect(walk([perfect('family', null), perfect('table', null)])).toEqual([
+      3, 3
     ])
   })
 
@@ -119,6 +173,7 @@ describe('board strategy', () => {
           isPerfect: true,
           pawnId: 'blue',
           points: 3 * POINTS_PER_CASE,
+          scoredAfterMs: null,
           speedBonus: 0
         }
       ],
@@ -142,6 +197,7 @@ describe('board strategy', () => {
           isPerfect: true,
           pawnId: 'blue',
           points: 3 * POINTS_PER_CASE,
+          scoredAfterMs: null,
           speedBonus: 0
         }
       ],
@@ -149,119 +205,6 @@ describe('board strategy', () => {
     })
 
     expect(progress.isOver).toBe(false)
-  })
-
-  it('[board] ranks the same evening 3, 2 and 1 cases a round', () => {
-    expect(play({ rounds: EVENING, strategy: 'rank' })).toEqual([
-      { isOver: false, positions: { blue: 2, green: 0, red: 3 } },
-      { isOver: false, positions: { blue: 5, green: 1, red: 5 } },
-      { isOver: false, positions: { blue: 8, green: 3, red: 5 } },
-      { isOver: false, positions: { blue: 8, green: 6, red: 7 } },
-      { isOver: false, positions: { blue: 10, green: 7, red: 10 } },
-      { isOver: true, positions: { blue: 12, green: 10, red: 12 } }
-    ])
-  })
-
-  it('[board] shares the better place on a tie, skips the next and walks the pawns past the podium one case', () => {
-    const progress = advanceOnTrack({
-      catchUp: false,
-      length: LENGTH,
-      positions: new Map(),
-      results: [
-        {
-          isPerfect: false,
-          pawnId: 'blue',
-          points: 2 * POINTS_PER_CASE,
-          speedBonus: 0
-        },
-        {
-          isPerfect: false,
-          pawnId: 'red',
-          points: 2 * POINTS_PER_CASE,
-          speedBonus: 0
-        },
-        {
-          isPerfect: false,
-          pawnId: 'green',
-          points: POINTS_PER_CASE,
-          speedBonus: 0
-        },
-        {
-          isPerfect: false,
-          pawnId: 'gold',
-          points: 0.5 * POINTS_PER_CASE,
-          speedBonus: 0
-        },
-        { isPerfect: false, pawnId: 'pink', points: 0, speedBonus: 0 }
-      ],
-      strategy: 'rank'
-    })
-
-    expect(progress.moves).toEqual([
-      { cases: 3, pawnId: 'blue' },
-      { cases: 3, pawnId: 'red' },
-      { cases: 1, pawnId: 'green' },
-      { cases: 1, pawnId: 'gold' },
-      { cases: 0, pawnId: 'pink' }
-    ])
-  })
-
-  it('[board] ranks a turn against nobody, the waiting teams paid nothing', () => {
-    const progress = advanceOnTrack({
-      catchUp: false,
-      length: LENGTH,
-      positions: new Map(),
-      results: [
-        {
-          isPerfect: false,
-          pawnId: 'blue',
-          points: POINTS_PER_CASE,
-          speedBonus: 0
-        },
-        { isPerfect: false, pawnId: 'red', points: 0, speedBonus: 0 }
-      ],
-      strategy: 'rank'
-    })
-
-    expect(progress.moves).toEqual([
-      { cases: 3, pawnId: 'blue' },
-      { cases: 0, pawnId: 'red' }
-    ])
-  })
-
-  it('[board] puts on the podium a pawn whose answer earned less than a case, behind a better one', () => {
-    const progress = advanceOnTrack({
-      catchUp: false,
-      length: LENGTH,
-      positions: new Map(),
-      results: [
-        {
-          isPerfect: false,
-          pawnId: 'right',
-          points: POINTS_PER_CASE,
-          speedBonus: 0
-        },
-        {
-          isPerfect: false,
-          pawnId: 'near',
-          points: POINTS_PER_CASE,
-          speedBonus: 0.1 * POINTS_PER_CASE
-        },
-        {
-          isPerfect: false,
-          pawnId: 'far',
-          points: 0.2 * POINTS_PER_CASE,
-          speedBonus: 0
-        }
-      ],
-      strategy: 'rank'
-    })
-
-    expect(progress.moves).toEqual([
-      { cases: 3, pawnId: 'right' },
-      { cases: 2, pawnId: 'near' },
-      { cases: 1, pawnId: 'far' }
-    ])
   })
 
   it('[board] gives the team alone at the back one case more, never level with a better answer', () => {
@@ -275,14 +218,6 @@ describe('board strategy', () => {
       { isOver: false, positions: { blue: 9, green: 8, red: 10 } },
       { isOver: true, positions: { blue: 12, green: 12, red: 12 } }
     ])
-    expect(play({ catchUp: true, rounds: EVENING, strategy: 'rank' })).toEqual([
-      { isOver: false, positions: { blue: 2, green: 0, red: 3 } },
-      { isOver: false, positions: { blue: 5, green: 1, red: 5 } },
-      { isOver: false, positions: { blue: 8, green: 3, red: 5 } },
-      { isOver: false, positions: { blue: 8, green: 7, red: 7 } },
-      { isOver: false, positions: { blue: 10, green: 8, red: 10 } },
-      { isOver: true, positions: { blue: 12, green: 12, red: 12 } }
-    ])
   })
 
   it('[board] walks both seats of a black square that found three and two of nine, the better further', () => {
@@ -290,7 +225,7 @@ describe('board strategy', () => {
     const sheet = (foundCells: number[]) =>
       pointsForCells({ cellTiers: tiers, foundCells, hitBlackWord: false })
 
-    for (const strategy of ['onePointOneCase', 'rank'] as const) {
+    {
       const progress = advanceOnTrack({
         catchUp: false,
         length: LENGTH,
@@ -300,17 +235,25 @@ describe('board strategy', () => {
             isPerfect: false,
             pawnId: 'three',
             points: sheet([0, 1, 2]),
+            scoredAfterMs: null,
             speedBonus: 0
           },
           {
             isPerfect: false,
             pawnId: 'two',
             points: sheet([0, 1]),
+            scoredAfterMs: null,
             speedBonus: 0
           },
-          { isPerfect: false, pawnId: 'none', points: 0, speedBonus: 0 }
+          {
+            isPerfect: false,
+            pawnId: 'none',
+            points: 0,
+            scoredAfterMs: null,
+            speedBonus: 0
+          }
         ],
-        strategy
+        strategy: 'onePointOneCase'
       })
       const walked = Object.fromEntries(
         progress.moves.map((move) => [move.pawnId, move.cases])

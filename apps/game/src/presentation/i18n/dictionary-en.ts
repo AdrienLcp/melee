@@ -521,6 +521,12 @@ export const EN_DICTIONARY = defineDictionary({
     more: '+{count:number}',
     points: 'On points',
     recentre: 'Back to my square',
+    rule: {
+      answer: 'A right answer moves 3 squares, part of one fewer.',
+      noClock: 'Speed never counts.',
+      quickest:
+        'When several are right, the quickest moves one more if it answered at least 0.3 s before the next.'
+    },
     setting: {
       catchUp: {
         hint: 'Whoever is alone in last place moves one square more on a round they score.',
@@ -536,16 +542,6 @@ export const EN_DICTIONARY = defineDictionary({
       },
       label: 'Play for',
       points: 'Points',
-      strategy: {
-        hint: {
-          onePointOneCase:
-            'A right answer moves 3 squares, part of one fewer. Speed never counts.',
-          rank: 'The round’s best moves 3 squares, the second 2, the rest 1.'
-        },
-        label: 'Pawns move',
-        onePointOneCase: 'By the answer',
-        rank: 'By ranking'
-      },
       /** Under each length on the board's strip, which prints the number alone. */
       unit: 'squares'
     },

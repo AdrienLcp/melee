@@ -4,11 +4,23 @@ import { POINT } from './scoring'
 
 /**
  * The scoring strategies a track can run, each a file of its own in
- * `@melee/core/board/`: a case per `POINTS_PER_CASE` the round paid, or 3, 2 and
- * 1 cases by the round's team ranking, 1 past the podium. The next is a new literal here and a
- * new file there, and nothing else learns its name.
+ * `@melee/core/board/`. One is left: `rank`, 3, 2 and 1 cases by the round's
+ * ranking, was retired because it stretched an evening from 15 rounds at two
+ * seats to 37 at twenty-four, where the answer's own walk holds 15 to 21 at
+ * every table (measured 01/12/2026, `docs/realtime-protocol.md`). The next is
+ * a new literal here and a new file there, and nothing else learns its name.
  */
-export const boardStrategySchema = z.enum(['onePointOneCase', 'rank'])
+export const boardStrategySchema = z.enum(['onePointOneCase'])
+
+/**
+ * How much sooner than the next perfect answer the first must have arrived to
+ * walk a case further. Arrival is stamped on the server, so two presses made
+ * together land apart by the difference of their uplinks: a wired link to the
+ * edge measured 20 ms a round trip, 66 at worst, and a phone on 4G has bad
+ * seconds several times that. Under it the two are level — and a table cannot
+ * tell who was first by less than this anyway.
+ */
+export const TRACK_TIE_WINDOW_MS = 300
 
 /**
  * What one case costs on the track, counted on the answer's share of the round
@@ -34,22 +46,35 @@ const withPointsForOff = (stored: unknown): unknown =>
     : stored
 
 /**
+ * A track stored, or sent by a tab, before `rank` was retired names it, and
+ * walks on the one strategy left rather than lose the host's track.
+ */
+const withoutRetiredStrategy = (stored: unknown): unknown =>
+  typeof stored === 'object' &&
+  stored !== null &&
+  'strategy' in stored &&
+  stored.strategy === 'rank'
+    ? { ...stored, strategy: 'onePointOneCase' }
+    : stored
+
+/**
  * What the table plays for, never both: points, printed on every screen, or a
  * race on a track where only the pawns and their cases show. A room setting,
  * because it is true of every game on the line-up, and independent of the
  * teams: a room in teams walks a pawn per team, a room without a pawn per seat.
  */
 export const boardSettingsSchema = z.preprocess(
-  withPointsForOff,
+  (stored) => withoutRetiredStrategy(withPointsForOff(stored)),
   z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('points') }),
     z.object({
       /**
        * A team alone at the back moves one case more on a round that walks it.
        * Defaulted, because a host's stored track predates it and must not be
-       * thrown away for lacking it.
+       * thrown away for lacking it — and on, because it is the one lever that
+       * shrinks a runaway lead without stretching the evening.
        */
-      catchUp: z.boolean().default(false),
+      catchUp: z.boolean().default(true),
       kind: z.literal('track'),
       /** In cases; the first pawn to reach the last one ends the evening. */
       length: z.number().int().min(MIN_BOARD_LENGTH).max(MAX_BOARD_LENGTH),
@@ -81,7 +106,7 @@ export const DEFAULT_BOARD_LENGTH = 40
 export const DEFAULT_BOARD_SETTINGS: BoardSettings = { kind: 'points' }
 
 export const DEFAULT_TRACK_SETTINGS: TrackSettings = {
-  catchUp: false,
+  catchUp: true,
   kind: 'track',
   length: DEFAULT_BOARD_LENGTH,
   strategy: 'onePointOneCase'

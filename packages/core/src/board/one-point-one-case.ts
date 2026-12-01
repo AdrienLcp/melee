@@ -1,4 +1,4 @@
-import { POINTS_PER_CASE } from '@melee/protocol/board'
+import { POINTS_PER_CASE, TRACK_TIE_WINDOW_MS } from '@melee/protocol/board'
 
 import { answerPointsOf } from './answer-points'
 import type { BoardStrategyRule, PawnRoundResult } from './board-strategy'
@@ -38,8 +38,33 @@ const loneBestImperfect = (
 }
 
 /**
- * A perfect answer walks three cases; any other one a case for every whole
- * `POINTS_PER_CASE` its answer earned, floored, and two at most — so a colour
+ * The first perfect answer, when it reached the server more than
+ * `TRACK_TIE_WINDOW_MS` before the next perfect one, or `null`: a lone perfect
+ * answer has nobody to be quicker than, and two inside the window are level.
+ */
+const clearlyFirstPerfect = (
+  results: readonly PawnRoundResult[]
+): PawnRoundResult | null => {
+  const [first, second] = results
+    .filter((result) => result.isPerfect && result.scoredAfterMs !== null)
+    .toSorted(
+      (left, right) => (left.scoredAfterMs ?? 0) - (right.scoredAfterMs ?? 0)
+    )
+
+  return first !== undefined &&
+    second !== undefined &&
+    (second.scoredAfterMs ?? 0) - (first.scoredAfterMs ?? 0) >
+      TRACK_TIE_WINDOW_MS
+    ? first
+    : null
+}
+
+/**
+ * A perfect answer walks three cases, and the clearly quickest of two or more
+ * a case further — the only case the clock ever walks, a third of what being
+ * right is worth, and none in a room that does not pay for speed. Any other
+ * answer walks a case for every whole `POINTS_PER_CASE` it earned, floored,
+ * and two at most — so a colour
  * a shade off, a pin just short or an order with one pair swapped never lands
  * level with the answer that was right.
  *
@@ -47,15 +72,16 @@ const loneBestImperfect = (
  * imperfect ones a case more: a black square of nine answers pays three found
  * seventeen points, and a round won must never walk nobody.
  *
- * The clock's share is left out, because it would walk one of two pawns that
- * answered alike a case further for being quicker.
+ * The clock's share is otherwise left out: an imperfect answer never races,
+ * and two perfect ones a breath apart walk alike.
  */
 export const onePointOneCase: BoardStrategyRule = (results) => {
   const best = loneBestImperfect(results)
+  const quickest = clearlyFirstPerfect(results)
 
   return results.map((result) => ({
     cases: result.isPerfect
-      ? PERFECT_ANSWER_CASES
+      ? PERFECT_ANSWER_CASES + (result === quickest ? 1 : 0)
       : Math.min(
           IMPERFECT_ANSWER_CASES,
           casesEarned(result) + (result === best ? 1 : 0)

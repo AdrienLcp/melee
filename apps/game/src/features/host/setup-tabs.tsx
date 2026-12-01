@@ -419,8 +419,7 @@ export const TableTab: React.FC<SetupTabsProps> = ({
   const summaries = useSetupSummaries(settings)
   const isInLobby = view.phase === 'lobby'
   const teams = settings.teams
-  const offersSpeedBonus =
-    isEveningPaidForSpeed(settings) && settings.board.kind === 'points'
+  const offersSpeedBonus = isEveningPaidForSpeed(settings)
   /*
     A room of one slate is one sheet, marked once: the next sheet is the
     next game, set up afresh, and a strip offering five of them would
@@ -497,11 +496,15 @@ export const TableTab: React.FC<SetupTabsProps> = ({
         )}
         {offersSpeedBonus && (
           <Switch
-            description={translate(
-              settings.paysForSpeed
-                ? 'host.speedBonus.hint.on'
-                : 'host.speedBonus.hint.off'
-            )}
+            description={
+              settings.board.kind === 'track'
+                ? undefined
+                : translate(
+                    settings.paysForSpeed
+                      ? 'host.speedBonus.hint.on'
+                      : 'host.speedBonus.hint.off'
+                  )
+            }
             isDisabled={!isLive}
             isSelected={settings.paysForSpeed}
             label={translate('host.speedBonus.label')}

@@ -15,7 +15,7 @@ import { parseStoredGames } from './stored-settings'
 
 /**
  * A room's games as a deploy before the draw stored them: no `lineUpDeals`, a
- * track with no catch-up, blind tests on the arms the catalogue replaced, a
+ * track with no catch-up on the retired `rank`, blind tests on the arms the catalogue replaced, a
  * map on one kind of place and a black square before its answer count.
  */
 const storedBeforeTheDraw = {
@@ -65,7 +65,7 @@ describe('a room stored before a deploy', () => {
       refusals: [],
       settings: {
         ...DEFAULT_ROOM_SETTINGS,
-        board: { ...DEFAULT_TRACK_SETTINGS, strategy: 'rank' },
+        board: DEFAULT_TRACK_SETTINGS,
         game: onEveryStrand,
         lineUp: [
           onEveryStrand,

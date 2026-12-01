@@ -11,7 +11,7 @@ import { advanceOnTrack, type PawnRoundResult } from './board-strategy'
 
 const LENGTH = 40
 const ROUND_MS = 30_000
-const STRATEGIES: readonly BoardStrategy[] = ['onePointOneCase', 'rank']
+const STRATEGIES: readonly BoardStrategy[] = ['onePointOneCase']
 
 /** What a round pays an answer worth `earned`, landed `elapsedMs` in, the way the server pays it. */
 const paid = ({
@@ -24,6 +24,7 @@ const paid = ({
   paysForSpeed: boolean
 }): Omit<PawnRoundResult, 'pawnId'> => ({
   isPerfect: isPerfectPay(earned),
+  scoredAfterMs: paysForSpeed && isPerfectPay(earned) ? elapsedMs : null,
   ...(paysForSpeed
     ? clockedPay({ earned, elapsedMs, roundDurationMs: ROUND_MS })
     : { points: earned, speedBonus: 0 })
@@ -123,6 +124,7 @@ describe('a perfect answer walks further than any other', () => {
     const results = [0, 1].map((clueIndex) => ({
       isPerfect: isPerfectPay(worthOfClue(clueIndex)),
       pawnId: `clue-${clueIndex}`,
+      scoredAfterMs: null,
       ...pointsForClue({
         clueDurationMs: ROUND_MS,
         clueIndex,
@@ -179,8 +181,20 @@ describe('a perfect answer walks further than any other', () => {
         ['behind', 2]
       ]),
       results: [
-        { isPerfect: false, pawnId: 'ahead', points: answer, speedBonus: 0 },
-        { isPerfect: false, pawnId: 'behind', points: answer, speedBonus: 0 }
+        {
+          isPerfect: false,
+          pawnId: 'ahead',
+          points: answer,
+          scoredAfterMs: null,
+          speedBonus: 0
+        },
+        {
+          isPerfect: false,
+          pawnId: 'behind',
+          points: answer,
+          scoredAfterMs: null,
+          speedBonus: 0
+        }
       ],
       strategy: 'onePointOneCase'
     })
@@ -200,12 +214,14 @@ describe('a perfect answer walks further than any other', () => {
           isPerfect: true,
           pawnId: 'ahead',
           points: MOST_A_ROUND_PAYS,
+          scoredAfterMs: null,
           speedBonus: 0
         },
         {
           isPerfect: false,
           pawnId: 'behind',
           points: 0.5 * POINTS_PER_CASE,
+          scoredAfterMs: null,
           speedBonus: 0
         }
       ],

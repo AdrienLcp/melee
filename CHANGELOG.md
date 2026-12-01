@@ -8,6 +8,17 @@ one part.
 
 ### Features
 
+- `[Shared]` **The track rewards the quickest right answer, and helps the
+  last pawn by default.** Of two or more perfect answers, the one that
+  arrived more than 0.3 s before the next walks 4 squares instead of 3 —
+  never in a room that does not pay for speed, whose switch the setup now
+  offers on a track too. _Coup de pouce au dernier_ is now on for a new
+  track. The _Au classement_ strategy is retired, and
+  the setup shows the one rule instead of a choice: measured over 10 000
+  simulated evenings a table size, it changed no winner and stretched a
+  large table's evening to twice the rounds; a track stored on it walks _À
+  la réponse_.
+
 - `[Shared]` **A search engine can find the site.** `/` is now a language
   chooser of its own, served by the worker: it sends a browser to the language
   it chose last or its system's before anything paints, and leaves a crawler

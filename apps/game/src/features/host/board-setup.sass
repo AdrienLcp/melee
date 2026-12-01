@@ -1,5 +1,6 @@
 @use '../../presentation/styles/fold'
 @use '../../presentation/styles/strip'
+@use '../../presentation/styles/typography'
 
 @layer components
   .board-setup
@@ -35,5 +36,10 @@
       &:not(.off-list)
         @include strip.tiles-below(19.5rem, 2)
 
-    .board-strategy
-      @include strip.stacks-below(14rem)
+    // The one rule the pawns walk by, read before the switch that bends it.
+    .track-rule
+      @include typography.caption
+
+      color: var(--ink-muted)
+      margin: 0
+      text-wrap: pretty

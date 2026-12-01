@@ -5,7 +5,6 @@ import type { TeamId } from '@melee/protocol/team'
 import { byBetterAnswer } from './answer-order'
 import { answerPointsOf } from './answer-points'
 import { onePointOneCase } from './one-point-one-case'
-import { rank } from './rank'
 
 /**
  * Whose pawn walks: a team's in a room that plays in teams, a seat's in one
@@ -19,6 +18,12 @@ export type PawnRoundResult = {
   pawnId: PawnId
   /** What the round paid the pawn, in the board's units — a thousand to the `POINT`, a hundred `POINT`s at most. */
   points: number
+  /**
+   * How long the pawn took to its answer on the round's clock — the award's
+   * `scoredAfterMs`, a team's its quickest seat's. `null` where the clock does
+   * not race: a room that does not pay for speed never walks a pawn for it.
+   */
+  scoredAfterMs: number | null
   /** How much of `points` the clock paid, which ranks two pawns and walks neither. */
   speedBonus: number
 }
@@ -42,8 +47,7 @@ export type BoardStrategyRule = (
 ) => PawnMove[]
 
 const STRATEGIES: Record<BoardStrategy, BoardStrategyRule> = {
-  onePointOneCase,
-  rank
+  onePointOneCase
 }
 
 export type TrackProgress = {

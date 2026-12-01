@@ -3,6 +3,7 @@ import { Result } from '@adrienlcp/result'
 import type { BoardPosition } from '@melee/protocol/board'
 import type { ScoreChange } from '@melee/protocol/client-message'
 import type { PlayerId } from '@melee/protocol/identifiers'
+import type { Award } from '@melee/protocol/scoring'
 import {
   DEFAULT_TEAMS_SETTINGS,
   MIN_TEAMS,
@@ -480,12 +481,22 @@ const liveSpeedBonus = (room: Room, teamId: TeamId): number => {
   )
 }
 
-/** Whose pawn walks, what the round on screen paid it, and how much of that the clock did. */
+/** Whose pawn walks, what the round on screen paid it, how much of that the clock did, and when it answered. */
 type TrackPawn = {
   holder: Participant | RoomTeam
   isPerfect: boolean
   points: number
+  scoredAfterMs: number | null
   speedBonus: number
+}
+
+/** The quickest perfect answer among these awards, on the round's clock — `null` where the clock raced none. */
+const quickestPerfectMs = (awards: readonly Award[]): number | null => {
+  const times = awards.flatMap((award) =>
+    award.isPerfect && award.scoredAfterMs !== null ? [award.scoredAfterMs] : []
+  )
+
+  return times.length > 0 ? Math.min(...times) : null
 }
 
 /**
@@ -495,12 +506,24 @@ type TrackPawn = {
  */
 const trackPawnsOf = (room: Room): TrackPawn[] => {
   if (room.teams.length > 0) {
-    return room.teams.map((team) => ({
-      holder: team,
-      isPerfect: liveRoundIsPerfect(room, team.id),
-      points: liveRoundResult(room, team.id),
-      speedBonus: liveSpeedBonus(room, team.id)
-    }))
+    return room.teams.map((team) => {
+      const seatIds = new Set(seatsOf(room, team.id).map((seat) => seat.id))
+      const isPerfect = liveRoundIsPerfect(room, team.id)
+
+      return {
+        holder: team,
+        isPerfect,
+        points: liveRoundResult(room, team.id),
+        scoredAfterMs: isPerfect
+          ? quickestPerfectMs(
+              (room.round?.awards ?? []).filter((award) =>
+                seatIds.has(award.playerId)
+              )
+            )
+          : null,
+        speedBonus: liveSpeedBonus(room, team.id)
+      }
+    })
   }
 
   const openedWithPlayerIds = room.round?.openedWithPlayerIds ?? null
@@ -518,6 +541,7 @@ const trackPawnsOf = (room: Room): TrackPawn[] => {
         holder: seat,
         isPerfect: awards.some((award) => award.isPerfect),
         points: awards.reduce((total, award) => total + award.points, 0),
+        scoredAfterMs: quickestPerfectMs(awards),
         speedBonus: awards.reduce((total, award) => total + award.speedBonus, 0)
       }
     })
@@ -546,6 +570,7 @@ const liveMoves = (room: Room): PawnMove[] => {
       isPerfect: pawn.isPerfect,
       pawnId: pawn.holder.id,
       points: pawn.points,
+      scoredAfterMs: pawn.scoredAfterMs,
       speedBonus: pawn.speedBonus
     })),
     strategy: board.strategy

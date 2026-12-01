@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { type BoardSettings, POINTS_PER_CASE } from '@melee/protocol/board'
+import {
+  type BoardSettings,
+  POINTS_PER_CASE,
+  TRACK_TIE_WINDOW_MS
+} from '@melee/protocol/board'
+import { DEFAULT_MODE_SETTINGS } from '@melee/protocol/room'
 import { MOST_A_ROUND_PAYS } from '@melee/protocol/scoring'
 import type {
   HostServerMessage,
@@ -9,13 +14,16 @@ import type {
 
 import { startRoomHarness } from './node-room-harness'
 import {
+  blindtestRound,
   errorsIn,
   FAST_GAME,
   halves,
+  hostContent,
   hostView,
   type Peer,
   playerView,
   type RoomHarness,
+  sleep,
   waitFor
 } from './room-harness'
 
@@ -140,18 +148,6 @@ describe('a room racing on a track', () => {
       case: A_RIGHT_ANSWER_WALKS,
       move: 0
     })
-  })
-
-  it('[board] walks the best team of the round three cases on a ranked track', async () => {
-    const room = await openTwoTeams({ board: { ...TRACK, strategy: 'rank' } })
-
-    room.host.send({ type: 'host.startRound' })
-    await revealAnnaRight(room)
-
-    expect(hostView(room.host)?.teams.map((team) => team.board)).toEqual([
-      { case: 3, move: 3 },
-      { case: 0, move: 0 }
-    ])
   })
 
   it('[board] lets the host correct a move under the reveal', async () => {
@@ -318,10 +314,11 @@ describe('a room racing every seat on a track', () => {
     await harness.stop()
   })
 
-  const openTwoSeats = async () => {
+  const openTwoSeats = async (mode = FAST_GAME.mode) => {
     const { code, host } = await harness.openRoom({
       ...FAST_GAME,
       board: TRACK,
+      mode,
       roundCount: null
     })
     const anna = await harness.seat({ code, nickname: 'Anna' })
@@ -380,6 +377,33 @@ describe('a room racing every seat on a track', () => {
     await waitFor(() => hostView(host)?.phase === 'playing', 'the next clip')
 
     expect(boardsOf(host).Anna).toEqual({ case: A_RIGHT_ANSWER_WALKS, move: 0 })
+  })
+
+  it('[board] walks the clearly quicker of two right picks a case further', async () => {
+    const { anna, ben, host } = await openTwoSeats(DEFAULT_MODE_SETTINGS.choice)
+
+    host.send({ type: 'host.startRound' })
+    await waitFor(() => playerView(anna)?.phase === 'playing', 'the clip')
+
+    const roundId = playerView(anna)?.round?.id ?? ''
+    const right = (blindtestRound(playerView(anna))?.choices ?? []).findIndex(
+      (choice) => choice.title === hostContent(host)?.track?.title
+    )
+    const pick = {
+      answer: { choiceIndex: right, kind: 'choice' as const },
+      roundId,
+      type: 'player.answer' as const
+    }
+
+    anna.send(pick)
+    await sleep(TRACK_TIE_WINDOW_MS + 200)
+    ben.send(pick)
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    expect(boardsOf(host)).toEqual({
+      Anna: { case: A_RIGHT_ANSWER_WALKS + 1, move: A_RIGHT_ANSWER_WALKS + 1 },
+      Ben: { case: A_RIGHT_ANSWER_WALKS, move: A_RIGHT_ANSWER_WALKS }
+    })
   })
 
   it('[board] starts a seat that arrives mid-round on the start', async () => {

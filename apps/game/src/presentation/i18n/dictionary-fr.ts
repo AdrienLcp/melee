@@ -490,6 +490,13 @@ export const FR_DICTIONARY = defineDictionary({
     more: '+{count:number}',
     points: 'Aux points',
     recentre: 'Recentrer',
+    rule: {
+      answer:
+        'Une bonne réponse avance de 3 cases, une réponse en partie de moins.',
+      noClock: 'La vitesse ne compte pas.',
+      quickest:
+        'Quand plusieurs ont bon, le plus rapide avance d’une case de plus s’il a répondu au moins 0,3 s avant le suivant.'
+    },
     setting: {
       catchUp: {
         hint: 'Seul à la dernière place, on avance d’une case de plus sur une manche où l’on marque.',
@@ -504,16 +511,6 @@ export const FR_DICTIONARY = defineDictionary({
       },
       label: 'On joue',
       points: 'Aux points',
-      strategy: {
-        hint: {
-          onePointOneCase:
-            'Une bonne réponse avance de 3 cases, une réponse en partie de moins. La vitesse ne compte jamais.',
-          rank: 'Le premier de la manche avance de 3 cases, le deuxième de 2, les suivants de 1.'
-        },
-        label: 'Les pions avancent',
-        onePointOneCase: 'À la réponse',
-        rank: 'Au classement'
-      },
       unit: 'cases'
     },
     standing: '{team} : case {case:number} sur {length:number}',

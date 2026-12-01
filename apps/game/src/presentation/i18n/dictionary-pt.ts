@@ -551,6 +551,12 @@ const PORTUGUESE = defineDictionary({
     more: '+{count:number}',
     points: 'Aos pontos',
     recentre: 'Recentrar',
+    rule: {
+      answer: 'Uma resposta certa avança 3 casas; em parte certa, menos.',
+      noClock: 'A rapidez não conta.',
+      quickest:
+        'Quando vários acertam, o mais rápido avança mais uma casa se respondeu pelo menos 0,3 s antes do seguinte.'
+    },
     setting: {
       catchUp: {
         hint: 'Quem estiver sozinho no último lugar avança mais uma casa numa ronda em que pontue.',
@@ -566,16 +572,6 @@ const PORTUGUESE = defineDictionary({
       },
       label: 'Joga-se',
       points: 'Aos pontos',
-      strategy: {
-        hint: {
-          onePointOneCase:
-            'Uma resposta certa avança 3 casas; em parte certa, uma a menos. A rapidez nunca conta.',
-          rank: 'O melhor da ronda avança 3 casas, o segundo 2, os seguintes 1.'
-        },
-        label: 'Os peões avançam',
-        onePointOneCase: 'Pela resposta',
-        rank: 'Pela classificação'
-      },
       /** Under each length on the board's strip, which prints the number alone. */
       unit: 'casas'
     },
