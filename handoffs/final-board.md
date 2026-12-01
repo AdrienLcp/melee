@@ -84,6 +84,23 @@ figure per game, B standings then a palmarès of _N manches sur 4_, C a screen
 per reader with each game's points. Today's captures come from
 `.playwright-mcp/fb-today.mjs` (`SEATS`, `GAMES`, `TIE`, `SHEET`).
 
+## Picked (01/12): direction A
+
+Adrien took A — one podium, the pawn standing on a card carrying rank, name
+and score; titles named in words where they are won; no figure per game, so
+`round.bestPerGame.average` and _N par manche_ go. Two constraints he added:
+
+- **The wall is never touched.** No press, no hover, no scroll on it: whatever
+  it shows is driven from the console or decided by the wall itself. A has
+  nothing to press there; keep it that way (no tab, no "voir plus").
+- **The per-game list may hold every game on the shelf** (22 today, more
+  later). Mock-ups stopped at 9. Decided for the build: the phone's _Par jeu_
+  list and the console's leaflet list every game played, one line each, and
+  scroll; on the wall a seat names its titles while they fit its slot, then
+  its marks alone with the names read once at the foot for those marks only —
+  measured at 22 games with one seat topping most of them, 24 seats, 1920×1080
+  and 960×540, never a scroll and never a cut name.
+
 ## Order
 
 1. Screens as they are today, at the sizes above; list what still breaks.
