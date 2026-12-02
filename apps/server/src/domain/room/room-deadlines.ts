@@ -21,6 +21,14 @@ import type { Room } from './room'
 export const ABANDONED_ROOM_GRACE_MS = 60 * 60 * 1000
 
 /**
+ * How long a room is kept with screens still connected but nobody doing
+ * anything: a day, whatever is open. A wall left on or a forgotten tab would
+ * otherwise hold the nicknames, answers and scores for as long as it stayed
+ * up. A day so that no evening, however long its breaks, ever meets it.
+ */
+export const IDLE_ROOM_CEILING_MS = 24 * 60 * 60 * 1000
+
+/**
  * Everything a room does on its own rather than on a message. Each is read off
  * the room as it stands rather than remembered beside it, so a room restored
  * from a snapshot knows what it is waiting for without anything else surviving.
@@ -78,14 +86,12 @@ export const roomDeadlines = ({
       : [{ at: publishAt, kind: 'publish' as const }]),
     ...(seats === null ? [] : [seats]),
     ...(presence === null ? [] : [presence]),
-    ...(hasConnections
-      ? []
-      : [
-          {
-            at: room.lastActivityAt + ABANDONED_ROOM_GRACE_MS,
-            kind: 'expiry' as const
-          }
-        ])
+    {
+      at:
+        room.lastActivityAt +
+        (hasConnections ? IDLE_ROOM_CEILING_MS : ABANDONED_ROOM_GRACE_MS),
+      kind: 'expiry' as const
+    }
   ]
 }
 

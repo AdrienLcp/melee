@@ -12,7 +12,8 @@ import {
   rememberedSeatFor,
   rememberHostToken,
   rememberSeat,
-  SEAT_MEMORY_MS
+  SEAT_MEMORY_MS,
+  stillRemembered
 } from './session-memory'
 
 const NOW = 1_700_000_000_000
@@ -296,5 +297,18 @@ describe('hostedRoomCodes', () => {
         tokenIn('CDEF', NOW + 1)
       ])
     ).toEqual(['BCDE', 'CDEF', 'ABCD'])
+  })
+})
+
+describe('stillRemembered', () => {
+  it('[clock] forgets on a read, a day on, what no new claim ever pruned', () => {
+    const seats = [seatIn('ABCD', NOW), seatIn('BCDE', NOW - 1_000)]
+
+    expect(
+      stillRemembered({ kept: seats, now: NOW + SEAT_MEMORY_MS - 1_000 })
+    ).toEqual([seatIn('ABCD', NOW)])
+    expect(stillRemembered({ kept: seats, now: NOW + SEAT_MEMORY_MS })).toEqual(
+      []
+    )
   })
 })

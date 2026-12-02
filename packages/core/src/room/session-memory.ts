@@ -82,6 +82,19 @@ const REFUSALS_VOIDING_A_SEAT = new Set<ProtocolErrorCode>([
   'room_not_found'
 ])
 
+/**
+ * What is still young enough to keep, applied on every read as well as on a
+ * write: a browser that never joins another table would otherwise hold its
+ * last eight seats and tokens for good, since only a new claim prunes.
+ */
+export const stillRemembered = <Kept extends { at: number }>({
+  kept,
+  now
+}: {
+  kept: Kept[]
+  now: number
+}): Kept[] => kept.filter((entry) => entry.at > now - SEAT_MEMORY_MS)
+
 export const refusalVoidsSeat = (code: ProtocolErrorCode): boolean =>
   REFUSALS_VOIDING_A_SEAT.has(code)
 
@@ -118,12 +131,13 @@ export const rememberSeat = ({
   seats,
   sessionId
 }: RememberedSeat & { seats: RememberedSeat[] }): RememberedSeat[] =>
-  [
-    { at, nickname, role, roomCode, sessionId },
-    ...forgetSeat({ role, roomCode, seats })
-  ]
-    .filter((seat) => seat.at > at - SEAT_MEMORY_MS)
-    .slice(0, MAX_REMEMBERED_SEATS)
+  stillRemembered({
+    kept: [
+      { at, nickname, role, roomCode, sessionId },
+      ...forgetSeat({ role, roomCode, seats })
+    ],
+    now: at
+  }).slice(0, MAX_REMEMBERED_SEATS)
 
 export const hostTokenFor = ({
   roomCode,
@@ -151,9 +165,13 @@ export const rememberHostToken = ({
 }: RememberedHostToken & {
   tokens: RememberedHostToken[]
 }): RememberedHostToken[] =>
-  [{ at, hostToken, roomCode }, ...hostTokensWithout({ roomCode, tokens })]
-    .filter((kept) => kept.at > at - SEAT_MEMORY_MS)
-    .slice(0, MAX_REMEMBERED_SEATS)
+  stillRemembered({
+    kept: [
+      { at, hostToken, roomCode },
+      ...hostTokensWithout({ roomCode, tokens })
+    ],
+    now: at
+  }).slice(0, MAX_REMEMBERED_SEATS)
 
 /**
  * The rooms whose console this device can reopen, newest first. Only the token

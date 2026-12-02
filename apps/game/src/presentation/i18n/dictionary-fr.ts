@@ -1665,11 +1665,13 @@ export const FR_DICTIONARY = defineDictionary({
       server:
         'Tant qu’une table est jouée, les serveurs de Cloudflare la gardent : les pseudos autour, les réponses données, les scores, les réglages, et les questions ou les phrases que la partie et l’hôte ont apportées. Tout est supprimé quand l’hôte ferme la table, ou une heure après que le dernier écran l’a quittée. Il n’y a pas de compte, et rien de ce qui te concerne ne survit à la table.',
       session:
-        'Deux autres sont gardées pour l’onglet ouvert seulement, et partent quand il se ferme :',
+        'Celles-ci sont gardées pour l’onglet ouvert seulement, et partent quand il se ferme :',
       shelfChanges:
         'Les jeux que tu as cochés ou décochés sur l’étagère de l’accueil ; tous les autres restent cochés.',
       slateKeys:
         'Les réponses d’une ardoise que l’hôte a tapées à l’avance, avant d’ouvrir la table.',
+      staleBuild:
+        'Quand cet onglet s’est rechargé de lui-même sur une version plus récente du site, pour qu’il ne se recharge jamais deux fois de suite.',
       theme:
         'Le thème que tu as choisi : clair, sombre ou celui de ton système.',
       thinkalikeLines:

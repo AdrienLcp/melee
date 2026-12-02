@@ -24,7 +24,8 @@ import {
   rememberedSeatFor,
   rememberHostToken,
   rememberSeat,
-  type SeatScope
+  type SeatScope,
+  stillRemembered
 } from '@melee/core/room/session-memory'
 
 import { nowMs } from '@/infrastructure/clock'
@@ -242,7 +243,13 @@ const readSeats = (): RememberedSeat[] => {
     return []
   }
 
-  return stored.data
+  const seats = stillRemembered({ kept: stored.data, now: nowMs() })
+
+  if (seats.length < stored.data.length) {
+    writeSeats(seats)
+  }
+
+  return seats
 }
 
 const writeSeats = (seats: RememberedSeat[]): void => {
@@ -255,7 +262,17 @@ const readHostTokens = (): RememberedHostToken[] => {
     schema: rememberedHostTokensSchema
   })
 
-  return stored.status === 'success' ? (stored.data ?? []) : []
+  if (stored.status === 'failure' || stored.data === null) {
+    return []
+  }
+
+  const tokens = stillRemembered({ kept: stored.data, now: nowMs() })
+
+  if (tokens.length < stored.data.length) {
+    writeHostTokens(tokens)
+  }
+
+  return tokens
 }
 
 const writeHostTokens = (tokens: RememberedHostToken[]): void => {

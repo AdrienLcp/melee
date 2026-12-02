@@ -1858,11 +1858,13 @@ const PORTUGUESE = defineDictionary({
       server:
         'Enquanto uma mesa está a ser jogada, os servidores da Cloudflare guardam-na: os nomes de quem lá está, as respostas dadas, as pontuações, as definições e as perguntas ou frases que a partida e o anfitrião trouxeram. Tudo é apagado quando o anfitrião fecha a mesa, ou uma hora depois de o último ecrã a deixar. Não há contas, e nada sobre ti sobrevive à mesa.',
       session:
-        'Mais dois são guardados apenas para o separador aberto, e desaparecem quando ele fecha:',
+        'Estes são guardados apenas para o separador aberto, e desaparecem quando ele fecha:',
       shelfChanges:
         'Os jogos que assinalaste ou desmarcaste na prateleira da página inicial; todos os outros ficam assinalados.',
       slateKeys:
         'As respostas de uma ardósia que o anfitrião escreveu antecipadamente, antes de a mesa abrir.',
+      staleBuild:
+        'Quando este separador se recarregou sozinho numa versão mais recente do site, para que nunca se recarregue duas vezes seguidas.',
       theme: 'O tema que escolheste: claro, escuro ou o do teu sistema.',
       thinkalikeLines:
         'As propostas de «Pensa como a mesa» que o anfitrião escreveu antecipadamente, e quais delas já foram jogadas.',

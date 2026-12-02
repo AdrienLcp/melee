@@ -41,10 +41,11 @@ a change to what is stored, kept or sent changes the page in the same commit.
 ## Data about people has an end
 
 A table's Durable Object holds nicknames, answers and scores, and it goes when
-the host closes the table or `ABANDONED_ROOM_GRACE_MS` after the last screen
-leaves. Anything new kept server-side about a person states its retention on
+the host closes the table, `ABANDONED_ROOM_GRACE_MS` after the last screen
+leaves, or `IDLE_ROOM_CEILING_MS` after anyone last acted in it, whatever is
+still connected. Anything new kept server-side about a person states its retention on
 the legal page and has a deletion path — "kept forever" is not a retention.
-Lengthening the grace, or keeping a table past it, rewrites
+Lengthening the grace or the ceiling, or keeping a table past either, rewrites
 `legal.storage.server` in both dictionaries.
 
 ## What leaves is disclosed

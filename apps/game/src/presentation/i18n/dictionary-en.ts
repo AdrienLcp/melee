@@ -1750,12 +1750,13 @@ export const EN_DICTIONARY = defineDictionary({
         'The seat you hold at each table you joined, so a reload or a locked screen brings you back to it with your score. Forgotten after a day.',
       server:
         'While a table is played, Cloudflare’s servers hold it: the nicknames at it, the answers given, the scores, the settings, and any questions or lines the line-up and the host brought. All of it is deleted when the host closes the table, or an hour after the last screen leaves it. There are no accounts, and nothing about you outlives the table.',
-      session:
-        'Two more are kept for the open tab alone, and go when it closes:',
+      session: 'These are kept for the open tab alone, and go when it closes:',
       shelfChanges:
         'The games you ticked or unticked on the home page’s shelf; every other game stays ticked.',
       slateKeys:
         'The answers to a slate the host typed in advance, before the table opens.',
+      staleBuild:
+        'When this tab last reloaded itself onto a newer version of the site, so it never reloads twice in a row.',
       theme: 'The theme you picked: light, dark or your system’s.',
       thinkalikeLines:
         'The “great minds” prompts the host wrote in advance, and which of them have been played.',

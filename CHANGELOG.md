@@ -180,6 +180,19 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A table with a screen left open ends a day after anyone last
+  acted in it.** A table was kept as long as any screen stayed connected, so a
+  big screen left on or a forgotten tab kept the nicknames, answers and scores
+  with no end. It now closes a day after the last thing anybody did, whatever
+  is still open; the hour after the last screen leaves is unchanged.
+
+- `[Game]` **A remembered seat or host key is forgotten after a day on its
+  own.** The day was applied only when this browser joined another table, so
+  one that never did kept its last eight seats, nicknames and host keys. They
+  are now dropped as they are read once a day old. The legal page also lists
+  the third key a tab keeps for itself, the guard against reloading twice onto
+  a new version.
+
 - `[Server]` **Every route is counted per address.** Checking a room code,
   opening a room's socket, previewing a search or a playlist, pairing a wall
   and the wall's wait for its code, the assistant endpoint and the admin

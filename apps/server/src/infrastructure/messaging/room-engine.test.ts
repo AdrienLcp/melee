@@ -4,7 +4,10 @@ import { generateHostToken } from '@melee/core/room/host-token'
 
 import { newRoom } from '@/domain/room/new-room'
 import type { Room } from '@/domain/room/room'
-import { ABANDONED_ROOM_GRACE_MS } from '@/domain/room/room-deadlines'
+import {
+  ABANDONED_ROOM_GRACE_MS,
+  IDLE_ROOM_CEILING_MS
+} from '@/domain/room/room-deadlines'
 import { joinAsPlayer } from '@/domain/room/room-service'
 import {
   openRound,
@@ -203,6 +206,36 @@ describe('a room restored from a snapshot', () => {
 
     restored.engine.connections.all = () => []
     commitRoom(restored.engine)
+    await restored.fire()
+
+    expect(restored.discarded.count).toBe(1)
+    expect(restored.engine.isClosed).toBe(true)
+  })
+
+  it('[clock] closes a room a wall keeps open once a day passed with nobody acting', async () => {
+    const lobby = newRoom({
+      code: 'ABCD',
+      games: ['buzzer'],
+      hostToken: generateHostToken(),
+      locale: 'fr',
+      now: OPENED_AT
+    })
+    const restored = restore(lobby, { at: OPENED_AT })
+    const wall: Connection = {
+      close: () => {},
+      isSpeaker: true,
+      number: 1,
+      playerId: null,
+      role: 'wall',
+      send: () => {},
+      sessionId: 'wall-session'
+    }
+
+    restored.engine.connections.all = () => [wall]
+    commitRoom(restored.engine)
+
+    expect(restored.nextWake()).toBe(OPENED_AT + IDLE_ROOM_CEILING_MS)
+
     await restored.fire()
 
     expect(restored.discarded.count).toBe(1)

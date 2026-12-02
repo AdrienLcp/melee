@@ -22,6 +22,7 @@ import {
   HOST_TOKENS_KEY,
   SEATS_KEY
 } from '@/infrastructure/storage/session-storage'
+import { STALE_BUILD_RELOAD_KEY } from '@/infrastructure/storage/stale-build-storage'
 import { WALL_SESSIONS_KEY } from '@/infrastructure/storage/wall-session-storage'
 import { Link } from '@/presentation/components/link'
 import { Main } from '@/presentation/components/main'
@@ -74,7 +75,8 @@ const LOCAL_KEYS: StoredKey[] = [
 /** The keys kept in `sessionStorage`, which the tab drops when it closes. */
 const SESSION_KEYS: StoredKey[] = [
   { key: PREPARED_KEYS_KEY, what: 'legal.storage.slateKeys' },
-  { key: WALL_SESSIONS_KEY, what: 'legal.storage.wallSessions' }
+  { key: WALL_SESSIONS_KEY, what: 'legal.storage.wallSessions' },
+  { key: STALE_BUILD_RELOAD_KEY, what: 'legal.storage.staleBuild' }
 ]
 
 type LegalSectionProps = {

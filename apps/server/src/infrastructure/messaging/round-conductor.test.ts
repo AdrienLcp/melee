@@ -265,7 +265,9 @@ describe('a held blind test drawing its next track', () => {
     await vi.advanceTimersByTimeAsync(1)
     commitRoom(held.engine)
 
-    const refiring = held.fire()
+    // Woken again at the same moment, as a duplicate alarm would: the only
+    // deadline left while the draw is out is the idle ceiling, a day away.
+    const refiring = wakeRoom(held.engine)
 
     held.clock.now = OPENS_AT
     await vi.advanceTimersByTimeAsync(OPENS_AT - DRAW_DUE_AT)
