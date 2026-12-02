@@ -414,6 +414,14 @@ one part.
 
 ### Improvements
 
+- `[Server]` **One screen can no longer make a room cost thousands.** A
+  room takes 100 sockets and a session 3, its oldest let go when a fourth
+  opens; a socket says hello within ten seconds, sends frames of a few
+  kilobytes — a console's decks excepted — and no more than twenty a second
+  past a burst of sixty, told _slow down_ once. A speaker reporting a silent
+  clip writes one report a round. A table of twenty-four reconnecting phones
+  and a reloading console meets none of it.
+
 - `[Server]` **Every answer carries the security headers.** HSTS,
   `nosniff`, a strict referrer policy, no camera, microphone or location,
   and no framing, from the Worker and from the asset server alike.

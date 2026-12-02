@@ -268,6 +268,8 @@ export type Peer<TMessage> = {
   /** `receivedAt` is this device's clock, which the clock suite deliberately skews. */
   frames: { message: TMessage; raw: string; receivedAt: number }[]
   send: (message: ClientMessage) => void
+  /** A frame as the wire carries it, for what no `ClientMessage` can say. */
+  sendRaw: (raw: string) => void
   whenClosed: Promise<number>
 }
 
@@ -578,6 +580,9 @@ export const harnessAt = ({
       frames,
       send: (message) => {
         socket.send(JSON.stringify(message))
+      },
+      sendRaw: (raw) => {
+        socket.send(raw)
       },
       whenClosed
     }

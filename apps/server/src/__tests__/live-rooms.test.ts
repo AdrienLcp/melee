@@ -85,4 +85,32 @@ describe('live rooms and what a room reports', () => {
       source: 'server'
     })
   })
+
+  it('[reports] keeps one row per speaker a round, however often its clip is reported', async () => {
+    const { code, host } = await harness.openRoom(FAST_GAME)
+
+    await harness.seat({ code, nickname: 'Zoe' })
+    host.send({ type: 'host.startRound' })
+    await waitFor(() => hostView(host)?.phase === 'playing', 'the clip')
+
+    const roundId = hostView(host)?.round?.id ?? 'no-round'
+    const clipRows = () =>
+      harness.reports.kept.filter((row) => row.kind === 'clip-reported')
+
+    host.send({ fault: 'blocked', roundId, type: 'speaker.reportClip' })
+    host.send({ fault: 'stalled', roundId, type: 'speaker.reportClip' })
+    host.send({ fault: 'blocked', roundId, type: 'speaker.reportClip' })
+
+    // A ping sent behind them is answered once all three were read.
+    const pongs = () =>
+      host.frames.filter(({ message }) => message.type === 'time.pong').length
+    const before = pongs()
+
+    host.send({ clientSentAt: 0, type: 'time.ping' })
+    await waitFor(() => pongs() > before, 'the reports to be read')
+    await waitFor(() => clipRows().length > 0, 'the first row')
+
+    expect(clipRows()).toHaveLength(1)
+    expect(clipRows()[0]).toMatchObject({ code: 'blocked' })
+  })
 })

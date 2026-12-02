@@ -1366,10 +1366,24 @@ act on is non-fatal, so the socket stays open and the form retries on it:
 `nickname_taken`, `nickname_of_away_seat`, `room_full`, `room_plays_aloud`, `host_only_action`,
 `invalid_message`, `sheet_not_full`, `colour_still_shown`, `room_paused`, a
 mystery word's four refused tries, a longest word's three refused words and
-`invalid_calculation`.
+`invalid_calculation`, and `rate_limited`.
 
 Fatal, followed by close code 1008: `room_not_found`,
-`protocol_version_mismatch`, `host_already_connected`, `host_reconnecting`.
+`protocol_version_mismatch`, `host_already_connected`, `host_reconnecting`,
+`opened_elsewhere`.
+
+**What one socket and one room may cost** is bounded before any frame is
+read, in `socket-limits.ts`, because every accepted change costs a view per
+socket: a room takes 100 sockets, the next refused `room_full` and closed
+1013 so the client retries; a session holds 3, and the fourth ends its
+oldest with a fatal `opened_elsewhere` — the newest is the screen in
+somebody's hand, and a non-fatal end would have two tabs take the seat from
+each other for the evening. A socket has 10 s to say hello, a refused hello
+counting as one, so a join form keeps its socket while a new name is typed.
+A frame runs to 4 KiB, the console's to 512 KiB for its decks, measured
+before `JSON.parse`; a socket spends from a bucket of 60 frames refilled at
+20 a second, and a run past it is told `rate_limited` once and dropped
+unread.
 
 **A fatal frame ends the session on its own.** The client acts on the frame, not
 on the socket closing after it, and the difference was invisible while every

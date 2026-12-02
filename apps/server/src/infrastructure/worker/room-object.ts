@@ -27,7 +27,7 @@ import { parseStoredGames } from '@/domain/room/stored-settings'
 import { nowMs } from '@/infrastructure/clock'
 import { newHostToken } from '@/infrastructure/ids'
 import { logger } from '@/infrastructure/logging/logger'
-import type { Connection } from '@/infrastructure/messaging/connection'
+import type { Connection, Socket } from '@/infrastructure/messaging/connection'
 import {
   commitRoom,
   createRoomEngine,
@@ -35,10 +35,18 @@ import {
 } from '@/infrastructure/messaging/room-engine'
 import { wakeRoom } from '@/infrastructure/messaging/round-conductor'
 import {
+  closeSilentSocket,
   closeSocket,
   type JoinedSocket,
-  receiveFrame
+  receiveFrame,
+  refuseCrowdedSocket
 } from '@/infrastructure/messaging/socket-handler'
+import {
+  HELLO_DEADLINE_MS,
+  MAX_SOCKETS_PER_ROOM,
+  newSocketMeter,
+  type SocketMeter
+} from '@/infrastructure/messaging/socket-limits'
 import { keepChallengeAhead } from '@/infrastructure/questions/challenge-dealer'
 
 /** A room stored before the evening kept a history of what it heard, or of what it paid. */
@@ -126,6 +134,16 @@ const closeWhileOpen = (socket: WebSocket, code: number, reason: string) => {
   }
 }
 
+/** The socket as the handler writes to it, whatever state it is in. */
+const socketOf = (socket: WebSocket): Socket => ({
+  close: (code: number, reason: string) => {
+    closeWhileOpen(socket, code, reason)
+  },
+  send: (payload: string) => {
+    sendWhileOpen(socket, payload)
+  }
+})
+
 /** Policy violation, as the socket handler closes a refused socket. */
 const CLOSE_CODE_POLICY = 1008
 
@@ -147,6 +165,12 @@ export class RoomObject extends DurableObject<Env> {
 
   /** The socket whose frame is being handled: the only one a `hello` can add. */
   private arriving: WebSocket | null = null
+
+  /**
+   * What each socket has spent, in memory alone: a socket the object woke
+   * for starts with a full bucket, which is what a quiet socket earned.
+   */
+  private readonly meters = new Map<WebSocket, SocketMeter>()
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env)
@@ -231,6 +255,21 @@ export class RoomObject extends DurableObject<Env> {
 
     this.ctx.acceptWebSocket(server)
 
+    const socket = socketOf(server)
+
+    if (this.ctx.getWebSockets().length > MAX_SOCKETS_PER_ROOM) {
+      refuseCrowdedSocket(socket)
+    } else {
+      const meter = this.meterOf(server)
+
+      // A timer rather than the alarm, which the room's deadlines own: a
+      // pending timer keeps the object awake, so it never hibernates under
+      // it, and ten seconds of a socket opening is all it costs.
+      setTimeout(() => {
+        closeSilentSocket(meter, socket)
+      }, HELLO_DEADLINE_MS)
+    }
+
     return new Response(null, { status: 101, webSocket: client })
   }
 
@@ -250,15 +289,9 @@ export class RoomObject extends DurableObject<Env> {
       receiveFrame({
         findEngine: () => this.engine,
         joined: this.joinedOf(socket),
+        meter: this.meterOf(socket),
         raw: message,
-        socket: {
-          close: (code, reason) => {
-            closeWhileOpen(socket, code, reason)
-          },
-          send: (payload) => {
-            sendWhileOpen(socket, payload)
-          }
-        }
+        socket: socketOf(socket)
       })
     } finally {
       this.arriving = null
@@ -268,6 +301,7 @@ export class RoomObject extends DurableObject<Env> {
   override webSocketClose(socket: WebSocket): void {
     closeSocket(this.joinedOf(socket))
     this.connections.delete(socket)
+    this.meters.delete(socket)
   }
 
   override webSocketError(socket: WebSocket): void {
@@ -278,6 +312,22 @@ export class RoomObject extends DurableObject<Env> {
     if (this.engine !== null) {
       await wakeRoom(this.engine)
     }
+  }
+
+  private meterOf(socket: WebSocket): SocketMeter {
+    const known = this.meters.get(socket)
+
+    if (known !== undefined) {
+      return known
+    }
+
+    const meter = newSocketMeter(nowMs())
+
+    // A socket the object woke for said its hello before it slept.
+    meter.hasSaidHello = (socket.deserializeAttachment() ?? null) !== null
+    this.meters.set(socket, meter)
+
+    return meter
   }
 
   private joinedOf(socket: WebSocket): JoinedSocket | null {
@@ -306,15 +356,7 @@ export class RoomObject extends DurableObject<Env> {
       return null
     }
 
-    const connection: Connection = {
-      ...attachment.data,
-      close: (code, reason) => {
-        closeWhileOpen(socket, code, reason)
-      },
-      send: (payload) => {
-        sendWhileOpen(socket, payload)
-      }
-    }
+    const connection: Connection = { ...attachment.data, ...socketOf(socket) }
 
     this.connections.set(socket, connection)
 

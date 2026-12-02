@@ -1,4 +1,4 @@
-import type { RoundId } from '@melee/protocol/identifiers'
+import type { RoundId, SessionId } from '@melee/protocol/identifiers'
 
 import type { Room, Round } from '@/domain/room/room'
 import {
@@ -70,6 +70,12 @@ export type RoomEngine = RoomPorts & {
    */
   clipReplacedOn: RoundId | null
   /**
+   * The speakers whose clip report this round already wrote a row: one each,
+   * since a speaker looping on a fault would otherwise write one per frame.
+   * Not persisted: a woken object writing one more is bounded.
+   */
+  clipReportsKept: { reporters: Set<SessionId>; roundId: RoundId } | null
+  /**
    * When the frame being handled reached the room, read before anything else
    * is done with it; `null` between frames. Not persisted: it lives for one
    * frame.
@@ -99,6 +105,7 @@ export const createRoomEngine = (room: Room, ports: RoomPorts): RoomEngine => ({
   broadcastMilestone: null,
   broadcastWindowEndsAt: 0,
   clipReplacedOn: null,
+  clipReportsKept: null,
   frameArrivedAt: null,
   heldBroadcast: null,
   isClosed: false,

@@ -709,11 +709,12 @@ export const FR_DICTIONARY = defineDictionary({
     not_in_dictionary: 'Pas dans le dictionnaire.',
     not_one_word: 'Un seul mot, que des lettres.',
     not_your_turn: 'Cette manche est un duel entre deux autres joueurs.',
+    opened_elsewhere: 'Ta place est maintenant ouverte sur un autre écran.',
     pairing_not_found:
       'Ce code d’écran a expiré. Rouvre l’écran pour en avoir un nouveau.',
     player_locked_out: 'Tu es hors-jeu pour cette manche.',
     protocol_version_mismatch: 'Cette page n’est plus à jour. Recharge-la.',
-    rate_limited: 'Ça fait beaucoup de tables. Attends une minute et réessaie.',
+    rate_limited: 'Ça fait beaucoup d’un coup. Attends un instant et réessaie.',
     removed_by_host: 'L’hôte t’a retiré de la table.',
     room_closed: 'L’hôte a fermé la table.',
     room_full: 'Cette table est complète.',

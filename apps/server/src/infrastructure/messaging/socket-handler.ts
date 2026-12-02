@@ -12,7 +12,12 @@ import {
 import { decodeMessage } from '@melee/protocol/codec'
 import type { Deck } from '@melee/protocol/deck'
 import type { ProtocolErrorCode } from '@melee/protocol/error-code'
-import type { Nickname, PlayerId, RoundId } from '@melee/protocol/identifiers'
+import type {
+  Nickname,
+  PlayerId,
+  RoundId,
+  SessionId
+} from '@melee/protocol/identifiers'
 import type { RoomSettings } from '@melee/protocol/room'
 import type { PawnPiece } from '@melee/protocol/team'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
@@ -154,6 +159,16 @@ import {
   replaceUnplayableClip,
   resumeRoundForHost
 } from './round-conductor'
+import {
+  HELLO_DEADLINE_MS,
+  MAX_FRAME_LENGTH,
+  MAX_HOST_FRAME_LENGTH,
+  MAX_SOCKETS_PER_ROOM,
+  MAX_SOCKETS_PER_SESSION,
+  newSocketMeter,
+  type SocketMeter,
+  spendFrame
+} from './socket-limits'
 
 /** Everything `dispatch` can see: `hello` and `time.ping` are answered before it. */
 type RoomActionMessage = Exclude<
@@ -163,6 +178,9 @@ type RoomActionMessage = Exclude<
 
 /** Policy violation. The client shows the error it was just sent and stops retrying. */
 const CLOSE_CODE_POLICY = 1008
+
+/** The server is overloaded; the client reconnects on its usual backoff. */
+const CLOSE_CODE_TRY_AGAIN_LATER = 1013
 
 const ROUND_PLAY_MESSAGE_TYPES = new Set<ClientMessageType>([
   ...FLOOR_MESSAGE_TYPES,
@@ -217,6 +235,31 @@ const reject = (
   ws.close(CLOSE_CODE_POLICY, code)
 }
 
+/** Notes the speaker's report of this round, and says whether it is its first. */
+const isFirstClipReport = ({
+  engine,
+  roundId,
+  sessionId
+}: {
+  engine: RoomEngine
+  roundId: RoundId
+  sessionId: SessionId
+}): boolean => {
+  if (engine.clipReportsKept?.roundId !== roundId) {
+    engine.clipReportsKept = { reporters: new Set(), roundId }
+  }
+
+  const { reporters } = engine.clipReportsKept
+
+  if (reporters.has(sessionId)) {
+    return false
+  }
+
+  reporters.add(sessionId)
+
+  return true
+}
+
 /**
  * A screen whose right ended by somebody else's frame: told why, unregistered
  * so no view reaches it, then closed. The client acts on the frame alone, but
@@ -231,6 +274,69 @@ const endConnection = (
   sendError(connection, { ...refusal, fatal: true })
   engine.connections.remove(connection)
   connection.close(CLOSE_CODE_POLICY, refusal.code)
+}
+
+/**
+ * A session past its ceiling of sockets — see `MAX_SOCKETS_PER_SESSION`. The
+ * oldest go, since the one that just said hello is the screen in somebody's
+ * hand, and fatally: a tab told to reconnect would end the next oldest in
+ * turn, and the tabs would take the room from each other for the evening.
+ * The seat stays connected through the newcomer, which holds the same one.
+ */
+const endSurplusSessionSockets = (
+  engine: RoomEngine,
+  arrived: Connection
+): void => {
+  const others = engine.connections
+    .all()
+    .filter(
+      (other) =>
+        other !== arrived &&
+        other.role === arrived.role &&
+        other.sessionId === arrived.sessionId
+    )
+  const surplus = others.length - (MAX_SOCKETS_PER_SESSION - 1)
+
+  for (const oldest of others.slice(0, Math.max(0, surplus))) {
+    endConnection(engine, oldest, {
+      code: 'opened_elsewhere',
+      message: 'This seat was opened on another screen'
+    })
+  }
+}
+
+/**
+ * A socket past `MAX_SOCKETS_PER_ROOM`, refused as it opens. Not fatal and
+ * closed as _try again later_: an honest screen meeting it is one of a crowd
+ * that is mostly dead sockets, which the hello deadline and the close of
+ * each clear within seconds.
+ */
+export const refuseCrowdedSocket = (socket: Socket): void => {
+  sendError(socket, {
+    code: 'room_full',
+    fatal: false,
+    message: 'This room has too many screens open'
+  })
+  socket.close(CLOSE_CODE_TRY_AGAIN_LATER, 'room_full')
+}
+
+/**
+ * The hello deadline, run `HELLO_DEADLINE_MS` after a socket opened. A hello
+ * that was refused counts as one: a join form holds its socket open on
+ * `nickname_taken` while a new name is typed, and a reconnect would only
+ * send the taken one again.
+ */
+export const closeSilentSocket = (meter: SocketMeter, socket: Socket): void => {
+  if (meter.hasSaidHello) {
+    return
+  }
+
+  sendError(socket, {
+    code: 'invalid_message',
+    fatal: false,
+    message: `No hello within ${HELLO_DEADLINE_MS} ms`
+  })
+  socket.close(CLOSE_CODE_POLICY, 'invalid_message')
 }
 
 /**
@@ -1763,7 +1869,15 @@ const reportClip = ({
     return
   }
 
-  if (message.fault !== null && active.role !== 'player') {
+  if (
+    message.fault !== null &&
+    active.role !== 'player' &&
+    isFirstClipReport({
+      engine,
+      roundId: message.roundId,
+      sessionId: active.sessionId
+    })
+  ) {
     void recordServerReport({
       code: message.fault,
       game: room.settings.game?.kind ?? null,
@@ -2679,21 +2793,54 @@ export type JoinedSocket = { connection: Connection; engine: RoomEngine }
 export const receiveFrame = ({
   findEngine,
   joined,
+  meter,
   raw,
   socket
 }: {
   findEngine: () => RoomEngine | null
   joined: JoinedSocket | null
+  /** What this socket has spent, kept by the runtime beside it. */
+  meter: SocketMeter
   raw: unknown
   socket: Socket
 }): JoinedSocket | null => {
   const arrivedAt = joined?.engine.now() ?? nowMs()
+  const spent = spendFrame(meter, arrivedAt)
+
+  // A run past the bucket is told once and then dropped unread, so a loop
+  // costs the room neither a parse nor an answer per frame.
+  if (spent !== 'accepted') {
+    if (spent === 'refused') {
+      sendError(socket, {
+        code: 'rate_limited',
+        fatal: false,
+        message: 'Too many frames from this screen'
+      })
+    }
+
+    return joined
+  }
 
   if (typeof raw !== 'string') {
     sendError(socket, {
       code: 'invalid_message',
       fatal: false,
       message: 'Only text frames are accepted'
+    })
+
+    return joined
+  }
+
+  const lengthLimit =
+    joined?.connection.role === 'host'
+      ? MAX_HOST_FRAME_LENGTH
+      : MAX_FRAME_LENGTH
+
+  if (raw.length > lengthLimit) {
+    sendError(socket, {
+      code: 'invalid_message',
+      fatal: false,
+      message: `A frame holds at most ${lengthLimit} characters`
     })
 
     return joined
@@ -2733,6 +2880,10 @@ export const receiveFrame = ({
     return joined
   }
 
+  if (message.type === 'hello') {
+    meter.hasSaidHello = true
+  }
+
   if (joined === null) {
     if (message.type !== 'hello') {
       reject(
@@ -2753,9 +2904,13 @@ export const receiveFrame = ({
       ws: socket
     })
 
-    return connection === null || engine === null
-      ? null
-      : { connection, engine }
+    if (connection === null || engine === null) {
+      return null
+    }
+
+    endSurplusSessionSockets(engine, connection)
+
+    return { connection, engine }
   }
 
   if (message.type === 'hello') {
@@ -2813,14 +2968,34 @@ export const closeSocket = (joined: JoinedSocket | null): void => {
 /** `WebSocket.OPEN`, which Hono's context names as a bare number. */
 const WEB_SOCKET_OPEN = 1
 
+/**
+ * The Node runtime's open sockets per room, hello'd or not: the Durable
+ * Object asks its own `getWebSockets()` instead.
+ */
+const openSocketsByRoom = new WeakMap<RoomEngine, number>()
+
 /** The Node runtime's socket: the closure is where the joined state lives. */
 export const createRoomSocketEvents = (
   findEngine: () => RoomEngine | null
 ): WSEvents => {
   let joined: JoinedSocket | null = null
+  let counted: RoomEngine | null = null
+  let helloDeadline: ReturnType<typeof setTimeout> | null = null
+  const meter = newSocketMeter(nowMs())
 
   return {
     onClose() {
+      if (helloDeadline !== null) {
+        clearTimeout(helloDeadline)
+      }
+
+      if (counted !== null) {
+        openSocketsByRoom.set(
+          counted,
+          (openSocketsByRoom.get(counted) ?? 1) - 1
+        )
+      }
+
       closeSocket(joined)
     },
 
@@ -2834,6 +3009,7 @@ export const createRoomSocketEvents = (
       joined = receiveFrame({
         findEngine,
         joined,
+        meter,
         raw: event.data,
         socket: {
           close: (code, reason) => {
@@ -2844,6 +3020,41 @@ export const createRoomSocketEvents = (
           }
         }
       })
+    },
+
+    onOpen(_event, ws) {
+      const socket: Socket = {
+        close: (code, reason) => {
+          ws.close(code, reason)
+        },
+        send: (payload) => {
+          ws.send(payload)
+        }
+      }
+
+      // A code that names no room is refused at its hello, and counts
+      // against nothing until then.
+      counted = findEngine()
+
+      if (counted !== null) {
+        const open = (openSocketsByRoom.get(counted) ?? 0) + 1
+
+        openSocketsByRoom.set(counted, open)
+
+        if (open > MAX_SOCKETS_PER_ROOM) {
+          refuseCrowdedSocket(socket)
+
+          return
+        }
+      }
+
+      helloDeadline = setTimeout(() => {
+        helloDeadline = null
+
+        if (ws.readyState === WEB_SOCKET_OPEN) {
+          closeSilentSocket(meter, socket)
+        }
+      }, HELLO_DEADLINE_MS)
     }
   }
 }

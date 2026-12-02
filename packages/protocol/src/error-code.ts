@@ -31,6 +31,13 @@ export const protocolErrorCodes = [
    * here, and the room is handed over anyway once the window runs out.
    */
   'host_reconnecting',
+  /**
+   * A session opened one socket too many on its seat, and this was its
+   * oldest. Fatal, so the tabs of one browser do not take the seat from each
+   * other in turn, and it keeps the session: the newest screen holds the very
+   * same seat.
+   */
+  'opened_elsewhere',
   'host_only_action',
   /**
    * A wall without the room's token. Fatal: the wall carries the clip, whose

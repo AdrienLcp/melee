@@ -783,11 +783,13 @@ const PORTUGUESE = defineDictionary({
     not_in_dictionary: 'Não está no dicionário.',
     not_one_word: 'Uma só palavra, só letras.',
     not_your_turn: 'Esta ronda é um duelo entre dois outros jogadores.',
+    opened_elsewhere: 'O teu lugar está agora aberto noutro ecrã.',
     pairing_not_found:
       'Esse código de ecrã expirou. Abre o ecrã outra vez para ter um novo.',
     player_locked_out: 'Estás fora desta ronda.',
     protocol_version_mismatch: 'Esta página está desatualizada. Recarrega-a.',
-    rate_limited: 'São muitas mesas. Espera um minuto e tenta outra vez.',
+    rate_limited:
+      'É muita coisa de uma vez. Espera um instante e tenta outra vez.',
     removed_by_host: 'O anfitrião tirou-te da mesa.',
     room_closed: 'O anfitrião fechou a mesa.',
     room_full: 'Essa mesa está cheia.',

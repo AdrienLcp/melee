@@ -747,11 +747,12 @@ export const EN_DICTIONARY = defineDictionary({
     not_in_dictionary: 'Not in the dictionary.',
     not_one_word: 'One word, letters only.',
     not_your_turn: 'This round is a duel between two other players.',
+    opened_elsewhere: 'Your seat is open on another screen now.',
     pairing_not_found:
       'That screen code has expired. Open the screen again for a new one.',
     player_locked_out: 'You are out for this round.',
     protocol_version_mismatch: 'This page is out of date. Reload it.',
-    rate_limited: 'That is a lot of tables. Wait a minute and retry.',
+    rate_limited: 'That is a lot at once. Wait a moment and retry.',
     removed_by_host: 'The host removed you from the table.',
     room_closed: 'The host closed the table.',
     room_full: 'That table is full.',
