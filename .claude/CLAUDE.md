@@ -90,7 +90,8 @@ built back to back and emit a byte-identical payload. See
 
 ## Commands
 
-`pnpm dev` runs the Worker under `wrangler dev` (3100) and the app (5273) in
+**A session that edits anything starts in a worktree of its own** and lands
+on `main` from it (`worktrees`). `pnpm dev` runs the Worker under `wrangler dev` (3100) and the app (5273) in
 parallel, every push to `main` deploys **staging** once CI is green, production
 only when Adrien asks (`docs/operations/`, `pnpm ship`), `pnpm test`
 covers protocol, core and server, `pnpm test:core:watch` is the red-green loop,
@@ -147,9 +148,9 @@ normaliser for a record search; answer matching is not one)
 way first) · `design-system` (wrapping a react-aria primitive) · `sass-architecture`
 (layers, tokens, both palettes, state attributes, motion) · `code-style` ·
 `file-naming` · `comments` · `test-conventions` (tags, the socket harness) ·
-`e2e` (build first, three journeys) · `committing` (another session
-shares the index) · `worktrees` (a branch beside the checkout, a server
-stopped by its process tree)
+`e2e` (build first, three journeys) · `worktrees` (every writing session
+in its own worktree, landing on `main`, the clean-up, a server stopped by its
+process tree)
 
 ## Never
 
