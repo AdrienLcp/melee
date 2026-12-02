@@ -31,7 +31,7 @@ the run: `gh run download <id> -n <name>`, then
 
 | Step                | Symptom                                           | Fix                                                                                                                                 |
 | ------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Push                | The pre-push hook stops it                        | It runs `lint:ci`, `spell` and `typecheck` over every file on disk: see `.claude/rules/worktrees.md`.                              |
+| Push                | The pre-push hook stops it                        | It runs `lint:ci`, `spell` and `typecheck` over every file on disk: see `.claude/rules/worktrees.md`.                               |
 | CI `pnpm install`   | `ERR_PNPM_OUTDATED_LOCKFILE`                      | `pnpm install` here, commit `pnpm-lock.yaml`, ship.                                                                                 |
 | CI lint             | `biome ci` errors                                 | `pnpm lint` here, commit, ship.                                                                                                     |
 | CI spelling         | `Unknown word`                                    | Fix the typo, or add a real word to `cspell.json` → `words`.                                                                        |
