@@ -364,6 +364,14 @@ one part.
 
 ### Improvements
 
+- `[Game]` **One word for each thing on screen, in all three languages.**
+  The shared screen is _le grand écran_ / _the big screen_ / _o ecrã
+  grande_ everywhere, where it had five names in French; the console's
+  _Salle_ and _Table_ tabs are _Déroulé_ and _Règles_; _Changer de partie_
+  is _Changer de jeu_; the track is _le plateau_, the scores _le
+  classement_ and Lumières' cells _la grille_; and the room is _la table_ in
+  every string and page head.
+
 - `[Game]` **The standings count, and a chosen stamp springs.** On a reveal
   each seat's total counts up from the score it stood on before the round
   paid it, ending before the rows travel. A strip's chosen stamp travels to
