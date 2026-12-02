@@ -43,6 +43,12 @@ type FinalBoardProps = {
    * order, and the case is the only figure printed.
    */
   board: BoardSettings
+  /**
+   * The console's own column already ranks every seat beside the stage, so
+   * the board keeps its podium and titles alone. Never set on a team evening,
+   * whose teams that column does not rank.
+   */
+  isRankedBeside?: boolean
   /** Each game the evening played and what every seat earned on it. */
   playedGames: readonly PlayedGame[]
   players: readonly PublicPlayer[]
@@ -62,6 +68,8 @@ type FinalBoardProps = {
  * A seat whose titles outgrow its card keeps their marks alone, and so does a
  * row of the standings: the names of those marks, and only those, are read
  * once at the board's foot. Nothing here is pressed — the wall shows it too.
+ * A console laid out beside a wall ranks every seat in its own column, so a
+ * seat-by-seat board there stands the podium alone.
  *
  * Ties are named rather than broken: competition ranking already shares first
  * place, and inventing a winner out of alphabetical order would be a lie the
@@ -69,6 +77,7 @@ type FinalBoardProps = {
  */
 export const FinalBoard: React.FC<FinalBoardProps> = ({
   board,
+  isRankedBeside = false,
   playedGames,
   players,
   teams,
@@ -126,7 +135,7 @@ export const FinalBoard: React.FC<FinalBoardProps> = ({
     : 0
   const unnamedKinds = new Set([
     ...unnamedOnPodium,
-    ...(isSeatPodium
+    ...(isSeatPodium && !isRankedBeside
       ? scoreboard
           .filter((entry) => !standsOnPodium(entry))
           .flatMap(({ player }) =>
@@ -189,7 +198,7 @@ export const FinalBoard: React.FC<FinalBoardProps> = ({
           .map((best) => best.kind)
           .filter((kind) => unnamedKinds.has(kind))}
       />
-      {players.length > podiumSeats && (
+      {!isRankedBeside && players.length > podiumSeats && (
         <Standings
           board={board}
           isFinal
@@ -200,12 +209,14 @@ export const FinalBoard: React.FC<FinalBoardProps> = ({
           youId={youId}
         />
       )}
-      <ScoreTrack
-        players={players}
-        teams={teams}
-        trackLength={board.kind === 'track' ? board.length : undefined}
-        youId={youId}
-      />
+      {!isRankedBeside && (
+        <ScoreTrack
+          players={players}
+          teams={teams}
+          trackLength={board.kind === 'track' ? board.length : undefined}
+          youId={youId}
+        />
+      )}
     </section>
   )
 }

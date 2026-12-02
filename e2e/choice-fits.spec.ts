@@ -1333,6 +1333,53 @@ for (const final of FINALS) {
   })
 }
 
+test('[layout] console beside a wall, final board: the podium alone, inside its card', async ({
+  page
+}) => {
+  await serveRoom({
+    page,
+    view: {
+      ...finishedView(LONG_NAME_WINNING),
+      isWallConnected: true,
+      wallCount: 1
+    }
+  })
+  await page.addInitScript(() => {
+    localStorage.setItem('melee:locale', 'fr')
+  })
+  await page.setViewportSize({ height: 600, width: 1366 })
+  await page.goto(`/host/${ROOM_CODE}`)
+  // The players' column beside the card ranks every seat already.
+  await expect(page.locator('.final-board .podium-cards > li')).toHaveCount(3)
+  await expect(page.locator('.final-board .standings')).toHaveCount(0)
+
+  const faults: string[] = []
+
+  for (const [width, height] of [
+    [1366, 600],
+    [960, 540]
+  ] as const) {
+    await resizeTo({ height, page, width })
+
+    const above = await page.evaluate(() => {
+      const card = document.querySelector('.host-console-page')
+      const top = card?.getBoundingClientRect().top ?? 0
+
+      return [...document.querySelectorAll('.final-board .podium-cards .pawn')]
+        .map((pawn) => Math.round(top - pawn.getBoundingClientRect().top))
+        .filter((past) => past > 0)
+    })
+
+    if (above.length > 0) {
+      faults.push(
+        `${width}×${height} pawns above the card by ${above.join(', ')}px`
+      )
+    }
+  }
+
+  expect(faults).toEqual([])
+})
+
 const SLATE_ITEMS = 26
 
 const slateItemStates = Array.from({ length: SLATE_ITEMS }, (_, index) =>

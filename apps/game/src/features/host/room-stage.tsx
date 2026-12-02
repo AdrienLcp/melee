@@ -569,6 +569,9 @@ const PhaseStage: React.FC<RoomStageProps> = ({
       <div className='stage finished'>
         <FinalBoard
           board={view.settings.board}
+          isRankedBeside={
+            controls?.isRosterBeside === true && view.teams.length === 0
+          }
           playedGames={view.playedGames}
           players={view.players}
           teams={view.teams}

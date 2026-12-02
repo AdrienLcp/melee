@@ -26,6 +26,13 @@
       align-items: center
       grid-template: 'podium standings' minmax(0, 1fr) 'games games' auto / minmax(0, 1.35fr) minmax(0, 1fr)
 
+  // Past twelve seats the standings rank in two columns, and at the podium's
+  // share a 960×540 wall cut every long name in them: the steps give the
+  // rows some of their width.
+  .final-board:has(> .standings > .scoreboard > li:nth-child(13))
+    @include beside
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr)
+
   // A winner's card alone — on a track, or a team without its seats' podium —
   // leaves the column under it free, and the track's standings need the
   // whole height beside it: across the foot, the legend sat under the
@@ -130,6 +137,12 @@
   @container finished (height >= 26rem)
     .final-board:has(> .seat-podium) .podium .podium-cards
       font-size: clamp(var(--text-xs), min(5cqi, 2.6cqh), 2.25rem)
+
+  // The podium alone — two seats, or a console whose own column ranks the
+  // rest — takes the stage's height as well as its width: held to the
+  // screen's short side, two cards stood small in the middle of an empty box.
+  .final-board:not(:has(> .standings, > .score-track, > .seat-podium)) .podium > .seat-podium .podium-cards
+    font-size: clamp(var(--text-xs), min(6.5cqi, 8.5cqh), 3.25rem)
 
   .final-board > .seat-podium .podium-cards
     font-size: clamp(var(--text-xs), min(6cqi, 2.6cqh), var(--text-xl))

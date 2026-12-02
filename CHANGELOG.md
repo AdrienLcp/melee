@@ -171,6 +171,14 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The final board reads cleanly on every screen.** A console beside
+  a wall no longer repeats the standings its players' column already shows,
+  and its podium takes the room left; a winner's name sits on one or two
+  lines of its card instead of four, rank and score level across a tie; your
+  own card is no longer outlined, which made it look bigger than a tied one;
+  a 960×540 wall names every seat of a full table whole; and a 960×540
+  console beside a wall no longer draws its podium over the top of its card.
+
 - `[Game]` **What a table playing Lumières, Pense comme la table and
   Horloge interne on a wall pointed out.** A reveal in a line-up names the
   game once, at the head of the console and the wall, its block reading

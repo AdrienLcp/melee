@@ -1445,18 +1445,30 @@ tied names ran in one line under two pawns and read askew. The first stands in
 the middle; every card fills the row the tallest one sets and the second and
 third stand 0.7em and 1.3em lower, so the first is the highest whatever the
 names' lengths, and a tie keeps its cards the same height side by side. The
-names go in a hidden `h1`; a name is clamped to three lines. A team or a track
+names go in a hidden `h1`; a name is sized from its own card (`11cqi`, the
+card an inline-size container) and clamped to three lines — sized from the
+podium's width, _Anne-Charlotte V 17_ took four lines of a wall's card. Rank
+on the card's top, score on its foot, the name centred between, so two tied
+cards print both on one line whatever their names' lengths. A team or a track
 evening stands its winners on the same cards (a team's pawn, rank 1, its
 points or its case), a tie side by side, the best three seats' podium under a
-winning team. _This one is yours_ is a ring inside the card in the paper's
-ink (`inset` shadow), never a border, which made a tied card read a size
-apart. Then every other seat ranked from the fourth (`skipsPodium`), on a
+winning team. _This one is yours_ draws nothing on the card: an inset ring in
+the paper's ink still read as a bigger card beside a tied one (02/12/2026);
+the pawn's colour, the header's own pawn, and a screen reader's _(toi)_ say
+it. Then every other seat ranked from the fourth (`skipsPodium`), on a
 phone under _Final standings_ with its own place as the aside. Beside or
 stacked is read off the stage (`@container finished`), never the screen's
 width; with no row to rank beside it (two seats) the podium takes the whole
 width. The cards take their em from the column and the stage's height —
 `min(6.5cqi, 5.5cqh)` beside the standings, `3cqh` stacked over them, `2.6cqh`
-for a team's two podiums.
+for a team's two podiums, and `min(6.5cqi, 8.5cqh)` for a podium alone, which
+held to the screen's short side stood two small cards in an empty box. A
+console beside a wall draws no standings on a seat-by-seat board
+(`isRankedBeside`): its players' column ranks every seat, and the board
+repeated it. A team evening keeps its teams' standings, which that column
+does not rank. Past twelve seats a lying-down board gives the standings
+1.4 of the width to the podium's 1: over an even split a 960×540 wall cut
+every long name in their two columns.
 
 **Who played each game best is named where it was won, never a figure**
 (`gameTitlesOf`). An evening of two games or more — a game counting once,

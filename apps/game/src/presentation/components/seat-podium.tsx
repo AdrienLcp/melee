@@ -31,7 +31,10 @@ type SeatPodiumProps = {
   titles?: ReadonlyMap<PlayerId, readonly GameKind[]>
   /** How the titles are printed: named while they fit (the default), or as marks. */
   titlesShown?: PodiumTitles
-  /** The seat this screen holds, ringed inside its card. */
+  /**
+   * The seat this screen holds, named so to a screen reader: its pawn's colour
+   * is the mark a sighted reader has, a ring having read as a bigger card.
+   */
   youId: PlayerId | null
 }
 

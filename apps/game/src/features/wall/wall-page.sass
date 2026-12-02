@@ -315,6 +315,12 @@
         .scoreboard
           @include boxed-standings.two-ranked-columns
 
+      // The final board's names are long and nothing beside them shrinks:
+      // over an even split a 960×540 wall cut every one of them, where the
+      // podium's cards give up width and still name their seats whole.
+      &.host-console-page > .stage.finished > .final-board:has(> .standings > .scoreboard > li:nth-child(13))
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr)
+
       // Think alike's piles are the whole round, each with its authors' names
       // under it: on half the width a name of two words broke mid-word and a
       // small pile's ended on an ellipsis. The ranking keeps its two columns

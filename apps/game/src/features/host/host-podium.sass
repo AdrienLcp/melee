@@ -111,10 +111,17 @@
         &:has(> .stage.finished)
           grid-template-rows: auto minmax(0, 1fr) auto
 
+          // Under 36rem the header leaves the flow, and the stage fell into
+          // its `auto` row — 0px for a size container — its podium drawn
+          // over the card's top edge.
+          > .stage.finished
+            grid-row: 2
+
           > footer
             align-items: center
             column-gap: var(--space-l)
             flex-flow: row wrap
+            grid-row: 3
             justify-content: center
             row-gap: var(--space-xs)
 

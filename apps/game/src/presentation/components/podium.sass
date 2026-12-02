@@ -68,11 +68,11 @@
     .card
       @include piece.card(var(--radius-m))
 
-      align-content: center
       animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * (1 + var(--podium-at, 0) * 0.5)) backwards
+      container-type: inline-size
       display: grid
       gap: 0.15em
-      grid-template-columns: minmax(0, 1fr)
+      grid-template: auto 1fr auto / minmax(0, 1fr)
       justify-items: center
       min-block-size: 4.4em
       min-width: 0
@@ -86,16 +86,20 @@
 
       font-size: var(--text-em-xl)
 
-    // A winner is named in full: at a card's width a twenty-character name
-    // with a hyphen in it takes three lines, and two cut the surname off.
+    // A winner is named in full, sized from its own card's width: off the
+    // podium's, a twenty-character name stood on three or four lines of a
+    // wall's card. Three lines stay the ceiling a single long word may reach.
+    // Centred between the rank on the card's top and the score on its foot,
+    // so two tied cards print both on one line whatever each name's length.
     .name
       @include typography.label
       @include typography.typed
 
+      align-self: center
       -webkit-box-orient: vertical
       -webkit-line-clamp: 3
       display: -webkit-box
-      font-size: clamp(var(--text-xs), 5cqi, 1em)
+      font-size: clamp(var(--text-xs), 11cqi, 1em)
       line-clamp: 3
       max-width: 100%
       overflow: hidden
@@ -107,11 +111,6 @@
 
       color: var(--card-muted)
       font-size: var(--text-em-s)
-
-    // *This one is yours* drawn inside the card, in the paper's own ink: a
-    // ring that changes no card's size beside a tied one.
-    [data-you] .card
-      box-shadow: inset 0 0 0 var(--stroke-bold) var(--card-ink), 0 var(--edge) 0 var(--chipboard), var(--shadow-card)
 
     // Set under the card's own type, so a card a third of a wall wide still
     // names three games on a line.
