@@ -1805,6 +1805,14 @@ one part.
 
 ### Internal
 
+- **The pre-push hook runs the unit tests.** After lint, spell and
+  typecheck, `.githooks/pre-push` runs `pnpm test`, since CI only reads a
+  commit once it is on `main`. A push whose commits change Markdown alone
+  still skips them. The hook skips the two server bounds that rest on
+  timing — a burst landing in one send window and a press stamped on
+  arrival, which drifted up to 2.9 s with other sessions running — and CI
+  still holds both.
+
 - **An erasure request has a written answer, and the data its licence.**
   `pnpm reports room <code>` lists a table's reports and
   `pnpm reports delete <id>` erases one, behind a runbook in

@@ -1,2 +1,27 @@
 #!/bin/sh
-pnpm lint:ci && pnpm spell && pnpm typecheck
+# stdin: one "<local ref> <local sha> <remote ref> <remote sha>" line per ref.
+remote="$1"
+zero=0000000000000000000000000000000000000000
+
+# True unless every file the pushed commits change is Markdown; any doubt runs the tests.
+carries_code() {
+  while read -r _local_ref local_sha _remote_ref remote_sha; do
+    [ "$local_sha" = "$zero" ] && continue
+    if [ "$remote_sha" = "$zero" ]; then
+      base=$(git merge-base "$local_sha" "refs/remotes/$remote/main" 2>/dev/null) || return 0
+    else
+      base=$remote_sha
+    fi
+    changed=$(git diff --name-only "$base" "$local_sha" 2>/dev/null) || return 0
+    [ -n "$changed" ] && echo "$changed" | grep -qv '\.md$' && return 0
+  done
+  return 1
+}
+
+pnpm lint:ci && pnpm spell && pnpm typecheck || exit 1
+
+if carries_code; then
+  MELEE_BUSY_MACHINE=1 pnpm test
+else
+  echo "pre-push: Markdown alone, unit tests skipped"
+fi

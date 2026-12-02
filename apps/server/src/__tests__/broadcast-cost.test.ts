@@ -67,6 +67,16 @@ const FULL_REFLEX: RoomSettings = {
 /** What `docs/realtime-protocol.md` holds a screen to for one question. */
 const MOST_A_SCREEN_RECEIVES_A_QUESTION = 250 * 1024
 
+/**
+ * Two bounds below rest on timing measured in one process, where 24 harness
+ * sockets parse every view on the server's own event loop: a burst landing
+ * inside one send window, and a press stamped as it arrives. On a workstation
+ * busy with other sessions a burst spread past the window (166 KB a screen)
+ * and a press drifted up to 2.9 s; both pass on CI. The pre-push hook sets
+ * this so a busy machine is not refused a push, and CI still holds both.
+ */
+const onAQuietMachine = process.env.MELEE_BUSY_MACHINE !== '1'
+
 const bytesOf = (frames: readonly { raw: string }[]): number =>
   frames.reduce((total, { raw }) => total + raw.length, 0)
 
@@ -155,26 +165,30 @@ describe('what a full table costs', () => {
       )
     )
 
-  it('[broadcast] reveals a burst of every seat answering at once within a window, at a few views a screen', async () => {
-    const { framesBefore, roundId, seats } =
-      await openQuestion(FULL_CHOICE_QUIZ)
-    const burstAt = nowMs()
+  it.runIf(onAQuietMachine)(
+    '[broadcast] reveals a burst of every seat answering at once within a window, at a few views a screen',
+    async () => {
+      const { framesBefore, roundId, seats } =
+        await openQuestion(FULL_CHOICE_QUIZ)
+      const burstAt = nowMs()
 
-    for (const seat of seats) {
-      answer({ roundId, seat })
-    }
+      for (const seat of seats) {
+        answer({ roundId, seat })
+      }
 
-    await untilEverySeatSeesTheReveal(seats)
+      await untilEverySeatSeesTheReveal(seats)
 
-    const revealMs = nowMs() - burstAt
-    const received = mostReceived({ framesBefore, seats })
+      const revealMs = nowMs() - burstAt
+      const received = mostReceived({ framesBefore, seats })
 
-    console.info('[broadcast] burst', {
-      mostReceivedKb: Math.round(received / 1024),
-      revealMs
-    })
-    expect(received).toBeLessThan(MOST_A_SCREEN_RECEIVES_A_QUESTION / 4)
-  }, 30_000)
+      console.info('[broadcast] burst', {
+        mostReceivedKb: Math.round(received / 1024),
+        revealMs
+      })
+      expect(received).toBeLessThan(MOST_A_SCREEN_RECEIVES_A_QUESTION / 4)
+    },
+    30_000
+  )
 
   it('[broadcast] keeps a table answering one seat after another under a quarter megabyte a screen', async () => {
     const { framesBefore, roundId, seats } =
@@ -195,45 +209,50 @@ describe('what a full table costs', () => {
     expect(received).toBeLessThan(MOST_A_SCREEN_RECEIVES_A_QUESTION)
   }, 30_000)
 
-  it('[broadcast] stamps every press of a full heat as it arrives', async () => {
-    const { host, seats } = await fullTable(FULL_REFLEX)
+  it.runIf(onAQuietMachine)(
+    '[broadcast] stamps every press of a full heat as it arrives',
+    async () => {
+      const { host, seats } = await fullTable(FULL_REFLEX)
 
-    host.send({ type: 'host.startRound' })
-    await waitFor(
-      () => seats.every((seat) => playerView(seat)?.phase === 'playing'),
-      'the heat to open on every seat',
-      5_000
-    )
+      host.send({ type: 'host.startRound' })
+      await waitFor(
+        () => seats.every((seat) => playerView(seat)?.phase === 'playing'),
+        'the heat to open on every seat',
+        5_000
+      )
 
-    const flipsAt = reflexRound(hostView(host))?.flipsAt ?? 0
+      const flipsAt = reflexRound(hostView(host))?.flipsAt ?? 0
 
-    await sleep(Math.max(0, flipsAt + FALSE_START_FLOOR_MS + 20 - nowMs()))
+      await sleep(Math.max(0, flipsAt + FALSE_START_FLOOR_MS + 20 - nowMs()))
 
-    const roundId = hostView(host)?.round?.id ?? ''
-    const sentAt = new Map<string, number>()
+      const roundId = hostView(host)?.round?.id ?? ''
+      const sentAt = new Map<string, number>()
 
-    await Promise.all(
-      seats.map(async (seat, index) => {
-        await sleep(index * 6)
-        sentAt.set(playerView(seat)?.youId ?? '', nowMs())
-        seat.send({ roundId, type: 'player.buzz' })
-      })
-    )
+      await Promise.all(
+        seats.map(async (seat, index) => {
+          await sleep(index * 6)
+          sentAt.set(playerView(seat)?.youId ?? '', nowMs())
+          seat.send({ roundId, type: 'player.buzz' })
+        })
+      )
 
-    await waitFor(
-      () => reflexRound(hostView(host))?.presses.length === seats.length,
-      'every press on the console',
-      5_000
-    )
+      await waitFor(
+        () => reflexRound(hostView(host))?.presses.length === seats.length,
+        'every press on the console',
+        5_000
+      )
 
-    const drifts = (reflexRound(hostView(host))?.presses ?? []).map(
-      ({ atServerTime, playerId }) => atServerTime - (sentAt.get(playerId) ?? 0)
-    )
-    const worstDriftMs = Math.max(...drifts)
+      const drifts = (reflexRound(hostView(host))?.presses ?? []).map(
+        ({ atServerTime, playerId }) =>
+          atServerTime - (sentAt.get(playerId) ?? 0)
+      )
+      const worstDriftMs = Math.max(...drifts)
 
-    console.info('[broadcast] reflex', { worstDriftMs })
-    // Same process: the drift also carries the harness parsing every view
-    // it receives, so this bounds the server from above.
-    expect(worstDriftMs).toBeLessThan(25)
-  }, 30_000)
+      console.info('[broadcast] reflex', { worstDriftMs })
+      // Same process: the drift also carries the harness parsing every view
+      // it receives, so this bounds the server from above.
+      expect(worstDriftMs).toBeLessThan(25)
+    },
+    30_000
+  )
 })

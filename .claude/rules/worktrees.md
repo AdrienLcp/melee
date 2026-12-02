@@ -49,8 +49,14 @@ request.
 
 **The pre-push hook** (`.githooks/pre-push`) runs `lint:ci`, `spell` and
 `typecheck` over every file on disk, untracked ones included: a scratch file
-left in the worktree stops the push like a committed one. Never
-`--no-verify`.
+left in the worktree stops the push like a committed one. It then runs
+`pnpm test` — four minutes measured on a machine busy with other
+sessions — unless every file the pushed commits change is Markdown, with
+`MELEE_BUSY_MACHINE=1`, which skips the two timing bounds a loaded
+workstation cannot hold (CI still does). Never `--no-verify`. It is the last
+gate before `main`: CI reads a commit once it has landed, and only the
+deploys refuse a red one — `deploy-staging` needs `validate`,
+`deploy-production.yaml` checks its run.
 
 **A file rewritten from Python on Windows** (`open(path, 'w')`) comes back
 with CRLF line endings. The commit stores LF, but the format check reads the
