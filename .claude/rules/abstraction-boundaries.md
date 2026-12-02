@@ -74,6 +74,10 @@ never `Temporal.Now`; a timestamp written out keeps its millisecond fraction
 `zod` is the exception, and deliberately so: it is not an infrastructure detail
 here, it is the language the contract is written in. `packages/protocol` is
 nothing but Zod schemas.
+In the client build `zod` resolves to
+`apps/game/src/infrastructure/schemas-without-eval.ts` (`resolve.alias`),
+which switches Zod's `new Function` parsers off before any schema is built:
+the content policy names no `'unsafe-eval'`.
 
 **A boundary hides the library, never the property.** Preview URLs expire and
 question banks do not, and each port is shaped by that rather than flattened

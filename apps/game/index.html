@@ -94,11 +94,14 @@
       add them; the inlined critical sheet is switched off, since its links
       stay in the head as `text/plain` markers that each get a copy. No syntax
       past what Chrome 87 and Safari 14.1 parse, the floor `vite.config.ts`
-      lowers to.
+      lowers to. The hash rides on an attribute, read back through
+      `currentScript`, so the script's own text — which the content policy
+      names by its hash — stays the same from one build to the next.
     -->
-    <script>
+    <script data-legacy-version="__LEGACY_CSS_VERSION__">
       ;(() => {
         if (window.CSS?.supports('color', 'color-mix(in oklab, red, red)')) return
+        const version = document.currentScript.getAttribute('data-legacy-version')
         const stylesheet = /\/assets\/[^/]+\.css$/
         const swapForLegacyCopy = (node) => {
           if (node.nodeType !== 1 || node.hasAttribute('data-legacy')) return
@@ -112,7 +115,7 @@
           const copy = document.createElement('link')
           copy.setAttribute('data-legacy', '')
           copy.rel = 'stylesheet'
-          copy.href = href.replace(/\.css$/, '.__LEGACY_CSS_VERSION__.legacy.css')
+          copy.href = href.replace(/\.css$/, `.${version}.legacy.css`)
           node.after(copy)
           if (node.type !== 'text/plain') node.media = 'not all'
         }

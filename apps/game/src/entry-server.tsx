@@ -10,7 +10,10 @@ import { LOCALES, type Locale } from '@melee/protocol/locale'
 import { shelfCards } from '@melee/core/room/shelf-cards'
 
 import { EARLY_INSTALL_PROMPT_SCRIPT } from '@/infrastructure/install-prompt'
-import { landingSequenceScript } from '@/infrastructure/landing-sequence'
+import {
+  LANDING_ENTRY_ATTRIBUTE as landingEntryAttribute,
+  LANDING_SEQUENCE_SCRIPT as landingSequenceScript
+} from '@/infrastructure/landing-sequence'
 import {
   assistantPathFor,
   creditsPathFor,
@@ -69,7 +72,7 @@ export const headScripts: readonly string[] = [
   STORED_SHELVES_SCRIPT
 ]
 
-export { landingSequenceScript }
+export { landingEntryAttribute, landingSequenceScript }
 
 const pagesFor = (locale: Locale): PrerenderedPage[] => [
   {

@@ -87,9 +87,18 @@ export default defineConfig({
     themePreferencePlugin(themeStore)
   ],
   resolve: {
-    alias: {
-      '@': resolve(import.meta.dirname, './src')
-    }
+    alias: [
+      { find: '@', replacement: resolve(import.meta.dirname, './src') },
+      // Zod without its `new Function` parsers, which the content policy
+      // refuses: see the module itself.
+      {
+        find: /^zod$/,
+        replacement: resolve(
+          import.meta.dirname,
+          './src/infrastructure/schemas-without-eval.ts'
+        )
+      }
+    ]
   },
   server: {
     // Phones join over the LAN by scanning the QR code, so the dev server has

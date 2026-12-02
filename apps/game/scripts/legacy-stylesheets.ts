@@ -23,7 +23,7 @@ import postcss, {
  * what it did.
  *
  * Each copy is named after its sheet **and** a hash of every copy written, and
- * that hash replaces `LEGACY_VERSION_PLACEHOLDER` in the head script: a change
+ * that hash replaces `LEGACY_VERSION_PLACEHOLDER` on the head script: a change
  * to this script alone leaves every modern name as it was, and a copy under the
  * same name would stay cached, stale, on the very browsers it is for.
  */

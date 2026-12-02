@@ -446,6 +446,13 @@ one part.
   `nosniff`, a strict referrer policy, no camera, microphone or location,
   and no framing, from the Worker and from the asset server alike.
 
+- `[Shared]` **A content policy reports what a page loads from where.** Sent
+  report-only for now, by the Worker and the asset server alike: scripts
+  from the site, the visit counter and the inline ones by hash, covers and
+  clips from Deezer's CDN, no plugin, no framing. The inline scripts no
+  longer change from one build to the next, and the build fails when the
+  policy and the pages disagree.
+
 - `[Game]` **The players' list is one Tab stop, walked with the arrows.**
   Beside a wall, or in the panel's _Joueurs_ tab, every seat's press was a
   stop of its own — twenty-four at a full table; Tab now enters the list

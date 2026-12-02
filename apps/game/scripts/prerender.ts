@@ -35,7 +35,8 @@ type EntryServer = {
   rootRedirectScript: string
   shareImagePath: string
   headScripts: readonly string[]
-  landingSequenceScript: (entry: string) => string
+  landingEntryAttribute: string
+  landingSequenceScript: string
 }
 
 const GAME_ROOT = resolve(import.meta.dirname, '..')
@@ -79,6 +80,7 @@ const {
   prerenderedPages,
   renderPage,
   headScripts,
+  landingEntryAttribute,
   landingSequenceScript,
   rootRedirectScript,
   shareImagePath
@@ -103,7 +105,8 @@ const startEntryAfterLanding = (document: Document): void => {
   preload.setAttribute('rel', 'modulepreload')
   preload.setAttribute('crossorigin', '')
   preload.setAttribute('href', entry)
-  sequence.textContent = landingSequenceScript(entry)
+  sequence.setAttribute(landingEntryAttribute, entry)
+  sequence.textContent = landingSequenceScript
   entryScript.replaceWith(preload, sequence)
 }
 

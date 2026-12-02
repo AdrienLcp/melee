@@ -1,8 +1,8 @@
 type LandingSequence = {
   /** Set on the root element while the faces load, and removed once they have. */
   attribute: string
-  /** The app's entry module, started once the page has arrived. */
-  entry: string
+  /** The script element's attribute naming the app's entry module, started once the page has arrived. */
+  entryAttribute: string
   /** Each preloaded face, as `document.fonts.load` names it. */
   faces: readonly string[]
   /** How long a page waits for its faces before arriving in the fallbacks. */
@@ -33,13 +33,14 @@ type LandingSequence = {
  */
 const playLanding = ({
   attribute,
-  entry,
+  entryAttribute,
   faces,
   longestArrivalWaitMs,
   longestFontWaitMs,
   offMainThread
 }: LandingSequence): void => {
   const root = document.documentElement
+  const entry = document.currentScript?.getAttribute(entryAttribute) ?? ''
   let isAppStarted = false
 
   const startApp = (): void => {
@@ -108,31 +109,36 @@ const playLanding = ({
 }
 
 /**
+ * Names the entry on the script element rather than in its text: the entry's
+ * file name changes with every build, and the content policy names this
+ * script by the hash of its text.
+ */
+export const LANDING_ENTRY_ATTRIBUTE = 'data-entry'
+
+const LANDING_SEQUENCE: LandingSequence = {
+  attribute: 'data-fonts-pending',
+  entryAttribute: LANDING_ENTRY_ATTRIBUTE,
+  faces: ['1em "Bricolage Grotesque"', '1em "Atkinson Hyperlegible Next"'],
+  longestArrivalWaitMs: 3000,
+  longestFontWaitMs: 1200,
+  offMainThread: [
+    'composite',
+    'computedOffset',
+    'easing',
+    'offset',
+    'opacity',
+    'rotate',
+    'scale',
+    'transform',
+    'translate'
+  ]
+}
+
+/**
  * Run inline in the head of every prerendered document, in place of the
  * entry's own module script, which the build removes. Only a prerendered page
  * has its faces preloaded and its arrival written in the document, so the SPA
  * shell a QR code lands on starts the app at once. Written from the function's
  * own source, which is why it closes over nothing and is handed its settings.
  */
-export const landingSequenceScript = (entry: string): string => {
-  const sequence: LandingSequence = {
-    attribute: 'data-fonts-pending',
-    entry,
-    faces: ['1em "Bricolage Grotesque"', '1em "Atkinson Hyperlegible Next"'],
-    longestArrivalWaitMs: 3000,
-    longestFontWaitMs: 1200,
-    offMainThread: [
-      'composite',
-      'computedOffset',
-      'easing',
-      'offset',
-      'opacity',
-      'rotate',
-      'scale',
-      'transform',
-      'translate'
-    ]
-  }
-
-  return `(${playLanding.toString()})(${JSON.stringify(sequence)})`
-}
+export const LANDING_SEQUENCE_SCRIPT = `(${playLanding.toString()})(${JSON.stringify(LANDING_SEQUENCE)})`

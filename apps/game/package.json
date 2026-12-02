@@ -44,8 +44,9 @@
   "name": "@melee/game",
   "private": true,
   "scripts": {
-    "build": "tsc --noEmit && pnpm build:client && pnpm build:ssr && pnpm build:legacy-css && pnpm prerender",
+    "build": "tsc --noEmit && pnpm build:client && pnpm build:ssr && pnpm build:legacy-css && pnpm prerender && pnpm build:inline-script-hashes",
     "build:client": "vite build",
+    "build:inline-script-hashes": "node --import tsx scripts/inline-script-hashes.ts",
     "build:legacy-css": "node --import tsx scripts/legacy-stylesheets.ts",
     "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
     "dev": "vite",
