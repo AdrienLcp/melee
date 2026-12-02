@@ -1712,6 +1712,1284 @@
     "clues": [
       {
         "text": {
+          "en": "Its stripes are on its skin too, not only on its fur.",
+          "fr": "Ses rayures sont aussi sur sa peau, pas seulement sur son pelage.",
+          "pt": "As riscas também estão na pele, não só no pelo."
+        }
+      },
+      {
+        "text": {
+          "en": "No two have the same stripes: each pattern is as unique as a fingerprint.",
+          "fr": "Il n’y en a pas deux aux rayures identiques : chaque motif est unique, comme une empreinte digitale.",
+          "pt": "Não há dois com as mesmas riscas: cada padrão é único, como uma impressão digital."
+        }
+      },
+      {
+        "text": {
+          "en": "The largest wild cat on Earth, and unlike most cats it loves to swim.",
+          "fr": "Le plus grand félin sauvage du monde, et contrairement à la plupart des chats, il adore nager.",
+          "pt": "O maior felino selvagem do mundo e, ao contrário da maioria dos gatos, adora nadar."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives in Asian forests, from the jungles of India to the snows of Siberia.",
+          "fr": "Il vit dans les forêts d’Asie, des jungles de l’Inde aux neiges de Sibérie.",
+          "pt": "Vive nas florestas da Ásia, das selvas da Índia às neves da Sibéria."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The big orange cat with black stripes, like Shere Khan in The Jungle Book.",
+          "fr": "Le grand félin orange rayé de noir, comme Shere Khan dans Le Livre de la jungle.",
+          "pt": "O grande felino cor de laranja com riscas pretas, como o Shere Khan em O Livro da Selva."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Lion",
+        "fr": "Lion",
+        "pt": "Leão"
+      },
+      {
+        "en": "Leopard",
+        "fr": "Léopard",
+        "pt": "Leopardo"
+      },
+      {
+        "en": "Jaguar",
+        "fr": "Jaguar",
+        "pt": "Jaguar"
+      }
+    ],
+    "homeCountry": null,
+    "id": "tiger",
+    "name": {
+      "en": "Tiger",
+      "fr": "Tigre",
+      "pt": "Tigre"
+    },
+    "tier": "easy",
+    "wikidata": "Q19939"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "The temperature of the nest decides whether its eggs hatch as males or females.",
+          "fr": "La température du nid décide si ses œufs donneront des mâles ou des femelles.",
+          "pt": "A temperatura do ninho decide se os ovos dão machos ou fêmeas."
+        }
+      },
+      {
+        "text": {
+          "en": "It cannot stick its tongue out: a membrane holds it down.",
+          "fr": "Il ne peut pas tirer la langue : une membrane la retient.",
+          "pt": "Não consegue pôr a língua de fora: uma membrana prende-a."
+        }
+      },
+      {
+        "text": {
+          "en": "Its ancestors already lived alongside the dinosaurs.",
+          "fr": "Ses ancêtres vivaient déjà aux côtés des dinosaures.",
+          "pt": "Os seus antepassados já viviam ao lado dos dinossauros."
+        }
+      },
+      {
+        "text": {
+          "en": "It lies in wait in rivers with only its eyes and nostrils above the water.",
+          "fr": "Il guette dans les rivières, seuls les yeux et les narines hors de l’eau.",
+          "pt": "Espera nos rios só com os olhos e as narinas fora de água."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The big green reptile with a long toothy snout, who swallowed Captain Hook’s hand.",
+          "fr": "Le grand reptile vert au long museau plein de dents, qui a avalé la main du capitaine Crochet.",
+          "pt": "O grande réptil verde de focinho comprido cheio de dentes, que engoliu a mão do Capitão Gancho."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Alligator",
+        "fr": "Alligator",
+        "pt": "Aligátor"
+      },
+      {
+        "en": "Caiman",
+        "fr": "Caïman",
+        "pt": "Jacaré"
+      },
+      {
+        "en": "Komodo dragon",
+        "fr": "Dragon de Komodo",
+        "pt": "Dragão-de-komodo"
+      }
+    ],
+    "homeCountry": null,
+    "id": "crocodile",
+    "name": {
+      "en": "Crocodile",
+      "fr": "Crocodile",
+      "pt": "Crocodilo"
+    },
+    "tier": "easy",
+    "wikidata": "Q2535664"
+  },
+  {
+    "accepted": {
+      "en": ["rhino"],
+      "fr": ["rhino"],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its horn is made of keratin, the same stuff as our hair and fingernails.",
+          "fr": "Sa corne est faite de kératine, comme nos cheveux et nos ongles.",
+          "pt": "O seu corno é feito de queratina, como o nosso cabelo e as unhas."
+        }
+      },
+      {
+        "text": {
+          "en": "It sees poorly but has an excellent sense of smell and hearing.",
+          "fr": "Il voit mal mais a un odorat et une ouïe excellents.",
+          "pt": "Vê mal, mas tem um olfato e uma audição excelentes."
+        }
+      },
+      {
+        "text": {
+          "en": "Little birds called oxpeckers ride on its back and eat its ticks.",
+          "fr": "De petits oiseaux, les pique-bœufs, voyagent sur son dos et mangent ses tiques.",
+          "pt": "Pequenas aves, os pica-bois, andam-lhe no dorso e comem-lhe as carraças."
+        }
+      },
+      {
+        "text": {
+          "en": "It rolls in mud to protect its skin from the sun and from insects.",
+          "fr": "Il se roule dans la boue pour protéger sa peau du soleil et des insectes.",
+          "pt": "Rebola na lama para proteger a pele do sol e dos insetos."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The huge grey mammal of Africa and Asia with one or two horns on its nose.",
+          "fr": "L’énorme mammifère gris d’Afrique et d’Asie qui porte une ou deux cornes sur le nez.",
+          "pt": "O enorme mamífero cinzento de África e da Ásia com um ou dois cornos no focinho."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Hippopotamus",
+        "fr": "Hippopotame",
+        "pt": "Hipopótamo"
+      },
+      {
+        "en": "Buffalo",
+        "fr": "Buffle",
+        "pt": "Búfalo"
+      },
+      {
+        "en": "Tapir",
+        "fr": "Tapir",
+        "pt": "Tapir"
+      }
+    ],
+    "homeCountry": null,
+    "id": "rhinoceros",
+    "name": {
+      "en": "Rhinoceros",
+      "fr": "Rhinocéros",
+      "pt": "Rinoceronte"
+    },
+    "tier": "easy",
+    "wikidata": "Q34718"
+  },
+  {
+    "accepted": {
+      "en": ["bear", "grizzly"],
+      "fr": ["ours", "grizzly", "grizzli"],
+      "pt": ["urso", "urso-castanho"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "During its winter sleep it goes months without eating, drinking or passing waste.",
+          "fr": "Pendant son sommeil d’hiver, il passe des mois sans manger, boire ni faire ses besoins.",
+          "pt": "Durante o sono de inverno, passa meses sem comer, beber nem fazer as necessidades."
+        }
+      },
+      {
+        "text": {
+          "en": "Its cubs are born in the den in midwinter, weighing less than a kilo.",
+          "fr": "Ses petits naissent dans la tanière en plein hiver et pèsent moins d’un kilo.",
+          "pt": "As crias nascem na toca em pleno inverno e pesam menos de um quilo."
+        }
+      },
+      {
+        "text": {
+          "en": "In Alaska it waits in waterfalls to catch leaping salmon.",
+          "fr": "En Alaska, il guette dans les cascades pour attraper les saumons qui sautent.",
+          "pt": "No Alasca, espera nas cascatas para apanhar os salmões que saltam."
+        }
+      },
+      {
+        "text": {
+          "en": "A big hump of muscle on its shoulders powers its digging.",
+          "fr": "Une grosse bosse de muscles sur ses épaules lui sert à creuser.",
+          "pt": "Uma grande bossa de músculo nos ombros ajuda-o a escavar."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The big furry brown animal of the forests that stands on its hind legs and loves honey.",
+          "fr": "Le gros animal brun et poilu des forêts qui se dresse sur ses pattes arrière et adore le miel.",
+          "pt": "O grande animal castanho e peludo das florestas que se ergue nas patas traseiras e adora mel."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Wolverine",
+        "fr": "Glouton",
+        "pt": "Glutão"
+      },
+      {
+        "en": "Wild boar",
+        "fr": "Sanglier",
+        "pt": "Javali"
+      },
+      {
+        "en": "Gorilla",
+        "fr": "Gorille",
+        "pt": "Gorila"
+      }
+    ],
+    "homeCountry": null,
+    "id": "brown-bear",
+    "name": {
+      "en": "Brown bear",
+      "fr": "Ours brun",
+      "pt": "Urso-pardo"
+    },
+    "tier": "easy",
+    "wikidata": "Q36341"
+  },
+  {
+    "accepted": {
+      "en": ["fox"],
+      "fr": ["renard"],
+      "pt": ["raposa"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It pounces on prey hidden under snow, and seems to aim using Earth’s magnetic field.",
+          "fr": "Il bondit sur ses proies cachées sous la neige et semble viser grâce au champ magnétique terrestre.",
+          "pt": "Salta sobre presas escondidas na neve e parece apontar graças ao campo magnético da Terra."
+        }
+      },
+      {
+        "text": {
+          "en": "Its shrill night-time scream is often mistaken for a person crying out.",
+          "fr": "Son cri nocturne strident est souvent pris pour un cri humain.",
+          "pt": "O seu grito noturno estridente é muitas vezes confundido com um grito humano."
+        }
+      },
+      {
+        "text": {
+          "en": "The most widespread wild carnivore on Earth, even in big cities like London.",
+          "fr": "C’est le carnivore sauvage le plus répandu du monde, jusque dans les villes comme Londres.",
+          "pt": "É o carnívoro selvagem mais espalhado do mundo, até em cidades como Londres."
+        }
+      },
+      {
+        "text": {
+          "en": "In the fable, it is the cunning one who tricks the crow out of its cheese.",
+          "fr": "Dans la fable, c’est le rusé qui vole le fromage du corbeau.",
+          "pt": "Na fábula, é o matreiro que rouba o queijo ao corvo."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The orange animal with a pointed snout and a bushy white-tipped tail, like Disney’s Robin Hood.",
+          "fr": "L’animal orange au museau pointu et à la queue touffue au bout blanc, comme Robin des Bois chez Disney.",
+          "pt": "O animal cor de laranja de focinho pontiagudo e cauda farfalhuda de ponta branca, como o Robin dos Bosques da Disney."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Wolf",
+        "fr": "Loup",
+        "pt": "Lobo"
+      },
+      {
+        "en": "Jackal",
+        "fr": "Chacal",
+        "pt": "Chacal"
+      },
+      {
+        "en": "Coyote",
+        "fr": "Coyote",
+        "pt": "Coiote"
+      }
+    ],
+    "homeCountry": null,
+    "id": "red-fox",
+    "name": {
+      "en": "Red fox",
+      "fr": "Renard roux",
+      "pt": "Raposa-vermelha"
+    },
+    "tier": "easy",
+    "wikidata": "Q8332"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It eats some of its own droppings to digest its food a second time.",
+          "fr": "Il mange une partie de ses crottes pour digérer sa nourriture une seconde fois.",
+          "pt": "Come parte dos seus excrementos para digerir a comida uma segunda vez."
+        }
+      },
+      {
+        "text": {
+          "en": "Its teeth never stop growing, so it must keep gnawing to wear them down.",
+          "fr": "Ses dents poussent sans arrêt : il doit ronger pour les user.",
+          "pt": "Os dentes nunca param de crescer, por isso tem de roer para os gastar."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives in burrows and thumps the ground with its hind feet to warn of danger.",
+          "fr": "Il vit dans des terriers et tape le sol de ses pattes arrière pour signaler un danger.",
+          "pt": "Vive em tocas e bate no chão com as patas traseiras para avisar do perigo."
+        }
+      },
+      {
+        "text": {
+          "en": "In many countries, it is the one who brings chocolate eggs at Easter.",
+          "fr": "Dans bien des pays, c’est lui qui apporte les œufs en chocolat à Pâques.",
+          "pt": "Em muitos países, é ele quem traz os ovos de chocolate na Páscoa."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The small furry animal with long ears and a fluffy tail that loves carrots, like Bugs Bunny.",
+          "fr": "Le petit animal aux longues oreilles et à la queue en pompon qui adore les carottes, comme Bugs Bunny.",
+          "pt": "O pequeno animal de orelhas compridas e cauda em pompom que adora cenouras, como o Bugs Bunny."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Hare",
+        "fr": "Lièvre",
+        "pt": "Lebre"
+      },
+      {
+        "en": "Guinea pig",
+        "fr": "Cochon d’Inde",
+        "pt": "Porquinho-da-índia"
+      },
+      {
+        "en": "Hamster",
+        "fr": "Hamster",
+        "pt": "Hamster"
+      }
+    ],
+    "homeCountry": null,
+    "id": "rabbit",
+    "name": {
+      "en": "Rabbit",
+      "fr": "Lapin",
+      "pt": "Coelho"
+    },
+    "tier": "easy",
+    "wikidata": "Q9394"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "The nuts it buries and forgets grow into trees, so it plants whole forests.",
+          "fr": "Les noisettes qu’il enterre puis oublie deviennent des arbres : il plante des forêts entières.",
+          "pt": "As nozes que enterra e esquece tornam-se árvores: planta florestas inteiras."
+        }
+      },
+      {
+        "text": {
+          "en": "It can turn its back feet around to run head first down a tree trunk.",
+          "fr": "Il peut tourner ses pattes arrière pour descendre un tronc la tête la première.",
+          "pt": "Consegue rodar as patas traseiras para descer um tronco de cabeça para baixo."
+        }
+      },
+      {
+        "text": {
+          "en": "Its front teeth grow all its life: it is a rodent.",
+          "fr": "Ses incisives poussent toute sa vie : c’est un rongeur.",
+          "pt": "Os incisivos crescem a vida toda: é um roedor."
+        }
+      },
+      {
+        "text": {
+          "en": "It builds a round nest of twigs and leaves high in the trees.",
+          "fr": "Il construit un nid rond de brindilles et de feuilles en haut des arbres.",
+          "pt": "Constrói um ninho redondo de ramos e folhas no alto das árvores."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The little tree acrobat with a big bushy tail who hoards acorns, like Scrat in Ice Age.",
+          "fr": "Le petit acrobate des arbres à la queue en panache qui cache des glands, comme Scrat dans L’Âge de glace.",
+          "pt": "O pequeno acrobata das árvores de cauda farfalhuda que guarda bolotas, como o Scrat em A Idade do Gelo."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Hamster",
+        "fr": "Hamster",
+        "pt": "Hamster"
+      },
+      {
+        "en": "Dormouse",
+        "fr": "Loir",
+        "pt": "Arganaz"
+      },
+      {
+        "en": "Weasel",
+        "fr": "Belette",
+        "pt": "Doninha"
+      }
+    ],
+    "homeCountry": null,
+    "id": "squirrel",
+    "name": {
+      "en": "Squirrel",
+      "fr": "Écureuil",
+      "pt": "Esquilo"
+    },
+    "tier": "easy",
+    "wikidata": "Q9482"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It drinks through its skin rather than its mouth.",
+          "fr": "Elle boit par la peau plutôt que par la bouche.",
+          "pt": "Bebe pela pele em vez de pela boca."
+        }
+      },
+      {
+        "text": {
+          "en": "It pushes its eyes down into its head to help it swallow.",
+          "fr": "Elle rentre ses yeux dans sa tête pour l’aider à avaler.",
+          "pt": "Empurra os olhos para dentro da cabeça para ajudar a engolir."
+        }
+      },
+      {
+        "text": {
+          "en": "It starts life underwater as a tadpole, with a tail and no legs.",
+          "fr": "Elle commence sa vie sous l’eau en têtard, avec une queue et sans pattes.",
+          "pt": "Começa a vida debaixo de água como girino, com cauda e sem patas."
+        }
+      },
+      {
+        "text": {
+          "en": "It catches flies with a long sticky tongue and croaks by the pond.",
+          "fr": "Elle attrape les mouches avec sa longue langue collante et coasse au bord de la mare.",
+          "pt": "Apanha moscas com a língua comprida e pegajosa e coaxa à beira do charco."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The little green jumper of ponds that a princess kisses in the fairy tale, like Kermit.",
+          "fr": "La petite sauteuse verte des mares qu’une princesse embrasse dans le conte, comme Kermit.",
+          "pt": "A pequena saltadora verde dos charcos que uma princesa beija no conto de fadas, como o Cocas."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Lizard",
+        "fr": "Lézard",
+        "pt": "Lagarto"
+      },
+      {
+        "en": "Newt",
+        "fr": "Triton",
+        "pt": "Tritão"
+      },
+      {
+        "en": "Salamander",
+        "fr": "Salamandre",
+        "pt": "Salamandra"
+      }
+    ],
+    "homeCountry": null,
+    "id": "frog",
+    "name": {
+      "en": "Frog",
+      "fr": "Grenouille",
+      "pt": "Rã"
+    },
+    "tier": "easy",
+    "wikidata": "Q3116510"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its stomach is split into four compartments.",
+          "fr": "Son estomac est divisé en quatre compartiments.",
+          "pt": "O seu estômago está dividido em quatro compartimentos."
+        }
+      },
+      {
+        "text": {
+          "en": "It chews the cud, bringing swallowed grass back up to chew it again.",
+          "fr": "Elle rumine : elle fait remonter l’herbe avalée pour la mâcher à nouveau.",
+          "pt": "Rumina: faz voltar a erva engolida para a mastigar outra vez."
+        }
+      },
+      {
+        "text": {
+          "en": "Each one has a nose print as unique as a human fingerprint.",
+          "fr": "Chacune a une empreinte de museau unique, comme nos empreintes digitales.",
+          "pt": "Cada uma tem uma impressão do focinho única, como as nossas impressões digitais."
+        }
+      },
+      {
+        "text": {
+          "en": "Her milk is made into butter, cheese and yoghurt.",
+          "fr": "Son lait devient beurre, fromage et yaourt.",
+          "pt": "O seu leite dá manteiga, queijo e iogurte."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The farm animal with black and white patches that says « moo ».",
+          "fr": "L’animal de la ferme à taches noires et blanches qui fait « meuh ».",
+          "pt": "O animal da quinta com manchas pretas e brancas que faz «mu»."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Buffalo",
+        "fr": "Buffle",
+        "pt": "Búfalo"
+      },
+      {
+        "en": "Yak",
+        "fr": "Yack",
+        "pt": "Iaque"
+      },
+      {
+        "en": "Bison",
+        "fr": "Bison",
+        "pt": "Bisonte"
+      }
+    ],
+    "homeCountry": null,
+    "id": "cow",
+    "name": {
+      "en": "Cow",
+      "fr": "Vache",
+      "pt": "Vaca"
+    },
+    "tier": "easy",
+    "wikidata": "Q11748378"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["porc"],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It barely sweats, so it rolls in mud to cool down.",
+          "fr": "Il transpire très peu : il se roule dans la boue pour se rafraîchir.",
+          "pt": "Quase não transpira, por isso rebola na lama para se refrescar."
+        }
+      },
+      {
+        "text": {
+          "en": "Its sense of smell is so keen that it is used to find truffles underground.",
+          "fr": "Son flair est si fin qu’on l’utilise pour trouver des truffes sous terre.",
+          "pt": "Tem um olfato tão apurado que é usado para encontrar trufas debaixo da terra."
+        }
+      },
+      {
+        "text": {
+          "en": "One of the cleverest farm animals, it can learn its own name.",
+          "fr": "C’est l’un des animaux de ferme les plus intelligents ; il apprend son nom.",
+          "pt": "É um dos animais de quinta mais inteligentes e aprende o próprio nome."
+        }
+      },
+      {
+        "text": {
+          "en": "Three little ones built houses of straw, sticks and bricks against the big bad wolf.",
+          "fr": "Trois petits ont bâti des maisons de paille, de bois et de briques contre le grand méchant loup.",
+          "pt": "Três pequenos construíram casas de palha, madeira e tijolo contra o lobo mau."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The pink farm animal with a curly tail and a flat snout that oinks, like Peppa.",
+          "fr": "L’animal rose de la ferme à la queue en tire-bouchon et au groin plat, comme Peppa.",
+          "pt": "O animal cor-de-rosa da quinta de cauda enrolada e focinho achatado, como a Peppa."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Wild boar",
+        "fr": "Sanglier",
+        "pt": "Javali"
+      },
+      {
+        "en": "Warthog",
+        "fr": "Phacochère",
+        "pt": "Facochero"
+      },
+      {
+        "en": "Hippopotamus",
+        "fr": "Hippopotame",
+        "pt": "Hipopótamo"
+      }
+    ],
+    "homeCountry": null,
+    "id": "pig",
+    "name": {
+      "en": "Pig",
+      "fr": "Cochon",
+      "pt": "Porco"
+    },
+    "tier": "easy",
+    "wikidata": "Q787"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It can sleep standing up by locking its legs in place.",
+          "fr": "Il peut dormir debout en bloquant ses jambes.",
+          "pt": "Consegue dormir de pé, bloqueando as patas."
+        }
+      },
+      {
+        "text": {
+          "en": "It cannot breathe through its mouth, only through its nostrils.",
+          "fr": "Il ne peut pas respirer par la bouche, seulement par les naseaux.",
+          "pt": "Não consegue respirar pela boca, só pelas narinas."
+        }
+      },
+      {
+        "text": {
+          "en": "Its age can be guessed by looking at its teeth.",
+          "fr": "On peut deviner son âge en regardant ses dents.",
+          "pt": "Pode adivinhar-se a idade dele pelos dentes."
+        }
+      },
+      {
+        "text": {
+          "en": "It wears iron shoes nailed to its hooves, and it neighs.",
+          "fr": "Il porte des fers cloués sous ses sabots, et il hennit.",
+          "pt": "Usa ferraduras pregadas nos cascos e relincha."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The galloping animal with a flowing mane that knights ride, like Spirit.",
+          "fr": "L’animal à la crinière au vent que montent les chevaliers et qui galope, comme Spirit.",
+          "pt": "O animal de crina ao vento que os cavaleiros montam e que galopa, como o Spirit."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Donkey",
+        "fr": "Âne",
+        "pt": "Burro"
+      },
+      {
+        "en": "Zebra",
+        "fr": "Zèbre",
+        "pt": "Zebra"
+      },
+      {
+        "en": "Llama",
+        "fr": "Lama",
+        "pt": "Lama"
+      }
+    ],
+    "homeCountry": null,
+    "id": "horse",
+    "name": {
+      "en": "Horse",
+      "fr": "Cheval",
+      "pt": "Cavalo"
+    },
+    "tier": "easy",
+    "wikidata": "Q726"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["brebis"],
+      "pt": ["carneiro"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It can remember dozens of faces for years.",
+          "fr": "Il peut se souvenir de dizaines de visages pendant des années.",
+          "pt": "Consegue lembrar-se de dezenas de rostos durante anos."
+        }
+      },
+      {
+        "text": {
+          "en": "Dolly, the first mammal cloned from an adult cell, was one of them.",
+          "fr": "Dolly, le premier mammifère cloné à partir d’une cellule adulte, en était un.",
+          "pt": "A Dolly, o primeiro mamífero clonado a partir de uma célula adulta, era uma delas."
+        }
+      },
+      {
+        "text": {
+          "en": "Its pupils are shaped like horizontal rectangles.",
+          "fr": "Ses pupilles ont la forme de rectangles horizontaux.",
+          "pt": "As suas pupilas têm a forma de retângulos horizontais."
+        }
+      },
+      {
+        "text": {
+          "en": "Shepherds and their dogs guard its flock, and it is shorn once a year.",
+          "fr": "Les bergers et leurs chiens gardent son troupeau, et on le tond une fois par an.",
+          "pt": "Os pastores e os seus cães guardam o rebanho, e é tosquiada uma vez por ano."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The woolly farm animal that says « baa », like Shaun.",
+          "fr": "L’animal laineux de la ferme qui fait « bêê », comme Shaun.",
+          "pt": "O animal lanzudo da quinta que faz «mé», como o Shaun."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Goat",
+        "fr": "Chèvre",
+        "pt": "Cabra"
+      },
+      {
+        "en": "Alpaca",
+        "fr": "Alpaga",
+        "pt": "Alpaca"
+      },
+      {
+        "en": "Llama",
+        "fr": "Lama",
+        "pt": "Lama"
+      }
+    ],
+    "homeCountry": null,
+    "id": "sheep",
+    "name": {
+      "en": "Sheep",
+      "fr": "Mouton",
+      "pt": "Ovelha"
+    },
+    "tier": "easy",
+    "wikidata": "Q7368"
+  },
+  {
+    "accepted": {
+      "en": ["hen"],
+      "fr": ["poulet"],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It is the most numerous bird on Earth: there are over 20 billion of them.",
+          "fr": "C’est l’oiseau le plus nombreux sur Terre : il y en a plus de 20 milliards.",
+          "pt": "É a ave mais numerosa da Terra: há mais de 20 mil milhões."
+        }
+      },
+      {
+        "text": {
+          "en": "Its wild ancestor is the red junglefowl of Asian forests.",
+          "fr": "Son ancêtre sauvage est le coq bankiva des forêts d’Asie.",
+          "pt": "O seu antepassado selvagem é o galo-banquiva das florestas da Ásia."
+        }
+      },
+      {
+        "text": {
+          "en": "It can lay about one egg a day, even with no rooster around.",
+          "fr": "Elle peut pondre environ un œuf par jour, même sans coq.",
+          "pt": "Pode pôr cerca de um ovo por dia, mesmo sem galo."
+        }
+      },
+      {
+        "text": {
+          "en": "It pecks at grain in the farmyard and clucks.",
+          "fr": "Elle picore le grain dans la basse-cour et caquette.",
+          "pt": "Debica grãos na capoeira e cacareja."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The farm bird with a red comb on its head that lays our breakfast eggs.",
+          "fr": "L’oiseau de la ferme à la crête rouge qui pond les œufs du petit-déjeuner.",
+          "pt": "A ave da quinta com crista vermelha que põe os ovos do pequeno-almoço."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Duck",
+        "fr": "Canard",
+        "pt": "Pato"
+      },
+      {
+        "en": "Turkey",
+        "fr": "Dinde",
+        "pt": "Peru"
+      },
+      {
+        "en": "Pheasant",
+        "fr": "Faisan",
+        "pt": "Faisão"
+      }
+    ],
+    "homeCountry": null,
+    "id": "chicken",
+    "name": {
+      "en": "Chicken",
+      "fr": "Poule",
+      "pt": "Galinha"
+    },
+    "tier": "easy",
+    "wikidata": "Q780"
+  },
+  {
+    "accepted": {
+      "en": ["chimp"],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It shares about 98% of its DNA with humans.",
+          "fr": "Il partage environ 98 % de son ADN avec les humains.",
+          "pt": "Partilha cerca de 98 % do seu ADN com os humanos."
+        }
+      },
+      {
+        "text": {
+          "en": "It uses twigs as tools to fish termites out of their mounds.",
+          "fr": "Il se sert de brindilles comme outils pour pêcher les termites dans leur nid.",
+          "pt": "Usa pauzinhos como ferramentas para pescar térmitas do ninho."
+        }
+      },
+      {
+        "text": {
+          "en": "Jane Goodall spent decades studying them in Tanzania.",
+          "fr": "Jane Goodall a passé des décennies à les étudier en Tanzanie.",
+          "pt": "Jane Goodall passou décadas a estudá-los na Tanzânia."
+        }
+      },
+      {
+        "text": {
+          "en": "Every evening it builds a fresh nest of leaves up in the trees.",
+          "fr": "Chaque soir, il se fabrique un nouveau nid de feuilles dans les arbres.",
+          "pt": "Todas as noites faz um ninho novo de folhas nas árvores."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The clever black-haired ape of Africa with big ears, our closest cousin.",
+          "fr": "Le grand singe malin d’Afrique au pelage noir et aux grandes oreilles, notre plus proche cousin.",
+          "pt": "O macaco esperto de África, de pelo preto e orelhas grandes, o nosso primo mais próximo."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Gorilla",
+        "fr": "Gorille",
+        "pt": "Gorila"
+      },
+      {
+        "en": "Orangutan",
+        "fr": "Orang-outan",
+        "pt": "Orangotango"
+      },
+      {
+        "en": "Baboon",
+        "fr": "Babouin",
+        "pt": "Babuíno"
+      }
+    ],
+    "homeCountry": null,
+    "id": "chimpanzee",
+    "name": {
+      "en": "Chimpanzee",
+      "fr": "Chimpanzé",
+      "pt": "Chimpanzé"
+    },
+    "tier": "easy",
+    "wikidata": "Q4126704"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its front teeth are orange because they contain iron.",
+          "fr": "Ses incisives sont orange car elles contiennent du fer.",
+          "pt": "Os seus incisivos são cor de laranja porque contêm ferro."
+        }
+      },
+      {
+        "text": {
+          "en": "See-through eyelids work like swimming goggles underwater.",
+          "fr": "Des paupières transparentes lui servent de lunettes de plongée sous l’eau.",
+          "pt": "Pálpebras transparentes servem-lhe de óculos de mergulho debaixo de água."
+        }
+      },
+      {
+        "text": {
+          "en": "Canada puts it on its five-cent coin.",
+          "fr": "Le Canada le représente sur sa pièce de cinq cents.",
+          "pt": "O Canadá representa-o na moeda de cinco cêntimos."
+        }
+      },
+      {
+        "text": {
+          "en": "It fells trees with its teeth to build dams and a lodge in the river.",
+          "fr": "Il abat des arbres avec ses dents pour bâtir des barrages et une hutte dans la rivière.",
+          "pt": "Abate árvores com os dentes para construir barragens e uma toca no rio."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The big brown rodent with buck teeth and a flat tail shaped like a paddle.",
+          "fr": "Le gros rongeur brun aux grandes dents et à la queue plate en forme de pagaie.",
+          "pt": "O grande roedor castanho de dentes salientes e cauda achatada em forma de remo."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Otter",
+        "fr": "Loutre",
+        "pt": "Lontra"
+      },
+      {
+        "en": "Coypu",
+        "fr": "Ragondin",
+        "pt": "Ratão-do-banhado"
+      },
+      {
+        "en": "Marmot",
+        "fr": "Marmotte",
+        "pt": "Marmota"
+      }
+    ],
+    "homeCountry": null,
+    "id": "beaver",
+    "name": {
+      "en": "Beaver",
+      "fr": "Castor",
+      "pt": "Castor"
+    },
+    "tier": "easy",
+    "wikidata": "Q47542"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its front paws are so sensitive that it « sees » by touch, even more so when they are wet.",
+          "fr": "Ses pattes avant sont si sensibles qu’il « voit » au toucher, surtout quand elles sont mouillées.",
+          "pt": "As patas dianteiras são tão sensíveis que «vê» pelo tato, sobretudo quando molhadas."
+        }
+      },
+      {
+        "text": {
+          "en": "It can open jars, latches and bins, and remembers how for years.",
+          "fr": "Il sait ouvrir bocaux, loquets et poubelles, et s’en souvient pendant des années.",
+          "pt": "Sabe abrir frascos, trincos e caixotes do lixo, e lembra-se disso durante anos."
+        }
+      },
+      {
+        "text": {
+          "en": "Native to North America, it now raids bins in German cities too.",
+          "fr": "Originaire d’Amérique du Nord, il fouille aussi les poubelles des villes allemandes.",
+          "pt": "Originário da América do Norte, hoje também vasculha o lixo das cidades alemãs."
+        }
+      },
+      {
+        "text": {
+          "en": "It seems to wash its food in water before eating it.",
+          "fr": "Il semble laver sa nourriture dans l’eau avant de la manger.",
+          "pt": "Parece lavar a comida na água antes de a comer."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The grey animal with a black mask over its eyes and a ringed tail, like Rocket in Guardians of the Galaxy.",
+          "fr": "L’animal gris au masque noir sur les yeux et à la queue annelée, comme Rocket des Gardiens de la Galaxie.",
+          "pt": "O animal cinzento de máscara preta nos olhos e cauda com anéis, como o Rocket de Guardiões da Galáxia."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Badger",
+        "fr": "Blaireau",
+        "pt": "Texugo"
+      },
+      {
+        "en": "Skunk",
+        "fr": "Mouffette",
+        "pt": "Doninha-fedorenta"
+      },
+      {
+        "en": "Red panda",
+        "fr": "Panda roux",
+        "pt": "Panda-vermelho"
+      }
+    ],
+    "homeCountry": null,
+    "id": "raccoon",
+    "name": {
+      "en": "Raccoon",
+      "fr": "Raton laveur",
+      "pt": "Guaxinim"
+    },
+    "tier": "easy",
+    "wikidata": "Q121439"
+  },
+  {
+    "accepted": {
+      "en": ["turtle"],
+      "fr": ["tortue"],
+      "pt": ["tartaruga"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It cries salty tears to get rid of the extra salt from seawater.",
+          "fr": "Elle pleure des larmes salées pour rejeter le sel en trop de l’eau de mer.",
+          "pt": "Chora lágrimas salgadas para eliminar o sal a mais da água do mar."
+        }
+      },
+      {
+        "text": {
+          "en": "Females come back to lay their eggs on the very beach where they hatched.",
+          "fr": "Les femelles reviennent pondre sur la plage même où elles sont nées.",
+          "pt": "As fêmeas voltam para pôr ovos na mesma praia onde nasceram."
+        }
+      },
+      {
+        "text": {
+          "en": "Unlike its land cousins, it cannot pull its head into its shell.",
+          "fr": "Contrairement à ses cousines terrestres, elle ne peut pas rentrer la tête dans sa carapace.",
+          "pt": "Ao contrário das primas terrestres, não consegue recolher a cabeça na carapaça."
+        }
+      },
+      {
+        "text": {
+          "en": "It often swallows plastic bags, mistaking them for jellyfish.",
+          "fr": "Elle avale souvent des sacs plastiques en les prenant pour des méduses.",
+          "pt": "Engole muitas vezes sacos de plástico, confundindo-os com alforrecas."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The ocean swimmer with a shell and flippers, like Crush in Finding Nemo.",
+          "fr": "La nageuse des océans à carapace et nageoires, comme Crush dans Le Monde de Nemo.",
+          "pt": "A nadadora dos oceanos com carapaça e barbatanas, como o Crush em À Procura de Nemo."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Tortoise",
+        "fr": "Tortue terrestre",
+        "pt": "Tartaruga-terrestre"
+      },
+      {
+        "en": "Seal",
+        "fr": "Phoque",
+        "pt": "Foca"
+      },
+      {
+        "en": "Manatee",
+        "fr": "Lamantin",
+        "pt": "Peixe-boi"
+      }
+    ],
+    "homeCountry": null,
+    "id": "sea-turtle",
+    "name": {
+      "en": "Sea turtle",
+      "fr": "Tortue marine",
+      "pt": "Tartaruga-marinha"
+    },
+    "tier": "easy",
+    "wikidata": "Q219329"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its huge beak is light, made of hollow keratin, and helps it shed body heat.",
+          "fr": "Son énorme bec est léger, en kératine creuse, et l’aide à évacuer sa chaleur.",
+          "pt": "O enorme bico é leve, de queratina oca, e ajuda-o a libertar calor."
+        }
+      },
+      {
+        "text": {
+          "en": "To sleep, it turns its head and lays its beak along its back, tail folded over it.",
+          "fr": "Pour dormir, il tourne la tête et pose son bec sur son dos, la queue repliée par-dessus.",
+          "pt": "Para dormir, vira a cabeça e pousa o bico no dorso, com a cauda dobrada por cima."
+        }
+      },
+      {
+        "text": {
+          "en": "It tosses fruit into the air and catches it with the tip of its beak.",
+          "fr": "Il lance les fruits en l’air et les attrape du bout du bec.",
+          "pt": "Atira a fruta ao ar e apanha-a com a ponta do bico."
+        }
+      },
+      {
+        "text": {
+          "en": "It lives in the rainforests of South and Central America.",
+          "fr": "Il vit dans les forêts tropicales d’Amérique du Sud et centrale.",
+          "pt": "Vive nas florestas tropicais da América do Sul e Central."
+        }
+      },
+      {
+        "photo": true,
+        "text": {
+          "en": "The black tropical bird with a giant colourful beak of orange, yellow and green.",
+          "fr": "L’oiseau tropical noir au bec géant et coloré, orange, jaune et vert.",
+          "pt": "A ave tropical preta de bico gigante e colorido, cor de laranja, amarelo e verde."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Parrot",
+        "fr": "Perroquet",
+        "pt": "Papagaio"
+      },
+      {
+        "en": "Hornbill",
+        "fr": "Calao",
+        "pt": "Calau"
+      },
+      {
+        "en": "Pelican",
+        "fr": "Pélican",
+        "pt": "Pelicano"
+      }
+    ],
+    "homeCountry": null,
+    "id": "toucan",
+    "name": {
+      "en": "Toucan",
+      "fr": "Toucan",
+      "pt": "Tucano"
+    },
+    "tier": "easy",
+    "wikidata": "Q1325045"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
           "en": "Its bill senses the electric fields of its prey underwater.",
           "fr": "Son bec capte sous l’eau les champs électriques de ses proies.",
           "pt": "O seu bico deteta debaixo de água os campos elétricos das presas."

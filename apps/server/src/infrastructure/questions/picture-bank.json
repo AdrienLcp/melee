@@ -204,9 +204,21 @@
     "width": 640
   },
   {
+    "entity": "fiveclues-animal-beaver",
+    "file": "413a46e206ab.webp",
+    "height": 427,
+    "width": 640
+  },
+  {
     "entity": "fiveclues-animal-blue-whale",
     "file": "3331fe213832.webp",
     "height": 427,
+    "width": 640
+  },
+  {
+    "entity": "fiveclues-animal-brown-bear",
+    "file": "cebf54624718.webp",
+    "height": 511,
     "width": 640
   },
   {
@@ -228,6 +240,18 @@
     "width": 427
   },
   {
+    "entity": "fiveclues-animal-chicken",
+    "file": "8f976bd8f09b.webp",
+    "height": 427,
+    "width": 640
+  },
+  {
+    "entity": "fiveclues-animal-chimpanzee",
+    "file": "a44e840c9283.webp",
+    "height": 427,
+    "width": 640
+  },
+  {
     "entity": "fiveclues-animal-clownfish",
     "file": "005a2ae4891b.webp",
     "height": 436,
@@ -237,6 +261,18 @@
     "entity": "fiveclues-animal-coelacanth",
     "file": "a35014251a5d.webp",
     "height": 426,
+    "width": 640
+  },
+  {
+    "entity": "fiveclues-animal-cow",
+    "file": "2383ba8d682c.webp",
+    "height": 428,
+    "width": 640
+  },
+  {
+    "entity": "fiveclues-animal-crocodile",
+    "file": "67006b4f8ea2.webp",
+    "height": 427,
     "width": 640
   },
   {
@@ -274,6 +310,12 @@
     "file": "237b43ef0a74.webp",
     "height": 640,
     "width": 480
+  },
+  {
+    "entity": "fiveclues-animal-frog",
+    "file": "db457df1e3de.webp",
+    "height": 480,
+    "width": 640
   },
   {
     "entity": "fiveclues-animal-galapagos-tortoise",
@@ -315,6 +357,12 @@
     "entity": "fiveclues-animal-honeybee",
     "file": "77bf0b5f156a.webp",
     "height": 501,
+    "width": 640
+  },
+  {
+    "entity": "fiveclues-animal-horse",
+    "file": "ce06b2a47387.webp",
+    "height": 444,
     "width": 640
   },
   {
@@ -420,6 +468,12 @@
     "width": 640
   },
   {
+    "entity": "fiveclues-animal-pig",
+    "file": "b66923966aeb.webp",
+    "height": 397,
+    "width": 640
+  },
+  {
     "entity": "fiveclues-animal-platypus",
     "file": "1daeca2b7191.webp",
     "height": 427,
@@ -444,6 +498,24 @@
     "width": 640
   },
   {
+    "entity": "fiveclues-animal-rabbit",
+    "file": "fcaaf1d65e39.webp",
+    "height": 424,
+    "width": 640
+  },
+  {
+    "entity": "fiveclues-animal-raccoon",
+    "file": "3d7d528dd633.webp",
+    "height": 501,
+    "width": 640
+  },
+  {
+    "entity": "fiveclues-animal-red-fox",
+    "file": "58185662c521.webp",
+    "height": 480,
+    "width": 640
+  },
+  {
     "entity": "fiveclues-animal-red-panda",
     "file": "60020849a079.webp",
     "height": 512,
@@ -462,10 +534,22 @@
     "width": 640
   },
   {
+    "entity": "fiveclues-animal-sea-turtle",
+    "file": "d3cd04996946.webp",
+    "height": 427,
+    "width": 640
+  },
+  {
     "entity": "fiveclues-animal-seahorse",
     "file": "29e5eaf689a6.webp",
     "height": 640,
     "width": 480
+  },
+  {
+    "entity": "fiveclues-animal-sheep",
+    "file": "cda422d8b003.webp",
+    "height": 425,
+    "width": 640
   },
   {
     "entity": "fiveclues-animal-shoebill",
@@ -478,6 +562,12 @@
     "file": "923950b8976f.webp",
     "height": 640,
     "width": 480
+  },
+  {
+    "entity": "fiveclues-animal-squirrel",
+    "file": "163a4f20ec33.webp",
+    "height": 270,
+    "width": 350
   },
   {
     "entity": "fiveclues-animal-star-nosed-mole",
@@ -495,6 +585,18 @@
     "entity": "fiveclues-animal-tasmanian-devil",
     "file": "f602180c3c44.webp",
     "height": 418,
+    "width": 640
+  },
+  {
+    "entity": "fiveclues-animal-tiger",
+    "file": "aadce9b8ab3b.webp",
+    "height": 480,
+    "width": 640
+  },
+  {
+    "entity": "fiveclues-animal-toucan",
+    "file": "0c6c953b2414.webp",
+    "height": 481,
     "width": 640
   },
   {

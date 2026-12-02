@@ -156,6 +156,26 @@ describe.each(AUTHORED_SUBJECTS)('the %s ladders', (subject) => {
   })
 })
 
+describe.each([
+  'animal',
+  'character',
+  'film'
+] as const satisfies readonly AuthoredSubject[])(
+  'the easy %s ladders',
+  (subject) => {
+    it.each(TABLE_COUNTRIES)(
+      '[fiveclues] deal a table of children from %s forty ladders it knows',
+      (homeCountry) => {
+        expect(
+          authoredRowsOf(subject).filter(
+            (row) => row.tier === 'easy' && isDealtAt({ homeCountry, row })
+          ).length
+        ).toBeGreaterThanOrEqual(FEWEST_DEALT_A_TABLE)
+      }
+    )
+  }
+)
+
 describe('a Five clues card', () => {
   it('[fiveclues] is dealt from the subjects the room ticked', () => {
     for (const subject of AUTHORED_SUBJECTS) {

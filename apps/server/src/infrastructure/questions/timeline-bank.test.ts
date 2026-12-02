@@ -110,8 +110,46 @@ describe('the timeline bank', () => {
     }
   })
 
+  it.each([null, 'FRA', 'PRT', 'GBR'] as const)(
+    '[timeline] deals a table of children from %s twenty rounds of events it knows before any other',
+    (homeCountry) => {
+      const knownIds = new Set(
+        bankedTimelineEvents()
+          .filter(({ knownToChildren }) => knownToChildren)
+          .map(({ id }) => playedTimelineEventId(id))
+      )
+
+      for (let evening = 0; evening < 20; evening += 1) {
+        const playedIds = new Set<string>()
+        let rounds = 0
+
+        for (;;) {
+          const ids = (
+            drawTimelineEvents({
+              difficulty: 'easy',
+              homeCountry,
+              playedIds
+            }) ?? []
+          ).map(({ id }) => playedTimelineEventId(id))
+
+          if (ids.length === 0 || !ids.every((id) => knownIds.has(id))) {
+            break
+          }
+
+          for (const id of ids) {
+            playedIds.add(id)
+          }
+
+          rounds += 1
+        }
+
+        expect(rounds).toBeGreaterThanOrEqual(20)
+      }
+    }
+  )
+
   it.each([
-    { dealt: [null], homeCountry: 'PRT' },
+    { dealt: [null, 'PRT'], homeCountry: 'PRT' },
     { dealt: [null, 'FRA'], homeCountry: 'FRA' },
     { dealt: [null], homeCountry: null }
   ] as const)(

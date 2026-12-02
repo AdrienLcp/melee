@@ -13,6 +13,18 @@
   },
   {
     "homeCountry": null,
+    "id": "colosseum-opens",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The Colosseum opens in Rome",
+      "fr": "Inauguration du Colisée de Rome",
+      "pt": "Inauguração do Coliseu de Roma"
+    },
+    "theme": "history",
+    "year": 80
+  },
+  {
+    "homeCountry": null,
     "id": "charlemagne-crowned",
     "knownToChildren": true,
     "labels": {
@@ -36,6 +48,18 @@
     "year": 1066
   },
   {
+    "homeCountry": "PRT",
+    "id": "portugal-kingdom",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Portugal becomes a kingdom",
+      "fr": "Le Portugal devient un royaume",
+      "pt": "Tratado de Zamora: Portugal torna-se um reino"
+    },
+    "theme": "history",
+    "year": 1143
+  },
+  {
     "homeCountry": null,
     "id": "notre-dame-construction",
     "knownToChildren": true,
@@ -49,6 +73,18 @@
   },
   {
     "homeCountry": null,
+    "id": "leaning-tower-of-pisa",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Building of the Leaning Tower of Pisa begins",
+      "fr": "Début de la construction de la tour de Pise",
+      "pt": "Começa a construção da Torre de Pisa"
+    },
+    "theme": "history",
+    "year": 1173
+  },
+  {
+    "homeCountry": null,
     "id": "magna-carta",
     "knownToChildren": false,
     "labels": {
@@ -58,6 +94,18 @@
     },
     "theme": "history",
     "year": 1215
+  },
+  {
+    "homeCountry": null,
+    "id": "marco-polo-departs",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Marco Polo sets off for China",
+      "fr": "Marco Polo part pour la Chine",
+      "pt": "Marco Polo parte para a China"
+    },
+    "theme": "history",
+    "year": 1271
   },
   {
     "homeCountry": null,
@@ -85,6 +133,18 @@
   },
   {
     "homeCountry": null,
+    "id": "leonardo-born",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Leonardo da Vinci is born",
+      "fr": "Naissance de Léonard de Vinci",
+      "pt": "Nasce Leonardo da Vinci"
+    },
+    "theme": "culture",
+    "year": 1452
+  },
+  {
+    "homeCountry": null,
     "id": "fall-of-constantinople",
     "knownToChildren": false,
     "labels": {
@@ -106,6 +166,30 @@
     },
     "theme": "history",
     "year": 1492
+  },
+  {
+    "homeCountry": "PRT",
+    "id": "vasco-da-gama-india",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Vasco da Gama reaches India by sea",
+      "fr": "Vasco de Gama atteint l'Inde par la mer",
+      "pt": "Vasco da Gama chega à Índia por mar"
+    },
+    "theme": "history",
+    "year": 1498
+  },
+  {
+    "homeCountry": "PRT",
+    "id": "cabral-brazil",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Pedro Álvares Cabral reaches Brazil",
+      "fr": "Pedro Álvares Cabral atteint le Brésil",
+      "pt": "Pedro Álvares Cabral chega ao Brasil"
+    },
+    "theme": "history",
+    "year": 1500
   },
   {
     "homeCountry": "FRA",
@@ -130,6 +214,18 @@
     },
     "theme": "history",
     "year": 1517
+  },
+  {
+    "homeCountry": null,
+    "id": "first-voyage-around-the-world",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Magellan's expedition completes the first voyage around the world",
+      "fr": "Retour du premier tour du monde en bateau, lancé par Magellan",
+      "pt": "A expedição de Fernão de Magalhães completa a primeira volta ao mundo"
+    },
+    "theme": "history",
+    "year": 1522
   },
   {
     "homeCountry": null,
@@ -217,14 +313,50 @@
   },
   {
     "homeCountry": null,
+    "id": "robinson-crusoe",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Daniel Defoe publishes Robinson Crusoe",
+      "fr": "Daniel Defoe publie Robinson Crusoé",
+      "pt": "Daniel Defoe publica Robinson Crusoé"
+    },
+    "theme": "culture",
+    "year": 1719
+  },
+  {
+    "homeCountry": "PRT",
+    "id": "lisbon-earthquake",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The Lisbon earthquake",
+      "fr": "Tremblement de terre de Lisbonne",
+      "pt": "Terramoto de Lisboa"
+    },
+    "theme": "history",
+    "year": 1755
+  },
+  {
+    "homeCountry": null,
     "id": "mozart-born",
-    "knownToChildren": false,
+    "knownToChildren": true,
     "labels": {
       "en": "Mozart is born",
       "fr": "Naissance de Mozart",
       "pt": "Nasce Mozart"
     },
     "theme": "music",
+    "year": 1756
+  },
+  {
+    "homeCountry": null,
+    "id": "beauty-and-the-beast-tale",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Madame Leprince de Beaumont publishes Beauty and the Beast",
+      "fr": "Madame Leprince de Beaumont publie La Belle et la Bête",
+      "pt": "Madame Leprince de Beaumont publica A Bela e o Monstro"
+    },
+    "theme": "culture",
     "year": 1756
   },
   {
@@ -277,6 +409,18 @@
   },
   {
     "homeCountry": null,
+    "id": "louvre-museum-opens",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The Louvre opens as a museum",
+      "fr": "Le Louvre devient un musée",
+      "pt": "O Louvre abre como museu"
+    },
+    "theme": "culture",
+    "year": 1793
+  },
+  {
+    "homeCountry": null,
     "id": "first-vaccination",
     "knownToChildren": false,
     "labels": {
@@ -286,6 +430,18 @@
     },
     "theme": "science",
     "year": 1796
+  },
+  {
+    "homeCountry": null,
+    "id": "first-parachute-jump",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Garnerin makes the first parachute jump",
+      "fr": "Garnerin réussit le premier saut en parachute",
+      "pt": "Garnerin faz o primeiro salto de paraquedas"
+    },
+    "theme": "science",
+    "year": 1797
   },
   {
     "homeCountry": null,
@@ -361,6 +517,18 @@
   },
   {
     "homeCountry": null,
+    "id": "first-dinosaur-named",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Megalosaurus, the first dinosaur named by science",
+      "fr": "Le mégalosaure, premier dinosaure décrit par la science",
+      "pt": "O megalossauro, primeiro dinossauro descrito pela ciência"
+    },
+    "theme": "science",
+    "year": 1824
+  },
+  {
+    "homeCountry": null,
     "id": "first-passenger-railway",
     "knownToChildren": true,
     "labels": {
@@ -370,6 +538,66 @@
     },
     "theme": "tech",
     "year": 1825
+  },
+  {
+    "homeCountry": null,
+    "id": "braille-alphabet",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Louis Braille publishes his alphabet for the blind",
+      "fr": "Louis Braille publie son alphabet pour les aveugles",
+      "pt": "Louis Braille publica o seu alfabeto para cegos"
+    },
+    "theme": "science",
+    "year": 1829
+  },
+  {
+    "homeCountry": "FRA",
+    "id": "arc-de-triomphe",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The Arc de Triomphe is inaugurated",
+      "fr": "Inauguration de l'Arc de triomphe",
+      "pt": "Inauguração do Arco do Triunfo"
+    },
+    "theme": "history",
+    "year": 1836
+  },
+  {
+    "homeCountry": null,
+    "id": "little-mermaid-tale",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Hans Christian Andersen publishes The Little Mermaid",
+      "fr": "Andersen publie La Petite Sirène",
+      "pt": "Andersen publica A Pequena Sereia"
+    },
+    "theme": "culture",
+    "year": 1837
+  },
+  {
+    "homeCountry": null,
+    "id": "photography-presented",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Daguerre presents photography to the world",
+      "fr": "Daguerre présente la photographie au monde",
+      "pt": "Daguerre apresenta a fotografia ao mundo"
+    },
+    "theme": "science",
+    "year": 1839
+  },
+  {
+    "homeCountry": null,
+    "id": "three-musketeers",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Alexandre Dumas publishes The Three Musketeers",
+      "fr": "Alexandre Dumas publie Les Trois Mousquetaires",
+      "pt": "Alexandre Dumas publica Os Três Mosqueteiros"
+    },
+    "theme": "culture",
+    "year": 1844
   },
   {
     "homeCountry": "FRA",
@@ -397,6 +625,18 @@
   },
   {
     "homeCountry": null,
+    "id": "big-ben-chimes",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Big Ben chimes for the first time",
+      "fr": "Big Ben sonne pour la première fois",
+      "pt": "O Big Ben toca pela primeira vez"
+    },
+    "theme": "history",
+    "year": 1859
+  },
+  {
+    "homeCountry": null,
     "id": "les-miserables-novel",
     "knownToChildren": false,
     "labels": {
@@ -406,6 +646,18 @@
     },
     "theme": "culture",
     "year": 1862
+  },
+  {
+    "homeCountry": null,
+    "id": "london-underground",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The world's first underground railway opens in London",
+      "fr": "Ouverture du premier métro du monde, à Londres",
+      "pt": "Abre o primeiro metro do mundo, em Londres"
+    },
+    "theme": "tech",
+    "year": 1863
   },
   {
     "homeCountry": null,
@@ -481,6 +733,18 @@
   },
   {
     "homeCountry": null,
+    "id": "pinocchio-book",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Pinocchio comes out as a book",
+      "fr": "Pinocchio paraît en livre",
+      "pt": "Pinóquio é publicado em livro"
+    },
+    "theme": "culture",
+    "year": 1883
+  },
+  {
+    "homeCountry": null,
     "id": "rabies-vaccine",
     "knownToChildren": false,
     "labels": {
@@ -517,6 +781,18 @@
   },
   {
     "homeCountry": null,
+    "id": "coca-cola",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Coca-Cola is invented",
+      "fr": "Invention du Coca-Cola",
+      "pt": "Invenção da Coca-Cola"
+    },
+    "theme": "culture",
+    "year": 1886
+  },
+  {
+    "homeCountry": null,
     "id": "eiffel-tower",
     "knownToChildren": true,
     "labels": {
@@ -526,6 +802,18 @@
     },
     "theme": "history",
     "year": 1889
+  },
+  {
+    "homeCountry": null,
+    "id": "jungle-book-tale",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Kipling publishes The Jungle Book",
+      "fr": "Kipling publie Le Livre de la jungle",
+      "pt": "Kipling publica O Livro da Selva"
+    },
+    "theme": "culture",
+    "year": 1894
   },
   {
     "homeCountry": null,
@@ -625,6 +913,18 @@
   },
   {
     "homeCountry": null,
+    "id": "peter-pan-play",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Peter Pan opens on stage in London",
+      "fr": "Première de Peter Pan au théâtre, à Londres",
+      "pt": "Estreia de Peter Pan no teatro, em Londres"
+    },
+    "theme": "culture",
+    "year": 1904
+  },
+  {
+    "homeCountry": null,
     "id": "special-relativity",
     "knownToChildren": false,
     "labels": {
@@ -634,6 +934,42 @@
     },
     "theme": "science",
     "year": 1905
+  },
+  {
+    "homeCountry": null,
+    "id": "tyrannosaurus-named",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Tyrannosaurus rex gets its name",
+      "fr": "Le tyrannosaure reçoit son nom",
+      "pt": "O tiranossauro recebe o seu nome"
+    },
+    "theme": "science",
+    "year": 1905
+  },
+  {
+    "homeCountry": null,
+    "id": "first-cartoon",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Émile Cohl shows the first animated cartoon",
+      "fr": "Émile Cohl projette le premier dessin animé",
+      "pt": "Émile Cohl mostra o primeiro desenho animado"
+    },
+    "theme": "film",
+    "year": 1908
+  },
+  {
+    "homeCountry": null,
+    "id": "bleriot-channel",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Louis Blériot flies across the English Channel",
+      "fr": "Louis Blériot traverse la Manche en avion",
+      "pt": "Louis Blériot atravessa o Canal da Mancha de avião"
+    },
+    "theme": "tech",
+    "year": 1909
   },
   {
     "homeCountry": null,
@@ -673,12 +1009,36 @@
   },
   {
     "homeCountry": null,
+    "id": "tarzan",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first Tarzan story",
+      "fr": "Première histoire de Tarzan",
+      "pt": "Primeira história de Tarzan"
+    },
+    "theme": "culture",
+    "year": 1912
+  },
+  {
+    "homeCountry": null,
     "id": "panama-canal",
     "knownToChildren": false,
     "labels": {
       "en": "Panama Canal opens",
       "fr": "Ouverture du canal de Panama",
       "pt": "O Canal do Panamá é inaugurado"
+    },
+    "theme": "history",
+    "year": 1914
+  },
+  {
+    "homeCountry": null,
+    "id": "ww1-begins",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The First World War begins",
+      "fr": "Début de la Première Guerre mondiale",
+      "pt": "Começa a Primeira Guerra Mundial"
     },
     "theme": "history",
     "year": 1914
@@ -718,6 +1078,54 @@
     },
     "theme": "history",
     "year": 1919
+  },
+  {
+    "homeCountry": null,
+    "id": "tutankhamun-tomb",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Tutankhamun's tomb is found",
+      "fr": "Découverte du tombeau de Toutânkhamon",
+      "pt": "Descoberta do túmulo de Tutankhamon"
+    },
+    "theme": "science",
+    "year": 1922
+  },
+  {
+    "homeCountry": null,
+    "id": "first-winter-olympics",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first Winter Olympics, in Chamonix",
+      "fr": "Premiers Jeux olympiques d'hiver, à Chamonix",
+      "pt": "Primeiros Jogos Olímpicos de Inverno, em Chamonix"
+    },
+    "theme": "sport",
+    "year": 1924
+  },
+  {
+    "homeCountry": null,
+    "id": "television-demo",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first public demonstration of television",
+      "fr": "Première démonstration publique de la télévision",
+      "pt": "Primeira demonstração pública da televisão"
+    },
+    "theme": "tech",
+    "year": 1926
+  },
+  {
+    "homeCountry": null,
+    "id": "winnie-the-pooh",
+    "knownToChildren": true,
+    "labels": {
+      "en": "A. A. Milne publishes Winnie-the-Pooh",
+      "fr": "A. A. Milne publie Winnie l'ourson",
+      "pt": "A. A. Milne publica Winnie the Pooh"
+    },
+    "theme": "culture",
+    "year": 1926
   },
   {
     "homeCountry": null,
@@ -817,6 +1225,42 @@
   },
   {
     "homeCountry": null,
+    "id": "babar",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Jean de Brunhoff publishes The Story of Babar",
+      "fr": "Jean de Brunhoff publie l'Histoire de Babar",
+      "pt": "Jean de Brunhoff publica A História de Babar"
+    },
+    "theme": "culture",
+    "year": 1931
+  },
+  {
+    "homeCountry": null,
+    "id": "donald-duck",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Donald Duck's first appearance",
+      "fr": "Première apparition de Donald Duck",
+      "pt": "Primeira aparição do Pato Donald"
+    },
+    "theme": "film",
+    "year": 1934
+  },
+  {
+    "homeCountry": null,
+    "id": "mary-poppins-book",
+    "knownToChildren": true,
+    "labels": {
+      "en": "P. L. Travers publishes Mary Poppins",
+      "fr": "P. L. Travers publie Mary Poppins",
+      "pt": "P. L. Travers publica Mary Poppins"
+    },
+    "theme": "culture",
+    "year": 1934
+  },
+  {
+    "homeCountry": null,
     "id": "jesse-owens",
     "knownToChildren": false,
     "labels": {
@@ -888,6 +1332,30 @@
     "year": 1939
   },
   {
+    "homeCountry": null,
+    "id": "batman",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Batman's first appearance",
+      "fr": "Première apparition de Batman",
+      "pt": "Primeira aparição do Batman"
+    },
+    "theme": "culture",
+    "year": 1939
+  },
+  {
+    "homeCountry": null,
+    "id": "ww2-begins",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The Second World War begins",
+      "fr": "Début de la Seconde Guerre mondiale",
+      "pt": "Começa a Segunda Guerra Mundial"
+    },
+    "theme": "history",
+    "year": 1939
+  },
+  {
     "homeCountry": "FRA",
     "id": "appeal-of-18-june",
     "knownToChildren": false,
@@ -898,6 +1366,54 @@
     },
     "theme": "history",
     "year": 1940
+  },
+  {
+    "homeCountry": "FRA",
+    "id": "lascaux-found",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Children discover the Lascaux cave",
+      "fr": "Des enfants découvrent la grotte de Lascaux",
+      "pt": "Crianças descobrem a gruta de Lascaux"
+    },
+    "theme": "science",
+    "year": 1940
+  },
+  {
+    "homeCountry": null,
+    "id": "pinocchio-film",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Disney's Pinocchio comes out",
+      "fr": "Sortie de Pinocchio de Disney",
+      "pt": "Estreia do Pinóquio da Disney"
+    },
+    "theme": "film",
+    "year": 1940
+  },
+  {
+    "homeCountry": null,
+    "id": "tom-and-jerry",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Tom and Jerry's first appearance",
+      "fr": "Première apparition de Tom et Jerry",
+      "pt": "Primeira aparição de Tom e Jerry"
+    },
+    "theme": "film",
+    "year": 1940
+  },
+  {
+    "homeCountry": null,
+    "id": "dumbo",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Dumbo comes out",
+      "fr": "Sortie de Dumbo",
+      "pt": "Estreia de Dumbo"
+    },
+    "theme": "film",
+    "year": 1941
   },
   {
     "homeCountry": null,
@@ -949,6 +1465,30 @@
   },
   {
     "homeCountry": null,
+    "id": "cinderella-film",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Disney's Cinderella comes out",
+      "fr": "Sortie de Cendrillon de Disney",
+      "pt": "Estreia da Cinderela da Disney"
+    },
+    "theme": "film",
+    "year": 1950
+  },
+  {
+    "homeCountry": null,
+    "id": "snoopy",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Snoopy's first appearance",
+      "fr": "Première apparition de Snoopy",
+      "pt": "Primeira aparição do Snoopy"
+    },
+    "theme": "culture",
+    "year": 1950
+  },
+  {
+    "homeCountry": null,
     "id": "dna-structure",
     "knownToChildren": false,
     "labels": {
@@ -982,6 +1522,30 @@
     },
     "theme": "science",
     "year": 1953
+  },
+  {
+    "homeCountry": null,
+    "id": "peter-pan-film",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Disney's Peter Pan comes out",
+      "fr": "Sortie de Peter Pan de Disney",
+      "pt": "Estreia do Peter Pan da Disney"
+    },
+    "theme": "film",
+    "year": 1953
+  },
+  {
+    "homeCountry": null,
+    "id": "disneyland-opens",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first Disneyland opens in California",
+      "fr": "Ouverture du premier Disneyland, en Californie",
+      "pt": "Abre a primeira Disneylândia, na Califórnia"
+    },
+    "theme": "culture",
+    "year": 1955
   },
   {
     "homeCountry": null,
@@ -1020,6 +1584,18 @@
     "year": 1957
   },
   {
+    "homeCountry": null,
+    "id": "laika",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Laika the dog goes to space",
+      "fr": "La chienne Laïka part dans l'espace",
+      "pt": "A cadela Laika vai ao espaço"
+    },
+    "theme": "science",
+    "year": 1957
+  },
+  {
     "homeCountry": "FRA",
     "id": "fifth-republic",
     "knownToChildren": false,
@@ -1051,6 +1627,18 @@
       "en": "The Smurfs' first appearance",
       "fr": "Première apparition des Schtroumpfs",
       "pt": "Primeira aparição dos Estrunfes"
+    },
+    "theme": "culture",
+    "year": 1958
+  },
+  {
+    "homeCountry": null,
+    "id": "paddington",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first Paddington Bear story",
+      "fr": "Première histoire de l'ours Paddington",
+      "pt": "Primeira história do urso Paddington"
     },
     "theme": "culture",
     "year": 1958
@@ -1116,6 +1704,18 @@
     "year": 1961
   },
   {
+    "homeCountry": null,
+    "id": "one-hundred-and-one-dalmatians",
+    "knownToChildren": true,
+    "labels": {
+      "en": "One Hundred and One Dalmatians comes out",
+      "fr": "Sortie des 101 Dalmatiens",
+      "pt": "Estreia de Os 101 Dálmatas"
+    },
+    "theme": "film",
+    "year": 1961
+  },
+  {
     "homeCountry": "FRA",
     "id": "algeria-independence",
     "knownToChildren": false,
@@ -1153,6 +1753,18 @@
   },
   {
     "homeCountry": null,
+    "id": "spider-man",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Spider-Man's first appearance",
+      "fr": "Première apparition de Spider-Man",
+      "pt": "Primeira aparição do Homem-Aranha"
+    },
+    "theme": "culture",
+    "year": 1962
+  },
+  {
+    "homeCountry": null,
     "id": "jfk-assassinated",
     "knownToChildren": false,
     "labels": {
@@ -1174,6 +1786,18 @@
     },
     "theme": "music",
     "year": 1963
+  },
+  {
+    "homeCountry": null,
+    "id": "charlie-and-the-chocolate-factory",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Roald Dahl publishes Charlie and the Chocolate Factory",
+      "fr": "Roald Dahl publie Charlie et la Chocolaterie",
+      "pt": "Roald Dahl publica Charlie e a Fábrica de Chocolate"
+    },
+    "theme": "culture",
+    "year": 1964
   },
   {
     "homeCountry": "FRA",
@@ -1237,6 +1861,18 @@
   },
   {
     "homeCountry": null,
+    "id": "scooby-doo",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first episode of Scooby-Doo",
+      "fr": "Premier épisode de Scooby-Doo",
+      "pt": "Primeiro episódio de Scooby-Doo"
+    },
+    "theme": "film",
+    "year": 1969
+  },
+  {
+    "homeCountry": null,
     "id": "apollo-13",
     "knownToChildren": false,
     "labels": {
@@ -1257,6 +1893,18 @@
       "pt": "Os Beatles separam-se"
     },
     "theme": "music",
+    "year": 1970
+  },
+  {
+    "homeCountry": null,
+    "id": "barbapapa",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Barbapapa is born",
+      "fr": "Naissance de Barbapapa",
+      "pt": "Nasce o Barbapapá"
+    },
+    "theme": "culture",
     "year": 1970
   },
   {
@@ -1353,6 +2001,42 @@
       "pt": "Ali contra Foreman em Kinshasa"
     },
     "theme": "sport",
+    "year": 1974
+  },
+  {
+    "homeCountry": "PRT",
+    "id": "carnation-revolution",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Portugal's Carnation Revolution",
+      "fr": "Révolution des Œillets au Portugal",
+      "pt": "Revolução dos Cravos, o 25 de Abril"
+    },
+    "theme": "history",
+    "year": 1974
+  },
+  {
+    "homeCountry": null,
+    "id": "playmobil",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Playmobil toys are born",
+      "fr": "Naissance des Playmobil",
+      "pt": "Nascem os Playmobil"
+    },
+    "theme": "culture",
+    "year": 1974
+  },
+  {
+    "homeCountry": null,
+    "id": "kinder-surprise",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The Kinder Surprise egg is born",
+      "fr": "Naissance de l'œuf Kinder Surprise",
+      "pt": "Nasce o ovo Kinder Surpresa"
+    },
+    "theme": "culture",
     "year": 1974
   },
   {
@@ -1485,6 +2169,18 @@
       "pt": "Nascimento do primeiro bebé-proveta"
     },
     "theme": "science",
+    "year": 1978
+  },
+  {
+    "homeCountry": null,
+    "id": "garfield",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Garfield's first appearance",
+      "fr": "Première apparition de Garfield",
+      "pt": "Primeira aparição do Garfield"
+    },
+    "theme": "culture",
     "year": 1978
   },
   {
@@ -1645,6 +2341,18 @@
   },
   {
     "homeCountry": null,
+    "id": "dragon-ball",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first chapter of Dragon Ball",
+      "fr": "Premier chapitre de Dragon Ball",
+      "pt": "Primeiro capítulo de Dragon Ball"
+    },
+    "theme": "culture",
+    "year": 1984
+  },
+  {
+    "homeCountry": null,
     "id": "back-to-the-future",
     "knownToChildren": false,
     "labels": {
@@ -1677,6 +2385,18 @@
       "pt": "O Super Mario Bros. é lançado"
     },
     "theme": "tech",
+    "year": 1985
+  },
+  {
+    "homeCountry": null,
+    "id": "titanic-wreck-found",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The wreck of the Titanic is found",
+      "fr": "On retrouve l'épave du Titanic",
+      "pt": "Encontram os destroços do Titanic"
+    },
+    "theme": "science",
     "year": 1985
   },
   {
@@ -1717,6 +2437,18 @@
   },
   {
     "homeCountry": null,
+    "id": "zelda",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first Zelda game comes out",
+      "fr": "Sortie du premier jeu Zelda",
+      "pt": "Sai o primeiro jogo Zelda"
+    },
+    "theme": "tech",
+    "year": 1986
+  },
+  {
+    "homeCountry": null,
     "id": "celine-dion-eurovision",
     "knownToChildren": false,
     "labels": {
@@ -1725,6 +2457,18 @@
       "pt": "Céline Dion vence a Eurovisão"
     },
     "theme": "music",
+    "year": 1988
+  },
+  {
+    "homeCountry": null,
+    "id": "totoro",
+    "knownToChildren": true,
+    "labels": {
+      "en": "My Neighbour Totoro comes out",
+      "fr": "Sortie de Mon voisin Totoro",
+      "pt": "Estreia de O Meu Vizinho Totoro"
+    },
+    "theme": "film",
     "year": 1988
   },
   {
@@ -1771,6 +2515,18 @@
       "en": "First episode of The Simpsons",
       "fr": "Premier épisode des Simpson",
       "pt": "Primeiro episódio de Os Simpsons"
+    },
+    "theme": "film",
+    "year": 1989
+  },
+  {
+    "homeCountry": null,
+    "id": "little-mermaid-film",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Disney's The Little Mermaid comes out",
+      "fr": "Sortie de La Petite Sirène de Disney",
+      "pt": "Estreia de A Pequena Sereia da Disney"
     },
     "theme": "film",
     "year": 1989
@@ -1836,6 +2592,18 @@
     "year": 1991
   },
   {
+    "homeCountry": null,
+    "id": "sonic",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first Sonic game comes out",
+      "fr": "Sortie du premier jeu Sonic",
+      "pt": "Sai o primeiro jogo Sonic"
+    },
+    "theme": "tech",
+    "year": 1991
+  },
+  {
     "homeCountry": "FRA",
     "id": "albertville-games",
     "knownToChildren": false,
@@ -1881,6 +2649,18 @@
       "pt": "Tratado de Maastricht assinado"
     },
     "theme": "history",
+    "year": 1992
+  },
+  {
+    "homeCountry": null,
+    "id": "aladdin",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Disney's Aladdin comes out",
+      "fr": "Sortie d'Aladdin de Disney",
+      "pt": "Estreia do Aladdin da Disney"
+    },
+    "theme": "film",
     "year": 1992
   },
   {
@@ -2137,6 +2917,18 @@
   },
   {
     "homeCountry": null,
+    "id": "spongebob",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first episode of SpongeBob SquarePants",
+      "fr": "Premier épisode de Bob l'éponge",
+      "pt": "Primeiro episódio de SpongeBob"
+    },
+    "theme": "film",
+    "year": 1999
+  },
+  {
+    "homeCountry": null,
     "id": "amelie",
     "knownToChildren": false,
     "labels": {
@@ -2185,6 +2977,18 @@
   },
   {
     "homeCountry": null,
+    "id": "shrek",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Shrek comes out",
+      "fr": "Sortie de Shrek",
+      "pt": "Estreia de Shrek"
+    },
+    "theme": "film",
+    "year": 2001
+  },
+  {
+    "homeCountry": null,
     "id": "euro-cash",
     "knownToChildren": false,
     "labels": {
@@ -2205,6 +3009,18 @@
       "pt": "Roger Federer vence o seu primeiro Wimbledon"
     },
     "theme": "sport",
+    "year": 2003
+  },
+  {
+    "homeCountry": null,
+    "id": "finding-nemo",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Finding Nemo comes out",
+      "fr": "Sortie du Monde de Nemo",
+      "pt": "Estreia de À Procura de Nemo"
+    },
+    "theme": "film",
     "year": 2003
   },
   {
@@ -2241,6 +3057,18 @@
       "pt": "O Viaduto de Millau é inaugurado"
     },
     "theme": "culture",
+    "year": 2004
+  },
+  {
+    "homeCountry": null,
+    "id": "peppa-pig",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first episode of Peppa Pig",
+      "fr": "Premier épisode de Peppa Pig",
+      "pt": "Primeiro episódio de Porquinha Peppa"
+    },
+    "theme": "film",
     "year": 2004
   },
   {
@@ -2449,6 +3277,18 @@
   },
   {
     "homeCountry": null,
+    "id": "despicable-me",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Despicable Me comes out",
+      "fr": "Sortie de Moi, moche et méchant",
+      "pt": "Estreia de Gru - O Maldisposto"
+    },
+    "theme": "film",
+    "year": 2010
+  },
+  {
+    "homeCountry": null,
     "id": "fukushima",
     "knownToChildren": false,
     "labels": {
@@ -2557,6 +3397,30 @@
   },
   {
     "homeCountry": null,
+    "id": "paw-patrol",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first episode of PAW Patrol",
+      "fr": "Premier épisode de la Pat' Patrouille",
+      "pt": "Primeiro episódio de Patrulha Pata"
+    },
+    "theme": "film",
+    "year": 2013
+  },
+  {
+    "homeCountry": null,
+    "id": "inside-out",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Inside Out comes out",
+      "fr": "Sortie de Vice-versa",
+      "pt": "Estreia de Divertida-Mente"
+    },
+    "theme": "film",
+    "year": 2015
+  },
+  {
+    "homeCountry": null,
     "id": "brexit-referendum",
     "knownToChildren": false,
     "labels": {
@@ -2565,6 +3429,42 @@
       "pt": "Referendo do Brexit"
     },
     "theme": "history",
+    "year": 2016
+  },
+  {
+    "homeCountry": "PRT",
+    "id": "portugal-euro-2016",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Portugal wins the European football championship",
+      "fr": "Le Portugal gagne l'Euro de football",
+      "pt": "Portugal ganha o Euro de futebol"
+    },
+    "theme": "sport",
+    "year": 2016
+  },
+  {
+    "homeCountry": null,
+    "id": "moana",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Moana comes out",
+      "fr": "Sortie de Vaiana",
+      "pt": "Estreia de Vaiana"
+    },
+    "theme": "film",
+    "year": 2016
+  },
+  {
+    "homeCountry": null,
+    "id": "pokemon-go",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Pokémon Go comes out",
+      "fr": "Sortie de Pokémon Go",
+      "pt": "Sai o Pokémon Go"
+    },
+    "theme": "tech",
     "year": 2016
   },
   {
@@ -2629,6 +3529,18 @@
   },
   {
     "homeCountry": null,
+    "id": "coco",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Coco comes out",
+      "fr": "Sortie de Coco",
+      "pt": "Estreia de Coco"
+    },
+    "theme": "film",
+    "year": 2017
+  },
+  {
+    "homeCountry": null,
     "id": "france-world-cup-2018",
     "knownToChildren": true,
     "labels": {
@@ -2637,6 +3549,18 @@
       "pt": "A França vence o seu segundo Mundial de futebol"
     },
     "theme": "sport",
+    "year": 2018
+  },
+  {
+    "homeCountry": null,
+    "id": "bluey",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The first episode of Bluey",
+      "fr": "Premier épisode de Bluey",
+      "pt": "Primeiro episódio de Bluey"
+    },
+    "theme": "film",
     "year": 2018
   },
   {
@@ -2677,6 +3601,18 @@
   },
   {
     "homeCountry": null,
+    "id": "encanto",
+    "knownToChildren": true,
+    "labels": {
+      "en": "Encanto comes out",
+      "fr": "Sortie d'Encanto",
+      "pt": "Estreia de Encanto"
+    },
+    "theme": "film",
+    "year": 2021
+  },
+  {
+    "homeCountry": null,
     "id": "chatgpt",
     "knownToChildren": true,
     "labels": {
@@ -2710,6 +3646,18 @@
     },
     "theme": "sport",
     "year": 2022
+  },
+  {
+    "homeCountry": null,
+    "id": "super-mario-movie",
+    "knownToChildren": true,
+    "labels": {
+      "en": "The Super Mario Bros. Movie comes out",
+      "fr": "Sortie du film Super Mario Bros.",
+      "pt": "Estreia do filme Super Mario Bros."
+    },
+    "theme": "film",
+    "year": 2023
   },
   {
     "homeCountry": null,

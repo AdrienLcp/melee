@@ -65,12 +65,66 @@ export const dealEvents = <TEvent extends Dated>({
   return chosen.length === count ? chosen : null
 }
 
+/** How many greedy draws a sparing deal weighs before keeping one. */
+export const SPARING_DRAWS = 30
+
+/**
+ * A round like `dealEvents`', drawn `SPARING_DRAWS` times and kept where its
+ * events sit in the busiest stretches of the bank. Thirty years apart, five
+ * events span more than a century, so a child's round always reaches back to
+ * the few dates a child knows before 1900; a greedy draw spends two or three
+ * of them where one would have done, and the evening ends a dozen rounds
+ * early with the recent decades barely touched. Each event costs one over the
+ * number of unplayed events within `minYearsApart` of it, so a rare date is
+ * dear and a crowded decade nearly free, and every draw is still a shuffle.
+ */
+export const dealEventsSparingly = <TEvent extends Dated>({
+  count,
+  events,
+  minYearsApart,
+  playedIds
+}: {
+  count: number
+  events: readonly TEvent[]
+  minYearsApart: number
+  playedIds: ReadonlySet<string>
+}): TEvent[] | null => {
+  const unplayed = events.filter(({ id }) => !playedIds.has(id))
+  const rarityOf = ({ year }: Dated): number =>
+    1 /
+    unplayed.filter((other) => Math.abs(other.year - year) < minYearsApart)
+      .length
+  let kept: { cost: number; events: TEvent[] } | null = null
+
+  for (let draw = 0; draw < SPARING_DRAWS; draw += 1) {
+    const dealt = dealEvents({
+      count,
+      events: unplayed,
+      minYearsApart,
+      playedIds: new Set()
+    })
+
+    if (dealt === null) {
+      continue
+    }
+
+    const cost = dealt.reduce((total, event) => total + rarityOf(event), 0)
+
+    if (kept === null || cost < kept.cost) {
+      kept = { cost, events: dealt }
+    }
+  }
+
+  return kept?.events ?? null
+}
+
 /**
  * A round at the room's level. `mixed` and `hard` deal the whole bank as the
  * game always has: close events are what the game is, and its difficulty was
  * never in question. `easy` deals the events a child has heard of, thirty
- * years apart; once those run out, any event thirty years apart; then the
- * usual spacing — a level never stalls a deal the bank could serve.
+ * years apart and sparingly; once those run out, any event thirty years
+ * apart; then the usual spacing — a level never stalls a deal the bank could
+ * serve.
  */
 export const dealEventsAt = <
   TEvent extends Dated & { knownToChildren: boolean }
@@ -86,7 +140,7 @@ export const dealEventsAt = <
   playedIds: ReadonlySet<string>
 }): TEvent[] | null =>
   difficulty === 'easy'
-    ? (dealEvents({
+    ? (dealEventsSparingly({
         count,
         events: events.filter(({ knownToChildren }) => knownToChildren),
         minYearsApart: EASY_MIN_YEARS_APART,

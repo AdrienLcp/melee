@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   dealEvents,
   dealEventsAt,
+  dealEventsSparingly,
   EASY_MIN_YEARS_APART,
   earliestFirst,
   MIN_YEARS_APART
@@ -99,6 +100,35 @@ describe('dealing a round of events', () => {
         })
       ).toHaveLength(2)
     }
+  })
+
+  it('[timeline] spends a rare era only when a round cannot do without it', () => {
+    const rare = eventIn(1800)
+    const events = [
+      rare,
+      ...Array.from({ length: 150 }, (_, index) => eventIn(1900 + index))
+    ]
+
+    for (let draw = 0; draw < 50; draw += 1) {
+      const dealt = dealEventsSparingly({
+        count: 4,
+        events,
+        minYearsApart: EASY_MIN_YEARS_APART,
+        playedIds: new Set()
+      })
+
+      expect(dealt).toHaveLength(4)
+      expect(dealt?.map(({ id }) => id)).not.toContain(rare.id)
+    }
+
+    expect(
+      dealEventsSparingly({
+        count: 6,
+        events,
+        minYearsApart: EASY_MIN_YEARS_APART,
+        playedIds: new Set()
+      })?.map(({ id }) => id)
+    ).toContain(rare.id)
   })
 
   it('[timeline] gives up once the bank cannot deal that many apart', () => {

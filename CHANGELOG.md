@@ -364,6 +364,16 @@ one part.
 
 ### Improvements
 
+- `[Server]` **A table of children plays a whole evening of the timeline
+  and of five clues on what it knows.** The timeline holds 146 events a
+  child of eight has heard of instead of 66 — tales and children's books,
+  Disney and Pixar, dinosaurs, inventions and the oldest dates a child
+  knows — and an easy round keeps the rare old dates for the rounds that
+  need them, so a child's table plays 21 to 26 rounds before the first
+  adult event, where it played 5 to 11. Five clues deals at least forty easy
+  films, characters and animals at every table, where it held 19, 23
+  and 24.
+
 - `[Game]` **One word for each thing on screen, in all three languages.**
   The shared screen is _le grand écran_ / _the big screen_ / _o ecrã
   grande_ everywhere, where it had five names in French; the console's

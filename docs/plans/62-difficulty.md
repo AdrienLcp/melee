@@ -82,6 +82,17 @@ _Plus ou moins_ — set on its page, and the whole line-up's from one strip.
    Australian animals); red fruits lost _groseille_ from its obvious answers.
    _Pense comme la table_ took a level, its prompts filed easy or medium.
    A fourth level below `easy` was turned down: the word already promised it.
+   **The deeper child pools** followed: the timeline's 66 events a child
+   knows dealt a child's table 5 to 11 rounds before an adult date, five
+   clues held 19 easy films. The timeline now holds 146 such events, spread
+   over the stretches its thirty years left thin (before 1900, 1900–1930,
+   recent cartoons), and `dealEventsSparingly` weighs thirty greedy draws
+   and keeps the one whose events sit in the busiest years: a round needs
+   one old date, and a greedy draw spent two or three. The new rows alone
+   gave 11 to 20 rounds, the sparing draw 21 to 26 at every table — the
+   test pins twenty. Five clues holds 41 to 43 easy films, characters and
+   animals at every table, the new animals pictured but the rhinoceros,
+   whose Commons file carries a licence the build refuses.
 
 ## Turned down
 

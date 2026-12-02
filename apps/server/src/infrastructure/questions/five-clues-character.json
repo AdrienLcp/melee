@@ -2318,6 +2318,1336 @@
     "clues": [
       {
         "text": {
+          "en": "In English his voice is Tom Hanks’s.",
+          "fr": "En anglais, c’est Tom Hanks qui lui prête sa voix.",
+          "pt": "Em inglês, a voz é de Tom Hanks."
+        }
+      },
+      {
+        "text": {
+          "en": "He starred in 1995 in the first feature film made entirely by computer.",
+          "fr": "Héros en 1995 du premier long métrage entièrement réalisé par ordinateur.",
+          "pt": "Protagonista, em 1995, da primeira longa-metragem feita inteiramente por computador."
+        }
+      },
+      {
+        "text": {
+          "en": "His owner Andy wrote his name under the sole of his boot.",
+          "fr": "Son propriétaire, Andy, a écrit son nom sous la semelle de sa botte.",
+          "pt": "O dono, o Andy, escreveu o nome dele na sola da bota."
+        }
+      },
+      {
+        "text": {
+          "en": "Pull the string in his back and he says there is a snake in his boot.",
+          "fr": "Tirez la ficelle dans son dos et il dit qu’il y a un serpent dans sa botte.",
+          "pt": "Puxa-se o cordel nas costas e ele diz que há uma cobra na bota."
+        }
+      },
+      {
+        "text": {
+          "en": "The cowboy sheriff doll of Toy Story, best friend of Buzz.",
+          "fr": "Le shérif cow-boy de Toy Story, meilleur ami de Buzz.",
+          "pt": "O xerife cowboy de Toy Story, o melhor amigo do Buzz."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Buzz Lightyear",
+        "fr": "Buzz l’Éclair",
+        "pt": "Buzz Lightyear"
+      },
+      {
+        "en": "Jessie",
+        "fr": "Jessie",
+        "pt": "Jessie"
+      },
+      {
+        "en": "Rex",
+        "fr": "Rex",
+        "pt": "Rex"
+      }
+    ],
+    "homeCountry": null,
+    "id": "woody",
+    "name": {
+      "en": "Woody",
+      "fr": "Woody",
+      "pt": "Woody"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "His Pixar film won the 2004 Oscar for best animated feature.",
+          "fr": "Son film Pixar a remporté l’Oscar du meilleur film d’animation en 2004.",
+          "pt": "O seu filme da Pixar ganhou o Óscar de melhor filme de animação em 2004."
+        }
+      },
+      {
+        "text": {
+          "en": "Caught by a diver, he ends up in a dentist’s aquarium in Sydney.",
+          "fr": "Capturé par un plongeur, il finit dans l’aquarium d’un dentiste de Sydney.",
+          "pt": "Apanhado por um mergulhador, acaba no aquário de um dentista em Sydney."
+        }
+      },
+      {
+        "text": {
+          "en": "He was born with one fin smaller than the other.",
+          "fr": "Il est né avec une nageoire plus petite que l’autre.",
+          "pt": "Nasceu com uma barbatana mais pequena do que a outra."
+        }
+      },
+      {
+        "text": {
+          "en": "His father crosses the ocean to find him, helped by forgetful Dory.",
+          "fr": "Son père traverse l’océan pour le retrouver, aidé de Dory l’étourdie.",
+          "pt": "O pai atravessa o oceano para o encontrar, com a ajuda da distraída Dory."
+        }
+      },
+      {
+        "text": {
+          "en": "The little orange and white striped clownfish.",
+          "fr": "Le petit poisson-clown orange rayé de blanc.",
+          "pt": "O pequeno peixe-palhaço cor de laranja às riscas brancas."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Dory",
+        "fr": "Dory",
+        "pt": "Dory"
+      },
+      {
+        "en": "Marlin",
+        "fr": "Marin",
+        "pt": "Marlin"
+      },
+      {
+        "en": "Gill",
+        "fr": "Gill",
+        "pt": "Gill"
+      }
+    ],
+    "homeCountry": null,
+    "id": "nemo",
+    "name": {
+      "en": "Nemo",
+      "fr": "Nemo",
+      "pt": "Nemo"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Experiment 626"],
+      "fr": ["Expérience 626"],
+      "pt": ["Experiência 626"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "His creator is a mad scientist named Jumba.",
+          "fr": "Son créateur est un savant fou nommé Jumba.",
+          "pt": "O seu criador é um cientista louco chamado Jumba."
+        }
+      },
+      {
+        "text": {
+          "en": "He escapes from a space prison and crash-lands on an island in Hawaii.",
+          "fr": "Évadé d’une prison spatiale, il s’écrase sur une île de Hawaï.",
+          "pt": "Foge de uma prisão espacial e despenha-se numa ilha do Havai."
+        }
+      },
+      {
+        "text": {
+          "en": "A little girl adopts him at a dog shelter, thinking he is a dog.",
+          "fr": "Une petite fille l’adopte à la fourrière, persuadée que c’est un chien.",
+          "pt": "Uma menina adota-o num canil, convencida de que é um cão."
+        }
+      },
+      {
+        "text": {
+          "en": "He learns that “ohana” means family, and nobody gets left behind.",
+          "fr": "Il apprend qu’« ohana » veut dire famille, et qu’on n’abandonne personne.",
+          "pt": "Aprende que “ohana” quer dizer família, e que ninguém fica para trás."
+        }
+      },
+      {
+        "text": {
+          "en": "The little blue alien with big ears, Lilo’s best friend.",
+          "fr": "Le petit extraterrestre bleu aux grandes oreilles, meilleur ami de Lilo.",
+          "pt": "O pequeno extraterrestre azul de orelhas grandes, melhor amigo da Lilo."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Lilo",
+        "fr": "Lilo",
+        "pt": "Lilo"
+      },
+      {
+        "en": "Jumba",
+        "fr": "Jumba",
+        "pt": "Jumba"
+      },
+      {
+        "en": "Pleakley",
+        "fr": "Pleakley",
+        "pt": "Pleakley"
+      }
+    ],
+    "homeCountry": null,
+    "id": "stitch",
+    "name": {
+      "en": "Stitch",
+      "fr": "Stitch",
+      "pt": "Stitch"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "In English his voice is Josh Gad’s.",
+          "fr": "En anglais, c’est Josh Gad qui lui prête sa voix.",
+          "pt": "Em inglês, a voz é de Josh Gad."
+        }
+      },
+      {
+        "text": {
+          "en": "He dreams of summer without knowing what heat does to him.",
+          "fr": "Il rêve de l’été sans savoir ce que la chaleur lui fait.",
+          "pt": "Sonha com o verão sem saber o que o calor lhe faz."
+        }
+      },
+      {
+        "text": {
+          "en": "A little cloud of his own follows him so he never melts.",
+          "fr": "Un petit nuage rien qu’à lui le suit pour qu’il ne fonde pas.",
+          "pt": "Uma pequena nuvem só dele segue-o para que não derreta."
+        }
+      },
+      {
+        "text": {
+          "en": "He loves warm hugs, and his nose is a carrot.",
+          "fr": "Il adore les câlins bien chauds, et son nez est une carotte.",
+          "pt": "Adora abraços quentinhos, e o nariz é uma cenoura."
+        }
+      },
+      {
+        "text": {
+          "en": "The talking snowman Elsa and Anna built as children.",
+          "fr": "Le bonhomme de neige qui parle, construit par Elsa et Anna enfants.",
+          "pt": "O boneco de neve falante que a Elsa e a Anna fizeram em crianças."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Sven",
+        "fr": "Sven",
+        "pt": "Sven"
+      },
+      {
+        "en": "Kristoff",
+        "fr": "Kristoff",
+        "pt": "Kristoff"
+      },
+      {
+        "en": "Anna",
+        "fr": "Anna",
+        "pt": "Anna"
+      }
+    ],
+    "homeCountry": null,
+    "id": "olaf",
+    "name": {
+      "en": "Olaf",
+      "fr": "Olaf",
+      "pt": "Olaf"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Donald"],
+      "fr": ["Donald Duck"],
+      "pt": ["Donald", "Donald Duck"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "First appeared in 1934 in a short of the Silly Symphonies series.",
+          "fr": "Apparu en 1934 dans un court métrage de la série des Silly Symphonies.",
+          "pt": "Surgiu em 1934 numa curta-metragem da série Silly Symphonies."
+        }
+      },
+      {
+        "text": {
+          "en": "For fifty years his voice was Clarence Nash’s, and almost nobody understands it.",
+          "fr": "Cinquante ans durant, sa voix fut celle de Clarence Nash, et presque personne ne la comprend.",
+          "pt": "Durante cinquenta anos a voz foi de Clarence Nash, e quase ninguém a entende."
+        }
+      },
+      {
+        "text": {
+          "en": "His rich uncle swims in a vault full of gold coins.",
+          "fr": "Son oncle richissime nage dans un coffre rempli de pièces d’or.",
+          "pt": "O tio riquíssimo nada num cofre cheio de moedas de ouro."
+        }
+      },
+      {
+        "text": {
+          "en": "He looks after three nephews, Huey, Dewey and Louie, and goes out with Daisy.",
+          "fr": "Il élève trois neveux, Riri, Fifi et Loulou, et sort avec Daisy.",
+          "pt": "Cuida de três sobrinhos, Huguinho, Zezinho e Luisinho, e namora a Margarida."
+        }
+      },
+      {
+        "text": {
+          "en": "Disney’s grumpy duck in a sailor shirt and no trousers.",
+          "fr": "Le canard colérique de Disney, en vareuse de marin et sans pantalon.",
+          "pt": "O pato rabugento da Disney, de camisola de marinheiro e sem calças."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Mickey Mouse",
+        "fr": "Mickey",
+        "pt": "Rato Mickey"
+      },
+      {
+        "en": "Goofy",
+        "fr": "Dingo",
+        "pt": "Pateta"
+      },
+      {
+        "en": "Scrooge McDuck",
+        "fr": "Picsou",
+        "pt": "Tio Patinhas"
+      }
+    ],
+    "homeCountry": null,
+    "id": "donald-duck",
+    "name": {
+      "en": "Donald Duck",
+      "fr": "Donald",
+      "pt": "Pato Donald"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Goofy"],
+      "pt": ["Goofy"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He first appeared in 1932 under the name Dippy Dawg.",
+          "fr": "Apparu en 1932 sous le nom de Dippy Dawg.",
+          "pt": "Surgiu em 1932 com o nome de Dippy Dawg."
+        }
+      },
+      {
+        "text": {
+          "en": "In the cartoons he has a teenage son called Max.",
+          "fr": "Dans les dessins animés, il a un fils adolescent prénommé Max.",
+          "pt": "Nos desenhos animados, tem um filho adolescente chamado Max."
+        }
+      },
+      {
+        "text": {
+          "en": "Clumsy at every sport, he laughs with a famous “a-hyuck”.",
+          "fr": "Maladroit dans tous les sports, il rit d’un célèbre « a-yuk ».",
+          "pt": "Desastrado em todos os desportos, ri-se com um famoso “a-iuque”."
+        }
+      },
+      {
+        "text": {
+          "en": "A dog who walks, talks and wears clothes, unlike Pluto.",
+          "fr": "Un chien qui marche, parle et s’habille, contrairement à Pluto.",
+          "pt": "Um cão que anda, fala e se veste, ao contrário do Pluto."
+        }
+      },
+      {
+        "text": {
+          "en": "Mickey’s tall, clumsy dog friend in a green hat.",
+          "fr": "Le grand chien maladroit au chapeau vert, ami de Mickey.",
+          "pt": "O cão alto e desajeitado de chapéu verde, amigo do Mickey."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Pluto",
+        "fr": "Pluto",
+        "pt": "Pluto"
+      },
+      {
+        "en": "Mickey Mouse",
+        "fr": "Mickey",
+        "pt": "Rato Mickey"
+      },
+      {
+        "en": "Donald Duck",
+        "fr": "Donald",
+        "pt": "Pato Donald"
+      }
+    ],
+    "homeCountry": null,
+    "id": "goofy",
+    "name": {
+      "en": "Goofy",
+      "fr": "Dingo",
+      "pt": "Pateta"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Bugs"],
+      "fr": ["Bugs"],
+      "pt": ["Bugs", "Pernalonga"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "His official debut came in 1940 in a Warner Bros. cartoon called A Wild Hare.",
+          "fr": "Ses vrais débuts datent de 1940, dans un dessin animé Warner Bros. intitulé « A Wild Hare ».",
+          "pt": "Estreou-se oficialmente em 1940, num desenho animado da Warner Bros. chamado A Wild Hare."
+        }
+      },
+      {
+        "text": {
+          "en": "For decades his voice was Mel Blanc’s, the man of a thousand voices.",
+          "fr": "Pendant des décennies, sa voix fut celle de Mel Blanc, l’homme aux mille voix.",
+          "pt": "Durante décadas a voz foi de Mel Blanc, o homem das mil vozes."
+        }
+      },
+      {
+        "text": {
+          "en": "The hunter Elmer Fudd chases him without ever catching him.",
+          "fr": "Le chasseur Elmer Fudd le poursuit sans jamais l’attraper.",
+          "pt": "O caçador Elmer Fudd persegue-o sem nunca o apanhar."
+        }
+      },
+      {
+        "text": {
+          "en": "The star of the Looney Tunes asks the doctor what’s up.",
+          "fr": "La star des Looney Tunes demande au docteur quoi de neuf.",
+          "pt": "A estrela dos Looney Tunes pergunta ao doutor o que há de novo."
+        }
+      },
+      {
+        "text": {
+          "en": "The grey rabbit who is always munching a carrot.",
+          "fr": "Le lapin gris qui croque toujours une carotte.",
+          "pt": "O coelho cinzento sempre a roer uma cenoura."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Roger Rabbit",
+        "fr": "Roger Rabbit",
+        "pt": "Roger Rabbit"
+      },
+      {
+        "en": "Taz",
+        "fr": "Taz",
+        "pt": "Taz"
+      },
+      {
+        "en": "Speedy Gonzales",
+        "fr": "Speedy Gonzales",
+        "pt": "Speedy Gonzales"
+      }
+    ],
+    "homeCountry": null,
+    "id": "bugs-bunny",
+    "name": {
+      "en": "Bugs Bunny",
+      "fr": "Bugs Bunny",
+      "pt": "Bugs Bunny"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Scooby"],
+      "fr": ["Scooby"],
+      "pt": ["Scooby"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Created by Hanna-Barbera, his first series began in 1969.",
+          "fr": "Créé par Hanna-Barbera, sa première série a débuté en 1969.",
+          "pt": "Criado pela Hanna-Barbera, a sua primeira série estreou em 1969."
+        }
+      },
+      {
+        "text": {
+          "en": "Every unmasked monster turns out to be a man in a costume.",
+          "fr": "Chaque monstre démasqué se révèle être un homme déguisé.",
+          "pt": "Cada monstro desmascarado acaba por ser um homem disfarçado."
+        }
+      },
+      {
+        "text": {
+          "en": "He travels with his friends in a van called the Mystery Machine.",
+          "fr": "Il voyage avec ses amis dans une camionnette, la Mystery Machine.",
+          "pt": "Viaja com os amigos numa carrinha chamada Mystery Machine."
+        }
+      },
+      {
+        "text": {
+          "en": "A cowardly detective who would do anything for a biscuit.",
+          "fr": "Un détective peureux prêt à tout pour un biscuit.",
+          "pt": "Um detetive medroso capaz de tudo por uma bolacha."
+        }
+      },
+      {
+        "text": {
+          "en": "The big brown Great Dane who is scared of ghosts.",
+          "fr": "Le grand danois marron qui a peur des fantômes.",
+          "pt": "O grande dogue alemão castanho que tem medo de fantasmas."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Snoopy",
+        "fr": "Snoopy",
+        "pt": "Snoopy"
+      },
+      {
+        "en": "Pluto",
+        "fr": "Pluto",
+        "pt": "Pluto"
+      },
+      {
+        "en": "Droopy",
+        "fr": "Droopy",
+        "pt": "Droopy"
+      }
+    ],
+    "homeCountry": null,
+    "id": "scooby-doo",
+    "name": {
+      "en": "Scooby-Doo",
+      "fr": "Scooby-Doo",
+      "pt": "Scooby-Doo"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "His creator Jim Davis drew his first strip in 1978.",
+          "fr": "Son créateur Jim Davis a dessiné son premier strip en 1978.",
+          "pt": "O seu criador, Jim Davis, desenhou a primeira tira em 1978."
+        }
+      },
+      {
+        "text": {
+          "en": "He lives with Jon Arbuckle and torments the dog Odie.",
+          "fr": "Il vit chez Jon Arbuckle et martyrise le chien Odie.",
+          "pt": "Vive com o Jon Arbuckle e atormenta o cão Odie."
+        }
+      },
+      {
+        "text": {
+          "en": "He hates Mondays above everything.",
+          "fr": "Il déteste les lundis plus que tout.",
+          "pt": "Detesta as segundas-feiras acima de tudo."
+        }
+      },
+      {
+        "text": {
+          "en": "Lazy and greedy, he would do anything for a lasagne.",
+          "fr": "Paresseux et gourmand, il ferait tout pour des lasagnes.",
+          "pt": "Preguiçoso e guloso, faria tudo por uma lasanha."
+        }
+      },
+      {
+        "text": {
+          "en": "The fat orange cat with black stripes of the comic strips.",
+          "fr": "Le gros chat orange rayé de noir de la bande dessinée.",
+          "pt": "O gato gordo cor de laranja às riscas pretas da banda desenhada."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Tom",
+        "fr": "Tom",
+        "pt": "Tom"
+      },
+      {
+        "en": "Odie",
+        "fr": "Odie",
+        "pt": "Odie"
+      },
+      {
+        "en": "Felix the Cat",
+        "fr": "Félix le Chat",
+        "pt": "Gato Félix"
+      }
+    ],
+    "homeCountry": null,
+    "id": "garfield",
+    "name": {
+      "en": "Garfield",
+      "fr": "Garfield",
+      "pt": "Garfield"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Winnie", "Pooh"],
+      "fr": ["Winnie", "Winnie the Pooh"],
+      "pt": ["Winnie", "Ursinho Puff"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "A. A. Milne named him after a real bear at London Zoo, Winnipeg.",
+          "fr": "A. A. Milne l’a nommé d’après une vraie ourse du zoo de Londres, Winnipeg.",
+          "pt": "A. A. Milne deu-lhe o nome de uma ursa verdadeira do Jardim Zoológico de Londres, Winnipeg."
+        }
+      },
+      {
+        "text": {
+          "en": "His owner is a boy called Christopher Robin.",
+          "fr": "Il appartient à un petit garçon nommé Jean-Christophe.",
+          "pt": "Pertence a um rapazinho chamado Christopher Robin."
+        }
+      },
+      {
+        "text": {
+          "en": "He lives in the Hundred Acre Wood beside Piglet and Eeyore.",
+          "fr": "Il vit dans la forêt des Rêves bleus, près de Porcinet et Bourriquet.",
+          "pt": "Vive no Bosque dos Cem Acres, ao pé do Piglet e do Eeyore."
+        }
+      },
+      {
+        "text": {
+          "en": "His bouncing friend Tigger never stops jumping.",
+          "fr": "Son ami Tigrou ne s’arrête jamais de bondir.",
+          "pt": "O amigo Tigger nunca para de saltar."
+        }
+      },
+      {
+        "text": {
+          "en": "The little yellow bear in a red top who loves honey.",
+          "fr": "Le petit ours jaune au tee-shirt rouge qui adore le miel.",
+          "pt": "O ursinho amarelo de camisola vermelha que adora mel."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Paddington",
+        "fr": "Paddington",
+        "pt": "Paddington"
+      },
+      {
+        "en": "Piglet",
+        "fr": "Porcinet",
+        "pt": "Piglet"
+      },
+      {
+        "en": "Tigger",
+        "fr": "Tigrou",
+        "pt": "Tigger"
+      }
+    ],
+    "homeCountry": null,
+    "id": "winnie-the-pooh",
+    "name": {
+      "en": "Winnie the Pooh",
+      "fr": "Winnie l’ourson",
+      "pt": "Winnie the Pooh"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Peppa"],
+      "fr": ["Peppa"],
+      "pt": ["Peppa", "Peppa Pig"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Her British cartoon was first broadcast in 2004.",
+          "fr": "Son dessin animé britannique a été diffusé pour la première fois en 2004.",
+          "pt": "O seu desenho animado britânico estreou em 2004."
+        }
+      },
+      {
+        "text": {
+          "en": "Her friends at playgroup include a sheep, a rabbit, a zebra and a pony.",
+          "fr": "Parmi ses amis de l’école, une brebis, une lapine, un zèbre et un poney.",
+          "pt": "Entre os amigos da escola há uma ovelha, uma coelha, uma zebra e um pónei."
+        }
+      },
+      {
+        "text": {
+          "en": "Her little brother George never lets go of his dinosaur.",
+          "fr": "Son petit frère George ne lâche jamais son dinosaure.",
+          "pt": "O irmão mais novo, o George, nunca larga o dinossauro."
+        }
+      },
+      {
+        "text": {
+          "en": "What she loves most is jumping in muddy puddles.",
+          "fr": "Ce qu’elle préfère, c’est sauter dans les flaques de boue.",
+          "pt": "O que mais adora é saltar nas poças de lama."
+        }
+      },
+      {
+        "text": {
+          "en": "The little pink piglet in a red dress who snorts.",
+          "fr": "La petite cochonne rose en robe rouge qui fait groin-groin.",
+          "pt": "A porquinha cor-de-rosa de vestido vermelho que grunhe."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "George",
+        "fr": "George",
+        "pt": "George"
+      },
+      {
+        "en": "Bluey",
+        "fr": "Bluey",
+        "pt": "Bluey"
+      },
+      {
+        "en": "Masha",
+        "fr": "Masha",
+        "pt": "Masha"
+      }
+    ],
+    "homeCountry": null,
+    "id": "peppa-pig",
+    "name": {
+      "en": "Peppa Pig",
+      "fr": "Peppa Pig",
+      "pt": "Porquinha Peppa"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Clark Kent"],
+      "fr": ["Clark Kent"],
+      "pt": ["Superman", "Clark Kent"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Created by Jerry Siegel and Joe Shuster, he first appeared in 1938 in Action Comics.",
+          "fr": "Créé par Jerry Siegel et Joe Shuster, il apparaît en 1938 dans Action Comics.",
+          "pt": "Criado por Jerry Siegel e Joe Shuster, surgiu em 1938 na Action Comics."
+        }
+      },
+      {
+        "text": {
+          "en": "He works as a journalist at the Daily Planet beside Lois Lane.",
+          "fr": "Il est journaliste au Daily Planet, aux côtés de Lois Lane.",
+          "pt": "Trabalha como jornalista no Daily Planet, ao lado de Lois Lane."
+        }
+      },
+      {
+        "text": {
+          "en": "A green rock from his home planet is his only weakness.",
+          "fr": "Une roche verte de sa planète natale est sa seule faiblesse.",
+          "pt": "Uma rocha verde do seu planeta natal é a sua única fraqueza."
+        }
+      },
+      {
+        "text": {
+          "en": "Sent as a baby from the planet Krypton, he grew up on a farm in Kansas.",
+          "fr": "Envoyé bébé depuis la planète Krypton, il a grandi dans une ferme du Kansas.",
+          "pt": "Enviado em bebé do planeta Krypton, cresceu numa quinta do Kansas."
+        }
+      },
+      {
+        "text": {
+          "en": "The flying hero with a red cape and a big S on his chest.",
+          "fr": "Le héros volant à la cape rouge, un grand S sur la poitrine.",
+          "pt": "O herói voador de capa vermelha e um grande S no peito."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Batman",
+        "fr": "Batman",
+        "pt": "Batman"
+      },
+      {
+        "en": "Wonder Woman",
+        "fr": "Wonder Woman",
+        "pt": "Mulher-Maravilha"
+      },
+      {
+        "en": "Captain Marvel",
+        "fr": "Captain Marvel",
+        "pt": "Capitão Marvel"
+      }
+    ],
+    "homeCountry": null,
+    "id": "superman",
+    "name": {
+      "en": "Superman",
+      "fr": "Superman",
+      "pt": "Super-Homem"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Bruce Banner"],
+      "fr": ["Bruce Banner"],
+      "pt": ["Bruce Banner"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "In his very first 1962 issue, his skin was grey, not green.",
+          "fr": "Dans son tout premier numéro, en 1962, sa peau était grise et non verte.",
+          "pt": "No seu primeiro número, em 1962, a pele era cinzenta e não verde."
+        }
+      },
+      {
+        "text": {
+          "en": "Created by Stan Lee and Jack Kirby, he owes his strength to gamma rays.",
+          "fr": "Créé par Stan Lee et Jack Kirby, il doit sa force aux rayons gamma.",
+          "pt": "Criado por Stan Lee e Jack Kirby, deve a força aos raios gama."
+        }
+      },
+      {
+        "text": {
+          "en": "A shy scientist who is better not made angry.",
+          "fr": "Un scientifique timide qu’il vaut mieux ne pas mettre en colère.",
+          "pt": "Um cientista tímido que é melhor não irritar."
+        }
+      },
+      {
+        "text": {
+          "en": "One of the Avengers, the strongest of them all.",
+          "fr": "Membre des Avengers, le plus fort de tous.",
+          "pt": "Membro dos Vingadores, o mais forte de todos."
+        }
+      },
+      {
+        "text": {
+          "en": "The huge green giant who tears his clothes when he gets angry.",
+          "fr": "Le géant vert qui déchire ses vêtements quand il se met en colère.",
+          "pt": "O gigante verde que rasga a roupa quando se zanga."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Thor",
+        "fr": "Thor",
+        "pt": "Thor"
+      },
+      {
+        "en": "Iron Man",
+        "fr": "Iron Man",
+        "pt": "Homem de Ferro"
+      },
+      {
+        "en": "Captain America",
+        "fr": "Captain America",
+        "pt": "Capitão América"
+      }
+    ],
+    "homeCountry": null,
+    "id": "hulk",
+    "name": {
+      "en": "Hulk",
+      "fr": "Hulk",
+      "pt": "Hulk"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He was born in 1983 in the arcade game Mario Bros., as the second player.",
+          "fr": "Né en 1983 dans le jeu d’arcade Mario Bros., pour le deuxième joueur.",
+          "pt": "Nasceu em 1983 no jogo de arcada Mario Bros., para o segundo jogador."
+        }
+      },
+      {
+        "text": {
+          "en": "In his own GameCube game he hunts ghosts with a vacuum cleaner.",
+          "fr": "Dans son propre jeu sur GameCube, il chasse les fantômes avec un aspirateur.",
+          "pt": "No seu próprio jogo para a GameCube, caça fantasmas com um aspirador."
+        }
+      },
+      {
+        "text": {
+          "en": "Taller and more fearful than his brother, he jumps higher.",
+          "fr": "Plus grand et plus peureux que son frère, il saute plus haut.",
+          "pt": "Mais alto e mais medroso do que o irmão, salta mais alto."
+        }
+      },
+      {
+        "text": {
+          "en": "A plumber with a moustache and a cap marked with an L.",
+          "fr": "Un plombier moustachu à la casquette marquée d’un L.",
+          "pt": "Um canalizador de bigode com um boné marcado com um L."
+        }
+      },
+      {
+        "text": {
+          "en": "Mario’s younger brother, always dressed in green.",
+          "fr": "Le petit frère de Mario, toujours habillé en vert.",
+          "pt": "O irmão mais novo do Mario, sempre vestido de verde."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Mario",
+        "fr": "Mario",
+        "pt": "Mario"
+      },
+      {
+        "en": "Wario",
+        "fr": "Wario",
+        "pt": "Wario"
+      },
+      {
+        "en": "Toad",
+        "fr": "Toad",
+        "pt": "Toad"
+      }
+    ],
+    "homeCountry": null,
+    "id": "luigi",
+    "name": {
+      "en": "Luigi",
+      "fr": "Luigi",
+      "pt": "Luigi"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Gata Borralheira"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Charles Perrault published her tale in 1697, subtitled “the little glass slipper”.",
+          "fr": "Charles Perrault publie son conte en 1697, sous-titré « la petite pantoufle de verre ».",
+          "pt": "Charles Perrault publicou o seu conto em 1697, com o subtítulo “o sapatinho de vidro”."
+        }
+      },
+      {
+        "text": {
+          "en": "Her stepmother and two stepsisters make her do all the housework.",
+          "fr": "Sa belle-mère et ses deux demi-sœurs lui font faire tout le ménage.",
+          "pt": "A madrasta e as duas meias-irmãs obrigam-na a fazer todas as lides da casa."
+        }
+      },
+      {
+        "text": {
+          "en": "Her fairy godmother turns a pumpkin into a carriage.",
+          "fr": "Sa marraine la fée transforme une citrouille en carrosse.",
+          "pt": "A fada madrinha transforma uma abóbora numa carruagem."
+        }
+      },
+      {
+        "text": {
+          "en": "She must leave the ball before the stroke of midnight.",
+          "fr": "Elle doit quitter le bal avant le douzième coup de minuit.",
+          "pt": "Tem de sair do baile antes da última badalada da meia-noite."
+        }
+      },
+      {
+        "text": {
+          "en": "The prince finds her thanks to the glass slipper she lost.",
+          "fr": "Le prince la retrouve grâce à la pantoufle de verre qu’elle a perdue.",
+          "pt": "O príncipe encontra-a graças ao sapatinho de vidro que ela perdeu."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Snow White",
+        "fr": "Blanche-Neige",
+        "pt": "Branca de Neve"
+      },
+      {
+        "en": "Sleeping Beauty",
+        "fr": "La Belle au bois dormant",
+        "pt": "A Bela Adormecida"
+      },
+      {
+        "en": "Rapunzel",
+        "fr": "Raiponce",
+        "pt": "Rapunzel"
+      }
+    ],
+    "homeCountry": null,
+    "id": "cinderella",
+    "name": {
+      "en": "Cinderella",
+      "fr": "Cendrillon",
+      "pt": "Cinderela"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He walked on in 1959, in Asterix’s very first adventure, as a deliverer of menhirs.",
+          "fr": "Il fait son entrée en 1959, dans la toute première aventure d’Astérix, en livreur de menhirs.",
+          "pt": "Estreou-se em 1959, na primeiríssima aventura de Astérix, como entregador de menires."
+        }
+      },
+      {
+        "text": {
+          "en": "He fell into the cauldron of magic potion as a baby.",
+          "fr": "Il est tombé dans la marmite de potion magique quand il était petit.",
+          "pt": "Caiu no caldeirão da poção mágica quando era pequeno."
+        }
+      },
+      {
+        "text": {
+          "en": "He can eat several roast wild boars in a single meal.",
+          "fr": "Il peut avaler plusieurs sangliers rôtis en un seul repas.",
+          "pt": "Consegue comer vários javalis assados numa só refeição."
+        }
+      },
+      {
+        "text": {
+          "en": "He gets very cross when anyone calls him fat.",
+          "fr": "Il se fâche tout rouge quand on le traite de gros.",
+          "pt": "Fica furioso quando alguém lhe chama gordo."
+        }
+      },
+      {
+        "text": {
+          "en": "Asterix’s big friend in striped trousers, with his little dog Dogmatix.",
+          "fr": "Le gros ami d’Astérix en pantalon rayé, avec son petit chien Idéfix.",
+          "pt": "O grande amigo de Astérix, de calças às riscas, com o cãozinho Ideiafix."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Asterix",
+        "fr": "Astérix",
+        "pt": "Astérix"
+      },
+      {
+        "en": "Getafix",
+        "fr": "Panoramix",
+        "pt": "Panoramix"
+      },
+      {
+        "en": "Dogmatix",
+        "fr": "Idéfix",
+        "pt": "Ideiafix"
+      }
+    ],
+    "homeCountry": null,
+    "id": "obelix",
+    "name": {
+      "en": "Obelix",
+      "fr": "Obélix",
+      "pt": "Obélix"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Aladin"],
+      "fr": ["Aladin"],
+      "pt": ["Aladino"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Antoine Galland added his tale to the Thousand and One Nights in the 18th century.",
+          "fr": "Antoine Galland a ajouté son conte aux Mille et Une Nuits au XVIIIe siècle.",
+          "pt": "Antoine Galland acrescentou o seu conto às Mil e Uma Noites no século XVIII."
+        }
+      },
+      {
+        "text": {
+          "en": "In the Disney film his pet monkey is called Abu.",
+          "fr": "Dans le film de Disney, son singe s’appelle Abu.",
+          "pt": "No filme da Disney, o seu macaco chama-se Abu."
+        }
+      },
+      {
+        "text": {
+          "en": "He falls in love with Princess Jasmine, whom the vizier Jafar covets.",
+          "fr": "Il tombe amoureux de la princesse Jasmine, que convoite le vizir Jafar.",
+          "pt": "Apaixona-se pela princesa Jasmine, que o vizir Jafar cobiça."
+        }
+      },
+      {
+        "text": {
+          "en": "He flies over the city of Agrabah on a magic carpet.",
+          "fr": "Il survole la ville d’Agrabah sur un tapis volant.",
+          "pt": "Sobrevoa a cidade de Agrabah num tapete mágico."
+        }
+      },
+      {
+        "text": {
+          "en": "He rubs a magic lamp and a genie grants him three wishes.",
+          "fr": "Il frotte une lampe magique et un génie lui accorde trois vœux.",
+          "pt": "Esfrega uma lâmpada mágica e um génio concede-lhe três desejos."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Ali Baba",
+        "fr": "Ali Baba",
+        "pt": "Ali Baba"
+      },
+      {
+        "en": "Sinbad",
+        "fr": "Sinbad",
+        "pt": "Simbad"
+      },
+      {
+        "en": "Jafar",
+        "fr": "Jafar",
+        "pt": "Jafar"
+      }
+    ],
+    "homeCountry": null,
+    "id": "aladdin",
+    "name": {
+      "en": "Aladdin",
+      "fr": "Aladdin",
+      "pt": "Aladdin"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Hans Christian Andersen wrote her tale in 1837.",
+          "fr": "Hans Christian Andersen a écrit son conte en 1837.",
+          "pt": "Hans Christian Andersen escreveu o seu conto em 1837."
+        }
+      },
+      {
+        "text": {
+          "en": "Her father is King Triton, ruler of the seas.",
+          "fr": "Son père est le roi Triton, souverain des mers.",
+          "pt": "O pai é o rei Tritão, senhor dos mares."
+        }
+      },
+      {
+        "text": {
+          "en": "She trades her voice to the sea witch Ursula for a pair of legs.",
+          "fr": "Elle échange sa voix contre des jambes auprès de la sorcière Ursula.",
+          "pt": "Troca a voz por um par de pernas com a bruxa do mar Úrsula."
+        }
+      },
+      {
+        "text": {
+          "en": "Her friend Sebastian is a crab who sings under the sea.",
+          "fr": "Son ami Sébastien est un crabe qui chante sous l’océan.",
+          "pt": "O amigo Sebastião é um caranguejo que canta debaixo do mar."
+        }
+      },
+      {
+        "text": {
+          "en": "The Disney little mermaid with long red hair.",
+          "fr": "La petite sirène de Disney aux longs cheveux roux.",
+          "pt": "A pequena sereia da Disney de longos cabelos ruivos."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Snow White",
+        "fr": "Blanche-Neige",
+        "pt": "Branca de Neve"
+      },
+      {
+        "en": "Cinderella",
+        "fr": "Cendrillon",
+        "pt": "Cinderela"
+      },
+      {
+        "en": "Belle",
+        "fr": "Belle",
+        "pt": "Bela"
+      }
+    ],
+    "homeCountry": null,
+    "id": "ariel",
+    "name": {
+      "en": "Ariel",
+      "fr": "Ariel",
+      "pt": "Ariel"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["McQueen"],
+      "fr": ["McQueen", "Lightning McQueen"],
+      "pt": ["McQueen", "Lightning McQueen", "Relâmpago McQueen"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "His racing number, 95, recalls the year Pixar released Toy Story.",
+          "fr": "Son numéro de course, le 95, rappelle l’année de sortie de Toy Story chez Pixar.",
+          "pt": "O seu número de corrida, o 95, lembra o ano em que a Pixar lançou Toy Story."
+        }
+      },
+      {
+        "text": {
+          "en": "He gets lost on Route 66 and ends up in the town of Radiator Springs.",
+          "fr": "Perdu sur la route 66, il échoue dans la ville de Radiator Springs.",
+          "pt": "Perde-se na Route 66 e vai parar à vila de Radiator Springs."
+        }
+      },
+      {
+        "text": {
+          "en": "His best friend is a rusty tow truck.",
+          "fr": "Son meilleur ami est une dépanneuse toute rouillée.",
+          "pt": "O melhor amigo é um reboque todo enferrujado."
+        }
+      },
+      {
+        "text": {
+          "en": "He races for the Piston Cup and shouts “Ka-chow!”.",
+          "fr": "Il court pour la Piston Cup en criant « Ka-chow ! ».",
+          "pt": "Corre pela Piston Cup e grita “Ka-chow!”."
+        }
+      },
+      {
+        "text": {
+          "en": "The red racing car, hero of Cars.",
+          "fr": "La voiture de course rouge, héros de Cars.",
+          "pt": "O carro de corrida vermelho, herói de Carros."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Doc Hudson",
+        "fr": "Doc Hudson",
+        "pt": "Doc Hudson"
+      },
+      {
+        "en": "Chick Hicks",
+        "fr": "Chick Hicks",
+        "pt": "Chick Hicks"
+      },
+      {
+        "en": "Cruz Ramirez",
+        "fr": "Cruz Ramirez",
+        "pt": "Cruz Ramirez"
+      }
+    ],
+    "homeCountry": null,
+    "id": "lightning-mcqueen",
+    "name": {
+      "en": "Lightning McQueen",
+      "fr": "Flash McQueen",
+      "pt": "Faísca McQueen"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
           "en": "Drawn by Jean Tabary, he was born in 1962 in the magazine Record.",
           "fr": "Dessiné par Jean Tabary, il naît en 1962 dans le journal Record.",
           "pt": "Desenhado por Jean Tabary, nasceu em 1962 na revista Record."

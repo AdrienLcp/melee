@@ -528,20 +528,29 @@ const downloaded = async (file: CommonsFile): Promise<Buffer> => {
     for (let attempt = 1; ; attempt++) {
       await wait(DOWNLOAD_INTERVAL_MS)
 
-      const response = await fetch(file.thumbUrl, {
-        headers: { 'user-agent': USER_AGENT }
-      })
+      // A connection reset mid-body throws rather than answering a status,
+      // and Commons resets often enough over a few hundred files to end a run.
+      const outcome: { bytes: Buffer } | { failure: string } = await fetch(
+        file.thumbUrl,
+        {
+          headers: { 'user-agent': USER_AGENT }
+        }
+      ).then(
+        async (response) =>
+          response.ok
+            ? { bytes: Buffer.from(await response.arrayBuffer()) }
+            : { failure: `answered ${response.status}` },
+        (error: unknown) => ({ failure: String(error) })
+      )
 
-      if (response.ok) {
-        const bytes = Buffer.from(await response.arrayBuffer())
+      if ('bytes' in outcome) {
+        await writeFile(path, outcome.bytes)
 
-        await writeFile(path, bytes)
-
-        return bytes
+        return outcome.bytes
       }
 
       if (attempt > DOWNLOAD_RETRIES) {
-        throw new Error(`${file.title} answered ${response.status}`)
+        throw new Error(`${file.title} ${outcome.failure}`)
       }
 
       await wait(RETRY_BACKOFF_MS * attempt)

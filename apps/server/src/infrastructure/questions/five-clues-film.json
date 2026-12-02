@@ -1686,6 +1686,1686 @@
   },
   {
     "accepted": {
+      "en": ["Little Mermaid"],
+      "fr": ["Petite Sirène"],
+      "pt": ["Pequena Sereia"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Released in 1989, it opened what is called the Disney Renaissance.",
+          "fr": "Sorti en 1989, il ouvre ce qu’on appelle la renaissance de Disney.",
+          "pt": "Estreado em 1989, abriu aquilo a que se chama o renascimento da Disney."
+        }
+      },
+      {
+        "text": {
+          "en": "Alan Menken and Howard Ashman won two Oscars for it, for the score and for a song.",
+          "fr": "Alan Menken et Howard Ashman y gagnent deux Oscars, pour la musique et une chanson.",
+          "pt": "Alan Menken e Howard Ashman ganharam dois Óscares, pela banda sonora e por uma canção."
+        }
+      },
+      {
+        "text": {
+          "en": "It adapts a Hans Christian Andersen tale and gives it a much happier ending.",
+          "fr": "Il adapte un conte d’Andersen en lui offrant une fin bien plus heureuse.",
+          "pt": "Adapta um conto de Andersen e dá-lhe um final muito mais feliz."
+        }
+      },
+      {
+        "text": {
+          "en": "A sea king’s daughter trades her voice to the witch Ursula for a pair of legs.",
+          "fr": "La fille d’un roi des mers échange sa voix contre des jambes auprès de la sorcière Ursula.",
+          "pt": "A filha de um rei do mar troca a voz por pernas com a bruxa Úrsula."
+        }
+      },
+      {
+        "text": {
+          "en": "Ariel, the crab Sebastian, Prince Eric and Under the Sea.",
+          "fr": "Ariel, le crabe Sébastien, le prince Éric et Sous l’océan.",
+          "pt": "Ariel, o caranguejo Sebastião e o príncipe Eric."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Pocahontas",
+        "fr": "Pocahontas",
+        "pt": "Pocahontas"
+      },
+      {
+        "en": "Frozen",
+        "fr": "La Reine des neiges",
+        "pt": "Frozen: O Reino do Gelo"
+      },
+      {
+        "en": "Finding Nemo",
+        "fr": "Le Monde de Nemo",
+        "pt": "À Procura de Nemo"
+      }
+    ],
+    "homeCountry": null,
+    "id": "the-little-mermaid",
+    "name": {
+      "en": "The Little Mermaid",
+      "fr": "La Petite Sirène",
+      "pt": "A Pequena Sereia"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It was the first animated feature nominated for the Oscar for Best Picture.",
+          "fr": "C’est le premier film d’animation nommé à l’Oscar du meilleur film.",
+          "pt": "Foi o primeiro filme de animação nomeado para o Óscar de melhor filme."
+        }
+      },
+      {
+        "text": {
+          "en": "Angela Lansbury sings its title song as a kindly teapot.",
+          "fr": "Angela Lansbury y chante la chanson-titre dans le rôle d’une théière.",
+          "pt": "Angela Lansbury canta a canção principal no papel de um bule de chá."
+        }
+      },
+      {
+        "text": {
+          "en": "A cursed prince must be loved before the last petal of an enchanted rose falls.",
+          "fr": "Un prince maudit doit être aimé avant que tombe le dernier pétale d’une rose enchantée.",
+          "pt": "Um príncipe amaldiçoado tem de ser amado antes de cair a última pétala de uma rosa encantada."
+        }
+      },
+      {
+        "text": {
+          "en": "A bookish village girl takes her father’s place as a prisoner in a castle.",
+          "fr": "Une jeune villageoise qui adore lire prend la place de son père, prisonnier d’un château.",
+          "pt": "Uma rapariga da aldeia que adora ler toma o lugar do pai, prisioneiro num castelo."
+        }
+      },
+      {
+        "text": {
+          "en": "Belle, the hunter Gaston and the candlestick Lumière.",
+          "fr": "Belle, le chasseur Gaston et le chandelier Lumière.",
+          "pt": "Bela, o caçador Gaston e o candelabro Lumière."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Cinderella",
+        "fr": "Cendrillon",
+        "pt": "A Gata Borralheira"
+      },
+      {
+        "en": "Sleeping Beauty",
+        "fr": "La Belle au bois dormant",
+        "pt": "A Bela Adormecida"
+      },
+      {
+        "en": "The Little Mermaid",
+        "fr": "La Petite Sirène",
+        "pt": "A Pequena Sereia"
+      }
+    ],
+    "homeCountry": null,
+    "id": "beauty-and-the-beast",
+    "name": {
+      "en": "Beauty and the Beast",
+      "fr": "La Belle et la Bête",
+      "pt": "A Bela e o Monstro"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Howard Ashman died during its making, and Tim Rice finished its songs.",
+          "fr": "Howard Ashman meurt pendant sa fabrication, et Tim Rice en termine les chansons.",
+          "pt": "Howard Ashman morreu durante a produção, e Tim Rice terminou as canções."
+        }
+      },
+      {
+        "text": {
+          "en": "Alan Menken won two Oscars for it, for the score and for A Whole New World.",
+          "fr": "Alan Menken y gagne deux Oscars, pour la musique et pour Ce rêve bleu.",
+          "pt": "Alan Menken ganhou dois Óscares, pela banda sonora e por A Whole New World."
+        }
+      },
+      {
+        "text": {
+          "en": "Its villain, the royal vizier Jafar, has a talking parrot named Iago.",
+          "fr": "Son méchant, le grand vizir Jafar, a un perroquet bavard nommé Iago.",
+          "pt": "O vilão, o grão-vizir Jafar, tem um papagaio falador chamado Iago."
+        }
+      },
+      {
+        "text": {
+          "en": "A street thief of Agrabah finds a magic lamp in the Cave of Wonders.",
+          "fr": "Un voleur des rues d’Agrabah trouve une lampe magique dans la caverne aux merveilles.",
+          "pt": "Um ladrão das ruas de Agrabah encontra uma lâmpada mágica na Caverna das Maravilhas."
+        }
+      },
+      {
+        "text": {
+          "en": "Princess Jasmine, the monkey Abu, the flying carpet and the blue Genie.",
+          "fr": "La princesse Jasmine, le singe Abu, le tapis volant et le Génie bleu.",
+          "pt": "A princesa Jasmine, o macaco Abu, o tapete voador e o Génio azul."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "The Lion King",
+        "fr": "Le Roi lion",
+        "pt": "O Rei Leão"
+      },
+      {
+        "en": "The Jungle Book",
+        "fr": "Le Livre de la jungle",
+        "pt": "O Livro da Selva"
+      },
+      {
+        "en": "Mulan",
+        "fr": "Mulan",
+        "pt": "Mulan"
+      }
+    ],
+    "homeCountry": null,
+    "id": "aladdin",
+    "name": {
+      "en": "Aladdin",
+      "fr": "Aladdin",
+      "pt": "Aladdin"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It was the first Disney animated feature made mostly at its Florida studio.",
+          "fr": "C’est le premier long métrage Disney réalisé surtout dans son studio de Floride.",
+          "pt": "Foi a primeira longa-metragem da Disney feita sobretudo no estúdio da Florida."
+        }
+      },
+      {
+        "text": {
+          "en": "Christina Aguilera sings its song Reflection, her very first single.",
+          "fr": "Christina Aguilera y chante Reflection, son tout premier single.",
+          "pt": "Christina Aguilera canta a canção Reflection, o seu primeiro single."
+        }
+      },
+      {
+        "text": {
+          "en": "It is based on an old Chinese ballad about a woman who went to war.",
+          "fr": "Il s’inspire d’une vieille ballade chinoise sur une femme partie à la guerre.",
+          "pt": "Inspira-se numa velha balada chinesa sobre uma mulher que foi à guerra."
+        }
+      },
+      {
+        "text": {
+          "en": "A girl disguises herself as a man to take her old father’s place in the army against the Huns.",
+          "fr": "Une jeune fille se déguise en homme pour remplacer son vieux père dans l’armée contre les Huns.",
+          "pt": "Uma rapariga disfarça-se de homem para substituir o velho pai no exército contra os Hunos."
+        }
+      },
+      {
+        "text": {
+          "en": "The little dragon Mushu, the cricket Cri-Kee and Captain Shang.",
+          "fr": "Le petit dragon Mushu, le criquet Cri-Kee et le capitaine Shang.",
+          "pt": "O pequeno dragão Mushu, o grilo Cri-Kee e o capitão Shang."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Pocahontas",
+        "fr": "Pocahontas",
+        "pt": "Pocahontas"
+      },
+      {
+        "en": "Brave",
+        "fr": "Rebelle",
+        "pt": "Brave - Indomável"
+      },
+      {
+        "en": "Kung Fu Panda",
+        "fr": "Kung Fu Panda",
+        "pt": "Kung Fu Panda"
+      }
+    ],
+    "homeCountry": null,
+    "id": "mulan",
+    "name": {
+      "en": "Mulan",
+      "fr": "Mulan",
+      "pt": "Mulan"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Rapunzel"],
+      "fr": [],
+      "pt": ["Rapunzel"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Disney counts it as its fiftieth animated classic.",
+          "fr": "Disney le compte comme son cinquantième classique d’animation.",
+          "pt": "A Disney conta-o como o seu quinquagésimo clássico de animação."
+        }
+      },
+      {
+        "text": {
+          "en": "It adapts a Brothers Grimm tale, and Mandy Moore voices its heroine.",
+          "fr": "Il adapte un conte des frères Grimm, et Mandy Moore double l’héroïne en anglais.",
+          "pt": "Adapta um conto dos irmãos Grimm, e Mandy Moore dá voz à heroína em inglês."
+        }
+      },
+      {
+        "text": {
+          "en": "Every year on her birthday, a kingdom releases flying lanterns for a lost princess.",
+          "fr": "Chaque année, le jour de son anniversaire, un royaume lâche des lanternes pour une princesse perdue.",
+          "pt": "Todos os anos, no dia dos anos dela, um reino solta lanternas por uma princesa perdida."
+        }
+      },
+      {
+        "text": {
+          "en": "A girl with endless magic golden hair has never left her tower.",
+          "fr": "Une jeune fille à l’immense chevelure dorée et magique n’a jamais quitté sa tour.",
+          "pt": "Uma rapariga de cabelo dourado, mágico e interminável nunca saiu da sua torre."
+        }
+      },
+      {
+        "text": {
+          "en": "The thief Flynn Rider, the chameleon Pascal, the horse Maximus and Mother Gothel.",
+          "fr": "Le voleur Flynn Rider, le caméléon Pascal, le cheval Maximus et Mère Gothel.",
+          "pt": "O ladrão Flynn Rider, o camaleão Pascal, o cavalo Maximus e a Mãe Gothel."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Frozen",
+        "fr": "La Reine des neiges",
+        "pt": "Frozen: O Reino do Gelo"
+      },
+      {
+        "en": "Brave",
+        "fr": "Rebelle",
+        "pt": "Brave - Indomável"
+      },
+      {
+        "en": "Sleeping Beauty",
+        "fr": "La Belle au bois dormant",
+        "pt": "A Bela Adormecida"
+      }
+    ],
+    "homeCountry": null,
+    "id": "tangled",
+    "name": {
+      "en": "Tangled",
+      "fr": "Raiponce",
+      "pt": "Entrelaçados"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Vaiana"],
+      "pt": ["Moana"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Lin-Manuel Miranda co-wrote its songs while Hamilton was playing on Broadway.",
+          "fr": "Lin-Manuel Miranda en coécrit les chansons pendant que Hamilton triomphe à Broadway.",
+          "pt": "Lin-Manuel Miranda coescreveu as canções enquanto Hamilton estava em cena na Broadway."
+        }
+      },
+      {
+        "text": {
+          "en": "Auli’i Cravalho was fourteen when she was cast as its heroine.",
+          "fr": "Auli’i Cravalho a quatorze ans quand elle est choisie pour l’héroïne.",
+          "pt": "Auli’i Cravalho tinha catorze anos quando foi escolhida para a heroína."
+        }
+      },
+      {
+        "text": {
+          "en": "Dwayne Johnson voices a demigod who stole the heart of the goddess Te Fiti.",
+          "fr": "Dwayne Johnson double un demi-dieu qui a volé le cœur de la déesse Te Fiti.",
+          "pt": "Dwayne Johnson dá voz a um semideus que roubou o coração da deusa Te Fiti."
+        }
+      },
+      {
+        "text": {
+          "en": "A chief’s daughter sails beyond the reef of her Polynesian island to save her people.",
+          "fr": "La fille d’un chef navigue au-delà du récif de son île polynésienne pour sauver son peuple.",
+          "pt": "A filha de um chefe navega para lá do recife da sua ilha polinésia para salvar o seu povo."
+        }
+      },
+      {
+        "text": {
+          "en": "The demigod Maui, the silly rooster Heihei and the little pig Pua.",
+          "fr": "Le demi-dieu Maui, le coq benêt Heihei et le petit cochon Pua.",
+          "pt": "O semideus Maui, o galo tonto Heihei e o porquinho Pua."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Lilo & Stitch",
+        "fr": "Lilo et Stitch",
+        "pt": "Lilo & Stitch"
+      },
+      {
+        "en": "The Little Mermaid",
+        "fr": "La Petite Sirène",
+        "pt": "A Pequena Sereia"
+      },
+      {
+        "en": "Tangled",
+        "fr": "Raiponce",
+        "pt": "Entrelaçados"
+      }
+    ],
+    "homeCountry": null,
+    "id": "moana",
+    "name": {
+      "en": "Moana",
+      "fr": "Vaiana, la légende du bout du monde",
+      "pt": "Vaiana"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Encanto"],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "One of its songs topped the US charts, a first for a Disney song since 1993.",
+          "fr": "Une de ses chansons prend la tête des ventes aux États-Unis, une première pour Disney depuis 1993.",
+          "pt": "Uma das canções chegou ao topo nos EUA, algo inédito para a Disney desde 1993."
+        }
+      },
+      {
+        "text": {
+          "en": "Lin-Manuel Miranda wrote its songs, and it won the Oscar for Best Animated Feature.",
+          "fr": "Lin-Manuel Miranda en écrit les chansons, et il gagne l’Oscar du meilleur film d’animation.",
+          "pt": "Lin-Manuel Miranda escreveu as canções, e ganhou o Óscar de melhor filme de animação."
+        }
+      },
+      {
+        "text": {
+          "en": "It takes place in a magical living house in the mountains of Colombia.",
+          "fr": "Il se déroule dans une maison magique et vivante, dans les montagnes de Colombie.",
+          "pt": "Passa-se numa casa mágica e viva, nas montanhas da Colômbia."
+        }
+      },
+      {
+        "text": {
+          "en": "In a family where every child receives a magic gift, one girl got none.",
+          "fr": "Dans une famille où chaque enfant reçoit un don magique, une jeune fille n’en a eu aucun.",
+          "pt": "Numa família em que cada criança recebe um dom mágico, uma rapariga não recebeu nenhum."
+        }
+      },
+      {
+        "text": {
+          "en": "Mirabel, her strong sister Luisa and her uncle Bruno, whom nobody talks about.",
+          "fr": "Mirabel, sa sœur costaude Luisa et son oncle Bruno, dont on ne parle pas.",
+          "pt": "Mirabel, a irmã forte Luisa e o tio Bruno, de quem ninguém fala."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Coco",
+        "fr": "Coco",
+        "pt": "Coco"
+      },
+      {
+        "en": "Moana",
+        "fr": "Vaiana, la légende du bout du monde",
+        "pt": "Vaiana"
+      },
+      {
+        "en": "Tangled",
+        "fr": "Raiponce",
+        "pt": "Entrelaçados"
+      }
+    ],
+    "homeCountry": null,
+    "id": "encanto",
+    "name": {
+      "en": "Encanto",
+      "fr": "Encanto : La Fantastique Famille Madrigal",
+      "pt": "Encanto"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Zootropolis"],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It won the Oscar for Best Animated Feature in 2017, ahead of Moana.",
+          "fr": "Il gagne l’Oscar du meilleur film d’animation en 2017, devant Vaiana.",
+          "pt": "Ganhou o Óscar de melhor filme de animação em 2017, à frente de Vaiana."
+        }
+      },
+      {
+        "text": {
+          "en": "Shakira voices a pop-star gazelle and sings its song Try Everything.",
+          "fr": "Shakira double une gazelle star de la pop et chante Try Everything.",
+          "pt": "Shakira dá voz a uma gazela estrela pop e canta Try Everything."
+        }
+      },
+      {
+        "text": {
+          "en": "Its driving-licence office is run entirely by very slow sloths.",
+          "fr": "Son bureau des permis de conduire est tenu par des paresseux très lents.",
+          "pt": "A repartição das cartas de condução é gerida por preguiças muito lentas."
+        }
+      },
+      {
+        "text": {
+          "en": "A country rabbit becomes the first bunny police officer in a city of mammals.",
+          "fr": "Une lapine de la campagne devient la première policière lapin d’une ville de mammifères.",
+          "pt": "Uma coelha do campo torna-se a primeira polícia coelho numa cidade de mamíferos."
+        }
+      },
+      {
+        "text": {
+          "en": "Judy Hopps, the fox Nick Wilde and the sloth Flash.",
+          "fr": "Judy Hopps, le renard Nick Wilde et le paresseux Flash.",
+          "pt": "Judy Hopps, a raposa Nick Wilde e a preguiça Flash."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Robin Hood",
+        "fr": "Robin des Bois",
+        "pt": "Robin dos Bosques"
+      },
+      {
+        "en": "Madagascar",
+        "fr": "Madagascar",
+        "pt": "Madagascar"
+      },
+      {
+        "en": "The Secret Life of Pets",
+        "fr": "Comme des bêtes",
+        "pt": "A Vida Secreta dos Nossos Bichos"
+      }
+    ],
+    "homeCountry": null,
+    "id": "zootopia",
+    "name": {
+      "en": "Zootopia",
+      "fr": "Zootopie",
+      "pt": "Zootrópolis"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Pete Docter drew it from watching his daughter grow quieter around eleven.",
+          "fr": "Pete Docter l’imagine en voyant sa fille devenir plus réservée vers onze ans.",
+          "pt": "Pete Docter imaginou-o ao ver a filha ficar mais calada por volta dos onze anos."
+        }
+      },
+      {
+        "text": {
+          "en": "It won the Oscar for Best Animated Feature in 2016.",
+          "fr": "Il gagne l’Oscar du meilleur film d’animation en 2016.",
+          "pt": "Ganhou o Óscar de melhor filme de animação em 2016."
+        }
+      },
+      {
+        "text": {
+          "en": "An imaginary friend made partly of candy floss, Bing Bong, gets lost in memory.",
+          "fr": "Un ami imaginaire fait en partie de barbe à papa, Bing Bong, se perd dans la mémoire.",
+          "pt": "Um amigo imaginário feito em parte de algodão-doce, Bing Bong, perde-se na memória."
+        }
+      },
+      {
+        "text": {
+          "en": "Five emotions steer the mind of an eleven-year-old girl who moves to San Francisco.",
+          "fr": "Cinq émotions pilotent la tête d’une fille de onze ans qui déménage à San Francisco.",
+          "pt": "Cinco emoções comandam a cabeça de uma menina de onze anos que se muda para São Francisco."
+        }
+      },
+      {
+        "text": {
+          "en": "Riley, Joy and Sadness.",
+          "fr": "Riley, Joie et Tristesse.",
+          "pt": "Riley, Alegria e Tristeza."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Soul",
+        "fr": "Soul",
+        "pt": "Soul"
+      },
+      {
+        "en": "Coco",
+        "fr": "Coco",
+        "pt": "Coco"
+      },
+      {
+        "en": "Monsters, Inc.",
+        "fr": "Monstres et Cie",
+        "pt": "Monstros e Companhia"
+      }
+    ],
+    "homeCountry": null,
+    "id": "inside-out",
+    "name": {
+      "en": "Inside Out",
+      "fr": "Vice-versa",
+      "pt": "Divertida-Mente"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Cars"],
+      "pt": ["Cars"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Paul Newman voices a retired racing champion, his last big-screen role.",
+          "fr": "Paul Newman y double un champion de course retraité, son dernier rôle au cinéma.",
+          "pt": "Paul Newman dá voz a um campeão de corridas reformado, o último papel no cinema."
+        }
+      },
+      {
+        "text": {
+          "en": "Its town, Radiator Springs, is a forgotten stop on Route 66.",
+          "fr": "Sa ville, Radiator Springs, est une étape oubliée de la route 66.",
+          "pt": "A sua vila, Radiator Springs, é uma paragem esquecida da Route 66."
+        }
+      },
+      {
+        "text": {
+          "en": "A rusty tow truck with buck teeth becomes the hero’s best friend.",
+          "fr": "Une dépanneuse rouillée aux dents en avant devient le meilleur ami du héros.",
+          "pt": "Um reboque ferrugento de dentes saídos torna-se o melhor amigo do herói."
+        }
+      },
+      {
+        "text": {
+          "en": "A cocky red race car, number 95, gets stranded in a little desert town.",
+          "fr": "Une voiture de course rouge et prétentieuse, numéro 95, échoue dans une petite ville du désert.",
+          "pt": "Um carro de corrida vermelho e convencido, o número 95, fica preso numa vila do deserto."
+        }
+      },
+      {
+        "text": {
+          "en": "Lightning McQueen and “Ka-chow!”",
+          "fr": "Flash McQueen et « Ka-chow ! »",
+          "pt": "Faísca McQueen e “Ka-chow!”"
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Planes",
+        "fr": "Planes",
+        "pt": "Aviões"
+      },
+      {
+        "en": "Turbo",
+        "fr": "Turbo",
+        "pt": "Turbo"
+      },
+      {
+        "en": "Toy Story",
+        "fr": "Toy Story",
+        "pt": "Toy Story: Os Rivais"
+      }
+    ],
+    "homeCountry": null,
+    "id": "cars",
+    "name": {
+      "en": "Cars",
+      "fr": "Cars : Quatre Roues",
+      "pt": "Carros"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Monstres et Compagnie"],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its furry blue hero carries over two million individually animated hairs.",
+          "fr": "Son héros bleu et poilu porte plus de deux millions de poils animés un à un.",
+          "pt": "O herói azul e peludo tem mais de dois milhões de pelos animados um a um."
+        }
+      },
+      {
+        "text": {
+          "en": "Randy Newman won his first Oscar for its song If I Didn’t Have You.",
+          "fr": "Randy Newman y gagne son premier Oscar avec la chanson If I Didn’t Have You.",
+          "pt": "Randy Newman ganhou o primeiro Óscar com a canção If I Didn’t Have You."
+        }
+      },
+      {
+        "text": {
+          "en": "Its factory powers a city with children’s screams collected through closet doors.",
+          "fr": "Son usine alimente une ville avec les cris d’enfants récoltés par les portes des placards.",
+          "pt": "A fábrica alimenta uma cidade com gritos de crianças recolhidos pelas portas dos armários."
+        }
+      },
+      {
+        "text": {
+          "en": "Two monsters must bring back a little girl who slipped into their world.",
+          "fr": "Deux monstres doivent ramener chez elle une petite fille entrée dans leur monde.",
+          "pt": "Dois monstros têm de levar de volta uma menina que entrou no mundo deles."
+        }
+      },
+      {
+        "text": {
+          "en": "Sulley, the one-eyed Mike Wazowski and little Boo.",
+          "fr": "Sulli, Bob Razowski le cyclope et la petite Bouh.",
+          "pt": "Sulley, Mike Wazowski de um só olho e a pequena Boo."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Hotel Transylvania",
+        "fr": "Hôtel Transylvanie",
+        "pt": "Hotel Transylvania"
+      },
+      {
+        "en": "Toy Story",
+        "fr": "Toy Story",
+        "pt": "Toy Story: Os Rivais"
+      },
+      {
+        "en": "Inside Out",
+        "fr": "Vice-versa",
+        "pt": "Divertida-Mente"
+      }
+    ],
+    "homeCountry": null,
+    "id": "monsters-inc",
+    "name": {
+      "en": "Monsters, Inc.",
+      "fr": "Monstres et Cie",
+      "pt": "Monstros e Companhia"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["The Incredibles", "Os Super-Heróis"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Brad Bird directed it, Pixar’s first film whose main characters are all human.",
+          "fr": "Brad Bird le réalise, premier Pixar dont les personnages principaux sont tous humains.",
+          "pt": "Brad Bird realizou-o, o primeiro Pixar com personagens principais todas humanas."
+        }
+      },
+      {
+        "text": {
+          "en": "It won the Oscar for Best Animated Feature in 2005.",
+          "fr": "Il gagne l’Oscar du meilleur film d’animation en 2005.",
+          "pt": "Ganhou o Óscar de melhor filme de animação em 2005."
+        }
+      },
+      {
+        "text": {
+          "en": "Its villain, Syndrome, is a former fan the hero turned away as a boy.",
+          "fr": "Son méchant, Syndrome, est un ancien fan que le héros a repoussé quand il était enfant.",
+          "pt": "O vilão, Syndrome, é um antigo fã que o herói rejeitou em criança."
+        }
+      },
+      {
+        "text": {
+          "en": "A family of superheroes forced into hiding pulls the masks back on.",
+          "fr": "Une famille de super-héros contrainte de se cacher reprend du service.",
+          "pt": "Uma família de super-heróis obrigada a esconder-se volta a pôr a máscara."
+        }
+      },
+      {
+        "text": {
+          "en": "The Parr family, baby Jack-Jack and the costume designer Edna Mode.",
+          "fr": "La famille Parr, bébé Jack-Jack et la styliste Edna Mode.",
+          "pt": "A família Parr, o bebé Jack-Jack e a estilista Edna Mode."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Megamind",
+        "fr": "Megamind",
+        "pt": "Megamind"
+      },
+      {
+        "en": "Despicable Me",
+        "fr": "Moi, moche et méchant",
+        "pt": "Gru - O Maldisposto"
+      },
+      {
+        "en": "Bolt",
+        "fr": "Volt, star malgré lui",
+        "pt": "Bolt"
+      }
+    ],
+    "homeCountry": null,
+    "id": "the-incredibles",
+    "name": {
+      "en": "The Incredibles",
+      "fr": "Les Indestructibles",
+      "pt": "The Incredibles: Os Super-Heróis"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Ben Burtt, who made the sounds of R2-D2, gave its robots their voices.",
+          "fr": "Ben Burtt, qui a créé les sons de R2-D2, donne leur voix à ses robots.",
+          "pt": "Ben Burtt, que criou os sons de R2-D2, deu voz aos seus robôs."
+        }
+      },
+      {
+        "text": {
+          "en": "It won the Oscar for Best Animated Feature in 2009.",
+          "fr": "Il gagne l’Oscar du meilleur film d’animation en 2009.",
+          "pt": "Ganhou o Óscar de melhor filme de animação em 2009."
+        }
+      },
+      {
+        "text": {
+          "en": "Humans grown too heavy to walk drift through space aboard the giant ship Axiom.",
+          "fr": "Des humains devenus trop lourds pour marcher dérivent dans l’espace à bord du vaisseau Axiom.",
+          "pt": "Humanos demasiado pesados para andar vagueiam pelo espaço a bordo da nave Axiom."
+        }
+      },
+      {
+        "text": {
+          "en": "Left alone on an Earth buried in rubbish, a little robot has compacted waste for centuries.",
+          "fr": "Seul sur une Terre couverte de déchets, un petit robot compacte les ordures depuis des siècles.",
+          "pt": "Sozinho numa Terra coberta de lixo, um pequeno robô compacta detritos há séculos."
+        }
+      },
+      {
+        "text": {
+          "en": "A rusty robot, his pet cockroach and the sleek white robot EVE.",
+          "fr": "Un robot rouillé, son cafard de compagnie et la belle robot blanche EVE.",
+          "pt": "Um robô ferrugento, a sua barata de estimação e a elegante robô branca EVE."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Robots",
+        "fr": "Robots",
+        "pt": "Robôs"
+      },
+      {
+        "en": "The Iron Giant",
+        "fr": "Le Géant de fer",
+        "pt": "O Gigante de Ferro"
+      },
+      {
+        "en": "Toy Story",
+        "fr": "Toy Story",
+        "pt": "Toy Story: Os Rivais"
+      }
+    ],
+    "homeCountry": null,
+    "id": "wall-e",
+    "name": {
+      "en": "WALL-E",
+      "fr": "WALL-E",
+      "pt": "WALL-E"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Gru"],
+      "fr": ["Gru"],
+      "pt": ["Gru", "Gru, o Maldisposto"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It was the first film from Illumination, the studio founded by Chris Meledandri.",
+          "fr": "C’est le premier film d’Illumination, le studio fondé par Chris Meledandri.",
+          "pt": "Foi o primeiro filme da Illumination, o estúdio fundado por Chris Meledandri."
+        }
+      },
+      {
+        "text": {
+          "en": "Pharrell Williams wrote its songs, before writing Happy for the sequel.",
+          "fr": "Pharrell Williams en écrit les chansons, avant d’écrire Happy pour la suite.",
+          "pt": "Pharrell Williams escreveu as canções, antes de escrever Happy para a sequela."
+        }
+      },
+      {
+        "text": {
+          "en": "Its rival villains compete to shrink and steal the Moon.",
+          "fr": "Ses méchants rivaux se disputent le droit de rétrécir et de voler la Lune.",
+          "pt": "Os vilões rivais disputam quem consegue encolher e roubar a Lua."
+        }
+      },
+      {
+        "text": {
+          "en": "A bald supervillain adopts three orphan sisters to pull off a heist.",
+          "fr": "Un super-méchant chauve adopte trois sœurs orphelines pour réussir un casse.",
+          "pt": "Um supervilão careca adota três irmãs órfãs para conseguir um grande assalto."
+        }
+      },
+      {
+        "text": {
+          "en": "Margo, Edith, Agnes and the little yellow Minions.",
+          "fr": "Margo, Edith, Agnès et les petits Minions jaunes.",
+          "pt": "Margo, Edith, Agnes e os pequenos Minions amarelos."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Megamind",
+        "fr": "Megamind",
+        "pt": "Megamind"
+      },
+      {
+        "en": "The Secret Life of Pets",
+        "fr": "Comme des bêtes",
+        "pt": "A Vida Secreta dos Nossos Bichos"
+      },
+      {
+        "en": "Sing",
+        "fr": "Tous en scène",
+        "pt": "Cantar!"
+      }
+    ],
+    "homeCountry": null,
+    "id": "despicable-me",
+    "name": {
+      "en": "Despicable Me",
+      "fr": "Moi, moche et méchant",
+      "pt": "Gru - O Maldisposto"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Jack Black voices its hero, beside Angelina Jolie and Jackie Chan.",
+          "fr": "Jack Black double son héros en anglais, aux côtés d’Angelina Jolie et de Jackie Chan.",
+          "pt": "Jack Black dá voz ao herói em inglês, ao lado de Angelina Jolie e Jackie Chan."
+        }
+      },
+      {
+        "text": {
+          "en": "Hans Zimmer and John Powell wrote its score.",
+          "fr": "Hans Zimmer et John Powell en signent la musique.",
+          "pt": "Hans Zimmer e John Powell compuseram a banda sonora."
+        }
+      },
+      {
+        "text": {
+          "en": "An old tortoise, Master Oogway, names the Dragon Warrior.",
+          "fr": "Une vieille tortue, maître Oogway, désigne le guerrier dragon.",
+          "pt": "Uma velha tartaruga, o Mestre Oogway, escolhe o Guerreiro Dragão."
+        }
+      },
+      {
+        "text": {
+          "en": "A clumsy noodle seller’s son becomes a martial-arts hero in ancient China.",
+          "fr": "Le fils maladroit d’un marchand de nouilles devient un héros des arts martiaux en Chine ancienne.",
+          "pt": "O filho desajeitado de um vendedor de massa torna-se herói das artes marciais na China antiga."
+        }
+      },
+      {
+        "text": {
+          "en": "Po, Master Shifu and the Furious Five.",
+          "fr": "Po, maître Shifu et les Cinq Cyclones.",
+          "pt": "Po, o Mestre Shifu e os Cinco Furiosos."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Mulan",
+        "fr": "Mulan",
+        "pt": "Mulan"
+      },
+      {
+        "en": "Madagascar",
+        "fr": "Madagascar",
+        "pt": "Madagascar"
+      },
+      {
+        "en": "Shrek",
+        "fr": "Shrek",
+        "pt": "Shrek"
+      }
+    ],
+    "homeCountry": null,
+    "id": "kung-fu-panda",
+    "name": {
+      "en": "Kung Fu Panda",
+      "fr": "Kung Fu Panda",
+      "pt": "Kung Fu Panda"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Sacha Baron Cohen voices its party-loving lemur king.",
+          "fr": "Sacha Baron Cohen double en anglais son roi des lémuriens fêtard.",
+          "pt": "Sacha Baron Cohen dá voz em inglês ao rei dos lémures festeiro."
+        }
+      },
+      {
+        "text": {
+          "en": "Four penguins plot their own escape, aiming for Antarctica.",
+          "fr": "Quatre pingouins préparent leur propre évasion, direction l’Antarctique.",
+          "pt": "Quatro pinguins planeiam a sua própria fuga, rumo à Antártida."
+        }
+      },
+      {
+        "text": {
+          "en": "Its four heroes leave New York’s Central Park Zoo by mistake.",
+          "fr": "Ses quatre héros quittent par erreur le zoo de Central Park, à New York.",
+          "pt": "Os quatro heróis saem por engano do jardim zoológico de Central Park, em Nova Iorque."
+        }
+      },
+      {
+        "text": {
+          "en": "A lion, a zebra, a hippo and a giraffe wash up on a wild island.",
+          "fr": "Un lion, un zèbre, une hippopotame et une girafe échouent sur une île sauvage.",
+          "pt": "Um leão, uma zebra, uma hipopótamo e uma girafa dão à costa numa ilha selvagem."
+        }
+      },
+      {
+        "text": {
+          "en": "Alex, Marty, Gloria, Melman and I Like to Move It.",
+          "fr": "Alex, Marty, Gloria, Melman et I Like to Move It.",
+          "pt": "Alex, Marty, Gloria, Melman e I Like to Move It."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Ice Age",
+        "fr": "L’Âge de glace",
+        "pt": "A Idade do Gelo"
+      },
+      {
+        "en": "The Lion King",
+        "fr": "Le Roi lion",
+        "pt": "O Rei Leão"
+      },
+      {
+        "en": "The Secret Life of Pets",
+        "fr": "Comme des bêtes",
+        "pt": "A Vida Secreta dos Nossos Bichos"
+      }
+    ],
+    "homeCountry": null,
+    "id": "madagascar",
+    "name": {
+      "en": "Madagascar",
+      "fr": "Madagascar",
+      "pt": "Madagascar"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It was the first feature film from Blue Sky Studios.",
+          "fr": "C’est le premier long métrage des studios Blue Sky.",
+          "pt": "Foi a primeira longa-metragem dos estúdios Blue Sky."
+        }
+      },
+      {
+        "text": {
+          "en": "Ray Romano voices its grumpy hero, a woolly mammoth.",
+          "fr": "Ray Romano double en anglais son héros grognon, un mammouth laineux.",
+          "pt": "Ray Romano dá voz em inglês ao herói rabugento, um mamute-lanoso."
+        }
+      },
+      {
+        "text": {
+          "en": "Three animals set out to return a human baby to his tribe.",
+          "fr": "Trois animaux partent rendre un bébé humain à sa tribu.",
+          "pt": "Três animais partem para devolver um bebé humano à sua tribo."
+        }
+      },
+      {
+        "text": {
+          "en": "A mammoth, a sloth and a sabre-toothed tiger cross a frozen prehistoric world.",
+          "fr": "Un mammouth, un paresseux et un tigre à dents de sabre traversent un monde préhistorique gelé.",
+          "pt": "Um mamute, uma preguiça e um tigre-dentes-de-sabre atravessam um mundo pré-histórico gelado."
+        }
+      },
+      {
+        "text": {
+          "en": "Manny, Sid, Diego and Scrat chasing his acorn.",
+          "fr": "Manny, Sid, Diego et Scrat qui court après son gland.",
+          "pt": "Manny, Sid, Diego e o Scrat atrás da sua bolota."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Madagascar",
+        "fr": "Madagascar",
+        "pt": "Madagascar"
+      },
+      {
+        "en": "The Croods",
+        "fr": "Les Croods",
+        "pt": "Os Croods"
+      },
+      {
+        "en": "Kung Fu Panda",
+        "fr": "Kung Fu Panda",
+        "pt": "Kung Fu Panda"
+      }
+    ],
+    "homeCountry": null,
+    "id": "ice-age",
+    "name": {
+      "en": "Ice Age",
+      "fr": "L’Âge de glace",
+      "pt": "A Idade do Gelo"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It adapts Cressida Cowell’s books and lost the Oscar to Toy Story 3.",
+          "fr": "Il adapte les livres de Cressida Cowell et perd l’Oscar face à Toy Story 3.",
+          "pt": "Adapta os livros de Cressida Cowell e perdeu o Óscar para Toy Story 3."
+        }
+      },
+      {
+        "text": {
+          "en": "Cinematographer Roger Deakins advised on its lighting.",
+          "fr": "Le chef opérateur Roger Deakins a conseillé l’équipe sur sa lumière.",
+          "pt": "O diretor de fotografia Roger Deakins foi consultor da iluminação."
+        }
+      },
+      {
+        "text": {
+          "en": "The Vikings of the island of Berk have fought winged beasts for generations.",
+          "fr": "Les Vikings de l’île de Beurk combattent des bêtes ailées depuis des générations.",
+          "pt": "Os vikings da ilha de Berk combatem bestas aladas há gerações."
+        }
+      },
+      {
+        "text": {
+          "en": "A puny Viking boy secretly befriends the wounded beast he shot down.",
+          "fr": "Un jeune Viking chétif se lie en secret avec la bête blessée qu’il a abattue.",
+          "pt": "Um jovem viking franzino faz amizade em segredo com a besta ferida que abateu."
+        }
+      },
+      {
+        "text": {
+          "en": "Hiccup, Astrid and the Night Fury Toothless.",
+          "fr": "Harold, Astrid et la Furie nocturne Krokmou.",
+          "pt": "Soluço, Astrid e o Fúria da Noite Desdentado."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Brave",
+        "fr": "Rebelle",
+        "pt": "Brave - Indomável"
+      },
+      {
+        "en": "Shrek",
+        "fr": "Shrek",
+        "pt": "Shrek"
+      },
+      {
+        "en": "Raya and the Last Dragon",
+        "fr": "Raya et le Dernier Dragon",
+        "pt": "Raya e o Último Dragão"
+      }
+    ],
+    "homeCountry": null,
+    "id": "how-to-train-your-dragon",
+    "name": {
+      "en": "How to Train Your Dragon",
+      "fr": "Dragons",
+      "pt": "Como Treinares o Teu Dragão"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Jungle Book"],
+      "fr": ["Livre de la jungle"],
+      "pt": ["Livro da Selva"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It was the last animated feature Walt Disney oversaw; he died during its making.",
+          "fr": "C’est le dernier film d’animation supervisé par Walt Disney, mort pendant sa fabrication.",
+          "pt": "Foi a última longa de animação supervisionada por Walt Disney, que morreu durante a produção."
+        }
+      },
+      {
+        "text": {
+          "en": "It adapts the stories of Rudyard Kipling.",
+          "fr": "Il adapte les récits de Rudyard Kipling.",
+          "pt": "Adapta as histórias de Rudyard Kipling."
+        }
+      },
+      {
+        "text": {
+          "en": "A python named Kaa tries to hypnotise the hero, and a tiger hunts him.",
+          "fr": "Un python nommé Kaa tente d’hypnotiser le héros, et un tigre le traque.",
+          "pt": "Uma pitão chamada Kaa tenta hipnotizar o herói, e um tigre persegue-o."
+        }
+      },
+      {
+        "text": {
+          "en": "A boy raised by wolves in India is escorted back to the man village.",
+          "fr": "Un petit garçon élevé par des loups en Inde est raccompagné au village des hommes.",
+          "pt": "Um rapaz criado por lobos na Índia é levado de volta à aldeia dos homens."
+        }
+      },
+      {
+        "text": {
+          "en": "Mowgli, Baloo, Bagheera and The Bare Necessities.",
+          "fr": "Mowgli, Baloo, Bagheera et Il en faut peu pour être heureux.",
+          "pt": "Mowgli, Baloo, Bagheera e o tigre Shere Khan."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Tarzan",
+        "fr": "Tarzan",
+        "pt": "Tarzan"
+      },
+      {
+        "en": "The Lion King",
+        "fr": "Le Roi lion",
+        "pt": "O Rei Leão"
+      },
+      {
+        "en": "Robin Hood",
+        "fr": "Robin des Bois",
+        "pt": "Robin dos Bosques"
+      }
+    ],
+    "homeCountry": null,
+    "id": "the-jungle-book",
+    "name": {
+      "en": "The Jungle Book",
+      "fr": "Le Livre de la jungle",
+      "pt": "O Livro da Selva"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["101 Dalmatians"],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It was the first Disney feature to copy its drawings onto cels by xerography.",
+          "fr": "C’est le premier Disney dont les dessins sont reportés sur cellulo par xérographie.",
+          "pt": "Foi o primeiro filme da Disney a copiar os desenhos para acetato por xerografia."
+        }
+      },
+      {
+        "text": {
+          "en": "It adapts a novel by the English writer Dodie Smith.",
+          "fr": "Il adapte un roman de l’écrivaine anglaise Dodie Smith.",
+          "pt": "Adapta um romance da escritora inglesa Dodie Smith."
+        }
+      },
+      {
+        "text": {
+          "en": "Two dogs bring their owners, Roger and Anita, together in a London park.",
+          "fr": "Deux chiens font se rencontrer leurs maîtres, Roger et Anita, dans un parc de Londres.",
+          "pt": "Dois cães juntam os donos, Roger e Anita, num parque de Londres."
+        }
+      },
+      {
+        "text": {
+          "en": "A fur-mad heiress kidnaps puppies to make a coat out of their spotted fur.",
+          "fr": "Une riche folle de fourrure enlève des chiots pour se faire un manteau de leur pelage tacheté.",
+          "pt": "Uma herdeira louca por peles rapta cachorros para fazer um casaco com o pelo malhado."
+        }
+      },
+      {
+        "text": {
+          "en": "Pongo, Perdita and Cruella de Vil.",
+          "fr": "Pongo, Perdita et Cruella d’Enfer.",
+          "pt": "Pongo, Perdita e Cruella de Vil."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Lady and the Tramp",
+        "fr": "La Belle et le Clochard",
+        "pt": "A Dama e o Vagabundo"
+      },
+      {
+        "en": "The Aristocats",
+        "fr": "Les Aristochats",
+        "pt": "Os Aristogatos"
+      },
+      {
+        "en": "Bolt",
+        "fr": "Volt, star malgré lui",
+        "pt": "Bolt"
+      }
+    ],
+    "homeCountry": null,
+    "id": "one-hundred-and-one-dalmatians",
+    "name": {
+      "en": "One Hundred and One Dalmatians",
+      "fr": "Les 101 Dalmatiens",
+      "pt": "Os 101 Dálmatas"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Pinocchio"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its song When You Wish Upon a Star became the tune of the Disney logo.",
+          "fr": "Sa chanson When You Wish Upon a Star est devenue l’air du logo Disney.",
+          "pt": "A canção When You Wish Upon a Star tornou-se a música do logótipo da Disney."
+        }
+      },
+      {
+        "text": {
+          "en": "It was Disney’s second animated feature, after Snow White.",
+          "fr": "C’est le deuxième long métrage d’animation de Disney, après Blanche-Neige.",
+          "pt": "Foi a segunda longa-metragem de animação da Disney, depois de Branca de Neve."
+        }
+      },
+      {
+        "text": {
+          "en": "It adapts Carlo Collodi’s tale, and a whale named Monstro swallows the woodcarver.",
+          "fr": "Il adapte le conte de Collodi, et une baleine nommée Monstro avale le menuisier.",
+          "pt": "Adapta o conto de Collodi, e uma baleia chamada Monstro engole o carpinteiro."
+        }
+      },
+      {
+        "text": {
+          "en": "A wooden puppet brought to life by a fairy dreams of becoming a real boy.",
+          "fr": "Une marionnette de bois animée par une fée rêve de devenir un vrai petit garçon.",
+          "pt": "Um boneco de madeira a quem uma fada deu vida sonha ser um menino de verdade."
+        }
+      },
+      {
+        "text": {
+          "en": "Geppetto, Jiminy Cricket and a nose that grows with every lie.",
+          "fr": "Geppetto, Jiminy Cricket et un nez qui s’allonge à chaque mensonge.",
+          "pt": "Geppetto, o Grilo Falante e um nariz que cresce a cada mentira."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Peter Pan",
+        "fr": "Peter Pan",
+        "pt": "Peter Pan"
+      },
+      {
+        "en": "Dumbo",
+        "fr": "Dumbo",
+        "pt": "Dumbo"
+      },
+      {
+        "en": "Bambi",
+        "fr": "Bambi",
+        "pt": "Bambi"
+      }
+    ],
+    "homeCountry": null,
+    "id": "pinocchio",
+    "name": {
+      "en": "Pinocchio",
+      "fr": "Pinocchio",
+      "pt": "Pinóquio"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It adapts J. M. Barrie’s play, where a woman traditionally plays the hero.",
+          "fr": "Il adapte la pièce de J. M. Barrie, où le héros est traditionnellement joué par une femme.",
+          "pt": "Adapta a peça de J. M. Barrie, em que o herói é tradicionalmente interpretado por uma mulher."
+        }
+      },
+      {
+        "text": {
+          "en": "Its pirate captain lost a hand to a crocodile that swallowed a ticking clock.",
+          "fr": "Son capitaine pirate a perdu une main à cause d’un crocodile qui a avalé un réveil.",
+          "pt": "O capitão pirata perdeu uma mão para um crocodilo que engoliu um relógio."
+        }
+      },
+      {
+        "text": {
+          "en": "Three London children fly off one night to Neverland.",
+          "fr": "Trois enfants de Londres s’envolent une nuit vers le Pays imaginaire.",
+          "pt": "Três crianças de Londres voam uma noite até à Terra do Nunca."
+        }
+      },
+      {
+        "text": {
+          "en": "A boy who refuses to grow up leads the Lost Boys.",
+          "fr": "Un garçon qui refuse de grandir mène la bande des Garçons perdus.",
+          "pt": "Um rapaz que se recusa a crescer comanda os Rapazes Perdidos."
+        }
+      },
+      {
+        "text": {
+          "en": "Wendy, Captain Hook and Tinker Bell.",
+          "fr": "Wendy, le capitaine Crochet et la fée Clochette.",
+          "pt": "Wendy, o Capitão Gancho e a Sininho."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Pinocchio",
+        "fr": "Pinocchio",
+        "pt": "Pinóquio"
+      },
+      {
+        "en": "Hook",
+        "fr": "Hook ou la Revanche du capitaine Crochet",
+        "pt": "Hook"
+      },
+      {
+        "en": "Alice in Wonderland",
+        "fr": "Alice au pays des merveilles",
+        "pt": "Alice no País das Maravilhas"
+      }
+    ],
+    "homeCountry": null,
+    "id": "peter-pan",
+    "name": {
+      "en": "Peter Pan",
+      "fr": "Peter Pan",
+      "pt": "Peter Pan"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Lilo and Stitch"],
+      "fr": [],
+      "pt": ["Lilo e Stitch"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its backgrounds were painted in watercolour, a first for Disney since Dumbo.",
+          "fr": "Ses décors sont peints à l’aquarelle, une première chez Disney depuis Dumbo.",
+          "pt": "Os cenários foram pintados a aguarela, algo inédito na Disney desde Dumbo."
+        }
+      },
+      {
+        "text": {
+          "en": "Its soundtrack is full of Elvis Presley songs.",
+          "fr": "Sa bande originale est remplie de chansons d’Elvis Presley.",
+          "pt": "A banda sonora está cheia de canções de Elvis Presley."
+        }
+      },
+      {
+        "text": {
+          "en": "The alien scientist Jumba and the agent Pleakley chase an escaped experiment to Earth.",
+          "fr": "Le savant extraterrestre Jumba et l’agent Pikly poursuivent une expérience évadée sur Terre.",
+          "pt": "O cientista extraterrestre Jumba e o agente Pleakley perseguem uma experiência fugida até à Terra."
+        }
+      },
+      {
+        "text": {
+          "en": "A little Hawaiian girl raised by her big sister adopts a very strange dog.",
+          "fr": "Une petite Hawaïenne élevée par sa grande sœur adopte un chien très bizarre.",
+          "pt": "Uma menina havaiana criada pela irmã mais velha adota um cão muito estranho."
+        }
+      },
+      {
+        "text": {
+          "en": "Experiment 626, a little blue alien, and “Ohana means family”.",
+          "fr": "L’expérience 626, un petit extraterrestre bleu, et « Ohana signifie famille ».",
+          "pt": "A experiência 626, um pequeno extraterrestre azul, e “Ohana quer dizer família”."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Moana",
+        "fr": "Vaiana, la légende du bout du monde",
+        "pt": "Vaiana"
+      },
+      {
+        "en": "Treasure Planet",
+        "fr": "La Planète au trésor",
+        "pt": "O Planeta do Tesouro"
+      },
+      {
+        "en": "Monsters, Inc.",
+        "fr": "Monstres et Cie",
+        "pt": "Monstros e Companhia"
+      }
+    ],
+    "homeCountry": null,
+    "id": "lilo-and-stitch",
+    "name": {
+      "en": "Lilo & Stitch",
+      "fr": "Lilo et Stitch",
+      "pt": "Lilo & Stitch"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "At about sixty-four minutes, it is one of Disney’s shortest animated features.",
+          "fr": "Avec environ soixante-quatre minutes, c’est l’un des plus courts longs métrages Disney.",
+          "pt": "Com cerca de sessenta e quatro minutos, é uma das longas mais curtas da Disney."
+        }
+      },
+      {
+        "text": {
+          "en": "Disney’s animators went on strike while it was being made.",
+          "fr": "Les animateurs de Disney se mettent en grève pendant sa fabrication.",
+          "pt": "Os animadores da Disney fizeram greve durante a produção."
+        }
+      },
+      {
+        "text": {
+          "en": "A little mouse named Timothy becomes the hero’s only friend at the circus.",
+          "fr": "Une petite souris nommée Timothée devient le seul ami du héros au cirque.",
+          "pt": "Um ratinho chamado Timóteo torna-se o único amigo do herói no circo."
+        }
+      },
+      {
+        "text": {
+          "en": "A baby circus elephant mocked for his enormous ears learns that he can fly.",
+          "fr": "Un éléphanteau de cirque moqué pour ses oreilles immenses découvre qu’il sait voler.",
+          "pt": "Um elefantinho de circo gozado pelas orelhas enormes descobre que sabe voar."
+        }
+      },
+      {
+        "text": {
+          "en": "Mrs Jumbo, the crows, a magic feather and pink elephants on parade.",
+          "fr": "Madame Jumbo, les corbeaux, une plume magique et des éléphants roses.",
+          "pt": "A Senhora Jumbo, os corvos, uma pena mágica e elefantes cor-de-rosa."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Bambi",
+        "fr": "Bambi",
+        "pt": "Bambi"
+      },
+      {
+        "en": "Pinocchio",
+        "fr": "Pinocchio",
+        "pt": "Pinóquio"
+      },
+      {
+        "en": "The Jungle Book",
+        "fr": "Le Livre de la jungle",
+        "pt": "O Livro da Selva"
+      }
+    ],
+    "homeCountry": null,
+    "id": "dumbo",
+    "name": {
+      "en": "Dumbo",
+      "fr": "Dumbo",
+      "pt": "Dumbo"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
       "en": ["Godfather"],
       "fr": ["The Godfather"],
       "pt": ["The Godfather"]
