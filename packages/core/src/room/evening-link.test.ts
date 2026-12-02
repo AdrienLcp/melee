@@ -7,6 +7,7 @@ import type { SavedEvening } from './saved-evening'
 
 const EVENING: SavedEvening = {
   decks: [],
+  flow: { autoAdvanceMs: null, countdownMs: 5_000, hostOpensNextRound: true },
   lineUp: [DEFAULT_GAME_SETTINGS.quiz, 'buzzer', DEFAULT_GAME_SETTINGS.atlas],
   lineUpDeals: ['both', 'row', 'chance'],
   name: 'Soirée « été » — 🎉',

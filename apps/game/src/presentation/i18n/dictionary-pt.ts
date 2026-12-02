@@ -1850,7 +1850,7 @@ const PORTUGUESE = defineDictionary({
       recentTables:
         'As partidas das últimas mesas que conduziste, cada uma com o seu código, quando foi jogada e quantas rondas durou, para voltares a conduzir uma.',
       savedEvenings:
-        'As partidas que guardaste com um nome, cada jogo com as suas definições, para as voltares a conduzir.',
+        'As partidas que guardaste com um nome, cada jogo com as suas definições, e o seu ritmo, para as voltares a conduzir.',
       seats:
         'O lugar que ocupas em cada mesa onde entraste, para que um recarregamento ou um ecrã bloqueado te traga de volta a ele com a tua pontuação. Esquecido ao fim de um dia.',
       server:

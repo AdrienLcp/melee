@@ -7,9 +7,14 @@ another night.
 ## What landed
 
 - **`packages/core/src/room/saved-evening.ts`**: `SavedEvening` is the line-up,
-  the round count and the running order, under a name. The teams, the board and
-  the judge are not part of it: they are `HostPreferences.room`, laid over
-  every table already. `withSavedEvening` puts a room on one — the order kept
+  the round count and the running order, under a name, and since 2026-12-02 its
+  `flow` — the _Flow_ tab's `hostOpensNextRound`, `autoAdvanceMs` and
+  `countdownMs`, `null` on one kept before, a ready-made one or a recent table,
+  which then run on the host's own. Who starts each round belongs to the
+  occasion the line-up is named for: a works party the host runs alone, a
+  table at home that goes on every ready. The teams, the board and the judge
+  are not part of it: they are `HostPreferences.room`, laid over every table
+  already. `withSavedEvening` puts a room on one — the order kept
   while it still points into the line-up, the room on the entry it opens with,
   a table answering aloud fitted the way ticking would. A name is matched case
   and edges aside, so keeping _soirée raclette_ replaces _Soirée raclette_.

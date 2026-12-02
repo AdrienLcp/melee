@@ -1658,7 +1658,7 @@ export const FR_DICTIONARY = defineDictionary({
       recentTables:
         'Les parties des dernières tables que tu as tenues, avec le code de chacune, quand elle a été jouée et combien de manches elle a duré, pour en relancer une.',
       savedEvenings:
-        'Les parties que tu as enregistrées sous un nom, chaque jeu avec ses réglages, pour les relancer.',
+        'Les parties que tu as enregistrées sous un nom, chaque jeu avec ses réglages, et leur déroulé, pour les relancer.',
       seats:
         'La place que tu occupes à chaque table rejointe, pour qu’un rechargement ou un écran verrouillé t’y ramène avec ton score. Oubliée au bout d’un jour.',
       server:

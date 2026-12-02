@@ -8,6 +8,15 @@ one part.
 
 ### Features
 
+- `[Shared]` **A saved line-up keeps how it runs.** Who starts each round,
+  how long a reveal holds and the countdown — the _Flow_ tab — are kept
+  with a line-up saved under a name and set again when it is run, so a
+  works party the host runs alone and a table at home that goes on every
+  ready are two line-ups, named for the occasion. One saved before, a
+  ready-made one or a table run again from history still runs the way the
+  host last left the room. A shared link carries it, and so can an
+  assistant's.
+
 - `[Shared]` **_Facile_ is a table with an eight-year-old at it, as it
   promised.** The flags and the map deal 33 countries a child knows instead
   of 78; black square deals no rare cell at that level and 37 themes with a

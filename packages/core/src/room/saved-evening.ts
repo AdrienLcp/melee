@@ -1,5 +1,8 @@
 import type { Deck } from '@melee/protocol/deck'
-import { EVENING_NAME_MAX_LENGTH } from '@melee/protocol/evening'
+import {
+  EVENING_NAME_MAX_LENGTH,
+  type EveningFlow
+} from '@melee/protocol/evening'
 import type { GameKind, GameSettings } from '@melee/protocol/game'
 import type { Locale } from '@melee/protocol/locale'
 import {
@@ -26,8 +29,9 @@ export type SavedEntry = GameSettings | GameKind
 /**
  * An evening a host kept under a name, to run again on another night: its
  * entries with what each is set to, how many rounds it plays and the order it
- * plays them in, and the content it brings. The teams, the board and the judge
- * are not part of it — those are the host's, laid over every table already.
+ * plays them in, how it runs and the content it brings. The teams, the board
+ * and the judge are not part of it — those are the host's, laid over every
+ * table already.
  */
 export type SavedEvening = {
   /**
@@ -35,6 +39,12 @@ export type SavedEvening = {
    * entry brings none — see `decksSchema`. Empty for none at all.
    */
   decks: (Deck | null)[]
+  /**
+   * How it runs, or `null` to run on whatever the host last left the room
+   * at — an evening kept before it carried one, a ready-made line-up, a table
+   * run again from history.
+   */
+  flow: EveningFlow | null
   lineUp: SavedEntry[]
   /** What each entry is dealt to; empty for every entry's default. */
   lineUpDeals: RoomSettings['lineUpDeals']
@@ -59,6 +69,11 @@ export const savedEveningOf = ({
   settings: RoomSettings
 }): SavedEvening => ({
   decks,
+  flow: {
+    autoAdvanceMs: settings.autoAdvanceMs,
+    countdownMs: settings.countdownMs,
+    hostOpensNextRound: settings.hostOpensNextRound
+  },
   lineUp: settings.lineUp,
   lineUpDeals: settings.lineUpDeals,
   name: name.trim().slice(0, EVENING_NAME_MAX_LENGTH),
@@ -129,8 +144,8 @@ export const isSameName = (left: string, right: string): boolean =>
  * The room's settings running `evening` from its first round: each entry on
  * what it was saved at, an entry whose settings were lost on what this host
  * last left its game at, the order as it was saved when it still points into
- * the line-up — the room deals one otherwise — and the room on the entry that
- * order opens with. A table answering aloud takes out what it cannot play,
+ * the line-up — the room deals one otherwise — the room on the entry that
+ * order opens with, and run the way it was kept. A table answering aloud takes out what it cannot play,
  * the way ticking it would.
  */
 export const withSavedEvening = ({
@@ -187,6 +202,6 @@ export const withSavedEvening = ({
   return fittedToAloud({
     locale,
     rememberedFor,
-    settings: { ...moved, roundCount: evening.roundCount }
+    settings: { ...moved, ...evening.flow, roundCount: evening.roundCount }
   })
 }

@@ -62,10 +62,10 @@ export type ReadyMadeRoom = Partial<
  * A line-up the app ships, for a host who has never made one: a saved line-up
  * with no name of its own, because its name and caption are the dictionaries'.
  * `room` is laid over the room as it loads, and the console then remembers it
- * like anything else the host set — a saved evening carries none, since what a
- * host keeps under a name is the games and their order.
+ * like anything else the host set — a saved evening carries none of it, since
+ * what a host keeps under a name is the games, their order and how they run.
  */
-export type ReadyMadeLineUp = Omit<SavedEvening, 'decks' | 'name'> & {
+export type ReadyMadeLineUp = Omit<SavedEvening, 'decks' | 'flow' | 'name'> & {
   id: ReadyMadeLineUpId
   room?: ReadyMadeRoom
 }
@@ -587,6 +587,7 @@ export const savedEveningOfReadyMade = ({
   name: string
 }): SavedEvening => ({
   decks: [],
+  flow: null,
   lineUp: lineUp.lineUp,
   lineUpDeals: lineUp.lineUpDeals,
   name,

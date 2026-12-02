@@ -248,6 +248,7 @@ describe('readStoredSavedEvenings', () => {
 
   const gameNight = {
     decks: [],
+    flow: null,
     lineUp: [DEFAULT_QUIZ_SETTINGS, DEFAULT_BLINDTEST_SETTINGS],
     lineUpDeals: ['chance', 'both'],
     name: 'Game night',
@@ -377,6 +378,7 @@ describe('savedEveningSchema', () => {
 
     expect(savedEveningSchema.safeParse(evening).data).toEqual({
       decks: [],
+      flow: null,
       lineUp: [DEFAULT_QUIZ_SETTINGS, DEFAULT_BLINDTEST_SETTINGS],
       lineUpDeals: ['both', 'both'],
       name: 'Friday',
@@ -388,6 +390,11 @@ describe('savedEveningSchema', () => {
   it('[saved-evening] reads a shared link back, an entry an older build set differently kept as its game', async () => {
     const fragment = await eveningFragmentOf({
       decks: [],
+      flow: {
+        autoAdvanceMs: 10_000,
+        countdownMs: 0,
+        hostOpensNextRound: true
+      },
       lineUp: [
         DEFAULT_BLINDTEST_SETTINGS,
         { ...DEFAULT_QUIZ_SETTINGS, roundDurationMs: 1 }
@@ -402,6 +409,11 @@ describe('savedEveningSchema', () => {
       savedEveningSchema.safeParse(await eveningCarriedBy(fragment)).data
     ).toEqual({
       decks: [],
+      flow: {
+        autoAdvanceMs: 10_000,
+        countdownMs: 0,
+        hostOpensNextRound: true
+      },
       lineUp: [DEFAULT_BLINDTEST_SETTINGS, 'quiz'],
       lineUpDeals: [],
       name: 'Chez Léa',

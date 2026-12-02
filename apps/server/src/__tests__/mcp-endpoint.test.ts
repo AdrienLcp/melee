@@ -145,7 +145,26 @@ describe('mcp endpoint', () => {
 
     expect(isError).toBe(false)
     expect(link.pathname).toBe('/fr/evening')
-    expect(await eveningCarriedBy(link.hash)).toEqual({ ...EVENING, decks: [] })
+    expect(await eveningCarriedBy(link.hash)).toEqual({
+      ...EVENING,
+      decks: [],
+      flow: null
+    })
+  })
+
+  it('[mcp] carries how the evening runs in the link', async () => {
+    const flow = {
+      autoAdvanceMs: null,
+      countdownMs: 5_000,
+      hostOpensNextRound: true
+    }
+    const { text } = await call('prepare_evening', {
+      evening: { ...EVENING, flow },
+      locale: 'fr'
+    })
+    const link = new URL(text.match(/https?:\/\/\S+/)?.[0] ?? '')
+
+    expect(await eveningCarriedBy(link.hash)).toMatchObject({ flow })
   })
 
   it('[mcp] carries a quiz deck in the link, every default filled in', async () => {
@@ -174,7 +193,8 @@ describe('mcp endpoint', () => {
             }
           ]
         }
-      ]
+      ],
+      flow: null
     })
   })
 
@@ -195,7 +215,10 @@ describe('mcp endpoint', () => {
     const link = new URL(text.match(/https?:\/\/\S+/)?.[0] ?? '')
 
     expect(isError).toBe(false)
-    expect(await eveningCarriedBy(link.hash)).toEqual(evening)
+    expect(await eveningCarriedBy(link.hash)).toEqual({
+      ...evening,
+      flow: null
+    })
   })
 
   it('[mcp] carries a timeline deck of family dates in the link as written', async () => {
@@ -211,7 +234,10 @@ describe('mcp endpoint', () => {
     const link = new URL(text.match(/https?:\/\/\S+/)?.[0] ?? '')
 
     expect(isError).toBe(false)
-    expect(await eveningCarriedBy(link.hash)).toEqual(evening)
+    expect(await eveningCarriedBy(link.hash)).toEqual({
+      ...evening,
+      flow: null
+    })
   })
 
   it('[mcp] carries an estimate and a higher or lower deck in the link as written', async () => {
@@ -251,7 +277,10 @@ describe('mcp endpoint', () => {
     const link = new URL(text.match(/https?:\/\/\S+/)?.[0] ?? '')
 
     expect(isError).toBe(false)
-    expect(await eveningCarriedBy(link.hash)).toEqual(evening)
+    expect(await eveningCarriedBy(link.hash)).toEqual({
+      ...evening,
+      flow: null
+    })
   })
 
   it('[mcp] answers a year to estimate and a near tie by their path', async () => {
@@ -334,7 +363,10 @@ describe('mcp endpoint', () => {
     const link = new URL(text.match(/https?:\/\/\S+/)?.[0] ?? '')
 
     expect(isError).toBe(false)
-    expect(await eveningCarriedBy(link.hash)).toEqual(evening)
+    expect(await eveningCarriedBy(link.hash)).toEqual({
+      ...evening,
+      flow: null
+    })
   })
 
   it('[mcp] answers a black square theme short of a tier, and a slipped black word, by their path', async () => {
@@ -428,7 +460,10 @@ describe('mcp endpoint', () => {
     const link = new URL(text.match(/https?:\/\/\S+/)?.[0] ?? '')
 
     expect(isError).toBe(false)
-    expect(await eveningCarriedBy(link.hash)).toEqual(evening)
+    expect(await eveningCarriedBy(link.hash)).toEqual({
+      ...evening,
+      flow: null
+    })
   })
 
   it('[mcp] answers a key past the sheet by its path', async () => {

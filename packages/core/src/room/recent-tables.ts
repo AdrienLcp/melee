@@ -22,7 +22,7 @@ export const RECENT_TABLES_MAX = 8
  * its decks — a table run again from history plays every game's own bank,
  * because the questions an evening brought are kept with the evening alone.
  */
-export type PlayedLineUp = Omit<SavedEvening, 'decks' | 'name'>
+export type PlayedLineUp = Omit<SavedEvening, 'decks' | 'flow' | 'name'>
 
 /** A line-up this device ran at a table, remembered so the host can run it again. */
 export type RecentTable = PlayedLineUp & {
@@ -218,6 +218,7 @@ export const savedEveningOfRecent = ({
 }): SavedEvening => ({
   ...playedLineUpOf(recent),
   decks: [],
+  flow: null,
   name: name.trim().slice(0, EVENING_NAME_MAX_LENGTH)
 })
 

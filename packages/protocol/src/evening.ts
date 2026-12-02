@@ -16,6 +16,20 @@ export const EVENING_NAME_MAX_LENGTH = 40
 export const EVENING_LINK_MAX_CHARS = 8000
 
 /**
+ * How an evening runs from one round to the next, the console's _Flow_ tab:
+ * who opens the next round, how long a reveal holds and the countdown. The
+ * same games are run by their host at a party and by a whole table's ready at
+ * home, so the evening a host names for the occasion carries it.
+ */
+export const eveningFlowSchema = roomSettingsSchema.pick({
+  autoAdvanceMs: true,
+  countdownMs: true,
+  hostOpensNextRound: true
+})
+
+export type EveningFlow = z.infer<typeof eveningFlowSchema>
+
+/**
  * An evening as it travels between machines — in a link, or handed over by an
  * assistant: each entry a game's whole settings, or only its kind to open on
  * that game's defaults. Strict, because whoever writes one is told what is
@@ -24,6 +38,8 @@ export const EVENING_LINK_MAX_CHARS = 8000
 export const eveningSchema = z.object({
   /** The content the evening brings, by line-up entry — see `decksSchema`. */
   decks: decksSchema,
+  /** How it runs, or `null` to run on whatever the host last left the room at. */
+  flow: eveningFlowSchema.nullable().default(null),
   lineUp: z
     .array(z.union([gameSettingsSchema, gameKindSchema]))
     .min(1)

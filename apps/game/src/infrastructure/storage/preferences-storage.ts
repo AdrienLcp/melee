@@ -17,7 +17,10 @@ import {
   DEFAULT_TRACK_SETTINGS
 } from '@melee/protocol/board'
 import { type Deck, deckSchema } from '@melee/protocol/deck'
-import { EVENING_NAME_MAX_LENGTH } from '@melee/protocol/evening'
+import {
+  EVENING_NAME_MAX_LENGTH,
+  eveningFlowSchema
+} from '@melee/protocol/evening'
 import {
   gameKindSchema,
   gameSettingsSchema,
@@ -518,12 +521,14 @@ const decksOfStored = ({
 export const savedEveningSchema = storedLineUpSchema
   .extend({
     decks: z.array(z.unknown()).catch([]),
+    flow: eveningFlowSchema.nullable().catch(null),
     name: z.string().trim().min(1).max(EVENING_NAME_MAX_LENGTH)
   })
   .transform(
-    ({ decks, name, ...stored }): SavedEvening => ({
+    ({ decks, flow, name, ...stored }): SavedEvening => ({
       ...playedLineUpOf(stored),
       decks: decksOfStored({ decks, lineUp: stored.lineUp }),
+      flow,
       name
     })
   )

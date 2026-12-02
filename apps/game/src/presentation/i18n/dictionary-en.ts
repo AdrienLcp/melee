@@ -1744,7 +1744,7 @@ export const EN_DICTIONARY = defineDictionary({
       recentTables:
         'The line-ups of the last tables you ran, each with its code, when it was played and how many rounds it went, to run one again.',
       savedEvenings:
-        'The line-ups you saved under a name, each game with its settings, to run them again.',
+        'The line-ups you saved under a name, each game with its settings, and their flow, to run them again.',
       seats:
         'The seat you hold at each table you joined, so a reload or a locked screen brings you back to it with your score. Forgotten after a day.',
       server:

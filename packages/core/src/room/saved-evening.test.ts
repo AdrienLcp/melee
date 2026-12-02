@@ -30,6 +30,7 @@ const FILM_SCORES = {
 
 const gameNight: SavedEvening = {
   decks: [],
+  flow: null,
   lineUp: [
     DEFAULT_GAME_SETTINGS.quiz,
     FILM_SCORES,
@@ -106,8 +107,61 @@ describe('withSavedEvening', () => {
     expect(lineUpHolds(loaded)).toBe(true)
   })
 
+  it('[saved-evening] runs the evening the way it was kept', () => {
+    const loaded = load({
+      ...gameNight,
+      flow: {
+        autoAdvanceMs: 12_000,
+        countdownMs: 0,
+        hostOpensNextRound: true
+      }
+    })
+
+    expect(loaded.hostOpensNextRound).toBe(true)
+    expect(loaded.autoAdvanceMs).toBe(12_000)
+    expect(loaded.countdownMs).toBe(0)
+  })
+
+  it('[saved-evening] runs an evening kept with no flow the way the room was left', () => {
+    const left = {
+      ...onNothing,
+      countdownMs: 7_000,
+      hostOpensNextRound: true
+    }
+    const loaded = withSavedEvening({
+      evening: gameNight,
+      locale: 'fr',
+      rememberedFor: neverPlayed,
+      settings: left
+    })
+
+    expect(loaded.hostOpensNextRound).toBe(true)
+    expect(loaded.countdownMs).toBe(7_000)
+  })
+
   it('[saved-evening] leaves the room as it was for an evening with nothing in it', () => {
     expect(load({ ...gameNight, lineUp: [] })).toBe(onNothing)
+  })
+})
+
+describe('savedEveningOf', () => {
+  it('[saved-evening] keeps how the room runs with the evening', () => {
+    const kept = savedEveningOf({
+      decks: [],
+      name: 'Christmas',
+      settings: {
+        ...load(gameNight),
+        autoAdvanceMs: null,
+        countdownMs: 5_000,
+        hostOpensNextRound: true
+      }
+    })
+
+    expect(kept.flow).toEqual({
+      autoAdvanceMs: null,
+      countdownMs: 5_000,
+      hostOpensNextRound: true
+    })
   })
 })
 
