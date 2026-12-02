@@ -1,7 +1,9 @@
 import type React from 'react'
 import {
+  GridList,
+  GridListItem,
   Link as RulesLink,
-  ToggleButton as SpineToggle
+  type Selection
 } from 'react-aria-components'
 
 import type { ShelvedGame } from '@melee/protocol/game'
@@ -53,9 +55,13 @@ const firstShelfIndexOf = (family: ShelfFamily): number =>
  * reaches. Nothing moves when a tick does: a spine that jumped would leave
  * the next press landing on another game.
  *
- * A spine is a toggle and not a link to the game's own page: that page is for
+ * A spine ticks rather than links to the game's own page: that page is for
  * the visitor arriving from a search or a group chat, and the link to it — its
- * rules — stands at the spine's end, beside the toggle and never inside it.
+ * rules — stands at the spine's end, beside the spine and never inside it.
+ *
+ * A row is one stop for Tab: the arrows walk its spines, and the right arrow
+ * reaches a spine's rules — forty presses to cross the shelf was a keyboard
+ * walking every box one by one.
  */
 export const GameShelf: React.FC<GameShelfProps> = ({
   door,
@@ -144,11 +150,21 @@ const ShelfRow: React.FC<ShelfRowProps> = ({
   title
 }) => {
   const translate = useTranslate()
-  const { tick, ticked } = ticks
+  const { tick, tickOnly, ticked } = ticks
   const isWhollyTicked = games.every((game) => ticked.includes(game))
 
+  const select = (selection: Selection): void => {
+    const isNowTicked = (game: ShelvedGame): boolean =>
+      selection === 'all' || selection.has(game)
+
+    tickOnly([
+      ...ticked.filter((game) => !games.includes(game) || isNowTicked(game)),
+      ...games.filter((game) => isNowTicked(game) && !ticked.includes(game))
+    ])
+  }
+
   return (
-    <div className='shelf-row'>
+    <div className='shelf-row' data-disabled={isDisabled || undefined}>
       <div className='row-heading'>
         <h3 className='row-title' id={id}>
           {title}
@@ -166,70 +182,61 @@ const ShelfRow: React.FC<ShelfRowProps> = ({
           </ToggleButton>
         )}
       </div>
-      <ul aria-labelledby={id} className='stack'>
+      <GridList
+        aria-labelledby={id}
+        className='stack'
+        disabledBehavior='selection'
+        disabledKeys={isDisabled ? games : []}
+        onSelectionChange={select}
+        selectedKeys={games.filter((game) => ticked.includes(game))}
+        selectionMode='multiple'
+      >
         {games.map((game, index) => (
           <ShelfSpine
             game={game}
-            isDisabled={isDisabled}
-            isTicked={ticked.includes(game)}
             key={game}
-            onChange={(isTicked) => tick({ games: [game], isTicked })}
             shelfIndex={firstShelfIndex + index}
           />
         ))}
-      </ul>
+      </GridList>
     </div>
   )
 }
 
 type ShelfSpineProps = {
   game: ShelvedGame
-  isDisabled: boolean
-  isTicked: boolean
-  onChange: (isTicked: boolean) => void
   /** Its place on the whole shelf, which staggers its arrival after the ones before it. */
   shelfIndex: number
 }
 
 /**
- * One game's spine. react-aria's `ToggleButton` rather than the design-system
- * one: a spine is a piece of the box with two lines on it, not a control with a
- * label — and react-aria's `Link` for its end, a strip of that piece rather
- * than a link shaped like a control.
+ * One game's spine: a row of its shelf, which a press, Space or Enter ticks.
+ * The spine itself is a picture of the box — two lines on it, not a control
+ * with a label — so the row carries the tick and the spine shows it.
  *
  * A game with a page of its own has its rules at the spine's end: a link laid
- * over the box's last strip, a sibling of the toggle because a link inside a
- * button is neither, and as tall as the spine so a thumb aiming at it never
- * ticks the game instead. A format has no page, and its spine runs to the end.
+ * over the box's last strip, reached with the right arrow, and as tall as the
+ * spine so a thumb aiming at it never ticks the game instead. A format has no
+ * page, and its spine runs to the end.
  */
-const ShelfSpine: React.FC<ShelfSpineProps> = ({
-  game,
-  isDisabled,
-  isTicked,
-  onChange,
-  shelfIndex
-}) => {
+const ShelfSpine: React.FC<ShelfSpineProps> = ({ game, shelfIndex }) => {
   const { locale } = useI18n()
   const translate = useTranslate()
   const name = translate(gameNameKey(game))
 
   return (
-    <li
+    <GridListItem
       className='spine-slot'
       data-has-rules={isShelfCard(game) || undefined}
-      data-ticked={isTicked || undefined}
+      id={game}
       style={{
         '--shelf-index': shelfIndex,
         '--spine': `var(--spine-${game})`,
         '--spine-ink': `var(--on-spine-${game})`
       }}
+      textValue={name}
     >
-      <SpineToggle
-        className='spine'
-        isDisabled={isDisabled}
-        isSelected={isTicked}
-        onChange={onChange}
-      >
+      <span className='spine'>
         <span aria-hidden='true' className='tick'>
           <CheckIcon />
         </span>
@@ -238,7 +245,7 @@ const ShelfSpine: React.FC<ShelfSpineProps> = ({
           {name}
         </span>
         <span className='tagline'>{translate(gameTaglineKey(game))}</span>
-      </SpineToggle>
+      </span>
       {isShelfCard(game) && (
         <RulesLink
           aria-label={translate('home.rulesOf', { game: name })}
@@ -251,6 +258,6 @@ const ShelfSpine: React.FC<ShelfSpineProps> = ({
           </span>
         </RulesLink>
       )}
-    </li>
+    </GridListItem>
   )
 }

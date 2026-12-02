@@ -364,6 +364,11 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The shelf is one Tab stop a family, walked with the arrows.**
+  Crossing the games took some forty presses of Tab, one a spine and one a
+  rules link; each family is now a list the arrows walk, Space ticks a game
+  and the right arrow reaches its rules.
+
 - `[Server]` **A table of children plays a whole evening of _Plus ou
   moins_ and of rebuses.** A French child's table now ranks 40 to 45 rounds
   of pairs it knows before a row it does not, where it ranked 32 to 38, and
