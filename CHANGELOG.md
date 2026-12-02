@@ -364,6 +364,14 @@ one part.
 
 ### Improvements
 
+- `[Server]` **A full table answering at once costs each screen three views,
+  not twenty-four.** A change landing within 60 ms of the last send waits
+  for the window's end and goes out with it, a phase, a round or a pause
+  turning over still at once: at 24 seats, a question answered all together
+  sends each screen 23 KB instead of 163 KB and reaches the reveal in 20 ms
+  instead of 100. A buzz, a press, a tap and an answer are stamped the
+  moment their frame reaches the room, before it is read.
+
 - `[Game]` **A player's reveal spells every row out.** The round's rows
   run on two lines on a seat's own screen — the whole name and what the round
   paid, then what the seat answered and how long it took — and the names of

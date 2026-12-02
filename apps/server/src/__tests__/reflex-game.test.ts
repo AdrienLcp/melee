@@ -284,6 +284,10 @@ describe('a player who went too early', () => {
     await waitFor(() => errorsIn(alice).length > 0, 'the refusal')
 
     expect(errorsIn(alice)[0]?.code).toBe('false_start')
+    await waitFor(
+      () => (hostView(host)?.round?.lockedOutPlayerIds.length ?? 0) > 0,
+      'the lockout on the console'
+    )
     expect(hostView(host)?.round?.lockedOutPlayerIds).toEqual([aliceId])
     expect(reflexRound(hostView(host))?.presses).toEqual([])
   })

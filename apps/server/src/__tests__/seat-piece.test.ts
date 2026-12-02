@@ -56,6 +56,7 @@ describe("a seat's own piece", () => {
       pawnHead: 'square'
     })
     await harness.seat({ code, nickname: 'Carl', pawnColour: 7 })
+    await waitFor(() => hostView(host)?.players.length === 3, 'every seat')
 
     expect(
       hostView(host)?.players.map(({ colour, head }) => ({ colour, head }))
@@ -135,6 +136,10 @@ describe("a seat's own piece", () => {
       await harness.seat({ code, nickname: `Seat ${index}` })
     }
 
+    await waitFor(
+      () => hostView(host)?.players.length === PAWN_COLOUR_COUNT + 1,
+      'every seat'
+    )
     expect(pieceOf(hostView(host), `Seat ${PAWN_COLOUR_COUNT + 1}`)).toEqual({
       colour: 1,
       head: 'square'

@@ -112,6 +112,12 @@ Do not add per-event messages for things that are state: "someone buzzed" is
 scored" is `round.awards`. A client that wants to animate a change diffs two
 views.
 
+**A burst shares one send**: a change within `BROADCAST_WINDOW_MS` of the last
+send is held to the window's end, a phase, round or pause turning over never
+(`room-engine.ts`). So a socket suite reading another screen right after its
+own frame landed `waitFor`s what it expects: that screen's view may trail by
+a window.
+
 ### Time is the server's, estimated locally
 
 `time.ping` / `time.pong` runs on every socket, including before `hello`, and

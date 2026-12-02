@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { generateHostToken } from '@melee/core/room/host-token'
 
@@ -15,6 +15,7 @@ import {
 
 import type { Connection } from './connection'
 import {
+  BROADCAST_WINDOW_MS,
   commitRoom,
   createRoomEngine,
   publishRoom,
@@ -213,5 +214,61 @@ describe('a published room', () => {
     publishRoom(engine)
 
     expect(events).toEqual(['persist speaker', 'send'])
+  })
+})
+
+describe('a burst of changes', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  const countingEngine = () => {
+    const clock = { now: OPENED_AT }
+    const sent = { count: 0 }
+    const screen: Connection = {
+      ...host,
+      send: () => {
+        sent.count += 1
+      }
+    }
+    const engine = createRoomEngine(buzzerRoomInCountdown(), {
+      background: () => {},
+      connections: { add: () => {}, all: () => [screen], remove: () => {} },
+      discard: () => {},
+      now: () => clock.now,
+      persist: () => {},
+      wakeAt: () => {}
+    })
+
+    return { clock, engine, sent }
+  }
+
+  it('[broadcast] sends the first change at once and the rest of its window as one view', () => {
+    vi.useFakeTimers()
+    const { clock, engine, sent } = countingEngine()
+
+    publishRoom(engine)
+    clock.now += 10
+    publishRoom(engine)
+    publishRoom(engine)
+
+    expect(sent.count).toBe(1)
+
+    clock.now += BROADCAST_WINDOW_MS
+    vi.advanceTimersByTime(BROADCAST_WINDOW_MS)
+
+    expect(sent.count).toBe(2)
+  })
+
+  it('[broadcast] never holds a phase turning over', () => {
+    vi.useFakeTimers()
+    const { clock, engine, sent } = countingEngine()
+
+    publishRoom(engine)
+    clock.now += 10
+    engine.room.phase = 'playing'
+    publishRoom(engine)
+
+    expect(sent.count).toBe(2)
   })
 })

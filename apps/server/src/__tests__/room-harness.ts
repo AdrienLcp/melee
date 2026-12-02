@@ -613,7 +613,20 @@ export const harnessAt = ({
       type: 'hello'
     })
     await waitFor(() => hostView(host) !== null, 'the host to be seated')
+
+    // A change inside one phase may be held for a broadcast window, so the
+    // settings are waited for: a suite reading the room straight after must
+    // read the game it asked for.
+    const framesBeforeSettings = host.frames.length
+
     host.send({ settings: ticked(settings), type: 'host.updateSettings' })
+    await waitFor(
+      () =>
+        host.frames
+          .slice(framesBeforeSettings)
+          .some(({ message }) => message.type !== 'time.pong'),
+      'the settings to land'
+    )
 
     return { code, host, hostToken }
   }

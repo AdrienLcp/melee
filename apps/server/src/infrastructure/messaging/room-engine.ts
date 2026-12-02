@@ -52,10 +52,29 @@ export type RoomPorts = {
 
 export type RoomEngine = RoomPorts & {
   /**
+   * The views held back while the room is inside a broadcast window, sent
+   * whole when it ends. Not persisted: the room is, and a woken object
+   * sends every screen its view on the first change.
+   */
+  heldBroadcast: ReturnType<typeof setTimeout> | null
+  /**
+   * When the last window ends: a change before then joins the held send
+   * rather than paying a view per socket of its own.
+   */
+  broadcastWindowEndsAt: number
+  /** `milestoneOf` the room as the screens were last sent it. */
+  broadcastMilestone: string | null
+  /**
    * The round whose clip has already been replaced once. A replacement that
    * would not load either is said to the console rather than replaced again.
    */
   clipReplacedOn: RoundId | null
+  /**
+   * When the frame being handled reached the room, read before anything else
+   * is done with it; `null` between frames. Not persisted: it lives for one
+   * frame.
+   */
+  frameArrivedAt: number | null
   isClosed: boolean
   /** Not persisted: a draw is an `await` in flight, and nothing outlives one. */
   isDrawing: boolean
@@ -77,7 +96,11 @@ export type RoomEngine = RoomPorts & {
 
 export const createRoomEngine = (room: Room, ports: RoomPorts): RoomEngine => ({
   ...ports,
+  broadcastMilestone: null,
+  broadcastWindowEndsAt: 0,
   clipReplacedOn: null,
+  frameArrivedAt: null,
+  heldBroadcast: null,
   isClosed: false,
   isDrawing: false,
   liveRoomWritten: null,
@@ -106,6 +129,14 @@ const noteLiveRoom = (engine: RoomEngine): void => {
   engine.liveRoomWritten = { at: now, facts }
   engine.background(keepLiveRoom(row))
 }
+
+/**
+ * The time a race is stamped at: the frame's arrival when one is being
+ * handled, so decoding it and the checks before the stamp never add to a
+ * buzz's or a press's time.
+ */
+export const arrivalOf = (engine: RoomEngine): number =>
+  engine.frameArrivedAt ?? engine.now()
 
 export const deadlinesOf = (engine: RoomEngine): RoomDeadline[] =>
   roomDeadlines({
@@ -182,6 +213,71 @@ const logDropOnce = (engine: RoomEngine): void => {
  * place a departed speaker is replaced — before the commit, which writes who
  * speaks onto each wall's socket.
  */
+/**
+ * How long a burst of changes shares one send. Every socket is sent the room
+ * each time, so twenty-four answers landing together cost each screen
+ * twenty-four snapshots of a table that grows with them: held, they cost two
+ * or three. A change after a quiet spell still goes out at once, which is
+ * what keeps a lone buzz or a pick as prompt as before.
+ */
+export const BROADCAST_WINDOW_MS = 60
+
+/**
+ * What never waits for the window: a phase, a round or a pause turning over.
+ * Held, a countdown shorter than the window would never reach a screen and a
+ * reveal would land a window late; what bursts is the field filling up inside
+ * one phase.
+ */
+const milestoneOf = (room: Room): string =>
+  `${room.phase}:${room.round?.id ?? ''}:${String(room.round?.isPaused ?? false)}`
+
+const sendViewsNow = (engine: RoomEngine): void => {
+  if (engine.heldBroadcast !== null) {
+    clearTimeout(engine.heldBroadcast)
+    engine.heldBroadcast = null
+  }
+
+  engine.broadcastMilestone = milestoneOf(engine.room)
+  engine.broadcastWindowEndsAt = engine.now() + BROADCAST_WINDOW_MS
+  broadcastRoom(engine)
+}
+
+/**
+ * Still a whole snapshot per socket: the held send renders the room as it
+ * stands when the window ends, every change inside it included.
+ */
+const broadcastSoon = (engine: RoomEngine): void => {
+  const waitMs = engine.broadcastWindowEndsAt - engine.now()
+
+  if (waitMs <= 0 || milestoneOf(engine.room) !== engine.broadcastMilestone) {
+    sendViewsNow(engine)
+
+    return
+  }
+
+  if (engine.heldBroadcast !== null) {
+    return
+  }
+
+  engine.heldBroadcast = setTimeout(() => {
+    engine.heldBroadcast = null
+
+    if (!engine.isClosed) {
+      sendViewsNow(engine)
+    }
+  }, waitMs)
+}
+
+/**
+ * The held views sent before a frame that must not overtake them — a refusal
+ * read against a state its screen has not been shown yet.
+ */
+export const flushHeldBroadcast = (engine: RoomEngine): void => {
+  if (engine.heldBroadcast !== null && !engine.isClosed) {
+    sendViewsNow(engine)
+  }
+}
+
 export const publishRoom = (engine: RoomEngine): void => {
   const settling = {
     isHostConnected: isHostConnected(engine),
@@ -195,7 +291,7 @@ export const publishRoom = (engine: RoomEngine): void => {
   logDropOnce(engine)
   logRevealOnce(engine)
   commitRoom(engine)
-  broadcastRoom(engine)
+  broadcastSoon(engine)
 }
 
 export const closeRoomEngine = (engine: RoomEngine): void => {
@@ -203,6 +299,12 @@ export const closeRoomEngine = (engine: RoomEngine): void => {
 
   engine.isClosed = true
   engine.wakeAt(null)
+
+  if (engine.heldBroadcast !== null) {
+    clearTimeout(engine.heldBroadcast)
+    engine.heldBroadcast = null
+  }
+
   engine.background(
     keepLiveRoom({
       ...liveRoomFactsOfEngine(engine),

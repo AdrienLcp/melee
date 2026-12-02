@@ -839,8 +839,39 @@ Four types, and two of them are role-scoped.
 
 `room.updated` is the only broadcast: after any state change, every socket
 receives its whole view. No deltas — a room is at most 24 players changing at
-human speed, so a snapshot costs a few hundred bytes and removes every way for a
-client to hold a partially-applied update.
+human speed, and a whole view removes every way for a client to hold a
+partially-applied update.
+
+**A burst shares one send.** A view grows with the table (about 1.6 KB plus
+0.4 KB a seat), and every accepted frame sends it to every socket, so
+twenty-four seats answering together cost each screen twenty-four views of a
+full table. `publishRoom` commits every change at once and sends the views at
+once after a quiet spell, but a change inside `BROADCAST_WINDOW_MS` (60 ms) of
+the last send is held and goes out with the window's end, the room rendered as
+it stands then. A phase, a round or a pause turning over (`milestoneOf`) never
+waits: held, a countdown shorter than the window would never reach a screen
+and a reveal would land late. A refusal to a socket sends any held views first
+(`flushHeldBroadcast`), so it never reaches a screen ahead of the state it was
+read against. Measured on the Node harness at 24 seats, one quiz question
+(`broadcast-cost.test.ts`):
+
+| Seats answering | Per screen, before | After  | Burst to reveal |
+| --------------- | ------------------ | ------ | --------------- |
+| all at once     | 163 KB             | 23 KB  | 102 → 20 ms     |
+| one every 40 ms | 163 KB             | 126 KB | —               |
+
+A table answering one seat at a time still pays a view per answer: that is
+what its "N answers out of 24" strip is, and at 126 KB a question it stays
+well inside the 250 KB a screen is held to. A player's view trimmed to its
+own seat mid-round was weighed and left: the reveal has to carry every answer
+anyway, and the bursts it would have shrunk are now two or three sends.
+
+**A race is stamped on arrival.** `receiveFrame` reads the clock before
+decoding a frame (`frameArrivedAt`, read through `arrivalOf`), and a buzz, a
+reflex press, an Inner clock count, a Lights tap, an answer and a lean are
+stamped with that, as is a pong's `serverTime`. Measured over a full reflex
+heat, presses six milliseconds apart, the worst stamp lands 2–5 ms after the
+press was sent, the harness's own parsing included, against 8 ms before.
 
 ### The three views
 

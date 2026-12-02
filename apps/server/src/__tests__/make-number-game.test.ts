@@ -385,6 +385,13 @@ describe('a make-the-number round through the seam', () => {
     leanCalculation({ roundId, seat: max, steps: SEVEN_HUNDRED_AGAIN })
     leanCalculation({ roundId, seat: lou, steps: SEVEN_TEN })
     await leansRead([zoe, max, lou])
+    await waitFor(
+      () =>
+        [playerView(max), wallView(wall), hostView(host)].every(
+          (view) => seatValueIn({ seat: lou, view }) === 710
+        ),
+      'the leans to reach every screen'
+    )
 
     for (const view of [playerView(max), wallView(wall), hostView(host)]) {
       expect(seatValueIn({ seat: zoe, view })).toBe(700)

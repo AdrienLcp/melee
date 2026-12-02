@@ -108,6 +108,12 @@ describe('a seat taken back by its name', () => {
     await waitFor(() => playerView(arrival)?.youId != null, 'the seat')
 
     expect(playerView(arrival)?.youId).toBe(zoeId)
+    await waitFor(
+      () =>
+        hostView(host)?.players.find((seat) => seat.id === zoeId)
+          ?.isConnected === true,
+      'the seat back on the console'
+    )
     expect(hostView(host)?.players).toHaveLength(2)
     expect(
       hostView(host)?.players.find((seat) => seat.id === zoeId)

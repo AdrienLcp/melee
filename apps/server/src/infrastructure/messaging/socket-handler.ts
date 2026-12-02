@@ -140,8 +140,10 @@ import {
 import { sendError, sendPong, sendToWall, sendWelcome } from './outbound'
 import { isHostConnected, isSeatConnected, wallsOf } from './room-connections'
 import {
+  arrivalOf,
   closeRoomEngine,
   commitRoom,
+  flushHeldBroadcast,
   publishRoom,
   type RoomEngine
 } from './room-engine'
@@ -1510,7 +1512,7 @@ const tapLight = (
 
   const tapped = registerLightsTap({
     cell: message.cell,
-    now: engine.now(),
+    now: arrivalOf(engine),
     playerId: active.playerId,
     room: engine.room,
     roundId: message.roundId,
@@ -1567,7 +1569,7 @@ const buzz = (
   }
 
   const registered = registerBuzz({
-    now: engine.now(),
+    now: arrivalOf(engine),
     playerId: active.playerId,
     room: engine.room,
     roundId
@@ -1599,7 +1601,7 @@ const press = ({
 }): void => {
   const { room } = engine
   const registered = registerReflexPress({
-    now: engine.now(),
+    now: arrivalOf(engine),
     playerId,
     room,
     roundId
@@ -1646,7 +1648,7 @@ const stopCount = ({
 }): void => {
   const { room } = engine
   const registered = registerInnerclockPress({
-    now: engine.now(),
+    now: arrivalOf(engine),
     playerId,
     room,
     roundId
@@ -2040,7 +2042,7 @@ const answer = (
   const registered = registerAnswer({
     attempt: message.answer,
     isWord: isValidWord,
-    now: engine.now(),
+    now: arrivalOf(engine),
     playerId,
     room,
     roundId: message.roundId,
@@ -2093,7 +2095,7 @@ const lean = (
   const leaned = registerLean({
     attempt: message.answer,
     isWord: isValidWord,
-    now: engine.now(),
+    now: arrivalOf(engine),
     playerId,
     room: engine.room,
     roundId: message.roundId,
@@ -2653,6 +2655,8 @@ export const receiveFrame = ({
   raw: unknown
   socket: Socket
 }): JoinedSocket | null => {
+  const arrivedAt = joined?.engine.now() ?? nowMs()
+
   if (typeof raw !== 'string') {
     sendError(socket, {
       code: 'invalid_message',
@@ -2691,7 +2695,7 @@ export const receiveFrame = ({
   if (message.type === 'time.ping') {
     sendPong(socket, {
       clientSentAt: message.clientSentAt,
-      serverTime: joined?.engine.now() ?? nowMs()
+      serverTime: arrivedAt
     })
 
     return joined
@@ -2732,13 +2736,19 @@ export const receiveFrame = ({
     return joined
   }
 
-  dispatch({
-    active: joined.connection,
-    engine: joined.engine,
-    message,
-    outbound: countingRefusals(socket, joined.engine),
-    ws: socket
-  })
+  joined.engine.frameArrivedAt = arrivedAt
+
+  try {
+    dispatch({
+      active: joined.connection,
+      engine: joined.engine,
+      message,
+      outbound: countingRefusals(socket, joined.engine),
+      ws: socket
+    })
+  } finally {
+    joined.engine.frameArrivedAt = null
+  }
 
   return joined
 }
@@ -2747,6 +2757,8 @@ export const receiveFrame = ({
  * The frame's own socket, telling the round each refusal it is answered. The
  * count is committed with no broadcast: a refused press changes nothing a
  * screen draws, and a held room may be evicted before anything else is kept.
+ * A view still held is sent first, so a refusal never reaches a screen ahead
+ * of the state it was read against.
  */
 const countingRefusals = (socket: Socket, engine: RoomEngine): Outbound => ({
   onRefusal: (code) => {
@@ -2755,6 +2767,7 @@ const countingRefusals = (socket: Socket, engine: RoomEngine): Outbound => ({
     }
   },
   send: (payload) => {
+    flushHeldBroadcast(engine)
     socket.send(payload)
   }
 })

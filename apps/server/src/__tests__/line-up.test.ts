@@ -373,6 +373,7 @@ describe('an evening of several games', () => {
     const { code, host } = await harness.openRoom(EVENING)
     const anna = await harness.seat({ code, nickname: 'Anna' })
 
+    await waitFor(() => hostView(host)?.players.length === 1, 'Anna seated')
     expect(hostView(host)?.players[0]?.isReady).toBe(false)
 
     anna.send({ isReady: true, type: 'player.ready' })
