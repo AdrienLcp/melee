@@ -299,12 +299,19 @@ export type RoundAudio = {
    */
   refusal: ClipRefusal | null
   /**
-   * MUST be called synchronously inside a user gesture. Called later — from an
-   * effect, or from the socket frame that brings the track — it silently does
-   * nothing and no audio ever plays.
+   * MUST be called synchronously inside a user gesture, or `unasked` on a page
+   * an earlier press already let play. Called later — from the socket frame
+   * that brings the track — it silently does nothing and no audio ever plays.
    */
-  unlock: () => void
+  unlock: (asked: ArmingAsked) => void
 }
+
+/**
+ * `press` is somebody asking for sound, whose refusal is said and reported;
+ * `unasked` is a try nobody asked for, whose refusal says nothing and leaves
+ * the press on offer.
+ */
+export type ArmingAsked = 'press' | 'unasked'
 
 export const useRoundAudio = ({
   clock,
@@ -834,7 +841,7 @@ export const useRoundAudio = ({
         ? clipFault.cause
         : null,
     refusal,
-    unlock: () => {
+    unlock: (asked) => {
       if (decks !== null || isArmingRef.current) {
         return
       }
@@ -858,9 +865,13 @@ export const useRoundAudio = ({
             deck.pause()
           }
 
-          noteArmingRefusal(blessings)
-
           const arming = armingOutcomeOf(blessings)
+
+          if (asked === 'unasked' && arming.kind === 'refused') {
+            return
+          }
+
+          noteArmingRefusal(blessings)
 
           switch (arming.kind) {
             case 'armed':
@@ -876,7 +887,9 @@ export const useRoundAudio = ({
               const decksOneByOne = await blessOneAfterTheOther(blessed)
 
               if (decksOneByOne.kind === 'refused') {
-                setRefusal(decksOneByOne.refusal)
+                if (asked === 'press') {
+                  setRefusal(decksOneByOne.refusal)
+                }
               } else {
                 setDecks(decksOneByOne.decks)
                 setRefusal(null)

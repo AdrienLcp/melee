@@ -171,6 +171,13 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A table its seats started no longer says _Le son ne sort pas
+  d'ici_.** The console armed the sound only from its own presses, so an
+  evening opened from the shelf and started by every seat's _Prêt_ reached
+  its first clip silent. It now arms on arrival when the page before was
+  pressed, and on whatever is first pressed on the console otherwise; a try
+  nobody asked for that the browser refuses says nothing, on the wall too.
+
 - `[Server]` **The "3" of a countdown lasts a whole second again.** A round
   the ready hold or a reveal's hold opened late — the server's alarm firing
   past its instant, a track drawn slower than its lead — kept the clip's

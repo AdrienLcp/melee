@@ -172,6 +172,43 @@ export const onReturnToForeground = (listener: () => void): (() => void) => {
   }
 }
 
+/**
+ * Whether somebody has pressed something in this document — on an earlier
+ * page of the app too, since moving between them keeps the document. Chromium
+ * then lets a sound start outside a press; Safari still asks for one.
+ */
+export const hasPageBeenPressed = (): boolean =>
+  navigator.userActivation?.hasBeenActive === true
+
+/**
+ * Every press anywhere on the page, heard while it is still a gesture: the
+ * events a browser counts as one, a tap ending, a click starting and a key.
+ */
+export const onEveryPress = (listener: () => void): (() => void) => {
+  const onPointerDown = (event: PointerEvent): void => {
+    if (event.pointerType === 'mouse') {
+      listener()
+    }
+  }
+  const onPointerUp = (event: PointerEvent): void => {
+    if (event.pointerType !== 'mouse') {
+      listener()
+    }
+  }
+
+  document.addEventListener('pointerdown', onPointerDown, { capture: true })
+  document.addEventListener('pointerup', onPointerUp, { capture: true })
+  document.addEventListener('keydown', listener, { capture: true })
+
+  return () => {
+    document.removeEventListener('pointerdown', onPointerDown, {
+      capture: true
+    })
+    document.removeEventListener('pointerup', onPointerUp, { capture: true })
+    document.removeEventListener('keydown', listener, { capture: true })
+  }
+}
+
 /** Leaving by Escape or the browser's own control is announced here too. */
 export const onFullscreenChange = (listener: () => void): (() => void) => {
   document.addEventListener('fullscreenchange', listener)

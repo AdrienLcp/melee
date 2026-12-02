@@ -46,6 +46,7 @@ import {
   mysteryWordContent,
   petitBacContent
 } from '@/helpers/round-content'
+import { hasPageBeenPressed, onEveryPress } from '@/infrastructure/browser'
 import { useHostConnection } from '@/infrastructure/messaging/use-host-connection'
 import {
   useCameFromWall,
@@ -119,7 +120,7 @@ import { InvitePiece } from './invite-piece'
 import { JoinReminder } from './join-reminder'
 import { NextRoundCard } from './next-round-card'
 import { RoomStage, type StageControls } from './room-stage'
-import { useRoundAudio } from './round-audio'
+import { type ArmingAsked, useRoundAudio } from './round-audio'
 import { seatedChoosingRound } from './seated-choosing-round'
 import {
   GameTab,
@@ -258,10 +259,34 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   // One press, two permissions: the clip's element and the cue's audio context
   // are both granted only from a real gesture, and neither can be asked for
   // later — so the console arms them together or not at all.
-  const armAudio = () => {
-    unlock()
+  const armAudio = (asked: ArmingAsked) => {
+    unlock(asked)
     unlockCues()
   }
+
+  // A round started by the seats' ready finds no press of the console's own
+  // behind it, so the sound is armed on arrival when an earlier page was
+  // pressed, and by whatever is pressed here first — never a press of its own.
+  const armOnArrival = useEffectEvent(() => {
+    if (hasPageBeenPressed()) {
+      armAudio('unasked')
+    }
+  })
+  const armOnAnyPress = useEffectEvent(() => {
+    armAudio('press')
+  })
+
+  useEffect(() => {
+    armOnArrival()
+  }, [])
+
+  useEffect(() => {
+    if (canPlay) {
+      return
+    }
+
+    return onEveryPress(armOnAnyPress)
+  }, [canPlay])
 
   const isLive = status === 'open'
 
@@ -334,11 +359,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     view
   })
 
-  // Inside an effect rather than a press, and that is why it arms the audio
-  // here too: the press that asked for it was on the page before, in the same
-  // document, so the browser still counts this screen as one somebody touched.
   const startFirstRound = useEffectEvent(() => {
-    armAudio()
     send({ type: 'host.startRound' })
   })
 
@@ -611,7 +632,9 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   useClipNotice({
     canPlay,
     offer: clipOfferOf({ canPlay, fault, isSpeaker, view }),
-    onUnlockAudio: armAudio,
+    onUnlockAudio: () => {
+      armAudio('press')
+    },
     refusal
   })
 
@@ -752,7 +775,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
         // Inside the press, never in an effect: the autoplay policy grants
         // permission only from a real gesture, and it cannot be asked for later
         // when the track arrives.
-        armAudio()
+        armAudio('press')
         setChallengeText('')
         setChallengeChoice(FIRST_HAND_LINE)
         setTargetSeconds(drawTargetSeconds())

@@ -10,7 +10,7 @@ import { isEveningSilent } from '@melee/core/room/game-capabilities'
 import { clipOfferOf, useClipNotice } from '@/features/host/clip-offer'
 import { JoinReminder } from '@/features/host/join-reminder'
 import { RoomStage } from '@/features/host/room-stage'
-import { useRoundAudio } from '@/features/host/round-audio'
+import { type ArmingAsked, useRoundAudio } from '@/features/host/round-audio'
 import { useSilentClipReport } from '@/features/host/silent-clip-report'
 import { useSlateWall } from '@/features/host/use-slate-wall'
 import { NotFoundPage } from '@/features/not-found/not-found-page'
@@ -167,20 +167,24 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     trackLength: null
   })
 
-  const armAudio = () => {
-    unlock()
+  const armAudio = (asked: ArmingAsked) => {
+    unlock(asked)
     unlockCues()
   }
 
   // Tried once without a press, because a screen reached by a click inside
   // this tab already carries the browser's permission to play. When it does
   // not, the offer in the header stays until somebody presses it.
-  const tryArmingUnasked = useEffectEvent(armAudio)
+  const tryArmingUnasked = useEffectEvent(() => {
+    armAudio('unasked')
+  })
 
   useClipNotice({
     canPlay,
     offer: clipOfferOf({ canPlay, fault, isSpeaker, view }),
-    onUnlockAudio: armAudio,
+    onUnlockAudio: () => {
+      armAudio('press')
+    },
     refusal
   })
 
@@ -295,7 +299,9 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
             {() => (
               <Button
                 className='sound-offer'
-                onPress={armAudio}
+                onPress={() => {
+                  armAudio('press')
+                }}
                 size='small'
                 variant='outlined'
               >
