@@ -150,9 +150,9 @@ import {
 } from './room-engine'
 
 /**
- * The least a countdown may last once the hold has spent its own: the console
- * loads the clip during it, and a draw slow enough to eat the whole countdown
- * would otherwise start the round's clock over a clip still loading.
+ * The least a countdown may last once a replacement clip lands: the console
+ * loads it during that second, and a fetch slow enough to eat the whole
+ * countdown would otherwise start the round's clock over a clip still loading.
  */
 const LEAST_COUNTDOWN_MS = 1_000
 
@@ -404,10 +404,13 @@ const dealAndOpenRound = async (
   }: RoundPress
 ): Promise<void> => {
   const { room } = engine
+  // A whole countdown whatever opened it late — an alarm fired past its
+  // instant, a draw slower than its lead: one cut short struck its first
+  // second for a fraction of one, a "3" gone before anyone read it.
   const startsAtOf = (now: number): number | undefined =>
     heldUntil === null
       ? undefined
-      : Math.max(heldUntil, now + LEAST_COUNTDOWN_MS)
+      : Math.max(heldUntil, now + room.settings.countdownMs)
 
   // Resolving a track is a network call, and the host pressing "start" twice
   // before it answers would open two rounds over each other.

@@ -171,6 +171,13 @@ one part.
 
 ### Fixes
 
+- `[Server]` **The "3" of a countdown lasts a whole second again.** A round
+  the ready hold or a reveal's hold opened late — the server's alarm firing
+  past its instant, a track drawn slower than its lead — kept the clip's
+  promised start, so the countdown lost the delay off its first second and
+  struck a "3" gone before anyone read it. It now always counts its whole
+  length in.
+
 - `[Game]` **The final board reads cleanly on every screen.** A console beside
   a wall no longer repeats the standings its players' column already shows,
   and its podium takes the room left; a winner's name sits on one or two

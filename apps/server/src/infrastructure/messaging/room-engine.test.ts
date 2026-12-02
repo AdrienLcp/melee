@@ -165,6 +165,28 @@ describe('a room restored from a snapshot', () => {
     expect(restored.engine.room.round?.startsAt).toBe(revealedAt + HOLD_MS)
   })
 
+  it('[deadline] counts the whole countdown in when the alarm opening it fires late', async () => {
+    const snapshot = buzzerRoomInCountdown()
+    const revealedAt = OPENED_AT + COUNTDOWN_MS + 1_000
+    const lateMs = 700
+
+    startRoundClock({
+      now: OPENED_AT + COUNTDOWN_MS,
+      room: snapshot,
+      roundId: 'round-1'
+    })
+    revealRound(snapshot, revealedAt)
+
+    const restored = restore(snapshot, { at: revealedAt + 1_000 })
+    const firesAt = (restored.nextWake() ?? 0) + lateMs
+
+    restored.clock.now = firesAt
+    await wakeRoom(restored.engine)
+
+    expect(restored.engine.room.phase).toBe('countdown')
+    expect(restored.engine.room.round?.startsAt).toBe(firesAt + COUNTDOWN_MS)
+  })
+
   it('[deadline] asks for nothing while the round is frozen for an absent host', () => {
     const snapshot = buzzerRoomInCountdown()
     const restored = restore(snapshot, { at: OPENED_AT })
