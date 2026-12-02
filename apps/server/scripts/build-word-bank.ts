@@ -88,6 +88,18 @@ const PORTUGUESE_FAMILIAR_FLOOR = 1
 /** The dictionary's categories a hidden word is drawn from: common nouns, adjectives, both at once, and verbs in the infinitive. */
 const PORTUGUESE_ANSWER_CATEGORIES = new Set(['a_nc', 'adj', 'nc', 'v'])
 
+/**
+ * What each assembled list is shared under. English and French take CC BY-SA
+ * 4.0, which their sources allow and Lexique asks for. Portuguese unfolds the
+ * Hunspell forms, offered under GPL 2.0, LGPL 2.1 or MPL 1.1: none of the three
+ * relicenses as CC BY-SA, and LGPL 2.1 is the one an AGPL Worker may bundle.
+ */
+const BANK_LICENCES: Record<QuestionLanguage, WordBank['licence']> = {
+  en: 'CC BY-SA 4.0',
+  fr: 'CC BY-SA 4.0',
+  pt: 'LGPL 2.1'
+}
+
 const ATTRIBUTIONS: Record<QuestionLanguage, WordBank['attributions']> = {
   en: [
     {
@@ -525,6 +537,7 @@ const bankOf = ({
 
   return {
     attributions: ATTRIBUTIONS[language],
+    licence: BANK_LICENCES[language],
     words: encodeWordList(
       [...words.forms].map((word) => ({
         mark: markOf({ answerTiers, familiar: words.familiar, word }),

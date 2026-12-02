@@ -33,6 +33,13 @@ import { ingestVikidia } from './vikidia-source'
  * asks Wikidata and French Wikipedia how well known a hundred thousand entities
  * are, which takes about as long again.
  */
+/**
+ * What the assembled bank is shared under. Every source allows it: CC BY-SA
+ * 4.0 and 3.0 (which lets an adaptation take a later version), CC BY 4.0 and
+ * MIT; the share-alike ones ask for it.
+ */
+const BANK_LICENCE = 'CC BY-SA 4.0'
+
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BANK_PATH = join(
   HERE,
@@ -298,6 +305,7 @@ const run = async (): Promise<void> => {
       english.attribution,
       ...portuguese.attributions
     ],
+    licence: BANK_LICENCE,
     questions: questions.map(banked)
   }
 

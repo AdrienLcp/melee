@@ -5,7 +5,8 @@ import { REPOSITORY_ROOT, runCommand } from './shell.ts'
 /**
  * `pnpm reports` — reads the `reports` table of the OBSERVABILITY D1
  * database through `wrangler d1 execute`: the queries docs/observability.md
- * used to list by hand. Read-only: every query is a SELECT.
+ * used to list by hand. Every query is a SELECT but `delete`, which answers
+ * an erasure request (docs/observability.md, _Erasing a report_).
  *
  *   pnpm reports                     the last twenty, newest first
  *   pnpm reports bugs                the last bug reports sent from the menu, with their notes
@@ -13,6 +14,8 @@ import { REPOSITORY_ROOT, runCommand } from './shell.ts'
  *   pnpm reports show 42             one report's whole context (JSON)
  *   pnpm reports trail 42            that report's event trail, oldest first
  *   pnpm reports trail               the trail of the last bug report from an in-app browser
+ *   pnpm reports room K7PX           every report a table sent, oldest first
+ *   pnpm reports delete 42           erase one report, and print its id if it was there
  *
  * Production by default; `--env staging` for staging, `--local` for the copy
  * `pnpm dev` writes to. Needs the wrangler login on the machine, or a terminal
@@ -24,7 +27,7 @@ const SCOPE = 'reports'
 const DEFAULT_LIMIT = 20
 const SERVER_DIRECTORY = `${REPOSITORY_ROOT}apps/server`
 
-const USAGE = `Usage: pnpm reports [latest | bugs | top | show <id> | trail [<id>]] [options]
+const USAGE = `Usage: pnpm reports [latest | bugs | top | show <id> | trail [<id>] | room <code> | delete <id>] [options]
 
   --env staging   read staging instead of production
   --local         read the local copy pnpm dev writes to
@@ -33,6 +36,9 @@ const USAGE = `Usage: pnpm reports [latest | bugs | top | show <id> | trail [<id
   -h, --help      this help`
 
 type Query = { json: boolean; sql: string }
+
+/** Letters and digits only, so a code is safe to write into the query as it is. */
+const ROOM_CODE = /^[A-Z0-9]{4}$/
 
 const LAST_IN_APP_BUG_REPORT = `(SELECT id FROM reports WHERE kind = 'bug-report'
   AND json_extract(context, '$.inAppBrowser') IS NOT NULL
@@ -45,12 +51,22 @@ const queries = {
       room_code, browser_name, browser_version, system, error_message AS note
       FROM reports WHERE kind = 'bug-report' ORDER BY received_at DESC LIMIT ${limit}`
   }),
+  delete: (id: number): Query => ({
+    json: false,
+    sql: `DELETE FROM reports WHERE id = ${id} RETURNING id`
+  }),
   latest: (limit: number): Query => ({
     json: false,
     sql: `SELECT id, datetime(received_at / 1000, 'unixepoch') AS at, source, kind, code,
       error_name, error_message, browser_name, browser_version, system, role,
       game, phase, room_code
       FROM reports ORDER BY received_at DESC LIMIT ${limit}`
+  }),
+  room: (code: string): Query => ({
+    json: false,
+    sql: `SELECT id, datetime(received_at / 1000, 'unixepoch') AS at, kind, role,
+      game, phase, browser_name, system, error_message
+      FROM reports WHERE room_code = '${code}' ORDER BY received_at`
   }),
   show: (id: number): Query => ({
     json: true,
@@ -102,6 +118,14 @@ const readPositiveInteger = (raw: string | undefined, name: string) => {
     : refuse(`${name} must be a positive integer, got "${raw}"`)
 }
 
+const readRoomCode = (raw: string | undefined) => {
+  const code = raw?.toUpperCase()
+
+  return code !== undefined && ROOM_CODE.test(code)
+    ? code
+    : refuse(`the table code must be four letters or digits, got "${raw}"`)
+}
+
 const queryFor = (positionals: string[], limit: number): Query => {
   const [command = 'latest', argument] = positionals
 
@@ -112,6 +136,10 @@ const queryFor = (positionals: string[], limit: number): Query => {
       return queries[command](limit)
     case 'show':
       return queries.show(readPositiveInteger(argument, 'the report id'))
+    case 'delete':
+      return queries.delete(readPositiveInteger(argument, 'the report id'))
+    case 'room':
+      return queries.room(readRoomCode(argument))
     case 'trail':
       return queries.trail(
         argument === undefined

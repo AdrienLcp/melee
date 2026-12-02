@@ -172,6 +172,28 @@ version's source has to be available to them too. The network clause is the
 whole reason for the choice: this is a thing people reach over a URL, so the
 ordinary GPL would have left the case that matters uncovered.
 
+### Data
+
+The code is AGPL-3.0; the banks the server deals are data and carry a
+licence of their own, written as `licence` at the head of each file in
+`apps/server/src/infrastructure/questions/`, beside the `attributions` that
+name every source, its author, its licence and what was changed.
+
+- `question-bank.json`, `word-bank-en.json` and `word-bank-fr.json` are shared
+  under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Their
+  sources are CC BY-SA 4.0 or 3.0, CC BY 4.0, MIT, the SCOWL licence and the
+  public domain, all of which allow it, and the share-alike ones ask for it.
+- `word-bank-pt.json` is shared under
+  [LGPL 2.1](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html): it
+  unfolds the Hunspell pt_PT dictionary, offered under GPL 2.0, LGPL 2.1 or
+  MPL 1.1, none of which lets it become CC BY-SA, and LGPL 2.1 is the one an
+  AGPL server may bundle.
+
+The photographs keep each its own licence and author
+(`apps/game/src/features/credits/picture-credits.json`), and the two typefaces
+in `apps/game/public/fonts/` are under the SIL Open Font License 1.1, each
+family's text beside its files.
+
 `.claude/skills/` is deliberately untracked. Those are vendored third-party
 assistant skills with licences of their own, and they are personal tooling
 rather than part of this project.

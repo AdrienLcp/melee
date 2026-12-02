@@ -186,12 +186,45 @@ through `wrangler d1 execute`, with the wrangler login on the machine:
 pnpm reports             # the last twenty, newest first
 pnpm reports show 42     # one report's whole context
 pnpm reports top         # what broke most this week, by browser
+pnpm reports room K7PX   # every report one table sent, oldest first
+pnpm reports delete 42   # erase one report (below)
 ```
 
 `--env staging` reads staging, `--local` the copy `pnpm dev` writes to
 (`apps/server/.wrangler/state`), `--limit` changes the row count and
 `--dry-run` prints the wrangler command — the starting point for a query of
 your own, run from `apps/server`.
+
+## Erasing a report
+
+`/legal` promises an answer within a month to anyone asking what is kept about
+them, or for it to be erased. No account and no person key exist, so the
+answer depends on where the person's data could be:
+
+- **A report** is the only server-side row that can concern a person: a
+  `bug-report` holds the note somebody typed, the raw user agent and the
+  nicknames of the sender's `view`; an error report holds a browser and a
+  table code, nothing about a person. Ask for the **table code** (the four
+  characters the console and the wall showed) and roughly **when**:
+  `pnpm reports room K7PX` lists that table's reports, `pnpm reports show 42`
+  opens one to confirm it is theirs, and `pnpm reports delete 42` erases it —
+  it prints the id when a row was there, nothing when it was not. Then
+  `pnpm reports show 42` finds nothing. Without a code, `pnpm reports bugs`
+  and the note's wording are the way in. Erase on both environments
+  (`--env staging`) if the person played there.
+- **A table** (nicknames, answers, scores) lives in its room's Durable Object
+  and goes whole when the table closes, or an hour after its last screen
+  left: there is nothing to erase by hand, only to say so.
+- **The browser's own storage** is the person's: _clear this site's data_ in
+  the browser removes every `melee:*` key `/legal` lists.
+- **Workers Logs** keep request lines (address, user agent, URL) for three
+  days and cannot be searched by person: they are gone before an answer is
+  owed.
+- **Audience measurement** ties no row to a person, so there is nothing to
+  find; the switch on `/legal` stops it on that browser.
+
+Answer through the same channel the request came by, saying what was found
+and erased, and nothing about anybody else's rows.
 
 ## Schema and retention
 
@@ -202,6 +235,26 @@ Worker ships — so a migration stays additive: the Worker it lands under is
 still the previous one. The daily Cron Trigger (`23 3 * * *`, `worker.ts`)
 deletes reports older than `REPORT_RETENTION_MS` and `rooms_live` rows untouched
 for `LIVE_ROOM_STALE_MS`.
+
+A migration is `NNNN_snake_case.sql`, numbered from `0001` with no gap and no
+number twice: two branches each adding `0002_*.sql` would both land, applied
+in file-name order, so `[migrations]` in
+`apps/server/src/infrastructure/worker/migration-files.test.ts` refuses a
+repeated or skipped number. Rebasing onto a `main` that took the number
+renames the branch's file to the next one.
+
+**The way back.** Each migration opens on a `-- Way back:` comment holding the
+statements that undo it (the same test refuses one without it). D1 records an
+applied migration by name and has no `down`, so undoing one is two steps, on
+the environment concerned: run the statements of its comment with
+`pnpm exec wrangler d1 execute OBSERVABILITY --remote [--env staging]
+--command "…"` from `apps/server`, then forget the name with
+`DELETE FROM d1_migrations WHERE name = '0002_…sql'`, and delete or fix the
+file before the next deploy applies it again. Because a migration is additive,
+the Worker already running never needed what it added, so the way back is
+safe while it serves. The day a migration drops or rewrites data, its way back
+is a restore — D1's Time Travel (`wrangler d1 time-travel restore`) to a
+moment before it ran — and that is written in its comment instead.
 
 ## Log lines
 

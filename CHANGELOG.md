@@ -1805,6 +1805,20 @@ one part.
 
 ### Internal
 
+- **An erasure request has a written answer, and the data its licence.**
+  `pnpm reports room <code>` lists a table's reports and
+  `pnpm reports delete <id>` erases one, behind a runbook in
+  `docs/observability.md` (_Erasing a report_) saying what each place a
+  person's data could be holds. Migrations are numbered once each with no gap
+  and open on the statement that undoes them, both held by a test, and
+  `0002` indexes reports by table code. The question bank and the English and
+  French word banks state CC BY-SA 4.0 at their head, the Portuguese one LGPL
+  2.1, and the README says why beside the code's AGPL. `security.txt` and
+  `SECURITY.md` say how to report a flaw, `docs/accessibility.md` which laws
+  bind Melee and the level aimed at anyway, and the two typefaces carry their
+  OFL text; the four faces of the dropped Taverne stage, never loaded, are
+  gone from `public/fonts/`.
+
 - `[Server]` **The env boolean that keeps staging unlisted has a test.**
   `parsedEnv` reads `INDEXABLE` from `'false'`, `'0'`, `'true'`, nothing and
   junk, so a move to `z.coerce.boolean()` turns red instead of listing

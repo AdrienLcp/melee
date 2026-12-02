@@ -198,6 +198,10 @@ is the thing the note named. The second one was sent the wrong way by this
 repository's own documentation, which said the server "stops sending the track"
 to a seated host when it withholds only the title and artist.
 
+**Accessibility is a decision, not a stage**: which laws bind Melee (none,
+while a person publishes it for free) and the level aimed at anyway, WCAG 2.2
+AA, are in [`accessibility.md`](../accessibility.md).
+
 ## Beyond the blind test
 
 This game is the first of several. [`docs/game-catalogue.md`](../game-catalogue.md)

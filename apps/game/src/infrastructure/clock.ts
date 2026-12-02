@@ -4,6 +4,9 @@
  */
 export const nowMs = (): number => Date.now()
 
+/** An ISO 8601 instant in epoch milliseconds, `NaN` when it is not one. */
+export const instantMsOf = (iso: string): number => Date.parse(iso)
+
 const MS_PER_DAY = 86_400_000
 
 /** Midnight of the local calendar day holding `ms`, counted as if every day were as long. */

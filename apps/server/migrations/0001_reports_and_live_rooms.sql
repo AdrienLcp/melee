@@ -1,3 +1,5 @@
+-- Way back: DROP TABLE rooms_live; DROP TABLE reports;
+--
 -- What a screen or the server said went wrong, kept 30 days
 -- (`REPORT_RETENTION_MS`). The filterable fields are columns; `context` is the
 -- whole report as its schema accepted it, for the page that expands one.

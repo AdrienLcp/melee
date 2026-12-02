@@ -40,6 +40,8 @@ export const wordBankSchema = z.object({
       url: z.string()
     })
   ),
+  /** What the assembled list is shared under, apart from each source's own. */
+  licence: z.string(),
   /**
    * Every form a try may be, conjugated and plural included, two to nine
    * letters, as `encodeWordList` writes them. A word a mystery word may hide

@@ -1,0 +1,5 @@
+Contact: https://adrienlcp.com/en/contact
+Contact: https://adrienlcp.com/fr/contact
+Expires: 2027-12-03T00:00:00.000Z
+Preferred-Languages: fr, en
+Policy: https://github.com/AdrienLcp/melee/blob/main/SECURITY.md
