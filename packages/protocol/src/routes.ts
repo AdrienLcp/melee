@@ -11,6 +11,7 @@ export const API_ROUTES = {
   adminReports: `${API_PREFIX}/admin/reports`,
   adminRooms: `${API_PREFIX}/admin/rooms`,
   bugReports: `${API_PREFIX}/bug-reports`,
+  cover: `${API_PREFIX}/covers`,
   health: `${API_PREFIX}/health`,
   playlistTracks: `${API_PREFIX}/playlists/:playlistId/tracks`,
   reports: `${API_PREFIX}/reports`,

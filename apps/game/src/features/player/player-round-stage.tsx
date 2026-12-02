@@ -115,6 +115,7 @@ import {
 } from '@/helpers/round-content'
 import { shownPoints } from '@/helpers/shown-points'
 import { slateLabelsOf } from '@/helpers/slate-labels'
+import { coverSourceOf } from '@/infrastructure/api/melee-api'
 import { buzzFeedback } from '@/infrastructure/browser'
 import { nowMs } from '@/infrastructure/clock'
 import { AskedQuestion } from '@/presentation/components/asked-question'
@@ -1478,7 +1479,7 @@ const Revealed: React.FC<{
             alt=''
             className='cover'
             height={250}
-            src={track.coverUrl}
+            src={coverSourceOf(track.coverUrl)}
             width={250}
           />
         )}

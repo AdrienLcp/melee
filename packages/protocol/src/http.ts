@@ -16,7 +16,11 @@ import {
   wallServerMessageSchema
 } from './server-message'
 import { clipFaultSchema, soundCheckUrlSchema } from './sound'
-import { trackDifficultySchema, trackIdentitySchema } from './track'
+import {
+  deezerCdnUrlSchema,
+  trackDifficultySchema,
+  trackIdentitySchema
+} from './track'
 
 /**
  * The HTTP surface is deliberately tiny — create a room, check one exists,
@@ -94,7 +98,11 @@ export const openWallPairingResponseSchema = z.object({
   secret: z.string().min(16).max(64)
 })
 
-export const wallPairingPollQuerySchema = z.object({
+/**
+ * In the body of a `POST`, never in the address: the platform's request log
+ * keeps every URL, and this is what collects a room's host token.
+ */
+export const wallPairingPollRequestSchema = z.object({
   secret: z.string().min(16).max(64)
 })
 
@@ -126,10 +134,11 @@ export const catalogueTrackSchema = trackIdentitySchema
 
 /**
  * The difficulty rides along so the preview counts what the pool would actually
- * hold. Defaulted rather than required: it is a lobby convenience, and a caller
+ * hold. Sent in a `POST` body, so what a host typed never lands in the
+ * platform's request log beside their address. Defaulted rather than required: it is a lobby convenience, and a caller
  * that omits it gets the same floor the room starts on.
  */
-export const trackSearchQuerySchema = z.object({
+export const trackSearchRequestSchema = z.object({
   difficulty: trackDifficultySchema.default('easy'),
   q: z.string().trim().min(1).max(120)
 })
@@ -144,6 +153,32 @@ export const playlistPreviewQuerySchema = z.object({
  * as it is asked for, because Deezer signs each with an expiry and a cached
  * one would be a dead link the next evening.
  */
+/** The two hosts Deezer serves album covers from, and no other subdomain. */
+const COVER_HOSTS: ReadonlySet<string> = new Set([
+  'cdn-images.dzcdn.net',
+  'e-cdns-images.dzcdn.net'
+])
+
+/**
+ * The one address the Worker fetches a cover from on a screen's behalf: an
+ * album cover on Deezer's CDN, so the route proxies those images and nothing
+ * else, and a player's address never reaches Deezer.
+ */
+export const coverQuerySchema = z.object({
+  src: deezerCdnUrlSchema.refine(
+    (url) => {
+      if (!URL.canParse(url)) {
+        return false
+      }
+
+      const { hostname, pathname } = new URL(url)
+
+      return COVER_HOSTS.has(hostname) && pathname.startsWith('/images/cover/')
+    },
+    { message: 'Only an album cover is proxied' }
+  )
+})
+
 export const soundCheckResponseSchema = z.object({
   previewUrl: soundCheckUrlSchema
 })
@@ -534,9 +569,12 @@ export type SoundCheckResponse = z.infer<typeof soundCheckResponseSchema>
 export type TrackListResponse = z.infer<typeof trackListResponseSchema>
 export type HealthResponse = z.infer<typeof healthResponseSchema>
 export type ApiErrorResponse = z.infer<typeof apiErrorResponseSchema>
-export type WallPairingPollQuery = z.input<typeof wallPairingPollQuerySchema>
-export type TrackSearchQuery = z.input<typeof trackSearchQuerySchema>
+export type WallPairingPollRequest = z.input<
+  typeof wallPairingPollRequestSchema
+>
+export type TrackSearchRequest = z.input<typeof trackSearchRequestSchema>
 export type PlaylistPreviewQuery = z.input<typeof playlistPreviewQuerySchema>
+export type CoverQuery = z.input<typeof coverQuerySchema>
 export type ErrorReport = z.infer<typeof errorReportSchema>
 export type ClientReportKind = z.infer<typeof clientReportKindSchema>
 export type ServerReportKind = (typeof serverReportKinds)[number]

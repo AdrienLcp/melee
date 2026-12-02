@@ -132,7 +132,12 @@ import {
   thinkAlikePromptSchema
 } from './think-alike'
 import { datedTimelineEventSchema, timelineEventSchema } from './timeline'
-import { clipSpanSchema, hostTrackSchema, trackIdentitySchema } from './track'
+import {
+  clipSpanSchema,
+  hostTrackSchema,
+  previewUrlSchema,
+  trackIdentitySchema
+} from './track'
 
 export const MAX_PLAYERS_PER_ROOM = 24
 
@@ -1208,7 +1213,7 @@ export const hostRoundContentSchema = z.discriminatedUnion('kind', [
      * the same residual trade a remote mode would make, and the reason the seat
      * is offered rather than assumed.
      */
-    audioUrl: z.url().nullable(),
+    audioUrl: previewUrlSchema.nullable(),
     kind: z.literal('blindtest'),
     playback: clipPlaybackSchema,
     track: hostTrackSchema.nullable()
@@ -1441,7 +1446,7 @@ export const playerRoomViewSchema = baseRoomViewSchema.extend({
  */
 export const wallRoundContentSchema = z.discriminatedUnion('kind', [
   z.object({
-    audioUrl: z.url().nullable(),
+    audioUrl: previewUrlSchema.nullable(),
     kind: z.literal('blindtest'),
     playback: clipPlaybackSchema
   }),

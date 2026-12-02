@@ -35,6 +35,7 @@ import {
   timelineContent
 } from '@/helpers/round-content'
 import { PODIUM_PLACES, roundScorers } from '@/helpers/round-scorers'
+import { coverSourceOf } from '@/infrastructure/api/melee-api'
 import { BlackSquareReveal } from '@/presentation/components/black-square-reveal'
 import { usePlaysOnTrack } from '@/presentation/components/board-kind'
 import { CountedBoard } from '@/presentation/components/counted-board'
@@ -176,7 +177,7 @@ export const RevealPanel: React.FC<RevealPanelProps> = ({
               alt=''
               className='cover'
               height={250}
-              src={track.coverUrl}
+              src={coverSourceOf(track.coverUrl)}
               width={250}
             />
           )}

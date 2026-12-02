@@ -70,7 +70,7 @@ const revealedRoom = ({
               coverUrl: null,
               film: null,
               id: '1',
-              previewUrl: 'https://preview.test/1.mp3',
+              previewUrl: 'https://cdnt-preview.dzcdn.net/1.mp3',
               title: 'Around the World'
             }
           },

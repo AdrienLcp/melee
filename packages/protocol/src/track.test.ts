@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { trackSourceSchema } from './track'
+import { hostTrackSchema, trackSourceSchema } from './track'
 
 describe('trackSourceSchema', () => {
   it('[track-source] reads a source stored before the catalogue as the strands it drew', () => {
@@ -111,5 +111,54 @@ describe('trackSourceSchema', () => {
       kind: 'search',
       query: 'abba'
     })
+  })
+})
+
+describe('hostTrackSchema', () => {
+  const track = {
+    artist: 'Toto',
+    coverUrl:
+      'https://cdn-images.dzcdn.net/images/cover/0123456789abcdef/250x250-000000-80-0-0.jpg',
+    film: null,
+    id: '1',
+    previewUrl: 'https://cdnt-preview.dzcdn.net/api/1/1/a/b/c/0/abc.mp3',
+    title: 'Africa'
+  }
+
+  it('[media-host] takes a cover and a clip from Deezer’s CDN', () => {
+    expect(hostTrackSchema.safeParse(track).success).toBe(true)
+    expect(
+      hostTrackSchema.safeParse({ ...track, coverUrl: null }).success
+    ).toBe(true)
+  })
+
+  it.each([
+    ['another host', 'https://example.com/cover.jpg'],
+    ['a host merely ending in the name', 'https://evildzcdn.net/cover.jpg'],
+    ['plain http', 'http://cdn-images.dzcdn.net/images/cover/a.jpg'],
+    ['an inline picture', 'data:image/png;base64,AAAA']
+  ])('[media-host] refuses a cover from %s', (_, coverUrl) => {
+    expect(hostTrackSchema.safeParse({ ...track, coverUrl }).success).toBe(
+      false
+    )
+  })
+
+  it.each([
+    ['another host', 'https://example.com/clip.mp3'],
+    ['plain http', 'http://cdnt-preview.dzcdn.net/api/1/1/a.mp3'],
+    ['an inline page', 'data:text/html;base64,PGgxPg==']
+  ])('[media-host] refuses a clip from %s', (_, previewUrl) => {
+    expect(hostTrackSchema.safeParse({ ...track, previewUrl }).success).toBe(
+      false
+    )
+  })
+
+  it('[media-host] takes a clip carried whole in its address, which reaches no host', () => {
+    expect(
+      hostTrackSchema.safeParse({
+        ...track,
+        previewUrl: 'data:audio/wav;base64,AAAA'
+      }).success
+    ).toBe(true)
   })
 })

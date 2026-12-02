@@ -15,6 +15,7 @@ import type { ShelvedGame } from '@melee/protocol/game'
 import {
   type BugReport,
   type CatalogueTrack,
+  type CoverQuery,
   type CreateRoomRequest,
   type CreateRoomResponse,
   createRoomResponseSchema,
@@ -28,10 +29,10 @@ import {
   roomExistsResponseSchema,
   type SoundCheckResponse,
   soundCheckResponseSchema,
-  type TrackSearchQuery,
+  type TrackSearchRequest,
   trackListResponseSchema,
   type WallPairingCode,
-  type WallPairingPollQuery,
+  type WallPairingPollRequest,
   type WallPairingPollResponse,
   wallPairingPollResponseSchema
 } from '@melee/protocol/http'
@@ -222,11 +223,14 @@ export const pollWallPairing = async ({
   secret: string
 }): Promise<Result<WallPairingPollResponse, ApiFailure>> =>
   request(
-    withQuery(fillRoute(API_ROUTES.wall, { pairingCode }), {
-      secret
-    } satisfies WallPairingPollQuery),
+    fillRoute(API_ROUTES.wall, { pairingCode }),
     wallPairingPollResponseSchema,
-    { signal }
+    {
+      body: JSON.stringify({ secret } satisfies WallPairingPollRequest),
+      headers: { 'content-type': 'application/json' },
+      method: 'POST',
+      signal
+    }
   )
 
 /** Answers nothing on success, so there is no body to parse. */
@@ -266,7 +270,7 @@ export const fetchPlaylistTracks = async ({
     withQuery(fillRoute(API_ROUTES.playlistTracks, { playlistId }), {
       difficulty
     } satisfies PlaylistPreviewQuery),
-    signal
+    { signal }
   )
 
 export const searchTracks = async ({
@@ -277,19 +281,26 @@ export const searchTracks = async ({
   difficulty: Difficulty
   query: string
 }): Promise<Result<CatalogueTrack[], ApiFailure>> =>
-  requestTracks(
-    withQuery(API_ROUTES.trackSearch, {
-      difficulty,
-      q: query
-    } satisfies TrackSearchQuery),
+  requestTracks(API_ROUTES.trackSearch, {
+    body: JSON.stringify({ difficulty, q: query } satisfies TrackSearchRequest),
+    headers: { 'content-type': 'application/json' },
+    method: 'POST',
     signal
-  )
+  })
+
+/**
+ * Where a screen loads a track's cover from: the Worker, which fetches it from
+ * Deezer's CDN on the screen's behalf, so no address but the speaker's ever
+ * reaches Deezer.
+ */
+export const coverSourceOf = (coverUrl: string): string =>
+  withQuery(API_ROUTES.cover, { src: coverUrl } satisfies CoverQuery)
 
 const requestTracks = async (
   path: string,
-  signal: AbortSignal | undefined
+  init: RequestInit
 ): Promise<Result<CatalogueTrack[], ApiFailure>> => {
-  const trackList = await request(path, trackListResponseSchema, { signal })
+  const trackList = await request(path, trackListResponseSchema, init)
 
   return trackList.status === 'failure'
     ? trackList

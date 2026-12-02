@@ -5,7 +5,9 @@ import type { CountryCode } from '@melee/protocol/country-code'
 import type { Difficulty } from '@melee/protocol/difficulty'
 import type { CatalogueTrack } from '@melee/protocol/http'
 import {
+  deezerCdnUrlSchema,
   type HostTrack,
+  previewUrlSchema,
   type TrackDecade,
   type TrackSource,
   trackDecades
@@ -76,9 +78,15 @@ const deezerErrorSchema = z.object({
   })
 })
 
+/**
+ * A cover served from anywhere but Deezer's CDN is dropped rather than sent
+ * on: the track still plays, with the placeholder in the cover's place.
+ */
+const coverSchema = deezerCdnUrlSchema.nullish().catch(null)
+
 const deezerTrackSchema = z.object({
   album: z
-    .object({ cover_medium: z.string().nullish(), title: z.string().nullish() })
+    .object({ cover_medium: coverSchema, title: z.string().nullish() })
     .nullish(),
   artist: z.object({ name: z.string() }),
   /** Read by the children's songs alone, and absent on some endpoints. */
@@ -104,7 +112,7 @@ const deezerListSchema = z
  */
 const deezerAlbumSchema = z
   .object({
-    cover_medium: z.string().nullish(),
+    cover_medium: coverSchema,
     title: z.string(),
     tracks: z.object({ data: z.array(deezerTrackSchema) })
   })
@@ -275,14 +283,138 @@ export const fetchHostTrack = async (
   // The rank is not re-checked here: the pool already applied the floor, and a
   // single-track lookup is Deezer's own `/track` endpoint, which reports a
   // different score than the list did.
-  if (!parsed.success || parsed.data.preview.length === 0) {
+  if (!parsed.success) {
+    return Result.failure(NOTHING_PLAYABLE)
+  }
+
+  // Empty on a track Deezer will not stream here, and never another host's.
+  const previewUrl = previewUrlSchema.safeParse(parsed.data.preview)
+
+  if (!previewUrl.success) {
     return Result.failure(NOTHING_PLAYABLE)
   }
 
   return Result.success({
     ...toCatalogueTrack(parsed.data),
-    previewUrl: parsed.data.preview
+    previewUrl: previewUrl.data
   })
+}
+
+/** Ten times a medium cover's weight: a body past it is not an album cover. */
+const COVER_MAX_BYTES = 512 * 1024
+
+/**
+ * Raster formats only: an SVG is a document, and served from this origin it
+ * would run its scripts as the app.
+ */
+const COVER_TYPES: ReadonlySet<string> = new Set([
+  'image/avif',
+  'image/jpeg',
+  'image/png',
+  'image/webp'
+])
+
+/**
+ * The body, read no further than `maxBytes`: a body past it is cancelled as
+ * soon as it crosses the line, whether or not it declared its length.
+ */
+const bodyWithin = async (
+  response: Response,
+  maxBytes: number
+): Promise<ArrayBuffer | null> => {
+  if (response.body === null) {
+    return new ArrayBuffer(0)
+  }
+
+  const reader = response.body.getReader()
+  const chunks: Uint8Array[] = []
+  let length = 0
+
+  for (;;) {
+    const { done, value } = await reader.read()
+
+    if (done) {
+      break
+    }
+
+    length += value.byteLength
+
+    if (length > maxBytes) {
+      await reader.cancel()
+
+      return null
+    }
+
+    chunks.push(value)
+  }
+
+  const body = new Uint8Array(length)
+  let offset = 0
+
+  for (const chunk of chunks) {
+    body.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+
+  return body.buffer
+}
+
+export type Cover = {
+  body: ArrayBuffer
+  /** What Deezer said the browser may keep it for, passed on unchanged. */
+  cacheControl: string | null
+  contentType: string
+}
+
+/**
+ * Fetches one album cover from Deezer's CDN for a screen that must not reach
+ * Deezer itself. The address is already held to the CDN by `coverQuerySchema`;
+ * a redirect is refused rather than followed, because the CDN answering with
+ * another host is the one way this could fetch something else. Nothing is
+ * kept: Deezer's terms forbid a local copy (III.4), so the bytes go straight
+ * back to the screen that asked.
+ */
+export const fetchCover = async (
+  url: string,
+  signal?: AbortSignal
+): Promise<Result<Cover, 'unavailable'>> => {
+  const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+
+  try {
+    const response = await fetch(url, {
+      headers: { accept: [...COVER_TYPES].join(', ') },
+      redirect: 'manual',
+      signal:
+        signal === undefined ? timeout : AbortSignal.any([signal, timeout])
+    })
+    const contentType =
+      response.headers.get('content-type')?.split(';')[0]?.trim() ?? ''
+    const declaredLength = Number(response.headers.get('content-length') ?? 0)
+
+    if (
+      response.status !== 200 ||
+      !COVER_TYPES.has(contentType) ||
+      declaredLength > COVER_MAX_BYTES
+    ) {
+      await response.body?.cancel()
+
+      return Result.failure('unavailable')
+    }
+
+    const body = await bodyWithin(response, COVER_MAX_BYTES)
+
+    if (body === null) {
+      return Result.failure('unavailable')
+    }
+
+    return Result.success({
+      body,
+      cacheControl: response.headers.get('cache-control'),
+      contentType
+    })
+  } catch {
+    return Result.failure('unavailable')
+  }
 }
 
 /**

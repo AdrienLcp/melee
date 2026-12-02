@@ -180,6 +180,21 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **A player's screen no longer reaches Deezer.** An album cover
+  at the reveal is fetched by the Worker from Deezer's CDN and handed to the
+  screen showing it, so the speaker, which plays the clip, is the only screen
+  Deezer hears from. A cover, a clip and a sound check are held to Deezer's
+  CDN over `https` by one schema, and the cover route takes an album cover
+  from that CDN and nothing else, three hundred a minute per address.
+  Deezer's developer terms are recorded
+  clause by clause in `docs/deezer-terms.md`, with what the blind test does
+  not meet yet.
+
+- `[Shared]` **A typed search and a pairing secret leave the address.** The
+  catalogue search and a wall's poll for its pairing travel in the body of a
+  `POST`, because the platform's request log keeps every address beside the
+  sender's.
+
 - `[Shared]` **A room's code alone no longer hands over its console.** Once
   a console had been gone a minute, any screen typing the four-character
   code took the room and every answer with it. Without the room's key, only a

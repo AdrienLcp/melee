@@ -98,7 +98,7 @@ describe('rate limits per address', () => {
       await spendThenRefuse({
         allowance: REQUESTS_BEFORE_RATE_LIMIT.catalogueReads,
         requests: [
-          { path: API_ROUTES.trackSearch },
+          postJson(API_ROUTES.trackSearch),
           {
             path: `${fillRoute(API_ROUTES.playlistTracks, {
               playlistId: '908622995'
@@ -125,8 +125,17 @@ describe('rate limits per address', () => {
       await spendThenRefuse({
         allowance: REQUESTS_BEFORE_RATE_LIMIT.wallPolls,
         requests: [
-          { path: fillRoute(API_ROUTES.wall, { pairingCode: 'ABCDEF' }) }
+          postJson(fillRoute(API_ROUTES.wall, { pairingCode: 'ABCDEF' }))
         ]
+      })
+    )
+  })
+
+  it('[rate-limit] leaves a full table its covers and stops a flood of them', async () => {
+    await expectRateLimited(
+      await spendThenRefuse({
+        allowance: REQUESTS_BEFORE_RATE_LIMIT.coverReads,
+        requests: [{ path: `${API_ROUTES.cover}?src=nowhere` }]
       })
     )
   })

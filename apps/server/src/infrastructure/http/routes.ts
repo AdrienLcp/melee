@@ -16,15 +16,16 @@ import type {
 import {
   BUG_REPORT_BODY_MAX_BYTES,
   bugReportSchema,
+  coverQuerySchema,
   createRoomRequestSchema,
   errorReportSchema,
   pairWallRequestSchema,
   playlistPreviewQuerySchema,
   REPORT_BODY_MAX_BYTES,
   soundCheckResponseSchema,
-  trackSearchQuerySchema,
+  trackSearchRequestSchema,
   wallPairingCodeSchema,
-  wallPairingPollQuerySchema
+  wallPairingPollRequestSchema
 } from '@melee/protocol/http'
 import { API_PREFIX, API_ROUTES, MCP_ROUTE } from '@melee/protocol/routes'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
@@ -46,6 +47,7 @@ import {
 import { logger } from '@/infrastructure/logging/logger'
 import { answerMcp } from '@/infrastructure/mcp/mcp-endpoint'
 import {
+  fetchCover,
   fetchHostTrack,
   fetchTracksFor
 } from '@/infrastructure/music/deezer-client'
@@ -368,10 +370,12 @@ export const registerHttpRoutes = ({
     return context.json(body, 201)
   })
 
-  app.get(
+  // A POST although it reads: the secret rides in the body, because the
+  // platform's request log keeps every address and its query.
+  app.post(
     API_ROUTES.wall,
     limits.wallPolls,
-    zValidator('query', wallPairingPollQuerySchema, invalidInput),
+    zValidator('json', wallPairingPollRequestSchema, invalidInput),
     async (context) => {
       const pairingCode = wallPairingCodeSchema.safeParse(
         context.req.param('pairingCode')
@@ -383,7 +387,7 @@ export const registerHttpRoutes = ({
 
       const collected = await walls.collect({
         pairingCode: pairingCode.data,
-        secret: context.req.valid('query').secret
+        secret: context.req.valid('json').secret
       })
 
       if (collected.status === 'failure') {
@@ -471,12 +475,14 @@ export const registerHttpRoutes = ({
     return context.json(answered)
   })
 
-  app.get(
+  // A POST although it reads, for the same reason as the wall's poll: what a
+  // host typed stays out of the request log (`.claude/rules/privacy.md`).
+  app.post(
     API_ROUTES.trackSearch,
     limits.catalogueReads,
-    zValidator('query', trackSearchQuerySchema, invalidInput),
+    zValidator('json', trackSearchRequestSchema, invalidInput),
     async (context) => {
-      const { difficulty, q } = context.req.valid('query')
+      const { difficulty, q } = context.req.valid('json')
       const found = await fetchTracksFor({
         difficulty,
         signal: context.req.raw.signal,
@@ -484,6 +490,33 @@ export const registerHttpRoutes = ({
       })
 
       return respondWithTracks(context, found)
+    }
+  )
+
+  // A cover fetched here rather than by the screen showing it, so only the
+  // speaker, which plays the clip, ever reaches Deezer. Not an open proxy: the
+  // address is held to an album cover on Deezer's CDN, a redirect is refused,
+  // and only a raster image of a cover's size comes back.
+  app.get(
+    API_ROUTES.cover,
+    limits.coverReads,
+    zValidator('query', coverQuerySchema, invalidInput),
+    async (context) => {
+      const cover = await fetchCover(
+        context.req.valid('query').src,
+        context.req.raw.signal
+      )
+
+      if (cover.status === 'failure') {
+        return context.body(null, 502)
+      }
+
+      const { body, cacheControl, contentType } = cover.data
+
+      return context.body(body, 200, {
+        'cache-control': cacheControl ?? 'public, max-age=86400',
+        'content-type': contentType
+      })
     }
   )
 

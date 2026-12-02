@@ -1098,7 +1098,7 @@ const blindTestRound = (phase: 'buzzed' | 'countdown') => {
     coverUrl: null,
     film: null,
     id: 't1',
-    previewUrl: 'https://example.com/clip.mp3',
+    previewUrl: 'https://cdnt-preview.dzcdn.net/api/1/1/clip.mp3',
     title: 'Quand la musique est bonne'
   }
 

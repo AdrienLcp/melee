@@ -135,9 +135,11 @@ describe('the wall', () => {
     )
     const { pairingCode } = opened
     const poll = () =>
-      fetch(
-        `${origin}${fillRoute(API_ROUTES.wall, { pairingCode })}?secret=${opened.secret}`
-      )
+      fetch(`${origin}${fillRoute(API_ROUTES.wall, { pairingCode })}`, {
+        body: JSON.stringify({ secret: opened.secret }),
+        headers: { 'content-type': 'application/json' },
+        method: 'POST'
+      })
     const vouch = (token: string) =>
       fetch(`${origin}${fillRoute(API_ROUTES.wallPair, { pairingCode })}`, {
         body: JSON.stringify({ hostToken: token, roomCode: code }),
@@ -155,6 +157,22 @@ describe('the wall', () => {
 
     expect(collected).toEqual({ hostToken, roomCode: code, status: 'paired' })
     expect((await poll()).status).toBe(404)
+  })
+
+  it('[wall] never takes the pairing secret from the address, which the request log keeps', async () => {
+    const origin = `http://${harness.origin}`
+    const opened = openWallPairingResponseSchema.parse(
+      await (
+        await fetch(`${origin}${API_ROUTES.walls}`, { method: 'POST' })
+      ).json()
+    )
+    const path = fillRoute(API_ROUTES.wall, {
+      pairingCode: opened.pairingCode
+    })
+
+    expect(
+      (await fetch(`${origin}${path}?secret=${opened.secret}`)).status
+    ).toBe(404)
   })
 
   it('[wall] refuses a screen that does not hold the room token', async () => {
@@ -677,12 +695,18 @@ describe('the wall', () => {
     const { roundId, track } = await countingDown(host)
 
     vi.mocked(fetchHostTrack).mockResolvedValueOnce({
-      data: { ...track, film: null, previewUrl: 'https://fresh.test/1.mp3' },
+      data: {
+        ...track,
+        film: null,
+        previewUrl: 'https://cdnt-preview.dzcdn.net/fresh/1.mp3'
+      },
       status: 'success'
     })
     host.send({ fault: 'unreachable', roundId, type: 'speaker.reportClip' })
     await waitFor(
-      () => hostContent(host)?.audioUrl === 'https://fresh.test/1.mp3',
+      () =>
+        hostContent(host)?.audioUrl ===
+        'https://cdnt-preview.dzcdn.net/fresh/1.mp3',
       'the fresh preview URL'
     )
 

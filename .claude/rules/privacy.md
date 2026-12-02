@@ -53,8 +53,11 @@ Lengthening the grace or the ceiling, or keeping a table past either, rewrites
 Every request to a third party that carries user data or the visitor's IP is
 on the legal page. Today that is **Cloudflare** (the host; the room-creation
 rate limiter keys on `CF-Connecting-IP`) and **Deezer**: the server sends it
-the host's search or playlist, and the browser loads the 30-second clips and
-the covers straight from Deezer's CDN, so Deezer receives the visitor's IP.
+the host's search or playlist, and the **speaker** alone loads the 30-second
+clips straight from Deezer's CDN, so Deezer receives that screen's IP. Every
+screen loads a cover through `GET /api/covers`, which the Worker fetches, so no
+other address reaches Deezer — a new image or sound from Deezer goes the same
+way, never straight to a player (`docs/deezer-terms.md`).
 When the user types something that leaves the site, the field says where it
 goes, naming the service — `blindtest.source.queryHint` under the search,
 `playlistIdHint` under the playlist id.

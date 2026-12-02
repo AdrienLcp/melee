@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import { roundIdSchema, sessionIdSchema } from './identifiers'
+import { deezerCdnUrlSchema } from './track'
 
 /**
  * A wall as the console names it: its session id, which survives the wall's
@@ -58,9 +59,7 @@ export const silentClipSchema = z.object({
  * so a forged console cannot make the room's screen sound an address of its
  * choosing.
  */
-export const soundCheckUrlSchema = z
-  .url({ protocol: /^https$/ })
-  .refine((url) => new URL(url).hostname.endsWith('.dzcdn.net'))
+export const soundCheckUrlSchema = deezerCdnUrlSchema
 
 /**
  * How a sound check went on the speaker: `heard` — the sample moved, at the

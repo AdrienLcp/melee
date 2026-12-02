@@ -3,6 +3,40 @@ import { z } from 'zod'
 import { type Difficulty, difficultySchema } from './difficulty'
 
 /**
+ * Deezer's CDN over `https`, and no other address: a cover, a clip and a sound
+ * check name nothing else, so a frame naming another host is refused before
+ * any screen fetches it, and the browser loads from no third party but this one.
+ */
+const isOnDeezerCdn = (url: string): boolean => {
+  if (!URL.canParse(url)) {
+    return false
+  }
+
+  const { hostname, password, port, username } = new URL(url)
+
+  return (
+    hostname.endsWith('.dzcdn.net') &&
+    port === '' &&
+    username === '' &&
+    password === ''
+  )
+}
+
+export const deezerCdnUrlSchema = z
+  .url({ protocol: /^https$/ })
+  .refine(isOnDeezerCdn, { message: "Only Deezer's CDN is fetched from" })
+
+/**
+ * A clip from Deezer's CDN, or one carried whole in its own address — a
+ * `data:audio/` URL reaches no host at all, which is how the end-to-end
+ * catalogue stub plays without the network.
+ */
+export const previewUrlSchema = z.union([
+  deezerCdnUrlSchema,
+  z.string().regex(/^data:audio\/[\w.+-]+;base64,[\w+/=]+$/)
+])
+
+/**
  * What the players are trying to guess. It exists on the wire in exactly two
  * situations: inside a host-only message, and inside `round.revealed` once the
  * round is over. A player socket that receives it earlier has been handed the
@@ -10,7 +44,8 @@ import { type Difficulty, difficultySchema } from './difficulty'
  */
 export const trackIdentitySchema = z.object({
   artist: z.string(),
-  coverUrl: z.url().nullable(),
+  /** Shown on screens through the Worker's cover route, never fetched from Deezer by a player. */
+  coverUrl: deezerCdnUrlSchema.nullable(),
   /**
    * The film or the series the track was written for, and `null` on every
    * source but the one that goes looking for composers.
@@ -32,7 +67,7 @@ export const trackIdentitySchema = z.object({
  * later would 403 on a stale signature.
  */
 export const hostTrackSchema = trackIdentitySchema.extend({
-  previewUrl: z.url()
+  previewUrl: previewUrlSchema
 })
 
 export const trackDecades = [

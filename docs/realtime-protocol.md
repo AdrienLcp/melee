@@ -83,8 +83,9 @@ A wall is admitted on the room's token alone, and refused a fatal
 names the track. It reaches the token by **pairing**: `POST /api/walls` hands the
 waiting screen a six-character code to display and a secret to keep; the host's
 device posts the code with the room code and the token to
-`/api/walls/:code/pair`; the screen, polling `/api/walls/:code?secret=…`,
-collects the token once and the pairing is gone. The code can sit on a screen
+`/api/walls/:code/pair`; the screen, polling with a `POST` to
+`/api/walls/:code` carrying the secret in its body (the request log keeps every
+address), collects the token once and the pairing is gone. The code can sit on a screen
 the whole room reads, because it pairs nothing without the token beside it.
 
 The wall **sends nothing but its hello**, and nothing it receives names an

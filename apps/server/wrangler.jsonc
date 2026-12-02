@@ -140,6 +140,11 @@
           "simple": { "limit": 60, "period": 60 }
         },
         {
+          "name": "COVER_LIMITER",
+          "namespace_id": "1028",
+          "simple": { "limit": 300, "period": 60 }
+        },
+        {
           "name": "ADMIN_LIMITER",
           "namespace_id": "1026",
           "simple": { "limit": 60, "period": 60 }
@@ -241,6 +246,13 @@
       "name": "MCP_LIMITER",
       "namespace_id": "1023",
       "simple": { "limit": 60, "period": 60 }
+    },
+    // Three hundred covers a minute: a reveal shows one on every screen, so a
+    // full table behind one network fits several reveals a minute.
+    {
+      "name": "COVER_LIMITER",
+      "namespace_id": "1027",
+      "simple": { "limit": 300, "period": 60 }
     },
     // Sixty admin requests a minute, counted before the key is checked: /admin
     // refreshes its live rooms every ten seconds.

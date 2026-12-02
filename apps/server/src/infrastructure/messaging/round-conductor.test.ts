@@ -56,7 +56,7 @@ const FIRST_TRACK: HostTrack = {
   coverUrl: null,
   film: null,
   id: '1',
-  previewUrl: 'https://preview.test/1.mp3',
+  previewUrl: 'https://cdnt-preview.dzcdn.net/1.mp3',
   title: 'Around the World'
 }
 
@@ -65,7 +65,7 @@ const NEXT_TRACK: HostTrack = {
   coverUrl: null,
   film: null,
   id: '2',
-  previewUrl: 'https://preview.test/2.mp3',
+  previewUrl: 'https://cdnt-preview.dzcdn.net/2.mp3',
   title: 'Genesis'
 }
 

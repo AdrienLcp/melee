@@ -57,7 +57,7 @@ export const CATALOGUE = [
   { artist: 'Cassius', coverUrl: null, film: null, id: '4', title: '1999' }
 ]
 
-export const PREVIEW_HOST = 'preview.test'
+export const PREVIEW_HOST = 'cdnt-preview.dzcdn.net'
 
 /**
  * Three questions, and every string in them is searched for by the anti-cheat
@@ -188,6 +188,7 @@ export const seatPresenceWithoutGrace = async () => {
  * the stub is built here and imported from inside the factory.
  */
 export const deezerClientStub = () => ({
+  fetchCover: async () => ({ error: 'unavailable', status: 'failure' }),
   fetchHostTrack: vi.fn(async (trackId: string) => {
     const found = CATALOGUE.find((track) => track.id === trackId)
 
