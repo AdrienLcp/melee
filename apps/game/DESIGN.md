@@ -1404,8 +1404,15 @@ console, the wall and the player's screen): the top three by points, each with
 its place in the round (ties share one), what it said and its `+N` with the
 speed half, then _Found: N of M_, falling back on the stage's height to the
 first alone (_+ N others_) and then the count alone; the seat a screen holds
-takes the _yours_ keyline. A phone's last reveal (`round.isFinal`) lists every
-scorer instead (`isEveryScorer`) and never folds by height: the page scrolls. The tally above it is cut in whole chips
+takes the _yours_ keyline. A seat's own screen lists every seat the round
+opened on instead (`isEverySeat`) and never folds by height: the page scrolls,
+so each row runs on two lines there — the name over as many lines as it takes,
+the round's figure beside its first, and what the seat said and how long it
+took on a line of their own under it (`.said`). A second line always shown
+rather than a row that opens: twenty-four closed rows hid what the row is for,
+and the page scrolls past them anyway. The standings' names on that screen wrap
+the same way. A name breaks between its words only; a single word wider than
+the row still ends on its ellipsis. The tally above it is cut in whole chips
 (`useWholeChips`), never scrolled. Under the next-round press, _Wait_ and _End
 the game_ share one quiet row of underlined presses.
 

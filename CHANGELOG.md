@@ -364,6 +364,11 @@ one part.
 
 ### Improvements
 
+- `[Game]` **A player's reveal spells every row out.** The round's rows
+  run on two lines on a seat's own screen — the whole name and what the round
+  paid, then what the seat answered and how long it took — and the names of
+  the standings and the final board wrap between their words instead of
+  ending on an ellipsis.
 - `[Game]` **The final board stands each winner as one piece, and names its
   titles in words.** A pawn stands on a card carrying its rank, name and
   score, so two tied names no longer run in a line apart from their pawns;

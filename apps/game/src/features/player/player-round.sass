@@ -619,6 +619,12 @@
       .scoreboard li
         padding-block: var(--space-xs)
 
+    // The page scrolls, so a long name runs on to a second line between its
+    // words; a single word wider than the row still ends on its ellipsis.
+    :is(.overall, .final-rows) .scoreboard .name
+      min-width: 0
+      white-space: normal
+
     // The page scrolls, so the grid grows with its longest name rather than
     // cutting it to a share of the screen.
     .black-square-reveal

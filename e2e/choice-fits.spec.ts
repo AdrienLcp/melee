@@ -1908,7 +1908,7 @@ const measurePage = (): { page: number; spills: string[] } => {
   const root = document.scrollingElement ?? document.documentElement
   const pieces = [
     ...document.querySelectorAll<HTMLElement>(
-      '.round-chrome, .up-next, .room-invitation, .seats li, .asked-question, .answer-form, .answer-card, .your-round, .round-podium li, .your-placing, .podium-cards > li, .podium-cards .card, .per-game-list > li, .scoreboard li, .scoreboard .nickname, .slate-sheet .writing, .slate-sheet .tile, .slate-on-the-wall .said, .slate-on-the-wall .key, .slate-whole-sheet li'
+      '.round-chrome, .up-next, .room-invitation, .seats li, .asked-question, .answer-form, .answer-card, .your-round, .round-podium li, .your-placing, .podium-cards > li, .podium-cards .card, .per-game-list > li, .scoreboard li, .scoreboard .nickname, .final-rows .scoreboard .name, .slate-sheet .writing, .slate-sheet .tile, .slate-on-the-wall .said, .slate-on-the-wall .key, .slate-whole-sheet li'
     )
   ]
 
@@ -2999,6 +2999,11 @@ type PlayerReveal = {
   belowTheFold: string[]
   /** Every standings row the press or the hold is drawn over. */
   covered: string[]
+  /**
+   * A name or an answer of the round's rows or the standings cut short though
+   * every word of it fits its row.
+   */
+  cut: string[]
   /** How far the page runs sideways. */
   sideways: number
 }
@@ -3037,22 +3042,53 @@ const measurePlayerReveal = (): PlayerReveal => {
         )
       })
       .map((row) => row.textContent ?? ''),
+    cut: [
+      ...document.querySelectorAll<HTMLElement>(
+        '.round-podium[data-every-seat] :is(.nickname, .words), .overall .name'
+      )
+    ]
+      .filter((text) => {
+        const node = text.firstChild
+
+        if (
+          !(node instanceof Text) ||
+          text.scrollWidth <= text.clientWidth + 1
+        ) {
+          return false
+        }
+
+        // A word wider than its row is the one a name may end on an ellipsis.
+        let at = 0
+
+        return node.data.split(' ').every((word) => {
+          const range = document.createRange()
+
+          range.setStart(node, at)
+          range.setEnd(node, at + word.length)
+          at += word.length + 1
+
+          return range.getBoundingClientRect().width <= text.clientWidth + 1
+        })
+      })
+      .map((text) => text.textContent ?? ''),
     sideways: root.scrollWidth - innerWidth
   }
 }
 
-/** Scrolled to the bottom, whether the last row is on screen and drawn on top. */
+/**
+ * Scrolled to the last row, whether it is on screen and drawn on top. Not to
+ * the page's foot: lying down, the round's rows beside the standings may run
+ * longer than them.
+ */
 const readLastRow = (): string | null => {
-  const root = document.scrollingElement ?? document.documentElement
-
-  root.scrollTop = root.scrollHeight
-
   const rows = [...document.querySelectorAll<HTMLElement>('.overall li')]
   const last = rows.at(-1)
 
   if (last === undefined) {
     return 'no standings'
   }
+
+  last.scrollIntoView({ block: 'end' })
 
   const box = last.getBoundingClientRect()
   const hit = document.elementFromPoint(
@@ -3124,7 +3160,7 @@ const findRaggedCaseColumns = (): string[] => {
  */
 for (const reveal of PLAYER_REVEALS) {
   for (const isWithoutTextBox of [false, true]) {
-    test(`[layout] player, the reveal of a full table, ${reveal.name}${isWithoutTextBox ? ', without text-box' : ''}: the round and the press first, every row scrolled to and never covered`, async ({
+    test(`[layout] player, the reveal of a full table, ${reveal.name}${isWithoutTextBox ? ', without text-box' : ''}: the round and the press first, every row scrolled to, whole and never covered`, async ({
       page
     }) => {
       // Twenty-four rows laid out at every viewport: 8s alone, 66s once
@@ -3173,6 +3209,7 @@ for (const reveal of PLAYER_REVEALS) {
         if (
           belowTheFold.length > 0 ||
           measured.covered.length > 0 ||
+          measured.cut.length > 0 ||
           measured.sideways > 0 ||
           lastRow !== null ||
           raggedCases.length > 0

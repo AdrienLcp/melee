@@ -36,7 +36,8 @@ type RoundPodiumProps = {
    * Lists every seat the round opened on rather than the best few — the ones
    * it paid first, then the rest at nought, a wrong answer and a silence each
    * said as such: a seat's own screen, which scrolls, where everyone looks for
-   * their own line.
+   * their own line. Each row runs on two lines there, the whole name over
+   * what the seat said and how long it took.
    */
   isEverySeat?: boolean
   /** Needed to turn the awards' player ids into names and pawns. */
@@ -145,6 +146,31 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
     )
   }
 
+  // A seat's own screen scrolls, so what it said and how long it took go on a
+  // line of their own under a whole name rather than sharing one cut short.
+  const saidLine = (
+    words: React.ReactNode,
+    took: React.ReactNode
+  ): React.ReactNode => {
+    if (!isEverySeat) {
+      return (
+        <>
+          {words}
+          {took}
+        </>
+      )
+    }
+
+    return (
+      (Boolean(words) || Boolean(took)) && (
+        <span className='said'>
+          {words}
+          {took}
+        </span>
+      )
+    )
+  }
+
   const youCell = (playerId: string): React.ReactNode =>
     playerId === youId && (
       <VisuallyHidden elementType='span'>
@@ -167,13 +193,15 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
             <Pawn seat={seatOf(award.playerId)} />
             <span className='nickname'>{nameOf(award.playerId)}</span>
             {youCell(award.playerId)}
-            {wordsCell(award.playerId)}
-            {award.scoredAfterMs !== null && (
-              <span className='took'>
-                {translate('round.took', {
-                  seconds: award.scoredAfterMs / 1000
-                })}
-              </span>
+            {saidLine(
+              wordsCell(award.playerId),
+              award.scoredAfterMs !== null && (
+                <span className='took'>
+                  {translate('round.took', {
+                    seconds: award.scoredAfterMs / 1000
+                  })}
+                </span>
+              )
             )}
             <AwardFigure award={award} board={boardOf(award.playerId)} />
           </li>
@@ -192,12 +220,15 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
               <Pawn seat={seatOf(playerId)} />
               <span className='nickname'>{nameOf(playerId)}</span>
               {youCell(playerId)}
-              {hasAnswered ? (
-                wordsCell(playerId)
-              ) : (
-                <span className='words' data-silent>
-                  {translate('round.silent')}
-                </span>
+              {saidLine(
+                hasAnswered ? (
+                  wordsCell(playerId)
+                ) : (
+                  <span className='words' data-silent>
+                    {translate('round.silent')}
+                  </span>
+                ),
+                false
               )}
               {award === undefined ? (
                 !isOnTrack && (
