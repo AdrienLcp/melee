@@ -8,15 +8,18 @@ git-ignored `apps/server/.dev.vars` that `pnpm dev` reads.
 
 The **password** field of each entry is the value, read by exact name:
 
-| Entry                          | Holds                                                                                                                                                                             | Read by                                                                       |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `Cloudflare Pages token`       | A Cloudflare API token from the _Edit Cloudflare Workers_ template, on the account and the `adrienlcp.com` zone, plus _Account · D1 · Edit_ for the migrations the deploy applies | `secrets:sync` (it becomes the CI's `CLOUDFLARE_API_TOKEN`); a deploy by hand |
-| `Github PAT`                   | A GitHub token allowed to write the secrets of `AdrienLcp/melee` (fine-grained: _Secrets · Read and write_ on the repository)                                                     | `secrets:sync`                                                                |
-| `melee ADMIN_TOKEN production` | The key `/admin` asks for on `melee.adrienlcp.com`, 32 characters or more                                                                                                         | Worker `melee`, set by hand ([hosting.md](hosting.md), _Worker secrets_)      |
-| `melee ADMIN_TOKEN staging`    | The same for `staging.melee.adrienlcp.com`                                                                                                                                        | Worker `melee-staging`, likewise                                              |
-| `melee ADMIN_TOKEN dev`        | The same for `pnpm dev`                                                                                                                                                           | `apps/server/.dev.vars`, as `ADMIN_TOKEN=<value>`                             |
+| Entry                                | Holds                                                                                                                                                                                                                                                                           | Read by                                                                                  |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `melee Cloudflare deploy production` | A Cloudflare API token that deploys `melee`: _Account · Workers Scripts · Edit_, _Account · D1 · Edit_, _Account · Account Settings · Read_, _Zone · Workers Routes · Edit_ on `adrienlcp.com`; an expiry a year out at most                                                    | `secrets:sync` (the `production` environment's `CLOUDFLARE_API_TOKEN`); a deploy by hand |
+| `melee Cloudflare deploy staging`    | The same permissions in a second token, for `melee-staging`. Cloudflare grants _Workers Scripts_ per account, never per script, so the split is what lets one be revoked, expire or leak without the other, and keeps the staging job (every push) away from the production one | `secrets:sync` (the `staging` environment's `CLOUDFLARE_API_TOKEN`)                      |
+| `Cloudflare Pages token`             | The former account-wide token (_Edit Cloudflare Workers_ template); retired once the two above exist — see _Moving to the per-environment tokens_                                                                                                                               | the repository-level `CLOUDFLARE_API_TOKEN` until it is deleted                          |
+| `Github PAT`                         | A GitHub token allowed to write the secrets of `AdrienLcp/melee` (fine-grained: _Secrets · Read and write_ on the repository)                                                                                                                                                   | `secrets:sync`                                                                           |
+| `melee ADMIN_TOKEN production`       | The key `/admin` asks for on `melee.adrienlcp.com`, 32 characters or more                                                                                                                                                                                                       | Worker `melee`, set by hand ([hosting.md](hosting.md), _Worker secrets_)                 |
+| `melee ADMIN_TOKEN staging`          | The same for `staging.melee.adrienlcp.com`                                                                                                                                                                                                                                      | Worker `melee-staging`, likewise                                                         |
+| `melee ADMIN_TOKEN dev`              | The same for `pnpm dev`                                                                                                                                                                                                                                                         | `apps/server/.dev.vars`, as `ADMIN_TOKEN=<value>`                                        |
 
-The first two are in `scripts/operations/secret-entries.ts`. Each
+The two deploy tokens and `Github PAT` are in
+`scripts/operations/secret-entries.ts`. Each
 `ADMIN_TOKEN` item names its environment, production included: `bw get`
 matches a name as a substring, so a bare `melee ADMIN_TOKEN` would match all
 three. Without it, the admin routes answer 404 and the game runs as usual
@@ -94,18 +97,50 @@ On a machine with the personal account only, drop the first assignment.
 ## Set the CI secrets
 
 Both deploy jobs — `deploy-staging` in `ci.yaml` and `deploy-production.yaml`
-— read two repository secrets, `CLOUDFLARE_ACCOUNT_ID` and
-`CLOUDFLARE_API_TOKEN`.
+— read `CLOUDFLARE_ACCOUNT_ID`, a repository secret, and
+`CLOUDFLARE_API_TOKEN`, a secret of the job's own **environment**. GitHub
+resolves an environment secret before a repository one of the same name, and
+both environments admit the `main` branch alone (_Settings → Environments →
+Deployment branches_): a workflow rewritten on another branch never reads a
+deploy token, and the staging job never holds the one that replaces
+production.
 
-Prerequisites: the Bitwarden setup above; the entries `Github PAT` and
-`Cloudflare Pages token`.
+Prerequisites: the Bitwarden setup above; the entries `Github PAT`,
+`melee Cloudflare deploy production` and `melee Cloudflare deploy staging`.
 
 ```powershell
 pnpm secrets:sync
 ```
 
-Expected: `CLOUDFLARE_ACCOUNT_ID set`, `CLOUDFLARE_API_TOKEN set`, then the
-list of the repository's secrets with today's date beside both.
+Expected: `CLOUDFLARE_ACCOUNT_ID set (repository)`, then
+`CLOUDFLARE_API_TOKEN set (production)` and `(staging)`, then the secrets of
+the repository and of each environment with today's date beside them.
+
+## Moving to the per-environment tokens
+
+Done once; until it is, the repository-level `CLOUDFLARE_API_TOKEN` (the
+`Cloudflare Pages token` entry) still deploys both environments.
+
+1. Cloudflare, _My Profile → API Tokens → Create Token → Custom token_,
+   named `melee deploy production`: the permissions of the table above,
+   _Account Resources_ the one account, _Zone Resources_ `adrienlcp.com`,
+   _TTL_ an end date a year out at most. Paste it as the password of a new
+   Bitwarden login `melee Cloudflare deploy production`, folder `Projects`.
+2. Likewise `melee deploy staging`, into `melee Cloudflare deploy staging`.
+3. `pnpm secrets:sync`.
+4. `gh workflow run ci.yaml --ref main`, and watch `deploy-staging` go
+   green; then `pnpm deploy:production` with the commit staging runs.
+5. `gh secret delete CLOUDFLARE_API_TOKEN -R AdrienLcp/melee` (the
+   repository one), and run step 4 again: both deploys now read their
+   environment's token only.
+6. Revoke the old token on Cloudflare, and delete the `Cloudflare Pages token`
+   entry once [hosting.md](hosting.md), _Deploy by hand_, reads
+   `melee Cloudflare deploy production` instead.
+
+GitHub Actions has no federated (OIDC) login to Cloudflare for
+`wrangler deploy`: Cloudflare's Workers CI guide and `wrangler-action` both
+require an API token (checked 2026-12-03). The defence is the scope and the
+expiry above; read the guide again at each renewal.
 
 ## Fill `.dev.vars` for `pnpm dev`
 
@@ -139,8 +174,8 @@ anything else, because Cloudflare and GitHub never give a secret back.
    Developer settings → Personal access tokens_). For an `ADMIN_TOKEN`,
    Bitwarden's generator.
 2. Paste it as the password of its Bitwarden entry, replacing the old one.
-3. For `Cloudflare Pages token`: `pnpm secrets:sync`, so the CI deploys with
-   it. `Github PAT` is read at each run and needs nothing more. An
+3. For a `melee Cloudflare deploy …` token: `pnpm secrets:sync`, so the CI
+   deploys with it. `Github PAT` is read at each run and needs nothing more. An
    `ADMIN_TOKEN` is set again on its Worker ([hosting.md](hosting.md)).
 4. Revoke the old token on the provider.
 5. Prove it: `pnpm ship` with a commit to ship, or `gh workflow run ci.yaml`

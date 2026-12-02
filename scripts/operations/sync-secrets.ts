@@ -4,36 +4,66 @@ import { SECRET_ENTRIES } from './secret-entries.ts'
 import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
 
 /**
- * `pnpm secrets:sync` — writes the repository secrets the CI deploy reads,
- * from the personal Bitwarden account. Run it after renewing a token.
+ * `pnpm secrets:sync` — writes the secrets the CI deploys read, from the
+ * personal Bitwarden account. Run it after renewing a token.
+ *
+ * Each deploy token is an *environment* secret: only a job that names that
+ * environment, on a branch the environment accepts (`main`), can read it, so
+ * the staging job never holds the token that replaces production.
  */
 
 const SCOPE = 'secrets:sync'
+
+const DEPLOY_ENVIRONMENTS = ['production', 'staging'] as const
 
 const unwrap = (secret: ReturnType<typeof readSecret>) =>
   secret.status === 'success' ? secret.data : exitWithError(SCOPE, secret.error)
 
 const githubToken = unwrap(readSecret(SECRET_ENTRIES.githubToken))
-const cloudflareToken = unwrap(readSecret(SECRET_ENTRIES.cloudflareToken))
+const deployTokens = DEPLOY_ENVIRONMENTS.map((environment) => ({
+  environment,
+  token: unwrap(readSecret(SECRET_ENTRIES.cloudflareDeployToken[environment]))
+}))
 
 const githubEnv = { ...process.env, GH_TOKEN: githubToken }
 
 /** The value reaches `gh` on stdin: never on a command line, never printed. */
-const setRepositorySecret = (name: string, value: string) => {
+const setSecret = ({
+  name,
+  value,
+  environment
+}: {
+  name: string
+  value: string
+  /** Absent for a repository secret. */
+  environment?: string
+}) => {
+  const scope = environment === undefined ? '' : ` --env ${environment}`
   const { ok } = readCommand(
-    `gh secret set ${name} -R ${HOSTING.githubRepository}`,
+    `gh secret set ${name} -R ${HOSTING.githubRepository}${scope}`,
     { env: githubEnv, input: value }
   )
+  const where = environment ?? 'repository'
   if (!ok) {
     exitWithError(
       SCOPE,
-      `could not set ${name}: does "${SECRET_ENTRIES.githubToken}" still have access to ${HOSTING.githubRepository}?`
+      `could not set ${name} (${where}): does "${SECRET_ENTRIES.githubToken}" still have access to ${HOSTING.githubRepository}?`
     )
   }
-  printStep(SCOPE, `${name} set`)
+  printStep(SCOPE, `${name} set (${where})`)
 }
 
-setRepositorySecret('CLOUDFLARE_ACCOUNT_ID', HOSTING.cloudflareAccountId)
-setRepositorySecret('CLOUDFLARE_API_TOKEN', cloudflareToken)
+setSecret({ name: 'CLOUDFLARE_ACCOUNT_ID', value: HOSTING.cloudflareAccountId })
+for (const { environment, token } of deployTokens) {
+  setSecret({ environment, name: 'CLOUDFLARE_API_TOKEN', value: token })
+}
 
 runCommand(`gh secret list -R ${HOSTING.githubRepository}`, { env: githubEnv })
+for (const environment of DEPLOY_ENVIRONMENTS) {
+  runCommand(
+    `gh secret list -R ${HOSTING.githubRepository} --env ${environment}`,
+    {
+      env: githubEnv
+    }
+  )
+}

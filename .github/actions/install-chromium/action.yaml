@@ -20,7 +20,7 @@ runs:
     # and spent four and a half minutes on 22 MB of fonts. A short timeout
     # moves on from a stall; the packages are kept in the Actions cache, and
     # apt installs a package it finds in its own archive without fetching it.
-    - uses: actions/cache@v6
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cache/chromium-debs
         key: chromium-debs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}

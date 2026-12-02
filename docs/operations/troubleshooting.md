@@ -40,7 +40,7 @@ the run: `gh run download <id> -n <name>`, then
 | CI Lighthouse       | A score under its floor                           | `pnpm lighthouse` here, alone, after `pnpm validate`.                                                                               |
 | `deploy-staging`    | Its deploy steps skipped on a green run           | A newer commit is the head of `main`; its own run deploys. Nothing to fix.                                                          |
 | A deploy job        | `Authentication error [code: 10000]`              | The Cloudflare token expired or lost a permission: renew it ([secrets.md](secrets.md)).                                             |
-| A deploy job        | It fails at once on a missing token               | The repository lacks `CLOUDFLARE_API_TOKEN`: `pnpm secrets:sync` ([secrets.md](secrets.md)), then `gh run rerun <id>`.              |
+| A deploy job        | It fails at once on a missing token               | The job's environment lacks `CLOUDFLARE_API_TOKEN`: `pnpm secrets:sync` ([secrets.md](secrets.md)), then `gh run rerun <id>`.       |
 | A deploy job        | The D1 migration step fails                       | Read the SQL error: a migration is additive only. A database gone: recreate it ([hosting.md](hosting.md)).                          |
 | `deploy-production` | `is not on main` / `has no green validate run`    | See [deploying.md](deploying.md), _Put a commit in production_.                                                                     |
 | Site                | Old version still showing                         | `/api/health` names the commit served; hard-reload. A wrong commit: check which run deployed it.                                    |

@@ -4,6 +4,9 @@
  * docs/operations/secrets.md says what each one must hold.
  */
 export const SECRET_ENTRIES = {
-  cloudflareToken: 'Cloudflare Pages token',
+  cloudflareDeployToken: {
+    production: 'melee Cloudflare deploy production',
+    staging: 'melee Cloudflare deploy staging'
+  },
   githubToken: 'Github PAT'
 } as const

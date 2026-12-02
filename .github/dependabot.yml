@@ -1,0 +1,20 @@
+# Dependabot opens the bumps as pull requests; CI runs on them like on any
+# other, and one is landed on `main` the usual way. `minimumReleaseAge` in
+# pnpm-workspace.yaml still holds a version back for a day once merged.
+# docs/operations/updating-dependencies.md
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  # The actions are pinned to a commit: this is what moves the pin, and the
+  # `# vX.Y.Z` comment beside it.
+  - package-ecosystem: github-actions
+    directories: [/, /.github/actions/*]
+    schedule:
+      interval: weekly

@@ -615,6 +615,24 @@ one part.
   every seat without scrolling, and a regroup moves only the rows it
   changes.
 
+### Internal
+
+- **CI holds its tokens tighter.** Every action is pinned to a commit SHA,
+  the actionlint and gitleaks images by digest, and the repository refuses
+  an unpinned one. `ci.yaml` asks for `contents: read` alone; each deploy
+  job reads `CLOUDFLARE_API_TOKEN` from its environment, and both
+  environments admit `main` alone; `main` can no longer be force-pushed or
+  deleted. `pnpm secrets:sync` writes one deploy token per environment from
+  two Bitwarden entries (`docs/operations/secrets.md`).
+- **Leaks and advisories are looked for.** Secret scanning and push
+  protection are on, and a gitleaks job scans the whole history on every
+  run. Dependabot raises alerts, security fixes and weekly grouped bumps of
+  the npm packages and the actions; `checks` stops on a critical advisory
+  in a production dependency and lists the high ones, and the same audit
+  runs every Monday. `ws`, `wrangler` and `@lhci/cli` were bumped past their
+  advisories; the four left are dev-only and dated in
+  `docs/operations/vulnerabilities.md`.
+
 ### Features
 
 - `[Shared]` **A ready table runs itself.** A console on the TV across the

@@ -6,6 +6,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Every job reads the repository and nothing more. A deploy job's token is
+# its environment's secret, not a permission of the workflow's own token.
+permissions:
+  contents: read
+
 concurrency:
   # Each push runs in a group of its own: GitHub cancels a run left waiting
   # behind another of its group, and mails every cancelled run. The event is
@@ -21,9 +26,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup-workspace
+
+      # A critical advisory on what the Worker or the page ships stops the run.
+      # The rest of the tree — Wrangler, Lighthouse, Playwright — never reaches
+      # a player; its high advisories are listed, never blocking, and tracked
+      # in docs/operations/vulnerabilities.md.
+      - name: Audit the production dependencies
+        run: pnpm audit --prod --audit-level critical
+
+      - name: Audit every dependency
+        run: |
+          {
+            echo '### pnpm audit --audit-level high'
+            echo '```'
+            pnpm audit --audit-level high || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # `pnpm lint` is `biome check --write`: it repairs the drift and exits 0,
       # so running it here would pass on exactly the code CI exists to reject.
@@ -68,7 +89,7 @@ jobs:
           - { specs: strip-rows, shard: 2/3 }
           - { specs: strip-rows, shard: 3/3 }
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup-workspace
 
@@ -86,7 +107,7 @@ jobs:
           pnpm test:e2e "${specs[@]}" --shard="$SHARD"
 
       - if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-traces-${{ strategy.job-index }}
           # `outputDir` is relative to the config, so the traces are under `e2e/`;
@@ -100,7 +121,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup-workspace
 
@@ -110,7 +131,7 @@ jobs:
         run: pnpm lighthouse
 
       - if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lighthouse-reports
           path: .lighthouseci
@@ -122,7 +143,7 @@ jobs:
   # `deploy-production.yaml` looks a commit up by: a failed job above leaves
   # it skipped, never green.
   validate:
-    needs: [checks, e2e, lighthouse]
+    needs: [checks, e2e, lighthouse, gitleaks]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -131,6 +152,10 @@ jobs:
   # Every green push lands on staging, a Worker and a set of rooms of its own
   # at staging.melee.adrienlcp.com, so a fix is tried on a phone before a
   # table sees it. Production is `deploy-production.yaml`, run by hand.
+  #
+  # `secrets.CLOUDFLARE_API_TOKEN` resolves to the `staging` environment's
+  # own secret first, and the environment admits `main` alone
+  # (docs/operations/secrets.md).
   deploy-staging:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: validate
@@ -140,7 +165,7 @@ jobs:
       name: staging
       url: https://staging.melee.adrienlcp.com
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup-workspace
 
@@ -177,9 +202,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Lint the workflows
-        uses: docker://rhysd/actionlint:1.7.12
+        uses: docker://rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 # 1.7.12
         with:
           args: -color
+
+  # The repository is public: a token pushed by mistake is out at once. The
+  # whole history is scanned on every run, so a leak in any commit, not only
+  # the newest, turns the run red. GitHub's push protection refuses the known
+  # token shapes before they land; this catches the generic ones.
+  gitleaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # Run as the runner's own user, so git inside the container owns the
+      # checkout it reads.
+      - name: Scan the history for secrets
+        run: |
+          docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/repo" \
+            ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git /repo --redact --verbose --no-banner

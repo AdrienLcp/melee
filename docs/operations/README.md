@@ -11,6 +11,7 @@ met most often.
 | Update the dependencies         | `pnpm deps:upgrade`      | [updating-dependencies.md](updating-dependencies.md) |
 | Look up or recreate the hosting | —                        | [hosting.md](hosting.md)                             |
 | Set or renew the secrets        | `pnpm secrets:sync`      | [secrets.md](secrets.md)                             |
+| Triage a vulnerability          | `pnpm audit`             | [vulnerabilities.md](vulnerabilities.md)             |
 | Read the error reports          | `pnpm reports`           | [observability.md](../observability.md)              |
 | A step broke                    | —                        | [troubleshooting.md](troubleshooting.md)             |
 
