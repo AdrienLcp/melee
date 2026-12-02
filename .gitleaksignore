@@ -1,0 +1,4 @@
+# Findings gitleaks raises that are not secrets, one fingerprint per line
+# (`commit:path:rule:line`, printed by the scan). Each says what it is.
+# A question id of the bank, "vikidia-astronautique-4", read as a generic key.
+2585dc9dda978d57de4939f3a2be45d7dfe1dec6:apps/server/scripts/vikidia-fourth-decoys.json:generic-api-key:19

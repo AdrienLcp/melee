@@ -212,7 +212,8 @@ jobs:
   # The repository is public: a token pushed by mistake is out at once. The
   # whole history is scanned on every run, so a leak in any commit, not only
   # the newest, turns the run red. GitHub's push protection refuses the known
-  # token shapes before they land; this catches the generic ones.
+  # token shapes before they land; this catches the generic ones. A false
+  # positive goes into `.gitleaksignore` by fingerprint, saying what it is.
   gitleaks:
     runs-on: ubuntu-latest
     timeout-minutes: 5
