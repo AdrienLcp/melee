@@ -106,5 +106,10 @@ export default defineConfig({
       timeout: 120_000,
       url: APP_URL
     }
-  ]
+  ],
+  // Two at most on a developer's machine: every worker drives a browser
+  // against the same three local servers, and on a loaded machine four of
+  // them starved those servers into resets no code had caused. CI spreads the
+  // suite over shards of its own and keeps Playwright's default.
+  workers: process.env.CI ? undefined : 2
 })

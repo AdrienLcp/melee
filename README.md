@@ -86,7 +86,7 @@ removed.
 | `pnpm lint:ci`  | Biome, reporting instead of fixing            |
 | `pnpm test`     | protocol + core + server                      |
 | `pnpm test:e2e` | Three Playwright journeys, on their own ports |
-| `pnpm validate` | build + test + e2e                            |
+| `pnpm validate` | lint, spell, build, typecheck, tests          |
 
 ## CI
 
@@ -139,7 +139,8 @@ Why a Durable Object per room, and what Render cost before it, is in
 Issues and pull requests are welcome, and the conventions that decide a review
 are written down rather than implied: [`.claude/rules/`](.claude/rules/) holds
 them, and `CLAUDE.md` at each level says which apply where. Run `pnpm validate`
-before opening one — build, tests and journeys, in that order.
+before opening one, plus `pnpm test:e2e <spec>` for each journey your change
+can move; CI runs every journey on the pull request.
 
 **One honest caveat, so nobody wastes an evening.** A pull request that adds a
 _new game_ is not something this repository can take yet, and that is a design

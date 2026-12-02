@@ -11,7 +11,17 @@ paths:
 Playwright serves the server through `wrangler dev`, so the Worker itself is
 rebuilt from source on every run — but its static assets are `apps/game/dist`,
 which `wrangler dev` refuses to start without, and the app the journeys drive
-comes from Vite. `pnpm validate` builds first, which is the reason to prefer it.
+comes from Vite. Run `pnpm validate` (which builds) or `pnpm build` before a
+spec run on its own.
+
+## Locally, only the specs a change touches
+
+Before a push a session runs the specs its change can move — `pnpm test:e2e
+<spec>`, or `--grep '<title>'` — and none when nothing shows on a screen. The
+whole suite runs in CI only, over seven shards that gate staging, and the
+session reads that run after the push. A full local run takes about half an
+hour on the two workers the config allows outside CI: four starved the local
+servers into failures no code had caused.
 Each run gets a fresh `--persist-to` directory, so no room from a previous run
 still holds its code.
 
@@ -102,7 +112,7 @@ and an unselected stamp ends up wearing the shape of a selected one.
 It is the answer to the question above rather than an exception to it: the
 stacking widths in `_strip.sass`'s call sites are **measured numbers**, a
 dictionary edit moves them, and geometry is the one thing no socket test has an
-opinion about. It cost 1.8 minutes inside a full `validate` on 2026-10-28, and
+opinion about. It cost 1.8 minutes inside a full local run on 2026-10-28, and
 five on a CI runner by November, which is why it is split by locale: CI shards
 it on runners of its own, beside the four that share every other spec.
 

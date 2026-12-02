@@ -95,9 +95,12 @@ parallel, every push to `main` deploys **staging** once CI is green, production
 only when Adrien asks (`docs/operations/`, `pnpm ship`), `pnpm test`
 covers protocol, core and server, `pnpm test:core:watch` is the red-green loop,
 and `pnpm test:e2e` runs three Playwright journeys on ports of their own.
-**`pnpm validate`** runs what CI runs — lint, spell, build, typecheck, tests with
-coverage and e2e, in turn; CI spreads the same steps over parallel jobs and
-e2e shards (`.github/workflows/ci.yaml`) — run it before saying something works. Ports are offset from 3000/5173 so this repo runs beside the
+**Before a push: `pnpm validate`** — lint, spell, build, typecheck, tests with
+coverage — **plus only the e2e specs the change touches**
+(`pnpm test:e2e <spec>`, or `--grep`), and no e2e at all when nothing can show
+on a screen. The whole e2e suite is CI's (`.github/workflows/ci.yaml`, seven
+shards gating staging): read the run after the push (`gh run watch`) and fix a
+red shard on sight. Ports are offset from 3000/5173 so this repo runs beside the
 other dev servers on the machine.
 
 **Quality and the player's experience decide, never what a change costs.** A

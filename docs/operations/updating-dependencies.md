@@ -30,8 +30,9 @@ Then:
    pnpm validate
    ```
 
-   Expected: lint, spelling, build, typecheck, tests with coverage and the
-   end-to-end journeys all pass.
+   Expected: lint, spelling, build, typecheck and tests with coverage all
+   pass. A dependency reaches every screen, so the end-to-end journeys run in
+   CI after the push: read that run before trying staging.
 3. Commit, then `pnpm ship` ([deploying.md](deploying.md)), and try staging
    before production.
 
