@@ -153,6 +153,8 @@ export const registerHttpRoutes = ({
   adminToken,
   app,
   bugReportLimiter,
+  limitBugReports,
+  limitErrorReports,
   limitRoomCreation,
   limitSoundChecks,
   reportLimiter,
@@ -165,6 +167,10 @@ export const registerHttpRoutes = ({
   app: Hono
   /** Counted per address within a room — see `bugReportLimitKey`. */
   bugReportLimiter: RateLimiter
+  /** Counted per address in front of the bug report route, whatever room each names. */
+  limitBugReports: MiddlewareHandler
+  /** Counted per address in front of the error report route, whatever room each names. */
+  limitErrorReports: MiddlewareHandler
   /** Each runtime counts by its own means: one process's memory, or the platform's binding. */
   limitRoomCreation: MiddlewareHandler
   /** Counted per address, like room creation: each check is a Deezer request. */
@@ -213,7 +219,7 @@ export const registerHttpRoutes = ({
 
   // Sent with `sendBeacon`, so nobody reads the answer: the body is measured
   // before it is parsed, and the limit is checked once the room is known.
-  app.post(API_ROUTES.reports, async (context) => {
+  app.post(API_ROUTES.reports, limitErrorReports, async (context) => {
     const text = await context.req.text()
 
     if (new TextEncoder().encode(text).length > REPORT_BODY_MAX_BYTES) {
@@ -251,7 +257,7 @@ export const registerHttpRoutes = ({
   // Sent by a press, so the screen waits for this answer and offers a retry.
   // The log line names the report and never its note or view: those can hold
   // a nickname, and they are read from the store, not from Workers Logs.
-  app.post(API_ROUTES.bugReports, async (context) => {
+  app.post(API_ROUTES.bugReports, limitBugReports, async (context) => {
     const text = await context.req.text()
 
     if (new TextEncoder().encode(text).length > BUG_REPORT_BODY_MAX_BYTES) {

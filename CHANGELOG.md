@@ -180,6 +180,14 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A report is counted by its sender's address as well.** The
+  error and bug report routes keyed their allowance on the room the report
+  names, which the sender writes: one address naming a new room each time was
+  never refused. Each route now also counts the address, before the body is
+  read — sixty error reports and ten bug reports a minute, apart so screens
+  looping on a crash leave the button working — and every limiter counts an
+  IPv6 address by its /64, the block one line is handed.
+
 - `[Server]` **A screen the room let go is closed by the server.** A console
   the token displaced, a removed player, a dismissed wall and every screen of
   a closed room were told so and left connected, so a client ignoring the

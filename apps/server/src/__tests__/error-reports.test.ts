@@ -1,13 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { type ErrorReport, REPORT_BODY_MAX_BYTES } from '@melee/protocol/http'
+import { ROOM_CODE_ALPHABET } from '@melee/protocol/identifiers'
 import { API_ROUTES } from '@melee/protocol/routes'
 
 import { nowMs } from '@/infrastructure/clock'
 import { inProcessReportStore } from '@/infrastructure/node/in-process-report-store'
 import {
   createApp,
-  REPORTS_BEFORE_RATE_LIMIT
+  REPORTS_BEFORE_RATE_LIMIT,
+  REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT
 } from '@/infrastructure/node/node-app'
 import {
   REPORT_RETENTION_MS,
@@ -119,6 +121,31 @@ describe('error reports', () => {
 
     expect(statuses.at(-1)).toBe(429)
     expect(reports.kept).toHaveLength(REPORTS_BEFORE_RATE_LIMIT)
+  })
+
+  it('[rate-limit] stops one address that names a different room on every report', async () => {
+    const { app, reports } = createApp()
+    const statuses: number[] = []
+
+    for (
+      let attempt = 0;
+      attempt <= REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT;
+      attempt++
+    ) {
+      const roomCode = `AB${ROOM_CODE_ALPHABET[Math.floor(attempt / ROOM_CODE_ALPHABET.length)]}${ROOM_CODE_ALPHABET[attempt % ROOM_CODE_ALPHABET.length]}`
+      const response = await app.request(API_ROUTES.reports, {
+        ...postReport(JSON.stringify({ ...REPORT, roomCode })),
+        headers: {
+          'cf-connecting-ip': '203.0.113.7',
+          'content-type': 'application/json'
+        }
+      })
+
+      statuses.push(response.status)
+    }
+
+    expect(statuses.at(-1)).toBe(429)
+    expect(reports.kept).toHaveLength(REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT)
   })
 
   it('[reports] keeps an unhandled server error as a server row', async () => {

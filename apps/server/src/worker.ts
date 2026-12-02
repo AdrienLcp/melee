@@ -11,6 +11,7 @@ import {
 } from '@/infrastructure/http/hashed-asset'
 import { createHttpApp } from '@/infrastructure/http/http-app'
 import {
+  limitReportsPerAddressWith,
   limitRoomCreationWith,
   limitSoundChecksWith
 } from '@/infrastructure/http/rate-limit'
@@ -48,6 +49,8 @@ registerHttpRoutes({
   adminToken: serverEnv.ADMIN_TOKEN ?? null,
   app,
   bugReportLimiter: env.BUG_REPORT_LIMITER,
+  limitBugReports: limitReportsPerAddressWith(env.BUG_REPORT_ADDRESS_LIMITER),
+  limitErrorReports: limitReportsPerAddressWith(env.REPORT_ADDRESS_LIMITER),
   limitRoomCreation: limitRoomCreationWith(env.ROOM_CREATION_LIMITER),
   limitSoundChecks: limitSoundChecksWith(env.SOUND_CHECK_LIMITER),
   reportLimiter: env.REPORT_LIMITER,

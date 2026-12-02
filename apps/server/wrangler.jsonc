@@ -88,6 +88,16 @@
           "simple": { "limit": 20, "period": 60 }
         },
         {
+          "name": "REPORT_ADDRESS_LIMITER",
+          "namespace_id": "1010",
+          "simple": { "limit": 60, "period": 60 }
+        },
+        {
+          "name": "BUG_REPORT_ADDRESS_LIMITER",
+          "namespace_id": "1012",
+          "simple": { "limit": 10, "period": 60 }
+        },
+        {
           "name": "BUG_REPORT_LIMITER",
           "namespace_id": "1008",
           "simple": { "limit": 2, "period": 60 }
@@ -124,6 +134,19 @@
       "name": "REPORT_LIMITER",
       "namespace_id": "1003",
       "simple": { "limit": 20, "period": 60 }
+    },
+    // Per address whatever room a report names, which the sender writes:
+    // sixty error reports a minute, and ten bug reports apart from them, so
+    // screens looping on a crash never use up the button.
+    {
+      "name": "REPORT_ADDRESS_LIMITER",
+      "namespace_id": "1009",
+      "simple": { "limit": 60, "period": 60 }
+    },
+    {
+      "name": "BUG_REPORT_ADDRESS_LIMITER",
+      "namespace_id": "1011",
+      "simple": { "limit": 10, "period": 60 }
     },
     // Two reports a minute from one address in one room: a report is sent by
     // hand, and the menu itself waits thirty seconds between two.

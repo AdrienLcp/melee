@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
 import { BUG_REPORT_BODY_MAX_BYTES, type BugReport } from '@melee/protocol/http'
+import { ROOM_CODE_ALPHABET } from '@melee/protocol/identifiers'
 import { API_ROUTES } from '@melee/protocol/routes'
 
 import {
   BUG_REPORTS_BEFORE_RATE_LIMIT,
-  createApp
+  BUG_REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT,
+  createApp,
+  REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT
 } from '@/infrastructure/node/node-app'
 import { parsedContext } from '@/infrastructure/reports/report-store'
 
@@ -155,5 +158,64 @@ describe('bug reports', () => {
     expect(refused.status).toBe(429)
     expect(elsewhere.status).toBe(204)
     expect(reports.kept).toHaveLength(BUG_REPORTS_BEFORE_RATE_LIMIT + 1)
+  })
+
+  it('[rate-limit] stops one address that names a different room on every bug report', async () => {
+    const { app, reports } = createApp()
+    const statuses: number[] = []
+
+    for (
+      let sent = 0;
+      sent <= BUG_REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT;
+      sent += 1
+    ) {
+      const roomCode = `AB${ROOM_CODE_ALPHABET[sent]}C`
+      const response = await app.request(
+        API_ROUTES.bugReports,
+        postReport(JSON.stringify({ ...REPORT, roomCode }))
+      )
+
+      statuses.push(response.status)
+    }
+
+    expect(statuses.at(-1)).toBe(429)
+    expect(reports.kept).toHaveLength(BUG_REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT)
+  })
+
+  it('[rate-limit] still takes a bug report from an address whose error reports ran out', async () => {
+    const { app } = createApp()
+    const crash = JSON.stringify({
+      browser: REPORT.browser,
+      build: REPORT.build,
+      code: 'blocked',
+      error: null,
+      frames: [],
+      game: null,
+      kind: 'clip-fault',
+      phase: null,
+      role: 'player',
+      roomCode: null,
+      roundIndex: null,
+      route: '/',
+      viewport: { height: 800, width: 390 }
+    })
+    let lastCrash = 0
+
+    for (
+      let sent = 0;
+      sent <= REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT;
+      sent += 1
+    ) {
+      lastCrash = (await app.request(API_ROUTES.reports, postReport(crash)))
+        .status
+    }
+
+    const bug = await app.request(
+      API_ROUTES.bugReports,
+      postReport(JSON.stringify(REPORT))
+    )
+
+    expect(lastCrash).toBe(429)
+    expect(bug.status).toBe(204)
   })
 })
