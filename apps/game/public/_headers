@@ -1,3 +1,10 @@
+# Kept equal to SECURITY_HEADERS in apps/server (security-headers.ts).
+/*
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
 # Read by Cloudflare's asset server, which matches the request rather than the
 # file served. The Worker answers a room's address itself and sets this header
 # on what it serves (shell-document.ts in apps/server): these rules are the

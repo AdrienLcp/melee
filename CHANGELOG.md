@@ -396,6 +396,10 @@ one part.
 
 ### Improvements
 
+- `[Server]` **Every answer carries the security headers.** HSTS,
+  `nosniff`, a strict referrer policy, no camera, microphone or location,
+  and no framing, from the Worker and from the asset server alike.
+
 - `[Game]` **The players' list is one Tab stop, walked with the arrows.**
   Beside a wall, or in the panel's _Joueurs_ tab, every seat's press was a
   stop of its own — twenty-four at a full table; Tab now enters the list

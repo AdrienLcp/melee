@@ -347,6 +347,8 @@
   ],
   "version": "0.2",
   "words": [
+    "HSTS",
+    "nosniff",
     "requestfailed",
     "requestfinished",
     "crossfade",
