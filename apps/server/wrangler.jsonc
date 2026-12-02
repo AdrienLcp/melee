@@ -35,13 +35,15 @@
   // `process.env` is how `env.ts` reads its variables on both runtimes.
   "compatibility_flags": ["nodejs_compat"],
   // Error reports and the live-room list (`docs/observability.md`), one
-  // database per environment. Its migrations are applied by the deploy job
-  // before the Worker ships, and by `pnpm dev` on the local copy.
+  // database per environment, created in the `eu` jurisdiction so it runs and
+  // stores its rows in the European Union alone (`docs/operations/hosting.md`).
+  // Its migrations are applied by the deploy job before the Worker ships, and
+  // by `pnpm dev` on the local copy.
   "d1_databases": [
     {
       "binding": "OBSERVABILITY",
-      "database_id": "67578d39-7e76-4ba7-92c3-52ee46de2a22",
-      "database_name": "melee-observability",
+      "database_id": "da219bda-5eae-4e68-a8be-8da80db248ae",
+      "database_name": "melee-observability-eu",
       "migrations_dir": "migrations"
     }
   ],
@@ -65,8 +67,8 @@
       "d1_databases": [
         {
           "binding": "OBSERVABILITY",
-          "database_id": "f064adf3-8ebd-4d8c-9516-6812bb197208",
-          "database_name": "melee-staging-observability",
+          "database_id": "a40c59bb-5abb-47cd-9061-2128b4ff31fb",
+          "database_name": "melee-staging-observability-eu",
           "migrations_dir": "migrations"
         }
       ],

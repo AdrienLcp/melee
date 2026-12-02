@@ -1,0 +1,67 @@
+import { describe, expect, it, vi } from 'vitest'
+
+import { normalizeRoomCode } from '@melee/core/room/room-code'
+
+type Reached = { jurisdiction: string | null; name: string }
+
+const reached: Record<'ROOMS' | 'WALL_PAIRINGS', Reached[]> = {
+  ROOMS: [],
+  WALL_PAIRINGS: []
+}
+
+/**
+ * Records the jurisdiction each id was named in, and answers as a room or a
+ * pairing that opens on the first try.
+ */
+const namespaceRecording = (
+  binding: keyof typeof reached,
+  jurisdiction: string | null = null
+): unknown => ({
+  get: () => ({
+    exists: async () => true,
+    open: async () => ({ code: 'ROOM', hostToken: 'token' })
+  }),
+  idFromName: (name: string) => {
+    reached[binding].push({ jurisdiction, name })
+
+    return name
+  },
+  jurisdiction: (nested: string) => namespaceRecording(binding, nested)
+})
+
+vi.mock('cloudflare:workers', () => ({
+  env: {
+    ROOMS: namespaceRecording('ROOMS'),
+    WALL_PAIRINGS: namespaceRecording('WALL_PAIRINGS')
+  }
+}))
+
+const { durableRoomDoor, durableWallPairings, roomObjectFor } = await import(
+  './durable-ports'
+)
+
+describe('the Durable Object doors', () => {
+  it('[jurisdiction] names every room in the eu namespace', async () => {
+    const code = normalizeRoomCode('ABCD')
+
+    if (code === null) {
+      throw new Error('ABCD is a room code')
+    }
+
+    roomObjectFor(code)
+    await durableRoomDoor.roomExists(code)
+    await durableRoomDoor.openRoom({ games: ['buzzer'], locale: 'fr' })
+
+    expect(reached.ROOMS.length).toBe(3)
+    expect(
+      reached.ROOMS.every(({ jurisdiction }) => jurisdiction === 'eu')
+    ).toBe(true)
+  })
+
+  it('[jurisdiction] names every wall pairing in the eu namespace', async () => {
+    await durableWallPairings.open()
+
+    expect(reached.WALL_PAIRINGS.length).toBe(1)
+    expect(reached.WALL_PAIRINGS[0]?.jurisdiction).toBe('eu')
+  })
+})

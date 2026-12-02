@@ -108,7 +108,9 @@ const testConfig = ({
       namespace_id: '1015',
       simple: { limit: 1000, period: 60 }
     }
-  ]
+  ],
+  // The local runtime implements no jurisdiction.
+  vars: { DURABLE_OBJECT_JURISDICTION: 'none' }
 })
 
 const writeConfig = (path: string, config: ReturnType<typeof testConfig>) => {

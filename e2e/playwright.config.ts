@@ -89,7 +89,8 @@ export default defineConfig({
         `--ip 127.0.0.1 --port ${SERVER_PORT}`,
         `--persist-to ${WORKER_STATE}`,
         `--var ALLOWED_ORIGINS:${APP_URL}`,
-        `--var DEEZER_API_URL:${CATALOGUE_URL}`
+        `--var DEEZER_API_URL:${CATALOGUE_URL}`,
+        '--var DURABLE_OBJECT_JURISDICTION:none'
       ].join(' '),
       reuseExistingServer: false,
       timeout: 120_000,

@@ -427,6 +427,13 @@ one part.
 
 ### Improvements
 
+- `[Server]` **What a table holds stays in the European Union.** Every room
+  and wall pairing is created in Cloudflare's `eu` jurisdiction, and the
+  error reports move to databases created there too. A jurisdiction is a
+  space of its own, so a table open while an environment takes this deploy
+  stops answering to its code; it expires on its own within the hour, and a
+  new one opens as before. Production takes it at a quiet hour.
+
 - `[Server]` **One screen can no longer make a room cost thousands.** A
   room takes 100 sockets and a session 3, its oldest let go when a fourth
   opens; a socket says hello within ten seconds, sends frames of a few

@@ -84,8 +84,9 @@ never stores it.
 
 ## Logs keep no more than the page claims
 
-`observability` is on, so Cloudflare logs every request with its IP and user
-agent, kept three days. A log line written here carries codes, counts, paths,
+`observability` is on, so Cloudflare logs every request — its whole URL,
+query string included, its IP, user agent and guessed place — kept seven days
+(`docs/operations/hosting.md`, _Retention on Cloudflare's side_). A log line written here carries codes, counts, paths,
 the ids the server minted and its own clock — a room code, a round's id, a
 fault, a reason, a timestamp, a duration — never a nickname, an answer or a
 search the user typed: a fault's path drops its query (`failed` in

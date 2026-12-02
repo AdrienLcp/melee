@@ -5,14 +5,14 @@ assets, the API, the socket — so the QR code resolves on the origin the host
 was served from. Every piece is declared in `apps/server/wrangler.jsonc`,
 production at the top level and staging under `env.staging`.
 
-| Piece                | Provider                                | Production                                | Staging                                     |
-| -------------------- | --------------------------------------- | ----------------------------------------- | ------------------------------------------- |
-| The Worker           | Cloudflare Workers, account `431a5290…` | `melee`                                   | `melee-staging`                             |
-| Its address          | Cloudflare DNS, zone `adrienlcp.com`    | custom domain `melee.adrienlcp.com`       | custom domain `staging.melee.adrienlcp.com` |
-| Rooms and wall pairs | Durable Objects (SQLite), in the Worker | `RoomObject`, `WallPairingObject`         | their own copies                            |
-| Reports, live rooms  | D1                                      | `melee-observability` (`67578d39…`)       | `melee-staging-observability` (`f064adf3…`) |
-| Rate limiters        | Workers rate limiting, in the Worker    | namespaces `1001`, `1003`, `1005`, `1007` | namespaces `1002`, `1004`, `1006`, `1008`   |
-| Daily purge          | Cron trigger, in the Worker             | `23 3 * * *`                              | `23 3 * * *`                                |
+| Piece                | Provider                                    | Production                                | Staging                                        |
+| -------------------- | ------------------------------------------- | ----------------------------------------- | ---------------------------------------------- |
+| The Worker           | Cloudflare Workers, account `431a5290…`     | `melee`                                   | `melee-staging`                                |
+| Its address          | Cloudflare DNS, zone `adrienlcp.com`        | custom domain `melee.adrienlcp.com`       | custom domain `staging.melee.adrienlcp.com`    |
+| Rooms and wall pairs | Durable Objects (SQLite), jurisdiction `eu` | `RoomObject`, `WallPairingObject`         | their own copies                               |
+| Reports, live rooms  | D1, jurisdiction `eu`                       | `melee-observability-eu` (`da219bda…`)    | `melee-staging-observability-eu` (`a40c59bb…`) |
+| Rate limiters        | Workers rate limiting, in the Worker        | namespaces `1001`, `1003`, `1005`, `1007` | namespaces `1002`, `1004`, `1006`, `1008`      |
+| Daily purge          | Cron trigger, in the Worker                 | `23 3 * * *`                              | `23 3 * * *`                                   |
 
 The `workers.dev` address is off: the game is only served at its own domain.
 The identifiers the scripts read are in `scripts/operations/hosting.ts`. The
@@ -36,11 +36,13 @@ deploy does not create one. Recreating it, in a terminal set up as in _Worker
 secrets_, from `apps/server`:
 
 ```powershell
-pnpm exec wrangler d1 create melee-observability
+pnpm exec wrangler d1 create melee-observability-eu --jurisdiction eu
 ```
 
-(`melee-staging-observability` for staging). Expected: the new
-`database_id`. Put it in `wrangler.jsonc` in place of the old one, commit and
+(`melee-staging-observability-eu` for staging). Never without
+`--jurisdiction eu`: a jurisdiction is only set at creation, and
+`--location weur` is a hint that keeps nothing in the Union. Expected: the
+new `database_id`. Put it in `wrangler.jsonc` in place of the old one, commit and
 deploy: the deploy job applies every migration to the empty database before
 the Worker ships.
 
@@ -65,6 +67,76 @@ after with `wrangler d1 execute --remote`.
 
 `ADMIN_TOKEN` is optional, so a recreated Worker deploys without it and keeps
 `/admin` shut until it is set again (_Worker secrets_).
+
+## Where the data is
+
+Everything this repository stores sits in the European Union, by
+jurisdiction rather than by hint. Read on 2026-12-03 with
+`pnpm exec wrangler d1 info <name>` and the D1 API.
+
+| Store                                     | Where                                                 | How it is held there                                                                       |
+| ----------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| A room, a wall pairing                    | Durable Objects, jurisdiction `eu`                    | `durable-ports.ts` names every object through `.jurisdiction('eu')`, test `[jurisdiction]` |
+| Reports, live rooms                       | D1, jurisdiction `eu` (created in `EEUR`)             | created with `--jurisdiction eu`, which cannot be changed afterwards                       |
+| Request logs (Workers Logs)               | Cloudflare's core data centres, worldwide             | no Customer Metadata Boundary: an Enterprise feature this account does not have            |
+| Audience measurement (`C:/git/analytics`) | D1 `analytics` (`b2670059…`), `WEUR`, no jurisdiction | a location hint only; that repository's to move                                            |
+
+The local runtime (`wrangler dev`, the end-to-end journeys, the worker
+suite) implements no jurisdiction and refuses one, so those runs pass
+`DURABLE_OBJECT_JURISDICTION=none`; absent, the variable means `eu`, so a
+deploy leaves the Union only by saying so.
+
+The jurisdiction is its own id space: a room named `ABCD` in it is not the
+`ABCD` outside it. The first deploy carrying it — staging on 2026-12-03,
+production at its next deploy — leaves every room open at that moment
+unreachable; those expire on their own an hour later.
+
+The databases the move replaced are still on the account, untouched:
+`melee-observability` (`67578d39-7e76-4ba7-92c3-52ee46de2a22`) and
+`melee-staging-observability` (`f064adf3-8ebd-4d8c-9516-6812bb197208`), both
+`WEUR` with no jurisdiction. Production writes to its old one until its next
+deploy; after that, neither is bound and their reports are at most 30 days
+old. Deleting them is Adrien's call, from the dashboard or
+`pnpm exec wrangler d1 delete <name>`.
+
+Cloudflare, Inc. is a US company: its Data Processing Addendum, part of the
+self-serve terms, covers transfers out of the Union under the EU–US Data
+Privacy Framework, with the Standard Contractual Clauses as the fallback.
+
+## Retention on Cloudflare's side
+
+What the platform keeps beyond what this code deletes, read on 2026-12-03 on
+Cloudflare's documentation. The account is on **Workers Free**; a plan change
+rewrites this section and the `/legal` sentences that quote it.
+
+| What                         | Window                      | Source                                                                                   |
+| ---------------------------- | --------------------------- | ---------------------------------------------------------------------------------------- |
+| Workers Logs                 | 7 days                      | Cloudflare Observability pricing, in force since 2026-12-01 (3 days on Free before that) |
+| D1 Time Travel               | 7 days (30 on Workers Paid) | D1 docs, _Time Travel and backups_                                                       |
+| Durable Object point-in-time | 30 days                     | Durable Objects docs, _SQLite-backed storage_, PITR API                                  |
+
+**Workers Logs keep the whole request**, measured on a staging line: the URL
+with its query string (`$workers.event.request.url`), the headers
+(`cf-connecting-ip`, `user-agent`, `cf-ipcountry`) and Cloudflare's guess at
+the place (`cf.city`, `cf.postalCode`, `cf.latitude`, `cf.longitude`,
+`cf.asOrganization`). A plan change rewrites `legal.storage.logs`.
+
+**Nothing here is ever restored.** Reports are disposable and a room dies
+with its table, so no Time Travel or point-in-time restore is run, and none
+may bring back a row past its retention. A purged report therefore stays
+recoverable by Cloudflare's history for at most 7 more days, and a closed
+room's storage for at most 30: the documentation does not say whether
+`deleteAll()` also drops the object's history, so the 30 days are the
+ceiling to state.
+
+**The one-year retention of connection data does not apply.** French law
+(LCEN art. 6, décret 2021-1362) asks a host to keep who posted content for a
+year when that content is made available _to the public_. A table is
+reachable only by the people holding its code, holds what they type for at
+most an hour after its last screen leaves, and publishes nothing: it is a
+private exchange, not a publication. So Melee keeps no connection data of its
+own, and the 7 days of request logs are the platform's. Content anybody can
+read without a code (a shared, public deck) would reopen this.
 
 ## Worker secrets
 

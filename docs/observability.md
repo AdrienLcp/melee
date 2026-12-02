@@ -4,7 +4,7 @@ What the deployed game tells us about itself, and where to read it.
 
 | Source            | Holds                                                                              | Kept    | Read with                                     |
 | ----------------- | ---------------------------------------------------------------------------------- | ------- | --------------------------------------------- |
-| Workers Logs      | every request, and every `logger` line                                             | 3 days  | Cloudflare dashboard → Workers → melee → Logs |
+| Workers Logs      | every request, and every `logger` line                                             | 7 days  | Cloudflare dashboard → Workers → melee → Logs |
 | `reports` (D1)    | each screen's errors, the server's own, reported clips, reports sent from the menu | 30 days | `wrangler d1 execute` (below)                 |
 | `rooms_live` (D1) | one row per open room: game, phase, seats, walls                                   | 1 day   | written by every room as it changes           |
 
@@ -177,8 +177,8 @@ is not enabled on the account, so the bearer key stands in.
 
 ## Reading them in SQL
 
-The databases are `melee-observability` (production) and
-`melee-staging-observability` (staging), bound as `OBSERVABILITY`.
+The databases are `melee-observability-eu` (production) and
+`melee-staging-observability-eu` (staging), bound as `OBSERVABILITY`.
 `pnpm reports` (`scripts/operations/reports.ts`) runs the usual SELECTs
 through `wrangler d1 execute`, with the wrangler login on the machine:
 
@@ -262,7 +262,7 @@ moment before it ran — and that is written in its comment instead.
 (`roomLogFields`), `roundId` and `roundIndex` while the room holds a round —
 from its countdown to the end of its reveal, never in the lobby or on the
 final board — and `role` where a socket is known. One evening reads as one thread: filter on `code`, then on `roundId`.
-They are searchable in Workers Logs for three days; never put a nickname, an
+They are searchable in Workers Logs for seven days; never put a nickname, an
 answer, typed text or a raw frame in one (`logger.ts`).
 
 What a round and a hold write, each an `info` line beside the fields above:

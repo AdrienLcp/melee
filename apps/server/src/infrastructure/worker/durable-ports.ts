@@ -4,6 +4,7 @@ import type { RoomCode } from '@melee/protocol/identifiers'
 
 import { generateRoomCode } from '@melee/core/room/room-code'
 
+import { env as serverEnv } from '@/env'
 import type { RoomDoor, WallPairings } from '@/infrastructure/http/http-ports'
 import { newWallPairingCode, newWallSecret } from '@/infrastructure/ids'
 import { logger } from '@/infrastructure/logging/logger'
@@ -15,11 +16,35 @@ import { logger } from '@/infrastructure/logging/logger'
  */
 const MAX_CODE_ATTEMPTS = 20
 
-export const roomObjectFor = (code: RoomCode) =>
-  env.ROOMS.get(env.ROOMS.idFromName(code))
+/**
+ * Every object is created in the European Union and stores its state there
+ * alone: a room holds nicknames, answers and session ids. A jurisdiction is an
+ * id space of its own, so the same name outside it is a different object —
+ * which is why no call may reach a namespace except through here. The local
+ * runtime implements no jurisdiction, and runs with `none`.
+ */
+const inJurisdiction = <T extends Rpc.DurableObjectBranded | undefined>(
+  namespace: DurableObjectNamespace<T>
+): DurableObjectNamespace<T> =>
+  serverEnv.DURABLE_OBJECT_JURISDICTION === 'none'
+    ? namespace
+    : namespace.jurisdiction(serverEnv.DURABLE_OBJECT_JURISDICTION)
 
-const wallPairingObjectFor = (pairingCode: string) =>
-  env.WALL_PAIRINGS.get(env.WALL_PAIRINGS.idFromName(pairingCode))
+const rooms = () => inJurisdiction(env.ROOMS)
+
+const wallPairings = () => inJurisdiction(env.WALL_PAIRINGS)
+
+export const roomObjectFor = (code: RoomCode) => {
+  const namespace = rooms()
+
+  return namespace.get(namespace.idFromName(code))
+}
+
+const wallPairingObjectFor = (pairingCode: string) => {
+  const namespace = wallPairings()
+
+  return namespace.get(namespace.idFromName(pairingCode))
+}
 
 export const durableRoomDoor: RoomDoor = {
   isHostedWith: ({ code, hostToken }) =>

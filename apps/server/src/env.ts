@@ -6,6 +6,12 @@ const envSchema = z.object({
   /** Comma-separated. Only consulted when the browser is not behind the Vite dev proxy. */
   ALLOWED_ORIGINS: z.string().default('http://localhost:5273'),
   DEEZER_API_URL: z.url().default('https://api.deezer.com'),
+  /**
+   * Where every room and wall pairing is created. Absent means `eu`, so a
+   * deploy can only leave the Union by saying so; `none` is for the local
+   * runtime alone, which refuses a jurisdiction (`docs/operations/hosting.md`).
+   */
+  DURABLE_OBJECT_JURISDICTION: z.enum(['eu', 'none']).default('eu'),
   /** Set by the deploy job to the commit it ships. Absent from a checkout. */
   GIT_COMMIT: z.string().optional(),
   /** Set beside it: when that commit was made, in seconds since the epoch (`git log -1 --format=%ct`). */
