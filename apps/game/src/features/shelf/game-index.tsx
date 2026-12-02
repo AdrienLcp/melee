@@ -28,10 +28,9 @@ const spineStyle = (game: ShelfCard): React.CSSProperties => ({
 })
 
 /**
- * A link to every game's own page, each name beside a chip of its spine. The
- * shelf's spines tick a game rather than open its page, so this list is how a
- * reader — and a crawler — reaches the rules from the front door, and from one
- * game's page to the next.
+ * A link to every other game's own page, each name beside a chip of its
+ * spine: how a reader — and a crawler — goes from one game's rules to the
+ * next. The front door reaches each page from its spine's end instead.
  */
 export const GameIndex: React.FC<GameIndexProps> = ({ current, title }) => {
   const { locale } = useI18n()

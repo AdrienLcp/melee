@@ -1,5 +1,4 @@
 import { JoinWithCode } from '@/features/join/join-with-code'
-import { GameIndex } from '@/features/shelf/game-index'
 import { Main } from '@/presentation/components/main'
 import { RefusalNote } from '@/presentation/components/refusal-note'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
@@ -23,8 +22,8 @@ import './home-page.sass'
  * door — the code box for whoever was told four characters. Under it, rows of
  * line-ups a press opens a table on — the host's own, then the ones the app
  * ships — and the shelf, where a spine ticks a game for the host's door at its
- * foot, and at the page's foot a link to every game's own page, its rules. The
- * screens a room may add are in the menu.
+ * foot and its end links to the game's own page, its rules. The screens a room
+ * may add are in the menu.
  *
  * The host's door is under the shelf rather than across the masthead: a press
  * at the top acting on ticks a screen and a half below read as a press of its
@@ -74,8 +73,6 @@ export const HomePage: React.FC = () => {
         isDisabled={createRoom.isOpeningAny}
         ticks={ticks}
       />
-
-      <GameIndex title={translate('home.everyGame')} />
 
       <VisuallyHidden>
         <p role='status'>

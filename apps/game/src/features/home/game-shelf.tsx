@@ -1,8 +1,12 @@
 import type React from 'react'
-import { ToggleButton as SpineToggle } from 'react-aria-components'
+import {
+  Link as RulesLink,
+  ToggleButton as SpineToggle
+} from 'react-aria-components'
 
 import type { ShelvedGame } from '@melee/protocol/game'
 
+import { isShelfCard } from '@melee/core/room/shelf-cards'
 import {
   familyGames,
   gamesOfFamily,
@@ -11,10 +15,11 @@ import {
   shelfFamilies
 } from '@melee/core/room/shelf-families'
 
+import { gameHomePathFor } from '@/infrastructure/router/navigation'
 import { Button } from '@/presentation/components/button'
-import { CheckIcon, GameIcon } from '@/presentation/components/icons'
+import { CheckIcon, GameIcon, RulesIcon } from '@/presentation/components/icons'
 import { ToggleButton } from '@/presentation/components/toggle-button'
-import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import { gameNameKey, gameTaglineKey } from '@/presentation/i18n/translation'
 
 import type { ShelfTicks } from './use-shelf-ticks'
@@ -49,8 +54,8 @@ const firstShelfIndexOf = (family: ShelfFamily): number =>
  * the next press landing on another game.
  *
  * A spine is a toggle and not a link to the game's own page: that page is for
- * the visitor arriving from a search or a group chat, and the list of every
- * game's rules under the shelf is what links to it.
+ * the visitor arriving from a search or a group chat, and the link to it — its
+ * rules — stands at the spine's end, beside the toggle and never inside it.
  */
 export const GameShelf: React.FC<GameShelfProps> = ({
   door,
@@ -189,7 +194,13 @@ type ShelfSpineProps = {
 /**
  * One game's spine. react-aria's `ToggleButton` rather than the design-system
  * one: a spine is a piece of the box with two lines on it, not a control with a
- * label.
+ * label — and react-aria's `Link` for its end, a strip of that piece rather
+ * than a link shaped like a control.
+ *
+ * A game with a page of its own has its rules at the spine's end: a link laid
+ * over the box's last strip, a sibling of the toggle because a link inside a
+ * button is neither, and as tall as the spine so a thumb aiming at it never
+ * ticks the game instead. A format has no page, and its spine runs to the end.
  */
 const ShelfSpine: React.FC<ShelfSpineProps> = ({
   game,
@@ -198,29 +209,48 @@ const ShelfSpine: React.FC<ShelfSpineProps> = ({
   onChange,
   shelfIndex
 }) => {
+  const { locale } = useI18n()
   const translate = useTranslate()
+  const name = translate(gameNameKey(game))
 
   return (
-    <li style={{ '--shelf-index': shelfIndex }}>
+    <li
+      className='spine-slot'
+      data-has-rules={isShelfCard(game) || undefined}
+      data-ticked={isTicked || undefined}
+      style={{
+        '--shelf-index': shelfIndex,
+        '--spine': `var(--spine-${game})`,
+        '--spine-ink': `var(--on-spine-${game})`
+      }}
+    >
       <SpineToggle
         className='spine'
         isDisabled={isDisabled}
         isSelected={isTicked}
         onChange={onChange}
-        style={{
-          '--spine': `var(--spine-${game})`,
-          '--spine-ink': `var(--on-spine-${game})`
-        }}
       >
         <span aria-hidden='true' className='tick'>
           <CheckIcon />
         </span>
         <span className='name'>
           <GameIcon game={game} />
-          {translate(gameNameKey(game))}
+          {name}
         </span>
         <span className='tagline'>{translate(gameTaglineKey(game))}</span>
       </SpineToggle>
+      {isShelfCard(game) && (
+        <RulesLink
+          aria-label={translate('home.rulesOf', { game: name })}
+          className='spine-rules'
+          href={gameHomePathFor({ game, locale })}
+        >
+          <RulesIcon />
+          <span aria-hidden='true' className='rules-word'>
+            {translate('home.rules')}
+          </span>
+        </RulesLink>
+      )}
     </li>
   )
 }

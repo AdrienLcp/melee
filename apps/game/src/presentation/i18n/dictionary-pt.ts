@@ -1054,7 +1054,6 @@ const PORTUGUESE = defineDictionary({
   home: {
     /** The press that ticks every game of one family, or unticks them once all are. */
     allOfFamily: 'Tudo',
-    everyGame: 'As regras de cada jogo',
     /** The rows the shelf groups its games into. */
     families: {
       culture: 'Cultura',
@@ -1083,6 +1082,8 @@ const PORTUGUESE = defineDictionary({
       })
     },
     resume: 'Voltar à mesa',
+    rules: 'Regras',
+    rulesOf: 'Regras de {game}',
     /** A ticket's star, pressed when the line-up is saved, which leads the row. */
     saveLineUp: 'Guardar «{name}»',
     shelf: 'Ou os teus próprios jogos',

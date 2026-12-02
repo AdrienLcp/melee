@@ -5,6 +5,7 @@ import {
   ArrowUpDown,
   BellRing,
   Bookmark,
+  BookOpen,
   Brain,
   Bug,
   Building2,
@@ -120,6 +121,7 @@ export const MergeIcon = inFamily(Merge)
 export const MinusIcon = inFamily(Minus)
 export const MoreIcon = inFamily(Ellipsis)
 export const MoveIcon = inFamily(ArrowRightLeft)
+export const RulesIcon = inFamily(BookOpen)
 export const ReloadIcon = inFamily(RotateCw)
 export const OfflineIcon = inFamily(WifiOff)
 export const PanelFoldIcon = inFamily(PanelRightClose)

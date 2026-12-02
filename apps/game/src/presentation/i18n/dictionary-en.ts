@@ -1013,8 +1013,6 @@ export const EN_DICTIONARY = defineDictionary({
   home: {
     /** The press that ticks every game of one family, or unticks them once all are. */
     allOfFamily: 'All',
-    /** Over the links to every game’s own page, at the foot of the front door. */
-    everyGame: 'The rules of every game',
     /** The rows the shelf groups its games into. */
     families: {
       culture: 'Culture',
@@ -1041,6 +1039,10 @@ export const EN_DICTIONARY = defineDictionary({
       })
     },
     resume: 'Back to table',
+    /** On a spine's end, the link to that game's own page and its rules. */
+    rules: 'Rules',
+    /** The same link said in full, the spine's game named. */
+    rulesOf: 'Rules of {game}',
     /** A ticket's star, pressed when the line-up is saved, which leads the row. */
     saveLineUp: 'Save “{name}”',
     shelf: 'Or your own games',

@@ -968,7 +968,6 @@ export const FR_DICTIONARY = defineDictionary({
   },
   home: {
     allOfFamily: 'Tout',
-    everyGame: 'Les règles de chaque jeu',
     families: {
       culture: 'Culture',
       instinct: 'Instinct',
@@ -992,6 +991,8 @@ export const FR_DICTIONARY = defineDictionary({
       })
     },
     resume: 'Reprendre la table',
+    rules: 'Règles',
+    rulesOf: 'Règles du jeu {game}',
     saveLineUp: 'Enregistrer « {name} »',
     shelf: 'Ou tes jeux à toi',
     tickAll: 'Tout cocher',

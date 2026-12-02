@@ -72,8 +72,18 @@
       margin: 0
       padding: 0
 
-      > li
-        @include piece.shelved(var(--shelf-index))
+    // A game with a page of its own stands as two pieces of one box: the
+    // spine that ticks it, and a narrow end that opens its rules, each lifting
+    // on its own so neither press reads as the other's.
+    .spine-slot
+      @include piece.shelved(var(--shelf-index))
+
+      display: grid
+      gap: 0.25rem
+      grid-template-columns: minmax(0, 1fr)
+
+      &[data-has-rules]
+        grid-template-columns: minmax(0, 1fr) 3.5rem
 
     .spine
       @include piece.piece(var(--radius-s))
@@ -165,3 +175,42 @@
         cursor: not-allowed
         filter: saturate(0.25)
         opacity: 0.5
+
+    .spine-rules
+      @include piece.piece(var(--radius-s), $nubs: false)
+      @include piece.pressable
+      @include focus.ring
+
+      align-content: center
+      background: var(--spine)
+      color: var(--spine-ink)
+      display: grid
+      gap: 0.125rem
+      justify-items: center
+      min-height: max(3.75rem, var(--target))
+      padding: var(--space-2xs) 0.125rem
+      text-decoration: none
+      transition: background-color var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out), color var(--transition-fast, 0s) var(--ease-out), transform var(--transition-fast, 0s) var(--ease-out)
+      -webkit-tap-highlight-color: transparent
+
+      > svg
+        height: 1.25rem
+        width: 1.25rem
+
+      .rules-word
+        @include typography.tagline
+
+        font-size: var(--text-2xs)
+        max-width: 100%
+        overflow-wrap: anywhere
+        text-align: center
+
+      // Sits back with its spine once another game is ticked.
+      &:is([data-any-ticked] .spine-slot:not([data-ticked]) *)
+        background: var(--socket)
+        box-shadow: var(--shadow-recess)
+        color: var(--socket-ink)
+
+      // Pulled forward with its spine, the box's end lifted as one piece.
+      &:is(.spine-slot[data-ticked] *):not([data-pressed], [data-hovered])
+        transform: translateY(calc(var(--edge) * -1))
