@@ -55,17 +55,17 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     blindtest: {
       description:
-        'A blind test for the whole table: one screen plays the track, everyone buzzes from their own. First to name title and artist scores. No install, no account.',
+        'A blind test for the whole table: one screen plays the track, everyone buzzes from their own. First to name title and artist wins. No install, no account.',
       title: 'Blind test — Mêlée'
     },
     buzzer: {
       description:
-        'An online buzzer for the whole table: bring the charade or the paper quiz, and the server stamps every buzz to settle who was first. No install, no account.',
+        'An online buzzer for the whole table: bring the charade or the paper quiz, and the server stamps every buzz to say who was first. No install, no account.',
       title: 'Buzzer — Mêlée'
     },
     challenge: {
       description:
-        'Challenges played at the table, away from the screens: the big screen shows the challenge, the host names the top three, and the points go into the standings.',
+        'Challenges played at the table, away from the screens: the big screen shows the challenge, the host names the top three, and the points join the standings.',
       title: 'Challenge — Mêlée'
     },
     credits: {
