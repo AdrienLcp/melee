@@ -20,6 +20,9 @@ const emojisOf = (rebus: string): string[] =>
 
 const REBUSES = bankedRebusQuestions()
 
+/** Easy rebuses each language holds, enough for a table of children to play an evening on. */
+const EASY_FLOOR = 55
+
 const PORTUGUESE_ASKS = new Set([
   'Que filme?',
   'Que expressão?',
@@ -41,6 +44,17 @@ describe('the rebus rubric', () => {
         .map(({ id }) => id)
     ).toEqual([])
   })
+
+  it.each(['fr', 'en', 'pt'] as const)(
+    '[rebus] holds fifty-five easy rebuses in %s',
+    (language) => {
+      expect(
+        REBUSES.filter(
+          (rebus) => rebus.language === language && rebus.isWellKnown
+        ).length
+      ).toBeGreaterThanOrEqual(EASY_FLOOR)
+    }
+  )
 
   it('[rebus] writes every rebus in emojis every phone at the table draws', () => {
     const unreadable = REBUSES.flatMap(({ id, rebus }) =>

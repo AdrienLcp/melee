@@ -334,7 +334,8 @@ export const QUANTITY_NAMES_KNOWN_TO_CHILDREN: Record<
     'mont Fuji',
     'Etna',
     'Vésuve',
-    'Mont Ventoux'
+    'Mont Ventoux',
+    'Piton de la Fournaise'
   ],
   'height.building': [
     'tour Eiffel',
@@ -350,7 +351,10 @@ export const QUANTITY_NAMES_KNOWN_TO_CHILDREN: Record<
     'Garonne',
     'Rhin',
     'Nil',
-    'Amazone'
+    'Amazone',
+    'Mississippi',
+    'Danube',
+    'Tamise'
   ],
   'population.city': [
     'Paris',
@@ -368,7 +372,17 @@ export const QUANTITY_NAMES_KNOWN_TO_CHILDREN: Record<
     'Tokyo',
     'Rome',
     'Madrid',
-    'Berlin'
+    'Berlin',
+    'Barcelone',
+    'Lisbonne',
+    'Bruxelles',
+    'Moscou',
+    'Pékin',
+    'Rio de Janeiro',
+    'Sydney',
+    'Le Caire',
+    'Montréal',
+    'Los Angeles'
   ],
   'population.country': COUNTRIES_A_CHILD_PICTURES,
   'population.department': [],

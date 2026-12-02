@@ -364,6 +364,14 @@ one part.
 
 ### Improvements
 
+- `[Server]` **A table of children plays a whole evening of _Plus ou
+  moins_ and of rebuses.** A French child's table now ranks 40 to 45 rounds
+  of pairs it knows before a row it does not, where it ranked 32 to 38, and
+  a table with no country 36 to 41: the Mississippi, the Danube, the Thames,
+  the Piton de la Fournaise and ten world cities joined the names a child of
+  eight compares. A Portuguese table of children gets 59 easy rebuses
+  instead of 47, an English one 56 instead of 53.
+
 - `[Server]` **A table of children plays a whole evening of the timeline
   and of five clues on what it knows.** The timeline holds 146 events a
   child of eight has heard of instead of 66 — tales and children's books,

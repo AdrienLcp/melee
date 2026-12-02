@@ -93,6 +93,20 @@ _Plus ou moins_ — set on its page, and the whole line-up's from one strip.
    test pins twenty. Five clues holds 41 to 43 easy films, characters and
    animals at every table, the new animals pictured but the rhinoceros,
    whose Commons file carries a licence the build refuses.
+   _Plus ou moins_ came next: a French child's table already ranked 32 to
+   38 rounds of pairs before a row it did not know, but held France on one
+   side for only 11 to 13. Twenty more French towns pushed that side to 22
+   to 25 — and turned rounds 9 to 22 into _Avignon against Le Mans_, which no
+   child ranks by reasoning, so they were taken back out: past the French
+   side, China against Japan is the better round. The child's names grew
+   instead by the Mississippi, the Danube, the Thames, the Piton de la
+   Fournaise and ten world cities, all drawn from the rows famous at a
+   French table (a test now says so): 40 to 45 rounds a child can rank at a
+   French table, 36 to 41 at a table with no country, pinned at thirty. The
+   Portuguese rebuses rose from 47 easy rows to 59 — eight medium ones a
+   child does solve (old cartoons, superheroes, a nursery song) and four
+   new Pixar, Disney and preschool titles — and English from 53 to 56; each
+   language is pinned at fifty-five.
 
 ## Turned down
 

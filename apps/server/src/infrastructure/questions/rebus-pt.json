@@ -305,7 +305,7 @@
     "kind": "film",
     "note": "Wolfgang Reitherman, 1970.",
     "rebus": "🎩🐱🎹",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["Kung Fu Panda", "Panda do Kung Fu"],
@@ -355,7 +355,7 @@
     "kind": "film",
     "note": "Andrew Stanton, 2008.",
     "rebus": "🤖🌱🗑️",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": [],
@@ -365,7 +365,7 @@
     "kind": "film",
     "note": "Robert Stevenson, 1964.",
     "rebus": "☂️👩💨",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": [],
@@ -375,7 +375,7 @@
     "kind": "film",
     "note": "Tim Burton, 1989.",
     "rebus": "🦇👨",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["E.T.", "ET", "E.T. O Extraterrestre"],
@@ -443,7 +443,7 @@
     "kind": "film",
     "note": "Joe Johnston, 1995.",
     "rebus": "🎲🦏🐘🌴",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["Puss in Boots", "Gato das Botas"],
@@ -463,7 +463,7 @@
     "kind": "film",
     "note": "Clyde Geronimi, Wilfred Jackson e Hamilton Luske, 1951.",
     "rebus": "👧🐇🎩🍄",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["Charlie and the Chocolate Factory", "A Fábrica de Chocolate"],
@@ -473,7 +473,7 @@
     "kind": "film",
     "note": "Tim Burton, 2005.",
     "rebus": "👦🏭🍫🎫",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": ["Despicable Me", "Gru", "Gru O Maldisposto"],
@@ -483,6 +483,40 @@
     "kind": "film",
     "note": "Pierre Coffin e Chris Renaud, 2010.",
     "rebus": "👨‍🦲😠🍌🌙",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Tangled", "Rapunzel"],
+    "answer": "Entrelaçados",
+    "decoys": [
+      "Frozen: O Reino do Gelo",
+      "Brave - Indomável",
+      "A Princesa e o Sapo"
+    ],
+    "id": "rebus-pt-entrelacados",
+    "kind": "film",
+    "note": "Nathan Greno e Byron Howard, 2010.",
+    "rebus": "👸💇‍♀️🗼🍳",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Inside Out", "Divertida Mente"],
+    "answer": "Divertida-Mente",
+    "decoys": ["Up - Altamente!", "Coco", "Soul"],
+    "id": "rebus-pt-divertida-mente",
+    "kind": "film",
+    "note": "Pete Docter, 2015.",
+    "rebus": "🧠😀😢😡",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["The Incredibles", "Os Incríveis", "Os Super-Heróis"],
+    "answer": "The Incredibles: Os Super-Heróis",
+    "decoys": ["Big Hero 6: Os Novos Heróis", "Megamente", "Homem-Aranha"],
+    "id": "rebus-pt-the-incredibles-os-super-herois",
+    "kind": "film",
+    "note": "Brad Bird, 2004.",
+    "rebus": "🦸‍♂️👨‍👩‍👧‍👦",
     "tier": "easy"
   },
   {
@@ -880,6 +914,16 @@
     "tier": "easy"
   },
   {
+    "accepted": ["Porquinha Peppa", "Peppa"],
+    "answer": "Peppa Pig",
+    "decoys": ["Bluey", "Patrulha Pata", "Masha e o Urso"],
+    "id": "rebus-pt-peppa-pig",
+    "kind": "series",
+    "note": "Neville Astley e Mark Baker (Channel 5), 2004.",
+    "rebus": "🐷👧💦",
+    "tier": "easy"
+  },
+  {
     "accepted": ["Morangos com Acucar", "Morangos"],
     "answer": "Morangos com Açúcar",
     "decoys": ["Floribella", "Rebelde Way", "Uma Aventura"],
@@ -1237,7 +1281,7 @@
     "kind": "song",
     "note": "Manuela Bravo, 1979.",
     "rebus": "🎈⬆️⬆️",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": [],

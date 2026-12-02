@@ -37,7 +37,7 @@
     "kind": "film",
     "note": "Chris Columbus, 1990.",
     "rebus": "🏠😱👦",
-    "tier": "medium"
+    "tier": "easy"
   },
   {
     "accepted": [],
@@ -729,6 +729,26 @@
     "kind": "film",
     "note": "Clyde Geronimi, Wilfred Jackson and Hamilton Luske, 1951.",
     "rebus": "👧🐇🎩🍵",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Madagascar",
+    "decoys": ["The Wild", "Over the Hedge", "Ice Age"],
+    "id": "rebus-en-madagascar",
+    "kind": "film",
+    "note": "Eric Darnell and Tom McGrath, 2005.",
+    "rebus": "🦁🦓🦒🦛🏝️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Rapunzel"],
+    "answer": "Tangled",
+    "decoys": ["Frozen", "Brave", "The Princess and the Frog"],
+    "id": "rebus-en-tangled",
+    "kind": "film",
+    "note": "Nathan Greno and Byron Howard, 2010.",
+    "rebus": "👸💇‍♀️🗼🍳",
     "tier": "easy"
   },
   {

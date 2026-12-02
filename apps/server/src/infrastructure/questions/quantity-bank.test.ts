@@ -13,7 +13,8 @@ import { FAMOUS_IN_PORTUGAL } from './famous-in-portugal'
 import {
   FAMOUS_QUANTITY_NAMES,
   isFamousQuantity,
-  isKnownToChildren
+  isKnownToChildren,
+  QUANTITY_NAMES_KNOWN_TO_CHILDREN
 } from './famous-quantities'
 import priceBank from './price-bank.json' with { type: 'json' }
 import {
@@ -33,8 +34,12 @@ import bank from './quantity-bank.json' with { type: 'json' }
 /** Four evenings of twenty rounds, which a level dealt from one tier alone must last. */
 const TIER_FLOOR = 80
 
-/** Rounds of pairs a child can rank a table must get at easy; a French child's rows deal thirty-two to thirty-eight. */
-const CHILD_PAIR_ROUNDS = 24
+/**
+ * Rounds of pairs a child can rank a table must get at easy, which a French
+ * table plays forty to forty-five of and a table with no country thirty-six
+ * to forty-one (measured over forty evenings each).
+ */
+const CHILD_PAIR_ROUNDS = 30
 
 /** France's thirteen metropolitan regions and its five overseas ones. */
 const FRENCH_REGIONS = 18
@@ -230,11 +235,11 @@ describe('the quantity bank', () => {
     ).toEqual([])
   })
 
-  // A French child's rows hold a French side for eleven to thirteen rounds
-  // (measured over a thousand evenings), and a pair a child can rank comes
+  // A French child's rows hold a French side for thirteen to sixteen rounds
+  // (measured over forty evenings), and a pair a child can rank comes
   // before a French one nobody at the table could.
   it.each([
-    { homeCountry: 'FRA', rounds: 8 },
+    { homeCountry: 'FRA', rounds: 12 },
     { homeCountry: 'PRT', rounds: 48 }
   ] as const)(
     '[difficulty] holds $homeCountry on one side of every pair at easy, never a near tie',
@@ -262,8 +267,28 @@ describe('the quantity bank', () => {
     }
   )
 
+  it('[higherlower] picks every name a child knows from the rows famous at a French table', () => {
+    const unknown = WIKIDATA_QUANTITY_FAMILIES.flatMap((family) =>
+      QUANTITY_NAMES_KNOWN_TO_CHILDREN[family].filter((fr) => {
+        const row = bankedRow({ family, fr })
+
+        return (
+          row === undefined ||
+          !isFamousQuantity({
+            country: 'FRA',
+            entity: row.entity,
+            family,
+            names: row.names
+          })
+        )
+      })
+    )
+
+    expect(unknown).toEqual([])
+  })
+
   it.each(['FRA', null] as const)(
-    '[difficulty] deals a table of children of %s two dozen pairs a child can rank before any other',
+    '[higherlower] deals a table of children of %s thirty pairs a child can rank before any other',
     (homeCountry) => {
       const playedIds = new Set<string>()
 
