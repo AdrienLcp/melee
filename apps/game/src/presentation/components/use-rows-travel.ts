@@ -167,7 +167,10 @@ const timingOf = ({
   pace: TravelPace
 }): KeyframeAnimationOptions => {
   const style = getComputedStyle(list)
+  // The spring a Motion glide runs on, so a row travelling settles the way a
+  // chosen stamp does rather than easing to a stop.
   const easing =
+    style.getPropertyValue('--ease-glide').trim() ||
     style.getPropertyValue('--ease-out').trim() ||
     'cubic-bezier(0.16, 1, 0.3, 1)'
 

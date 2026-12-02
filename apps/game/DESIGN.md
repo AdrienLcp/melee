@@ -2003,7 +2003,10 @@ under `LazyMotion`, the engine loaded off the entry chunk) on a spring from
 `presentation/motion/springs.ts`: `glide` for a piece travelling to its next
 place, `land` for one arriving. A spring keeps its velocity when a second
 press retargets it, where an eased transition restarts from rest; its `bounce`
-is a settle past the mark, never a ball.
+is a settle past the mark, never a ball. The same two springs are CSS easings,
+`--ease-glide` and `--ease-land`, sampled as `linear()` (`springs.test.ts`
+holds them equal) and played over the duration tokens: the travelling rows
+(`useRowsTravel`) glide on the one, a seat set down lands on the other.
 
 **The player's round is never held up by motion.** A question and its choices
 are on screen at their first frame; what follows a press — the payout, the
@@ -2090,7 +2093,7 @@ verdict, the standings — may take its time.
   door, the home page's resume link, the invite page's not-found, a spinner
   (under its turn), and on the host's setup a hint, a status, the board's
   value, the line-up's stamp and the held note. A seat joining
-  a roster or a tray is set down from above (`page-enter` from `0 -40%` and 1.08, `slow`) — on the
+  a roster or a tray is set down from above (`page-enter` from `0 -40%` and 1.08, `slow` on `--ease-land`) — on the
   Players tab too, the first seat included, in the lobby only: a row the
   ranking moves would replay it. The Players tab's count is stamped on
   (`tick-stamp`, `fast`). The reconnecting pill rises a beat late (`slow` ×
@@ -2165,7 +2168,7 @@ verdict, the standings — may take its time.
   draws the total as is.
 - **The standings moving** — after the strike (`slow` × 3 of delay, time to
   read the podium first), a seat that changed places travels from its old row
-  on `slow` × 1.5 (`standing-moves`,
+  on `slow` × 1.5 and `--ease-glide` (`standing-moves`,
   `scoreboard.sass`); a climber passes over the rows it overtakes. The order
   before the reveal is the screen's memory (`useStandingBeforeTheReveal`), so
   a reload on a reveal draws the board in place. One column only. Team trays

@@ -364,6 +364,16 @@ one part.
 
 ### Improvements
 
+- `[Server]` **A table of children plays a whole evening of the timeline
+  and of five clues on what it knows.** The timeline holds 146 events a
+  child of eight has heard of instead of 66 — tales and children's books,
+  Disney and Pixar, dinosaurs, inventions and the oldest dates a child
+  knows — and an easy round keeps the rare old dates for the rounds that
+  need them, so a child's table plays 21 to 26 rounds before the first
+  adult event, where it played 5 to 11. Five clues deals at least forty easy
+  films, characters and animals at every table, where it held 19, 23
+  and 24.
+
 - `[Game]` **One word for each thing on screen, in all three languages.**
   The shared screen is _le grand écran_ / _the big screen_ / _o ecrã
   grande_ everywhere, where it had five names in French; the console's
@@ -377,7 +387,10 @@ one part.
   paid it, ending before the rows travel. A strip's chosen stamp travels to
   the next choice on a spring that a second press bends instead of
   restarting. Both run on Motion, loaded off the entry chunk; the player's
-  question and choices still land on their first frame.
+  question and choices still land on their first frame. The same springs,
+  as CSS `linear()` easings, carry the rows that travel — the standings
+  passing each other, the running order reordered — and set a seat down in
+  the lobby with a settle.
 
 - `[Server]` **A full table answering at once costs each screen three views,
   not twenty-four.** A change landing within 60 ms of the last send waits
