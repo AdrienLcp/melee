@@ -97,6 +97,16 @@ const testConfig = ({
       name: 'ROOM_CREATION_LIMITER',
       namespace_id: '1001',
       simple: { limit: 1000, period: 60 }
+    },
+    {
+      name: 'ROOM_LOOKUP_LIMITER',
+      namespace_id: '1013',
+      simple: { limit: 1000, period: 60 }
+    },
+    {
+      name: 'ROOM_SOCKET_LIMITER',
+      namespace_id: '1015',
+      simple: { limit: 1000, period: 60 }
     }
   ]
 })

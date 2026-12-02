@@ -1,5 +1,5 @@
 import { zValidator } from '@hono/zod-validator'
-import type { Hono } from 'hono'
+import type { Hono, MiddlewareHandler } from 'hono'
 import { z } from 'zod'
 
 import {
@@ -27,19 +27,23 @@ const reportGone: ApiErrorResponse = {
 /**
  * What `/admin` reads: the rooms open now and the reports kept. Every route
  * sits behind `requireAdminToken`, registered first so no handler runs for a
- * request without the key.
+ * request without the key — and behind its own limit before that, so a wrong
+ * key is counted like a right one.
  */
 export const registerAdminRoutes = ({
   adminToken,
   app,
+  limitAdmin,
   reports
 }: {
   /** `ADMIN_TOKEN`, a Worker secret; `null` keeps every admin route answering 404. */
   adminToken: string | null
   app: Hono
+  /** Counted per address, apart from every other route's allowance. */
+  limitAdmin: MiddlewareHandler
   reports: ReportStore
 }): void => {
-  app.use(`${API_PREFIX}/admin/*`, requireAdminToken(adminToken))
+  app.use(`${API_PREFIX}/admin/*`, limitAdmin, requireAdminToken(adminToken))
 
   app.get(API_ROUTES.adminRooms, async (context) => {
     const now = nowMs()

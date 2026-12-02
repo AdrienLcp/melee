@@ -11,9 +11,8 @@ import {
 } from '@/infrastructure/http/hashed-asset'
 import { createHttpApp } from '@/infrastructure/http/http-app'
 import {
-  limitReportsPerAddressWith,
-  limitRoomCreationWith,
-  limitSoundChecksWith
+  addressLimitsWith,
+  limitRoomSocketsWith
 } from '@/infrastructure/http/rate-limit'
 import { registerHttpRoutes } from '@/infrastructure/http/routes'
 import {
@@ -49,23 +48,35 @@ registerHttpRoutes({
   adminToken: serverEnv.ADMIN_TOKEN ?? null,
   app,
   bugReportLimiter: env.BUG_REPORT_LIMITER,
-  limitBugReports: limitReportsPerAddressWith(env.BUG_REPORT_ADDRESS_LIMITER),
-  limitErrorReports: limitReportsPerAddressWith(env.REPORT_ADDRESS_LIMITER),
-  limitRoomCreation: limitRoomCreationWith(env.ROOM_CREATION_LIMITER),
-  limitSoundChecks: limitSoundChecksWith(env.SOUND_CHECK_LIMITER),
+  limits: addressLimitsWith({
+    adminRequests: env.ADMIN_LIMITER,
+    bugReports: env.BUG_REPORT_ADDRESS_LIMITER,
+    catalogueReads: env.CATALOGUE_LIMITER,
+    errorReports: env.REPORT_ADDRESS_LIMITER,
+    mcpCalls: env.MCP_LIMITER,
+    roomCreation: env.ROOM_CREATION_LIMITER,
+    roomLookups: env.ROOM_LOOKUP_LIMITER,
+    soundChecks: env.SOUND_CHECK_LIMITER,
+    wallPairings: env.WALL_PAIRING_LIMITER,
+    wallPolls: env.WALL_POLL_LIMITER
+  }),
   reportLimiter: env.REPORT_LIMITER,
   reports,
   rooms: durableRoomDoor,
   walls: durableWallPairings
 })
 
-app.get(ROOM_SOCKET_ROUTE, async (context) => {
-  const code = normalizeRoomCode(context.req.param('code'))
+app.get(
+  ROOM_SOCKET_ROUTE,
+  limitRoomSocketsWith(env.ROOM_SOCKET_LIMITER),
+  async (context) => {
+    const code = normalizeRoomCode(context.req.param('code'))
 
-  return code === null
-    ? context.text('No room behind this address', 404)
-    : await roomObjectFor(code).fetch(context.req.raw)
-})
+    return code === null
+      ? context.text('No room behind this address', 404)
+      : await roomObjectFor(code).fetch(context.req.raw)
+  }
+)
 
 const readAsset = async (url: URL, path: string): Promise<string | null> => {
   const response = await env.ASSETS.fetch(new URL(path, url))

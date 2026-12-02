@@ -1,4 +1,4 @@
-import type { MiddlewareHandler } from 'hono'
+import type { Context, MiddlewareHandler } from 'hono'
 
 import type { ApiErrorResponse } from '@melee/protocol/http'
 
@@ -51,6 +51,20 @@ export const reportLimitKey = ({
 }): string =>
   roomCode === null ? `address:${limitedAddress(address)}` : `room:${roomCode}`
 
+const isWithinAllowance = async ({
+  context,
+  limiter
+}: {
+  context: Context
+  limiter: RateLimiter
+}): Promise<boolean> => {
+  const { success } = await limiter.limit({
+    key: limitedAddress(context.req.header('CF-Connecting-IP'))
+  })
+
+  return success
+}
+
 /**
  * The platform's counter rather than one process's: an isolate holds nothing
  * between two requests. Its window is a minute at most, so each limit is set
@@ -65,54 +79,74 @@ const limitPerAddressWith =
     refusal: ApiErrorResponse
   }): MiddlewareHandler =>
   async (context, next) => {
-    const { success } = await limiter.limit({
-      key: limitedAddress(context.req.header('CF-Connecting-IP'))
-    })
-
-    if (!success) {
+    if (!(await isWithinAllowance({ context, limiter }))) {
       return context.json(refusal, 429)
     }
 
     await next()
   }
 
-export const limitRoomCreationWith = (
-  limiter: RateLimiter
-): MiddlewareHandler =>
-  limitPerAddressWith({
-    limiter,
-    refusal: {
-      code: 'rate_limited',
-      message: 'Too many rooms created from this address'
-    }
-  })
+const ADDRESS_REFUSALS = {
+  adminRequests: 'Too many admin requests from this address',
+  bugReports: 'Too many reports from this address',
+  catalogueReads: 'Too many catalogue searches from this address',
+  errorReports: 'Too many reports from this address',
+  mcpCalls: 'Too many assistant calls from this address',
+  roomCreation: 'Too many rooms created from this address',
+  roomLookups: 'Too many room lookups from this address',
+  soundChecks: 'Too many sound checks from this address',
+  wallPairings: 'Too many screen pairings from this address',
+  wallPolls: 'Too many screen code checks from this address'
+} as const
+
+/** Every HTTP route counted per address, each against a limiter of its own. */
+export type AddressLimitedRoute = keyof typeof ADDRESS_REFUSALS
+
+export type AddressLimits = Record<AddressLimitedRoute, MiddlewareHandler>
 
 /**
- * Counted before the body is read: the report routes' own keys come from the
- * report's room code, which the sender writes, so one address sending a
- * different code each time was never counted twice. Each route takes its own
- * limiter, so a table whose screens loop on a crash still sends a bug report.
+ * One limiter per route, so a table spending one allowance never spends
+ * another's: screens looping on a crash still send a bug report, and a wall
+ * polling for its code never stops the host from opening the room. The report
+ * routes are counted before the body is read, because their own keys come
+ * from the room code the sender writes.
  */
-export const limitReportsPerAddressWith = (
-  limiter: RateLimiter
-): MiddlewareHandler =>
-  limitPerAddressWith({
-    limiter,
-    refusal: {
-      code: 'rate_limited',
-      message: 'Too many reports from this address'
-    }
-  })
+export const addressLimitsWith = (
+  limiters: Record<AddressLimitedRoute, RateLimiter>
+): AddressLimits => {
+  const limitFor = (route: AddressLimitedRoute): MiddlewareHandler =>
+    limitPerAddressWith({
+      limiter: limiters[route],
+      refusal: { code: 'rate_limited', message: ADDRESS_REFUSALS[route] }
+    })
 
-/** Each check spends a Deezer request, so a held-down press cannot drain the quota. */
-export const limitSoundChecksWith = (limiter: RateLimiter): MiddlewareHandler =>
-  limitPerAddressWith({
-    limiter,
-    refusal: {
-      code: 'rate_limited',
-      message: 'Too many sound checks from this address'
+  return {
+    adminRequests: limitFor('adminRequests'),
+    bugReports: limitFor('bugReports'),
+    catalogueReads: limitFor('catalogueReads'),
+    errorReports: limitFor('errorReports'),
+    mcpCalls: limitFor('mcpCalls'),
+    roomCreation: limitFor('roomCreation'),
+    roomLookups: limitFor('roomLookups'),
+    soundChecks: limitFor('soundChecks'),
+    wallPairings: limitFor('wallPairings'),
+    wallPolls: limitFor('wallPolls')
+  }
+}
+
+/**
+ * Refused with a bare 429 before the room's Durable Object is asked: every
+ * upgrade wakes one, and a code that names no room wakes one too.
+ */
+export const limitRoomSocketsWith =
+  (limiter: RateLimiter): MiddlewareHandler =>
+  async (context, next) => {
+    if (!(await isWithinAllowance({ context, limiter }))) {
+      return context.text('Too many connections from this address', 429)
     }
-  })
+
+    await next()
+  }
 
 /**
  * A sent report is counted per screen as near as the server can tell one

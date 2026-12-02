@@ -180,6 +180,16 @@ one part.
 
 ### Fixes
 
+- `[Server]` **Every route is counted per address.** Checking a room code,
+  opening a room's socket, previewing a search or a playlist, pairing a wall
+  and the wall's wait for its code, the assistant endpoint and the admin
+  routes had no allowance: one address could walk every room code, spend the
+  Deezer quota every table shares, or guess a host token on the pairing
+  route. Each now counts the address before anything it wakes, with an
+  allowance a full table never meets — three hundred socket upgrades a
+  minute, so twenty-four phones behind one Wi-Fi reconnect after a blink —
+  and the admin routes count a wrong key before checking it.
+
 - `[Server]` **A report is counted by its sender's address as well.** The
   error and bug report routes keyed their allowance on the room the report
   names, which the sender writes: one address naming a new room each time was

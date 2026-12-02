@@ -7,9 +7,9 @@ import { normalizeRoomCode } from '@melee/core/room/room-code'
 
 import { createHttpApp } from '@/infrastructure/http/http-app'
 import {
-  limitReportsPerAddressWith,
-  limitRoomCreationWith,
-  limitSoundChecksWith
+  type AddressLimitedRoute,
+  addressLimitsWith,
+  limitRoomSocketsWith
 } from '@/infrastructure/http/rate-limit'
 import { registerHttpRoutes } from '@/infrastructure/http/routes'
 import { createRoomSocketEvents } from '@/infrastructure/messaging/socket-handler'
@@ -37,6 +37,25 @@ export const REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT = 60
 export const BUG_REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT = 10
 
 /**
+ * What `rate-limits.test.ts` spends from one address before the next request
+ * is refused, route by route.
+ */
+export const REQUESTS_BEFORE_RATE_LIMIT = {
+  adminRequests: 60,
+  bugReports: BUG_REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT,
+  catalogueReads: 30,
+  errorReports: REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT,
+  mcpCalls: 60,
+  roomCreation: ROOMS_BEFORE_RATE_LIMIT,
+  roomLookups: 120,
+  soundChecks: SOUND_CHECKS_BEFORE_RATE_LIMIT,
+  wallPairings: 10,
+  wallPolls: 120
+} as const satisfies Record<AddressLimitedRoute, number>
+
+export const SOCKETS_BEFORE_RATE_LIMIT = 300
+
+/**
  * The engine on one Node process, which is what the socket suites run: their
  * `vi.mock` of the music client and the question bank only reaches code in the
  * test's own process. Nothing deploys it — production is `worker.ts`.
@@ -55,6 +74,7 @@ export const createApp = ({
 
   app.get(
     ROOM_SOCKET_ROUTE,
+    limitRoomSocketsWith(inProcessRateLimiter(SOCKETS_BEFORE_RATE_LIMIT)),
     upgradeWebSocket((context) =>
       createRoomSocketEvents(() => {
         const raw = context.req.param('code')
@@ -69,18 +89,28 @@ export const createApp = ({
     adminToken,
     app,
     bugReportLimiter: inProcessRateLimiter(BUG_REPORTS_BEFORE_RATE_LIMIT),
-    limitBugReports: limitReportsPerAddressWith(
-      inProcessRateLimiter(BUG_REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT)
-    ),
-    limitErrorReports: limitReportsPerAddressWith(
-      inProcessRateLimiter(REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT)
-    ),
-    limitRoomCreation: limitRoomCreationWith(
-      inProcessRateLimiter(ROOMS_BEFORE_RATE_LIMIT)
-    ),
-    limitSoundChecks: limitSoundChecksWith(
-      inProcessRateLimiter(SOUND_CHECKS_BEFORE_RATE_LIMIT)
-    ),
+    limits: addressLimitsWith({
+      adminRequests: inProcessRateLimiter(
+        REQUESTS_BEFORE_RATE_LIMIT.adminRequests
+      ),
+      bugReports: inProcessRateLimiter(REQUESTS_BEFORE_RATE_LIMIT.bugReports),
+      catalogueReads: inProcessRateLimiter(
+        REQUESTS_BEFORE_RATE_LIMIT.catalogueReads
+      ),
+      errorReports: inProcessRateLimiter(
+        REQUESTS_BEFORE_RATE_LIMIT.errorReports
+      ),
+      mcpCalls: inProcessRateLimiter(REQUESTS_BEFORE_RATE_LIMIT.mcpCalls),
+      roomCreation: inProcessRateLimiter(
+        REQUESTS_BEFORE_RATE_LIMIT.roomCreation
+      ),
+      roomLookups: inProcessRateLimiter(REQUESTS_BEFORE_RATE_LIMIT.roomLookups),
+      soundChecks: inProcessRateLimiter(REQUESTS_BEFORE_RATE_LIMIT.soundChecks),
+      wallPairings: inProcessRateLimiter(
+        REQUESTS_BEFORE_RATE_LIMIT.wallPairings
+      ),
+      wallPolls: inProcessRateLimiter(REQUESTS_BEFORE_RATE_LIMIT.wallPolls)
+    }),
     reportLimiter: inProcessRateLimiter(REPORTS_BEFORE_RATE_LIMIT),
     reports,
     rooms: inProcessRoomDoor,

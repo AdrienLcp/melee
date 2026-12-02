@@ -1,6 +1,6 @@
 import type { Result } from '@adrienlcp/result'
 import { zValidator } from '@hono/zod-validator'
-import type { Context, Hono, MiddlewareHandler } from 'hono'
+import type { Context, Hono } from 'hono'
 import { cors } from 'hono/cors'
 
 import type {
@@ -37,6 +37,7 @@ import { registerAdminRoutes } from '@/infrastructure/http/admin-routes'
 import { invalidInput } from '@/infrastructure/http/error-responses'
 import type { RoomDoor, WallPairings } from '@/infrastructure/http/http-ports'
 import {
+  type AddressLimits,
   bugReportLimitKey,
   type RateLimiter,
   reportLimitKey
@@ -153,10 +154,7 @@ export const registerHttpRoutes = ({
   adminToken,
   app,
   bugReportLimiter,
-  limitBugReports,
-  limitErrorReports,
-  limitRoomCreation,
-  limitSoundChecks,
+  limits,
   reportLimiter,
   reports,
   rooms,
@@ -167,14 +165,12 @@ export const registerHttpRoutes = ({
   app: Hono
   /** Counted per address within a room — see `bugReportLimitKey`. */
   bugReportLimiter: RateLimiter
-  /** Counted per address in front of the bug report route, whatever room each names. */
-  limitBugReports: MiddlewareHandler
-  /** Counted per address in front of the error report route, whatever room each names. */
-  limitErrorReports: MiddlewareHandler
-  /** Each runtime counts by its own means: one process's memory, or the platform's binding. */
-  limitRoomCreation: MiddlewareHandler
-  /** Counted per address, like room creation: each check is a Deezer request. */
-  limitSoundChecks: MiddlewareHandler
+  /**
+   * Every route counted per address, in front of anything it wakes: a Durable
+   * Object, a Deezer request, a D1 read. Each runtime counts by its own
+   * means — one process's memory, or the platform's bindings.
+   */
+  limits: AddressLimits
   /** Counted per room, or per address for a screen in none — see `reportLimitKey`. */
   reportLimiter: RateLimiter
   reports: ReportStore
@@ -189,9 +185,14 @@ export const registerHttpRoutes = ({
   // assistant may run in a browser.
   app.use(MCP_ROUTE, cors({ origin: '*' }))
 
-  registerAdminRoutes({ adminToken, app, reports })
+  registerAdminRoutes({
+    adminToken,
+    app,
+    limitAdmin: limits.adminRequests,
+    reports
+  })
 
-  app.post(MCP_ROUTE, async (context) => {
+  app.post(MCP_ROUTE, limits.mcpCalls, async (context) => {
     const answer = await answerMcp({
       body: await context.req.text(),
       origin: new URL(context.req.url).origin
@@ -219,7 +220,7 @@ export const registerHttpRoutes = ({
 
   // Sent with `sendBeacon`, so nobody reads the answer: the body is measured
   // before it is parsed, and the limit is checked once the room is known.
-  app.post(API_ROUTES.reports, limitErrorReports, async (context) => {
+  app.post(API_ROUTES.reports, limits.errorReports, async (context) => {
     const text = await context.req.text()
 
     if (new TextEncoder().encode(text).length > REPORT_BODY_MAX_BYTES) {
@@ -257,7 +258,7 @@ export const registerHttpRoutes = ({
   // Sent by a press, so the screen waits for this answer and offers a retry.
   // The log line names the report and never its note or view: those can hold
   // a nickname, and they are read from the store, not from Workers Logs.
-  app.post(API_ROUTES.bugReports, limitBugReports, async (context) => {
+  app.post(API_ROUTES.bugReports, limits.bugReports, async (context) => {
     const text = await context.req.text()
 
     if (new TextEncoder().encode(text).length > BUG_REPORT_BODY_MAX_BYTES) {
@@ -310,7 +311,7 @@ export const registerHttpRoutes = ({
 
   app.post(
     API_ROUTES.rooms,
-    limitRoomCreation,
+    limits.roomCreation,
     zValidator('json', createRoomRequestSchema, invalidInput),
     async (context) => {
       const { games, locale } = context.req.valid('json')
@@ -331,7 +332,9 @@ export const registerHttpRoutes = ({
     }
   )
 
-  app.get(API_ROUTES.room, async (context) => {
+  // Each lookup wakes the room's Durable Object, and the code space is small
+  // enough to walk: counted before either.
+  app.get(API_ROUTES.room, limits.roomLookups, async (context) => {
     const code = normalizeRoomCode(context.req.param('code'))
     const body: RoomExistsResponse = {
       exists: code !== null && (await rooms.roomExists(code))
@@ -343,7 +346,7 @@ export const registerHttpRoutes = ({
   // A wall asks for a code to show, the host's device vouches for it with the
   // room's token, and the wall collects the token by polling. Rate-limited with
   // room creation: a code is the same cheap allocation a room is.
-  app.post(API_ROUTES.walls, limitRoomCreation, async (context) => {
+  app.post(API_ROUTES.walls, limits.roomCreation, async (context) => {
     const opened = await walls.open()
 
     if (opened === null) {
@@ -362,6 +365,7 @@ export const registerHttpRoutes = ({
 
   app.get(
     API_ROUTES.wall,
+    limits.wallPolls,
     zValidator('query', wallPairingPollQuerySchema, invalidInput),
     async (context) => {
       const pairingCode = wallPairingCodeSchema.safeParse(
@@ -387,8 +391,11 @@ export const registerHttpRoutes = ({
     }
   )
 
+  // A wrong host token answers 403 where a wrong code answers 404, so the
+  // count is what keeps the token from being guessed one answer at a time.
   app.post(
     API_ROUTES.wallPair,
+    limits.wallPairings,
     zValidator('json', pairWallRequestSchema, invalidInput),
     async (context) => {
       const pairingCode = wallPairingCodeSchema.safeParse(
@@ -424,7 +431,7 @@ export const registerHttpRoutes = ({
     }
   )
 
-  app.get(API_ROUTES.soundCheck, limitSoundChecks, async (context) => {
+  app.get(API_ROUTES.soundCheck, limits.soundChecks, async (context) => {
     const sample = await fetchHostTrack(
       SOUND_CHECK_TRACK_ID,
       context.req.raw.signal
@@ -461,6 +468,7 @@ export const registerHttpRoutes = ({
 
   app.get(
     API_ROUTES.trackSearch,
+    limits.catalogueReads,
     zValidator('query', trackSearchQuerySchema, invalidInput),
     async (context) => {
       const { difficulty, q } = context.req.valid('query')
@@ -478,6 +486,7 @@ export const registerHttpRoutes = ({
   // knowing they pasted the wrong one until the first round comes up empty.
   app.get(
     API_ROUTES.playlistTracks,
+    limits.catalogueReads,
     zValidator('query', playlistPreviewQuerySchema, invalidInput),
     async (context) => {
       const { difficulty } = context.req.valid('query')
