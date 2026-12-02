@@ -378,6 +378,11 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The players' list is one Tab stop, walked with the arrows.**
+  Beside a wall, or in the panel's _Joueurs_ tab, every seat's press was a
+  stop of its own — twenty-four at a full table; Tab now enters the list
+  once, the arrows go seat to seat, and it comes back to the seat it left.
+
 - `[Game]` **Five clues' four names take the height the climb leaves
   blank.** The open rung grew into the whole screen and left the names at
   their least height at the foot of it; they now take a share of it, 52px

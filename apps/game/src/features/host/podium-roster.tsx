@@ -1,5 +1,6 @@
 import type React from 'react'
 import { useRef, useState } from 'react'
+import { Toolbar } from 'react-aria-components'
 
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { HostRoomView, PublicPlayer } from '@melee/protocol/room'
@@ -43,6 +44,9 @@ type PodiumRosterProps = {
  * removal; before it, the removal is the row's own cross. In a room of teams the
  * presses are the teams', drawn under the seats, because a seat's adjustment
  * never reaches its team. The console's roster, beside a wall or on its own.
+ *
+ * The seats' presses are one Tab stop, walked with the arrows: a full table
+ * was twenty-four stops between the console and the rest of the screen.
  */
 export const PodiumRoster: React.FC<PodiumRosterProps> = ({
   empty,
@@ -105,102 +109,109 @@ export const PodiumRoster: React.FC<PodiumRosterProps> = ({
 
   return (
     <div className='podium-roster-column'>
-      <ol className='podium-roster' ref={list}>
-        {rows.map(({ isArriving, isLeaving, player, rank }) => {
-          const row = seatPresses?.rows.find((each) => each.id === player.id)
-          const isYou = player.id === view.youId
-          const notes = [
-            isYou && translate('player.you'),
-            !player.isConnected && translate('player.away'),
-            isRanked && sharesRank(rank) && translate('host.podium.tied')
-          ].filter((note) => note !== false)
-          // One action is a press of its own; once the standing opens, the
-          // removal goes behind it with the − and +.
-          const isStandingAPress =
-            seatsStand &&
-            seatPresses !== null &&
-            row !== undefined &&
-            !isInLobby
-          const isRemovedFromRow = !isYou && !isStandingAPress
-          const removeThis = () => {
-            onRemovePlayer(player.id)
-          }
-          const standing =
-            board.kind === 'track'
-              ? player.board !== null && (
-                  <CaseMark at={player.board.case} length={board.length} />
-                )
-              : translate('player.score', { points: shownPoints(player.score) })
+      <Toolbar
+        aria-label={translate('host.podium.roster')}
+        orientation='vertical'
+      >
+        <ol className='podium-roster' ref={list}>
+          {rows.map(({ isArriving, isLeaving, player, rank }) => {
+            const row = seatPresses?.rows.find((each) => each.id === player.id)
+            const isYou = player.id === view.youId
+            const notes = [
+              isYou && translate('player.you'),
+              !player.isConnected && translate('player.away'),
+              isRanked && sharesRank(rank) && translate('host.podium.tied')
+            ].filter((note) => note !== false)
+            // One action is a press of its own; once the standing opens, the
+            // removal goes behind it with the − and +.
+            const isStandingAPress =
+              seatsStand &&
+              seatPresses !== null &&
+              row !== undefined &&
+              !isInLobby
+            const isRemovedFromRow = !isYou && !isStandingAPress
+            const removeThis = () => {
+              onRemovePlayer(player.id)
+            }
+            const standing =
+              board.kind === 'track'
+                ? player.board !== null && (
+                    <CaseMark at={player.board.case} length={board.length} />
+                  )
+                : translate('player.score', {
+                    points: shownPoints(player.score)
+                  })
 
-          return (
-            <li
-              aria-hidden={isLeaving || undefined}
-              className='podium-seat'
-              data-arrived={isArriving || undefined}
-              data-away={!player.isConnected || undefined}
-              data-key={player.id}
-              data-leads={(isRanked && rank === 1) || undefined}
-              data-leaving={isLeaving || undefined}
-              data-you={isYou || undefined}
-              inert={isLeaving}
-              key={player.id}
-              onAnimationEnd={isLeaving ? endExitOf(player.id) : undefined}
-            >
-              <span className='podium-rank'>{isRanked ? rank : ''}</span>
-              <Pawn
-                seat={view.players.findIndex((seat) => seat.id === player.id)}
-              />
-              <span className='podium-who'>
-                <span className='podium-line'>
-                  <span className='podium-name'>{player.nickname}</span>
-                  {isBetweenRounds && <ReadyMark isReady={player.isReady} />}
+            return (
+              <li
+                aria-hidden={isLeaving || undefined}
+                className='podium-seat'
+                data-arrived={isArriving || undefined}
+                data-away={!player.isConnected || undefined}
+                data-key={player.id}
+                data-leads={(isRanked && rank === 1) || undefined}
+                data-leaving={isLeaving || undefined}
+                data-you={isYou || undefined}
+                inert={isLeaving}
+                key={player.id}
+                onAnimationEnd={isLeaving ? endExitOf(player.id) : undefined}
+              >
+                <span className='podium-rank'>{isRanked ? rank : ''}</span>
+                <Pawn
+                  seat={view.players.findIndex((seat) => seat.id === player.id)}
+                />
+                <span className='podium-who'>
+                  <span className='podium-line'>
+                    <span className='podium-name'>{player.nickname}</span>
+                    {isBetweenRounds && <ReadyMark isReady={player.isReady} />}
+                  </span>
+                  {notes.length > 0 && (
+                    <span className='podium-note'>{notes.join(' · ')}</span>
+                  )}
                 </span>
-                {notes.length > 0 && (
-                  <span className='podium-note'>{notes.join(' · ')}</span>
+                {seatsStand && (
+                  <span
+                    className='podium-tally'
+                    data-open={!isInLobby || undefined}
+                    inert={isInLobby}
+                  >
+                    <span className='podium-tally-pieces'>
+                      {seatPresses !== null && row !== undefined ? (
+                        <SeatStanding
+                          isLive={seatPresses.isLive}
+                          nickname={player.nickname}
+                          onRemove={isYou ? null : removeThis}
+                          onStep={(direction) => {
+                            seatPresses.onStep(row, direction)
+                          }}
+                          row={row}
+                          standing={standing}
+                        />
+                      ) : (
+                        <span className='podium-score'>{standing}</span>
+                      )}
+                    </span>
+                  </span>
                 )}
-              </span>
-              {seatsStand && (
                 <span
-                  className='podium-tally'
-                  data-open={!isInLobby || undefined}
-                  inert={isInLobby}
+                  className='podium-remove'
+                  data-open={isRemovedFromRow || undefined}
+                  inert={!isRemovedFromRow}
                 >
-                  <span className='podium-tally-pieces'>
-                    {seatPresses !== null && row !== undefined ? (
-                      <SeatStanding
-                        isLive={seatPresses.isLive}
+                  <span>
+                    {!isYou && (
+                      <RemoveSeat
                         nickname={player.nickname}
-                        onRemove={isYou ? null : removeThis}
-                        onStep={(direction) => {
-                          seatPresses.onStep(row, direction)
-                        }}
-                        row={row}
-                        standing={standing}
+                        onRemove={removeThis}
                       />
-                    ) : (
-                      <span className='podium-score'>{standing}</span>
                     )}
                   </span>
                 </span>
-              )}
-              <span
-                className='podium-remove'
-                data-open={isRemovedFromRow || undefined}
-                inert={!isRemovedFromRow}
-              >
-                <span>
-                  {!isYou && (
-                    <RemoveSeat
-                      nickname={player.nickname}
-                      onRemove={removeThis}
-                    />
-                  )}
-                </span>
-              </span>
-            </li>
-          )
-        })}
-      </ol>
+              </li>
+            )
+          })}
+        </ol>
+      </Toolbar>
       {isByTeam && (
         <div
           className='podium-team-fold'
