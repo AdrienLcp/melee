@@ -16,7 +16,7 @@ cheap without letting a broken screen reach staging.
   all. One worker would be about an hour.
 - On a loaded machine 6 of the first 257 failed with no code at fault: the
   server stopped answering (home page disabled, "On te trouve une place…",
-  `ECONNRESET` in the `[WebServer]` log). All passed in CI.
+  connection resets in the `[WebServer]` log). All passed in CI.
 - CI already runs every spec over 7 shards (`.github/workflows/ci.yaml`,
   `e2e` matrix), and `deploy-staging` needs every shard green, so a push that
   breaks a screen never deploys.
