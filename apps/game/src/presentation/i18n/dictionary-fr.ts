@@ -75,7 +75,9 @@ export const FR_DICTIONARY = defineDictionary({
         plural: { count: { one: '{?} place', other: '{?} places' } }
       }),
       walls: defineTranslation('{count:plural}', {
-        plural: { count: { one: '{?} mur', other: '{?} murs' } }
+        plural: {
+          count: { one: '{?} grand écran', other: '{?} grands écrans' }
+        }
       })
     },
     title: 'Coulisses',
@@ -100,7 +102,7 @@ export const FR_DICTIONARY = defineDictionary({
     ask: {
       copy: 'Copier l’exemple',
       example:
-        'Prépare deux heures de jeux pour une famille avec de jeunes enfants, sans rien que l’hôte doive arbitrer.',
+        'Prépare deux heures de jeux pour une famille avec de jeunes enfants, sans rien que l’hôte doive juger.',
       heading: 'Demande avec tes mots',
       note: 'Dis qui est à table, pour combien de temps, et ce qu’il faut laisser de côté.',
       ownQuiz: {
@@ -334,11 +336,11 @@ export const FR_DICTIONARY = defineDictionary({
       },
       onWall: {
         blocked:
-          'L’écran de la salle reste muet tant que personne n’y appuie sur Lancer le son.',
+          'Le grand écran reste muet tant que personne n’y appuie sur Lancer le son.',
         stalled:
-          'La musique reste bloquée au chargement sur l’écran de la salle. Révèle ce morceau et passe au suivant, ou vérifie la connexion de cet écran.',
+          'La musique reste bloquée au chargement sur le grand écran. Révèle ce morceau et passe au suivant, ou vérifie la connexion de cet écran.',
         unreachable:
-          'L’écran de la salle n’arrive pas à charger la musique. Un bloqueur de pub, la protection contre le pistage du navigateur ou un filtre réseau la bloque souvent : autorise ce site sur cet écran, ou révèle ce morceau et passe au suivant.'
+          'Le grand écran n’arrive pas à charger la musique. Un bloqueur de pub, la protection contre le pistage du navigateur ou un filtre réseau la bloque souvent : autorise ce site sur cet écran, ou révèle ce morceau et passe au suivant.'
       },
       pause: 'Pause',
       playing: 'La musique joue ici.',
@@ -399,7 +401,7 @@ export const FR_DICTIONARY = defineDictionary({
         second:
           'Chacun répond sur son écran\u00a0: tape le titre et l’artiste, choisis parmi quatre propositions, ou buzze et dis-le à voix haute, et l’hôte tranche. Pour une musique de film, c’est le film qu’il faut trouver.',
         third:
-          'Puis la réponse s’affiche avec la pochette, le titre et l’artiste, et le plateau avance. En flash, le morceau ne passe qu’une seconde ou deux, et tu réponds dans le silence.'
+          'Puis la réponse s’affiche avec la pochette, le titre et l’artiste, et le classement avance. En flash, le morceau ne passe qu’une seconde ou deux, et tu réponds dans le silence.'
       }
     },
     listening: 'À l’écoute…',
@@ -505,9 +507,9 @@ export const FR_DICTIONARY = defineDictionary({
       hint: {
         points: 'Des points sur chaque écran : le plus gros total gagne.',
         seats:
-          'Pas de points : un pion par joueur sur un parcours, qui avance à chaque manche.',
+          'Pas de points : un pion par joueur sur un plateau, qui avance à chaque manche.',
         teams:
-          'Pas de points : un pion par équipe sur un parcours, qui avance à chaque manche.'
+          'Pas de points : un pion par équipe sur un plateau, qui avance à chaque manche.'
       },
       label: 'On joue',
       points: 'Aux points',
@@ -547,7 +549,7 @@ export const FR_DICTIONARY = defineDictionary({
         first:
           'L’hôte apporte le contenu\u00a0: une charade, un quiz sur papier, un cours, un jeu à lui. Ici, il n’y a que le buzzer.',
         points:
-          'Une bonne réponse prend les 100 points de la manche. La manche n’a pas de chrono, c’est l’hôte qui donne le rythme, et le plateau tient les scores de tout le monde.',
+          'Une bonne réponse prend les 100 points de la manche. La manche n’a pas de chrono, c’est l’hôte qui donne le rythme, et le classement tient les scores de tout le monde.',
         second:
           'L’écran de chacun devient un buzzer. Qui a buzzé le premier se tranche à l’instant où les appuis arrivent\u00a0: pas de contestation possible.',
         third:
@@ -579,16 +581,16 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Couper un légume en deux moitiés du même poids, empiler le plus de pommes de terre à raclette : le défi se joue à table, loin des écrans. L’hôte l’affiche au mur, dit qui finit premier, deuxième et troisième, et les points arrivent au tableau comme ceux de n’importe quelle manche.',
+        'Couper un légume en deux moitiés du même poids, empiler le plus de pommes de terre à raclette : le défi se joue à table, loin des écrans. L’hôte l’affiche sur le grand écran, dit qui finit premier, deuxième et troisième, et les points arrivent au classement comme ceux de n’importe quelle manche.',
       rules: {
         first:
-          'L’hôte affiche un défi sur l’écran que tout le monde voit, tapé ou tiré d’une liste\u00a0: couper un légume en deux moitiés du même poids, empiler le plus de pommes de terre à raclette.',
+          'L’hôte affiche un défi sur le grand écran, tapé ou tiré d’une liste\u00a0: couper un légume en deux moitiés du même poids, empiler le plus de pommes de terre à raclette.',
         points:
           'Le premier prend 100 points, le deuxième les deux tiers, le troisième un tiers. En équipes, l’hôte classe les équipes. Un défi se glisse dans une partie entre n’importe quels autres jeux.',
         second:
           'La table le joue pour de vrai, loin des écrans. Tout le monde regarde, encourage et conteste.',
         third:
-          'L’hôte désigne le premier, le deuxième et le troisième, et les points arrivent au tableau comme pour n’importe quelle manche.'
+          'L’hôte désigne le premier, le deuxième et le troisième, et les points arrivent au classement comme pour n’importe quelle manche.'
       }
     },
     line: {
@@ -623,7 +625,7 @@ export const FR_DICTIONARY = defineDictionary({
     play: 'Jouer au Défi',
     scoring:
       'Ça se joue à table. L’hôte classe les trois premiers : 100 points au premier, 67 au deuxième, 33 au troisième — une égalité partage la place.',
-    tagline: 'Joué à table, compté au tableau.',
+    tagline: 'Joué à table, compté au classement.',
     untitled: 'Défi à table'
   },
   connection: {
@@ -911,7 +913,7 @@ export const FR_DICTIONARY = defineDictionary({
     howToPlay: 'Comment jouer',
     needs: 'Ce qu’il faut',
     needsText:
-      'Un écran que tout le monde voit affiche le jeu et son QR code\u00a0: une télé, un ordinateur portable ou un vidéoprojecteur. Les autres rejoignent la table avec ce qu’ils ont sous la main, téléphone, tablette ou ordinateur, en scannant le QR code ou en tapant le code à quatre caractères. Rien à installer, aucun compte à créer. Jusqu’à 24 joueurs, seuls ou en équipes, et l’hôte peut aussi prendre une place et jouer.',
+      'Un grand écran affiche le jeu et son QR code\u00a0: une télé, un ordinateur portable ou un vidéoprojecteur. Les autres rejoignent la table avec ce qu’ils ont sous la main, téléphone, tablette ou ordinateur, en scannant le QR code ou en tapant le code à quatre caractères. Rien à installer, aucun compte à créer. Jusqu’à 24 joueurs, seuls ou en équipes, et l’hôte peut aussi prendre une place et jouer.',
     otherGames: 'Les autres jeux',
     points: 'Les points',
     round: 'Une manche, pas à pas'
@@ -1044,7 +1046,7 @@ export const FR_DICTIONARY = defineDictionary({
     backToRoom: 'Retour à la table',
     changeGame: {
       confirm: 'Oui, on change',
-      label: 'Changer de partie',
+      label: 'Changer de jeu',
       warning: 'Tout le monde garde sa place, et les scores repartent de zéro.'
     },
     closeRoom: {
@@ -1219,9 +1221,9 @@ export const FR_DICTIONARY = defineDictionary({
       tabs: {
         game: 'Jeu',
         players: 'Joueurs',
-        room: 'Salle',
+        room: 'Déroulé',
         stage: 'Partie',
-        table: 'Table'
+        table: 'Règles'
       },
       toLeft: 'Mettre le panneau à gauche',
       toRight: 'Mettre le panneau à droite',
@@ -1238,7 +1240,7 @@ export const FR_DICTIONARY = defineDictionary({
     podium: {
       actions: '{nickname}, {standing} : changer ou retirer',
       empty:
-        'Personne pour l’instant. Lis {code} à voix haute, ou montre le QR de l’écran de la salle.',
+        'Personne pour l’instant. Lis {code} à voix haute, ou montre le QR du grand écran.',
       more: '+{count:number}',
       roster: 'Joueurs',
       settings: 'Réglages',
@@ -1262,7 +1264,8 @@ export const FR_DICTIONARY = defineDictionary({
     },
     recovery: {
       action: 'Tenir la table d’ici',
-      description: 'Il est dans l’onglet Salle de l’hôte, sous Cet écran.',
+      description:
+        'Il est dans l’onglet Déroulé de la console, sous Cet écran.',
       field: 'Code de reprise',
       hint: 'À saisir ailleurs pour reprendre la table depuis là-bas.',
       invalid: 'Ce n’est pas un code de reprise.',
@@ -1280,7 +1283,7 @@ export const FR_DICTIONARY = defineDictionary({
         showsGame: 'Il montre la partie et joue le son.',
         state: 'tu mènes'
       },
-      label: 'La salle vue de dessus',
+      label: 'La table vue de dessus',
       seat: {
         betweenRounds: 'Tu pourras prendre une place entre deux manches.',
         free: 'libre',
@@ -1296,7 +1299,7 @@ export const FR_DICTIONARY = defineDictionary({
         here: 'Ici',
         playsOn: 'Joué sur',
         title: 'Le son',
-        wall: 'L’écran de la salle',
+        wall: 'Le grand écran',
         wallNumbered: 'Écran {number:number}'
       },
       table: {
@@ -1313,13 +1316,13 @@ export const FR_DICTIONARY = defineDictionary({
       },
       wall: {
         anotherLines:
-          'Il montre la partie aussi, sans le son : un seul écran le joue. Ouvre Mêlée dessus, choisis « Devenir l’écran de la pièce », puis tape ici le code qu’il affiche.',
+          'Il montre la partie aussi, sans le son : un seul écran le joue. Ouvre Mêlée dessus, choisis « Devenir le grand écran », puis tape ici le code qu’il affiche.',
         anotherTitle: 'Un écran de plus',
         dismiss: defineTranslation('{count:plural}', {
           plural: {
             count: {
-              one: 'Libérer l’écran de la salle',
-              other: 'Libérer les écrans de la salle'
+              one: 'Libérer le grand écran',
+              other: 'Libérer les grands écrans'
             }
           }
         }),
@@ -1334,17 +1337,17 @@ export const FR_DICTIONARY = defineDictionary({
             }
           }
         }),
-        name: 'L’écran de la salle',
+        name: 'Le grand écran',
         off: 'aucun pour l’instant',
         on: defineTranslation('{count:plural}', {
           plural: { count: { one: 'branché', other: '{?} branchés' } }
         }),
         pairLines:
-          'Ouvre Mêlée dessus et choisis « Devenir l’écran de la pièce », puis tape ici le code qu’il affiche.',
+          'Ouvre Mêlée dessus et choisis « Devenir le grand écran », puis tape ici le code qu’il affiche.',
         pairTitle: 'Un écran à côté',
         tabTitle: 'Ou un onglet de celui-ci',
         titleOff: 'Mettre la partie sur un autre écran',
-        titleOn: 'L’écran de la salle'
+        titleOn: 'Le grand écran'
       }
     },
     roundCount: {
@@ -1423,8 +1426,8 @@ export const FR_DICTIONARY = defineDictionary({
     seeResults: 'Voir les résultats',
     setup: {
       group: {
-        room: 'La salle',
-        table: 'La table'
+        room: 'Le déroulé',
+        table: 'Les règles'
       },
       roundInPlay: 'Les changements s’appliquent à la manche suivante',
       summary: {
@@ -1502,7 +1505,7 @@ export const FR_DICTIONARY = defineDictionary({
     hint: 'Une seule pression, quand tu penses y être. Rien ne bougera avant la fin.',
     home: {
       description:
-        'Le mur annonce un nombre de secondes, puis tous les écrans se figent : pas d’horloge, rien qui bouge. Compte dans ta tête et appuie une seule fois quand tu penses y être — plus tu tombes près, plus tu marques. La table a le droit de te déconcentrer à voix haute.',
+        'Le grand écran annonce un nombre de secondes, puis tous les écrans se figent : pas d’horloge, rien qui bouge. Compte dans ta tête et appuie une seule fois quand tu penses y être — plus tu tombes près, plus tu marques. La table a le droit de te déconcentrer à voix haute.',
       rules: {
         first:
           'Un nombre de secondes s’affiche\u00a0: compte-les dans ta tête.',
@@ -1670,9 +1673,9 @@ export const FR_DICTIONARY = defineDictionary({
       thinkalikeLines:
         'Les consignes de « Pense comme la table » que l’hôte a écrites à l’avance, et celles déjà jouées.',
       volume:
-        'Le dernier volume de salle réglé depuis cet écran, celui où démarre la prochaine table qu’il ouvre.',
+        'Le dernier volume de table réglé depuis cet écran, celui où démarre la prochaine table qu’il ouvre.',
       wallSessions:
-        'Quel écran de la salle est cet onglet, pour qu’un rechargement le garde et qu’un deuxième onglet soit un autre écran.'
+        'Quel grand écran est cet onglet, pour qu’un rechargement le garde et qu’un deuxième onglet soit un autre écran.'
     },
     thirdParties: {
       assistant:
@@ -1697,7 +1700,7 @@ export const FR_DICTIONARY = defineDictionary({
     hasTraps: 'Pièges',
     home: {
       description:
-        'Neuf lumières sur l’écran de chacun, une seule allumée à la fois : touche-la et la suivante s’allume ailleurs. Vingt secondes pour en toucher autant que tes mains le peuvent, et de temps en temps un piège s’allume à côté de la bonne — touche-le et ton plateau s’éteint une seconde. Le grand écran montre la course, une barre par joueur, qui monte à chaque touche.'
+        'Neuf lumières sur l’écran de chacun, une seule allumée à la fois : touche-la et la suivante s’allume ailleurs. Vingt secondes pour en toucher autant que tes mains le peuvent, et de temps en temps un piège s’allume à côté de la bonne — touche-le et ta grille s’éteint une seconde. Le grand écran montre la course, une barre par joueur, qui monte à chaque touche.'
     },
     instruction: 'Touche la lumière allumée',
     name: 'Lumières',
@@ -1731,7 +1734,7 @@ export const FR_DICTIONARY = defineDictionary({
         second:
           'Chacun tape le mot le plus long qu’il peut former avec, chaque lettre une seule fois. Essaie autant de mots que tu veux\u00a0: seul le plus long compte.',
         third:
-          'L’écran que tout le monde voit montre la longueur du mot de chacun, jamais le mot, jusqu’à ce que la réponse donne le plus long que le tirage permettait.'
+          'Le grand écran montre la longueur du mot de chacun, jamais le mot, jusqu’à ce que la réponse donne le plus long que le tirage permettait.'
       }
     },
     kept: ', le mot gardé',
@@ -1783,7 +1786,7 @@ export const FR_DICTIONARY = defineDictionary({
         second:
           'Chacun combine les plaques deux par deux, en additionnant, soustrayant, multipliant ou divisant, pour s’approcher le plus possible du but. Seul ton meilleur résultat compte.',
         third:
-          'L’écran que tout le monde voit montre le nombre de chacun, jamais le calcul, jusqu’à ce que la réponse écrive le chemin le plus court que les plaques permettaient.'
+          'Le grand écran montre le nombre de chacun, jamais le calcul, jusqu’à ce que la réponse écrive le chemin le plus court que les plaques permettaient.'
       }
     },
     kept: ', le calcul gardé',
@@ -1845,7 +1848,7 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Une égalité fausse dessinée en allumettes — ou un nombre à rendre le plus grand, ou le plus petit, possible. Chacun prend une allumette sur son écran et la pose ailleurs : la bonne réponse rapporte le plus, les nombres suivants un peu moins. Ou à voix haute : le premier à buzzer dit quelle allumette bouge et où, et l’hôte tranche. Chaque énigme est tirée à neuf, la partie ne s’épuise jamais, et toutes ont une réponse.',
+        'Une égalité fausse dessinée en allumettes — ou un nombre à rendre le plus grand, ou le plus petit, possible. Chacun prend une allumette sur son écran et la pose ailleurs : la bonne réponse rapporte le plus, les nombres suivants un peu moins. Ou à voix haute : le premier à buzzer dit quelle allumette bouge et où, et l’hôte tranche. Chaque énigme est tirée à neuf, le jeu ne s’épuise jamais, et toutes ont une réponse.',
       rules: {
         first:
           'Une égalité fausse dessinée en allumettes s’affiche, ou un nombre à rendre le plus grand, ou le plus petit, possible en un seul geste.',
@@ -1943,7 +1946,7 @@ export const FR_DICTIONARY = defineDictionary({
         label: 'Afficher le QR code d’une table'
       },
       wall: {
-        label: 'Devenir l’écran de la pièce'
+        label: 'Devenir le grand écran'
       }
     }
   },
@@ -2022,7 +2025,7 @@ export const FR_DICTIONARY = defineDictionary({
         second:
           'Chacun a six essais. Après chacun, chaque lettre se colore\u00a0: bien placée, ailleurs dans le mot, ou absente.',
         third:
-          'L’écran que tout le monde voit montre la grille de chacun en couleurs, jamais les lettres\u00a0: la table suit la course sans rien gâcher.'
+          'Le grand écran montre la grille de chacun en couleurs, jamais les lettres\u00a0: la table suit la course sans rien gâcher.'
       }
     },
     keyboard: {
@@ -2096,12 +2099,12 @@ export const FR_DICTIONARY = defineDictionary({
       heard: 'Le son passe ici.',
       onWall: {
         blocked:
-          'L’écran de la salle reste muet tant que personne n’y appuie sur Lancer le son.',
-        heard: 'Le son passe sur l’écran de la salle.',
+          'Le grand écran reste muet tant que personne n’y appuie sur Lancer le son.',
+        heard: 'Le son passe sur le grand écran.',
         stalled:
-          'La musique reste bloquée au chargement sur l’écran de la salle. Vérifie la connexion de cet écran.',
+          'La musique reste bloquée au chargement sur le grand écran. Vérifie la connexion de cet écran.',
         unreachable:
-          'L’écran de la salle n’arrive pas à charger la musique. Un bloqueur de pub, la protection contre le pistage du navigateur ou un filtre réseau la bloque souvent : autorise ce site sur cet écran.'
+          'Le grand écran n’arrive pas à charger la musique. Un bloqueur de pub, la protection contre le pistage du navigateur ou un filtre réseau la bloque souvent : autorise ce site sur cet écran.'
       },
       stalled:
         'La musique reste bloquée au chargement ici. Vérifie la connexion de cet écran.',
@@ -2181,7 +2184,7 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Une lettre tombe et chaque écran reçoit la même grille — un pays, un animal, un prénom — à remplir de mots qui commencent par elle. Le premier qui a tout rempli peut crier stop. Puis la salle vote catégorie par catégorie, et un mot que personne d’autre n’a écrit rapporte double.',
+        'Une lettre tombe et chaque écran reçoit la même grille — un pays, un animal, un prénom — à remplir de mots qui commencent par elle. Le premier qui a tout rempli peut crier stop. Puis la table vote catégorie par catégorie, et un mot que personne d’autre n’a écrit rapporte double.',
       rules: {
         first:
           'Une lettre s’affiche, et chaque écran reçoit la même grille de catégories\u00a0: un pays, un animal, un prénom, et d’autres.',
@@ -2362,7 +2365,7 @@ export const FR_DICTIONARY = defineDictionary({
       light: 'Clair',
       system: 'Système'
     },
-    volume: 'Volume de la salle'
+    volume: 'Volume de la table'
   },
   quiz: {
     category: {
@@ -2492,7 +2495,7 @@ export const FR_DICTIONARY = defineDictionary({
         first:
           'Chaque écran affiche une couleur et ne bouge plus. Rien à savoir, rien à répondre\u00a0: il faut attendre.',
         points:
-          'Les trois plus rapides marquent\u00a0: 100 points pour le premier, puis 60 et 30. Lumières se joue depuis la même boîte\u00a0: neuf lumières, une seule allumée à la fois, vingt secondes pour en toucher le plus possible, et un piège qui gèle ton plateau une seconde. Le plus de touches prend les 100 points.',
+          'Les trois plus rapides marquent\u00a0: 100 points pour le premier, puis 60 et 30. Lumières se joue depuis la même boîte\u00a0: neuf lumières, une seule allumée à la fois, vingt secondes pour en toucher le plus possible, et un piège qui gèle ta grille une seconde. Le plus de touches prend les 100 points.',
         second: 'Puis l’écran change de couleur. Appuie le plus vite possible.',
         third:
           'Appuie avant qu’il change et c’est un faux départ\u00a0: tu regardes la fin de la manche depuis le banc.'
@@ -2628,7 +2631,7 @@ export const FR_DICTIONARY = defineDictionary({
         second:
           'Chacun écrit sur son ardoise, dans l’ordre qu’il veut, et personne d’autre ne la voit. Quand la table a fini, l’hôte ramasse les ardoises.',
         third:
-          'Sur l’écran que tout le monde voit, l’hôte corrige un numéro à la fois, les réponses de chacun côte à côte, et accepte ou refuse chacune.'
+          'Sur le grand écran, l’hôte corrige un numéro à la fois, les réponses de chacun côte à côte, et accepte ou refuse chacune.'
       }
     },
     item: 'N° {index:number}',
@@ -2815,7 +2818,7 @@ export const FR_DICTIONARY = defineDictionary({
     setting: {
       aloud: 'À voix haute',
       aloudHint:
-        'Personne ne rejoint : le mur pose la question, les équipes crient, tu touches celles qui ont trouvé.',
+        'Personne ne rejoint : le grand écran pose la question, les équipes crient, tu touches celles qui ont trouvé.',
       aloudNeedsNoPhone:
         'Pour jouer à voix haute, personne ne doit avoir rejoint : demande à chacun de quitter d’abord.',
       chosen: 'Au choix',
@@ -2971,7 +2974,7 @@ export const FR_DICTIONARY = defineDictionary({
       handOver: {
         hint: 'Scanne-le depuis l’écran qui tiendra la table. Il donne la table à qui l’ouvre : garde-le pour toi.',
         label: 'Tenir la table depuis un autre écran',
-        summary: 'Cet écran devient alors celui de la salle.'
+        summary: 'Cet écran devient alors le grand écran.'
       },
       label: 'Code de l’écran',
       openHere: 'Afficher la partie dans un nouvel onglet',

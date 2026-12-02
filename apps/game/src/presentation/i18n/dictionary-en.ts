@@ -80,7 +80,7 @@ export const EN_DICTIONARY = defineDictionary({
         plural: { count: { one: '{?} seat', other: '{?} seats' } }
       }),
       walls: defineTranslation('{count:plural}', {
-        plural: { count: { one: '{?} wall', other: '{?} walls' } }
+        plural: { count: { one: '{?} big screen', other: '{?} big screens' } }
       })
     },
     title: 'Back office',
@@ -360,26 +360,26 @@ export const EN_DICTIONARY = defineDictionary({
           'The music would not load here. An ad blocker, the browser’s tracking protection or a network filter often stops it: allow this site, or reveal this one and go on.'
       },
       /**
-       * Told to the console about the room’s screen, which is the one sounding
+       * Told to the console about the big screen, which is the one sounding
        * and the one the host is not looking at.
        */
       onWall: {
         blocked:
-          'The room’s screen plays no sound until someone presses Start the music on it.',
+          'The big screen plays no sound until someone presses Start the music on it.',
         stalled:
-          'The music is stuck loading on the room’s screen. Reveal this one and go on, or check that screen’s connection.',
+          'The music is stuck loading on the big screen. Reveal this one and go on, or check that screen’s connection.',
         unreachable:
-          'The room’s screen could not load the music. An ad blocker, the browser’s tracking protection or a network filter often stops it there: allow this site on that screen, or reveal this one and go on.'
+          'The big screen could not load the music. An ad blocker, the browser’s tracking protection or a network filter often stops it there: allow this site on that screen, or reveal this one and go on.'
       },
       pause: 'Pause',
       playing: 'The music plays here now.',
       refused: {
         blocked:
-          'The browser refused the sound. Allow it for this site, or run the room from another screen.',
+          'The browser refused the sound. Allow it for this site, or run the table from another screen.',
         broken:
-          'It broke on our side. Try again, or run the room from another screen.',
+          'It broke on our side. Try again, or run the table from another screen.',
         unsupported:
-          'This screen cannot play the clip. Run the room from another screen.'
+          'This screen cannot play the clip. Run the table from another screen.'
       },
       replay: 'From the top',
       resume: 'Resume',
@@ -416,7 +416,7 @@ export const EN_DICTIONARY = defineDictionary({
     },
     hearing: {
       flashOf: '{seconds:number}-second flash',
-      label: 'What the room hears',
+      label: 'What the table hears',
       whole: 'All of it'
     },
     home: {
@@ -431,7 +431,7 @@ export const EN_DICTIONARY = defineDictionary({
         second:
           'Everyone answers on their own screen: type the title and the artist, pick from four suggestions, or buzz and say it out loud for the host to judge. For a film score, name the film.',
         third:
-          'Then the answer goes up with the cover, the title and the artist, and the board moves on. Played as a flash, the track plays for a second or two and you answer in silence.'
+          'Then the answer goes up with the cover, the title and the artist, and the standings move. Played as a flash, the track plays for a second or two and you answer in silence.'
       }
     },
     listening: 'Listening…',
@@ -536,9 +536,9 @@ export const EN_DICTIONARY = defineDictionary({
       hint: {
         points: 'Points on every screen: the highest total wins.',
         seats:
-          'No points: a pawn for every player on a track, moving on after each round.',
+          'No points: a pawn for every player on a board, moving on after each round.',
         teams:
-          'No points: a pawn for every team on a track, moving on after each round.'
+          'No points: a pawn for every team on a board, moving on after each round.'
       },
       label: 'Play for',
       points: 'Points',
@@ -616,11 +616,11 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Cut a vegetable into two halves of the same weight, stack the most raclette potatoes: the challenge is played at the table, away from every screen. The host puts it up on the wall, says who came first, second and third, and the points land on the board like any round’s.',
+        'Cut a vegetable into two halves of the same weight, stack the most raclette potatoes: the challenge is played at the table, away from every screen. The host puts it up on the big screen, says who came first, second and third, and the points land on the board like any round’s.',
       /** A round of it in three steps and what it pays, on the game’s own page. */
       rules: {
         first:
-          'The host puts a challenge up on the screen everyone sees, typed in or drawn from a list: cut a vegetable into two halves of the same weight, stack the most raclette potatoes.',
+          'The host puts a challenge up on the big screen, typed in or drawn from a list: cut a vegetable into two halves of the same weight, stack the most raclette potatoes.',
         points:
           'First place takes 100 points, second two thirds of that, third one third. In teams, the host places the teams. A challenge slots into a line-up between any other games.',
         second:
@@ -660,7 +660,7 @@ export const EN_DICTIONARY = defineDictionary({
     play: 'Play Challenge',
     scoring:
       'Played at the table. The host places the first three: 100 points for first, 67 for second, 33 for third — a tie shares its place.',
-    tagline: 'Played at the table, counted on the board.',
+    tagline: 'Played at the table, counted in the standings.',
     untitled: 'A challenge at the table'
   },
   connection: {
@@ -957,7 +957,7 @@ export const EN_DICTIONARY = defineDictionary({
     howToPlay: 'How to play',
     needs: 'What you need',
     needsText:
-      'One screen everyone can see shows the game and its QR code: a TV, a laptop or a projector. Everyone else joins from whatever they have to hand, a phone, a tablet or a computer, by scanning the QR code or typing the four-character code. Nothing to install and no account to create. Up to 24 players, on their own or in teams, and the host can take a seat and play too.',
+      'One big screen shows the game and its QR code: a TV, a laptop or a projector. Everyone else joins from whatever they have to hand, a phone, a tablet or a computer, by scanning the QR code or typing the four-character code. Nothing to install and no account to create. Up to 24 players, on their own or in teams, and the host can take a seat and play too.',
     otherGames: 'The other games',
     points: 'Points',
     round: 'A round, step by step'
@@ -1282,9 +1282,9 @@ export const EN_DICTIONARY = defineDictionary({
       tabs: {
         game: 'Games',
         players: 'Players',
-        room: 'Room',
+        room: 'Flow',
         stage: 'Play',
-        table: 'Table'
+        table: 'Rules'
       },
       toLeft: 'Move the panel to the left',
       toRight: 'Move the panel to the right',
@@ -1304,7 +1304,7 @@ export const EN_DICTIONARY = defineDictionary({
       /** Names the roster's row menu, whose trigger is a bare glyph. */
       actions: '{nickname}, {standing}: change or remove',
       empty:
-        'Nobody yet. Read {code} aloud, or show the QR code on the room’s screen.',
+        'Nobody yet. Read {code} aloud, or show the QR code on the big screen.',
       /** The roster's summary on a narrow screen, after its first three seats. */
       more: '+{count:number}',
       roster: 'Players',
@@ -1334,7 +1334,7 @@ export const EN_DICTIONARY = defineDictionary({
     },
     recovery: {
       action: 'Run the table from here',
-      description: 'It is in the host’s Room tab, under This screen.',
+      description: 'It is in the console’s Flow tab, under This screen.',
       field: 'Recovery code',
       hint: 'Type it elsewhere to run the table from there.',
       invalid: 'That is not a recovery code.',
@@ -1343,7 +1343,7 @@ export const EN_DICTIONARY = defineDictionary({
       reveal: 'Show the recovery code'
     },
     reveal: 'Give it away',
-    /** The console's Room tab: the room drawn from above, each shape the button for what it does. */
+    /** The console’s Flow tab: the table drawn from above, each shape the button for what it does. */
     roomScene: {
       here: {
         mark: 'Here',
@@ -1353,7 +1353,7 @@ export const EN_DICTIONARY = defineDictionary({
         showsGame: 'It shows the game and plays the sound.',
         state: 'you run it'
       },
-      label: 'The room from above',
+      label: 'The table from above',
       seat: {
         betweenRounds: 'You can take a seat between two rounds.',
         free: 'free',
@@ -1369,7 +1369,7 @@ export const EN_DICTIONARY = defineDictionary({
         here: 'Here',
         playsOn: 'Played on',
         title: 'The sound',
-        wall: 'The room’s screen',
+        wall: 'The big screen',
         wallNumbered: 'Screen {number:number}'
       },
       table: {
@@ -1386,13 +1386,13 @@ export const EN_DICTIONARY = defineDictionary({
       },
       wall: {
         anotherLines:
-          'It shows the game too, without the sound: one screen plays it. Open Mêlée on it, choose “Become the room’s screen”, then type the code it shows here.',
+          'It shows the game too, without the sound: one screen plays it. Open Mêlée on it, choose “Become the big screen”, then type the code it shows here.',
         anotherTitle: 'One more screen',
         dismiss: defineTranslation('{count:plural}', {
           plural: {
             count: {
-              one: 'Let the room’s screen go',
-              other: 'Let the room’s screens go'
+              one: 'Let the big screen go',
+              other: 'Let the big screens go'
             }
           }
         }),
@@ -1407,17 +1407,17 @@ export const EN_DICTIONARY = defineDictionary({
             }
           }
         }),
-        name: 'The room’s screen',
+        name: 'The big screen',
         off: 'none for now',
         on: defineTranslation('{count:plural}', {
           plural: { count: { one: 'connected', other: '{?} connected' } }
         }),
         pairLines:
-          'Open Mêlée on it and choose “Become the room’s screen”, then type the code it shows here.',
+          'Open Mêlée on it and choose “Become the big screen”, then type the code it shows here.',
         pairTitle: 'A screen nearby',
         tabTitle: 'Or a tab of this one',
         titleOff: 'Put the game on another screen',
-        titleOn: 'The room’s screen'
+        titleOn: 'The big screen'
       }
     },
     roundCount: {
@@ -1483,7 +1483,7 @@ export const EN_DICTIONARY = defineDictionary({
        */
       cost: {
         hiddenAnswer: 'You stop seeing the answer before everyone else.',
-        sharedScreen: 'You race on the screen the whole table is watching.'
+        sharedScreen: 'You race on the big screen.'
       },
       label: 'Play from this screen, as',
       leave: 'Give up the seat',
@@ -1504,8 +1504,8 @@ export const EN_DICTIONARY = defineDictionary({
     seeResults: 'See the results',
     setup: {
       group: {
-        room: 'The room',
-        table: 'The table'
+        room: 'The flow',
+        table: 'The rules'
       },
       roundInPlay: 'Changes apply from the next round',
       summary: {
@@ -1587,7 +1587,7 @@ export const EN_DICTIONARY = defineDictionary({
     hint: 'One press, when you think you are there. Nothing will move until the end.',
     home: {
       description:
-        'The wall gives a number of seconds, then every screen goes still: no clock, nothing that moves. Count in your head and press once when you think you are there — the closer you stop, the more you score. The table is welcome to put you off out loud.',
+        'The big screen gives a number of seconds, then every screen goes still: no clock, nothing that moves. Count in your head and press once when you think you are there — the closer you stop, the more you score. The table is welcome to put you off out loud.',
       /** A round of it in three steps and what it pays, on the game’s own page. */
       rules: {
         first: 'A number of seconds comes up: count them in your head.',
@@ -1757,9 +1757,9 @@ export const EN_DICTIONARY = defineDictionary({
       thinkalikeLines:
         'The “great minds” prompts the host wrote in advance, and which of them have been played.',
       volume:
-        'The room volume last set from this screen, which the next table it opens starts at.',
+        'The table volume last set from this screen, which the next table it opens starts at.',
       wallSessions:
-        'Which room’s screen this tab is, so a reload keeps it and a second tab is another screen.'
+        'Which big screen this tab is, so a reload keeps it and a second tab is another screen.'
     },
     thirdParties: {
       assistant:
@@ -1784,7 +1784,7 @@ export const EN_DICTIONARY = defineDictionary({
     hasTraps: 'Traps',
     home: {
       description:
-        'Nine lights on everyone’s screen, one lit at a time: hit it and the next one lights somewhere else. Twenty seconds to hit as many as your hands can, and now and then a trap lights beside the right one — hit it and your board goes dark for a second. The big screen shows the race, one bar a player, climbing with every hit.'
+        'Nine lights on everyone’s screen, one lit at a time: hit it and the next one lights somewhere else. Twenty seconds to hit as many as your hands can, and now and then a trap lights beside the right one — hit it and your grid goes dark for a second. The big screen shows the race, one bar a player, climbing with every hit.'
     },
     instruction: 'Tap the light that is on',
     name: 'Lights',
@@ -1814,7 +1814,7 @@ export const EN_DICTIONARY = defineDictionary({
     erase: 'Erase',
     home: {
       description:
-        'Nine letters go up on every screen. Everyone types the longest word they can make from them, each letter used once, as many words as they like: only the longest counts. The room sees how long everyone’s word is, never the word, until the reveal names the longest the draw held.',
+        'Nine letters go up on every screen. Everyone types the longest word they can make from them, each letter used once, as many words as they like: only the longest counts. The table sees how long everyone’s word is, never the word, until the reveal names the longest the draw held.',
       /** A round of it in three steps and what it pays, on the game’s own page. */
       rules: {
         first: 'Nine letters go up on every screen.',
@@ -1823,7 +1823,7 @@ export const EN_DICTIONARY = defineDictionary({
         second:
           'Everyone types the longest word they can make from them, each letter used once. Try as many words as you like: only your longest counts.',
         third:
-          'The screen everyone sees shows how long each word is, never the word, until the answer names the longest word the draw held.'
+          'The big screen shows how long each word is, never the word, until the answer names the longest word the draw held.'
       }
     },
     kept: ', the word kept',
@@ -1868,7 +1868,7 @@ export const EN_DICTIONARY = defineDictionary({
     hint: 'Tap a tile, a sign, then another tile.',
     home: {
       description:
-        'Six number tiles and a target go up on every screen. Everyone merges the tiles two at a time — add, subtract, multiply, divide — towards the target, as many calculations as they like: only the nearest counts. The room sees everyone’s number, never how they made it, until the reveal shows the shortest way the tiles allowed.',
+        'Six number tiles and a target go up on every screen. Everyone merges the tiles two at a time — add, subtract, multiply, divide — towards the target, as many calculations as they like: only the nearest counts. The table sees everyone’s number, never how they made it, until the reveal shows the shortest way the tiles allowed.',
       /** A round of it in three steps and what it pays, on the game’s own page. */
       rules: {
         first: 'Six number tiles and a target go up on every screen.',
@@ -1877,7 +1877,7 @@ export const EN_DICTIONARY = defineDictionary({
         second:
           'Everyone merges the tiles two at a time, adding, subtracting, multiplying or dividing, to get as close to the target as they can. Only your nearest result counts.',
         third:
-          'The screen everyone sees shows each player’s number, never how they got there, until the answer writes out the shortest way the tiles allowed.'
+          'The big screen shows each player’s number, never how they got there, until the answer writes out the shortest way the tiles allowed.'
       }
     },
     kept: ', the calculation kept',
@@ -2050,7 +2050,7 @@ export const EN_DICTIONARY = defineDictionary({
         label: 'Show a table’s QR code'
       },
       wall: {
-        label: 'Become the room’s screen'
+        label: 'Become the big screen'
       }
     }
   },
@@ -2107,7 +2107,7 @@ export const EN_DICTIONARY = defineDictionary({
     },
     roundDuration: 'Time to vote',
     scoring:
-      'A line about one of you goes up and everyone votes for a seat, their own included. Vote with the room and you score 100 points. No bonus for speed.',
+      'A line about one of you goes up and everyone votes for a seat, their own included. Vote with the table and you score 100 points. No bonus for speed.',
     tagline: 'One line, one of you. Who is it?'
   },
   /**
@@ -2135,7 +2135,7 @@ export const EN_DICTIONARY = defineDictionary({
         second:
           'Everyone has six tries. After each one, every letter is coloured: in the right place, elsewhere in the word, or not in it.',
         third:
-          'The screen everyone sees shows each player’s grid in colours, never the letters, so the table follows the race without spoiling it.'
+          'The big screen shows each player’s grid in colours, never the letters, so the table follows the race without spoiling it.'
       }
     },
     keyboard: {
@@ -2208,12 +2208,12 @@ export const EN_DICTIONARY = defineDictionary({
       heard: 'The sound comes through here.',
       onWall: {
         blocked:
-          'The room’s screen stays silent until someone presses Start the sound on it.',
-        heard: 'The sound comes through the room’s screen.',
+          'The big screen stays silent until someone presses Start the sound on it.',
+        heard: 'The sound comes through the big screen.',
         stalled:
-          'The music stays stuck loading on the room’s screen. Check that screen’s connection.',
+          'The music stays stuck loading on the big screen. Check that screen’s connection.',
         unreachable:
-          'The room’s screen cannot load the music. An ad blocker, the browser’s tracking protection or a network filter often blocks it: allow this site on that screen.'
+          'The big screen cannot load the music. An ad blocker, the browser’s tracking protection or a network filter often blocks it: allow this site on that screen.'
       },
       stalled:
         'The music stays stuck loading here. Check this screen’s connection.',
@@ -2303,7 +2303,7 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'A letter comes up and every screen gets the same sheet — a country, an animal, a first name — to fill with words starting with it. The first to fill theirs can call stop. Then the room votes on each category, and a word nobody else wrote pays double.',
+        'A letter comes up and every screen gets the same sheet — a country, an animal, a first name — to fill with words starting with it. The first to fill theirs can call stop. Then the table votes on each category, and a word nobody else wrote pays double.',
       /** A round of it in three steps and what it pays, on the game’s own page. */
       rules: {
         first:
@@ -2498,7 +2498,7 @@ export const EN_DICTIONARY = defineDictionary({
       light: 'Light',
       system: 'System'
     },
-    volume: 'Room volume'
+    volume: 'Table volume'
   },
   quiz: {
     category: {
@@ -2632,7 +2632,7 @@ export const EN_DICTIONARY = defineDictionary({
         first:
           'Every screen shows one colour and holds still. Nothing to know and nothing to answer: you wait.',
         points:
-          'The three quickest score: 100 points for the fastest, then 60 and 30. Lights is played from the same box: nine lights, one lit at a time, twenty seconds to hit as many as you can, and a trap that freezes your board for a second. The most hits takes the full 100.',
+          'The three quickest score: 100 points for the fastest, then 60 and 30. Lights is played from the same box: nine lights, one lit at a time, twenty seconds to hit as many as you can, and a trap that freezes your grid for a second. The most hits takes the full 100.',
         second: 'Then the screen changes colour. Press as fast as you can.',
         third:
           'Press before it changes and it is a false start: you watch the rest of the round from the bench.'
@@ -2817,7 +2817,7 @@ export const EN_DICTIONARY = defineDictionary({
         second:
           'Everyone writes on their own sheet, in any order, and nobody else sees it. When the table is done, the host collects the sheets.',
         third:
-          'On the screen everyone sees, the host marks one number at a time, everyone’s answers side by side, accepting or refusing each one.'
+          'On the big screen, the host marks one number at a time, everyone’s answers side by side, accepting or refusing each one.'
       }
     },
     item: 'No. {index:number}',
@@ -3009,7 +3009,7 @@ export const EN_DICTIONARY = defineDictionary({
     setting: {
       aloud: 'Aloud',
       aloudHint:
-        'Nobody joins: the wall asks, the teams shout, and you tap who got it.',
+        'Nobody joins: the big screen asks, the teams shout, and you tap who got it.',
       aloudNeedsNoPhone:
         'Answering aloud takes a table nobody has joined: ask everyone to leave first.',
       chosen: 'Players choose',

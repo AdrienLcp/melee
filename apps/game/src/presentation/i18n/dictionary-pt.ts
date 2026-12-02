@@ -81,9 +81,9 @@ const PORTUGUESE = defineDictionary({
       walls: defineTranslation('{count:plural}', {
         plural: {
           count: {
-            one: '{?} ecrã da sala',
-            other: '{?} ecrãs da sala',
-            zero: '{?} ecrãs da sala'
+            one: '{?} ecrã grande',
+            other: '{?} ecrãs grandes',
+            zero: '{?} ecrãs grandes'
           }
         }
       })
@@ -384,11 +384,11 @@ const PORTUGUESE = defineDictionary({
        */
       onWall: {
         blocked:
-          'O ecrã da sala fica mudo até alguém carregar lá em Ligar o som.',
+          'O ecrã grande fica mudo até alguém carregar lá em Ligar o som.',
         stalled:
-          'A música ficou presa a carregar no ecrã da sala. Revela esta música e passa à seguinte, ou verifica a ligação desse ecrã.',
+          'A música ficou presa a carregar no ecrã grande. Revela esta música e passa à seguinte, ou verifica a ligação desse ecrã.',
         unreachable:
-          'O ecrã da sala não consegue carregar a música. Um bloqueador de anúncios, a proteção contra rastreio do navegador ou um filtro de rede costuma bloqueá-la lá: autoriza este site nesse ecrã, ou revela esta música e passa à seguinte.'
+          'O ecrã grande não consegue carregar a música. Um bloqueador de anúncios, a proteção contra rastreio do navegador ou um filtro de rede costuma bloqueá-la lá: autoriza este site nesse ecrã, ou revela esta música e passa à seguinte.'
       },
       pause: 'Pausa',
       playing: 'A música toca aqui agora.',
@@ -449,7 +449,7 @@ const PORTUGUESE = defineDictionary({
         second:
           'Cada um responde no seu ecrã: escreve o título e o artista, escolhe entre quatro sugestões, ou toca na campainha e diz em voz alta, e o anfitrião decide. Numa banda sonora, é o filme que tens de adivinhar.',
         third:
-          'Depois aparece a resposta, com a capa, o título e o artista, e o tabuleiro avança. Em modo flash, a música toca só um segundo ou dois, e respondes em silêncio.'
+          'Depois aparece a resposta, com a capa, o título e o artista, e a classificação avança. Em modo flash, a música toca só um segundo ou dois, e respondes em silêncio.'
       }
     },
     listening: 'A ouvir…',
@@ -566,9 +566,9 @@ const PORTUGUESE = defineDictionary({
       hint: {
         points: 'Pontos em cada ecrã: o maior total ganha.',
         seats:
-          'Sem pontos: um peão por jogador num percurso, que avança a cada ronda.',
+          'Sem pontos: um peão por jogador num tabuleiro, que avança a cada ronda.',
         teams:
-          'Sem pontos: um peão por equipa num percurso, que avança a cada ronda.'
+          'Sem pontos: um peão por equipa num tabuleiro, que avança a cada ronda.'
       },
       label: 'Joga-se',
       points: 'Aos pontos',
@@ -613,7 +613,7 @@ const PORTUGUESE = defineDictionary({
         first:
           'O anfitrião traz o conteúdo: uma charada, um quiz em papel, uma aula, um jogo seu. Aqui só há a campainha.',
         points:
-          'Uma resposta certa leva os 100 pontos da ronda. A ronda não tem relógio, é o anfitrião que marca o ritmo, e o tabuleiro guarda a pontuação de todos.',
+          'Uma resposta certa leva os 100 pontos da ronda. A ronda não tem relógio, é o anfitrião que marca o ritmo, e a classificação guarda a pontuação de todos.',
         second:
           'O ecrã de cada um passa a ser uma campainha. Quem tocou primeiro decide-se no instante em que os toques chegam, por isso não há discussão possível.',
         third:
@@ -651,16 +651,16 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'Cortar um legume em duas metades com o mesmo peso, empilhar o maior número de batatas: o desafio joga-se à mesa, longe dos ecrãs. O anfitrião mostra-o no ecrã da sala, diz quem ficou em primeiro, segundo e terceiro, e os pontos entram na classificação como os de qualquer ronda.',
+        'Cortar um legume em duas metades com o mesmo peso, empilhar o maior número de batatas: o desafio joga-se à mesa, longe dos ecrãs. O anfitrião mostra-o no ecrã grande, diz quem ficou em primeiro, segundo e terceiro, e os pontos entram na classificação como os de qualquer ronda.',
       rules: {
         first:
-          'O anfitrião mostra um desafio no ecrã que todos veem, escrito ou tirado de uma lista: cortar um legume em duas metades com o mesmo peso, empilhar o maior número de batatas de raclette.',
+          'O anfitrião mostra um desafio no ecrã grande, escrito ou tirado de uma lista: cortar um legume em duas metades com o mesmo peso, empilhar o maior número de batatas de raclette.',
         points:
           'O primeiro leva 100 pontos, o segundo dois terços, o terceiro um terço. Em equipas, o anfitrião ordena as equipas. Um desafio encaixa numa partida entre quaisquer outros jogos.',
         second:
           'A mesa joga-o a sério, longe dos ecrãs. Toda a gente assiste, torce e contesta.',
         third:
-          'O anfitrião diz quem ficou em primeiro, segundo e terceiro, e os pontos chegam ao tabuleiro como em qualquer outra ronda.'
+          'O anfitrião diz quem ficou em primeiro, segundo e terceiro, e os pontos chegam à classificação como em qualquer outra ronda.'
       }
     },
     line: {
@@ -994,7 +994,7 @@ const PORTUGUESE = defineDictionary({
     howToPlay: 'Como jogar',
     needs: 'O que é preciso',
     needsText:
-      'Um ecrã que todos vejam mostra o jogo e o seu código QR: uma televisão, um portátil ou um projetor. Os outros entram com o que tiverem à mão, telemóvel, tablet ou computador, lendo o código QR ou escrevendo o código de quatro caracteres. Nada para instalar, nenhuma conta para criar. Até 24 jogadores, sozinhos ou em equipas, e o anfitrião também pode sentar-se e jogar.',
+      'Um ecrã grande mostra o jogo e o seu código QR: uma televisão, um portátil ou um projetor. Os outros entram com o que tiverem à mão, telemóvel, tablet ou computador, lendo o código QR ou escrevendo o código de quatro caracteres. Nada para instalar, nenhuma conta para criar. Até 24 jogadores, sozinhos ou em equipas, e o anfitrião também pode sentar-se e jogar.',
     otherGames: 'Os outros jogos',
     points: 'Pontos',
     round: 'Uma ronda, passo a passo'
@@ -1322,7 +1322,7 @@ const PORTUGUESE = defineDictionary({
       you: 'Tu decides, sem jogar'
     },
     judgesGames:
-      'Arbitras {games} tu mesmo: se também jogares, ficas de fora dessas rondas.',
+      'Julgas {games} tu mesmo: se também jogares, ficas de fora dessas rondas.',
     lineUp: {
       takeOut: 'Retirar'
     },
@@ -1343,9 +1343,9 @@ const PORTUGUESE = defineDictionary({
       tabs: {
         game: 'Jogos',
         players: 'Jogadores',
-        room: 'Sala',
+        room: 'Ritmo',
         stage: 'Jogar',
-        table: 'Mesa'
+        table: 'Regras'
       },
       toLeft: 'Mover o painel para a esquerda',
       toRight: 'Mover o painel para a direita',
@@ -1371,7 +1371,7 @@ const PORTUGUESE = defineDictionary({
       /** Names the roster's row menu, whose trigger is a bare glyph. */
       actions: '{nickname}, {standing}: alterar ou retirar',
       empty:
-        'Ainda ninguém. Lê {code} em voz alta, ou mostra o código QR no ecrã da sala.',
+        'Ainda ninguém. Lê {code} em voz alta, ou mostra o código QR no ecrã grande.',
       /** The roster's summary on a narrow screen, after its first three seats. */
       more: '+{count:number}',
       roster: 'Jogadores',
@@ -1401,7 +1401,7 @@ const PORTUGUESE = defineDictionary({
     },
     recovery: {
       action: 'Conduzir a mesa daqui',
-      description: 'Está no separador Sala do anfitrião, em Este ecrã.',
+      description: 'Está no separador Ritmo da consola, em Este ecrã.',
       field: 'Código de recuperação',
       hint: 'Escreve-o noutro ecrã para conduzir a mesa a partir de lá.',
       invalid: 'Isto não é um código de recuperação.',
@@ -1420,7 +1420,7 @@ const PORTUGUESE = defineDictionary({
         showsGame: 'Mostra o jogo e toca o som.',
         state: 'és tu que conduzes'
       },
-      label: 'A sala vista de cima',
+      label: 'A mesa vista de cima',
       seat: {
         betweenRounds: 'Podes ocupar um lugar entre duas rondas.',
         free: 'livre',
@@ -1436,7 +1436,7 @@ const PORTUGUESE = defineDictionary({
         here: 'Aqui',
         playsOn: 'Toca em',
         title: 'O som',
-        wall: 'O ecrã da sala',
+        wall: 'O ecrã grande',
         wallNumbered: 'Ecrã {number:number}'
       },
       table: {
@@ -1454,14 +1454,14 @@ const PORTUGUESE = defineDictionary({
       },
       wall: {
         anotherLines:
-          'Também mostra o jogo, sem o som: só um ecrã o toca. Abre o Mêlée nele, escolhe «Tornar-se o ecrã da sala» e escreve aqui o código que ele mostra.',
+          'Também mostra o jogo, sem o som: só um ecrã o toca. Abre o Mêlée nele, escolhe «Tornar-se o ecrã grande» e escreve aqui o código que ele mostra.',
         anotherTitle: 'Mais um ecrã',
         dismiss: defineTranslation('{count:plural}', {
           plural: {
             count: {
-              one: 'Libertar o ecrã da sala',
-              other: 'Libertar os ecrãs da sala',
-              zero: 'Libertar os ecrãs da sala'
+              one: 'Libertar o ecrã grande',
+              other: 'Libertar os ecrãs grandes',
+              zero: 'Libertar os ecrãs grandes'
             }
           }
         }),
@@ -1477,7 +1477,7 @@ const PORTUGUESE = defineDictionary({
             }
           }
         }),
-        name: 'O ecrã da sala',
+        name: 'O ecrã grande',
         off: 'nenhum por agora',
         on: defineTranslation('{count:plural}', {
           plural: {
@@ -1485,11 +1485,11 @@ const PORTUGUESE = defineDictionary({
           }
         }),
         pairLines:
-          'Abre o Mêlée nele e escolhe «Tornar-se o ecrã da sala», depois escreve aqui o código que ele mostra.',
+          'Abre o Mêlée nele e escolhe «Tornar-se o ecrã grande», depois escreve aqui o código que ele mostra.',
         pairTitle: 'Um ecrã ao lado',
         tabTitle: 'Ou um separador deste',
         titleOff: 'Pôr o jogo noutro ecrã',
-        titleOn: 'O ecrã da sala'
+        titleOn: 'O ecrã grande'
       }
     },
     roundCount: {
@@ -1586,8 +1586,8 @@ const PORTUGUESE = defineDictionary({
     seeResults: 'Ver os resultados',
     setup: {
       group: {
-        room: 'A sala',
-        table: 'A mesa'
+        room: 'O ritmo',
+        table: 'As regras'
       },
       roundInPlay: 'As alterações valem a partir da ronda seguinte',
       summary: {
@@ -1691,7 +1691,7 @@ const PORTUGUESE = defineDictionary({
     hint: 'Carrega uma só vez, quando achares que lá estás. Nada se mexe até ao fim.',
     home: {
       description:
-        'O ecrã da sala dá um número de segundos e depois todos os ecrãs ficam parados: sem relógio, nada que se mexa. Conta de cabeça e carrega uma só vez quando achares que lá estás — quanto mais perto parares, mais pontos fazes. A mesa pode à vontade distrair-te em voz alta.',
+        'O ecrã grande dá um número de segundos e depois todos os ecrãs ficam parados: sem relógio, nada que se mexa. Conta de cabeça e carrega uma só vez quando achares que lá estás — quanto mais perto parares, mais pontos fazes. A mesa pode à vontade distrair-te em voz alta.',
       rules: {
         first: 'Aparece um número de segundos: conta-os de cabeça.',
         points:
@@ -1864,9 +1864,9 @@ const PORTUGUESE = defineDictionary({
       thinkalikeLines:
         'As propostas de «Pensa como a mesa» que o anfitrião escreveu antecipadamente, e quais delas já foram jogadas.',
       volume:
-        'O último volume da sala definido a partir deste ecrã, com o qual começa a próxima mesa que ele abrir.',
+        'O último volume da mesa definido a partir deste ecrã, com o qual começa a próxima mesa que ele abrir.',
       wallSessions:
-        'Que ecrã da sala é este separador, para que um recarregamento o mantenha e um segundo separador seja outro ecrã.'
+        'Que ecrã grande é este separador, para que um recarregamento o mantenha e um segundo separador seja outro ecrã.'
     },
     thirdParties: {
       assistant:
@@ -1891,7 +1891,7 @@ const PORTUGUESE = defineDictionary({
     hasTraps: 'Armadilhas',
     home: {
       description:
-        'Nove luzes no ecrã de cada um, só uma acesa de cada vez: toca-lhe e a seguinte acende-se noutro sítio. Vinte segundos para acertar em tantas quantas as tuas mãos conseguirem, e de vez em quando acende-se uma armadilha ao lado da certa — toca-lhe e o teu tabuleiro apaga-se por um segundo. O ecrã grande mostra a corrida, uma barra por jogador, a subir a cada acerto.'
+        'Nove luzes no ecrã de cada um, só uma acesa de cada vez: toca-lhe e a seguinte acende-se noutro sítio. Vinte segundos para acertar em tantas quantas as tuas mãos conseguirem, e de vez em quando acende-se uma armadilha ao lado da certa — toca-lhe e a tua grelha apaga-se por um segundo. O ecrã grande mostra a corrida, uma barra por jogador, a subir a cada acerto.'
     },
     instruction: 'Toca na luz acesa',
     name: 'Luzes',
@@ -1925,7 +1925,7 @@ const PORTUGUESE = defineDictionary({
     erase: 'Apagar',
     home: {
       description:
-        'Nove letras aparecem em todos os ecrãs. Cada um escreve a palavra mais longa que consegue formar com elas, cada letra usada uma vez, quantas palavras quiser: só vale a mais longa. A sala vê o comprimento da palavra de cada um, nunca a palavra, até a revelação mostrar a mais longa que o sorteio escondia.',
+        'Nove letras aparecem em todos os ecrãs. Cada um escreve a palavra mais longa que consegue formar com elas, cada letra usada uma vez, quantas palavras quiser: só vale a mais longa. A mesa vê o comprimento da palavra de cada um, nunca a palavra, até a revelação mostrar a mais longa que o sorteio escondia.',
       rules: {
         first: 'Aparecem nove letras em cada ecrã.',
         points:
@@ -1933,7 +1933,7 @@ const PORTUGUESE = defineDictionary({
         second:
           'Cada um escreve a palavra mais longa que consegue formar com elas, cada letra uma só vez. Tenta quantas palavras quiseres: só a mais longa conta.',
         third:
-          'O ecrã que todos veem mostra o tamanho da palavra de cada um, nunca a palavra, até a resposta revelar a mais longa que o sorteio permitia.'
+          'O ecrã grande mostra o tamanho da palavra de cada um, nunca a palavra, até a resposta revelar a mais longa que o sorteio permitia.'
       }
     },
     kept: ', a palavra guardada',
@@ -1986,7 +1986,7 @@ const PORTUGUESE = defineDictionary({
     hint: 'Toca numa peça, num sinal, depois noutra peça.',
     home: {
       description:
-        'Seis peças com números e um alvo aparecem em todos os ecrãs. Cada um junta as peças duas a duas — somar, subtrair, multiplicar, dividir — rumo ao alvo, quantas contas quiser: só vale a mais próxima. A sala vê o número de cada um, nunca como lá chegou, até a revelação mostrar o caminho mais curto que as peças permitiam.',
+        'Seis peças com números e um alvo aparecem em todos os ecrãs. Cada um junta as peças duas a duas — somar, subtrair, multiplicar, dividir — rumo ao alvo, quantas contas quiser: só vale a mais próxima. A mesa vê o número de cada um, nunca como lá chegou, até a revelação mostrar o caminho mais curto que as peças permitiam.',
       rules: {
         first: 'Aparecem seis placas numeradas e um alvo em cada ecrã.',
         points:
@@ -1994,7 +1994,7 @@ const PORTUGUESE = defineDictionary({
         second:
           'Cada um junta as placas duas a duas, a somar, subtrair, multiplicar ou dividir, para chegar o mais perto possível do alvo. Só o teu melhor resultado conta.',
         third:
-          'O ecrã que todos veem mostra o número de cada um, nunca a conta, até a resposta escrever o caminho mais curto que as placas permitiam.'
+          'O ecrã grande mostra o número de cada um, nunca a conta, até a resposta escrever o caminho mais curto que as placas permitiam.'
       }
     },
     kept: ', a conta guardada',
@@ -2164,7 +2164,7 @@ const PORTUGUESE = defineDictionary({
         label: 'Mostrar o código QR de uma mesa'
       },
       wall: {
-        label: 'Tornar-se o ecrã da sala'
+        label: 'Tornar-se o ecrã grande'
       }
     }
   },
@@ -2259,7 +2259,7 @@ const PORTUGUESE = defineDictionary({
         second:
           'Cada um tem seis tentativas. Depois de cada uma, cada letra ganha uma cor: no sítio certo, noutro sítio da palavra, ou fora dela.',
         third:
-          'O ecrã que todos veem mostra a grelha de cada um em cores, nunca as letras, e a mesa segue a corrida sem estragar nada.'
+          'O ecrã grande mostra a grelha de cada um em cores, nunca as letras, e a mesa segue a corrida sem estragar nada.'
       }
     },
     keyboard: {
@@ -2347,12 +2347,12 @@ const PORTUGUESE = defineDictionary({
       heard: 'Aqui ouve-se o som.',
       onWall: {
         blocked:
-          'O ecrã da sala fica em silêncio até alguém lá carregar em Ligar o som.',
-        heard: 'Ouve-se o som no ecrã da sala.',
+          'O ecrã grande fica em silêncio até alguém lá carregar em Ligar o som.',
+        heard: 'Ouve-se o som no ecrã grande.',
         stalled:
-          'A música fica presa a carregar no ecrã da sala. Verifica a ligação desse ecrã.',
+          'A música fica presa a carregar no ecrã grande. Verifica a ligação desse ecrã.',
         unreachable:
-          'O ecrã da sala não consegue carregar a música. Um bloqueador de anúncios, a proteção contra rastreio do navegador ou um filtro de rede costuma bloqueá-la: autoriza este site nesse ecrã.'
+          'O ecrã grande não consegue carregar a música. Um bloqueador de anúncios, a proteção contra rastreio do navegador ou um filtro de rede costuma bloqueá-la: autoriza este site nesse ecrã.'
       },
       stalled:
         'A música fica presa a carregar aqui. Verifica a ligação deste ecrã.',
@@ -2644,7 +2644,7 @@ const PORTUGUESE = defineDictionary({
       light: 'Claro',
       system: 'Sistema'
     },
-    volume: 'Volume da sala'
+    volume: 'Volume da mesa'
   },
   quiz: {
     category: {
@@ -2780,7 +2780,7 @@ const PORTUGUESE = defineDictionary({
         first:
           'Cada ecrã mostra uma cor e fica parado. Nada para saber, nada para responder: é só esperar.',
         points:
-          'Os três mais rápidos pontuam: 100 pontos para o primeiro, depois 60 e 30. Luzes joga-se a partir da mesma caixa: nove luzes, uma acesa de cada vez, vinte segundos para acertar no maior número possível, e uma armadilha que congela o teu tabuleiro durante um segundo. Quem acertar mais leva os 100 pontos.',
+          'Os três mais rápidos pontuam: 100 pontos para o primeiro, depois 60 e 30. Luzes joga-se a partir da mesma caixa: nove luzes, uma acesa de cada vez, vinte segundos para acertar no maior número possível, e uma armadilha que congela a tua grelha durante um segundo. Quem acertar mais leva os 100 pontos.',
         second: 'Depois o ecrã muda de cor. Carrega o mais depressa possível.',
         third:
           'Carrega antes de mudar e é uma falsa partida: ficas a ver o resto da ronda do banco.'
@@ -2979,7 +2979,7 @@ const PORTUGUESE = defineDictionary({
         second:
           'Cada um escreve na sua ardósia, pela ordem que quiser, e mais ninguém a vê. Quando a mesa acaba, o anfitrião recolhe as ardósias.',
         third:
-          'No ecrã que todos veem, o anfitrião corrige um número de cada vez, com as respostas de todos lado a lado, e aceita ou recusa cada uma.'
+          'No ecrã grande, o anfitrião corrige um número de cada vez, com as respostas de todos lado a lado, e aceita ou recusa cada uma.'
       }
     },
     item: 'N.º {index:number}',
@@ -3185,7 +3185,7 @@ const PORTUGUESE = defineDictionary({
     setting: {
       aloud: 'Em voz alta',
       aloudHint:
-        'Ninguém entra: o ecrã da sala pergunta, as equipas gritam, e tu tocas em quem acertou.',
+        'Ninguém entra: o ecrã grande pergunta, as equipas gritam, e tu tocas em quem acertou.',
       aloudNeedsNoPhone:
         'Responder em voz alta exige uma mesa onde ninguém entrou: pede a toda a gente que saia primeiro.',
       chosen: 'À escolha',
@@ -3362,7 +3362,7 @@ const PORTUGUESE = defineDictionary({
       handOver: {
         hint: 'Lê-o a partir do ecrã que vai conduzir a mesa. Entrega a mesa a quem o abrir: guarda-o para ti.',
         label: 'Conduzir a mesa noutro ecrã',
-        summary: 'Este ecrã passa a ser o da sala.'
+        summary: 'Este ecrã passa a ser o ecrã grande.'
       },
       label: 'Código do ecrã',
       openHere: 'Mostrar o jogo num novo separador',

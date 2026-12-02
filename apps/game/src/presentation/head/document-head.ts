@@ -45,7 +45,7 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     atlas: {
       description:
-        'A map game for the whole room: drop a pin on the map from your own screen, or name the place it lights up. Paid by the kilometre. No install, no account.',
+        'A map game for the whole table: drop a pin on the map from your own screen, or name the place it lights up. Paid by the kilometre. No install, no account.',
       title: 'Atlas — Mêlée'
     },
     blacksquare: {
@@ -55,17 +55,17 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     blindtest: {
       description:
-        'A blind test for the whole room: one screen plays the track, everyone buzzes from their own. First to name title and artist scores. No install, no account.',
+        'A blind test for the whole table: one screen plays the track, everyone buzzes from their own. First to name title and artist scores. No install, no account.',
       title: 'Blind test — Mêlée'
     },
     buzzer: {
       description:
-        'An online buzzer for the whole room: bring the charade or the paper quiz, and the server stamps every buzz to settle who was first. No install, no account.',
+        'An online buzzer for the whole table: bring the charade or the paper quiz, and the server stamps every buzz to settle who was first. No install, no account.',
       title: 'Buzzer — Mêlée'
     },
     challenge: {
       description:
-        'Challenges played at the table, away from the screens: the big screen shows the challenge, the host names the top three, and the points go on the board.',
+        'Challenges played at the table, away from the screens: the big screen shows the challenge, the host names the top three, and the points go into the standings.',
       title: 'Challenge — Mêlée'
     },
     credits: {
@@ -90,8 +90,8 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     home: {
       description:
-        'Party games for the whole room: blind test, quiz, categories, map, timeline and more. One screen hosts, everyone joins by QR code. No install, no account.',
-      title: 'Mêlée — party games for one screen and the whole room'
+        'Party games for the whole table: blind test, quiz, categories, map, timeline and more. One screen hosts, everyone joins by QR code. No install, no account.',
+      title: 'Mêlée — party games for one screen and the whole table'
     },
     innerclock: {
       description:
@@ -110,7 +110,7 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     longestword: {
       description:
-        'A word game: nine letters, one clock, and everyone makes the longest word they can. The room sees each length, never the word. No install, no account.',
+        'A word game: nine letters, one clock, and everyone makes the longest word they can. The table sees each length, never the word. No install, no account.',
       title: 'Longest word — Mêlée'
     },
     makenumber: {
@@ -130,7 +130,7 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     mysteryword: {
       description:
-        'Find the hidden word in six tries from its first letter and length, each try marked letter by letter. The room sees the colours, never the letters.',
+        'Find the hidden word in six tries from its first letter and length, each try marked letter by letter. The table sees the colours, never the letters.',
       title: 'Mystery word — Mêlée'
     },
     petitbac: {
@@ -140,7 +140,7 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     quiz: {
       description:
-        'A party quiz for the whole room: thousands of questions across nine subjects, answered at once on every screen. Scan the QR code, no install, no account.',
+        'A party quiz for the whole table: thousands of questions across nine subjects, answered at once on every screen. Scan the QR code, no install, no account.',
       title: 'Quiz — Mêlée'
     },
     reflex: {
@@ -187,17 +187,17 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     blindtest: {
       description:
-        'Un blind test pour toute la salle : un écran joue le morceau, chacun buzze depuis le sien. Le premier à trouver titre et artiste marque. Sans compte.',
+        'Un blind test pour toute la table : un écran joue le morceau, chacun buzze depuis le sien. Le premier à trouver titre et artiste marque. Sans compte.',
       title: 'Blind test — Mêlée'
     },
     buzzer: {
       description:
-        'Un buzzer en ligne pour toute la salle : apportez la charade ou le quiz sur papier, le serveur horodate chaque buzz et désigne le premier. Sans compte.',
+        'Un buzzer en ligne pour toute la table : apportez la charade ou le quiz sur papier, le serveur horodate chaque buzz et désigne le premier. Sans compte.',
       title: 'Buzzer — Mêlée'
     },
     challenge: {
       description:
-        'Des défis joués à table, loin des écrans : le grand écran affiche le défi, l’hôte désigne les trois premiers et les points rejoignent le tableau.',
+        'Des défis joués à table, loin des écrans : le grand écran affiche le défi, l’hôte désigne les trois premiers et les points rejoignent le classement.',
       title: 'Défi — Mêlée'
     },
     credits: {
@@ -223,7 +223,7 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     home: {
       description:
         'Jeux de soirée à plusieurs : blind test, quiz, Petit Bac, carte, frise et bien d’autres. Un écran mène le jeu, chacun rejoint par QR code. Sans compte.',
-      title: 'Mêlée — des jeux à plusieurs pour un écran et toute la salle'
+      title: 'Mêlée — des jeux à plusieurs pour un écran et toute la table'
     },
     innerclock: {
       description:
@@ -242,7 +242,7 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     longestword: {
       description:
-        'Le mot le plus long : neuf lettres, un sablier, et chacun forme le plus long mot possible. La salle voit les longueurs, jamais les mots. Sans compte.',
+        'Le mot le plus long : neuf lettres, un sablier, et chacun forme le plus long mot possible. La table voit les longueurs, jamais les mots. Sans compte.',
       title: 'Mot le plus long — Mêlée'
     },
     makenumber: {
@@ -262,17 +262,17 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     mysteryword: {
       description:
-        'Trouvez le mot caché en six essais, avec sa première lettre et sa longueur. La salle voit les grilles en couleurs, jamais les lettres. Sans compte.',
+        'Trouvez le mot caché en six essais, avec sa première lettre et sa longueur. La table voit les grilles en couleurs, jamais les lettres. Sans compte.',
       title: 'Mot mystère — Mêlée'
     },
     petitbac: {
       description:
-        'Le Petit Bac en ligne : une lettre tombe, chacun remplit la grille sur son écran, la salle vote, et un mot que personne d’autre n’a écrit rapporte double.',
+        'Le Petit Bac en ligne : une lettre tombe, chacun remplit la grille sur son écran, la table vote, et un mot que personne d’autre n’a écrit rapporte double.',
       title: 'Petit Bac — Mêlée'
     },
     quiz: {
       description:
-        'Un quiz pour toute la salle : des milliers de questions sur neuf thèmes, chacun répond depuis son écran. Scannez le QR code, sans installation ni compte.',
+        'Un quiz pour toute la table : des milliers de questions sur neuf thèmes, chacun répond depuis son écran. Scannez le QR code, sans installation ni compte.',
       title: 'Quiz — Mêlée'
     },
     reflex: {
@@ -319,12 +319,12 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     blindtest: {
       description:
-        'Adivinha a música com a sala inteira: um ecrã toca a canção e cada um carrega na campainha no seu. Quem disser título e artista primeiro pontua. Sem conta.',
+        'Adivinha a música com a mesa inteira: um ecrã toca a canção e cada um carrega na campainha no seu. Quem disser título e artista primeiro pontua. Sem conta.',
       title: 'Adivinha a música — Mêlée'
     },
     buzzer: {
       description:
-        'Uma campainha online para a sala inteira: traz a charada ou o quiz em papel, e o servidor marca cada toque para decidir quem foi primeiro. Sem conta.',
+        'Uma campainha online para a mesa inteira: traz a charada ou o quiz em papel, e o servidor marca cada toque para decidir quem foi primeiro. Sem conta.',
       title: 'Campainha — Mêlée'
     },
     challenge: {
@@ -354,8 +354,8 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     home: {
       description:
-        'Jogos de grupo para a sala inteira: adivinha a música, quiz, Stop, mapa, linha do tempo e muito mais. Um ecrã conduz o jogo, todos entram pelo código QR.',
-      title: 'Mêlée — jogos de grupo para um ecrã e a sala inteira'
+        'Jogos de grupo para a mesa inteira: adivinha a música, quiz, Stop, mapa, linha do tempo e muito mais. Um ecrã conduz o jogo, todos entram pelo código QR.',
+      title: 'Mêlée — jogos de grupo para um ecrã e a mesa inteira'
     },
     innerclock: {
       description:
@@ -374,7 +374,7 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     longestword: {
       description:
-        'Palavra mais longa: nove letras, um relógio, e cada um forma a palavra mais longa que conseguir. A sala vê os tamanhos, nunca as palavras. Sem conta.',
+        'Palavra mais longa: nove letras, um relógio, e cada um forma a palavra mais longa que conseguir. A mesa vê os tamanhos, nunca as palavras. Sem conta.',
       title: 'Palavra mais longa — Mêlée'
     },
     makenumber: {
@@ -394,17 +394,17 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     mysteryword: {
       description:
-        'Descobre a palavra escondida em seis tentativas, a partir da primeira letra e do tamanho. A sala vê as grelhas a cores, nunca as letras. Sem instalar nada.',
+        'Descobre a palavra escondida em seis tentativas, a partir da primeira letra e do tamanho. A mesa vê as grelhas a cores, nunca as letras. Sem instalar nada.',
       title: 'Palavra mistério — Mêlée'
     },
     petitbac: {
       description:
-        'Stop, o jogo das categorias: sai uma letra, cada um preenche a folha no seu ecrã, a sala vota, e uma palavra que mais ninguém escreveu vale o dobro.',
+        'Stop, o jogo das categorias: sai uma letra, cada um preenche a folha no seu ecrã, a mesa vota, e uma palavra que mais ninguém escreveu vale o dobro.',
       title: 'Stop — Mêlée'
     },
     quiz: {
       description:
-        'Um quiz para a sala inteira: milhares de perguntas sobre nove temas, cada um responde no seu ecrã. Lê o código QR e joga, sem instalar nada, sem conta.',
+        'Um quiz para a mesa inteira: milhares de perguntas sobre nove temas, cada um responde no seu ecrã. Lê o código QR e joga, sem instalar nada, sem conta.',
       title: 'Quiz — Mêlée'
     },
     reflex: {
