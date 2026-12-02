@@ -62,13 +62,12 @@ player never downloads the host console. The routes are lazy for that reason —
 keep them that way.
 
 **Weight is paid once, on arrival, and the arrival that matters is a player
-scanning the QR code**: a mid-range phone on a venue's Wi-Fi, where most of the
-cost is parsing and running the script, while the table waits. So the script
-budget is per path, in `lighthouserc.cjs`, and the CI `lighthouse` job holds
-it: the player's arrival (`/PLAY/<code>`, what the QR encodes) on a cap of its
-own, below the front doors' looser one. A red run asks _which path grew, and by
-what_ — the report names every script it fetched — never "raise the cap". A
-cap moves only with the measurement beside it.
+scanning the QR code**: a mid-range phone on a venue's Wi-Fi, while the table
+waits. No budget holds it: the CI `lighthouse` job gates accessibility, best
+practices and SEO only, since a script cap had to be raised by hand with every
+feature and simulated scores swing between two runs of one build. What keeps
+the arrival quick is what loads first — the name form, then each part behind a
+loader of its own.
 
 The arrival is the name form and nothing else. What a seat draws comes in two
 chunks behind it, each through `lazyModule` (`infrastructure/lazy-module.ts`),

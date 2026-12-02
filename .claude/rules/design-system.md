@@ -74,7 +74,7 @@ hairline off this product's lettering; why the family is that weight is in
 **A glyph the shell draws goes in `shell-icons.tsx` instead**, beside
 `inFamily` itself. A module lands whole in the entry chunk once the shell
 imports it: `MenuIcon` read from `icons.tsx` put every game's glyph on the
-player's arrival page, about 7 kB gzipped against its Lighthouse budget.
+player's arrival page, about 7 kB gzipped in front of the name form.
 
 ## Two controls that look alike share a mixin, not a component
 
