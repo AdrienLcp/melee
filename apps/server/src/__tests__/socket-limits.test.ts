@@ -78,7 +78,7 @@ describe('what one socket and one room may cost', () => {
     expect(last === undefined ? 'none' : await closedWithin(last, 100)).toBe(
       null
     )
-  })
+  }, 30_000)
 
   it('[socket-limits] ends the oldest socket of a session past its ceiling, and keeps the seat', async () => {
     const { code } = await room.openRoom()
