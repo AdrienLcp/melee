@@ -302,6 +302,17 @@ export type RoomHarness = {
 export const sleep = (durationMs: number) =>
   new Promise((resolve) => setTimeout(resolve, durationMs))
 
+/**
+ * The code the server closed a socket with, or `null` while it is still open
+ * after `timeoutMs`: a socket the harness never closes itself, so a server
+ * that leaves it open answers `null` rather than hanging the test.
+ */
+export const closedWithin = <TMessage>(
+  peer: Peer<TMessage>,
+  timeoutMs = 2_000
+): Promise<number | null> =>
+  Promise.race([peer.whenClosed, sleep(timeoutMs).then(() => null)])
+
 export const waitFor = async (
   isReady: () => boolean,
   label: string,

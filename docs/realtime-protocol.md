@@ -1375,10 +1375,16 @@ Fatal, followed by close code 1008: `room_not_found`,
 on the socket closing after it, and the difference was invisible while every
 fatal refusal came from `reject`, which sends and then closes. `host.closeRoom`
 broke the tie: the server is answering a _third party_, so the error lands on
-two dozen player sockets nobody is closing, and every screen sat on a stale
-scoreboard — live and lying — while the room no longer existed. A fatal code may
-therefore be sent to a socket the server keeps open, and that is not a loose end
-to tidy up by closing it too. It is the guarantee the client owes.
+two dozen player sockets nobody was closing, and every screen sat on a stale
+scoreboard — live and lying — while the room no longer existed. Acting on the
+frame is the guarantee the client owes.
+
+The server closes those sockets too, right after the frame (`endConnection`):
+a client that ignored a fatal frame used to keep its role, so a console the
+token had displaced still read every answer and could close the room, and on
+the Worker a socket kept open past `host.closeRoom` was paired with the next
+room dealt the same code. The close is what the server owes; the client never
+waits for it.
 
 `removed_by_host` is the same shape one scope down, and it was the whole of what
 `host.removePlayer` was missing: the seat came off the roster and the screen was

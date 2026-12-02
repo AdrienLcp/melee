@@ -11,7 +11,10 @@ import {
   DEFAULT_CHALLENGE_SETTINGS,
   DEFAULT_QUIZ_SETTINGS
 } from '@melee/protocol/game'
-import { roomExistsResponseSchema } from '@melee/protocol/http'
+import {
+  createRoomResponseSchema,
+  roomExistsResponseSchema
+} from '@melee/protocol/http'
 import {
   DEFAULT_MODE_SETTINGS,
   DEFAULT_ROOM_SETTINGS,
@@ -23,6 +26,8 @@ import { hostServerMessageSchema } from '@melee/protocol/server-message'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
 import {
+  closedWithin,
+  errorsIn,
   harnessAt,
   hostView,
   playerView,
@@ -111,7 +116,10 @@ const writeConfig = (path: string, config: ReturnType<typeof testConfig>) => {
 const bundleWorker = (directory: string): string => {
   const sourceConfig = writeConfig(
     join(directory, 'wrangler.source.json'),
-    testConfig({ main: join(SERVER_ROOT, 'src/worker.ts'), noBundle: false })
+    testConfig({
+      main: join(SERVER_ROOT, 'src/__tests__/worker-reopening-codes.ts'),
+      noBundle: false
+    })
   )
   const outdir = join(directory, 'bundle')
 
@@ -131,7 +139,10 @@ const bundleWorker = (directory: string): string => {
 
   return writeConfig(
     join(directory, 'wrangler.json'),
-    testConfig({ main: join(outdir, 'worker.js'), noBundle: true })
+    testConfig({
+      main: join(outdir, 'worker-reopening-codes.js'),
+      noBundle: true
+    })
   )
 }
 
@@ -290,6 +301,36 @@ describe('the room object', () => {
       await restartRuntime()
 
       expect(await roomExists(code)).toBe(false)
+    },
+    RUNTIME_BOOT_MS
+  )
+
+  it(
+    '[worker] lets no socket of a closed room into the room opened next on its code',
+    async () => {
+      const { code, host } = await runtime.openRoom(BUZZER_GAME)
+
+      host.send({ type: 'host.closeRoom' })
+      await waitFor(
+        () => errorsIn(host).some((error) => error.code === 'room_closed'),
+        'the table to close'
+      )
+
+      const framesWhenClosed = host.frames.length
+      const reopened = await fetch(
+        `http://${runtime.origin}/test/reopen/${code}`,
+        { method: 'POST' }
+      )
+      const { hostToken } = createRoomResponseSchema.parse(
+        await reopened.json()
+      )
+      const nextConsole = await reconnectHost({ code, hostToken })
+
+      host.send({ type: 'host.closeRoom' })
+
+      expect(await closedWithin(host)).toBe(1008)
+      expect(host.frames).toHaveLength(framesWhenClosed)
+      expect(errorsIn(nextConsole)).toEqual([])
     },
     RUNTIME_BOOT_MS
   )

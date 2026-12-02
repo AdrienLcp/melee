@@ -17,10 +17,9 @@ export type Outbound = {
 }
 
 /**
- * The socket a frame arrived on, as both runtimes can hand it over. Only the
- * frame's own socket is ever closed here: a `Connection` reaching another
- * screen carries a `send` and never its socket, so a refusal elsewhere is a
- * fatal frame and the close is the client's.
+ * A socket as both runtimes can hand it over: the one a frame arrived on, and
+ * every `Connection`, so a screen whose right ends by somebody else's frame is
+ * closed by the server rather than trusted to close itself.
  */
 export type Socket = Outbound & {
   close: (code: number, reason: string) => void
@@ -38,7 +37,7 @@ export type Socket = Outbound & {
  * than read off the order of the sockets, which a hibernated room does not
  * promise to keep.
  */
-export type Connection = Outbound &
+export type Connection = Socket &
   (
     | { playerId: PlayerId | null; role: 'host' }
     | { playerId: PlayerId; role: 'player' }

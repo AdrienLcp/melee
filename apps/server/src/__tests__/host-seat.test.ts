@@ -214,8 +214,8 @@ describe('a console that plays the room it runs', () => {
       () => errorsIn(host).length > 0,
       'the displaced console to be told'
     )
-    // The frame is fatal and the close is the client's, which is what leaves
-    // the seat behind as a ghost nobody is connected to.
+    // The frame is fatal and the server closes the socket, which leaves the
+    // seat behind as a ghost nobody is connected to.
     host.close()
 
     const returning = await harness.connect(code, hostServerMessageSchema)

@@ -151,9 +151,17 @@ four games — dead vocabulary with a translated string in both locales. Do not
 add its replacement.
 
 **A fatal frame ends the session on its own**, without waiting for a close: the
-client acts on the frame, because a fatal code may be sent to a socket the
-server keeps open. `use-room-socket.ts` sets `refused` and closes the socket
-itself the moment `fatal` arrives.
+client acts on the frame. `use-room-socket.ts` sets `refused` and closes the
+socket itself the moment `fatal` arrives.
+
+**And the server closes it anyway.** A screen whose right ends by somebody
+else's frame — a console the token displaced, a removed player, a dismissed
+wall, every screen of a closed room — goes through `endConnection`: fatal
+frame, unregistered, closed with 1008. A client that ignores the frame keeps
+nothing, and a `host.*` frame is refused from any session but
+`room.hostSessionId`. The Durable Object closes every socket when a room is
+discarded and stamps each attachment with the room's `createdAt`, so a socket
+of a closed room is never read as a seat of the next room dealt its code.
 
 **An error outlives its moment**, so the client forgets it on a phase change.
 The socket keeps its last error until it reconnects — a reflex race's

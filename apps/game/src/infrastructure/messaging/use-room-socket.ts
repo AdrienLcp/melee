@@ -302,9 +302,9 @@ export const useRoomSocket = ({
 
         // The end of the line is what the frame says, not what the socket does
         // next. Waiting for a close left a player on a stale scoreboard when
-        // the host closed the room: it is the one fatal refusal a socket can
-        // carry while staying open, since the server is answering a *third*
-        // party. The page is replaced by the refusal, so it goes as one.
+        // the host closed the room, back when the server left a socket open
+        // after answering a *third* party. The page is replaced by the
+        // refusal, so it goes as one.
         giveUp = true
         const refuse = (): void => {
           setError(refusal)

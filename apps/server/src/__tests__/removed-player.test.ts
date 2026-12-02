@@ -4,6 +4,7 @@ import type { PlayerServerMessage } from '@melee/protocol/server-message'
 
 import { startRoomHarness } from './node-room-harness'
 import {
+  closedWithin,
   errorsIn,
   hostContent,
   hostView,
@@ -49,6 +50,18 @@ describe('a player the host removes', () => {
       expect.objectContaining({ code: 'removed_by_host', fatal: true })
     ])
     expect(errorsIn(ada)).toEqual([])
+  })
+
+  it('[eviction] has its socket closed by the server', async () => {
+    const { code, host } = await harness.openRoom()
+    const zoe = await harness.seat({ code, nickname: 'Zoe' })
+
+    host.send({
+      playerId: playerView(zoe)?.youId ?? '',
+      type: 'host.removePlayer'
+    })
+
+    expect(await closedWithin(zoe)).toBe(1008)
   })
 
   it('[eviction] stops being sent the room it is out of', async () => {

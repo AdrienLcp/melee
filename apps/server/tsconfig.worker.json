@@ -9,6 +9,10 @@
     "types": ["node"]
   },
   "extends": "../../tsconfig.json",
-  "files": ["worker-configuration.d.ts", "src/worker.ts"],
+  "files": [
+    "worker-configuration.d.ts",
+    "src/worker.ts",
+    "src/__tests__/worker-reopening-codes.ts"
+  ],
   "include": []
 }

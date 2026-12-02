@@ -153,6 +153,9 @@ way first) · `design-system` (wrapping a react-aria primitive) · `sass-archite
 in its own worktree, landing on `main`, the clean-up, a server stopped by its
 process tree)
 
+Where the server stands against the company's SaaS rules, one row per rule
+with the path that proves it: [`docs/saas-rules.md`](../docs/saas-rules.md).
+
 ## Never
 
 - Write a user-visible string in a component — it belongs in the dictionary

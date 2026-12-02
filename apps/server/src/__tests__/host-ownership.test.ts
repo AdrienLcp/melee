@@ -5,6 +5,7 @@ import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
 import { startRoomHarness } from './node-room-harness'
 import {
+  closedWithin,
   errorsIn,
   hostView,
   playerView,
@@ -75,6 +76,31 @@ describe('who owns a room', () => {
       code: 'host_already_connected',
       fatal: true
     })
+  })
+
+  it('[host-ownership] ends the displaced console on the server, whatever its client does with the refusal', async () => {
+    const { code, host, hostToken } = await harness.openRoom()
+    const television = await harness.connect(code, hostServerMessageSchema)
+
+    television.send({
+      hostToken,
+      protocolVersion: PROTOCOL_VERSION,
+      role: 'host',
+      type: 'hello'
+    })
+    await waitFor(() => hostView(television) !== null, 'the token to be taken')
+    await waitFor(
+      () => errorsIn(host).length > 0,
+      'the screen that had the room to be told'
+    )
+
+    const framesWhenTold = host.frames.length
+
+    host.send({ type: 'host.closeRoom' })
+
+    expect(await closedWithin(host)).toBe(1008)
+    expect(errorsIn(television)).toEqual([])
+    expect(host.frames).toHaveLength(framesWhenTold)
   })
 
   it('[host-ownership] refuses a token that is not the room own', async () => {

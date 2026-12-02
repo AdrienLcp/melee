@@ -11,6 +11,7 @@ import {
 } from '@melee/protocol/client-message'
 import { decodeMessage } from '@melee/protocol/codec'
 import type { Deck } from '@melee/protocol/deck'
+import type { ProtocolErrorCode } from '@melee/protocol/error-code'
 import type { Nickname, PlayerId, RoundId } from '@melee/protocol/identifiers'
 import type { RoomSettings } from '@melee/protocol/room'
 import type { PawnPiece } from '@melee/protocol/team'
@@ -217,22 +218,50 @@ const reject = (
 }
 
 /**
+ * A screen whose right ended by somebody else's frame: told why, unregistered
+ * so no view reaches it, then closed. The client acts on the frame alone, but
+ * a client that ignores it must keep nothing — a displaced console left
+ * registered still read every answer and could close the room.
+ */
+const endConnection = (
+  engine: RoomEngine,
+  connection: Connection,
+  refusal: { code: ProtocolErrorCode; message: string }
+): void => {
+  sendError(connection, { ...refusal, fatal: true })
+  engine.connections.remove(connection)
+  connection.close(CLOSE_CODE_POLICY, refusal.code)
+}
+
+/**
  * A claim the token won, over a console that is still connected — the one case
- * where a socket that did nothing wrong is ended by somebody else's frame. Same
- * shape as `disband`: the frame is fatal and the close is the client's, because
- * a `Connection` carries a `send` and never its own socket.
+ * where a socket that did nothing wrong is ended by somebody else's frame.
+ *
+ * Its seat is let go here, because the Durable Object hears nothing of a
+ * socket it closed itself: left to the close, a seated console's seat would
+ * stay connected with nobody behind it.
  *
  * Two tabs of one browser share a `sessionId` and are both left alone, which is
  * what lets a console be torn down and reopened without the room noticing.
  */
 const displaceOtherConsoles = (engine: RoomEngine, sessionId: string): void => {
+  const now = engine.now()
+
   for (const other of engine.connections.all()) {
-    if (other.role === 'host' && other.sessionId !== sessionId) {
-      sendError(other, {
-        code: 'host_already_connected',
-        fatal: true,
-        message: 'This room is being hosted from another screen'
-      })
+    if (other.role !== 'host' || other.sessionId === sessionId) {
+      continue
+    }
+
+    endConnection(engine, other, {
+      code: 'host_already_connected',
+      message: 'This room is being hosted from another screen'
+    })
+
+    const { playerId } = other
+
+    if (playerId !== null && !isSeatConnected(engine, playerId)) {
+      markPlayerDisconnected(engine.room, playerId, now)
+      releaseBuzz({ now, playerId, room: engine.room })
     }
   }
 }
@@ -278,7 +307,7 @@ const introduce = ({
       ? seatHost({ engine, hostWasConnected, message, outbound, sessionId, ws })
       : message.role === 'wall'
         ? seatWall({ engine, message, outbound, sessionId, ws })
-        : seatPlayer({ engine, message, outbound, sessionId })
+        : seatPlayer({ engine, message, outbound, sessionId, ws })
 
   if (seated === null) {
     return null
@@ -343,6 +372,7 @@ const seatWall = ({
   }
 
   return {
+    close: ws.close,
     isSpeaker: false,
     number: freeWallNumber(wallsOf(engine)),
     playerId: null,
@@ -421,6 +451,7 @@ const seatHost = ({
   // returns, so the round is put back on the clock by the caller rather than
   // here — see where the connection is registered.
   return {
+    close: ws.close,
     playerId: seat?.status === 'success' ? seat.data.id : null,
     role: 'host',
     send: outbound.send,
@@ -444,12 +475,14 @@ const seatPlayer = ({
   engine,
   message,
   outbound,
-  sessionId
+  sessionId,
+  ws
 }: {
   engine: RoomEngine
   message: HelloMessage
   outbound: Outbound
   sessionId: string
+  ws: Socket
 }): Connection | null => {
   if (message.nickname === undefined) {
     sendError(outbound, {
@@ -484,6 +517,7 @@ const seatPlayer = ({
   placeArrivingSeat(engine.room, joined.data)
 
   return {
+    close: ws.close,
     playerId: joined.data.id,
     role: 'player',
     send: outbound.send,
@@ -504,7 +538,12 @@ const dispatch = ({
   outbound: Outbound
   ws: Socket
 }): void => {
-  if (HOST_ONLY_MESSAGE_TYPES.has(message.type) && active.role !== 'host') {
+  // The session as well as the role: a host frame from a console the token
+  // displaced is refused even if it reaches the room before the close does.
+  if (
+    HOST_ONLY_MESSAGE_TYPES.has(message.type) &&
+    (active.role !== 'host' || active.sessionId !== engine.room.hostSessionId)
+  ) {
     sendError(outbound, {
       code: 'host_only_action',
       fatal: false,
@@ -2212,13 +2251,13 @@ const end = (engine: RoomEngine): void => {
  * have to wait it out. Every socket is told before the room goes, because a
  * player left on a stale scoreboard has no other way to learn the evening is
  * over — the error is fatal, so it stops reconnecting to a code that no
- * longer resolves.
+ * longer resolves. Each is closed too: a socket kept open past its room was
+ * paired, on the Worker, with the next room dealt the same code.
  */
 const disband = (engine: RoomEngine): void => {
   for (const connection of engine.connections.all()) {
-    sendError(connection, {
+    endConnection(engine, connection, {
       code: 'room_closed',
-      fatal: true,
       message: 'The host closed the room'
     })
   }
@@ -2236,13 +2275,10 @@ const dismissWalls = (engine: RoomEngine): void => {
       continue
     }
 
-    sendError(connection, {
+    endConnection(engine, connection, {
       code: 'wall_dismissed',
-      fatal: true,
       message: 'The host let this screen go'
     })
-
-    engine.connections.remove(connection)
   }
 
   publishRoom(engine)
@@ -2300,9 +2336,8 @@ const changeGame = (outbound: Outbound, engine: RoomEngine): void => {
  * The one exit a player does not choose, and therefore the only one that has
  * to be said out loud: a socket left holding a `youId` the roster no longer
  * has goes on being sent the room, and a screen that stops counting reads as
- * the game having broken. Fatal frame, and the close is the client's — the
- * same shape as `disband`, because a `Connection` carries a `send` and never
- * its own socket.
+ * the game having broken. Fatal frame, then the server's close — the same
+ * shape as `disband`.
  *
  * Unregistered here rather than on the close that follows it, since `unseat`
  * broadcasts and the room is still standing to be broadcast: a player told
@@ -2318,13 +2353,10 @@ const evict = (playerId: PlayerId, engine: RoomEngine): void => {
       continue
     }
 
-    sendError(connection, {
+    endConnection(engine, connection, {
       code: 'removed_by_host',
-      fatal: true,
       message: 'The host removed you from the room'
     })
-
-    engine.connections.remove(connection)
   }
 
   unseat(playerId, engine)
@@ -2778,6 +2810,9 @@ export const closeSocket = (joined: JoinedSocket | null): void => {
   }
 }
 
+/** `WebSocket.OPEN`, which Hono's context names as a bare number. */
+const WEB_SOCKET_OPEN = 1
+
 /** The Node runtime's socket: the closure is where the joined state lives. */
 export const createRoomSocketEvents = (
   findEngine: () => RoomEngine | null
@@ -2790,6 +2825,12 @@ export const createRoomSocketEvents = (
     },
 
     onMessage(event, ws) {
+      // A socket the room is closing can still deliver what its client sent
+      // before the close landed, and none of it is the room's any more.
+      if (ws.readyState !== WEB_SOCKET_OPEN) {
+        return
+      }
+
       joined = receiveFrame({
         findEngine,
         joined,

@@ -7,7 +7,11 @@
     },
     "types": ["node"]
   },
-  "exclude": ["src/worker.ts", "src/infrastructure/worker"],
+  "exclude": [
+    "src/__tests__/worker-reopening-codes.ts",
+    "src/infrastructure/worker",
+    "src/worker.ts"
+  ],
   "extends": "../../tsconfig.json",
   "include": ["scripts", "src", "vitest.config.ts"]
 }

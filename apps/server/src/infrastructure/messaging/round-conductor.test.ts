@@ -75,6 +75,7 @@ const OUTAGE: MusicSourceFailure = {
 }
 
 const host: Connection = {
+  close: () => {},
   playerId: null,
   role: 'host',
   send: () => {},

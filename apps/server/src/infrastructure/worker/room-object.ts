@@ -68,19 +68,26 @@ type StoredRoom = Omit<
 const ROOM_KEY = 'room'
 
 /**
- * Everything a `Connection` holds but its `send`, written onto the socket so a
- * hibernated object knows who is behind each one when it wakes. A socket that
- * has not said `hello` carries none, and neither does one the room let go of.
+ * Everything a `Connection` holds but its `send` and `close`, written onto the
+ * socket so a hibernated object knows who is behind each one when it wakes. A
+ * socket that has not said `hello` carries none, and neither does one the room
+ * let go of.
+ *
+ * `roomCreatedAt` names the room the socket joined: the object outlives a
+ * closed room and may hold the next one dealt the same code, and a socket of
+ * the first must never be read as a seat of the second.
  */
 const seatAttachmentSchema = z.discriminatedUnion('role', [
   z.object({
     playerId: playerIdSchema.nullable(),
     role: z.literal('host'),
+    roomCreatedAt: z.number(),
     sessionId: sessionIdSchema
   }),
   z.object({
     playerId: playerIdSchema,
     role: z.literal('player'),
+    roomCreatedAt: z.number(),
     sessionId: sessionIdSchema
   }),
   z.object({
@@ -88,6 +95,7 @@ const seatAttachmentSchema = z.discriminatedUnion('role', [
     number: z.number().int().positive().default(1),
     playerId: z.null(),
     role: z.literal('wall'),
+    roomCreatedAt: z.number(),
     sessionId: sessionIdSchema
   })
 ])
@@ -102,11 +110,24 @@ const sendWhileOpen = (socket: WebSocket, payload: string) => {
   }
 }
 
-/** The schema strips `send`, which is the one field a socket cannot carry. */
-const attachmentOf = (
+/** The schema strips `send` and `close`, which a socket cannot carry. */
+const attachmentOf = ({
+  connection,
+  room
+}: {
   connection: Connection
-): z.infer<typeof seatAttachmentSchema> =>
-  seatAttachmentSchema.parse(connection)
+  room: Room
+}): z.infer<typeof seatAttachmentSchema> =>
+  seatAttachmentSchema.parse({ ...connection, roomCreatedAt: room.createdAt })
+
+const closeWhileOpen = (socket: WebSocket, code: number, reason: string) => {
+  if (socket.readyState === WebSocket.OPEN) {
+    socket.close(code, reason)
+  }
+}
+
+/** Policy violation, as the socket handler closes a refused socket. */
+const CLOSE_CODE_POLICY = 1008
 
 /**
  * One room: its state in the object's own storage, its sockets through the
@@ -217,6 +238,12 @@ export class RoomObject extends DurableObject<Env> {
     socket: WebSocket,
     message: string | ArrayBuffer
   ): void {
+    // A socket the room is closing can still deliver what its client sent
+    // before the close landed, and none of it is the room's any more.
+    if (socket.readyState !== WebSocket.OPEN) {
+      return
+    }
+
     this.arriving = socket
 
     try {
@@ -226,9 +253,7 @@ export class RoomObject extends DurableObject<Env> {
         raw: message,
         socket: {
           close: (code, reason) => {
-            if (socket.readyState === WebSocket.OPEN) {
-              socket.close(code, reason)
-            }
+            closeWhileOpen(socket, code, reason)
           },
           send: (payload) => {
             sendWhileOpen(socket, payload)
@@ -274,12 +299,18 @@ export class RoomObject extends DurableObject<Env> {
       socket.deserializeAttachment()
     )
 
-    if (!attachment.success) {
+    if (
+      !attachment.success ||
+      attachment.data.roomCreatedAt !== this.engine?.room.createdAt
+    ) {
       return null
     }
 
     const connection: Connection = {
       ...attachment.data,
+      close: (code, reason) => {
+        closeWhileOpen(socket, code, reason)
+      },
       send: (payload) => {
         sendWhileOpen(socket, payload)
       }
@@ -311,7 +342,7 @@ export class RoomObject extends DurableObject<Env> {
             return
           }
 
-          this.arriving.serializeAttachment(attachmentOf(connection))
+          this.arriving.serializeAttachment(attachmentOf({ connection, room }))
           this.connections.set(this.arriving, connection)
         },
         all: () =>
@@ -328,7 +359,15 @@ export class RoomObject extends DurableObject<Env> {
           }
         }
       },
+      // Every socket goes with the room, a hello'd one or not: the object stays
+      // to hold the next room dealt this code, which owes them nothing.
       discard: () => {
+        for (const socket of this.ctx.getWebSockets()) {
+          socket.serializeAttachment(null)
+          closeWhileOpen(socket, CLOSE_CODE_POLICY, 'room_closed')
+        }
+
+        this.connections.clear()
         this.engine = null
         void this.ctx.storage.deleteAlarm()
         void this.ctx.storage.deleteAll()
@@ -340,7 +379,9 @@ export class RoomObject extends DurableObject<Env> {
         // A host's seat is taken off its connection in place, wherever the
         // roster loses it, so every attachment is rewritten with the room.
         for (const [socket, connection] of this.connections) {
-          socket.serializeAttachment(attachmentOf(connection))
+          socket.serializeAttachment(
+            attachmentOf({ connection, room: current })
+          )
         }
       },
       wakeAt: (at) => {

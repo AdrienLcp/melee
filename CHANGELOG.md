@@ -180,6 +180,15 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A screen the room let go is closed by the server.** A console
+  the token displaced, a removed player, a dismissed wall and every screen of
+  a closed room were told so and left connected, so a client ignoring the
+  refusal kept its role: a displaced console still read every answer and
+  could close the room, and on the Worker a socket kept open past a closed
+  room hosted the next room dealt its code. They are now closed after the
+  refusal, a host frame is refused from any session but the room's host, and
+  each socket remembers which room it joined.
+
 - `[Game]` **A table its seats started no longer says _Le son ne sort pas
   d'ici_.** The console armed the sound only from its own presses, so an
   evening opened from the shelf and started by every seat's _Prêt_ reached

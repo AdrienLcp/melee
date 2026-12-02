@@ -29,6 +29,7 @@ const ANSWER_WINDOW_MS = 10_000
 const HOLD_MS = 5_000
 
 const host: Connection = {
+  close: () => {},
   playerId: null,
   role: 'host',
   send: () => {},
@@ -213,6 +214,7 @@ describe('a published room', () => {
   it('[persistence] is handed to storage before any screen is sent it', () => {
     const events: string[] = []
     const wall: Extract<Connection, { role: 'wall' }> = {
+      close: () => {},
       isSpeaker: false,
       number: 1,
       playerId: null,
