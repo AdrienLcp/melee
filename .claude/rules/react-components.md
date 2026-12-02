@@ -160,8 +160,9 @@ the restyle of everything the commit just wrote, and a write after it makes
 the next read pay it again: the menu's two segmented strips cost a seated
 player 70ms of a 360ms open that way. A placement that needs a box waits for
 the `ResizeObserver`'s first answer, which comes after the browser's own
-layout and before its paint (`use-selection-indicator.ts`), and a later
-change is read in the next frame. A long content folded away in something
+layout and before its paint, and a later change is read in the next frame.
+Motion's shared layout (`SelectionIndicator`) reads nothing on mount; the
+reads seen under StrictMode in dev are its simulated unmount. A long content folded away in something
 opened often is drawn on its first opening (`Disclosure`'s
 `drawsPanelOnOpen`): the pawn picker was 443 of the menu's 549 elements.
 What is still read on open is react-aria's own — its scroll lock, its

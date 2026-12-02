@@ -4,6 +4,7 @@ import type { Locale } from '@melee/protocol/locale'
 
 import { VolumeProvider } from '@/presentation/audio/volume-provider'
 import { I18nProvider } from '@/presentation/i18n/i18n-provider'
+import { MotionProvider } from '@/presentation/motion/motion-provider'
 
 type AppProvidersProps = {
   /** The router the app is rendered under — a browser one, or a static one. */
@@ -25,6 +26,8 @@ export const AppProviders: React.FC<AppProvidersProps> = ({
   locale
 }) => (
   <VolumeProvider>
-    <I18nProvider locale={locale}>{children}</I18nProvider>
+    <I18nProvider locale={locale}>
+      <MotionProvider>{children}</MotionProvider>
+    </I18nProvider>
   </VolumeProvider>
 )

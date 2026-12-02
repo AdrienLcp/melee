@@ -536,13 +536,13 @@ lines in the genres' two-column step, a 163px cell: accepted, the genre grid
 letting a cell's label wrap (`white-space: normal`) where a strip's row does not.
 
 **A strip holding one answer moves its piece.** The chosen stamp of a
-`SegmentedControl`, or of a `ToggleGroup` in `single` mode, is one element
-under the segments (`.indicator`, placed by `useSelectionIndicator`) that
-glides to the next choice on `base`, the stamp's ink turning over the same
-stretch — a press, or the server echoing another console's change. Only a new
+`SegmentedControl`, or of a `ToggleGroup` in `single` mode, is one piece
+(`SelectionIndicator`, inside the chosen stamp) that Motion's shared layout
+carries to the next choice on the `glide` spring, the stamp's ink turning over
+the same stretch — a press, or the server echoing another console's change. A
+second press mid-travel bends the path instead of restarting it. Only a new
 choice glides: a strip changing shape under its container query, its first
-placement and a choice made where there was none are set down in place, the
-last fading in on `fast`, as letting go of the only choice fades it out. A
+placement and a choice made where there was none are set down in place. A
 strip holding several has no piece at all: each ticked stamp is inked where it
 lies (_Strips_, below), so nothing travels where nothing left.
 
@@ -1991,11 +1991,23 @@ the games are the console's.
 
 One authored moment per event, all of it collapsing under
 `prefers-reduced-motion` (`@adrienlcp/styles/reduced-motion.css`; every
-duration falls back to `0s`). `--ease-out`, the shared default
-`cubic-bezier(0.16, 1, 0.3, 1)`, is a piece set down, fast then settled, never
-bounced. Durations:
-`--transition-fast` 140ms, `--transition-base` 260ms, `--transition-slow`
-520ms.
+duration falls back to `0s`, and `MotionProvider` sets Motion's
+`reducedMotion="user"`). `--ease-out`, the shared default
+`cubic-bezier(0.16, 1, 0.3, 1)`, is a piece set down, fast then settled.
+Durations: `--transition-fast` 140ms, `--transition-base` 260ms,
+`--transition-slow` 520ms.
+
+CSS carries a state change and a one-shot entrance. A move that can be cut
+short or follows a layout change is **Motion** (`motion/react`, `m.*` elements
+under `LazyMotion`, the engine loaded off the entry chunk) on a spring from
+`presentation/motion/springs.ts`: `glide` for a piece travelling to its next
+place, `land` for one arriving. A spring keeps its velocity when a second
+press retargets it, where an eased transition restarts from rest; its `bounce`
+is a settle past the mark, never a ball.
+
+**The player's round is never held up by motion.** A question and its choices
+are on screen at their first frame; what follows a press — the payout, the
+verdict, the standings — may take its time.
 
 - **Page arrival** — `page-lay`, carried by the `screen` and `stage` mixins
   (`arriving`): the page is laid down top to bottom, a feathered mask sweeping
@@ -2146,6 +2158,11 @@ bounced. Durations:
   frame of its return.
 - **Reveal** — `page-enter` from scale 1.06, no travel, on `slow`, on the card and never
   the screen holding it (`reveal-panel.sass`, `player-round.sass`).
+- **A total counting up** — on a reveal, each seat's score counts from the
+  figure it stood on before (`CountedScore`, `from` read off the
+  standings remembered before the reveal), a `base` beat late and over
+  900ms, so it ends before any row travels. A screen arriving on a reveal
+  draws the total as is.
 - **The standings moving** — after the strike (`slow` × 3 of delay, time to
   read the podium first), a seat that changed places travels from its old row
   on `slow` × 1.5 (`standing-moves`,

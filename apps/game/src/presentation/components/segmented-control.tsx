@@ -1,6 +1,6 @@
 import { composeClassName } from '@adrienlcp/react-aria'
 import type React from 'react'
-import { useRef } from 'react'
+import { useId } from 'react'
 import {
   Label,
   RadioButton,
@@ -10,7 +10,7 @@ import {
   Text
 } from 'react-aria-components'
 
-import { useSelectionIndicator } from './use-selection-indicator'
+import { SelectionIndicator } from './selection-indicator'
 
 import './segmented-control.sass'
 
@@ -51,12 +51,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   options,
   ...props
 }) => {
-  const indicator = useRef<HTMLSpanElement>(null)
-
-  useSelectionIndicator({
-    indicator,
-    segmentKeys: options.map((option) => option.value).join(' ')
-  })
+  const strip = useId()
 
   return (
     <RadioGroup
@@ -65,8 +60,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
       orientation='horizontal'
     >
       <Label>{label}</Label>
-      <div className='segments'>
-        <span aria-hidden className='indicator' ref={indicator} />
+      <div className='segments' data-one-answer>
         {options.map((option) => (
           <RadioField
             className='segment-field'
@@ -74,9 +68,14 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
             value={option.value}
           >
             <RadioButton className='segment'>
-              {option.label}
-              {option.mark !== undefined && (
-                <span className='mark'>{option.mark}</span>
+              {({ isSelected }) => (
+                <>
+                  {isSelected && <SelectionIndicator strip={strip} />}
+                  {option.label}
+                  {option.mark !== undefined && (
+                    <span className='mark'>{option.mark}</span>
+                  )}
+                </>
               )}
             </RadioButton>
           </RadioField>

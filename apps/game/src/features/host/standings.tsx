@@ -46,6 +46,8 @@ type StandingsProps = {
 
 /** The seats' and the teams' order, each by id, as the board last ranked them. */
 export type StandingBefore = {
+  /** Each seat's board figure, so its total counts up from it rather than swapping. */
+  scores: ReadonlyMap<PlayerId, number>
   seats: readonly PlayerId[]
   teams: readonly TeamId[]
 }
@@ -142,6 +144,7 @@ export const Standings: React.FC<StandingsProps> = ({
           marksReady={marksReady}
           players={players}
           rankedBefore={rankedBefore?.seats}
+          scoredBefore={rankedBefore?.scores}
           skipsPodium={skipsPodium}
           titles={titles}
           trackLength={board?.kind === 'track' ? board.length : undefined}

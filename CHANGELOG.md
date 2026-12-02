@@ -364,6 +364,13 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The standings count, and a chosen stamp springs.** On a reveal
+  each seat's total counts up from the score it stood on before the round
+  paid it, ending before the rows travel. A strip's chosen stamp travels to
+  the next choice on a spring that a second press bends instead of
+  restarting. Both run on Motion, loaded off the entry chunk; the player's
+  question and choices still land on their first frame.
+
 - `[Server]` **A full table answering at once costs each screen three views,
   not twenty-four.** A change landing within 60 ms of the last send waits
   for the window's end and goes out with it, a phase, a round or a pause

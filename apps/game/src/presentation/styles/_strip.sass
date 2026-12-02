@@ -172,7 +172,7 @@
 
   // A strip holding several, which is every one without a travelling piece,
   // inks each ticked stamp and checks it.
-  .segments:not(:has(> .indicator)) .segment[data-selected]:not([data-disabled])
+  .segments:not([data-one-answer]) .segment[data-selected]:not([data-disabled])
     @include -inked-stamp
 
   .tick
@@ -184,33 +184,20 @@
     vertical-align: -0.125em
 
   // A strip holding one answer draws its chosen stamp as one piece that
-  // travels to the next choice (`useSelectionIndicator` places it), so the
-  // stamp under it keeps only its ink, turning on-primary over the stretch the
-  // piece takes to arrive.
+  // travels to the next choice (`SelectionIndicator`, inside the chosen stamp),
+  // so the stamp keeps only its ink, turning on-primary over the stretch the
+  // piece takes to arrive. Laid under the label by the tray's `isolation`.
   .indicator
     @include -lifted-piece
 
     border-radius: calc(var(--radius-m) - var(--space-2xs))
-    height: var(--indicator-height, 0rem)
-    left: 0
-    opacity: 0
+    inset: 0
     pointer-events: none
     position: absolute
-    top: 0
-    transform: translate(var(--indicator-x, 0rem), var(--indicator-y, 0rem))
-    width: var(--indicator-width, 0rem)
     z-index: -1
 
-    &[data-shown]
-      opacity: 1
-
-    &[data-placed]
-      transition: opacity var(--transition-fast, 0s) var(--ease-out)
-
-    &[data-gliding]
-      transition: opacity var(--transition-fast, 0s) var(--ease-out), transform var(--transition-base, 0s) var(--ease-out), width var(--transition-base, 0s) var(--ease-out), height var(--transition-base, 0s) var(--ease-out)
-
-  .segments:has(> .indicator) .segment
+  .segments[data-one-answer] .segment
+    position: relative
     transition: color var(--transition-base, 0s) var(--ease-out)
 
     &[data-selected]

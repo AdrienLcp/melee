@@ -12,11 +12,11 @@ import {
   standsOnPodium
 } from '@melee/core/scoring/scoreboard'
 
-import { shownPoints } from '@/helpers/shown-points'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { AwayMark } from './away-mark'
 import { CaseMark } from './case-mark'
+import { CountedScore } from './counted-score'
 import { GameTitles, ROW_SHOWN_TITLES } from './game-titles'
 import { Pawn } from './pawn'
 import { ReadyMark } from './ready-mark'
@@ -83,6 +83,8 @@ type ScoreboardProps = {
    * it stands. Only for a single column, where a place is one row's height.
    */
   rankedBefore?: readonly PlayerId[] | null
+  /** Each seat's board figure before the scores last moved, which its total counts up from. */
+  scoredBefore?: ReadonlyMap<PlayerId, number>
   /**
    * The seats already at the table when the roster was opened; any other row
    * is set down as it joins — the first one too, which takes the place of an
@@ -130,6 +132,7 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
   ownRow,
   players,
   rankedBefore,
+  scoredBefore,
   seatedBefore,
   skipsPodium = false,
   style,
@@ -265,11 +268,11 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
               </span>
             )}
             {isRanked && !isOnTrack && (
-              <span className='score'>
-                {translate('player.score', {
-                  points: shownPoints(player.score)
-                })}
-              </span>
+              <CountedScore
+                className='score'
+                from={scoredBefore?.get(player.id)}
+                score={player.score}
+              />
             )}
           </li>
         )

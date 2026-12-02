@@ -1,6 +1,6 @@
 import { composeClassName } from '@adrienlcp/react-aria'
 import type React from 'react'
-import { useId, useRef } from 'react'
+import { useId } from 'react'
 import {
   Label,
   ToggleButton,
@@ -9,7 +9,7 @@ import {
 } from 'react-aria-components'
 
 import { CheckIcon } from './icons'
-import { useSelectionIndicator } from './use-selection-indicator'
+import { SelectionIndicator } from './selection-indicator'
 
 import './toggle-group.sass'
 
@@ -54,15 +54,8 @@ export const ToggleGroup: React.FC<ToggleGroupProps> = ({
   // `RadioGroup` hands its `Label` an id through context and `ToggleButtonGroup`
   // does not, so the association is made here rather than assumed.
   const labelId = useId()
-  const indicator = useRef<HTMLSpanElement>(null)
+  const strip = useId()
   const holdsOneAnswer = selectionMode === 'single'
-
-  useSelectionIndicator({
-    indicator,
-    segmentKeys: holdsOneAnswer
-      ? options.map((option) => option.value).join(' ')
-      : ''
-  })
 
   return (
     <ToggleButtonGroup
@@ -72,18 +65,22 @@ export const ToggleGroup: React.FC<ToggleGroupProps> = ({
       selectionMode={selectionMode}
     >
       <Label id={labelId}>{label}</Label>
-      <div className='segments'>
-        {holdsOneAnswer && (
-          <span aria-hidden className='indicator' ref={indicator} />
-        )}
+      <div className='segments' data-one-answer={holdsOneAnswer || undefined}>
         {options.map((option) => (
           <ToggleButton
             className='segment'
             id={option.value}
             key={option.value}
           >
-            {!holdsOneAnswer && <CheckIcon className='tick' />}
-            {option.label}
+            {({ isSelected }) => (
+              <>
+                {holdsOneAnswer && isSelected && (
+                  <SelectionIndicator strip={strip} />
+                )}
+                {!holdsOneAnswer && <CheckIcon className='tick' />}
+                {option.label}
+              </>
+            )}
           </ToggleButton>
         ))}
       </div>

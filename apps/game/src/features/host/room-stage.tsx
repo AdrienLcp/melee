@@ -657,8 +657,9 @@ const useRoundStillBeingTalkedAbout = (
 }
 
 /**
- * The order the seats and the teams stood in before the reveal moved them, so
- * the standings can travel to their new places rather than arrive re-ranked. The scores land
+ * The order the seats and the teams stood in before the reveal moved them, and
+ * each seat's score, so the standings can travel to their new places and the
+ * totals count up rather than arrive re-ranked and re-scored. The scores land
  * with the reveal, which leaves the last snapshot before it holding the old
  * ones. The screen's own memory again: one that reloads on a reveal draws the
  * board where it stands.
@@ -670,6 +671,7 @@ const useStandingBeforeTheReveal = (
 
   if (view !== null && view.phase !== 'revealed') {
     const ranked: StandingBefore = {
+      scores: new Map(view.players.map((player) => [player.id, player.score])),
       seats: buildScoreboard(view.players).map(({ player }) => player.id),
       teams: buildTeamBoard(view.teams).map(({ team }) => team.id)
     }
@@ -677,7 +679,8 @@ const useStandingBeforeTheReveal = (
     if (
       rankedBefore === null ||
       !isSameOrder({ left: ranked.seats, right: rankedBefore.seats }) ||
-      !isSameOrder({ left: ranked.teams, right: rankedBefore.teams })
+      !isSameOrder({ left: ranked.teams, right: rankedBefore.teams }) ||
+      !isSameScores({ left: ranked.scores, right: rankedBefore.scores })
     ) {
       setRankedBefore(ranked)
     }
@@ -685,6 +688,16 @@ const useStandingBeforeTheReveal = (
 
   return rankedBefore
 }
+
+const isSameScores = ({
+  left,
+  right
+}: {
+  left: ReadonlyMap<string, number>
+  right: ReadonlyMap<string, number>
+}): boolean =>
+  left.size === right.size &&
+  [...left].every(([id, score]) => right.get(id) === score)
 
 const isSameOrder = ({
   left,
