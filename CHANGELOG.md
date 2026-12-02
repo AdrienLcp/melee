@@ -378,6 +378,13 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Five clues' four names take the height the climb leaves
+  blank.** The open rung grew into the whole screen and left the names at
+  their least height at the foot of it; they now take a share of it, 52px
+  to 80 on a 412×780 screen and 98 on a tall one, and no more than they
+  need on a short one. On a seat's reveal, the ring round its own pawn is
+  a disc rather than an oval, every finder's pawn standing in one alike.
+
 - `[Game]` **The shelf is one Tab stop a family, walked with the arrows.**
   Crossing the games took some forty presses of Tab, one a spine and one a
   rules link; each family is now a list the arrows walk, Space ticks a game

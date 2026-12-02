@@ -277,16 +277,24 @@
         flex-wrap: wrap
         gap: var(--space-2xs)
 
+      // A round token the pawn stands in, every finder alike so the pawns
+      // keep one line: padded round a pawn taller than wide, the seat's own
+      // ring came out an oval.
       .finder
+        aspect-ratio: 1
         background: none
+        block-size: 1.75em
+        border-radius: var(--radius-full)
         box-shadow: none
         display: inline-grid
         font-size: var(--text-m)
-        // The pawn alone shows: one column and no gap, or the pill painted
+        // The pawn alone shows: one column and no gap, or the disc painted
         // under it stretched over the hidden name's tracks.
         gap: 0
         grid-template-columns: auto
-        padding: 0.1em
+        inline-size: 1.75em
+        padding: 0rem
+        place-content: center
 
         &[data-you]
           background: var(--good-soft)
