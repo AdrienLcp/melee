@@ -44,6 +44,25 @@ pnpm exec wrangler d1 create melee-observability
 deploy: the deploy job applies every migration to the empty database before
 the Worker ships.
 
+**The D1 database is disposable, so it has no backup.** It holds error
+reports kept 30 days and one row per open room kept a day
+([`../observability.md`](../observability.md)); the rooms themselves live in
+their Durable Objects, and nothing about a person is kept. Losing it costs a
+month of error reports, and the next room to change writes its row back.
+Cloudflare keeps D1's history on its own — Time Travel, 7 days on the Workers
+Free plan and 30 on Paid — which is the restore: in the terminal above, from `apps/server`,
+
+```powershell
+pnpm exec wrangler d1 time-travel info melee-observability
+pnpm exec wrangler d1 time-travel restore melee-observability --timestamp 2026-12-02T22:46:03Z
+```
+
+with `melee-staging-observability` and `--env staging` for staging. `info`
+prints the current bookmark; `restore` overwrites the database with its state
+at that moment and prints the bookmark to restore to undo it. Tried on
+staging on 2026-12-02: restored ten minutes back, row counts read before and
+after with `wrangler d1 execute --remote`.
+
 `ADMIN_TOKEN` is optional, so a recreated Worker deploys without it and keeps
 `/admin` shut until it is set again (_Worker secrets_).
 

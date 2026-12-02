@@ -49,7 +49,36 @@ curl.exe -s https://staging.melee.adrienlcp.com/api/health
 
 ## Put a commit in production
 
-Production gets nothing on a push. Once staging has been tried:
+Production gets nothing on a push. Once staging has been tried, which means
+every line of the go-live checklist holds.
+
+### Go-live checklist
+
+Before:
+
+1. Staging serves the commit:
+   `curl.exe -s https://staging.melee.adrienlcp.com/api/health` gives its
+   short sha as `build`.
+2. One round played on staging end to end, from a phone and a second screen:
+   the code typed, a seat taken, an answer sent, the reveal and the board.
+3. A table opened on staging before the push reconnected on its own after
+   the deploy, its seats and scores kept.
+4. The migrations the range adds are additive:
+   `git diff --stat <production build>..<commit> -- apps/server/migrations`
+   shows only new files, and none drops or renames a column — a rollback
+   leaves them applied.
+5. A `PROTOCOL_VERSION` bump in the range
+   (`git diff <production build>..<commit> -- packages/protocol/src/version.ts`)
+   is one the range meant: every screen open in production reloads once
+   onto the new build.
+
+After:
+
+6. The command below ends on `production serves <commit>`, and
+   `curl.exe -s https://melee.adrienlcp.com/api/health` agrees.
+
+`<production build>` is what `https://melee.adrienlcp.com/api/health` answers
+before the deploy.
 
 ```powershell
 pnpm deploy:production
@@ -71,7 +100,8 @@ run, then builds that commit, applies the D1 migrations and deploys it — about
 two minutes.
 
 Expected: the run's steps ticking green, then
-`deploy:production: production serves <commit>: https://melee.adrienlcp.com`.
+`deploy:production: production serves <commit>: https://melee.adrienlcp.com — finish the go-live checklist: docs/operations/deploying.md`,
+whose last step is the checklist's sixth line.
 
 A room in progress survives a deploy: its Durable Object keeps its state and
 the screens reconnect.

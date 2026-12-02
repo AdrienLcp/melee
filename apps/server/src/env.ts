@@ -14,23 +14,27 @@ const envSchema = z.object({
   INDEXABLE: z.stringbool().default(true)
 })
 
-const parsed = envSchema.safeParse(process.env)
-
-if (!parsed.success) {
-  throw new Error(`Invalid environment: ${z.prettifyError(parsed.error)}`)
+export const parsedEnv = (source: Record<string, string | undefined>) => {
+  const result = envSchema.safeParse(source)
+  if (!result.success) {
+    throw new Error(`Invalid environment: ${z.prettifyError(result.error)}`)
+  }
+  return result.data
 }
+
+const parsed = parsedEnv(process.env)
 
 const SHORT_COMMIT_LENGTH = 7
 const MILLISECONDS_PER_SECOND = 1000
 
 export const env = {
-  ...parsed.data,
-  allowedOrigins: parsed.data.ALLOWED_ORIGINS.split(',').map((origin) =>
+  ...parsed,
+  allowedOrigins: parsed.ALLOWED_ORIGINS.split(',').map((origin) =>
     origin.trim()
   ),
-  build: parsed.data.GIT_COMMIT?.slice(0, SHORT_COMMIT_LENGTH) ?? 'dev',
+  build: parsed.GIT_COMMIT?.slice(0, SHORT_COMMIT_LENGTH) ?? 'dev',
   committedAt:
-    parsed.data.GIT_COMMIT_EPOCH === undefined
+    parsed.GIT_COMMIT_EPOCH === undefined
       ? null
-      : parsed.data.GIT_COMMIT_EPOCH * MILLISECONDS_PER_SECOND
+      : parsed.GIT_COMMIT_EPOCH * MILLISECONDS_PER_SECOND
 }

@@ -159,5 +159,5 @@ if (!matches) {
 
 printStep(
   SCOPE,
-  `production serves ${served}: https://${HOSTING.productionDomain}`
+  `production serves ${served}: https://${HOSTING.productionDomain} — finish the go-live checklist: docs/operations/deploying.md`
 )

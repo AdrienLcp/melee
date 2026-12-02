@@ -1756,6 +1756,13 @@ one part.
 
 ### Internal
 
+- `[Server]` **The env boolean that keeps staging unlisted has a test.**
+  `parsedEnv` reads `INDEXABLE` from `'false'`, `'0'`, `'true'`, nothing and
+  junk, so a move to `z.coerce.boolean()` turns red instead of listing
+  staging. `docs/operations/deploying.md` gains a go-live checklist that
+  `pnpm deploy:production` points at, and `hosting.md` says why the D1
+  database is disposable, with the Time Travel restore tried on staging.
+
 - **Operations follow the toolkit's convention.** `pnpm ship` pushes `main`
   and watches CI until staging has the commit; `pnpm secrets:sync` writes the
   deploy's repository secrets from the personal Bitwarden account, through
