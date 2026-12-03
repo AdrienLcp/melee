@@ -749,6 +749,12 @@ one part.
 
 ### Internal
 
+- **The socket's origin guard is tested on the Worker itself.** The room
+  object suite sends upgrades by hand to the bundled Worker under workerd:
+  a foreign page's is refused 403 `foreign_origin`, the site's own and one
+  with no `Origin` open — the Node suite only proved the guard on the app
+  the tests run.
+
 - **Rooms stay in the Union by test.** Two `[env]` tests hold that a
   deployment saying nothing creates its rooms in the `eu` jurisdiction, and
   that one naming a jurisdiction the server does not know stops at start

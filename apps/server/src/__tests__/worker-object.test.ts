@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
@@ -12,6 +13,7 @@ import {
   DEFAULT_QUIZ_SETTINGS
 } from '@melee/protocol/game'
 import {
+  apiErrorResponseSchema,
   createRoomResponseSchema,
   roomExistsResponseSchema
 } from '@melee/protocol/http'
@@ -20,7 +22,11 @@ import {
   DEFAULT_ROOM_SETTINGS,
   type RoomSettings
 } from '@melee/protocol/room'
-import { API_ROUTES, fillRoute } from '@melee/protocol/routes'
+import {
+  API_ROUTES,
+  fillRoute,
+  ROOM_SOCKET_ROUTE
+} from '@melee/protocol/routes'
 import { MOST_A_ROUND_PAYS } from '@melee/protocol/scoring'
 import { hostServerMessageSchema } from '@melee/protocol/server-message'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
@@ -222,7 +228,76 @@ const roomExists = async (code: string): Promise<boolean> => {
   return roomExistsResponseSchema.parse(await response.json()).exists
 }
 
+/**
+ * A socket upgrade sent by hand, because a WebSocket client sets its own
+ * `Origin`: the status the Worker answers, 101 once it lets the socket open,
+ * and the body of a refusal.
+ */
+const upgradeFrom = ({
+  code,
+  origin
+}: {
+  code: string
+  origin: string | null
+}): Promise<{ body: string; status: number }> =>
+  new Promise((resolve, reject) => {
+    const upgrade = request(
+      `http://${runtime.origin}${fillRoute(ROOM_SOCKET_ROUTE, { code })}`,
+      {
+        headers: {
+          Connection: 'Upgrade',
+          'Sec-WebSocket-Key': 'dGhlIHNhbXBsZSBub25jZQ==',
+          'Sec-WebSocket-Version': '13',
+          Upgrade: 'websocket',
+          ...(origin === null ? {} : { Origin: origin })
+        }
+      }
+    )
+
+    upgrade.on('upgrade', (response, socket) => {
+      socket.destroy()
+      resolve({ body: '', status: response.statusCode ?? 0 })
+    })
+    upgrade.on('response', (response) => {
+      let body = ''
+
+      response.setEncoding('utf8')
+      response.on('data', (chunk: string) => {
+        body += chunk
+      })
+      response.on('end', () => {
+        resolve({ body, status: response.statusCode ?? 0 })
+      })
+    })
+    upgrade.on('error', reject)
+    upgrade.end()
+  })
+
 describe('the room object', () => {
+  it(
+    '[origin] refuses a socket upgrade from a foreign page on the Worker, and opens its own page’s or one with no Origin',
+    async () => {
+      const { code } = await runtime.openRoom(BUZZER_GAME)
+
+      const foreign = await upgradeFrom({
+        code,
+        origin: 'https://elsewhere.example'
+      })
+      const withoutOrigin = await upgradeFrom({ code, origin: null })
+      const ownPage = await upgradeFrom({
+        code,
+        origin: `http://${runtime.origin}`
+      })
+
+      expect(foreign.status).toBe(403)
+      expect(apiErrorResponseSchema.parse(JSON.parse(foreign.body)).code).toBe(
+        'foreign_origin'
+      )
+      expect(withoutOrigin.status).toBe(101)
+      expect(ownPage.status).toBe(101)
+    },
+    RUNTIME_BOOT_MS
+  )
   it(
     '[worker] keeps the room, its seats and their scores across a restart',
     async () => {
