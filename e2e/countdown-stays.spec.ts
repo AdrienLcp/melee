@@ -151,6 +151,10 @@ test('[e2e] the first countdown lands where it stays on a wall and the console b
   await wall.goto(`/wall/${roomCode}`)
   await expect(host.startGame).toBeEnabled()
   await expect(wall.locator('.stage.lobby')).toBeVisible()
+  // The wall arms its sound unasked, here where the browser lets it, and the
+  // offer leaving the header on that clock took 8.5px off it: crossing the
+  // launch, it slid the token 4px that the countdown never moved.
+  await expect(wall.locator('.sound-offer')).toHaveCount(0)
 
   const drifts = Promise.all([countdownDrift(bigScreen), countdownDrift(wall)])
   await host.startGame.click()
