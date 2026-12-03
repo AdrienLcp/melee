@@ -101,8 +101,9 @@ coverage — **plus only the e2e specs the change touches**
 (`pnpm test:e2e <spec>`, or `--grep`), and no e2e at all when nothing can show
 on a screen. **Markdown alone is pushed as it is**: lint and spell are all a
 document can break, and the pre-push hook runs both. The whole e2e suite is CI's (`.github/workflows/ci.yaml`, seven
-shards gating staging): read the run after the push (`gh run watch`) and fix a
-red shard on sight. Ports are offset from 3000/5173 so this repo runs beside the
+shards gating staging): **nobody waits for it**. Push and move on; the next
+session, or the next step, opens by reading that run (`gh run view`) and fixes
+a red shard before anything else. Ports are offset from 3000/5173 so this repo runs beside the
 other dev servers on the machine.
 
 **Quality and the player's experience decide, never what a change costs.** A
