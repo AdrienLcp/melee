@@ -9,6 +9,7 @@ import {
 import { logger } from '@/infrastructure/logging/logger'
 import {
   LIVE_ROOM_STALE_MS,
+  LIVE_ROOMS_LISTED_MAX,
   parsedContext,
   REPORT_RETENTION_MS,
   type ReportStore
@@ -86,9 +87,10 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
       .prepare(
         `SELECT ${LIVE_ROOM_COLUMNS} FROM rooms_live
         WHERE closed_at IS NULL OR closed_at >= ?
-        ORDER BY updated_at DESC`
+        ORDER BY updated_at DESC
+        LIMIT ?`
       )
-      .bind(closedSince)
+      .bind(closedSince, LIVE_ROOMS_LISTED_MAX)
       .all()
 
     return results.map((row): AdminLiveRoom => adminLiveRoomSchema.parse(row))

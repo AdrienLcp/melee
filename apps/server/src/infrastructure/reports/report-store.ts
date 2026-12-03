@@ -21,6 +21,9 @@ export const REPORT_RETENTION_MS = 30 * DAY_MS
 /** A live-room row nothing has touched for this long is a room that went without saying. */
 export const LIVE_ROOM_STALE_MS = DAY_MS
 
+/** The most rooms `/admin` lists at once, the most recently moved: far past any evening's count. */
+export const LIVE_ROOMS_LISTED_MAX = 500
+
 /** How long `/admin` keeps listing a room after it closed, so a room ending is seen leaving. */
 export const CLOSED_ROOM_SHOWN_MS = 15 * 60_000
 
@@ -76,7 +79,7 @@ export type StoredReport = {
 export type ReportStore = {
   /** Writes a room's row whole, replacing what it held: a code drawn again is a new room. Never throws. */
   keepLiveRoom: (row: AdminLiveRoom) => Promise<void>
-  /** Open rooms, and the ones closed since `closedSince`, most recently moved first. */
+  /** Open rooms, and the ones closed since `closedSince`, most recently moved first, `LIVE_ROOMS_LISTED_MAX` at most. */
   liveRooms: (input: { closedSince: number }) => Promise<AdminLiveRoom[]>
   purge: (input: { now: number }) => Promise<{
     liveRooms: number

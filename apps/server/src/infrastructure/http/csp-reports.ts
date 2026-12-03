@@ -9,6 +9,7 @@ import {
 } from '@melee/protocol/http'
 import { API_ROUTES } from '@melee/protocol/routes'
 
+import { limitBody } from '@/infrastructure/http/body-limit'
 import { logger } from '@/infrastructure/logging/logger'
 
 type CspReportContentType = (typeof CSP_REPORT_CONTENT_TYPES)[number]
@@ -141,13 +142,10 @@ const unsupportedType: ApiErrorResponse = {
     'A content policy report is application/reports+json or application/csp-report'
 }
 
-const isOverBudget = (bytes: number): boolean =>
-  bytes > CSP_REPORT_BODY_MAX_BYTES
-
 /**
  * Where the browser sends what the content policy would have blocked. Nobody
- * reads the answer, so it is counted before anything else, its declared length
- * refused before the body is read and its real one after, and one line is
+ * reads the answer, so it is counted before anything else, its body refused
+ * past its budget before it is read, and one line is
  * logged per distinct violation in a batch: the field data that says whether
  * the policy can be enforced. Workers Logs keep it seven days, like every log.
  */
@@ -159,42 +157,39 @@ export const registerCspReportRoute = ({
   /** Counted per address, apart from the screens' own error reports. */
   limit: MiddlewareHandler
 }): void => {
-  app.post(API_ROUTES.cspReports, limit, async (context) => {
-    const contentType = contentTypeOf(context.req.header('Content-Type'))
+  app.post(
+    API_ROUTES.cspReports,
+    limit,
+    limitBody({ maxBytes: CSP_REPORT_BODY_MAX_BYTES, refusal: reportTooLarge }),
+    async (context) => {
+      const contentType = contentTypeOf(context.req.header('Content-Type'))
 
-    if (contentType === null) {
-      return context.json(unsupportedType, 415)
+      if (contentType === null) {
+        return context.json(unsupportedType, 415)
+      }
+
+      const text = await context.req.text()
+
+      const violations = cspViolationsIn({ contentType, text })
+
+      if (violations === null) {
+        return context.json(reportRefused, 400)
+      }
+
+      const counted = new Map<string, CspViolation & { count: number }>()
+
+      for (const violation of violations) {
+        const key = JSON.stringify(violation)
+        const seen = counted.get(key)
+
+        counted.set(key, { ...violation, count: (seen?.count ?? 0) + 1 })
+      }
+
+      for (const violation of counted.values()) {
+        logger.warn('A page broke its content policy', violation)
+      }
+
+      return context.body(null, 204)
     }
-
-    if (isOverBudget(Number(context.req.header('Content-Length') ?? 0))) {
-      return context.json(reportTooLarge, 413)
-    }
-
-    const text = await context.req.text()
-
-    if (isOverBudget(new TextEncoder().encode(text).length)) {
-      return context.json(reportTooLarge, 413)
-    }
-
-    const violations = cspViolationsIn({ contentType, text })
-
-    if (violations === null) {
-      return context.json(reportRefused, 400)
-    }
-
-    const counted = new Map<string, CspViolation & { count: number }>()
-
-    for (const violation of violations) {
-      const key = JSON.stringify(violation)
-      const seen = counted.get(key)
-
-      counted.set(key, { ...violation, count: (seen?.count ?? 0) + 1 })
-    }
-
-    for (const violation of counted.values()) {
-      logger.warn('A page broke its content policy', violation)
-    }
-
-    return context.body(null, 204)
-  })
+  )
 }

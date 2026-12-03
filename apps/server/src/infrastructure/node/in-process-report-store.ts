@@ -6,6 +6,7 @@ import type {
 
 import {
   LIVE_ROOM_STALE_MS,
+  LIVE_ROOMS_LISTED_MAX,
   parsedContext,
   REPORT_RETENTION_MS,
   type ReportStore,
@@ -56,7 +57,8 @@ export const inProcessReportStore = (): InProcessReportStore => {
     liveRooms: async ({ closedSince }) =>
       [...liveRoomRows.values()]
         .filter((row) => row.closedAt === null || row.closedAt >= closedSince)
-        .toSorted((first, second) => second.updatedAt - first.updatedAt),
+        .toSorted((first, second) => second.updatedAt - first.updatedAt)
+        .slice(0, LIVE_ROOMS_LISTED_MAX),
     purge: async ({ now }) => {
       const before = kept.length
       const fresh = kept.filter(

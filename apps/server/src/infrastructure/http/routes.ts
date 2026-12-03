@@ -35,6 +35,11 @@ import { normalizeRoomCode } from '@melee/core/room/room-code'
 import { env } from '@/env'
 import { nowMs } from '@/infrastructure/clock'
 import { registerAdminRoutes } from '@/infrastructure/http/admin-routes'
+import {
+  limitBody,
+  MCP_BODY_MAX_BYTES,
+  SMALL_BODY_MAX_BYTES
+} from '@/infrastructure/http/body-limit'
 import { registerCspReportRoute } from '@/infrastructure/http/csp-reports'
 import { invalidInput } from '@/infrastructure/http/error-responses'
 import type { RoomDoor, WallPairings } from '@/infrastructure/http/http-ports'
@@ -200,16 +205,21 @@ export const registerHttpRoutes = ({
     reports
   })
 
-  app.post(MCP_ROUTE, limits.mcpCalls, async (context) => {
-    const answer = await answerMcp({
-      body: await context.req.text(),
-      origin: new URL(context.req.url).origin
-    })
+  app.post(
+    MCP_ROUTE,
+    limits.mcpCalls,
+    limitBody({ maxBytes: MCP_BODY_MAX_BYTES }),
+    async (context) => {
+      const answer = await answerMcp({
+        body: await context.req.text(),
+        origin: new URL(context.req.url).origin
+      })
 
-    return answer.status === 202
-      ? context.body(null, 202)
-      : context.json(answer.reply, answer.status)
-  })
+      return answer.status === 202
+        ? context.body(null, 202)
+        : context.json(answer.reply, answer.status)
+    }
+  )
 
   app.on(['GET', 'DELETE'], MCP_ROUTE, (context) =>
     context.body(null, 405, { Allow: 'POST' })
@@ -229,99 +239,100 @@ export const registerHttpRoutes = ({
   })
 
   // Sent with `sendBeacon`, so nobody reads the answer: the body is measured
-  // before it is parsed, and the limit is checked once the room is known.
-  app.post(API_ROUTES.reports, limits.errorReports, async (context) => {
-    const text = await context.req.text()
+  // before it is read, and the limit is checked once the room is known.
+  app.post(
+    API_ROUTES.reports,
+    limits.errorReports,
+    limitBody({ maxBytes: REPORT_BODY_MAX_BYTES, refusal: reportRefused }),
+    async (context) => {
+      const text = await context.req.text()
+      const report = errorReportSchema.safeParse(parsedJson(text))
 
-    if (new TextEncoder().encode(text).length > REPORT_BODY_MAX_BYTES) {
-      return context.json(reportRefused, 413)
-    }
+      if (!report.success) {
+        return context.json(reportRefused, 400)
+      }
 
-    const report = errorReportSchema.safeParse(parsedJson(text))
-
-    if (!report.success) {
-      return context.json(reportRefused, 400)
-    }
-
-    const { success } = await reportLimiter.limit({
-      key: reportLimitKey({
-        address: context.req.header('CF-Connecting-IP'),
-        roomCode: report.data.roomCode
+      const { success } = await reportLimiter.limit({
+        key: reportLimitKey({
+          address: context.req.header('CF-Connecting-IP'),
+          roomCode: report.data.roomCode
+        })
       })
-    })
 
-    if (!success) {
-      return context.json(tooManyReports, 429)
+      if (!success) {
+        return context.json(tooManyReports, 429)
+      }
+
+      await reports.record(
+        storedClientReport({
+          receivedAt: nowMs(),
+          report: report.data,
+          serverBuild: env.build
+        })
+      )
+
+      return context.body(null, 204)
     }
-
-    await reports.record(
-      storedClientReport({
-        receivedAt: nowMs(),
-        report: report.data,
-        serverBuild: env.build
-      })
-    )
-
-    return context.body(null, 204)
-  })
+  )
 
   // Sent by a press, so the screen waits for this answer and offers a retry.
   // The log line names the report and never its note or view: those can hold
   // a nickname, and they are read from the store, not from Workers Logs.
-  app.post(API_ROUTES.bugReports, limits.bugReports, async (context) => {
-    const text = await context.req.text()
+  app.post(
+    API_ROUTES.bugReports,
+    limits.bugReports,
+    limitBody({ maxBytes: BUG_REPORT_BODY_MAX_BYTES, refusal: reportRefused }),
+    async (context) => {
+      const text = await context.req.text()
+      const report = bugReportSchema.safeParse(parsedJson(text))
 
-    if (new TextEncoder().encode(text).length > BUG_REPORT_BODY_MAX_BYTES) {
-      return context.json(reportRefused, 413)
-    }
+      if (!report.success) {
+        return context.json(reportRefused, 400)
+      }
 
-    const report = bugReportSchema.safeParse(parsedJson(text))
-
-    if (!report.success) {
-      return context.json(reportRefused, 400)
-    }
-
-    const { success } = await bugReportLimiter.limit({
-      key: bugReportLimitKey({
-        address: context.req.header('CF-Connecting-IP'),
-        roomCode: report.data.roomCode
+      const { success } = await bugReportLimiter.limit({
+        key: bugReportLimitKey({
+          address: context.req.header('CF-Connecting-IP'),
+          roomCode: report.data.roomCode
+        })
       })
-    })
 
-    if (!success) {
-      return context.json(tooManyBugReports, 429)
-    }
+      if (!success) {
+        return context.json(tooManyBugReports, 429)
+      }
 
-    const receivedAt = nowMs()
+      const receivedAt = nowMs()
 
-    await reports.record(
-      storedBugReport({
+      await reports.record(
+        storedBugReport({
+          receivedAt,
+          report: report.data,
+          serverBuild: env.build
+        })
+      )
+
+      logger.info('A screen sent a bug report', {
+        browser: `${report.data.browser.name} ${report.data.browser.version}`,
+        code: report.data.roomCode,
+        events: report.data.events.length,
+        game: report.data.game,
+        hasNote: report.data.note.length > 0,
+        inAppBrowser: report.data.inAppBrowser,
+        phase: report.data.phase,
         receivedAt,
-        report: report.data,
-        serverBuild: env.build
+        role: report.data.role,
+        route: report.data.route,
+        system: report.data.browser.system
       })
-    )
 
-    logger.info('A screen sent a bug report', {
-      browser: `${report.data.browser.name} ${report.data.browser.version}`,
-      code: report.data.roomCode,
-      events: report.data.events.length,
-      game: report.data.game,
-      hasNote: report.data.note.length > 0,
-      inAppBrowser: report.data.inAppBrowser,
-      phase: report.data.phase,
-      receivedAt,
-      role: report.data.role,
-      route: report.data.route,
-      system: report.data.browser.system
-    })
-
-    return context.body(null, 204)
-  })
+      return context.body(null, 204)
+    }
+  )
 
   app.post(
     API_ROUTES.rooms,
     limits.roomCreation,
+    limitBody({ maxBytes: SMALL_BODY_MAX_BYTES }),
     zValidator('json', createRoomRequestSchema, invalidInput),
     async (context) => {
       const { games, locale } = context.req.valid('json')
@@ -378,6 +389,7 @@ export const registerHttpRoutes = ({
   app.post(
     API_ROUTES.wall,
     limits.wallPolls,
+    limitBody({ maxBytes: SMALL_BODY_MAX_BYTES }),
     zValidator('json', wallPairingPollRequestSchema, invalidInput),
     async (context) => {
       const pairingCode = wallPairingCodeSchema.safeParse(
@@ -408,6 +420,7 @@ export const registerHttpRoutes = ({
   app.post(
     API_ROUTES.wallPair,
     limits.wallPairings,
+    limitBody({ maxBytes: SMALL_BODY_MAX_BYTES }),
     zValidator('json', pairWallRequestSchema, invalidInput),
     async (context) => {
       const pairingCode = wallPairingCodeSchema.safeParse(
@@ -485,6 +498,7 @@ export const registerHttpRoutes = ({
   app.post(
     API_ROUTES.trackSearch,
     limits.catalogueReads,
+    limitBody({ maxBytes: SMALL_BODY_MAX_BYTES }),
     zValidator('json', trackSearchRequestSchema, invalidInput),
     async (context) => {
       const { difficulty, q } = context.req.valid('json')

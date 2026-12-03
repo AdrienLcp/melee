@@ -482,6 +482,13 @@ one part.
 
 ### Improvements
 
+- `[Server]` **A body is refused before it is read.** Every POST answers
+  413 once its body passes its ceiling — declared, or counted as it streams
+  in — instead of reading the whole of it first: 4 KiB for a room, a wall
+  and a search, 64 KiB for the assistant endpoint and the bug and content
+  policy reports, 16 KiB for an error report. `/admin` lists the 500 most
+  recently moved rooms at most.
+
 - `[Server]` **A server fault answers with the id it is filed under.** A
   500 carries an `errorId` — the request's `cf-ray` where the platform gave
   one, a random id otherwise — and the log line and the stored report carry
