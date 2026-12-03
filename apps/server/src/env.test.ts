@@ -44,4 +44,14 @@ describe('parsedEnv', () => {
   it('[env] refuses a value it cannot read rather than guessing', () => {
     expect(() => parsedEnv({ INDEXABLE: 'nope' })).toThrow(/INDEXABLE/)
   })
+
+  it('[env] creates every room in the Union unless the deployment says otherwise', () => {
+    expect(parsedEnv({}).DURABLE_OBJECT_JURISDICTION).toBe('eu')
+  })
+
+  it('[env] refuses a jurisdiction it does not know rather than creating rooms outside the Union', () => {
+    expect(() => parsedEnv({ DURABLE_OBJECT_JURISDICTION: 'us' })).toThrow(
+      /DURABLE_OBJECT_JURISDICTION/
+    )
+  })
 })

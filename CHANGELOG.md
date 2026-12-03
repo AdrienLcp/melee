@@ -744,6 +744,11 @@ one part.
 
 ### Internal
 
+- **Rooms stay in the Union by test.** Two `[env]` tests hold that a
+  deployment saying nothing creates its rooms in the `eu` jurisdiction, and
+  that one naming a jurisdiction the server does not know stops at start
+  rather than creating them elsewhere.
+
 - **A frame type added without a case no longer compiles.** Both frame
   switches of the socket handler end on a `default` the compiler checks
   exhaustive, which logs and refuses the frame should one ever reach it.
