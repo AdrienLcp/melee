@@ -26,8 +26,8 @@ const LAPTOP = { height: 768, width: 1024 }
 
 /**
  * A buzzer room opened the way its own door opens it, its token filed where
- * the console looks for it — undated, which only makes it the first pruned —
- * and one player seated, so the console's launch is pressable.
+ * the console looks for it — dated now, since a token a day old is forgotten
+ * as it is read — and one player seated, so the console's launch is pressable.
  */
 const openBuzzerRoom = async (
   browser: Browser,
@@ -45,7 +45,13 @@ const openBuzzerRoom = async (
     const { code, hostToken } = await response.json()
     localStorage.setItem(
       'melee:host-tokens',
-      JSON.stringify([{ at: 0, hostToken, roomCode: code }])
+      JSON.stringify([
+        {
+          at: Math.round(performance.timeOrigin + performance.now()),
+          hostToken,
+          roomCode: code
+        }
+      ])
     )
 
     return code
