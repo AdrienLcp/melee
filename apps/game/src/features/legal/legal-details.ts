@@ -4,9 +4,10 @@ import { AUTHOR } from '@/presentation/site-credits'
 
 /**
  * Who publishes Melee and how to reach him. A non-professional publisher
- * gives a name and a contact, never a postal address or a phone number (LCEN,
- * article 6-III-2). The site has no Portuguese page, so Portuguese links to
- * the English one.
+ * gives a name and a contact, never a postal address or a phone number
+ * (LCEN; the 2024 law on the digital space renumbered its articles, so none is
+ * cited). The site has no Portuguese page, so Portuguese links to the English
+ * one.
  */
 export const PUBLISHER = {
   contactHrefFor: {

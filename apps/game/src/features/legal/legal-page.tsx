@@ -159,6 +159,7 @@ export const LegalPage: React.FC = () => {
             <span key={line}>{line}</span>
           ))}
         </address>
+        <p>{translate('legal.host.location')}</p>
       </LegalSection>
 
       <LegalSection heading={translate('legal.storage.heading')}>
@@ -170,6 +171,7 @@ export const LegalPage: React.FC = () => {
         <p>{translate('legal.storage.logs')}</p>
         <p>{translate('legal.storage.errorReports')}</p>
         <p>{translate('legal.storage.bugReports')}</p>
+        <p>{translate('legal.storage.history')}</p>
       </LegalSection>
 
       <LegalSection heading={translate('legal.thirdParties.heading')}>
@@ -197,6 +199,7 @@ export const LegalPage: React.FC = () => {
       </LegalSection>
 
       <LegalSection heading={translate('legal.rights.heading')}>
+        <p>{translate('legal.rights.bases')}</p>
         <p>
           <RichText
             parts={translate.rich('legal.rights.body', {
@@ -208,6 +211,13 @@ export const LegalPage: React.FC = () => {
           <RichText
             parts={translate.rich('legal.rights.complaint', {
               authority: linkTo(CNIL_COMPLAINT_HREF)
+            })}
+          />
+        </p>
+        <p>
+          <RichText
+            parts={translate.rich('legal.rights.content', {
+              contact: contactLink
             })}
           />
         </p>

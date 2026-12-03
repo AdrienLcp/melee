@@ -20,6 +20,8 @@ the GDPR apply. Everything below keeps it inside the consent exemptions, which
 is why it has no cookie banner. `/:locale/legal` (`features/legal/`) is where
 the site says all of it, and **the page is true only while the code agrees** —
 a change to what is stored, kept or sent changes the page in the same commit.
+Every field kept about a person, with its basis, retention and purge, is a row
+of [`docs/personal-data.md`](../../docs/personal-data.md).
 
 ## Nothing is stored that the user did not ask for
 
@@ -28,7 +30,7 @@ a change to what is stored, kept or sent changes the page in the same commit.
   the locale, a nickname, a seat, a host token, a setup, a volume, a slate key.
   Each key is exported from its storage module and listed on the legal page by
   that constant, with what it remembers and, where it ends, when: a new key is
-  a new row in `LOCAL_KEYS` or `SESSION_KEYS` and a sentence in both
+  a new row in `LOCAL_KEYS` or `SESSION_KEYS` and a sentence in all three
   dictionaries.
 - **Audience is measured only by the cookieless tracker** loaded in
   `index.html` (`analytics.adrienlcp.com`, source in `C:/git/analytics`). The
@@ -36,7 +38,11 @@ a change to what is stored, kept or sent changes the page in the same commit.
   `'true'` to `localStorage` and removes it to resume
   (`infrastructure/storage/analytics-opt-out-storage.ts`). Global Privacy
   Control (`sendsGlobalPrivacyControl` in `infrastructure/browser.ts`) refuses
-  it too. Raw records are kept 25 months at most.
+  it too. A page view records the path, the referrer's host and whether the
+  visit came from elsewhere, locale, theme, device class, the country Cloudflare
+  reads off the IP (never the IP), engagement, whether a program drove the
+  browser, and web vitals; its key is drawn per page view and erased by the
+  engagement beacon. Raw records are kept 25 months at most.
 
 ## Data about people has an end
 
@@ -46,13 +52,14 @@ leaves, or `IDLE_ROOM_CEILING_MS` after anyone last acted in it, whatever is
 still connected. Anything new kept server-side about a person states its retention on
 the legal page and has a deletion path — "kept forever" is not a retention.
 Lengthening the grace or the ceiling, or keeping a table past either, rewrites
-`legal.storage.server` in both dictionaries.
+`legal.storage.server` in all three dictionaries.
 
 ## What leaves is disclosed
 
 Every request to a third party that carries user data or the visitor's IP is
-on the legal page. Today that is **Cloudflare** (the host; the room-creation
-rate limiter keys on `CF-Connecting-IP`) and **Deezer**: the server sends it
+on the legal page. Today that is **Cloudflare** (the host; nearly every limiter keys
+on `CF-Connecting-IP`, and `legal.thirdParties.cloudflare` names the requests
+it counts) and **Deezer**: the server sends it
 the host's search or playlist, and the **speaker** alone loads the 30-second
 clips straight from Deezer's CDN, so Deezer receives that screen's IP. Every
 screen loads a cover through `GET /api/covers`, which the Worker fetches, so no
@@ -69,7 +76,7 @@ purged by the daily cron. Its schema is closed — a field it does not name is
 refused — and names no nickname, answer, typed text, session id, host token,
 frame payload, raw user agent or IP. `REPORT_LIMITER` keys on
 `CF-Connecting-IP` for a screen in no room and never stores it. A field added
-to `errorReportSchema` rewrites `legal.storage.errorReports` in both
+to `errorReportSchema` rewrites `legal.storage.errorReports` in all three
 dictionaries in the same commit; the analytics opt-out does not cover reports,
 and the page says so.
 
@@ -81,7 +88,7 @@ own room view — nicknames included — and its last two minutes of viewport,
 focus, socket and error events, never a typed value, a session id, a host
 token or an IP. It shares the error reports' table, retention and purge. The
 field says what goes with it (`menu.report.attached`), and a field added to
-the schema rewrites `legal.storage.bugReports` in both dictionaries in the
+the schema rewrites `legal.storage.bugReports` in all three dictionaries in the
 same commit. `BUG_REPORT_LIMITER` keys on `CF-Connecting-IP` within a room and
 never stores it.
 

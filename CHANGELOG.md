@@ -180,6 +180,24 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The legal page says what the code does, in all three
+  languages.** It said Cloudflare's request log lasts three days: it is
+  seven, with the whole address asked for. It now says where the tables and
+  reports are stored (the European Union) and under which agreement what
+  leaves it travels, the legal basis of each use, that a table also ends a
+  day after its last action and keeps its screens' keys only as
+  fingerprints, every request the abuse limits count, what a counted visit
+  records field by field — the country read off the address among them —,
+  how long Cloudflare's recovery history holds what was deleted, and how to
+  report unlawful content. It no longer cites an LCEN article the 2024 law
+  renumbered.
+
+- `[Game]` **The credits name what they left out.** The two typefaces and
+  their licence, the map's Natural Earth outlines and world-atlas, Deezer as
+  the blind test's source, and which of Mêlée's own content was written or
+  translated with an AI model. The share-alike line names the licence each
+  bank is shared under instead of "the same licence".
+
 - `[Shared]` **The screen on the wall no longer holds the room's key.**
   Pairing a wall handed it the key the console opens the room with, so a
   television left in a bar could open the console and every answer, and

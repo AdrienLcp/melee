@@ -734,6 +734,12 @@ const PORTUGUESE = defineDictionary({
       'As suas rubricas foram associadas aos temas usados aqui, as suas curiosidades mantidas como a linha mostrada quando a resposta é pública, e as suas perguntas para adultos marcadas para que o anfitrião as possa deixar de fora. As perguntas que não tinham exatamente três respostas erradas foram deixadas de fora, tal como aquelas cujas respostas erradas não se distinguem da certa depois de escritas. Uma resposta escrita de forma diferente da sua própria curiosidade foi corrigida. Parte das suas perguntas foi traduzida para português europeu, sem as que só um país conhece.',
     opentdb:
       'O seu texto chega codificado em HTML e foi descodificado, as suas categorias foram associadas aos temas usados aqui, e as perguntas que não tinham exatamente três respostas erradas foram deixadas de fora, tal como aquelas cujas respostas erradas não se distinguem da certa depois de escritas. Parte das suas perguntas foi traduzida para português europeu, sem as que só um país conhece.',
+    others: {
+      ai: 'Boa parte do que o Mêlée escreve ele próprio — as perguntas e os enigmas que nenhuma fonte acima assina, os temas, as frases e as pistas dos seus jogos, e toda a tradução para português europeu — foi escrita com um modelo de IA, o Claude, criado pela Anthropic. Tudo foi verificado antes de ser publicado; o português apenas pelo modelo, já que o editor do Mêlée não lê português.',
+      deezer:
+        'Os excertos, as capas e os títulos do blind test vêm do Deezer, tocados e mostrados tal como o Deezer os serve.',
+      heading: 'Tipos de letra, mapa, música e escrita'
+    },
     photographs: 'Fotografias',
     photographsChanges:
       'Cada fotografia é reduzida a 640 píxeis no lado maior e guardada em WebP; nada mais é alterado.',
@@ -742,7 +748,7 @@ const PORTUGUESE = defineDictionary({
     scowl:
       'Os seus três tamanhos mais pequenos dão as palavras a descobrir em inglês: as de cinco a oito letras, em minúsculas e presentes no ENABLE, nunca uma forma flexionada, sem as suas próprias listas de insultos e palavrões nem algumas outras que uma revisão considerou impróprias. O tamanho de onde vem uma palavra diz a sua dificuldade.',
     shareAlike:
-      'O banco montado é partilhado sob a mesma licença, e o código que o monta é aberto.',
+      'O banco de perguntas montado e os bancos de palavras inglês e francês são partilhados sob CC BY-SA 4.0, o banco de palavras português sob LGPL 2.1, e o código que os monta é aberto.',
     title: 'Créditos',
     vikidia:
       'Os seus quizzes estão escritos em wikitexto e foram lidos linha a linha para tirar uma pergunta, uma resposta e três respostas erradas. Cada uma das suas páginas foi associada à mão a um dos temas usados aqui, por a wiki não ter rubricas; as que falam da própria wiki foram deixadas de fora. As perguntas com menos de quatro opções, as que têm várias respostas certas e aquelas que dependem de uma fórmula matemática, de código ou de uma imagem foram deixadas de fora. As predefinições que traziam uma unidade ou uma citação foram substituídas pelo que mostram. Cada pergunta mantida foi lida uma vez: as falsas foram retiradas, as que já não nomeavam o seu próprio tema foram completadas, e as que só se ganham escolhendo foram marcadas. Parte das suas perguntas foi traduzida para português europeu, sem as que só um país conhece.',
@@ -1782,12 +1788,14 @@ const PORTUGUESE = defineDictionary({
   legal: {
     host: {
       body: 'O Mêlée é alojado, e as suas mesas conduzidas, por:',
-      heading: 'Alojamento'
+      heading: 'Alojamento',
+      location:
+        'A Cloudflare, Inc. é uma empresa norte-americana. As mesas, os emparelhamentos dos ecrãs grandes e os relatórios ficam guardados nos seus centros de dados na União Europeia; os seus registos de pedidos ficam na sua rede mundial. O que sai da União Europeia sai ao abrigo do acordo de tratamento de dados da Cloudflare, que assenta no Quadro de Privacidade de Dados UE–EUA e nas cláusulas contratuais-tipo da Comissão Europeia.'
     },
     intro:
       'Quem publica o Mêlée, o que guarda sobre quem joga e durante quanto tempo, e como mudar isso.',
     measurement: {
-      body: 'As visitas são contadas por uma ferramenta que eu próprio construí e mantenho a funcionar, em analytics.adrienlcp.com, sem cookies. Uma visualização de página regista o endereço da página, o site de onde vens, o idioma e o tema do teu navegador, a largura da sua janela e a rapidez com que a página carregou. Não regista nenhum endereço IP, nem nada que distinga um visitante de outro.',
+      body: 'As visitas são contadas por uma ferramenta que eu próprio construí e mantenho a funcionar, em analytics.adrienlcp.com, sem cookies. Uma visualização de página regista o endereço da página sem nada depois dele, o nome do site de onde vens e se chegaste de fora, o idioma e o tema do teu navegador, se a sua janela é de um telemóvel, de um tablet ou de um computador, o país para onde aponta o teu endereço IP, se tocaste, deslizaste ou escreveste na página, se um programa conduzia o navegador, e a rapidez com que a página se desenhou. O endereço IP em si nunca é guardado. Uma chave tirada de novo para cada visualização liga-lhe o teu primeiro gesto e depois é apagada: nada distingue um visitante de outro, nem sequer de uma página para a seguinte.',
       counted: 'As tuas visitas são contadas, de forma anónima.',
       exemption:
         'Segundo as orientações da CNIL, esta medição não exige consentimento, e podes mesmo assim recusá-la neste navegador.',
@@ -1811,14 +1819,18 @@ const PORTUGUESE = defineDictionary({
     },
     publisher: {
       address:
-        'Enquanto editor não profissional, indico a identidade do fornecedor de alojamento em vez de um endereço postal (LCEN, artigo 6-III-2).',
+        'Enquanto editor não profissional, indico a identidade do fornecedor de alojamento em vez de um endereço postal, como permite a lei francesa sobre a confiança na economia digital (LCEN).',
       body: 'O Mêlée é publicado por {name}, um particular, não uma empresa. Podes escrever-me nesta <contact>página de contacto</contact>.',
       heading: 'Editor'
     },
     rights: {
+      bases:
+        'Guardar a mesa a que te juntas e lembrar as tuas escolhas no teu navegador é o que pediste ao Mêlée (RGPD, artigo 6.º, n.º 1, alínea b)). Proteger o site de abusos, os relatórios de erro, os relatórios que envias e a medição de audiência assentam no seu interesse legítimo num site que funcione e não seja inundado (alínea f)), a que te podes opor.',
       body: 'Ao abrigo do RGPD, podes aceder ao que te diz respeito, corrigi-lo ou apagá-lo, ou opor-te ao seu uso. Quase tudo vive no teu navegador, e apagar os dados deste site apaga-o. Para o resto, pede através da <contact>página de contacto</contact>; respondo no prazo de um mês.',
       complaint:
         'Se consideras que os teus direitos não são respeitados, podes apresentar uma reclamação à <authority>CNIL</authority>.',
+      content:
+        'Uma mesa é privada: só quem tem o seu código vê o que lá se escreve, e tudo desaparece quando a mesa acaba. O anfitrião pode retirar qualquer lugar, e qualquer conteúdo ilícito visto no Mêlée pode ser denunciado através da <contact>página de contacto</contact>, com o código da mesa.',
       heading: 'Os teus direitos'
     },
     storage: {
@@ -1833,12 +1845,14 @@ const PORTUGUESE = defineDictionary({
       errorReports:
         'Quando algo avaria num ecrã — uma página que não se desenha, um excerto que fica em silêncio —, esse ecrã envia um relatório ao Mêlée: o erro e o sítio do código onde aconteceu, o endereço da página, o nome e a versão do navegador, o tamanho do ecrã, o código da mesa, o seu jogo, a sua fase e a sua ronda, se o ecrã toca o som, a que volume e o que o navegador respondeu quando foi ativado, e os tipos das últimas mensagens que trocou, nunca o que diziam. Não contém nenhum nome, nenhuma resposta, nada do que escreveste nem nenhum endereço IP, e é apagado ao fim de 30 dias. Serve para corrigir uma falha vista uma única vez numa televisão, não para medir a audiência, por isso o interruptor de audiência mais abaixo não o desliga.',
       heading: 'O que o Mêlée guarda',
+      history:
+        'A Cloudflare guarda o seu próprio histórico de recuperação depois de um apagamento: até 30 dias para uma mesa, 7 dias para um relatório. O Mêlée nunca restaura nada a partir dele.',
       hostSetup:
         'Como configuraste a última mesa que conduziste, jogo a jogo, para que a próxima abra da mesma maneira.',
       hostTokens:
         'A chave de cada mesa que abriste, que te deixa retomá-la a partir de outro ecrã. Esquecida ao fim de um dia.',
       locale: 'O idioma que escolheste.',
-      logs: 'A Cloudflare guarda um registo de cada pedido durante três dias, para descobrir o que avariou: contém o teu endereço IP e o nome do teu navegador ao lado do código da mesa, e nunca um nome nem uma resposta.',
+      logs: 'A Cloudflare guarda um registo de cada pedido durante sete dias, para descobrir o que avariou: contém o teu endereço IP, mais ou menos para onde aponta, o nome do teu navegador e o endereço pedido — com o código da mesa —, e nunca um nome nem uma resposta.',
       mostlikelyLines:
         'As frases de «Quem de nós?» que o anfitrião escreveu antecipadamente, e quais delas já foram jogadas.',
       nickname:
@@ -1856,7 +1870,7 @@ const PORTUGUESE = defineDictionary({
       seats:
         'O lugar que ocupas em cada mesa onde entraste, para que um recarregamento ou um ecrã bloqueado te traga de volta a ele com a tua pontuação. Esquecido ao fim de um dia.',
       server:
-        'Enquanto uma mesa está a ser jogada, os servidores da Cloudflare guardam-na: os nomes de quem lá está, as respostas dadas, as pontuações, as definições e as perguntas ou frases que a partida e o anfitrião trouxeram. Tudo é apagado quando o anfitrião fecha a mesa, ou uma hora depois de o último ecrã a deixar. Não há contas, e nada sobre ti sobrevive à mesa.',
+        'Enquanto uma mesa está a ser jogada, os servidores da Cloudflare guardam-na: os nomes de quem lá está, as respostas dadas, as pontuações, as definições, as perguntas ou frases que a partida e o anfitrião trouxeram, e a chave de cada ecrã e do anfitrião, guardada apenas como uma impressão digital da qual a chave não pode ser recuperada. Tudo é apagado quando o anfitrião fecha a mesa, uma hora depois de o último ecrã a deixar, ou um dia depois de alguém lá ter jogado pela última vez, mesmo com um ecrã ainda aberto. Não há contas, e nada sobre ti sobrevive à mesa, exceto um relatório que alguém lá envie (abaixo).',
       session:
         'Estes são guardados apenas para o separador aberto, e desaparecem quando ele fecha:',
       shelfChanges:
@@ -1879,7 +1893,7 @@ const PORTUGUESE = defineDictionary({
       assistant:
         'Se preparares a partida com um assistente, o seu fornecedor envia ao Mêlée o que ele compôs — a partida e as perguntas que tenha escrito para ti, como um quiz sobre a tua família — e recebe uma ligação de volta. O Mêlée não guarda nada disso pelo caminho: as perguntas viajam apenas na ligação e, numa mesa aberta a partir dela, duram tanto como essa mesa. O que dizes ao assistente rege-se pelos termos do próprio fornecedor.',
       cloudflare:
-        'A Cloudflare, o fornecedor de alojamento, recebe o teu endereço IP em cada pedido, para entregar a página e proteger o site de abusos. Abrir uma mesa, ou enviar um relatório de erro fora de uma mesa, fica contado no teu endereço IP durante um minuto, para que ninguém possa inundar o site; o endereço em si nunca é guardado.',
+        'A Cloudflare, o fornecedor de alojamento, recebe o teu endereço IP em cada pedido, para entregar a página e proteger o site de abusos. A maioria dos pedidos — abrir ou entrar numa mesa, emparelhar um ecrã grande, uma pesquisa, uma capa, um teste de som, um relatório — fica contada no teu endereço IP durante um minuto, para que ninguém possa inundar o site; o endereço em si nunca é guardado.',
       deezer:
         'O jogo Adivinha a música vai buscar as músicas ao Deezer. O que o anfitrião procura, ou a playlist que indica, é enviado ao Deezer pelo servidor do Mêlée, sem nada sobre ti. As capas dos álbuns também passam pelo servidor do Mêlée. Já os excertos de 30 segundos são carregados diretamente dos servidores do Deezer pelo único ecrã que dá o som à mesa, e o Deezer recebe por isso o endereço IP e o nome do navegador desse ecrã. A <policy>política de privacidade do Deezer</policy> aplica-se a eles.',
       heading: 'Quem mais recebe os teus dados',

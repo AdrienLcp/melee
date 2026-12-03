@@ -699,6 +699,12 @@ export const EN_DICTIONARY = defineDictionary({
       'Its rubrics were mapped onto the subjects used here, its anecdotes kept as the line shown once an answer is public, and its adult-rated questions marked so the host can leave them out. Questions that did not carry exactly three wrong answers were left behind, as were the ones whose wrong answers cannot be told from the right one once written down. One answer spelled against its own anecdote was corrected. Some of its questions were translated into European Portuguese, leaving out what only one country knows.',
     opentdb:
       'Its text arrives HTML-encoded and was decoded, its categories were mapped onto the subjects used here, and questions that did not carry exactly three wrong answers were left behind, as were the ones whose wrong answers cannot be told from the right one once written down. Some of its questions were translated into European Portuguese, leaving out what only one country knows.',
+    others: {
+      ai: 'Much of what Mêlée writes itself — the questions and puzzles no source above is credited for, the themes, lines and clues of its games, and every European Portuguese translation — was written with an AI model, Claude, made by Anthropic. It was checked before it shipped; the Portuguese by the model alone, since Mêlée’s publisher does not read Portuguese.',
+      deezer:
+        'The blind test’s clips, covers and track names come from Deezer, played and shown as Deezer serves them.',
+      heading: 'Typefaces, map, music and writing'
+    },
     photographs: 'Photographs',
     photographsChanges:
       'Each photograph is resized to 640 pixels on its longer side and saved as WebP; nothing else is changed.',
@@ -707,7 +713,7 @@ export const EN_DICTIONARY = defineDictionary({
     scowl:
       'Its three smallest sizes give the words a hidden word is drawn from in English: the ones of five to eight letters, in lowercase and found in ENABLE, never an inflected form, minus its own lists of slurs and profanity and a few more a reading judged unfit. The size a word comes from says how hard it is.',
     shareAlike:
-      'The assembled bank is shared under the same licence, and the code that assembles it is open.',
+      'The assembled question bank and the English and French word banks are shared under CC BY-SA 4.0, the Portuguese word bank under LGPL 2.1, and the code that assembles them is open.',
     title: 'Credits',
     vikidia:
       'Its quizzes are written in wikitext and were parsed line by line into a question, an answer and three wrong answers. Each of its pages was mapped by hand onto one of the subjects used here, the wiki having no rubrics to fold; the ones about the wiki itself were left out. Questions carrying fewer than four candidates, questions with several right answers, and questions whose whole point is a mathematical formula, a piece of code or a picture were left behind. Templates carrying a unit or a quotation were replaced by what they print. Every question kept was read once: the false ones were removed, the ones whose wording no longer named its own subject were completed, and the ones that can only be won by picking were marked. Some of its questions were translated into European Portuguese, leaving out what only one country knows.',
@@ -1677,12 +1683,14 @@ export const EN_DICTIONARY = defineDictionary({
   legal: {
     host: {
       body: 'Mêlée is hosted, and its tables are run, by:',
-      heading: 'Host'
+      heading: 'Host',
+      location:
+        'Cloudflare, Inc. is an American company. The tables, the big screens’ pairings and the reports are stored in its data centres in the European Union; its request logs are kept on its network worldwide. What leaves the European Union does so under Cloudflare’s data processing agreement, which rests on the EU–US Data Privacy Framework and the European Commission’s standard contractual clauses.'
     },
     intro:
       'Who publishes Mêlée, what it keeps about the people who play and for how long, and how to change that.',
     measurement: {
-      body: 'Visits are counted by a tool I built and run myself, at analytics.adrienlcp.com, without cookies. A page view records the page’s address, the site you came from, your browser’s language and theme, the width of its window and how fast the page loaded. It records no IP address, and nothing that tells one visitor from another.',
+      body: 'Visits are counted by a tool I built and run myself, at analytics.adrienlcp.com, without cookies. A page view records the page’s address without anything after it, the name of the site you came from and whether you arrived from elsewhere, your browser’s language and theme, whether its window is a phone’s, a tablet’s or a computer’s, the country your IP address points to, whether you touched, scrolled or typed on the page, whether a program was driving the browser, and how fast the page drew. The IP address itself is never kept. A key drawn afresh for each page view joins your first touch to it, then is erased: nothing tells one visitor from another, not even from one page to the next.',
       counted: 'Your visits are counted, anonymously.',
       exemption:
         'This measurement needs no consent under the CNIL’s guidelines, and you can still refuse it for this browser.',
@@ -1704,14 +1712,18 @@ export const EN_DICTIONARY = defineDictionary({
     },
     publisher: {
       address:
-        'As a non-professional publisher, I give the host’s identity in place of a postal address (LCEN, article 6-III-2).',
+        'As a non-professional publisher, I give the host’s identity in place of a postal address, as France’s law on confidence in the digital economy (LCEN) allows.',
       body: 'Mêlée is published by {name}, a private individual, not a business. You can write to me through <contact>this contact page</contact>.',
       heading: 'Publisher'
     },
     rights: {
+      bases:
+        'Holding the table you join and remembering your choices in your browser are what you asked Mêlée for (GDPR, article 6(1)(b)). Protecting the site from abuse, the error reports, the reports you send and audience measurement rest on its legitimate interest in a site that works and is not flooded (article 6(1)(f)), which you may object to.',
       body: 'Under the GDPR, you may access, correct or erase what concerns you, or object to its use. Most of it lives in your browser, and clearing this site’s data erases it. For the rest, ask through <contact>the contact page</contact>; I answer within a month.',
       complaint:
         'If you believe your rights are not respected, you may lodge a complaint with the <authority>CNIL</authority>.',
+      content:
+        'A table is private: only the people holding its code see what is written at it, and it goes when the table ends. Its host can remove any seat, and anything unlawful seen on Mêlée can be reported through <contact>the contact page</contact>, with the table’s code.',
       heading: 'Your rights'
     },
     storage: {
@@ -1726,12 +1738,14 @@ export const EN_DICTIONARY = defineDictionary({
       errorReports:
         'When something breaks on a screen — a page that will not draw, a clip that stays silent — that screen sends Mêlée a report: the error and where in the code it happened, the page’s address, the browser’s name and version, the screen’s size, the table’s code, its game, phase and round, whether the screen plays the sound, at what volume and what the browser answered when it was turned on, and the kinds of the last messages it exchanged, never what they said. It holds no nickname, no answer, nothing you typed and no IP address, and it is deleted after 30 days. It is how a fault seen once on a TV gets fixed, not audience measurement, so the audience switch below does not stop it.',
       heading: 'What Mêlée keeps',
+      history:
+        'Cloudflare keeps its own recovery history behind a deletion: up to 30 days for a table, 7 days for a report. Mêlée never restores anything from it.',
       hostSetup:
         'How you set up the last table you ran, game by game, so the next one opens the same way.',
       hostTokens:
         'The key to each table you opened, which lets you take it back from another screen. Forgotten after a day.',
       locale: 'The language you picked.',
-      logs: 'Cloudflare keeps a log of each request for three days, to find what broke: it holds your IP address and your browser’s name beside the table’s code, and never a nickname or an answer.',
+      logs: 'Cloudflare keeps a log of each request for seven days, to find what broke: it holds your IP address, roughly where it points to, your browser’s name and the address asked for — the table’s code with it —, and never a nickname or an answer.',
       mostlikelyLines:
         'The “most likely” lines the host wrote in advance, and which of them have been played.',
       nickname:
@@ -1749,7 +1763,7 @@ export const EN_DICTIONARY = defineDictionary({
       seats:
         'The seat you hold at each table you joined, so a reload or a locked screen brings you back to it with your score. Forgotten after a day.',
       server:
-        'While a table is played, Cloudflare’s servers hold it: the nicknames at it, the answers given, the scores, the settings, and any questions or lines the line-up and the host brought. All of it is deleted when the host closes the table, or an hour after the last screen leaves it. There are no accounts, and nothing about you outlives the table.',
+        'While a table is played, Cloudflare’s servers hold it: the nicknames at it, the answers given, the scores, the settings, any questions or lines the line-up and the host brought, and the key of each screen at it and of its host, kept only as a fingerprint that cannot be turned back into the key. All of it is deleted when the host closes the table, an hour after the last screen leaves it, or a day after anyone last acted in it, even with a screen still open. There are no accounts, and nothing about you outlives the table, save a report somebody at it sends (below).',
       session: 'These are kept for the open tab alone, and go when it closes:',
       shelfChanges:
         'The games you ticked or unticked on the home page’s shelf; every other game stays ticked.',
@@ -1771,7 +1785,7 @@ export const EN_DICTIONARY = defineDictionary({
       assistant:
         'If you plan with an assistant, its provider sends Mêlée what it put together — the line-up, and any questions it wrote for you, such as a quiz about your family — and gets a link back. Mêlée keeps none of it on the way: the questions travel in the link alone, and in a table opened from it they last as long as that table. What you tell the assistant falls under its provider’s own terms.',
       cloudflare:
-        'Cloudflare, the host, receives your IP address with every request, to deliver the page and protect the site from abuse. Opening a table, or sending an error report from outside one, counts against your IP address for one minute, so that nobody can flood the site; the address itself is never kept.',
+        'Cloudflare, the host, receives your IP address with every request, to deliver the page and protect the site from abuse. Most requests — opening or joining a table, pairing a big screen, a search, a cover, a sound check, a report — count against your IP address for one minute, so that nobody can flood the site; the address itself is never kept.',
       deezer:
         'The blind test takes its music from Deezer. What the host searches for, or the playlist they name, is sent to Deezer by Mêlée’s server, with nothing about you. The album covers come through Mêlée’s server too. The 30-second clips, though, are loaded straight from Deezer’s servers by the one screen that plays the table’s sound, and Deezer therefore receives that screen’s IP address and browser name. <policy>Deezer’s privacy policy</policy> applies to them.',
       heading: 'Who else receives your data',

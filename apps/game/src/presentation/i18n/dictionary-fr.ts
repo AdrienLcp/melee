@@ -658,6 +658,12 @@ export const FR_DICTIONARY = defineDictionary({
       'Ses rubriques ont été rattachées aux sujets utilisés ici, ses anecdotes conservées comme la ligne affichée une fois la réponse dévoilée, et ses questions classées adulte signalées pour que l’hôte puisse les laisser de côté. Les questions qui ne portaient pas exactement trois mauvaises réponses ont été écartées, comme celles dont une mauvaise réponse ne se distingue plus de la bonne une fois écrite. Une réponse mal orthographiée par rapport à sa propre anecdote a été corrigée. Une partie de ses questions a été traduite en portugais européen, sans celles que seul un pays connaît.',
     opentdb:
       'Son texte arrive encodé en HTML et a été décodé, ses catégories ont été rattachées aux sujets utilisés ici, et les questions qui ne portaient pas exactement trois mauvaises réponses ont été écartées, comme celles dont une mauvaise réponse ne se distingue plus de la bonne une fois écrite. Une partie de ses questions a été traduite en portugais européen, sans celles que seul un pays connaît.',
+    others: {
+      ai: 'Une bonne part de ce que Mêlée écrit lui-même — les questions et les énigmes qu’aucune source ci-dessus ne signe, les thèmes, les phrases et les indices de ses jeux, et toute la traduction en portugais européen — a été écrite avec un modèle d’IA, Claude, conçu par Anthropic. Tout a été vérifié avant d’être publié ; le portugais par le modèle seul, l’éditeur de Mêlée ne lisant pas le portugais.',
+      deezer:
+        'Les extraits, les pochettes et les titres du blind test viennent de Deezer, joués et montrés tels que Deezer les sert.',
+      heading: 'Polices, carte, musique et écriture'
+    },
     photographs: 'Photographies',
     photographsChanges:
       'Chaque photographie est réduite à 640 pixels sur son plus grand côté et enregistrée en WebP ; rien d’autre n’est modifié.',
@@ -666,7 +672,7 @@ export const FR_DICTIONARY = defineDictionary({
     scowl:
       'Ses trois plus petites tailles donnent les mots à trouver en anglais : ceux de cinq à huit lettres, en minuscules et présents dans ENABLE, jamais une forme fléchie, sans ses propres listes d’insultes et de grossièretés ni quelques autres qu’une relecture a jugés déplacés. La taille d’où vient un mot dit sa difficulté.',
     shareAlike:
-      'La banque assemblée est diffusée sous la même licence, et le code qui l’assemble est ouvert.',
+      'La banque de questions assemblée et les banques de mots anglaise et française sont diffusées sous CC BY-SA 4.0, la banque de mots portugaise sous LGPL 2.1, et le code qui les assemble est ouvert.',
     title: 'Crédits',
     vikidia:
       'Ses quiz sont écrits en wikitexte et ont été relus ligne à ligne pour en tirer un énoncé, une réponse et trois mauvaises réponses. Chacune de ses pages a été rattachée à la main à l’un des sujets utilisés ici, puisqu’elle n’a pas de rubriques ; celles qui parlent du wiki lui-même ont été laissées de côté. Les questions qui ne portaient pas au moins quatre propositions, celles à plusieurs bonnes réponses et celles dont l’énoncé tient dans une formule mathématique, du code ou une image ont été écartées. Les modèles qui portaient une unité ou une citation ont été remplacés par ce qu’ils affichent. Chaque question retenue a été relue : les fausses ont été retirées, celles dont l’énoncé ne nommait plus son sujet ont été complétées, et celles qu’on ne peut gagner qu’en choisissant ont été signalées. Une partie de ses questions a été traduite en portugais européen, sans celles que seul un pays connaît.',
@@ -1591,12 +1597,14 @@ export const FR_DICTIONARY = defineDictionary({
   legal: {
     host: {
       body: 'Mêlée est hébergée, et ses tables tenues, par :',
-      heading: 'Hébergeur'
+      heading: 'Hébergeur',
+      location:
+        'Cloudflare, Inc. est une entreprise américaine. Les tables, les appairages des grands écrans et les rapports sont stockés dans ses centres de données de l’Union européenne ; ses journaux de requêtes sont gardés sur son réseau mondial. Ce qui sort de l’Union européenne en sort sous l’accord de traitement des données de Cloudflare, qui s’appuie sur le cadre de protection des données UE–États-Unis et sur les clauses contractuelles types de la Commission européenne.'
     },
     intro:
       'Qui publie Mêlée, ce qu’elle garde sur les gens qui jouent et pour combien de temps, et comment y changer quelque chose.',
     measurement: {
-      body: 'Les visites sont comptées par un outil que j’ai construit et que je fais tourner moi-même, sur analytics.adrienlcp.com, sans cookie. Une page vue enregistre l’adresse de la page, le site d’où tu viens, la langue et le thème de ton navigateur, la largeur de sa fenêtre et la vitesse à laquelle la page s’est chargée. Elle n’enregistre aucune adresse IP, ni rien qui distingue un visiteur d’un autre.',
+      body: 'Les visites sont comptées par un outil que j’ai construit et que je fais tourner moi-même, sur analytics.adrienlcp.com, sans cookie. Une page vue enregistre l’adresse de la page sans rien après, le nom du site d’où tu viens et si tu arrives d’ailleurs, la langue et le thème de ton navigateur, si sa fenêtre est celle d’un téléphone, d’une tablette ou d’un ordinateur, le pays que désigne ton adresse IP, si tu as touché, fait défiler ou tapé sur la page, si un programme pilotait le navigateur, et la vitesse à laquelle la page s’est dessinée. L’adresse IP elle-même n’est jamais gardée. Une clé tirée à neuf pour chaque page vue y rattache ton premier geste, puis est effacée : rien ne distingue un visiteur d’un autre, pas même d’une page à la suivante.',
       counted: 'Tes visites sont comptées, anonymement.',
       exemption:
         'Cette mesure ne demande pas de consentement selon les lignes directrices de la CNIL, et tu peux quand même la refuser pour ce navigateur.',
@@ -1618,14 +1626,18 @@ export const FR_DICTIONARY = defineDictionary({
     },
     publisher: {
       address:
-        'En tant qu’éditeur non professionnel, je donne l’identité de l’hébergeur à la place d’une adresse postale (LCEN, article 6-III-2).',
+        'En tant qu’éditeur non professionnel, je donne l’identité de l’hébergeur à la place d’une adresse postale, comme le permet la loi pour la confiance dans l’économie numérique (LCEN).',
       body: 'Mêlée est publiée par {name}, un particulier, pas une entreprise. Tu peux m’écrire depuis <contact>cette page de contact</contact>.',
       heading: 'Éditeur'
     },
     rights: {
+      bases:
+        'Tenir la table que tu rejoins et retenir tes choix dans ton navigateur, c’est ce que tu as demandé à Mêlée (RGPD, article 6, paragraphe 1, b). Protéger le site des abus, les rapports d’erreur, les rapports que tu envoies et la mesure d’audience reposent sur son intérêt légitime à un site qui marche et qu’on n’inonde pas (article 6, paragraphe 1, f), auquel tu peux t’opposer.',
       body: 'Le RGPD te permet d’accéder à ce qui te concerne, de le rectifier, de l’effacer ou de t’opposer à son usage. L’essentiel vit dans ton navigateur, et effacer les données de ce site l’efface. Pour le reste, demande-le depuis <contact>la page de contact</contact> ; je réponds sous un mois.',
       complaint:
         'Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la <authority>CNIL</authority>.',
+      content:
+        'Une table est privée : seuls ceux qui ont son code voient ce qui s’y écrit, et tout part quand la table se termine. Son hôte peut retirer n’importe quelle place, et tout contenu illicite vu sur Mêlée peut être signalé depuis <contact>la page de contact</contact>, avec le code de la table.',
       heading: 'Tes droits'
     },
     storage: {
@@ -1640,12 +1652,14 @@ export const FR_DICTIONARY = defineDictionary({
       errorReports:
         'Quand quelque chose casse sur un écran — une page qui ne s’affiche pas, un extrait qui reste muet —, cet écran envoie un rapport à Mêlée : l’erreur et l’endroit du code où elle est survenue, l’adresse de la page, le nom et la version du navigateur, la taille de l’écran, le code de la table, son jeu, sa phase et sa manche, si l’écran joue le son, à quel volume et ce que le navigateur a répondu quand on l’a activé, et le type des derniers messages échangés, jamais leur contenu. Il ne contient ni pseudo, ni réponse, ni rien de ce que tu as tapé, ni adresse IP, et il est supprimé au bout de 30 jours. C’est ce qui permet de corriger une panne vue une seule fois sur une télé, pas une mesure d’audience : l’interrupteur de mesure d’audience plus bas ne l’arrête donc pas.',
       heading: 'Ce que Mêlée garde',
+      history:
+        'Cloudflare garde son propre historique de récupération derrière une suppression : jusqu’à 30 jours pour une table, 7 jours pour un rapport. Mêlée n’en restaure jamais rien.',
       hostSetup:
         'Comment tu as réglé la dernière table que tu as tenue, jeu par jeu, pour que la suivante s’ouvre pareil.',
       hostTokens:
         'La clé de chaque table que tu as ouverte, qui te permet de la reprendre depuis un autre écran. Oubliée au bout d’un jour.',
       locale: 'La langue que tu as choisie.',
-      logs: 'Cloudflare garde un journal de chaque requête pendant trois jours, pour trouver ce qui a cassé : il contient ton adresse IP et le nom de ton navigateur à côté du code de la table, jamais un pseudo ni une réponse.',
+      logs: 'Cloudflare garde un journal de chaque requête pendant sept jours, pour trouver ce qui a cassé : il contient ton adresse IP, à peu près où elle mène, le nom de ton navigateur et l’adresse demandée — le code de la table avec —, jamais un pseudo ni une réponse.',
       mostlikelyLines:
         'Les questions de « Qui de nous ? » que l’hôte a écrites à l’avance, et lesquelles ont déjà été jouées.',
       nickname:
@@ -1663,7 +1677,7 @@ export const FR_DICTIONARY = defineDictionary({
       seats:
         'La place que tu occupes à chaque table rejointe, pour qu’un rechargement ou un écran verrouillé t’y ramène avec ton score. Oubliée au bout d’un jour.',
       server:
-        'Tant qu’une table est jouée, les serveurs de Cloudflare la gardent : les pseudos autour, les réponses données, les scores, les réglages, et les questions ou les phrases que la partie et l’hôte ont apportées. Tout est supprimé quand l’hôte ferme la table, ou une heure après que le dernier écran l’a quittée. Il n’y a pas de compte, et rien de ce qui te concerne ne survit à la table.',
+        'Tant qu’une table est jouée, les serveurs de Cloudflare la gardent : les pseudos autour, les réponses données, les scores, les réglages, les questions ou les phrases que la partie et l’hôte ont apportées, et la clé de chaque écran autour et de son hôte, gardée seulement sous une empreinte dont on ne peut pas retrouver la clé. Tout est supprimé quand l’hôte ferme la table, une heure après que le dernier écran l’a quittée, ou un jour après que quelqu’un y a joué pour la dernière fois, même si un écran reste ouvert. Il n’y a pas de compte, et rien de ce qui te concerne ne survit à la table, sauf un rapport qu’y envoie quelqu’un (plus bas).',
       session:
         'Celles-ci sont gardées pour l’onglet ouvert seulement, et partent quand il se ferme :',
       shelfChanges:
@@ -1687,7 +1701,7 @@ export const FR_DICTIONARY = defineDictionary({
       assistant:
         'Si tu prépares la partie avec un assistant, son éditeur envoie à Mêlée ce qu’il a composé — la partie, et les questions qu’il a écrites pour toi, comme un quiz sur ta famille — et reçoit un lien en retour. Mêlée n’en garde rien au passage : les questions ne voyagent que dans le lien, et dans une table ouverte depuis lui elles durent autant que cette table. Ce que tu dis à l’assistant relève des conditions de son propre éditeur.',
       cloudflare:
-        'Cloudflare, l’hébergeur, reçoit ton adresse IP à chaque requête, pour livrer la page et protéger le site des abus. Ouvrir une table, ou envoyer un rapport d’erreur hors de toute table, est compté sur ton adresse IP pendant une minute, pour que personne ne puisse inonder le site ; l’adresse elle-même n’est jamais gardée.',
+        'Cloudflare, l’hébergeur, reçoit ton adresse IP à chaque requête, pour livrer la page et protéger le site des abus. La plupart des requêtes — ouvrir ou rejoindre une table, appairer un grand écran, une recherche, une pochette, un test du son, un rapport — sont comptées sur ton adresse IP pendant une minute, pour que personne ne puisse inonder le site ; l’adresse elle-même n’est jamais gardée.',
       deezer:
         'Le blind test prend sa musique chez Deezer. Ce que l’hôte recherche, ou la playlist qu’il donne, est envoyé à Deezer par le serveur de Mêlée, sans rien sur toi. Les pochettes d’album passent elles aussi par le serveur de Mêlée. Les extraits de 30 secondes, eux, sont chargés directement depuis les serveurs de Deezer par le seul écran qui porte le son de la table : Deezer reçoit donc l’adresse IP et le nom du navigateur de cet écran. <policy>La politique de confidentialité de Deezer</policy> s’y applique.',
       heading: 'Qui d’autre reçoit tes données',

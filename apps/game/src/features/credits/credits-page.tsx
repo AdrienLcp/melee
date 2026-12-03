@@ -36,9 +36,17 @@ const LICENCES = {
     name: 'GPL 2.0 / LGPL 2.1 / MPL 1.1',
     url: 'https://www.mozilla.org/MPL/1.1/'
   },
+  isc: {
+    name: 'ISC',
+    url: 'https://opensource.org/license/isc-license-txt'
+  },
   mit: {
     name: 'MIT',
     url: 'https://opensource.org/license/mit'
+  },
+  ofl: {
+    name: 'SIL Open Font License 1.1',
+    url: 'https://openfontlicense.org'
   },
   publicDomain: {
     nameKey: 'credits.licences.publicDomain',
@@ -177,6 +185,41 @@ const QUESTION_CREDITS: QuestionCredit[] = [
   }
 ]
 
+type OtherCredit = Omit<QuestionCredit, 'changes'>
+
+/**
+ * What ships beside the banks and asks for no more than its name: the two
+ * typefaces under `public/fonts/`, each with its OFL text there, and the map's
+ * outlines, which Natural Earth gives to the public domain and world-atlas
+ * cuts into the shapes both apps bundle.
+ */
+const OTHER_CREDITS: OtherCredit[] = [
+  {
+    author: 'The Atkinson Hyperlegible Next Project Authors',
+    licence: LICENCES.ofl,
+    source: 'Atkinson Hyperlegible Next',
+    sourceUrl: 'https://github.com/googlefonts/atkinson-hyperlegible-next'
+  },
+  {
+    author: 'The Bricolage Grotesque Project Authors',
+    licence: LICENCES.ofl,
+    source: 'Bricolage Grotesque',
+    sourceUrl: 'https://github.com/ateliertriay/bricolage'
+  },
+  {
+    author: 'Nathaniel Vaughn Kelso, Tom Patterson and contributors',
+    licence: LICENCES.publicDomain,
+    source: 'Natural Earth',
+    sourceUrl: 'https://www.naturalearthdata.com'
+  },
+  {
+    author: 'Mike Bostock',
+    licence: LICENCES.isc,
+    source: 'world-atlas',
+    sourceUrl: 'https://github.com/topojson/world-atlas'
+  }
+]
+
 /** Commons' own name for a file with no licence, which the reader's language says its own way. */
 const COMMONS_PUBLIC_DOMAIN = 'Public domain'
 
@@ -233,6 +276,29 @@ export const CreditsPage: React.FC = () => {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className='others'>
+        <h2>{translate('credits.others.heading')}</h2>
+
+        <ul>
+          {OTHER_CREDITS.map((credit) => (
+            <li key={credit.source}>
+              <TextLink href={credit.sourceUrl} target='_blank'>
+                {credit.source}
+              </TextLink>
+              <span className='author'>{credit.author}</span>
+              <TextLink href={credit.licence.url} target='_blank'>
+                {'nameKey' in credit.licence
+                  ? translate(credit.licence.nameKey)
+                  : credit.licence.name}
+              </TextLink>
+            </li>
+          ))}
+        </ul>
+
+        <p className='changes'>{translate('credits.others.deezer')}</p>
+        <p className='changes'>{translate('credits.others.ai')}</p>
       </section>
 
       <p className='share-alike'>
