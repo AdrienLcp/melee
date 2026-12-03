@@ -117,6 +117,7 @@ the screens reconnect.
 | ------------------------------------ | --------------------------------------------------------------------------------------- |
 | `production serves …, expected …`    | A newer run deployed after this one: `gh run list --workflow deploy-production.yaml`.   |
 | `<sha> is not on main`               | Only a commit of `main` goes to production: push it there first.                        |
+| `<sha> predates the room secrets …`  | See _Roll back_: close the live rooms or wait a day, then `-f older-than-digests=true`. |
 | `<sha> has no green validate run`    | Its CI run failed or is still running: wait, or fix and ship again.                     |
 | `Authentication error [code: 10000]` | The Cloudflare token expired or lost a permission: renew it ([secrets.md](secrets.md)). |
 
@@ -134,6 +135,15 @@ secrets_, puts the previous version back at once, with no build — the one
 command run from a laptop, since it ships nothing new. The next run of the
 workflow replaces it, so follow it with a proper deploy of the fix. A
 migration already applied stays: migrations are additive for that reason.
+
+**Never behind the room secrets kept as digests** — a commit without
+`apps/server/src/domain/room/stored-secrets.ts` — while a room is live. A room
+written since keeps its host token, console and seats as digests alone, which
+the older Worker reads as no token at all: the room code would admit a wall,
+and its clip is the answer. The workflow refuses such a commit; close every
+live room or wait a day (a room lives no longer), then run it with
+`-f older-than-digests=true`. `wrangler rollback` has no such guard: it is
+for the version just before, never one behind that commit.
 
 ### Rehearse it on staging
 

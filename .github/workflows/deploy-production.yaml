@@ -18,6 +18,10 @@ on:
         type: choice
         options: [production, staging]
         default: production
+      older-than-digests:
+        description: The commit predates the room secrets kept as digests, and every live room on the target was closed or is a day old.
+        type: boolean
+        default: false
 
 permissions:
   checks: read
@@ -55,6 +59,7 @@ jobs:
         id: commit
         env:
           GH_TOKEN: ${{ github.token }}
+          OLDER_THAN_DIGESTS: ${{ inputs.older-than-digests }}
           REQUESTED: ${{ inputs.commit }}
         run: |
           requested="$REQUESTED"
@@ -64,6 +69,13 @@ jobs:
           fi
           sha=$(git rev-parse --verify "${requested}^{commit}")
           git merge-base --is-ancestor "$sha" origin/main || { echo "::error::$sha is not on main"; exit 1; }
+          # A room written since stores its secrets as digests alone, which an
+          # older Worker reads as no token at all: the room code would then
+          # admit a wall. Rooms live a day (docs/operations/deploying.md).
+          if ! git cat-file -e "${sha}:apps/server/src/domain/room/stored-secrets.ts" && [ "$OLDER_THAN_DIGESTS" != true ]; then
+            echo "::error::$sha predates the room secrets kept as digests: close every live room or wait a day, then run again with older-than-digests"
+            exit 1
+          fi
           validated=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${sha}/check-runs?check_name=validate" -q '[.check_runs[] | select(.conclusion == "success")] | length')
           [ "$validated" -gt 0 ] || { echo "::error::$sha has no green validate run"; exit 1; }
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
@@ -103,11 +115,19 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
+      # The probe is this run's own, never the deployed commit's: an older
+      # commit, the one a rollback names, may hold none or an earlier one.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: .workflow-ref
+          persist-credentials: false
+          sparse-checkout: scripts/operations
+
       # A green deploy that serves a broken shell, wrong cache headers or no
       # rooms turns the run red here, while the last good commit is one
       # rerun away.
       - name: Probe the deployed Worker
-        run: node scripts/operations/probe.ts "$ORIGIN" "$(git rev-parse HEAD)"
+        run: node .workflow-ref/scripts/operations/probe.ts "$ORIGIN" "$(git rev-parse HEAD)"
 
   # One release per production deploy, tagged by its date and commit, its
   # notes the subjects of the commits since the release before: what a given
