@@ -1,6 +1,6 @@
 # 80 — Territory
 
-**To do** — three sessions, one handoff each. Planned 02/12/2026.
+**To do** — four sessions, one handoff each. Planned 02/12/2026.
 
 _Territoire_: one grid on every screen, each side spreading its colour a cell
 at a time over free land and over its neighbours, the most cells at the bell.
@@ -16,11 +16,17 @@ the first evening with friends.
 
 ## Rules, as settled
 
-- **Sides.** One a seat; one a team when the room plays in teams, every seat
-  of a team spending its own ink on the team's one territory.
+- **Sides.** Eight at most on the board, revised 03/12/2026 when Adrien
+  asked whether 24 seats would not be a mess: 24 seats alone on 216 cells is
+  nine cells each, about a thousand claims in 45 seconds and twelve colours
+  for 24 sides, which no phone reads. Up to eight seats, one side a seat.
+  Past eight, the round is played in teams whatever the room's setting —
+  four teams at 24, as even as the seats allow — every seat of a team
+  spending its own ink on the team's one territory. Each side then owns a
+  colour of its own.
 - **Board.** Sized by the seats the round opened on: 8 × 12 up to 6 seats,
-  10 × 15 up to 12, 12 × 18 up to 24. Portrait, because twelve columns is what
-  a 390-pixel screen holds at a finger's width. The same grid on every
+  10 × 15 up to 12, 12 × 18 up to 24, teams or not. Portrait, because twelve
+  columns is what a 390-pixel screen holds at a finger's width. The same grid on every
   screen, never rotated: the wall draws it at full height, the race beside it.
 - **Start.** One home cell a side, dealt from the round's seed as far apart
   as the board allows.
@@ -88,12 +94,21 @@ the first evening with friends.
   `lights-round.ts`, with its entries in `round-conductor.ts`,
   `round-service.ts`, `room-deadlines.ts`, `room-view.ts` and
   `socket-handler.ts`.
-- **A cell is drawn as its side's pawn: colour and head.** Twelve colours
-  serve twenty-four seats (`PAWN_COLOUR_COUNT`, `protocol/src/team.ts:15`),
-  so the thirteenth seat shares a colour and the head is what tells two sides
-  apart — which also keeps colour from being the only signal. The colour
+- **A cell is drawn as its side's pawn: colour and head.** Eight sides at
+  most never share one of the twelve colours (`PAWN_COLOUR_COUNT`,
+  `protocol/src/team.ts:15`); the head keeps colour from being the only
+  signal. The colour
   reaches a cell as `--pawn` or `--team`, the way `pawn.tsx:131` sets it. No
   new colour token.
+
+## Step 0 — mock-ups first (one session)
+
+Adrien, 03/12/2026: « Avant d'implémenter, je veux des maquettes et des
+exemples d'à quoi ressemblera le jeu. » `/impeccable`, the proposals on a
+served index page (`ui-proposals-index`): a seat at 390 pixels mid-round, a
+cut as it happens, the wall at 8 sides and at 4 teams of 6, the reveal. A
+short played example (a few frames of one round) beside them. Nothing is
+implemented until he has picked.
 
 ## Step 1 — the trial switch, the rules and the server (one session)
 
@@ -170,8 +185,9 @@ Starts with `/impeccable`, the proposals on an index page
 ## What the evening should settle
 
 The numbers — 45 seconds, five drops, a drop a second, two for a neighbour's
-cell — whether a cut reads at a glance or needs saying, and whether 24 seats
-playing alone on 216 cells is a game or only a brawl. Each is a constant or
+cell — whether a cut reads at a glance or needs saying, and whether four teams
+of six on 216 cells is a game or only a brawl, and whether eight is the
+right cap on sides. Each is a constant or
 one rule. None becomes a setting until an evening asks for the choice.
 
 ## How to tell it is done
