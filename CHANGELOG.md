@@ -744,6 +744,10 @@ one part.
 
 ### Internal
 
+- **A frame type added without a case no longer compiles.** Both frame
+  switches of the socket handler end on a `default` the compiler checks
+  exhaustive, which logs and refuses the frame should one ever reach it.
+
 - **CI holds its tokens tighter.** Every action is pinned to a commit SHA,
   the actionlint and gitleaks images by digest, and the repository refuses
   an unpinned one. `ci.yaml` asks for `contents: read` alone; each deploy

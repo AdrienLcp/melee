@@ -659,6 +659,33 @@ const seatPlayer = ({
   }
 }
 
+/**
+ * The `default` of every frame switch. Its `never` makes the compiler name a
+ * frame type added without a case; at runtime the schema has already refused
+ * any type it does not know, so a line here means a case went missing.
+ */
+const answerUnhandledFrame = ({
+  frame,
+  outbound
+}: {
+  frame: never
+  outbound: Outbound
+}): void => {
+  const unhandled: unknown = frame
+
+  logger.error('Unhandled frame type', {
+    type:
+      typeof unhandled === 'object' && unhandled !== null && 'type' in unhandled
+        ? String(unhandled.type)
+        : null
+  })
+  sendError(outbound, {
+    code: 'invalid_message',
+    fatal: false,
+    message: 'Nothing on the server handles this frame'
+  })
+}
+
 const dispatch = ({
   active,
   engine,
@@ -1192,6 +1219,9 @@ const dispatch = ({
       publishRoom(engine)
       break
     }
+    default: {
+      answerUnhandledFrame({ frame: message, outbound })
+    }
   }
 }
 
@@ -1374,6 +1404,9 @@ const playPetitBac = (
         })
       })
       break
+    }
+    default: {
+      answerUnhandledFrame({ frame: message, outbound })
     }
   }
 }
