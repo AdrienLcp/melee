@@ -288,6 +288,13 @@ export type Participant = {
   /** Survives a disconnect: the seat is held, the score with it. */
   sessionId: SessionId
   score: number
+  /**
+   * When `sessionId` took this seat: as the seat was created, or as
+   * `takesBackAwaySeat` handed it to another screen — a session coming back to
+   * its own seat leaves it. A host claim without the token is admitted only
+   * from a seat taken before the console left (`hostLeftAt`).
+   */
+  seatedAt: number
   /** `null` in a room without teams, and for a seat still waiting to be dealt or to choose. */
   teamId: TeamId | null
 }

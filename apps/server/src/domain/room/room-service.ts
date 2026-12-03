@@ -104,6 +104,7 @@ export const joinAsPlayer = ({
     namesake.sessionId = sessionId
     namesake.disconnectedAt = null
     namesake.isConnected = true
+    namesake.seatedAt = now
 
     return Result.success(namesake)
   }
@@ -126,6 +127,7 @@ export const joinAsPlayer = ({
     isReady: false,
     nickname,
     score: 0,
+    seatedAt: now,
     sessionId,
     teamId: null
   }
@@ -218,7 +220,8 @@ export const HOST_RECLAIM_GRACE_MS = 60 * 1_000
  * Without the token, only a screen already seated at the table may pick the
  * room up: the rescue is somebody around it taking over from a dead battery,
  * and the code alone — four characters, read aloud — would hand a stranger
- * every answer once the console blinked for a minute.
+ * every answer once the console blinked for a minute. See `mayRescueTheRoom`
+ * for which seat counts as already there.
  */
 const refuseHostClaim = ({
   hostToken,
@@ -241,18 +244,40 @@ const refuseHostClaim = ({
     return 'host_already_connected'
   }
 
-  const isHeldForItsConsole =
-    room.hostLeftAt !== null && now - room.hostLeftAt < HOST_RECLAIM_GRACE_MS
-
-  return isHeldForItsConsole || !isSeated(room, sessionId)
-    ? 'host_reconnecting'
-    : null
+  return mayRescueTheRoom({ now, room, sessionId }) ? null : 'host_reconnecting'
 }
 
-const isSeated = (room: Room, sessionId: SessionId): boolean =>
-  [...room.players.values()].some(
-    (participant) => participant.sessionId === sessionId
+/**
+ * A seat counts as already at the table when its session took it before the
+ * console left: the console was there to see it arrive, and to remove it.
+ * Joining with the code once the console is gone, or taking over an away seat
+ * by its name (`takesBackAwaySeat`, which stamps the seat afresh), is the code
+ * alone with one more step — the second shows no new seat at all.
+ *
+ * A room no console ever claimed has lost none, so nothing rescues it. A seat
+ * need not be connected: the rescuing phone closes its seat's socket to open
+ * the console, and the session is what proves it sat down in time.
+ */
+const mayRescueTheRoom = ({
+  now,
+  room,
+  sessionId
+}: {
+  now: number
+  room: Room
+  sessionId: SessionId
+}): boolean => {
+  const { hostLeftAt } = room
+
+  if (hostLeftAt === null || now - hostLeftAt < HOST_RECLAIM_GRACE_MS) {
+    return false
+  }
+
+  return [...room.players.values()].some(
+    (participant) =>
+      participant.sessionId === sessionId && participant.seatedAt < hostLeftAt
   )
+}
 
 export const claimHost = ({
   hostToken,

@@ -21,12 +21,12 @@ const NOW = 1_786_215_000_000
 
 let room: Room
 
-const join = (nickname: string, sessionId: string) =>
+const join = (nickname: string, sessionId: string, at = NOW) =>
   joinAsPlayer({
     askedPiece: null,
     newPlayerId: `player-${sessionId}`,
     nickname,
-    now: NOW,
+    now: at,
     room,
     sessionId
   })
@@ -168,6 +168,10 @@ describe('claimHost', () => {
   const openingClaim = () =>
     claim({ hostToken: room.hostToken, sessionId: 'session-host' })
 
+  /** When the console goes in these tests: after the seats taken at `NOW`. */
+  const LEFT = NOW + 1_000
+  const PAST_GRACE = LEFT + HOST_RECLAIM_GRACE_MS
+
   it('[room] hands the room to the screen that opened it', () => {
     expect(openingClaim().status).toBe('success')
     expect(room.hostSessionId).toBe('session-host')
@@ -222,13 +226,10 @@ describe('claimHost', () => {
   it('[room] lets a seated player take over once the grace window runs out', () => {
     openingClaim()
     join('Zoe', 'session-replacement')
-    markHostAway(room, NOW)
+    markHostAway(room, LEFT)
 
     expect(
-      claim({
-        at: NOW + HOST_RECLAIM_GRACE_MS,
-        sessionId: 'session-replacement'
-      }).status
+      claim({ at: PAST_GRACE, sessionId: 'session-replacement' }).status
     ).toBe('success')
     expect(room.hostSessionId).toBe('session-replacement')
     expect(room.hostLeftAt).toBeNull()
@@ -249,16 +250,71 @@ describe('claimHost', () => {
     expect(room.hostSessionId).toBe('session-host')
   })
 
+  // The code, then a seat: joining once the console has gone is the code alone
+  // with one more step.
+  it('[room] refuses a seat taken after the console left', () => {
+    openingClaim()
+    markHostAway(room, LEFT)
+    join('Mallory', 'session-stranger', LEFT + 1)
+
+    const latecomer = claim({ at: PAST_GRACE, sessionId: 'session-stranger' })
+
+    expect(latecomer.status === 'failure' && latecomer.error).toBe(
+      'host_reconnecting'
+    )
+    expect(room.hostSessionId).toBe('session-host')
+  })
+
+  // Taking over an away seat by its name shows no new seat on any screen, so
+  // the seat's age cannot vouch for the screen that now holds it.
+  it('[room] refuses an away seat taken over after the console left', () => {
+    openingClaim()
+    join('Zoe', 'session-zoe')
+    markHostAway(room, LEFT)
+    const zoe = [...room.players.values()][0]
+
+    if (zoe === undefined) {
+      throw new Error('Zoe should hold a seat')
+    }
+
+    zoe.isConnected = false
+    joinAsPlayer({
+      askedPiece: null,
+      newPlayerId: 'player-stranger',
+      nickname: 'Zoe',
+      now: LEFT + 1,
+      room,
+      sessionId: 'session-stranger',
+      takesBackAwaySeat: true
+    })
+
+    const adopter = claim({ at: PAST_GRACE, sessionId: 'session-stranger' })
+
+    expect(adopter.status === 'failure' && adopter.error).toBe(
+      'host_reconnecting'
+    )
+    expect(room.hostSessionId).toBe('session-host')
+  })
+
+  it('[room] refuses a seated player in a room no console ever claimed', () => {
+    join('Zoe', 'session-zoe')
+
+    const early = claim({ at: PAST_GRACE, sessionId: 'session-zoe' })
+
+    expect(early.status === 'failure' && early.error).toBe('host_reconnecting')
+    expect(room.hostSessionId).toBeNull()
+  })
+
   // The takeover was never the problem; it not being undoable was.
   it('[room] gives the room back to the screen holding the token', () => {
     openingClaim()
     join('Zoe', 'session-replacement')
-    markHostAway(room, NOW)
-    claim({ at: NOW + HOST_RECLAIM_GRACE_MS, sessionId: 'session-replacement' })
+    markHostAway(room, LEFT)
+    claim({ at: PAST_GRACE, sessionId: 'session-replacement' })
 
     expect(
       claim({
-        at: NOW + HOST_RECLAIM_GRACE_MS,
+        at: PAST_GRACE,
         hostToken: room.hostToken,
         isHostConnected: true,
         sessionId: 'session-host'

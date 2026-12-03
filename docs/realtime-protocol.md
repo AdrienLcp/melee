@@ -53,13 +53,16 @@ connected, and the console that was there is sent a fatal
 undoable**, in both directions. Without one, a second console is refused while a
 socket is attached (`host_already_connected`) and for `HOST_RECLAIM_GRACE_MS`
 after the last one dropped (`host_reconnecting`), which is the Wi-Fi blink and
-the closing lid. Past that window a session already holding a seat in the room
-takes it, because a room nobody can pick up is a party ended by a dead battery
+the closing lid. Past that window a session holding a seat it took before the
+console left takes it, because a room nobody can pick up is a party ended by a dead battery
 — and the console that holds no token claims with this device's seat at that
 table, name and all, so the rescuer keeps their seat and score. The code alone
 is never enough: four characters read aloud would hand a stranger every answer
 once the console blinked, so an unseated session is refused `host_reconnecting`
-for as long as the room lives.
+for as long as the room lives. So is the code then a seat: a seat joined after
+the console left, or an away seat taken over by its name since
+(`takesBackAwaySeat` stamps it afresh, and shows no new seat on any screen), is
+refused too, and a room no console ever claimed is handed to nobody.
 
 A console hands itself to another device the same way: its menu offers
 `/host/:code#host=<token>`, the fragment no request carries, and the device

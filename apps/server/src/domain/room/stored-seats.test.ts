@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest'
 import type { Participant } from './room'
 import { withSeatPieces } from './stored-seats'
 
-const seat = (id: string): Omit<Participant, 'colour' | 'head'> => ({
+const seat = (
+  id: string
+): Omit<Participant, 'colour' | 'head' | 'seatedAt'> => ({
   bankedCase: 0,
   disconnectedAt: null,
   id,
@@ -67,5 +69,18 @@ describe('seats stored before a seat held its own piece', () => {
       [3, 'round'],
       [3, 'round']
     ])
+  })
+  it('[stored] counts a seat stored before seats were stamped as seated from the start', () => {
+    const players = withSeatPieces(new Map([['anna', seat('anna')]]))
+
+    expect(players.get('anna')?.seatedAt).toBe(0)
+  })
+
+  it('[stored] keeps the time a seat was stamped with', () => {
+    const players = withSeatPieces(
+      new Map([['anna', { ...seat('anna'), seatedAt: 42 }]])
+    )
+
+    expect(players.get('anna')?.seatedAt).toBe(42)
   })
 })

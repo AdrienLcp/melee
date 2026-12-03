@@ -180,6 +180,15 @@ one part.
 
 ### Fixes
 
+- `[Server]` **Joining with the code, then taking the console, no longer
+  works either.** A stranger could join a room as a player with its code,
+  wait out the minute a console is held for, and take the room with that
+  seat — or take over an away player's seat by its name first, so that no
+  new seat ever showed. Without the room's key, the console now goes only to
+  a seat taken before the console left, and a seat taken over by its name
+  counts from that moment. A room no console ever claimed is handed to
+  nobody without the key.
+
 - `[Shared]` **A player's screen no longer reaches Deezer.** An album cover
   at the reveal is fetched by the Worker from Deezer's CDN and handed to the
   screen showing it, so the speaker, which plays the clip, is the only screen
