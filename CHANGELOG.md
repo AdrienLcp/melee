@@ -482,6 +482,11 @@ one part.
 
 ### Improvements
 
+- `[Server]` **Every admin read leaves a line.** Each request the admin
+  key admits is logged with its path — a report by its id — and never the
+  key or the filters, since a bug report holds nicknames and who read one
+  is worth the week the log keeps.
+
 - `[Shared]` **Every field a screen sends has a ceiling.** The keys a
   console strikes a row, merges, splits or judges a group by stop at twice
   the longest typed line, each team of a draw at a full room, and a playlist

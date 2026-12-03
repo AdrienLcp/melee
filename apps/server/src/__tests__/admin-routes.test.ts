@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import {
   adminLiveRoomsResponseSchema,
@@ -56,6 +56,27 @@ const appHolding = async (reports: ErrorReport[]) => {
 }
 
 describe('admin routes', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('[admin] logs each admitted read by its path, and never the key, the query or a refusal', async () => {
+    const infoLog = vi.spyOn(console, 'info').mockImplementation(() => {})
+    const { app } = await appHolding([REPORT])
+
+    await app.request(API_ROUTES.adminReports)
+    await app.request(`${API_ROUTES.adminReports}?room=ABCD`, asAdmin)
+    await app.request(fillRoute(API_ROUTES.adminReport, { id: '1' }), asAdmin)
+
+    const lines = infoLog.mock.calls.map((call) => String(call[0]))
+    const reads = lines.filter((line) => line.startsWith('An admin read'))
+
+    expect(reads).toHaveLength(2)
+    expect(reads[1]).toContain(fillRoute(API_ROUTES.adminReport, { id: '1' }))
+    expect(lines.join(' ')).not.toContain(ADMIN_TOKEN)
+    expect(lines.join(' ')).not.toContain('ABCD')
+  })
+
   it('[admin] answers 404 and no data without the key, with a wrong one, or with none set', async () => {
     const { app } = await appHolding([REPORT])
     const { app: keyless } = createApp()

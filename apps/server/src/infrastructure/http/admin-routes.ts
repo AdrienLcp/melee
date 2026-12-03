@@ -1,5 +1,6 @@
 import { zValidator } from '@hono/zod-validator'
 import type { Hono, MiddlewareHandler } from 'hono'
+import { createMiddleware } from 'hono/factory'
 import { z } from 'zod'
 
 import {
@@ -12,12 +13,26 @@ import { API_PREFIX, API_ROUTES } from '@melee/protocol/routes'
 import { nowMs } from '@/infrastructure/clock'
 import { requireAdminToken } from '@/infrastructure/http/admin-access'
 import { invalidInput } from '@/infrastructure/http/error-responses'
+import { logger } from '@/infrastructure/logging/logger'
 import {
   CLOSED_ROOM_SHOWN_MS,
   type ReportStore
 } from '@/infrastructure/reports/report-store'
 
 const reportIdSchema = z.coerce.number().int().positive()
+
+/**
+ * One line per admitted read: its path, which names a report by its id, and
+ * never the key or the query, whose filters can name a room. A report holds
+ * nicknames, so who read what is worth the seven days the log keeps.
+ */
+const logAdminRead = createMiddleware(async (context, next) => {
+  logger.info('An admin read', {
+    method: context.req.method,
+    path: context.req.path
+  })
+  await next()
+})
 
 const reportGone: ApiErrorResponse = {
   code: 'not_found',
@@ -28,7 +43,8 @@ const reportGone: ApiErrorResponse = {
  * What `/admin` reads: the rooms open now and the reports kept. Every route
  * sits behind `requireAdminToken`, registered first so no handler runs for a
  * request without the key — and behind its own limit before that, so a wrong
- * key is counted like a right one.
+ * key is counted like a right one. An admitted request is logged, a refused
+ * one is not: it is a 404 like any unknown path.
  */
 export const registerAdminRoutes = ({
   adminToken,
@@ -43,7 +59,12 @@ export const registerAdminRoutes = ({
   limitAdmin: MiddlewareHandler
   reports: ReportStore
 }): void => {
-  app.use(`${API_PREFIX}/admin/*`, limitAdmin, requireAdminToken(adminToken))
+  app.use(
+    `${API_PREFIX}/admin/*`,
+    limitAdmin,
+    requireAdminToken(adminToken),
+    logAdminRead
+  )
 
   app.get(API_ROUTES.adminRooms, async (context) => {
     const now = nowMs()
