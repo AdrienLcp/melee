@@ -100,9 +100,9 @@ describe('rate limits per address', () => {
         requests: [
           { path: API_ROUTES.trackSearch },
           {
-            path: fillRoute(API_ROUTES.playlistTracks, {
+            path: `${fillRoute(API_ROUTES.playlistTracks, {
               playlistId: '908622995'
-            })
+            })}?difficulty=unknown`
           }
         ]
       })
