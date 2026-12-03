@@ -391,8 +391,10 @@ are the reasons.
 - **Host token** — minted with the room and returned by `POST /api/rooms` to the
   screen that opened it. The code says _which_ room, this says _who may host it_,
   and it always wins a claim — which is what makes a takeover undoable. Without
-  one a second console waits out `HOST_RECLAIM_GRACE_MS`, then the code alone is
-  enough. It lives in `melee:host-tokens` and **never on the seat**: the
+  one a second console waits out `HOST_RECLAIM_GRACE_MS`, and even then only a
+  session already seated in the room is handed it — the player around the
+  table rescuing a dead battery, keeping their seat; the code alone, read
+  aloud, never is. It lives in `melee:host-tokens` and **never on the seat**: the
   refusal that displaces a console voids its seat, and a token dropped with it
   would make the takeover final
 - **The host's setup** — `HostPreferences`, stored on the console's own machine

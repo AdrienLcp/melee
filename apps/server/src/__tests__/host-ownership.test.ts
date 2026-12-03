@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { hostServerMessageSchema } from '@melee/protocol/server-message'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
+import { HOST_RECLAIM_GRACE_MS } from '@/domain/room/room-service'
+
 import { startRoomHarness } from './node-room-harness'
 import {
   closedWithin,
@@ -10,13 +12,22 @@ import {
   hostView,
   playerView,
   type RoomHarness,
+  sessionIdOf,
   waitFor
 } from './room-harness'
+
+const skew = vi.hoisted(() => ({ ms: 0 }))
 
 vi.mock('@/infrastructure/music/deezer-client', async () => {
   const { deezerClientStub } = await import('./room-harness')
 
   return deezerClientStub()
+})
+
+vi.mock('@/infrastructure/clock', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/infrastructure/clock')>()
+
+  return { nowMs: () => actual.nowMs() + skew.ms }
 })
 
 describe('who owns a room', () => {
@@ -27,7 +38,63 @@ describe('who owns a room', () => {
   })
 
   afterEach(async () => {
+    skew.ms = 0
     await harness.stop()
+  })
+
+  const loseTheConsole = async () => {
+    const { code, host } = await harness.openRoom()
+    const zoe = await harness.seat({ code, nickname: 'Zoe' })
+
+    host.close()
+    await waitFor(
+      () => playerView(zoe)?.isHostConnected === false,
+      'the room to lose its console'
+    )
+    skew.ms = HOST_RECLAIM_GRACE_MS + 1_000
+
+    return { code, zoe }
+  }
+
+  it('[host-ownership] refuses a stranger holding the code alone once the grace has run out', async () => {
+    const { code } = await loseTheConsole()
+    const stranger = await harness.connect(code, hostServerMessageSchema)
+
+    stranger.send({
+      protocolVersion: PROTOCOL_VERSION,
+      role: 'host',
+      sessionId: 'a-stranger-session-id',
+      type: 'hello'
+    })
+
+    expect(await stranger.whenClosed).toBe(1008)
+    expect(errorsIn(stranger)[0]).toMatchObject({
+      code: 'host_reconnecting',
+      fatal: true
+    })
+  })
+
+  it('[host-ownership] hands the room to a seated player once the grace has run out, seat and all', async () => {
+    const { code, zoe } = await loseTheConsole()
+    const seatId = playerView(zoe)?.youId
+    const sessionId = sessionIdOf(zoe)
+
+    // The same phone, moving from its seat to the console.
+    zoe.close()
+    const rescuer = await harness.connect(code, hostServerMessageSchema)
+
+    rescuer.send({
+      nickname: 'Zoe',
+      protocolVersion: PROTOCOL_VERSION,
+      role: 'host',
+      sessionId,
+      type: 'hello'
+    })
+
+    await waitFor(() => hostView(rescuer) !== null, 'the room to be taken')
+
+    expect(errorsIn(rescuer)).toEqual([])
+    expect(hostView(rescuer)?.youId).toBe(seatId)
   })
 
   it('[host-ownership] refuses a console arriving in the seconds after the room lost its own', async () => {

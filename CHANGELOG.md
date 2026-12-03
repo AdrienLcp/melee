@@ -180,6 +180,13 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **A room's code alone no longer hands over its console.** Once
+  a console had been gone a minute, any screen typing the four-character
+  code took the room and every answer with it. Without the room's key, only a
+  screen already playing in that room may now take the console over — the
+  player around the table rescuing a dead battery, who keeps their seat and
+  score doing it; anybody else is told the room is waiting for its console.
+
 - `[Server]` **A page of another site can no longer act on the server.**
   CORS only kept a foreign page from reading an answer: a plain POST from it
   still opened a room, a wall code or a report, spending its visitors'

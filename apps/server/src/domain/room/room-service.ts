@@ -214,6 +214,11 @@ export const HOST_RECLAIM_GRACE_MS = 60 * 1_000
  * their laptop still carries their `hostSessionId`, and the difference between
  * "the host is reloading" and "a second screen is trying to take over" is
  * whether a socket is currently attached.
+ *
+ * Without the token, only a screen already seated at the table may pick the
+ * room up: the rescue is somebody around it taking over from a dead battery,
+ * and the code alone — four characters, read aloud — would hand a stranger
+ * every answer once the console blinked for a minute.
  */
 const refuseHostClaim = ({
   hostToken,
@@ -228,11 +233,7 @@ const refuseHostClaim = ({
   room: Room
   sessionId: SessionId
 }): HostClaimError | null => {
-  if (
-    hostToken === room.hostToken ||
-    room.hostSessionId === null ||
-    room.hostSessionId === sessionId
-  ) {
+  if (hostToken === room.hostToken || room.hostSessionId === sessionId) {
     return null
   }
 
@@ -240,11 +241,18 @@ const refuseHostClaim = ({
     return 'host_already_connected'
   }
 
-  return room.hostLeftAt !== null &&
-    now - room.hostLeftAt < HOST_RECLAIM_GRACE_MS
+  const isHeldForItsConsole =
+    room.hostLeftAt !== null && now - room.hostLeftAt < HOST_RECLAIM_GRACE_MS
+
+  return isHeldForItsConsole || !isSeated(room, sessionId)
     ? 'host_reconnecting'
     : null
 }
+
+const isSeated = (room: Room, sessionId: SessionId): boolean =>
+  [...room.players.values()].some(
+    (participant) => participant.sessionId === sessionId
+  )
 
 export const claimHost = ({
   hostToken,

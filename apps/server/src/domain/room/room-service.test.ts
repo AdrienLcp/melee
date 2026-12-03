@@ -165,13 +165,25 @@ describe('claimHost', () => {
     sessionId: string
   }) => claimHost({ hostToken, isHostConnected, now: at, room, sessionId })
 
-  it('[room] hands the room to the first host', () => {
-    expect(claim({ sessionId: 'session-host' }).status).toBe('success')
+  const openingClaim = () =>
+    claim({ hostToken: room.hostToken, sessionId: 'session-host' })
+
+  it('[room] hands the room to the screen that opened it', () => {
+    expect(openingClaim().status).toBe('success')
     expect(room.hostSessionId).toBe('session-host')
   })
 
+  it('[room] refuses the code alone before any console came', () => {
+    const stranger = claim({ sessionId: 'session-stranger' })
+
+    expect(stranger.status === 'failure' && stranger.error).toBe(
+      'host_reconnecting'
+    )
+    expect(room.hostSessionId).toBeNull()
+  })
+
   it('[room] refuses a second screen while a host is connected', () => {
-    claim({ sessionId: 'session-host' })
+    openingClaim()
 
     const intruder = claim({
       isHostConnected: true,
@@ -185,7 +197,7 @@ describe('claimHost', () => {
   })
 
   it('[room] lets the same host reclaim the room after a reload', () => {
-    claim({ sessionId: 'session-host' })
+    openingClaim()
 
     expect(
       claim({ isHostConnected: true, sessionId: 'session-host' }).status
@@ -193,7 +205,7 @@ describe('claimHost', () => {
   })
 
   it('[room] holds the room for the console that has just dropped', () => {
-    claim({ sessionId: 'session-host' })
+    openingClaim()
     markHostAway(room, NOW)
 
     const early = claim({
@@ -207,8 +219,9 @@ describe('claimHost', () => {
 
   // The room keeps `hostSessionId` after the tab closes, so without this a host
   // whose laptop slept would be locked out of their own game forever.
-  it('[room] lets a new screen take over once the grace window runs out', () => {
-    claim({ sessionId: 'session-host' })
+  it('[room] lets a seated player take over once the grace window runs out', () => {
+    openingClaim()
+    join('Zoe', 'session-replacement')
     markHostAway(room, NOW)
 
     expect(
@@ -221,9 +234,25 @@ describe('claimHost', () => {
     expect(room.hostLeftAt).toBeNull()
   })
 
+  it('[room] refuses a stranger once the grace window runs out', () => {
+    openingClaim()
+    markHostAway(room, NOW)
+
+    const stranger = claim({
+      at: NOW + HOST_RECLAIM_GRACE_MS,
+      sessionId: 'session-stranger'
+    })
+
+    expect(stranger.status === 'failure' && stranger.error).toBe(
+      'host_reconnecting'
+    )
+    expect(room.hostSessionId).toBe('session-host')
+  })
+
   // The takeover was never the problem; it not being undoable was.
   it('[room] gives the room back to the screen holding the token', () => {
-    claim({ sessionId: 'session-host' })
+    openingClaim()
+    join('Zoe', 'session-replacement')
     markHostAway(room, NOW)
     claim({ at: NOW + HOST_RECLAIM_GRACE_MS, sessionId: 'session-replacement' })
 
@@ -239,7 +268,7 @@ describe('claimHost', () => {
   })
 
   it('[room] is no more open to a wrong token than to none', () => {
-    claim({ sessionId: 'session-host' })
+    openingClaim()
 
     const intruder = claim({
       hostToken: A_STRANGERS_GUESS,

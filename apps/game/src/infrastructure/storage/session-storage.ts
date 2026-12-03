@@ -78,7 +78,7 @@ const rememberedHostTokensSchema = z.array(
  */
 export const ensureSessionId = (scope: SeatScope): SessionId => {
   const seats = readSeats()
-  const remembered = rememberedSeatFor({ ...scope, seats })
+  const remembered = claimedSeatFor({ ...scope, seats })
   const sessionId = remembered?.sessionId ?? newSessionId()
 
   writeSeats(
@@ -102,7 +102,28 @@ export const ensureSessionId = (scope: SeatScope): SessionId => {
  * seated nowhere, with no way to ask again until the game ended.
  */
 export const readSeatNickname = (scope: SeatScope): Nickname | null =>
-  rememberedSeatFor({ ...scope, seats: readSeats() })?.nickname ?? null
+  claimedSeatFor({ ...scope, seats: readSeats() })?.nickname ?? null
+
+/**
+ * A console holding no token claims the room with the seat this device holds
+ * at its table, when it holds one: the server hands a room on without its
+ * token only to a session already seated there, which is the player around
+ * the table taking over from a console whose battery died — and they keep
+ * their seat and score doing it. A screen holding the token needs no seat to
+ * claim with, and keeps its own: one browser hosting in a tab and playing in
+ * another must not trade identities.
+ */
+const claimedSeatFor = ({
+  seats,
+  ...scope
+}: SeatScope & { seats: RememberedSeat[] }): RememberedSeat | null => {
+  const tableSeat =
+    scope.role === 'host' && readHostToken(scope.roomCode) === null
+      ? rememberedSeatFor({ role: 'player', roomCode: scope.roomCode, seats })
+      : null
+
+  return tableSeat ?? rememberedSeatFor({ ...scope, seats })
+}
 
 /**
  * Parsed here rather than trusted, because the whole store is read through one
