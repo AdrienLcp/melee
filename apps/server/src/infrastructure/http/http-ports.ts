@@ -37,6 +37,11 @@ export type WallPairings = {
     pairingCode: WallPairingCode
     secret: string
   }) => Promise<Result<WallPairingPollResponse, 'unknown_pairing'>>
+  /**
+   * Whether a screen is still waiting on this code, asked before the room
+   * mints a key for it: a mistyped code must cost the room none of its slots.
+   */
+  isLive: (pairingCode: WallPairingCode) => Promise<boolean>
   /** `null` when no free code could be drawn. */
   open: () => Promise<OpenWallPairingResponse | null>
   pair: (input: {

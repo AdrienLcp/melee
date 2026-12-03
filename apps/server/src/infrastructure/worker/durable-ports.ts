@@ -73,6 +73,7 @@ export const durableRoomDoor: RoomDoor = {
 export const durableWallPairings: WallPairings = {
   collect: ({ pairingCode, secret }) =>
     wallPairingObjectFor(pairingCode).collect(secret),
+  isLive: (pairingCode) => wallPairingObjectFor(pairingCode).isLive(),
   open: async () => {
     const secret = newWallSecret()
 

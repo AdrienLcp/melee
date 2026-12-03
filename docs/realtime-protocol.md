@@ -162,7 +162,10 @@ The console lets them go with `host.dismissWall`: every wall is sent a fatal
 `wall_dismissed`, unregistered, and the room published, so the console is the
 speaker again. Every wall key the room handed out is forgotten, so a screen let
 go never gets back in with its own, and the screen leaves its room's address for
-`/wall`. The token is not rotated: no paired screen held it.
+`/wall`. The token is not rotated: no screen paired since wall keys held it.
+A wall paired before them was handed the host token itself and still holds it,
+so `host.dismissWall` lets it go but cannot keep it out until the room ends,
+a day at most.
 
 ## Client → server
 

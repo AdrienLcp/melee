@@ -22,6 +22,7 @@ import {
 } from '@melee/protocol/server-message'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
+import { MAX_WALL_KEYS } from '@/domain/room/room-walls'
 import { fetchHostTrack } from '@/infrastructure/music/deezer-client'
 
 import { startRoomHarness } from './node-room-harness'
@@ -177,6 +178,50 @@ describe('the wall', () => {
       code: 'wall_not_paired',
       fatal: true
     })
+  })
+
+  it('[wall] keeps a paired wall when the host mistypes a pairing code', async () => {
+    const { code, hostToken } = await harness.openRoom()
+    const origin = `http://${harness.origin}`
+    const opened = openWallPairingResponseSchema.parse(
+      await (
+        await fetch(`${origin}${API_ROUTES.walls}`, { method: 'POST' })
+      ).json()
+    )
+    const pairingPath = (pairingCode: string) =>
+      `${origin}${fillRoute(API_ROUTES.wallPair, { pairingCode })}`
+    const vouch = (pairingCode: string) =>
+      fetch(pairingPath(pairingCode), {
+        body: JSON.stringify({ hostToken, roomCode: code }),
+        headers: { 'content-type': 'application/json' },
+        method: 'POST'
+      })
+
+    expect((await vouch(opened.pairingCode)).status).toBe(204)
+
+    const collected = wallPairingPollResponseSchema.parse(
+      await (
+        await fetch(
+          `${origin}${fillRoute(API_ROUTES.wall, { pairingCode: opened.pairingCode })}`,
+          {
+            body: JSON.stringify({ secret: opened.secret }),
+            headers: { 'content-type': 'application/json' },
+            method: 'POST'
+          }
+        )
+      ).json()
+    )
+    const wallKey = collected.status === 'paired' ? collected.wallKey : ''
+    const last = opened.pairingCode.endsWith('A') ? 'B' : 'A'
+    const mistyped = `${opened.pairingCode.slice(0, -1)}${last}`
+
+    for (let attempt = 0; attempt < MAX_WALL_KEYS; attempt++) {
+      expect((await vouch(mistyped)).status).toBe(404)
+    }
+
+    const wall = await pairedWall({ code, hostToken: undefined, wallKey })
+
+    expect(wallView(wall)).not.toBeNull()
   })
 
   it('[wall] never takes the pairing secret from the address, which the request log keeps', async () => {

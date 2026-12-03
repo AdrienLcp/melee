@@ -49,6 +49,12 @@ export const inProcessWallPairings: WallPairings = {
     return Result.success(collected.data.response)
   },
 
+  isLive: async (pairingCode) => {
+    forgetExpired(nowMs())
+
+    return pairings.has(pairingCode)
+  },
+
   open: async () => {
     const now = nowMs()
 

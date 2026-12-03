@@ -39,6 +39,10 @@ export class WallPairingObject extends DurableObject<Env> {
     return true
   }
 
+  isLive(): boolean {
+    return this.live() !== null
+  }
+
   pair({
     roomCode,
     wallKey

@@ -428,7 +428,9 @@ export const registerHttpRoutes = ({
         context.req.param('pairingCode')
       )
 
-      if (!pairingCode.success) {
+      // Checked before the room mints a key: a room keeps a handful, and a
+      // mistyped code must not push out the key of a wall already paired.
+      if (!pairingCode.success || !(await walls.isLive(pairingCode.data))) {
         return context.json(pairingNotFound, 404)
       }
 
