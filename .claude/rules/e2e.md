@@ -14,6 +14,16 @@ which `wrangler dev` refuses to start without, and the app the journeys drive
 comes from Vite. Run `pnpm validate` (which builds) or `pnpm build` before a
 spec run on its own.
 
+So no journey plays the built bundle. What reads it instead: Lighthouse
+loads the front doors and a player's arrival from `apps/game/dist` before
+staging, and `scripts/operations/probe.ts` reads the deployed shell, a
+script, their cache headers and a room lookup after each deploy. A journey
+against staging was weighed and left out: the journeys need the stubbed
+catalogue (`support/deezer-stub.ts`), which a deployed Worker does not have.
+Driving the built app means dropping the Vite server for `wrangler dev`
+alone, the app then same-origin with the Worker — an accepted gap until a
+bug shows only in the bundle.
+
 ## Locally, only the specs a change touches
 
 Before a push a session runs the specs its change can move — `pnpm test:e2e

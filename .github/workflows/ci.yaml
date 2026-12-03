@@ -196,6 +196,12 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
+      # A green deploy that serves a broken shell, wrong cache headers or no
+      # rooms turns the run red here, before anybody opens it on a phone.
+      - name: Probe the deployed Worker
+        if: steps.head.outputs.is-head == 'true'
+        run: node scripts/operations/probe.ts https://staging.melee.adrienlcp.com "$GITHUB_SHA"
+
   # Workflows break at run time: a typo in an expression or a context passes
   # as plain YAML and only fails when the step is reached.
   actionlint:

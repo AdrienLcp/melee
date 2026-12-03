@@ -16,6 +16,39 @@ id off any line carrying the room's `code` (a `needle`) — and it holds what no
 `logger` line does: each socket's close with its code, every alarm, and the
 arrival time of every frame (never its payload).
 
+## Alerts
+
+Everything above is read on demand. What reaches a person on its own is
+GitHub's mail on a red run, to the owner:
+
+| Run                           | Turns red when                                                                                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `probe.yaml`, every half hour | production's `/api/health`, `/fr`, one of its scripts or a room lookup fails, or a cache header is wrong |
+| `ci.yaml`, `deploy-staging`   | staging fails the same probe right after its deploy, or does not serve the commit it was just given      |
+| `deploy-production.yaml`      | the same, on the environment it just deployed                                                            |
+| `audit.yaml`, every Monday    | a critical advisory on a production dependency ([vulnerabilities](operations/vulnerabilities.md))        |
+
+The probe is `scripts/operations/probe.ts`: run it from a terminal against
+either host to read the same thing, `node scripts/operations/probe.ts
+https://melee.adrienlcp.com`. GitHub starts a scheduled run late, sometimes
+by many minutes, and stops scheduling it after sixty days without a commit:
+a tripwire, not an SLA.
+
+Two alerts are accepted gaps, each needing something outside this
+repository:
+
+- **The Worker's error rate and a failed daily purge.** The purge throws so
+  Cloudflare lists the run as failed, and nobody is told. Closing it:
+  Cloudflare dashboard → _Notifications_ → _Add_, and pick the Workers alert
+  the account's plan offers, to the owner's address; then throw on purpose
+  on staging once and check the mail arrives.
+- **A day with server errors.** Each one is a `server-error` row in
+  `reports`, read when somebody looks. Closing it: an Email Routing
+  `send_email` binding in `apps/server/wrangler.jsonc` to the owner's
+  verified address, and the daily purge (`purgeObservability` in
+  `apps/server/src/worker.ts`) counting the last day's `server-error` rows
+  and sending one mail when there are any.
+
 ## Error reports
 
 A screen sends one with `navigator.sendBeacon` to `POST /api/reports`
@@ -23,16 +56,16 @@ A screen sends one with `navigator.sendBeacon` to `POST /api/reports`
 `apps/game/src/infrastructure/diagnostics.ts`, the only module that builds
 one. What triggers it, as `kind`:
 
-| `kind`                | Sent when                                                                 | `code`                              |
-| --------------------- | ------------------------------------------------------------------------- | ----------------------------------- |
-| `uncaught`            | React's `onUncaughtError`, or a `window` `error` no handler caught        | —                                   |
-| `caught-by-boundary`  | React's `onCaughtError`, and the root error screen                        | —                                   |
-| `unhandled-rejection` | a `window` `unhandledrejection`                                           | —                                   |
-| `refused-frame`       | the server answered `invalid_message` to a frame this app built           | the refusal's code                  |
-| `socket-fatal`        | a fatal refusal other than an exit somebody chose (`room_closed`, …)      | the refusal's code                  |
-| `clip-fault`          | the speaker reports its clip silent (`speaker.reportClip`)                | `blocked`, `unreachable`, `stalled` |
+| `kind`                | Sent when                                                                                                                           | `code`                              |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `uncaught`            | React's `onUncaughtError`, or a `window` `error` no handler caught                                                                  | —                                   |
+| `caught-by-boundary`  | React's `onCaughtError`, and the root error screen                                                                                  | —                                   |
+| `unhandled-rejection` | a `window` `unhandledrejection`                                                                                                     | —                                   |
+| `refused-frame`       | the server answered `invalid_message` to a frame this app built                                                                     | the refusal's code                  |
+| `socket-fatal`        | a fatal refusal other than an exit somebody chose (`room_closed`, …)                                                                | the refusal's code                  |
+| `clip-fault`          | the speaker reports its clip silent (`speaker.reportClip`)                                                                          | `blocked`, `unreachable`, `stalled` |
 | `server-error`        | written by the server: an unhandled error in a route (`answerUnexpected`), its code the `errorId` the 500's body and log line carry | —                                   |
-| `clip-reported`       | written by the server: the `speaker.reportClip` it received               | the fault                           |
+| `clip-reported`       | written by the server: the `speaker.reportClip` it received                                                                         | the fault                           |
 
 `source` is `client` or `server`; a silent clip makes one row of each, the
 client's carrying the browser and audio state, the server's proving the frame

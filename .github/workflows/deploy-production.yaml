@@ -3,7 +3,9 @@ name: Deploy production
 # Run by hand only — `gh workflow run deploy-production.yaml`, or the
 # Actions tab. Every push already lands on staging; production gets the
 # commit staging runs, or any commit of main named in `commit`, which is
-# also how a bad deploy is rolled back. See docs/operations/deploying.md.
+# also how a bad deploy is rolled back. `environment: staging` puts an older
+# commit on staging instead, to rehearse that rollback; the next push to main
+# puts staging back on its head. See docs/operations/deploying.md.
 on:
   workflow_dispatch:
     inputs:
@@ -11,26 +13,37 @@ on:
         description: Commit of main to deploy, full or short. Empty deploys the one staging runs.
         required: false
         default: ''
+      environment:
+        description: Where to deploy it. Staging is for a rollback drill.
+        type: choice
+        options: [production, staging]
+        default: production
 
 permissions:
   checks: read
   contents: read
 
 concurrency:
-  group: deploy-production
+  group: deploy-${{ inputs.environment }}
   cancel-in-progress: false
 
+env:
+  ORIGIN: ${{ inputs.environment == 'staging' && 'https://staging.melee.adrienlcp.com' || 'https://melee.adrienlcp.com' }}
+  TARGET: ${{ inputs.environment }}
+
 jobs:
-  # `secrets.CLOUDFLARE_API_TOKEN` resolves to the `production` environment's
-  # own secret first, and the environment admits `main` alone: a branch that
+  # `secrets.CLOUDFLARE_API_TOKEN` resolves to the chosen environment's own
+  # secret first, and each environment admits `main` alone: a branch that
   # rewrote this file is refused before the job starts
   # (docs/operations/secrets.md).
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
-      name: production
-      url: https://melee.adrienlcp.com
+      name: ${{ inputs.environment }}
+      url: ${{ env.ORIGIN }}
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -73,7 +86,9 @@ jobs:
       # Before the Worker, so the code that writes a new column never meets a
       # database without it. A migration is additive for the same reason.
       - name: Migrate the observability database
-        run: pnpm --filter @melee/server exec wrangler d1 migrations apply OBSERVABILITY --remote
+        run: |
+          scope=(); [ "$TARGET" = staging ] && scope=(--env staging)
+          pnpm --filter @melee/server exec wrangler d1 migrations apply OBSERVABILITY --remote "${scope[@]}"
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -81,7 +96,58 @@ jobs:
       # A room in progress survives the deploy: its Durable Object keeps its
       # state, and the screens reconnect on their own.
       - name: Deploy
-        run: pnpm --filter @melee/server exec wrangler deploy --var "GIT_COMMIT:$(git rev-parse HEAD)" --var "GIT_COMMIT_EPOCH:$(git log -1 --format=%ct)"
+        run: |
+          scope=(); [ "$TARGET" = staging ] && scope=(--env staging)
+          pnpm --filter @melee/server exec wrangler deploy "${scope[@]}" --var "GIT_COMMIT:$(git rev-parse HEAD)" --var "GIT_COMMIT_EPOCH:$(git log -1 --format=%ct)"
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      # A green deploy that serves a broken shell, wrong cache headers or no
+      # rooms turns the run red here, while the last good commit is one
+      # rerun away.
+      - name: Probe the deployed Worker
+        run: node scripts/operations/probe.ts "$ORIGIN" "$(git rev-parse HEAD)"
+
+  # One release per production deploy, tagged by its date and commit, its
+  # notes the subjects of the commits since the release before: what a given
+  # deploy shipped, and what changed between two. A job of its own because it
+  # is the only one allowed to write, and it installs and runs nothing of the
+  # workspace's.
+  release:
+    if: inputs.environment == 'production'
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Tag and release the deployed commit
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.deploy.outputs.sha }}
+        run: |
+          short=$(git rev-parse --short=7 "$SHA")
+          day=$(date -u +%Y-%m-%d)
+          tag="prod-${day}-$(date -u +%H%M)-${short}"
+          previous=$(gh release view --json tagName -q .tagName 2>/dev/null || true)
+          {
+            if [ -z "$previous" ]; then
+              echo "First tagged production deploy: ${short}."
+            elif [ "$(git rev-parse "${previous}^{commit}")" = "$SHA" ]; then
+              echo "Deploys ${short} again, as ${previous} did."
+            elif git merge-base --is-ancestor "$previous" "$SHA"; then
+              echo "Since ${previous}:"
+              echo
+              git log --no-merges --format='- %s (%h)' "${previous}..${SHA}"
+            else
+              echo "Rolls production back from ${previous} to ${short}."
+            fi
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" --target "$SHA" --title "Production ${day} · ${short}" --notes-file "$RUNNER_TEMP/notes.md" --latest

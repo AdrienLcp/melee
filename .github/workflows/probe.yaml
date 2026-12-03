@@ -1,0 +1,32 @@
+name: Probe production
+
+# Reads production from outside every half hour, the way a screen arriving at
+# the table would: health, the page shell and a script with their cache
+# headers, a room lookup. A failed run mails the owner like any red run, so
+# an outage is heard of before a table complains. GitHub starts a scheduled
+# run late, sometimes by many minutes: this is a tripwire, not an SLA.
+# See docs/observability.md, _Alerts_.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Node builtins only: nothing of the workspace is installed.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      - name: Probe https://melee.adrienlcp.com
+        run: node scripts/operations/probe.ts https://melee.adrienlcp.com

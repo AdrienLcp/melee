@@ -96,8 +96,15 @@ production → Run workflow** on GitHub), follows the run, then reads
 `/api/health`.
 
 The workflow refuses a commit that is not on `main` or has no green `validate`
-run, then builds that commit, applies the D1 migrations and deploys it — about
-two minutes.
+run, then builds that commit, applies the D1 migrations, deploys it and
+probes it (`scripts/operations/probe.ts`: the build `/api/health` reports, the
+`/fr` shell and one of its scripts with their cache headers, a room lookup) —
+about two minutes. `deploy-staging` ends on the same probe.
+
+Each production deploy then gets a GitHub release, tagged
+`prod-<date>-<time>-<short sha>`, whose notes list the subjects of the commits
+since the release before, or say it rolled back: `gh release list` is what
+production ran, and when. `CHANGELOG.md` keeps its single `Unreleased` block.
 
 Expected: the run's steps ticking green, then
 `deploy:production: production serves <commit>: https://melee.adrienlcp.com — finish the go-live checklist: docs/operations/deploying.md`,
@@ -128,11 +135,27 @@ command run from a laptop, since it ships nothing new. The next run of the
 workflow replaces it, so follow it with a proper deploy of the fix. A
 migration already applied stays: migrations are additive for that reason.
 
+### Rehearse it on staging
+
+The same workflow deploys to staging when asked, so the rollback is tried
+where no table is playing:
+
+```powershell
+gh workflow run deploy-production.yaml -f environment=staging -f commit=<an older commit of main>
+```
+
+Expected: the run green, its probe on the older commit, and
+`curl.exe -s https://staging.melee.adrienlcp.com/api/health` giving that
+commit as `build`. `gh workflow run ci.yaml --ref main` puts staging back on
+the head. No release is cut for staging. Not rehearsed yet: write the date
+here once it has been, with `wrangler rollback --env staging` tried in the
+same sitting.
+
 ## Nothing else is deployed from a laptop
 
 `wrangler deploy` from a checkout ships whatever the working tree holds,
 uncommitted changes included, and stamps no commit. Both environments are
-deployed by CI only, with the `CLOUDFLARE_ACCOUNT_ID` and
-`CLOUDFLARE_API_TOKEN` repository secrets that `pnpm secrets:sync` writes
+deployed by CI only, with the `CLOUDFLARE_ACCOUNT_ID` repository secret and
+each environment's own `CLOUDFLARE_API_TOKEN`, written by `pnpm secrets:sync`
 ([secrets.md](secrets.md)). The last resort when CI cannot deploy is in
 [hosting.md](hosting.md), _Deploy by hand_.

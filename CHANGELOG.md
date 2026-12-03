@@ -767,6 +767,24 @@ one part.
 
 ### Internal
 
+- **Every deploy is probed, and production every half hour.**
+  `scripts/operations/probe.ts` reads a deployed Worker from outside: the
+  build `/api/health` reports, the `/fr` shell and one of its scripts with
+  their cache headers, a room lookup. Both deploy jobs end on it with the
+  commit they deployed, and `probe.yaml` runs it against production on a
+  schedule, so a red run mails the owner before a table complains
+  (`docs/observability.md`, _Alerts_).
+
+- **Each production deploy is a GitHub release.** A job of its own, the
+  only one allowed to write, tags the deployed commit
+  `prod-<date>-<time>-<short sha>` and lists the commit subjects since the
+  release before, or says it rolled back.
+
+- **The rollback can be rehearsed on staging.** `deploy-production.yaml`
+  takes an `environment` input, so an older commit of `main` goes to staging
+  through the same path a production rollback takes
+  (`docs/operations/deploying.md`, _Rehearse it on staging_).
+
 - **The socket's origin guard is tested on the Worker itself.** The room
   object suite sends upgrades by hand to the bundled Worker under workerd:
   a foreign page's is refused 403 `foreign_origin`, the site's own and one
