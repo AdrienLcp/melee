@@ -98,5 +98,10 @@ describe('SECURITY_HEADERS', () => {
     expect(directives.get('frame-ancestors')).toEqual(["'none'"])
     expect(directives.get('base-uri')).toEqual(["'self'"])
     expect(directives.get('form-action')).toEqual(["'self'"])
+    expect(directives.get('report-uri')).toEqual(['/api/csp-reports'])
+    expect(directives.get('report-to')).toEqual(['csp'])
+    expect(SECURITY_HEADERS['Reporting-Endpoints']).toBe(
+      'csp="/api/csp-reports"'
+    )
   })
 })

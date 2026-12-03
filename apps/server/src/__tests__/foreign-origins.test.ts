@@ -29,6 +29,7 @@ const POSTED_ROUTES = [
   API_ROUTES.walls,
   API_ROUTES.reports,
   API_ROUTES.bugReports,
+  API_ROUTES.cspReports,
   fillRoute(API_ROUTES.wallPair, { pairingCode: 'ABCD' })
 ]
 

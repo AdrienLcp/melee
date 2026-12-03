@@ -1,5 +1,7 @@
 import type { MiddlewareHandler } from 'hono'
 
+import { API_ROUTES } from '@melee/protocol/routes'
+
 /**
  * The inline scripts the build writes, named by the hash of their exact text:
  * the legacy-stylesheet switch and the theme in the shell's head, then the
@@ -35,6 +37,13 @@ const SOCKET_ORIGINS = [
 ] as const
 
 /**
+ * The endpoint group `report-to` names, declared by `Reporting-Endpoints`.
+ * `report-uri` stays beside it for the browsers without the Reporting API —
+ * Firefox, Safari before 16.4 — and a browser with it ignores `report-uri`.
+ */
+const CSP_REPORT_GROUP = 'csp'
+
+/**
  * `style-src` allows inline styles: the prerendered pages carry React's
  * `style` attributes and the critical stylesheet inlined in each head. The
  * silent clip that unlocks audio is a `data:` URL.
@@ -50,7 +59,9 @@ const CONTENT_SECURITY_POLICY = [
   "object-src 'none'",
   "base-uri 'self'",
   "frame-ancestors 'none'",
-  "form-action 'self'"
+  "form-action 'self'",
+  `report-uri ${API_ROUTES.cspReports}`,
+  `report-to ${CSP_REPORT_GROUP}`
 ].join('; ')
 
 /**
@@ -64,6 +75,7 @@ export const SECURITY_HEADERS = {
   'Permissions-Policy':
     'camera=(), geolocation=(), microphone=(), payment=(), usb=()',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Reporting-Endpoints': `${CSP_REPORT_GROUP}="${API_ROUTES.cspReports}"`,
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY'

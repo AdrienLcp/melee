@@ -563,6 +563,55 @@ export const bugReportSchema = z.strictObject({
     .nullable()
 })
 
+/**
+ * A browser's content-policy violation reports, sent by the browser itself
+ * rather than by the game: `application/reports+json` from the Reporting API,
+ * a batch, and `application/csp-report` from `report-uri`, one at a time.
+ * Neither is a closed schema — every browser adds fields of its own — so the
+ * fields the server logs are read and the rest are stripped.
+ */
+export const CSP_REPORT_BODY_MAX_BYTES = 65_536
+export const CSP_REPORTS_PER_BATCH_MAX = 50
+export const CSP_REPORT_CONTENT_TYPES = [
+  'application/reports+json',
+  'application/csp-report'
+] as const
+
+const CSP_REPORT_FIELD_MAX = 4096
+
+const cspReportTextSchema = z.string().max(CSP_REPORT_FIELD_MAX)
+const cspReportLineSchema = z.number().int().nonnegative()
+const cspDispositionSchema = z.enum(['enforce', 'report'])
+
+export const cspReportBatchSchema = z
+  .array(
+    z.object({
+      body: z.object({
+        blockedURL: cspReportTextSchema.nullish(),
+        disposition: cspDispositionSchema,
+        documentURL: cspReportTextSchema,
+        effectiveDirective: cspReportTextSchema,
+        lineNumber: cspReportLineSchema.nullish(),
+        sourceFile: cspReportTextSchema.nullish()
+      }),
+      type: z.literal('csp-violation')
+    })
+  )
+  .min(1)
+  .max(CSP_REPORTS_PER_BATCH_MAX)
+
+export const legacyCspReportSchema = z.object({
+  'csp-report': z.object({
+    'blocked-uri': cspReportTextSchema.optional(),
+    disposition: cspDispositionSchema.optional(),
+    'document-uri': cspReportTextSchema,
+    'effective-directive': cspReportTextSchema.optional(),
+    'line-number': cspReportLineSchema.optional(),
+    'source-file': cspReportTextSchema.optional(),
+    'violated-directive': cspReportTextSchema
+  })
+})
+
 export type CreateRoomRequest = z.infer<typeof createRoomRequestSchema>
 export type CreateRoomResponse = z.infer<typeof createRoomResponseSchema>
 export type RoomExistsResponse = z.infer<typeof roomExistsResponseSchema>
@@ -594,3 +643,5 @@ export type BugReportEvent = BugReport['events'][number]
 export type BugReportEventType = (typeof bugReportEventTypes)[number]
 export type BugReportRole = (typeof bugReportRoles)[number]
 export type InAppBrowser = (typeof inAppBrowsers)[number]
+export type CspReportBatch = z.infer<typeof cspReportBatchSchema>
+export type LegacyCspReport = z.infer<typeof legacyCspReportSchema>

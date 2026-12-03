@@ -1,9 +1,10 @@
 # Kept equal to SECURITY_HEADERS in apps/server (security-headers.ts), which a
 # test there checks, and whose comment says where the script hashes come from.
 /*
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://analytics.adrienlcp.com 'sha256-0ERBoMbyB8VqU9wNVnkrQ6/Z9n9l2FfFidxZNtC2Pfg=' 'sha256-2BMqqcnolbVI9sApUryZ2gE6aSErSEQUUF2gLoaS2kU=' 'sha256-4SmG2DuU1q8FkuEWCnUo6bQIVWFbDfM1o63uXDjjPkg=' 'sha256-AZg4p4UEgRmOBlseDd3JpdL9J/dxxR3dn5GZRyT5Kx8=' 'sha256-k6EkWccYTv94vazA/QIMb1wHXTDTMQUmopiLpbh90t4=' 'sha256-ki0XA8fKF++tXfzhdzh9i5uNcmBQfpNMjjoSlAYs/Vg='; connect-src 'self' wss://melee.adrienlcp.com wss://staging.melee.adrienlcp.com https://analytics.adrienlcp.com; img-src 'self' data:; media-src 'self' data: https://*.dzcdn.net; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://analytics.adrienlcp.com 'sha256-0ERBoMbyB8VqU9wNVnkrQ6/Z9n9l2FfFidxZNtC2Pfg=' 'sha256-2BMqqcnolbVI9sApUryZ2gE6aSErSEQUUF2gLoaS2kU=' 'sha256-4SmG2DuU1q8FkuEWCnUo6bQIVWFbDfM1o63uXDjjPkg=' 'sha256-AZg4p4UEgRmOBlseDd3JpdL9J/dxxR3dn5GZRyT5Kx8=' 'sha256-k6EkWccYTv94vazA/QIMb1wHXTDTMQUmopiLpbh90t4=' 'sha256-ki0XA8fKF++tXfzhdzh9i5uNcmBQfpNMjjoSlAYs/Vg='; connect-src 'self' wss://melee.adrienlcp.com wss://staging.melee.adrienlcp.com https://analytics.adrienlcp.com; img-src 'self' data:; media-src 'self' data: https://*.dzcdn.net; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; report-uri /api/csp-reports; report-to csp
   Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
   Referrer-Policy: strict-origin-when-cross-origin
+  Reporting-Endpoints: csp="/api/csp-reports"
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

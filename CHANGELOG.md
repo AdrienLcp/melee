@@ -470,6 +470,14 @@ one part.
 
 ### Improvements
 
+- `[Server]` **The content policy reports to the site.** A page's browser
+  sends what the policy would have blocked to `/api/csp-reports`, through
+  the Reporting API or `report-uri` on a browser without it; the server
+  logs the directive, the blocked origin and the page's path, never a query
+  or an address, and counts each address apart from the error reports. The
+  policy is still report-only: it is enforced once a release has run clean
+  against these reports.
+
 - `[Server]` **What a table holds stays in the European Union.** Every room
   and wall pairing is created in Cloudflare's `eu` jurisdiction, and the
   error reports move to databases created there too. A jurisdiction is a

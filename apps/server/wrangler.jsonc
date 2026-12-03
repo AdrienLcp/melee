@@ -148,6 +148,11 @@
           "name": "ADMIN_LIMITER",
           "namespace_id": "1026",
           "simple": { "limit": 60, "period": 60 }
+        },
+        {
+          "name": "CSP_REPORT_LIMITER",
+          "namespace_id": "1030",
+          "simple": { "limit": 120, "period": 60 }
         }
       ],
       "routes": [
@@ -260,6 +265,14 @@
       "name": "ADMIN_LIMITER",
       "namespace_id": "1025",
       "simple": { "limit": 60, "period": 60 }
+    },
+    // A hundred and twenty content policy reports a minute: a page breaking
+    // the policy reports once a violation, a full table shares one network,
+    // and each report is one log line, so a sample is all that is needed.
+    {
+      "name": "CSP_REPORT_LIMITER",
+      "namespace_id": "1029",
+      "simple": { "limit": 120, "period": 60 }
     }
   ],
   // Declared here so a deploy keeps the custom domain attached rather than

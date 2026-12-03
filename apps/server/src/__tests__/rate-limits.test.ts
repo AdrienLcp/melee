@@ -151,6 +151,16 @@ describe('rate limits per address', () => {
     )
   })
 
+  it('[rate-limit] counts content policy reports before reading one', async () => {
+    const spent = await spendThenRefuse({
+      allowance: REQUESTS_BEFORE_RATE_LIMIT.cspReports,
+      requests: [postJson(API_ROUTES.cspReports)]
+    })
+
+    expect(new Set(spent.statuses)).toEqual(new Set([415]))
+    await expectRateLimited(spent)
+  })
+
   it('[rate-limit] stops one address from flooding the assistant endpoint', async () => {
     await expectRateLimited(
       await spendThenRefuse({

@@ -54,6 +54,7 @@ registerHttpRoutes({
     bugReports: env.BUG_REPORT_ADDRESS_LIMITER,
     catalogueReads: env.CATALOGUE_LIMITER,
     coverReads: env.COVER_LIMITER,
+    cspReports: env.CSP_REPORT_LIMITER,
     errorReports: env.REPORT_ADDRESS_LIMITER,
     mcpCalls: env.MCP_LIMITER,
     roomCreation: env.ROOM_CREATION_LIMITER,

@@ -35,6 +35,7 @@ import { normalizeRoomCode } from '@melee/core/room/room-code'
 import { env } from '@/env'
 import { nowMs } from '@/infrastructure/clock'
 import { registerAdminRoutes } from '@/infrastructure/http/admin-routes'
+import { registerCspReportRoute } from '@/infrastructure/http/csp-reports'
 import { invalidInput } from '@/infrastructure/http/error-responses'
 import type { RoomDoor, WallPairings } from '@/infrastructure/http/http-ports'
 import { refuseForeignOrigins } from '@/infrastructure/http/origin-guard'
@@ -148,9 +149,9 @@ const pairingNotFound: ApiErrorResponse = {
 }
 
 /**
- * Fifteen routes, and none of them play a game — creating a room, checking one
- * exists, browsing the catalogue, keeping a screen's error report, reading
- * those reports back on `/admin`. Everything
+ * Sixteen routes, and none of them play a game — creating a room, checking one
+ * exists, browsing the catalogue, keeping a screen's error report, logging
+ * what the content policy would block, reading those reports back on `/admin`. Everything
  * that happens while people are playing is a WebSocket frame.
  */
 export const registerHttpRoutes = ({
@@ -213,6 +214,8 @@ export const registerHttpRoutes = ({
   app.on(['GET', 'DELETE'], MCP_ROUTE, (context) =>
     context.body(null, 405, { Allow: 'POST' })
   )
+
+  registerCspReportRoute({ app, limit: limits.cspReports })
 
   app.get(API_ROUTES.health, (context) => {
     const body: HealthResponse = {
