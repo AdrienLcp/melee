@@ -482,6 +482,12 @@ one part.
 
 ### Improvements
 
+- `[Server]` **A server fault answers with the id it is filed under.** A
+  500 carries an `errorId` — the request's `cf-ray` where the platform gave
+  one, a random id otherwise — and the log line and the stored report carry
+  the same, the report listing it as its code on `/admin`, so a fault a
+  person quotes leads to its one row and to its request in Cloudflare's log.
+
 - `[Server]` **The content policy reports to the site.** A page's browser
   sends what the policy would have blocked to `/api/csp-reports`, through
   the Reporting API or `report-uri` on a browser without it; the server

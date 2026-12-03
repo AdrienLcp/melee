@@ -227,6 +227,11 @@ export const httpErrorCodeSchema = z.enum([
 
 export const apiErrorResponseSchema = z.object({
   code: httpErrorCodeSchema,
+  /**
+   * On an `internal_error` alone: the id the server's log line and its stored
+   * report carry, so a person quoting it leads to the one fault it names.
+   */
+  errorId: z.string().max(64).optional(),
   message: z.string()
 })
 

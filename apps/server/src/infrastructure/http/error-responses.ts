@@ -4,6 +4,7 @@ import { z } from 'zod'
 
 import type { ApiErrorResponse } from '@melee/protocol/http'
 
+import { newErrorId } from '@/infrastructure/ids'
 import { logger } from '@/infrastructure/logging/logger'
 import { recordServerReport } from '@/infrastructure/reports/server-reports'
 
@@ -14,6 +15,16 @@ const keepAlive = (context: Context, work: Promise<void>): void => {
   } catch {
     void work
   }
+}
+
+/**
+ * The platform's own id for the request where it gave one, so the fault is
+ * found beside its request in Cloudflare's log too; minted otherwise.
+ */
+const errorIdOf = (context: Context): string => {
+  const ray = context.req.header('cf-ray')
+
+  return ray !== undefined && /^[\w-]{1,64}$/.test(ray) ? ray : newErrorId()
 }
 
 type ValidationOutcome =
@@ -49,7 +60,8 @@ export const answerNotFound: NotFoundHandler = (context) => {
 /**
  * An `HTTPException` is Hono refusing the request itself — a body that is not
  * JSON — so it keeps its status. Anything else is a bug, logged once here
- * rather than caught route by route.
+ * rather than caught route by route, under one id the body, the log line and
+ * the stored report share.
  */
 export const answerUnexpected: ErrorHandler = (error, context) => {
   if (error instanceof HTTPException) {
@@ -61,7 +73,10 @@ export const answerUnexpected: ErrorHandler = (error, context) => {
     return context.json(body, error.status)
   }
 
+  const errorId = errorIdOf(context)
+
   logger.error('Unhandled error', {
+    errorId,
     message: error.message,
     path: context.req.path,
     stack: error.stack
@@ -74,6 +89,7 @@ export const answerUnexpected: ErrorHandler = (error, context) => {
         name: error.name,
         stack: error.stack ?? null
       },
+      errorId,
       kind: 'server-error',
       route: context.req.path
     })
@@ -81,6 +97,7 @@ export const answerUnexpected: ErrorHandler = (error, context) => {
 
   const body: ApiErrorResponse = {
     code: 'internal_error',
+    errorId,
     message: 'Something went wrong on the server'
   }
 

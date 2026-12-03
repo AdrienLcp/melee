@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { type ErrorReport, REPORT_BODY_MAX_BYTES } from '@melee/protocol/http'
+import {
+  apiErrorResponseSchema,
+  type ErrorReport,
+  REPORT_BODY_MAX_BYTES
+} from '@melee/protocol/http'
 import { ROOM_CODE_ALPHABET } from '@melee/protocol/identifiers'
 import { API_ROUTES } from '@melee/protocol/routes'
 
@@ -166,6 +170,33 @@ describe('error reports', () => {
         kind: 'server-error',
         source: 'server'
       })
+    })
+  })
+
+  it('[reports] names a server error by one id in its body, its log line and its row', async () => {
+    const errorLog = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const { app, reports } = createApp()
+
+    app.get('/api/explode', () => {
+      throw new RangeError('boom')
+    })
+
+    const minted = apiErrorResponseSchema.parse(
+      await (await app.request('/api/explode')).json()
+    ).errorId
+    const rayed = apiErrorResponseSchema.parse(
+      await (
+        await app.request('/api/explode', {
+          headers: { 'cf-ray': '8f1c2d3e4a5b6c7d-CDG' }
+        })
+      ).json()
+    ).errorId
+
+    expect(minted).toMatch(/^[\w-]{16}$/)
+    expect(rayed).toBe('8f1c2d3e4a5b6c7d-CDG')
+    expect(String(errorLog.mock.calls[0]?.[0])).toContain(String(minted))
+    await vi.waitFor(() => {
+      expect(reports.kept.map((report) => report.code)).toEqual([minted, rayed])
     })
   })
 

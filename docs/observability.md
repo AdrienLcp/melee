@@ -31,7 +31,7 @@ one. What triggers it, as `kind`:
 | `refused-frame`       | the server answered `invalid_message` to a frame this app built           | the refusal's code                  |
 | `socket-fatal`        | a fatal refusal other than an exit somebody chose (`room_closed`, …)      | the refusal's code                  |
 | `clip-fault`          | the speaker reports its clip silent (`speaker.reportClip`)                | `blocked`, `unreachable`, `stalled` |
-| `server-error`        | written by the server: an unhandled error in a route (`answerUnexpected`) | —                                   |
+| `server-error`        | written by the server: an unhandled error in a route (`answerUnexpected`), its code the `errorId` the 500's body and log line carry | —                                   |
 | `clip-reported`       | written by the server: the `speaker.reportClip` it received               | the fault                           |
 
 `source` is `client` or `server`; a silent clip makes one row of each, the

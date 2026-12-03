@@ -21,6 +21,7 @@ const DECK_ID_LENGTH = 8
 /** 43 of nanoid's 64 symbols: 258 random bits, for a secret nobody types. */
 const WALL_SECRET_LENGTH = 43
 const WALL_KEY_LENGTH = 43
+const ERROR_ID_LENGTH = 16
 
 export const newPlayerId = (): PlayerId => nanoid(PLAYER_ID_LENGTH)
 
@@ -36,6 +37,9 @@ export const newWallSecret = (): string => nanoid(WALL_SECRET_LENGTH)
 
 /** Admits one paired wall to one room, and nothing else. */
 export const newWallKey = (): WallKey => nanoid(WALL_KEY_LENGTH)
+
+/** Names one server fault where the platform gave the request no `cf-ray`. */
+export const newErrorId = (): string => nanoid(ERROR_ID_LENGTH)
 
 /** Read off a television across a room, so it is drawn from the room code's unambiguous alphabet. */
 export const newWallPairingCode = (): WallPairingCode =>

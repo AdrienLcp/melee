@@ -32,6 +32,8 @@ export const CLOSED_ROOM_SHOWN_MS = 15 * 60_000
 export type ServerReport =
   | {
       error: { message: string; name: string; stack: string | null }
+      /** The id the 500's body and its log line carry, listed on `/admin` as the row's code. */
+      errorId: string
       kind: Extract<ServerReportKind, 'server-error'>
       route: string
     }
@@ -146,7 +148,7 @@ export const storedServerReport = ({
   return report.kind === 'server-error'
     ? {
         ...shared,
-        code: null,
+        code: report.errorId,
         errorMessage: report.error.message,
         errorName: report.error.name,
         game: null,
