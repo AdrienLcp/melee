@@ -8,6 +8,10 @@ import {
 } from '@melee/protocol/http'
 import { API_ROUTES } from '@melee/protocol/routes'
 
+import {
+  CSP_FIELD_MAX,
+  CSP_LINES_PER_REPORT_MAX
+} from '@/infrastructure/http/csp-reports'
 import { logger } from '@/infrastructure/logging/logger'
 import { createApp } from '@/infrastructure/node/node-app'
 
@@ -105,6 +109,34 @@ describe('content policy reports', () => {
       source: null
     })
     expect(loggedLines(warn)).not.toMatch(/nickname|secret|from=qr|203\.0/)
+  })
+
+  it('[csp-reports] logs a few short lines however much a report holds', async () => {
+    const { app } = createApp()
+    const long = 'x'.repeat(2_000)
+    const batch = Array.from({ length: 12 }, (_, index) => ({
+      ...VIOLATION,
+      body: {
+        ...VIOLATION.body,
+        effectiveDirective: `${index}-${long}`,
+        sourceFile: `https://melee.adrienlcp.com/${long}`
+      }
+    }))
+
+    const response = await app.request(
+      API_ROUTES.cspReports,
+      postBatch(JSON.stringify(batch))
+    )
+
+    expect(response.status).toBe(204)
+    expect(warn).toHaveBeenCalledTimes(CSP_LINES_PER_REPORT_MAX)
+
+    for (const [, violation] of warn.mock.calls) {
+      expect(violation).toMatchObject({
+        directive: expect.stringMatching(new RegExp(`^.{1,${CSP_FIELD_MAX}}$`)),
+        source: expect.stringMatching(new RegExp(`^.{1,${CSP_FIELD_MAX}}$`))
+      })
+    }
   })
 
   it('[csp-reports] refuses a body past its budget, declared or not', async () => {

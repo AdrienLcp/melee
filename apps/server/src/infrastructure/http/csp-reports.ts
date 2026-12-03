@@ -29,6 +29,16 @@ export type CspViolation = {
 
 const BLOCKED_KEYWORD_MAX = 40
 
+/**
+ * What one report may cost the logs: a few lines of a couple of hundred
+ * characters each. A real page breaks its policy in one or two ways at once,
+ * and a body crafted to fill the logs gets no further than this.
+ */
+export const CSP_LINES_PER_REPORT_MAX = 5
+export const CSP_FIELD_MAX = 200
+
+const cut = (text: string): string => text.slice(0, CSP_FIELD_MAX)
+
 const WEB_SCHEMES = new Set(['http:', 'https:', 'ws:', 'wss:'])
 
 const parsedUrl = (text: string): URL | null => {
@@ -54,12 +64,13 @@ export const blockedSource = (blocked: string | null | undefined): string => {
   return WEB_SCHEMES.has(url.protocol) ? url.origin : url.protocol
 }
 
-const pathOf = (address: string): string => parsedUrl(address)?.pathname ?? ''
+const pathOf = (address: string): string =>
+  cut(parsedUrl(address)?.pathname ?? '')
 
 const sourceOf = (address: string | null | undefined): string | null => {
   const url = parsedUrl(address ?? '')
 
-  return url === null ? null : `${url.origin}${url.pathname}`
+  return url === null ? null : cut(`${url.origin}${url.pathname}`)
 }
 
 const contentTypeOf = (
@@ -100,10 +111,11 @@ export const cspViolationsIn = ({
     return [
       {
         blocked: blockedSource(report['blocked-uri']),
-        directive:
+        directive: cut(
           report['effective-directive'] ??
-          report['violated-directive'].split(' ')[0] ??
-          '',
+            report['violated-directive'].split(' ')[0] ??
+            ''
+        ),
         disposition: report.disposition ?? 'report',
         document: pathOf(report['document-uri']),
         line: report['line-number'] ?? null,
@@ -117,7 +129,7 @@ export const cspViolationsIn = ({
   return batch.success
     ? batch.data.map(({ body }) => ({
         blocked: blockedSource(body.blockedURL),
-        directive: body.effectiveDirective,
+        directive: cut(body.effectiveDirective),
         disposition: body.disposition,
         document: pathOf(body.documentURL),
         line: body.lineNumber ?? null,
@@ -146,7 +158,8 @@ const unsupportedType: ApiErrorResponse = {
  * Where the browser sends what the content policy would have blocked. Nobody
  * reads the answer, so it is counted before anything else, its body refused
  * past its budget before it is read, and one line is
- * logged per distinct violation in a batch: the field data that says whether
+ * logged per distinct violation in a batch, up to `CSP_LINES_PER_REPORT_MAX`:
+ * the field data that says whether
  * the policy can be enforced. Workers Logs keep it seven days, like every log.
  */
 export const registerCspReportRoute = ({
@@ -185,7 +198,10 @@ export const registerCspReportRoute = ({
         counted.set(key, { ...violation, count: (seen?.count ?? 0) + 1 })
       }
 
-      for (const violation of counted.values()) {
+      for (const violation of [...counted.values()].slice(
+        0,
+        CSP_LINES_PER_REPORT_MAX
+      )) {
         logger.warn('A page broke its content policy', violation)
       }
 
