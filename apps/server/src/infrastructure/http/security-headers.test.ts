@@ -84,6 +84,7 @@ describe('SECURITY_HEADERS', () => {
       expect.arrayContaining(["'self'", 'https://analytics.adrienlcp.com'])
     )
     expect(directives.get('script-src')).not.toContain("'unsafe-inline'")
+    expect(directives.get('script-src')).not.toContain("'unsafe-eval'")
     expect(directives.get('connect-src')).toEqual(
       expect.arrayContaining([
         "'self'",

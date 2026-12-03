@@ -1,8 +1,8 @@
 import { config } from 'zod/v4'
 
 /**
- * Stands in for `zod` in the client build (`resolve.alias` in
- * `vite.config.ts`). Zod compiles a fast parser per object schema with
+ * Stands in for `zod` in the Vite builds, client and prerender alike
+ * (`resolve.alias` in `vite.config.ts`). Zod compiles a fast parser per object schema with
  * `new Function`, probing for it once, and the content policy names no
  * `'unsafe-eval'`: the probe alone reported a violation on every screen, and
  * an enforced policy would refuse it. The switch is read as each schema is
