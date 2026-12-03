@@ -322,6 +322,31 @@ export const markHostAway = (room: Room, now: number): void => {
   room.hostLeftAt = now
 }
 
+/**
+ * A room read back from storage with a console on record, none connected and
+ * no `hostLeftAt` lost its console without the close reaching it — an object
+ * restarted under it. Left so, no seat could ever rescue it: the console is
+ * counted as having left when the room was read back. A room no console ever
+ * claimed is left alone, since it lost none.
+ */
+export const noticeUnseenHostExit = ({
+  isHostConnected,
+  now,
+  room
+}: {
+  isHostConnected: boolean
+  now: number
+  room: Room
+}): void => {
+  if (
+    room.hostSessionId !== null &&
+    room.hostLeftAt === null &&
+    !isHostConnected
+  ) {
+    markHostAway(room, now)
+  }
+}
+
 export const markPlayerDisconnected = (
   room: Room,
   playerId: PlayerId,

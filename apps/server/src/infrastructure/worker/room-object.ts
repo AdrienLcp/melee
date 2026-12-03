@@ -7,7 +7,6 @@ import {
   type HostToken,
   playerIdSchema,
   type RoomCode,
-  sessionIdSchema,
   type WallKey
 } from '@melee/protocol/identifiers'
 import type { Locale } from '@melee/protocol/locale'
@@ -16,6 +15,7 @@ import { NOTHING_HEARD } from '@melee/core/blindtest/track-variety'
 
 import { newRoom } from '@/domain/room/new-room'
 import type { Room } from '@/domain/room/room'
+import { noticeUnseenHostExit } from '@/domain/room/room-service'
 import {
   withClipSpan,
   withHoldFields,
@@ -30,6 +30,7 @@ import { nowMs } from '@/infrastructure/clock'
 import { newHostToken } from '@/infrastructure/ids'
 import { logger } from '@/infrastructure/logging/logger'
 import type { Connection, Socket } from '@/infrastructure/messaging/connection'
+import { isHostConnected } from '@/infrastructure/messaging/room-connections'
 import {
   commitRoom,
   createRoomEngine,
@@ -87,6 +88,12 @@ type StoredRoom = Omit<
 const ROOM_KEY = 'room'
 
 /**
+ * A connection holds its session id as `digestOf` left it — a hex SHA-256 —
+ * never the id a screen replays, so that is all an attachment is read as.
+ */
+const seatDigestSchema = z.string().regex(/^[0-9a-f]{64}$/)
+
+/**
  * Everything a `Connection` holds but its `send` and `close`, written onto the
  * socket so a hibernated object knows who is behind each one when it wakes. A
  * socket that has not said `hello` carries none, and neither does one the room
@@ -101,13 +108,13 @@ const seatAttachmentSchema = z.discriminatedUnion('role', [
     playerId: playerIdSchema.nullable(),
     role: z.literal('host'),
     roomCreatedAt: z.number(),
-    sessionId: sessionIdSchema
+    sessionId: seatDigestSchema
   }),
   z.object({
     playerId: playerIdSchema,
     role: z.literal('player'),
     roomCreatedAt: z.number(),
-    sessionId: sessionIdSchema
+    sessionId: seatDigestSchema
   }),
   z.object({
     isSpeaker: z.boolean().default(false),
@@ -115,7 +122,7 @@ const seatAttachmentSchema = z.discriminatedUnion('role', [
     playerId: z.null(),
     role: z.literal('wall'),
     roomCreatedAt: z.number(),
-    sessionId: sessionIdSchema
+    sessionId: seatDigestSchema
   })
 ])
 
@@ -232,6 +239,11 @@ export class RoomObject extends DurableObject<Env> {
                 )
               ),
         trackHistory: stored.trackHistory ?? NOTHING_HEARD
+      })
+      noticeUnseenHostExit({
+        isHostConnected: isHostConnected(this.engine),
+        now: nowMs(),
+        room: this.engine.room
       })
     }
   }

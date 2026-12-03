@@ -180,6 +180,12 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A seat can still pick up a table whose console vanished
+  while the server restarted.** The console's departure went unheard, so the
+  table waited for it forever; it now counts as gone from the restart, and a
+  seat taken before then takes over a minute later, as after any close. A
+  mistyped pairing code no longer costs a paired wall its key.
+
 - `[Game]` **The legal page says what the code does, in all three
   languages.** It said Cloudflare's request log lasts three days: it is
   seven, with the whole address asked for. It now says where the tables and

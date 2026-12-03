@@ -11,6 +11,7 @@ import {
   HOST_RECLAIM_GRACE_MS,
   joinAsPlayer,
   markHostAway,
+  noticeUnseenHostExit,
   removePlayer,
   renameSeat
 } from './room-service'
@@ -294,6 +295,34 @@ describe('claimHost', () => {
       'host_reconnecting'
     )
     expect(room.hostSessionId).toBe('session-host')
+  })
+
+  // A restarted object never hears the console's socket close: read back, the
+  // room must still count it gone, or no seat could ever pick it up.
+  it('[room] lets a seat rescue a room whose console left unseen', () => {
+    openingClaim()
+    join('Zoe', 'session-replacement')
+    noticeUnseenHostExit({ isHostConnected: false, now: LEFT, room })
+
+    expect(
+      claim({ at: PAST_GRACE, sessionId: 'session-replacement' }).status
+    ).toBe('success')
+  })
+
+  it('[room] keeps a console read back while it is still connected', () => {
+    openingClaim()
+    noticeUnseenHostExit({ isHostConnected: true, now: LEFT, room })
+
+    expect(room.hostLeftAt).toBeNull()
+  })
+
+  it('[room] counts no console gone from a room none ever claimed', () => {
+    join('Zoe', 'session-zoe')
+    noticeUnseenHostExit({ isHostConnected: false, now: LEFT, room })
+
+    const early = claim({ at: PAST_GRACE, sessionId: 'session-zoe' })
+
+    expect(early.status === 'failure' && early.error).toBe('host_reconnecting')
   })
 
   it('[room] refuses a seated player in a room no console ever claimed', () => {
