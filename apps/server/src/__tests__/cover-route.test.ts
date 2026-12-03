@@ -52,6 +52,38 @@ describe('the cover route', () => {
     )
   })
 
+  it('[cover-route] keeps the cover to this site’s own pages', async () => {
+    cdnAnswering(
+      () =>
+        new Response(JPEG_BYTES, {
+          headers: { 'content-type': 'image/jpeg' },
+          status: 200
+        })
+    )
+    const { app } = createApp()
+
+    const response = await app.request(coverRequest(COVER))
+
+    expect(response.headers.get('cross-origin-resource-policy')).toBe(
+      'same-origin'
+    )
+  })
+
+  it('[cover-route] asks the CDN for the cover alone, whatever query it was sent with', async () => {
+    const fetched = cdnAnswering(
+      () =>
+        new Response(JPEG_BYTES, {
+          headers: { 'content-type': 'image/jpeg' },
+          status: 200
+        })
+    )
+    const { app } = createApp()
+
+    await app.request(coverRequest(`${COVER}?bust=1#here`))
+
+    expect(fetched).toHaveBeenCalledWith(COVER, expect.anything())
+  })
+
   it.each([
     ['another host', 'https://example.com/images/cover/a/250x250.jpg'],
     [
@@ -72,6 +104,34 @@ describe('the cover route', () => {
     [
       'another subdomain of the CDN',
       'https://cdnt-preview.dzcdn.net/images/cover/a/250x250.jpg'
+    ],
+    [
+      'a climb out of the cover folder',
+      'https://cdn-images.dzcdn.net/images/cover/../../api/a.jpg'
+    ],
+    [
+      'an encoded climb out of the cover folder',
+      'https://cdn-images.dzcdn.net/images/cover/%2e%2e/%2e%2e/api/a.jpg'
+    ],
+    [
+      'an encoded slash',
+      'https://cdn-images.dzcdn.net/images/cover/..%2F..%2Fapi/a.jpg'
+    ],
+    [
+      'an encoded backslash',
+      'https://cdn-images.dzcdn.net/images/cover/..%5c..%5capi/a.jpg'
+    ],
+    [
+      'a host spelled out in percent escapes',
+      'https://cdn-images.dzcdn.net%2eevil.com/images/cover/a/250x250.jpg'
+    ],
+    [
+      'a trailing dot after the host',
+      'https://cdn-images.dzcdn.net./images/cover/a/250x250.jpg'
+    ],
+    [
+      'a look-alike host in another script',
+      'https://cdn-images.dzcdn.nеt/images/cover/a/250x250.jpg'
     ]
   ])('[cover-route] refuses %s without fetching anything', async (_, src) => {
     const fetched = cdnAnswering(() => new Response(JPEG_BYTES))

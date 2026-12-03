@@ -515,7 +515,10 @@ export const registerHttpRoutes = ({
 
       return context.body(body, 200, {
         'cache-control': cacheControl ?? 'public, max-age=86400',
-        'content-type': contentType
+        'content-type': contentType,
+        // An <img> of another site sends no Origin, so this is what keeps the
+        // route from hosting Deezer's covers for any page, on this Worker's bill.
+        'cross-origin-resource-policy': 'same-origin'
       })
     }
   )

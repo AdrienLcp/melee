@@ -92,7 +92,7 @@ describe('SECURITY_HEADERS', () => {
         'https://analytics.adrienlcp.com'
       ])
     )
-    expect(directives.get('img-src')).toContain('https://*.dzcdn.net')
+    expect(directives.get('img-src')).toEqual(["'self'", 'data:'])
     expect(directives.get('media-src')).toContain('https://*.dzcdn.net')
     expect(directives.get('object-src')).toEqual(["'none'"])
     expect(directives.get('frame-ancestors')).toEqual(["'none'"])

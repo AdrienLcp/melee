@@ -1771,7 +1771,7 @@ export const EN_DICTIONARY = defineDictionary({
       cloudflare:
         'Cloudflare, the host, receives your IP address with every request, to deliver the page and protect the site from abuse. Opening a table, or sending an error report from outside one, counts against your IP address for one minute, so that nobody can flood the site; the address itself is never kept.',
       deezer:
-        'The blind test takes its music from Deezer. What the host searches for, or the playlist they name, is sent to Deezer by Mêlée’s server, with nothing about you. The 30-second clips and the album covers, though, are loaded by your browser straight from Deezer’s servers, which therefore receive your IP address and your browser’s name. <policy>Deezer’s privacy policy</policy> applies to them.',
+        'The blind test takes its music from Deezer. What the host searches for, or the playlist they name, is sent to Deezer by Mêlée’s server, with nothing about you. The album covers come through Mêlée’s server too. The 30-second clips, though, are loaded straight from Deezer’s servers by the one screen that plays the table’s sound, and Deezer therefore receives that screen’s IP address and browser name. <policy>Deezer’s privacy policy</policy> applies to them.',
       heading: 'Who else receives your data',
       nobodyElse:
         'No other service is called. The typefaces are served by Mêlée itself, and the QR code is drawn in your browser.'

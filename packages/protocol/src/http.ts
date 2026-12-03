@@ -160,6 +160,12 @@ const COVER_HOSTS: ReadonlySet<string> = new Set([
 ])
 
 /**
+ * A slash or backslash left encoded, which the URL parser keeps as it is and
+ * the CDN may still read as a separator, stepping out of the cover folder.
+ */
+const ENCODED_SEPARATOR = /%2f|%5c/i
+
+/**
  * The one address the Worker fetches a cover from on a screen's behalf: an
  * album cover on Deezer's CDN, so the route proxies those images and nothing
  * else, and a player's address never reaches Deezer.
@@ -173,7 +179,11 @@ export const coverQuerySchema = z.object({
 
       const { hostname, pathname } = new URL(url)
 
-      return COVER_HOSTS.has(hostname) && pathname.startsWith('/images/cover/')
+      return (
+        COVER_HOSTS.has(hostname) &&
+        pathname.startsWith('/images/cover/') &&
+        !ENCODED_SEPARATOR.test(pathname)
+      )
     },
     { message: 'Only an album cover is proxied' }
   )

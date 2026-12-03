@@ -185,7 +185,9 @@ one part.
   screen showing it, so the speaker, which plays the clip, is the only screen
   Deezer hears from. A cover, a clip and a sound check are held to Deezer's
   CDN over `https` by one schema, and the cover route takes an album cover
-  from that CDN and nothing else, three hundred a minute per address.
+  from that CDN and nothing else, three hundred a minute per address, for
+  this site's own pages alone. Pictures may no longer come from Deezer at
+  all, and the legal page now says only the speaker reaches it.
   Deezer's developer terms are recorded
   clause by clause in `docs/deezer-terms.md`, with what the blind test does
   not meet yet.

@@ -43,7 +43,7 @@ const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   `script-src 'self' ${TRACKER_ORIGIN} ${INLINE_SCRIPT_HASHES.join(' ')}`,
   `connect-src 'self' ${SOCKET_ORIGINS.join(' ')} ${TRACKER_ORIGIN}`,
-  `img-src 'self' data: ${DEEZER_CDN}`,
+  "img-src 'self' data:",
   `media-src 'self' data: ${DEEZER_CDN}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",

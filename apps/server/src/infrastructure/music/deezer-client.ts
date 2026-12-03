@@ -381,7 +381,8 @@ export const fetchCover = async (
   const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS)
 
   try {
-    const response = await fetch(url, {
+    const { origin, pathname } = new URL(url)
+    const response = await fetch(`${origin}${pathname}`, {
       headers: { accept: [...COVER_TYPES].join(', ') },
       redirect: 'manual',
       signal:

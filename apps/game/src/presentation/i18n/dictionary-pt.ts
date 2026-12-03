@@ -1879,7 +1879,7 @@ const PORTUGUESE = defineDictionary({
       cloudflare:
         'A Cloudflare, o fornecedor de alojamento, recebe o teu endereço IP em cada pedido, para entregar a página e proteger o site de abusos. Abrir uma mesa, ou enviar um relatório de erro fora de uma mesa, fica contado no teu endereço IP durante um minuto, para que ninguém possa inundar o site; o endereço em si nunca é guardado.',
       deezer:
-        'O jogo Adivinha a música vai buscar as músicas ao Deezer. O que o anfitrião procura, ou a playlist que indica, é enviado ao Deezer pelo servidor do Mêlée, sem nada sobre ti. Já os excertos de 30 segundos e as capas dos álbuns são carregados pelo teu navegador diretamente dos servidores do Deezer, que recebem por isso o teu endereço IP e o nome do teu navegador. A <policy>política de privacidade do Deezer</policy> aplica-se a eles.',
+        'O jogo Adivinha a música vai buscar as músicas ao Deezer. O que o anfitrião procura, ou a playlist que indica, é enviado ao Deezer pelo servidor do Mêlée, sem nada sobre ti. As capas dos álbuns também passam pelo servidor do Mêlée. Já os excertos de 30 segundos são carregados diretamente dos servidores do Deezer pelo único ecrã que dá o som à mesa, e o Deezer recebe por isso o endereço IP e o nome do navegador desse ecrã. A <policy>política de privacidade do Deezer</policy> aplica-se a eles.',
       heading: 'Quem mais recebe os teus dados',
       nobodyElse:
         'Nenhum outro serviço é chamado. Os tipos de letra são servidos pelo próprio Mêlée, e o código QR é desenhado no teu navegador.'

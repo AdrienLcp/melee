@@ -1687,7 +1687,7 @@ export const FR_DICTIONARY = defineDictionary({
       cloudflare:
         'Cloudflare, l’hébergeur, reçoit ton adresse IP à chaque requête, pour livrer la page et protéger le site des abus. Ouvrir une table, ou envoyer un rapport d’erreur hors de toute table, est compté sur ton adresse IP pendant une minute, pour que personne ne puisse inonder le site ; l’adresse elle-même n’est jamais gardée.',
       deezer:
-        'Le blind test prend sa musique chez Deezer. Ce que l’hôte recherche, ou la playlist qu’il donne, est envoyé à Deezer par le serveur de Mêlée, sans rien sur toi. Les extraits de 30 secondes et les pochettes d’album, eux, sont chargés par ton navigateur directement depuis les serveurs de Deezer, qui reçoivent donc ton adresse IP et le nom de ton navigateur. <policy>La politique de confidentialité de Deezer</policy> s’y applique.',
+        'Le blind test prend sa musique chez Deezer. Ce que l’hôte recherche, ou la playlist qu’il donne, est envoyé à Deezer par le serveur de Mêlée, sans rien sur toi. Les pochettes d’album passent elles aussi par le serveur de Mêlée. Les extraits de 30 secondes, eux, sont chargés directement depuis les serveurs de Deezer par le seul écran qui porte le son de la table : Deezer reçoit donc l’adresse IP et le nom du navigateur de cet écran. <policy>La politique de confidentialité de Deezer</policy> s’y applique.',
       heading: 'Qui d’autre reçoit tes données',
       nobodyElse:
         'Aucun autre service n’est appelé. Les polices sont servies par Mêlée elle-même, et le QR code est dessiné dans ton navigateur.'
