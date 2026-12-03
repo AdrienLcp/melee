@@ -5,14 +5,14 @@ assets, the API, the socket — so the QR code resolves on the origin the host
 was served from. Every piece is declared in `apps/server/wrangler.jsonc`,
 production at the top level and staging under `env.staging`.
 
-| Piece                | Provider                                    | Production                                | Staging                                        |
-| -------------------- | ------------------------------------------- | ----------------------------------------- | ---------------------------------------------- |
-| The Worker           | Cloudflare Workers, account `431a5290…`     | `melee`                                   | `melee-staging`                                |
-| Its address          | Cloudflare DNS, zone `adrienlcp.com`        | custom domain `melee.adrienlcp.com`       | custom domain `staging.melee.adrienlcp.com`    |
-| Rooms and wall pairs | Durable Objects (SQLite), jurisdiction `eu` | `RoomObject`, `WallPairingObject`         | their own copies                               |
-| Reports, live rooms  | D1, jurisdiction `eu`                       | `melee-observability-eu` (`da219bda…`)    | `melee-staging-observability-eu` (`a40c59bb…`) |
-| Rate limiters        | Workers rate limiting, in the Worker        | namespaces `1001`, `1003`, `1005`, `1007` | namespaces `1002`, `1004`, `1006`, `1008`      |
-| Daily purge          | Cron trigger, in the Worker                 | `23 3 * * *`                              | `23 3 * * *`                                   |
+| Piece                | Provider                                    | Production                                    | Staging                                        |
+| -------------------- | ------------------------------------------- | --------------------------------------------- | ---------------------------------------------- |
+| The Worker           | Cloudflare Workers, account `431a5290…`     | `melee`                                       | `melee-staging`                                |
+| Its address          | Cloudflare DNS, zone `adrienlcp.com`        | custom domain `melee.adrienlcp.com`           | custom domain `staging.melee.adrienlcp.com`    |
+| Rooms and wall pairs | Durable Objects (SQLite), jurisdiction `eu` | `RoomObject`, `WallPairingObject`             | their own copies                               |
+| Reports, live rooms  | D1, jurisdiction `eu`                       | `melee-observability-eu` (`da219bda…`)        | `melee-staging-observability-eu` (`a40c59bb…`) |
+| Rate limiters        | Workers rate limiting, in the Worker        | odd namespaces `1001`–`1029`, one per limiter | even namespaces `1002`–`1030`, one per limiter |
+| Daily purge          | Cron trigger, in the Worker                 | `23 3 * * *`                                  | `23 3 * * *`                                   |
 
 The `workers.dev` address is off: the game is only served at its own domain.
 The identifiers the scripts read are in `scripts/operations/hosting.ts`. The
