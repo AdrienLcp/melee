@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'node:fs'
+import { mkdtempSync, realpathSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -21,7 +21,12 @@ const APP_URL = `http://127.0.0.1:${APP_PORT}`
 const CATALOGUE_URL = `http://127.0.0.1:${CATALOGUE_PORT}`
 const SERVER_URL = `http://127.0.0.1:${SERVER_PORT}`
 
-const WORKER_STATE = mkdtempSync(join(tmpdir(), 'melee-e2e-'))
+// Spelled out in full: Windows hands `tmpdir()` out as an 8.3 short path, and
+// under one every rate limiter throws inside miniflare, so the readiness
+// probe — a counted room lookup — answers 500 until the run times out.
+const WORKER_STATE = realpathSync.native(
+  mkdtempSync(join(tmpdir(), 'melee-e2e-'))
+)
 
 const LAYOUT_SPECS = 'choice-fits.spec.ts'
 

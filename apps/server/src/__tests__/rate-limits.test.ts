@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { apiErrorResponseSchema } from '@melee/protocol/http'
 import {
@@ -84,6 +84,16 @@ const expectRateLimited = async ({
 }
 
 describe('rate limits per address', () => {
+  beforeEach(() => {
+    vi.stubGlobal('fetch', () => {
+      throw new Error('A rate-limit test reached the network')
+    })
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
   it('[rate-limit] stops one address from walking the room codes', async () => {
     await expectRateLimited(
       await spendThenRefuse({
@@ -94,19 +104,20 @@ describe('rate limits per address', () => {
   })
 
   it('[rate-limit] counts searches and playlist previews against one Deezer allowance', async () => {
-    await expectRateLimited(
-      await spendThenRefuse({
-        allowance: REQUESTS_BEFORE_RATE_LIMIT.catalogueReads,
-        requests: [
-          postJson(API_ROUTES.trackSearch),
-          {
-            path: `${fillRoute(API_ROUTES.playlistTracks, {
-              playlistId: '908622995'
-            })}?difficulty=unknown`
-          }
-        ]
-      })
-    )
+    const spent = await spendThenRefuse({
+      allowance: REQUESTS_BEFORE_RATE_LIMIT.catalogueReads,
+      requests: [
+        postJson(API_ROUTES.trackSearch),
+        {
+          path: `${fillRoute(API_ROUTES.playlistTracks, {
+            playlistId: '908622995'
+          })}?difficulty=unknown`
+        }
+      ]
+    })
+
+    expect(new Set(spent.statuses)).toEqual(new Set([400]))
+    await expectRateLimited(spent)
   })
 
   it('[rate-limit] stops one address from guessing a host token by pairing walls', async () => {
