@@ -19,6 +19,10 @@ describe('parsedEnv', () => {
     expect(parsedEnv({}).INDEXABLE).toBe(true)
   })
 
+  it('[env] lets no other origin in unless the deployment names one', () => {
+    expect(parsedEnv({}).ALLOWED_ORIGINS).toBe('')
+  })
+
   it('[env] refuses a value it cannot read rather than guessing', () => {
     expect(() => parsedEnv({ INDEXABLE: 'nope' })).toThrow(/INDEXABLE/)
   })

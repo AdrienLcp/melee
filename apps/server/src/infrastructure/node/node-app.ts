@@ -5,7 +5,9 @@ import { ROOM_SOCKET_ROUTE } from '@melee/protocol/routes'
 
 import { normalizeRoomCode } from '@melee/core/room/room-code'
 
+import { env } from '@/env'
 import { createHttpApp } from '@/infrastructure/http/http-app'
+import { refuseForeignOrigins } from '@/infrastructure/http/origin-guard'
 import {
   type AddressLimitedRoute,
   addressLimitsWith,
@@ -74,6 +76,7 @@ export const createApp = ({
 
   app.get(
     ROOM_SOCKET_ROUTE,
+    refuseForeignOrigins({ allowedOrigins: env.allowedOrigins, reads: true }),
     limitRoomSocketsWith(inProcessRateLimiter(SOCKETS_BEFORE_RATE_LIMIT)),
     upgradeWebSocket((context) =>
       createRoomSocketEvents(() => {

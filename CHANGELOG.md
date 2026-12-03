@@ -180,6 +180,16 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A page of another site can no longer act on the server.**
+  CORS only kept a foreign page from reading an answer: a plain POST from it
+  still opened a room, a wall code or a report, spending its visitors'
+  allowance. Every POST to the API and every socket upgrade naming another
+  origin is now refused 403 `foreign_origin`; the assistant endpoint stays
+  open to any page. Production no longer answers `http://localhost:5273`
+  either: `ALLOWED_ORIGINS` is empty unless a deployment sets it, and the
+  Vite dev proxy drops the `Origin` it forwards, so a phone on the LAN still
+  plays against `pnpm dev`.
+
 - `[Server]` **A table with a screen left open ends a day after anyone last
   acted in it.** A table was kept as long as any screen stayed connected, so a
   big screen left on or a forgotten tab kept the nicknames, answers and scores

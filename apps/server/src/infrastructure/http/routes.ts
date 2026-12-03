@@ -36,6 +36,7 @@ import { nowMs } from '@/infrastructure/clock'
 import { registerAdminRoutes } from '@/infrastructure/http/admin-routes'
 import { invalidInput } from '@/infrastructure/http/error-responses'
 import type { RoomDoor, WallPairings } from '@/infrastructure/http/http-ports'
+import { refuseForeignOrigins } from '@/infrastructure/http/origin-guard'
 import {
   type AddressLimits,
   bugReportLimitKey,
@@ -177,9 +178,13 @@ export const registerHttpRoutes = ({
   rooms: RoomDoor
   walls: WallPairings
 }): void => {
-  // Only reached when the browser is not behind the Vite dev proxy; in dev the
-  // app and the API share an origin, so nothing here fires.
+  // The app and the API share an origin in production, and the Vite dev proxy
+  // drops the `Origin` it forwards: only `ALLOWED_ORIGINS` is ever answered.
   app.use(`${API_PREFIX}/*`, cors({ origin: env.allowedOrigins }))
+  app.use(
+    `${API_PREFIX}/*`,
+    refuseForeignOrigins({ allowedOrigins: env.allowedOrigins, reads: false })
+  )
 
   // Open to every origin: it holds no credential and opens no room, and an
   // assistant may run in a browser.

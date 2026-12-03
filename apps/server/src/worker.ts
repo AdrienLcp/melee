@@ -10,6 +10,7 @@ import {
   servedHashedAsset
 } from '@/infrastructure/http/hashed-asset'
 import { createHttpApp } from '@/infrastructure/http/http-app'
+import { refuseForeignOrigins } from '@/infrastructure/http/origin-guard'
 import {
   addressLimitsWith,
   limitRoomSocketsWith
@@ -68,6 +69,10 @@ registerHttpRoutes({
 
 app.get(
   ROOM_SOCKET_ROUTE,
+  refuseForeignOrigins({
+    allowedOrigins: serverEnv.allowedOrigins,
+    reads: true
+  }),
   limitRoomSocketsWith(env.ROOM_SOCKET_LIMITER),
   async (context) => {
     const code = normalizeRoomCode(context.req.param('code'))

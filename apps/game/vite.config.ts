@@ -107,9 +107,22 @@ export default defineConfig({
     port: DEV_PORT,
     // Same-origin in dev, which is what lets the QR code encode
     // `location.origin` and keeps CORS out of the picture entirely.
+    // The server refuses a page of another origin, and a phone on the LAN
+    // names an address no list could hold: the proxy is the page's origin
+    // here, so it drops the header rather than forward one the server would
+    // read as foreign.
     proxy: {
-      [API_PREFIX]: { changeOrigin: true, target: SERVER_ORIGIN },
+      [API_PREFIX]: {
+        changeOrigin: true,
+        configure: (proxy) => {
+          proxy.on('proxyReq', (request) => request.removeHeader('origin'))
+        },
+        target: SERVER_ORIGIN
+      },
       [SOCKET_PREFIX]: {
+        configure: (proxy) => {
+          proxy.on('proxyReqWs', (request) => request.removeHeader('origin'))
+        },
         target: SERVER_ORIGIN.replace(/^http/, 'ws'),
         ws: true
       }

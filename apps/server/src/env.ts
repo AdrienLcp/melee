@@ -3,8 +3,12 @@ import { z } from 'zod'
 const envSchema = z.object({
   /** A Worker secret (`wrangler secret put ADMIN_TOKEN`) that opens `/api/admin/*`; absent, those routes answer 404. */
   ADMIN_TOKEN: z.string().optional(),
-  /** Comma-separated. Only consulted when the browser is not behind the Vite dev proxy. */
-  ALLOWED_ORIGINS: z.string().default('http://localhost:5273'),
+  /**
+   * Comma-separated origins besides the server's own that may call the API
+   * from a page. None by default: production serves its own pages, and the
+   * Vite dev proxy drops the `Origin` it would otherwise forward.
+   */
+  ALLOWED_ORIGINS: z.string().default(''),
   DEEZER_API_URL: z.url().default('https://api.deezer.com'),
   /**
    * Where every room and wall pairing is created. Absent means `eu`, so a
@@ -35,9 +39,9 @@ const MILLISECONDS_PER_SECOND = 1000
 
 export const env = {
   ...parsed,
-  allowedOrigins: parsed.ALLOWED_ORIGINS.split(',').map((origin) =>
-    origin.trim()
-  ),
+  allowedOrigins: parsed.ALLOWED_ORIGINS.split(',')
+    .map((origin) => origin.trim())
+    .filter((origin) => origin !== ''),
   build: parsed.GIT_COMMIT?.slice(0, SHORT_COMMIT_LENGTH) ?? 'dev',
   committedAt:
     parsed.GIT_COMMIT_EPOCH === undefined

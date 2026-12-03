@@ -167,12 +167,14 @@ export const healthResponseSchema = z.object({
 })
 
 /**
- * The socket's codes plus the two only a request can earn: a body or a query
- * the schema refused, and a path nothing is registered on. Kept off
- * `protocolErrorCodeSchema` because no socket frame carries either.
+ * The socket's codes plus the three only a request can earn: a page of another
+ * origin, a body or a query the schema refused, and a path nothing is
+ * registered on. Kept off `protocolErrorCodeSchema` because no socket frame
+ * carries any of them.
  */
 export const httpErrorCodeSchema = z.enum([
   ...protocolErrorCodeSchema.options,
+  'foreign_origin',
   'invalid_input',
   'not_found'
 ])
