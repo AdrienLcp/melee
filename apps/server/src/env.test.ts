@@ -23,6 +23,24 @@ describe('parsedEnv', () => {
     expect(parsedEnv({}).ALLOWED_ORIGINS).toBe('')
   })
 
+  it('[env] takes an origin written as a browser sends it', () => {
+    expect(
+      parsedEnv({ ALLOWED_ORIGINS: 'https://a.example, http://b.example:8080' })
+        .ALLOWED_ORIGINS
+    ).toBe('https://a.example, http://b.example:8080')
+  })
+
+  it.each([
+    'https://a.example/',
+    'HTTPS://A.example',
+    'a.example',
+    'https://a.example/path'
+  ])('[env] refuses an origin no browser would send: %s', (entry) => {
+    expect(() => parsedEnv({ ALLOWED_ORIGINS: entry })).toThrow(
+      /ALLOWED_ORIGINS/
+    )
+  })
+
   it('[env] refuses a value it cannot read rather than guessing', () => {
     expect(() => parsedEnv({ INDEXABLE: 'nope' })).toThrow(/INDEXABLE/)
   })

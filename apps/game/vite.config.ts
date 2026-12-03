@@ -1,3 +1,4 @@
+import type { ClientRequest, IncomingMessage } from 'node:http'
 import { resolve } from 'node:path'
 
 import { shellHead } from '@adrienlcp/prerender/vite'
@@ -42,6 +43,18 @@ const SERVER_ORIGIN = process.env.VITE_SERVER_ORIGIN ?? 'http://localhost:3100'
 // Offset from the usual 5173 so this repo runs alongside the other dev servers
 // on this machine.
 const DEV_PORT = Number(process.env.VITE_DEV_PORT) || 5273
+
+const dropOwnOrigin = ({
+  incoming,
+  outgoing
+}: {
+  incoming: IncomingMessage
+  outgoing: ClientRequest
+}) => {
+  if (incoming.headers.origin === `http://${incoming.headers.host}`) {
+    outgoing.removeHeader('origin')
+  }
+}
 
 export default defineConfig({
   build: {
@@ -108,20 +121,24 @@ export default defineConfig({
     // Same-origin in dev, which is what lets the QR code encode
     // `location.origin` and keeps CORS out of the picture entirely.
     // The server refuses a page of another origin, and a phone on the LAN
-    // names an address no list could hold: the proxy is the page's origin
-    // here, so it drops the header rather than forward one the server would
-    // read as foreign.
+    // names an address no list could hold: a page served by this proxy is
+    // the proxy's own origin, so its header is dropped rather than forwarded
+    // as foreign. Any other page's is forwarded, and refused.
     proxy: {
       [API_PREFIX]: {
         changeOrigin: true,
         configure: (proxy) => {
-          proxy.on('proxyReq', (request) => request.removeHeader('origin'))
+          proxy.on('proxyReq', (request, incoming) =>
+            dropOwnOrigin({ incoming, outgoing: request })
+          )
         },
         target: SERVER_ORIGIN
       },
       [SOCKET_PREFIX]: {
         configure: (proxy) => {
-          proxy.on('proxyReqWs', (request) => request.removeHeader('origin'))
+          proxy.on('proxyReqWs', (request, incoming) =>
+            dropOwnOrigin({ incoming, outgoing: request })
+          )
         },
         target: SERVER_ORIGIN.replace(/^http/, 'ws'),
         ws: true

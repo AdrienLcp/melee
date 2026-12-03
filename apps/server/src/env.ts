@@ -1,5 +1,15 @@
 import { z } from 'zod'
 
+const listedOrigins = (value: string) =>
+  value
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter((origin) => origin !== '')
+
+/** A browser sends `https://x.com`, never `https://x.com/` or `HTTPS://X.com`: an entry written another way would never match. */
+const isExactOrigin = (entry: string) =>
+  URL.canParse(entry) && new URL(entry).origin === entry
+
 const envSchema = z.object({
   /** A Worker secret (`wrangler secret put ADMIN_TOKEN`) that opens `/api/admin/*`; absent, those routes answer 404. */
   ADMIN_TOKEN: z.string().optional(),
@@ -8,7 +18,12 @@ const envSchema = z.object({
    * from a page. None by default: production serves its own pages, and the
    * Vite dev proxy drops the `Origin` it would otherwise forward.
    */
-  ALLOWED_ORIGINS: z.string().default(''),
+  ALLOWED_ORIGINS: z
+    .string()
+    .default('')
+    .refine((value) => listedOrigins(value).every(isExactOrigin), {
+      message: 'Each entry must be an origin exactly as a browser sends it'
+    }),
   DEEZER_API_URL: z.url().default('https://api.deezer.com'),
   /**
    * Where every room and wall pairing is created. Absent means `eu`, so a
@@ -39,9 +54,7 @@ const MILLISECONDS_PER_SECOND = 1000
 
 export const env = {
   ...parsed,
-  allowedOrigins: parsed.ALLOWED_ORIGINS.split(',')
-    .map((origin) => origin.trim())
-    .filter((origin) => origin !== ''),
+  allowedOrigins: listedOrigins(parsed.ALLOWED_ORIGINS),
   build: parsed.GIT_COMMIT?.slice(0, SHORT_COMMIT_LENGTH) ?? 'dev',
   committedAt:
     parsed.GIT_COMMIT_EPOCH === undefined
