@@ -202,6 +202,15 @@ export const EVERY_STRAND: CatalogueSource = catalogueOf({
 })
 
 /**
+ * Whatever the host pasted, which the server writes encoded into a Deezer
+ * path. Not held to digits: a setup stored with a pasted address still loads,
+ * and comes up empty as it always did. A Deezer id runs to a dozen digits.
+ */
+export const PLAYLIST_ID_MAX_LENGTH = 200
+
+export const playlistIdSchema = z.string().min(1).max(PLAYLIST_ID_MAX_LENGTH)
+
+/**
  * The four arms the catalogue replaced (protocol 66), read as the strands they
  * drew: a host's setup, a saved line-up and an exported file outlive a deploy,
  * and a blind test stored on `all` is the same evening on all three strands.
@@ -243,7 +252,7 @@ export const trackSourceSchema = z.preprocess(
   asCatalogue,
   z.discriminatedUnion('kind', [
     catalogueSourceSchema,
-    z.object({ kind: z.literal('playlist'), playlistId: z.string().min(1) }),
+    z.object({ kind: z.literal('playlist'), playlistId: playlistIdSchema }),
     z.object({
       kind: z.literal('search'),
       query: z.string().trim().min(1).max(120)

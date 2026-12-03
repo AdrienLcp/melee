@@ -482,6 +482,12 @@ one part.
 
 ### Improvements
 
+- `[Shared]` **Every field a screen sends has a ceiling.** The keys a
+  console strikes a row, merges, splits or judges a group by stop at twice
+  the longest typed line, each team of a draw at a full room, and a playlist
+  id at 200 characters, on the route too — a pasted address still loads, as
+  before, and comes up empty.
+
 - `[Server]` **A body is refused before it is read.** Every POST answers
   413 once its body passes its ceiling — declared, or counted as it streams
   in — instead of reading the whole of it first: 4 KiB for a room, a wall

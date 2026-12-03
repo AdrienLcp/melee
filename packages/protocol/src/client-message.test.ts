@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  ANSWER_KEY_MAX_LENGTH,
   clientMessageSchema,
   HOST_ONLY_MESSAGE_TYPES,
   playerClientMessageSchema
 } from './client-message'
+import { MAX_PLAYERS_PER_ROOM } from './room'
 
 const allMessageTypes = clientMessageSchema.options.map(
   (option) => option.shape.type.value
@@ -114,5 +116,60 @@ describe('a seat repaint', () => {
         type: 'host.recolourSeat'
       })
     ).toMatchObject({ head: 'point' })
+  })
+})
+
+describe('free-length fields', () => {
+  const roundId = 'r0und1d000'
+
+  it.each([
+    { categoryIndex: 0, isStruck: true, roundId, type: 'host.strikeRow' },
+    { roundId, type: 'host.splitGroup' },
+    {
+      itemIndex: 0,
+      roundId,
+      type: 'host.judgeGroup',
+      verdict: { isCorrect: true, kind: 'single' }
+    }
+  ])('[protocol] caps the answer key of $type', (frame) => {
+    const longest = 'a'.repeat(ANSWER_KEY_MAX_LENGTH)
+    const keyed = (key: string) => ({
+      ...frame,
+      groupKey: key,
+      key,
+      rowKey: key
+    })
+
+    expect(clientMessageSchema.safeParse(keyed(longest)).success).toBe(true)
+    expect(clientMessageSchema.safeParse(keyed(`${longest}a`)).success).toBe(
+      false
+    )
+  })
+
+  it('[protocol] caps both keys of a think-alike merge', () => {
+    const over = 'a'.repeat(ANSWER_KEY_MAX_LENGTH + 1)
+
+    expect(
+      clientMessageSchema.safeParse({
+        from: over,
+        into: 'fridge',
+        roundId,
+        type: 'host.mergeGroups'
+      }).success
+    ).toBe(false)
+  })
+
+  it('[protocol] caps each team of a draw at a full room', () => {
+    const team = (size: number) =>
+      Array.from({ length: size }, (_, index) => `player${index}`)
+
+    const drawn = (size: number) =>
+      clientMessageSchema.safeParse({
+        assignment: [team(size), team(1)],
+        type: 'host.drawTeams'
+      }).success
+
+    expect(drawn(MAX_PLAYERS_PER_ROOM)).toBe(true)
+    expect(drawn(MAX_PLAYERS_PER_ROOM + 1)).toBe(false)
   })
 })

@@ -20,6 +20,7 @@ import {
   createRoomRequestSchema,
   errorReportSchema,
   pairWallRequestSchema,
+  playlistParamsSchema,
   playlistPreviewQuerySchema,
   REPORT_BODY_MAX_BYTES,
   soundCheckResponseSchema,
@@ -547,15 +548,17 @@ export const registerHttpRoutes = ({
   app.get(
     API_ROUTES.playlistTracks,
     limits.catalogueReads,
+    zValidator('param', playlistParamsSchema, invalidInput),
     zValidator('query', playlistPreviewQuerySchema, invalidInput),
     async (context) => {
       const { difficulty } = context.req.valid('query')
+      const { playlistId } = context.req.valid('param')
       const found = await fetchTracksFor({
         difficulty,
         signal: context.req.raw.signal,
         source: {
           kind: 'playlist',
-          playlistId: context.req.param('playlistId')
+          playlistId
         }
       })
 

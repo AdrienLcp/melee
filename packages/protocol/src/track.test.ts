@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { hostTrackSchema, trackSourceSchema } from './track'
+import {
+  hostTrackSchema,
+  PLAYLIST_ID_MAX_LENGTH,
+  trackSourceSchema
+} from './track'
 
 describe('trackSourceSchema', () => {
   it('[track-source] reads a source stored before the catalogue as the strands it drew', () => {
@@ -160,5 +164,16 @@ describe('hostTrackSchema', () => {
         previewUrl: 'data:audio/wav;base64,AAAA'
       }).success
     ).toBe(true)
+  })
+})
+
+describe('playlist source', () => {
+  it('[track-source] caps a playlist id, and still takes a pasted address', () => {
+    const playlist = (playlistId: string) =>
+      trackSourceSchema.safeParse({ kind: 'playlist', playlistId }).success
+
+    expect(playlist('https://www.deezer.com/fr/playlist/1306931615')).toBe(true)
+    expect(playlist('1'.repeat(PLAYLIST_ID_MAX_LENGTH))).toBe(true)
+    expect(playlist('1'.repeat(PLAYLIST_ID_MAX_LENGTH + 1))).toBe(false)
   })
 })

@@ -197,6 +197,16 @@ const matchAnswerSchema = z.object({
 /** The longest typed line a seat may send, or leave in its field as the clock runs out. */
 export const TYPED_GUESS_MAX_LENGTH = 120
 
+/**
+ * The longest key a console may name a group or a row by. Each is a typed
+ * answer folded by `normalizeAnswer`, which never runs past twice the answer —
+ * a ligature unfolds into two letters — and no game takes a line longer than
+ * `TYPED_GUESS_MAX_LENGTH`.
+ */
+export const ANSWER_KEY_MAX_LENGTH = 2 * TYPED_GUESS_MAX_LENGTH
+
+const answerKeySchema = z.string().min(1).max(ANSWER_KEY_MAX_LENGTH)
+
 const typedAnswerSchema = z.object({
   /**
    * One claim, graded against the title and the artist independently —
@@ -424,7 +434,7 @@ export const votePetitBacMessageSchema = z.object({
   categoryIndex: petitBacCategoryIndexSchema,
   refuses: z.boolean(),
   roundId: roundIdSchema,
-  rowKey: z.string().min(1),
+  rowKey: answerKeySchema,
   type: z.literal('petitbac.vote')
 })
 
@@ -521,7 +531,7 @@ export const strikePetitBacRowMessageSchema = z.object({
   categoryIndex: petitBacCategoryIndexSchema,
   isStruck: z.boolean(),
   roundId: roundIdSchema,
-  rowKey: z.string().min(1),
+  rowKey: answerKeySchema,
   type: z.literal('host.strikeRow')
 })
 
@@ -532,15 +542,15 @@ export const strikePetitBacRowMessageSchema = z.object({
  * merge back out is always one press.
  */
 export const mergeThinkAlikeGroupsMessageSchema = z.object({
-  from: z.string().min(1),
-  into: z.string().min(1),
+  from: answerKeySchema,
+  into: answerKeySchema,
   roundId: roundIdSchema,
   type: z.literal('host.mergeGroups')
 })
 
 /** The console taking a merged think-alike group back out, by its own crowd key, and the round paid again. */
 export const splitThinkAlikeGroupMessageSchema = z.object({
-  key: z.string().min(1),
+  key: answerKeySchema,
   roundId: roundIdSchema,
   type: z.literal('host.splitGroup')
 })
@@ -673,7 +683,7 @@ export const showItemMessageSchema = z.object({
  * `roundId` does — it must be the item on the wall.
  */
 export const judgeGroupMessageSchema = z.object({
-  groupKey: z.string().min(1),
+  groupKey: answerKeySchema,
   itemIndex: slateItemIndexSchema,
   roundId: roundIdSchema,
   type: z.literal('host.judgeGroup'),
@@ -686,7 +696,10 @@ export const judgeGroupMessageSchema = z.object({
  * sizes differ by one at most — so re-drawing is sending another. Lobby only.
  */
 export const drawTeamsMessageSchema = z.object({
-  assignment: z.array(z.array(playerIdSchema)).min(MIN_TEAMS).max(MAX_TEAMS),
+  assignment: z
+    .array(z.array(playerIdSchema).max(MAX_PLAYERS_PER_ROOM))
+    .min(MIN_TEAMS)
+    .max(MAX_TEAMS),
   type: z.literal('host.drawTeams')
 })
 

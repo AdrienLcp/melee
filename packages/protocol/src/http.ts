@@ -19,6 +19,7 @@ import {
 import { clipFaultSchema, soundCheckUrlSchema } from './sound'
 import {
   deezerCdnUrlSchema,
+  playlistIdSchema,
   trackDifficultySchema,
   trackIdentitySchema
 } from './track'
@@ -147,6 +148,9 @@ export const trackSearchRequestSchema = z.object({
 export const playlistPreviewQuerySchema = z.object({
   difficulty: trackDifficultySchema.default('easy')
 })
+
+/** The playlist route's path, held to what a stored source may hold. */
+export const playlistParamsSchema = z.object({ playlistId: playlistIdSchema })
 
 /** Shared by every route that answers "what would the pool hold?", not just the search. */
 /**
