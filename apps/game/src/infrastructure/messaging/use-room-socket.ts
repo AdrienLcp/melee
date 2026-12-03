@@ -45,6 +45,7 @@ import {
   forgetSessionId,
   readHostToken
 } from '@/infrastructure/storage/session-storage'
+import { readWallKey } from '@/infrastructure/storage/wall-key-storage'
 import { ensureWallSessionId } from '@/infrastructure/storage/wall-session-storage'
 
 import { useSettledStatus } from './use-settled-status'
@@ -212,6 +213,8 @@ export const useRoomSocket = ({
 
         socket.send(
           encodeMessage({
+            // A wall holds the token only when the device hosting the room
+            // opened it, or it was paired before walls had keys of their own.
             hostToken:
               role === 'player'
                 ? undefined
@@ -226,7 +229,9 @@ export const useRoomSocket = ({
                 ? ensureWallSessionId(roomCode)
                 : ensureSessionId({ role, roomCode }),
             takesBackAwaySeat: takesBackAwaySeat || undefined,
-            type: 'hello'
+            type: 'hello',
+            wallKey:
+              role === 'wall' ? (readWallKey(roomCode) ?? undefined) : undefined
           })
         )
 

@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-import { freeWallNumber, speakingWallOf } from './room-walls'
+import {
+  forgetWallKeys,
+  freeWallNumber,
+  isWallKeyOf,
+  keepWallKey,
+  MAX_WALL_KEYS,
+  speakingWallOf
+} from './room-walls'
 
 const wall = ({
   id,
@@ -57,5 +64,32 @@ describe('a wall number', () => {
 
   it('[speaker] fills the lowest gap a wall that left made', () => {
     expect(freeWallNumber([{ number: 1 }, { number: 3 }])).toBe(2)
+  })
+})
+
+describe('wall keys', () => {
+  it('[wall] admits the keys the room handed out until the host lets the walls go', () => {
+    const room = { wallKeyDigests: [] }
+
+    keepWallKey(room, 'digest-of-the-first-key')
+
+    expect(isWallKeyOf({ digest: 'digest-of-the-first-key', room })).toBe(true)
+    expect(isWallKeyOf({ digest: 'digest-of-another-key', room })).toBe(false)
+
+    forgetWallKeys(room)
+
+    expect(isWallKeyOf({ digest: 'digest-of-the-first-key', room })).toBe(false)
+  })
+
+  it('[wall] keeps the newest keys when a host pairs more screens than a room hangs', () => {
+    const room = { wallKeyDigests: [] }
+
+    for (let index = 0; index <= MAX_WALL_KEYS; index++) {
+      keepWallKey(room, `digest-${index}`)
+    }
+
+    expect(room.wallKeyDigests).toHaveLength(MAX_WALL_KEYS)
+    expect(isWallKeyOf({ digest: 'digest-0', room })).toBe(false)
+    expect(isWallKeyOf({ digest: `digest-${MAX_WALL_KEYS}`, room })).toBe(true)
   })
 })

@@ -16,7 +16,8 @@ import {
   nicknameSchema,
   playerIdSchema,
   roundIdSchema,
-  sessionIdSchema
+  sessionIdSchema,
+  wallKeySchema
 } from './identifiers'
 import { innerclockTargetSecondsSchema } from './innerclock'
 import { lightsCellSchema, lightsStepSchema } from './lights'
@@ -74,8 +75,10 @@ export const connectionRoleSchema = z.enum(connectionRoles)
  *
  * `hostToken` is the room's own secret, replayed the same way and read by the
  * server on a host claim — it is what takes the room back from a screen that
- * took it over — and on a wall, which is refused without it because it carries
- * the clip. A player frame carrying one is answering a question nobody asked.
+ * took it over. A wall is admitted by its `wallKey` instead, or by the token
+ * when the device hosting the room opens a wall itself, and refused with
+ * neither because it carries the clip. A player frame carrying either is
+ * answering a question nobody asked.
  */
 export const helloMessageSchema = z.object({
   hostToken: hostTokenSchema.optional(),
@@ -97,7 +100,9 @@ export const helloMessageSchema = z.object({
    * this way, so the name alone is identity enough at one table.
    */
   takesBackAwaySeat: z.literal(true).optional(),
-  type: z.literal('hello')
+  type: z.literal('hello'),
+  /** Handed to this screen when the host's device paired it — see `wallKeySchema`. */
+  wallKey: wallKeySchema.optional()
 })
 
 /**
@@ -832,9 +837,10 @@ export const closeRoomMessageSchema = z.object({
 })
 
 /**
- * The room's screen let go: every wall is sent a fatal `wall_dismissed` and the
- * console is the speaker again. The token is not rotated — the wall is the
- * host's own screen, and a fatal frame is what stops it reconnecting.
+ * The room's screen let go: every wall is sent a fatal `wall_dismissed`, every
+ * wall key the room handed out stops admitting one, and the console is the
+ * speaker again. The token is not rotated: no wall paired by its key ever held
+ * it.
  */
 export const dismissWallMessageSchema = z.object({
   type: z.literal('host.dismissWall')

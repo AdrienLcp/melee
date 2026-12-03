@@ -51,7 +51,7 @@ describe('an evening of the curated catalogue', () => {
     const room = newRoom({
       code: 'ABCD',
       games: ['blindtest'],
-      hostToken: generateHostToken(),
+      hostTokenDigest: generateHostToken(),
       locale: 'en',
       now: 0
     })
@@ -84,7 +84,7 @@ describe('an evening of the curated catalogue', () => {
     const room = newRoom({
       code: 'ABCD',
       games: ['blindtest'],
-      hostToken: generateHostToken(),
+      hostTokenDigest: generateHostToken(),
       locale: 'en',
       now: 0
     })

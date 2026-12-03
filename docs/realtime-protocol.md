@@ -81,15 +81,27 @@ token claim neither displaces it nor is displaced by it, and its arriving or
 leaving freezes and resumes nothing. The console learns it is there from
 `isWallConnected` on its view, and which screen sounds from `walls`.
 
-A wall is admitted on the room's token alone, and refused a fatal
-`wall_not_paired` without it, because it carries the clip and the clip's URL
-names the track. It reaches the token by **pairing**: `POST /api/walls` hands the
-waiting screen a six-character code to display and a secret to keep; the host's
-device posts the code with the room code and the token to
-`/api/walls/:code/pair`; the screen, polling with a `POST` to
+A wall is admitted on a **wall key** the room handed out, and refused a fatal
+`wall_not_paired` without one, because it carries the clip and the clip's URL
+names the track. The room's token admits one too — the device hosting the room
+opening a wall itself, or a wall paired before keys — but a paired screen never
+holds it, since a screen on the wall holding it could open the console. It
+reaches its key by **pairing**: `POST /api/walls` hands the waiting screen a
+six-character code to display and a secret to keep; the host's device posts the
+code with the room code and the token to `/api/walls/:code/pair`, and the room
+mints the key (`issueWallKey`); the screen, polling with a `POST` to
 `/api/walls/:code` carrying the secret in its body (the request log keeps every
-address), collects the token once and the pairing is gone. The code can sit on a screen
-the whole room reads, because it pairs nothing without the token beside it.
+address), collects the key once and the pairing is gone. The code can sit on a
+screen the whole room reads, because it pairs nothing without the token beside
+it.
+
+**Secrets are kept as digests.** The room stores the SHA-256 of its token, of
+every session id and of every wall key (`digestOf`, `secret-digest.ts`), never
+the value: `hello` digests the session id it carries before the room reads it,
+so a wall id the console sees is a digest too, and a token is compared digest to
+digest in constant time. A room stored before is digested as it is read
+(`withDigestedSecrets`). The pairing keeps the waiting screen's secret as a
+digest, and the key itself only until it is collected.
 
 The wall **sends nothing but its hello**, and nothing it receives names an
 answer before the reveal.
@@ -148,9 +160,9 @@ players are already answering that track.
 
 The console lets them go with `host.dismissWall`: every wall is sent a fatal
 `wall_dismissed`, unregistered, and the room published, so the console is the
-speaker again. The token is not rotated — the wall is the host's own screen —
-and the screen leaves its room's address for `/wall`, so a reload does not
-reconnect on the token it still holds.
+speaker again. Every wall key the room handed out is forgotten, so a screen let
+go never gets back in with its own, and the screen leaves its room's address for
+`/wall`. The token is not rotated: no paired screen held it.
 
 ## Client → server
 

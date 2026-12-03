@@ -1678,6 +1678,8 @@ export const FR_DICTIONARY = defineDictionary({
         'Les consignes de « Pense comme la table » que l’hôte a écrites à l’avance, et celles déjà jouées.',
       volume:
         'Le dernier volume de table réglé depuis cet écran, celui où démarre la prochaine table qu’il ouvre.',
+      wallKeys:
+        'La clé avec laquelle chaque grand écran a été associé à une table, qui le laisse revenir après un redémarrage et n’ouvre rien d’autre. Oubliée au bout d’un jour.',
       wallSessions:
         'Quel grand écran est cet onglet, pour qu’un rechargement le garde et qu’un deuxième onglet soit un autre écran.'
     },

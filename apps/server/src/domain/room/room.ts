@@ -24,7 +24,6 @@ import type {
   ValuedHigherLowerPair
 } from '@melee/protocol/higher-lower'
 import type {
-  HostToken,
   Nickname,
   PlayerId,
   RoomCode,
@@ -74,9 +73,11 @@ import type { RoundRoster } from '@melee/core/round/round-roster'
 import type { SheetItem } from '@melee/core/slate/sheet-marking'
 import type { CrowdAnswer, CrowdMerge } from '@melee/core/thinkalike/crowd-key'
 
+import type { SecretDigest } from './secret-digest'
+
 /**
  * The server's own model, deliberately richer than either wire view: it holds
- * the session ids that let a reloaded player reclaim their seat, and the track
+ * the digests of the session ids that let a reloaded player reclaim their seat, and the track
  * identity nobody may see yet. `room-view.ts` is the only place it is projected
  * onto the wire.
  */
@@ -147,7 +148,10 @@ export type Room = {
    * grace window a second screen has to wait out is measured from here.
    */
   hostLeftAt: number | null
-  /** `null` between the host closing their tab and reclaiming the room. */
+  /**
+   * The console's session, as a digest like every seat's; `null` between the
+   * host closing their tab and reclaiming the room.
+   */
   hostSessionId: SessionId | null
   /**
    * Why the round the room was waiting for did not open — the view's
@@ -168,11 +172,12 @@ export type Room = {
    */
   readyStartsAt: number | null
   /**
-   * The room's own secret, minted with it and handed to whoever created it. It
-   * never reaches a room view: `room-view.ts` projects neither this nor
-   * `hostSessionId`, and the only frame carrying it travels the other way.
+   * The digest of the room's own secret, minted with it and handed to whoever
+   * created it: the token itself is never kept, so the storage holds nothing a
+   * screen could present. It never reaches a room view: `room-view.ts`
+   * projects neither this nor `hostSessionId`.
    */
-  hostToken: HostToken
+  hostTokenDigest: SecretDigest
   /**
    * Whether the host asked for the next round to be a duel, spent as that
    * round opens — see `takeDuel`.
@@ -215,6 +220,12 @@ export type Room = {
    * search is not held to it — a Queen playlist is all Queen on purpose.
    */
   trackHistory: TrackHistory
+  /**
+   * The digests of the wall keys the host's device paired screens with, the
+   * newest first and at most `MAX_WALL_KEYS`, emptied when the host lets the
+   * walls go — which is what makes letting one go final.
+   */
+  wallKeyDigests: SecretDigest[]
   /**
    * The host's word on the sound. `speaker` is `null` until they pick one —
    * the first wall then sounds, or the console with none — and `volume` until
@@ -285,7 +296,10 @@ export type Participant = {
   /** Said by the seat between two rounds, and cleared as the next one opens. */
   isReady: boolean
   nickname: Nickname
-  /** Survives a disconnect: the seat is held, the score with it. */
+  /**
+   * Survives a disconnect: the seat is held, the score with it. The digest of
+   * the id the screen replays, never the id itself (`digestOf`, on `hello`).
+   */
   sessionId: SessionId
   score: number
   /**

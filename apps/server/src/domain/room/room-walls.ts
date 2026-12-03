@@ -6,6 +6,37 @@ import type {
   WallScreen
 } from '@melee/protocol/sound'
 
+import type { Room } from './room'
+import { isSameDigest, type SecretDigest } from './secret-digest'
+
+/**
+ * How many paired screens a room remembers: more walls than any room hangs,
+ * and a bound on what a host pairing to codes that were never there can add.
+ * The oldest key goes first, and only a wall reconnecting with it notices.
+ */
+export const MAX_WALL_KEYS = 8
+
+/** Kept by its digest, as the host's device vouches for a screen. */
+export const keepWallKey = (
+  room: Pick<Room, 'wallKeyDigests'>,
+  digest: SecretDigest
+): void => {
+  room.wallKeyDigests = [digest, ...room.wallKeyDigests].slice(0, MAX_WALL_KEYS)
+}
+
+export const isWallKeyOf = ({
+  digest,
+  room
+}: {
+  digest: SecretDigest
+  room: Pick<Room, 'wallKeyDigests'>
+}): boolean => room.wallKeyDigests.some((kept) => isSameDigest(kept, digest))
+
+/** The host letting the walls go: none of them gets back in with its key. */
+export const forgetWallKeys = (room: Pick<Room, 'wallKeyDigests'>): void => {
+  room.wallKeyDigests = []
+}
+
 type Wall = { isSpeaker: boolean; number: number; sessionId: SessionId }
 
 /**

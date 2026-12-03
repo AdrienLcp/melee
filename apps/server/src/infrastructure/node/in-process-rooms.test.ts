@@ -7,13 +7,13 @@ import { findRoomEngine, openRoomInProcess } from './in-process-rooms'
 describe('openRoomInProcess', () => {
   it('[room] never hands out a code a live room holds, and frees it once closed', () => {
     const engines = Array.from({ length: 50 }, () => {
-      const engine = openRoomInProcess({ games: ['blindtest'], locale: 'fr' })
+      const opened = openRoomInProcess({ games: ['blindtest'], locale: 'fr' })
 
-      if (engine === null) {
+      if (opened === null) {
         throw new Error('the process refused to allocate a room')
       }
 
-      return engine
+      return opened.engine
     })
 
     expect(new Set(engines.map(({ room }) => room.code)).size).toBe(50)

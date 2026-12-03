@@ -7,7 +7,7 @@ import type {
   WallPairingCode,
   WallPairingPollResponse
 } from '@melee/protocol/http'
-import type { HostToken, RoomCode } from '@melee/protocol/identifiers'
+import type { HostToken, RoomCode, WallKey } from '@melee/protocol/identifiers'
 import type { Locale } from '@melee/protocol/locale'
 
 /**
@@ -15,10 +15,14 @@ import type { Locale } from '@melee/protocol/locale'
  * or one object per room. Asynchronous because the second is a call away.
  */
 export type RoomDoor = {
-  isHostedWith: (input: {
+  /**
+   * A new wall key for the room, kept there as its digest; `null` when the
+   * token is not the room's, or no such room is open.
+   */
+  issueWallKey: (input: {
     code: RoomCode
     hostToken: HostToken
-  }) => Promise<boolean>
+  }) => Promise<WallKey | null>
   /** `null` when no free code could be drawn. */
   openRoom: (input: {
     games: readonly GameKind[]
@@ -36,8 +40,8 @@ export type WallPairings = {
   /** `null` when no free code could be drawn. */
   open: () => Promise<OpenWallPairingResponse | null>
   pair: (input: {
-    hostToken: HostToken
     pairingCode: WallPairingCode
     roomCode: RoomCode
+    wallKey: WallKey
   }) => Promise<Result<void, 'unknown_pairing'>>
 }

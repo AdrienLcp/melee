@@ -46,7 +46,7 @@ const revealedRoom = ({
   const room = newRoom({
     code: 'ABCD',
     games: [game],
-    hostToken: generateHostToken(),
+    hostTokenDigest: generateHostToken(),
     locale: 'fr',
     now: OPENED_AT
   })
@@ -181,7 +181,7 @@ describe('resumeRoundClock', () => {
     const room = newRoom({
       code: 'ABCD',
       games: ['buzzer'],
-      hostToken: generateHostToken(),
+      hostTokenDigest: generateHostToken(),
       locale: 'fr',
       now: OPENED_AT
     })
@@ -221,7 +221,7 @@ describe('a round held while it plays', () => {
     const room = newRoom({
       code: 'ABCD',
       games: ['buzzer'],
-      hostToken: generateHostToken(),
+      hostTokenDigest: generateHostToken(),
       locale: 'fr',
       now: OPENED_AT
     })
@@ -322,7 +322,7 @@ describe('the make-the-number close', () => {
     const room = newRoom({
       code: 'ABCD',
       games: ['makenumber'],
-      hostToken: generateHostToken(),
+      hostTokenDigest: generateHostToken(),
       locale: 'fr',
       now: OPENED_AT
     })

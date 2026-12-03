@@ -97,10 +97,12 @@ describe('the wall', () => {
 
   const openWall = async ({
     code,
-    hostToken
+    hostToken,
+    wallKey
   }: {
     code: string
     hostToken: HostToken | undefined
+    wallKey?: string
   }): Promise<Peer<WallServerMessage>> => {
     const wall = await harness.connect(code, wallServerMessageSchema)
 
@@ -108,7 +110,8 @@ describe('the wall', () => {
       hostToken,
       protocolVersion: PROTOCOL_VERSION,
       role: 'wall',
-      type: 'hello'
+      type: 'hello',
+      wallKey
     })
 
     return wall
@@ -116,7 +119,8 @@ describe('the wall', () => {
 
   const pairedWall = async (options: {
     code: string
-    hostToken: HostToken
+    hostToken: HostToken | undefined
+    wallKey?: string
   }): Promise<Peer<WallServerMessage>> => {
     const wall = await openWall(options)
 
@@ -125,8 +129,8 @@ describe('the wall', () => {
     return wall
   }
 
-  it('[wall] is paired over http by the device holding the token, and nobody else', async () => {
-    const { code, hostToken } = await harness.openRoom()
+  it('[wall] is paired over http by the device holding the token, and handed a key of its own', async () => {
+    const { code, host, hostToken } = await harness.openRoom()
     const origin = `http://${harness.origin}`
     const opened = openWallPairingResponseSchema.parse(
       await (
@@ -155,8 +159,24 @@ describe('the wall', () => {
       await (await poll()).json()
     )
 
-    expect(collected).toEqual({ hostToken, roomCode: code, status: 'paired' })
+    expect(collected).toMatchObject({ roomCode: code, status: 'paired' })
+    expect(JSON.stringify(collected)).not.toContain(hostToken)
     expect((await poll()).status).toBe(404)
+
+    const wallKey = collected.status === 'paired' ? collected.wallKey : ''
+    const wall = await pairedWall({ code, hostToken: undefined, wallKey })
+
+    host.send({ type: 'host.dismissWall' })
+    await waitFor(() => errorsIn(wall).length > 0, 'the wall to be let go')
+
+    // Letting the screen go is final: its key no longer opens the room.
+    const comingBack = await openWall({ code, hostToken: undefined, wallKey })
+
+    expect(await comingBack.whenClosed).toBe(1008)
+    expect(errorsIn(comingBack)[0]).toMatchObject({
+      code: 'wall_not_paired',
+      fatal: true
+    })
   })
 
   it('[wall] never takes the pairing secret from the address, which the request log keeps', async () => {

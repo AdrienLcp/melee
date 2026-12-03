@@ -23,6 +23,7 @@ import {
   SEATS_KEY
 } from '@/infrastructure/storage/session-storage'
 import { STALE_BUILD_RELOAD_KEY } from '@/infrastructure/storage/stale-build-storage'
+import { WALL_KEYS_KEY } from '@/infrastructure/storage/wall-key-storage'
 import { WALL_SESSIONS_KEY } from '@/infrastructure/storage/wall-session-storage'
 import { Link } from '@/presentation/components/link'
 import { Main } from '@/presentation/components/main'
@@ -58,6 +59,7 @@ const LOCAL_KEYS: StoredKey[] = [
   { key: PAWN_KEY, what: 'legal.storage.pawn' },
   { key: SEATS_KEY, what: 'legal.storage.seats' },
   { key: HOST_TOKENS_KEY, what: 'legal.storage.hostTokens' },
+  { key: WALL_KEYS_KEY, what: 'legal.storage.wallKeys' },
   { key: HOST_SETUP_KEY, what: 'legal.storage.hostSetup' },
   { key: SHELF_CHANGES_KEY, what: 'legal.storage.shelfChanges' },
   { key: SAVED_EVENINGS_KEY, what: 'legal.storage.savedEvenings' },

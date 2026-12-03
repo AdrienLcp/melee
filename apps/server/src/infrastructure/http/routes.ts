@@ -420,7 +420,9 @@ export const registerHttpRoutes = ({
 
       const { hostToken, roomCode } = context.req.valid('json')
 
-      if (!(await rooms.isHostedWith({ code: roomCode, hostToken }))) {
+      const wallKey = await rooms.issueWallKey({ code: roomCode, hostToken })
+
+      if (wallKey === null) {
         const error: ApiErrorResponse = {
           code: 'wall_not_paired',
           message: 'Only the device hosting this room can pair a screen to it'
@@ -430,9 +432,9 @@ export const registerHttpRoutes = ({
       }
 
       const paired = await walls.pair({
-        hostToken,
         pairingCode: pairingCode.data,
-        roomCode
+        roomCode,
+        wallKey
       })
 
       if (paired.status === 'failure') {

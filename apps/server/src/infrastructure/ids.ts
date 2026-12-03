@@ -8,7 +8,8 @@ import {
   type HostToken,
   type PlayerId,
   ROOM_CODE_ALPHABET,
-  type RoundId
+  type RoundId,
+  type WallKey
 } from '@melee/protocol/identifiers'
 
 import { generateHostToken } from '@melee/core/room/host-token'
@@ -17,7 +18,9 @@ import { generateCode, secureRandomIndex } from '@melee/core/room/random-code'
 const PLAYER_ID_LENGTH = 12
 const ROUND_ID_LENGTH = 10
 const DECK_ID_LENGTH = 8
-const WALL_SECRET_LENGTH = 24
+/** 43 of nanoid's 64 symbols: 258 random bits, for a secret nobody types. */
+const WALL_SECRET_LENGTH = 43
+const WALL_KEY_LENGTH = 43
 
 export const newPlayerId = (): PlayerId => nanoid(PLAYER_ID_LENGTH)
 
@@ -30,6 +33,9 @@ export const newHostToken = (): HostToken => generateHostToken()
 
 /** Proves a polling screen is the one that asked for its pairing code. */
 export const newWallSecret = (): string => nanoid(WALL_SECRET_LENGTH)
+
+/** Admits one paired wall to one room, and nothing else. */
+export const newWallKey = (): WallKey => nanoid(WALL_KEY_LENGTH)
 
 /** Read off a television across a room, so it is drawn from the room code's unambiguous alphabet. */
 export const newWallPairingCode = (): WallPairingCode =>

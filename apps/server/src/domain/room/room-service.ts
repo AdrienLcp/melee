@@ -1,11 +1,6 @@
 import { Result } from '@adrienlcp/result'
 
-import type {
-  HostToken,
-  Nickname,
-  PlayerId,
-  SessionId
-} from '@melee/protocol/identifiers'
+import type { Nickname, PlayerId, SessionId } from '@melee/protocol/identifiers'
 import { MAX_PLAYERS_PER_ROOM, type RoomSettings } from '@melee/protocol/room'
 import type { PawnPiece } from '@melee/protocol/team'
 
@@ -22,6 +17,7 @@ import { dealtOrder } from '@melee/core/room/running-order'
 import { isAbandoned } from '@melee/core/room/seat-presence'
 
 import type { Participant, Room } from './room'
+import { isSameDigest, type SecretDigest } from './secret-digest'
 
 export type JoinError =
   | 'nickname_of_away_seat'
@@ -224,19 +220,23 @@ export const HOST_RECLAIM_GRACE_MS = 60 * 1_000
  * for which seat counts as already there.
  */
 const refuseHostClaim = ({
-  hostToken,
+  hostTokenDigest,
   isHostConnected,
   now,
   room,
   sessionId
 }: {
-  hostToken: HostToken | null
+  hostTokenDigest: SecretDigest | null
   isHostConnected: boolean
   now: number
   room: Room
   sessionId: SessionId
 }): HostClaimError | null => {
-  if (hostToken === room.hostToken || room.hostSessionId === sessionId) {
+  if (
+    (hostTokenDigest !== null &&
+      isSameDigest(hostTokenDigest, room.hostTokenDigest)) ||
+    room.hostSessionId === sessionId
+  ) {
     return null
   }
 
@@ -280,14 +280,14 @@ const mayRescueTheRoom = ({
 }
 
 export const claimHost = ({
-  hostToken,
+  hostTokenDigest,
   isHostConnected,
   now,
   room,
   sessionId
 }: {
-  /** Replayed from the claiming screen's storage; `null` when it holds none. */
-  hostToken: HostToken | null
+  /** Of the token replayed from the claiming screen's storage; `null` when it holds none. */
+  hostTokenDigest: SecretDigest | null
   isHostConnected: boolean
   now: number
   room: Room
@@ -296,7 +296,7 @@ export const claimHost = ({
   touch(room, now)
 
   const refusal = refuseHostClaim({
-    hostToken,
+    hostTokenDigest,
     isHostConnected,
     now,
     room,

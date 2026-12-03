@@ -32,7 +32,7 @@ const roomOfTwoGames = (): Room => {
   const room = newRoom({
     code: 'ABCD',
     games: ['buzzer', 'reflex'],
-    hostToken: generateHostToken(),
+    hostTokenDigest: generateHostToken(),
     locale: 'fr',
     now: NOW
   })

@@ -35,6 +35,7 @@ import { reshapesRound } from '@melee/core/room/room-settings'
 import { newSessionId } from '@melee/core/room/session-id'
 
 import { isRoundJudgedByConsole } from '@/domain/room/console-seat'
+import type { Room } from '@/domain/room/room'
 import {
   claimHost,
   type HostClaimError,
@@ -48,7 +49,12 @@ import {
   touch,
   updateSettings
 } from '@/domain/room/room-service'
-import { freeWallNumber } from '@/domain/room/room-walls'
+import {
+  forgetWallKeys,
+  freeWallNumber,
+  isWallKeyOf
+} from '@/domain/room/room-walls'
+import { isSameDigest } from '@/domain/room/secret-digest'
 import {
   adjustScore,
   changesTeams,
@@ -136,6 +142,7 @@ import {
 } from '@/infrastructure/questions/challenge-dealer'
 import { isValidWord } from '@/infrastructure/questions/word-bank'
 import { recordServerReport } from '@/infrastructure/reports/server-reports'
+import { digestOf } from '@/infrastructure/secret-digest'
 
 import type { Connection, Outbound, Socket } from './connection'
 import {
@@ -406,14 +413,24 @@ const introduce = ({
   }
 
   const sessionId = message.sessionId ?? newSessionId()
+  // The room knows every screen by this alone, so neither its storage nor a
+  // wall id the console reads holds an id a screen could replay.
+  const seatedAs = digestOf(sessionId)
   const hostWasConnected = isHostConnected(engine)
   const hostLeftAt = engine.room.hostLeftAt
   const seated =
     message.role === 'host'
-      ? seatHost({ engine, hostWasConnected, message, outbound, sessionId, ws })
+      ? seatHost({
+          engine,
+          hostWasConnected,
+          message,
+          outbound,
+          sessionId: seatedAs,
+          ws
+        })
       : message.role === 'wall'
-        ? seatWall({ engine, message, outbound, sessionId, ws })
-        : seatPlayer({ engine, message, outbound, sessionId, ws })
+        ? seatWall({ engine, message, outbound, sessionId: seatedAs, ws })
+        : seatPlayer({ engine, message, outbound, sessionId: seatedAs, ws })
 
   if (seated === null) {
     return null
@@ -447,11 +464,21 @@ const introduce = ({
   return seated
 }
 
+const isAdmittedWall = (
+  { hostToken, wallKey }: HelloMessage,
+  room: Room
+): boolean =>
+  (wallKey !== undefined && isWallKeyOf({ digest: digestOf(wallKey), room })) ||
+  (hostToken !== undefined &&
+    isSameDigest(digestOf(hostToken), room.hostTokenDigest))
+
 /**
- * The room's own screen. The token is the whole of its admission: it carries
- * the clip, whose URL names the track, so the room code alone does not open
- * one. It claims nothing — the console keeps the room, and a wall arriving or
- * leaving neither displaces it nor freezes or resumes a round.
+ * The room's own screen. Its key is the whole of its admission — or the token,
+ * when the device hosting the room opens a wall itself, or a wall paired
+ * before keys holds it: it carries the clip, whose URL names the track, so the
+ * room code alone does not open one. It claims nothing — the console keeps the
+ * room, and a wall arriving or leaving neither displaces it nor freezes or
+ * resumes a round.
  */
 const seatWall = ({
   engine,
@@ -466,7 +493,7 @@ const seatWall = ({
   sessionId: string
   ws: Socket
 }): Connection | null => {
-  if (message.hostToken !== engine.room.hostToken) {
+  if (!isAdmittedWall(message, engine.room)) {
     reject(
       outbound,
       ws,
@@ -511,7 +538,8 @@ const seatHost = ({
 }): Connection | null => {
   const { room } = engine
   const claimed = claimHost({
-    hostToken: message.hostToken ?? null,
+    hostTokenDigest:
+      message.hostToken === undefined ? null : digestOf(message.hostToken),
     isHostConnected: hostWasConnected,
     now: engine.now(),
     room,
@@ -2384,6 +2412,8 @@ const disband = (engine: RoomEngine): void => {
  * console it is the speaker again is not also sent to the screen let go.
  */
 const dismissWalls = (engine: RoomEngine): void => {
+  forgetWallKeys(engine.room)
+
   for (const connection of engine.connections.all()) {
     if (connection.role !== 'wall') {
       continue

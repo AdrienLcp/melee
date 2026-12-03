@@ -35,7 +35,7 @@ const poolSurvives = ({
   const room = newRoom({
     code: 'ABCD',
     games: ['blindtest'],
-    hostToken: generateHostToken(),
+    hostTokenDigest: generateHostToken(),
     locale: 'en',
     now: 0
   })
@@ -149,7 +149,7 @@ const roomHolding = (pool: ReturnType<typeof catalogueTrack>[]) => {
   const room = newRoom({
     code: 'ABCD',
     games: ['blindtest'],
-    hostToken: generateHostToken(),
+    hostTokenDigest: generateHostToken(),
     locale: 'en',
     now: 0
   })

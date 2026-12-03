@@ -2,16 +2,19 @@ import { DurableObject } from 'cloudflare:workers'
 import { Result } from '@adrienlcp/result'
 
 import type { WallPairingPollResponse } from '@melee/protocol/http'
-import type { HostToken, RoomCode } from '@melee/protocol/identifiers'
+import type { RoomCode, WallKey } from '@melee/protocol/identifiers'
 
 import {
   collectWall,
   isWallPairingLive,
   newWallPairing,
+  type StoredWallPairing,
   vouchForWall,
-  type WallPairing
+  type WallPairing,
+  wallPairingOf
 } from '@/domain/room/wall-pairing'
 import { nowMs } from '@/infrastructure/clock'
+import { digestOf } from '@/infrastructure/secret-digest'
 
 const PAIRING_KEY = 'pairing'
 
@@ -25,7 +28,10 @@ export class WallPairingObject extends DurableObject<Env> {
       return false
     }
 
-    const pairing = newWallPairing({ now: nowMs(), secret })
+    const pairing = newWallPairing({
+      now: nowMs(),
+      secretDigest: digestOf(secret)
+    })
 
     this.ctx.storage.kv.put(PAIRING_KEY, pairing)
     void this.ctx.storage.setAlarm(pairing.expiresAt)
@@ -34,17 +40,17 @@ export class WallPairingObject extends DurableObject<Env> {
   }
 
   pair({
-    hostToken,
-    roomCode
+    roomCode,
+    wallKey
   }: {
-    hostToken: HostToken
     roomCode: RoomCode
+    wallKey: WallKey
   }): Result<void, 'unknown_pairing'> {
     const vouched = vouchForWall({
-      hostToken,
       now: nowMs(),
       pairing: this.live(),
-      roomCode
+      roomCode,
+      wallKey
     })
 
     if (vouched.status === 'failure') {
@@ -60,7 +66,7 @@ export class WallPairingObject extends DurableObject<Env> {
     const collected = collectWall({
       now: nowMs(),
       pairing: this.live(),
-      secret
+      secretDigest: digestOf(secret)
     })
 
     if (collected.status === 'failure') {
@@ -79,9 +85,10 @@ export class WallPairingObject extends DurableObject<Env> {
   }
 
   private live(): WallPairing | null {
-    const pairing = this.ctx.storage.kv.get<WallPairing>(PAIRING_KEY)
+    const stored = this.ctx.storage.kv.get<StoredWallPairing>(PAIRING_KEY)
+    const pairing = stored === undefined ? null : wallPairingOf(stored)
 
-    return pairing !== undefined && isWallPairingLive(pairing, nowMs())
+    return pairing !== null && isWallPairingLive(pairing, nowMs())
       ? pairing
       : null
   }

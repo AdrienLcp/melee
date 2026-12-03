@@ -180,6 +180,18 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **The screen on the wall no longer holds the room's key.**
+  Pairing a wall handed it the key the console opens the room with, so a
+  television left in a bar could open the console and every answer, and
+  letting it go revoked nothing. A paired wall now gets a key of its own
+  that opens that wall and nothing else, and letting the walls go makes
+  every such key stop working. The server keeps the room's key, every
+  seat's session and every wall key only as digests, compared in constant
+  time, so what it stores opens nothing; a room open across the deploy is
+  converted as it is read, and every screen comes back as before. Session
+  ids and wall keys are drawn at 258 bits, and a session id shorter than
+  sixteen characters is refused.
+
 - `[Server]` **Joining with the code, then taking the console, no longer
   works either.** A stranger could join a room as a player with its code,
   wait out the minute a console is held for, and take the room with that

@@ -13,7 +13,7 @@ const roomWithADroppedSeat = () => {
   const room = newRoom({
     code: 'ABCD',
     games: ['blindtest'],
-    hostToken: generateHostToken(),
+    hostTokenDigest: generateHostToken(),
     locale: 'fr',
     now: NOW
   })

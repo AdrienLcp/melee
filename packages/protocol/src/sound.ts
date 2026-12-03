@@ -1,13 +1,15 @@
 import { z } from 'zod'
 
-import { roundIdSchema, sessionIdSchema } from './identifiers'
+import { roundIdSchema } from './identifiers'
 import { deezerCdnUrlSchema } from './track'
 
 /**
- * A wall as the console names it: its session id, which survives the wall's
- * own reload, so a host's pick outlives a screen that blinked.
+ * A wall as the console names it: the digest of its session id, which
+ * survives the wall's own reload, so a host's pick outlives a screen that
+ * blinked — and which is not the session id itself, so the console that reads
+ * it holds nothing the wall answers to.
  */
-export const wallIdSchema = sessionIdSchema
+export const wallIdSchema = z.string().min(1).max(64)
 
 /**
  * The screen that plays the clip and the cues — the console itself, or one of

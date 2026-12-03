@@ -1,5 +1,5 @@
 import type { GameKind } from '@melee/protocol/game'
-import type { RoomCode } from '@melee/protocol/identifiers'
+import type { HostToken, RoomCode } from '@melee/protocol/identifiers'
 import type { Locale } from '@melee/protocol/locale'
 
 import { generateRoomCode } from '@melee/core/room/room-code'
@@ -17,7 +17,9 @@ import {
   type RoomEngine
 } from '@/infrastructure/messaging/room-engine'
 import { wakeRoom } from '@/infrastructure/messaging/round-conductor'
+import { issueWallKey } from '@/infrastructure/messaging/wall-keys'
 import { keepChallengeAhead } from '@/infrastructure/questions/challenge-dealer'
+import { digestOf } from '@/infrastructure/secret-digest'
 
 /**
  * Every room this process holds, in memory and nowhere else: a restart or a
@@ -37,18 +39,19 @@ export const openRoomInProcess = ({
 }: {
   games: readonly GameKind[]
   locale: Locale
-}): RoomEngine | null => {
+}): { engine: RoomEngine; hostToken: HostToken } | null => {
   const code = drawUnusedCode()
 
   if (code === null) {
     return null
   }
 
+  const hostToken = newHostToken()
   const engine = engineFor(
     newRoom({
       code,
       games,
-      hostToken: newHostToken(),
+      hostTokenDigest: digestOf(hostToken),
       locale,
       now: nowMs()
     })
@@ -58,7 +61,7 @@ export const openRoomInProcess = ({
   engines.set(code, engine)
   commitRoom(engine)
 
-  return engine
+  return { engine, hostToken }
 }
 
 /** Exported for the restore test: a room rebuilt from a snapshot, with nothing else surviving. */
@@ -135,14 +138,14 @@ const drawUnusedCode = (): RoomCode | null => {
 }
 
 export const inProcessRoomDoor: RoomDoor = {
-  isHostedWith: async ({ code, hostToken }) =>
-    findRoomEngine(code)?.room.hostToken === hostToken,
+  issueWallKey: async ({ code, hostToken }) =>
+    issueWallKey({ engine: findRoomEngine(code), hostToken }),
   openRoom: async (input) => {
-    const engine = openRoomInProcess(input)
+    const opened = openRoomInProcess(input)
 
-    return engine === null
+    return opened === null
       ? null
-      : { code: engine.room.code, hostToken: engine.room.hostToken }
+      : { code: opened.engine.room.code, hostToken: opened.hostToken }
   },
   roomExists: async (code) => findRoomEngine(code) !== null
 }

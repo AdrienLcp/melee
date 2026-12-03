@@ -16,7 +16,7 @@ const room = {
   ...newRoom({
     code: 'ABCD',
     games: [],
-    hostToken: 'host-token-of-thirty-two-chars-xx',
+    hostTokenDigest: 'host-token-of-thirty-two-chars-xx',
     locale: 'fr',
     now: OPENED_AT
   }),

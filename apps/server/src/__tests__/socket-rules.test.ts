@@ -89,6 +89,27 @@ describe('the rules every socket obeys', () => {
     })
   })
 
+  // The id is the whole of what reclaims a seat, so one a guess could find
+  // would hand the seat to whoever guesses it.
+  it('[protocol] refuses a hello whose session id is shorter than the ones it mints', async () => {
+    const { code } = await room.openRoom()
+    const careless = await room.connect(code, playerServerMessageSchema)
+
+    careless.send({
+      nickname: 'Zoe',
+      protocolVersion: PROTOCOL_VERSION,
+      role: 'player',
+      sessionId: 'a',
+      type: 'hello'
+    })
+
+    await waitFor(() => errorsIn(careless).length > 0, 'the refusal')
+    expect(errorsIn(careless)[0]).toMatchObject({ code: 'invalid_message' })
+    expect(
+      careless.frames.some(({ message }) => message.type === 'welcome')
+    ).toBe(false)
+  })
+
   // The seam the client's `refused` status hangs on: fatal, so it stops
   // retrying, and closed, so it cannot sit there looking connected.
   it('[protocol] hangs up on a host pointed at a room that does not exist', async () => {
@@ -144,7 +165,7 @@ describe('the rules every socket obeys', () => {
     const alice = await room.seat({
       code,
       nickname: 'Alice',
-      sessionId: 'alice-session'
+      sessionId: 'alice-session-001'
     })
 
     const aliceId = playerView(alice)?.youId ?? ''
@@ -171,7 +192,7 @@ describe('the rules every socket obeys', () => {
     const reloaded = await room.seat({
       code,
       nickname: 'Alice',
-      sessionId: 'alice-session'
+      sessionId: 'alice-session-001'
     })
 
     expect(playerView(reloaded)?.youId).toBe(aliceId)

@@ -1762,6 +1762,8 @@ export const EN_DICTIONARY = defineDictionary({
         'The “great minds” prompts the host wrote in advance, and which of them have been played.',
       volume:
         'The table volume last set from this screen, which the next table it opens starts at.',
+      wallKeys:
+        'The key each big screen was paired to a table with, which lets it back in after a restart and opens nothing else. Forgotten after a day.',
       wallSessions:
         'Which big screen this tab is, so a reload keeps it and a second tab is another screen.'
     },

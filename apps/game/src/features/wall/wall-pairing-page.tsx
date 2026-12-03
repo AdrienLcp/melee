@@ -14,7 +14,7 @@ import {
   usePageNavigation,
   wallPathFor
 } from '@/infrastructure/router/navigation'
-import { writeHostToken } from '@/infrastructure/storage/session-storage'
+import { writeWallKey } from '@/infrastructure/storage/wall-key-storage'
 import { Button } from '@/presentation/components/button'
 import { CodeAndSquare } from '@/presentation/components/room-invitation'
 import { DocumentTitle } from '@/presentation/head/document-title'
@@ -135,9 +135,9 @@ const PairingScreen: React.FC<{ onStale: () => void }> = ({ onStale }) => {
       }
 
       if (polled.data.status === 'paired') {
-        writeHostToken({
-          hostToken: polled.data.hostToken,
-          roomCode: polled.data.roomCode
+        writeWallKey({
+          roomCode: polled.data.roomCode,
+          wallKey: polled.data.wallKey
         })
         void navigate(wallPathFor(polled.data.roomCode), { replace: true })
 

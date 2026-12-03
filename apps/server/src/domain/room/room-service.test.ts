@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import type { HostToken } from '@melee/protocol/identifiers'
 import { MAX_PLAYERS_PER_ROOM } from '@melee/protocol/room'
 
 import { generateHostToken } from '@melee/core/room/host-token'
@@ -35,7 +34,7 @@ beforeEach(() => {
   room = newRoom({
     code: 'ABCD',
     games: ['blindtest'],
-    hostToken: generateHostToken(),
+    hostTokenDigest: generateHostToken(),
     locale: 'fr',
     now: NOW
   })
@@ -155,18 +154,19 @@ describe('claimHost', () => {
 
   const claim = ({
     at = NOW,
-    hostToken = null,
+    hostTokenDigest = null,
     isHostConnected = false,
     sessionId
   }: {
     at?: number
-    hostToken?: HostToken | null
+    hostTokenDigest?: string | null
     isHostConnected?: boolean
     sessionId: string
-  }) => claimHost({ hostToken, isHostConnected, now: at, room, sessionId })
+  }) =>
+    claimHost({ hostTokenDigest, isHostConnected, now: at, room, sessionId })
 
   const openingClaim = () =>
-    claim({ hostToken: room.hostToken, sessionId: 'session-host' })
+    claim({ hostTokenDigest: room.hostTokenDigest, sessionId: 'session-host' })
 
   /** When the console goes in these tests: after the seats taken at `NOW`. */
   const LEFT = NOW + 1_000
@@ -315,7 +315,7 @@ describe('claimHost', () => {
     expect(
       claim({
         at: PAST_GRACE,
-        hostToken: room.hostToken,
+        hostTokenDigest: room.hostTokenDigest,
         isHostConnected: true,
         sessionId: 'session-host'
       }).status
@@ -327,7 +327,7 @@ describe('claimHost', () => {
     openingClaim()
 
     const intruder = claim({
-      hostToken: A_STRANGERS_GUESS,
+      hostTokenDigest: A_STRANGERS_GUESS,
       isHostConnected: true,
       sessionId: 'session-other'
     })

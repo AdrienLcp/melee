@@ -12,6 +12,7 @@ import {
 import { nowMs } from '@/infrastructure/clock'
 import type { WallPairings } from '@/infrastructure/http/http-ports'
 import { newWallPairingCode, newWallSecret } from '@/infrastructure/ids'
+import { digestOf } from '@/infrastructure/secret-digest'
 
 const MAX_CODE_ATTEMPTS = 20
 
@@ -34,7 +35,7 @@ export const inProcessWallPairings: WallPairings = {
     const collected = collectWall({
       now,
       pairing: pairings.get(pairingCode) ?? null,
-      secret
+      secretDigest: digestOf(secret)
     })
 
     if (collected.status === 'failure') {
@@ -57,27 +58,30 @@ export const inProcessWallPairings: WallPairings = {
       const pairingCode = newWallPairingCode()
 
       if (!pairings.has(pairingCode)) {
-        const pairing = newWallPairing({ now, secret: newWallSecret() })
+        const secret = newWallSecret()
 
-        pairings.set(pairingCode, pairing)
+        pairings.set(
+          pairingCode,
+          newWallPairing({ now, secretDigest: digestOf(secret) })
+        )
 
-        return { pairingCode, secret: pairing.secret }
+        return { pairingCode, secret }
       }
     }
 
     return null
   },
 
-  pair: async ({ hostToken, pairingCode, roomCode }) => {
+  pair: async ({ pairingCode, roomCode, wallKey }) => {
     const now = nowMs()
 
     forgetExpired(now)
 
     const vouched = vouchForWall({
-      hostToken,
       now,
       pairing: pairings.get(pairingCode) ?? null,
-      roomCode
+      roomCode,
+      wallKey
     })
 
     if (vouched.status === 'failure') {

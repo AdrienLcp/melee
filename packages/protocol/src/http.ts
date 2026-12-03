@@ -6,7 +6,8 @@ import { gameKindSchema, shelvedGameSchema, shelvedGames } from './game'
 import {
   hostTokenSchema,
   ROOM_CODE_ALPHABET,
-  roomCodeSchema
+  roomCodeSchema,
+  wallKeySchema
 } from './identifiers'
 import { DEFAULT_LOCALE, localeSchema } from './locale'
 import { roomPhaseSchema } from './room'
@@ -107,16 +108,16 @@ export const wallPairingPollRequestSchema = z.object({
 })
 
 /**
- * The second place a `hostToken` reaches a client, and the only one it reaches
- * one that did not open the room: the host's device vouched for this screen by
- * sending the token itself. Read once — the pairing is gone after it.
+ * The wall's key handed to the screen that waited for it, and only to that
+ * one: the host's device vouched for it with the room's token, which never
+ * leaves that device. Read once — the pairing is gone after it.
  */
 export const wallPairingPollResponseSchema = z.discriminatedUnion('status', [
   z.object({ status: z.literal('waiting') }),
   z.object({
-    hostToken: hostTokenSchema,
     roomCode: roomCodeSchema,
-    status: z.literal('paired')
+    status: z.literal('paired'),
+    wallKey: wallKeySchema
   })
 ])
 

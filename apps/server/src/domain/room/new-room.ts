@@ -1,12 +1,13 @@
 import type { OwnLines } from '@melee/protocol/deck'
 import type { GameKind } from '@melee/protocol/game'
-import type { HostToken, RoomCode } from '@melee/protocol/identifiers'
+import type { RoomCode } from '@melee/protocol/identifiers'
 import type { Locale } from '@melee/protocol/locale'
 
 import { NOTHING_HEARD } from '@melee/core/blindtest/track-variety'
 import { roomSettingsFor } from '@melee/core/room/room-settings'
 
 import type { Room } from './room'
+import type { SecretDigest } from './secret-digest'
 import { fitTeamsToSettings } from './team-service'
 
 /** A room the console has told of no line its host wrote — never mutated, only replaced. */
@@ -23,14 +24,15 @@ export const NO_OWN_LINES: OwnLines = {
 export const newRoom = ({
   code,
   games,
-  hostToken,
+  hostTokenDigest,
   locale,
   now
 }: {
   code: RoomCode
   /** Empty from the front door, where the code goes up before anybody has decided. */
   games: readonly GameKind[]
-  hostToken: HostToken
+  /** The token itself goes to the creator; the room keeps this alone. */
+  hostTokenDigest: SecretDigest
   /** The host's, so a quiz opens in a language they read rather than in a fixed one. */
   locale: Locale
   now: number
@@ -44,7 +46,7 @@ export const newRoom = ({
     guessesByTeam: new Map(),
     hostLeftAt: null,
     hostSessionId: null,
-    hostToken,
+    hostTokenDigest,
     isDuelAsked: false,
     keepsBySeat: new Map(),
     lastActivityAt: now,
@@ -63,7 +65,8 @@ export const newRoom = ({
     sound: { silentClip: null, soundCheck: null, speaker: null, volume: null },
     teams: [],
     trackHistory: NOTHING_HEARD,
-    trackPool: []
+    trackPool: [],
+    wallKeyDigests: []
   }
 
   fitTeamsToSettings(room)

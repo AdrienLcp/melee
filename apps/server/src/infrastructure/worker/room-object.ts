@@ -7,7 +7,8 @@ import {
   type HostToken,
   playerIdSchema,
   type RoomCode,
-  sessionIdSchema
+  sessionIdSchema,
+  type WallKey
 } from '@melee/protocol/identifiers'
 import type { Locale } from '@melee/protocol/locale'
 
@@ -23,6 +24,7 @@ import {
   withLocalizedQuiz
 } from '@/domain/room/stored-round'
 import { withSeatPieces } from '@/domain/room/stored-seats'
+import { withDigestedSecrets } from '@/domain/room/stored-secrets'
 import { parseStoredGames } from '@/domain/room/stored-settings'
 import { nowMs } from '@/infrastructure/clock'
 import { newHostToken } from '@/infrastructure/ids'
@@ -47,29 +49,38 @@ import {
   newSocketMeter,
   type SocketMeter
 } from '@/infrastructure/messaging/socket-limits'
+import { issueWallKey } from '@/infrastructure/messaging/wall-keys'
 import { keepChallengeAhead } from '@/infrastructure/questions/challenge-dealer'
+import { digestOf } from '@/infrastructure/secret-digest'
 
-/** A room stored before the evening kept a history of what it heard, or of what it paid. */
+/**
+ * A room stored before the evening kept a history of what it heard, or of
+ * what it paid, or before its secrets were kept as digests — see
+ * `withDigestedSecrets`.
+ */
 type StoredRoom = Omit<
   Room,
   | 'decks'
+  | 'hostTokenDigest'
   | 'openingRefusedFor'
   | 'ownLines'
   | 'paidRounds'
   | 'presenceAnnouncedUntil'
   | 'readyStartsAt'
   | 'trackHistory'
-> &
-  Partial<
+  | 'wallKeyDigests'
+> & { hostToken?: string } & Partial<
     Pick<
       Room,
       | 'decks'
+      | 'hostTokenDigest'
       | 'openingRefusedFor'
       | 'ownLines'
       | 'paidRounds'
       | 'presenceAnnouncedUntil'
       | 'readyStartsAt'
       | 'trackHistory'
+      | 'wallKeyDigests'
     >
   >
 
@@ -175,9 +186,17 @@ export class RoomObject extends DurableObject<Env> {
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env)
 
-    const stored = ctx.storage.kv.get<StoredRoom>(ROOM_KEY)
+    const kept = ctx.storage.kv.get<StoredRoom>(ROOM_KEY)
 
-    if (stored !== undefined) {
+    if (kept !== undefined) {
+      const {
+        hostSessionId,
+        hostToken,
+        hostTokenDigest,
+        players,
+        wallKeyDigests,
+        ...stored
+      } = kept
       const { refusals, ...games } = parseStoredGames(stored)
 
       if (refusals.length > 0) {
@@ -187,12 +206,21 @@ export class RoomObject extends DurableObject<Env> {
         })
       }
 
+      const secrets = withDigestedSecrets({
+        digestOf,
+        hostSessionId,
+        hostToken,
+        hostTokenDigest,
+        players: withSeatPieces(players),
+        wallKeyDigests
+      })
+
       this.engine = this.engineFor({
         ...stored,
         ...games,
+        ...secrets,
         openingRefusedFor: stored.openingRefusedFor ?? null,
         paidRounds: stored.paidRounds ?? [],
-        players: withSeatPieces(stored.players),
         presenceAnnouncedUntil: stored.presenceAnnouncedUntil ?? 0,
         readyStartsAt: stored.readyStartsAt ?? null,
         round:
@@ -221,11 +249,12 @@ export class RoomObject extends DurableObject<Env> {
       return null
     }
 
+    const hostToken = newHostToken()
     const engine = this.engineFor(
       newRoom({
         code,
         games,
-        hostToken: newHostToken(),
+        hostTokenDigest: digestOf(hostToken),
         locale,
         now: nowMs()
       })
@@ -235,15 +264,15 @@ export class RoomObject extends DurableObject<Env> {
     this.engine = engine
     commitRoom(engine)
 
-    return { code, hostToken: engine.room.hostToken }
+    return { code, hostToken }
   }
 
   exists(): boolean {
     return this.engine !== null
   }
 
-  isHostedWith(hostToken: HostToken): boolean {
-    return this.engine?.room.hostToken === hostToken
+  issueWallKey(hostToken: HostToken): WallKey | null {
+    return issueWallKey({ engine: this.engine, hostToken })
   }
 
   override fetch(request: Request): Response {

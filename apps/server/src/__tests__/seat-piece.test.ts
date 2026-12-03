@@ -74,7 +74,7 @@ describe("a seat's own piece", () => {
       nickname: 'Anna',
       pawnColour: 4,
       pawnHead: 'point',
-      sessionId: 'anna-session'
+      sessionId: 'anna-session-0001'
     })
 
     anna.close()
@@ -83,7 +83,7 @@ describe("a seat's own piece", () => {
       nickname: 'Anna',
       pawnColour: 9,
       pawnHead: 'square',
-      sessionId: 'anna-session'
+      sessionId: 'anna-session-0001'
     })
     await waitFor(
       () => hostView(host)?.players[0]?.isConnected === true,

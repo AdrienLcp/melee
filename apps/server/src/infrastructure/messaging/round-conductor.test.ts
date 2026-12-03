@@ -86,7 +86,7 @@ const revealedBlindtest = (): Room => {
   const room = newRoom({
     code: 'ABCD',
     games: ['blindtest'],
-    hostToken: generateHostToken(),
+    hostTokenDigest: generateHostToken(),
     locale: 'fr',
     now: OPENED_AT
   })
@@ -382,7 +382,7 @@ describe('a seat whose screen went away', () => {
     const room = newRoom({
       code: 'ABCD',
       games: ['blindtest'],
-      hostToken: generateHostToken(),
+      hostTokenDigest: generateHostToken(),
       locale: 'fr',
       now: OPENED_AT
     })

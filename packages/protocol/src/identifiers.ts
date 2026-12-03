@@ -31,15 +31,31 @@ export const hostTokenSchema = z
   .length(HOST_TOKEN_LENGTH)
   .regex(new RegExp(`^[${ROOM_CODE_ALPHABET}]+$`))
 
+/**
+ * What admits one wall to one room, and nothing else: never the host token,
+ * which would let the screen on the wall open the console and every answer. A
+ * random credential minted when the host's device vouches for the screen, kept
+ * by the room only as a digest, and void once the host lets the walls go.
+ */
+export const wallKeySchema = z.string().min(16).max(64)
+
 export const playerIdSchema = z.string().min(1).max(64)
 export const roundIdSchema = z.string().min(1).max(64)
+
+/**
+ * No session id shorter is read: the id is the whole of what reclaims a seat,
+ * so a client choosing a one-character one would hand its seat to the first
+ * guess. Sixteen is what one was minted at before `newSessionId` drew 43, and a
+ * screen keeps its id for a day.
+ */
+export const SESSION_ID_MIN_LENGTH = 16
 
 /**
  * Held in the client's `localStorage` and replayed in `hello`. It is what lets
  * a player who locks their screen, loses signal or reloads come back to the
  * same seat with the same score instead of joining as a stranger.
  */
-export const sessionIdSchema = z.string().min(1).max(64)
+export const sessionIdSchema = z.string().min(SESSION_ID_MIN_LENGTH).max(64)
 
 /**
  * Exported because the fields a name is typed into cap themselves on it: a
@@ -55,6 +71,7 @@ export const serverTimeSchema = z.number().int().nonnegative()
 
 export type RoomCode = z.infer<typeof roomCodeSchema>
 export type HostToken = z.infer<typeof hostTokenSchema>
+export type WallKey = z.infer<typeof wallKeySchema>
 export type PlayerId = z.infer<typeof playerIdSchema>
 export type RoundId = z.infer<typeof roundIdSchema>
 export type SessionId = z.infer<typeof sessionIdSchema>

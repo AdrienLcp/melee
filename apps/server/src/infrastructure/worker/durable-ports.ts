@@ -47,8 +47,8 @@ const wallPairingObjectFor = (pairingCode: string) => {
 }
 
 export const durableRoomDoor: RoomDoor = {
-  isHostedWith: ({ code, hostToken }) =>
-    roomObjectFor(code).isHostedWith(hostToken),
+  issueWallKey: ({ code, hostToken }) =>
+    roomObjectFor(code).issueWallKey(hostToken),
   openRoom: async ({ games, locale }) => {
     for (let attempt = 0; attempt < MAX_CODE_ATTEMPTS; attempt++) {
       const code = generateRoomCode()
@@ -86,6 +86,6 @@ export const durableWallPairings: WallPairings = {
 
     return null
   },
-  pair: ({ hostToken, pairingCode, roomCode }) =>
-    wallPairingObjectFor(pairingCode).pair({ hostToken, roomCode })
+  pair: ({ pairingCode, roomCode, wallKey }) =>
+    wallPairingObjectFor(pairingCode).pair({ roomCode, wallKey })
 }

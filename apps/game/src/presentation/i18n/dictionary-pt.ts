@@ -1870,6 +1870,8 @@ const PORTUGUESE = defineDictionary({
         'As propostas de «Pensa como a mesa» que o anfitrião escreveu antecipadamente, e quais delas já foram jogadas.',
       volume:
         'O último volume da mesa definido a partir deste ecrã, com o qual começa a próxima mesa que ele abrir.',
+      wallKeys:
+        'A chave com que cada ecrã grande foi emparelhado a uma mesa, que o deixa voltar depois de reiniciar e não abre mais nada. Esquecida ao fim de um dia.',
       wallSessions:
         'Que ecrã grande é este separador, para que um recarregamento o mantenha e um segundo separador seja outro ecrã.'
     },

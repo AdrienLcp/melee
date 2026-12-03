@@ -80,7 +80,7 @@ const buzzerRoomInCountdown = (): Room => {
   const room = newRoom({
     code: 'ABCD',
     games: ['buzzer'],
-    hostToken: generateHostToken(),
+    hostTokenDigest: generateHostToken(),
     locale: 'fr',
     now: OPENED_AT
   })
@@ -216,7 +216,7 @@ describe('a room restored from a snapshot', () => {
     const lobby = newRoom({
       code: 'ABCD',
       games: ['buzzer'],
-      hostToken: generateHostToken(),
+      hostTokenDigest: generateHostToken(),
       locale: 'fr',
       now: OPENED_AT
     })

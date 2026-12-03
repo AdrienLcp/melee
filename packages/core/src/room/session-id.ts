@@ -2,7 +2,8 @@ import { nanoid } from 'nanoid'
 
 import type { SessionId } from '@melee/protocol/identifiers'
 
-const SESSION_ID_LENGTH = 16
+/** 43 of nanoid's 64 symbols: 258 random bits. */
+const SESSION_ID_LENGTH = 43
 
 /**
  * Minted by the browser that remembers a seat and by the server for a socket
