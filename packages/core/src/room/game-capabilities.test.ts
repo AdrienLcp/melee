@@ -63,7 +63,8 @@ describe('answerModesFor', () => {
       'letters',
       'calculation',
       'match',
-      'tap'
+      'tap',
+      'solve'
     ])
   })
 })
