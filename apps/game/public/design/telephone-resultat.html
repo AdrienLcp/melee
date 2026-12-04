@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table PL6D · Mêlée</title>
+<link rel="stylesheet" href="nb.css">
+<link rel="stylesheet" href="phone.css">
+<script src="nb.js"></script>
+<style>
+.p-body { gap: 14px; }
+.answer { flex: none; display: grid; gap: 8px; padding: 14px 18px 16px; transform: rotate(-1.5deg); margin: 2px 4px 0; }
+.answer .eyebrow .ic svg { stroke-width: 3; }
+.answer p { display: flex; align-items: center; gap: 14px; font: 800 2.5rem/.95 var(--display); font-stretch: 78%; letter-spacing: -.01em; }
+.answer .shape { width: 30px; height: 30px; }
+
+.round { flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.verdict { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; background: var(--leaf); color: #111; border: var(--b) solid var(--edge); font: 800 1.05rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.verdict .ic svg { stroke-width: 3.5; }
+.round .gain { margin-left: auto; font: 800 3rem/.8 var(--display); font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.round .split { font: 800 1.05rem/1 var(--display); font-stretch: 80%; font-variant-numeric: tabular-nums; padding: 6px 8px; background: var(--pink); color: #111; border: var(--b) solid var(--edge); }
+
+.standings { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.ready-mark { width: 22px; height: 22px; display: grid; place-items: center; background: var(--leaf); color: #111; border: 2.5px solid var(--edge); }
+.ready-mark .ic { width: 15px; height: 15px; }
+.ready-mark .ic svg { stroke-width: 4; }
+.rows li { grid-template-columns: 30px 18px minmax(0, 1fr) 22px 48px; }
+.rows li .score { text-align: right; }
+.rows li .gap { width: 22px; }
+</style>
+</head>
+<body class="phone-page">
+<div class="phone">
+  <header class="p-head">
+    <span class="me"><i data-pawn="round" data-c="var(--g-matchsticks)"></i><span class="figure" style="font-size:1.45rem">409</span></span>
+    <span class="spot">Manche <b>4/10</b></span>
+    <button class="press menu-press" aria-label="Menu"><span class="dot" aria-label="Connecté"></span><i data-icon="menu"></i></button>
+  </header>
+  <main class="p-body">
+    <div class="answer slab fill f-sky">
+      <span class="eyebrow"><i data-icon="check"></i>La réponse</span>
+      <p><i data-shape="square"></i>Le Danube</p>
+    </div>
+
+    <div class="p-section">Cette manche<hr></div>
+    <div class="round slab">
+      <span class="verdict"><i data-icon="check"></i>Juste</span>
+      <span class="split" aria-label="90 pour la réponse, 7 pour la vitesse">90 +7</span>
+      <b class="gain">+97</b>
+    </div>
+
+    <section class="standings">
+      <div class="p-section">Classement général<hr></div>
+      <ol class="rows">
+        <li><b><i data-icon="crown" aria-label="Premier"></i></b><i data-pawn="round" data-c="var(--coral)"></i><span class="name">Mamie Jo</span><span class="ready-mark" aria-label="Prêt"><i data-icon="check"></i></span><span class="score">451</span></li>
+        <li class="me"><b>2</b><i data-pawn="round" data-c="var(--g-matchsticks)"></i><span class="name">Adrien (Toi)</span><span class="gap"></span><span class="score">409</span></li>
+        <li><b>3</b><i data-pawn="round" data-c="var(--g-quiz)"></i><span class="name">Léa</span><span class="ready-mark" aria-label="Prêt"><i data-icon="check"></i></span><span class="score">388</span></li>
+        <li><b>4</b><i data-pawn="round" data-c="var(--saffron)"></i><span class="name">Tonton Marc</span><span class="gap"></span><span class="score">301</span></li>
+        <li><b>5</b><i data-pawn="round" data-c="var(--leaf)"></i><span class="name">Sami</span><span class="ready-mark" aria-label="Prêt"><i data-icon="check"></i></span><span class="score">287</span></li>
+        <li><b>6</b><i data-pawn="round" data-c="var(--violet)"></i><span class="name">Camille-Anne</span><span class="gap"></span><span class="score">240</span></li>
+      </ol>
+    </section>
+
+    <a class="press ready-press f-coral" href="telephone-question.html"><i data-icon="check"></i>Prêt</a>
+  </main>
+</div>
+</body>
+</html>

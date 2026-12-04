@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table PL6D · Mêlée</title>
+<link rel="stylesheet" href="nb.css">
+<link rel="stylesheet" href="phone.css">
+<script src="nb.js"></script>
+<style>
+.phone { overflow-y: auto; }
+@media (max-width: 520px) { .phone { height: auto; min-height: 100dvh; overflow: visible; } }
+.p-body { flex: none; gap: 18px; padding-bottom: 32px; }
+.p-head .me .name { font-size: 1.2rem; }
+
+.next { flex: none; overflow: hidden; }
+.next header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: var(--b) solid var(--edge); }
+.next header .eyebrow { font-size: .72rem; }
+.next header h1 { margin-left: auto; display: flex; align-items: center; gap: 8px; font: 800 2.4rem/.85 var(--display); font-stretch: 75%; }
+.next header h1 .ic { width: .75em; height: .75em; }
+.next p { padding: 14px 16px 16px; font: 400 1rem/1.45 var(--body); }
+
+.ready-press { height: 72px; font-size: 1.8rem; }
+
+.seats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.seat { display: flex; align-items: center; gap: 8px; min-width: 0; height: 48px; padding: 0 8px 0 10px; background: var(--paper); border: var(--b) solid var(--edge); box-shadow: 3px 3px 0 var(--shadow); }
+.seat .pawn { width: 18px; height: 25px; }
+.seat .name { font: 700 .98rem/1.1 var(--body); }
+.seat .you { flex: none; font: 700 .9rem/1 var(--body); }
+.seat.me .ic { margin-left: auto; }
+.seat.me { background: var(--saffron); color: #111; }
+.seat.me .pawn svg g { stroke: #111; }
+.seat.me .ic { width: 20px; height: 20px; }
+.seat.free { background: transparent; border-style: dashed; box-shadow: none; justify-content: center; }
+.seat .mark { margin-left: auto; flex: none; width: 22px; height: 22px; display: grid; place-items: center; background: var(--leaf); color: #111; border: 2.5px solid var(--edge); }
+.seat .mark .ic { width: 15px; height: 15px; }
+.seat .mark .ic svg { stroke-width: 4; }
+
+.code { flex: none; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 16px 20px; transform: rotate(-1.5deg); margin: 6px 6px 0; }
+.code b { font: 800 4.6rem/.85 var(--display); font-stretch: 75%; letter-spacing: .03em; }
+.code span { font: 800 1rem/1 var(--display); }
+.qr { align-self: center; width: 200px; padding: 10px; background: #fff; border: var(--b) solid var(--edge); box-shadow: 5px 5px 0 var(--shadow); }
+:root[data-theme='soir'] .qr { border-color: #111; }
+.qr svg { display: block; width: 100%; aspect-ratio: 1; }
+</style>
+</head>
+<body class="phone-page">
+<div class="phone">
+  <header class="p-head">
+    <span class="me"><i data-pawn="round" data-c="var(--g-matchsticks)"></i><span class="name">Adrien</span></span>
+    <span class="spot">Table <b>PL6D</b></span>
+    <button class="press menu-press" aria-label="Menu"><span class="dot" aria-label="Connecté"></span><i data-icon="menu"></i></button>
+  </header>
+  <main class="p-body">
+    <article class="next slab">
+      <header class="fill g-quiz"><span class="eyebrow">Tu vas jouer à</span><h1><i data-icon="circle-question-mark"></i>Quiz</h1></header>
+      <p>Quatre propositions, et tout le monde répond en même temps. La bonne rapporte 100 points, la donner tôt jusqu’à 10 de plus.</p>
+    </article>
+
+    <a class="press ready-press f-leaf" href="telephone-question.html">Prêt</a>
+
+    <ul class="seats">
+      <li class="seat me"><i data-pawn="round" data-c="var(--g-matchsticks)"></i><span class="name">Adrien</span><span class="you">(Toi)</span><i data-icon="chevron-down"></i></li>
+      <li class="seat"><i data-pawn="round" data-c="var(--leaf)"></i><span class="name">Camille-Anne</span><span class="mark" aria-label="Prêt"><i data-icon="check"></i></span></li>
+      <li class="seat"><i data-pawn="round" data-c="var(--g-quiz)"></i><span class="name">Léa</span></li>
+      <li class="seat"><i data-pawn="round" data-c="var(--coral)"></i><span class="name">Mamie Jo</span><span class="mark" aria-label="Prêt"><i data-icon="check"></i></span></li>
+      <li class="seat"><i data-pawn="round" data-c="var(--violet)"></i><span class="name">Sami</span></li>
+      <li class="seat"><i data-pawn="round" data-c="var(--saffron)"></i><span class="name">Tonton Marc</span><span class="mark" aria-label="Prêt"><i data-icon="check"></i></span></li>
+      <li class="seat free" aria-label="Place libre"><i data-pawn="empty"></i></li>
+      <li class="seat free" aria-label="Place libre"><i data-pawn="empty"></i></li>
+    </ul>
+
+    <div class="code slab fill f-saffron">
+      <b>PL6D</b>
+      <span>Tape-le pour rejoindre</span>
+      <button class="press sm"><i data-icon="copy"></i>Copier le code</button>
+    </div>
+    <div class="qr"><svg data-qr="PL6D" aria-label="QR code de la table"></svg></div>
+  </main>
+</div>
+</body>
+</html>

@@ -28,3 +28,8 @@
   X-Robots-Tag: noindex
 /wall/*
   X-Robots-Tag: noindex
+# The design comparison, a hidden page shared by hand while a redesign is decided.
+/design
+  X-Robots-Tag: noindex
+/design/*
+  X-Robots-Tag: noindex

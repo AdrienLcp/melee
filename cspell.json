@@ -10,6 +10,7 @@
     ".playwright-mcp",
     "test-results",
     "playwright-report",
+    "apps/game/public/design",
     "apps/game/public/flags",
     "apps/game/public/silhouettes",
     "apps/server/scripts/*.json",

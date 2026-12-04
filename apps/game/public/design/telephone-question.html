@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table PL6D · Mêlée</title>
+<link rel="stylesheet" href="nb.css">
+<link rel="stylesheet" href="phone.css">
+<script src="nb.js"></script>
+<style>
+.ask { padding: 14px 16px 18px; display: grid; gap: 12px; flex: none; }
+.ask .timer b { font-size: 1.5rem; }
+.ask h1 { font: 800 1.95rem/1.02 var(--display); font-stretch: 82%; letter-spacing: -.01em; text-wrap: balance; }
+.ask .eyebrow { color: var(--muted); }
+.choices { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.choice { justify-content: flex-start; gap: 18px; padding: 0 22px; font: 800 1.6rem/1 var(--display); font-stretch: 85%; text-transform: none; letter-spacing: 0; --rest: 5px; text-align: left; }
+.choice .shape { width: 28px; height: 28px; }
+</style>
+</head>
+<body class="phone-page">
+<div class="phone">
+  <header class="p-head">
+    <span class="me"><i data-pawn="round" data-c="var(--g-matchsticks)"></i><span class="figure" style="font-size:1.45rem">312</span></span>
+    <span class="spot">Manche <b>4/10</b></span>
+    <button class="press menu-press" aria-label="Menu"><span class="dot" aria-label="Connecté"></span><i data-icon="menu"></i></button>
+  </header>
+  <main class="p-body">
+    <div class="ask slab">
+      <div class="timer f-saffron" role="timer" aria-label="17 secondes">
+        <div class="clock"><i style="--left: 62%; --for: 17s"></i></div>
+        <b>17</b>
+      </div>
+      <span class="eyebrow"><i data-icon="earth"></i>Géographie</span>
+      <h1>Quel fleuve traverse le plus de pays&nbsp;?</h1>
+    </div>
+    <div class="choices">
+      <button class="press choice f-coral"><i data-shape="circle"></i><span class="name">Le Nil</span></button>
+      <button class="press choice f-saffron"><i data-shape="triangle"></i><span class="name">L’Amazone</span></button>
+      <button class="press choice f-sky"><i data-shape="square"></i><span class="name">Le Danube</span></button>
+      <button class="press choice f-leaf"><i data-shape="diamond"></i><span class="name">Le Mékong</span></button>
+    </div>
+  </main>
+</div>
+<script src="telephone-question.js"></script>
+</body>
+</html>

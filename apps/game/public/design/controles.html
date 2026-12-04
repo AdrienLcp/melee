@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrôles · Mêlée néo-brutal</title>
+<link rel="stylesheet" href="nb.css">
+<script src="nb.js"></script>
+<style>
+.page { max-width: 1240px; margin-inline: auto; padding: 44px 40px 100px; }
+.back { margin-bottom: 28px; }
+h1 { font: 800 clamp(2.6rem, 6vw, 4.6rem)/.9 var(--display); font-stretch: 75%; letter-spacing: -.03em; text-transform: uppercase; }
+h1 span { display: inline-block; background: var(--saffron); color: var(--on-fill); padding: 0 .12em; border: var(--b) solid var(--edge); box-shadow: 5px 5px 0 var(--shadow); transform: rotate(-1.5deg); }
+.lede { margin-top: 18px; max-width: 60ch; font: 700 1.05rem/1.4 var(--body); color: var(--muted); }
+.grid { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 28px; align-items: start; }
+.demo { padding: 20px 22px 24px; display: grid; gap: 18px; }
+.demo h2 { font: 800 1.35rem/1 var(--display); font-stretch: 85%; }
+.demo h2 small { display: block; margin-top: 6px; font: 700 .85rem/1.3 var(--body); color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.label { font: 800 .82rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; }
+
+/* select: a pressable trigger, a listbox that drops from it */
+.select { position: relative; width: 100%; }
+.select .trigger { width: 100%; justify-content: space-between; text-transform: none; font: 800 1.1rem/1 var(--display); font-stretch: 90%; }
+.select .trigger .ic { transition: transform .18s var(--ease); }
+.select[data-open] .trigger .ic { transform: rotate(180deg); }
+.listbox {
+  position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 12px);
+  background: var(--paper); border: var(--b) solid var(--edge); box-shadow: var(--lift) var(--lift) 0 var(--shadow);
+  opacity: 0; transform: translateY(-8px); pointer-events: none; visibility: hidden;
+  transition: opacity .16s var(--ease), transform .16s var(--ease), visibility 0s .16s;
+}
+.select[data-open] .listbox { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+.option { display: flex; align-items: center; gap: 12px; padding: 12px 14px; font: 700 1.05rem/1 var(--body); cursor: pointer; }
+.option + .option { border-top: 2px solid var(--sunk); }
+.option:hover { background: var(--sunk); }
+.option[aria-selected='true'] { background: var(--saffron); color: var(--on-fill); }
+.option .tick { margin-left: auto; opacity: 0; transform: scale(.4); transition: opacity .15s var(--ease), transform .2s var(--ease); }
+.option[aria-selected='true'] .tick { opacity: 1; transform: none; }
+.listbox .option { opacity: 0; transform: translateY(-4px); transition: opacity .14s var(--ease), transform .14s var(--ease), background-color .12s; }
+.select[data-open] .option { opacity: 1; transform: none; transition-delay: calc(var(--i) * 28ms), calc(var(--i) * 28ms), 0s; }
+.option .swatch { width: 16px; height: 16px; border: 2.5px solid var(--edge); background: var(--fill); flex: none; }
+
+/* chips */
+.chip {
+  display: inline-flex; align-items: center; gap: .45em; padding: .5em .75em; cursor: pointer;
+  font: 800 .9rem/1 var(--display); font-stretch: 90%;
+  background: var(--paper); color: var(--ink); border: var(--b) solid var(--edge); box-shadow: 3px 3px 0 var(--shadow);
+  transition: transform .12s var(--ease), box-shadow .12s var(--ease), background-color .15s;
+}
+.chip:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.chip[data-checked] { background: var(--fill, var(--saffron)); color: var(--on-fill); transform: translate(3px, 3px); box-shadow: 0 0 0 var(--shadow); }
+.chip .ic { width: 1em; height: 1em; }
+.chip .ic.check { width: 0; overflow: hidden; transition: width .15s var(--ease); }
+.chip[data-checked] .ic.check { width: 1em; }
+.chip.removable { cursor: default; background: var(--fill); color: var(--on-fill); }
+.chip.removable button { display: grid; place-items: center; width: 20px; height: 20px; margin-right: -4px; background: transparent; border: 2px solid currentColor; cursor: pointer; }
+.chip.removable button .ic { width: 12px; height: 12px; }
+.badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; background: var(--ink); color: var(--ground); font: 800 .78rem/1 var(--display); }
+
+/* switch */
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; background: none; border: 0; cursor: pointer; text-align: left; font: 700 1.05rem/1.3 var(--body); color: var(--ink); }
+.switch small { display: block; font: 700 .85rem/1.3 var(--body); color: var(--muted); }
+.track { flex: none; position: relative; width: 62px; height: 34px; background: var(--sunk); border: var(--b) solid var(--edge); box-shadow: 3px 3px 0 var(--shadow); transition: background-color .18s var(--ease); }
+.track::after { content: ''; box-sizing: border-box; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; background: var(--paper); border: var(--b) solid var(--edge); transition: transform .22s cubic-bezier(.3, 1.5, .5, 1), width .12s var(--ease); }
+.switch:active .track::after { width: 25px; }
+.switch[aria-checked='true'] .track { background: var(--leaf); }
+.switch[aria-checked='true'] .track::after { transform: translateX(28px); }
+.switch[aria-checked='true']:active .track::after { transform: translateX(23px); }
+
+/* checkbox and radio rows */
+.choice { display: flex; align-items: center; gap: 12px; padding: 4px 0; background: none; border: 0; cursor: pointer; font: 700 1.05rem/1 var(--body); color: var(--ink); text-align: left; }
+.radio { flex: none; width: 28px; height: 28px; border-radius: 50%; border: var(--b) solid var(--edge); background: var(--paper); display: grid; place-items: center; }
+.radio::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transform: scale(0); transition: transform .15s var(--ease); }
+.choice[aria-checked='true'] .radio::after { transform: scale(1); }
+.box { transition: background-color .15s var(--ease), color .15s var(--ease); }
+.box .ic, .box:not([data-checked]) .ic { visibility: visible; transform: scale(0) rotate(-20deg); transition: transform .22s cubic-bezier(.3, 1.6, .5, 1); }
+.box[data-checked] .ic { transform: none; }
+.choice:active .box, .choice:active .radio { transform: scale(.9); }
+.box, .radio { transition: transform .1s var(--ease), background-color .15s var(--ease); }
+
+/* segmented control: one block slides under the picked choice */
+.segmented { --n: 3; --at: 0; position: relative; display: flex; width: 100%; border: var(--b) solid var(--edge); box-shadow: 4px 4px 0 var(--shadow); background: var(--paper); isolation: isolate; }
+.segmented::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 0; width: calc(100% / var(--n)); background: var(--sky); transform: translateX(calc(var(--at) * 100%)); transition: transform .26s cubic-bezier(.3, 1.25, .5, 1); }
+.segmented button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4em; padding: .8em .6em; border: 0; background: transparent; cursor: pointer; font: 800 .95rem/1 var(--display); font-stretch: 85%; text-transform: uppercase; color: var(--ink); transition: color .2s var(--ease); }
+.segmented button + button { border-left: var(--b) solid var(--edge); }
+.segmented button[aria-pressed='true'] { color: var(--on-fill); }
+.segmented button:active .ic { transform: scale(.85); }
+.segmented .ic { transition: transform .1s var(--ease); }
+
+/* slider */
+.slider { display: grid; gap: 10px; }
+.slider .head { display: flex; justify-content: space-between; align-items: baseline; }
+.slider .head b { font: 800 1.5rem/1 var(--display); font-stretch: 75%; font-variant-numeric: tabular-nums; }
+input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; background: transparent; cursor: pointer; --pct: 50%; }
+input[type='range']::-webkit-slider-runnable-track { height: 16px; border: var(--b) solid var(--edge); background: linear-gradient(90deg, var(--fill, var(--coral)) var(--pct), var(--paper) var(--pct)); }
+input[type='range']::-moz-range-track { height: 10px; border: var(--b) solid var(--edge); background: linear-gradient(90deg, var(--fill, var(--coral)) var(--pct), var(--paper) var(--pct)); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 32px; margin-top: -11px; background: var(--paper); border: var(--b) solid var(--edge); box-shadow: 3px 3px 0 var(--shadow); }
+input[type='range']::-moz-range-thumb { width: 20px; height: 26px; border-radius: 0; background: var(--paper); border: var(--b) solid var(--edge); box-shadow: 3px 3px 0 var(--shadow); }
+input[type='range']::-webkit-slider-thumb { transition: transform .12s var(--ease); }
+input[type='range']:active::-webkit-slider-thumb { transform: scale(1.12); }
+input[type='range']:focus-visible { outline: var(--b) solid var(--edge); outline-offset: 4px; }
+
+/* stepper */
+.stepper { display: inline-flex; align-items: stretch; border: var(--b) solid var(--edge); box-shadow: 4px 4px 0 var(--shadow); background: var(--paper); }
+.stepper button { width: 48px; height: 48px; display: grid; place-items: center; border: 0; background: var(--saffron); color: var(--on-fill); cursor: pointer; }
+.stepper button:active { background: var(--sunk); }
+.stepper button b { font-size: 1.7rem; line-height: 1; font-stretch: 100%; transition: transform .1s var(--ease); }
+.stepper button:active b { transform: scale(.8); }
+.stepper output { display: grid; place-items: center; min-width: 76px; border-inline: var(--b) solid var(--edge); font: 800 1.6rem/1 var(--display); font-stretch: 75%; font-variant-numeric: tabular-nums; }
+
+@keyframes bump-up { from { transform: translateY(40%); opacity: 0; } }
+@keyframes bump-down { from { transform: translateY(-40%); opacity: 0; } }
+.stepper output span { display: block; }
+.stepper output[data-dir='up'] span { animation: bump-up .2s var(--ease); }
+.stepper output[data-dir='down'] span { animation: bump-down .2s var(--ease); }
+
+/* tabs: labels on one baseline, a thick bar slides under the open one, its panel slides in */
+.tabs { --at: 0; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: var(--b) solid var(--edge); }
+.tabs::after { content: ''; position: absolute; left: 0; bottom: calc(var(--b) * -1); width: calc(100% / 3); height: 7px; background: var(--ink); transform: translateX(calc(var(--at) * 100%)); transition: transform .28s cubic-bezier(.3, 1.2, .5, 1); }
+.tabs button { padding: .8em .4em 1em; background: none; border: 0; color: var(--muted); cursor: pointer; font: 800 .95rem/1 var(--display); font-stretch: 85%; text-transform: uppercase; transition: color .2s var(--ease); }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected='true'] { color: var(--ink); }
+.panels { display: grid; padding-top: 14px; overflow: hidden; }
+.panels > p { grid-area: 1 / 1; font: 700 1rem/1.4 var(--body); opacity: 0; transform: translateX(calc(var(--from, 1) * 24px)); visibility: hidden; transition: opacity .2s var(--ease), transform .26s var(--ease), visibility 0s .26s; }
+.panels > p[data-active] { opacity: 1; transform: none; visibility: visible; transition-delay: .06s, .06s, 0s; }
+
+/* fields */
+.input.error { border-color: var(--coral); box-shadow: inset 4px 4px 0 var(--sunk), 4px 4px 0 var(--coral); }
+.hint { font: 700 .85rem/1.3 var(--body); color: var(--muted); }
+.hint.error { color: var(--ink); display: flex; gap: 6px; align-items: center; }
+.hint.error::before { content: ''; width: 12px; height: 12px; background: var(--coral); border: 2px solid var(--edge); flex: none; }
+.search { position: relative; }
+.search .ic { position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 20px; height: 20px; }
+.search .input { width: 100%; padding-left: 44px; }
+.code { width: 100%; text-align: center; letter-spacing: .4em; font: 800 1.8rem/1 var(--display); text-transform: uppercase; height: 64px; }
+
+/* toast */
+.toast { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--fill); color: var(--on-fill); border: var(--b) solid var(--edge); box-shadow: 4px 4px 0 var(--shadow); font: 700 1rem/1.3 var(--body); }
+.toast .ic { width: 22px; height: 22px; }
+.toast .press { margin-left: auto; }
+.toasts { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s var(--ease); }
+.toasts[data-open] { grid-template-rows: 1fr; }
+.toasts > div { overflow: hidden; padding: 0 6px 6px 0; }
+.toasts .toast { transform: translateY(-14px) rotate(-1.5deg); opacity: 0; transition: transform .3s cubic-bezier(.3, 1.4, .5, 1), opacity .2s var(--ease); }
+.toasts[data-open] .toast { transform: none; opacity: 1; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="press sm back" href="./"><i data-icon="arrow-right" style="transform: scaleX(-1)"></i>Toutes les maquettes</a>
+  <h1>Les <span>contrôles</span></h1>
+
+  <div class="grid">
+    <section class="slab demo">
+      <h2>Boutons</h2>
+      <div class="row">
+        <button class="press f-coral">À table !</button>
+        <button class="press">Passer</button>
+        <button class="press f-leaf"><i data-icon="check"></i>Prêt</button>
+      </div>
+      <div class="row">
+        <button class="press sm f-sky"><i data-icon="skip-forward"></i>Manche suivante</button>
+        <button class="press sm" aria-disabled="true">Prendre place</button>
+        <button class="press square" aria-label="Pause"><i data-icon="pause"></i></button>
+      </div>
+    </section>
+
+    <section class="slab demo">
+      <h2>Liste déroulante</h2>
+      <div class="field">
+        <span>Jeu de la manche</span>
+        <div class="select" data-select>
+          <button class="press trigger" aria-haspopup="listbox" aria-expanded="false"><span data-value>Quiz</span><i data-icon="chevron-down"></i></button>
+          <div class="listbox" role="listbox">
+            <div class="option" style="--i: 0" role="option" aria-selected="true"><span class="swatch g-quiz"></span>Quiz<i class="tick" data-icon="check"></i></div>
+            <div class="option" style="--i: 1" role="option" aria-selected="false"><span class="swatch g-blindtest"></span>Blind test<i class="tick" data-icon="check"></i></div>
+            <div class="option" style="--i: 2" role="option" aria-selected="false"><span class="swatch g-atlas"></span>Atlas<i class="tick" data-icon="check"></i></div>
+            <div class="option" style="--i: 3" role="option" aria-selected="false"><span class="swatch g-timeline"></span>Timeline<i class="tick" data-icon="check"></i></div>
+            <div class="option" style="--i: 4" role="option" aria-selected="false"><span class="swatch g-petitbac"></span>Petit Bac<i class="tick" data-icon="check"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slab demo">
+      <h2>Puces</h2>
+      <div class="row">
+        <button class="chip g-quiz" data-toggle data-checked><i class="ic check" data-icon="check"></i>Quiz</button>
+        <button class="chip g-blindtest" data-toggle data-checked><i class="ic check" data-icon="check"></i>Blind test</button>
+        <button class="chip g-atlas" data-toggle><i class="ic check" data-icon="check"></i>Atlas</button>
+        <button class="chip g-mysteryword" data-toggle><i class="ic check" data-icon="check"></i>Mot mystère</button>
+        <button class="chip g-reflex" data-toggle><i class="ic check" data-icon="check"></i>Reflex</button>
+        <button class="chip g-blacksquare" data-toggle data-checked><i class="ic check" data-icon="check"></i>Carré noir</button>
+      </div>
+      <div class="row">
+        <span class="label">Thèmes</span>
+        <span class="chip removable f-pink">Années 80<button aria-label="Retirer"><i data-icon="x"></i></button></span>
+        <span class="chip removable f-violet">Films<button aria-label="Retirer"><i data-icon="x"></i></button></span>
+        <span class="chip">Joueurs <span class="badge">7</span></span>
+      </div>
+    </section>
+
+    <section class="slab demo">
+      <h2>Interrupteurs</h2>
+      <button class="switch" role="switch" aria-checked="true" data-switch><span>La vitesse rapporte</span><span class="track"></span></button>
+      <button class="switch" role="switch" aria-checked="false" data-switch><span>Je lance chaque manche</span><span class="track"></span></button>
+    </section>
+
+    <section class="slab demo">
+      <h2>Cases et boutons radio</h2>
+      <div class="row" style="gap: 22px">
+        <button class="choice" data-toggle data-checked><span class="box" data-checked><i data-icon="check"></i></span>Équipes</button>
+        <button class="choice" data-toggle><span class="box"><i data-icon="check"></i></span>Duels</button>
+      </div>
+      <div role="radiogroup" class="row" style="gap: 22px" data-radios>
+        <button class="choice" role="radio" aria-checked="true"><span class="radio"></span>5 manches</button>
+        <button class="choice" role="radio" aria-checked="false"><span class="radio"></span>10</button>
+        <button class="choice" role="radio" aria-checked="false"><span class="radio"></span>Sans fin</button>
+      </div>
+    </section>
+
+    <section class="slab demo">
+      <h2>Contrôle segmenté</h2>
+      <div class="field">
+        <span>Mode de réponse</span>
+        <div class="segmented" data-segmented>
+          <button aria-pressed="true"><i data-icon="grid-3x3"></i>Choix</button>
+          <button aria-pressed="false"><i data-icon="case-sensitive"></i>Tapé</button>
+          <button aria-pressed="false"><i data-icon="bell-ring"></i>Buzzer</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="slab demo">
+      <h2>Curseurs et compteur</h2>
+      <label class="slider"><span class="head"><span class="label">Volume de la salle</span><b data-out>0 %</b></span><input type="range" min="0" max="100" value="0" data-range></label>
+      <label class="slider" style="--fill: var(--sky)"><span class="head"><span class="label">Temps pour répondre</span><b data-out data-unit=" s">20 s</b></span><input type="range" min="5" max="60" value="20" data-range></label>
+      <div class="row" style="justify-content: space-between">
+        <span class="label">Manches par jeu</span>
+        <div class="stepper" data-stepper><button aria-label="Moins"><b class="figure">−</b></button><output><span>4</span></output><button aria-label="Plus"><b class="figure">+</b></button></div>
+      </div>
+    </section>
+
+    <section class="slab demo">
+      <h2>Onglets</h2>
+      <div>
+        <div class="tabs" role="tablist" data-tabs>
+          <button role="tab" aria-selected="true">Jeu</button>
+          <button role="tab" aria-selected="false">Règles</button>
+          <button role="tab" aria-selected="false">Déroulé</button>
+        </div>
+        <div class="panels" data-panels><p data-active>Quiz, dix manches, quatre réponses au choix.</p><p>Le plus rapide à trouver gagne le plus de points.</p><p>Quiz, Blind test, Atlas, puis on recommence.</p></div>
+      </div>
+    </section>
+
+    <section class="slab demo">
+      <h2>Champs</h2>
+      <label class="field"><span>Code de la salle</span><input class="input code" value="HDWD" maxlength="4"></label>
+      <label class="field"><span>On t’appelle comment ?</span><input class="input error" value="Camille-Anne"><span class="hint error">Ce nom est déjà pris dans la salle.</span></label>
+      <div class="search"><i data-icon="telescope"></i><input class="input" placeholder="Chercher un pays"></div>
+    </section>
+
+    <section class="slab demo">
+      <h2>Messages</h2>
+      <button class="press sm" data-copy style="justify-self: start"><i data-icon="link"></i>Copier le lien</button>
+      <div class="toasts" data-toast><div><div class="toast f-leaf"><i data-icon="check"></i>Lien copié</div></div></div>
+      <div class="toast f-saffron"><i data-icon="pause"></i>Partie en pause<button class="press sm">Reprendre</button></div>
+      <div class="timer" style="--fill: var(--coral)"><div class="clock"><i style="--left: 70%; --for: 20s"></i></div><b>14</b></div>
+    </section>
+  </div>
+</div>
+<script src="controles.js"></script>
+</body>
+</html>

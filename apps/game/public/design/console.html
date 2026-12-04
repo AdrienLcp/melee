@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table HDWD · Mêlée</title>
+<link rel="stylesheet" href="nb.css">
+<link rel="stylesheet" href="console.css">
+<script src="nb.js"></script>
+<style>
+.main { grid-template-columns: 360px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+
+.invite { grid-row: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 30px; min-height: 0; padding-top: 18px; }
+.code { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 20px 22px; transform: rotate(-2deg); }
+.code b { font: 800 7.4rem/.82 var(--display); font-stretch: 75%; letter-spacing: .03em; }
+.code span { font: 800 1.15rem/1 var(--display); font-stretch: 90%; }
+.qr { width: 100%; padding: 14px; background: #fff; border: var(--b) solid var(--edge); box-shadow: var(--lift) var(--lift) 0 var(--shadow); }
+:root[data-theme='soir'] .qr { border-color: #111; outline: var(--b) solid var(--edge); outline-offset: 0; }
+.qr svg { display: block; width: 100%; aspect-ratio: 1; }
+.scan { display: grid; justify-items: center; gap: 8px; margin-top: -8px; }
+.scan b { font: 800 1.35rem/1 var(--display); font-stretch: 85%; }
+.scan small { font: 700 .95rem/1 var(--body); color: var(--muted); }
+.scan .press { margin-top: 4px; }
+
+.count { font-size: .95rem; }
+.seats { grid-column: 2; }
+
+.seat-me { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: '. start' 'field take' 'note .'; gap: 14px 18px; align-items: end; justify-self: end; width: 620px; }
+.seat-me .start { grid-area: start; justify-self: end; margin-bottom: 18px; }
+.seat-me .field { grid-area: field; }
+.seat-me .take { grid-area: take; height: 52px; font-size: 1.15rem; }
+.seat-me .note { grid-area: note; color: var(--muted); font-size: .92rem; }
+</style>
+</head>
+<body class="console">
+<div class="stage">
+  <main class="main">
+    <section class="invite">
+      <div class="code slab fill f-saffron">
+        <b>HDWD</b>
+        <span>Tape-le pour rejoindre</span>
+        <button class="press sm"><i data-icon="copy"></i>Copier le code</button>
+      </div>
+      <div class="qr"><svg data-qr="HDWD" aria-label="QR code de la table"></svg></div>
+      <div class="scan">
+        <b>Scanne pour jouer</b>
+        <small>melee.adrienlcp.com/play/HDWD</small>
+        <button class="press sm"><i data-icon="link"></i>Copier le lien</button>
+      </div>
+    </section>
+
+    <div class="headline" style="grid-column:2">
+      <span class="eyebrow count"><i data-icon="users"></i>7 joueurs</span>
+      <button class="press menu"><span class="dot" aria-label="Connecté"></span>Menu</button>
+    </div>
+
+    <ul class="seats">
+      <li class="seat"><i data-pawn="round" data-c="var(--violet)"></i><span class="name">Camille-Anne</span></li>
+      <li class="seat"><i data-pawn="round" data-c="var(--g-matchsticks)"></i><span class="name">Grand-père Henri</span></li>
+      <li class="seat"><i data-pawn="round" data-c="var(--pink)"></i><span class="name">Juliette</span></li>
+      <li class="seat"><i data-pawn="round" data-c="var(--g-quiz)"></i><span class="name">Léa</span></li>
+      <li class="seat"><i data-pawn="round" data-c="var(--coral)"></i><span class="name">Mamie Jo</span></li>
+      <li class="seat"><i data-pawn="round" data-c="var(--leaf)"></i><span class="name">Sami</span></li>
+      <li class="seat"><i data-pawn="round" data-c="var(--saffron)"></i><span class="name">Tonton Marc</span></li>
+      <li class="seat free" aria-label="Place libre"><i data-pawn="empty"></i></li>
+    </ul>
+
+    <form class="seat-me" onsubmit="return false">
+      <a class="press xl f-coral start" href="console-manche.html">À table !</a>
+      <label class="field"><span>On t’appelle comment ?</span><input class="input" autocomplete="off"></label>
+      <button class="press take" aria-disabled="true">Prendre place</button>
+      <p class="note">Tu ne verras plus la réponse avant les autres.</p>
+    </form>
+  </main>
+
+  <nav class="rail" aria-label="Réglages de la table">
+    <button class="press square fold" aria-label="Ouvrir le panneau" title="Ouvrir le panneau"><i data-icon="panel-right-open"></i></button>
+    <button class="tab" role="tab"><i class="pips" data-icon="dice-5"></i>Jeu</button>
+    <button class="tab" role="tab"><i data-icon="panels-top-left"></i>Règles</button>
+    <button class="tab" role="tab"><i data-icon="list-ordered"></i>Déroulé</button>
+    <button class="tab" role="tab"><i data-icon="users"></i>Joueurs<span class="badge">7</span></button>
+    <button class="press square swap" aria-label="Changer de côté" title="Changer de côté"><i data-icon="arrow-left-right"></i></button>
+  </nav>
+</div>
+</body>
+</html>

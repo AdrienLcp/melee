@@ -1,0 +1,35 @@
+/* the host console: a 16:9 screen that never scrolls in these mockups */
+body.console { height: 100dvh; overflow: hidden; }
+.stage { height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) 100px; }
+.main { min-height: 0; padding: 32px 40px 36px; display: grid; gap: 22px 48px; }
+
+/* the right rail */
+.rail { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 18px 12px; background: var(--paper); border-left: var(--b) solid var(--edge); }
+.rail .fold { align-self: center; margin-bottom: 14px; width: 48px; height: 48px; }
+.tab {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px 10px;
+  background: transparent; color: var(--ink); border: var(--b) solid transparent; cursor: pointer;
+  font: 800 .78rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em;
+}
+.tab .ic { width: 28px; height: 28px; }
+.tab:hover { border-color: var(--edge); }
+.tab[aria-selected='true'] { background: var(--saffron); color: #111; border-color: var(--edge); box-shadow: 4px 4px 0 var(--shadow); }
+.tab .badge { position: absolute; top: 2px; right: 6px; min-width: 22px; height: 22px; display: grid; place-items: center; padding: 0 4px; background: var(--coral); color: #111; border: 2.5px solid var(--edge); font: 800 .78rem/1 var(--display); }
+.rail .swap { margin-top: auto; align-self: center; width: 48px; height: 48px; }
+
+/* top line of the main area */
+.headline { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.headline .menu { margin-left: auto; }
+.press.menu { height: 48px; gap: 10px; }
+
+/* seats */
+.seats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 18px; align-content: start; }
+.seat { display: flex; align-items: center; gap: 14px; min-width: 0; height: 68px; padding: 0 18px; background: var(--paper); color: var(--ink); border: var(--b) solid var(--edge); box-shadow: 4px 4px 0 var(--shadow); }
+.seat .pawn { width: 26px; height: 36px; }
+.seat .name { font: 700 1.3rem/1.1 var(--body); }
+.seat.free { background: transparent; border-style: dashed; box-shadow: none; justify-content: center; }
+.seat .mark { margin-left: auto; flex: none; width: 30px; height: 30px; display: grid; place-items: center; background: var(--leaf); color: #111; border: 2.5px solid var(--edge); }
+.seat .mark .ic { width: 20px; height: 20px; }
+.seat .mark .ic svg { stroke-width: 3.5; }
+.seat .mark.waiting { background: transparent; color: var(--muted); border-style: dashed; }
+.seat .mark.waiting .ic svg { stroke-width: 2.5; }
