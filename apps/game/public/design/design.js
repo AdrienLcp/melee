@@ -2,8 +2,8 @@
   const SCREENS = [
     { file: 'accueil', name: 'Accueil', current: true },
     { file: 'console', name: 'Salle', current: true },
-    { file: 'console-manche', name: 'Manche' },
-    { file: 'final', name: 'Classement' },
+    { file: 'console-manche', name: 'Manche', current: true },
+    { file: 'final', name: 'Classement', current: true },
     { file: 'telephone-salle', name: 'Téléphone', current: true, phone: true },
     { file: 'telephone-question', name: 'Question', current: true, phone: true },
     { file: 'telephone-resultat', name: 'Résultat', current: true, phone: true },
