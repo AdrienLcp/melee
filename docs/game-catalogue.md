@@ -102,7 +102,6 @@ team on the player model and a turn owner.
 | **Animal calls** — a sound, which animal                                                                                                                                                                                  | Buzz-first, a quiz rubric                  | A question carrying a clip, played on the speaker screen as the blind test plays its track; recordings under a free licence (Commons, and the open archives of birdsong). The reverse — a name, four calls — is dropped: four clips in turn is a minute of listening for one question                                                                                                                                                                                                                                            | two sessions                                                                    |
 | **Pick the picture** — a name, four pictures                                                                                                                                                                              | Everyone at once, a quiz answer shape      | The reverse of every picture rubric at once: a `choice` whose candidates are pictures — a country to its flag or its outline, an animal to its photo, a meaning to its sign. One seam serving four rubrics, so it is built once and never per rubric                                                                                                                                                                                                                                                                             | a session, after the first picture rubric                                       |
 | **Logos** — a logo partly hidden, which brand; or a brand, four logos                                                                                                                                                     | Buzz-first, a quiz rubric                  | Rights, before anything. A logo is a trademark and often a copyrighted drawing; Melee would host and hand out the files, and a cropped or altered logo is the use brand owners object to most. A plain lettered logo is public domain on Commons for copyright and still a trademark                                                                                                                                                                                                                                             | **parked** — not clearly allowed                                                |
-| **Territory** (_Territoire_) — one grid, each side spreading its colour over free land and its neighbours — stage [80](plans/80-territory.md)                                                                             | Shared board, real time                    | A board every screen holds and every press changes: claims applied on arrival, the board whole on Lights' tick, ink counted by the server; a piece cut off goes to whoever cut it                                                                                                                                                                                                                                                                                                                                                | to do, three sessions; the first trial game                                     |
 | **Puzzles** (_Casse-tête_) — solo puzzles, three boards a round: sliding blocks first, then pipes, tiling, one stroke, links, sliding tiles — stage [81](plans/81-puzzles.md)                                             | Everyone at once                           | A generator and a solver in core for each puzzle, a move checked by the server, a board unfinished at the bell paid by the way covered; Matchsticks would join the card                                                                                                                                                                                                                                                                                                                                                          | to do, after 80                                                                 |
 | **To scale** (_À l'échelle_) — two silhouettes, one resized by hand until it is to scale with the other                                                                                                                   | Everyone at once, a format of the estimate | The estimate's question answered by eye: a size set by a handle, a pinch on a touch screen and keys elsewhere, paid by its own ratio to the truth; silhouettes drawn by hand, one height or length each; pairs kept within about one to fifteen, or a view that zooms, since a giraffe to scale beside the Eiffel tower is six pixels                                                                                                                                                                                            | a session, and the drawings                                                     |
 | **The rush** (_La ruée_) — a pot climbs and each seat takes it with one press; the last seat in gets nothing, nor anyone still in when it bursts                                                                          | Buzz-first, paid by the others             | Nothing but the buzz's stamped order and a burst the server alone knows                                                                                                                                                                                                                                                                                                                                                                                                                                                          | a session                                                                       |
@@ -139,7 +138,7 @@ something else (see _An answer mode is not a game_).
 
 Asked by Adrien on 02/12/2026: nearly every game here is each seat alone
 against the server, as fast as it can, and the buzz is the one press that
-changes somebody else's round. The rows from _Territory_ to _Pairs brawl_
+changes somebody else's round. The rows from _Puzzles_ to _Pairs brawl_
 above are the answer, and three rules came with them.
 
 **Real time is a press, never a steer.** A phone on Wi-Fi is fifty to a
@@ -159,12 +158,34 @@ capped game builds that warning, and none is built before it.
 **A new game is tried on staging before production.** Adrien's plan for this
 list: one special evening on staging holding only the new games, played with
 friends; production gets the ones that worked, and the evening is deleted
-then. The switch, the evening and how a game is promoted or deleted are stage
-[80](plans/80-territory.md), step 1.
+then. The first game of this list to be built builds the switch, as its
+first step:
 
-The order is 80, then 81. After them the planning session ranked the rest by
-the fun expected at a table — to scale, the rush, trails — and Adrien has
-not ranked them.
+- `trialGames` beside `shelvedGames` (`packages/protocol/src/game.ts:87`):
+  kinds that are served and drawn, with no card, no front door and no
+  place in any other ready-made line-up.
+- A Worker variable, `TRIAL_GAMES`, `"true"` on staging alone
+  (`apps/server/wrangler.jsonc:105`, `apps/server/src/env.ts`), as
+  `INDEXABLE` is. Both Workers are built by one config, so the switch is
+  read at run time and never at build time.
+- With the switch off the server refuses a trial kind wherever one can
+  arrive: the create-room request (`http.ts:41-48`, today the only guard)
+  and `host.updateSettings`, in `settings.game` and in `lineUp` (today any
+  kind passes, `room.ts:328`).
+- The browser learns it from the server: one boolean on the health
+  response (`http.ts:161-167`), which the app already reads.
+- One ready-made line-up, `trial` — _Banc d'essai_ — holding every trial
+  game and nothing else (`core/room/ready-made-line-ups.ts`), listed on
+  the home page and in the console only when the server says so.
+- **Promoting a game is one commit**: out of `trialGames`, into
+  `shelvedGames` and `shelfCards`, with its card, its front door, its
+  place in the ready-made evenings, `CLAUDE.md` and the glossary. **A game
+  that did not work is deleted** — code, strings, tests and docs. When
+  `trialGames` is empty the line-up, the variable and the list go too.
+
+Puzzles is planned (stage 81); the planning session ranked the rest by the
+fun expected at a table — the rush, to scale, trails — and Adrien has not
+ranked them.
 
 ## The quiz, costed — and it needs no database
 

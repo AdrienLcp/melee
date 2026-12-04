@@ -1,6 +1,6 @@
 # 81 — Puzzles
 
-**To do** — planned 02/12/2026, after [80](80-territory.md). The cut into
+**To do** — planned 02/12/2026. The cut into
 steps is owed by the session that starts it.
 
 _Casse-tête_: solo puzzles everyone solves on their own screen, the same for
@@ -8,7 +8,8 @@ all, the fastest paid most. Asked by Adrien on 02/12/2026 — sliding blocks
 first, « des briques à décaler dans le sens de leur longueur pour laisser
 passer une brique mise en valeur par une porte », and « les variants
 pourraient être des casse-tête différents ». A trial game
-([80](80-territory.md), step 1).
+([game-catalogue.md](../game-catalogue.md), _Games that act on each
+other_, the trial switch).
 
 ## Rules, as proposed to Adrien and liked
 
