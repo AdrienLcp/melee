@@ -141,6 +141,7 @@ import {
   previewUrlSchema,
   trackIdentitySchema
 } from './track'
+import { trailsRoundContentSchema } from './trails'
 
 export const MAX_PLAYERS_PER_ROOM = 24
 
@@ -173,7 +174,8 @@ export const answerModes = [
   'match',
   'tap',
   'solve',
-  'size'
+  'size',
+  'steer'
 ] as const
 
 /**
@@ -239,7 +241,8 @@ export const modeSettingsSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('match') }),
   z.object({ kind: z.literal('tap') }),
   z.object({ kind: z.literal('solve') }),
-  z.object({ kind: z.literal('size') })
+  z.object({ kind: z.literal('size') }),
+  z.object({ kind: z.literal('steer') })
 ])
 
 /** The longest evening a room may be set to, in rounds. */
@@ -477,6 +480,7 @@ export const DEFAULT_MODE_SETTINGS: Record<AnswerMode, ModeSettings> = {
   size: { kind: 'size' },
   solve: { kind: 'solve' },
   spoken: { kind: 'spoken' },
+  steer: { kind: 'steer' },
   tap: { kind: 'tap' },
   typed: { kind: 'typed' },
   vote: { kind: 'vote' },
@@ -1011,7 +1015,8 @@ export const roundContentSchema = z.discriminatedUnion('kind', [
   lightsRoundContentSchema,
   rushRoundContentSchema,
   puzzlesRoundContentSchema,
-  scaleRoundContentSchema
+  scaleRoundContentSchema,
+  trailsRoundContentSchema
 ])
 
 /**
@@ -1387,7 +1392,9 @@ export const hostRoundContentSchema = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('scale'),
     ratio: z.number().positive().nullable()
-  })
+  }),
+  /** Nothing: a board of lines has no answer, and every screen draws the same one. */
+  z.object({ kind: z.literal('trails') })
 ])
 
 /**
@@ -1513,7 +1520,8 @@ export const wallRoundContentSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('lights') }),
   z.object({ kind: z.literal('rush') }),
   z.object({ kind: z.literal('puzzles') }),
-  z.object({ kind: z.literal('scale') })
+  z.object({ kind: z.literal('scale') }),
+  z.object({ kind: z.literal('trails') })
 ])
 
 export const wallRoomViewSchema = baseRoomViewSchema.extend({

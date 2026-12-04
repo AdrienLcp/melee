@@ -76,7 +76,9 @@ export const GAME_NOTES = {
   thinkalike:
     'Puts up a prompt — a red fruit, something you find in a fridge — that every player answers with one word on their own screen; each is paid by how many of the others wrote the same, and the host may merge two answers the table calls one.',
   timeline:
-    'Deals five dated events that every player puts in order on their own screen; the years are held back until the reveal.'
+    'Deals five dated events that every player puts in order on their own screen; the years are held back until the reveal.',
+  trails:
+    'On trial, served on staging alone: every player steers a line that never stops on one board, left or right; touching a line or the edge is out, and the last line on the board wins. Paid by the moves each line lasted; past eight players the room plays in waves of eight.'
 } as const satisfies Record<GameKind, string>
 
 /**
@@ -120,5 +122,7 @@ export const SETTING_NOTES = {
     '`showMs` is how long the colour stays up; `roundDurationMs` is the time to rebuild it once it has hidden, the showing not counted.',
   thinkalike:
     '`language` is the wording every prompt is dealt in, whatever each screen speaks: the table matches words, so it writes in one language.',
-  timeline: HOME_COUNTRY_NOTE
+  timeline: HOME_COUNTRY_NOTE,
+  trails:
+    'Nothing to set: a board runs until one line is left, ninety seconds at most.'
 } as const satisfies Record<GameKind, string | null>

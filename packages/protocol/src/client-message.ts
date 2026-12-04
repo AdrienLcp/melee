@@ -61,6 +61,7 @@ import {
 } from './team'
 import { thinkAlikeAnswerSchema } from './think-alike'
 import { timelineOrderSchema } from './timeline'
+import { trailsSideSchema } from './trails'
 
 /**
  * `wall` is the room's own screen: it shows the game to everyone and holds no
@@ -486,6 +487,19 @@ export const slidePuzzleMessageSchema = z.object({
   move: slidingMoveSchema,
   roundId: roundIdSchema,
   type: z.literal('puzzles.slide')
+})
+
+/**
+ * A turn on a trails board: left or right, and nothing else — no step and no
+ * timestamp. The server reads which move is next on its own clock and files
+ * the turn on the move after it, so every screen hears of it a step before
+ * the line turns. In the game's namespace: a turn is no answer, and a seat
+ * sends a few a second.
+ */
+export const turnTrailsMessageSchema = z.object({
+  roundId: roundIdSchema,
+  side: trailsSideSchema,
+  type: z.literal('trails.turn')
 })
 
 export const updateSettingsMessageSchema = z.object({
@@ -1007,7 +1021,8 @@ export const playerClientMessageSchema = z.discriminatedUnion('type', [
   votePetitBacMessageSchema,
   finishPetitBacVoteMessageSchema,
   tapLightsMessageSchema,
-  slidePuzzleMessageSchema
+  slidePuzzleMessageSchema,
+  turnTrailsMessageSchema
 ])
 
 /**
@@ -1042,6 +1057,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   finishPetitBacVoteMessageSchema,
   tapLightsMessageSchema,
   slidePuzzleMessageSchema,
+  turnTrailsMessageSchema,
   updateSettingsMessageSchema,
   setDecksMessageSchema,
   setOwnLinesMessageSchema,
@@ -1171,5 +1187,6 @@ export const FLOOR_MESSAGE_TYPES = new Set<ClientMessageType>([
   'petitbac.vote',
   'petitbac.doneVoting',
   'lights.tap',
-  'puzzles.slide'
+  'puzzles.slide',
+  'trails.turn'
 ])

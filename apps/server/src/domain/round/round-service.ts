@@ -142,6 +142,11 @@ import { gradeColour, isColourShown } from '@/domain/round/swatch-round'
 import { payThinkAlike } from '@/domain/round/think-alike-round'
 import { gradeOrder } from '@/domain/round/timeline-round'
 import { drawChoices } from '@/domain/round/track-pool'
+import {
+  payTrails,
+  trailsOpenPhaseMs,
+  trailsSeatIds
+} from '@/domain/round/trails-round'
 
 export type VerdictRejection = Extract<
   ProtocolErrorCode,
@@ -338,6 +343,14 @@ const rosterOf = (room: Room, round: Round): Round['openedWithPlayerIds'] => {
     return new Set(
       round.duel.seatIds.filter((seatId) => room.players.has(seatId))
     )
+  }
+
+  // A trails board holds the duel or the wave whose turn it is; the others
+  // watch it, as a duel's room does.
+  const onTheBoard = trailsSeatIds(round)
+
+  if (onTheBoard !== null) {
+    return new Set([...onTheBoard].filter((seatId) => room.players.has(seatId)))
   }
 
   return playingSeatIds(room)
@@ -1203,6 +1216,11 @@ export const everyoneIsDone = (room: Room, now: number): boolean => {
 
   // Nobody is ever done chasing lights: the window is the round.
   if (round.content.kind === 'lights') {
+    return false
+  }
+
+  // Nor steering a line: the board's end step is the round.
+  if (round.content.kind === 'trails') {
     return false
   }
 
@@ -2367,6 +2385,13 @@ export const closeRound = (room: Room, now: number): void => {
     return
   }
 
+  if (round.content.kind === 'trails') {
+    payTrails({ elapsedMs: elapsedRoundMs(round, now), room })
+    revealRound(room, now)
+
+    return
+  }
+
   if (round.content.kind === 'lights') {
     payLights(room)
     revealRound(room, now)
@@ -2558,6 +2583,10 @@ const openPhaseDurationMs = (room: Room): number | null => {
     // The burst: a round no take ended runs to it and no further.
     case 'rush':
       return rushOpenPhaseMs(round.content)
+    // The step the board ends on with the turns filed so far, worked out
+    // again on every turn: the round needs no tick a step.
+    case 'trails':
+      return trailsOpenPhaseMs(round.content)
     // The open clue's window: its end opens the next clue rather than closing
     // the round, save on the last.
     case 'fiveclues':

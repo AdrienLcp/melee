@@ -20,7 +20,8 @@ const FAMILY_OF: Partial<Record<GameKind, GameFamily>> = {
   mysteryword: 'wordSheets',
   petitbac: 'wordSheets',
   reflex: 'clockRaces',
-  rush: 'clockRaces'
+  rush: 'clockRaces',
+  trails: 'clockRaces'
 }
 
 type SpacingKey = GameKind | GameFamily

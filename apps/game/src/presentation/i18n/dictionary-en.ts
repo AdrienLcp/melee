@@ -1102,6 +1102,7 @@ export const EN_DICTIONARY = defineDictionary({
       size: 'Resize to scale',
       solve: 'Solve the puzzles',
       spoken: 'Team by team',
+      steer: 'Steer your line',
       tap: 'Hit the lights',
       typed: 'Type it',
       vote: 'Vote for someone',
@@ -3291,6 +3292,34 @@ export const EN_DICTIONARY = defineDictionary({
     scoring:
       'Five events to put in order, earliest first. All of them right is 100 points, one pair the wrong way round 67, two pairs 33.',
     tagline: 'Five events. Which came first?'
+  },
+  trails: {
+    board: 'The track',
+    cause: {
+      edge: 'The edge',
+      head: 'Head-on',
+      trail: 'Hit'
+    },
+    hint: 'The left and right arrow keys turn too.',
+    lasted: '{seconds} s',
+    left: 'Left',
+    name: 'Trails',
+    onTrack: 'on the track',
+    onTrackCount: '{count:number} on the track',
+    outTitle: 'Your line has stopped',
+    right: 'Right',
+    rule: 'Your line moves on its own. Turn left or right to touch neither a line nor the edge: the last one on the track wins.',
+    scoring:
+      'Everyone is paid by how long they lasted: 100 points for the last one on the track, half as much for lasting half as long.',
+    tableRule: 'Everyone steers their line on their own screen.',
+    turnLeft: 'Turn left',
+    turnRight: 'Turn right',
+    watching: 'Your wave plays another round: watch the race.',
+    wave: 'Wave {index:number} of {count:number}',
+    waves:
+      '{seats:number} in the room: eight lines at most a round, everyone in turn.',
+    winner: 'Last on the track',
+    youLasted: 'You lasted {seconds} s'
   },
   wall: {
     arriving: 'The table is on its way…',

@@ -59,6 +59,7 @@ import { scaleContentView } from '@/domain/round/scale-round'
 import { answerGroupsFor, blankPlayerIdsFor } from '@/domain/round/slate-round'
 import { hidesAtOf, isColourShown } from '@/domain/round/swatch-round'
 import { thinkAlikeContentView } from '@/domain/round/think-alike-round'
+import { trailsContentView } from '@/domain/round/trails-round'
 
 import { isRoundJudgedByConsole, playingSeatIds } from './console-seat'
 import type { AtlasRoundTarget, PlayerAttempts, Room, Round } from './room'
@@ -297,7 +298,8 @@ const toHostContent = ({
     content.kind === 'thinkalike' ||
     content.kind === 'lights' ||
     content.kind === 'rush' ||
-    content.kind === 'puzzles'
+    content.kind === 'puzzles' ||
+    content.kind === 'trails'
   ) {
     return { kind: content.kind }
   }
@@ -789,6 +791,10 @@ const toContentView = ({
       leans: round.leans,
       youId
     })
+  }
+
+  if (content.kind === 'trails') {
+    return trailsContentView({ content, now, round })
   }
 
   if (content.kind === 'scale') {

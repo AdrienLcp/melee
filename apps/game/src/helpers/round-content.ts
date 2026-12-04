@@ -199,6 +199,7 @@ export const holdsTheAnswer = (content: HostRoundContent): boolean => {
     case 'reflex':
     case 'rush':
     case 'slate':
+    case 'trails':
     case 'atlas':
     case 'swatch':
     case 'mostlikely':

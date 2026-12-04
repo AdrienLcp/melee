@@ -125,6 +125,7 @@ export const candidatesIn = ({
     case 'rush':
     case 'scale':
     case 'slate':
+    case 'trails':
     case 'swatch':
     case 'timeline':
       return []

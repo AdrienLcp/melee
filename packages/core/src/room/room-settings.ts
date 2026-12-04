@@ -70,7 +70,9 @@ const DEFAULT_ROUND_COUNT: Record<GameKind, number> = {
   /** A prompt is twenty seconds of writing and a reveal to cheer, so ten of them are a short game. */
   thinkalike: 10,
   /** Five events a round, so eight rounds deal forty and leave the bank plenty. */
-  timeline: 8
+  timeline: 8,
+  /** A board lasts a minute at most, and six rounds give two and three waves the same count. */
+  trails: 6
 }
 
 /**
@@ -208,7 +210,8 @@ const DEFAULT_HOLD_MS: Record<GameKind, RoomSettings['autoAdvanceMs']> = {
   slate: null,
   swatch: null,
   thinkalike: null,
-  timeline: null
+  timeline: null,
+  trails: null
 }
 
 /** What a game answers before anybody has told it otherwise. */

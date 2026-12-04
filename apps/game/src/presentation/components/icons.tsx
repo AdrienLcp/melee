@@ -65,6 +65,7 @@ import {
   Shuffle,
   SlidersHorizontal,
   SpellCheck,
+  Spline,
   Square,
   SquarePlus,
   Star,
@@ -176,7 +177,8 @@ const GAME_GLYPHS = {
   slate: PencilLine,
   swatch: Palette,
   thinkalike: Brain,
-  timeline: RotateCcwClock
+  timeline: RotateCcwClock,
+  trails: Spline
 } as const satisfies Record<GameKind, LucideIcon>
 
 type GameIconProps = {

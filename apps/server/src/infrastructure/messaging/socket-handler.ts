@@ -137,6 +137,7 @@ import {
   type ThinkAlikeRejection
 } from '@/domain/round/think-alike-round'
 import { discardPoolIfStale } from '@/domain/round/track-pool'
+import { registerTrailsTurn } from '@/domain/round/trails-round'
 import { env } from '@/env'
 import { nowMs } from '@/infrastructure/clock'
 import { newDeckId, newPlayerId } from '@/infrastructure/ids'
@@ -810,6 +811,10 @@ const dispatch = ({
     }
     case 'lights.tap': {
       tapLight(message, active, outbound, engine)
+      break
+    }
+    case 'trails.turn': {
+      turnTrails(message, active, outbound, engine)
       break
     }
     case 'puzzles.slide': {
@@ -1748,6 +1753,54 @@ const tapLight = (
   }
 
   if (tapped.data.armsPublish) {
+    commitRoom(engine)
+  }
+}
+
+/**
+ * A turn is filed on the move after the next one and kept; every screen is
+ * sent the board on the publish tick it arms, a step before the line turns.
+ * Every filed turn moves the round's end, so the room is committed for its
+ * deadline even when the tick is already armed.
+ */
+const turnTrails = (
+  message: Extract<ClientMessage, { type: 'trails.turn' }>,
+  active: Connection,
+  outbound: Outbound,
+  engine: RoomEngine
+): void => {
+  if (active.playerId === null) {
+    sendError(outbound, {
+      code: 'invalid_message',
+      fatal: false,
+      message: 'Only a seated player steers a line'
+    })
+
+    return
+  }
+
+  const { room } = engine
+  const now = arrivalOf(engine)
+  const turned = registerTrailsTurn({
+    elapsedMs: room.round === null ? 0 : elapsedRoundMs(room.round, now),
+    now,
+    playerId: active.playerId,
+    room,
+    roundId: message.roundId,
+    side: message.side
+  })
+
+  if (turned.status === 'failure') {
+    sendError(outbound, {
+      code: turned.error,
+      fatal: false,
+      message: 'That turn was not taken'
+    })
+
+    return
+  }
+
+  if (turned.data.isFiled) {
     commitRoom(engine)
   }
 }

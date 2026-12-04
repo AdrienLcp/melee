@@ -9,6 +9,7 @@ import {
   remainingRoundMs,
   tableStartDueAt
 } from '@/domain/round/round-service'
+import { trailsPublishDueAt } from '@/domain/round/trails-round'
 
 import type { Room } from './room'
 
@@ -76,7 +77,7 @@ export const roomDeadlines = ({
   const startAt = isHostConnected && !isDrawing ? tableStartDueAt(room) : null
   const seats = seatDeadline(room)
   const presence = presenceDeadline(room)
-  const publishAt = lightsPublishDueAt(room)
+  const publishAt = lightsPublishDueAt(room) ?? trailsPublishDueAt(room)
 
   return [
     ...(round === null ? [] : [round]),

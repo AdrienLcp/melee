@@ -77,6 +77,7 @@ type ServedMode = Exclude<
   | 'match'
   | 'tap'
   | 'solve'
+  | 'steer'
 >
 
 const ATLAS_SCORING_KEYS = {
@@ -112,6 +113,7 @@ type ScoringKey = BuiltKey<
   | 'swatch.scoring'
   | 'thinkalike.scoring'
   | 'timeline.scoring'
+  | 'trails.scoring'
   | 'atlas.scoring'
   | 'atlas.scoringCapitals'
   | 'atlas.scoringCities'
@@ -202,7 +204,8 @@ export const scoringKey = ({
     answerMode === 'match' ||
     answerMode === 'tap' ||
     answerMode === 'solve' ||
-    answerMode === 'size'
+    answerMode === 'size' ||
+    answerMode === 'steer'
       ? 'choice'
       : answerMode
 
@@ -265,6 +268,8 @@ export const scoringKey = ({
       return 'rush.scoring'
     case 'scale':
       return 'scale.scoring'
+    case 'trails':
+      return 'trails.scoring'
     case 'slate':
       return 'slate.scoring'
     case 'swatch':

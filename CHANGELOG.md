@@ -8,6 +8,16 @@ one part.
 
 ### Features
 
+- `[Server]` **Sillages is served, on trial.** Every seat steers a line that
+  never stops on one board, left or right; touching a line or the edge is
+  out, and the last line on the board wins, paid by the moves each line
+  lasted over the longest. A turn carries no step: the server files it on the
+  move after the next one its clock has not played, so every screen hears of
+  it before the line turns, and the board — starts and turns alone — is played
+  by the same function on the server and every screen. The round ends on the
+  step one line is left, a deadline worked out again on every turn rather
+  than a tick a step. Past eight seats the room plays in waves of eight.
+
 - `[Game]` **À l'échelle is drawn on every screen.** On trial, so on staging
   alone. A seat drags a handle, pinches the stage or presses the arrows to
   resize the figure beside the reference, then sends it; the wall shows both

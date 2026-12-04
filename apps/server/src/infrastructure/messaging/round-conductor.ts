@@ -90,6 +90,11 @@ import {
   drawPlayableTrack,
   replacementTrackFor
 } from '@/domain/round/track-pool'
+import {
+  seatTrails,
+  settleTrailsPublish,
+  trailsContent
+} from '@/domain/round/trails-round'
 import { newRoundId } from '@/infrastructure/ids'
 import { logger } from '@/infrastructure/logging/logger'
 import {
@@ -1045,6 +1050,21 @@ const dealAndOpenRound = async (
     return
   }
 
+  if (game.kind === 'trails') {
+    openRound({
+      content: trailsContent(room),
+      id: newRoundId(),
+      now: engine.now(),
+      room,
+      startsAt: startsAtOf(engine.now())
+    })
+    seatTrails(room)
+
+    publishRoom(engine)
+
+    return
+  }
+
   if (game.kind === 'scale') {
     const pair = dealScalePair({
       figures: servedScaleFigures(),
@@ -1434,6 +1454,7 @@ const runDeadline = (
     // rather than on every tap.
     case 'publish': {
       settleLightsPublish(room)
+      settleTrailsPublish(room)
       publishRoom(engine)
 
       return

@@ -1149,6 +1149,7 @@ const PORTUGUESE = defineDictionary({
       size: 'Redimensionar à escala',
       solve: 'Resolver os quebra-cabeças',
       spoken: 'Equipa a equipa',
+      steer: 'Dirigir a linha',
       tap: 'Tocar nas luzes',
       typed: 'Escrever',
       vote: 'Votar em alguém',
@@ -3503,6 +3504,34 @@ const PORTUGUESE = defineDictionary({
     scoring:
       'Cinco acontecimentos para pôr por ordem, do mais antigo ao mais recente. Tudo certo vale 100 pontos, um par trocado 67, dois pares 33.',
     tagline: 'Cinco acontecimentos. Qual veio primeiro?'
+  },
+  trails: {
+    board: 'A pista',
+    cause: {
+      edge: 'A borda',
+      head: 'Frente a frente',
+      trail: 'Tocou'
+    },
+    hint: 'As setas esquerda e direita do teclado também viram.',
+    lasted: '{seconds} s',
+    left: 'Esquerda',
+    name: 'Rastos',
+    onTrack: 'em pista',
+    onTrackCount: '{count:number} em pista',
+    outTitle: 'A tua linha parou',
+    right: 'Direita',
+    rule: 'A tua linha avança sozinha. Vira à esquerda ou à direita para não tocares nem numa linha nem na borda: o último em pista ganha.',
+    scoring:
+      'Cada um ganha pelo tempo que aguentou: 100 pontos para o último em pista, metade para quem aguentou metade.',
+    tableRule: 'Cada um dirige a sua linha no seu ecrã.',
+    turnLeft: 'Virar à esquerda',
+    turnRight: 'Virar à direita',
+    watching: 'A tua vaga joga outra ronda: vê a corrida.',
+    wave: 'Vaga {index:number} de {count:number}',
+    waves:
+      '{seats:number} na sala: oito linhas no máximo por ronda, cada um na sua vez.',
+    winner: 'Último em pista',
+    youLasted: 'Aguentaste {seconds} s'
   },
   wall: {
     arriving: 'A mesa está a caminho…',

@@ -696,6 +696,31 @@ one is left in (`lastSeatIn`, two seats or more), who gets nothing — and
 otherwise at the burst, which is its `openPhaseDurationMs`. No judge:
 buzzer-moded like the reflex race, `isJudgedByHost` false, never `buzzed`.
 
+**Sillages publishes its turns and lets every screen play the board.** The
+round is `{ kind: 'trails', columns, rows, starts, turns, stepMs, opensAt,
+maxSteps, stoppedAt, wave }` on the public view, the same for the wall, the
+console and every seat: there is no answer, and the host and wall arms carry
+the kind alone. The board is deterministic — `playTrails`
+(`@melee/core/trails/trails-play`) plays the starts and the filed turns to any
+move, crashes included — so the server and every screen run the same function
+and no frame is sent a step. Move `k` happens at `opensAt + k × stepMs`, read
+off the round's own clock as the Lights window is, so a pause or the console
+away moves `opensAt` on. A turn is `trails.turn` with a side and **no step**:
+the server reads the next move its clock has not played and files the turn on
+the move after it (`trailsStepForPress`), behind any turn of the seat still
+waiting, two at most. That step of slack is the publish's: a filed turn arms a
+snapshot `TRAILS_PUBLISH_TICK_MS` out, so it reaches every screen before the
+line turns. A press that turns nothing — the line out, two waiting, the board
+over — is an outcome, not a refusal; a seat not on the board is refused
+`not_your_turn`. The round's `openPhaseDurationMs` is the move the board ends
+on with the turns filed so far (`trailsEndStep`: one line left, none on a board
+of one, or `maxSteps`), worked out again on every turn, plus a short hold: with
+no further turn every line runs straight into something, so the end is a
+deadline, never a tick. A room of more than eight plays in waves
+(`trailsWavesOf`), the round stamped on the wave whose turn it is as a duel is
+on its two seats. Paid as Lights is: the `count` verdict, a line's moves over
+the longest.
+
 **Casse-tête sends each seat its own board and the room which board each
 seat is on.** The public arm is `{ kind: 'puzzles', puzzle, seats, you,
 duelBoards, replay }`: `seats` lists every seat the round opened on with how
@@ -928,7 +953,7 @@ anyway, and the bursts it would have shrunk are now two or three sends.
 
 **A race is stamped on arrival.** `receiveFrame` reads the clock before
 decoding a frame (`frameArrivedAt`, read through `arrivalOf`), and a buzz, a
-reflex press, an Inner clock count, a rush take, a Lights tap, a puzzles slide, an answer and a lean are
+reflex press, an Inner clock count, a rush take, a Lights tap, a puzzles slide, a trails turn, an answer and a lean are
 stamped with that, as is a pong's `serverTime`. Measured over a full reflex
 heat, presses six milliseconds apart, the worst stamp lands 2–5 ms after the
 press was sent, the harness's own parsing included, against 8 ms before.

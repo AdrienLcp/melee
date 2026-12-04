@@ -73,7 +73,8 @@ export const gameKinds = [
   'lights',
   'rush',
   'puzzles',
-  'scale'
+  'scale',
+  'trails'
 ] as const
 
 export const gameKindSchema = z.enum(gameKinds)
@@ -132,7 +133,8 @@ export const shelvedGameSchema = z.enum(shelvedGames)
 export const trialGames = [
   'rush',
   'puzzles',
-  'scale'
+  'scale',
+  'trails'
 ] as const satisfies readonly GameKind[]
 
 /**
@@ -451,7 +453,8 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
     kind: z.literal('scale'),
     /** How long the figure stays to be resized; the round closes early once every seat has sent. */
     roundDurationMs: scaleRoundMsSchema
-  })
+  }),
+  z.object({ kind: z.literal('trails') })
 ])
 
 export type GameKind = z.infer<typeof gameKindSchema>
@@ -482,6 +485,7 @@ export type ThinkAlikeSettings = Extract<GameSettings, { kind: 'thinkalike' }>
 export type FiveCluesSettings = Extract<GameSettings, { kind: 'fiveclues' }>
 export type LightsSettings = Extract<GameSettings, { kind: 'lights' }>
 export type RushSettings = Extract<GameSettings, { kind: 'rush' }>
+export type TrailsSettings = Extract<GameSettings, { kind: 'trails' }>
 export type PuzzlesSettings = Extract<GameSettings, { kind: 'puzzles' }>
 export type ScaleSettings = Extract<GameSettings, { kind: 'scale' }>
 
@@ -508,7 +512,8 @@ export const roundDurationMsOf = (game: GameSettings | null): number | null =>
   game.kind === 'innerclock' ||
   game.kind === 'reflex' ||
   game.kind === 'rush' ||
-  game.kind === 'slate'
+  game.kind === 'slate' ||
+  game.kind === 'trails'
     ? null
     : game.kind === 'swatch'
       ? game.showMs + game.roundDurationMs
@@ -688,6 +693,8 @@ export const DEFAULT_LIGHTS_SETTINGS: LightsSettings = {
 
 export const DEFAULT_RUSH_SETTINGS: RushSettings = { kind: 'rush' }
 
+export const DEFAULT_TRAILS_SETTINGS: TrailsSettings = { kind: 'trails' }
+
 export const DEFAULT_PUZZLES_SETTINGS: PuzzlesSettings = {
   kind: 'puzzles',
   puzzles: ['slidingBlocks'],
@@ -725,5 +732,6 @@ export const DEFAULT_GAME_SETTINGS: Record<GameKind, GameSettings> = {
   slate: DEFAULT_SLATE_SETTINGS,
   swatch: DEFAULT_SWATCH_SETTINGS,
   thinkalike: DEFAULT_THINK_ALIKE_SETTINGS,
-  timeline: DEFAULT_TIMELINE_SETTINGS
+  timeline: DEFAULT_TIMELINE_SETTINGS,
+  trails: DEFAULT_TRAILS_SETTINGS
 }
