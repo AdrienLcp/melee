@@ -8,6 +8,15 @@ one part.
 
 ### Features
 
+- `[Game]` **Casse-tête is drawn on every screen.** On trial, so on staging
+  alone. A seat drags the bricks along their length, or slides them with
+  the arrows, until the red one leaves through the door; three steps beside
+  the clock say which board is in hand, a cleared board turns over to a card
+  and the next one is dealt brick by brick, and a board can be started
+  again. The wall and a seatless console show which board each seat is on —
+  never a board, a duel's two excepted — and the reveal replays the last
+  board's shortest way beside what each seat's three boards paid.
+
 - `[Server]` **A report sent from the menu reaches the owner by mail.**
   _Signaler un problème_ now mails the note, the screen's role, the game,
   the phase, the browser, the room code and the report's id, with the

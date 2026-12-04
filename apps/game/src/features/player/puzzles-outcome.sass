@@ -1,0 +1,76 @@
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  .puzzles-outcome
+    display: grid
+    gap: var(--space-s)
+    text-align: start
+
+    > .title
+      @include typography.title
+
+      font-size: var(--text-xl)
+
+    > .boards
+      display: grid
+      gap: var(--space-xs)
+      list-style: none
+      margin: 0
+      padding: 0
+
+    .board-pay
+      @include piece.shelved(var(--order))
+
+      align-items: center
+      background: var(--card-well)
+      border-radius: var(--radius-s)
+      display: grid
+      gap: var(--space-xs)
+      grid-template-columns: 2.2rem minmax(0, 1fr) auto
+      padding: var(--space-2xs) var(--space-xs)
+
+    .number
+      @include typography.score
+
+      background: var(--card-socket)
+      block-size: 2.2rem
+      border-radius: var(--radius-s)
+      color: var(--card-ink)
+      display: grid
+      font-size: var(--text-l)
+      place-items: center
+
+    [data-state='cleared'] .number
+      background: var(--good)
+      color: var(--on-primary)
+
+    .why
+      @include typography.caption
+
+      color: var(--card-muted)
+
+    .points
+      @include typography.score
+
+      font-size: var(--text-2xl)
+
+    [data-state='unopened'] .points
+      color: var(--card-muted)
+
+    > .total
+      align-items: baseline
+      border-block-start: var(--stroke-thin) solid var(--card-rule)
+      @include typography.strong
+
+      display: flex
+      justify-content: space-between
+      margin: 0
+      padding-block-start: var(--space-xs)
+
+      b
+        @include typography.score
+
+        @include typography.solid
+
+        font-size: var(--text-3xl)

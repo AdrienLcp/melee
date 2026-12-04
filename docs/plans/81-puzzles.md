@@ -1,7 +1,7 @@
 # 81 — Puzzles
 
 **In progress** — planned 02/12/2026, cut into four steps 04/12/2026.
-Step 1 done 04/12/2026.
+Steps 1 to 3 done 04/12/2026: Casse-tête plays on staging.
 
 _Casse-tête_: solo puzzles everyone solves on their own screen, the same for
 all, the fastest paid most. Asked by Adrien on 02/12/2026 — sliding blocks
@@ -118,6 +118,27 @@ puzzle is what names the shape they share.
    live boards; the reveal replaying the last board's shortest way; the
    console. Filmed, checked full at phone width. Pushed, so _Banc d'essai_
    plays it on staging.
+   **Done 04/12/2026.** One `SlidingBoard` in `presentation/components`
+   draws every board — the seat's, the duel's, the replay — and plays the
+   seat's: a brick dragged follows the finger inside the range
+   `slideRangeOf` gives it and lands on the nearest cell, and each brick is
+   also a toggle button slid a cell at a time by the arrows along its
+   length. The seat applies a slide at once and keeps every board it stood
+   on since taking this one: a server board among them is a frame behind
+   its slides in flight and is ignored, any other is a refusal and taken
+   back. _Recommencer_ sends every slide undone, last first. A clear plays
+   the marked brick out through the door under a card for 1.8 s, then the
+   next board deals in brick by brick. The wall and a seatless console list
+   a row a seat with its three steps, ranked by boards cleared, a seat done
+   with all three printed as a card; a duel shows both live boards. The
+   reveal replays the last board by its shortest way, a move every 0.9 s,
+   beside each seat's three boards scaled to what the round paid before the
+   clock (`boardPaysOf`), so they add up to the figure printed beside them;
+   past eight seats the list goes to two columns and its steps lose their
+   figures. The seat's reveal lists its three boards the same way. Checked
+   at 8 and 24 seats with long names, the phone dragging every move for
+   real; the clear, the deal and the reveal filmed. **Not driven**: a duel
+   and a seated console's own boards, which reuse the same pieces.
 4. **Pipes**, then each puzzle after it, a step each: its board, move,
    generator and solver in a directory of its own, then its screen. Pipes
    names what the puzzles share, and only then.

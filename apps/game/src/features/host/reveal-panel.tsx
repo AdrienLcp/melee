@@ -11,6 +11,7 @@ import { answerPointsOf } from '@melee/core/board/answer-points'
 import { roundPlacingOf } from '@melee/core/scoring/scoreboard'
 
 import { LightsRanking } from '@/features/host/lights-ranking'
+import { PuzzlesReveal } from '@/features/host/puzzles-reveal'
 import { RushReveal } from '@/features/host/rush-reveal'
 import { answerFitting } from '@/helpers/answer-fitting'
 import {
@@ -28,6 +29,7 @@ import {
   mostLikelyContent,
   mysteryWordContent,
   petitBacContent,
+  puzzlesContent,
   quizContent,
   reflexContent,
   revealedInOrder,
@@ -606,6 +608,21 @@ export const RevealPanel: React.FC<RevealPanelProps> = ({
           youId={youId}
         />
         <LightsRanking players={players} round={round} />
+      </section>
+    )
+  }
+
+  // The last board's way out, replayed, beside what each seat's boards paid.
+  if (puzzlesContent(round) !== null) {
+    return (
+      <section className='reveal-panel bare'>
+        <ThisRoundHead
+          lineUp={lineUp}
+          players={players}
+          round={round}
+          youId={youId}
+        />
+        <PuzzlesReveal players={players} round={round} />
       </section>
     )
   }

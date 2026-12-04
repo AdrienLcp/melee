@@ -1,0 +1,60 @@
+@use '../../presentation/styles/typography'
+
+@layer components
+  .puzzle-steps
+    --edge: 0.1875rem
+    display: flex
+    gap: var(--space-xs)
+    list-style: none
+    margin: 0
+    padding: 0
+
+    > .step
+      @include typography.score
+
+      background: var(--socket)
+      block-size: 3.25rem
+      border-radius: var(--radius-m)
+      box-shadow: var(--shadow-groove)
+      color: var(--board-muted)
+      display: grid
+      inline-size: 3.25rem
+      place-items: center
+      transition: background-color var(--transition-base) var(--ease-out), color var(--transition-base) var(--ease-out), box-shadow var(--transition-base) var(--ease-out), translate var(--transition-base) var(--ease-land)
+
+      > *
+        grid-area: 1 / 1
+
+      &[data-state='now']
+        background: var(--card)
+        box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-print)
+        color: var(--card-ink)
+        translate: 0 calc(var(--stroke-bold) * -1)
+
+      &[data-state='done']
+        background: var(--good)
+        box-shadow: 0 var(--edge) 0 var(--good-edge), var(--shadow-print)
+        color: var(--on-primary)
+
+    .number
+      @include typography.solid
+
+      font-size: var(--text-xl)
+      transition: opacity var(--transition-fast) linear, scale var(--transition-base) var(--ease-out)
+
+    .check
+      block-size: 1.7rem
+      inline-size: 1.7rem
+      opacity: 0
+      scale: 0.5
+      stroke-width: 3.2
+      transition: opacity var(--transition-fast) linear, scale var(--transition-base) var(--ease-land)
+
+    [data-state='done']
+      .number
+        opacity: 0
+        scale: 0.6
+
+      .check
+        opacity: 1
+        scale: 1

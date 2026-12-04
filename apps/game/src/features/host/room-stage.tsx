@@ -21,6 +21,7 @@ import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { LightsBoard } from '@/features/player/lights-board'
 import { PetitBacSheet, PetitBacVote } from '@/features/player/petit-bac-sheet'
+import { PuzzlesSeat } from '@/features/player/puzzles-seat'
 import { RushSeat } from '@/features/player/rush-seat'
 import { revealHoldOf } from '@/helpers/reveal-hold'
 import {
@@ -47,6 +48,7 @@ import { LobbyStage } from './lobby-stage'
 import { MakeNumberShortest } from './make-number-shortest'
 import { PetitBacStage } from './petit-bac-stage'
 import { PlayingStage } from './playing-stage'
+import { PuzzlesTable } from './puzzles-table'
 import { ReflexStage } from './reflex-stage'
 import { RevealPanel } from './reveal-panel'
 import { RushTable } from './rush-table'
@@ -250,6 +252,27 @@ const PhaseStage: React.FC<RoomStageProps> = ({
             round={round}
             youId={youId}
           />
+        )}
+      </div>
+    )
+  }
+
+  // A seated console plays its own boards; the room watches which board each
+  // seat is on, on the wall or on this screen when it is the only one.
+  if (view.phase === 'playing' && round?.content.kind === 'puzzles') {
+    return (
+      <div className='stage solo puzzles-stage'>
+        {youId !== null && playsThisRound ? (
+          <PuzzlesSeat
+            clock={clock}
+            onSlide={(slide) =>
+              controls?.send({ ...slide, type: 'puzzles.slide' }) ?? false
+            }
+            round={round}
+            view={view}
+          />
+        ) : (
+          <PuzzlesTable players={view.players} round={round} youId={youId} />
         )}
       </div>
     )

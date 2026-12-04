@@ -20,6 +20,7 @@ import {
   LobbyTeams,
   type TeamSeatMessage
 } from '@/features/player/player-teams'
+import type { PuzzleSlide } from '@/features/player/puzzles-seat'
 import { YourTrackStrip } from '@/features/player/your-track-strip'
 import { tableStartHoldOf } from '@/helpers/reveal-hold'
 import { innerclockContent } from '@/helpers/round-content'
@@ -93,6 +94,8 @@ export type PlayerRoundProps = {
   }) => boolean
   /** A light or a trap hit on a Lights board; `false` from the socket means the frame was never written. */
   onTap: (tap: { cell: LightsCell; roundId: string; step: number }) => boolean
+  /** A slide on a puzzles board; `false` from the socket means the frame was never written. */
+  onSlide: (slide: PuzzleSlide) => boolean
   /** A Petit Bac line, stop, vote or done; `false` from the socket means the frame was never written. */
   onPetitBac: (message: PetitBacSeatMessage) => boolean
   /** `false` from the socket means the frame was never written. */

@@ -1,0 +1,141 @@
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The rule said once for whoever looks up, then a row a seat, as many
+  // columns as the roster needs and sized so the wall never scrolls.
+  .puzzles-table
+    container-type: size
+    display: grid
+    gap: clamp(var(--space-s), 2.5cqh, var(--space-xl))
+    grid-template-rows: auto minmax(0, 1fr)
+    height: 100%
+    min-height: 0
+    width: 100%
+
+    > .rule
+      @include typography.caption-strong
+
+      color: var(--board-muted)
+      font-size: clamp(var(--text-s), 2.6cqh, var(--text-xl))
+      margin: 0
+      text-align: center
+      text-wrap: balance
+
+    // A row is about 2.5 of the race's ems tall and fourteen wide.
+    > .race
+      align-content: center
+      display: grid
+      font-size: clamp(0.75rem, min(calc(100cqh / ((var(--rows) + 2) * 2.5)), calc(100cqw / (var(--columns) * 15))), 2.6rem)
+      gap: 0.45em 1.1em
+      grid-auto-flow: column
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr))
+      grid-template-rows: repeat(var(--rows), min-content)
+      list-style: none
+      margin: 0
+      min-height: 0
+      padding: 0
+
+    // A seat still on its boards sits in the board's groove; one that cleared
+    // all three is a printed card.
+    .race-row
+      --edge: 0.1875rem
+      align-items: center
+      background: var(--track-a)
+      border-radius: var(--radius-m)
+      box-shadow: var(--shadow-groove)
+      display: grid
+      gap: 0.45em
+      grid-template-columns: auto minmax(0, 1fr) auto
+      min-width: 0
+      padding: 0.3em 0.4em 0.3em 0.35em
+      transition: background-color var(--transition-base) var(--ease-out), box-shadow var(--transition-base) var(--ease-out), color var(--transition-base) var(--ease-out)
+
+      .pawn
+        font-size: 1em
+
+      &[data-you] .name
+        text-decoration: underline
+        text-decoration-thickness: var(--stroke-thin)
+        text-underline-offset: 0.18em
+
+      &[data-finished]
+        @include piece.paper-inks
+
+        background: var(--card)
+        box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-print)
+        color: var(--card-ink)
+
+    .name
+      @include typography.strong
+
+      min-width: 0
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap
+
+    .race-steps
+      display: flex
+      gap: 0.25em
+
+    .race-step
+      @include typography.numeric
+
+      background: var(--socket)
+      block-size: 1.6em
+      border-radius: var(--radius-s)
+      box-shadow: var(--shadow-groove)
+      color: var(--board-muted)
+      display: grid
+      font-size: var(--text-em-s)
+      font-style: normal
+      inline-size: 1.6em
+      place-items: center
+      transition: background-color var(--transition-base) var(--ease-out), color var(--transition-base) var(--ease-out), box-shadow var(--transition-base) var(--ease-out), translate var(--transition-base) var(--ease-land)
+
+      &[data-state='now']
+        background: var(--card)
+        box-shadow: 0 2px 0 var(--chipboard), var(--shadow-print)
+        color: var(--card-ink)
+        translate: 0 calc(var(--stroke-thin) * -1)
+
+      &[data-state='done']
+        background: var(--good)
+        box-shadow: 0 2px 0 var(--good-edge)
+        color: var(--on-primary)
+
+    // Two boards side by side, each under its seat's name and steps.
+    > .duel
+      display: grid
+      gap: clamp(var(--space-m), 4cqw, var(--space-2xl))
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+      min-height: 0
+
+    .duellist
+      container-type: size
+      display: grid
+      gap: var(--space-s)
+      grid-template-rows: auto auto minmax(0, 1fr)
+      justify-items: center
+      margin: 0
+      min-height: 0
+
+    .duellist-name
+      @include typography.title
+
+      align-items: center
+      display: flex
+      font-size: clamp(var(--text-m), 5cqi, var(--text-2xl))
+      gap: 0.4em
+      max-inline-size: 100%
+      min-width: 0
+
+    .duel-board
+      container-type: size
+      display: grid
+      inline-size: 100%
+      min-height: 0
+      place-items: center
+
+      .sliding-board
+        --sliding-cell: min(100cqi / 6.9, 100cqb / 6.8)

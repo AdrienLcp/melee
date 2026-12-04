@@ -116,6 +116,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
               }
               onPetitBac={(message) => send(message)}
               onReady={(isReady) => send({ isReady, type: 'player.ready' })}
+              onSlide={(slide) => send({ ...slide, type: 'puzzles.slide' })}
               onTap={(tap) => send({ ...tap, type: 'lights.tap' })}
               onTeam={(message) => send(message)}
               onTick={(tick) => send({ ...tick, type: 'blacksquare.tick' })}
@@ -165,6 +166,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
                 }
                 onPetitBac={(message) => send(message)}
                 onReady={(isReady) => send({ isReady, type: 'player.ready' })}
+                onSlide={(slide) => send({ ...slide, type: 'puzzles.slide' })}
                 onTap={(tap) => send({ ...tap, type: 'lights.tap' })}
                 onTeam={(message) => send(message)}
                 onTick={(tick) => send({ ...tick, type: 'blacksquare.tick' })}

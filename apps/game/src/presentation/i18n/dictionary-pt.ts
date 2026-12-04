@@ -2672,9 +2672,59 @@ const PORTUGUESE = defineDictionary({
     volume: 'Volume da mesa'
   },
   puzzles: {
+    allCleared: 'Os três tabuleiros estão feitos',
+    boardCleared: 'Feito',
+    boardCovered: '{percent:number} % do caminho feito no fim',
+    boardOf: 'Tabuleiro {number:number} de {total:number}',
+    boardUnopened: 'Não aberto',
+    cleared: 'Tabuleiro {number:number} feito',
+    clearedLast: defineTranslation('Em {moves:plural}.', {
+      plural: {
+        moves: { one: '{?} jogada', other: '{?} jogadas', zero: '{?} jogadas' }
+      }
+    }),
+    clearedNext: defineTranslation(
+      'Em {moves:plural}. Aí vem o tabuleiro {next:number}.',
+      {
+        plural: {
+          moves: {
+            one: '{?} jogada',
+            other: '{?} jogadas',
+            zero: '{?} jogadas'
+          }
+        }
+      }
+    ),
+    columnBrick: 'Peça de pé, linha {row:number}, coluna {column:number}',
+    duelBoard: 'O tabuleiro de {name}',
+    finishedSeats:
+      '{count:number} de {total:number} já acabaram. O fim soa para os outros.',
+    markedBrick: 'Peça vermelha, linha {row:number}, coluna {column:number}',
+    moves: defineTranslation('{count:plural}', {
+      plural: {
+        count: { one: '{?} jogada', other: '{?} jogadas', zero: '{?} jogadas' }
+      }
+    }),
     name: 'Quebra-cabeças',
+    payLegend:
+      '20, 30 e 50 pontos no máximo. O tabuleiro em curso no fim conta pelo caminho feito.',
+    replayCount: 'Jogada {step:number} de {total:number}',
+    replayTitle: 'O tabuleiro {number:number}, pelo caminho mais curto',
+    restart: 'Recomeçar este tabuleiro',
+    rowBrick: 'Peça deitada, linha {row:number}, coluna {column:number}',
+    rule: 'Desliza as peças no sentido do comprimento para tirar a peça vermelha pela porta.',
     scoring:
-      'Três tabuleiros, do mais fácil ao mais difícil: 20, 30 e 50 pontos. No fim, o tabuleiro em curso paga o caminho percorrido.'
+      'Três tabuleiros, do mais fácil ao mais difícil: 20, 30 e 50 pontos. No fim, o tabuleiro em curso paga o caminho percorrido.',
+    seatCleared: '{count:number} de {total:number} tabuleiros feitos',
+    step: {
+      done: 'Tabuleiro {number:number} feito',
+      later: 'Tabuleiro {number:number} por vir',
+      now: 'Tabuleiro {number:number} em curso'
+    },
+    tableRule:
+      'Três tabuleiros, cada um no seu ecrã: tirar a peça vermelha pela porta.',
+    total: 'Total',
+    yourRound: 'A tua ronda'
   },
   quiz: {
     category: {

@@ -43,6 +43,7 @@ import {
 } from '@melee/core/time/clock-sync'
 
 import { LightsRace } from '@/features/host/lights-race'
+import { PuzzlesTable } from '@/features/host/puzzles-table'
 import { RushTable } from '@/features/host/rush-table'
 import { type PlayerAnswer, TypedAnswer } from '@/features/player/answer-forms'
 import { BackAtTheTable } from '@/features/player/back-at-the-table'
@@ -69,6 +70,8 @@ import { PetitBacReveal } from '@/features/player/petit-bac-reveal'
 import { PetitBacSheet, PetitBacVote } from '@/features/player/petit-bac-sheet'
 import type { PlayerRoundProps } from '@/features/player/player-round'
 import { TeamFinish } from '@/features/player/player-teams'
+import { PuzzlesOutcome } from '@/features/player/puzzles-outcome'
+import { PuzzlesSeat } from '@/features/player/puzzles-seat'
 import { ReflexBuzzer } from '@/features/player/reflex-buzzer'
 import { RoundClock } from '@/features/player/round-clock'
 import { RoundQuestion } from '@/features/player/round-question'
@@ -107,6 +110,7 @@ import {
   mysteryWordContent,
   petitBacContent,
   placesFromBestOf,
+  puzzlesContent,
   quizContent,
   reflexContent,
   rightPairsOf,
@@ -388,6 +392,7 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
   onLean,
   onPetitBac,
   onReady,
+  onSlide,
   onTap,
   onTick,
   onWriteLine,
@@ -587,6 +592,17 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
           onTap={onTap}
           round={round}
           youId={view.youId}
+        />
+      )
+    }
+
+    if (round.content.kind === 'puzzles') {
+      return (
+        <PuzzlesSeat
+          clock={clock}
+          onSlide={onSlide}
+          round={round}
+          view={view}
         />
       )
     }
@@ -940,6 +956,12 @@ const WatchedDuel: React.FC<{
   const atlas = atlasContent(round)
   const timeline = timelineContent(round)
   const blackSquare = blackSquareContent(round)
+
+  if (puzzlesContent(round) !== null) {
+    return (
+      <PuzzlesTable players={view.players} round={round} youId={view.youId} />
+    )
+  }
 
   if (rushContent(round) !== null) {
     return (
@@ -1344,6 +1366,10 @@ const Revealed: React.FC<{
 
   if (innerclockContent(round) !== null) {
     return <CountedBoard players={view.players} round={round} />
+  }
+
+  if (puzzlesContent(round) !== null) {
+    return <PuzzlesOutcome round={round} youId={view.youId} />
   }
 
   if (rushContent(round) !== null) {

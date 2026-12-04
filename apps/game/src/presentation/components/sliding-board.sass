@@ -1,0 +1,233 @@
+@use '../styles/focus'
+
+@layer components
+  // The tray: a rim of the board's own blue around a recessed field of six by
+  // six, its third row cut through on the right where the door is. Sized by
+  // `--sliding-cell`, which whoever holds the board sets from the room it has.
+  .sliding-board
+    --edge: 0.1875rem
+    --cell: var(--sliding-cell, 2.5rem)
+    --rim: calc(var(--cell) * 0.26)
+    --gap: calc(var(--cell) * 0.06)
+    background: var(--board-well)
+    border-radius: var(--radius-l)
+    box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-card)
+    block-size: calc(var(--cell) * 6 + var(--rim) * 2)
+    border: 0
+    margin: 0
+    min-inline-size: 0
+    inline-size: calc(var(--cell) * 6 + var(--rim) * 2)
+    padding: var(--rim)
+    position: relative
+    touch-action: none
+    user-select: none
+
+    > .field
+      background: var(--socket)
+      border-radius: var(--radius-s)
+      box-shadow: var(--shadow-recess)
+      display: grid
+      grid-template-columns: repeat(6, var(--cell))
+      grid-template-rows: repeat(6, var(--cell))
+
+    // A dot printed at the bottom of every cell, so a slide is counted in cells.
+    .slot
+      position: relative
+
+      &::after
+        background: var(--socket-line)
+        block-size: calc(var(--cell) * 0.1)
+        border-radius: 50%
+        content: ''
+        inline-size: calc(var(--cell) * 0.1)
+        inset-block-start: 50%
+        inset-inline-start: 50%
+        opacity: 0.55
+        position: absolute
+        translate: -50% -50%
+
+    // The rim cut away on the door's row, two jambs in the marked brick's ink
+    // and an arrow printed outside: the marked brick carries the same arrow.
+    > .door
+      background: var(--socket)
+      block-size: var(--cell)
+      box-shadow: var(--shadow-recess-shallow)
+      inline-size: var(--rim)
+      inset-block-start: calc(var(--rim) + var(--door-row) * var(--cell))
+      inset-inline-end: 0
+      position: absolute
+
+    .jamb
+      background: var(--primary)
+      block-size: calc(var(--cell) * 0.12)
+      border-radius: var(--radius-xs)
+      box-shadow: 0 2px 0 var(--primary-edge)
+      inline-size: calc(var(--rim) * 1.25)
+      inset-inline-end: calc(var(--rim) * -0.25)
+      position: absolute
+
+      &:first-child
+        inset-block-start: calc(var(--cell) * -0.06)
+
+      &:nth-child(2)
+        inset-block-end: calc(var(--cell) * -0.06)
+
+    .door-arrow
+      block-size: calc(var(--cell) * 0.42)
+      color: var(--primary)
+      inline-size: calc(var(--cell) * 0.42)
+      inset-block-start: 50%
+      inset-inline-start: calc(100% + var(--cell) * 0.06)
+      position: absolute
+      stroke-width: 3
+      translate: 0 -50%
+
+    // Bricks and the buttons over them share one placing: a cell on each
+    // axis, the length along the brick's own, and whatever a finger carries.
+    > .bricks,
+    > .reaches
+      inset: var(--rim)
+      position: absolute
+
+    > .reaches
+      pointer-events: none
+
+    .brick,
+    .reach
+      block-size: var(--cell)
+      inline-size: var(--cell)
+      inset-block-start: 0
+      inset-inline-start: 0
+      position: absolute
+      translate: calc(var(--column) * var(--cell)) calc(var(--row) * var(--cell))
+
+      &[data-axis='row']
+        inline-size: calc(var(--length) * var(--cell))
+        translate: calc(var(--column) * var(--cell) + var(--carried)) calc(var(--row) * var(--cell))
+
+      &[data-axis='column']
+        block-size: calc(var(--length) * var(--cell))
+        translate: calc(var(--column) * var(--cell)) calc(var(--row) * var(--cell) + var(--carried))
+
+    .reach
+      background: transparent
+      border: 0
+      border-radius: var(--radius-s)
+      outline: none
+      padding: 0
+
+      &[data-focus-visible]
+        @include focus.ring
+
+    // A board dealt lays its bricks down one after another, the marked one
+    // first; a board only moved never deals again.
+    .brick
+      animation: sliding-brick-deal var(--transition-slow) var(--ease-out) backwards
+      animation-delay: calc(var(--transition-fast, 0s) * var(--order) * 0.25)
+      padding: var(--gap)
+      transition: translate var(--transition-slow) var(--ease-out), opacity var(--transition-base) var(--ease-out)
+      z-index: 1
+
+      &[data-carried]
+        transition: none
+        z-index: 2
+
+    &[data-playable] .brick
+      cursor: grab
+
+    .face
+      background: var(--card)
+      block-size: calc(100% - var(--edge))
+      border-radius: var(--radius-s)
+      box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-print)
+      display: grid
+      inline-size: 100%
+      place-items: center
+      position: relative
+      transition: box-shadow var(--transition-base) var(--ease-out), translate var(--transition-base) var(--ease-out)
+
+    // The grain runs along the length: the way the brick goes.
+    .grain
+      border-block: var(--stroke-thin) solid var(--card-rule)
+      inset: 32% 14%
+      position: absolute
+
+    [data-axis='column'] .grain
+      border-block: 0
+      border-inline: var(--stroke-thin) solid var(--card-rule)
+      inset: 14% 32%
+
+    [data-marked] .face
+      background: var(--primary)
+      box-shadow: 0 var(--edge) 0 var(--primary-edge), var(--shadow-print)
+
+    .key-arrow
+      block-size: calc(var(--cell) * 0.5)
+      color: var(--on-primary)
+      inline-size: calc(var(--cell) * 0.5)
+      stroke-width: 3
+
+    // Held: the brick lifts off the field, an arrow printed at each end.
+    [data-held] .face
+      box-shadow: 0 calc(var(--edge) + var(--stroke-bold)) 0 var(--chipboard), var(--shadow-lifted)
+      translate: 0 calc(var(--stroke-bold) * -1)
+
+    [data-held][data-marked] .face
+      box-shadow: 0 calc(var(--edge) + var(--stroke-bold)) 0 var(--primary-edge), var(--shadow-lifted)
+
+    .hint
+      block-size: calc(var(--cell) * 0.4)
+      color: var(--board-ink)
+      inline-size: calc(var(--cell) * 0.4)
+      opacity: 0
+      pointer-events: none
+      position: absolute
+      stroke-width: 3.4
+      transition: opacity var(--transition-base) var(--ease-out), translate var(--transition-base) var(--ease-out)
+
+    [data-marked] .hint
+      color: var(--primary)
+
+    [data-axis='row'] .hint
+      inset-block-start: 50%
+
+      &[data-end='start']
+        inset-inline-start: calc(var(--cell) * -0.3)
+        rotate: 180deg
+        translate: 0.4em -50%
+
+      &[data-end='end']
+        inset-inline-end: calc(var(--cell) * -0.3)
+        translate: -0.4em -50%
+
+    [data-axis='column'] .hint
+      inset-inline-start: 50%
+
+      &[data-end='start']
+        inset-block-start: calc(var(--cell) * -0.34)
+        rotate: -90deg
+        translate: -50% 0.4em
+
+      &[data-end='end']
+        inset-block-end: calc(var(--cell) * -0.34)
+        rotate: 90deg
+        translate: -50% -0.4em
+
+    [data-held] .hint
+      opacity: 1
+
+    [data-held][data-axis='row'] .hint
+      translate: 0 -50%
+
+    [data-held][data-axis='column'] .hint
+      translate: -50% 0
+
+    // Out through the door: the marked brick runs on past the rim and fades.
+    .brick[data-out]
+      opacity: 0
+      transition: translate var(--transition-slow) var(--ease-in), opacity var(--transition-base) linear var(--transition-fast)
+
+  @keyframes sliding-brick-deal
+    from
+      opacity: 0
+      scale: 0.82

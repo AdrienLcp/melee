@@ -2393,9 +2393,47 @@ export const FR_DICTIONARY = defineDictionary({
     volume: 'Volume de la table'
   },
   puzzles: {
+    allCleared: 'Les trois plateaux sont faits',
+    boardCleared: 'Fini',
+    boardCovered: '{percent:number} % du chemin fait à la fin',
+    boardOf: 'Plateau {number:number} sur {total:number}',
+    boardUnopened: 'Pas ouvert',
+    cleared: 'Plateau {number:number} fini',
+    clearedLast: defineTranslation('En {moves:plural}.', {
+      plural: { moves: { one: '{?} coup', other: '{?} coups' } }
+    }),
+    clearedNext: defineTranslation(
+      'En {moves:plural}. Le plateau {next:number} arrive.',
+      { plural: { moves: { one: '{?} coup', other: '{?} coups' } } }
+    ),
+    columnBrick: 'Brique debout, ligne {row:number}, colonne {column:number}',
+    duelBoard: 'Le plateau de {name}',
+    finishedSeats:
+      '{count:number} sur {total:number} ont fini. La fin sonnera pour les autres.',
+    markedBrick: 'Brique rouge, ligne {row:number}, colonne {column:number}',
+    moves: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} coup', other: '{?} coups' } }
+    }),
     name: 'Casse-tête',
+    payLegend:
+      '20, 30 et 50 points au plus. Le plateau en cours à la fin compte pour le chemin fait.',
+    replayCount: 'Coup {step:number} sur {total:number}',
+    replayTitle: 'Le plateau {number:number}, par le plus court',
+    restart: 'Recommencer ce plateau',
+    rowBrick: 'Brique couchée, ligne {row:number}, colonne {column:number}',
+    rule: 'Fais glisser les briques dans le sens de leur longueur pour faire sortir la brique rouge par la porte.',
     scoring:
-      'Trois plateaux, du plus simple au plus dur : 20, 30 et 50 points. À la fin, celui en cours paie le chemin parcouru.'
+      'Trois plateaux, du plus simple au plus dur : 20, 30 et 50 points. À la fin, celui en cours paie le chemin parcouru.',
+    seatCleared: '{count:number} plateaux finis sur {total:number}',
+    step: {
+      done: 'Plateau {number:number} fini',
+      later: 'Plateau {number:number} à venir',
+      now: 'Plateau {number:number} en cours'
+    },
+    tableRule:
+      'Trois plateaux, chacun sur son écran : faire sortir la brique rouge par la porte.',
+    total: 'Total',
+    yourRound: 'Ta manche'
   },
   quiz: {
     category: {

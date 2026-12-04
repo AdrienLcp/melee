@@ -2525,9 +2525,47 @@ export const EN_DICTIONARY = defineDictionary({
     volume: 'Table volume'
   },
   puzzles: {
+    allCleared: 'All three boards done',
+    boardCleared: 'Done',
+    boardCovered: '{percent:number}% of the way covered at the bell',
+    boardOf: 'Board {number:number} of {total:number}',
+    boardUnopened: 'Not reached',
+    cleared: 'Board {number:number} done',
+    clearedLast: defineTranslation('In {moves:plural}.', {
+      plural: { moves: { one: '{?} move', other: '{?} moves' } }
+    }),
+    clearedNext: defineTranslation(
+      'In {moves:plural}. Board {next:number} is coming.',
+      { plural: { moves: { one: '{?} move', other: '{?} moves' } } }
+    ),
+    columnBrick: 'Standing brick, row {row:number}, column {column:number}',
+    duelBoard: '{name}’s board',
+    finishedSeats:
+      '{count:number} of {total:number} have finished. The bell rings for the others.',
+    markedBrick: 'Red brick, row {row:number}, column {column:number}',
+    moves: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} move', other: '{?} moves' } }
+    }),
     name: 'Puzzles',
+    payLegend:
+      '20, 30 and 50 points at most. The board in hand at the bell counts for the way covered.',
+    replayCount: 'Move {step:number} of {total:number}',
+    replayTitle: 'Board {number:number}, the shortest way',
+    restart: 'Start this board again',
+    rowBrick: 'Lying brick, row {row:number}, column {column:number}',
+    rule: 'Slide the bricks along their length to get the red brick out through the door.',
     scoring:
-      'Three boards, easy to hard: 20, 30 and 50 points. At the bell, the board in hand pays for the way covered.'
+      'Three boards, easy to hard: 20, 30 and 50 points. At the bell, the board in hand pays for the way covered.',
+    seatCleared: '{count:number} of {total:number} boards done',
+    step: {
+      done: 'Board {number:number} done',
+      later: 'Board {number:number} to come',
+      now: 'Board {number:number} in hand'
+    },
+    tableRule:
+      'Three boards, each on their own screen: get the red brick out through the door.',
+    total: 'Total',
+    yourRound: 'Your round'
   },
   quiz: {
     category: {
