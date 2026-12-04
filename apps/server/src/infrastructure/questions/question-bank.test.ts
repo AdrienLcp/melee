@@ -662,7 +662,9 @@ describe('drawQuestion', () => {
   /**
    * Three French rows in five fail the rating, so a draw uniform over the rows
    * would deal well-known ones about two times in five. Half and half is the
-   * tier drawn first; the margin is five standard deviations at 1 200 draws.
+   * tier drawn first. One standard deviation at 1 200 draws is 0.0136, so the
+   * margin of 0.07 is five of them: two digits of `toBeCloseTo` were 3.7, and
+   * failed about one run in fifteen hundred.
    */
   it('[difficulty] deals a tiered rubric each of its three tiers a third of the time', () => {
     const drawn = drawMany(
@@ -672,10 +674,9 @@ describe('drawQuestion', () => {
     const byTier = Map.groupBy(drawn, (question) => question.tier)
 
     for (const tier of ['easy', 'medium', 'hard'] as const) {
-      expect((byTier.get(tier)?.length ?? 0) / drawn.length).toBeCloseTo(
-        1 / 3,
-        1
-      )
+      const share = (byTier.get(tier)?.length ?? 0) / drawn.length
+
+      expect(Math.abs(share - 1 / 3)).toBeLessThan(0.07)
     }
   })
 
