@@ -188,6 +188,19 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The blind test sounds on Safari 16.** A console on Safari 16.6
+  answered neither of the two plays a press asked to switch the sound on, so
+  the press was taken as broken and sixteen blind tests of one evening played
+  in silence, each saying the sound did not come out here. A press now counts
+  silence played to its end as a yes, and two plays left unanswered as one
+  too, since nothing was refused; a try nobody asked for still needs a yes.
+
+- `[Game]` **A row travelling no longer crashes Safari 16.** The spring a row
+  glides on is a CSS `linear()` curve, which Safari before 17.2 refuses in
+  `animate()` with a `TypeError`: the console's screen fell to its error page
+  four times in a minute on _Le compte est bon_. A curve the browser does not
+  take falls back to `--ease-out`.
+
 - `[Server]` **A seat can still pick up a table whose console vanished
   while the server restarted.** The console's departure went unheard, so the
   table waited for it forever; it now counts as gone from the restart, and a

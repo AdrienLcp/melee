@@ -1,5 +1,7 @@
 import { type RefObject, useEffectEvent, useLayoutEffect, useRef } from 'react'
 
+import { playsEasing } from '@/infrastructure/browser'
+
 import { keyedRowsOf, whenRowsDrawn } from './when-rows-drawn'
 
 type Offset = { x: number; y: number }
@@ -170,8 +172,10 @@ const timingOf = ({
   // The spring a Motion glide runs on, so a row travelling settles the way a
   // chosen stamp does rather than easing to a stop.
   const easing =
-    style.getPropertyValue('--ease-glide').trim() ||
-    style.getPropertyValue('--ease-out').trim() ||
+    [
+      style.getPropertyValue('--ease-glide').trim(),
+      style.getPropertyValue('--ease-out').trim()
+    ].find((curve) => curve !== '' && playsEasing(curve)) ??
     'cubic-bezier(0.16, 1, 0.3, 1)'
 
   if (pace === 'gather') {

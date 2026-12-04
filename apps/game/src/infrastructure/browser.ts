@@ -312,6 +312,14 @@ export const prefersReducedMotion = (): boolean =>
 export const interpolatesToAuto = (): boolean =>
   CSS.supports('interpolate-size', 'allow-keywords')
 
+/**
+ * Whether `animate()` takes this easing. A curve a stylesheet drops in silence
+ * throws a `TypeError` from the Web Animations API: Safari before 17.2 has no
+ * `linear()`, and a console on Safari 16 crashed on every row that travelled.
+ */
+export const playsEasing = (easing: string): boolean =>
+  CSS.supports('animation-timing-function', easing)
+
 let viewTransitionsRunning = 0
 
 const markViewTransitionEnded = (): void => {

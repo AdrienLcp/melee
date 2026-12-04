@@ -105,22 +105,33 @@ const emptyDeck = (deck: HTMLAudioElement): void => {
  */
 const BLESSING_ANSWER_MS = 2_000
 
+/**
+ * Read off the element as well as the promise: Safari 16.6 left every
+ * blessing `play()` of an evening unanswered, and silence played to its end
+ * is a yes whatever the promise does. Only an end counts, never `playing`: a
+ * television fires that for the first deck, then cuts it off for the second,
+ * and the deck it cut off never reaches its end.
+ */
 const blessingOf = (deck: HTMLAudioElement): Promise<Blessing> =>
   new Promise((resolve) => {
-    const unanswered = window.setTimeout(() => {
-      resolve({ outcome: 'unsettled' })
-    }, BLESSING_ANSWER_MS)
+    let unanswered = 0
 
-    deck.play().then(
-      () => {
-        window.clearTimeout(unanswered)
-        resolve({ outcome: 'played' })
-      },
-      (refused: unknown) => {
-        window.clearTimeout(unanswered)
-        resolve({ name: nameOf(refused), outcome: 'refused' })
-      }
-    )
+    const settle = (blessing: Blessing): void => {
+      window.clearTimeout(unanswered)
+      deck.removeEventListener('ended', onPlayed)
+      resolve(blessing)
+    }
+    const onPlayed = (): void => {
+      settle({ outcome: 'played' })
+    }
+
+    unanswered = window.setTimeout(() => {
+      settle(deck.ended ? { outcome: 'played' } : { outcome: 'unsettled' })
+    }, BLESSING_ANSWER_MS)
+    deck.addEventListener('ended', onPlayed)
+    deck.play().then(onPlayed, (refused: unknown) => {
+      settle({ name: nameOf(refused), outcome: 'refused' })
+    })
   })
 
 /**
@@ -866,8 +877,16 @@ export const useRoundAudio = ({
           }
 
           const arming = armingOutcomeOf(blessings)
+          // Outside a press, a play left unanswered may be one Safari holds
+          // until somebody touches the page: only a press makes it a yes.
+          const isAnsweredByNobody = blessings.every(
+            (blessing) => blessing.outcome === 'unsettled'
+          )
 
-          if (asked === 'unasked' && arming.kind === 'refused') {
+          if (
+            asked === 'unasked' &&
+            (arming.kind === 'refused' || isAnsweredByNobody)
+          ) {
             return
           }
 

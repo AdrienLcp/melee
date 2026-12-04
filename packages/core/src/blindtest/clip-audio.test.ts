@@ -197,6 +197,16 @@ describe('armingOutcomeOf', () => {
     ).toEqual({ kind: 'oneAfterTheOther' })
   })
 
+  /**
+   * Safari 16.6 on a Mac answered neither play of a press, through a whole
+   * evening of sixteen silent blind tests while its cue context ran.
+   */
+  it('[clip] arms a screen that answered neither deck', () => {
+    expect(
+      armingOutcomeOf([{ outcome: 'unsettled' }, { outcome: 'unsettled' }])
+    ).toEqual({ kind: 'armed' })
+  })
+
   it('[clip] takes a policy refusal as final', () => {
     expect(
       armingOutcomeOf([

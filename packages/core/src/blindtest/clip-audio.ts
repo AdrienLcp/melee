@@ -165,7 +165,12 @@ export type ArmingOutcome =
 export const armingOutcomeOf = (
   blessings: readonly Blessing[]
 ): ArmingOutcome => {
-  if (blessings.every((blessing) => blessing.outcome === 'played')) {
+  // Safari 16 never settles a blessing `play()` at all, refusing nothing: a
+  // press asked both, and a browser that said no to neither was not saying no.
+  if (
+    blessings.every((blessing) => blessing.outcome === 'played') ||
+    blessings.every((blessing) => blessing.outcome === 'unsettled')
+  ) {
     return { kind: 'armed' }
   }
 
