@@ -697,6 +697,8 @@ export const FR_DICTIONARY = defineDictionary({
     host_only_action: 'Seul l’hôte peut faire ça.',
     host_reconnecting:
       'Cette table vient de perdre son hôte, et l’attend encore.',
+    illegal_move:
+      'Ce déplacement n’est pas possible : ton plateau a été remis à jour.',
     internal_error: 'Ça a cassé de notre côté. Réessaie.',
     invalid_calculation:
       'Ces plaques ne donnent pas ça : une plaque prise deux fois, une soustraction sous un ou une division qui ne tombe pas juste.',
@@ -1042,6 +1044,7 @@ export const FR_DICTIONARY = defineDictionary({
       order: 'Dans l’ordre',
       pairs: 'On choisit le plus grand',
       point: 'On pointe sur la carte',
+      solve: 'On résout les casse-tête',
       spoken: 'Équipe par équipe',
       tap: 'Toucher les lumières',
       typed: 'On tape',
@@ -2388,6 +2391,11 @@ export const FR_DICTIONARY = defineDictionary({
       system: 'Système'
     },
     volume: 'Volume de la table'
+  },
+  puzzles: {
+    name: 'Casse-tête',
+    scoring:
+      'Trois plateaux, du plus simple au plus dur : 20, 30 et 50 points. À la fin, celui en cours paie le chemin parcouru.'
   },
   quiz: {
     category: {

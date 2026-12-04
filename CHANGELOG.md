@@ -24,6 +24,18 @@ one part.
   and nothing else — only where it is on. The rush is the first game on
   trial.
 
+- `[Server]` **Casse-tête is served, by a settings frame.** On trial, so on
+  staging alone. A round deals three sliding-block boards, easy to hard, the
+  same for every seat: the easy one as the round opens, the two others
+  behind its frame, so a hard deal never holds the room. Each seat's screen
+  sends its slides, which the server checks against the seat's own board;
+  bringing the marked block to the door moves the seat to the next board,
+  which every screen counts. The boards pay 20, 30 and 50 points; at the
+  bell the board in hand pays its share by how much of its way the seat
+  covered, and the clock settles two seats clearing all three. No screen
+  but the seat's own ever reads a board, save in a duel, and the reveal
+  carries the last board's shortest way. No screen draws it yet.
+
 - `[Server]` **The rush is served, by a settings frame.** A pot climbs over
   25 seconds, slow then faster, on a curve every screen draws on its own
   clock; each seat takes it once with the buzzer and is paid what it held at

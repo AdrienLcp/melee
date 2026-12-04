@@ -96,12 +96,14 @@ import {
   votePetitBacRow,
   writePetitBacLine
 } from '@/domain/round/petit-bac-round'
+import { registerPuzzleSlide } from '@/domain/round/puzzles-round'
 import { countRefusal } from '@/domain/round/round-refusals'
 import {
   applyVerdict,
   clearLockouts,
   closeRound,
   controlClip,
+  elapsedRoundMs,
   everyoneHasPressed,
   everyoneIsDone,
   finishGame,
@@ -808,6 +810,10 @@ const dispatch = ({
     }
     case 'lights.tap': {
       tapLight(message, active, outbound, engine)
+      break
+    }
+    case 'puzzles.slide': {
+      slidePuzzle(message, active, outbound, engine)
       break
     }
     case 'player.answer': {
@@ -1744,6 +1750,68 @@ const tapLight = (
   if (tapped.data.armsPublish) {
     commitRoom(engine)
   }
+}
+
+/**
+ * A slide is kept and stored, and no screen is sent a frame for it: the seat
+ * applied it already, and nobody else reads a board. A clear moves the seat
+ * to its next board, which every screen shows, and may be the last the round
+ * waited for. A refusal sends the room again, so the seat's screen drops the
+ * slide and goes back to the server's board.
+ */
+const slidePuzzle = (
+  message: Extract<ClientMessage, { type: 'puzzles.slide' }>,
+  active: Connection,
+  outbound: Outbound,
+  engine: RoomEngine
+): void => {
+  if (active.playerId === null) {
+    sendError(outbound, {
+      code: 'invalid_message',
+      fatal: false,
+      message: 'Only a seated player solves the boards'
+    })
+
+    return
+  }
+
+  const { room } = engine
+  const now = arrivalOf(engine)
+  const slid = registerPuzzleSlide({
+    board: message.board,
+    elapsedMs: room.round === null ? 0 : elapsedRoundMs(room.round, now),
+    move: message.move,
+    now,
+    playerId: active.playerId,
+    room,
+    roundId: message.roundId
+  })
+
+  if (slid.status === 'failure') {
+    sendError(outbound, {
+      code: slid.error,
+      fatal: false,
+      message: 'That slide was not taken'
+    })
+
+    if (slid.error === 'illegal_move') {
+      publishRoom(engine)
+    }
+
+    return
+  }
+
+  if (!slid.data.cleared) {
+    commitRoom(engine)
+
+    return
+  }
+
+  if (everyoneIsDone(room, engine.now())) {
+    closeRound(room, engine.now())
+  }
+
+  publishRoom(engine)
 }
 
 const buzz = (

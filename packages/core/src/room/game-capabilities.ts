@@ -70,6 +70,8 @@ const LETTERS_ONLY = ['letters'] as const satisfies readonly AnswerMode[]
 /** Lights is answered by tapping the lit cells, which the server counts. */
 const TAP_ONLY = ['tap'] as const satisfies readonly AnswerMode[]
 
+const SOLVE_ONLY = ['solve'] as const satisfies readonly AnswerMode[]
+
 /** Make the number is answered by calculations over the tiles, which the server checks and keeps the nearest of. */
 const CALCULATION_ONLY = [
   'calculation'
@@ -345,6 +347,18 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         answerModes: TAP_ONLY,
         makesSound: false,
         paysTheClock: false,
+        playsAloud: false,
+        playsDuels: true,
+        servesItsOwnContent: true
+      }
+    // Every seat solves the same boards on its own screen, checked slide by
+    // slide; the clock settles two seats clearing all three, and a duel puts
+    // both boards in front of the room.
+    case 'puzzles':
+      return {
+        answerModes: SOLVE_ONLY,
+        makesSound: false,
+        paysTheClock: true,
         playsAloud: false,
         playsDuels: true,
         servesItsOwnContent: true

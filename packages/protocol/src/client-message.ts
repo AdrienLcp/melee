@@ -26,6 +26,7 @@ import { calculationSchema } from './make-number'
 import { stickMoveSchema } from './matchsticks'
 import { wordGuessSchema } from './mystery-word'
 import { petitBacAnswerSchema, petitBacCategoryIndexSchema } from './petit-bac'
+import { puzzleBoardIndexSchema } from './puzzles'
 import { MAX_PLAYERS_PER_ROOM, roomSettingsSchema } from './room'
 import {
   MOST_A_ROUND_PAYS,
@@ -38,6 +39,7 @@ import {
   slateItemIndexSchema,
   slateKeySchema
 } from './slate'
+import { slidingMoveSchema } from './sliding-blocks'
 import {
   clipFaultSchema,
   roomVolumeSchema,
@@ -461,6 +463,20 @@ export const tapLightsMessageSchema = z.object({
   roundId: roundIdSchema,
   step: lightsStepSchema,
   type: z.literal('lights.tap')
+})
+
+/**
+ * One slide on a puzzles board: which of the round's boards the screen was
+ * on, and the move. The seat's screen applies it at once; the server checks it
+ * against the seat's own board, applies it, and moves the seat to the next
+ * board once the marked block reaches the door. In the game's namespace: a
+ * slide is no answer, and a seat sends dozens a round.
+ */
+export const slidePuzzleMessageSchema = z.object({
+  board: puzzleBoardIndexSchema,
+  move: slidingMoveSchema,
+  roundId: roundIdSchema,
+  type: z.literal('puzzles.slide')
 })
 
 export const updateSettingsMessageSchema = z.object({
@@ -981,7 +997,8 @@ export const playerClientMessageSchema = z.discriminatedUnion('type', [
   stopPetitBacMessageSchema,
   votePetitBacMessageSchema,
   finishPetitBacVoteMessageSchema,
-  tapLightsMessageSchema
+  tapLightsMessageSchema,
+  slidePuzzleMessageSchema
 ])
 
 /**
@@ -1015,6 +1032,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   votePetitBacMessageSchema,
   finishPetitBacVoteMessageSchema,
   tapLightsMessageSchema,
+  slidePuzzleMessageSchema,
   updateSettingsMessageSchema,
   setDecksMessageSchema,
   setOwnLinesMessageSchema,
@@ -1143,5 +1161,6 @@ export const FLOOR_MESSAGE_TYPES = new Set<ClientMessageType>([
   'petitbac.stop',
   'petitbac.vote',
   'petitbac.doneVoting',
-  'lights.tap'
+  'lights.tap',
+  'puzzles.slide'
 ])

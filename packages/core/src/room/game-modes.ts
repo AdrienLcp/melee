@@ -141,6 +141,7 @@ const DEFAULT_ANSWER_MODE: Record<GameKind, AnswerMode> = {
   mostlikely: 'vote',
   mysteryword: 'word',
   petitbac: 'typed',
+  puzzles: 'solve',
   quiz: 'choice',
   reflex: 'buzzer',
   rush: 'buzzer',

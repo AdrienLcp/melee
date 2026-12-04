@@ -735,6 +735,8 @@ export const EN_DICTIONARY = defineDictionary({
     host_only_action: 'Only the host can do that.',
     host_reconnecting:
       'This table has just lost its host, and is waiting for them.',
+    illegal_move:
+      'That move is not possible: your board has been brought up to date.',
     internal_error: 'Something broke on our side. Try again.',
     invalid_calculation:
       'Those tiles cannot make that: a tile used twice, a subtraction below one or a division with a remainder.',
@@ -1097,6 +1099,7 @@ export const EN_DICTIONARY = defineDictionary({
       order: 'Put them in order',
       pairs: 'Pick the bigger one',
       point: 'Pin it on the map',
+      solve: 'Solve the puzzles',
       spoken: 'Team by team',
       tap: 'Hit the lights',
       typed: 'Type it',
@@ -2520,6 +2523,11 @@ export const EN_DICTIONARY = defineDictionary({
       system: 'System'
     },
     volume: 'Table volume'
+  },
+  puzzles: {
+    name: 'Puzzles',
+    scoring:
+      'Three boards, easy to hard: 20, 30 and 50 points. At the bell, the board in hand pays for the way covered.'
   },
   quiz: {
     category: {

@@ -467,6 +467,7 @@ const settingsOf = ({
         secondsOf({ ms: entry.roundDurationMs, translate })
       ]
     case 'makenumber':
+    case 'puzzles':
       return [secondsOf({ ms: entry.roundDurationMs, translate })]
     case 'thinkalike':
       return [

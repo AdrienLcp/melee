@@ -44,6 +44,7 @@ import type {
   PetitBacLetter
 } from '@melee/protocol/petit-bac'
 import type { SeatTotal } from '@melee/protocol/played-game'
+import type { PuzzleKind, PuzzleReplay } from '@melee/protocol/puzzles'
 import type { HostQuestion, QuestionLanguage } from '@melee/protocol/question'
 import type {
   ClipPlayback,
@@ -55,6 +56,7 @@ import type {
 } from '@melee/protocol/room'
 import type { RushTake } from '@melee/protocol/rush'
 import type { Award, CellsVerdict, Verdict } from '@melee/protocol/scoring'
+import type { SlidingBoard } from '@melee/protocol/sliding-blocks'
 import type {
   ClipFault,
   SoundCheckReport,
@@ -69,6 +71,7 @@ import type { ClipSpan, HostTrack, TrackIdentity } from '@melee/protocol/track'
 import type { TrackHistory } from '@melee/core/blindtest/track-variety'
 import type { CluesSeat } from '@melee/core/fiveclues/clue-race'
 import type { LightsStep } from '@melee/core/lights/lights-run'
+import type { DealtSlidingBoard } from '@melee/core/puzzles/sliding-blocks/deal'
 import type { LocalizedQuestionAnswer } from '@melee/core/quiz/question-answer'
 import type { RoundRoster } from '@melee/core/round/round-roster'
 import type { SheetItem } from '@melee/core/slate/sheet-marking'
@@ -398,6 +401,16 @@ export type SeatRefusal = Extract<
   'host_away' | 'joined_mid_round' | 'room_paused'
 >
 
+/** One seat's race through a puzzles round's boards. */
+export type PuzzleRace = {
+  /** The board in hand as the seat's slides left it, `null` while it stands as dealt. */
+  board: SlidingBoard | null
+  /** How many boards the seat cleared, which is also the board it is on. */
+  cleared: number
+  /** How far into the round, on its own clock, the seat cleared its last board; `null` before its first. */
+  lastClearedAfterMs: number | null
+}
+
 export type Round = {
   activeBuzz: {
     atServerTime: number
@@ -701,6 +714,21 @@ export type Round = {
         seed: number
         /** Stamped as the round opens, so a host moving the setting mid-round decides the next one. */
         windowMs: number
+      }
+    | {
+        /**
+         * The round's boards as dealt, easy to hard, each with its shortest
+         * way's length. The easy one is dealt as the round opens and the two
+         * others behind its frame, `null` until then. Never a reach: a room
+         * is stored after every change, and a reach holds functions.
+         */
+        boards: (DealtSlidingBoard | null)[]
+        kind: 'puzzles'
+        puzzle: PuzzleKind
+        /** The last board as dealt and its shortest way, worked out as the round closes for the reveal to replay. */
+        replay: PuzzleReplay | null
+        /** Each seat that has slid; a seat absent here is on the easy board as dealt. */
+        seats: Map<PlayerId, PuzzleRace>
       }
   /**
    * How long the open phase runs, stamped as the round opens so a host moving

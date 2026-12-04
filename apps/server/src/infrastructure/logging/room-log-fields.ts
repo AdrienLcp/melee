@@ -42,6 +42,13 @@ export const dealtLogFields = (
       return { flipDelayMs: content.flipDelayMs }
     case 'rush':
       return { burst: content.burst }
+    case 'puzzles':
+      return {
+        puzzle: content.puzzle,
+        shortest: content.boards
+          .map((dealt) => dealt?.shortest ?? '-')
+          .join('/')
+      }
     default:
       return {}
   }

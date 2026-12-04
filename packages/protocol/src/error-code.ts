@@ -168,6 +168,13 @@ export const protocolErrorCodes = [
    * only meets a forged frame.
    */
   'invalid_calculation',
+  /**
+   * A puzzles slide the seat's board does not allow, or sent for a board the
+   * seat is not on. Non-fatal and free: the seat's screen applies only legal
+   * slides, so it meets a frame that crossed another, and the snapshot sent
+   * with the refusal puts the screen back on the server's board.
+   */
+  'illegal_move',
   'no_content_available',
   'music_source_unavailable',
   'rate_limited',

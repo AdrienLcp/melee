@@ -5,6 +5,7 @@ import {
 } from '@melee/protocol/game'
 import { DEFAULT_LIGHTS_ROUND_COUNT } from '@melee/protocol/lights'
 import type { Locale } from '@melee/protocol/locale'
+import { DEFAULT_PUZZLES_ROUND_COUNT } from '@melee/protocol/puzzles'
 import {
   DEFAULT_ROOM_SETTINGS,
   type ModeSettings,
@@ -54,6 +55,8 @@ const DEFAULT_ROUND_COUNT: Record<GameKind, number> = {
   mysteryword: 6,
   /** A letter is two minutes of writing and a vote, and six of them are an evening's game. */
   petitbac: 6,
+  /** Three boards are up to three minutes, so five rounds are a quarter of an hour. */
+  puzzles: DEFAULT_PUZZLES_ROUND_COUNT,
   quiz: 10,
   /** A heat is a wait and a press, so ten of them is under two minutes. */
   reflex: 10,
@@ -196,6 +199,7 @@ const DEFAULT_HOLD_MS: Record<GameKind, RoomSettings['autoAdvanceMs']> = {
   mostlikely: null,
   mysteryword: null,
   petitbac: null,
+  puzzles: null,
   quiz: null,
   reflex: null,
   rush: null,

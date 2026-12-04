@@ -194,6 +194,7 @@ export const holdsTheAnswer = (content: HostRoundContent): boolean => {
     case 'mostlikely':
     case 'thinkalike':
     case 'lights':
+    case 'puzzles':
       return true
     case 'blacksquare':
       return content.grid !== null

@@ -11,6 +11,7 @@ import { playerIdSchema } from './identifiers'
 import { longestWordLengthSchema } from './longest-word'
 import { calculationValueSchema } from './make-number'
 import { letterMarksSchema, MYSTERY_WORD_TRY_COUNT } from './mystery-word'
+import { puzzleClearedSchema } from './puzzles'
 
 /**
  * One printed point, in the board's units. A thousand, because the clock pays
@@ -253,6 +254,18 @@ export const countVerdictSchema = z.object({
   kind: z.literal('count')
 })
 
+/**
+ * A puzzles seat's round: how many of the three boards it cleared, and how
+ * much of the way it covered on the board in hand at the bell, from nought to
+ * one — its distance to the door at the deal against its distance then. Nought
+ * once all three are cleared. `@melee/core/puzzles/boards-pay` prices it.
+ */
+export const boardsVerdictSchema = z.object({
+  cleared: puzzleClearedSchema,
+  covered: z.number().min(0).max(1),
+  kind: z.literal('boards')
+})
+
 export const verdictSchema = z.discriminatedUnion('kind', [
   halvesVerdictSchema,
   singleVerdictSchema,
@@ -268,7 +281,8 @@ export const verdictSchema = z.discriminatedUnion('kind', [
   lettersVerdictSchema,
   calculationVerdictSchema,
   matchVerdictSchema,
-  countVerdictSchema
+  countVerdictSchema,
+  boardsVerdictSchema
 ])
 
 export const awardSchema = z.object({
@@ -310,6 +324,7 @@ export const awardSchema = z.object({
 export type Verdict = z.infer<typeof verdictSchema>
 export type HalvesVerdict = z.infer<typeof halvesVerdictSchema>
 export type CountVerdict = z.infer<typeof countVerdictSchema>
+export type BoardsVerdict = z.infer<typeof boardsVerdictSchema>
 export type SingleVerdict = z.infer<typeof singleVerdictSchema>
 export type DistanceVerdict = z.infer<typeof distanceVerdictSchema>
 export type OrderVerdict = z.infer<typeof orderVerdictSchema>

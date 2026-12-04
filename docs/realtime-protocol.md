@@ -696,6 +696,23 @@ one is left in (`lastSeatIn`, two seats or more), who gets nothing — and
 otherwise at the burst, which is its `openPhaseDurationMs`. No judge:
 buzzer-moded like the reflex race, `isJudgedByHost` false, never `buzzed`.
 
+**Casse-tête sends each seat its own board and the room which board each
+seat is on.** The public arm is `{ kind: 'puzzles', puzzle, seats, you,
+duelBoards, replay }`: `seats` lists every seat the round opened on with how
+many of the three boards it cleared; `you` is the reader's board in hand,
+after every slide the server took, and `null` without a seat — the wall and
+a seatless console read no board, a board's shortest way being its answer.
+In a duel `duelBoards` carries both duelling seats' boards to every screen,
+the room watching. `replay`, the last board as dealt and its shortest way, is
+`null` until the reveal; the host and wall arms carry the kind alone. A slide
+is `puzzles.slide` (`roundId`, `board`, `move`), checked against the seat's
+own board and applied; one the board does not allow, or naming a board the
+seat is not on, is refused `illegal_move` and the room is published, so the
+screen goes back to the server's board. A slide is stored without a
+broadcast; a clear publishes. The round ends once every seat it waits for
+has cleared all three, or at `durationMs` plus a 500 ms grace for slides in
+flight.
+
 **Matchsticks carry the puzzle to everyone and the moves to the host
 alone.** The public arm is `{ kind: 'matchsticks', puzzle, revealedSolution }`:
 `puzzle` is the glyphs drawn (`6+4=4`, `508`) and the goal — an equation to
@@ -911,7 +928,7 @@ anyway, and the bursts it would have shrunk are now two or three sends.
 
 **A race is stamped on arrival.** `receiveFrame` reads the clock before
 decoding a frame (`frameArrivedAt`, read through `arrivalOf`), and a buzz, a
-reflex press, an Inner clock count, a rush take, a Lights tap, an answer and a lean are
+reflex press, an Inner clock count, a rush take, a Lights tap, a puzzles slide, an answer and a lean are
 stamped with that, as is a pong's `serverTime`. Measured over a full reflex
 heat, presses six milliseconds apart, the worst stamp lands 2–5 ms after the
 press was sent, the harness's own parsing included, against 8 ms before.

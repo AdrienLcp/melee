@@ -18,6 +18,7 @@ import { isLongestInDraw, pointsForLetters } from '../longestword/letters-pay'
 import { isExactHit, pointsForCalculation } from '../makenumber/calculation-pay'
 import { isBestMove, pointsForMove } from '../matchsticks/move-pay'
 import { pointsForWord } from '../mysteryword/word-pay'
+import { isEveryBoardCleared, pointsForBoards } from '../puzzles/boards-pay'
 import { isFirstPlace, pointsForPlace } from '../reflex/place-pay'
 import { isExactColour, pointsForColour } from '../swatch/colour-pay'
 import { isWholeTable, pointsForMatch } from '../thinkalike/crowd-pay'
@@ -117,6 +118,10 @@ export const pointsFor = (verdict: Verdict): number => {
     return pointsForCount(verdict)
   }
 
+  if (verdict.kind === 'boards') {
+    return pointsForBoards(verdict)
+  }
+
   return pointsForHalves(verdict)
 }
 
@@ -160,6 +165,8 @@ export const isFullyBanked = (verdict: Verdict): boolean => {
       return isWholeTable(verdict)
     case 'count':
       return isBestCount(verdict)
+    case 'boards':
+      return isEveryBoardCleared(verdict)
   }
 }
 

@@ -771,6 +771,8 @@ const PORTUGUESE = defineDictionary({
     host_only_action: 'Só o anfitrião pode fazer isso.',
     host_reconnecting:
       'Esta mesa acabou de perder o anfitrião e está à espera que volte.',
+    illegal_move:
+      'Esse movimento não é possível: o teu tabuleiro foi atualizado.',
     internal_error: 'Algo falhou do nosso lado. Tenta outra vez.',
     invalid_calculation:
       'Essas peças não dão isso: uma peça usada duas vezes, uma subtração abaixo de um ou uma divisão com resto.',
@@ -1144,6 +1146,7 @@ const PORTUGUESE = defineDictionary({
       order: 'Pôr por ordem',
       pairs: 'Escolher o maior',
       point: 'Marcar no mapa',
+      solve: 'Resolver os quebra-cabeças',
       spoken: 'Equipa a equipa',
       tap: 'Tocar nas luzes',
       typed: 'Escrever',
@@ -2667,6 +2670,11 @@ const PORTUGUESE = defineDictionary({
       system: 'Sistema'
     },
     volume: 'Volume da mesa'
+  },
+  puzzles: {
+    name: 'Quebra-cabeças',
+    scoring:
+      'Três tabuleiros, do mais fácil ao mais difícil: 20, 30 e 50 pontos. No fim, o tabuleiro em curso paga o caminho percorrido.'
   },
   quiz: {
     category: {

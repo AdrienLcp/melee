@@ -75,6 +75,7 @@ type ServedMode = Exclude<
   | 'calculation'
   | 'match'
   | 'tap'
+  | 'solve'
 >
 
 const ATLAS_SCORING_KEYS = {
@@ -102,6 +103,7 @@ type ScoringKey = BuiltKey<
   | 'mostlikely.scoring'
   | 'mysteryword.scoring'
   | 'petitbac.scoring'
+  | 'puzzles.scoring'
   | 'reflex.scoring'
   | 'rush.scoring'
   | 'slate.scoring'
@@ -196,7 +198,8 @@ export const scoringKey = ({
     answerMode === 'letters' ||
     answerMode === 'calculation' ||
     answerMode === 'match' ||
-    answerMode === 'tap'
+    answerMode === 'tap' ||
+    answerMode === 'solve'
       ? 'choice'
       : answerMode
 
@@ -251,6 +254,8 @@ export const scoringKey = ({
       return 'petitbac.scoring'
     case 'quiz':
       return `quiz.scoring.${served}`
+    case 'puzzles':
+      return 'puzzles.scoring'
     case 'reflex':
       return 'reflex.scoring'
     case 'rush':

@@ -33,6 +33,11 @@ import {
   petitBacLetters,
   RARE_PETIT_BAC_LETTERS
 } from './petit-bac'
+import {
+  DEFAULT_PUZZLES_ROUND_MS,
+  puzzleSetSchema,
+  puzzlesRoundMsSchema
+} from './puzzles'
 import { questionDrawSettingsSchema, questionLanguageSchema } from './question'
 import { slateItemCountSchema, slateLabelsSchema } from './slate'
 import { swatchShowMsSchema } from './swatch'
@@ -65,7 +70,8 @@ export const gameKinds = [
   'thinkalike',
   'fiveclues',
   'lights',
-  'rush'
+  'rush',
+  'puzzles'
 ] as const
 
 export const gameKindSchema = z.enum(gameKinds)
@@ -121,7 +127,10 @@ export const shelvedGameSchema = z.enum(shelvedGames)
  * Promoting one is one commit: out of here, into `shelvedGames`. One that did
  * not work is deleted. When this is empty the trial line-up stays hidden.
  */
-export const trialGames = ['rush'] as const satisfies readonly GameKind[]
+export const trialGames = [
+  'rush',
+  'puzzles'
+] as const satisfies readonly GameKind[]
 
 /**
  * What the create-room request may name: the shelf, and the games on trial,
@@ -427,7 +436,14 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
    * Nothing of its own, like the reflex race: the burst is drawn per round,
    * and a climb a host could slow would be a pot a table learns to read.
    */
-  z.object({ kind: z.literal('rush') })
+  z.object({ kind: z.literal('rush') }),
+  z.object({
+    kind: z.literal('puzzles'),
+    /** The puzzles dealt, one a round, taken in turn when several are ticked. */
+    puzzles: puzzleSetSchema,
+    /** How long the three boards stay open; the round closes early once every seat has cleared them all. */
+    roundDurationMs: puzzlesRoundMsSchema
+  })
 ])
 
 export type GameKind = z.infer<typeof gameKindSchema>
@@ -458,6 +474,7 @@ export type ThinkAlikeSettings = Extract<GameSettings, { kind: 'thinkalike' }>
 export type FiveCluesSettings = Extract<GameSettings, { kind: 'fiveclues' }>
 export type LightsSettings = Extract<GameSettings, { kind: 'lights' }>
 export type RushSettings = Extract<GameSettings, { kind: 'rush' }>
+export type PuzzlesSettings = Extract<GameSettings, { kind: 'puzzles' }>
 
 /**
  * How long a round stays open unanswered, or `null` for a game whose *settings*
@@ -662,6 +679,12 @@ export const DEFAULT_LIGHTS_SETTINGS: LightsSettings = {
 
 export const DEFAULT_RUSH_SETTINGS: RushSettings = { kind: 'rush' }
 
+export const DEFAULT_PUZZLES_SETTINGS: PuzzlesSettings = {
+  kind: 'puzzles',
+  puzzles: ['slidingBlocks'],
+  roundDurationMs: DEFAULT_PUZZLES_ROUND_MS
+}
+
 /** A record rather than a switch, so a new kind without a default cannot compile. */
 export const DEFAULT_GAME_SETTINGS: Record<GameKind, GameSettings> = {
   atlas: DEFAULT_ATLAS_SETTINGS,
@@ -680,6 +703,7 @@ export const DEFAULT_GAME_SETTINGS: Record<GameKind, GameSettings> = {
   mostlikely: DEFAULT_MOST_LIKELY_SETTINGS,
   mysteryword: DEFAULT_MYSTERY_WORD_SETTINGS,
   petitbac: DEFAULT_PETIT_BAC_SETTINGS,
+  puzzles: DEFAULT_PUZZLES_SETTINGS,
   quiz: DEFAULT_QUIZ_SETTINGS,
   reflex: DEFAULT_REFLEX_SETTINGS,
   rush: DEFAULT_RUSH_SETTINGS,

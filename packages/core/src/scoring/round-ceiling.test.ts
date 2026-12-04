@@ -18,6 +18,7 @@ import { pointsForMove } from '../matchsticks/move-pay'
 import { POINTS_FOR_VOTING_WITH_THE_ROOM } from '../mostlikely/tally'
 import { pointsForWord } from '../mysteryword/word-pay'
 import { sheetPoints as petitBacSheetPoints } from '../petitbac/sheet-pay'
+import { pointsForBoards } from '../puzzles/boards-pay'
 import { answerGroupKey } from '../round/answer-groups'
 import { potAt } from '../rush/pot'
 import { sheetPoints as slateSheetPoints } from '../slate/sheet-marking'
@@ -69,6 +70,7 @@ const BEST_ROUND = {
       categoryCount: 6,
       outcomes: Array.from({ length: 6 }, () => 'unique' as const)
     }),
+  puzzles: () => pointsForBoards({ cleared: 3, covered: 0 }),
   quiz: () => pointsFor({ isCorrect: true, kind: 'single' }),
   reflex: () => pointsFor({ isCorrect: true, kind: 'single' }),
   rush: () => potAt({ climbedMs: 25_000, climbMs: 25_000 }),

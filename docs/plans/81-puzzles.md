@@ -93,6 +93,25 @@ puzzle is what names the shape they share.
    the clock settling full clears. The player frame carries the seat's own
    boards and never the shortest way; the wall's carries which board each
    seat is on and never a board. Playable by a settings frame.
+   **Done 04/12/2026**, committed on branch `puzzles-served` and pushed with
+   step 3. Its own answer mode, `solve`, and the slide its own frame,
+   `puzzles.slide` (`board`, `move`), refused `illegal_move` — with a
+   snapshot, so the seat's screen drops the slide — when the board does not
+   allow it or the seat is on another board. A slide is stored and never
+   broadcast; a clear publishes, and ends the round once every seat it waits
+   for has cleared all three (`hasEverySeatCleared`). The easy board is dealt
+   in `puzzlesContent`, the two others by `dealRemainingBoards` right after
+   the opening frame is sent, inside the countdown, each falling back on the
+   board before it when no deal is found. A seat absent from `seats` stands
+   on the easy board as dealt; `PuzzleRace.board` is `null` while the board
+   in hand is as dealt. The verdict is `boards` (`cleared`, `covered`),
+   priced by `core/puzzles/boards-pay.ts`; the bell walks each dealt board's
+   reach once, for the boards some seat holds. `replay`, the last board and
+   its shortest way, is worked out as the round closes. Five rounds of three
+   minutes by default (60–300 s), a 500 ms grace for slides in flight.
+   **For step 3**: the player frame's `you.board` is the board after every
+   slide the server took; the screen applies a slide at once and sends it
+   with `you.cleared` as `board`.
 3. **The screens** — `/impeccable` first, the mock-ups (`puzzles-*`) as the
    direction: the seat's board, bricks dragged along their length and the
    door; the wall's row of seats and the board each is on; the duel's two

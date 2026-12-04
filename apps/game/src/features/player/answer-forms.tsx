@@ -119,6 +119,7 @@ export const candidatesIn = ({
     case 'thinkalike':
     case 'mysteryword':
     case 'petitbac':
+    case 'puzzles':
     case 'reflex':
     case 'rush':
     case 'slate':

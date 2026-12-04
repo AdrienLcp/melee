@@ -94,6 +94,7 @@ import {
   petitBacSettledLineSchema
 } from './petit-bac'
 import { playedGameSchema } from './played-game'
+import { puzzlesRoundContentSchema } from './puzzles'
 import {
   hostQuestionSchema,
   questionLanguageSchema,
@@ -169,7 +170,8 @@ export const answerModes = [
   'letters',
   'calculation',
   'match',
-  'tap'
+  'tap',
+  'solve'
 ] as const
 
 /**
@@ -233,7 +235,8 @@ export const modeSettingsSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('letters') }),
   z.object({ kind: z.literal('calculation') }),
   z.object({ kind: z.literal('match') }),
-  z.object({ kind: z.literal('tap') })
+  z.object({ kind: z.literal('tap') }),
+  z.object({ kind: z.literal('solve') })
 ])
 
 /** The longest evening a room may be set to, in rounds. */
@@ -468,6 +471,7 @@ export const DEFAULT_MODE_SETTINGS: Record<AnswerMode, ModeSettings> = {
   order: { kind: 'order' },
   pairs: { kind: 'pairs' },
   point: { kind: 'point' },
+  solve: { kind: 'solve' },
   spoken: { kind: 'spoken' },
   tap: { kind: 'tap' },
   typed: { kind: 'typed' },
@@ -1001,7 +1005,8 @@ export const roundContentSchema = z.discriminatedUnion('kind', [
     yourStanding: yourCluesStandingSchema.nullable()
   }),
   lightsRoundContentSchema,
-  rushRoundContentSchema
+  rushRoundContentSchema,
+  puzzlesRoundContentSchema
 ])
 
 /**
@@ -1367,7 +1372,12 @@ export const hostRoundContentSchema = z.discriminatedUnion('kind', [
    * Nothing, and a withholding: the burst is the round's answer, and the
    * console is a screen the room reads, seated or not.
    */
-  z.object({ kind: z.literal('rush') })
+  z.object({ kind: z.literal('rush') }),
+  /**
+   * Nothing more: a board's shortest way is its solution, and the console is
+   * a screen the room reads, seated or not.
+   */
+  z.object({ kind: z.literal('puzzles') })
 ])
 
 /**
@@ -1491,7 +1501,8 @@ export const wallRoundContentSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('thinkalike') }),
   z.object({ kind: z.literal('fiveclues') }),
   z.object({ kind: z.literal('lights') }),
-  z.object({ kind: z.literal('rush') })
+  z.object({ kind: z.literal('rush') }),
+  z.object({ kind: z.literal('puzzles') })
 ])
 
 export const wallRoomViewSchema = baseRoomViewSchema.extend({

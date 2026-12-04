@@ -57,6 +57,10 @@ import {
   petitBacContent
 } from '@/domain/round/petit-bac-round'
 import {
+  dealRemainingBoards,
+  puzzlesContent
+} from '@/domain/round/puzzles-round'
+import {
   atlasContent,
   blindtestContent,
   closeRound,
@@ -959,6 +963,43 @@ const dealAndOpenRound = async (
     })
 
     publishRoom(engine)
+
+    return
+  }
+
+  if (game.kind === 'puzzles') {
+    const content = puzzlesContent({
+      openedRounds: room.openedEntries.filter(
+        (entry) => entry.kind === 'puzzles'
+      ).length,
+      settings: game
+    })
+
+    if (content === null) {
+      refuseOpening(engine, {
+        code: 'no_content_available',
+        message: 'No deal found an easy board'
+      })
+
+      return
+    }
+
+    openRound({
+      content,
+      id: newRoundId(),
+      now: engine.now(),
+      room,
+      startsAt: startsAtOf(engine.now())
+    })
+
+    publishRoom(engine)
+
+    // Behind the opening frame, which is already on every screen: the round's
+    // countdown covers a hard deal's second, and a seat only reaches the next
+    // board by clearing the one before.
+    if (dealRemainingBoards(room)) {
+      publishRoom(engine)
+    }
 
     return
   }

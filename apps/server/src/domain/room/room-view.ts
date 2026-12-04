@@ -49,6 +49,7 @@ import {
   petitBacRowsFor,
   votingCategoryIndex
 } from '@/domain/round/petit-bac-round'
+import { puzzlesContentView } from '@/domain/round/puzzles-round'
 import {
   elapsedRoundMs,
   flipsAtOf,
@@ -287,7 +288,8 @@ const toHostContent = ({
     content.kind === 'mostlikely' ||
     content.kind === 'thinkalike' ||
     content.kind === 'lights' ||
-    content.kind === 'rush'
+    content.kind === 'rush' ||
+    content.kind === 'puzzles'
   ) {
     return { kind: content.kind }
   }
@@ -757,6 +759,10 @@ const toContentView = ({
 
   if (content.kind === 'lights') {
     return lightsContentView({ content, now, room, round })
+  }
+
+  if (content.kind === 'puzzles') {
+    return puzzlesContentView({ content, room, round, youId })
   }
 
   if (content.kind === 'thinkalike') {

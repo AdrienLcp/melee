@@ -129,6 +129,11 @@ import {
   type IsWord
 } from '@/domain/round/mystery-word-round'
 import { settleEveryCategory } from '@/domain/round/petit-bac-round'
+import {
+  hasEverySeatCleared,
+  payPuzzles,
+  puzzlesOpenPhaseMs
+} from '@/domain/round/puzzles-round'
 import { noRefusals } from '@/domain/round/round-refusals'
 import { payRushTakes, rushOpenPhaseMs } from '@/domain/round/rush-round'
 import { markEveryItem } from '@/domain/round/slate-round'
@@ -1203,6 +1208,15 @@ export const everyoneIsDone = (room: Room, now: number): boolean => {
       participant
     })
   )
+
+  // A seat is done once its third board is cleared: a board half solved is
+  // still the seat's to finish.
+  if (round.content.kind === 'puzzles') {
+    return hasEverySeatCleared({
+      content: round.content,
+      expectedIds: expected.map(({ id }) => id)
+    })
+  }
 
   return (
     expected.length > 0 &&
@@ -2344,6 +2358,13 @@ export const closeRound = (room: Room, now: number): void => {
     return
   }
 
+  if (round.content.kind === 'puzzles') {
+    payPuzzles(room)
+    revealRound(room, now)
+
+    return
+  }
+
   if (round.content.kind === 'slate') {
     markEveryItem(room)
     revealRound(room, now)
@@ -2527,6 +2548,8 @@ const openPhaseDurationMs = (room: Room): number | null => {
       return clueWindowEndsAtElapsedMs(round.content)
     case 'lights':
       return lightsOpenPhaseMs(round.content)
+    case 'puzzles':
+      return puzzlesOpenPhaseMs(round)
     // Once the sheets close the vote runs on the room's word, and until then a
     // stop's grace may come before the clock. Either way they close on screen
     // first, and here once the lines that sent are in.
