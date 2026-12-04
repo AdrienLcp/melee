@@ -46,6 +46,8 @@ import { LightsRace } from '@/features/host/lights-race'
 import { PuzzlesTable } from '@/features/host/puzzles-table'
 import { RushTable } from '@/features/host/rush-table'
 import { ScaleTable } from '@/features/host/scale-table'
+import { TrailsReveal } from '@/features/host/trails-reveal'
+import { TrailsTable } from '@/features/host/trails-table'
 import { type PlayerAnswer, TypedAnswer } from '@/features/player/answer-forms'
 import { BackAtTheTable } from '@/features/player/back-at-the-table'
 import { BlackSquareAnswer } from '@/features/player/black-square-answer'
@@ -89,6 +91,7 @@ import { SwatchRound } from '@/features/player/swatch-round'
 import { ThinkAlikeAnswer } from '@/features/player/think-alike-answer'
 import { ThinkAlikeRevealed } from '@/features/player/think-alike-revealed'
 import { TimelineAnswer } from '@/features/player/timeline-answer'
+import { TrailsSeat } from '@/features/player/trails-seat'
 import { YourTrackStrip } from '@/features/player/your-track-strip'
 import { answerFitting } from '@/helpers/answer-fitting'
 import {
@@ -123,7 +126,8 @@ import {
   swappedPairsOf,
   swatchContent,
   thinkAlikeContent,
-  timelineContent
+  timelineContent,
+  trailsContent
 } from '@/helpers/round-content'
 import { shownPoints } from '@/helpers/shown-points'
 import { slateLabelsOf } from '@/helpers/slate-labels'
@@ -398,6 +402,7 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
   onReady,
   onSlide,
   onTap,
+  onTurn,
   onTick,
   onWriteLine,
   refusal,
@@ -594,6 +599,18 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
         <LightsBoard
           clock={clock}
           onTap={onTap}
+          round={round}
+          youId={view.youId}
+        />
+      )
+    }
+
+    if (round.content.kind === 'trails') {
+      return (
+        <TrailsSeat
+          clock={clock}
+          onTurn={onTurn}
+          players={view.players}
           round={round}
           youId={view.youId}
         />
@@ -981,6 +998,17 @@ const WatchedDuel: React.FC<{
   if (scaleContent(round) !== null) {
     return (
       <ScaleTable players={view.players} round={round} youId={view.youId} />
+    )
+  }
+
+  if (trailsContent(round) !== null) {
+    return (
+      <TrailsTable
+        clock={clock}
+        players={view.players}
+        round={round}
+        youId={view.youId}
+      />
     )
   }
 
@@ -1393,6 +1421,17 @@ const Revealed: React.FC<{
 
   if (innerclockContent(round) !== null) {
     return <CountedBoard players={view.players} round={round} />
+  }
+
+  if (trailsContent(round)?.stoppedAt != null) {
+    return (
+      <TrailsReveal
+        clock={null}
+        players={view.players}
+        round={round}
+        youId={view.youId}
+      />
+    )
   }
 
   if (scaleContent(round)?.revealedRatio != null) {

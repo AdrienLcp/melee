@@ -117,6 +117,11 @@ export const rushContent = (
 ): Extract<RoundContent, { kind: 'rush' }> | null =>
   round?.content.kind === 'rush' ? round.content : null
 
+export const trailsContent = (
+  round: RoundView | null
+): Extract<RoundContent, { kind: 'trails' }> | null =>
+  round?.content.kind === 'trails' ? round.content : null
+
 export const scaleContent = (
   round: RoundView | null
 ): Extract<RoundContent, { kind: 'scale' }> | null =>

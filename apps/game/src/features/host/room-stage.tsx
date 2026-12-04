@@ -24,6 +24,7 @@ import { PetitBacSheet, PetitBacVote } from '@/features/player/petit-bac-sheet'
 import { PuzzlesSeat } from '@/features/player/puzzles-seat'
 import { RushSeat } from '@/features/player/rush-seat'
 import { ScaleSeat } from '@/features/player/scale-seat'
+import { TrailsSeat } from '@/features/player/trails-seat'
 import { revealHoldOf } from '@/helpers/reveal-hold'
 import {
   holdsTheAnswer,
@@ -61,6 +62,7 @@ import { type StandingBefore, Standings, standingsRowsOf } from './standings'
 import { isSetAsTable, TableLobby } from './table-lobby'
 import { TableStartHold } from './table-start-hold'
 import { TeamVerdicts } from './team-verdicts'
+import { TrailsTable } from './trails-table'
 import type { SlateWall } from './use-slate-wall'
 import { VerdictPanel } from './verdict-panel'
 
@@ -250,6 +252,33 @@ const PhaseStage: React.FC<RoomStageProps> = ({
           />
         ) : (
           <LightsRace
+            clock={clock}
+            players={view.players}
+            round={round}
+            youId={youId}
+          />
+        )}
+      </div>
+    )
+  }
+
+  // A seated console steers its own line on the board everyone sees; the room
+  // watches it on the wall, or on this screen when it is the only one.
+  if (view.phase === 'playing' && round?.content.kind === 'trails') {
+    return (
+      <div className='stage solo trails-stage'>
+        {youId !== null && playsThisRound ? (
+          <TrailsSeat
+            clock={clock}
+            onTurn={(turn) =>
+              controls?.send({ ...turn, type: 'trails.turn' }) ?? false
+            }
+            players={view.players}
+            round={round}
+            youId={youId}
+          />
+        ) : (
+          <TrailsTable
             clock={clock}
             players={view.players}
             round={round}

@@ -110,6 +110,20 @@ Opening guesses, every number a named constant in `core/trails/`.
    the crash stamps, the reveal; the waves card past eight. Filmed, checked
    at 2, 8 and 24 seats with long names at phone width. Pushed, so _Banc
    d'essai_ plays it on staging.
+   **Done 05/12/2026.** `TrailsBoard` is the one SVG every screen draws,
+   moved by refs on each frame from the server clock (`useTrailsFrames`), a
+   seat's own press played at once and dropped once the snapshot carries it.
+   Every board room is a **size container** and the board takes
+   `min(100cqi, 100cqb × ratio)`: given only `aspect-ratio` and a
+   `max-width`, the board had no width of its own and drew at zero on every
+   screen. The reveal sizes its room by the board's shape instead, because
+   a phone's reveal scrolls and has no height to give. Checked at 2, 8 and 24
+   seats with twenty-character names, at 390 px and on a 1920 wall; past
+   eight seats the colours repeat inside a wave of eight, told apart by the
+   head shape, as the mock-ups drew it. The driver showed one trap for later
+   bots: a turn sent again before the snapshot returns is a second filed
+   turn, a U-turn into its own line — which is also what a double press
+   does, on purpose.
 
 Then it waits for Adrien's evening with friends; promotion to production is
 his word alone (`game-catalogue.md`, how a game is promoted or deleted).

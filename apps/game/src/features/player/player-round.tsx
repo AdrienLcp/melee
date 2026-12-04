@@ -9,6 +9,7 @@ import type {
 import type { LightsCell } from '@melee/protocol/lights'
 import type { PlayerRoomView, RoomPhase } from '@melee/protocol/room'
 import type { ProtocolErrorMessage } from '@melee/protocol/server-message'
+import type { TrailsSide } from '@melee/protocol/trails'
 
 import { isShelvedGame } from '@melee/core/room/shelved-game'
 import { teamOfSeat } from '@melee/core/team/team-board'
@@ -96,6 +97,8 @@ export type PlayerRoundProps = {
   onTap: (tap: { cell: LightsCell; roundId: string; step: number }) => boolean
   /** A slide on a puzzles board; `false` from the socket means the frame was never written. */
   onSlide: (slide: PuzzleSlide) => boolean
+  /** A turn on a trails board; `false` from the socket means the frame was never written. */
+  onTurn: (turn: { roundId: string; side: TrailsSide }) => boolean
   /** A Petit Bac line, stop, vote or done; `false` from the socket means the frame was never written. */
   onPetitBac: (message: PetitBacSeatMessage) => boolean
   /** `false` from the socket means the frame was never written. */

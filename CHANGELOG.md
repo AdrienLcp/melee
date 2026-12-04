@@ -8,6 +8,14 @@ one part.
 
 ### Features
 
+- `[Game]` **Sillages is drawn on every screen.** On trial, so on staging
+  alone. One board every screen plays from the same turns: a seat steers
+  with two big buttons or the arrow keys, the two cells a press would send
+  its line to marked beside its head; the wall shows the board, a word
+  beside each crash and a roster whose pawns lie down as their lines go
+  out; the reveal ranks the lines by how long each lasted beside the board
+  as it stopped. Past eight seats the wall says which wave is playing.
+
 - `[Server]` **Sillages is served, on trial.** Every seat steers a line that
   never stops on one board, left or right; touching a line or the edge is
   out, and the last line on the board wins, paid by the moves each line

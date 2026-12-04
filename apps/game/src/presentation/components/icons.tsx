@@ -18,6 +18,8 @@ import {
   ChevronUp,
   CircleQuestionMark,
   Copy,
+  CornerUpLeft,
+  CornerUpRight,
   Crown,
   Delete,
   Dice5,
@@ -115,6 +117,8 @@ export const DiceIcon = inFamily(Dice5, { strokeLinecap: 'square' })
 export const EraseIcon = inFamily(Delete)
 export const ShuffleIcon = inFamily(Shuffle)
 export const TrophyIcon = inFamily(Trophy)
+export const TurnLeftIcon = inFamily(CornerUpLeft)
+export const TurnRightIcon = inFamily(CornerUpRight)
 export const UndoIcon = inFamily(Undo2)
 export const FinishIcon = inFamily(Flag)
 export const GripIcon = inFamily(GripVertical)

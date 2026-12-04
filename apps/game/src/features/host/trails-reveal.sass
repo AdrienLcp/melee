@@ -1,0 +1,115 @@
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The board as it stopped beside the lines ranked; under it on a narrow
+  // screen, where the board steps back to leave the names their room.
+  .trails-reveal
+    align-items: center
+    display: grid
+    gap: var(--space-l)
+    grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 1fr)
+    width: 100%
+
+    @container (max-width: 44rem)
+      grid-template-columns: minmax(0, 1fr)
+      gap: var(--space-s)
+
+    // Its own height from its shape, held under the height the screen
+    // leaves: the board inside takes the largest box of its shape that fits.
+    > .board-room
+      aspect-ratio: calc(var(--columns) + 1) / calc(var(--rows) + 1)
+      container-type: size
+      display: grid
+      max-height: min(60cqh, 55dvh)
+      place-items: center
+      width: 100%
+
+  .trails-reveal .ranking
+    display: grid
+    gap: var(--space-2xs)
+    list-style: none
+    margin: 0
+    padding: 0
+
+  .trails-reveal .rank-row
+    @include piece.card(var(--radius-m))
+
+    align-items: center
+    animation: trails-rank-in var(--transition-base, 0s) var(--ease-out) var(--delay) both
+    display: grid
+    gap: 0.45em
+    grid-template-columns: 1.3em auto minmax(0, 1fr) 3.5em auto
+    padding: 0.28em 0.55em
+
+    .pawn
+      height: 1.4em
+      width: 1.2em
+
+    &[data-won]
+      box-shadow: var(--shadow-print), inset 0 0 0 var(--stroke-bold) var(--card-ink)
+
+    &[data-you] .name
+      text-decoration: underline
+      text-underline-offset: 0.18em
+
+  .trails-reveal .place
+    @include typography.numeric
+
+    text-align: center
+
+  .trails-reveal .who
+    display: grid
+    min-width: 0
+
+  .trails-reveal .name
+    @include typography.card-name
+
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+
+  .trails-reveal .why
+    @include typography.caption
+
+    color: var(--card-muted)
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+
+  // A gauge of the line's share of the longest, filling from the left as its
+  // row lands.
+  .trails-reveal .gauge
+    background: var(--card-socket)
+    border-radius: var(--radius-full)
+    box-shadow: var(--shadow-recess-shallow)
+    height: 0.5em
+    overflow: hidden
+
+    i
+      animation: trails-gauge-fill var(--transition-slow, 0s) var(--ease-out) calc(var(--delay) + var(--transition-fast, 0s)) both
+      background: var(--card-ink)
+      border-radius: inherit
+      display: block
+      height: 100%
+      transform-origin: left
+      width: calc(var(--share) * 100%)
+
+  .trails-reveal .paid
+    @include typography.numeric
+
+    text-align: end
+    white-space: nowrap
+
+  @keyframes trails-rank-in
+    from
+      opacity: 0
+      translate: 0 0.8em
+
+  @keyframes trails-gauge-fill
+    from
+      scale: 0 1
+
+  @media (prefers-reduced-motion: reduce)
+    .trails-reveal .rank-row
+      animation-name: none
