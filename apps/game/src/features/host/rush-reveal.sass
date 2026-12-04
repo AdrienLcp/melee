@@ -1,0 +1,258 @@
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The ruler, then the pay list, the two sharing the height the panel
+  // leaves: the wall never scrolls, so both are sized from the box.
+  .rush-reveal
+    --level-step: 2.5em
+    --reveal-floor: 0.9rem
+
+    // Never cut: a console with less room than the rows need scrolls them.
+    overflow-y: auto
+
+    @container (width < 36rem)
+      .why
+        display: none
+
+    &[data-crowd]
+      --level-step: 1.5em
+
+    // A crowd stands closer, by its pawns alone.
+    &[data-crowd] .mark b
+      display: none
+
+    // Three columns hold twenty-four rows on the wall, on one line each.
+    &[data-compact] .why
+      display: none
+
+    align-content: center
+    container-type: size
+    display: grid
+    gap: var(--space-l)
+    grid-template-rows: auto auto minmax(0, auto)
+    height: 100%
+    min-height: 0
+    width: 100%
+
+    // Laid out inside the size container, so the units read its box: the
+    // pay rows, the ruler's levels and its fixed parts share the height.
+    > .note,
+    > .ruler,
+    > .pay
+      --reveal-size: clamp(var(--reveal-floor), min(calc(100cqh / (var(--pay-rows) * 2.3 + var(--levels) * 2.5 + 11)), calc(100cqw / (var(--pay-columns) * 20 + 2))), 1.9rem)
+
+      // A phone's console lists the seats in two columns of one line each.
+      @container (width < 36rem)
+        --pay-columns: min(var(--pay-count), 2)
+        --pay-rows: round(up, calc(var(--pay-count) / 2), 1)
+        --reveal-floor: 0.75rem
+
+      font-size: var(--reveal-size)
+
+    .note
+      @include typography.caption-strong
+
+      animation: rush-reveal-rise var(--transition-base, 0s) var(--ease-out) backwards
+      color: var(--board-muted)
+      font-size: clamp(var(--text-s), calc(var(--reveal-size) * 1.15), var(--text-xl))
+      text-align: center
+      text-wrap: balance
+
+    .ruler
+      margin-inline: 1.2em
+      padding-block: calc(var(--levels) * var(--level-step) + 1.6em) 4.4em
+      position: relative
+
+    .track
+      background: var(--track-a)
+      border-radius: var(--radius-m)
+      box-shadow: var(--shadow-recess-shallow)
+      height: 1.4em
+      position: relative
+
+    // Past the burst the track is the danger's, faintly: what waiting cost.
+    .beyond
+      background: color-mix(in oklab, var(--danger) 30%, var(--track-a))
+      border-radius: 0 var(--radius-m) var(--radius-m) 0
+      inset-block: 0
+      inset-inline: calc(var(--at) * 100%) 0
+      position: absolute
+
+    .tick
+      @include typography.numeric
+
+      color: var(--board-muted)
+      font-size: calc(var(--text-em-s) * 0.875)
+      inset-inline-start: calc(var(--at) * 100%)
+      position: absolute
+      top: calc(100% + 0.3em)
+      translate: -50% 0
+
+    .marks
+      inset: 0 0 5.8em
+      position: absolute
+
+    // Each pawn drops onto the place it took at, the lowest takes first.
+    .mark
+      align-items: center
+      animation: rush-reveal-drop var(--transition-base, 0s) var(--ease-land) backwards
+      animation-delay: calc(var(--transition-fast, 0s) * (1 + min(var(--order), 12) * 0.35))
+      bottom: calc(var(--level) * var(--level-step))
+      display: flex
+      gap: 0.1em
+      inset-inline-start: calc(var(--at) * 100%)
+      position: absolute
+      translate: -0.75em 0
+
+      &::after
+        background: var(--board-muted)
+        content: ''
+        height: calc(var(--level) * var(--level-step) + 0.2em)
+        inset-inline-start: 0.75em
+        position: absolute
+        top: 100%
+        translate: -50% 0
+        width: var(--stroke-thin)
+
+      .pawn
+        font-size: calc(var(--text-em-s) * 1.375)
+
+      b
+        @include typography.numeric
+
+        font-size: calc(var(--text-em-s) * 1.3125)
+
+    // The burst lands once the takes have: a red line, its stamp, and the
+    // seats caught there lying at its foot.
+    .burst
+      animation: rush-reveal-show var(--transition-base, 0s) var(--ease-out) backwards
+      animation-delay: var(--transition-slow, 0s)
+      background: var(--danger)
+      height: 5.2em
+      inset-inline-start: calc(var(--at) * 100%)
+      position: absolute
+      top: calc(var(--levels) * var(--level-step) + 1.6em)
+      translate: -50% 0
+      width: var(--stroke-bold)
+
+    .stamp
+      @include typography.numeric
+      @include typography.solid
+
+      background: var(--danger)
+      border-radius: var(--radius-xs)
+      box-shadow: var(--shadow-pressed)
+      color: var(--danger-ink)
+      font-size: calc(var(--text-em-s) * 1.0625)
+      font-stretch: 78%
+      inset-inline-start: 50%
+      padding: 0.2em 0.45em 0.24em
+      position: absolute
+      rotate: -4deg
+      top: 3.3em
+      translate: -50% 0
+      white-space: nowrap
+
+    // Beside the stamp, at the line's foot, lying in the danger's band.
+    .fallen
+      display: flex
+      gap: 0.7em
+      inset-inline-start: 0.8em
+      position: absolute
+      top: 0.15em
+
+      .pawn
+        opacity: 0.75
+        rotate: 78deg
+        transform-origin: 50% 55%
+
+    .pay
+      align-content: start
+      display: grid
+      gap: 0.45em var(--space-l)
+      grid-template-columns: repeat(var(--pay-columns), minmax(0, 1fr))
+      list-style: none
+      margin: 0
+      min-height: 0
+      padding: 0
+
+    .pay-row
+      @include piece.card(var(--radius-m))
+
+      align-items: center
+      animation: rush-reveal-rise var(--transition-base, 0s) var(--ease-out) backwards
+      animation-delay: calc(var(--transition-slow, 0s) + var(--transition-fast, 0s) * min(var(--order), 12) * 0.3)
+      display: grid
+      gap: 0.45em
+      grid-template-columns: 1.6em auto minmax(0, 1fr) auto
+      padding: 0.3em 0.55em 0.3em 0.35em
+
+      // Nothing taken: back in the board's groove, the pawn lying down and a
+      // zero in the ticked ink, never the colour alone.
+      &[data-lost]
+        background: var(--track-a)
+        box-shadow: var(--shadow-groove)
+        color: var(--board-ink)
+
+        .why
+          color: var(--board-muted)
+
+        .paid
+          color: var(--ticked-ink)
+
+        .pawn
+          margin-inline: 0.15em 0.25em
+          opacity: 0.7
+          rotate: 78deg
+          transform-origin: 50% 55%
+
+    .place
+      @include typography.numeric
+
+      text-align: center
+
+    .who
+      @include typography.waiting-line
+
+      display: grid
+      min-width: 0
+
+    .name
+      @include typography.strong
+
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap
+
+    .why
+      @include typography.regular
+
+      color: var(--card-muted)
+      font-size: calc(var(--text-em-s) * 0.9)
+
+    .paid
+      @include typography.numeric
+
+      font-size: calc(var(--text-em-s) * 1.5625)
+
+  @keyframes rush-reveal-drop
+    from
+      opacity: 0
+      translate: -0.75em -0.8em
+
+  @keyframes rush-reveal-rise
+    from
+      opacity: 0
+      translate: 0 0.6em
+
+  @keyframes rush-reveal-show
+    from
+      opacity: 0
+
+  // Where the console scrolls rather than holds a box, the reveal brings the
+  // height its rows need, as the lights ranking does.
+  .reveal-panel > .rush-reveal
+    contain-intrinsic-block-size: calc(var(--pay-count) * 2.6rem + var(--levels) * 2.5rem + 12rem)
+    flex: 0 1 auto
+    min-height: 0

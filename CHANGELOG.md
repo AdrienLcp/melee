@@ -30,7 +30,18 @@ one part.
   the stamp. The burst, drawn between 10 and 100 points, never leaves the
   server before the reveal. Whoever is still in when it bursts gets nothing,
   and so does the last seat left in once every other has taken, which ends
-  the round at once. No screen draws it yet.
+  the round at once.
+
+- `[Game]` **The rush on every screen.** A seat's screen holds the rule,
+  the jar filling a chip every ten points and one _Je prends_ button at the
+  thumb, which gives way to a card keeping the take. The wall lists the seats
+  still in beside the jar and the seats that took on the other side, each
+  crossing over as it takes, its points on a token; past two seats left in,
+  the line under the jar says the last one gets nothing. The reveal lays the
+  climb flat — every take on a ruler, the burst a red line, the seats caught
+  there lying at its foot — over what each seat was paid, and a seat's own
+  screen cracks the jar and says why it lost. Played on staging through
+  _Banc d'essai_.
 
 - `[Shared]` **A saved line-up keeps how it runs.** Who starts each round,
   how long a reveal holds and the countdown — the _Flow_ tab — are kept

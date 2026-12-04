@@ -7,6 +7,7 @@ import {
   type RoomSettings
 } from '@melee/protocol/room'
 import { POINT } from '@melee/protocol/scoring'
+import type { PlayerServerMessage } from '@melee/protocol/server-message'
 
 import { burstsAfterMs, potAt } from '@melee/core/rush/pot'
 
@@ -16,6 +17,7 @@ import { startRoomHarness } from './node-room-harness'
 import {
   errorsIn,
   hostView,
+  type Peer,
   playerView,
   type RoomHarness,
   rushRound,
@@ -71,7 +73,7 @@ afterEach(async () => {
 
 const openRush = async (nicknames: readonly string[]) => {
   const { code, host } = await room.openRoom(RUSH_GAME)
-  const seats = []
+  const seats: Peer<PlayerServerMessage>[] = []
 
   for (const nickname of nicknames) {
     seats.push(await room.seat({ code, nickname }))
@@ -86,11 +88,21 @@ const openRush = async (nicknames: readonly string[]) => {
     throw new Error('The round vanished as it opened')
   }
 
+  const seatAt = (index: number) => {
+    const seat = seats[index]
+
+    if (seat === undefined) {
+      throw new Error(`No seat ${index} was opened`)
+    }
+
+    return seat
+  }
+
   return {
     host,
-    idOf: (index: number) => playerView(seats[index] ?? null)?.youId ?? '',
+    idOf: (index: number) => playerView(seatAt(index))?.youId ?? '',
     round,
-    seats,
+    seatAt,
     startsAt: round.startsAt
   }
 }
@@ -100,10 +112,10 @@ const untilClimbed = (startsAt: number, climbedMs: number) =>
 
 describe('a pot nobody judges', () => {
   it('[rush] sends every seat the curve and never the burst before the reveal', async () => {
-    const { host, round, seats, startsAt } = await openRush(['Alice', 'Bob'])
-    const [alice] = seats
+    const { host, round, seatAt, startsAt } = await openRush(['Alice', 'Bob'])
+    const alice = seatAt(0)
 
-    expect(rushRound(playerView(alice ?? null))).toMatchObject({
+    expect(rushRound(playerView(alice))).toMatchObject({
       burst: null,
       climbMs: CLIMB_MS,
       climbsFrom: startsAt,
@@ -112,10 +124,10 @@ describe('a pot nobody judges', () => {
     expect(hostView(host)?.currentContent).toEqual({ kind: 'rush' })
     expect(hostView(host)?.round?.durationMs).toBeNull()
 
-    alice?.send({ roundId: round.id, type: 'player.buzz' })
+    alice.send({ roundId: round.id, type: 'player.buzz' })
     await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
 
-    const framesBeforeReveal = (alice?.frames ?? []).filter(
+    const framesBeforeReveal = alice.frames.filter(
       ({ message }) =>
         message.type === 'room.updated' && message.view.phase !== 'revealed'
     )
@@ -127,25 +139,26 @@ describe('a pot nobody judges', () => {
           !raw.includes(String(pinned.burst)) && !raw.includes('"burst":6')
       )
     ).toBe(true)
-    expect(rushRound(playerView(alice ?? null))?.burst).toBe(pinned.burst)
+    expect(rushRound(playerView(alice))?.burst).toBe(pinned.burst)
   })
 
   it('[rush] pays a take what the pot held at its stamp, the later one more', async () => {
-    const { host, idOf, round, seats, startsAt } = await openRush([
+    const { host, idOf, round, seatAt, startsAt } = await openRush([
       'Alice',
       'Bob',
       'Carol'
     ])
-    const [alice, bob] = seats
+    const alice = seatAt(0)
+    const bob = seatAt(1)
 
     await untilClimbed(startsAt, 300)
-    alice?.send({ roundId: round.id, type: 'player.buzz' })
+    alice.send({ roundId: round.id, type: 'player.buzz' })
     await waitFor(
       () => (rushRound(hostView(host))?.takes.length ?? 0) === 1,
       "Alice's take"
     )
     await untilClimbed(startsAt, 600)
-    bob?.send({ roundId: round.id, type: 'player.buzz' })
+    bob.send({ roundId: round.id, type: 'player.buzz' })
     await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
 
     const takes = rushRound(hostView(host))?.takes ?? []
@@ -166,16 +179,17 @@ describe('a pot nobody judges', () => {
   })
 
   it('[rush] ends on the last seat in, who gets nothing, without waiting for the burst', async () => {
-    const { host, idOf, round, seats, startsAt } = await openRush([
+    const { host, idOf, round, seatAt, startsAt } = await openRush([
       'Alice',
       'Bob',
       'Carol'
     ])
-    const [alice, bob] = seats
+    const alice = seatAt(0)
+    const bob = seatAt(1)
 
     await untilClimbed(startsAt, 100)
-    alice?.send({ roundId: round.id, type: 'player.buzz' })
-    bob?.send({ roundId: round.id, type: 'player.buzz' })
+    alice.send({ roundId: round.id, type: 'player.buzz' })
+    bob.send({ roundId: round.id, type: 'player.buzz' })
     await waitFor(
       () => hostView(host)?.phase === 'revealed',
       'the round to end on the takes',
@@ -189,13 +203,13 @@ describe('a pot nobody judges', () => {
   })
 
   it('[rush] leaves the second of two seats out the moment the first takes', async () => {
-    const { host, idOf, round, seats, startsAt } = await openRush([
+    const { host, idOf, round, seatAt, startsAt } = await openRush([
       'Alice',
       'Bob'
     ])
 
     await untilClimbed(startsAt, 200)
-    seats[1]?.send({ roundId: round.id, type: 'player.buzz' })
+    seatAt(1).send({ roundId: round.id, type: 'player.buzz' })
     await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal', 300)
 
     expect(rushRound(hostView(host))?.lastInId).toBe(idOf(0))
@@ -203,7 +217,7 @@ describe('a pot nobody judges', () => {
   })
 
   it('[rush] bursts on its own, paying nobody still in', async () => {
-    const { host, seats, startsAt } = await openRush(['Alice', 'Bob'])
+    const { host, seatAt, startsAt } = await openRush(['Alice', 'Bob'])
     const burstMs = burstsAfterMs({ burst: pinned.burst, climbMs: CLIMB_MS })
 
     await untilClimbed(startsAt, burstMs - 150)
@@ -216,7 +230,7 @@ describe('a pot nobody judges', () => {
       1_000
     )
 
-    expect(rushRound(playerView(seats[0] ?? null))).toMatchObject({
+    expect(rushRound(playerView(seatAt(0)))).toMatchObject({
       burst: pinned.burst,
       lastInId: null,
       takes: []
@@ -252,18 +266,18 @@ describe('a take refused', () => {
   })
 
   it('[rush] refuses a second take from the same seat', async () => {
-    const { host, round, seats } = await openRush(['Alice', 'Bob', 'Carol'])
-    const [alice] = seats
+    const { host, round, seatAt } = await openRush(['Alice', 'Bob', 'Carol'])
+    const alice = seatAt(0)
 
-    alice?.send({ roundId: round.id, type: 'player.buzz' })
+    alice.send({ roundId: round.id, type: 'player.buzz' })
     await waitFor(
       () => (rushRound(hostView(host))?.takes.length ?? 0) === 1,
       "Alice's take"
     )
-    alice?.send({ roundId: round.id, type: 'player.buzz' })
-    await waitFor(() => errorsIn(alice ?? null).length > 0, 'the refusal')
+    alice.send({ roundId: round.id, type: 'player.buzz' })
+    await waitFor(() => errorsIn(alice).length > 0, 'the refusal')
 
-    expect(errorsIn(alice ?? null)[0]?.code).toBe('already_buzzed')
+    expect(errorsIn(alice)[0]?.code).toBe('already_buzzed')
   })
 
   it('[rush] lets a seated host take like every seat, judging nothing', async () => {

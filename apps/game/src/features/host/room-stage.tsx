@@ -21,6 +21,7 @@ import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { LightsBoard } from '@/features/player/lights-board'
 import { PetitBacSheet, PetitBacVote } from '@/features/player/petit-bac-sheet'
+import { RushSeat } from '@/features/player/rush-seat'
 import { revealHoldOf } from '@/helpers/reveal-hold'
 import {
   holdsTheAnswer,
@@ -48,6 +49,7 @@ import { PetitBacStage } from './petit-bac-stage'
 import { PlayingStage } from './playing-stage'
 import { ReflexStage } from './reflex-stage'
 import { RevealPanel } from './reveal-panel'
+import { RushTable } from './rush-table'
 import { ScoreTrack } from './score-track'
 import { SlateCorrectionStage, SlateWritingStage } from './slate-stages'
 import { type StandingBefore, Standings, standingsRowsOf } from './standings'
@@ -243,6 +245,33 @@ const PhaseStage: React.FC<RoomStageProps> = ({
           />
         ) : (
           <LightsRace
+            clock={clock}
+            players={view.players}
+            round={round}
+            youId={youId}
+          />
+        )}
+      </div>
+    )
+  }
+
+  // A seated console takes the pot from its own button; the room watches the
+  // seats cross over on the wall, or on this screen when it is the only one.
+  if (view.phase === 'playing' && round?.content.kind === 'rush') {
+    return (
+      <div className='stage solo rush-stage'>
+        {youId !== null && playsThisRound ? (
+          <RushSeat
+            clock={clock}
+            onBuzz={(roundId) =>
+              controls?.send({ roundId, type: 'player.buzz' }) ?? false
+            }
+            players={view.players}
+            round={round}
+            youId={youId}
+          />
+        ) : (
+          <RushTable
             clock={clock}
             players={view.players}
             round={round}

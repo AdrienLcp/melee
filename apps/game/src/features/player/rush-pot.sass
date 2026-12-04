@@ -1,0 +1,163 @@
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  // Every length is in `em`, so the wall's jar and a seat's are one drawing
+  // set at two sizes: the screen sets `font-size` and nothing else.
+  .rush-pot
+    display: grid
+    gap: 0.55em
+    justify-items: center
+    position: relative
+
+    > .label
+      @include piece.card(var(--radius-l))
+
+      display: grid
+      justify-items: center
+      min-width: 4.4em
+      padding: 0.12em 0.6em 0.3em
+      position: relative
+      transition: background-color var(--transition-base, 0s) var(--ease-out), color var(--transition-base, 0s) var(--ease-out)
+      z-index: 2
+
+    .figure
+      @include typography.numeric
+      @include typography.solid
+
+      font-size: calc(var(--text-em-s) * 4.25)
+      font-stretch: 80%
+
+    .unit
+      @include typography.tally-word
+
+      color: var(--card-muted)
+      font-size: calc(var(--text-em-s) * 0.775)
+      transition: color var(--transition-base, 0s) var(--ease-out)
+
+    > .jar
+      background: var(--socket)
+      --belly: 2em
+      --shoulder: 1.1em
+
+      border-radius: var(--shoulder) var(--shoulder) var(--belly) var(--belly)
+      box-shadow: var(--shadow-recess), inset 0 0 0 var(--stroke-thin) var(--socket-line)
+      height: 8.7em
+      margin-top: 0.35em
+      padding: 0.55em 0 0.6em
+      position: relative
+      width: 6.4em
+
+    // The lid's rim: a die-cut ring standing on its chipboard edge.
+    .rim
+      background: var(--card)
+      border-radius: var(--radius-m)
+      box-shadow: 0 0.1875rem 0 var(--chipboard), var(--shadow-piece)
+      height: 0.75em
+      inset-inline: -0.35em
+      position: absolute
+      top: -0.45em
+
+    .stack
+      align-items: center
+      display: flex
+      flex-direction: column-reverse
+      gap: 0.13em
+      height: 100%
+
+    // A chip drops in from above the jar and lands with a little bounce.
+    .chip
+      background: var(--primary)
+      border-radius: var(--radius-full)
+      box-shadow: 0 0.12em 0 var(--primary-edge), inset 0 0 0 0.07em color-mix(in oklab, var(--on-primary) 30%, var(--primary))
+      flex: none
+      height: 0.5em
+      opacity: 0
+      transition: opacity var(--transition-fast, 0s) linear, translate var(--transition-base, 0s) var(--ease-land), rotate var(--transition-base, 0s) var(--ease-out)
+      translate: 0 -1.6em
+      width: 4.8em
+
+      &[data-in]
+        opacity: 1
+        translate: 0 0
+
+    .crack
+      fill: none
+      height: 100%
+      inset: 0
+      overflow: visible
+      position: absolute
+      stroke: var(--board-ink)
+      stroke-dasharray: 1
+      stroke-dashoffset: 1
+      stroke-linecap: round
+      stroke-linejoin: round
+      stroke-width: 2.4
+      transition: stroke-dashoffset var(--transition-base, 0s) var(--ease-out)
+      width: 100%
+
+    .stamp
+      @include typography.numeric
+      @include typography.solid
+
+      background: var(--danger)
+      border-radius: var(--radius-xs)
+      box-shadow: var(--shadow-pressed)
+      color: var(--danger-ink)
+      font-size: calc(var(--text-em-s) * 1.5625)
+      font-stretch: 78%
+      inset-inline-start: 50%
+      opacity: 0
+      padding: 0.2em 0.45em 0.24em
+      position: absolute
+      rotate: -8deg
+      scale: 1.5
+      text-transform: uppercase
+      top: 58%
+      transition: opacity var(--transition-fast, 0s) linear, scale var(--transition-base, 0s) var(--ease-land)
+      translate: -50% -50%
+      white-space: nowrap
+      z-index: 3
+
+    // The burst: the label turns to the danger stamp, the jar jolts and
+    // cracks, every chip in it flies off on its own line, and the word lands.
+    &[data-burst]
+      > .label
+        background: var(--danger)
+        color: var(--danger-ink)
+
+      .unit
+        color: var(--danger-ink)
+
+      > .jar
+        animation: rush-pot-jolt var(--transition-slow, 0s) var(--ease-out)
+
+      .crack
+        stroke-dashoffset: 0
+
+      .chip[data-in]
+        opacity: 0
+        rotate: var(--chip-turn)
+        transition: opacity var(--transition-slow, 0s) var(--ease-in) var(--chip-delay), translate var(--transition-slow, 0s) var(--ease-out) var(--chip-delay), rotate var(--transition-slow, 0s) var(--ease-out) var(--chip-delay)
+        translate: var(--chip-dx) var(--chip-dy)
+
+      .stamp
+        opacity: 1
+        scale: 1
+        transition-delay: var(--transition-fast, 0s)
+
+  @keyframes rush-pot-jolt
+    0%
+      rotate: 0deg
+
+    20%
+      rotate: -3deg
+
+    45%
+      rotate: 2.5deg
+
+    70%
+      rotate: -1.2deg
+
+    100%
+      rotate: 0deg

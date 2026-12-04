@@ -2614,9 +2614,43 @@ export const FR_DICTIONARY = defineDictionary({
     unsentSeats: 'Pas envoyé, pris tel quel sur l’écran : <name>{names}</name>'
   },
   rush: {
+    burst: 'Éclatée !',
+    burstAt: 'Éclatée à {points:number}',
+    burstNote:
+      'Elle a éclaté à {points:number}. Chacun gagne ce qu’il a pris ; ceux restés dedans, rien.',
+    burstWhy: 'Tu étais encore dedans : rien cette manche.',
+    inAtBurst: 'encore dedans à l’éclatement',
+    lastIn: 'Dernier dedans',
+    lastInRow: 'dernier dedans',
+    lastNote:
+      'Tous les autres ont pris : {name}, dernier dedans, ne gagne rien.',
+    lastWhy: 'Tous les autres ont pris avant toi : rien cette manche.',
     name: 'La ruée',
+    nobodyYet: 'Personne n’a encore pris.',
+    notYet: 'Elle va monter…',
+    once: 'Une seule fois : ensuite tu regardes.',
+    pot: 'Cagnotte : {points:number} points',
+    potBurst: 'Cagnotte éclatée à {points:number} points',
+    rule: 'La cagnotte monte : appuie pour la prendre avant qu’elle éclate. Le dernier à rester ne gagne rien.',
+    safe: 'points à l’abri · regarde les autres tenir',
     scoring:
-      'Ta prise vaut ce que la cagnotte contenait à cet instant, jusqu’à 100 points. Encore dedans quand elle éclate, ou dernier à rester : rien.'
+      'Ta prise vaut ce que la cagnotte contenait à cet instant, jusqu’à 100 points. Encore dedans quand elle éclate, ou dernier à rester : rien.',
+    seatsIn: '{count:number} dedans sur {total:number}',
+    stillIn: 'Encore dedans',
+    stillInCount: 'Encore {count:number} dedans sur {total:number}',
+    take: 'Je prends',
+    taken: 'Ont pris',
+    took: 'Tu as pris',
+    tookAt: 'a pris à {points:number}',
+    twoLeft: 'Plus que deux dedans : ne sois pas le dernier !',
+    twoLeftRoom: 'Plus que deux dedans : le dernier ne gagne rien.',
+    unit: defineTranslation('{points:plural}', {
+      plural: { points: { one: 'point', other: 'points' } }
+    }),
+    worth: defineTranslation('{points:plural}', {
+      plural: { points: { one: '{?} point', other: '{?} points' } }
+    }),
+    wouldHaveBurst: 'Aurait éclaté à {points:number}'
   },
   slate: {
     board: {

@@ -1,0 +1,61 @@
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The jar beside the card on a wide screen, over it on a phone.
+  .rush-outcome
+    align-items: center
+    display: flex
+    flex-wrap: wrap
+    gap: var(--space-m)
+    justify-content: center
+
+    .rush-pot
+      font-size: clamp(var(--text-xs), 4.2vmin, 1.3rem)
+
+    > .kept
+      animation: rush-outcome-rise var(--transition-base, 0s) var(--ease-out) backwards
+      animation-delay: var(--transition-base, 0s)
+      display: grid
+      flex: 1 1 14rem
+      gap: var(--space-2xs)
+      justify-items: center
+      max-width: 22rem
+      padding: var(--space-s) var(--space-m)
+      text-align: center
+
+    .head
+      @include typography.caption-strong
+
+    .figure
+      @include typography.monument
+      @include typography.numeric
+
+      font-size: calc(var(--text-4xl) * 1.125)
+
+    .detail
+      @include typography.caption
+
+      color: var(--card-muted)
+      text-wrap: balance
+
+    // Lost: the stamp says why, and the zero is the danger's.
+    .kept[data-lost] .figure
+      color: var(--danger)
+
+    .stamp
+      @include typography.numeric
+      @include typography.solid
+
+      background: var(--danger)
+      border-radius: var(--radius-xs)
+      box-shadow: var(--shadow-pressed)
+      color: var(--danger-ink)
+      font-size: var(--text-l)
+      font-stretch: 78%
+      padding: 0.2em 0.45em 0.24em
+      rotate: -4deg
+
+  @keyframes rush-outcome-rise
+    from
+      opacity: 0
+      translate: 0 1rem

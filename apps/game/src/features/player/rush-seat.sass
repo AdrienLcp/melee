@@ -1,0 +1,171 @@
+@use '../../presentation/styles/focus'
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The rule at the top, the jar taking whatever height is left, how many are
+  // still in, and the button at the foot where the thumb is.
+  .rush-seat
+    display: grid
+    gap: clamp(var(--space-xs), 2cqmin, var(--space-s))
+    grid-template-rows: auto minmax(0, 1fr) auto auto
+    min-height: 0
+
+    > .rule
+      @include piece.card(var(--radius-m))
+      @include typography.caption-strong
+
+      @include typography.callout
+
+      font-size: var(--text-m)
+      padding: var(--space-s) var(--space-m)
+      text-wrap: pretty
+
+    // The jar is sized by the room it is left, so a short screen keeps the
+    // whole drawing rather than cutting its foot.
+    > .pot-room
+      container-type: size
+      display: grid
+      min-height: 7rem
+      place-items: center
+
+      .rush-pot
+        font-size: clamp(calc(var(--text-3xs) * 0.8), min(6.4cqw, 5.4cqh), 1.6rem)
+
+    > .still-in
+      display: grid
+      gap: var(--space-xs)
+      justify-items: center
+
+    .count
+      @include typography.title
+
+      color: var(--ink)
+      min-height: 1.1em
+      text-align: center
+      text-wrap: balance
+      transition: color var(--transition-base, 0s) var(--ease-out)
+
+      &[data-alert]
+        color: var(--ticked-ink)
+
+    // One pawn a seat still in; a seat that takes leaves the row upwards and
+    // the others close up behind it.
+    .pawns
+      display: flex
+      flex-wrap: wrap
+      font-size: var(--text-s)
+      justify-content: center
+      list-style: none
+      margin: 0
+      max-width: 100%
+      min-height: 1.75rem
+      padding: 0
+
+      > li
+        display: grid
+        justify-items: center
+        overflow: hidden
+        transition: opacity var(--transition-base, 0s) var(--ease-out), translate var(--transition-base, 0s) var(--ease-in), width var(--transition-base, 0s) var(--ease-out)
+        width: 1.6em
+
+        // Its width goes with it, so the row closes up without a gap.
+        &[data-out]
+          opacity: 0
+          translate: 0 -0.6em
+          width: 0
+
+    // The button and the card that keeps the take share one cell, and trade
+    // places: the button sinks out as the card rises in.
+    > .foot
+      display: grid
+      min-height: 10.5rem
+
+    .panel
+      align-content: center
+      display: grid
+      gap: var(--space-xs)
+      grid-area: 1 / 1
+      justify-items: center
+      opacity: 0
+      transition: opacity var(--transition-base, 0s) var(--ease-out), translate var(--transition-base, 0s) var(--ease-out), visibility 0s linear var(--transition-base, 0s)
+      translate: 0 1rem
+      visibility: hidden
+
+    &[data-state='in'] [data-panel='in'],
+    &[data-state='taken'] [data-panel='taken']
+      opacity: 1
+      transition-delay: 0s
+      translate: 0 0
+      visibility: visible
+
+    .take
+      @include piece.piece(var(--radius-l), $nubs: false)
+      @include piece.pressable
+      @include focus.ring
+
+      --edge: 0.375rem
+
+      background: var(--primary)
+      color: var(--on-primary)
+      cursor: pointer
+      display: grid
+      height: 8.5rem
+      place-content: center
+      width: 100%
+
+      // Sent and waiting for the server's word: held down, and pressed once.
+      &[data-sent]
+        box-shadow: 0 calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
+        transform: translateY(calc(var(--edge) * 0.75))
+
+      // Before the climb: the socket the button will sit in, asking to wait.
+      &[data-disabled]:not([data-sent])
+        background: var(--socket)
+        box-shadow: var(--shadow-recess), inset 0 0 0 var(--stroke-thin) var(--socket-line)
+        color: var(--ink-muted)
+        cursor: default
+        transform: translateY(var(--edge))
+
+    .word
+      @include typography.billboard
+
+      font-size: var(--text-4xl)
+      font-stretch: 78%
+
+    .worth
+      @include typography.numeric
+
+      font-size: var(--text-m)
+      margin-top: var(--space-2xs)
+
+    .not-yet
+      @include typography.title
+
+    .hint
+      @include typography.caption
+
+      color: var(--ink-muted)
+      text-align: center
+
+    .kept
+      @include piece.card
+
+      align-self: stretch
+      padding: var(--space-s) var(--space-m)
+      text-align: center
+
+    .kept-head
+      @include typography.caption-strong
+
+    .kept-figure
+      @include typography.monument
+      @include typography.numeric
+
+      font-size: calc(var(--text-4xl) * 1.125)
+
+    .kept-detail
+      @include typography.caption
+
+      color: var(--card-muted)
+      text-wrap: balance

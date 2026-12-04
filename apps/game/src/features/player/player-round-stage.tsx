@@ -43,6 +43,7 @@ import {
 } from '@melee/core/time/clock-sync'
 
 import { LightsRace } from '@/features/host/lights-race'
+import { RushTable } from '@/features/host/rush-table'
 import { type PlayerAnswer, TypedAnswer } from '@/features/player/answer-forms'
 import { BackAtTheTable } from '@/features/player/back-at-the-table'
 import { BlackSquareAnswer } from '@/features/player/black-square-answer'
@@ -71,6 +72,8 @@ import { TeamFinish } from '@/features/player/player-teams'
 import { ReflexBuzzer } from '@/features/player/reflex-buzzer'
 import { RoundClock } from '@/features/player/round-clock'
 import { RoundQuestion } from '@/features/player/round-question'
+import { RushOutcome } from '@/features/player/rush-outcome'
+import { RushSeat } from '@/features/player/rush-seat'
 import {
   SlateOnTheWall,
   SlateSheet,
@@ -107,6 +110,7 @@ import {
   quizContent,
   reflexContent,
   rightPairsOf,
+  rushContent,
   sentOrderOf,
   swappedPairsOf,
   swatchContent,
@@ -587,6 +591,18 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
       )
     }
 
+    if (round.content.kind === 'rush') {
+      return (
+        <RushSeat
+          clock={clock}
+          onBuzz={onBuzz}
+          players={view.players}
+          round={round}
+          youId={view.youId}
+        />
+      )
+    }
+
     if (round.content.kind === 'reflex') {
       return (
         <ReflexBuzzer
@@ -924,6 +940,17 @@ const WatchedDuel: React.FC<{
   const atlas = atlasContent(round)
   const timeline = timelineContent(round)
   const blackSquare = blackSquareContent(round)
+
+  if (rushContent(round) !== null) {
+    return (
+      <RushTable
+        clock={clock}
+        players={view.players}
+        round={round}
+        youId={view.youId}
+      />
+    )
+  }
 
   if (lightsContent(round) !== null) {
     return (
@@ -1317,6 +1344,12 @@ const Revealed: React.FC<{
 
   if (innerclockContent(round) !== null) {
     return <CountedBoard players={view.players} round={round} />
+  }
+
+  if (rushContent(round) !== null) {
+    return (
+      <RushOutcome players={view.players} round={round} youId={view.youId} />
+    )
   }
 
   if (atlasContent(round) !== null) {

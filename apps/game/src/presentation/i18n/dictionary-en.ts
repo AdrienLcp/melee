@@ -2795,9 +2795,42 @@ export const EN_DICTIONARY = defineDictionary({
       'Never sent, taken as their screen held it: <name>{names}</name>'
   },
   rush: {
+    burst: 'Burst!',
+    burstAt: 'Burst at {points:number}',
+    burstNote:
+      'It burst at {points:number}. Everyone keeps what they took; whoever was still in, nothing.',
+    burstWhy: 'You were still in: nothing this round.',
+    inAtBurst: 'still in when it burst',
+    lastIn: 'Last one in',
+    lastInRow: 'last one in',
+    lastNote: 'Everyone else took: {name}, the last one in, gets nothing.',
+    lastWhy: 'Everyone else took before you: nothing this round.',
     name: 'The rush',
+    nobodyYet: 'Nobody has taken yet.',
+    notYet: 'About to climb…',
+    once: 'Only once: then you watch.',
+    pot: 'Pot: {points:number} points',
+    potBurst: 'Pot burst at {points:number} points',
+    rule: 'The pot is climbing: press to take it before it bursts. The last one left in gets nothing.',
+    safe: 'points banked · watch the others hold on',
     scoring:
-      'Your take is worth what the pot held at that moment, up to 100 points. Still in when it bursts, or the last one in: nothing.'
+      'Your take is worth what the pot held at that moment, up to 100 points. Still in when it bursts, or the last one in: nothing.',
+    seatsIn: '{count:number} in out of {total:number}',
+    stillIn: 'Still in',
+    stillInCount: '{count:number} still in out of {total:number}',
+    take: 'Take it',
+    taken: 'Took it',
+    took: 'You took',
+    tookAt: 'took at {points:number}',
+    twoLeft: 'Only two left in: don’t be the last!',
+    twoLeftRoom: 'Only two left in: the last one gets nothing.',
+    unit: defineTranslation('{points:plural}', {
+      plural: { points: { one: 'point', other: 'points' } }
+    }),
+    worth: defineTranslation('{points:plural}', {
+      plural: { points: { one: '{?} point', other: '{?} points' } }
+    }),
+    wouldHaveBurst: 'Would have burst at {points:number}'
   },
   slate: {
     board: {

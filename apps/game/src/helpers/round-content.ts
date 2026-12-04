@@ -112,6 +112,11 @@ export const lightsContent = (
 ): Extract<RoundContent, { kind: 'lights' }> | null =>
   round?.content.kind === 'lights' ? round.content : null
 
+export const rushContent = (
+  round: RoundView | null | undefined
+): Extract<RoundContent, { kind: 'rush' }> | null =>
+  round?.content.kind === 'rush' ? round.content : null
+
 export const timelineContent = (
   round: RoundView | null | undefined
 ): Extract<RoundContent, { kind: 'timeline' }> | null =>

@@ -11,6 +11,7 @@ import { answerPointsOf } from '@melee/core/board/answer-points'
 import { roundPlacingOf } from '@melee/core/scoring/scoreboard'
 
 import { LightsRanking } from '@/features/host/lights-ranking'
+import { RushReveal } from '@/features/host/rush-reveal'
 import { answerFitting } from '@/helpers/answer-fitting'
 import {
   atlasContent,
@@ -30,6 +31,7 @@ import {
   quizContent,
   reflexContent,
   revealedInOrder,
+  rushContent,
   swatchContent,
   thinkAlikeContent,
   timelineContent
@@ -604,6 +606,21 @@ export const RevealPanel: React.FC<RevealPanelProps> = ({
           youId={youId}
         />
         <LightsRanking players={players} round={round} />
+      </section>
+    )
+  }
+
+  // The climb laid flat: where each seat took, where the pot burst.
+  if (rushContent(round) !== null) {
+    return (
+      <section className='reveal-panel bare'>
+        <ThisRoundHead
+          lineUp={lineUp}
+          players={players}
+          round={round}
+          youId={youId}
+        />
+        <RushReveal players={players} round={round} />
       </section>
     )
   }

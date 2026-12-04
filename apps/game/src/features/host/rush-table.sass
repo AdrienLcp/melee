@@ -1,0 +1,190 @@
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  // One grid: the seats still in, the jar, the seats that took. Each side is
+  // `--columns` wide and as tall as the whole roster, so a seat crossing over
+  // never changes the grid it crosses.
+  .rush-table
+    container-type: size
+    display: grid
+    gap: clamp(var(--space-s), 2.5cqh, var(--space-xl))
+    grid-template-rows: auto minmax(0, 1fr)
+    height: 100%
+    min-height: 0
+    width: 100%
+
+    // The rule, said once over the table for whoever looks up at it.
+    > .rule
+      @include typography.caption-strong
+
+      color: var(--board-muted)
+      font-size: clamp(var(--text-s), 2.6cqh, var(--text-xl))
+      text-align: center
+      text-wrap: balance
+
+    // A row is about 2.4 of the table's ems tall, a side about eleven wide.
+    > .seats
+      column-gap: 0.5em
+      display: grid
+      font-size: clamp(0.7rem, min(calc(100cqh / ((var(--rows) + 3.5) * 2.4)), calc(100cqw / (var(--columns) * 22 + 9))), 2.1rem)
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr)) auto repeat(var(--columns), minmax(0, 1fr))
+      grid-template-rows: auto repeat(var(--rows), auto) minmax(0, 1fr)
+      min-height: 0
+      position: relative
+      row-gap: 0.35em
+
+    // The recessed well each side sits in, behind its seats.
+    .well
+      background: var(--board-well)
+      border-radius: var(--radius-l)
+      box-shadow: var(--shadow-recess-shallow)
+      grid-row: 1 / -1
+      margin: -0.6em
+      z-index: 0
+
+      &[data-side='in']
+        grid-column: 1 / span var(--columns)
+
+      &[data-side='taken']
+        grid-column: calc(var(--columns) + 2) / span var(--columns)
+
+    .side-head
+      @include typography.title
+
+      align-items: baseline
+      display: flex
+      font-size: calc(var(--text-em-s) * 1.375)
+      gap: 0.4em
+      grid-row: 1
+      margin-block-end: 0.2em
+      z-index: 1
+
+      &[data-side='in']
+        grid-column: 1 / span var(--columns)
+
+      &[data-side='taken']
+        grid-column: calc(var(--columns) + 2) / span var(--columns)
+
+    .side-count
+      @include typography.numeric
+
+    .nobody
+      @include typography.caption
+
+      color: var(--board-muted)
+      font-size: var(--text-em-s)
+      grid-column: calc(var(--columns) + 2) / span var(--columns)
+      grid-row: 2
+      opacity: 0
+      transition: opacity var(--transition-base, 0s) var(--ease-out)
+      z-index: 1
+
+      &[data-shown]
+        opacity: 1
+
+    .middle
+      align-content: center
+      display: grid
+      gap: 0.8em
+      grid-column: calc(var(--columns) + 1)
+      grid-row: 1 / -1
+      justify-items: center
+      padding-inline: 1.2em
+
+      .rush-pot
+        font-size: clamp(calc(var(--text-xs) * 0.8), min(calc(100cqh / 17), calc(100cqw / 14)), 3.2rem)
+
+    .warning
+      @include typography.caption-strong
+
+      color: var(--board-muted)
+      font-size: calc(var(--text-em-s) * 1.125)
+      max-width: 13em
+      min-height: 2.6em
+      text-align: center
+      text-wrap: balance
+      transition: color var(--transition-base, 0s) var(--ease-out)
+
+      &[data-alert]
+        color: var(--ticked-ink)
+
+    // A seat still in sits in the board's groove; one that took is a printed
+    // piece banked off the board, its points on a coral token.
+    .seat
+      align-items: center
+      background: var(--track-a)
+      border-radius: var(--radius-m)
+      box-shadow: var(--shadow-groove)
+      display: flex
+      gap: 0.4em
+      grid-column: var(--column)
+      grid-row: var(--row)
+      min-width: 0
+      padding: 0.22em 0.3em 0.22em 0.25em
+      position: relative
+      transition: background-color var(--transition-base, 0s) var(--ease-out), box-shadow var(--transition-base, 0s) var(--ease-out), color var(--transition-base, 0s) var(--ease-out)
+      z-index: 1
+
+      .pawn
+        flex: none
+        font-size: calc(var(--text-em-s) * 1.1875)
+
+      &[data-you] .name
+        text-decoration: underline
+        text-decoration-thickness: var(--stroke-thin)
+        text-underline-offset: 0.18em
+
+      &[data-taken]
+        @include piece.paper-inks
+
+        background: var(--card)
+        box-shadow: 0 0.1875rem 0 var(--chipboard), var(--shadow-piece)
+        color: var(--card-ink)
+
+        .token
+          opacity: 1
+          scale: 1
+
+    // Two columns a side on a narrow screen leave no room for a name: the
+    // pawn says the seat, and the token what it took.
+    &[data-two-columns] .seat
+      @container (width < 44rem)
+        justify-content: center
+
+        .name
+          display: none
+
+        .token
+          font-size: calc(var(--text-em-s) * 0.9)
+          inset-block-start: -0.35em
+          inset-inline-end: -0.25em
+          min-width: 1.6em
+          position: absolute
+
+    .name
+      @include typography.strong
+
+      flex: 1
+      min-width: 0
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap
+
+    .token
+      @include typography.numeric
+      @include typography.solid
+
+      background: var(--primary)
+      border-radius: var(--radius-full)
+      box-shadow: 0 2px 0 var(--primary-edge)
+      color: var(--on-primary)
+      display: inline-grid
+      flex: none
+      font-size: calc(var(--text-em-s) * 1.3125)
+      min-width: 2.1em
+      opacity: 0
+      padding: 0.1em 0.35em 0.14em
+      place-items: center
+      scale: 0.5
+      transition: opacity var(--transition-fast, 0s) linear var(--transition-base, 0s), scale var(--transition-base, 0s) var(--ease-land) var(--transition-base, 0s)

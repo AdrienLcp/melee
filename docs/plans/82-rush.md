@@ -1,8 +1,8 @@
 # 82 — The rush
 
-**In progress** — planned 04/12/2026, three sessions. The first of the trial
-games to be built, so it builds the trial switch too. Steps 1 and 2 done
-04/12/2026; step 3 next.
+**Done** — planned 04/12/2026, three sessions, all three done 04/12/2026.
+The first of the trial games to be built, so it builds the trial switch too.
+It now waits on staging for Adrien's evening.
 
 _La ruée_: a pot climbs on every screen and each seat takes it with one
 press; whoever is still in when it bursts gets nothing, and so does the last
@@ -94,6 +94,21 @@ Opening guesses, every number a named constant in `core/rush/`.
    the burst and the reveal are filmed (`docs/browser-driving.md`). Checked
    full, `MAX_PLAYERS_PER_ROOM` seats with long names at phone width.
    Pushed, so _Banc d'essai_ plays it on staging.
+   **Done 04/12/2026.** `RushSeat` (the seat, and a seated console),
+   `RushTable` (the wall and a seatless console), `RushReveal` (the
+   console's and the wall's reveal) and `RushOutcome` (a seat's reveal),
+   around one `RushPot` drawn in `em`. `useRushPot` reads the curve on
+   animation frames and redraws once a printed point. The burst and the
+   last-in screens are the reveal's, because the round ends on them on
+   every screen at once: the outcome mounts the jar whole and bursts it a
+   frame later so the crack runs. The wall is one grid holding both sides,
+   so a seat crosses over by `useRowsTravel` rather than leaving one list
+   for another. The ruler stands takes on levels (`rushMarkLevelsOf`), and
+   past eight takes a crowd stands by its pawns alone on at most four
+   levels, which is what held twenty-four seats within ten points. Past
+   sixteen seats the pay list takes three columns of one line. The console
+   offers no reveal mid-climb: the round ends itself within 25 seconds, and
+   an early reveal would catch every seat still in.
 
 Then it waits for Adrien's evening with friends; promotion to production is
 his word alone (`game-catalogue.md`, how a game is promoted or deleted).

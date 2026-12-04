@@ -2958,9 +2958,45 @@ const PORTUGUESE = defineDictionary({
     unsentSeats: 'Não enviado, conta o que estava no ecrã: <name>{names}</name>'
   },
   rush: {
+    burst: 'Rebentou!',
+    burstAt: 'Rebentou aos {points:number}',
+    burstNote:
+      'Rebentou aos {points:number}. Cada um ganha o que levou; quem ficou dentro, nada.',
+    burstWhy: 'Ainda estavas dentro: nada nesta ronda.',
+    inAtBurst: 'ainda dentro quando rebentou',
+    lastIn: 'Último dentro',
+    lastInRow: 'último dentro',
+    lastNote:
+      'Todos os outros levaram: {name}, o último dentro, não ganha nada.',
+    lastWhy: 'Todos os outros levaram antes de ti: nada nesta ronda.',
     name: 'A corrida',
+    nobodyYet: 'Ainda ninguém levou.',
+    notYet: 'Vai começar a subir…',
+    once: 'Só uma vez: depois ficas a ver.',
+    pot: 'Pote: {points:number} pontos',
+    potBurst: 'Pote rebentado aos {points:number} pontos',
+    rule: 'O pote está a subir: carrega para o levar antes que rebente. O último a ficar não ganha nada.',
+    safe: 'pontos guardados · vê os outros a aguentar',
     scoring:
-      'A tua jogada vale o que o pote tinha nesse instante, até 100 pontos. Ainda dentro quando rebenta, ou o último a ficar: nada.'
+      'A tua jogada vale o que o pote tinha nesse instante, até 100 pontos. Ainda dentro quando rebenta, ou o último a ficar: nada.',
+    seatsIn: '{count:number} dentro de {total:number}',
+    stillIn: 'Ainda dentro',
+    stillInCount: 'Ainda {count:number} dentro de {total:number}',
+    take: 'Levo',
+    taken: 'Levaram',
+    took: 'Levaste',
+    tookAt: 'levou aos {points:number}',
+    twoLeft: 'Só dois dentro: não sejas o último!',
+    twoLeftRoom: 'Só dois dentro: o último não ganha nada.',
+    unit: defineTranslation('{points:plural}', {
+      plural: { points: { one: 'ponto', other: 'pontos', zero: 'pontos' } }
+    }),
+    worth: defineTranslation('{points:plural}', {
+      plural: {
+        points: { one: '{?} ponto', other: '{?} pontos', zero: '{?} pontos' }
+      }
+    }),
+    wouldHaveBurst: 'Teria rebentado aos {points:number}'
   },
   slate: {
     board: {
