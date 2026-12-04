@@ -11,7 +11,7 @@ import {
   adminReportsResponseSchema
 } from '@melee/protocol/admin'
 import type { Difficulty } from '@melee/protocol/difficulty'
-import type { ShelvedGame } from '@melee/protocol/game'
+import type { OpenableGame } from '@melee/protocol/game'
 import {
   type BugReport,
   type CatalogueTrack,
@@ -120,7 +120,7 @@ export const createRoom = async ({
   signal
 }: Cancellable & {
   /** The games ticked: none opens a room on nothing chosen, several a line-up. */
-  games: readonly ShelvedGame[]
+  games: readonly OpenableGame[]
   /** What the host reads, which is what a quiz opens on until they say otherwise. */
   locale: Locale
 }): Promise<Result<CreateRoomResponse, ApiFailure>> =>

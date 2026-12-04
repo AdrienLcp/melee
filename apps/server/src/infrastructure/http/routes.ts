@@ -32,6 +32,7 @@ import { API_PREFIX, API_ROUTES, MCP_ROUTE } from '@melee/protocol/routes'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
 import { normalizeRoomCode } from '@melee/core/room/room-code'
+import { refusesTrialGames } from '@melee/core/room/trial-games'
 
 import { env } from '@/env'
 import { nowMs } from '@/infrastructure/clock'
@@ -232,6 +233,7 @@ export const registerHttpRoutes = ({
     const body: HealthResponse = {
       build: env.build,
       committedAt: env.committedAt,
+      offersTrialGames: env.TRIAL_GAMES,
       protocolVersion: PROTOCOL_VERSION,
       status: 'ok'
     }
@@ -337,6 +339,16 @@ export const registerHttpRoutes = ({
     zValidator('json', createRoomRequestSchema, invalidInput),
     async (context) => {
       const { games, locale } = context.req.valid('json')
+
+      if (refusesTrialGames({ games, offersTrialGames: env.TRIAL_GAMES })) {
+        const error: ApiErrorResponse = {
+          code: 'invalid_input',
+          message: 'A game on trial is played on staging alone'
+        }
+
+        return context.json(error, 400)
+      }
+
       const opened = await rooms.openRoom({ games, locale })
 
       if (opened === null) {

@@ -37,7 +37,7 @@
     "build": "wrangler types && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && wrangler deploy --dry-run --outdir dist",
     "capitals:build": "node --import tsx scripts/build-capital-bank.ts",
     "deploy": "wrangler deploy",
-    "dev": "wrangler d1 migrations apply OBSERVABILITY --local && wrangler dev --var DURABLE_OBJECT_JURISDICTION:none",
+    "dev": "wrangler d1 migrations apply OBSERVABILITY --local && wrangler dev --var DURABLE_OBJECT_JURISDICTION:none --var TRIAL_GAMES:true",
     "flags:build": "node --import tsx scripts/build-flag-bank.ts",
     "pictures:build": "node --import tsx scripts/build-picture-bank.ts",
     "quantities:build": "node --import tsx scripts/build-quantity-bank.ts",

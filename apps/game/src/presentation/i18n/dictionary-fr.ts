@@ -2487,6 +2487,10 @@ export const FR_DICTIONARY = defineDictionary({
       quick: {
         caption: 'La plus courte, presque rien à lire.',
         name: 'Partie éclair'
+      },
+      trial: {
+        caption: 'Les jeux en essai, avant qu’ils arrivent pour de bon.',
+        name: 'Banc d’essai'
       }
     },
     loaded: '{name} est chargée.',

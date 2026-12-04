@@ -8,6 +8,14 @@ one part.
 
 ### Features
 
+- `[Shared]` **Games on trial, on staging alone.** A game can now be built
+  for staging before production: `trialGames` is served and dealt where the
+  Worker's `TRIAL_GAMES` switch is on, and refused at room creation and in
+  every settings frame everywhere else. The health response says which, and
+  the home page and the console list _Banc d'essai_ — every game on trial
+  and nothing else — only where it is on. No game is on trial yet, so
+  nothing shows; the rush will be the first.
+
 - `[Shared]` **A saved line-up keeps how it runs.** Who starts each round,
   how long a reveal holds and the countdown — the _Flow_ tab — are kept
   with a line-up saved under a name and set again when it is run, so a

@@ -33,6 +33,10 @@ import {
 import { isRoundInPlay } from '@melee/core/room/room-phase'
 import { reshapesRound } from '@melee/core/room/room-settings'
 import { newSessionId } from '@melee/core/room/session-id'
+import {
+  gamesOfSettings,
+  refusesTrialGames
+} from '@melee/core/room/trial-games'
 
 import { isRoundJudgedByConsole } from '@/domain/room/console-seat'
 import type { Room } from '@/domain/room/room'
@@ -130,6 +134,7 @@ import {
   type ThinkAlikeRejection
 } from '@/domain/round/think-alike-round'
 import { discardPoolIfStale } from '@/domain/round/track-pool'
+import { env } from '@/env'
 import { nowMs } from '@/infrastructure/clock'
 import { newDeckId, newPlayerId } from '@/infrastructure/ids'
 import { logger } from '@/infrastructure/logging/logger'
@@ -2681,6 +2686,21 @@ const reconfigure = (
   engine: RoomEngine
 ): void => {
   const { room } = engine
+
+  if (
+    refusesTrialGames({
+      games: gamesOfSettings(settings),
+      offersTrialGames: env.TRIAL_GAMES
+    })
+  ) {
+    sendError(outbound, {
+      code: 'invalid_message',
+      fatal: false,
+      message: 'A game on trial is played on staging alone'
+    })
+
+    return
+  }
 
   // The two fields travel together and the panel sends them so, but a socket
   // is whatever its owner makes it — and a typed field over a game that

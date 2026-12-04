@@ -41,6 +41,11 @@ describe('parsedEnv', () => {
     )
   })
 
+  it('[env] keeps the games on trial off unless the deployment turns them on', () => {
+    expect(parsedEnv({}).TRIAL_GAMES).toBe(false)
+    expect(parsedEnv({ TRIAL_GAMES: 'true' }).TRIAL_GAMES).toBe(true)
+  })
+
   it('[env] refuses a value it cannot read rather than guessing', () => {
     expect(() => parsedEnv({ INDEXABLE: 'nope' })).toThrow(/INDEXABLE/)
   })

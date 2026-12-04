@@ -2771,6 +2771,10 @@ const PORTUGUESE = defineDictionary({
       quick: {
         caption: 'A mais curta, quase nada para ler.',
         name: 'Partida rápida'
+      },
+      trial: {
+        caption: 'Os jogos em teste, antes de chegarem de vez.',
+        name: 'Banco de ensaio'
       }
     },
     loaded: '{name} está carregada.',

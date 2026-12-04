@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
 import { fiveCluesSubjects } from '@melee/protocol/five-clues'
-import { gameSettingsSchema, shelvedGames } from '@melee/protocol/game'
+import {
+  gameSettingsSchema,
+  shelvedGames,
+  trialGames
+} from '@melee/protocol/game'
 import { LOCALES, type Locale } from '@melee/protocol/locale'
 import {
   type AnswerMode,
@@ -103,7 +107,9 @@ describe.each(LOCALES)('ready-made line-ups in %s', (locale) => {
   const lineUps = readyMadeLineUpsFor(locale)
 
   it('[ready-made] ships one of each id, in the order they are listed', () => {
-    expect(lineUps.map(({ id }) => id)).toEqual([...readyMadeLineUpIds])
+    expect(lineUps.map(({ id }) => id)).toEqual(
+      readyMadeLineUpIds.filter((id) => id !== 'trial' || trialGames.length > 0)
+    )
   })
 
   it.each(lineUps)(

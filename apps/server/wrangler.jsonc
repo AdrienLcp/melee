@@ -159,7 +159,7 @@
         { "custom_domain": true, "pattern": "staging.melee.adrienlcp.com" }
       ],
       "triggers": { "crons": ["23 3 * * *"] },
-      "vars": { "INDEXABLE": "false" }
+      "vars": { "INDEXABLE": "false", "TRIAL_GAMES": "true" }
     }
   },
   "main": "src/worker.ts",

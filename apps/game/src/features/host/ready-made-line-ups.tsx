@@ -1,10 +1,9 @@
 import type React from 'react'
 import { Button as AriaButton } from 'react-aria-components'
 
-import {
-  type ReadyMadeLineUp,
-  type ReadyMadeLineUpId,
-  readyMadeLineUpsFor
+import type {
+  ReadyMadeLineUp,
+  ReadyMadeLineUpId
 } from '@melee/core/room/ready-made-line-ups'
 
 import { Button } from '@/presentation/components/button'
@@ -12,6 +11,7 @@ import { ChevronRightIcon } from '@/presentation/components/icons'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import { gameNameKey } from '@/presentation/i18n/translation'
+import { useOfferedReadyMadeLineUps } from '@/presentation/use-offered-ready-made-line-ups'
 
 import { spinesOf } from './saved-evenings-page'
 
@@ -33,7 +33,8 @@ export const ReadyMadeRows: React.FC<ReadyMadeRowsProps> = ({
   isDisabled,
   onLoad
 }) => {
-  const { locale, translate } = useI18n()
+  const { translate } = useI18n()
+  const lineUps = useOfferedReadyMadeLineUps()
 
   return (
     <section className='ready-made'>
@@ -41,7 +42,7 @@ export const ReadyMadeRows: React.FC<ReadyMadeRowsProps> = ({
         <h3>{translate('readyMade.heading')}</h3>
       </VisuallyHidden>
       <ul className='line-ups'>
-        {readyMadeLineUpsFor(locale).map((lineUp) => {
+        {lineUps.map((lineUp) => {
           const spines = spinesOf(lineUp.lineUp)
           const games = [...new Set(spines.map(({ kind }) => kind))]
             .map((game) => translate(gameNameKey(game)))

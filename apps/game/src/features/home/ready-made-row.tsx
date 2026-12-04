@@ -2,11 +2,11 @@ import type React from 'react'
 
 import {
   gamesOfLineUp,
-  type ReadyMadeLineUp,
-  readyMadeLineUpsFor
+  type ReadyMadeLineUp
 } from '@melee/core/room/ready-made-line-ups'
 
-import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
+import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { useOfferedReadyMadeLineUps } from '@/presentation/use-offered-ready-made-line-ups'
 
 import { PartyLid } from './party-lid'
 import { PartyMotif } from './party-motif'
@@ -33,10 +33,9 @@ const pictureOf = (lineUp: ReadyMadeLineUp): React.ReactNode =>
  * plays them in a row, already set.
  */
 export const ReadyMadeRow: React.FC<ReadyMadeRowProps> = ({ createRoom }) => {
-  const { locale } = useI18n()
   const translate = useTranslate()
   const { isOpeningAny, openReadyMade, readyMadeOpening } = createRoom
-  const [featured, ...others] = readyMadeLineUpsFor(locale)
+  const [featured, ...others] = useOfferedReadyMadeLineUps()
 
   const lidOf = (lineUp: ReadyMadeLineUp, isFeatured: boolean) => (
     <PartyLid

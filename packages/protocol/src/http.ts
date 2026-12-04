@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 import { clientMessageSchema } from './client-message'
 import { protocolErrorCodeSchema } from './error-code'
-import { gameKindSchema, shelvedGameSchema, shelvedGames } from './game'
+import { gameKindSchema, openableGameSchema, openableGames } from './game'
 import {
   hostTokenSchema,
   ROOM_CODE_ALPHABET,
@@ -40,14 +40,15 @@ import {
  * judge never travel here: they are the host's, laid over the room by the
  * console's first settings frame.
  *
- * Each stays a `ShelvedGame` when it is sent. A game can be served in full
+ * Each stays an `OpenableGame` when it is sent. A game can be served in full
  * before it has screens, and a room opened on one of those would render
- * another game's round.
+ * another game's round. A game on trial passes here and is refused by the
+ * server unless its `TRIAL_GAMES` switch is on.
  */
 export const createRoomRequestSchema = z.object({
   games: z
-    .array(shelvedGameSchema)
-    .max(shelvedGames.length)
+    .array(openableGameSchema)
+    .max(openableGames.length)
     .refine((games) => new Set(games).size === games.length, {
       message: 'A game is ticked once'
     })
@@ -212,6 +213,11 @@ export const healthResponseSchema = z.object({
   build: z.string(),
   /** When the deployed commit was made, in epoch milliseconds; `null` from a checkout, whose `build` is `dev`. */
   committedAt: z.number().int().positive().nullable(),
+  /**
+   * Whether this deployment plays the games on trial (`TRIAL_GAMES`): the one
+   * thing the browser asks before offering the trial line-up.
+   */
+  offersTrialGames: z.boolean().default(false),
   protocolVersion: z.number().int().positive(),
   status: z.literal('ok')
 })

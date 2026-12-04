@@ -36,7 +36,13 @@ const envSchema = z.object({
   /** Set beside it: when that commit was made, in seconds since the epoch (`git log -1 --format=%ct`). */
   GIT_COMMIT_EPOCH: z.coerce.number().int().positive().optional(),
   /** `false` on staging, which a search engine must never list beside the real address. */
-  INDEXABLE: z.stringbool().default(true)
+  INDEXABLE: z.stringbool().default(true),
+  /**
+   * `true` on staging alone: the games on trial (`trialGames`) are served and
+   * offered there, and refused wherever this is off. Read at run time, since
+   * both Workers are built from one config.
+   */
+  TRIAL_GAMES: z.stringbool().default(false)
 })
 
 export const parsedEnv = (source: Record<string, string | undefined>) => {

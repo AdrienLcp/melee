@@ -112,6 +112,25 @@ export const shelvedGames = [
 export const shelvedGameSchema = z.enum(shelvedGames)
 
 /**
+ * The games on trial: served and drawn on a deployment whose `TRIAL_GAMES`
+ * switch is on — staging alone — and refused everywhere else. A trial game
+ * has no card, no front door and no place in any ready-made line-up but the
+ * one holding every trial game, so a table tries it before production does.
+ *
+ * Promoting one is one commit: out of here, into `shelvedGames`. One that did
+ * not work is deleted. When this is empty the trial line-up stays hidden.
+ */
+export const trialGames = [] as const satisfies readonly GameKind[]
+
+/**
+ * What the create-room request may name: the shelf, and the games on trial,
+ * which the server refuses again unless its switch is on.
+ */
+export const openableGames = [...shelvedGames, ...trialGames] as const
+
+export const openableGameSchema = z.enum(openableGames)
+
+/**
  * What a room is playing, and the settings only that game has. The room keeps
  * what every game needs — how a round is answered, how many rounds, the
  * countdown — and hands the rest here.
@@ -407,6 +426,8 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
 
 export type GameKind = z.infer<typeof gameKindSchema>
 export type ShelvedGame = z.infer<typeof shelvedGameSchema>
+export type TrialGame = (typeof trialGames)[number]
+export type OpenableGame = z.infer<typeof openableGameSchema>
 export type GameSettings = z.infer<typeof gameSettingsSchema>
 export type BlindtestSettings = Extract<GameSettings, { kind: 'blindtest' }>
 export type BuzzerSettings = Extract<GameSettings, { kind: 'buzzer' }>

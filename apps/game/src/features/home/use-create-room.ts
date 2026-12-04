@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import type { ShelvedGame } from '@melee/protocol/game'
+import type { OpenableGame, ShelvedGame } from '@melee/protocol/game'
 
 import {
   gamesOfLineUp,
@@ -60,7 +60,7 @@ export const useCreateRoom = () => {
   }: {
     arrival?: HostArrival
     door: OpeningDoor
-    games: readonly ShelvedGame[]
+    games: readonly OpenableGame[]
   }): Promise<void> => {
     if (opening.status === 'opening') {
       return

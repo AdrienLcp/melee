@@ -101,14 +101,26 @@ const MOTIFS = {
       <circle cx='50' cy='50' r='12' />
     </g>
   ),
-  quick: <path d='M58 2 16 58h28L36 98l48-60H55z' />
+  quick: <path d='M58 2 16 58h28L36 98l48-60H55z' />,
+  trial: (
+    <g transform='rotate(12 50 50)'>
+      <path
+        className='outline'
+        d='M38 6h24M42 6v30L14 86c-3 6 1 10 7 10h58c6 0 10-4 7-10L58 36V6'
+        strokeLinejoin='round'
+        strokeWidth='8'
+      />
+      <path d='M27 66h46l11 20c2 4 0 6-4 6H20c-4 0-6-2-4-6z' />
+    </g>
+  )
 } satisfies Record<MotifId, React.ReactNode>
 
 /**
  * What a ready-made line-up plays, as one large mark printed tone on tone in
  * its lid's corner and cropped by it: a die for a first game, a record for
  * music, a question mark for general knowledge, a bolt for the quick one,
- * a kite for the one a child plays beside the adults, and a globe with no border drawn on it for the evening every screen reads
+ * a kite for the one a child plays beside the adults, a flask for the
+ * games on trial, and a globe with no border drawn on it for the evening every screen reads
  * in its own language.
  */
 export const PartyMotif: React.FC<{ id: MotifId }> = ({ id }) => (

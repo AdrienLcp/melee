@@ -177,6 +177,10 @@ first step:
 - One ready-made line-up, `trial` — _Banc d'essai_ — holding every trial
   game and nothing else (`core/room/ready-made-line-ups.ts`), listed on
   the home page and in the console only when the server says so.
+- **Built 04/12/2026** (stage 82, step 1): the guard is
+  `refusesTrialGames` (`core/room/trial-games.ts`), `pnpm dev` runs with the
+  switch on, and a test puts a shelved game on trial with a `vi.mock` while
+  the list is empty.
 - **Promoting a game is one commit**: out of `trialGames`, into
   `shelvedGames` and `shelfCards`, with its card, its front door, its
   place in the ready-made evenings, `CLAUDE.md` and the glossary. **A game

@@ -2623,6 +2623,10 @@ export const EN_DICTIONARY = defineDictionary({
       quick: {
         caption: 'The shortest, barely any reading.',
         name: 'Quick game'
+      },
+      trial: {
+        caption: 'The games on trial, before they arrive for good.',
+        name: 'Test bench'
       }
     },
     loaded: '{name} is loaded.',

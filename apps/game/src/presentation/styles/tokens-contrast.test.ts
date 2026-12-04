@@ -33,7 +33,8 @@ const PARTY_FILLS = [
   '--party-first-game',
   '--party-music',
   '--party-general-knowledge',
-  '--party-quick'
+  '--party-quick',
+  '--party-trial'
 ] as const
 
 const ROUND_CLOCK_INKS = ['--spine-quiz', '--primary', '--good'] as const

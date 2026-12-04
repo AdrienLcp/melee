@@ -1,7 +1,8 @@
 # 82 — The rush
 
-**To do** — planned 04/12/2026, three sessions. The first of the trial games
-to be built, so it builds the trial switch too.
+**In progress** — planned 04/12/2026, three sessions. The first of the trial
+games to be built, so it builds the trial switch too. Step 1 done 04/12/2026;
+step 2 next.
 
 _La ruée_: a pot climbs on every screen and each seat takes it with one
 press; whoever is still in when it bursts gets nothing, and so does the last
@@ -52,6 +53,17 @@ Opening guesses, every number a named constant in `core/rush/`.
    ready-made line-up shown only when the server says so. Tested with the
    switch on and off. Lands on its own, with `trialGames` still empty and
    the line-up hidden while it is.
+   **Done 04/12/2026.** `trialGames` and `openableGames` beside
+   `shelvedGames`; the guard is `refusesTrialGames` in
+   `core/room/trial-games.ts`, asked by the create-room route (400
+   `invalid_input`) and `reconfigure` (`invalid_message`). `pnpm dev` turns
+   the switch on (`--var TRIAL_GAMES:true`), the end-to-end Worker leaves it
+   off. Both suites put `lights` on trial with a `vi.mock` of
+   `@melee/protocol/game`, since the list is empty between two games. The
+   browser asks the health once a tab, and only while a game is on trial
+   (`use-offered-ready-made-line-ups.ts`). The lid is lime with a flask
+   (`--party-trial`). Step 2 adds `rush` to `trialGames` and nothing else
+   of the switch.
 2. **The rush served** — `rush` in `gameKinds` and `trialGames`, its arm of
    `settings.game` and `round.content`, the curve and the pay in
    `core/rush/` with tests, the take and its refusals in the server, the

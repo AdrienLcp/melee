@@ -20,8 +20,10 @@ import {
   DEFAULT_THINK_ALIKE_SETTINGS,
   DEFAULT_TIMELINE_SETTINGS,
   type GameKind,
+  type OpenableGame,
   type ShelvedGame,
-  shelvedGames
+  shelvedGames,
+  trialGames
 } from '@melee/protocol/game'
 import type { Locale } from '@melee/protocol/locale'
 import {
@@ -39,7 +41,7 @@ import { homeCountryFor } from './home-country'
 import { type HostPreferences, rememberedSetupFor } from './host-preferences'
 import { type GameSetup, openedSetup } from './room-settings'
 import type { SavedEntry, SavedEvening } from './saved-evening'
-import { isShelvedGame } from './shelved-game'
+import { isOpenableGame } from './trial-games'
 
 export const readyMadeLineUpIds = [
   'grandMix',
@@ -48,7 +50,8 @@ export const readyMadeLineUpIds = [
   'family',
   'music',
   'generalKnowledge',
-  'quick'
+  'quick',
+  'trial'
 ] as const
 
 export type ReadyMadeLineUpId = (typeof readyMadeLineUpIds)[number]
@@ -437,7 +440,8 @@ const familyFor = (locale: Locale): SavedEntry[] => {
 }
 
 /**
- * The seven, in the order the home page and the lobby draw them. A game named
+ * The seven, in the order the home page and the lobby draw them, and the
+ * trial line-up last while a game is on trial. A game named
  * bare takes what this host last left it at, or its opening settings; a
  * variant — a blind test on one source, a quiz on one subject — is spelled out.
  * Every game is answered the way it opens (`rememberedOnReadyMade`).
@@ -510,8 +514,40 @@ export const readyMadeLineUpsFor = (
     lineUpDeals: [],
     roundCount: 10,
     runningOrder: []
-  }
+  },
+  ...[trialLineUp()].filter((lineUp) => lineUp !== null)
 ]
+
+/**
+ * Every game on trial and nothing else — the test bench — the evening a table
+ * plays on staging before any of them reaches production. `null` while no game
+ * is on trial.
+ */
+const trialLineUp = (): ReadyMadeLineUp | null =>
+  trialGames.length === 0
+    ? null
+    : {
+        id: 'trial',
+        lineUp: [...trialGames],
+        lineUpDeals: [],
+        roundCount: 20,
+        runningOrder: []
+      }
+
+/**
+ * The line-ups a page lists: every one, the trial line-up only where the
+ * server says it plays the games on trial (`offersTrialGames` on its health).
+ */
+export const offeredReadyMadeLineUps = ({
+  locale,
+  offersTrialGames
+}: {
+  locale: Locale
+  offersTrialGames: boolean
+}): readonly ReadyMadeLineUp[] =>
+  readyMadeLineUpsFor(locale).filter(
+    ({ id }) => id !== 'trial' || offersTrialGames
+  )
 
 export const gameOfEntry = (entry: SavedEntry): GameKind =>
   typeof entry === 'string' ? entry : entry.kind
@@ -519,8 +555,8 @@ export const gameOfEntry = (entry: SavedEntry): GameKind =>
 /** The games a ready-made line-up plays, once each, in its order. */
 export const gamesOfLineUp = (
   lineUp: ReadyMadeLineUp
-): readonly ShelvedGame[] => [
-  ...new Set(lineUp.lineUp.map(gameOfEntry).filter(isShelvedGame))
+): readonly OpenableGame[] => [
+  ...new Set(lineUp.lineUp.map(gameOfEntry).filter(isOpenableGame))
 ]
 
 /**
