@@ -158,8 +158,18 @@
       "routes": [
         { "custom_domain": true, "pattern": "staging.melee.adrienlcp.com" }
       ],
+      "send_email": [
+        {
+          "destination_address": "adrienlcp@gmail.com",
+          "name": "BUG_REPORT_MAIL"
+        }
+      ],
       "triggers": { "crons": ["23 3 * * *"] },
-      "vars": { "INDEXABLE": "false", "TRIAL_GAMES": "true" }
+      "vars": {
+        "DEPLOYMENT": "staging",
+        "INDEXABLE": "false",
+        "TRIAL_GAMES": "true"
+      }
     }
   },
   "main": "src/worker.ts",
@@ -278,6 +288,12 @@
   // Declared here so a deploy keeps the custom domain attached rather than
   // detaching what was set up outside this file.
   "routes": [{ "custom_domain": true, "pattern": "melee.adrienlcp.com" }],
+  // One mail to the owner for each report sent from the menu
+  // (`docs/observability.md`, _Alerts_): Email Routing is on for
+  // adrienlcp.com, and the binding sends to that one verified address.
+  "send_email": [
+    { "destination_address": "adrienlcp@gmail.com", "name": "BUG_REPORT_MAIL" }
+  ],
   // The daily purge: reports past thirty days, live-room rows a day stale.
   "triggers": { "crons": ["23 3 * * *"] },
   // The workers.dev address was never shared: the game is only served at its

@@ -85,7 +85,8 @@ export type ReportStore = {
     liveRooms: number
     reports: number
   }>
-  record: (report: StoredReport) => Promise<void>
+  /** The kept row's id, `null` when it could not be kept. */
+  record: (report: StoredReport) => Promise<number | null>
   /** `null` for an id never kept, or purged since. */
   report: (id: number) => Promise<AdminReportResponse | null>
   /** Newest first, narrowed by every filter the query names. */

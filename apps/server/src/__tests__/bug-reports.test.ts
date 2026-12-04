@@ -10,6 +10,11 @@ import {
   createApp,
   REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT
 } from '@/infrastructure/node/node-app'
+import {
+  bugReportMail,
+  type MailSender,
+  mailBugReportsWith
+} from '@/infrastructure/reports/bug-report-mail'
 import { parsedContext } from '@/infrastructure/reports/report-store'
 
 const REPORT: BugReport = {
@@ -217,5 +222,96 @@ describe('bug reports', () => {
 
     expect(lastCrash).toBe(429)
     expect(bug.status).toBe(204)
+  })
+
+  it('[bug-reports] mails the owner the kept row, with the command that reads it back', async () => {
+    const sent: Parameters<MailSender['send']>[0][] = []
+    const { app, reports } = createApp({
+      mailBugReport: mailBugReportsWith({
+        deployment: 'staging',
+        from: 'melee@example.com',
+        sender: {
+          send: async (message) => {
+            sent.push(message)
+          }
+        },
+        to: 'owner@example.com'
+      })
+    })
+
+    const response = await app.request(
+      API_ROUTES.bugReports,
+      postReport(JSON.stringify(REPORT))
+    )
+
+    expect(response.status).toBe(204)
+    expect(sent).toHaveLength(1)
+    expect(sent[0]?.to).toBe('owner@example.com')
+    expect(sent[0]?.text).toContain(
+      `pnpm reports show ${reports.kept[0]?.id} --env staging`
+    )
+  })
+
+  it('[bug-reports] keeps the report and answers 204 when the mail fails', async () => {
+    const { app, reports } = createApp({
+      mailBugReport: mailBugReportsWith({
+        deployment: 'production',
+        from: 'melee@example.com',
+        sender: {
+          send: async () => {
+            throw new Error('Destination address not verified')
+          }
+        },
+        to: 'owner@example.com'
+      })
+    })
+
+    const response = await app.request(
+      API_ROUTES.bugReports,
+      postReport(JSON.stringify(REPORT))
+    )
+
+    expect(response.status).toBe(204)
+    expect(reports.kept).toHaveLength(1)
+  })
+})
+
+describe('bug report mail', () => {
+  it('[bug-reports] carries what sorts a report, and never a nickname or the view', () => {
+    const { subject, text } = bugReportMail({
+      deployment: 'production',
+      id: 42,
+      report: REPORT
+    })
+
+    for (const expected of [
+      REPORT.note,
+      'player',
+      'petitbac',
+      'playing',
+      'safari 18.2 on ios',
+      'instagram',
+      'ABCD',
+      '42',
+      'pnpm reports show 42'
+    ]) {
+      expect(`${subject}
+${text}`).toContain(expected)
+    }
+    expect(text).not.toContain('--env staging')
+    expect(`${subject}
+${text}`).not.toContain('Marie')
+    expect(text).not.toContain('seats')
+  })
+
+  it('[bug-reports] says a row the database refused has no command to read it', () => {
+    const { text } = bugReportMail({
+      deployment: 'production',
+      id: null,
+      report: { ...REPORT, note: '', roomCode: null }
+    })
+
+    expect(text).toContain('(no note)')
+    expect(text).not.toContain('pnpm reports show')
   })
 })

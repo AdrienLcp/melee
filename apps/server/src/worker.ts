@@ -28,6 +28,7 @@ import {
   sitemapXml
 } from '@/infrastructure/http/site-index'
 import { logger } from '@/infrastructure/logging/logger'
+import { mailBugReportsWith } from '@/infrastructure/reports/bug-report-mail'
 import { keepServerReportsIn } from '@/infrastructure/reports/server-reports'
 import { d1ReportStore } from '@/infrastructure/worker/d1-report-store'
 import {
@@ -44,6 +45,14 @@ const reports = d1ReportStore(env.OBSERVABILITY)
 keepServerReportsIn(reports)
 
 const app = createHttpApp()
+
+/**
+ * The `BUG_REPORT_MAIL` binding of `wrangler.jsonc` sends to this address
+ * alone, verified in the account's Email Routing, from the domain whose
+ * Email Routing is on (`docs/observability.md`, _Alerts_).
+ */
+const BUG_REPORT_MAIL_TO = 'adrienlcp@gmail.com'
+const BUG_REPORT_MAIL_FROM = 'melee@adrienlcp.com'
 
 registerHttpRoutes({
   adminToken: serverEnv.ADMIN_TOKEN ?? null,
@@ -62,6 +71,12 @@ registerHttpRoutes({
     soundChecks: env.SOUND_CHECK_LIMITER,
     wallPairings: env.WALL_PAIRING_LIMITER,
     wallPolls: env.WALL_POLL_LIMITER
+  }),
+  mailBugReport: mailBugReportsWith({
+    deployment: serverEnv.DEPLOYMENT,
+    from: BUG_REPORT_MAIL_FROM,
+    sender: env.BUG_REPORT_MAIL,
+    to: BUG_REPORT_MAIL_TO
   }),
   reportLimiter: env.REPORT_LIMITER,
   reports,

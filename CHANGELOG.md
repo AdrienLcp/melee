@@ -8,6 +8,14 @@ one part.
 
 ### Features
 
+- `[Server]` **A report sent from the menu reaches the owner by mail.**
+  _Signaler un problème_ now mails the note, the screen's role, the game,
+  the phase, the browser, the room code and the report's id, with the
+  `pnpm reports show` command that reads it back — never a nickname or the
+  table as the screen showed it. Sent through Email Routing after the
+  answer, so a mail that fails never fails the report. The legal page says
+  so in all three languages.
+
 - `[Shared]` **Games on trial, on staging alone.** A game can now be built
   for staging before production: `trialGames` is served and dealt where the
   Worker's `TRIAL_GAMES` switch is on, and refused at room creation and in

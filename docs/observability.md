@@ -18,8 +18,9 @@ arrival time of every frame (never its payload).
 
 ## Alerts
 
-Everything above is read on demand. What reaches a person on its own is
-GitHub's mail on a red run, to the owner:
+Everything above is read on demand. What reaches a person on its own is a
+mail for each report sent from the menu (below), and GitHub's mail on a red
+run, to the owner:
 
 | Run                           | Turns red when                                                                                           |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -27,6 +28,19 @@ GitHub's mail on a red run, to the owner:
 | `ci.yaml`, `deploy-staging`   | staging fails the same probe right after its deploy, or does not serve the commit it was just given      |
 | `deploy-production.yaml`      | the same, on the environment it just deployed                                                            |
 | `audit.yaml`, every Monday    | a critical advisory on a production dependency ([vulnerabilities](operations/vulnerabilities.md))        |
+
+**A report sent from the menu** mails the owner once it is kept
+(`bug-report-mail.ts`, through the `BUG_REPORT_MAIL` `send_email` binding of
+`apps/server/wrangler.jsonc`, both environments). Email Routing is on for
+`adrienlcp.com` — its MX, SPF and DKIM records were added by Cloudflare, and
+the domain had no mail before — and the binding sends from
+`melee@adrienlcp.com` to the account's verified address alone. The mail
+holds the note, role, game, phase, browser, in-app browser, room code,
+build, the report's id and `pnpm reports show <id>` (with `--env staging`
+from staging, the Worker's `DEPLOYMENT` var); never a nickname, the `view`,
+the settings or the trail. It is sent after the answer, through
+`waitUntil`, and a refused send is a `Could not mail a bug report` log line:
+the report stands either way. Error reports send none.
 
 The probe is `scripts/operations/probe.ts`: run it from a terminal against
 either host to read the same thing, `node scripts/operations/probe.ts
@@ -43,9 +57,9 @@ repository:
   the account's plan offers, to the owner's address; then throw on purpose
   on staging once and check the mail arrives.
 - **A day with server errors.** Each one is a `server-error` row in
-  `reports`, read when somebody looks. Closing it: an Email Routing
-  `send_email` binding in `apps/server/wrangler.jsonc` to the owner's
-  verified address, and the daily purge (`purgeObservability` in
+  `reports`, read when somebody looks. Closing it: a second `send_email`
+  binding beside `BUG_REPORT_MAIL` (Email Routing is already on), and the
+  daily purge (`purgeObservability` in
   `apps/server/src/worker.ts`) counting the last day's `server-error` rows
   and sending one mail when there are any.
 
@@ -162,8 +176,8 @@ second send for 30 seconds on one page (`BUG_REPORT_COOLDOWN_MS`), and
 address is the limiter's key and is never written. The Worker also writes one
 `A screen sent a bug report` line to Workers Logs, holding the room code,
 game, phase, role, route, browser, in-app browser, whether there is a note
-and how many events, with the report's `receivedAt` to find its row — never
-the note or the view.
+and how many events, with the report's `receivedAt` and `id` to find its
+row — never the note or the view — and mails the owner (_Alerts_).
 
 ### Reading them
 

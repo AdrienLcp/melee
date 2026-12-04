@@ -64,6 +64,7 @@ import {
   isOutage,
   type MusicSourceFailure
 } from '@/infrastructure/music/music-source'
+import type { BugReportMailer } from '@/infrastructure/reports/bug-report-mail'
 import {
   type ReportStore,
   storedBugReport,
@@ -131,6 +132,21 @@ const tooManyBugReports: ApiErrorResponse = {
   message: 'Too many reports from this screen'
 }
 
+/**
+ * Lets the Worker answer before `work` settles, through `waitUntil`; a
+ * runtime with no execution context, the Node suites, waits for it instead.
+ */
+const afterAnswering = async (
+  context: Context,
+  work: Promise<void>
+): Promise<void> => {
+  try {
+    context.executionCtx.waitUntil(work)
+  } catch {
+    await work
+  }
+}
+
 const parsedJson = (text: string): unknown => {
   try {
     return JSON.parse(text)
@@ -166,6 +182,7 @@ export const registerHttpRoutes = ({
   app,
   bugReportLimiter,
   limits,
+  mailBugReport,
   reportLimiter,
   reports,
   rooms,
@@ -182,6 +199,8 @@ export const registerHttpRoutes = ({
    * means — one process's memory, or the platform's bindings.
    */
   limits: AddressLimits
+  /** Tells the owner of each report sent from the menu, after it is kept; never fails the request. */
+  mailBugReport: BugReportMailer
   /** Counted per room, or per address for a screen in none — see `reportLimitKey`. */
   reportLimiter: RateLimiter
   reports: ReportStore
@@ -305,8 +324,7 @@ export const registerHttpRoutes = ({
       }
 
       const receivedAt = nowMs()
-
-      await reports.record(
+      const id = await reports.record(
         storedBugReport({
           receivedAt,
           report: report.data,
@@ -314,12 +332,15 @@ export const registerHttpRoutes = ({
         })
       )
 
+      await afterAnswering(context, mailBugReport({ id, report: report.data }))
+
       logger.info('A screen sent a bug report', {
         browser: `${report.data.browser.name} ${report.data.browser.version}`,
         code: report.data.roomCode,
         events: report.data.events.length,
         game: report.data.game,
         hasNote: report.data.note.length > 0,
+        id,
         inAppBrowser: report.data.inAppBrowser,
         phase: report.data.phase,
         receivedAt,

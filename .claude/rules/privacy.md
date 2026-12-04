@@ -90,7 +90,9 @@ token or an IP. It shares the error reports' table, retention and purge. The
 field says what goes with it (`menu.report.attached`), and a field added to
 the schema rewrites `legal.storage.bugReports` in all three dictionaries in the
 same commit. `BUG_REPORT_LIMITER` keys on `CF-Connecting-IP` within a room and
-never stores it.
+never stores it. Each one mails the owner's Gmail (`bug-report-mail.ts`): the
+note and the fields that sort it, never a nickname or the `view` — a field
+added to that mail is said in `legal.storage.bugReports` first.
 
 ## Logs keep no more than the page claims
 

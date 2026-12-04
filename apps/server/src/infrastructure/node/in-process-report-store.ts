@@ -80,6 +80,8 @@ export const inProcessReportStore = (): InProcessReportStore => {
     record: async (report) => {
       lastId += 1
       kept.push({ ...report, id: lastId })
+
+      return lastId
     },
     report: async (id) => {
       const found = kept.find((report) => report.id === id)

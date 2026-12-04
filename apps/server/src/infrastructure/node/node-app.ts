@@ -22,6 +22,10 @@ import {
   inProcessRoomDoor
 } from '@/infrastructure/node/in-process-rooms'
 import { inProcessWallPairings } from '@/infrastructure/node/in-process-wall-pairings'
+import {
+  type BugReportMailer,
+  mailNoBugReports
+} from '@/infrastructure/reports/bug-report-mail'
 import { keepServerReportsIn } from '@/infrastructure/reports/server-reports'
 
 /** What `http-routes.test.ts` spends to the last room before it is refused. */
@@ -65,10 +69,13 @@ export const SOCKETS_BEFORE_RATE_LIMIT = 300
  * test's own process. Nothing deploys it — production is `worker.ts`.
  */
 export const createApp = ({
-  adminToken = null
+  adminToken = null,
+  mailBugReport = mailNoBugReports
 }: {
   /** What opens `/api/admin/*` in this process; none by default, as on a server with no secret set. */
   adminToken?: string | null
+  /** What tells the owner of a report sent from the menu; nothing by default. */
+  mailBugReport?: BugReportMailer
 } = {}) => {
   const app = createHttpApp()
   const websocket = { server: new WebSocketServer({ noServer: true }) }
@@ -118,6 +125,7 @@ export const createApp = ({
       ),
       wallPolls: inProcessRateLimiter(REQUESTS_BEFORE_RATE_LIMIT.wallPolls)
     }),
+    mailBugReport,
     reportLimiter: inProcessRateLimiter(REPORTS_BEFORE_RATE_LIMIT),
     reports,
     rooms: inProcessRoomDoor,

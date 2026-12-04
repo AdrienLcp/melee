@@ -112,12 +112,13 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
   },
   record: async (report) => {
     try {
-      await database
+      const kept = await database
         .prepare(
           `INSERT INTO reports (received_at, source, kind, code, error_name,
             error_message, server_build, client_build, browser_name,
             browser_version, system, role, game, phase, room_code, context)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          RETURNING id`
         )
         .bind(
           report.receivedAt,
@@ -137,12 +138,16 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           report.roomCode,
           report.context
         )
-        .run()
+        .first<{ id: number }>()
+
+      return kept?.id ?? null
     } catch (error) {
       logger.error('Could not keep a report', {
         kind: report.kind,
         reason: error instanceof Error ? error.message : String(error)
       })
+
+      return null
     }
   },
   report: async (id) => {
