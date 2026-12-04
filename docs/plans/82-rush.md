@@ -1,0 +1,80 @@
+# 82 — The rush
+
+**To do** — planned 04/12/2026, three sessions. The first of the trial games
+to be built, so it builds the trial switch too.
+
+_La ruée_: a pot climbs on every screen and each seat takes it with one
+press; whoever is still in when it bursts gets nothing, and so does the last
+seat left in once every other has taken. Chosen first of the five games kept
+after the mock-ups (Adrien, 03/12/2026) for the simplest rule and the one he
+liked first. The rule on screen: « La cagnotte monte : appuie pour la prendre
+avant qu'elle éclate. Le dernier à rester ne gagne rien. »
+
+The direction is the mock-ups in `C:/git/wt-territory/.mockups/`, `rush-*`,
+`rush.css`, `rush.js` (git-excluded; served by
+`python -m http.server 4780 --bind 127.0.0.1` from that folder).
+
+## Rules
+
+Opening guesses, every number a named constant in `core/rush/`.
+
+- **The pot** climbs from 0 to `MOST_A_ROUND_PAYS` over `RUSH_CLIMB_MS`
+  (25 s), slow then faster, on a curve published with the round: like the
+  reflex race's `flipsAt`, every screen draws it on its own clock estimate,
+  so the room's Wi-Fi never shows as a stutter.
+- **The burst** is drawn by the server as the round opens, uniform between
+  `RUSH_BURST_FLOOR` (10) and 100 printed points, and never leaves it before
+  the reveal: it is the round's answer (rule 1 of `CLAUDE.md`).
+- **A take is one press**, stamped on arrival (rule 2). It is paid the pot's
+  value at the stamp, in `POINT`s, so two takes a few milliseconds apart are
+  paid apart and the clock needs no tenth of its own. A take stamped after
+  the burst is a seat still in: the screen's pot was ahead of the server's,
+  and the server owns time.
+- **The last seat in** gets nothing the moment every other stamped seat has
+  taken, and the round ends there, without waiting for the burst. It is what
+  stops a table waiting forever. It needs two seats: a room of one plays
+  against the burst alone.
+- **A press before the pot moves** is refused with a code of its own and
+  costs nothing: the pot is worth nothing then, so there is nothing to
+  defend.
+- **No judge**: the game offers `buzzer` alone, as the reflex race does, and
+  `isJudgedByHost` is false for it, so a seated host plays every round. It
+  never passes through `buzzed`: `playing`, then the reveal.
+- **A duel** works unchanged: two seats, the first to take wins what it took.
+- **The pause** holds the pot as it holds every clocked round.
+
+## Steps
+
+1. **The trial switch** — exactly as `game-catalogue.md`, _Games that act on
+   each other_, specifies it: `trialGames`, `TRIAL_GAMES` on staging alone,
+   the refusals at room creation and in `host.updateSettings` (`game` and
+   `lineUp`), the boolean on the health response, and the _Banc d'essai_
+   ready-made line-up shown only when the server says so. Tested with the
+   switch on and off. Lands on its own, with `trialGames` still empty and
+   the line-up hidden while it is.
+2. **The rush served** — `rush` in `gameKinds` and `trialGames`, its arm of
+   `settings.game` and `round.content`, the curve and the pay in
+   `core/rush/` with tests, the take and its refusals in the server, the
+   player frame carrying the curve and never the burst (a socket test reads
+   the frame). Playable by a settings frame.
+3. **The screens** — `/impeccable` first, the mock-ups as the direction: the
+   seat's one button and its four states (in, taken, burst, last in), the
+   wall's jar with a pawn per seat leaving it as they take (eight and
+   twenty-four seats), the reveal, the console. Every state moves; the take,
+   the burst and the reveal are filmed (`docs/browser-driving.md`). Checked
+   full, `MAX_PLAYERS_PER_ROOM` seats with long names at phone width.
+   Pushed, so _Banc d'essai_ plays it on staging.
+
+Then it waits for Adrien's evening with friends; promotion to production is
+his word alone (`game-catalogue.md`, how a game is promoted or deleted).
+
+## How to tell it is done
+
+- On staging, _Banc d'essai_ is offered on the home page and in the console,
+  and plays the rush; on production neither shows, and a frame naming `rush`
+  is refused.
+- A round's reveal shows the burst, each seat's take and the seats left in;
+  the player frames of a live round hold no burst.
+- Two seats: the second is out with nothing the moment the first takes.
+
+<!-- cspell:locale en,en-GB,fr -->
