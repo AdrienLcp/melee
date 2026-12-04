@@ -1,0 +1,53 @@
+@use '../styles/typography'
+
+@layer components
+  .scale-figure-card
+    align-items: center
+    background: var(--card)
+    border-radius: var(--radius-l)
+    box-shadow: var(--shadow-card)
+    color: var(--card-ink)
+    container-type: size
+    display: grid
+    gap: var(--space-xs)
+    grid-template-columns: minmax(0, 1fr)
+    grid-template-rows: minmax(0, 1fr) auto
+    height: 100%
+    justify-items: center
+    margin: 0
+    min-height: 0
+    padding: clamp(var(--space-s), 6cqmin, var(--space-xl))
+
+    // The frame is the cell the caption leaves, so the drawing fits it by
+    // whichever side runs out first: a crab is wide, a giraffe tall.
+    > .frame
+      block-size: 100%
+      container-type: size
+      display: grid
+      inline-size: 100%
+      place-items: center
+
+    .drawing
+      aspect-ratio: var(--aspect)
+      background: var(--card-ink)
+      display: block
+      inline-size: min(100cqw, 100cqh * var(--aspect))
+      mask-image: var(--figure-url)
+      mask-position: var(--mask-x) var(--mask-y)
+      mask-repeat: no-repeat
+      mask-size: var(--mask-width) var(--mask-height)
+
+    > figcaption
+      display: grid
+      text-align: center
+
+    .name
+      @include typography.title
+
+      font-size: clamp(var(--text-m), 8cqmin, var(--text-2xl))
+
+    .note
+      @include typography.caption-strong
+
+      color: var(--card-muted)
+      font-size: clamp(var(--text-xs), 5cqmin, var(--text-l))

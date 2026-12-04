@@ -2890,6 +2890,7 @@ export const EN_DICTIONARY = defineDictionary({
     noSize: 'No size sent',
     notToScale: 'Not to scale',
     prompt: 'at its true size beside: {reference}',
+    roundDuration: 'Time to resize',
     rule: 'Give the drawing its true size beside the other one: the closer you get, the more you score.',
     scoring:
       'Everyone resizes at once. Spot on, within 3%, scores 100 points, then less and less down to nothing at twice or half the size.',

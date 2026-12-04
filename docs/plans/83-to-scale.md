@@ -1,6 +1,6 @@
 # 83 — To scale
 
-**Half done** — planned 04/12/2026, three steps; the bank and the game served done 04/12/2026, the screens owed. The third of the trial games
+**Done** 04/12/2026 — three steps, all landed the same day, on trial. The third of the trial games
 kept after the mock-ups (Adrien, 03/12/2026).
 
 _À l'échelle_: two silhouettes stand side by side, the reference at its own
@@ -92,6 +92,25 @@ Opening guesses, every number a named constant in `core/scale/`.
    the reveal, every seat's figure ghosted at the size it gave and its pawn
    on a ruler; the console. Filmed, checked full at phone width. Pushed, so
    _Banc d'essai_ plays it on staging.
+   **Done 04/12/2026.** `ScaleFigures` draws a pair on one ground, the
+   reference's drawn height the unit (`--ref-h`), fit so the tallest figure
+   or the widest pair binds first; `ScaleHandle` is a vertical react-aria
+   slider over the log of the ratio. The seat (`ScaleSeat`) opens at ratio
+   1, leans every move and crossfades its press into a _Validé_ card with
+   the count; a seated console plays the same. The wall and a seatless
+   console show both figures each on a card, not to scale
+   (`ScaleFigureCard`, fit by whichever side runs out first — a crab is
+   wide), beside the seats who sent (`ScaleTable`). The reveal
+   (`ScaleReveal`) ghosts every seat's size in its pawn's colour behind the
+   true figure and its dashed height, the pay list beside it; past twelve
+   seats the list takes two columns of one line each, so 24 stand on the
+   wall. A seat's own outcome (`ScaleOutcome`) shows its ghost, the miss in
+   words and both sizes. Checked at 2, 8 and 24 seats with long names at
+   phone width and on the console; the send and the reveal filmed.
+   **Found on the first reveal**: a figure measured by its length is
+   carried to a height through its box, and a cartoon pose breaks that —
+   the T-rex came out 10.8 m tall, the whale 17.5 m. The T-rex, whale,
+   shark and squirrel are now banked by height.
 
 Then it waits for Adrien's evening with friends; promotion to production is
 his word alone (`game-catalogue.md`, how a game is promoted or deleted).

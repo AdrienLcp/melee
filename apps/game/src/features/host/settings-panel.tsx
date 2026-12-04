@@ -46,6 +46,7 @@ import {
   DEFAULT_MODE_SETTINGS,
   type RoomSettings
 } from '@melee/protocol/room'
+import { SCALE_ROUND_MS } from '@melee/protocol/scale'
 import { MAX_SLATE_ITEMS, MIN_SLATE_ITEMS } from '@melee/protocol/slate'
 import { SWATCH_SHOW_MS } from '@melee/protocol/swatch'
 import {
@@ -670,6 +671,19 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           onChange={(next) => {
             onChange({ ...settings, game: next })
           }}
+        />
+      )}
+
+      {game?.kind === 'scale' && (
+        <NumberChoice
+          isDisabled={isDisabled}
+          label={translate('scale.roundDuration')}
+          onChange={(roundDurationMs) => {
+            onChange({ ...settings, game: { ...game, roundDurationMs } })
+          }}
+          optionLabel={secondsLabel}
+          options={SCALE_ROUND_MS}
+          value={game.roundDurationMs}
         />
       )}
 

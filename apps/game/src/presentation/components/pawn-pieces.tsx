@@ -50,3 +50,10 @@ export const PawnPiecesProvider: React.FC<PawnPiecesProviderProps> = ({
 /** The piece the seat at this place in the roster stands as. */
 export const useSeatPawnPiece = (seat: number): PawnPiece =>
   useContext(PawnPiecesContext).get(seat) ?? UNKNOWN_SEAT_PIECE
+
+/** Every seat's piece at once, for a drawing that tints several seats together. */
+export const useSeatPawnPieces = (): ((seat: number) => PawnPiece) => {
+  const pieces = useContext(PawnPiecesContext)
+
+  return (seat) => pieces.get(seat) ?? UNKNOWN_SEAT_PIECE
+}

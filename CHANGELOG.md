@@ -8,6 +8,13 @@ one part.
 
 ### Features
 
+- `[Game]` **À l'échelle is drawn on every screen.** On trial, so on staging
+  alone. A seat drags a handle, pinches the stage or presses the arrows to
+  resize the figure beside the reference, then sends it; the wall shows both
+  figures on cards, not to scale, and who has sent; the reveal ghosts every
+  seat's size in its colour behind the true figure and its height, and each
+  seat reads its miss in words — _12 % trop grand_ — with both sizes.
+
 - `[Server]` **À l'échelle is served, on trial.** Two silhouettes side by
   side, the reference at its own size and the target at the wrong one: every
   seat resizes the target until it is to scale, sending the drawn ratio and
@@ -17,7 +24,7 @@ one part.
   their real heights or lengths, and a person, a door, a bus and a car drawn
   for the game, each boxed once in a real browser (`pnpm scale:measure`).
   Pairs stand 1.4 to 12 times apart, so the start — both the same height —
-  pays little. Playable by a settings frame; the screens come next.
+  pays little.
 
 - `[Game]` **Casse-tête is drawn on every screen.** On trial, so on staging
   alone. A seat drags the bricks along their length, or slides them with

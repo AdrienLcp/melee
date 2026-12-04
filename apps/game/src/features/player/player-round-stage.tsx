@@ -45,6 +45,7 @@ import {
 import { LightsRace } from '@/features/host/lights-race'
 import { PuzzlesTable } from '@/features/host/puzzles-table'
 import { RushTable } from '@/features/host/rush-table'
+import { ScaleTable } from '@/features/host/scale-table'
 import { type PlayerAnswer, TypedAnswer } from '@/features/player/answer-forms'
 import { BackAtTheTable } from '@/features/player/back-at-the-table'
 import { BlackSquareAnswer } from '@/features/player/black-square-answer'
@@ -77,6 +78,8 @@ import { RoundClock } from '@/features/player/round-clock'
 import { RoundQuestion } from '@/features/player/round-question'
 import { RushOutcome } from '@/features/player/rush-outcome'
 import { RushSeat } from '@/features/player/rush-seat'
+import { ScaleOutcome } from '@/features/player/scale-outcome'
+import { ScaleSeat } from '@/features/player/scale-seat'
 import {
   SlateOnTheWall,
   SlateSheet,
@@ -115,6 +118,7 @@ import {
   reflexContent,
   rightPairsOf,
   rushContent,
+  scaleContent,
   sentOrderOf,
   swappedPairsOf,
   swatchContent,
@@ -652,6 +656,23 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
       )
     }
 
+    if (scaleContent(round) !== null) {
+      return (
+        <section className='player-round scale-round'>
+          <RoundClock clock={clock} view={view} />
+          <ScaleSeat
+            closesInMs={closesInMs}
+            key={round.id}
+            onAnswer={answerWithRound}
+            onLean={leanWithRound}
+            round={round}
+            seat={view.players.findIndex((player) => player.id === view.youId)}
+            youId={view.youId}
+          />
+        </section>
+      )
+    }
+
     if (swatchContent(round) !== null) {
       return (
         <section className='player-round swatch-round'>
@@ -956,6 +977,12 @@ const WatchedDuel: React.FC<{
   const atlas = atlasContent(round)
   const timeline = timelineContent(round)
   const blackSquare = blackSquareContent(round)
+
+  if (scaleContent(round) !== null) {
+    return (
+      <ScaleTable players={view.players} round={round} youId={view.youId} />
+    )
+  }
 
   if (puzzlesContent(round) !== null) {
     return (
@@ -1366,6 +1393,12 @@ const Revealed: React.FC<{
 
   if (innerclockContent(round) !== null) {
     return <CountedBoard players={view.players} round={round} />
+  }
+
+  if (scaleContent(round)?.revealedRatio != null) {
+    return (
+      <ScaleOutcome players={view.players} round={round} youId={view.youId} />
+    )
   }
 
   if (puzzlesContent(round) !== null) {

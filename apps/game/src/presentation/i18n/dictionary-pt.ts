@@ -3068,6 +3068,7 @@ const PORTUGUESE = defineDictionary({
     noSize: 'Nenhum tamanho enviado',
     notToScale: 'Fora de escala',
     prompt: 'no seu verdadeiro tamanho ao lado de: {reference}',
+    roundDuration: 'Tempo para ajustar',
     rule: 'Devolve ao desenho o seu verdadeiro tamanho ao lado do outro: quanto mais perto, mais ganhas.',
     scoring:
       'Todos redimensionam ao mesmo tempo. No tamanho certo, a 3 % de margem, vale 100 pontos, depois cada vez menos até nada no dobro ou na metade.',

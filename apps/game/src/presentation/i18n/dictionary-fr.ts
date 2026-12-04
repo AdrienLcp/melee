@@ -2710,6 +2710,7 @@ export const FR_DICTIONARY = defineDictionary({
     noSize: 'Pas de taille envoyée',
     notToScale: 'Pas à l’échelle',
     prompt: 'à sa vraie taille à côté de : {reference}',
+    roundDuration: 'Temps pour ajuster',
     rule: 'Redonne au dessin sa vraie taille à côté de l’autre : plus tu es près, plus tu gagnes.',
     scoring:
       'Tout le monde redimensionne en même temps. Pile à la bonne taille, à 3 % près, ça rapporte 100 points, puis de moins en moins jusqu’à rien au double ou à la moitié.',

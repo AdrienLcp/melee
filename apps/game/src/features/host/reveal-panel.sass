@@ -363,6 +363,11 @@
         flex: 1 1 0
         min-height: 0
 
+    // Both figures and every ghost take what the round's heading leaves.
+    &[data-game='scale'] > .scale-reveal
+      flex: 1 1 0
+      min-height: min(22rem, 60dvh)
+
     // One chip per distinct answer: the room reads who said the same thing,
     // and the standings beside it carry what each of them is owed.
     .tally
@@ -525,6 +530,9 @@
       // word leaves.
       &:is([data-game='swatch'], [data-game='mysteryword'], [data-game='longestword'], [data-game='makenumber'], [data-game='thinkalike'], [data-game='fiveclues'])
         grid-template-rows: auto auto minmax(0, 1fr)
+
+      &[data-game='scale']
+        grid-template-rows: auto minmax(0, 1fr)
 
       // The console with no wall holds the round's heading on the line of
       // its own press, inside the block.

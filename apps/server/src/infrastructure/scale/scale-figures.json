@@ -435,8 +435,8 @@
     "box": [4, 22.2, 92.07, 55.6],
     "file": "a8268bd45574.svg",
     "id": "shark",
-    "measure": "length",
-    "metres": 5,
+    "measure": "height",
+    "metres": 2,
     "names": {
       "en": "Shark",
       "fr": "Requin",
@@ -471,8 +471,8 @@
     "box": [7, 4.1, 85.89, 91.8],
     "file": "56df721a4cbe.svg",
     "id": "squirrel",
-    "measure": "length",
-    "metres": 0.4,
+    "measure": "height",
+    "metres": 0.3,
     "names": {
       "en": "Squirrel",
       "fr": "Écureuil",
@@ -531,8 +531,8 @@
     "box": [4, 8.58, 91.8, 82.82],
     "file": "5ff63f0af193.svg",
     "id": "t-rex",
-    "measure": "length",
-    "metres": 12,
+    "measure": "height",
+    "metres": 5.5,
     "names": {
       "en": "Tyrannosaurus",
       "fr": "Tyrannosaure",
@@ -567,8 +567,8 @@
     "box": [4, 17.96, 91.93, 64.24],
     "file": "a63768e81616.svg",
     "id": "whale",
-    "measure": "length",
-    "metres": 25,
+    "measure": "height",
+    "metres": 8,
     "names": {
       "en": "Whale",
       "fr": "Baleine",

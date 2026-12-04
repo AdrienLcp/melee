@@ -1,0 +1,100 @@
+@use '../../presentation/styles/typography'
+
+@layer components
+  .scale-reveal
+    container-type: size
+    display: grid
+    gap: clamp(var(--space-s), 2.5cqw, var(--space-xl))
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
+    height: 100%
+    min-height: 0
+    width: 100%
+
+    // A full table's list takes the wider half, so a name keeps its first
+    // word beside its miss.
+    &:has(> .pay[data-two-columns])
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr)
+
+    @container (aspect-ratio < 1)
+      grid-template-columns: minmax(0, 1fr)
+      grid-template-rows: minmax(0, 1fr) auto
+
+    > .stage
+      min-height: 0
+      padding-block-end: calc(var(--space-l) + var(--space-xs))
+
+    > .pay
+      align-content: start
+      column-gap: 0.8em
+      display: grid
+      --row-ems: 3.6
+
+      font-size: clamp(0.65rem, min(calc(100cqh / (var(--rows) * var(--row-ems))), calc(50cqw / (var(--columns) * 15))), 1.3rem)
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr))
+      list-style: none
+      margin: 0
+      min-height: 0
+      padding: 0
+      row-gap: 0.35em
+
+      // A full table's rows keep one line each, so all of them stand on the
+      // wall at once: the miss is on every seat's own screen, and the place
+      // and the points say who came nearest.
+      &[data-two-columns]
+        --row-ems: 2.5
+
+        .why
+          display: none
+
+    .pay-row
+      @starting-style
+        opacity: 0
+        translate: 0 0.6em
+
+      align-items: center
+      background: var(--card)
+      border-radius: var(--radius-m)
+      box-shadow: var(--shadow-print)
+      color: var(--card-ink)
+      display: grid
+      gap: 0.45em
+      grid-template-columns: 1.4em auto minmax(0, 1fr) auto
+      padding: 0.3em 0.6em
+      transition: opacity var(--transition-slow, 0s) var(--ease-out) calc(var(--transition-slow, 0s) + var(--transition-fast, 0s) * var(--order) * 0.4), translate var(--transition-slow, 0s) var(--ease-out) calc(var(--transition-slow, 0s) + var(--transition-fast, 0s) * var(--order) * 0.4)
+
+      > .pawn
+        block-size: 1.5em
+        inline-size: auto
+
+    .rank
+      @include typography.numeric
+
+      color: var(--card-muted)
+
+    .who
+      display: grid
+      min-width: 0
+
+    .name
+      @include typography.body
+
+      font-size: 1em
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap
+
+    .why
+      @include typography.caption
+
+      color: var(--card-muted)
+      font-size: var(--text-em-s)
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap
+
+    .points
+      @include typography.numeric
+
+      small
+        color: var(--card-muted)
+        font-size: var(--text-em-s)

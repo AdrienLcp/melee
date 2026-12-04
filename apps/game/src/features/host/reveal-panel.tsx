@@ -34,6 +34,7 @@ import {
   reflexContent,
   revealedInOrder,
   rushContent,
+  scaleContent,
   swatchContent,
   thinkAlikeContent,
   timelineContent
@@ -77,6 +78,7 @@ import { MakeNumberRanking } from './make-number-ranking'
 import { MakeNumberShortest } from './make-number-shortest'
 import { MysteryWordGrids } from './mystery-word-grids'
 import { PetitBacGrid, type PetitBacStrike } from './petit-bac-grid'
+import { ScaleReveal } from './scale-reveal'
 import { ThinkAlikeConsoleReveal } from './think-alike-console-reveal'
 import { ThinkAlikePiles } from './think-alike-piles'
 import type { ThinkAlikeRegroup } from './think-alike-sorting'
@@ -400,6 +402,22 @@ export const RevealPanel: React.FC<RevealPanelProps> = ({
             youId={youId}
           />
         )}
+      </section>
+    )
+  }
+
+  // Both figures at their true sizes, every seat's ghost beside them, and the
+  // table nearest first.
+  if (scaleContent(round)?.revealedRatio != null) {
+    return (
+      <section className='reveal-panel' data-game='scale'>
+        <ThisRoundHead
+          lineUp={lineUp}
+          players={players}
+          round={round}
+          youId={youId}
+        />
+        <ScaleReveal players={players} round={round} />
       </section>
     )
   }

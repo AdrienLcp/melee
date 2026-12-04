@@ -108,6 +108,7 @@ export const PictureIcon = inFamily(ImageGlyph)
 // Its pips are near-zero-length strokes, which a butt cap draws as nothing.
 export const ExportIcon = inFamily(Download)
 export const ImportIcon = inFamily(Upload)
+export const ResizeIcon = inFamily(ArrowUpDown)
 export const DivideIcon = inFamily(Divide)
 export const DiceIcon = inFamily(Dice5, { strokeLinecap: 'square' })
 export const EraseIcon = inFamily(Delete)

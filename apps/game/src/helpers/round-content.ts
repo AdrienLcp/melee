@@ -274,6 +274,18 @@ export const estimateRatioOf = (
   return verdict?.kind === 'number' ? verdict.ratio : null
 }
 
+/** A seat's size over the true one, `null` before the reveal and for a seat that sent none. */
+export const sizeMissOfSeat = (
+  round: RoundView,
+  playerId: string
+): number | null => {
+  const verdict = round.awards.find(
+    (award) => award.playerId === playerId
+  )?.verdict
+
+  return verdict?.kind === 'size' ? verdict.ratio : null
+}
+
 /** How many pairs a seat put the wrong way round, `null` for a seat that sent no order or a round off the timeline. */
 export const swappedPairsOf = (
   round: RoundView,

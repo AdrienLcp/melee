@@ -87,7 +87,7 @@
           // folded into one line under the summit.
           // The answer's card never shrinks under its own lines: the list
           // under the round's heading and podium gives way first, scrolling.
-          > .reveal-panel:not(.bare, [data-game='atlas'], [data-game='blacksquare'], [data-game='fiveclues'], [data-game='petitbac'], [data-game='swatch'], [data-game='thinkalike'])
+          > .reveal-panel:not(.bare, [data-game='atlas'], [data-game='blacksquare'], [data-game='fiveclues'], [data-game='petitbac'], [data-game='scale'], [data-game='swatch'], [data-game='thinkalike'])
             grid-template-rows: minmax(min-content, 1fr) auto auto
 
             &:has(> .tally)
@@ -127,7 +127,7 @@
 
         // Every seat's guess is drawn at a size of its own, so the colours
         // take the map's height rather than the card's.
-        &:has(> .stage.revealed > .reveal-panel:is([data-game='atlas'], [data-game='swatch']))
+        &:has(> .stage.revealed > .reveal-panel:is([data-game='atlas'], [data-game='scale'], [data-game='swatch']))
           height: var(--podium-atlas-height)
 
         // Every pile keeps a stack of its own height and every author's name

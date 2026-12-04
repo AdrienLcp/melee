@@ -646,7 +646,7 @@
   // under it are sized against the box the header and the footer leave. So
   // is the inner clock's count, whose stop a seated console presses, and the
   // lights race, whose lanes share the height left and have none of their own.
-  .host-console-page:has(> .stage.solo > :is(.reflex-stage, .innerclock-stage), > .stage.solo:is(.lights-stage, .rush-stage, .puzzles-stage))
+  .host-console-page:has(> .stage.solo > :is(.reflex-stage, .innerclock-stage), > .stage.solo:is(.lights-stage, .rush-stage, .puzzles-stage, .scale-stage))
     @include layout.arrived
     display: grid
     grid-template-rows: auto minmax(0, 1fr) auto
@@ -656,7 +656,8 @@
 
   .stage.solo.lights-stage > .lights-board,
   .stage.solo.rush-stage > .rush-seat,
-  .stage.solo.puzzles-stage > *
+  .stage.solo.puzzles-stage > *,
+  .stage.solo.scale-stage > *
     block-size: 100%
     inline-size: 100%
 

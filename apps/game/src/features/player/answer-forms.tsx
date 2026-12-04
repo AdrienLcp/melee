@@ -58,6 +58,7 @@ export type PlayerAnswer =
   | { guess: string; kind: 'word' }
   | { guess: string; kind: 'letters' }
   | { kind: 'calculation'; steps: Calculation }
+  | { kind: 'size'; ratio: number }
   | { answer: string; kind: 'match' }
 
 /**

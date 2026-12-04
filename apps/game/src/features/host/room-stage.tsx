@@ -23,6 +23,7 @@ import { LightsBoard } from '@/features/player/lights-board'
 import { PetitBacSheet, PetitBacVote } from '@/features/player/petit-bac-sheet'
 import { PuzzlesSeat } from '@/features/player/puzzles-seat'
 import { RushSeat } from '@/features/player/rush-seat'
+import { ScaleSeat } from '@/features/player/scale-seat'
 import { revealHoldOf } from '@/helpers/reveal-hold'
 import {
   holdsTheAnswer,
@@ -38,6 +39,7 @@ import { OpeningRefusalNotice } from '@/presentation/components/opening-refusal-
 import { RevealHold } from '@/presentation/components/round-progress'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { gameNameKey } from '@/presentation/i18n/translation'
+import { currentDeadline } from '@/presentation/timing/last-seconds'
 
 import { ChallengePlacing } from './challenge-placing'
 import { FinalBoard } from './final-board'
@@ -52,6 +54,7 @@ import { PuzzlesTable } from './puzzles-table'
 import { ReflexStage } from './reflex-stage'
 import { RevealPanel } from './reveal-panel'
 import { RushTable } from './rush-table'
+import { ScaleTable } from './scale-table'
 import { ScoreTrack } from './score-track'
 import { SlateCorrectionStage, SlateWritingStage } from './slate-stages'
 import { type StandingBefore, Standings, standingsRowsOf } from './standings'
@@ -273,6 +276,40 @@ const PhaseStage: React.FC<RoomStageProps> = ({
           />
         ) : (
           <PuzzlesTable players={view.players} round={round} youId={youId} />
+        )}
+      </div>
+    )
+  }
+
+  // A seated console resizes its own figure; the room watches who has sent,
+  // on the wall or on this screen when it is the only one.
+  if (view.phase === 'playing' && round?.content.kind === 'scale') {
+    return (
+      <div className='stage solo scale-stage'>
+        {youId !== null && playsThisRound ? (
+          <ScaleSeat
+            closesInMs={currentDeadline({ clock, view })?.remainingMs ?? null}
+            key={round.id}
+            onAnswer={(answer) =>
+              controls?.send({
+                answer,
+                roundId: round.id,
+                type: 'player.answer'
+              }) ?? false
+            }
+            onLean={(answer) =>
+              controls?.send({
+                answer,
+                roundId: round.id,
+                type: 'player.lean'
+              }) ?? false
+            }
+            round={round}
+            seat={view.players.findIndex((player) => player.id === youId)}
+            youId={youId}
+          />
+        ) : (
+          <ScaleTable players={view.players} round={round} youId={youId} />
         )}
       </div>
     )

@@ -11,11 +11,14 @@ import {
   higherLowerContent,
   quizContent,
   rightPairsOf,
+  scaleContent,
+  sizeMissOfSeat,
   swappedPairsOf
 } from '@/helpers/round-content'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 
 import { useQuantityWords } from './use-quantity-words'
+import { useScaleWords } from './use-scale-words'
 
 type DistanceForm = 'away' | 'km'
 
@@ -109,8 +112,16 @@ export const useAnswerWords = (
   const quantityWords = useQuantityWords()
   const estimate = estimateContent(round)
   const higherLower = higherLowerContent(round)
+  const scaleWords = useScaleWords()
+  const isScale = scaleContent(round) !== null
 
   return (answer) => {
+    const sizeMiss = isScale ? sizeMissOfSeat(round, answer.playerId) : null
+
+    if (sizeMiss !== null) {
+      return { isFigure: true, text: scaleWords.miss(sizeMiss) }
+    }
+
     if (higherLower !== null) {
       const onlyPair =
         higherLower.pairs.length === 1 ? higherLower.pairs[0] : undefined

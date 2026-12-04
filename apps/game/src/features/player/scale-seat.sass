@@ -1,0 +1,88 @@
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The question over the stage, the stage and its handle filling what is
+  // left, the press or the sent card under them: nothing scrolls.
+  .scale-seat
+    display: grid
+    gap: var(--space-s)
+    grid-template-rows: auto minmax(0, 1fr) auto
+    height: 100%
+    min-height: 0
+
+    > .ask
+      text-align: center
+
+      > .target
+        @include typography.title
+
+        color: var(--board-ink)
+        font-size: clamp(var(--text-l), 7cqi, var(--text-2xl))
+        text-wrap: balance
+
+      > .prompt
+        @include typography.caption
+
+        color: var(--board-muted)
+        text-wrap: balance
+
+    > .bench
+      display: grid
+      gap: var(--space-s)
+      grid-template-columns: minmax(0, 1fr) auto
+      min-height: 0
+      padding-block: var(--space-xs) calc(var(--space-l) + var(--space-xs))
+
+    .stage
+      min-height: 0
+      touch-action: none
+
+    > .foot
+      display: grid
+
+      > .panel
+        align-items: center
+        display: flex
+        flex-direction: column
+        gap: var(--space-xs)
+        grid-area: 1 / 1
+        opacity: 0
+        transition: opacity var(--transition-base, 0s) var(--ease-out), translate var(--transition-base, 0s) var(--ease-out), visibility 0s linear var(--transition-base, 0s)
+        translate: 0 0.5rem
+        visibility: hidden
+
+        &[data-shown]
+          opacity: 1
+          transition-delay: 0s
+          translate: 0 0
+          visibility: visible
+
+      .hint
+        @include typography.caption
+
+        color: var(--board-muted)
+        text-align: center
+        text-wrap: balance
+
+      > .sent
+        background: var(--card)
+        border-radius: var(--radius-l)
+        box-shadow: var(--shadow-card)
+        color: var(--card-ink)
+        padding: var(--space-s) var(--space-m)
+
+      .sent-head
+        @include typography.title
+
+        align-items: center
+        display: flex
+        gap: var(--space-2xs)
+
+        svg
+          color: var(--own)
+
+      .sent-wait, .sent-count
+        @include typography.caption
+
+        color: var(--card-muted)
+        text-align: center
