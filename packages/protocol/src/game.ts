@@ -39,6 +39,7 @@ import {
   puzzlesRoundMsSchema
 } from './puzzles'
 import { questionDrawSettingsSchema, questionLanguageSchema } from './question'
+import { DEFAULT_SCALE_ROUND_MS, scaleRoundMsSchema } from './scale'
 import { slateItemCountSchema, slateLabelsSchema } from './slate'
 import { swatchShowMsSchema } from './swatch'
 import {
@@ -71,7 +72,8 @@ export const gameKinds = [
   'fiveclues',
   'lights',
   'rush',
-  'puzzles'
+  'puzzles',
+  'scale'
 ] as const
 
 export const gameKindSchema = z.enum(gameKinds)
@@ -129,7 +131,8 @@ export const shelvedGameSchema = z.enum(shelvedGames)
  */
 export const trialGames = [
   'rush',
-  'puzzles'
+  'puzzles',
+  'scale'
 ] as const satisfies readonly GameKind[]
 
 /**
@@ -443,6 +446,11 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
     puzzles: puzzleSetSchema,
     /** How long the three boards stay open; the round closes early once every seat has cleared them all. */
     roundDurationMs: puzzlesRoundMsSchema
+  }),
+  z.object({
+    kind: z.literal('scale'),
+    /** How long the figure stays to be resized; the round closes early once every seat has sent. */
+    roundDurationMs: scaleRoundMsSchema
   })
 ])
 
@@ -475,6 +483,7 @@ export type FiveCluesSettings = Extract<GameSettings, { kind: 'fiveclues' }>
 export type LightsSettings = Extract<GameSettings, { kind: 'lights' }>
 export type RushSettings = Extract<GameSettings, { kind: 'rush' }>
 export type PuzzlesSettings = Extract<GameSettings, { kind: 'puzzles' }>
+export type ScaleSettings = Extract<GameSettings, { kind: 'scale' }>
 
 /**
  * How long a round stays open unanswered, or `null` for a game whose *settings*
@@ -685,6 +694,11 @@ export const DEFAULT_PUZZLES_SETTINGS: PuzzlesSettings = {
   roundDurationMs: DEFAULT_PUZZLES_ROUND_MS
 }
 
+export const DEFAULT_SCALE_SETTINGS: ScaleSettings = {
+  kind: 'scale',
+  roundDurationMs: DEFAULT_SCALE_ROUND_MS
+}
+
 /** A record rather than a switch, so a new kind without a default cannot compile. */
 export const DEFAULT_GAME_SETTINGS: Record<GameKind, GameSettings> = {
   atlas: DEFAULT_ATLAS_SETTINGS,
@@ -707,6 +721,7 @@ export const DEFAULT_GAME_SETTINGS: Record<GameKind, GameSettings> = {
   quiz: DEFAULT_QUIZ_SETTINGS,
   reflex: DEFAULT_REFLEX_SETTINGS,
   rush: DEFAULT_RUSH_SETTINGS,
+  scale: DEFAULT_SCALE_SETTINGS,
   slate: DEFAULT_SLATE_SETTINGS,
   swatch: DEFAULT_SWATCH_SETTINGS,
   thinkalike: DEFAULT_THINK_ALIKE_SETTINGS,

@@ -9,6 +9,7 @@ import { randomUnit, shuffled } from '@melee/core/helpers/random'
 import { drawPlayableNumbers } from '@melee/core/makenumber/playable-draw'
 import { playedPerEntry } from '@melee/core/room/next-game'
 import { withNextEntryDealt } from '@melee/core/room/running-order'
+import { dealScalePair } from '@melee/core/scale/scale-pairs'
 
 import type { AtlasRoundTarget, Room, Round } from '@/domain/room/room'
 import type { RoomDeadlineKind } from '@/domain/room/room-deadlines'
@@ -79,6 +80,7 @@ import {
   timeOutBuzz
 } from '@/domain/round/round-service'
 import { rushContent } from '@/domain/round/rush-round'
+import { scaleContent } from '@/domain/round/scale-round'
 import { slateContent } from '@/domain/round/slate-round'
 import { swatchContent } from '@/domain/round/swatch-round'
 import { thinkAlikeContent } from '@/domain/round/think-alike-round'
@@ -142,6 +144,7 @@ import {
   drawCapital,
   playedCapitalId
 } from '@/infrastructure/questions/world-capitals'
+import { servedScaleFigures } from '@/infrastructure/scale/scale-figures'
 
 import { unseatConsolesThatMustJudge } from './host-judging'
 import { sendError } from './outbound'
@@ -167,6 +170,9 @@ const LEAST_COUNTDOWN_MS = 1_000
  * timed out once usually answers the next request.
  */
 const DRAW_RETRY_MS = 3_000
+
+/** How a resized figure is named in the room's played list, so a target comes round again only once every other has. */
+const SCALE_PLAYED_PREFIX = 'scale:'
 
 /**
  * A place of `places` the room has not been asked yet, or `null` once it is
@@ -1028,6 +1034,40 @@ const dealAndOpenRound = async (
 
     openRound({
       content: mysteryWordContent({ language, word: drawn.word }),
+      id: newRoundId(),
+      now: engine.now(),
+      room,
+      startsAt: startsAtOf(engine.now())
+    })
+
+    publishRoom(engine)
+
+    return
+  }
+
+  if (game.kind === 'scale') {
+    const pair = dealScalePair({
+      figures: servedScaleFigures(),
+      playedTargetIds: new Set(
+        [...room.playedContentIds]
+          .filter((id) => id.startsWith(SCALE_PLAYED_PREFIX))
+          .map((id) => id.slice(SCALE_PLAYED_PREFIX.length))
+      )
+    })
+
+    if (pair === null) {
+      refuseOpening(engine, {
+        code: 'no_content_available',
+        message: 'No two figures make a pair'
+      })
+
+      return
+    }
+
+    room.playedContentIds.add(`${SCALE_PLAYED_PREFIX}${pair.target.id}`)
+
+    openRound({
+      content: scaleContent(pair),
       id: newRoundId(),
       now: engine.now(),
       room,

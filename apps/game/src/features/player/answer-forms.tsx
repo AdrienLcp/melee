@@ -122,6 +122,7 @@ export const candidatesIn = ({
     case 'puzzles':
     case 'reflex':
     case 'rush':
+    case 'scale':
     case 'slate':
     case 'swatch':
     case 'timeline':

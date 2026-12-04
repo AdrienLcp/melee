@@ -1044,6 +1044,7 @@ export const FR_DICTIONARY = defineDictionary({
       order: 'Dans l’ordre',
       pairs: 'On choisit le plus grand',
       point: 'On pointe sur la carte',
+      size: 'On remet à l’échelle',
       solve: 'On résout les casse-tête',
       spoken: 'Équipe par équipe',
       tap: 'Toucher les lumières',
@@ -2697,6 +2698,32 @@ export const FR_DICTIONARY = defineDictionary({
       plural: { points: { one: '{?} point', other: '{?} points' } }
     }),
     wouldHaveBurst: 'Aurait éclaté à {points:number}'
+  },
+  scale: {
+    adjusting: 'ajuste',
+    answered: 'validé',
+    centimetres: '{size} cm',
+    hint: 'Tire la poignée vers le haut ou le bas, pince le dessin, ou les flèches haut et bas du clavier.',
+    metres: '{size} m',
+    millimetres: '{size} mm',
+    name: 'À l’échelle',
+    noSize: 'Pas de taille envoyée',
+    notToScale: 'Pas à l’échelle',
+    prompt: 'à sa vraie taille à côté de : {reference}',
+    rule: 'Redonne au dessin sa vraie taille à côté de l’autre : plus tu es près, plus tu gagnes.',
+    scoring:
+      'Tout le monde redimensionne en même temps. Pile à la bonne taille, à 3 % près, ça rapporte 100 points, puis de moins en moins jusqu’à rien au double ou à la moitié.',
+    send: 'C’est la bonne taille',
+    sent: 'Validé',
+    sentCount: '{count:number} sur {total:number} ont validé',
+    sentWait: 'Ta taille reste comme ça. On attend les autres.',
+    sizeLabel: 'Taille : {name}',
+    spotOn: 'À {percent:number} % près',
+    tableRule: 'Chacun redonne au dessin sa vraie taille sur son écran.',
+    tooBig: '{percent:number} % trop grand',
+    tooSmall: '{percent:number} % trop petit',
+    truth: '{name} : {size}',
+    yourSize: 'Ta taille : {yours}, la vraie : {truth}'
   },
   slate: {
     board: {

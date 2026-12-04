@@ -1146,6 +1146,7 @@ const PORTUGUESE = defineDictionary({
       order: 'Pôr por ordem',
       pairs: 'Escolher o maior',
       point: 'Marcar no mapa',
+      size: 'Redimensionar à escala',
       solve: 'Resolver os quebra-cabeças',
       spoken: 'Equipa a equipa',
       tap: 'Tocar nas luzes',
@@ -3055,6 +3056,33 @@ const PORTUGUESE = defineDictionary({
       }
     }),
     wouldHaveBurst: 'Teria rebentado aos {points:number}'
+  },
+  scale: {
+    adjusting: 'a ajustar',
+    answered: 'validado',
+    centimetres: '{size} cm',
+    hint: 'Puxa a pega para cima ou para baixo, belisca o desenho, ou usa as setas para cima e para baixo do teclado.',
+    metres: '{size} m',
+    millimetres: '{size} mm',
+    name: 'À escala',
+    noSize: 'Nenhum tamanho enviado',
+    notToScale: 'Fora de escala',
+    prompt: 'no seu verdadeiro tamanho ao lado de: {reference}',
+    rule: 'Devolve ao desenho o seu verdadeiro tamanho ao lado do outro: quanto mais perto, mais ganhas.',
+    scoring:
+      'Todos redimensionam ao mesmo tempo. No tamanho certo, a 3 % de margem, vale 100 pontos, depois cada vez menos até nada no dobro ou na metade.',
+    send: 'É o tamanho certo',
+    sent: 'Validado',
+    sentCount: '{count:number} de {total:number} validaram',
+    sentWait: 'O teu tamanho fica assim. À espera dos outros.',
+    sizeLabel: 'Tamanho: {name}',
+    spotOn: 'A {percent:number} % de margem',
+    tableRule:
+      'Cada um devolve ao desenho o seu verdadeiro tamanho no seu ecrã.',
+    tooBig: '{percent:number} % grande demais',
+    tooSmall: '{percent:number} % pequeno demais',
+    truth: '{name}: {size}',
+    yourSize: 'O teu: {yours}, o verdadeiro: {truth}'
   },
   slate: {
     board: {

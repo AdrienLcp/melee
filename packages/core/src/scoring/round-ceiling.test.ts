@@ -21,6 +21,7 @@ import { sheetPoints as petitBacSheetPoints } from '../petitbac/sheet-pay'
 import { pointsForBoards } from '../puzzles/boards-pay'
 import { answerGroupKey } from '../round/answer-groups'
 import { potAt } from '../rush/pot'
+import { pointsForSize } from '../scale/size-pay'
 import { sheetPoints as slateSheetPoints } from '../slate/sheet-marking'
 import { pointsForColour } from '../swatch/colour-pay'
 import { pointsForMatch } from '../thinkalike/crowd-pay'
@@ -74,6 +75,7 @@ const BEST_ROUND = {
   quiz: () => pointsFor({ isCorrect: true, kind: 'single' }),
   reflex: () => pointsFor({ isCorrect: true, kind: 'single' }),
   rush: () => potAt({ climbedMs: 25_000, climbMs: 25_000 }),
+  scale: () => pointsForSize({ ratio: 1 }),
   slate: () =>
     slateSheetPoints({
       items: Array.from({ length: 60 }, () => ({

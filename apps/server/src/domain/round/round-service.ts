@@ -136,6 +136,7 @@ import {
 } from '@/domain/round/puzzles-round'
 import { noRefusals } from '@/domain/round/round-refusals'
 import { payRushTakes, rushOpenPhaseMs } from '@/domain/round/rush-round'
+import { gradeSize } from '@/domain/round/scale-round'
 import { markEveryItem } from '@/domain/round/slate-round'
 import { gradeColour, isColourShown } from '@/domain/round/swatch-round'
 import { payThinkAlike } from '@/domain/round/think-alike-round'
@@ -615,6 +616,10 @@ const keepAnswer = ({
 
   if (round.content.kind === 'swatch' && attempt.kind === 'colour') {
     round.content.sent.push({ colour: attempt.colour, playerId })
+  }
+
+  if (round.content.kind === 'scale' && attempt.kind === 'size') {
+    round.content.sent.push({ playerId, ratio: attempt.ratio })
   }
 
   if (round.content.kind === 'mostlikely' && attempt.kind === 'seat') {
@@ -1533,6 +1538,7 @@ type Attempt =
   | { kind: 'letters'; guess: string }
   | { kind: 'calculation'; steps: Calculation }
   | { kind: 'match'; answer: string }
+  | { kind: 'size'; ratio: number }
   | TypedAttempt
 
 /**
@@ -1684,6 +1690,15 @@ const grade = ({
         }
   }
 
+  if (content.kind === 'scale') {
+    return attempt.kind === 'size'
+      ? {
+          said: String(attempt.ratio),
+          verdict: gradeSize({ content, ratio: attempt.ratio })
+        }
+      : null
+  }
+
   if (content.kind === 'swatch') {
     return attempt.kind === 'colour'
       ? {
@@ -1731,7 +1746,8 @@ const grade = ({
     attempt.kind === 'word' ||
     attempt.kind === 'letters' ||
     attempt.kind === 'calculation' ||
-    attempt.kind === 'match'
+    attempt.kind === 'match' ||
+    attempt.kind === 'size'
   ) {
     return null
   }

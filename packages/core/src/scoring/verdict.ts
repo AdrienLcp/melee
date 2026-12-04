@@ -20,6 +20,7 @@ import { isBestMove, pointsForMove } from '../matchsticks/move-pay'
 import { pointsForWord } from '../mysteryword/word-pay'
 import { isEveryBoardCleared, pointsForBoards } from '../puzzles/boards-pay'
 import { isFirstPlace, pointsForPlace } from '../reflex/place-pay'
+import { isSpotOnSize, pointsForSize } from '../scale/size-pay'
 import { isExactColour, pointsForColour } from '../swatch/colour-pay'
 import { isWholeTable, pointsForMatch } from '../thinkalike/crowd-pay'
 import { isPerfectOrder, pointsForOrder } from '../timeline/order-pay'
@@ -122,6 +123,10 @@ export const pointsFor = (verdict: Verdict): number => {
     return pointsForBoards(verdict)
   }
 
+  if (verdict.kind === 'size') {
+    return pointsForSize(verdict)
+  }
+
   return pointsForHalves(verdict)
 }
 
@@ -167,6 +172,8 @@ export const isFullyBanked = (verdict: Verdict): boolean => {
       return isBestCount(verdict)
     case 'boards':
       return isEveryBoardCleared(verdict)
+    case 'size':
+      return isSpotOnSize(verdict)
   }
 }
 

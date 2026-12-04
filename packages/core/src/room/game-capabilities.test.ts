@@ -64,7 +64,8 @@ describe('answerModesFor', () => {
       'calculation',
       'match',
       'tap',
-      'solve'
+      'solve',
+      'size'
     ])
   })
 })

@@ -55,6 +55,7 @@ import type {
   RoundDuel
 } from '@melee/protocol/room'
 import type { RushTake } from '@melee/protocol/rush'
+import type { SentSize } from '@melee/protocol/scale'
 import type { Award, CellsVerdict, Verdict } from '@melee/protocol/scoring'
 import type { SlidingBoard } from '@melee/protocol/sliding-blocks'
 import type {
@@ -74,6 +75,7 @@ import type { LightsStep } from '@melee/core/lights/lights-run'
 import type { DealtSlidingBoard } from '@melee/core/puzzles/sliding-blocks/deal'
 import type { LocalizedQuestionAnswer } from '@melee/core/quiz/question-answer'
 import type { RoundRoster } from '@melee/core/round/round-roster'
+import type { ServedScaleFigure } from '@melee/core/scale/scale-pairs'
 import type { SheetItem } from '@melee/core/slate/sheet-marking'
 import type { CrowdAnswer, CrowdMerge } from '@melee/core/thinkalike/crowd-key'
 
@@ -607,6 +609,15 @@ export type Round = {
         sent: SentColour[]
         /** How long the colour stays up, stamped as the round opens. */
         showMs: number
+      }
+    | {
+        kind: 'scale'
+        /** The target's true height over the reference's: the answer. */
+        ratio: number
+        reference: ServedScaleFigure
+        /** Every seat's size, in the order they landed. */
+        sent: SentSize[]
+        target: ServedScaleFigure
       }
     | {
         /** Every ballot, in the order they landed; who voted for whom leaves the server only with the reveal's tally. */

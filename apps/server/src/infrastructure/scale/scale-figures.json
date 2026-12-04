@@ -1,0 +1,578 @@
+[
+  {
+    "box": [1.37, 15.2, 94.63, 69.7],
+    "file": "b9d3909d06a9.svg",
+    "id": "ant",
+    "measure": "length",
+    "metres": 0.012,
+    "names": {
+      "en": "Ant",
+      "fr": "Fourmi",
+      "pt": "Formiga"
+    }
+  },
+  {
+    "box": [12, 12, 76, 84],
+    "file": "e722adaab3af.svg",
+    "id": "arc-de-triomphe",
+    "measure": "height",
+    "metres": 50,
+    "names": {
+      "en": "Arc de Triomphe",
+      "fr": "Arc de Triomphe",
+      "pt": "Arco do Triunfo"
+    }
+  },
+  {
+    "box": [12, 3.7, 76, 92.5],
+    "file": "7965a60c0eb7.svg",
+    "id": "atomium",
+    "measure": "height",
+    "metres": 102,
+    "names": {
+      "en": "Atomium",
+      "fr": "Atomium",
+      "pt": "Atomium"
+    }
+  },
+  {
+    "box": [4, 31.3, 92, 37.6],
+    "file": "3e972362cde8.svg",
+    "id": "bat",
+    "measure": "length",
+    "metres": 0.3,
+    "names": {
+      "en": "Bat",
+      "fr": "Chauve-souris",
+      "pt": "Morcego"
+    }
+  },
+  {
+    "box": [37.5, 3, 25, 93],
+    "file": "80993326377c.svg",
+    "id": "big-ben",
+    "measure": "height",
+    "metres": 96,
+    "names": {
+      "en": "Big Ben",
+      "fr": "Big Ben",
+      "pt": "Big Ben"
+    }
+  },
+  {
+    "box": [5, 3.1, 90, 92.9],
+    "file": "d917e52b5510.svg",
+    "id": "brandenburg-gate",
+    "measure": "height",
+    "metres": 26,
+    "names": {
+      "en": "Brandenburg Gate",
+      "fr": "Porte de Brandebourg",
+      "pt": "Porta de Brandemburgo"
+    }
+  },
+  {
+    "box": [35, 3, 30, 93],
+    "file": "203c6e798def.svg",
+    "id": "burj-khalifa",
+    "measure": "height",
+    "metres": 828,
+    "names": {
+      "en": "Burj Khalifa",
+      "fr": "Burj Khalifa",
+      "pt": "Burj Khalifa"
+    }
+  },
+  {
+    "box": [0, 36, 100, 28.33],
+    "file": "7fd62a9debd8.svg",
+    "id": "bus",
+    "measure": "length",
+    "metres": 12,
+    "names": {
+      "en": "Bus",
+      "fr": "Bus",
+      "pt": "Autocarro"
+    }
+  },
+  {
+    "box": [4.02, 10.3, 91.96, 79.42],
+    "file": "23bb4e7fa175.svg",
+    "id": "butterfly",
+    "measure": "length",
+    "metres": 0.1,
+    "names": {
+      "en": "Butterfly",
+      "fr": "Papillon",
+      "pt": "Borboleta"
+    }
+  },
+  {
+    "box": [4.1, 6.7, 91.75, 86.5],
+    "file": "24fbef2cd5b9.svg",
+    "id": "camel",
+    "measure": "height",
+    "metres": 2.1,
+    "names": {
+      "en": "Camel",
+      "fr": "Chameau",
+      "pt": "Camelo"
+    }
+  },
+  {
+    "box": [2, 35, 96, 35],
+    "file": "7842af280257.svg",
+    "id": "car",
+    "measure": "length",
+    "metres": 4.4,
+    "names": {
+      "en": "Car",
+      "fr": "Voiture",
+      "pt": "Carro"
+    }
+  },
+  {
+    "box": [30, 3, 40, 93],
+    "file": "4e0489f898dd.svg",
+    "id": "cn-tower",
+    "measure": "height",
+    "metres": 553,
+    "names": {
+      "en": "CN Tower",
+      "fr": "Tour CN",
+      "pt": "Torre CN"
+    }
+  },
+  {
+    "box": [4, 30, 92, 66],
+    "file": "4d780b19ff75.svg",
+    "id": "colosseum",
+    "measure": "height",
+    "metres": 48,
+    "names": {
+      "en": "Colosseum",
+      "fr": "Colisée",
+      "pt": "Coliseu"
+    }
+  },
+  {
+    "box": [4, 6.6, 92, 86.7],
+    "file": "11ea186f71c9.svg",
+    "id": "crab",
+    "measure": "length",
+    "metres": 0.25,
+    "names": {
+      "en": "Crab",
+      "fr": "Crabe",
+      "pt": "Caranguejo"
+    }
+  },
+  {
+    "box": [4, 37, 91.93, 25.8],
+    "file": "d2c8235df57a.svg",
+    "id": "crocodile",
+    "measure": "length",
+    "metres": 5,
+    "names": {
+      "en": "Crocodile",
+      "fr": "Crocodile",
+      "pt": "Crocodilo"
+    }
+  },
+  {
+    "box": [27, 0, 46, 100],
+    "file": "f4307c17ff51.svg",
+    "id": "door",
+    "measure": "height",
+    "metres": 2.04,
+    "names": {
+      "en": "Door",
+      "fr": "Porte",
+      "pt": "Porta"
+    }
+  },
+  {
+    "box": [4.1, 6.7, 91.75, 86.5],
+    "file": "bb745c402aa0.svg",
+    "id": "dromedary",
+    "measure": "height",
+    "metres": 2,
+    "names": {
+      "en": "Dromedary",
+      "fr": "Dromadaire",
+      "pt": "Dromedário"
+    }
+  },
+  {
+    "box": [14, 3, 72, 93],
+    "file": "a8543a3eecba.svg",
+    "id": "eiffel-tower",
+    "measure": "height",
+    "metres": 330,
+    "names": {
+      "en": "Eiffel Tower",
+      "fr": "Tour Eiffel",
+      "pt": "Torre Eiffel"
+    }
+  },
+  {
+    "box": [4, 9.64, 92, 80.86],
+    "file": "c9c80d4ebaf0.svg",
+    "id": "elephant",
+    "measure": "height",
+    "metres": 3.3,
+    "names": {
+      "en": "Elephant",
+      "fr": "Éléphant",
+      "pt": "Elefante"
+    }
+  },
+  {
+    "box": [16, 3, 68, 93],
+    "file": "beb4012c78e6.svg",
+    "id": "empire-state-building",
+    "measure": "height",
+    "metres": 443,
+    "names": {
+      "en": "Empire State Building",
+      "fr": "Empire State Building",
+      "pt": "Empire State Building"
+    }
+  },
+  {
+    "box": [12.89, 4.07, 74.11, 91.93],
+    "file": "259648ea16d3.svg",
+    "id": "flamingo",
+    "measure": "height",
+    "metres": 1.4,
+    "names": {
+      "en": "Flamingo",
+      "fr": "Flamant rose",
+      "pt": "Flamingo"
+    }
+  },
+  {
+    "box": [9.1, 4, 81.81, 91.9],
+    "file": "4e78af71a315.svg",
+    "id": "giraffe",
+    "measure": "height",
+    "metres": 5.5,
+    "names": {
+      "en": "Giraffe",
+      "fr": "Girafe",
+      "pt": "Girafa"
+    }
+  },
+  {
+    "box": [26, 8.5, 48, 87.5],
+    "file": "82605d386627.svg",
+    "id": "leaning-tower-of-pisa",
+    "measure": "height",
+    "metres": 56,
+    "names": {
+      "en": "Leaning Tower of Pisa",
+      "fr": "Tour de Pise",
+      "pt": "Torre de Pisa"
+    }
+  },
+  {
+    "box": [5.2, 3.8, 89.7, 92],
+    "file": "ac723dc75a1d.svg",
+    "id": "moose",
+    "measure": "height",
+    "metres": 2.6,
+    "names": {
+      "en": "Moose",
+      "fr": "Élan",
+      "pt": "Alce"
+    }
+  },
+  {
+    "box": [14, 6, 72, 90],
+    "file": "c34ffd7d85fb.svg",
+    "id": "notre-dame",
+    "measure": "height",
+    "metres": 69,
+    "names": {
+      "en": "Notre-Dame de Paris",
+      "fr": "Notre-Dame de Paris",
+      "pt": "Notre-Dame de Paris"
+    }
+  },
+  {
+    "box": [15.14, 3.99, 69.78, 91.91],
+    "file": "7a390a923288.svg",
+    "id": "ostrich",
+    "measure": "height",
+    "metres": 2.5,
+    "names": {
+      "en": "Ostrich",
+      "fr": "Autruche",
+      "pt": "Avestruz"
+    }
+  },
+  {
+    "box": [6, 16, 88, 80],
+    "file": "4240736afc1f.svg",
+    "id": "parthenon",
+    "measure": "height",
+    "metres": 14,
+    "names": {
+      "en": "Parthenon",
+      "fr": "Parthénon",
+      "pt": "Pártenon"
+    }
+  },
+  {
+    "box": [22.9, 3.99, 54.4, 91.91],
+    "file": "d1fe2c215f7d.svg",
+    "id": "penguin",
+    "measure": "height",
+    "metres": 1.1,
+    "names": {
+      "en": "Penguin",
+      "fr": "Manchot",
+      "pt": "Pinguim"
+    }
+  },
+  {
+    "box": [37, 0.5, 26, 99.5],
+    "file": "6d6ab9cb6307.svg",
+    "id": "person",
+    "measure": "height",
+    "metres": 1.75,
+    "names": {
+      "en": "Person",
+      "fr": "Personne",
+      "pt": "Pessoa"
+    }
+  },
+  {
+    "box": [16, 3, 68, 93],
+    "file": "2e8a97ee02bb.svg",
+    "id": "petronas-towers",
+    "measure": "height",
+    "metres": 452,
+    "names": {
+      "en": "Petronas Towers",
+      "fr": "Tours Petronas",
+      "pt": "Torres Petronas"
+    }
+  },
+  {
+    "box": [4, 30, 92, 63],
+    "file": "4bc2b5bc01c9.svg",
+    "id": "pyramids-of-giza",
+    "measure": "height",
+    "metres": 139,
+    "names": {
+      "en": "Pyramids of Giza",
+      "fr": "Pyramides de Gizeh",
+      "pt": "Pirâmides de Gizé"
+    }
+  },
+  {
+    "box": [4.1, 19.2, 91.9, 61.6],
+    "file": "9e329346a8ac.svg",
+    "id": "rhinoceros",
+    "measure": "height",
+    "metres": 1.8,
+    "names": {
+      "en": "Rhinoceros",
+      "fr": "Rhinocéros",
+      "pt": "Rinoceronte"
+    }
+  },
+  {
+    "box": [14, 3, 72, 93],
+    "file": "7c3ad32e2f94.svg",
+    "id": "sagrada-familia",
+    "measure": "height",
+    "metres": 172,
+    "names": {
+      "en": "Sagrada Família",
+      "fr": "Sagrada Família",
+      "pt": "Sagrada Família"
+    }
+  },
+  {
+    "box": [6, 2, 88, 94],
+    "file": "7449be48d84a.svg",
+    "id": "saint-basils-cathedral",
+    "measure": "height",
+    "metres": 47,
+    "names": {
+      "en": "Saint Basil’s Cathedral",
+      "fr": "Cathédrale Saint-Basile",
+      "pt": "Catedral de São Basílio"
+    }
+  },
+  {
+    "box": [17.3, 4, 65.4, 91.9],
+    "file": "de8f8d0c5a7f.svg",
+    "id": "scorpion",
+    "measure": "length",
+    "metres": 0.12,
+    "names": {
+      "en": "Scorpion",
+      "fr": "Scorpion",
+      "pt": "Escorpião"
+    }
+  },
+  {
+    "box": [26.42, 4, 46.98, 92],
+    "file": "206e5b1c9f03.svg",
+    "id": "seahorse",
+    "measure": "height",
+    "metres": 0.15,
+    "names": {
+      "en": "Seahorse",
+      "fr": "Hippocampe",
+      "pt": "Cavalo-marinho"
+    }
+  },
+  {
+    "box": [4, 22.2, 92.07, 55.6],
+    "file": "a8268bd45574.svg",
+    "id": "shark",
+    "measure": "length",
+    "metres": 5,
+    "names": {
+      "en": "Shark",
+      "fr": "Requin",
+      "pt": "Tubarão"
+    }
+  },
+  {
+    "box": [4, 17.49, 91.9, 63.23],
+    "file": "7a1dc85a2e76.svg",
+    "id": "snail",
+    "measure": "length",
+    "metres": 0.06,
+    "names": {
+      "en": "Snail",
+      "fr": "Escargot",
+      "pt": "Caracol"
+    }
+  },
+  {
+    "box": [22, 3, 56, 93],
+    "file": "ef96fc632b82.svg",
+    "id": "space-needle",
+    "measure": "height",
+    "metres": 184,
+    "names": {
+      "en": "Space Needle",
+      "fr": "Space Needle",
+      "pt": "Space Needle"
+    }
+  },
+  {
+    "box": [7, 4.1, 85.89, 91.8],
+    "file": "56df721a4cbe.svg",
+    "id": "squirrel",
+    "measure": "length",
+    "metres": 0.4,
+    "names": {
+      "en": "Squirrel",
+      "fr": "Écureuil",
+      "pt": "Esquilo"
+    }
+  },
+  {
+    "box": [32, 4, 36, 92],
+    "file": "483118efb85d.svg",
+    "id": "statue-of-liberty",
+    "measure": "height",
+    "metres": 93,
+    "names": {
+      "en": "Statue of Liberty",
+      "fr": "Statue de la Liberté",
+      "pt": "Estátua da Liberdade"
+    }
+  },
+  {
+    "box": [0, 19.9, 96.1, 60],
+    "file": "ce8786e6e93c.svg",
+    "id": "stegosaurus",
+    "measure": "height",
+    "metres": 4,
+    "names": {
+      "en": "Stegosaurus",
+      "fr": "Stégosaure",
+      "pt": "Estegossauro"
+    }
+  },
+  {
+    "box": [3.6, 13.31, 92.34, 73.38],
+    "file": "58a3a0c92ab8.svg",
+    "id": "swan",
+    "measure": "length",
+    "metres": 1.5,
+    "names": {
+      "en": "Swan",
+      "fr": "Cygne",
+      "pt": "Cisne"
+    }
+  },
+  {
+    "box": [4, 30, 92, 60],
+    "file": "96ceec0f5279.svg",
+    "id": "sydney-opera-house",
+    "measure": "height",
+    "metres": 65,
+    "names": {
+      "en": "Sydney Opera House",
+      "fr": "Opéra de Sydney",
+      "pt": "Ópera de Sydney"
+    }
+  },
+  {
+    "box": [4, 8.58, 91.8, 82.82],
+    "file": "5ff63f0af193.svg",
+    "id": "t-rex",
+    "measure": "length",
+    "metres": 12,
+    "names": {
+      "en": "Tyrannosaurus",
+      "fr": "Tyrannosaure",
+      "pt": "Tiranossauro"
+    }
+  },
+  {
+    "box": [4, 14, 92, 82],
+    "file": "657beac589ac.svg",
+    "id": "taj-mahal",
+    "measure": "height",
+    "metres": 73,
+    "names": {
+      "en": "Taj Mahal",
+      "fr": "Taj Mahal",
+      "pt": "Taj Mahal"
+    }
+  },
+  {
+    "box": [3, 8, 93.7, 84],
+    "file": "df6cca9f2c84.svg",
+    "id": "tower-bridge",
+    "measure": "height",
+    "metres": 65,
+    "names": {
+      "en": "Tower Bridge",
+      "fr": "Tower Bridge",
+      "pt": "Tower Bridge"
+    }
+  },
+  {
+    "box": [4, 17.96, 91.93, 64.24],
+    "file": "a63768e81616.svg",
+    "id": "whale",
+    "measure": "length",
+    "metres": 25,
+    "names": {
+      "en": "Whale",
+      "fr": "Baleine",
+      "pt": "Baleia"
+    }
+  }
+]

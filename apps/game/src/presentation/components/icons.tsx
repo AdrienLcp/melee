@@ -171,6 +171,7 @@ const GAME_GLYPHS = {
   quiz: CircleQuestionMark,
   reflex: Zap,
   rush: PiggyBank,
+  scale: Ruler,
   slate: PencilLine,
   swatch: Palette,
   thinkalike: Brain,

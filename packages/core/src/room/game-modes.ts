@@ -145,6 +145,7 @@ const DEFAULT_ANSWER_MODE: Record<GameKind, AnswerMode> = {
   quiz: 'choice',
   reflex: 'buzzer',
   rush: 'buzzer',
+  scale: 'size',
   slate: 'typed',
   swatch: 'colour',
   thinkalike: 'match',

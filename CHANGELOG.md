@@ -8,6 +8,17 @@ one part.
 
 ### Features
 
+- `[Server]` **À l'échelle is served, on trial.** Two silhouettes side by
+  side, the reference at its own size and the target at the wrong one: every
+  seat resizes the target until it is to scale, sending the drawn ratio and
+  never metres, and is paid by its ratio to the truth — the whole round
+  within 3 %, nothing at twice or half — the clock settling perfect sizes.
+  Forty-eight figures: the quiz's hand-drawn landmarks and animals with
+  their real heights or lengths, and a person, a door, a bus and a car drawn
+  for the game, each boxed once in a real browser (`pnpm scale:measure`).
+  Pairs stand 1.4 to 12 times apart, so the start — both the same height —
+  pays little. Playable by a settings frame; the screens come next.
+
 - `[Game]` **Casse-tête is drawn on every screen.** On trial, so on staging
   alone. A seat drags the bricks along their length, or slides them with
   the arrows, until the red one leaves through the door; three steps beside

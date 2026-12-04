@@ -67,6 +67,8 @@ export const GAME_NOTES = {
   reflex:
     'A race against a screen about to change colour; a press before it changes is a false start and costs the round.',
   rush: 'On trial, served on staging alone: a pot climbs on every screen and each player takes it with one press, paid what it held; whoever is still in when it bursts gets nothing, and so does the last player left in once every other has taken.',
+  scale:
+    'On trial, served on staging alone: two silhouettes side by side, one at the wrong size; every player resizes it on their own screen until it is to scale with the other, paid by how close the ratio lands.',
   slate:
     'A private answer sheet on every screen that the host marks on the wall, one item at a time; the host prepares the items.',
   swatch:
@@ -110,6 +112,8 @@ export const SETTING_NOTES = {
   quiz: '`categories` lists the subjects a round may be drawn from, the rubrics among them — "flags", "capitals", "silhouettes" (a country’s outline, or a landmark, character or animal drawn as one), "rebus" (a title in emojis), "kids" (questions a ten-year-old answers beside the adults); empty is every subject. `language` is the bank the questions are dealt from, "fr", "en" or "pt"; the flags, capitals and outlines are dealt whatever it is, each screen reading them in its own language.',
   reflex: null,
   rush: 'Nothing to set: the burst is drawn between 10 and 100 points each round.',
+  scale:
+    '`roundDurationMs` is how long the figure stays to be resized, 10 to 60 seconds; the round closes early once every player has sent.',
   slate:
     '`labels` names the sheet’s items, by index — public on every screen, 12 characters at most, unique, null for a plain number. `itemCount` is how many items a sheet opens with, not a cap: the host adds more during the round.',
   swatch:

@@ -55,6 +55,7 @@ import {
   flipsAtOf,
   isFinalRound
 } from '@/domain/round/round-service'
+import { scaleContentView } from '@/domain/round/scale-round'
 import { answerGroupsFor, blankPlayerIdsFor } from '@/domain/round/slate-round'
 import { hidesAtOf, isColourShown } from '@/domain/round/swatch-round'
 import { thinkAlikeContentView } from '@/domain/round/think-alike-round'
@@ -251,6 +252,13 @@ const toHostContent = ({
     }
   }
 
+  if (content.kind === 'scale') {
+    return {
+      kind: 'scale',
+      ratio: seatId === null ? content.ratio : null
+    }
+  }
+
   if (content.kind === 'higherlower') {
     return {
       kind: 'higherlower',
@@ -444,6 +452,7 @@ const yourVerdictIn = ({
     round.content.kind === 'swatch' ||
     round.content.kind === 'mostlikely' ||
     round.content.kind === 'estimate' ||
+    round.content.kind === 'scale' ||
     round.content.kind === 'thinkalike' ||
     round.content.kind === 'higherlower' ||
     round.content.kind === 'longestword') &&
@@ -780,6 +789,10 @@ const toContentView = ({
       leans: round.leans,
       youId
     })
+  }
+
+  if (content.kind === 'scale') {
+    return scaleContentView({ content, isRevealed: round.revealed, youId })
   }
 
   if (content.kind === 'swatch') {

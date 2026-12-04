@@ -1099,6 +1099,7 @@ export const EN_DICTIONARY = defineDictionary({
       order: 'Put them in order',
       pairs: 'Pick the bigger one',
       point: 'Pin it on the map',
+      size: 'Resize to scale',
       solve: 'Solve the puzzles',
       spoken: 'Team by team',
       tap: 'Hit the lights',
@@ -2877,6 +2878,32 @@ export const EN_DICTIONARY = defineDictionary({
       plural: { points: { one: '{?} point', other: '{?} points' } }
     }),
     wouldHaveBurst: 'Would have burst at {points:number}'
+  },
+  scale: {
+    adjusting: 'adjusting',
+    answered: 'locked in',
+    centimetres: '{size} cm',
+    hint: 'Drag the handle up or down, pinch the drawing, or use the up and down arrow keys.',
+    metres: '{size} m',
+    millimetres: '{size} mm',
+    name: 'To scale',
+    noSize: 'No size sent',
+    notToScale: 'Not to scale',
+    prompt: 'at its true size beside: {reference}',
+    rule: 'Give the drawing its true size beside the other one: the closer you get, the more you score.',
+    scoring:
+      'Everyone resizes at once. Spot on, within 3%, scores 100 points, then less and less down to nothing at twice or half the size.',
+    send: 'That’s the right size',
+    sent: 'Locked in',
+    sentCount: '{count:number} of {total:number} locked in',
+    sentWait: 'Your size stays as it is. Waiting for the others.',
+    sizeLabel: 'Size: {name}',
+    spotOn: 'Within {percent:number}%',
+    tableRule: 'Everyone gives the drawing its true size on their own screen.',
+    tooBig: '{percent:number}% too big',
+    tooSmall: '{percent:number}% too small',
+    truth: '{name}: {size}',
+    yourSize: 'Yours: {yours}, the real one: {truth}'
   },
   slate: {
     board: {

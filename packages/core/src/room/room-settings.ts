@@ -62,9 +62,10 @@ const DEFAULT_ROUND_COUNT: Record<GameKind, number> = {
   reflex: 10,
   /** A pot is half a minute of watching it climb, so ten of them are a short game. */
   rush: 10,
+  /** A colour is twenty-five seconds shown and rebuilt, so ten of them are a short game. */
+  scale: 10,
   /** One sheet is the evening's tasting; a second is a second tasting, and the host can say so. */
   slate: 1,
-  /** A colour is twenty-five seconds shown and rebuilt, so ten of them are a short game. */
   swatch: 10,
   /** A prompt is twenty seconds of writing and a reveal to cheer, so ten of them are a short game. */
   thinkalike: 10,
@@ -203,6 +204,7 @@ const DEFAULT_HOLD_MS: Record<GameKind, RoomSettings['autoAdvanceMs']> = {
   quiz: null,
   reflex: null,
   rush: null,
+  scale: null,
   slate: null,
   swatch: null,
   thinkalike: null,

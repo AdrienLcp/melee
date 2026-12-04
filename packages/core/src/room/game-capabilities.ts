@@ -72,6 +72,9 @@ const TAP_ONLY = ['tap'] as const satisfies readonly AnswerMode[]
 
 const SOLVE_ONLY = ['solve'] as const satisfies readonly AnswerMode[]
 
+/** A figure is resized on a scale and sent once, measured against the truth by the server. */
+const SIZE_ONLY = ['size'] as const satisfies readonly AnswerMode[]
+
 /** Make the number is answered by calculations over the tiles, which the server checks and keeps the nearest of. */
 const CALCULATION_ONLY = [
   'calculation'
@@ -357,6 +360,18 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
     case 'puzzles':
       return {
         answerModes: SOLVE_ONLY,
+        makesSound: false,
+        paysTheClock: true,
+        playsAloud: false,
+        playsDuels: true,
+        servesItsOwnContent: true
+      }
+    // Every seat resizes the same figure on its own screen; the clock settles
+    // two seats within a few per cent of the truth, and a duel puts both
+    // figures in front of the room.
+    case 'scale':
+      return {
+        answerModes: SIZE_ONLY,
         makesSound: false,
         paysTheClock: true,
         playsAloud: false,

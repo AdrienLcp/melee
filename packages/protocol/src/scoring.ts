@@ -266,6 +266,17 @@ export const boardsVerdictSchema = z.object({
   kind: z.literal('boards')
 })
 
+/**
+ * How a resized figure fell against the truth: the size the seat set over the
+ * true one, so 0.8 and 1.25 are the same miss on either side.
+ * `@melee/core/scale/size-pay` prices it. The server measures it; no screen
+ * ever sends one.
+ */
+export const sizeVerdictSchema = z.object({
+  kind: z.literal('size'),
+  ratio: z.number().positive()
+})
+
 export const verdictSchema = z.discriminatedUnion('kind', [
   halvesVerdictSchema,
   singleVerdictSchema,
@@ -282,7 +293,8 @@ export const verdictSchema = z.discriminatedUnion('kind', [
   calculationVerdictSchema,
   matchVerdictSchema,
   countVerdictSchema,
-  boardsVerdictSchema
+  boardsVerdictSchema,
+  sizeVerdictSchema
 ])
 
 export const awardSchema = z.object({
@@ -325,6 +337,7 @@ export type Verdict = z.infer<typeof verdictSchema>
 export type HalvesVerdict = z.infer<typeof halvesVerdictSchema>
 export type CountVerdict = z.infer<typeof countVerdictSchema>
 export type BoardsVerdict = z.infer<typeof boardsVerdictSchema>
+export type SizeVerdict = z.infer<typeof sizeVerdictSchema>
 export type SingleVerdict = z.infer<typeof singleVerdictSchema>
 export type DistanceVerdict = z.infer<typeof distanceVerdictSchema>
 export type OrderVerdict = z.infer<typeof orderVerdictSchema>

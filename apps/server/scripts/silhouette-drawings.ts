@@ -8,6 +8,7 @@ import { z } from 'zod'
 
 import { silhouetteDrawingSchema } from '../src/infrastructure/questions/silhouette-questions'
 import { orStop, readJsonFile } from './json-file'
+import { writeScaleReferences } from './scale-references'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const DRAWINGS_SOURCE = join(HERE, 'silhouette-drawings')
@@ -60,6 +61,7 @@ export const writeSilhouetteDrawings = async (): Promise<number> => {
   }
 
   await writeFile(DRAWINGS_PATH, `${JSON.stringify(copied, null, 2)}\n`, 'utf8')
+  await writeScaleReferences()
 
   return copied.length
 }

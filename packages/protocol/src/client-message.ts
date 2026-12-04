@@ -28,6 +28,7 @@ import { wordGuessSchema } from './mystery-word'
 import { petitBacAnswerSchema, petitBacCategoryIndexSchema } from './petit-bac'
 import { puzzleBoardIndexSchema } from './puzzles'
 import { MAX_PLAYERS_PER_ROOM, roomSettingsSchema } from './room'
+import { sizeRatioSchema } from './scale'
 import {
   MOST_A_ROUND_PAYS,
   singleVerdictSchema,
@@ -168,6 +169,12 @@ const colourAnswerSchema = z.object({
   kind: z.literal('colour')
 })
 
+const sizeAnswerSchema = z.object({
+  kind: z.literal('size'),
+  /** The figure's drawn height over the reference's, as the seat set it. One shot, like a pick. */
+  ratio: sizeRatioSchema
+})
+
 const lettersAnswerSchema = z.object({
   /**
    * One word made from the draw, sent as often as a seat likes. A line the
@@ -282,7 +289,8 @@ export const answerMessageSchema = z.object({
     wordAnswerSchema,
     lettersAnswerSchema,
     calculationAnswerSchema,
-    matchAnswerSchema
+    matchAnswerSchema,
+    sizeAnswerSchema
   ]),
   roundId: roundIdSchema,
   type: z.literal('player.answer')
@@ -321,6 +329,7 @@ export const leanAnswerSchema = z.discriminatedUnion('kind', [
   numberAnswerSchema,
   orderAnswerSchema,
   pointAnswerSchema,
+  sizeAnswerSchema,
   typedAnswerSchema,
   wordAnswerSchema
 ])

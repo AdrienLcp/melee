@@ -63,6 +63,7 @@ export const answerModeLabelKey = (
 type ServedMode = Exclude<
   AnswerMode,
   | 'colour'
+  | 'size'
   | 'move'
   | 'number'
   | 'order'
@@ -106,6 +107,7 @@ type ScoringKey = BuiltKey<
   | 'puzzles.scoring'
   | 'reflex.scoring'
   | 'rush.scoring'
+  | 'scale.scoring'
   | 'slate.scoring'
   | 'swatch.scoring'
   | 'thinkalike.scoring'
@@ -199,7 +201,8 @@ export const scoringKey = ({
     answerMode === 'calculation' ||
     answerMode === 'match' ||
     answerMode === 'tap' ||
-    answerMode === 'solve'
+    answerMode === 'solve' ||
+    answerMode === 'size'
       ? 'choice'
       : answerMode
 
@@ -260,6 +263,8 @@ export const scoringKey = ({
       return 'reflex.scoring'
     case 'rush':
       return 'rush.scoring'
+    case 'scale':
+      return 'scale.scoring'
     case 'slate':
       return 'slate.scoring'
     case 'swatch':

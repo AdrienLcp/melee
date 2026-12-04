@@ -70,6 +70,10 @@ const withheld = (content: WallRoundContent): HostRoundContent => {
       return { ...content, value: null }
     }
 
+    case 'scale': {
+      return { ...content, ratio: null }
+    }
+
     case 'higherlower': {
       return { ...content, valuedPairs: null }
     }
