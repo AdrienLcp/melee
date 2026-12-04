@@ -53,6 +53,7 @@ import type {
   RoomSettings,
   RoundDuel
 } from '@melee/protocol/room'
+import type { RushTake } from '@melee/protocol/rush'
 import type { Award, CellsVerdict, Verdict } from '@melee/protocol/scoring'
 import type {
   ClipFault,
@@ -675,6 +676,17 @@ export type Round = {
         /** Each seat that has guessed; a seat absent here is still racing, having guessed on no clue. */
         seats: Map<PlayerId, CluesSeat>
         subject: FiveCluesSubject
+      }
+    | {
+        /** Where the pot bursts, in `POINT`s, drawn as the round opens: the answer, on no screen before the reveal. */
+        burst: number
+        /** Stamped as the round opens, the curve every screen draws the pot on. */
+        climbMs: number
+        kind: 'rush'
+        /** The seat left in once every other had taken, set as the round ends on it; `null` when the pot burst first. */
+        lastInId: PlayerId | null
+        /** In arrival order, each paid what the pot held at its stamp. */
+        takes: RushTake[]
       }
     | {
         hasTraps: boolean

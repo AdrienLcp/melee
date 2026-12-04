@@ -719,6 +719,8 @@ export const FR_DICTIONARY = defineDictionary({
     pairing_not_found:
       'Ce code d’écran a expiré. Rouvre l’écran pour en avoir un nouveau.',
     player_locked_out: 'Tu es hors-jeu pour cette manche.',
+    pot_not_climbing:
+      'La cagnotte ne monte pas encore. Attends qu’elle démarre.',
     protocol_version_mismatch: 'Cette page n’est plus à jour. Recharge-la.',
     rate_limited: 'Ça fait beaucoup d’un coup. Attends un instant et réessaie.',
     removed_by_host: 'L’hôte t’a retiré de la table.',
@@ -2610,6 +2612,11 @@ export const FR_DICTIONARY = defineDictionary({
     }),
     unsent: 'Pas envoyé : pris tel quel sur ton écran.',
     unsentSeats: 'Pas envoyé, pris tel quel sur l’écran : <name>{names}</name>'
+  },
+  rush: {
+    name: 'La ruée',
+    scoring:
+      'Ta prise vaut ce que la cagnotte contenait à cet instant, jusqu’à 100 points. Encore dedans quand elle éclate, ou dernier à rester : rien.'
   },
   slate: {
     board: {

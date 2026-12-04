@@ -757,6 +757,7 @@ export const EN_DICTIONARY = defineDictionary({
     pairing_not_found:
       'That screen code has expired. Open the screen again for a new one.',
     player_locked_out: 'You are out for this round.',
+    pot_not_climbing: 'The pot is not climbing yet. Wait for it to start.',
     protocol_version_mismatch: 'This page is out of date. Reload it.',
     rate_limited: 'That is a lot at once. Wait a moment and retry.',
     removed_by_host: 'The host removed you from the table.',
@@ -2792,6 +2793,11 @@ export const EN_DICTIONARY = defineDictionary({
     unsent: 'Never sent: taken as your screen held it.',
     unsentSeats:
       'Never sent, taken as their screen held it: <name>{names}</name>'
+  },
+  rush: {
+    name: 'The rush',
+    scoring:
+      'Your take is worth what the pot held at that moment, up to 100 points. Still in when it bursts, or the last one in: nothing.'
   },
   slate: {
     board: {

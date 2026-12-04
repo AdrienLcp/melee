@@ -41,7 +41,10 @@ export const isJudgedByHost = ({
   mode: AnswerMode
 }): boolean =>
   game === 'slate' ||
-  (mode === 'buzzer' && game !== 'reflex' && game !== 'innerclock')
+  (mode === 'buzzer' &&
+    game !== 'reflex' &&
+    game !== 'innerclock' &&
+    game !== 'rush')
 
 /**
  * `isJudgedByHost` over the whole room: a table answering aloud is judged on
@@ -140,6 +143,7 @@ const DEFAULT_ANSWER_MODE: Record<GameKind, AnswerMode> = {
   petitbac: 'typed',
   quiz: 'choice',
   reflex: 'buzzer',
+  rush: 'buzzer',
   slate: 'typed',
   swatch: 'colour',
   thinkalike: 'match',

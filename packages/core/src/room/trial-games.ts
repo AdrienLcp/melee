@@ -8,6 +8,12 @@ import type { RoomSettings } from '@melee/protocol/room'
 
 const trialGameList: readonly GameKind[] = trialGames
 
+/**
+ * Whether any game is on trial. Read off the widened list, so the test still
+ * stands between two trial games, when the list is empty.
+ */
+export const hasGamesOnTrial = trialGameList.length > 0
+
 /** Whether `game` is on trial: served only where the `TRIAL_GAMES` switch is on. */
 export const isTrialGame = (game: GameKind): boolean =>
   trialGameList.includes(game)

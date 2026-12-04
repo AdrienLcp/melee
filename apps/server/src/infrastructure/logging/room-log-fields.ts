@@ -40,6 +40,8 @@ export const dealtLogFields = (
       return { targetSeconds: content.targetSeconds }
     case 'reflex':
       return { flipDelayMs: content.flipDelayMs }
+    case 'rush':
+      return { burst: content.burst }
     default:
       return {}
   }

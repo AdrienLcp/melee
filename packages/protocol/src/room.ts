@@ -100,6 +100,7 @@ import {
   questionPromptSchema,
   revealedQuestionSchema
 } from './question'
+import { rushRoundContentSchema } from './rush'
 import { awardSchema, verdictSchema } from './scoring'
 import {
   slateAnswerGroupSchema,
@@ -999,7 +1000,8 @@ export const roundContentSchema = z.discriminatedUnion('kind', [
     /** The reader's own standing, and `null` without a seat in the race. */
     yourStanding: yourCluesStandingSchema.nullable()
   }),
-  lightsRoundContentSchema
+  lightsRoundContentSchema,
+  rushRoundContentSchema
 ])
 
 /**
@@ -1360,7 +1362,12 @@ export const hostRoundContentSchema = z.discriminatedUnion('kind', [
     kind: z.literal('fiveclues')
   }),
   /** Nothing withheld, and nothing more: the run is public and every count is on every screen. */
-  z.object({ kind: z.literal('lights') })
+  z.object({ kind: z.literal('lights') }),
+  /**
+   * Nothing, and a withholding: the burst is the round's answer, and the
+   * console is a screen the room reads, seated or not.
+   */
+  z.object({ kind: z.literal('rush') })
 ])
 
 /**
@@ -1483,7 +1490,8 @@ export const wallRoundContentSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('makenumber') }),
   z.object({ kind: z.literal('thinkalike') }),
   z.object({ kind: z.literal('fiveclues') }),
-  z.object({ kind: z.literal('lights') })
+  z.object({ kind: z.literal('lights') }),
+  z.object({ kind: z.literal('rush') })
 ])
 
 export const wallRoomViewSchema = baseRoomViewSchema.extend({

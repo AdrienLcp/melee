@@ -21,8 +21,16 @@ one part.
   Worker's `TRIAL_GAMES` switch is on, and refused at room creation and in
   every settings frame everywhere else. The health response says which, and
   the home page and the console list _Banc d'essai_ — every game on trial
-  and nothing else — only where it is on. No game is on trial yet, so
-  nothing shows; the rush will be the first.
+  and nothing else — only where it is on. The rush is the first game on
+  trial.
+
+- `[Server]` **The rush is served, by a settings frame.** A pot climbs over
+  25 seconds, slow then faster, on a curve every screen draws on its own
+  clock; each seat takes it once with the buzzer and is paid what it held at
+  the stamp. The burst, drawn between 10 and 100 points, never leaves the
+  server before the reveal. Whoever is still in when it bursts gets nothing,
+  and so does the last seat left in once every other has taken, which ends
+  the round at once. No screen draws it yet.
 
 - `[Shared]` **A saved line-up keeps how it runs.** Who starts each round,
   how long a reveal holds and the countdown — the _Flow_ tab — are kept

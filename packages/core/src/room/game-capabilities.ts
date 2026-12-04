@@ -326,6 +326,18 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         playsDuels: true,
         servesItsOwnContent: true
       }
+    // A take is one press stamped on arrival and paid what the pot held, so
+    // nobody judges it and the pot is the clock; two seats is the game at its
+    // sharpest, the first to take leaving the other in.
+    case 'rush':
+      return {
+        answerModes: BUZZER_ONLY,
+        makesSound: false,
+        paysTheClock: false,
+        playsAloud: false,
+        playsDuels: true,
+        servesItsOwnContent: true
+      }
     // Hits are a count, not a race to one moment, so the clock settles no tie;
     // a duel is two bars climbing side by side, the game at its best.
     case 'lights':

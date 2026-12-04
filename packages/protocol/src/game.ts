@@ -64,7 +64,8 @@ export const gameKinds = [
   'makenumber',
   'thinkalike',
   'fiveclues',
-  'lights'
+  'lights',
+  'rush'
 ] as const
 
 export const gameKindSchema = z.enum(gameKinds)
@@ -120,7 +121,7 @@ export const shelvedGameSchema = z.enum(shelvedGames)
  * Promoting one is one commit: out of here, into `shelvedGames`. One that did
  * not work is deleted. When this is empty the trial line-up stays hidden.
  */
-export const trialGames = [] as const satisfies readonly GameKind[]
+export const trialGames = ['rush'] as const satisfies readonly GameKind[]
 
 /**
  * What the create-room request may name: the shelf, and the games on trial,
@@ -421,7 +422,12 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
     kind: z.literal('lights'),
     /** How long the board stays lit, every seat chasing the same run. */
     windowMs: lightsWindowMsSchema
-  })
+  }),
+  /**
+   * Nothing of its own, like the reflex race: the burst is drawn per round,
+   * and a climb a host could slow would be a pot a table learns to read.
+   */
+  z.object({ kind: z.literal('rush') })
 ])
 
 export type GameKind = z.infer<typeof gameKindSchema>
@@ -451,6 +457,7 @@ export type MakeNumberSettings = Extract<GameSettings, { kind: 'makenumber' }>
 export type ThinkAlikeSettings = Extract<GameSettings, { kind: 'thinkalike' }>
 export type FiveCluesSettings = Extract<GameSettings, { kind: 'fiveclues' }>
 export type LightsSettings = Extract<GameSettings, { kind: 'lights' }>
+export type RushSettings = Extract<GameSettings, { kind: 'rush' }>
 
 /**
  * How long a round stays open unanswered, or `null` for a game whose *settings*
@@ -465,7 +472,8 @@ export type LightsSettings = Extract<GameSettings, { kind: 'lights' }>
  * long it runs and the settings never could. `openPhaseDurationMs` is where the
  * two are reconciled, and it is why this reads *the settings'* clock rather
  * than *the round's*. The inner clock is the fourth of that kind: its cap is
- * the round's target, and a bar draining towards it would be the answer.
+ * the round's target, and a bar draining towards it would be the answer. The
+ * rush is the fifth, for the same reason: its round ends at the burst.
  */
 export const roundDurationMsOf = (game: GameSettings | null): number | null =>
   game === null ||
@@ -473,6 +481,7 @@ export const roundDurationMsOf = (game: GameSettings | null): number | null =>
   game.kind === 'challenge' ||
   game.kind === 'innerclock' ||
   game.kind === 'reflex' ||
+  game.kind === 'rush' ||
   game.kind === 'slate'
     ? null
     : game.kind === 'swatch'
@@ -651,6 +660,8 @@ export const DEFAULT_LIGHTS_SETTINGS: LightsSettings = {
   windowMs: DEFAULT_LIGHTS_WINDOW_MS
 }
 
+export const DEFAULT_RUSH_SETTINGS: RushSettings = { kind: 'rush' }
+
 /** A record rather than a switch, so a new kind without a default cannot compile. */
 export const DEFAULT_GAME_SETTINGS: Record<GameKind, GameSettings> = {
   atlas: DEFAULT_ATLAS_SETTINGS,
@@ -671,6 +682,7 @@ export const DEFAULT_GAME_SETTINGS: Record<GameKind, GameSettings> = {
   petitbac: DEFAULT_PETIT_BAC_SETTINGS,
   quiz: DEFAULT_QUIZ_SETTINGS,
   reflex: DEFAULT_REFLEX_SETTINGS,
+  rush: DEFAULT_RUSH_SETTINGS,
   slate: DEFAULT_SLATE_SETTINGS,
   swatch: DEFAULT_SWATCH_SETTINGS,
   thinkalike: DEFAULT_THINK_ALIKE_SETTINGS,

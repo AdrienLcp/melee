@@ -103,6 +103,7 @@ type ScoringKey = BuiltKey<
   | 'mysteryword.scoring'
   | 'petitbac.scoring'
   | 'reflex.scoring'
+  | 'rush.scoring'
   | 'slate.scoring'
   | 'swatch.scoring'
   | 'thinkalike.scoring'
@@ -252,6 +253,8 @@ export const scoringKey = ({
       return `quiz.scoring.${served}`
     case 'reflex':
       return 'reflex.scoring'
+    case 'rush':
+      return 'rush.scoring'
     case 'slate':
       return 'slate.scoring'
     case 'swatch':

@@ -793,6 +793,7 @@ const PORTUGUESE = defineDictionary({
     pairing_not_found:
       'Esse código de ecrã expirou. Abre o ecrã outra vez para ter um novo.',
     player_locked_out: 'Estás fora desta ronda.',
+    pot_not_climbing: 'O pote ainda não está a subir. Espera que comece.',
     protocol_version_mismatch: 'Esta página está desatualizada. Recarrega-a.',
     rate_limited:
       'É muita coisa de uma vez. Espera um instante e tenta outra vez.',
@@ -2955,6 +2956,11 @@ const PORTUGUESE = defineDictionary({
     /** A seat that never sent, paid on what its screen held as the round closed. */
     unsent: 'Não enviado: conta o que estava no teu ecrã.',
     unsentSeats: 'Não enviado, conta o que estava no ecrã: <name>{names}</name>'
+  },
+  rush: {
+    name: 'A corrida',
+    scoring:
+      'A tua jogada vale o que o pote tinha nesse instante, até 100 pontos. Ainda dentro quando rebenta, ou o último a ficar: nada.'
   },
   slate: {
     board: {

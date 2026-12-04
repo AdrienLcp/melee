@@ -81,6 +81,12 @@ export const protocolErrorCodes = [
    */
   'false_start',
   /**
+   * A rush take landing before the pot moves. Its own code rather than
+   * `wrong_phase`, and it costs nothing: the pot is worth nothing yet, so the
+   * seat keeps its take and is told to wait for the climb.
+   */
+  'pot_not_climbing',
+  /**
    * A frame from a client that took its seat after the round was under way. It
    * keeps the seat and plays from the next round; the screen is what stops it
    * acting in this one, and this is the backstop behind that — a socket is

@@ -486,6 +486,14 @@ export const reflexRound = (
   return content?.kind === 'reflex' ? content : null
 }
 
+export const rushRound = (
+  view: { round: RoundView | null } | null
+): Extract<RoundContent, { kind: 'rush' }> | null => {
+  const content = view?.round?.content
+
+  return content?.kind === 'rush' ? content : null
+}
+
 export const slateRound = (
   view: { round: RoundView | null } | null
 ): Extract<RoundContent, { kind: 'slate' }> | null => {

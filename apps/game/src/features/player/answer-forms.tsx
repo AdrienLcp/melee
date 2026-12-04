@@ -120,6 +120,7 @@ export const candidatesIn = ({
     case 'mysteryword':
     case 'petitbac':
     case 'reflex':
+    case 'rush':
     case 'slate':
     case 'swatch':
     case 'timeline':

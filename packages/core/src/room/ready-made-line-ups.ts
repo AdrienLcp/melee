@@ -41,7 +41,7 @@ import { homeCountryFor } from './home-country'
 import { type HostPreferences, rememberedSetupFor } from './host-preferences'
 import { type GameSetup, openedSetup } from './room-settings'
 import type { SavedEntry, SavedEvening } from './saved-evening'
-import { isOpenableGame } from './trial-games'
+import { hasGamesOnTrial, isOpenableGame } from './trial-games'
 
 export const readyMadeLineUpIds = [
   'grandMix',
@@ -524,15 +524,15 @@ export const readyMadeLineUpsFor = (
  * is on trial.
  */
 const trialLineUp = (): ReadyMadeLineUp | null =>
-  trialGames.length === 0
-    ? null
-    : {
+  hasGamesOnTrial
+    ? {
         id: 'trial',
         lineUp: [...trialGames],
         lineUpDeals: [],
         roundCount: 20,
         runningOrder: []
       }
+    : null
 
 /**
  * The line-ups a page lists: every one, the trial line-up only where the

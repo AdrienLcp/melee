@@ -130,6 +130,7 @@ import {
 } from '@/domain/round/mystery-word-round'
 import { settleEveryCategory } from '@/domain/round/petit-bac-round'
 import { noRefusals } from '@/domain/round/round-refusals'
+import { payRushTakes, rushOpenPhaseMs } from '@/domain/round/rush-round'
 import { markEveryItem } from '@/domain/round/slate-round'
 import { gradeColour, isColourShown } from '@/domain/round/swatch-round'
 import { payThinkAlike } from '@/domain/round/think-alike-round'
@@ -2108,6 +2109,12 @@ const takeHoldOutOfRound = (round: Round, heldMs: number): void => {
       press.atServerTime += heldMs
     }
   }
+
+  if (round.content.kind === 'rush') {
+    for (const take of round.content.takes) {
+      take.atServerTime += heldMs
+    }
+  }
 }
 
 export const revealRound = (room: Room, now: number): void => {
@@ -2323,6 +2330,13 @@ export const closeRound = (room: Room, now: number): void => {
     return
   }
 
+  if (round.content.kind === 'rush') {
+    payRushTakes(room)
+    revealRound(room, now)
+
+    return
+  }
+
   if (round.content.kind === 'lights') {
     payLights(room)
     revealRound(room, now)
@@ -2504,6 +2518,9 @@ const openPhaseDurationMs = (room: Room): number | null => {
       return innerclockRoundDurationMs(round.content.targetSeconds * 1_000)
     case 'reflex':
       return reflexRoundDurationMs(round.content.flipDelayMs)
+    // The burst: a round no take ended runs to it and no further.
+    case 'rush':
+      return rushOpenPhaseMs(round.content)
     // The open clue's window: its end opens the next clue rather than closing
     // the round, save on the last.
     case 'fiveclues':

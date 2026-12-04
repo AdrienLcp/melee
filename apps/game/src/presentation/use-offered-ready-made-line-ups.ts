@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 
-import { trialGames } from '@melee/protocol/game'
-
 import {
   offeredReadyMadeLineUps,
   type ReadyMadeLineUp
 } from '@melee/core/room/ready-made-line-ups'
+import { hasGamesOnTrial } from '@melee/core/room/trial-games'
 
 import { fetchHealth } from '@/infrastructure/api/melee-api'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
@@ -29,7 +28,7 @@ export const useOfferedReadyMadeLineUps = (): readonly ReadyMadeLineUp[] => {
   )
 
   useEffect(() => {
-    if (trialGames.length === 0 || offersTrialGamesSaid !== null) {
+    if (!hasGamesOnTrial || offersTrialGamesSaid !== null) {
       return
     }
 

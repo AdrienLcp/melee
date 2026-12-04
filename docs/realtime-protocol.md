@@ -331,8 +331,8 @@ the pause lives on the round, apart from the host's presence.
 
 **A hold while a round plays moves `startsAt` on by its length**
 (`takeHoldOutOfRound`, with the presses already in). The round's own clock
-stands still under a hold, but an Inner clock count, the reflex flip and a
-swatch's showing are measured from `startsAt` in server time: left where it
+stands still under a hold, but an Inner clock count, the reflex flip, a
+rush take and a swatch's showing are measured from `startsAt` in server time: left where it
 was, ten seconds of pause were ten seconds on every count, and a flip due
 during the hold was behind the room when it came back. A screen reads the
 moved `startsAt`, `flipsAt` and `hidesAt` off the snapshot that lifts the hold.
@@ -341,8 +341,8 @@ moved `startsAt`, `flipsAt` and `hidesAt` off the snapshot that lifts the hold.
 ones without one end on the host: the bare buzzer and every timed game offer
 `host.reveal` mid-round — Petit Bac's calls stop on the sheets, and its
 vote moves on with `host.nextCategory` — a slate or a challenge is closed
-from its own stage, a floor held with no window is judged. The inner clock and the reflex race
-cap themselves — target × 1.25, and the heat's press window — and the inner
+from its own stage, a floor held with no window is judged. The inner clock, the reflex race
+and the rush cap themselves — target × 1.25, the heat's press window, the burst — and the inner
 clock's cap runs to minutes on a long count, so its console offers
 `host.reveal` too, labelled as stopping the count, scoring what was pressed.
 
@@ -677,6 +677,25 @@ arrival, and the count is `atServerTime − round.startsAt` — both moved on by
 a hold, so neither a pause nor the console away is counted. The round closes
 once every seat it opened on has pressed, or at the cap.
 
+**The rush publishes its curve and keeps its burst.** The round is
+`{ kind: 'rush', climbsFrom, climbMs, takes, burst, lastInId }` on the
+public view, the same for the wall, the console and every seat: `climbsFrom`
+is `round.startsAt` and `climbMs` the climb's length, so every screen draws
+the pot through `potAt` (`@melee/core/rush/pot`) on its own clock estimate,
+as it flips the reflex screen on `flipsAt`. `burst` — drawn as the round
+opens, between `RUSH_BURST_FLOOR` and `MOST_A_ROUND_PAYS` — and `lastInId`
+are `null` until the reveal, on every screen, a seatless console's included;
+the host and wall arms carry the kind alone, and `round.durationMs` is
+`null`, since a bar would be the burst. A take is `player.buzz`, routed on
+the content: one per seat (`already_buzzed` after), stamped on arrival and
+paid `potAt` at its stamp, in `POINT`s, carried on the take. One landing in
+the countdown is refused `pot_not_climbing` and costs nothing. One stamped
+at or past the burst is no refusal: the seat is still in, and the round ends
+there. The round ends once every seat it waits for has taken, or as soon as
+one is left in (`lastSeatIn`, two seats or more), who gets nothing — and
+otherwise at the burst, which is its `openPhaseDurationMs`. No judge:
+buzzer-moded like the reflex race, `isJudgedByHost` false, never `buzzed`.
+
 **Matchsticks carry the puzzle to everyone and the moves to the host
 alone.** The public arm is `{ kind: 'matchsticks', puzzle, revealedSolution }`:
 `puzzle` is the glyphs drawn (`6+4=4`, `508`) and the goal — an equation to
@@ -892,7 +911,7 @@ anyway, and the bursts it would have shrunk are now two or three sends.
 
 **A race is stamped on arrival.** `receiveFrame` reads the clock before
 decoding a frame (`frameArrivedAt`, read through `arrivalOf`), and a buzz, a
-reflex press, an Inner clock count, a Lights tap, an answer and a lean are
+reflex press, an Inner clock count, a rush take, a Lights tap, an answer and a lean are
 stamped with that, as is a pong's `serverTime`. Measured over a full reflex
 heat, presses six milliseconds apart, the worst stamp lands 2–5 ms after the
 press was sent, the harness's own parsing included, against 8 ms before.

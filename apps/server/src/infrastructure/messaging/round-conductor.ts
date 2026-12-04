@@ -74,6 +74,7 @@ import {
   TRACK_DRAW_LEAD_MS,
   timeOutBuzz
 } from '@/domain/round/round-service'
+import { rushContent } from '@/domain/round/rush-round'
 import { slateContent } from '@/domain/round/slate-round'
 import { swatchContent } from '@/domain/round/swatch-round'
 import { thinkAlikeContent } from '@/domain/round/think-alike-round'
@@ -274,6 +275,7 @@ const servedContent = ({
         | 'lights'
         | 'petitbac'
         | 'reflex'
+        | 'rush'
         | 'slate'
     }
   >
@@ -294,6 +296,8 @@ const servedContent = ({
       return petitBacContent({ room, settings: game })
     case 'reflex':
       return reflexContent()
+    case 'rush':
+      return rushContent()
     case 'slate': {
       const fromDeck = nextDeckSlateKeys({
         lineUpAt: room.settings.lineUpAt,
@@ -453,6 +457,7 @@ const dealAndOpenRound = async (
     game.kind === 'lights' ||
     game.kind === 'petitbac' ||
     game.kind === 'reflex' ||
+    game.kind === 'rush' ||
     game.kind === 'slate'
   ) {
     openRound({

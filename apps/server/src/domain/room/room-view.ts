@@ -286,7 +286,8 @@ const toHostContent = ({
     content.kind === 'swatch' ||
     content.kind === 'mostlikely' ||
     content.kind === 'thinkalike' ||
-    content.kind === 'lights'
+    content.kind === 'lights' ||
+    content.kind === 'rush'
   ) {
     return { kind: content.kind }
   }
@@ -653,6 +654,19 @@ const toContentView = ({
       flipsAt: flipsAtOf(round),
       kind: 'reflex',
       presses: [...content.presses]
+    }
+  }
+
+  // The takes are public, as the reflex race's presses are: who has taken is
+  // the tension of the round. The burst is its answer, and waits.
+  if (content.kind === 'rush') {
+    return {
+      burst: round.revealed ? content.burst : null,
+      climbMs: content.climbMs,
+      climbsFrom: round.startsAt,
+      kind: 'rush',
+      lastInId: round.revealed ? content.lastInId : null,
+      takes: content.takes.map((take) => ({ ...take }))
     }
   }
 

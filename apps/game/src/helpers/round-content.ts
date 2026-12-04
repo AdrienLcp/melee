@@ -182,6 +182,7 @@ export const holdsTheAnswer = (content: HostRoundContent): boolean => {
     case 'innerclock':
     case 'petitbac':
     case 'reflex':
+    case 'rush':
     case 'slate':
     case 'atlas':
     case 'swatch':

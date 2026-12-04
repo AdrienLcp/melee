@@ -1,8 +1,8 @@
 # 82 — The rush
 
 **In progress** — planned 04/12/2026, three sessions. The first of the trial
-games to be built, so it builds the trial switch too. Step 1 done 04/12/2026;
-step 2 next.
+games to be built, so it builds the trial switch too. Steps 1 and 2 done
+04/12/2026; step 3 next.
 
 _La ruée_: a pot climbs on every screen and each seat takes it with one
 press; whoever is still in when it bursts gets nothing, and so does the last
@@ -69,6 +69,24 @@ Opening guesses, every number a named constant in `core/rush/`.
    `core/rush/` with tests, the take and its refusals in the server, the
    player frame carrying the curve and never the burst (a socket test reads
    the frame). Playable by a settings frame.
+   **Done 04/12/2026.** `core/rush/pot.ts` holds the curve (`potAt`, the
+   share of the climb squared), `burstsAfterMs` — the first millisecond the
+   pot holds the burst, stepped so it and `potAt` agree to the millisecond —
+   `drawBurst` and `lastSeatIn`. The server's arm keeps `burst`, `climbMs`,
+   `lastInId` and `takes`, each take carrying what it was paid, so a screen
+   reads the pay rather than redrawing it. The player arm publishes
+   `climbsFrom` (`round.startsAt`) and `climbMs`, the takes live, `burst`
+   and `lastInId` at the reveal; host and wall arms are the kind alone.
+   `pot_not_climbing` is a new error code, translated. A take stamped at the
+   burst ends the round with no error: its own deadline may trail it by a
+   few milliseconds, and the socket cannot provoke that window, so
+   `rush-round.test.ts` pins it at the domain level. `rush-game.test.ts`
+   climbs in one second with the burst pinned (`vi.mock` of
+   `core/rush/pot`). Duels allowed, ten rounds, the `clockRaces` family.
+   `hasGamesOnTrial` in `core/room/trial-games.ts` replaces the two
+   `trialGames.length === 0` tests, which TypeScript folds away once the
+   list holds one game. The app compiles with the game and draws nothing of
+   it: a seat's screen shows no button until step 3.
 3. **The screens** — `/impeccable` first, the mock-ups as the direction: the
    seat's one button and its four states (in, taken, burst, last in), the
    wall's jar with a pawn per seat leaving it as they take (eight and

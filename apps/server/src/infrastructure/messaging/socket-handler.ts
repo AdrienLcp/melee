@@ -116,6 +116,7 @@ import {
   restartGame,
   startAutoAdvanceHold
 } from '@/domain/round/round-service'
+import { endsOnTakes, registerRushTake } from '@/domain/round/rush-round'
 import {
   addSlateItem,
   closeSlateItem,
@@ -1779,6 +1780,14 @@ const buzz = (
     return
   }
 
+  // A take, which takes no floor either: paid what the pot held at its stamp,
+  // and the round settles on the takes or on the burst.
+  if (engine.room.round?.content.kind === 'rush') {
+    take({ engine, outbound, playerId: active.playerId, roundId })
+
+    return
+  }
+
   const registered = registerBuzz({
     now: arrivalOf(engine),
     playerId: active.playerId,
@@ -1876,6 +1885,48 @@ const stopCount = ({
   }
 
   if (everyoneHasCounted(room, engine.now())) {
+    closeRound(room, engine.now())
+  }
+
+  publishRoom(engine)
+}
+
+const take = ({
+  engine,
+  outbound,
+  playerId,
+  roundId
+}: {
+  engine: RoomEngine
+  outbound: Outbound
+  playerId: PlayerId
+  roundId: RoundId
+}): void => {
+  const { room } = engine
+  const registered = registerRushTake({
+    now: arrivalOf(engine),
+    playerId,
+    room,
+    roundId
+  })
+
+  if (registered.status === 'failure') {
+    sendError(outbound, {
+      code: registered.error,
+      fatal: false,
+      message:
+        registered.error === 'pot_not_climbing'
+          ? 'That take came in before the pot started climbing'
+          : 'That take was not accepted'
+    })
+
+    return
+  }
+
+  // A take on a pot the server holds as burst is no refusal: the seat is
+  // still in, and the reveal its screen is about to draw says so. The burst's
+  // own deadline may be a few milliseconds behind, so the round ends here.
+  if (registered.data === 'burst' || endsOnTakes(room, engine.now())) {
     closeRound(room, engine.now())
   }
 

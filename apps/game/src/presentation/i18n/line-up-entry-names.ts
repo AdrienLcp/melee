@@ -439,6 +439,7 @@ const settingsOf = ({
     case 'challenge':
     case 'innerclock':
     case 'reflex':
+    case 'rush':
       return []
     case 'estimate':
       return [
