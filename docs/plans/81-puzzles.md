@@ -1,7 +1,7 @@
 # 81 — Puzzles
 
-**To do** — planned 02/12/2026. The cut into
-steps is owed by the session that starts it.
+**In progress** — planned 02/12/2026, cut into four steps 04/12/2026.
+Step 1 done 04/12/2026.
 
 _Casse-tête_: solo puzzles everyone solves on their own screen, the same for
 all, the fastest paid most. Asked by Adrien on 02/12/2026 — sliding blocks
@@ -55,9 +55,62 @@ crate pushing, where one wrong push kills the board.
   they share is named after the second one, not before
   (`game-catalogue.md`, _What not to build in advance_).
 
+## Steps
+
+Sliding blocks first, played end to end, before any second puzzle: a card
+with one puzzle on staging is what Adrien's evening tests, and the second
+puzzle is what names the shape they share.
+
+1. **Sliding blocks in core** — the board and the move in
+   `@melee/protocol/sliding-blocks`, the rules in
+   `core/puzzles/sliding-blocks/`: the legal slides, the solved board, the
+   solver (every board's distance to solved over the deal's whole reach, and
+   the shortest way), the generator dealing a board at each of the three
+   difficulties, and the way covered at the bell. Pure, tested, seeded; no
+   game yet. Measured: a deal at each difficulty within a Worker's budget.
+   **Done 04/12/2026.** A board is its blocks, the first the marked one,
+   the door cut into the third row's right edge; a move is a block and how
+   far it slides, any distance one move. The solver packs a board into one
+   number, three bits a block, and walks it in a typed-array hash table: a
+   `Map` keyed by numbers past 31 bits boxed every key. `reachOf` walks
+   every board the deal reaches, then back from every solved one, and gives
+   up past `SLIDING_BLOCKS_MOST_REACHED` (5 000). A random draw is almost
+   always a few moves from solved, so `dealSlidingBoard` **climbs**: one
+   block added, removed or moved at a time, keeping any change that leaves
+   the reach's farthest board no nearer, and deals a board of the reach at
+   the difficulty's distance. Opening ranges 4–6, 8–12 and 14–22 moves.
+   Measured over 80 hard deals: 130 ms at the median, 0.6 s at p90, 1.4 s at
+   worst, against 4 s and 10 s before the cap and the climb; easy and
+   medium stay under 0.4 s. **For step 2**: a hard deal can stall the room
+   for a second, so the round opens on the easy board and deals the other
+   two after its frame is sent, while every seat plays the first — the seat
+   applying its own slides, the server checking them.
+2. **The card served** — `puzzles` in `gameKinds` and `trialGames`, the
+   puzzles ticked on its arm of `settings.game` (sliding blocks alone for
+   now), three boards dealt a round, the slide as a player frame the server
+   checks and applies, the next board dealt on a clear, the bell paying the
+   board in hand by its way covered, the round's hundred shared 20/30/50 and
+   the clock settling full clears. The player frame carries the seat's own
+   boards and never the shortest way; the wall's carries which board each
+   seat is on and never a board. Playable by a settings frame.
+3. **The screens** — `/impeccable` first, the mock-ups (`puzzles-*`) as the
+   direction: the seat's board, bricks dragged along their length and the
+   door; the wall's row of seats and the board each is on; the duel's two
+   live boards; the reveal replaying the last board's shortest way; the
+   console. Filmed, checked full at phone width. Pushed, so _Banc d'essai_
+   plays it on staging.
+4. **Pipes**, then each puzzle after it, a step each: its board, move,
+   generator and solver in a directory of its own, then its screen. Pipes
+   names what the puzzles share, and only then.
+
 ## How to tell it is done
 
-Owed with the cut into steps.
+- On staging, _Banc d'essai_ plays Casse-tête with sliding blocks; on
+  production a frame naming `puzzles` is refused.
+- Three boards a round, the same for every seat; a seat clearing one gets the
+  next, and the bell pays the board in hand by its way covered.
+- No player frame of a live round holds a shortest way, and no wall frame a
+  board, a duel's excepted.
 
 <!-- cspell:locale en,en-GB,fr -->
 <!-- cspell:words nonograms -->

@@ -821,6 +821,13 @@ one part.
 
 ### Internal
 
+- `[Shared]` **Sliding blocks, dealt and solved in core.** The first puzzle
+  of _Casse-tête_: a board of blocks that slide along their length, the
+  marked one to leave by a door. A solver measures every board a deal
+  reaches by its fewest moves to the door, and a generator climbs from a
+  random draw to a board at each of three difficulties, a hard one in a
+  tenth of a second at the median. No game yet.
+
 - **Every deploy is probed, and production every half hour.**
   `scripts/operations/probe.ts` reads a deployed Worker from outside: the
   build `/api/health` reports, the `/fr` shell and one of its scripts with
