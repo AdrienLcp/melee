@@ -182,7 +182,7 @@ const asPuzzleKind = (value: string | number): PuzzleKind | undefined =>
   puzzleKinds.find((puzzle) => puzzle === value)
 
 /** Thirty seconds is the sprint, a minute the default, five let everyone reach the hard board. */
-const PUZZLES_ROUND_MS = [30_000, 60_000, 120_000, 180_000, 300_000] as const
+const PUZZLES_ROUND_MS = [30_000, 60_000, 180_000] as const
 
 const ANSWER_WINDOWS_MS = [5_000, 10_000, 20_000, NO_LIMIT] as const
 
