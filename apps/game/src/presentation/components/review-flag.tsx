@@ -3,9 +3,8 @@ import type React from 'react'
 import type { FlagRoundMessage } from '@melee/protocol/client-message'
 import type { RoomPhase, RoundView } from '@melee/protocol/room'
 
-import { capabilitiesOf } from '@melee/core/room/game-capabilities'
+import { hasAQuestionToReview } from '@melee/core/room/game-capabilities'
 
-import type { ControlSize } from '@/presentation/components/control-appearance'
 import { ReviewIcon } from '@/presentation/components/icons'
 import { ToggleButton } from '@/presentation/components/toggle-button'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -17,8 +16,8 @@ type ReviewFlagProps = {
   phase: RoomPhase
   round: RoundView | null
   send: (message: FlagRoundMessage) => boolean
-  /** The height of the press it sits beside; `'large'` by default. */
-  size?: ControlSize
+  /** Whether it opens across a line of presses or down a column of blocks. */
+  unfolds?: 'across' | 'down'
 }
 
 /**
@@ -33,18 +32,19 @@ export const ReviewFlag: React.FC<ReviewFlagProps> = ({
   phase,
   round,
   send,
-  size = 'large'
+  unfolds = 'across'
 }) => {
   const translate = useTranslate()
   const isAsked =
     phase === 'revealed' &&
     round !== null &&
-    capabilitiesOf(round.content.kind).servesItsOwnContent
+    hasAQuestionToReview(round.content.kind)
 
   return (
     <div
       className='review-flag'
       data-open={isAsked || undefined}
+      data-unfolds={unfolds}
       inert={!isAsked}
     >
       <div>
@@ -57,7 +57,7 @@ export const ReviewFlag: React.FC<ReviewFlagProps> = ({
               send({ isFlagged, roundId: round.id, type: 'round.flag' })
             }
           }}
-          size={size}
+          size='small'
         >
           <ReviewIcon />
         </ToggleButton>

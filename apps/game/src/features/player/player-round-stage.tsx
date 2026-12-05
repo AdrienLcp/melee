@@ -352,7 +352,7 @@ const RevealedRound: React.FC<RevealedRoundProps> = ({
           phase={view.phase}
           round={round}
           send={onReviewFlag}
-          size='small'
+          unfolds='down'
         />
         <ThisRoundHeading lineUp={view.settings.lineUp} round={round} />
         <YourRound round={round} view={view} />

@@ -12,6 +12,7 @@ import {
 import {
   answerModesFor,
   capabilitiesOf,
+  hasAQuestionToReview,
   isEveningPaidForSpeed,
   isEveningSilent
 } from './game-capabilities'
@@ -177,5 +178,18 @@ describe('isEveningPaidForSpeed', () => {
 
   it('[game-capabilities] keeps the clock on offer before a game is picked', () => {
     expect(isEveningPaidForSpeed({ game: null, lineUp: [] })).toBe(true)
+  })
+})
+
+describe('hasAQuestionToReview', () => {
+  it('[game-capabilities] asks for a review where a bank dealt the round, never on a race', () => {
+    const asked = gameKinds.filter((game) => hasAQuestionToReview(game))
+
+    expect(asked).toContain('quiz')
+    expect(asked).toContain('blindtest')
+    expect(asked).not.toContain('reflex')
+    expect(asked).not.toContain('innerclock')
+    expect(asked).not.toContain('lights')
+    expect(asked).not.toContain('buzzer')
   })
 })

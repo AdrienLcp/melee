@@ -24,7 +24,7 @@ import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
 import { deckProblems } from '@melee/core/room/evening-decks'
 import {
-  capabilitiesOf,
+  hasAQuestionToReview,
   isPlayableWithTeams
 } from '@melee/core/room/game-capabilities'
 import { offersAnswerMode } from '@melee/core/room/game-modes'
@@ -1678,7 +1678,7 @@ const flagForReview = (
     round === null ||
     round.id !== roundId ||
     !round.revealed ||
-    !capabilitiesOf(round.content.kind).servesItsOwnContent
+    !hasAQuestionToReview(round.content.kind)
   ) {
     sendError(outbound, {
       code: 'invalid_message',

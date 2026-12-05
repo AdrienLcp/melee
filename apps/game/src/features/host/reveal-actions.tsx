@@ -157,12 +157,6 @@ export const RevealActions: React.FC<HostActionsProps> = ({
       )}
       <div className='next-round-group'>
         <ConsoleReady isDisabled={!isLive} send={send} view={view} />
-        <ReviewFlag
-          isDisabled={!isLive}
-          phase={view.phase}
-          round={view.round}
-          send={send}
-        />
         <NextRoundPress
           announced={announced}
           announcementId={nextNameId}
@@ -183,6 +177,14 @@ export const RevealActions: React.FC<HostActionsProps> = ({
         </Button>
       )}
       <div className='quiet-actions'>
+        {/* A question of the round rather than a press of the table: among
+          the quiet ones, where a full table's row of presses has no room. */}
+        <ReviewFlag
+          isDisabled={!isLive}
+          phase={view.phase}
+          round={view.round}
+          send={send}
+        />
         {/* Only while something counts the reveal down: once held, the next
           round waits on the press above, as it did before any hold. */}
         {view.round != null && view.round.advancesAt !== null && (

@@ -1,22 +1,37 @@
 @use '../styles/fold'
 
 @layer components
-  // Beside the press that goes on, folded until the reveal: it opens in its
-  // line so the press beside it gives way rather than jumping.
+  // Folded until the reveal: it opens in its line, among the console's quiet
+  // presses, so the ones beside it give way rather than jumping.
   .review-flag
-    @include fold.opens-in-line(var(--space-s), $side: end)
+    &[data-unfolds='across']
+      @include fold.opens-in-line(var(--space-m), $side: end, $gives-back-height: true)
 
-    align-self: stretch
+      align-self: center
+      flex-shrink: 0
 
+    // Closed in a column it hands the column's gap back with its height.
+    &[data-unfolds='down']
+      @include fold.opens-in-column(var(--space-s), $side: end)
+
+    // Folded, its box still reaches below the line it closed into: hidden
+    // once the fold has closed, shown the moment it opens.
     > div
       display: flex
+      transition: visibility 0s linear calc(var(--transition-base, 0s) * 1.5)
+      visibility: hidden
 
-    // Square, the height of the press beside it: an icon needs no more width.
+    &[data-open] > div
+      transition: visibility 0s
+      visibility: visible
+
+    // Square, as wide as a small control is tall: an icon needs no more. A
+    // ratio instead let the square's width drive the line's height.
     .toggle-button
-      aspect-ratio: 1
-      block-size: 100%
+      inline-size: 2.5rem
       justify-content: center
       padding-inline: 0
+
 
       > svg
         transition: transform var(--transition-base, 0s) var(--ease-out)
