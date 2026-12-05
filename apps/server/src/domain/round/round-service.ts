@@ -315,6 +315,7 @@ export const openRound = ({
     attempts: [],
     awards: [],
     content,
+    dealtIds: [],
     duel,
     duoChoiceIndexes: drawnDuo({ content, mode: room.settings.mode }),
     durationMs: roundDurationMsOf(room.settings.game),

@@ -183,6 +183,7 @@ export const statsOf = ({
     )
       .map((group) => ({
         ...tallyOf(group),
+        caption: group.findLast((row) => row.label !== null)?.label ?? null,
         contentId: group[0]?.contentId ?? '',
         game: group[0]?.game ?? '',
         label: bank.labelOf({

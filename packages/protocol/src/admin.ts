@@ -170,6 +170,8 @@ export const adminStatsResponseSchema = z.object({
   /** Questions played at least `QUESTION_STATS_MIN_ROUNDS` times, or flagged once. */
   byQuestion: z.array(
     roundTallySchema.extend({
+      /** What the round dealt in French, as the ledger kept it — every game's, where `label` is the quiz's alone. */
+      caption: z.string().nullable(),
       contentId: z.string(),
       game: z.string(),
       /** The question and its answer as the bank words them, `null` for content no bank words. */

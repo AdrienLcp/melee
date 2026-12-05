@@ -57,6 +57,14 @@ export const withReviewFlags = <T extends object>(
   reviewFlags: round.reviewFlags ?? new Set()
 })
 
+/** A round stored before its dealt ids were kept, which the ledger then counts under none. */
+export const withDealtIds = <T extends object>(
+  round: T & Partial<Pick<Round, 'dealtIds'>>
+): T & Pick<Round, 'dealtIds'> => ({
+  ...round,
+  dealtIds: round.dealtIds ?? []
+})
+
 type StakeFields = Pick<Round, 'duoChoiceIndexes' | 'stakes'>
 
 /** A round stored before a seat could stake, which took none and showed no duo. */

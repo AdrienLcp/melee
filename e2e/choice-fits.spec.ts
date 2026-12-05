@@ -271,6 +271,7 @@ const seatedHostView = (question: Question) => ({
   isSpeaker: true,
   isWallConnected: false,
   lineUpPlayed: [],
+  playedContentIds: [],
   remainingPoolSize: 40,
   silentClip: null,
   soundCheck: null,

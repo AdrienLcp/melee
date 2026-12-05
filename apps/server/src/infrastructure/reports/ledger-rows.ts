@@ -4,12 +4,17 @@ import { pickedChoiceIndexOf } from '@melee/protocol/picked-choice'
 import { whatTheRoomNames } from '@melee/core/blindtest/typed-answer'
 
 import type { Room, Round } from '@/domain/room/room'
+import {
+  bankIdsOf,
+  dealtLabelOf,
+  isDealtFromBank
+} from '@/domain/round/dealt-label'
 import { tierOfBankedQuestion } from '@/infrastructure/questions/question-bank'
 
 /** How long a row of `rounds` or `tables` is kept, said on the legal page in all three dictionaries. */
 export const LEDGER_RETENTION_MS = 396 * 86_400_000
 
-/** One row of `rounds`: counts and ids, never a nickname, an answer or a typed word. */
+/** One row of `rounds`: counts, ids and the bank's own label, never a nickname, an answer or a typed word. */
 export type RoundRow = {
   answers: number
   build: string
@@ -23,6 +28,8 @@ export type RoundRow = {
   isDriven: boolean
   isDropped: boolean
   isOwn: boolean
+  /** What the round dealt, in the bank's French words — see `dealtLabelOf`; `null` with no bank row. */
+  label: string | null
   language: string | null
   level: string | null
   /** The median of the round's timed answers, on its own clock. */
@@ -77,35 +84,46 @@ const levelOf = (settings: GameSettings | null): string | null =>
     ? String(settings.difficulty)
     : null
 
-// shortcut: content ids and tiers for the blind test and the quiz alone, where the
-// measured repeats are; add a game's id here the day its questions need ranking.
-const dealtOf = (
+/**
+ * The row a round is counted under: a track's id, a question's, or every bank
+ * row a round dealt joined — five pairs or five events are one round, so one
+ * row. `null` when it dealt none, which names nothing.
+ */
+const contentIdOf = (round: Round): string | null => {
+  const { content } = round
+
+  if (content.kind === 'blindtest') {
+    return String(content.track.id)
+  }
+
+  return bankIdsOf(round).join(' ') || null
+}
+
+const rubricOf = (
   round: Round,
   settings: GameSettings | null
-): Pick<RoundRow, 'contentId' | 'rubric' | 'tier'> => {
+): Pick<RoundRow, 'rubric' | 'tier'> => {
   const { content } = round
 
   switch (content.kind) {
     case 'blindtest':
       return {
-        contentId: String(content.track.id),
         rubric: settings?.kind === 'blindtest' ? settings.source.kind : null,
         tier: null
       }
     case 'quiz':
       return {
-        contentId: content.question.id,
         rubric: content.question.category,
         tier: tierOfBankedQuestion(content.question.id)
       }
     case 'fiveclues':
-      return { contentId: null, rubric: content.subject, tier: null }
+      return { rubric: content.subject, tier: null }
     case 'puzzles':
-      return { contentId: null, rubric: content.puzzle, tier: null }
+      return { rubric: content.puzzle, tier: null }
     case 'estimate':
-      return { contentId: null, rubric: content.question.kind, tier: null }
+      return { rubric: content.question.kind, tier: null }
     default:
-      return { contentId: null, rubric: null, tier: null }
+      return { rubric: null, tier: null }
   }
 }
 
@@ -160,10 +178,11 @@ export const roundRowOf = ({
   const answered = round.awards.filter((award) => !award.isUnsent)
 
   return {
-    ...dealtOf(round, settings),
+    ...rubricOf(round, settings),
     answers: Math.max(answered.length, round.attempts.length),
     build,
     choiceCounts: choiceCountsOf(round),
+    contentId: contentIdOf(round),
     correct: round.awards.filter((award) => award.isPerfect).length,
     endedAt: now,
     flags: round.reviewFlags.size,
@@ -171,6 +190,7 @@ export const roundRowOf = ({
     isDriven: room.ledger.isDriven,
     isDropped,
     isOwn: room.ledger.isOwnTable,
+    label: isDealtFromBank(round) ? dealtLabelOf(round.content) : null,
     language: languageOf(settings),
     level: levelOf(settings),
     medianMs: medianOf(

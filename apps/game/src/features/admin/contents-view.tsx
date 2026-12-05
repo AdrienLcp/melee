@@ -54,7 +54,7 @@ const useTierName = () => {
 
 const questionText = (format: AdminFormat, question: Question): string =>
   question.label === null
-    ? question.contentId
+    ? (question.caption ?? question.contentId)
     : `${format.text(question.label.prompt)} — ${format.text(question.label.answer)}`
 
 const FlaggedSheet: React.FC<{

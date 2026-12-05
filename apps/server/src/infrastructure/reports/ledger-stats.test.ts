@@ -17,6 +17,7 @@ const round = (overrides: Partial<RoundRow>): RoundRow => ({
   isDriven: false,
   isDropped: false,
   isOwn: false,
+  label: null,
   language: 'fr',
   level: 'mixed',
   medianMs: 4000,

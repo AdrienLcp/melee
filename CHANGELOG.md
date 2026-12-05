@@ -8,6 +8,16 @@ one part.
 
 ### Features
 
+- `[Shared]` **Every game's content is named, in `/admin` and in the logs.**
+  A round now keeps the bank rows it dealt, and the ledger writes them for
+  every game — the five pairs of a Plus ou moins or the five events of a
+  frise as one row — with the bank's own French label in a new `label`
+  column (migration `0004`): a Case noire theme, a pair of rivers, a place,
+  a track's title and artist. `/admin` prints that label where it printed a
+  bare id, and every `Round opened` line carries it as `dealtLabel`. A line
+  the host wrote or a deck's item is never named, nor any player's word; the
+  legal page says the ledger keeps the wording of what was dealt.
+
 - `[Shared]` **A console remembers what its last tables played.** The
   thousand latest bank ids a table dealt — questions, themes, pairs, events,
   places, tracks — are kept on the console's device and sent with the next

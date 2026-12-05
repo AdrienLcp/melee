@@ -829,6 +829,12 @@ export type Round = {
    * the setting mid-round decides the next round rather than cutting this one
    * short. `null` for a game with no round clock.
    */
+  /**
+   * The ids its opening dealt, a line the host wrote left out: what its log
+   * line names, and the bank rows the ledger counts it under. Empty for a
+   * game that deals nothing, and for a round stored before it was kept.
+   */
+  dealtIds: string[]
   /** The two seats this round is a duel between, `null` when everyone plays it. */
   duel: RoundDuel | null
   /**

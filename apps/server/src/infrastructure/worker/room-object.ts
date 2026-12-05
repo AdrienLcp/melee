@@ -18,6 +18,7 @@ import type { Room } from '@/domain/room/room'
 import { noticeUnseenHostExit } from '@/domain/room/room-service'
 import {
   withClipSpan,
+  withDealtIds,
   withHoldFields,
   withHoldRecord,
   withLocalizedFiveClues,
@@ -255,7 +256,9 @@ export class RoomObject extends DurableObject<Env> {
                 withLocalizedQuiz(
                   withClipSpan(
                     withHoldRecord(
-                      withHoldFields(withReviewFlags(withStakes(stored.round)))
+                      withHoldFields(
+                        withReviewFlags(withStakes(withDealtIds(stored.round)))
+                      )
                     )
                   )
                 )

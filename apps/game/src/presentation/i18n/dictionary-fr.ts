@@ -1869,7 +1869,7 @@ export const FR_DICTIONARY = defineDictionary({
       hostTokens:
         'La clé de chaque table que tu as ouverte, qui te permet de la reprendre depuis un autre écran. Oubliée au bout d’un jour.',
       locale: 'La langue que tu as choisie.',
-      logs: 'Cloudflare garde un journal de chaque requête pendant sept jours, pour trouver ce qui a cassé : il contient ton adresse IP, à peu près où elle mène, le nom de ton navigateur et l’adresse demandée — le code de la table avec —, jamais un pseudo ni une réponse.',
+      logs: 'Cloudflare garde un journal de chaque requête pendant sept jours, pour trouver ce qui a cassé : il contient ton adresse IP, à peu près où elle mène, le nom de ton navigateur et l’adresse demandée — le code de la table avec —, jamais un pseudo ni ce que tu as répondu.',
       mostlikelyLines:
         'Les questions de « Qui de nous ? » que l’hôte a écrites à l’avance, et lesquelles ont déjà été jouées.',
       nickname:
@@ -1887,7 +1887,7 @@ export const FR_DICTIONARY = defineDictionary({
       recentTables:
         'Les parties des dernières tables que tu as tenues, avec le code de chacune, quand elle a été jouée et combien de manches elle a duré, pour en relancer une.',
       rounds:
-        'Pour chaque manche jouée, Mêlée garde une ligne de chiffres : le jeu, sa rubrique, son niveau et sa langue, l’identifiant de la question, le mode de réponse, combien ont joué, répondu et trouvé, le temps de réponse médian, combien ont choisi chaque proposition et combien d’écrans ont demandé à revoir la question. Pour chaque table, à sa fermeture : sa durée, le plus grand nombre de joueurs, si un grand écran l’a affichée, ses jeux et son nombre de manches, comment elle s’est terminée, d’où elle a été ouverte et si un programme pilotait le navigateur qui l’a ouverte. Les deux sont reliées par un identifiant tiré au hasard, jamais le code de la table, et ne contiennent ni pseudo, ni réponse, ni rien de ce que tu as tapé, ni adresse IP. Elles servent à corriger les questions et à équilibrer les jeux, et sont supprimées au bout de 13 mois.',
+        'Pour chaque manche jouée, Mêlée garde une ligne de chiffres : le jeu, sa rubrique, son niveau et sa langue, l’identifiant de ce qui a été tiré et son intitulé tel que Mêlée l’a écrit — un thème, une question, le titre et l’artiste d’un morceau —, le mode de réponse, combien ont joué, répondu et trouvé, le temps de réponse médian, combien ont choisi chaque proposition et combien d’écrans ont demandé à revoir la question. Pour chaque table, à sa fermeture : sa durée, le plus grand nombre de joueurs, si un grand écran l’a affichée, ses jeux et son nombre de manches, comment elle s’est terminée, d’où elle a été ouverte et si un programme pilotait le navigateur qui l’a ouverte. Les deux sont reliées par un identifiant tiré au hasard, jamais le code de la table, et ne contiennent ni pseudo, ni rien de ce que tu as répondu ou tapé, ni adresse IP. Elles servent à corriger les questions et à équilibrer les jeux, et sont supprimées au bout de 13 mois.',
       savedEvenings:
         'Les parties que tu as enregistrées sous un nom, chaque jeu avec ses réglages, et leur déroulé, pour les relancer.',
       seats:

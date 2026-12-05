@@ -24,9 +24,9 @@ export const roomLogFields = (room: Room): RoomLogFields => ({
 })
 
 /**
- * What a round was dealt, as far as a log may say it: an id or a number,
- * never the words of an answer. Nothing for a game whose content carries
- * neither.
+ * What a round was dealt, as an id or a number — its bank's words go beside
+ * it as `dealtLabel`, when it came from a bank. Nothing for a game whose
+ * content carries neither.
  */
 export const dealtLogFields = (
   content: Round['content']

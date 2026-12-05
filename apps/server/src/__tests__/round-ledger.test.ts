@@ -47,7 +47,7 @@ const revealedRoom = async () => {
 }
 
 describe('the round ledger', () => {
-  it('[ledger] writes one row per revealed round, with no name, title or artist', async () => {
+  it('[ledger] writes one row per revealed round, labelled with its track and with no name', async () => {
     const { roundId } = await revealedRoom()
     const row = harness.reports.roundRows.get(roundId)
 
@@ -59,13 +59,13 @@ describe('the round ledger', () => {
     })
     expect(row?.contentId).toMatch(/^[1-4]$/)
 
+    const track = CATALOGUE.find(({ id }) => String(id) === row?.contentId)
+
+    expect(row?.label).toBe(`${track?.title} — ${track?.artist}`)
+
     const written = JSON.stringify([...harness.reports.roundRows.values()])
 
-    for (const forbidden of [
-      'Alice',
-      'Bob',
-      ...CATALOGUE.flatMap((track) => [track.artist, track.title])
-    ]) {
+    for (const forbidden of ['Alice', 'Bob']) {
       expect(written).not.toContain(forbidden)
     }
   })

@@ -69,7 +69,7 @@ export const AdminConsole: React.FC<{
       id: `question-${question.game}-${question.contentId}`,
       label:
         question.label === null
-          ? question.contentId
+          ? (question.caption ?? question.contentId)
           : format.text(question.label.prompt),
       meta: format.game(question.game),
       view: 'contents' as const

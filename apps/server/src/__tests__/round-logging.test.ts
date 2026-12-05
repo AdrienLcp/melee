@@ -98,7 +98,7 @@ const playingRoom = async (settings: RoomSettings) => {
 }
 
 describe('a round opening', () => {
-  it('[logging] says which track a blind test dealt by its id, with what the pool has left', async () => {
+  it('[logging] says which track a blind test dealt by its id and its name, with what the pool has left', async () => {
     const { code, round } = await playingRoom(FAST_GAME)
 
     expect(linesOf({ code, message: 'Round opened' })).toEqual([
@@ -106,6 +106,7 @@ describe('a round opening', () => {
         code,
         contentId: expect.stringMatching(/^[1-4]$/),
         dealtIds: [expect.stringMatching(/^[1-4]$/)],
+        dealtLabel: expect.stringMatching(/ — /),
         difficulty: 'easy',
         game: 'blindtest',
         homeCountry: null,
@@ -137,7 +138,7 @@ describe('a round opening', () => {
     ])
   })
 
-  it('[logging] writes no title, no artist and no nickname', async () => {
+  it('[logging] names the track it dealt, and no nickname', async () => {
     const { alice, code, host, round } = await playingRoom(FAST_GAME)
 
     alice.send({ roundId: round.id, type: 'player.buzz' })
@@ -148,13 +149,14 @@ describe('a round opening', () => {
       'the reveal'
     )
 
+    const [opened] = linesOf({ code, message: 'Round opened' })
+    const track = CATALOGUE.find(({ id }) => id === opened?.contentId)
+
+    expect(opened?.dealtLabel).toBe(`${track?.title} — ${track?.artist}`)
+
     const logged = everythingLogged()
 
-    for (const forbidden of [
-      'Alice',
-      'Bob',
-      ...CATALOGUE.flatMap((track) => [track.artist, track.title])
-    ]) {
+    for (const forbidden of ['Alice', 'Bob']) {
       expect(logged).not.toContain(forbidden)
     }
   })

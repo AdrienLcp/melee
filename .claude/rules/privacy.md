@@ -100,7 +100,9 @@ added to that mail is said in `legal.storage.bugReports` first.
 query string included, its IP, user agent and guessed place — kept seven days
 (`docs/operations/hosting.md`, _Retention on Cloudflare's side_). A log line written here carries codes, counts, paths,
 the ids the server minted and its own clock — a room code, a round's id, a
-fault, a reason, a timestamp, a duration — never a nickname, an answer or a
-search the user typed: a fault's path drops its query (`failed` in
+fault, a reason, a timestamp, a duration — and what a round dealt from a bank
+or the music catalogue, in the bank's words (`dealtLabelOf`, also kept in the
+ledger's `label`); never a nickname, a player's answer, a line the host wrote
+or a search the user typed: a fault's path drops its query (`failed` in
 `deezer-client.ts`). `legal.storage.logs` states this; a log that needs more
 changes the page first.

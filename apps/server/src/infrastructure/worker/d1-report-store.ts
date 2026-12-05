@@ -36,7 +36,7 @@ const ROUND_COLUMNS = `round_id AS roundId, table_id AS tableId,
   ended_at AS endedAt, game, rubric, mode, language, content_id AS contentId,
   level, tier, players, answers, correct, median_ms AS medianMs,
   choice_counts AS choiceCounts, flags, is_dropped AS isDropped,
-  is_own AS isOwn, is_driven AS isDriven, build`
+  is_own AS isOwn, is_driven AS isDriven, build, label`
 
 const TABLE_COLUMNS = `table_id AS tableId, opened_at AS openedAt,
   closed_at AS closedAt, peak_seats AS peakSeats, had_wall AS hadWall, games,
@@ -71,6 +71,7 @@ const storedRoundRowSchema = z.object({
   isDriven: flag,
   isDropped: flag,
   isOwn: flag,
+  label: z.string().nullable(),
   language: z.string().nullable(),
   level: z.string().nullable(),
   medianMs: z.number().int().nullable(),
@@ -182,8 +183,8 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           `INSERT OR REPLACE INTO rounds (round_id, table_id, ended_at, game,
             rubric, mode, language, content_id, level, tier, players, answers,
             correct, median_ms, choice_counts, flags, is_dropped, is_own,
-            is_driven, build)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            is_driven, build, label)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .bind(
           row.roundId,
@@ -205,7 +206,8 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           Number(row.isDropped),
           Number(row.isOwn),
           Number(row.isDriven),
-          row.build
+          row.build,
+          row.label
         )
         .run()
     )

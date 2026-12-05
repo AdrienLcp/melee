@@ -25,6 +25,7 @@ import {
   canTakeSpokenTurn
 } from '@/domain/round/black-square-round'
 import { challengeContent } from '@/domain/round/challenge-round'
+import { dealtLabelOf, isDealtFromBank } from '@/domain/round/dealt-label'
 import {
   nextDeckBlackSquareTheme,
   nextDeckPair,
@@ -406,16 +407,21 @@ export const beginRound = async (
     return
   }
 
+  // A set keeps its insertion order, so its tail is what this opening dealt;
+  // a line the host wrote is left out, its id being their words.
+  round.dealtIds = [...room.playedContentIds]
+    .slice(playedBefore)
+    .filter((id) => !isOwnLineId(id))
+
+  const label = isDealtFromBank(round) ? dealtLabelOf(round.content) : null
+
   logger.info('Round opened', {
     ...roomLogFields(room),
     startsAt: round.startsAt,
     ...dealtLogFields(round.content),
     ...dealtSettingsLogFields(room.settings.game),
-    // A set keeps its insertion order, so its tail is what this opening
-    // dealt; a line the host wrote is left out, its id being their words.
-    dealtIds: [...room.playedContentIds]
-      .slice(playedBefore)
-      .filter((id) => !isOwnLineId(id)),
+    dealtIds: round.dealtIds,
+    ...(label === null ? {} : { dealtLabel: label }),
     playedCount: room.playedContentIds.size,
     ...(round.content.kind === 'blindtest'
       ? { poolSize: room.trackPool.length }
