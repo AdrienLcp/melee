@@ -296,6 +296,38 @@ describe('the wall', () => {
     }
   })
 
+  it('[wall] holds no candidate of a staked round before the reveal, whatever the seats took', async () => {
+    const { code, host, hostToken } = await harness.openRoom({
+      ...TYPED_QUIZ,
+      mode: DEFAULT_MODE_SETTINGS.staked
+    })
+    const wall = await pairedWall({ code, hostToken })
+    const zoe = await harness.seat({ code, nickname: 'Zoe' })
+
+    await harness.seat({ code, nickname: 'Max' })
+    host.send({ type: 'host.startRound' })
+    await waitFor(
+      () => wallView(wall)?.phase === 'playing',
+      'the question to open'
+    )
+
+    const roundId = wallView(wall)?.round?.id ?? ''
+
+    zoe.send({ roundId, stake: 'square', type: 'player.stake' })
+    await waitFor(
+      () => (wallView(wall)?.round?.stakes.length ?? 0) === 1,
+      'the stake on the wall'
+    )
+
+    const question = hostQuestion(host)
+
+    for (const candidate of [question?.answer, ...(question?.decoys ?? [])]) {
+      expect(transcriptOf(wall)).not.toContain(
+        JSON.stringify(candidate?.en ?? '')
+      )
+    }
+  })
+
   it('[wall] never holds the slate key the host noted', async () => {
     const { code, host, hostToken } = await harness.openRoom(SLATE)
     const wall = await pairedWall({ code, hostToken })

@@ -21,7 +21,8 @@ import {
   withHoldFields,
   withHoldRecord,
   withLocalizedFiveClues,
-  withLocalizedQuiz
+  withLocalizedQuiz,
+  withStakes
 } from '@/domain/room/stored-round'
 import { withSeatPieces } from '@/domain/room/stored-seats'
 import { withDigestedSecrets } from '@/domain/room/stored-secrets'
@@ -235,7 +236,9 @@ export class RoomObject extends DurableObject<Env> {
             ? null
             : withLocalizedFiveClues(
                 withLocalizedQuiz(
-                  withClipSpan(withHoldRecord(withHoldFields(stored.round)))
+                  withClipSpan(
+                    withHoldRecord(withHoldFields(withStakes(stored.round)))
+                  )
                 )
               ),
         trackHistory: stored.trackHistory ?? NOTHING_HEARD

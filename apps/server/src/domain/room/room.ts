@@ -54,7 +54,8 @@ import type {
   OpeningRefusal,
   RoomPhase,
   RoomSettings,
-  RoundDuel
+  RoundDuel,
+  Stake
 } from '@melee/protocol/room'
 import type { RushTake } from '@melee/protocol/rush'
 import type { SentSize } from '@melee/protocol/scale'
@@ -800,6 +801,14 @@ export type Round = {
    */
   /** The two seats this round is a duel between, `null` when everyone plays it. */
   duel: RoundDuel | null
+  /**
+   * The two places among a `staked` round's four candidates its duo shows —
+   * the answer and one decoy, in the order the four stand — drawn once as it
+   * opens, so every duo seat reads the same pair: two seats comparing two
+   * different pairs would read the answer off what they share. Empty in every
+   * other round.
+   */
+  duoChoiceIndexes: number[]
   durationMs: number | null
   /**
    * The round's own clock, and the pair that makes a miss resumable: a buzz
@@ -856,6 +865,8 @@ export type Round = {
    */
   refusals: Record<SeatRefusal, number>
   revealed: boolean
+  /** What each seat of a `staked` round took, once and for good; empty in every other mode. */
+  stakes: Map<PlayerId, Stake>
   /** Server time the round last started or resumed running; `null` while paused. */
   runningSince: number | null
   /**

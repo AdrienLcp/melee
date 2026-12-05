@@ -49,6 +49,17 @@ export const withHoldRecord = <T extends Pick<Round, 'revealed'>>(
   refusals: round.refusals ?? noRefusals()
 })
 
+type StakeFields = Pick<Round, 'duoChoiceIndexes' | 'stakes'>
+
+/** A round stored before a seat could stake, which took none and showed no duo. */
+export const withStakes = <T extends object>(
+  round: T & Partial<StakeFields>
+): T & StakeFields => ({
+  ...round,
+  duoChoiceIndexes: round.duoChoiceIndexes ?? [],
+  stakes: round.stakes ?? new Map()
+})
+
 type BlindtestContent = Extract<Round['content'], { kind: 'blindtest' }>
 
 /** A round's content as storage may hand it back: a blind test's without its span. */

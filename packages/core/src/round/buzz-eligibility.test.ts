@@ -39,6 +39,7 @@ const runningRound: RoundView = {
   lockedOutPlayerIds: [],
   openedWithPlayerIds: null,
   revealedAnswers: [],
+  stakes: [],
   startsAt: 1_000
 }
 

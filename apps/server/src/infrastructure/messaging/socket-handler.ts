@@ -115,6 +115,7 @@ import {
   isFinalRound,
   pauseRound,
   registerAnswer,
+  registerStake,
   registerBuzz,
   registerLean,
   registerReflexPress,
@@ -875,6 +876,10 @@ const dispatch = ({
     }
     case 'player.lean': {
       lean(message, active, outbound, engine)
+      break
+    }
+    case 'player.stake': {
+      stake(message, active, outbound, engine)
       break
     }
     case 'slate.write': {
@@ -2556,6 +2561,46 @@ const answer = (
 
   if (everyoneIsDone(room, engine.now())) {
     closeRound(room, engine.now())
+  }
+
+  publishRoom(engine)
+}
+
+/** A seat's stake, public as it lands: every screen draws it on the seat's mark. */
+const stake = (
+  message: Extract<ClientMessage, { type: 'player.stake' }>,
+  active: Connection,
+  outbound: Outbound,
+  engine: RoomEngine
+): void => {
+  const playerId = active.playerId
+
+  if (playerId === null) {
+    sendError(outbound, {
+      code: 'invalid_message',
+      fatal: false,
+      message: 'Only a seated player stakes'
+    })
+
+    return
+  }
+
+  const registered = registerStake({
+    now: arrivalOf(engine),
+    playerId,
+    room: engine.room,
+    roundId: message.roundId,
+    stake: message.stake
+  })
+
+  if (registered.status === 'failure') {
+    sendError(outbound, {
+      code: registered.error,
+      fatal: false,
+      message: 'That stake was not accepted'
+    })
+
+    return
   }
 
   publishRoom(engine)

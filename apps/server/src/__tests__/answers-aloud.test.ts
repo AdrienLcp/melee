@@ -112,6 +112,21 @@ describe('a table answering aloud', () => {
     expect(scoresOf(host)).toEqual([MOST_A_ROUND_PAYS, 0, MOST_A_ROUND_PAYS])
   })
 
+  it('[aloud] plays a staked quiz as a choice one, the console holding the four', async () => {
+    const { host } = await harness.openRoom({
+      ...QUIZ_ALOUD,
+      mode: DEFAULT_MODE_SETTINGS.staked
+    })
+
+    await waitFor(() => hostView(host)?.teams.length === 3, 'the three teams')
+    host.send({ type: 'host.startRound' })
+    await waitFor(() => hostView(host)?.phase === 'playing', 'the question')
+
+    const content = hostView(host)?.round?.content
+
+    expect(content?.kind === 'quiz' && content.choices).toHaveLength(4)
+  })
+
   it('[aloud] replaces the verdict when the host corrects it on the reveal', async () => {
     const { host, roundId } = await openQuizRound()
 

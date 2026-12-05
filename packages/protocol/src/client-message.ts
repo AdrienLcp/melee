@@ -29,7 +29,11 @@ import { pairsCardIndexSchema } from './pairs-brawl'
 import { petitBacAnswerSchema, petitBacCategoryIndexSchema } from './petit-bac'
 import { pipesMoveSchema } from './pipes'
 import { puzzleBoardIndexSchema } from './puzzles'
-import { MAX_PLAYERS_PER_ROOM, roomSettingsSchema } from './room'
+import {
+  MAX_PLAYERS_PER_ROOM,
+  roomSettingsSchema,
+  stakeSchema
+} from './room'
 import { sizeRatioSchema } from './scale'
 import {
   MOST_A_ROUND_PAYS,
@@ -271,7 +275,10 @@ const wordAnswerSchema = z.object({
 export const answerMessageSchema = z.object({
   answer: z.discriminatedUnion('kind', [
     z.object({
-      /** An index into `round.choices`, which the server shuffled. */
+      /**
+       * An index into `round.choices`, which the server shuffled — a duo
+       * seat's into the two it holds.
+       */
       choiceIndex: z.number().int().nonnegative(),
       kind: z.literal('choice')
     }),
@@ -299,6 +306,17 @@ export const answerMessageSchema = z.object({
   ]),
   roundId: roundIdSchema,
   type: z.literal('player.answer')
+})
+
+/**
+ * How much help a seat takes in a `staked` round, once: the duo's two
+ * candidates, the square's four, or none. Refused outside such a round, and a
+ * second time — a seat that read four candidates never moves to cash.
+ */
+export const stakeMessageSchema = z.object({
+  roundId: roundIdSchema,
+  stake: stakeSchema,
+  type: z.literal('player.stake')
 })
 
 /**
@@ -1064,6 +1082,7 @@ export const playerClientMessageSchema = z.discriminatedUnion('type', [
   readyMessageSchema,
   buzzMessageSchema,
   answerMessageSchema,
+  stakeMessageSchema,
   leanMessageSchema,
   writeSlateLineMessageSchema,
   tickBlackSquareMessageSchema,
@@ -1103,6 +1122,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   readyMessageSchema,
   buzzMessageSchema,
   answerMessageSchema,
+  stakeMessageSchema,
   leanMessageSchema,
   writeSlateLineMessageSchema,
   tickBlackSquareMessageSchema,
@@ -1241,6 +1261,7 @@ export const HOST_ONLY_MESSAGE_TYPES = new Set<ClientMessageType>([
 export const FLOOR_MESSAGE_TYPES = new Set<ClientMessageType>([
   'player.buzz',
   'player.answer',
+  'player.stake',
   'blacksquare.tick',
   'petitbac.stop',
   'petitbac.vote',

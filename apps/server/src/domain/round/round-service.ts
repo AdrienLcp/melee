@@ -12,7 +12,11 @@ import type { StickMove } from '@melee/protocol/matchsticks'
 import { PETIT_BAC_IN_FLIGHT_GRACE_MS } from '@melee/protocol/petit-bac'
 import { pickedChoiceSaid } from '@melee/protocol/picked-choice'
 import type { HostQuestion } from '@melee/protocol/question'
-import { type ModeSettings, READY_HOLD_MS } from '@melee/protocol/room'
+import {
+  type ModeSettings,
+  READY_HOLD_MS,
+  type Stake
+} from '@melee/protocol/room'
 import type { Verdict } from '@melee/protocol/scoring'
 import type { ColourHex } from '@melee/protocol/swatch'
 import { TIMELINE_ORDER_SEPARATOR } from '@melee/protocol/timeline'
@@ -58,6 +62,7 @@ import {
 } from '@melee/core/round/round-roster'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { clockedPay } from '@melee/core/scoring/speed-bonus'
+import { isPerfectStake, stakedPay } from '@melee/core/scoring/stake-share'
 import {
   isFinal,
   isMiss,
@@ -177,8 +182,9 @@ export const blindtestContent = ({
   room: Room
   track: HostTrack
 }): Round['content'] => {
-  const drawn =
-    room.settings.mode.kind === 'choice' ? drawChoices({ room, track }) : null
+  const drawn = isDrawnOnCandidates(room.settings.mode)
+    ? drawChoices({ room, track })
+    : null
 
   return {
     choices: drawn?.choices ?? [],
@@ -208,10 +214,9 @@ export const quizContent = ({
   question: HostQuestion
   room: Room
 }): Round['content'] => {
-  const choices =
-    room.settings.mode.kind === 'choice'
-      ? shuffled([question.answer, ...question.decoys])
-      : []
+  const choices = isDrawnOnCandidates(room.settings.mode)
+    ? shuffled([question.answer, ...question.decoys])
+    : []
 
   return {
     choices,
@@ -220,6 +225,39 @@ export const quizContent = ({
     kind: 'quiz',
     question
   }
+}
+
+/** A `staked` round draws its four as a `choice` one does, for the seats that take them. */
+const isDrawnOnCandidates = (mode: ModeSettings): boolean =>
+  mode.kind === 'choice' || mode.kind === 'staked'
+
+/**
+ * The duo of a `staked` round: the answer and one decoy drawn among the
+ * other three, in the order the four stand so the pair says nothing of which.
+ */
+const drawnDuo = ({
+  content,
+  mode
+}: {
+  content: Round['content']
+  mode: ModeSettings
+}): number[] => {
+  if (
+    mode.kind !== 'staked' ||
+    (content.kind !== 'blindtest' && content.kind !== 'quiz') ||
+    content.correctChoiceIndex === null
+  ) {
+    return []
+  }
+
+  const correct = content.correctChoiceIndex
+  const [decoy] = shuffled(
+    Array.from({ length: content.choices.length }, (_, index) => index).filter(
+      (index) => index !== correct
+    )
+  )
+
+  return decoy === undefined ? [] : [correct, decoy].toSorted((a, b) => a - b)
 }
 
 /**
@@ -278,6 +316,7 @@ export const openRound = ({
     awards: [],
     content,
     duel,
+    duoChoiceIndexes: drawnDuo({ content, mode: room.settings.mode }),
     durationMs: roundDurationMsOf(room.settings.game),
     elapsedMs: 0,
     heldSince: null,
@@ -297,6 +336,7 @@ export const openRound = ({
     revealed: false,
     runningSince: null,
     settingHoldEndsAt: null,
+    stakes: new Map(),
     startsAt,
     teamAwards: []
   }
@@ -755,6 +795,10 @@ export const registerLean = ({
     return leanFiveCluesLine({ attempt, now, playerId, room, round })
   }
 
+  if (attempt !== null && stakedAttempt({ attempt, playerId, round }) === null) {
+    return Result.failure('invalid_message')
+  }
+
   const held = round.attempts.find((entry) => entry.playerId === playerId)
 
   // A typed line or a mystery word leans between two tries, as a last one.
@@ -947,7 +991,7 @@ const takeUnsentLeans = (room: Room, now: number): void => {
  * have had your go".
  */
 export const registerAnswer = ({
-  attempt: sent,
+  attempt: asSent,
   isWord,
   now,
   playerId,
@@ -972,6 +1016,11 @@ export const registerAnswer = ({
   }
 
   const round = open.data
+  const sent = stakedAttempt({ attempt: asSent, playerId, round })
+
+  if (sent === null) {
+    return Result.failure('invalid_message')
+  }
 
   // One guess a clue, graded as it lands and paid at the close by the clue it
   // found on, so none of the shared retries and banking below applies.
@@ -1024,6 +1073,85 @@ export const registerAnswer = ({
 }
 
 const isDone = (attempts: PlayerAttempts): boolean => isFinal(attempts.verdict)
+
+/**
+ * A seat's stake in a `staked` round, taken once while the round is open and
+ * refused like an answer. Who staked what is public as it lands: it names no
+ * candidate.
+ */
+export const registerStake = ({
+  now,
+  playerId,
+  room,
+  roundId,
+  stake
+}: {
+  now: number
+  playerId: PlayerId
+  room: Room
+  roundId: RoundId
+  stake: Stake
+}): Result<void, AnswerRejection> => {
+  const open = answerableRound({ now, playerId, room, roundId })
+
+  if (open.status === 'failure') {
+    return open
+  }
+
+  const round = open.data
+
+  if (round.mode.kind !== 'staked') {
+    return Result.failure('invalid_message')
+  }
+
+  // Final: a seat that read four candidates never moves to cash.
+  if (round.stakes.has(playerId)) {
+    return Result.failure('already_buzzed')
+  }
+
+  round.stakes.set(playerId, stake)
+  touch(room, now)
+
+  return Result.success()
+}
+
+/**
+ * An answer as its seat's stake allows it, or `null` for one the stake does
+ * not: a line for cash, a pick for the duo or the square, nothing before a
+ * stake. A duo pick says its place among the two the seat holds, moved here
+ * to its place among the four. Every other mode's answer passes as sent.
+ */
+const stakedAttempt = <T extends Attempt>({
+  attempt,
+  playerId,
+  round
+}: {
+  attempt: T
+  playerId: PlayerId
+  round: Round
+}): T | Attempt | null => {
+  if (round.mode.kind !== 'staked') {
+    return attempt
+  }
+
+  const stake = round.stakes.get(playerId)
+
+  if (stake === 'cash') {
+    return attempt.kind === 'typed' ? attempt : null
+  }
+
+  if (stake === undefined || attempt.kind !== 'choice') {
+    return null
+  }
+
+  if (stake === 'square') {
+    return attempt
+  }
+
+  const choiceIndex = round.duoChoiceIndexes[attempt.choiceIndex]
+
+  return choiceIndex === undefined ? null : { choiceIndex, kind: 'choice' }
+}
 
 /** The black-square line that banked cells, written on the seat's sheet for the reveal. */
 const keepBlackSquareLine = ({
@@ -1303,8 +1431,13 @@ export const settleSimultaneousRound = ({
       continue
     }
 
+    const stake =
+      round.mode.kind === 'staked'
+        ? (round.stakes.get(attempts.playerId) ?? null)
+        : null
+
     // An unsent answer did not answer: it ran out, and the clock pays none.
-    const { points, speedBonus } =
+    const clocked =
       round.paysForSpeed &&
       isPaidForSpeed(attempts.verdict) &&
       roundDurationMs !== null
@@ -1314,6 +1447,9 @@ export const settleSimultaneousRound = ({
             roundDurationMs
           })
         : { points: earned, speedBonus: 0 }
+    // Cut to the stake after the clock, so a right square still races.
+    const { points, speedBonus } =
+      stake === null ? clocked : stakedPay({ clocked, stake })
 
     const participant = room.players.get(attempts.playerId)
 
@@ -1322,7 +1458,10 @@ export const settleSimultaneousRound = ({
     }
 
     round.awards.push({
-      isPerfect: isPerfectPay(earned),
+      isPerfect:
+        stake === null
+          ? isPerfectPay(earned)
+          : isPerfectStake({ earned, stake }),
       isUnsent: attempts.isUnsent,
       playerId: attempts.playerId,
       points,

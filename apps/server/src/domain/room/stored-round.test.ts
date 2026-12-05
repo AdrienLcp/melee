@@ -5,8 +5,19 @@ import {
   withHoldFields,
   withHoldRecord,
   withLocalizedFiveClues,
-  withLocalizedQuiz
+  withLocalizedQuiz,
+  withStakes
 } from './stored-round'
+
+describe('a round stored before a seat could stake', () => {
+  it('[stored] reads as staked by nobody, with no duo drawn', () => {
+    expect(withStakes({ revealed: false })).toEqual({
+      duoChoiceIndexes: [],
+      revealed: false,
+      stakes: new Map()
+    })
+  })
+})
 
 describe('a round stored before the ready hold', () => {
   it('[stored] reads as counting the setting’s hold, with nothing waived', () => {

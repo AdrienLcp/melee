@@ -177,7 +177,8 @@ export const answerModes = [
   'solve',
   'size',
   'steer',
-  'flip'
+  'flip',
+  'staked'
 ] as const
 
 /**
@@ -188,6 +189,10 @@ export const answerModes = [
  * `buzzer` is one player, the first, judged by the host. `choice` and `typed`
  * are everyone at once, decided by the server — exactly, then fuzzily — and
  * scored by speed on top of being right.
+ *
+ * `staked` is everyone at once too, each seat choosing as the question is up
+ * how much help it takes — two candidates, four or none — and paid less the
+ * more it took (`STAKE_SHARES`).
  *
  * `spoken` is a black-square round played aloud: one team says its answers and a
  * seat of another team ticks what it hears, so nobody answers on a screen and
@@ -245,8 +250,19 @@ export const modeSettingsSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('solve') }),
   z.object({ kind: z.literal('size') }),
   z.object({ kind: z.literal('steer') }),
-  z.object({ kind: z.literal('flip') })
+  z.object({ kind: z.literal('flip') }),
+  z.object({ kind: z.literal('staked') })
 ])
+
+export const stakes = ['duo', 'square', 'cash'] as const
+
+/**
+ * How much help a seat takes in a `staked` round, once and for good: the two
+ * candidates of the duo, the four of the square, or none — a line typed cash.
+ */
+export const stakeSchema = z.enum(stakes)
+
+export type Stake = z.infer<typeof stakeSchema>
 
 /** The longest evening a room may be set to, in rounds. */
 export const ROUND_COUNT_MAX = 50
@@ -484,6 +500,7 @@ export const DEFAULT_MODE_SETTINGS: Record<AnswerMode, ModeSettings> = {
   size: { kind: 'size' },
   solve: { kind: 'solve' },
   spoken: { kind: 'spoken' },
+  staked: { kind: 'staked' },
   steer: { kind: 'steer' },
   tap: { kind: 'tap' },
   typed: { kind: 'typed' },
@@ -604,7 +621,11 @@ export const roundContentSchema = z.discriminatedUnion('kind', [
      * playing every catalogue deals a score cue beside a chart single.
      */
     asksForAFilm: z.boolean(),
-    /** Choice mode only, and shuffled per round. */
+    /**
+     * Choice mode, and shuffled per round. In a `staked` round, only what the
+     * reader's stake took — the duo's two, the square's four, none for cash or
+     * no stake — until the reveal hands every screen the four.
+     */
     choices: z.array(trackIdentitySchema),
     /**
      * What of the clip sounds, public because it is the rule of the round
@@ -761,7 +782,11 @@ export const roundContentSchema = z.discriminatedUnion('kind', [
     yourSheet: z.array(petitBacAnswerSchema).nullable()
   }),
   z.object({
-    /** Choice mode only, and shuffled per round; each candidate in every screen's language. */
+    /**
+     * Choice mode, and shuffled per round; each candidate in every screen's
+     * language. In a `staked` round, only what the reader's stake took, as the
+     * blind test's.
+     */
     choices: z.array(localizedTextSchema),
     kind: z.literal('quiz'),
     prompt: questionPromptSchema,
@@ -1110,6 +1135,12 @@ export const roundViewSchema = z.object({
   openedWithPlayerIds: z.array(playerIdSchema).nullable(),
   /** Empty until the reveal, then what everyone said and whether it was right. */
   revealedAnswers: z.array(revealedAnswerSchema),
+  /**
+   * What each seat of a `staked` round took, in the order they took it, and
+   * empty in every other mode. Public as it is taken: it names no candidate,
+   * and a table seeing who dared cash is half the fun.
+   */
+  stakes: z.array(z.object({ playerId: playerIdSchema, stake: stakeSchema })),
   /**
    * Server time the round opens on — the first note, or the question appearing.
    * Every client schedules against its own clock offset, which is what lands the

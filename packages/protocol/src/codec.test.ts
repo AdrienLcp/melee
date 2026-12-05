@@ -30,6 +30,7 @@ const runningRound = {
   lockedOutPlayerIds: [],
   openedWithPlayerIds: null,
   revealedAnswers: [],
+  stakes: [],
   startsAt: 1_700_000_000_000
 }
 

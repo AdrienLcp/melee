@@ -13,6 +13,16 @@ const SERVED_MODES = [
   'typed'
 ] as const satisfies readonly AnswerMode[]
 
+/**
+ * The blind test and the quiz add a fourth: each seat takes two candidates,
+ * four or none, and is paid less the more help it took. Five clues keeps the
+ * three, because its ladder already pays the seat that dares early.
+ */
+const SERVED_OR_STAKED = [
+  ...SERVED_MODES,
+  'staked'
+] as const satisfies readonly AnswerMode[]
+
 const BUZZER_ONLY = ['buzzer'] as const satisfies readonly AnswerMode[]
 
 /**
@@ -162,7 +172,7 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
     case 'blindtest':
     case 'quiz':
       return {
-        answerModes: SERVED_MODES,
+        answerModes: SERVED_OR_STAKED,
         makesSound: true,
         paysTheClock: true,
         playsAloud: true,

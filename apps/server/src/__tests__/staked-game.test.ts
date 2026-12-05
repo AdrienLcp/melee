@@ -1,0 +1,286 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { DEFAULT_QUIZ_SETTINGS } from '@melee/protocol/game'
+import {
+  DEFAULT_MODE_SETTINGS,
+  DEFAULT_ROOM_SETTINGS,
+  type RoomSettings,
+  type Stake
+} from '@melee/protocol/room'
+import { POINT, POINTS_PER_HALF } from '@melee/protocol/scoring'
+import type { PlayerServerMessage } from '@melee/protocol/server-message'
+
+import { startRoomHarness } from './node-room-harness'
+import {
+  basePointsFor,
+  errorsIn,
+  FAST_GAME,
+  hostContent,
+  hostQuestion,
+  hostView,
+  type Peer,
+  playerView,
+  quizRound,
+  type RoomHarness,
+  waitFor
+} from './room-harness'
+
+vi.mock('@/infrastructure/questions/question-bank', async () => {
+  const { questionBankStub } = await import('./room-harness')
+
+  return questionBankStub()
+})
+
+vi.mock('@/infrastructure/music/deezer-client', async () => {
+  const { deezerClientStub } = await import('./room-harness')
+
+  return deezerClientStub()
+})
+
+const STAKED_QUIZ: RoomSettings = {
+  ...DEFAULT_ROOM_SETTINGS,
+  countdownMs: 20,
+  game: { ...DEFAULT_QUIZ_SETTINGS, roundDurationMs: 5_000 },
+  mode: DEFAULT_MODE_SETTINGS.staked,
+  roundCount: 3
+}
+
+const STAKED_BLINDTEST: RoomSettings = {
+  ...FAST_GAME,
+  mode: DEFAULT_MODE_SETTINGS.staked
+}
+
+const transcriptOf = (peer: { frames: { raw: string }[] }): string =>
+  peer.frames.map(({ raw }) => raw).join('')
+
+/** A quoted string as it stands in a frame, so `Une` is not found inside `Lune`. */
+const quoted = (text: string) => JSON.stringify(text)
+
+const roundIdOf = (seat: Peer<PlayerServerMessage>) =>
+  playerView(seat)?.round?.id ?? ''
+
+describe('a staked round', () => {
+  let harness: RoomHarness
+
+  beforeEach(async () => {
+    harness = await startRoomHarness()
+  })
+
+  afterEach(async () => {
+    await harness.stop()
+  })
+
+  const roundInPlay = async (settings: RoomSettings, nicknames: string[]) => {
+    const { code, host, hostToken } = await harness.openRoom(settings)
+    const seats: Peer<PlayerServerMessage>[] = []
+
+    for (const nickname of nicknames) {
+      seats.push(await harness.seat({ code, nickname }))
+    }
+
+    host.send({ type: 'host.startRound' })
+    await waitFor(
+      () => seats.every((seat) => playerView(seat)?.phase === 'playing'),
+      'the round to open'
+    )
+
+    return { code, host, hostToken, seats }
+  }
+
+  const stakeAndWait = async (seat: Peer<PlayerServerMessage>, stake: Stake) => {
+    const youId = playerView(seat)?.youId
+
+    seat.send({ roundId: roundIdOf(seat), stake, type: 'player.stake' })
+    await waitFor(
+      () =>
+        playerView(seat)?.round?.stakes.some(
+          ({ playerId }) => playerId === youId
+        ) === true,
+      'the stake to land'
+    )
+  }
+
+  it('[staked] pays a right duo, square and cash answer by the table, the top step to cash alone', async () => {
+    const { host, seats } = await roundInPlay(STAKED_QUIZ, [
+      'Zoe',
+      'Max',
+      'Ada'
+    ])
+    const [zoe, max, ada] = seats as [
+      Peer<PlayerServerMessage>,
+      Peer<PlayerServerMessage>,
+      Peer<PlayerServerMessage>
+    ]
+    const answer = hostQuestion(host)?.answer.en ?? ''
+
+    await stakeAndWait(zoe, 'duo')
+    await stakeAndWait(max, 'square')
+    await stakeAndWait(ada, 'cash')
+
+    const rightAmong = (seat: Peer<PlayerServerMessage>) =>
+      quizRound(playerView(seat))?.choices.findIndex(
+        ({ en }) => en === answer
+      ) ?? -1
+
+    zoe.send({
+      answer: { choiceIndex: rightAmong(zoe), kind: 'choice' },
+      roundId: roundIdOf(zoe),
+      type: 'player.answer'
+    })
+    max.send({
+      answer: { choiceIndex: rightAmong(max), kind: 'choice' },
+      roundId: roundIdOf(max),
+      type: 'player.answer'
+    })
+    ada.send({
+      answer: { guess: answer, kind: 'typed' },
+      roundId: roundIdOf(ada),
+      type: 'player.answer'
+    })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const view = hostView(host)
+    const paidTo = (seat: Peer<PlayerServerMessage>) =>
+      basePointsFor({ playerId: playerView(seat)?.youId ?? null, view }) ?? 0
+    const isPerfect = (seat: Peer<PlayerServerMessage>) =>
+      view?.round?.awards.find(
+        ({ playerId }) => playerId === playerView(seat)?.youId
+      )?.isPerfect
+
+    // One point of rounding apart at most: the share cuts the clock's half and the answer's.
+    expect(Math.abs(paidTo(zoe) - 36 * POINT)).toBeLessThanOrEqual(1)
+    expect(Math.abs(paidTo(max) - 54 * POINT)).toBeLessThanOrEqual(1)
+    expect(paidTo(ada)).toBe(90 * POINT)
+    expect([isPerfect(zoe), isPerfect(max), isPerfect(ada)]).toEqual([
+      false,
+      false,
+      true
+    ])
+  })
+
+  it('[staked] gives a cash line one try, banking the half it holds', async () => {
+    const { host, seats } = await roundInPlay(STAKED_BLINDTEST, ['Zoe', 'Max'])
+    const [zoe] = seats as [Peer<PlayerServerMessage>]
+    const title = hostContent(host)?.track?.title ?? ''
+
+    await stakeAndWait(zoe, 'cash')
+    zoe.send({
+      answer: { guess: title, kind: 'typed' },
+      roundId: roundIdOf(zoe),
+      type: 'player.answer'
+    })
+    zoe.send({
+      answer: { guess: hostContent(host)?.track?.artist ?? '', kind: 'typed' },
+      roundId: roundIdOf(zoe),
+      type: 'player.answer'
+    })
+    await waitFor(
+      () => errorsIn(zoe).length === 1,
+      'the second line to be refused'
+    )
+    expect(errorsIn(zoe)[0]?.code).toBe('already_buzzed')
+
+    host.send({ roundId: roundIdOf(zoe), type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const award = hostView(host)?.round?.awards.find(
+      ({ playerId }) => playerId === playerView(zoe)?.youId
+    )
+
+    // A half is never perfect, so it keeps nine tenths and never races.
+    expect(award?.points).toBe(POINTS_PER_HALF * 0.9)
+    expect(award?.speedBonus).toBe(0)
+  })
+
+  it('[staked] refuses a second stake, and an answer the stake does not allow', async () => {
+    const { seats } = await roundInPlay(STAKED_QUIZ, ['Zoe', 'Max'])
+    const [zoe, max] = seats as [
+      Peer<PlayerServerMessage>,
+      Peer<PlayerServerMessage>
+    ]
+
+    max.send({
+      answer: { choiceIndex: 0, kind: 'choice' },
+      roundId: roundIdOf(max),
+      type: 'player.answer'
+    })
+    await stakeAndWait(zoe, 'cash')
+    zoe.send({ roundId: roundIdOf(zoe), stake: 'square', type: 'player.stake' })
+    zoe.send({
+      answer: { choiceIndex: 0, kind: 'choice' },
+      roundId: roundIdOf(zoe),
+      type: 'player.answer'
+    })
+    await waitFor(() => errorsIn(zoe).length === 2, 'both to be refused')
+    await waitFor(() => errorsIn(max).length === 1, 'the blind pick refused')
+
+    expect(errorsIn(zoe).map(({ code }) => code)).toEqual([
+      'already_buzzed',
+      'invalid_message'
+    ])
+    expect(errorsIn(max)[0]?.code).toBe('invalid_message')
+    expect(
+      playerView(zoe)?.round?.stakes.map(({ stake }) => stake)
+    ).toEqual(['cash'])
+  })
+
+  it('[staked] refuses a stake in a round that is not staked', async () => {
+    const { seats } = await roundInPlay(
+      { ...STAKED_QUIZ, mode: DEFAULT_MODE_SETTINGS.choice },
+      ['Zoe']
+    )
+    const [zoe] = seats as [Peer<PlayerServerMessage>]
+
+    zoe.send({ roundId: roundIdOf(zoe), stake: 'duo', type: 'player.stake' })
+    await waitFor(() => errorsIn(zoe).length === 1, 'the stake refused')
+
+    expect(errorsIn(zoe)[0]?.code).toBe('invalid_message')
+  })
+
+  it('[staked] sends a seat its stake’s candidates alone, and every screen the four at the reveal', async () => {
+    const { host, seats } = await roundInPlay(STAKED_QUIZ, [
+      'Zoe',
+      'Max',
+      'Ada'
+    ])
+    const [zoe, max, ada] = seats as [
+      Peer<PlayerServerMessage>,
+      Peer<PlayerServerMessage>,
+      Peer<PlayerServerMessage>
+    ]
+    const question = hostQuestion(host)
+    const candidates = [question?.answer, ...(question?.decoys ?? [])].map(
+      (text) => text?.en ?? ''
+    )
+
+    // An unseated console holds the four from the start, as it holds the answer.
+    expect(quizRound(hostView(host))?.choices).toHaveLength(4)
+    expect(quizRound(playerView(zoe))?.choices).toEqual([])
+
+    await stakeAndWait(zoe, 'cash')
+    await stakeAndWait(max, 'duo')
+    await stakeAndWait(ada, 'square')
+
+    const duo = quizRound(playerView(max))?.choices.map(({ en }) => en) ?? []
+
+    expect(duo).toHaveLength(2)
+    expect(duo).toContain(question?.answer.en)
+    expect(quizRound(playerView(ada))?.choices).toHaveLength(4)
+
+    for (const candidate of candidates) {
+      expect(transcriptOf(zoe)).not.toContain(quoted(candidate))
+    }
+
+    for (const candidate of candidates.filter((one) => !duo.includes(one))) {
+      expect(transcriptOf(max)).not.toContain(quoted(candidate))
+    }
+
+    host.send({ roundId: roundIdOf(zoe), type: 'host.reveal' })
+    await waitFor(
+      () => playerView(zoe)?.phase === 'revealed',
+      'the reveal on the cash seat'
+    )
+
+    expect(quizRound(playerView(zoe))?.choices).toHaveLength(4)
+  })
+})

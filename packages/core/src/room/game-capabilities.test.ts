@@ -25,8 +25,16 @@ describe('answerModesFor', () => {
     expect(answerModesFor(DEFAULT_GAME_SETTINGS.blindtest)).toEqual([
       'buzzer',
       'choice',
-      'typed'
+      'typed',
+      'staked'
     ])
+  })
+
+  it('[game-capabilities] offers the stakes to the blind test and the quiz, never to five clues', () => {
+    expect(answerModesFor(DEFAULT_GAME_SETTINGS.quiz)).toContain('staked')
+    expect(answerModesFor(DEFAULT_GAME_SETTINGS.fiveclues)).not.toContain(
+      'staked'
+    )
   })
 
   // A game offering nothing is a lobby whose start button opens a round the
@@ -67,7 +75,8 @@ describe('answerModesFor', () => {
       'solve',
       'size',
       'steer',
-      'flip'
+      'flip',
+      'staked'
     ])
   })
 })

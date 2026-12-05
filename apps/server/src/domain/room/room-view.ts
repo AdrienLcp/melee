@@ -95,6 +95,8 @@ export const toHostView = ({
       isWallConnected: walls.length > 0,
       now,
       room,
+      // A console playing no seat holds every candidate, as it holds the answer.
+      seesEveryCandidate: playingSeatId === null,
       youId: seatId
     }),
     challengeHand: (room.challengeHand ?? []).map(({ labels }) => labels),
@@ -146,6 +148,7 @@ export const toWallView = ({
     isWallConnected: true,
     now,
     room,
+    seesEveryCandidate: false,
     youId: null
   }),
   currentContent:
@@ -394,7 +397,14 @@ export const toPlayerView = ({
   room: Room
   youId: PlayerId
 }): PlayerRoomView => ({
-  ...toBaseView({ isHostConnected, isWallConnected, now, room, youId }),
+  ...toBaseView({
+    isHostConnected,
+    isWallConnected,
+    now,
+    room,
+    seesEveryCandidate: false,
+    youId
+  }),
   youId
 })
 
@@ -403,6 +413,7 @@ const toBaseView = ({
   isWallConnected,
   now,
   room,
+  seesEveryCandidate,
   youId
 }: {
   isHostConnected: boolean
@@ -410,6 +421,8 @@ const toBaseView = ({
   /** The time the frame carrying this view is stamped with. */
   now: number
   room: Room
+  /** Whether the reader holds a `staked` round's four before the reveal, whatever it staked. */
+  seesEveryCandidate: boolean
   youId: PlayerId | null
 }) => ({
   code: room.code,
@@ -428,7 +441,13 @@ const toBaseView = ({
   round:
     room.round === null
       ? null
-      : toRoundView({ now, room, round: room.round, youId }),
+      : toRoundView({
+          now,
+          room,
+          round: room.round,
+          seesEveryCandidate,
+          youId
+        }),
   roundElapsedMs: room.round === null ? 0 : elapsedRoundMs(room.round, now),
   settings: room.settings,
   teams: toTeamViews(room),
@@ -496,11 +515,13 @@ const toRoundView = ({
   now,
   room,
   round,
+  seesEveryCandidate,
   youId
 }: {
   now: number
   room: Room
   round: Round
+  seesEveryCandidate: boolean
   youId: PlayerId | null
 }): RoundView => ({
   activeBuzz:
@@ -518,7 +539,7 @@ const toRoundView = ({
     playerId
   })),
   awards: round.awards,
-  content: toContentView({ now, room, round, youId }),
+  content: toContentView({ now, room, round, seesEveryCandidate, youId }),
   duel: round.duel,
   durationMs: round.durationMs,
   id: round.id,
@@ -543,8 +564,41 @@ const toRoundView = ({
         said: saidBy(attempts)
       }))
     : [],
+  stakes: [...round.stakes].map(([playerId, stake]) => ({ playerId, stake })),
   startsAt: round.startsAt
 })
+
+/**
+ * The candidates a reader holds. A `staked` round hands each seat only what
+ * its stake took — the duo's two, the square's four, none for cash or before
+ * a stake — and the wall none, since a cash seat reads the wall; the reveal
+ * hands every screen the four, so a pick prints in each one's language.
+ */
+const candidatesSeenBy = <T>({
+  choices,
+  round,
+  seesEveryCandidate,
+  youId
+}: {
+  choices: T[]
+  round: Round
+  seesEveryCandidate: boolean
+  youId: PlayerId | null
+}): T[] => {
+  if (round.mode.kind !== 'staked' || round.revealed || seesEveryCandidate) {
+    return choices
+  }
+
+  const stake = youId === null ? undefined : round.stakes.get(youId)
+
+  if (stake === 'square') {
+    return choices
+  }
+
+  return stake === 'duo'
+    ? round.duoChoiceIndexes.flatMap((index) => choices[index] ?? [])
+    : []
+}
 
 /**
  * What they got, or their last miss when they got nothing — a name on the
@@ -604,11 +658,13 @@ const toContentView = ({
   now,
   room,
   round,
+  seesEveryCandidate,
   youId
 }: {
   now: number
   room: Room
   round: Round
+  seesEveryCandidate: boolean
   youId: PlayerId | null
 }): RoundContent => {
   const content = round.content
@@ -654,7 +710,12 @@ const toContentView = ({
       content.question
 
     return {
-      choices: content.choices,
+      choices: candidatesSeenBy({
+        choices: content.choices,
+        round,
+        seesEveryCandidate,
+        youId
+      }),
       kind: 'quiz',
       prompt: { category, flag, id, prompt, rebus, silhouette },
       revealedQuestion: round.revealed ? { answer, note } : null
@@ -877,7 +938,12 @@ const toContentView = ({
 
   return {
     asksForAFilm: content.track.film !== null,
-    choices: content.choices,
+    choices: candidatesSeenBy({
+      choices: content.choices,
+      round,
+      seesEveryCandidate,
+      youId
+    }),
     clip: content.clip,
     kind: 'blindtest',
     revealedTrack: round.revealed ? toTrackIdentity(content.track) : null

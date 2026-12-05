@@ -34,7 +34,7 @@ export const GAME_NOTES = {
   blacksquare:
     'Hides three to nine answers of a broad theme behind a grid, beside one black word that costs whoever lands on it the round; the less obvious answers pay more.',
   blindtest:
-    'A clip plays on the room’s speaker and the players name the title and the artist — or the film, on a film score. Each entry picks its source: genre charts, decades and film scores side by side, a free search or a Deezer playlist.',
+    'A clip plays on the room’s speaker and the players name the title and the artist — or the film, on a film score. Each entry picks its source: genre charts, decades and film scores side by side, a free search or a Deezer playlist. Answered on four candidates, typed, on the buzzer, or staked — each player choosing two candidates, four or none, a right answer paid 40, 60 or 100 — which the host sets in the room.',
   buzzer:
     'A bare race for the floor with no content of its own: the host brings the question — a charade, a quiz on paper — and judges the answer.',
   challenge:
@@ -65,7 +65,7 @@ export const GAME_NOTES = {
     'Deals a letter and a sheet of categories everyone fills on their own screen, then the room votes on what counts; a word nobody else wrote pays double.',
   puzzles:
     'Three puzzle boards a round, easy to hard, the same for every player, each solved on their own screen; a cleared board pays its share of the round, and at the bell the board in hand pays by how much of its way was covered.',
-  quiz: 'Questions from banks bundled in French, English and European Portuguese, by subject and difficulty, plus rubrics: flags, emoji rebuses, capitals, country outlines and questions a child can answer.',
+  quiz: 'Questions from banks bundled in French, English and European Portuguese, by subject and difficulty, plus rubrics: flags, emoji rebuses, capitals, country outlines and questions a child can answer. Answered like the blind test: four candidates, typed, the buzzer, or staked on two, four or none.',
   reflex:
     'A race against a screen about to change colour; a press before it changes is a false start and costs the round.',
   rush: 'A pot climbs on every screen and each player takes it with one press, paid what it held; whoever is still in when it bursts gets nothing, and so does the last player left in once every other has taken.',
