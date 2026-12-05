@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
+import type { OneStrokeBoard } from '@melee/protocol/one-stroke'
 import type { PipesBoard } from '@melee/protocol/pipes'
 import type { TilingBoard } from '@melee/protocol/tiling'
 
-import { boardsAlong, PIPES_KIT, TILING_KIT } from './puzzle-kits'
+import {
+  boardsAlong,
+  ONE_STROKE_KIT,
+  PIPES_KIT,
+  TILING_KIT
+} from './puzzle-kits'
 
 const DEALT: PipesBoard = {
   size: 3,
@@ -65,6 +71,36 @@ describe('puzzle kits', () => {
         : boardsAlong({ board: played, kit: TILING_KIT, way: undoing }).at(-1)
 
     expect(played?.pieces[0]?.at).toBeNull()
+    expect(back).toEqual(start)
+  })
+
+  it('[puzzles] sends a one-stroke board back to where it was taken, the lines rubbed out redrawn', () => {
+    const start: OneStrokeBoard = {
+      lines: [
+        [0, 1],
+        [1, 2],
+        [1, 4],
+        [2, 4]
+      ],
+      size: 3,
+      stroke: [0, 1, 2]
+    }
+    const moves = [{ to: null }, { to: 4 }, { to: 2 }]
+    const played = boardsAlong({
+      board: start,
+      kit: ONE_STROKE_KIT,
+      way: moves
+    }).at(-1)
+    const undoing = ONE_STROKE_KIT.undoing({ moves, start })
+    const back =
+      played === undefined
+        ? undefined
+        : boardsAlong({ board: played, kit: ONE_STROKE_KIT, way: undoing }).at(
+            -1
+          )
+
+    expect(played?.stroke).toEqual([0, 1, 4, 2])
+    expect(undoing).toEqual([{ to: null }, { to: null }, { to: 2 }])
     expect(back).toEqual(start)
   })
 })

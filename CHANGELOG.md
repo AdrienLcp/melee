@@ -8,6 +8,20 @@ one part.
 
 ### Features
 
+- `[Shared]` **Casse-tête deals one stroke.** The fourth puzzle of the card:
+  a figure of grey lines between dots, drawn over in red without going over
+  a line twice. A press sets the pen down, a drag draws from dot to dot, and
+  going back along the last line rubs it out; a press elsewhere moves a pen
+  that has drawn nothing yet. Figures of 9, 15 and 24 lines on lattices of
+  3, 4 and 5 dots, two odd dots each so the start matters, never two
+  diagonals crossing between dots. A board in hand at the bell is paid by
+  the moves left to finish, a stroke into a dead end counting its way back.
+  Protocol 90: `puzzles.draw`.
+
+- `[Game]` **The console's puzzle picker folds to two by two** when four
+  labels no longer fit on one row, and the Portuguese bricks are _Tijolos_,
+  no longer named like the pieces.
+
 - `[Shared]` **Casse-tête deals tiling.** The third puzzle of the card: a
   shape cut into the board and the pieces that fill it in a tray under it.
   A piece is dragged into the shape and lands on the nearest cells, sending

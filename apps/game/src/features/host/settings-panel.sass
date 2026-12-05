@@ -21,6 +21,8 @@
     //   cities, so a row, two by two or a column, swept by `strip-rows`
     //   the estimate's topics 560, in French — five of them, so a row of five
     //   or a column, since no other column count fills every row
+    //   the puzzles 415, in French, four of them, so a row, two by two
+    //   (the widest, 139, twice) or a column
     //
     // All of them measured with the labels at their **ceiling**: a label is
     // sized against the viewport and these against the container, so a strip in
@@ -44,6 +46,11 @@
 
     .estimate-topics
       @include strip.stacks-below(36rem)
+
+    .puzzle-kinds
+      @include strip.stacks-below(26rem)
+      @include strip.tiles-below(26rem, 2)
+      @include strip.tiles-below(19rem, 1)
 
     .five-clues-subjects
       @include strip.stacks-below(69rem)

@@ -25,6 +25,7 @@ import { longestWordGuessSchema } from './longest-word'
 import { calculationSchema } from './make-number'
 import { stickMoveSchema } from './matchsticks'
 import { wordGuessSchema } from './mystery-word'
+import { oneStrokeMoveSchema } from './one-stroke'
 import { pairsCardIndexSchema } from './pairs-brawl'
 import { petitBacAnswerSchema, petitBacCategoryIndexSchema } from './petit-bac'
 import { pipesMoveSchema } from './pipes'
@@ -514,6 +515,18 @@ export const placePuzzleMessageSchema = z.object({
   move: tilingMoveSchema,
   roundId: roundIdSchema,
   type: z.literal('puzzles.place')
+})
+
+/**
+ * One move on a one-stroke board: which of the round's boards the screen was
+ * on, and the dot the pen went to, or `null` for the last line rubbed out.
+ * Checked and applied as a slide is.
+ */
+export const drawPuzzleMessageSchema = z.object({
+  board: puzzleBoardIndexSchema,
+  move: oneStrokeMoveSchema,
+  roundId: roundIdSchema,
+  type: z.literal('puzzles.draw')
 })
 
 /**
@@ -1062,6 +1075,7 @@ export const playerClientMessageSchema = z.discriminatedUnion('type', [
   slidePuzzleMessageSchema,
   turnPuzzleMessageSchema,
   placePuzzleMessageSchema,
+  drawPuzzleMessageSchema,
   turnTrailsMessageSchema,
   flipPairsMessageSchema
 ])
@@ -1100,6 +1114,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   slidePuzzleMessageSchema,
   turnPuzzleMessageSchema,
   placePuzzleMessageSchema,
+  drawPuzzleMessageSchema,
   turnTrailsMessageSchema,
   flipPairsMessageSchema,
   updateSettingsMessageSchema,
@@ -1234,6 +1249,7 @@ export const FLOOR_MESSAGE_TYPES = new Set<ClientMessageType>([
   'puzzles.slide',
   'puzzles.turn',
   'puzzles.place',
+  'puzzles.draw',
   'trails.turn',
   'pairsbrawl.flip'
 ])

@@ -2603,6 +2603,7 @@ export const EN_DICTIONARY = defineDictionary({
       '{count:number} of {total:number} have finished. The bell rings for the others.',
     kinds: {
       label: 'Which puzzles',
+      oneStroke: 'One stroke',
       pipes: 'Pipes',
       slidingBlocks: 'Bricks',
       tiling: 'Pieces'
@@ -2623,6 +2624,8 @@ export const EN_DICTIONARY = defineDictionary({
     restart: 'Start this board again',
     rowBrick: 'Lying brick, row {row:number}, column {column:number}',
     rules: {
+      oneStroke:
+        'Go over every grey line without going over one twice: slide from dot to dot. Go back to rub out.',
       pipes:
         'Press a pipe to turn it, until the water from the red disc fills them all.',
       slidingBlocks:
@@ -2638,7 +2641,12 @@ export const EN_DICTIONARY = defineDictionary({
       later: 'Board {number:number} to come',
       now: 'Board {number:number} in hand'
     },
+    strokeDot: 'Dot, row {row:number}, column {column:number}',
+    strokeDotPen: 'The pen, row {row:number}, column {column:number}',
+    strokeDotSpent: 'Finished dot, row {row:number}, column {column:number}',
     tableRules: {
+      oneStroke:
+        'Three boards, each on its own screen: draw the figure in one stroke.',
       pipes:
         'Three boards, each on its own screen: turn the pipes until the water fills them all.',
       slidingBlocks:

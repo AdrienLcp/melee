@@ -2,6 +2,7 @@ import type React from 'react'
 import { useRef } from 'react'
 
 import type { PlayerId } from '@melee/protocol/identifiers'
+import type { OneStrokeBoard as OneStrokeBoardShape } from '@melee/protocol/one-stroke'
 import type { PipesBoard as PipesBoardShape } from '@melee/protocol/pipes'
 import {
   PUZZLE_BOARD_COUNT,
@@ -14,6 +15,7 @@ import type { TilingBoard as TilingBoardShape } from '@melee/protocol/tiling'
 
 import { PuzzleSteps } from '@/features/player/puzzle-steps'
 import { puzzlesContent } from '@/helpers/round-content'
+import { OneStrokeBoard } from '@/presentation/components/one-stroke-board'
 import { Pawn } from '@/presentation/components/pawn'
 import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
@@ -25,6 +27,7 @@ import './puzzles-table.sass'
 
 /** A puzzle's rule as the room reads it, the whole table at once. */
 const TABLE_RULE_KEYS = {
+  oneStroke: 'puzzles.tableRules.oneStroke',
   pipes: 'puzzles.tableRules.pipes',
   slidingBlocks: 'puzzles.tableRules.slidingBlocks',
   tiling: 'puzzles.tableRules.tiling'
@@ -32,6 +35,7 @@ const TABLE_RULE_KEYS = {
 
 type DuelBoard = {
   board:
+    | { board: OneStrokeBoardShape; puzzle: 'oneStroke' }
     | { board: PipesBoardShape; puzzle: 'pipes' }
     | { board: SlidingBoardShape; puzzle: 'slidingBlocks' }
     | { board: TilingBoardShape; puzzle: 'tiling' }
@@ -42,6 +46,15 @@ type DuelBoard = {
 /** A duel's two boards, each told which puzzle it is; `null` when everyone plays. */
 const duelBoardsOf = (content: PuzzlesRoundContent): DuelBoard[] | null => {
   if (content.puzzle === 'tiling') {
+    return (
+      content.duelBoards?.map(({ board, playerId }) => ({
+        board: board === null ? null : { board, puzzle: content.puzzle },
+        playerId
+      })) ?? null
+    )
+  }
+
+  if (content.puzzle === 'oneStroke') {
     return (
       content.duelBoards?.map(({ board, playerId }) => ({
         board: board === null ? null : { board, puzzle: content.puzzle },
@@ -149,6 +162,9 @@ export const PuzzlesTable: React.FC<PuzzlesTableProps> = ({
                 <div className='duel-board'>
                   {board?.puzzle === 'pipes' && (
                     <PipesBoard aria-label={label} board={board.board} />
+                  )}
+                  {board?.puzzle === 'oneStroke' && (
+                    <OneStrokeBoard aria-label={label} board={board.board} />
                   )}
                   {board?.puzzle === 'tiling' && (
                     <TilingBoard aria-label={label} board={board.board} />

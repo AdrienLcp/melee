@@ -15,6 +15,8 @@ import type {
   SlidingMove
 } from '@melee/protocol/sliding-blocks'
 
+import { ONE_STROKE_LAYOUTS } from '@melee/core/puzzles/one-stroke/deal'
+import { shortestStrokeWay } from '@melee/core/puzzles/one-stroke/solver'
 import { PIPES_SIZES } from '@melee/core/puzzles/pipes/deal'
 import { shortestPipesWay } from '@melee/core/puzzles/pipes/solver'
 import { shortestWay } from '@melee/core/puzzles/sliding-blocks/solver'
@@ -498,6 +500,94 @@ describe('tiling, the third puzzle', () => {
     })
     expect(tilingOf(hostView(host))?.replay?.way.length).toBe(
       TILING_LAYOUTS.hard.pieces
+    )
+  })
+})
+
+const oneStrokeOf = (
+  view: { round: { content: RoundContent } | null } | null
+): Extract<PuzzlesContent, { puzzle: 'oneStroke' }> | null => {
+  const content = puzzlesOf(view)
+
+  return content?.puzzle === 'oneStroke' ? content : null
+}
+
+const ONE_STROKE_GAME: RoomSettings = {
+  ...PUZZLES_GAME,
+  game: { ...DEFAULT_PUZZLES_SETTINGS, puzzles: ['oneStroke'] }
+}
+
+describe('one stroke, the fourth puzzle', () => {
+  it('[puzzles] deals one-stroke figures and clears one by drawing every line', async () => {
+    const { host, roundId, seatAt } = await openPuzzles(
+      ['Alice'],
+      ONE_STROKE_GAME
+    )
+    const alice = seatAt(0)
+    const board = oneStrokeOf(playerView(alice))?.you?.board ?? null
+    const way = board === null ? null : shortestStrokeWay(board)
+
+    expect(board?.lines).toHaveLength(ONE_STROKE_LAYOUTS.easy.lines)
+    expect(board?.stroke).toEqual([])
+    expect(oneStrokeOf(hostView(host))?.you).toBeNull()
+
+    for (const move of way ?? []) {
+      alice.send({ board: 0, move, roundId, type: 'puzzles.draw' })
+    }
+
+    await waitFor(
+      () => oneStrokeOf(playerView(alice))?.you?.cleared === 1,
+      'the medium board'
+    )
+
+    expect(oneStrokeOf(playerView(alice))?.you?.board?.lines).toHaveLength(
+      ONE_STROKE_LAYOUTS.medium.lines
+    )
+  })
+
+  it('[puzzles] refuses a slide on a one-stroke board, and a line the figure does not have', async () => {
+    const { roundId, seatAt } = await openPuzzles(['Alice'], ONE_STROKE_GAME)
+    const alice = seatAt(0)
+    const dealt = oneStrokeOf(playerView(alice))?.you?.board
+
+    alice.send({ board: 0, move: { tile: 0 }, roundId, type: 'puzzles.turn' })
+    alice.send({ board: 0, move: { to: null }, roundId, type: 'puzzles.draw' })
+
+    await waitFor(() => errorsIn(alice).length >= 2, 'the refusals')
+
+    expect(errorsIn(alice).map(({ code }) => code)).toEqual([
+      'illegal_move',
+      'illegal_move'
+    ])
+    expect(oneStrokeOf(playerView(alice))?.you?.board).toEqual(dealt)
+  })
+
+  it('[puzzles] pays a one-stroke board in hand by the lines drawn on the way', async () => {
+    const { host, roundId, seatAt } = await openPuzzles(
+      ['Alice'],
+      ONE_STROKE_GAME
+    )
+    const alice = seatAt(0)
+    const board = oneStrokeOf(playerView(alice))?.you?.board ?? null
+    const [pen, line] = (board === null ? null : shortestStrokeWay(board)) ?? []
+
+    for (const move of [pen, line]) {
+      if (move !== undefined) {
+        alice.send({ board: 0, move, roundId, type: 'puzzles.draw' })
+      }
+    }
+
+    await sleep(50)
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    expect(hostView(host)?.round?.awards[0]?.verdict).toEqual({
+      cleared: 0,
+      covered: 2 / (ONE_STROKE_LAYOUTS.easy.lines + 1),
+      kind: 'boards'
+    })
+    expect(oneStrokeOf(hostView(host))?.replay?.way.length).toBe(
+      ONE_STROKE_LAYOUTS.hard.lines + 1
     )
   })
 })

@@ -1,8 +1,8 @@
 # 81 — Puzzles
 
 **In progress** — planned 02/12/2026, cut into four steps 04/12/2026.
-Steps 1 to 3 done 04/12/2026: Casse-tête plays on staging. Step 4's pipes
-done 05/12/2026; tiling is next.
+Steps 1 to 3 done 04/12/2026: Casse-tête plays on staging. Step 4's pipes,
+tiling and one stroke done 05/12/2026; links is next.
 
 _Casse-tête_: solo puzzles everyone solves on their own screen, the same for
 all, the fastest paid most. Asked by Adrien on 02/12/2026 — sliding blocks
@@ -191,6 +191,32 @@ puzzle is what names the shape they share.
    drag, clear, the next board dealt); the wall checked at 24 seats, the
    reveal's replay in both palettes. **Not driven**: the keyboard (Enter,
    the arrows, R) and a duel, which reuse the same pieces.
+   **One stroke done 05/12/2026.** A board is a lattice of 3 to 5 dots a
+   side, the figure's lines between neighbouring dots (diagonals included)
+   sorted so their order is not the way, and the stroke drawn so far as the
+   dots it went through (`@melee/protocol/one-stroke`, rules in
+   `core/puzzles/one-stroke/`). A move takes the pen to a dot — set down on
+   an empty board, drawn along an unused line otherwise — or, `null`, rubs
+   the last line out. The way is measured honestly over every solution, so
+   no deal needs to be unique: the longest start of the stroke from which
+   the rest still draws in one go (Euler's rule on the lines left) is kept,
+   and the distance is the lines rubbed back to it plus the dots after it;
+   the pen counts, so an empty board is one more than its lines. A deal is a
+   random walk that never reuses a line nor crosses a diagonal between dots
+   — the walk is its solution — kept when it ends away from its start (two
+   odd dots, so the start is the first choice that matters) and holds 2, 4
+   or 7 crossroads; 9, 15 and 24 lines on lattices of 3, 4 and 5, every deal
+   under 2 ms. The move is `puzzles.draw` (protocol 90). On screen
+   `OneStrokeBoard` draws the figure on the tray's socket: grey grooves, red
+   ink run along a line from the dot it was drawn from and run back out when
+   rubbed; a press sets the pen, a drag draws dot to dot with a band pulled
+   from the pen, going back along the last line rubs it, a press elsewhere
+   moves a pen that has drawn nothing (the seat's kit now takes several
+   moves at once, `onMoves`). Played at phone width with a real pointer
+   (wrong start, moved pen, drag, rub, clear, the next board dealt); the
+   reveal's replay in both palettes. The console's puzzle picker, four
+   labels now, folds to two by two (`.puzzle-kinds`). **Not driven**: a duel
+   and the wall, which reuse the same pieces.
 
 ## How to tell it is done
 

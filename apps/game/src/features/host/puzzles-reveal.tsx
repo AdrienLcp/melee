@@ -1,6 +1,7 @@
 import type React from 'react'
 import { useEffect, useState } from 'react'
 
+import type { OneStrokeBoard as OneStrokeBoardShape } from '@melee/protocol/one-stroke'
 import type { PipesBoard as PipesBoardShape } from '@melee/protocol/pipes'
 import {
   PUZZLE_BOARD_COUNT,
@@ -13,6 +14,7 @@ import type { TilingBoard as TilingBoardShape } from '@melee/protocol/tiling'
 
 import {
   boardsAlong,
+  ONE_STROKE_KIT,
   PIPES_KIT,
   SLIDING_KIT,
   TILING_KIT
@@ -20,6 +22,7 @@ import {
 import { boardPaysOf, boardsVerdictOf } from '@/helpers/puzzle-pay'
 import { puzzlesContent } from '@/helpers/round-content'
 import { shownPoints } from '@/helpers/shown-points'
+import { OneStrokeBoard } from '@/presentation/components/one-stroke-board'
 import { Pawn } from '@/presentation/components/pawn'
 import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
@@ -39,6 +42,7 @@ const MOST_PAY_ROWS_FIGURED = 8
 
 /** How the replay counts its beats: a move, a tile, a piece. */
 const REPLAY_COUNT_KEYS = {
+  oneStroke: 'puzzles.replayCount',
   pipes: 'puzzles.replayTileCount',
   slidingBlocks: 'puzzles.replayCount',
   tiling: 'puzzles.replayPieceCount'
@@ -46,6 +50,7 @@ const REPLAY_COUNT_KEYS = {
 
 /** One beat of the replay: the board as it stands, the piece just moved lifted. */
 type ReplayStep =
+  | { board: OneStrokeBoardShape; lifted: number | null; puzzle: 'oneStroke' }
   | { board: PipesBoardShape; lifted: number | null; puzzle: 'pipes' }
   | { board: SlidingBoardShape; lifted: number | null; puzzle: 'slidingBlocks' }
   | { board: TilingBoardShape; lifted: number | null; puzzle: 'tiling' }
@@ -73,6 +78,18 @@ const replayStepsOf = (content: PuzzlesRoundContent): ReplayStep[] => {
             }
           ]
     })
+  }
+
+  if (content.puzzle === 'oneStroke' && content.replay !== null) {
+    const { board, way } = content.replay
+
+    return boardsAlong({ board, kit: ONE_STROKE_KIT, way }).map(
+      (shown, index) => ({
+        board: shown,
+        lifted: way[index - 1]?.to ?? null,
+        puzzle: 'oneStroke' as const
+      })
+    )
   }
 
   if (content.puzzle === 'tiling' && content.replay !== null) {
@@ -186,6 +203,14 @@ export const PuzzlesReveal: React.FC<PuzzlesRevealProps> = ({
           <div className='replay-board'>
             {shown.puzzle === 'pipes' && (
               <PipesBoard
+                aria-label={replayLabel}
+                board={shown.board}
+                isSolved={isOut}
+                lifted={shown.lifted}
+              />
+            )}
+            {shown.puzzle === 'oneStroke' && (
+              <OneStrokeBoard
                 aria-label={replayLabel}
                 board={shown.board}
                 isSolved={isOut}

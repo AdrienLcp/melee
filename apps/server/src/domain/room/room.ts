@@ -38,6 +38,7 @@ import type {
   SentMove
 } from '@melee/protocol/matchsticks'
 import type { MostLikelyLabels } from '@melee/protocol/most-likely'
+import type { OneStrokeBoard, OneStrokeMove } from '@melee/protocol/one-stroke'
 import type { PairsWave } from '@melee/protocol/pairs-brawl'
 import type {
   PetitBacCategory,
@@ -788,6 +789,7 @@ export type Round = {
     | PuzzlesRound<'slidingBlocks', SlidingBoard, SlidingMove>
     | PuzzlesRound<'pipes', PipesBoard, PipesMove>
     | PuzzlesRound<'tiling', TilingBoard, TilingMove>
+    | PuzzlesRound<'oneStroke', OneStrokeBoard, OneStrokeMove>
   /**
    * How long the open phase runs, stamped as the round opens so a host moving
    * the setting mid-round decides the next round rather than cutting this one

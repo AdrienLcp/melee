@@ -1,7 +1,11 @@
+import type { OneStrokeBoard, OneStrokeMove } from '@melee/protocol/one-stroke'
 import type { PipesBoard, PipesMove } from '@melee/protocol/pipes'
 import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
 import type { TilingBoard, TilingMove } from '@melee/protocol/tiling'
 
+import { isOneStrokeSolved, strokeMoved } from './one-stroke/board'
+import { dealOneStrokeBoard } from './one-stroke/deal'
+import { shortestStrokeWay, strokeDistance } from './one-stroke/solver'
 import { isPipesSolved, turned } from './pipes/board'
 import { dealPipesBoard } from './pipes/deal'
 import { pipesSolutionsOf, pressesTo, shortestPipesWay } from './pipes/solver'
@@ -56,4 +60,17 @@ export const TILING_RULES: PuzzleRules<TilingBoard, TilingMove> = {
   isSolved: isTilingSolved,
   moved: tilingMoved,
   shortestWay: shortestTilingWay
+}
+
+export const ONE_STROKE_RULES: PuzzleRules<OneStrokeBoard, OneStrokeMove> = {
+  deal: (difficulty) => dealOneStrokeBoard({ difficulty }),
+  distanceFrom: (dealt) => {
+    const figure = dealt.lines.join(' ')
+
+    return (board) =>
+      board.lines.join(' ') === figure ? strokeDistance(board) : null
+  },
+  isSolved: isOneStrokeSolved,
+  moved: strokeMoved,
+  shortestWay: shortestStrokeWay
 }

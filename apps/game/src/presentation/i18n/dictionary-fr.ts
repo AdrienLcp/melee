@@ -2473,6 +2473,7 @@ export const FR_DICTIONARY = defineDictionary({
       '{count:number} sur {total:number} ont fini. La fin sonnera pour les autres.',
     kinds: {
       label: 'Quels casse-tête',
+      oneStroke: 'Un seul trait',
       pipes: 'Tuyaux',
       slidingBlocks: 'Briques',
       tiling: 'Pièces'
@@ -2493,6 +2494,8 @@ export const FR_DICTIONARY = defineDictionary({
     restart: 'Recommencer ce plateau',
     rowBrick: 'Brique couchée, ligne {row:number}, colonne {column:number}',
     rules: {
+      oneStroke:
+        'Repasse sur tous les traits gris sans passer deux fois sur le même : glisse d’un point à l’autre. Reviens sur tes pas pour effacer.',
       pipes:
         'Appuie sur un tuyau pour le tourner, jusqu’à ce que l’eau du rond rouge les remplisse tous.',
       slidingBlocks:
@@ -2508,7 +2511,12 @@ export const FR_DICTIONARY = defineDictionary({
       later: 'Plateau {number:number} à venir',
       now: 'Plateau {number:number} en cours'
     },
+    strokeDot: 'Point, ligne {row:number}, colonne {column:number}',
+    strokeDotPen: 'Le crayon, ligne {row:number}, colonne {column:number}',
+    strokeDotSpent: 'Point fini, ligne {row:number}, colonne {column:number}',
     tableRules: {
+      oneStroke:
+        'Trois plateaux, chacun sur son écran : dessiner la figure d’un seul trait.',
       pipes:
         'Trois plateaux, chacun sur son écran : tourner les tuyaux jusqu’à ce que l’eau les remplisse tous.',
       slidingBlocks:

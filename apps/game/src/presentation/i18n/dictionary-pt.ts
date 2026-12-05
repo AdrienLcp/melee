@@ -2768,8 +2768,9 @@ const PORTUGUESE = defineDictionary({
       '{count:number} de {total:number} já acabaram. O fim soa para os outros.',
     kinds: {
       label: 'Que quebra-cabeças',
+      oneStroke: 'Um só traço',
       pipes: 'Canos',
-      slidingBlocks: 'Peças',
+      slidingBlocks: 'Tijolos',
       tiling: 'Peças'
     },
     markedBrick: 'Peça vermelha, linha {row:number}, coluna {column:number}',
@@ -2790,6 +2791,8 @@ const PORTUGUESE = defineDictionary({
     restart: 'Recomeçar este tabuleiro',
     rowBrick: 'Peça deitada, linha {row:number}, coluna {column:number}',
     rules: {
+      oneStroke:
+        'Passa por todas as linhas cinzentas sem passar duas vezes pela mesma: desliza de ponto em ponto. Volta atrás para apagar.',
       pipes:
         'Carrega num cano para o rodar, até a água do disco vermelho os encher a todos.',
       slidingBlocks:
@@ -2805,7 +2808,12 @@ const PORTUGUESE = defineDictionary({
       later: 'Tabuleiro {number:number} por vir',
       now: 'Tabuleiro {number:number} em curso'
     },
+    strokeDot: 'Ponto, linha {row:number}, coluna {column:number}',
+    strokeDotPen: 'O lápis, linha {row:number}, coluna {column:number}',
+    strokeDotSpent: 'Ponto acabado, linha {row:number}, coluna {column:number}',
     tableRules: {
+      oneStroke:
+        'Três tabuleiros, cada um no seu ecrã: desenhar a figura de um só traço.',
       pipes:
         'Três tabuleiros, cada um no seu ecrã: rodar os canos até a água os encher a todos.',
       slidingBlocks:

@@ -1,7 +1,12 @@
+import type { OneStrokeBoard, OneStrokeMove } from '@melee/protocol/one-stroke'
 import type { PipesBoard, PipesMove } from '@melee/protocol/pipes'
 import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
 import type { TilingBoard, TilingMove } from '@melee/protocol/tiling'
 
+import {
+  isOneStrokeSolved,
+  strokeMoved
+} from '@melee/core/puzzles/one-stroke/board'
 import {
   isPipesSolved,
   pressesBetween,
@@ -91,6 +96,36 @@ export const TILING_KIT: PuzzleKit<TilingBoard, TilingMove> = {
     )
 
     return [...astray, ...back]
+  }
+}
+
+/**
+ * The stroke is rubbed out back to where it parts from the start's, then
+ * drawn on along the start's: back to the deal is every line rubbed out.
+ */
+export const ONE_STROKE_KIT: PuzzleKit<OneStrokeBoard, OneStrokeMove> = {
+  isSame: (one, other) => one.stroke.join() === other.stroke.join(),
+  isSolved: isOneStrokeSolved,
+  moved: strokeMoved,
+  undoing: ({ moves, start }) => {
+    const end =
+      boardsAlong({ board: start, kit: ONE_STROKE_KIT, way: moves }).at(-1) ??
+      start
+    let shared = 0
+
+    while (
+      shared < Math.min(end.stroke.length, start.stroke.length) &&
+      end.stroke[shared] === start.stroke[shared]
+    ) {
+      shared++
+    }
+
+    return [
+      ...Array.from({ length: end.stroke.length - shared }, () => ({
+        to: null
+      })),
+      ...start.stroke.slice(shared).map((to) => ({ to }))
+    ]
   }
 }
 

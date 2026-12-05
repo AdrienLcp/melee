@@ -750,8 +750,9 @@ the room watching. `replay`, the last board as dealt and its shortest way, is
 `null` until the reveal; the host and wall arms carry the kind alone. The arm
 is a union on `puzzle`, so `you`, `duelBoards` and `replay` hold that
 puzzle's board and move. Each puzzle sends its move in a frame of its own:
-a slide is `puzzles.slide`, a press on pipes `puzzles.turn` and a piece
-laid on tiling `puzzles.place`, all three (`roundId`, `board`, `move`), checked against the seat's own board and
+a slide is `puzzles.slide`, a press on pipes `puzzles.turn`, a piece
+laid on tiling `puzzles.place` and a dot on one stroke `puzzles.draw`, all
+four (`roundId`, `board`, `move`), checked against the seat's own board and
 applied. A move the board does not allow, the other puzzle's move, or a move
 naming a board the seat is not on is refused `illegal_move` and the room is
 published, so the screen goes back to the server's board. A move is stored

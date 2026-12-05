@@ -172,6 +172,7 @@ const asMatchsticksGoal = (
   matchsticksGoals.find((goal) => goal === value)
 
 const PUZZLE_KIND_KEYS = {
+  oneStroke: 'puzzles.kinds.oneStroke',
   pipes: 'puzzles.kinds.pipes',
   slidingBlocks: 'puzzles.kinds.slidingBlocks',
   tiling: 'puzzles.kinds.tiling'

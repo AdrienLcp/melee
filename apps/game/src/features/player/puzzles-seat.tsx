@@ -13,6 +13,7 @@ import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { RoundClock } from '@/features/player/round-clock'
 import {
+  ONE_STROKE_KIT,
   PIPES_KIT,
   type PuzzleKit,
   SLIDING_KIT,
@@ -21,6 +22,7 @@ import {
 import { puzzlesContent } from '@/helpers/round-content'
 import { Button } from '@/presentation/components/button'
 import { CheckIcon } from '@/presentation/components/icons'
+import { OneStrokeBoard } from '@/presentation/components/one-stroke-board'
 import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
 import { TilingBoard } from '@/presentation/components/tiling-board'
@@ -33,10 +35,10 @@ import './puzzles-seat.sass'
 /** How long a cleared board's card stays up before the next board is dealt. */
 const CLEARED_HOLD_MS = 1800
 
-/** A move as the seat sends it: a slide on sliding blocks, a press on pipes, a piece laid on tiling. */
+/** A move as the seat sends it: a slide on sliding blocks, a press on pipes, a piece laid on tiling, a dot on one stroke. */
 export type PuzzleMoveFrame = Extract<
   PlayerClientMessage,
-  { type: 'puzzles.place' | 'puzzles.slide' | 'puzzles.turn' }
+  { type: 'puzzles.draw' | 'puzzles.place' | 'puzzles.slide' | 'puzzles.turn' }
 >
 
 /** The board in hand as this screen plays it, ahead of the server by the moves in flight. */
@@ -50,6 +52,7 @@ type Play<TBoard, TMove> = {
 
 /** A puzzle's rule on the seat's card, and on the wall's. */
 export const PUZZLE_RULE_KEYS = {
+  oneStroke: 'puzzles.rules.oneStroke',
   pipes: 'puzzles.rules.pipes',
   slidingBlocks: 'puzzles.rules.slidingBlocks',
   tiling: 'puzzles.rules.tiling'
@@ -104,6 +107,28 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
             board={board}
             isSolved={isOut}
             onTurn={onMove}
+          />
+        )}
+        round={round}
+      />
+    )
+  }
+
+  if (content?.puzzle === 'oneStroke') {
+    return (
+      <SeatPlay
+        {...rest}
+        content={content}
+        kit={ONE_STROKE_KIT}
+        onMove={(board, move) =>
+          onPuzzleMove({ board, move, roundId: round.id, type: 'puzzles.draw' })
+        }
+        renderBoard={({ board, isOut, label, onMoves }) => (
+          <OneStrokeBoard
+            aria-label={label}
+            board={board}
+            isSolved={isOut}
+            onDraw={onMoves}
           />
         )}
         round={round}
@@ -171,6 +196,8 @@ type SeatPlayProps<TBoard, TMove> = Omit<PuzzlesSeatProps, 'onPuzzleMove'> & {
     isOut: boolean
     label: string
     onMove: (move: TMove) => void
+    /** Several moves made at once, each applied to the board the one before left. */
+    onMoves: (moves: readonly TMove[]) => void
   }) => React.ReactNode
 }
 
@@ -238,30 +265,48 @@ const SeatPlay = <TBoard, TMove>({
     (seat) => seat.cleared >= PUZZLE_BOARD_COUNT
   ).length
 
-  const move = (made: TMove): void => {
+  const moveAll = (made: readonly TMove[]): void => {
     if (shown === null || board === null || justCleared !== null) {
       return
     }
 
-    const next = kit.moved({ board, move: made })
+    let moved = shown
 
-    if (next === null) {
+    for (const each of made) {
+      const last = moved.boards.at(-1)
+
+      if (last === undefined || kit.isSolved(last)) {
+        break
+      }
+
+      const next = kit.moved({ board: last, move: each })
+
+      if (next === null) {
+        break
+      }
+
+      moved = {
+        ...moved,
+        boards: [...moved.boards, next],
+        moves: [...moved.moves, each]
+      }
+      onMove(shown.board, each)
+    }
+
+    if (moved === shown) {
       return
     }
 
-    const moved: Play<TBoard, TMove> = {
-      ...shown,
-      boards: [...shown.boards, next],
-      moves: [...shown.moves, made]
-    }
-
     setPlay(moved)
-    onMove(shown.board, made)
 
-    if (kit.isSolved(next)) {
+    const end = moved.boards.at(-1)
+
+    if (end !== undefined && kit.isSolved(end)) {
       setJustCleared(moved)
     }
   }
+
+  const move = (made: TMove): void => moveAll([made])
 
   const restart = (): void => {
     if (shown === null || justCleared !== null || shown.moves.length === 0) {
@@ -303,7 +348,8 @@ const SeatPlay = <TBoard, TMove>({
                   number: shown.board + 1,
                   total: PUZZLE_BOARD_COUNT
                 }),
-                onMove: move
+                onMove: move,
+                onMoves: moveAll
               })}
             </Fragment>
           )}
