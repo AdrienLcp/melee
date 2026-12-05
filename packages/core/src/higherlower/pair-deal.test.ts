@@ -153,4 +153,32 @@ describe('dealPairsBy', () => {
       ).toBe(true)
     }
   })
+
+  it('[difficulty] pairs a preferred row with any row in the band, not with another preferred one every time', () => {
+    const rows = rowsOf({ count: 20, family: 'length.river' })
+    const preferred = new Set(['length.river-5', 'length.river-7'])
+    let preferredAgainstPreferred = 0
+    const draws = 400
+
+    for (let draw = 0; draw < draws; draw++) {
+      const [pair] =
+        dealPairsBy({
+          rows,
+          rules: {
+            band: WIDE_PAIR_BAND,
+            prefers: ({ entity }) => preferred.has(entity)
+          }
+        }) ?? []
+
+      if (
+        pair !== undefined &&
+        preferred.has(pair.left.entity) &&
+        preferred.has(pair.right.entity)
+      ) {
+        preferredAgainstPreferred++
+      }
+    }
+
+    expect(preferredAgainstPreferred / draws).toBeLessThan(0.3)
+  })
 })

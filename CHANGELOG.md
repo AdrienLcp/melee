@@ -381,6 +381,12 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **Plus ou moins for children stops dealing the same pair every
+  evening.** The table's own country was preferred on both sides of a pair, so
+  two French rows found each other first: Eiffel against Montparnasse was one
+  round in seven, Mont Blanc against a French summit another. A French row is
+  now paired with any row in the band, and no pair exceeds 4 % of rounds.
+
 - `[Game]` **Adding a game lists the games on trial** where the server plays
   them: the bench's games come after the shelf, marked _En essai_, so a
   second Casse-tête on other puzzles is one press, as for any game.

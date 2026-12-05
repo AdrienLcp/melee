@@ -100,17 +100,18 @@ const pairIn = <TRow extends ComparableQuantity>({
   rules: PairRules<TRow>
   usedEntities: ReadonlySet<string>
 }): DealtPair<TRow> | null => {
-  const free = preferredFirst({
-    prefers: rules.prefers,
-    rows: shuffled(rows.filter(({ entity }) => !usedEntities.has(entity)))
-  })
+  const partners = shuffled(
+    rows.filter(({ entity }) => !usedEntities.has(entity))
+  )
+  const free = preferredFirst({ prefers: rules.prefers, rows: partners })
 
-  for (const [index, one] of free.entries()) {
+  for (const one of free) {
     if (isPreferredOnly && rules.prefers?.(one) !== true) {
       return null
     }
 
-    const other = free.slice(index + 1).find(
+    // Partners in shuffled order, not preferred-first: two preferred rows found each other every time, the same Eiffel against Montparnasse each evening.
+    const other = partners.find(
       (candidate) =>
         candidate.entity !== one.entity &&
         isWithinBand({
