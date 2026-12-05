@@ -191,17 +191,26 @@ const keepRoundLedger = (
     ledger.gamesPlayed.push(round.content.kind)
   }
 
-  engine.background(
-    keepRoundRow(
-      roundRowOf({
-        build: env.build,
-        isDropped,
-        now: engine.now(),
-        room: engine.room,
-        round
-      })
+  // The ledger is a statistic: a row that cannot be built never costs the reveal.
+  try {
+    engine.background(
+      keepRoundRow(
+        roundRowOf({
+          build: env.build,
+          isDropped,
+          now: engine.now(),
+          room: engine.room,
+          round
+        })
+      )
     )
-  )
+  } catch (error) {
+    logger.error('A round row could not be built', {
+      code: engine.room.code,
+      error: String(error),
+      roundId: round.id
+    })
+  }
 }
 
 /** The most seats and whether a wall ever showed the room, for the table's row. */
