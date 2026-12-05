@@ -2,13 +2,13 @@
 
 What the deployed game tells us about itself, and where to read it.
 
-| Source            | Holds                                                                              | Kept    | Read with                                     |
-| ----------------- | ---------------------------------------------------------------------------------- | ------- | --------------------------------------------- |
-| Workers Logs      | every request, and every `logger` line                                             | 7 days  | Cloudflare dashboard → Workers → melee → Logs |
-| `reports` (D1)    | each screen's errors, the server's own, reported clips, reports sent from the menu | 30 days | `wrangler d1 execute` (below)                 |
-| `rooms_live` (D1) | one row per open room: game, phase, seats, walls                                   | 1 day   | written by every room as it changes           |
+| Source            | Holds                                                                              | Kept    | Read with                                      |
+| ----------------- | ---------------------------------------------------------------------------------- | ------- | ---------------------------------------------- |
+| Workers Logs      | every request, and every `logger` line                                             | 7 days  | Cloudflare dashboard → Workers → melee → Logs  |
+| `reports` (D1)    | each screen's errors, the server's own, reported clips, reports sent from the menu | 30 days | `wrangler d1 execute` (below)                  |
+| `rooms_live` (D1) | one row per open room: game, phase, seats, walls                                   | 1 day   | written by every room as it changes            |
 | `rounds` (D1)     | one row per round revealed or dropped: game, rubric, level, tallies, flags         | 13 mo.  | `pnpm stats`, `/admin`, `GET /api/admin/stats` |
-| `tables` (D1)     | one row per closed table: length, peak seats, wall, games, ending, door, markers   | 13 mo.  | the same                                      |
+| `tables` (D1)     | one row per closed table: length, peak seats, wall, games, ending, door, markers   | 13 mo.  | the same                                       |
 
 Workers Logs answers the Cloudflare API as well as the dashboard:
 `POST /accounts/{account_id}/workers/observability/telemetry/query`, with
