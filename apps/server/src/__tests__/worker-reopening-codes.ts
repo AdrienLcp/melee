@@ -1,5 +1,6 @@
 import { normalizeRoomCode } from '@melee/core/room/room-code'
 
+import { NO_TABLE_MARKS } from '@/domain/room/new-room'
 import { roomObjectFor } from '@/infrastructure/worker/durable-ports'
 import worker from '@/worker'
 
@@ -25,7 +26,12 @@ export default {
     }
 
     return Response.json(
-      await roomObjectFor(code).open({ code, games: ['buzzer'], locale: 'fr' })
+      await roomObjectFor(code).open({
+        code,
+        games: ['buzzer'],
+        locale: 'fr',
+        marks: NO_TABLE_MARKS
+      })
     )
   },
   scheduled: worker.scheduled
