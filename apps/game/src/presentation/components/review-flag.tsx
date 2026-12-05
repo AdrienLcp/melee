@@ -5,6 +5,7 @@ import type { RoomPhase, RoundView } from '@melee/protocol/room'
 
 import { capabilitiesOf } from '@melee/core/room/game-capabilities'
 
+import type { ControlSize } from '@/presentation/components/control-appearance'
 import { ReviewIcon } from '@/presentation/components/icons'
 import { ToggleButton } from '@/presentation/components/toggle-button'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -16,6 +17,8 @@ type ReviewFlagProps = {
   phase: RoomPhase
   round: RoundView | null
   send: (message: FlagRoundMessage) => boolean
+  /** The height of the press it sits beside; `'large'` by default. */
+  size?: ControlSize
 }
 
 /**
@@ -29,7 +32,8 @@ export const ReviewFlag: React.FC<ReviewFlagProps> = ({
   isDisabled = false,
   phase,
   round,
-  send
+  send,
+  size = 'large'
 }) => {
   const translate = useTranslate()
   const isAsked =
@@ -53,7 +57,7 @@ export const ReviewFlag: React.FC<ReviewFlagProps> = ({
               send({ isFlagged, roundId: round.id, type: 'round.flag' })
             }
           }}
-          size='large'
+          size={size}
         >
           <ReviewIcon />
         </ToggleButton>

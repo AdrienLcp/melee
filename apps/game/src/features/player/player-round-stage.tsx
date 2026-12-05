@@ -348,7 +348,12 @@ const RevealedRound: React.FC<RevealedRoundProps> = ({
         <HostAwayFold isHostConnected={view.isHostConnected} />
         <Revealed round={round} view={view} />
         {/* On the answer it questions, rather than among the presses. */}
-        <ReviewFlag phase={view.phase} round={round} send={onReviewFlag} />
+        <ReviewFlag
+          phase={view.phase}
+          round={round}
+          send={onReviewFlag}
+          size='small'
+        />
         <ThisRoundHeading lineUp={view.settings.lineUp} round={round} />
         <YourRound round={round} view={view} />
       </div>
