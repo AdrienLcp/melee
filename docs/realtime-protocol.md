@@ -181,6 +181,7 @@ a day at most.
 | `player.ready`             | any seat         | `isReady` — between two rounds; dropped in a countdown or under `hostOpensNextRound`, refused `wrong_phase` once the round plays                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `player.buzz`              | player           | `roundId`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `player.answer`            | player           | `roundId`, `answer` — `{kind:'choice', choiceIndex}`, `{kind:'typed', guess}` or `{kind:'point', point}` — a marker on the world map, `{ latitude, longitude }` in degrees                                                                                                                                                                                                                                                                                                                                                           |
+| `player.stake`             | player           | `roundId`, `stake` — `duo`, `square` or `cash`, once a round in a `staked` one; see _A stake buys the candidates_                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `player.lean`              | any seat         | `roundId`, `answer` — `{kind:'colour'}`, `{kind:'point'}`, `{kind:'order'}`, `{kind:'move'}`, `{kind:'number'}`, `{kind:'typed'}`, `{kind:'word'}`, `{kind:'letters'}`, `{kind:'calculation'}` or `{kind:'match'}` in `player.answer`'s shape, or `null` to take it back: what the screen holds and has not sent, see _A lean is not an answer_                                                                                                                                                                                      |
 | `slate.write`              | player           | `roundId`, `itemIndex`, `answer` — an upsert of one line; `''` clears it                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `petitbac.write`           | player           | `roundId`, `categoryIndex`, `answer` — an upsert of one line of the sheet, at most 60 characters; `''` clears it                                                                                                                                                                                                                                                                                                                                                                                                                     |
@@ -931,6 +932,30 @@ seat in a room playing in teams (a team in one that is not).
 Every `host.*` type is listed in `HOST_ONLY_MESSAGE_TYPES`, which the server
 checks before dispatch. A test asserts the set matches the naming convention, so
 a new host message cannot quietly become player-callable.
+
+### A stake buys the candidates
+
+In a `staked` round — the blind test's and the quiz's fourth mode —
+every seat takes `player.stake` once, after the question is up, and it is
+final. It is refused like an answer (`answerableRound`), `invalid_message`
+outside a `staked` round and `already_buzzed` once the seat holds one.
+`round.stakes` lists who took what on every view, as it is taken: it names no
+candidate, and a table seeing who dared cash is half of it.
+
+The candidates are **per reader**. `content.choices` is empty for every seat
+as the round opens; the frame after a seat's stake carries its stake's
+candidates to that seat alone — the duo's two, the same two for every duo
+seat, or the square's four — and a cash seat's stays empty until the reveal.
+The wall holds none before the reveal, nor does a seat watching a duel. An
+unseated console holds the four from the start, as it holds the answer; a
+seated one is a seat. At the reveal every screen holds the four.
+
+`player.answer` keeps its shape: a duo seat's `choiceIndex` is its place among
+the two it holds, which the server maps to the four before it grades, and a
+cash seat sends one `typed` line — one try, banking whichever halves of a
+blind test it holds. An answer whose kind is not its stake's, or sent before a
+stake, is `invalid_message`. The share (`STAKE_SHARES`: 0.4, 0.6, 1) is laid
+over the clocked pay, and only a right cash answer is perfect.
 
 ## Server → client
 

@@ -424,6 +424,15 @@ pin 140 km off placed at once beat one inside placed last, so the clock now
 pays a perfect answer alone: an imperfect one keeps its nine tenths, a
 better answer is always paid more, and speed only orders the perfect ones.
 
+_Duo, carré, cash_ (`staked`, stage 86) prices the answer again, and stays
+inside the ruling: the room still plays one mode, and inside it **the seat**
+chooses how much help it takes, so the ratio between a duo's 40, a square's 60
+and cash's 100 prices one answer against another at one table, never one game
+against another. The share is laid over the clocked pay rather than fed to
+it — a right square fed in as an imperfect answer would never race — and the
+three bands do not overlap, so racing inside one inverts nothing. The ceiling
+is the same hundred, reached by cash alone.
+
 ## A setting has three possible owners, not two
 
 Stage 11 split settings into "the room's" and "the game's". That is one axis

@@ -5,6 +5,7 @@ import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 import { playersOfRound } from '@melee/core/round/round-roster'
 
 import { Pawn } from '@/presentation/components/pawn'
+import { StakeMark } from '@/presentation/components/stake-mark'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -28,11 +29,21 @@ export const AnsweredPawns: React.FC<RoundPawnsProps> = ({
 }) => {
   const translate = useTranslate()
   const answeredIds = new Set(round.answers.map((answer) => answer.playerId))
+  const stakes = new Map(
+    round.stakes.map(({ playerId, stake }) => [playerId, stake])
+  )
 
   return (
     <PawnTally
       isStanding={(player) => answeredIds.has(player.id)}
       label={(count, total) => translate('host.answered', { count, total })}
+      markOf={(player) => {
+        const stake = stakes.get(player.id)
+
+        // Who took what is public as it lands: it names no candidate, and a
+        // table seeing who dared cash is half the fun.
+        return stake === undefined ? null : <StakeMark stake={stake} />
+      }}
       players={players}
       round={round}
     />
@@ -62,11 +73,14 @@ export const BuzzerPawns: React.FC<RoundPawnsProps> = ({ players, round }) => {
 type PawnTallyProps = RoundPawnsProps & {
   isStanding: (player: PublicPlayer) => boolean
   label: (count: number, total: number) => string
+  /** What a seat took, set at its pawn's foot — a staked round's help. */
+  markOf?: (player: PublicPlayer) => React.ReactNode
 }
 
 const PawnTally: React.FC<PawnTallyProps> = ({
   isStanding,
   label,
+  markOf,
   players,
   round
 }) => {
@@ -85,6 +99,7 @@ const PawnTally: React.FC<PawnTallyProps> = ({
         {owed.map((player) => (
           <li data-answered={isStanding(player) || undefined} key={player.id}>
             <Pawn seat={players.indexOf(player)} />
+            {markOf?.(player)}
             <VisuallyHidden elementType='span'>
               {player.nickname}
             </VisuallyHidden>

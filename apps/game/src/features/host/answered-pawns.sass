@@ -22,3 +22,21 @@
       // height the question's words needed on a screen lying down.
       li
         font-size: max(var(--text-s), min(clamp(var(--text-l), 5cqmin, 2.5rem), calc((100cqi - 3rem) / var(--pawns, 8) - var(--space-xs))))
+
+      // A stake set at the pawn's foot on a paper disc, so its ink reads on
+      // any pawn's colour; it stamps on as it lands.
+      li:has(> .stake-mark)
+        position: relative
+
+      .stake-mark
+        animation: tick-stamp var(--transition-fast, 0s) var(--ease-out)
+        background: var(--card)
+        border-radius: var(--radius-full)
+        box-shadow: 0 1px 0 var(--chipboard)
+        box-sizing: content-box
+        color: var(--card-ink)
+        font-size: 0.55em
+        inset-block-end: -0.2em
+        inset-inline-end: -0.3em
+        padding: 0.12em
+        position: absolute

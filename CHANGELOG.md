@@ -8,6 +8,16 @@ one part.
 
 ### Features
 
+- `[Shared]` **Duo, carré, cash: a fourth way to answer the blind test and
+  the quiz.** Each seat reads the question, then takes two candidates, four
+  or none; a right answer pays 40, 60 or 100, clock included, and only a
+  right cash answer takes the top step. One try whatever the stake — a blind
+  test cash line banks the halves it holds. A seat is sent its stake's
+  candidates alone, the duo's two the same for everyone, and the wall none
+  before the reveal; each stake shows as a mark on the seat's pawn and on its
+  row of the reveal. English _Two, four or blind_, Portuguese _Dois, quatro
+  ou às cegas_. Protocol 94: `player.stake`, `round.stakes`.
+
 - `[Shared]` **La ruée, Casse-tête, À l'échelle, Sillages and Paires are on
   the shelf.** Each has its card, its own page and its spine, and joins
   _Mêlée générale_ and _Sans frontières_; the trial list is empty again and

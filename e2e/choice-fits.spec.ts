@@ -219,6 +219,7 @@ const choosingView = (question: Question) => ({
     lockedOutPlayerIds: [],
     openedWithPlayerIds: null,
     revealedAnswers: [],
+    stakes: [],
     startsAt: SERVER_TIME - 2_000
   },
   roundElapsedMs: 2_000,
@@ -495,7 +496,7 @@ const measure = (): Overflow => {
   const root = document.scrollingElement ?? document.documentElement
   const pieces = [
     ...document.querySelectorAll<HTMLElement>(
-      '.answer-tile, .asked-question, .round-card'
+      '.answer-tile, .asked-question, .round-card, .stake-press'
     )
   ]
 
@@ -600,6 +601,93 @@ for (const seat of SEATS) {
       // once overwrote the live one and greyed every control out.
       await expect(page.locator('.alert[role=status]')).toHaveText('')
     })
+  }
+}
+
+/**
+ * A staked round on a seat, before its stake and once the duo is held: the
+ * three presses that say what each pays, then the two tiles the duo bought,
+ * in the place the presses left. The seat holds no candidate before it stakes.
+ */
+const stakedView = ({
+  question,
+  stake,
+  view
+}: {
+  question: Question
+  stake: 'duo' | null
+  view: (question: Question) => object
+}): object => {
+  const base = view(question)
+
+  if (
+    !('round' in base && isRecord(base.round)) ||
+    !('settings' in base && isRecord(base.settings))
+  ) {
+    return base
+  }
+
+  const content = isRecord(base.round.content) ? base.round.content : {}
+
+  return {
+    ...base,
+    round: {
+      ...base.round,
+      content: {
+        ...content,
+        choices:
+          stake === null
+            ? []
+            : question.choices
+                .slice(0, 2)
+                .map((choice) => inEveryLocale(choice))
+      },
+      stakes: stake === null ? [] : [{ playerId: 'p1', stake }]
+    },
+    settings: { ...base.settings, mode: { kind: 'staked' } }
+  }
+}
+
+for (const seat of SEATS.filter(
+  ({ name }) => name === 'player' || name === 'host'
+)) {
+  for (const stake of [null, 'duo'] as const) {
+    for (const question of stake === null ? [LONGEST_PROMPT] : WORST_CASES) {
+      test(`[layout] ${seat.name}, staked, ${stake ?? 'the three stakes'}, ${question.id}: never scrolls`, async ({
+        page
+      }) => {
+        await serveRoom({
+          page,
+          view: stakedView({ question, stake, view: seat.view })
+        })
+        await page.setViewportSize({ height: 844, width: 390 })
+        await page.goto(seat.path)
+        await expect(
+          page.locator(stake === null ? '.stake-press' : '.answer-tile')
+        ).toHaveCount(stake === null ? 3 : 2)
+        await page.evaluate(() => document.fonts.ready.then(() => {}))
+
+        const faults: string[] = []
+
+        for (const [width, height] of VIEWPORTS) {
+          await resizeTo({ height, page, width })
+
+          const overflow = await page.evaluate(measure)
+
+          if (
+            overflow.floor < FLOOR_PX ||
+            overflow.furthest !== null ||
+            overflow.page > 0 ||
+            overflow.spills.length > 0 ||
+            overflow.strays.length > 0
+          ) {
+            faults.push(`${width}×${height} ${JSON.stringify(overflow)}`)
+          }
+        }
+
+        expect(faults).toEqual([])
+      })
+    }
   }
 }
 

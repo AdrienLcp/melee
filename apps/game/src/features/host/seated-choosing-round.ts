@@ -4,7 +4,8 @@ import type { HostRoomView, RoundView } from '@melee/protocol/room'
 import { playsThisRound } from '@melee/core/team/duel'
 
 /**
- * The seated host's four tiles, which take the screen the way a player's do:
+ * The seated host's four tiles — or a staked round's presses and what they
+ * buy — which take the screen the way a player's do:
  * the header, the footer and the standings fold away for as long as the round
  * runs, and the one control a round in play offers moves into the menu.
  */
@@ -23,7 +24,8 @@ export const seatedChoosingRound = (
 ): SeatedChoosing | null =>
   view.phase === 'playing' &&
   !view.isPaused &&
-  view.round?.answerMode === 'choice' &&
+  (view.round?.answerMode === 'choice' ||
+    view.round?.answerMode === 'staked') &&
   view.youId !== null &&
   view.round !== null &&
   view.round.content.kind !== 'fiveclues' &&

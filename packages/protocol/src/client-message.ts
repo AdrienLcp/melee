@@ -29,11 +29,7 @@ import { pairsCardIndexSchema } from './pairs-brawl'
 import { petitBacAnswerSchema, petitBacCategoryIndexSchema } from './petit-bac'
 import { pipesMoveSchema } from './pipes'
 import { puzzleBoardIndexSchema } from './puzzles'
-import {
-  MAX_PLAYERS_PER_ROOM,
-  roomSettingsSchema,
-  stakeSchema
-} from './room'
+import { MAX_PLAYERS_PER_ROOM, roomSettingsSchema, stakeSchema } from './room'
 import { sizeRatioSchema } from './scale'
 import {
   MOST_A_ROUND_PAYS,

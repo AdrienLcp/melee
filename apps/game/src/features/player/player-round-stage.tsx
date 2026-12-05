@@ -90,6 +90,7 @@ import {
   SlateSheet,
   SlateWholeSheet
 } from '@/features/player/slate-sheet'
+import { StakedRound } from '@/features/player/staked-round'
 import { SwatchRound } from '@/features/player/swatch-round'
 import { ThinkAlikeAnswer } from '@/features/player/think-alike-answer'
 import { ThinkAlikeRevealed } from '@/features/player/think-alike-revealed'
@@ -402,6 +403,7 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
   onAnswer,
   onBuzz,
   onLean,
+  onStake,
   onPetitBac,
   onReady,
   onPuzzleMove,
@@ -967,6 +969,21 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
       )
     }
 
+    if (round.answerMode === 'staked') {
+      return (
+        <StakedRound
+          closesInMs={closesInMs}
+          key={round.id}
+          onAnswer={answerWithRound}
+          onLean={leanWithRound}
+          onStake={(stake) => onStake(stake, round.id)}
+          round={round}
+          verdict={view.yourVerdict}
+          youId={view.youId}
+        />
+      )
+    }
+
     if (round.answerMode === 'typed') {
       return (
         <section className='player-round typed-round'>
@@ -1087,7 +1104,9 @@ const WatchedDuel: React.FC<{
     )
   }
 
-  if (round.answerMode === 'choice') {
+  // A staked duel prints the question alone: the room's screen holds no
+  // candidate a duellist on cash could read.
+  if (round.answerMode === 'choice' || round.answerMode === 'staked') {
     return <ChoosingRound onAnswer={null} round={round} youId={view.youId} />
   }
 

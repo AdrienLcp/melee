@@ -546,6 +546,17 @@ placement and a choice made where there was none are set down in place. A
 strip holding several has no piece at all: each ticked stamp is inked where it
 lies (_Strips_, below), so nothing travels where nothing left.
 
+**The stake step.** A `staked` round puts three presses in the choices' box
+before any candidate: _Duo_, _Carré_, _Cash_, least help first, each a piece
+carrying its mark, its name, what it shows and its worth in figures — cash on
+the saffron tile, the one who dared. The press taken, the three shrink where
+they stand and the two tiles, the four or the one-try field rise into the
+same cell half a beat later, so nothing beside them moves. A stake is drawn
+everywhere else as **its mark**, never a word: two shapes for the duo, the
+four for the square, an empty field for cash (`StakeMark`) — stamped at the
+foot of a seat's pawn on the wall and the console as it is taken, and beside
+the figure on each row of _This round_.
+
 **The No-Scroll Rule.** A question and its four choices never scroll.
 `e2e/choice-fits.spec.ts` stubs the socket and measures sixteen viewports —
 320×568, 360×640, 390×844, 430×932, 568×320, 667×375, 812×375, 768×1024,

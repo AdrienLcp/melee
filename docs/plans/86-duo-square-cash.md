@@ -1,8 +1,23 @@
 # 86 — Duo, carré, cash
 
-**To do.** Two steps on one branch, pushed once: the mode shows in the
+**Done.** Two steps on one branch, pushed once: the mode shows in the
 console's strip the moment the capabilities offer it, so the server never
 lands without its screens.
+
+What the session decided and found, against the plan below:
+
+- **The words**: _Two · Four · Blind_ and _Dois · Quatro · Às cegas_, the
+  mode _Two, four or blind_ and _Dois, quatro ou às cegas_.
+- **The mark**: `StakeMark`, the choice tiles' own shapes — two for the duo,
+  four for the square — and an empty field for cash, on the pawn's foot and
+  before the figure on a row.
+- **The presses shrink where they stand** rather than stepping down: they
+  fill the box to its floor, and a step down carried them past a landscape
+  screen (`choice-fits` caught it).
+- **The mode strip went four wide**: one row from 46rem, two by two down to
+  32rem, a column below — Portuguese binds, 711px on one row.
+- Played muted: quiz cash 90+8, square 54+5, duo 36+3; blind test square
+  54+3; a flash 54+6, 36+4 and a cash half 36 with no speed.
 
 A fourth way to answer the blind test and the quiz. Each seat reads the
 question, then chooses how much help it takes — two candidates (_duo_), four

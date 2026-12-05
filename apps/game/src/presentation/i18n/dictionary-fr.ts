@@ -416,6 +416,8 @@ export const FR_DICTIONARY = defineDictionary({
         'Le premier qui buzze répond à voix haute. L’hôte juge le titre et l’artiste, 40 points chacun et 100 pour les deux — une mauvaise réponse te met hors-jeu pour le reste de la manche.',
       choice:
         'Quatre propositions sur le même extrait, et tout le monde répond. La bonne rapporte 100 points.',
+      staked:
+        'Chacun choisit son aide sur le même extrait : deux propositions, quatre, ou aucune et il tape. La bonne rapporte 40, 60 ou 100 points ; en cash, titre ou artiste seul en rapporte 40, en un seul essai.',
       typed:
         'Tout le monde tape, sur le même extrait. Titre ou artiste seul rapporte 40 points, les deux ensemble 100.'
     },
@@ -1048,6 +1050,7 @@ export const FR_DICTIONARY = defineDictionary({
       size: 'On remet à l’échelle',
       solve: 'On résout les casse-tête',
       spoken: 'Équipe par équipe',
+      staked: 'Duo, carré, cash',
       steer: 'On dirige sa ligne',
       tap: 'Toucher les lumières',
       typed: 'On tape',
@@ -2623,6 +2626,8 @@ export const FR_DICTIONARY = defineDictionary({
         'Le premier qui buzze répond à voix haute, et l’hôte dit si c’est bon. 100 points si c’est juste — et une mauvaise réponse te met hors-jeu pour le reste de la manche.',
       choice:
         'Quatre propositions, et tout le monde répond en même temps. La bonne rapporte 100 points.',
+      staked:
+        'Chacun choisit son aide : deux propositions, quatre, ou aucune et il tape sa réponse. La bonne rapporte 40, 60 ou 100 points, en un seul essai.',
       typed:
         'Tout le monde tape sa réponse en même temps. La bonne rapporte 100 points.'
     },
@@ -2786,6 +2791,17 @@ export const FR_DICTIONARY = defineDictionary({
     speedBonus: 'dont {points:number} pour la vitesse',
     speedRule:
       'Sur la montre, une réponse parfaite garde 90 points, et la donner tôt ajoute jusqu’à 10 de plus.',
+    stake: {
+      cash: 'Cash',
+      cashHint: 'Tu tapes, sans aide',
+      duo: 'Duo',
+      duoHint: 'Deux propositions',
+      label: 'Combien d’aide ?',
+      oneTry: 'Un seul essai : mets tout ce que tu sais dans la ligne.',
+      square: 'Carré',
+      squareHint: 'Quatre propositions',
+      worth: '{points:number} pts'
+    },
     thisRound: 'Cette manche',
     unsent: 'Pas envoyé : pris tel quel sur ton écran.',
     unsentSeats: 'Pas envoyé, pris tel quel sur l’écran : <name>{names}</name>'

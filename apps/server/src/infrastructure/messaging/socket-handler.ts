@@ -115,10 +115,10 @@ import {
   isFinalRound,
   pauseRound,
   registerAnswer,
-  registerStake,
   registerBuzz,
   registerLean,
   registerReflexPress,
+  registerStake,
   releaseBuzz,
   restartGame,
   startAutoAdvanceHold

@@ -7,7 +7,7 @@ import type {
   PlayerClientMessage
 } from '@melee/protocol/client-message'
 import type { LightsCell } from '@melee/protocol/lights'
-import type { PlayerRoomView, RoomPhase } from '@melee/protocol/room'
+import type { PlayerRoomView, RoomPhase, Stake } from '@melee/protocol/room'
 import type { ProtocolErrorMessage } from '@melee/protocol/server-message'
 import type { TrailsSide } from '@melee/protocol/trails'
 
@@ -83,6 +83,8 @@ export type PlayerRoundProps = {
   onBuzz: (roundId: string) => boolean
   /** Saves what the seat's screen holds before it is sent; `false` from the socket means the frame was never written. */
   onLean: (answer: LeanAnswer | null, roundId: string) => boolean
+  /** A seat's stake in a staked round; `false` from the socket means the frame was never written. */
+  onStake: (stake: Stake, roundId: string) => boolean
   /** A seat's own team frames, joining one or repainting it; `false` from the socket means the frame was never written. */
   onTeam: (message: TeamSeatMessage) => boolean
   /** `false` from the socket means the frame was never written. */

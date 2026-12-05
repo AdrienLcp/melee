@@ -1,0 +1,142 @@
+@use '../../presentation/styles/fade'
+@use '../../presentation/styles/framed'
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The three presses and what the one taken bought share one cell of the
+  // choices' box: the presses shrink away as the stake lands, and the
+  // tiles or the field rise into the place they leave, so nothing beside them
+  // moves and nothing scrolls.
+  .choosing-round.staked-round
+    .stake-area
+      display: grid
+      grid-area: choices
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr)
+      min-height: 0
+
+      > *
+        grid-area: 1 / 1
+        min-height: 0
+
+    // The answer bought is the one arrival of the round: from a little below,
+    // half a beat after the presses have gone.
+    .staked-answer
+      animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-base, 0s) * 0.5) backwards
+      display: grid
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr)
+
+      // The four tiles' own form takes the cell, whatever the framed page's
+      // grid would have done with it lying down.
+      .answer-form.choices
+        display: grid
+
+        ul
+          grid-area: auto
+
+      .answer-form.typed
+        align-content: center
+
+    .stake-presses
+      display: grid
+      gap: var(--tile-gap)
+      grid-template: auto minmax(0, 1fr) / minmax(0, 1fr)
+      transition: opacity var(--transition-base, 0s) var(--ease-out), scale var(--transition-base, 0s) var(--ease-out), visibility 0s
+
+      // Shrinking where they stand rather than sliding: the presses fill the
+      // box to its floor, and a step down would carry them past the screen.
+      &[inert]
+        @include fade.stepped-aside(0 0, $scale: 0.96)
+
+      .label
+        @include typography.caption
+
+        color: var(--board-muted)
+        font-weight: 700
+        text-transform: uppercase
+
+      ul
+        display: grid
+        gap: var(--tile-gap)
+        grid-template-rows: repeat(3, minmax(min-content, 1fr))
+        list-style: none
+        min-height: 0
+
+      li
+        min-height: 0
+
+    // A press on paper says what it shows and what it pays: the mark and the
+    // name, what the help is under it, the worth at the end in figures. Cash
+    // is the bet, printed on the saffron the room reads as the one who dared.
+    .stake-press
+      @include piece.piece
+      @include piece.pressable
+
+      align-content: center
+      align-items: center
+      background: var(--card)
+      color: var(--card-ink)
+      column-gap: 0.6em
+      cursor: pointer
+      display: grid
+      font-size: clamp(var(--text-s), min(7cqi, 3.6cqh), var(--text-2xl))
+      grid-template: 'mark name worth' auto 'mark hint worth' auto / auto minmax(0, 1fr) auto
+      height: 100%
+      padding: 0.45em 0.8em
+      text-align: start
+      touch-action: manipulation
+      width: 100%
+
+      &[data-stake='cash']
+        background: var(--tile-2)
+        color: var(--tile-ink)
+
+      .stake-mark
+        font-size: 1.6em
+        grid-area: mark
+
+      .name
+        @include typography.answer
+
+        grid-area: name
+
+      .hint
+        @include typography.aside
+
+        font-size: var(--text-em-s)
+        grid-area: hint
+
+      .worth
+        @include typography.numeric
+
+        font-size: 1.15em
+        grid-area: worth
+        white-space: nowrap
+
+    // The duo's two tiles take the box as the four do, two rows standing up
+    // and two abreast wherever the four go two by two.
+    &[data-staked='duo'] .staked-answer .answer-form.choices ul
+      grid-template-columns: minmax(0, 1fr)
+      grid-template-rows: repeat(2, minmax(min-content, 1fr))
+
+    @container framed-box (width >= 35rem) and (aspect-ratio <= 13 / 10)
+      &[data-staked='duo'] .staked-answer .answer-form.choices ul
+        grid-template-columns: 1fr 1fr
+        grid-template-rows: minmax(min-content, 1fr)
+
+    // Lying down, the three presses stand abreast beside the question.
+    @include framed.lying-down
+      .stake-presses ul
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+        grid-template-rows: minmax(min-content, 1fr)
+
+      .stake-press
+        font-size: clamp(var(--text-s), min(2.6cqi, 5.4cqh), var(--text-xl))
+        grid-template: 'mark' auto 'name' auto 'hint' auto 'worth' 1fr / minmax(0, 1fr)
+        justify-items: center
+        row-gap: 0.25em
+        text-align: center
+
+      &[data-staked='duo'] .staked-answer .answer-form.choices ul
+        grid-template-columns: 1fr 1fr
+        grid-template-rows: minmax(min-content, 1fr)

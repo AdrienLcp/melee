@@ -446,6 +446,8 @@ export const EN_DICTIONARY = defineDictionary({
         'First to buzz answers out loud. The host judges the title and the artist, 40 points each and 100 for both — a wrong answer sits you out for the rest of the round.',
       choice:
         'Four answers over the same clip, everyone at once. The right one scores 100 points.',
+      staked:
+        'Everyone picks their help over the same clip: two answers, four, or none and they type. The right one scores 40, 60 or 100 points; blind, title or artist alone scores 40, in one go.',
       typed:
         'Everyone types, over the same clip. Title or artist alone scores 40 points, and both together score 100.'
     },
@@ -1103,6 +1105,7 @@ export const EN_DICTIONARY = defineDictionary({
       size: 'Resize to scale',
       solve: 'Solve the puzzles',
       spoken: 'Team by team',
+      staked: 'Two, four or blind',
       steer: 'Steer your line',
       tap: 'Hit the lights',
       typed: 'Type it',
@@ -2756,6 +2759,8 @@ export const EN_DICTIONARY = defineDictionary({
         'First to buzz answers out loud, and the host says right or wrong. 100 points for right — and a wrong answer sits you out for the rest of the round.',
       choice:
         'Four answers, everyone at once. The right one scores 100 points.',
+      staked:
+        'Everyone picks their help: two answers, four, or none and they type it. The right one scores 40, 60 or 100 points, in one go.',
       typed:
         'Everyone types their answer at once. The right one scores 100 points.'
     },
@@ -2958,6 +2963,17 @@ export const EN_DICTIONARY = defineDictionary({
     speedBonus: '{points:number} of that for being early',
     speedRule:
       'On the clock, a perfect answer keeps 90 points and giving it early adds up to 10 more.',
+    stake: {
+      cash: 'Blind',
+      cashHint: 'Type it, no help',
+      duo: 'Two',
+      duoHint: 'Two answers',
+      label: 'How much help?',
+      oneTry: 'One go: put everything you know in the line.',
+      square: 'Four',
+      squareHint: 'Four answers',
+      worth: '{points:number} pts'
+    },
     /**
      * The ruled heading under the answer over every figure the round alone
      * paid — your own result, its podium, who found it.

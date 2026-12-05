@@ -464,6 +464,8 @@ const PORTUGUESE = defineDictionary({
         'Quem tocar primeiro responde em voz alta. O anfitrião decide o título e o artista, 40 pontos cada e 100 pelos dois — uma resposta errada deixa-te fora da ronda até ao fim.',
       choice:
         'Quatro respostas sobre o mesmo excerto, toda a gente ao mesmo tempo. A certa vale 100 pontos.',
+      staked:
+        'Cada um escolhe a ajuda sobre o mesmo excerto: duas respostas, quatro, ou nenhuma e escreve. A certa vale 40, 60 ou 100 pontos; às cegas, título ou artista sozinho vale 40, numa só tentativa.',
       typed:
         'Toda a gente escreve, sobre o mesmo excerto. Título ou artista sozinho vale 40 pontos, e os dois juntos valem 100.'
     },
@@ -1150,6 +1152,7 @@ const PORTUGUESE = defineDictionary({
       size: 'Redimensionar à escala',
       solve: 'Resolver os quebra-cabeças',
       spoken: 'Equipa a equipa',
+      staked: 'Dois, quatro ou às cegas',
       steer: 'Dirigir a linha',
       tap: 'Tocar nas luzes',
       typed: 'Escrever',
@@ -2924,6 +2927,8 @@ const PORTUGUESE = defineDictionary({
         'Quem tocar primeiro responde em voz alta, e o anfitrião decide se está certo. 100 pontos se acertar — e uma resposta errada deixa-te fora da ronda até ao fim.',
       choice:
         'Quatro opções, e toda a gente responde ao mesmo tempo. A certa vale 100 pontos.',
+      staked:
+        'Cada um escolhe a ajuda: duas respostas, quatro, ou nenhuma e escreve a resposta. A certa vale 40, 60 ou 100 pontos, numa só tentativa.',
       typed:
         'Toda a gente escreve a resposta ao mesmo tempo. A certa vale 100 pontos.'
     },
@@ -3143,6 +3148,17 @@ const PORTUGUESE = defineDictionary({
     speedBonus: 'dos quais {points:number} pela rapidez',
     speedRule:
       'Contra o relógio, uma resposta perfeita vale 90 pontos, e dá-la cedo soma até mais 10.',
+    stake: {
+      cash: 'Às cegas',
+      cashHint: 'Escreves, sem ajuda',
+      duo: 'Dois',
+      duoHint: 'Duas respostas',
+      label: 'Quanta ajuda?',
+      oneTry: 'Uma só tentativa: põe na linha tudo o que sabes.',
+      square: 'Quatro',
+      squareHint: 'Quatro respostas',
+      worth: '{points:number} pts'
+    },
     /**
      * The ruled heading under the answer over every figure the round alone
      * paid — your own result, its podium, who found it.

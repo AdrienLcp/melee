@@ -56,6 +56,17 @@ const transcriptOf = (peer: { frames: { raw: string }[] }): string =>
 /** A quoted string as it stands in a frame, so `Une` is not found inside `Lune`. */
 const quoted = (text: string) => JSON.stringify(text)
 
+/** The seat a test opened at `index`, failing the test when it is not there. */
+const seatAt = (seats: Peer<PlayerServerMessage>[], index: number) => {
+  const seat = seats[index]
+
+  if (seat === undefined) {
+    throw new Error(`No seat at ${index}`)
+  }
+
+  return seat
+}
+
 const roundIdOf = (seat: Peer<PlayerServerMessage>) =>
   playerView(seat)?.round?.id ?? ''
 
@@ -87,7 +98,10 @@ describe('a staked round', () => {
     return { code, host, hostToken, seats }
   }
 
-  const stakeAndWait = async (seat: Peer<PlayerServerMessage>, stake: Stake) => {
+  const stakeAndWait = async (
+    seat: Peer<PlayerServerMessage>,
+    stake: Stake
+  ) => {
     const youId = playerView(seat)?.youId
 
     seat.send({ roundId: roundIdOf(seat), stake, type: 'player.stake' })
@@ -106,10 +120,10 @@ describe('a staked round', () => {
       'Max',
       'Ada'
     ])
-    const [zoe, max, ada] = seats as [
-      Peer<PlayerServerMessage>,
-      Peer<PlayerServerMessage>,
-      Peer<PlayerServerMessage>
+    const [zoe, max, ada] = [
+      seatAt(seats, 0),
+      seatAt(seats, 1),
+      seatAt(seats, 2)
     ]
     const answer = hostQuestion(host)?.answer.en ?? ''
 
@@ -160,7 +174,7 @@ describe('a staked round', () => {
 
   it('[staked] gives a cash line one try, banking the half it holds', async () => {
     const { host, seats } = await roundInPlay(STAKED_BLINDTEST, ['Zoe', 'Max'])
-    const [zoe] = seats as [Peer<PlayerServerMessage>]
+    const zoe = seatAt(seats, 0)
     const title = hostContent(host)?.track?.title ?? ''
 
     await stakeAndWait(zoe, 'cash')
@@ -194,10 +208,7 @@ describe('a staked round', () => {
 
   it('[staked] refuses a second stake, and an answer the stake does not allow', async () => {
     const { seats } = await roundInPlay(STAKED_QUIZ, ['Zoe', 'Max'])
-    const [zoe, max] = seats as [
-      Peer<PlayerServerMessage>,
-      Peer<PlayerServerMessage>
-    ]
+    const [zoe, max] = [seatAt(seats, 0), seatAt(seats, 1)]
 
     max.send({
       answer: { choiceIndex: 0, kind: 'choice' },
@@ -219,9 +230,9 @@ describe('a staked round', () => {
       'invalid_message'
     ])
     expect(errorsIn(max)[0]?.code).toBe('invalid_message')
-    expect(
-      playerView(zoe)?.round?.stakes.map(({ stake }) => stake)
-    ).toEqual(['cash'])
+    expect(playerView(zoe)?.round?.stakes.map(({ stake }) => stake)).toEqual([
+      'cash'
+    ])
   })
 
   it('[staked] refuses a stake in a round that is not staked', async () => {
@@ -229,7 +240,7 @@ describe('a staked round', () => {
       { ...STAKED_QUIZ, mode: DEFAULT_MODE_SETTINGS.choice },
       ['Zoe']
     )
-    const [zoe] = seats as [Peer<PlayerServerMessage>]
+    const zoe = seatAt(seats, 0)
 
     zoe.send({ roundId: roundIdOf(zoe), stake: 'duo', type: 'player.stake' })
     await waitFor(() => errorsIn(zoe).length === 1, 'the stake refused')
@@ -243,10 +254,10 @@ describe('a staked round', () => {
       'Max',
       'Ada'
     ])
-    const [zoe, max, ada] = seats as [
-      Peer<PlayerServerMessage>,
-      Peer<PlayerServerMessage>,
-      Peer<PlayerServerMessage>
+    const [zoe, max, ada] = [
+      seatAt(seats, 0),
+      seatAt(seats, 1),
+      seatAt(seats, 2)
     ]
     const question = hostQuestion(host)
     const candidates = [question?.answer, ...(question?.decoys ?? [])].map(

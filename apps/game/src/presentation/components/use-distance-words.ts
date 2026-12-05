@@ -151,7 +151,14 @@ export const useAnswerWords = (
 
     const distanceKm = distanceOf(round, answer.playerId)
     const swappedPairs = swappedPairsOf(round, answer.playerId)
-    const pickedIndex = pickedChoiceIndexOf(answer.said)
+    // A cash line of digits is a line, not a place among the candidates.
+    const isPick =
+      round.answerMode !== 'staked' ||
+      round.stakes.some(
+        ({ playerId, stake }) =>
+          playerId === answer.playerId && stake !== 'cash'
+      )
+    const pickedIndex = isPick ? pickedChoiceIndexOf(answer.said) : null
     const pickedName =
       pickedIndex === null ? undefined : localizedChoices[pickedIndex]
 

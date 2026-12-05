@@ -121,10 +121,10 @@ type ScoringKey = BuiltKey<
   | 'atlas.scoringCities'
   | 'atlas.scoringPortugueseCities'
   | 'atlas.scoringMixed'
-  | `atlas.scoringName.${Exclude<ServedMode, 'buzzer'>}`
+  | `atlas.scoringName.${Exclude<ServedMode, 'buzzer' | 'staked'>}`
   | `blindtest.scoring.${ServedMode}`
-  | `blindtest.scoringFilm.${Exclude<ServedMode, 'choice'>}`
-  | `blindtest.scoringMixed.${Exclude<ServedMode, 'choice'>}`
+  | `blindtest.scoringFilm.${Exclude<ServedMode, 'choice' | 'staked'>}`
+  | `blindtest.scoringMixed.${Exclude<ServedMode, 'choice' | 'staked'>}`
   | `quiz.scoring.${ServedMode}`
 >
 
@@ -144,6 +144,7 @@ const CLOCK_PAID_SCORING: ReadonlySet<ScoringKey> = new Set<ScoringKey>([
   'atlas.scoringName.choice',
   'atlas.scoringName.typed',
   'blindtest.scoring.choice',
+  'blindtest.scoring.staked',
   'blindtest.scoring.typed',
   'blindtest.scoringFilm.typed',
   'blindtest.scoringMixed.typed',
@@ -153,6 +154,7 @@ const CLOCK_PAID_SCORING: ReadonlySet<ScoringKey> = new Set<ScoringKey>([
   'matchsticks.scoringMove',
   'mysteryword.scoring',
   'quiz.scoring.choice',
+  'quiz.scoring.staked',
   'quiz.scoring.typed',
   'timeline.scoring'
 ])
@@ -215,8 +217,13 @@ export const scoringKey = ({
   switch (game) {
     case 'blindtest':
       // Choice mode names neither half — four candidates and one is right —
-      // so it has one sentence whatever the round is asking for.
-      if (served === 'choice' || trackAnswers === 'songs') {
+      // so it has one sentence whatever the round is asking for, and so do
+      // the stakes, whose sentence is about the help taken.
+      if (
+        served === 'choice' ||
+        served === 'staked' ||
+        trackAnswers === 'songs'
+      ) {
         return `blindtest.scoring.${served}`
       }
 

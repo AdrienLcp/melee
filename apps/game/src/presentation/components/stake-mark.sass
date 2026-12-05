@@ -1,0 +1,19 @@
+@layer components
+  // Ink shapes for the duo and the square; cash is the one in colour, a field
+  // in the second tile's saffron, so the seat that dared reads across a room.
+  .stake-mark
+    block-size: 1em
+    fill: currentColor
+    flex: none
+    inline-size: 1em
+
+    .field
+      fill: var(--tile-2)
+      stroke: currentColor
+      stroke-width: 1.6
+
+    .caret
+      fill: none
+      stroke: currentColor
+      stroke-linecap: round
+      stroke-width: 2

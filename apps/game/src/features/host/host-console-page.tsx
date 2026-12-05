@@ -39,6 +39,7 @@ import { ChoosingRound } from '@/features/player/choosing-round'
 import { isWordRefusal } from '@/features/player/longest-word-answer'
 import { isCalculationRefusal } from '@/features/player/make-number-answer'
 import { isTryRefusal } from '@/features/player/mystery-word-answer'
+import { StakedRound } from '@/features/player/staked-round'
 import {
   blackSquareContent,
   longestWordContent,
@@ -146,6 +147,7 @@ import './host-console-page.sass'
 
 import { Main } from '@/presentation/components/main'
 import { PawnPiecesProvider } from '@/presentation/components/pawn-pieces'
+import { currentDeadline } from '@/presentation/timing/last-seconds'
 import { useRoundDealt } from '@/presentation/use-round-dealt'
 
 /** Where a press to play right away is: waiting for its seat, or for its first round. */
@@ -695,17 +697,40 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
             />
           )}
         </div>
-        <ChoosingRound
-          onAnswer={(answer) =>
-            send({
-              answer,
-              roundId: choosing.round.id,
-              type: 'player.answer'
-            })
-          }
-          round={choosing.round}
-          youId={choosing.youId}
-        />
+        {choosing.round.answerMode === 'staked' ? (
+          <StakedRound
+            closesInMs={currentDeadline({ clock, view })?.remainingMs ?? null}
+            key={choosing.round.id}
+            onAnswer={(answer) =>
+              send({
+                answer,
+                roundId: choosing.round.id,
+                type: 'player.answer'
+              })
+            }
+            onLean={(answer) =>
+              send({ answer, roundId: choosing.round.id, type: 'player.lean' })
+            }
+            onStake={(stake) =>
+              send({ roundId: choosing.round.id, stake, type: 'player.stake' })
+            }
+            round={choosing.round}
+            verdict={view.yourVerdict}
+            youId={choosing.youId}
+          />
+        ) : (
+          <ChoosingRound
+            onAnswer={(answer) =>
+              send({
+                answer,
+                roundId: choosing.round.id,
+                type: 'player.answer'
+              })
+            }
+            round={choosing.round}
+            youId={choosing.youId}
+          />
+        )}
         <div
           className='notice'
           data-open={isNoticeOpen || undefined}

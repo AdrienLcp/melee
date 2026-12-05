@@ -795,7 +795,10 @@ export const registerLean = ({
     return leanFiveCluesLine({ attempt, now, playerId, room, round })
   }
 
-  if (attempt !== null && stakedAttempt({ attempt, playerId, round }) === null) {
+  if (
+    attempt !== null &&
+    stakedAttempt({ attempt, playerId, round }) === null
+  ) {
     return Result.failure('invalid_message')
   }
 

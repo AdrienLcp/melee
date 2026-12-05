@@ -51,15 +51,15 @@ describe('stakedPay', () => {
   })
 
   it('[stakes] pays a cash line holding one half what a right duo pays at the bell, and no speed', () => {
-    expect(
-      paid({ earned: POINTS_PER_HALF, elapsedMs: 0, stake: 'cash' })
-    ).toBe(36 * POINT)
+    expect(paid({ earned: POINTS_PER_HALF, elapsedMs: 0, stake: 'cash' })).toBe(
+      36 * POINT
+    )
   })
 
   it('[stakes] keeps every band apart, so the slowest of one beats the quickest below it', () => {
-    expect(paid({ elapsedMs: THIRTY_SECONDS, stake: 'square' })).toBeGreaterThan(
-      paid({ elapsedMs: 0, stake: 'duo' })
-    )
+    expect(
+      paid({ elapsedMs: THIRTY_SECONDS, stake: 'square' })
+    ).toBeGreaterThan(paid({ elapsedMs: 0, stake: 'duo' }))
     expect(paid({ elapsedMs: THIRTY_SECONDS, stake: 'cash' })).toBeGreaterThan(
       paid({ elapsedMs: 0, stake: 'square' })
     )

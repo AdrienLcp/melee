@@ -22,6 +22,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { usePlaysOnTrack } from './board-kind'
 import { MatchstickRow } from './matchstick-row'
 import { Pawn } from './pawn'
+import { StakeMark } from './stake-mark'
 import { SwatchChip } from './swatch-chip'
 import { useAnswerWords } from './use-distance-words'
 import { VisuallyHidden } from './visually-hidden'
@@ -120,6 +121,12 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
   const seatOf = (playerId: string): number =>
     players.findIndex((player) => player.id === playerId)
 
+  const stakeCell = (playerId: string): React.ReactNode => {
+    const stake = round.stakes.find((taken) => taken.playerId === playerId)
+
+    return stake !== undefined && <StakeMark stake={stake.stake} />
+  }
+
   const unsentScorers = scorers
     .filter((award) => award.isUnsent)
     .map((award) => award.playerId)
@@ -205,6 +212,7 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
                 </span>
               )
             )}
+            {stakeCell(award.playerId)}
             <AwardFigure award={award} board={boardOf(award.playerId)} />
           </li>
         ))}
@@ -232,6 +240,7 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
                 ),
                 false
               )}
+              {stakeCell(playerId)}
               {award === undefined ? (
                 !isOnTrack && (
                   <span className='points'>

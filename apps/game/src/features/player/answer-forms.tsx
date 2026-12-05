@@ -219,6 +219,8 @@ type TypedAnswerProps = AnswerFormProps & {
   asksForAFilm: boolean
   /** What is left of the round's clock on the last snapshot, `null` while nothing counts down. */
   closesInMs: number | null
+  /** Whether one line is all the seat gets — a cash stake — so the field closes once it is sent. */
+  isOneTry?: boolean
   /** Holds the line still in the field, graded as one last guess if the clock runs out first. */
   onLean: ((answer: LeanAnswer | null) => boolean) | null
   /**
@@ -238,6 +240,7 @@ type TypedAnswerProps = AnswerFormProps & {
 export const TypedAnswer: React.FC<TypedAnswerProps> = ({
   asksForAFilm,
   closesInMs,
+  isOneTry = false,
   onAnswer,
   onLean,
   round,
@@ -253,7 +256,7 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
   }
 
   const judgedInHalves = verdictKindFor(round.content.kind) === 'halves'
-  const isDone = verdict !== null && isFullyBanked(verdict)
+  const isDone = verdict !== null && (isOneTry || isFullyBanked(verdict))
   const isEmpty = guess.trim() === ''
 
   return (
@@ -280,11 +283,13 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
           // when the round does and never over a countdown nobody can answer.
           autoFocus
           description={translate(
-            judgedInHalves
-              ? asksForAFilm
-                ? 'blindtest.answer.anyOrderFilm'
-                : 'blindtest.answer.anyOrder'
-              : 'round.answer.retry'
+            isOneTry
+              ? 'round.stake.oneTry'
+              : judgedInHalves
+                ? asksForAFilm
+                  ? 'blindtest.answer.anyOrderFilm'
+                  : 'blindtest.answer.anyOrder'
+                : 'round.answer.retry'
           )}
           enterKeyHint='send'
           inputRef={field}
@@ -306,7 +311,9 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
         doneKey={
           judgedInHalves ? 'blindtest.answer.bothFound' : 'round.answer.correct'
         }
-        hasAnswered={isDone}
+        // A one-try line sent short of the whole answer closes the field and
+        // has nothing to celebrate: its miss or its half says so above it.
+        hasAnswered={verdict !== null && isFullyBanked(verdict)}
         round={round}
       />
     </section>
