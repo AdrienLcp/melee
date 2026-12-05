@@ -56,12 +56,24 @@ const PORTUGUESE = defineDictionary({
     flagged: {
       empty: 'Nenhuma pergunta assinalada.',
       rounds: defineTranslation('{count:plural}', {
-        plural: { count: { one: '{?} passagem', other: '{?} passagens' } }
+        plural: {
+          count: {
+            one: '{?} passagem',
+            other: '{?} passagens',
+            zero: '{?} passagens'
+          }
+        }
       }),
       success: '{share} de acerto',
       title: 'A rever',
       votes: defineTranslation('{count:plural}', {
-        plural: { count: { one: '{?} × a rever', other: '{?} × a rever' } }
+        plural: {
+          count: {
+            one: '{?} × a rever',
+            other: '{?} × a rever',
+            zero: '{?} × a rever'
+          }
+        }
       }),
       votesTip:
         'Jogadores e consolas que tocaram em «Pergunta a rever» na revelação, todas as rondas somadas.'
@@ -75,7 +87,13 @@ const PORTUGUESE = defineDictionary({
       fewer: 'Menos jogos',
       game: 'Jogo',
       more: defineTranslation('{count:plural}', {
-        plural: { count: { one: 'O outro jogo', other: 'Os outros {?} jogos' } }
+        plural: {
+          count: {
+            one: 'O outro jogo',
+            other: 'Os outros {?} jogos',
+            zero: 'Os outros {?} jogos'
+          }
+        }
       }),
       rounds: 'Rondas',
       roundsCell:
@@ -90,7 +108,8 @@ const PORTUGUESE = defineDictionary({
         plural: {
           count: {
             one: '{?} mesa jogou este jogo',
-            other: '{?} mesas jogaram este jogo'
+            other: '{?} mesas jogaram este jogo',
+            zero: '{?} mesas jogaram este jogo'
           }
         }
       }),
@@ -117,7 +136,8 @@ const PORTUGUESE = defineDictionary({
         plural: {
           count: {
             one: '{?} relatório nas últimas 24 horas',
-            other: '{?} relatórios nas últimas 24 horas'
+            other: '{?} relatórios nas últimas 24 horas',
+            zero: '{?} relatórios nas últimas 24 horas'
           }
         }
       }),
@@ -141,7 +161,13 @@ const PORTUGUESE = defineDictionary({
       length: 'Duração',
       lengthTip: 'Da abertura da mesa ao seu fecho.',
       more: defineTranslation('{count:plural}', {
-        plural: { count: { one: 'Mais uma mesa', other: 'Mais {?} mesas' } }
+        plural: {
+          count: {
+            one: 'Mais uma mesa',
+            other: 'Mais {?} mesas',
+            zero: 'Mais {?} mesas'
+          }
+        }
       }),
       rounds: 'Rondas',
       seats: 'Lugares',
@@ -235,7 +261,9 @@ const PORTUGUESE = defineDictionary({
       label: 'Procurar',
       placeholder: 'Conteúdo, jogo, relatório…',
       rounds: defineTranslation('{count:plural}', {
-        plural: { count: { one: '{?} ronda', other: '{?} rondas' } }
+        plural: {
+          count: { one: '{?} ronda', other: '{?} rondas', zero: '{?} rondas' }
+        }
       })
     },
     statement: {
@@ -285,7 +313,11 @@ const PORTUGUESE = defineDictionary({
     withoutOwn: {
       hidden: defineTranslation('{count:plural}', {
         plural: {
-          count: { one: '{?} ronda afastada', other: '{?} rondas afastadas' }
+          count: {
+            one: '{?} ronda afastada',
+            other: '{?} rondas afastadas',
+            zero: '{?} rondas afastadas'
+          }
         }
       }),
       label: 'Sem as minhas mesas',
