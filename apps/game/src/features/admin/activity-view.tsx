@@ -1,0 +1,505 @@
+import type React from 'react'
+import { useState } from 'react'
+
+import type { AdminStatsResponse } from '@melee/protocol/admin'
+import { gameKindSchema } from '@melee/protocol/game'
+
+import { Button } from '@/presentation/components/button'
+import { SpineMark } from '@/presentation/components/spine-mark'
+import { useTranslate } from '@/presentation/i18n/i18n-provider'
+
+import { type AdminFormat, deltaOf, useAdminFormat } from './admin-format'
+import { StatTip } from './stat-tip'
+import { DAY_MS, type StatsPeriod, type StatsReading } from './use-admin-stats'
+
+/** A game losing this share of its rounds before the reveal is called out. */
+const DROPPED_WARNING = 0.15
+
+const GAMES_SHOWN = 10
+
+type Column = { at: number; rounds: number; tables: number }
+
+/** One column a day, or twelve for a year, laid from the window's start. */
+const columnsOf = ({
+  period,
+  stats
+}: {
+  period: StatsPeriod
+  stats: AdminStatsResponse
+}): Column[] => {
+  const count =
+    period === 'year' ? 12 : Math.round((stats.to - stats.from) / DAY_MS)
+  const width = (stats.to - stats.from) / count
+  const columns = Array.from({ length: count }, (_, at) => ({
+    at: stats.from + at * width,
+    rounds: 0,
+    tables: 0
+  }))
+
+  for (const day of stats.byDay) {
+    const column = columns[Math.floor((day.day - stats.from) / width)]
+
+    if (column !== undefined) {
+      column.rounds += day.rounds
+      column.tables += day.tables
+    }
+  }
+
+  return columns
+}
+
+const Delta: React.FC<{ before: number; now: number }> = ({ before, now }) => {
+  const translate = useTranslate()
+  const delta = deltaOf(now, before)
+
+  return delta === null ? null : (
+    <StatTip tip={translate('admin.statement.deltaTip')}>
+      <span
+        className='delta'
+        data-trend={delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat'}
+      >
+        {delta > 0 ? '+' : delta < 0 ? '−' : '±'}
+        {Math.abs(delta)} %
+      </span>
+    </StatTip>
+  )
+}
+
+const StatementCell: React.FC<{
+  children: React.ReactNode
+  label: string
+  tip: string
+}> = ({ children, label, tip }) => (
+  <div>
+    <dt>
+      <StatTip isLabel tip={tip}>
+        {label}
+      </StatTip>
+    </dt>
+    <dd>{children}</dd>
+  </div>
+)
+
+const Statement: React.FC<{ format: AdminFormat; reading: StatsReading }> = ({
+  format,
+  reading: { current, previous }
+}) => {
+  const translate = useTranslate()
+  const played = (stats: AdminStatsResponse) =>
+    stats.totals.rounds + stats.totals.dropped
+  const before = (value: string) => (
+    <span className='aside'>
+      {translate('admin.statement.before', { value })}
+    </span>
+  )
+  const { medianMinutes, peakSeats } = current.tables
+  const minutesBefore = previous.tables.medianMinutes
+
+  return (
+    <dl className='statement'>
+      <StatementCell
+        label={translate('admin.statement.rounds.label')}
+        tip={translate('admin.statement.rounds.tip')}
+      >
+        <span className='figure'>{format.count(played(current))}</span>
+        <Delta before={played(previous)} now={played(current)} />
+        {before(format.count(played(previous)))}
+      </StatementCell>
+      <StatementCell
+        label={translate('admin.statement.tables.label')}
+        tip={translate('admin.statement.tables.tip')}
+      >
+        <span className='figure'>{format.count(current.tables.count)}</span>
+        <Delta before={previous.tables.count} now={current.tables.count} />
+        {before(format.count(previous.tables.count))}
+      </StatementCell>
+      <StatementCell
+        label={translate('admin.statement.seats.label')}
+        tip={translate('admin.statement.seats.tip')}
+      >
+        <span className='figure'>{peakSeats?.median ?? '—'}</span>
+        {peakSeats !== null && (
+          <span className='aside'>
+            {translate('admin.statement.seats.range', {
+              max: peakSeats.max,
+              min: peakSeats.min
+            })}
+          </span>
+        )}
+      </StatementCell>
+      <StatementCell
+        label={translate('admin.statement.length.label')}
+        tip={translate('admin.statement.length.tip')}
+      >
+        <span className='figure'>
+          {medianMinutes === null
+            ? '—'
+            : translate('admin.statement.length.minutes', {
+                n: Math.round(medianMinutes)
+              })}
+        </span>
+        {medianMinutes !== null && minutesBefore !== null && (
+          <>
+            <Delta before={minutesBefore} now={medianMinutes} />
+            {before(
+              translate('admin.statement.length.minutes', {
+                n: Math.round(minutesBefore)
+              })
+            )}
+          </>
+        )}
+      </StatementCell>
+      <StatementCell
+        label={translate('admin.statement.dropped.label')}
+        tip={translate('admin.statement.dropped.tip')}
+      >
+        <span className='figure'>
+          {format.share(current.totals.dropped, played(current))}
+        </span>
+        <span className='aside'>
+          {translate('admin.statement.dropped.of', {
+            part: current.totals.dropped,
+            whole: played(current)
+          })}
+        </span>
+      </StatementCell>
+    </dl>
+  )
+}
+
+const DaysChart: React.FC<{
+  format: AdminFormat
+  period: StatsPeriod
+  reading: StatsReading
+}> = ({ format, period, reading }) => {
+  const translate = useTranslate()
+  const now = columnsOf({ period, stats: reading.current })
+  const before = columnsOf({ period, stats: reading.previous })
+  const top = Math.max(
+    1,
+    ...now.map(({ rounds }) => rounds),
+    ...before.map(({ rounds }) => rounds)
+  )
+  const labelOf = ({ at }: Column, index: number) => {
+    if (period === 'year') {
+      return format.month(at + 15 * DAY_MS)
+    }
+
+    if (period === 'week') {
+      return (
+        <>
+          {format.weekday(at)}{' '}
+          <span className='wide-only'>{format.day(at)}</span>
+        </>
+      )
+    }
+
+    return index % 5 === 0 ? format.day(at) : ''
+  }
+
+  return (
+    <section className='admin-sheet'>
+      <header className='sheet-head'>
+        <h2>
+          {translate(
+            period === 'year' ? 'admin.days.titleByMonth' : 'admin.days.title'
+          )}
+        </h2>
+        <p className='legend'>
+          <span className='key'>{translate('admin.days.now')}</span>
+          <span className='key' data-ghost>
+            {translate('admin.days.before')}
+          </span>
+        </p>
+      </header>
+      <div className='days' data-period={period}>
+        {now.map((column, index) => {
+          const ghost = before[index]?.rounds ?? 0
+
+          return (
+            <StatTip
+              className='day'
+              key={column.at}
+              tip={translate('admin.days.tip', {
+                before: ghost,
+                day:
+                  period === 'year'
+                    ? format.month(column.at + 15 * DAY_MS)
+                    : format.day(column.at),
+                rounds: column.rounds,
+                tables: column.tables
+              })}
+            >
+              <span
+                className='ghost'
+                style={{ blockSize: `${(ghost / top) * 100}%` }}
+              />
+              <span
+                className='now'
+                style={{
+                  animationDelay: `${index * 20}ms`,
+                  blockSize: `${(column.rounds / top) * 100}%`
+                }}
+              >
+                {period === 'week' && column.rounds > 0 && (
+                  <span className='count'>{column.rounds}</span>
+                )}
+              </span>
+              <span className='day-label'>{labelOf(column, index)}</span>
+            </StatTip>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+const GameName: React.FC<{ format: AdminFormat; game: string }> = ({
+  format,
+  game
+}) => {
+  const kind = gameKindSchema.safeParse(game)
+
+  return (
+    <span className='game-name'>
+      {kind.success && <SpineMark game={kind.data} />}
+      {format.game(game)}
+    </span>
+  )
+}
+
+const HeadTip: React.FC<{
+  className?: string
+  label: string
+  tip: string
+}> = ({ className, label, tip }) => (
+  <th className={className} scope='col'>
+    <StatTip isLabel tip={tip}>
+      {label}
+    </StatTip>
+  </th>
+)
+
+const droppedShare = (game: AdminStatsResponse['byGame'][number]) =>
+  game.dropped / Math.max(1, game.rounds + game.dropped)
+
+const GamesSheet: React.FC<{ format: AdminFormat; reading: StatsReading }> = ({
+  format,
+  reading: { current, previous }
+}) => {
+  const translate = useTranslate()
+  const [isAll, setIsAll] = useState(false)
+  const roundsBefore = new Map(
+    previous.byGame.map(({ game, rounds }) => [game, rounds])
+  )
+  const top = Math.max(
+    1,
+    ...current.byGame.map(({ game, rounds }) =>
+      Math.max(rounds, roundsBefore.get(game) ?? 0)
+    )
+  )
+  const shown = isAll ? current.byGame : current.byGame.slice(0, GAMES_SHOWN)
+  const hidden = current.byGame.length - GAMES_SHOWN
+
+  return (
+    <section className='admin-sheet'>
+      <header className='sheet-head'>
+        <h2>{translate('admin.games.title')}</h2>
+      </header>
+      <table className='admin-table'>
+        <thead>
+          <tr>
+            <th scope='col'>{translate('admin.games.game')}</th>
+            <HeadTip
+              className='num'
+              label={translate('admin.games.rounds')}
+              tip={translate('admin.games.roundsTip')}
+            />
+            <th aria-hidden className='meter-column' />
+            <HeadTip
+              className='num wide-only'
+              label={translate('admin.games.tables')}
+              tip={translate('admin.games.tablesTip')}
+            />
+            <HeadTip
+              className='num'
+              label={translate('admin.games.success')}
+              tip={translate('admin.games.successTip')}
+            />
+            <HeadTip
+              className='num wide-only'
+              label={translate('admin.games.time')}
+              tip={translate('admin.games.timeTip')}
+            />
+            <HeadTip
+              className='num'
+              label={translate('admin.games.dropped')}
+              tip={translate('admin.games.droppedTip')}
+            />
+          </tr>
+        </thead>
+        <tbody>
+          {shown.map((game) => {
+            const before = roundsBefore.get(game.game) ?? 0
+
+            return (
+              <tr key={game.game}>
+                <th scope='row'>
+                  <GameName format={format} game={game.game} />
+                </th>
+                <td className='num'>
+                  <StatTip
+                    tip={translate('admin.games.roundsCell', {
+                      before,
+                      game: format.game(game.game),
+                      rounds: game.rounds
+                    })}
+                  >
+                    <b>{format.count(game.rounds)}</b>
+                  </StatTip>
+                </td>
+                <td aria-hidden className='meter-column'>
+                  <span className='meter'>
+                    <span
+                      className='ghost'
+                      style={{ inlineSize: `${(before / top) * 100}%` }}
+                    />
+                    <span
+                      className='now'
+                      style={{ inlineSize: `${(game.rounds / top) * 100}%` }}
+                    />
+                  </span>
+                </td>
+                <td className='num wide-only'>
+                  <StatTip
+                    tip={translate('admin.games.tablesCell', {
+                      count: game.tables
+                    })}
+                  >
+                    {format.count(game.tables)}
+                  </StatTip>
+                </td>
+                <td className='num'>
+                  <StatTip
+                    tip={translate('admin.games.successCell', {
+                      answers: game.answers,
+                      correct: game.correct
+                    })}
+                  >
+                    {format.share(game.correct, game.answers)}
+                  </StatTip>
+                </td>
+                <td className='num wide-only'>
+                  <StatTip tip={translate('admin.games.timeTip')}>
+                    {format.duration(game.medianMs)}
+                  </StatTip>
+                </td>
+                <td className='num'>
+                  <StatTip
+                    tip={translate('admin.games.droppedCell', {
+                      dropped: game.dropped,
+                      started: game.rounds + game.dropped
+                    })}
+                  >
+                    <span
+                      className='rate'
+                      data-warning={
+                        droppedShare(game) >= DROPPED_WARNING || undefined
+                      }
+                    >
+                      {format.share(game.dropped, game.rounds + game.dropped)}
+                    </span>
+                  </StatTip>
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+      {hidden > 0 && (
+        <Button
+          className='more'
+          onPress={() => {
+            setIsAll((was) => !was)
+          }}
+          variant='underlined'
+        >
+          {isAll
+            ? translate('admin.games.fewer')
+            : translate('admin.games.more', { count: hidden })}
+        </Button>
+      )}
+    </section>
+  )
+}
+
+const DroppedSheet: React.FC<{
+  format: AdminFormat
+  stats: AdminStatsResponse
+}> = ({ format, stats }) => {
+  const translate = useTranslate()
+  const dropped = stats.byGame
+    .filter((game) => game.dropped > 0 && droppedShare(game) >= DROPPED_WARNING)
+    .toSorted((left, right) => droppedShare(right) - droppedShare(left))
+
+  return (
+    <section className='admin-sheet'>
+      <header className='sheet-head'>
+        <h2>
+          <StatTip isLabel tip={translate('admin.dropped.tip')}>
+            {translate('admin.dropped.title')}
+          </StatTip>
+        </h2>
+      </header>
+      {dropped.length === 0 ? (
+        <p className='admin-empty'>{translate('admin.dropped.empty')}</p>
+      ) : (
+        <table className='admin-table'>
+          <tbody>
+            {dropped.map((game) => (
+              <tr key={game.game}>
+                <th scope='row'>
+                  <GameName format={format} game={game.game} />
+                </th>
+                <td className='num'>
+                  <StatTip
+                    tip={translate('admin.games.droppedCell', {
+                      dropped: game.dropped,
+                      started: game.rounds + game.dropped
+                    })}
+                  >
+                    {game.dropped} / {game.rounds + game.dropped}
+                  </StatTip>
+                </td>
+                <td className='num'>
+                  <span className='rate' data-warning>
+                    {format.share(game.dropped, game.rounds + game.dropped)}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  )
+}
+
+/** The period at a glance: the statement line, the rounds by day, and the games. */
+export const ActivityView: React.FC<{
+  period: StatsPeriod
+  reading: StatsReading
+}> = ({ period, reading }) => {
+  const format = useAdminFormat()
+
+  return (
+    <div className='admin-stack'>
+      <Statement format={format} reading={reading} />
+      <DaysChart format={format} period={period} reading={reading} />
+      <div className='admin-pair'>
+        <GamesSheet format={format} reading={reading} />
+        <DroppedSheet format={format} stats={reading.current} />
+      </div>
+    </div>
+  )
+}

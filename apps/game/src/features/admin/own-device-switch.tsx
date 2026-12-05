@@ -22,7 +22,6 @@ export const OwnDeviceSwitch: React.FC = () => {
 
   return (
     <Switch
-      description={translate('admin.ownDevice.detail')}
       isSelected={isOwn}
       label={translate('admin.ownDevice.label')}
       onChange={(next) => {

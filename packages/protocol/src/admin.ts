@@ -6,6 +6,7 @@ import {
   reportBrowsers,
   serverReportKinds
 } from './http'
+import { localizedTextSchema } from './locale'
 
 /**
  * The `/admin` page's reads: the rooms open now and the error reports kept.
@@ -103,6 +104,12 @@ export const adminReportResponseSchema = adminReportSummarySchema.extend({
  */
 export const QUESTION_STATS_MIN_ROUNDS = 15
 
+/** Below this many rounds a rubric × level cell is drawn hatched, its rate not yet worth reading. */
+export const RUBRIC_CELL_MIN_ROUNDS = 5
+
+/** How many closed tables the statistics list one by one. */
+export const RECENT_TABLES_LISTED = 50
+
 /**
  * The window the statistics cover. The rows of the owner's own tables, and of
  * a browser a program drove, are left out unless `withOwn` says otherwise.
@@ -129,6 +136,15 @@ const roundTallySchema = z.object({
 })
 
 export const adminStatsResponseSchema = z.object({
+  /** A bank serving its own questions, against how many of them the window dealt. */
+  banks: z.array(
+    z.object({
+      game: z.string(),
+      rubric: z.string(),
+      served: count,
+      size: count
+    })
+  ),
   byDay: z.array(
     z.object({
       /** The day's UTC midnight, in milliseconds. */
@@ -143,7 +159,9 @@ export const adminStatsResponseSchema = z.object({
       game: z.string(),
       /** The mean of each round's median answer time, `null` with no timed answer. */
       medianMs: z.number().nonnegative().nullable(),
-      players: count
+      players: count,
+      /** Tables that played the game at least once. */
+      tables: count
     })
   ),
   byMode: z.array(
@@ -154,6 +172,12 @@ export const adminStatsResponseSchema = z.object({
     roundTallySchema.extend({
       contentId: z.string(),
       game: z.string(),
+      /** The question and its answer as the bank words them, `null` for content no bank words. */
+      label: z
+        .object({ answer: localizedTextSchema, prompt: localizedTextSchema })
+        .nullable(),
+      /** Picks on the right candidate and on each decoy, most picked first; `null` outside `choice`. */
+      picks: z.object({ decoys: z.array(count), right: count }).nullable(),
       rubric: z.string().nullable(),
       tier: z.string().nullable()
     })
@@ -169,6 +193,19 @@ export const adminStatsResponseSchema = z.object({
   from: z.number().int(),
   /** How many rows the window holds that `withOwn: false` leaves out. */
   hidden: z.object({ rounds: count, tables: count }),
+  /** The latest tables closed in the window, newest first, never with their code. */
+  recentTables: z.array(
+    z.object({
+      closedAt: z.number().int(),
+      door: z.string().nullable(),
+      ending: z.string(),
+      games: z.array(z.string()),
+      hadWall: z.boolean(),
+      minutes: z.number().nonnegative(),
+      peakSeats: count,
+      rounds: count
+    })
+  ),
   tables: z.object({
     byDoor: z.array(z.object({ door: z.string().nullable(), tables: count })),
     byEnding: z.array(z.object({ ending: z.string(), tables: count })),
@@ -176,6 +213,8 @@ export const adminStatsResponseSchema = z.object({
     byLength: z.array(z.object({ minutes: z.string(), tables: count })),
     byPeakSeats: z.array(z.object({ peakSeats: count, tables: count })),
     count,
+    medianMinutes: z.number().nonnegative().nullable(),
+    peakSeats: z.object({ max: count, median: count, min: count }).nullable(),
     rounds: count,
     withWall: count
   }),

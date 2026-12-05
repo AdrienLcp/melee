@@ -44,6 +44,51 @@ describe('colour tokens', () => {
     expect(
       findContrastFailures(TOKENS, [
         {
+          background: '--admin-band',
+          foreground: '--admin-band-ink',
+          minimum: WCAG_AA.text
+        },
+        {
+          background: '--admin-band',
+          foreground: '--admin-band-muted',
+          minimum: WCAG_AA.text
+        },
+        {
+          background: '--admin-sheet',
+          foreground: '--board-ink',
+          minimum: WCAG_AA.text
+        },
+        {
+          background: '--admin-sheet',
+          foreground: '--board-muted',
+          minimum: WCAG_AA.text
+        },
+        {
+          background: '--admin-sheet',
+          foreground: '--admin-accent',
+          minimum: WCAG_AA.text
+        },
+        {
+          background: '--admin-sheet',
+          foreground: '--admin-up',
+          minimum: WCAG_AA.text
+        },
+        {
+          background: '--admin-sheet',
+          foreground: '--admin-down',
+          minimum: WCAG_AA.text
+        },
+        {
+          background: '--admin-sheet',
+          foreground: '--admin-warn',
+          minimum: WCAG_AA.text
+        },
+        {
+          background: '--admin-warn-soft',
+          foreground: '--admin-warn',
+          minimum: WCAG_AA.text
+        },
+        {
           background: '--board',
           foreground: '--board-ink',
           minimum: WCAG_AA.text

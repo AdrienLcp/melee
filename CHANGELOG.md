@@ -20,6 +20,15 @@ one part.
   `GET /api/admin/stats` or `pnpm stats`. Server log lines are objects, so
   Workers Logs filters on `game`, `code` and `roundId`.
 
+- `[Game]` **`/admin` is a dashboard.** A band down the side holds four views
+  — activity, content, tables, reports — under one search (Ctrl K) and one
+  period, 7 days, 30 days or 12 months. Every figure stands against the
+  period before it: a solid bar with the earlier one dashed behind it, and
+  the gap in green or red. Content opens on the questions flagged to look at
+  again, then success by rubric × level (a cell under five plays is hatched),
+  the picks on each decoy and how much of each bank was served. Every figure
+  says what it counts on hover, focus or tap.
+
 - `[Shared]` **Duo, carré, cash: a fourth way to answer the blind test and
   the quiz.** Each seat reads the question, then takes two candidates, four
   or none; a right answer pays 40, 60 or 100, clock included, and only a

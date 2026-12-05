@@ -30,6 +30,20 @@ export const EN_DICTIONARY = defineDictionary({
         relative: { when: { numeric: 'auto', unit: 'minute' } }
       })
     },
+    banks: {
+      left: '{left:number} left of {size:number}',
+      tip: '{rubric}: {served:number} questions served in the period, out of {size:number} in the bank.',
+      title: 'Banks',
+      titleTip:
+        'Questions of each rubric served in the period, against what the bank holds.'
+    },
+    days: {
+      before: 'Period before',
+      now: 'This period',
+      tip: '{day} · rounds: {rounds:number} · tables closed: {tables:number} · period before: {before:number} rounds',
+      title: 'Rounds by day',
+      titleByMonth: 'Rounds by month'
+    },
     detail: {
       close: 'Back to the list',
       context: 'Context',
@@ -41,16 +55,127 @@ export const EN_DICTIONARY = defineDictionary({
       sent: 'Sent',
       stack: 'Stack'
     },
+    dropped: {
+      empty: 'No game dropped more than once in seven.',
+      tip: 'Games losing at least one round in seven before its reveal.',
+      title: 'Most dropped'
+    },
+    flagged: {
+      empty: 'No question flagged.',
+      rounds: defineTranslation('{count:plural}', {
+        plural: { count: { one: '{?} play', other: '{?} plays' } }
+      }),
+      success: '{share} right',
+      title: 'To look at again',
+      votes: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: '{?} × to look at', other: '{?} × to look at' }
+        }
+      }),
+      votesTip:
+        'Players and consoles that pressed “Question to look at again” on its reveal, every round added up.'
+    },
+    games: {
+      dropped: 'Dropped',
+      droppedCell:
+        '{dropped:number} rounds dropped out of {started:number} started',
+      droppedTip: 'Share of rounds started then dropped before their reveal.',
+      fewer: 'Fewer games',
+      game: 'Game',
+      more: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: 'The other game', other: 'The {?} other games' }
+        }
+      }),
+      rounds: 'Rounds',
+      roundsCell:
+        '{game}: {rounds:number} rounds revealed, {before:number} the period before',
+      roundsTip:
+        'Rounds revealed in the period; the dashed outline, the period before.',
+      success: 'Success',
+      successCell: '{correct:number} right answers out of {answers:number}',
+      successTip: 'Right answers out of every answer given.',
+      tables: 'Tables',
+      tablesCell: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} table played this game',
+            other: '{?} tables played this game'
+          }
+        }
+      }),
+      tablesTip: 'Tables that played at least one round of this game.',
+      time: 'Time',
+      timeTip: 'Answer time: the mean of each round’s median time.',
+      title: 'Most played games'
+    },
     key: {
       label: 'Admin key',
       refused: 'This key opens nothing here.',
       submit: 'Open',
       unreachable: 'The server cannot be reached.'
     },
+    live: {
+      title: 'Live'
+    },
+    nav: {
+      activity: 'Activity',
+      contents: 'Content',
+      label: 'Views',
+      reports: 'Reports',
+      reportsCount: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} report in the last 24 hours',
+            other: '{?} reports in the last 24 hours'
+          }
+        }
+      }),
+      tables: 'Tables'
+    },
     ownDevice: {
-      detail:
-        'Tables opened from here are kept but left out of the statistics.',
       label: 'This device is mine'
+    },
+    past: {
+      empty: 'No table closed in the period.',
+      ending: 'End',
+      endings: {
+        abandoned: 'Emptied',
+        closed: 'Closed',
+        idle: 'Idle'
+      },
+      endingTip:
+        'Closed: the host closed the table. Emptied: no screen was connected any more. Idle: screens remained, but nothing moved for an hour.',
+      fewer: 'Fewer tables',
+      games: 'Games',
+      length: 'Length',
+      lengthTip: 'From the table opening to its closing.',
+      more: defineTranslation('{count:plural}', {
+        plural: { count: { one: 'One more table', other: '{?} more tables' } }
+      }),
+      rounds: 'Rounds',
+      seats: 'Seats',
+      seatsTip: 'Seats taken at the table’s peak.',
+      title: 'Past tables',
+      wall: 'Big screen',
+      wallTip: 'A big screen was paired to the table at least once.',
+      when: 'Closed',
+      yes: 'Yes'
+    },
+    period: {
+      label: 'Period',
+      month: '30 days',
+      week: '7 days',
+      year: '12 months'
+    },
+    picks: {
+      decoy: 'Decoy {n:number}',
+      empty: 'No multiple-choice question played in the period.',
+      overTip:
+        '{label}: picked {count:number} times, more often than the right answer.',
+      right: 'Right answer',
+      tip: '{label}: picked {count:number} times',
+      title: 'Choices'
     },
     reports: {
       any: 'Any',
@@ -88,6 +213,62 @@ export const EN_DICTIONARY = defineDictionary({
         plural: { count: { one: '{?} big screen', other: '{?} big screens' } }
       })
     },
+    rubrics: {
+      cellTip:
+        '{rubric}, {tier}: {share} right answers ({answers:number} answers over {rounds:number} rounds).',
+      empty: 'No round of this game in the period.',
+      game: 'Game',
+      rubric: 'Rubric',
+      thinTip:
+        '{rubric}, {tier}: only {count:number} rounds, {min:number} are needed for a rate worth reading.',
+      title: 'Success by rubric'
+    },
+    search: {
+      empty: 'No results',
+      groups: {
+        contents: 'Content',
+        games: 'Games',
+        reports: 'Reports'
+      },
+      label: 'Search',
+      placeholder: 'Content, game, report…',
+      rounds: defineTranslation('{count:plural}', {
+        plural: { count: { one: '{?} round', other: '{?} rounds' } }
+      })
+    },
+    statement: {
+      before: '{value} before',
+      deltaTip: 'Gap to the previous period of the same length.',
+      dropped: {
+        label: 'Rounds dropped',
+        of: '{part:number} of {whole:number}',
+        tip: 'Rounds started then dropped before their reveal: the table changed game, closed or emptied.'
+      },
+      length: {
+        label: 'Table length',
+        minutes: '{n:number} min',
+        tip: 'Median time between a table opening and closing.'
+      },
+      rounds: {
+        label: 'Rounds',
+        tip: 'Rounds revealed, plus those dropped before their reveal, in the period.'
+      },
+      seats: {
+        label: 'Players per table',
+        range: 'median · {min:number} to {max:number}',
+        tip: 'Seats taken at each table’s peak: the median, then the smallest and the largest table.'
+      },
+      tables: {
+        label: 'Tables',
+        tip: 'Tables closed in the period, however they ended.'
+      }
+    },
+    tier: {
+      easy: 'Easy',
+      hard: 'Hard',
+      medium: 'Medium',
+      none: 'No level'
+    },
     title: 'Back office',
     unreachable: {
       detail: 'Check the connection, then try again.',
@@ -96,9 +277,17 @@ export const EN_DICTIONARY = defineDictionary({
       title: 'Server unreachable'
     },
     views: {
-      label: 'View',
       reports: 'Reports',
       rooms: 'Live tables'
+    },
+    withoutOwn: {
+      hidden: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: '{?} round left out', other: '{?} rounds left out' }
+        }
+      }),
+      label: 'Without my tables',
+      tip: 'Tables opened from a device marked as yours, or driven by a program: {rounds:number} rounds and {tables:number} tables left out of every figure.'
     }
   },
   assistant: {

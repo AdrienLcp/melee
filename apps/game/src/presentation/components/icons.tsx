@@ -11,6 +11,7 @@ import {
   Building2,
   Calculator,
   CaseSensitive,
+  ChartColumn,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -64,6 +65,7 @@ import {
   RotateCcwClock,
   RotateCw,
   Ruler,
+  Search,
   Share,
   Shuffle,
   SlidersHorizontal,
@@ -134,6 +136,8 @@ export const MoveIcon = inFamily(ArrowRightLeft)
 export const RulesIcon = inFamily(BookOpen)
 export const ReloadIcon = inFamily(RotateCw)
 export const ReviewIcon = inFamily(MessageSquareWarning)
+export const SearchIcon = inFamily(Search)
+export const StatsIcon = inFamily(ChartColumn)
 export const OfflineIcon = inFamily(WifiOff)
 export const PanelFoldIcon = inFamily(PanelRightClose)
 export const PanelOpenIcon = inFamily(PanelRightOpen)

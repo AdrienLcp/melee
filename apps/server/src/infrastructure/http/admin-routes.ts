@@ -15,6 +15,7 @@ import { nowMs } from '@/infrastructure/clock'
 import { requireAdminToken } from '@/infrastructure/http/admin-access'
 import { invalidInput } from '@/infrastructure/http/error-responses'
 import { logger } from '@/infrastructure/logging/logger'
+import { quizBankFacts } from '@/infrastructure/reports/bank-facts'
 import {
   STATS_DEFAULT_DAYS,
   statsOf
@@ -102,6 +103,7 @@ export const registerAdminRoutes = ({
       return context.json(
         statsOf({
           ...(await reports.ledger({ from, to })),
+          bank: quizBankFacts(),
           from,
           to,
           withOwn: query.withOwn

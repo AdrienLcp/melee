@@ -23,6 +23,20 @@ const PORTUGUESE = defineDictionary({
         relative: { when: { numeric: 'auto', unit: 'minute' } }
       })
     },
+    banks: {
+      left: '{left:number} restantes de {size:number}',
+      tip: '{rubric}: {served:number} perguntas servidas no período, de {size:number} no banco.',
+      title: 'Bancos',
+      titleTip:
+        'Perguntas de cada rubrica servidas no período, face ao que o banco contém.'
+    },
+    days: {
+      before: 'Período anterior',
+      now: 'Este período',
+      tip: '{day} · rondas: {rounds:number} · mesas fechadas: {tables:number} · período anterior: {before:number} rondas',
+      title: 'Rondas por dia',
+      titleByMonth: 'Rondas por mês'
+    },
     detail: {
       close: 'Voltar à lista',
       context: 'Contexto',
@@ -34,16 +48,124 @@ const PORTUGUESE = defineDictionary({
       sent: 'Enviada',
       stack: 'Pilha'
     },
+    dropped: {
+      empty: 'Nenhum jogo largado mais de uma vez em sete.',
+      tip: 'Os jogos que perdem pelo menos uma ronda em sete antes da revelação.',
+      title: 'Os mais largados'
+    },
+    flagged: {
+      empty: 'Nenhuma pergunta assinalada.',
+      rounds: defineTranslation('{count:plural}', {
+        plural: { count: { one: '{?} passagem', other: '{?} passagens' } }
+      }),
+      success: '{share} de acerto',
+      title: 'A rever',
+      votes: defineTranslation('{count:plural}', {
+        plural: { count: { one: '{?} × a rever', other: '{?} × a rever' } }
+      }),
+      votesTip:
+        'Jogadores e consolas que tocaram em «Pergunta a rever» na revelação, todas as rondas somadas.'
+    },
+    games: {
+      dropped: 'Largadas',
+      droppedCell:
+        '{dropped:number} rondas largadas em {started:number} começadas',
+      droppedTip:
+        'Parte das rondas começadas e abandonadas antes da revelação.',
+      fewer: 'Menos jogos',
+      game: 'Jogo',
+      more: defineTranslation('{count:plural}', {
+        plural: { count: { one: 'O outro jogo', other: 'Os outros {?} jogos' } }
+      }),
+      rounds: 'Rondas',
+      roundsCell:
+        '{game}: {rounds:number} rondas reveladas, {before:number} no período anterior',
+      roundsTip:
+        'Rondas reveladas no período; o contorno tracejado, o período anterior.',
+      success: 'Acerto',
+      successCell: '{correct:number} respostas certas em {answers:number}',
+      successTip: 'Respostas certas sobre todas as respostas dadas.',
+      tables: 'Mesas',
+      tablesCell: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} mesa jogou este jogo',
+            other: '{?} mesas jogaram este jogo'
+          }
+        }
+      }),
+      tablesTip: 'Mesas que jogaram pelo menos uma ronda deste jogo.',
+      time: 'Tempo',
+      timeTip: 'Tempo de resposta: a média do tempo mediano de cada ronda.',
+      title: 'Jogos mais jogados'
+    },
     key: {
       label: 'Chave de administração',
       refused: 'Esta chave não abre nada aqui.',
       submit: 'Abrir',
       unreachable: 'O servidor não responde.'
     },
+    live: {
+      title: 'Em direto'
+    },
+    nav: {
+      activity: 'Atividade',
+      contents: 'Conteúdos',
+      label: 'Vistas',
+      reports: 'Relatórios',
+      reportsCount: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} relatório nas últimas 24 horas',
+            other: '{?} relatórios nas últimas 24 horas'
+          }
+        }
+      }),
+      tables: 'Mesas'
+    },
     ownDevice: {
-      detail:
-        'As mesas abertas daqui são guardadas mas ficam fora das estatísticas.',
       label: 'Este aparelho é meu'
+    },
+    past: {
+      empty: 'Nenhuma mesa fechada no período.',
+      ending: 'Fim',
+      endings: {
+        abandoned: 'Esvaziada',
+        closed: 'Fechada',
+        idle: 'Inativa'
+      },
+      endingTip:
+        'Fechada: o anfitrião fechou a mesa. Esvaziada: nenhum ecrã ligado. Inativa: restavam ecrãs, mas nada mexeu durante uma hora.',
+      fewer: 'Menos mesas',
+      games: 'Jogos',
+      length: 'Duração',
+      lengthTip: 'Da abertura da mesa ao seu fecho.',
+      more: defineTranslation('{count:plural}', {
+        plural: { count: { one: 'Mais uma mesa', other: 'Mais {?} mesas' } }
+      }),
+      rounds: 'Rondas',
+      seats: 'Lugares',
+      seatsTip: 'Lugares ocupados no pico da mesa.',
+      title: 'Mesas passadas',
+      wall: 'Ecrã grande',
+      wallTip: 'Um ecrã grande foi emparelhado com a mesa pelo menos uma vez.',
+      when: 'Fechada em',
+      yes: 'Sim'
+    },
+    period: {
+      label: 'Período',
+      month: '30 dias',
+      week: '7 dias',
+      year: '12 meses'
+    },
+    picks: {
+      decoy: 'Engodo {n:number}',
+      empty: 'Nenhuma pergunta de escolha múltipla jogada no período.',
+      overTip:
+        '{label}: escolhida {count:number} vezes, mais do que a resposta certa.',
+      right: 'Resposta certa',
+      tip: '{label}: escolhida {count:number} vezes',
+      title: 'Opções'
     },
     reports: {
       any: 'Todos',
@@ -93,6 +215,62 @@ const PORTUGUESE = defineDictionary({
         }
       })
     },
+    rubrics: {
+      cellTip:
+        '{rubric}, {tier}: {share} de respostas certas ({answers:number} respostas em {rounds:number} rondas).',
+      empty: 'Nenhuma ronda deste jogo no período.',
+      game: 'Jogo',
+      rubric: 'Rubrica',
+      thinTip:
+        '{rubric}, {tier}: só {count:number} rondas, são precisas {min:number} para uma taxa fiável.',
+      title: 'Acerto por rubrica'
+    },
+    search: {
+      empty: 'Sem resultados',
+      groups: {
+        contents: 'Conteúdos',
+        games: 'Jogos',
+        reports: 'Relatórios'
+      },
+      label: 'Procurar',
+      placeholder: 'Conteúdo, jogo, relatório…',
+      rounds: defineTranslation('{count:plural}', {
+        plural: { count: { one: '{?} ronda', other: '{?} rondas' } }
+      })
+    },
+    statement: {
+      before: '{value} antes',
+      deltaTip: 'Diferença face ao período anterior, da mesma duração.',
+      dropped: {
+        label: 'Rondas largadas',
+        of: '{part:number} de {whole:number}',
+        tip: 'Rondas começadas e abandonadas antes da revelação: a mesa mudou de jogo, fechou ou esvaziou.'
+      },
+      length: {
+        label: 'Duração de uma mesa',
+        minutes: '{n:number} min',
+        tip: 'Duração mediana entre a abertura e o fecho de uma mesa.'
+      },
+      rounds: {
+        label: 'Rondas',
+        tip: 'Rondas reveladas, mais as abandonadas antes da revelação, no período.'
+      },
+      seats: {
+        label: 'Jogadores por mesa',
+        range: 'mediana · {min:number} a {max:number}',
+        tip: 'Lugares ocupados no pico de cada mesa: a mediana, depois a mesa mais pequena e a maior.'
+      },
+      tables: {
+        label: 'Mesas',
+        tip: 'Mesas fechadas no período, seja qual for a forma como acabaram.'
+      }
+    },
+    tier: {
+      easy: 'Fácil',
+      hard: 'Difícil',
+      medium: 'Médio',
+      none: 'Sem nível'
+    },
     title: 'Bastidores',
     unreachable: {
       detail: 'Verifica a ligação e tenta outra vez.',
@@ -101,9 +279,17 @@ const PORTUGUESE = defineDictionary({
       title: 'Servidor inacessível'
     },
     views: {
-      label: 'Vista',
       reports: 'Relatórios',
       rooms: 'Mesas a decorrer'
+    },
+    withoutOwn: {
+      hidden: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: '{?} ronda afastada', other: '{?} rondas afastadas' }
+        }
+      }),
+      label: 'Sem as minhas mesas',
+      tip: 'Mesas abertas num dispositivo marcado como teu, ou conduzidas por um programa: {rounds:number} rondas e {tables:number} mesas afastadas de todos os números.'
     }
   },
   assistant: {

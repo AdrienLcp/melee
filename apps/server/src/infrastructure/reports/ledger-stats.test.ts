@@ -62,4 +62,57 @@ describe('the statistics', () => {
       })
     ])
   })
+
+  it('[stats] sum a question’s picks apart from its decoys, and size each bank', () => {
+    const rounds = [
+      round({ choiceCounts: { correct: 0, counts: [3, 1, 0, 5] }, flags: 1 }),
+      round({ choiceCounts: { correct: 2, counts: [2, 0, 1, 0] }, flags: 1 }),
+      round({ contentId: 'q2' })
+    ]
+    const stats = statsOf({
+      ...window,
+      bank: {
+        labelOf: () => null,
+        sizes: [{ game: 'quiz', rubric: 'history', size: 10 }]
+      },
+      rounds,
+      withOwn: false
+    })
+
+    expect(stats.byQuestion[0]?.picks).toEqual({ decoys: [7, 1, 0], right: 4 })
+    expect(stats.banks).toEqual([
+      { game: 'quiz', rubric: 'history', served: 2, size: 10 }
+    ])
+  })
+
+  it('[stats] read the median table’s length and seats', () => {
+    const table = (minutes: number, peakSeats: number) => ({
+      build: 'b',
+      closedAt: minutes * 60_000,
+      door: null,
+      ending: 'closed' as const,
+      games: ['quiz'],
+      hadWall: false,
+      isDriven: false,
+      isOwn: false,
+      openedAt: 0,
+      peakSeats,
+      rounds: 3,
+      tableId: crypto.randomUUID()
+    })
+    const stats = statsOf({
+      ...window,
+      rounds: [],
+      tables: [table(10, 2), table(30, 6), table(50, 11)],
+      withOwn: false
+    })
+
+    expect(stats.tables).toMatchObject({
+      medianMinutes: 30,
+      peakSeats: { max: 11, median: 6, min: 2 }
+    })
+    expect(stats.recentTables.map(({ minutes }) => minutes)).toEqual([
+      50, 30, 10
+    ])
+  })
 })

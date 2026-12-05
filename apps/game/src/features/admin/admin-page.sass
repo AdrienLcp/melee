@@ -10,12 +10,17 @@
 
     padding-block-start: var(--menu-block-inset)
 
+    // Admitted, the page gives up the screen's column for the console's own
+    // frame: the band down the side runs the full height.
+    &[data-console]
+      max-inline-size: none
+      padding: 0
+
     h1
       @include typography.billboard
 
     .key-form,
-    .admin-console,
-    .admin-view
+    .admin-console-frame
       animation: page-enter var(--transition-base, 0s) var(--ease-out) backwards
 
       &[data-leaving]
@@ -50,17 +55,10 @@
       > .button
         grid-area: submit
 
-    .admin-console
+    .admin-console-frame
       display: flex
-      flex-direction: column
-      gap: var(--space-l)
-      min-width: 0
-
-    .admin-view
-      display: flex
-      flex-direction: column
-      gap: var(--space-m)
-      min-width: 0
+      flex: 1
+      min-inline-size: 0
 
     .admin-empty
       @include typography.body

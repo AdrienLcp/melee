@@ -6,9 +6,11 @@ import {
   type AdminReportResponse,
   type AdminReportsQuery,
   type AdminReportsResponse,
+  type AdminStatsResponse,
   adminLiveRoomsResponseSchema,
   adminReportResponseSchema,
-  adminReportsResponseSchema
+  adminReportsResponseSchema,
+  adminStatsResponseSchema
 } from '@melee/protocol/admin'
 import type { Difficulty } from '@melee/protocol/difficulty'
 import type { OpenableGame } from '@melee/protocol/game'
@@ -183,6 +185,27 @@ export const fetchAdminReports = async ({
       )
     ),
     adminReportsResponseSchema,
+    asAdmin(admin)
+  )
+
+export const fetchAdminStats = async ({
+  from,
+  to,
+  withOwn,
+  ...admin
+}: AdminRequest & {
+  from: number
+  to: number
+  /** Whether the owner's and the driven tables count. */
+  withOwn: boolean
+}): Promise<Result<AdminStatsResponse, ApiFailure>> =>
+  request(
+    withQuery(API_ROUTES.adminStats, {
+      from: String(from),
+      to: String(to),
+      withOwn: String(withOwn)
+    }),
+    adminStatsResponseSchema,
     asAdmin(admin)
   )
 

@@ -379,3 +379,18 @@ Read it with `pnpm stats` (`--days`, `--env staging`, `--local`, `--json`),
 on `/admin`, or `GET /api/admin/stats?from=&to=&withOwn=` behind the admin
 key. The statistics read difficulty by rubric × tier; a question shows on its
 own from `QUESTION_STATS_MIN_ROUNDS` (15) plays, or as soon as it is flagged.
+
+`/admin` reads each period twice — the one asked and the one of the same
+length before it — so every figure carries its gap (`use-admin-stats.ts`).
+Its views and what feeds them:
+
+- **Activity**: the statement line, rounds by day (twelve equal columns for a
+  year), the games with tables, success, time and share dropped.
+- **Content**: flagged questions, worded by the bank through `bank-facts.ts`
+  (the quiz alone); success by rubric × tier, hatched under
+  `RUBRIC_CELL_MIN_ROUNDS` (5); picks with the right candidate apart from the
+  decoys, summed by rank; each quiz rubric's size against what the window
+  served.
+- **Tables**: the rooms open now, then the last `RECENT_TABLES_LISTED` (50)
+  closed, by when and how — never by code.
+- **Reports**: the reports view as it was, the rail counting the last day's.

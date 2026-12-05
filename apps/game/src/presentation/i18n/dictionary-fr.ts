@@ -25,6 +25,20 @@ export const FR_DICTIONARY = defineDictionary({
         relative: { when: { numeric: 'auto', unit: 'minute' } }
       })
     },
+    banks: {
+      left: '{left:number} restantes sur {size:number}',
+      tip: '{rubric} : {served:number} questions servies sur la période, sur {size:number} dans la banque.',
+      title: 'Banques',
+      titleTip:
+        'Questions de chaque rubrique servies sur la période, contre ce que la banque en contient.'
+    },
+    days: {
+      before: 'Période d’avant',
+      now: 'Cette période',
+      tip: '{day} · manches : {rounds:number} · tables fermées : {tables:number} · période d’avant : {before:number} manches',
+      title: 'Manches par jour',
+      titleByMonth: 'Manches par mois'
+    },
     detail: {
       close: 'Retour à la liste',
       context: 'Contexte',
@@ -36,16 +50,127 @@ export const FR_DICTIONARY = defineDictionary({
       sent: 'Envoyé',
       stack: 'Pile'
     },
+    dropped: {
+      empty: 'Aucun jeu lâché plus d’une fois sur sept.',
+      tip: 'Les jeux qui perdent au moins une manche sur sept avant sa révélation.',
+      title: 'Les plus lâchés'
+    },
+    flagged: {
+      empty: 'Aucune question signalée.',
+      rounds: defineTranslation('{count:plural}', {
+        plural: { count: { one: '{?} passage', other: '{?} passages' } }
+      }),
+      success: '{share} de réussite',
+      title: 'À revoir',
+      votes: defineTranslation('{count:plural}', {
+        plural: { count: { one: '{?} × à revoir', other: '{?} × à revoir' } }
+      }),
+      votesTip:
+        'Joueurs et consoles qui ont touché « Question à revoir » sur sa révélation, toutes manches cumulées.'
+    },
+    games: {
+      dropped: 'Lâchées',
+      droppedCell:
+        '{dropped:number} manches lâchées sur {started:number} commencées',
+      droppedTip:
+        'Part des manches commencées puis abandonnées avant leur révélation.',
+      fewer: 'Moins de jeux',
+      game: 'Jeu',
+      more: defineTranslation('{count:plural}', {
+        plural: { count: { one: 'L’autre jeu', other: 'Les {?} autres jeux' } }
+      }),
+      rounds: 'Manches',
+      roundsCell:
+        '{game} : {rounds:number} manches révélées, {before:number} la période d’avant',
+      roundsTip:
+        'Manches révélées sur la période ; le contour en pointillés, la période d’avant.',
+      success: 'Réussite',
+      successCell: '{correct:number} bonnes réponses sur {answers:number}',
+      successTip: 'Bonnes réponses sur toutes les réponses données.',
+      tables: 'Tables',
+      tablesCell: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} table a joué ce jeu',
+            other: '{?} tables ont joué ce jeu'
+          }
+        }
+      }),
+      tablesTip: 'Tables qui ont joué au moins une manche de ce jeu.',
+      time: 'Temps',
+      timeTip:
+        'Temps de réponse : la moyenne du temps médian de chaque manche.',
+      title: 'Jeux les plus joués'
+    },
     key: {
       label: 'Clé d’administration',
       refused: 'Cette clé n’ouvre rien ici.',
       submit: 'Ouvrir',
       unreachable: 'Le serveur ne répond pas.'
     },
+    live: {
+      title: 'En direct'
+    },
+    nav: {
+      activity: 'Activité',
+      contents: 'Contenus',
+      label: 'Vues',
+      reports: 'Rapports',
+      reportsCount: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} rapport ces dernières 24 heures',
+            other: '{?} rapports ces dernières 24 heures'
+          }
+        }
+      }),
+      tables: 'Tables'
+    },
     ownDevice: {
-      detail:
-        'Les tables ouvertes d’ici sont gardées mais écartées des statistiques.',
       label: 'Cet appareil est le mien'
+    },
+    past: {
+      empty: 'Aucune table fermée sur la période.',
+      ending: 'Fin',
+      endings: {
+        abandoned: 'Vidée',
+        closed: 'Fermée',
+        idle: 'Inactive'
+      },
+      endingTip:
+        'Fermée : l’hôte a fermé la table. Vidée : plus aucun écran connecté. Inactive : des écrans restaient, mais rien n’a bougé pendant une heure.',
+      fewer: 'Moins de tables',
+      games: 'Jeux',
+      length: 'Durée',
+      lengthTip: 'De l’ouverture de la table à sa fermeture.',
+      more: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: 'Une table de plus', other: '{?} tables de plus' }
+        }
+      }),
+      rounds: 'Manches',
+      seats: 'Places',
+      seatsTip: 'Places occupées au plus fort de la table.',
+      title: 'Tables passées',
+      wall: 'Grand écran',
+      wallTip: 'Un grand écran a été appairé à la table au moins une fois.',
+      when: 'Fermée le',
+      yes: 'Oui'
+    },
+    period: {
+      label: 'Période',
+      month: '30 jours',
+      week: '7 jours',
+      year: '12 mois'
+    },
+    picks: {
+      decoy: 'Leurre {n:number}',
+      empty: 'Aucune question en QCM jouée sur la période.',
+      overTip:
+        '{label} : choisie {count:number} fois, plus souvent que la bonne réponse.',
+      right: 'Bonne réponse',
+      tip: '{label} : choisie {count:number} fois',
+      title: 'Propositions'
     },
     reports: {
       any: 'Tous',
@@ -85,6 +210,62 @@ export const FR_DICTIONARY = defineDictionary({
         }
       })
     },
+    rubrics: {
+      cellTip:
+        '{rubric}, {tier} : {share} de bonnes réponses ({answers:number} réponses sur {rounds:number} manches).',
+      empty: 'Aucune manche de ce jeu sur la période.',
+      game: 'Jeu',
+      rubric: 'Rubrique',
+      thinTip:
+        '{rubric}, {tier} : {count:number} manches seulement, il en faut {min:number} pour un taux fiable.',
+      title: 'Réussite par rubrique'
+    },
+    search: {
+      empty: 'Aucun résultat',
+      groups: {
+        contents: 'Contenus',
+        games: 'Jeux',
+        reports: 'Rapports'
+      },
+      label: 'Chercher',
+      placeholder: 'Contenu, jeu, rapport…',
+      rounds: defineTranslation('{count:plural}', {
+        plural: { count: { one: '{?} manche', other: '{?} manches' } }
+      })
+    },
+    statement: {
+      before: '{value} avant',
+      deltaTip: 'Écart avec la période précédente, de même durée.',
+      dropped: {
+        label: 'Manches lâchées',
+        of: '{part:number} sur {whole:number}',
+        tip: 'Manches commencées puis abandonnées avant leur révélation : la table a changé de jeu, fermé ou s’est vidée.'
+      },
+      length: {
+        label: 'Durée d’une table',
+        minutes: '{n:number} min',
+        tip: 'Durée médiane entre l’ouverture et la fermeture d’une table.'
+      },
+      rounds: {
+        label: 'Manches',
+        tip: 'Manches révélées, plus celles abandonnées avant leur révélation, sur la période.'
+      },
+      seats: {
+        label: 'Joueurs par table',
+        range: 'médiane · {min:number} à {max:number}',
+        tip: 'Places occupées au plus fort de chaque table : la médiane, puis la plus petite et la plus grande table.'
+      },
+      tables: {
+        label: 'Tables',
+        tip: 'Tables fermées sur la période, quelle que soit la façon dont elles ont fini.'
+      }
+    },
+    tier: {
+      easy: 'Facile',
+      hard: 'Difficile',
+      medium: 'Moyen',
+      none: 'Sans niveau'
+    },
     title: 'Coulisses',
     unreachable: {
       detail: 'Vérifie la connexion, puis réessaie.',
@@ -93,9 +274,17 @@ export const FR_DICTIONARY = defineDictionary({
       title: 'Serveur injoignable'
     },
     views: {
-      label: 'Vue',
       reports: 'Rapports',
       rooms: 'Tables en cours'
+    },
+    withoutOwn: {
+      hidden: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: '{?} manche écartée', other: '{?} manches écartées' }
+        }
+      }),
+      label: 'Sans mes tables',
+      tip: 'Tables ouvertes depuis un appareil marqué comme le tien, ou pilotées par un programme : {rounds:number} manches et {tables:number} tables écartées de tous les chiffres.'
     }
   },
   assistant: {
