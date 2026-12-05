@@ -1,9 +1,7 @@
 import { PUZZLE_BOARD_SHARES } from '@melee/protocol/puzzles'
 import type { BoardsVerdict, Verdict } from '@melee/protocol/scoring'
-import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
 
 import { pointsForBoards } from '@melee/core/puzzles/boards-pay'
-import { slid } from '@melee/core/puzzles/sliding-blocks/board'
 import { paidShare } from '@melee/core/scoring/round-share'
 
 import { shownPoints } from './shown-points'
@@ -59,22 +57,3 @@ export const boardPaysOf = ({
     return { board, fill: 0, points: 0, state: 'unopened' }
   })
 }
-
-/** The board after each move of a way, the dealt board first. */
-export const boardsAlong = ({
-  board,
-  way
-}: {
-  board: SlidingBoard
-  way: readonly SlidingMove[]
-}): SlidingBoard[] =>
-  way.reduce<SlidingBoard[]>(
-    (boards, move) => {
-      const last = boards.at(-1) ?? board
-
-      boards.push(slid({ board: last, move }) ?? last)
-
-      return boards
-    },
-    [board]
-  )

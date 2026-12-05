@@ -326,9 +326,7 @@ const PhaseStage: React.FC<RoomStageProps> = ({
         {youId !== null && playsThisRound ? (
           <PuzzlesSeat
             clock={clock}
-            onSlide={(slide) =>
-              controls?.send({ ...slide, type: 'puzzles.slide' }) ?? false
-            }
+            onPuzzleMove={(frame) => controls?.send(frame) ?? false}
             round={round}
             view={view}
           />

@@ -169,10 +169,12 @@ export const protocolErrorCodes = [
    */
   'invalid_calculation',
   /**
-   * A puzzles slide the seat's board does not allow, or sent for a board the
-   * seat is not on. Non-fatal and free: the seat's screen applies only legal
-   * slides, so it meets a frame that crossed another, and the snapshot sent
-   * with the refusal puts the screen back on the server's board.
+   * A puzzles move the seat's board does not allow — a slide through a
+   * block, a press past the board, a move of the other puzzle — or sent for a
+   * board the seat is not on. Non-fatal and free: the seat's screen applies
+   * only legal moves, so it meets a frame that crossed another, and the
+   * snapshot sent with the refusal puts the screen back on the server's
+   * board.
    */
   'illegal_move',
   'no_content_available',

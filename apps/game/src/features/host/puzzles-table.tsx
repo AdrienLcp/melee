@@ -2,17 +2,57 @@ import type React from 'react'
 import { useRef } from 'react'
 
 import type { PlayerId } from '@melee/protocol/identifiers'
-import { PUZZLE_BOARD_COUNT } from '@melee/protocol/puzzles'
+import type { PipesBoard as PipesBoardShape } from '@melee/protocol/pipes'
+import {
+  PUZZLE_BOARD_COUNT,
+  type PuzzleKind,
+  type PuzzlesRoundContent
+} from '@melee/protocol/puzzles'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
+import type { SlidingBoard as SlidingBoardShape } from '@melee/protocol/sliding-blocks'
 
 import { PuzzleSteps } from '@/features/player/puzzle-steps'
 import { puzzlesContent } from '@/helpers/round-content'
 import { Pawn } from '@/presentation/components/pawn'
+import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
 import { useRowsTravel } from '@/presentation/components/use-rows-travel'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import './puzzles-table.sass'
+
+/** A puzzle's rule as the room reads it, the whole table at once. */
+const TABLE_RULE_KEYS = {
+  pipes: 'puzzles.tableRules.pipes',
+  slidingBlocks: 'puzzles.tableRules.slidingBlocks'
+} as const satisfies Record<PuzzleKind, string>
+
+type DuelBoard = {
+  board:
+    | { board: PipesBoardShape; puzzle: 'pipes' }
+    | { board: SlidingBoardShape; puzzle: 'slidingBlocks' }
+    | null
+  playerId: PlayerId
+}
+
+/** A duel's two boards, each told which puzzle it is; `null` when everyone plays. */
+const duelBoardsOf = (content: PuzzlesRoundContent): DuelBoard[] | null => {
+  if (content.puzzle === 'pipes') {
+    return (
+      content.duelBoards?.map(({ board, playerId }) => ({
+        board: board === null ? null : { board, puzzle: content.puzzle },
+        playerId
+      })) ?? null
+    )
+  }
+
+  return (
+    content.duelBoards?.map(({ board, playerId }) => ({
+      board: board === null ? null : { board, puzzle: content.puzzle },
+      playerId
+    })) ?? null
+  )
+}
 
 const STEPS = Array.from({ length: PUZZLE_BOARD_COUNT }, (_, step) => step)
 
@@ -69,17 +109,22 @@ export const PuzzlesTable: React.FC<PuzzlesTableProps> = ({
     return null
   }
 
-  if (content.duelBoards !== null) {
+  const duellists = duelBoardsOf(content)
+
+  if (duellists !== null) {
     return (
       <section
         aria-label={translate('puzzles.name')}
         className='puzzles-table'
         data-duel
       >
-        <p className='rule'>{translate('puzzles.tableRule')}</p>
+        <p className='rule'>{translate(TABLE_RULE_KEYS[content.puzzle])}</p>
         <div className='duel'>
-          {content.duelBoards.map(({ board, playerId }) => {
+          {duellists.map(({ board, playerId }) => {
             const seat = seats.find((each) => each.playerId === playerId)
+            const label = translate('puzzles.duelBoard', {
+              name: seat?.player?.nickname ?? ''
+            })
 
             return (
               <figure className='duellist' key={playerId}>
@@ -89,13 +134,11 @@ export const PuzzlesTable: React.FC<PuzzlesTableProps> = ({
                 </figcaption>
                 <PuzzleSteps cleared={seat?.cleared ?? 0} />
                 <div className='duel-board'>
-                  {board !== null && (
-                    <SlidingBoard
-                      aria-label={translate('puzzles.duelBoard', {
-                        name: seat?.player?.nickname ?? ''
-                      })}
-                      board={board}
-                    />
+                  {board?.puzzle === 'pipes' && (
+                    <PipesBoard aria-label={label} board={board.board} />
+                  )}
+                  {board?.puzzle === 'slidingBlocks' && (
+                    <SlidingBoard aria-label={label} board={board.board} />
                   )}
                 </div>
               </figure>
@@ -117,7 +160,7 @@ export const PuzzlesTable: React.FC<PuzzlesTableProps> = ({
         '--rows': Math.max(1, Math.ceil(seats.length / columns))
       }}
     >
-      <p className='rule'>{translate('puzzles.tableRule')}</p>
+      <p className='rule'>{translate(TABLE_RULE_KEYS[content.puzzle])}</p>
       <ol className='race' ref={list}>
         {seats.map(({ cleared, player, playerId, seat }) => (
           <li

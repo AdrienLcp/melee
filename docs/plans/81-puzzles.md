@@ -1,7 +1,8 @@
 # 81 — Puzzles
 
 **In progress** — planned 02/12/2026, cut into four steps 04/12/2026.
-Steps 1 to 3 done 04/12/2026: Casse-tête plays on staging.
+Steps 1 to 3 done 04/12/2026: Casse-tête plays on staging. Step 4's pipes
+done 05/12/2026; tiling is next.
 
 _Casse-tête_: solo puzzles everyone solves on their own screen, the same for
 all, the fastest paid most. Asked by Adrien on 02/12/2026 — sliding blocks
@@ -52,8 +53,7 @@ crate pushing, where one wrong push kills the board.
 - **Matchsticks would be one of the card's puzzles.** Proposed to Adrien and
   not answered: ask before folding it in.
 - Each puzzle builds its board and its move in a directory of its own. What
-  they share is named after the second one, not before
-  (`game-catalogue.md`, _What not to build in advance_).
+  they share was named with pipes, the second one — see step 4.
 
 ## Steps
 
@@ -142,10 +142,34 @@ puzzle is what names the shape they share.
 4. **Pipes**, then each puzzle after it, a step each: its board, move,
    generator and solver in a directory of its own, then its screen. Pipes
    names what the puzzles share, and only then.
+   **Pipes done 05/12/2026.** A board is a square of tiles, each the sum of
+   its openings (one bit a side, clockwise from the top), and a source; a
+   move a tile turned a quarter clockwise (`@melee/protocol/pipes`, rules in
+   `core/puzzles/pipes/`). Solved once every opening meets its neighbour's
+   and every tile is joined to the source. A deal grows a tree from the
+   source in the middle, never past three pipes a tile, keeps it only when
+   the solver finds it the one solution — a board's way is measured to its
+   solution, and a second would pay a way never taken — and turns each tile
+   at random until the presses reach nine tenths of the tiles. Sides of 4, 5
+   and 6; measured under a millisecond a deal, every network of 600 drawn
+   unique. **What they share**: `PuzzleRules` (`core/puzzles/puzzle-rules.ts`
+   — deal, moved, solved, a measure built from the dealt board, the shortest
+   way), one set a puzzle in `core/puzzles/rules.ts`; the server's round is
+   `PuzzlesRound<puzzle, board, move>` and its code generic over the rules,
+   dispatched on `puzzle` once. On the wire the round content is a union on
+   `puzzle`, and each puzzle keeps its own frame: `puzzles.turn` beside
+   `puzzles.slide` (protocol 88). On screen a `PuzzleKit` per puzzle
+   (`helpers/puzzle-kits.ts`) — moved, solved, two boards told apart, the
+   moves back to the deal (a tile pressed once is sent round with three
+   more) — feeds one seat, and `PipesBoard` draws in the bricks' tray: card
+   tiles, the pipe turning on the card, the tiles the water reaches filled
+   red. The reveal replays a tile a beat, however many presses it took. The
+   console ticks the puzzles and sets the boards' time. Filmed: a press, a
+   clear, the replay; checked at 8 seats at phone width.
 
 ## How to tell it is done
 
-- On staging, _Banc d'essai_ plays Casse-tête with sliding blocks; on
+- On staging, _Banc d'essai_ plays Casse-tête with sliding blocks and pipes; on
   production a frame naming `puzzles` is refused.
 - Three boards a round, the same for every seat; a seat clearing one gets the
   next, and the bell pays the board in hand by its way covered.

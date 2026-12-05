@@ -56,6 +56,8 @@
 
       .sliding-board
         --sliding-cell: min(100cqi / 6.9, 100cqb / 6.8)
+      .pipes-board
+        --pipes-cell: min(100cqi / (var(--size) + 0.6), 100cqb / (var(--size) + 0.6))
 
     .replay-count
       @include typography.caption-strong

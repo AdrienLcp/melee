@@ -27,6 +27,7 @@ import { stickMoveSchema } from './matchsticks'
 import { wordGuessSchema } from './mystery-word'
 import { pairsCardIndexSchema } from './pairs-brawl'
 import { petitBacAnswerSchema, petitBacCategoryIndexSchema } from './petit-bac'
+import { pipesMoveSchema } from './pipes'
 import { puzzleBoardIndexSchema } from './puzzles'
 import { MAX_PLAYERS_PER_ROOM, roomSettingsSchema } from './room'
 import { sizeRatioSchema } from './scale'
@@ -488,6 +489,18 @@ export const slidePuzzleMessageSchema = z.object({
   move: slidingMoveSchema,
   roundId: roundIdSchema,
   type: z.literal('puzzles.slide')
+})
+
+/**
+ * One press on a pipes board: which of the round's boards the screen was on,
+ * and the tile it turned a quarter clockwise. Checked and applied as a slide
+ * is; a press is always allowed on the board in hand.
+ */
+export const turnPuzzleMessageSchema = z.object({
+  board: puzzleBoardIndexSchema,
+  move: pipesMoveSchema,
+  roundId: roundIdSchema,
+  type: z.literal('puzzles.turn')
 })
 
 /**
@@ -1034,6 +1047,7 @@ export const playerClientMessageSchema = z.discriminatedUnion('type', [
   finishPetitBacVoteMessageSchema,
   tapLightsMessageSchema,
   slidePuzzleMessageSchema,
+  turnPuzzleMessageSchema,
   turnTrailsMessageSchema,
   flipPairsMessageSchema
 ])
@@ -1070,6 +1084,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   finishPetitBacVoteMessageSchema,
   tapLightsMessageSchema,
   slidePuzzleMessageSchema,
+  turnPuzzleMessageSchema,
   turnTrailsMessageSchema,
   flipPairsMessageSchema,
   updateSettingsMessageSchema,
@@ -1202,6 +1217,7 @@ export const FLOOR_MESSAGE_TYPES = new Set<ClientMessageType>([
   'petitbac.doneVoting',
   'lights.tap',
   'puzzles.slide',
+  'puzzles.turn',
   'trails.turn',
   'pairsbrawl.flip'
 ])

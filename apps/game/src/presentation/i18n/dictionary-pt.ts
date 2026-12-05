@@ -2763,8 +2763,14 @@ const PORTUGUESE = defineDictionary({
     ),
     columnBrick: 'Peça de pé, linha {row:number}, coluna {column:number}',
     duelBoard: 'O tabuleiro de {name}',
+    duration: 'Tempo dos três tabuleiros',
     finishedSeats:
       '{count:number} de {total:number} já acabaram. O fim soa para os outros.',
+    kinds: {
+      label: 'Que quebra-cabeças',
+      pipes: 'Canos',
+      slidingBlocks: 'Peças'
+    },
     markedBrick: 'Peça vermelha, linha {row:number}, coluna {column:number}',
     moves: defineTranslation('{count:plural}', {
       plural: {
@@ -2774,11 +2780,19 @@ const PORTUGUESE = defineDictionary({
     name: 'Quebra-cabeças',
     payLegend:
       '20, 30 e 50 pontos no máximo. O tabuleiro em curso no fim conta pelo caminho feito.',
+    pipeJoined: 'Cano cheio, linha {row:number}, coluna {column:number}',
+    pipeLoose: 'Cano vazio, linha {row:number}, coluna {column:number}',
     replayCount: 'Jogada {step:number} de {total:number}',
+    replayTileCount: 'Cano {step:number} de {total:number}',
     replayTitle: 'O tabuleiro {number:number}, pelo caminho mais curto',
     restart: 'Recomeçar este tabuleiro',
     rowBrick: 'Peça deitada, linha {row:number}, coluna {column:number}',
-    rule: 'Desliza as peças no sentido do comprimento para tirar a peça vermelha pela porta.',
+    rules: {
+      pipes:
+        'Carrega num cano para o rodar, até a água do disco vermelho os encher a todos.',
+      slidingBlocks:
+        'Desliza as peças no sentido do comprimento para tirar a peça vermelha pela porta.'
+    },
     scoring:
       'Três tabuleiros, do mais fácil ao mais difícil: 20, 30 e 50 pontos. No fim, o tabuleiro em curso paga o caminho percorrido.',
     seatCleared: '{count:number} de {total:number} tabuleiros feitos',
@@ -2787,8 +2801,12 @@ const PORTUGUESE = defineDictionary({
       later: 'Tabuleiro {number:number} por vir',
       now: 'Tabuleiro {number:number} em curso'
     },
-    tableRule:
-      'Três tabuleiros, cada um no seu ecrã: tirar a peça vermelha pela porta.',
+    tableRules: {
+      pipes:
+        'Três tabuleiros, cada um no seu ecrã: rodar os canos até a água os encher a todos.',
+      slidingBlocks:
+        'Três tabuleiros, cada um no seu ecrã: tirar a peça vermelha pela porta.'
+    },
     total: 'Total',
     yourRound: 'A tua ronda'
   },

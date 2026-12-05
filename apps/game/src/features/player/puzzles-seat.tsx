@@ -1,21 +1,22 @@
 import type React from 'react'
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 
-import { PUZZLE_BOARD_COUNT } from '@melee/protocol/puzzles'
+import type { PlayerClientMessage } from '@melee/protocol/client-message'
+import {
+  PUZZLE_BOARD_COUNT,
+  type PuzzleKind,
+  type PuzzlesRoundContent
+} from '@melee/protocol/puzzles'
 import type { PlayerRoomView, RoundView } from '@melee/protocol/room'
-import type {
-  SlidingBoard as SlidingBoardShape,
-  SlidingMove
-} from '@melee/protocol/sliding-blocks'
 
-import { isSolved, slid } from '@melee/core/puzzles/sliding-blocks/board'
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { RoundClock } from '@/features/player/round-clock'
+import { PIPES_KIT, type PuzzleKit, SLIDING_KIT } from '@/helpers/puzzle-kits'
 import { puzzlesContent } from '@/helpers/round-content'
-import { isSameBoard, undoneMove } from '@/helpers/sliding-play'
 import { Button } from '@/presentation/components/button'
 import { CheckIcon } from '@/presentation/components/icons'
+import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -26,25 +27,31 @@ import './puzzles-seat.sass'
 /** How long a cleared board's card stays up before the next board is dealt. */
 const CLEARED_HOLD_MS = 1800
 
-export type PuzzleSlide = {
+/** A move as the seat sends it: a slide on sliding blocks, a press on pipes. */
+export type PuzzleMoveFrame = Extract<
+  PlayerClientMessage,
+  { type: 'puzzles.slide' | 'puzzles.turn' }
+>
+
+/** The board in hand as this screen plays it, ahead of the server by the moves in flight. */
+type Play<TBoard, TMove> = {
   board: number
-  move: SlidingMove
+  /** Every board this screen stood on since it took this one, the first being where it took it. */
+  boards: readonly TBoard[]
+  moves: readonly TMove[]
   roundId: string
 }
 
-/** The board in hand as this screen plays it, ahead of the server by the slides in flight. */
-type Play = {
-  board: number
-  /** Every board this screen stood on since it took this one, the first being where it took it. */
-  boards: readonly SlidingBoardShape[]
-  moves: readonly SlidingMove[]
-  roundId: string
-}
+/** A puzzle's rule on the seat's card, and on the wall's. */
+export const PUZZLE_RULE_KEYS = {
+  pipes: 'puzzles.rules.pipes',
+  slidingBlocks: 'puzzles.rules.slidingBlocks'
+} as const satisfies Record<PuzzleKind, string>
 
 type PuzzlesSeatProps = {
   clock: ClockEstimate | null
   /** `false` from the socket means the frame was never written. */
-  onSlide: (slide: PuzzleSlide) => boolean
+  onPuzzleMove: (frame: PuzzleMoveFrame) => boolean
   round: RoundView
   /** A seat's view, or a seated console's: the clock reads nothing a seat alone holds. */
   view: Pick<
@@ -61,23 +68,93 @@ type PuzzlesSeatProps = {
 /**
  * A seat's screen through the three boards: the rule on its card, the three
  * boards as steps beside the clock, the board in hand, and at the foot how
- * many moves it took and a way back to the deal. A slide is drawn at once and
- * sent; the server's board is taken back only when it is none this screen
- * stood on, which is a slide it refused. The marked brick leaving through the
- * door turns the board over to a card for a breath, then the next board is
- * dealt in its place; after the third, a card saying so until the bell.
+ * many moves it took and a way back to the deal. A move — a slide, a press —
+ * is drawn at once and sent; the server's board is taken back only when it is
+ * none this screen stood on, which is a move it refused. A solved board — the
+ * marked brick out of the door, every pipe full — turns over to a card for a
+ * breath, then the next board is dealt in its place; after the third, a card
+ * saying so until the bell.
  */
 export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
+  onPuzzleMove,
+  round,
+  ...rest
+}) => {
+  const content = puzzlesContent(round)
+
+  if (content?.puzzle === 'pipes') {
+    return (
+      <SeatPlay
+        {...rest}
+        content={content}
+        kit={PIPES_KIT}
+        onMove={(board, move) =>
+          onPuzzleMove({ board, move, roundId: round.id, type: 'puzzles.turn' })
+        }
+        renderBoard={({ board, isOut, label, onMove }) => (
+          <PipesBoard
+            aria-label={label}
+            board={board}
+            isSolved={isOut}
+            onTurn={onMove}
+          />
+        )}
+        round={round}
+      />
+    )
+  }
+
+  return content === null ? null : (
+    <SeatPlay
+      {...rest}
+      content={content}
+      kit={SLIDING_KIT}
+      onMove={(board, move) =>
+        onPuzzleMove({ board, move, roundId: round.id, type: 'puzzles.slide' })
+      }
+      renderBoard={({ board, isOut, label, onMove }) => (
+        <SlidingBoard
+          aria-label={label}
+          board={board}
+          isOut={isOut}
+          onSlide={onMove}
+        />
+      )}
+      round={round}
+    />
+  )
+}
+
+type SeatPlayProps<TBoard, TMove> = Omit<PuzzlesSeatProps, 'onPuzzleMove'> & {
+  content: Pick<PuzzlesRoundContent, 'puzzle' | 'seats'> & {
+    you: { board: TBoard | null; cleared: number } | null
+  }
+  kit: PuzzleKit<TBoard, TMove>
+  /** Sends one move made on board `board`; `false` when it was never written. */
+  onMove: (board: number, move: TMove) => boolean
+  renderBoard: (props: {
+    board: TBoard
+    isOut: boolean
+    label: string
+    onMove: (move: TMove) => void
+  }) => React.ReactNode
+}
+
+const SeatPlay = <TBoard, TMove>({
   clock,
-  onSlide,
+  content,
+  kit,
+  onMove,
+  renderBoard,
   round,
   view
-}) => {
+}: SeatPlayProps<TBoard, TMove>): React.ReactNode => {
   const translate = useTranslate()
-  const content = puzzlesContent(round)
-  const you = content?.you ?? null
-  const [play, setPlay] = useState<Play | null>(null)
-  const [justCleared, setJustCleared] = useState<Play | null>(null)
+  const you = content.you
+  const [play, setPlay] = useState<Play<TBoard, TMove> | null>(null)
+  const [justCleared, setJustCleared] = useState<Play<TBoard, TMove> | null>(
+    null
+  )
 
   const served = you?.board ?? null
   const servedIndex = you?.cleared ?? 0
@@ -87,8 +164,7 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
   if (
     served !== null &&
     justCleared === null &&
-    (!isPlayOfServed ||
-      !play.boards.some((board) => isSameBoard({ one: board, other: served })))
+    (!isPlayOfServed || !play.boards.some((board) => kit.isSame(board, served)))
   ) {
     setPlay({
       board: servedIndex,
@@ -108,7 +184,7 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
     return () => clearTimeout(timer)
   }, [justCleared])
 
-  if (content === null || you === null) {
+  if (you === null) {
     return null
   }
 
@@ -128,27 +204,27 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
     (seat) => seat.cleared >= PUZZLE_BOARD_COUNT
   ).length
 
-  const slide = (move: SlidingMove): void => {
+  const move = (made: TMove): void => {
     if (shown === null || board === null || justCleared !== null) {
       return
     }
 
-    const next = slid({ board, move })
+    const next = kit.moved({ board, move: made })
 
     if (next === null) {
       return
     }
 
-    const moved: Play = {
+    const moved: Play<TBoard, TMove> = {
       ...shown,
       boards: [...shown.boards, next],
-      moves: [...shown.moves, move]
+      moves: [...shown.moves, made]
     }
 
     setPlay(moved)
-    onSlide({ board: shown.board, move, roundId: round.id })
+    onMove(shown.board, made)
 
-    if (isSolved(next)) {
+    if (kit.isSolved(next)) {
       setJustCleared(moved)
     }
   }
@@ -158,8 +234,8 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
       return
     }
 
-    for (const move of shown.moves.toReversed()) {
-      onSlide({ board: shown.board, move: undoneMove(move), roundId: round.id })
+    for (const undo of kit.undoing(shown.moves)) {
+      onMove(shown.board, undo)
     }
 
     const dealt = shown.boards[0]
@@ -175,7 +251,7 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
       className='player-round puzzles-seat'
       data-state={state}
     >
-      <p className='rule'>{translate('puzzles.rule')}</p>
+      <p className='rule'>{translate(PUZZLE_RULE_KEYS[content.puzzle])}</p>
       <div className='steps-row'>
         <PuzzleSteps cleared={stepIndex} />
         <RoundClock clock={clock} view={view} />
@@ -183,16 +259,17 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
       <div className='board-room'>
         <div className='board-holder' inert={state !== 'play'}>
           {board !== null && shown !== null && (
-            <SlidingBoard
-              aria-label={translate('puzzles.boardOf', {
-                number: shown.board + 1,
-                total: PUZZLE_BOARD_COUNT
+            <Fragment key={`${shown.roundId}-${shown.board}`}>
+              {renderBoard({
+                board,
+                isOut: justCleared !== null,
+                label: translate('puzzles.boardOf', {
+                  number: shown.board + 1,
+                  total: PUZZLE_BOARD_COUNT
+                }),
+                onMove: move
               })}
-              board={board}
-              isOut={justCleared !== null}
-              key={`${shown.roundId}-${shown.board}`}
-              onSlide={slide}
-            />
+            </Fragment>
           )}
         </div>
         <div className='over card' data-over='cleared' role='status'>

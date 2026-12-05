@@ -34,6 +34,7 @@ import {
   MYSTERY_WORD_MAX_LENGTH,
   MYSTERY_WORD_MIN_LENGTH
 } from '@melee/protocol/mystery-word'
+import { type PuzzleKind, puzzleKinds } from '@melee/protocol/puzzles'
 import {
   isAskedInEveryLanguage,
   type QuestionCategory,
@@ -169,6 +170,17 @@ const asMatchsticksGoal = (
   value: string | number
 ): MatchsticksGoal | undefined =>
   matchsticksGoals.find((goal) => goal === value)
+
+const PUZZLE_KIND_KEYS = {
+  pipes: 'puzzles.kinds.pipes',
+  slidingBlocks: 'puzzles.kinds.slidingBlocks'
+} as const satisfies Record<PuzzleKind, PlainTranslationKey>
+
+const asPuzzleKind = (value: string | number): PuzzleKind | undefined =>
+  puzzleKinds.find((puzzle) => puzzle === value)
+
+/** One minute keeps the fast busy on the easy board; five let everyone reach the hard one. */
+const PUZZLES_ROUND_MS = [60_000, 120_000, 180_000, 300_000] as const
 
 const ANSWER_WINDOWS_MS = [5_000, 10_000, 20_000, NO_LIMIT] as const
 
@@ -672,6 +684,42 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             onChange({ ...settings, game: next })
           }}
         />
+      )}
+
+      {game?.kind === 'puzzles' && (
+        <>
+          <ToggleGroup
+            className='puzzle-kinds'
+            isDisabled={isDisabled}
+            label={translate('puzzles.kinds.label')}
+            onSelectionChange={(keys) => {
+              const puzzles = [...keys]
+                .map(asPuzzleKind)
+                .filter((puzzle) => puzzle !== undefined)
+
+              // A room is dealt at least one puzzle: unticking the last is a
+              // press the server would refuse, so it is not sent.
+              if (puzzles.length > 0) {
+                onChange({ ...settings, game: { ...game, puzzles } })
+              }
+            }}
+            options={puzzleKinds.map((puzzle) => ({
+              label: translate(PUZZLE_KIND_KEYS[puzzle]),
+              value: puzzle
+            }))}
+            selectedKeys={game.puzzles}
+          />
+          <NumberChoice
+            isDisabled={isDisabled}
+            label={translate('puzzles.duration')}
+            onChange={(roundDurationMs) => {
+              onChange({ ...settings, game: { ...game, roundDurationMs } })
+            }}
+            optionLabel={secondsLabel}
+            options={PUZZLES_ROUND_MS}
+            value={game.roundDurationMs}
+          />
+        </>
       )}
 
       {game?.kind === 'scale' && (

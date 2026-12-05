@@ -1,13 +1,20 @@
 import type React from 'react'
 import { useEffect, useState } from 'react'
 
-import { PUZZLE_BOARD_COUNT } from '@melee/protocol/puzzles'
+import type { PipesBoard as PipesBoardShape } from '@melee/protocol/pipes'
+import {
+  PUZZLE_BOARD_COUNT,
+  type PuzzlesRoundContent
+} from '@melee/protocol/puzzles'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
+import type { SlidingBoard as SlidingBoardShape } from '@melee/protocol/sliding-blocks'
 
-import { boardPaysOf, boardsAlong, boardsVerdictOf } from '@/helpers/puzzle-pay'
+import { boardsAlong, PIPES_KIT, SLIDING_KIT } from '@/helpers/puzzle-kits'
+import { boardPaysOf, boardsVerdictOf } from '@/helpers/puzzle-pay'
 import { puzzlesContent } from '@/helpers/round-content'
 import { shownPoints } from '@/helpers/shown-points'
 import { Pawn } from '@/presentation/components/pawn'
+import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -22,15 +29,60 @@ const REPLAY_REST_MS = 2600
 /** Past this many seats the pay list takes two columns and its steps lose their figures. */
 const MOST_PAY_ROWS_FIGURED = 8
 
+/** One beat of the replay: the board as it stands, the piece just moved lifted. */
+type ReplayStep =
+  | { board: PipesBoardShape; lifted: number | null; puzzle: 'pipes' }
+  | { board: SlidingBoardShape; lifted: number | null; puzzle: 'slidingBlocks' }
+
+/**
+ * The replay a beat at a time: a slide a beat, and a tile turned to its place
+ * a beat however many presses it took — a hard pipes board is sixty presses,
+ * a minute of replay at one a beat.
+ */
+const replayStepsOf = (content: PuzzlesRoundContent): ReplayStep[] => {
+  if (content.puzzle === 'pipes' && content.replay !== null) {
+    const { board, way } = content.replay
+    const boards = boardsAlong({ board, kit: PIPES_KIT, way })
+
+    return boards.flatMap((shown, index) => {
+      const move = way[index - 1]
+
+      return index > 0 && way[index]?.tile === move?.tile
+        ? []
+        : [
+            {
+              board: shown,
+              lifted: move?.tile ?? null,
+              puzzle: 'pipes' as const
+            }
+          ]
+    })
+  }
+
+  if (content.puzzle === 'slidingBlocks' && content.replay !== null) {
+    const { board, way } = content.replay
+
+    return boardsAlong({ board, kit: SLIDING_KIT, way }).map(
+      (shown, index) => ({
+        board: shown,
+        lifted: way[index - 1]?.block ?? null,
+        puzzle: 'slidingBlocks' as const
+      })
+    )
+  }
+
+  return []
+}
+
 type PuzzlesRevealProps = {
   players: readonly PublicPlayer[]
   round: RoundView
 }
 
 /**
- * The round's last board replayed by its shortest way, a move a beat, the
- * marked brick leaving through the door before it starts over — the table
- * sees at last the way out it was looking for. Beside it, each seat's three
+ * The round's last board replayed by its shortest way, a beat at a time, the
+ * board solved before it starts over — the table sees at last the way it was
+ * looking for. Beside it, each seat's three
  * boards filled as far as they paid: whole for a cleared one, as far as the
  * way covered for the one in hand at the bell.
  */
@@ -40,9 +92,8 @@ export const PuzzlesReveal: React.FC<PuzzlesRevealProps> = ({
 }) => {
   const translate = useTranslate()
   const content = puzzlesContent(round)
-  const replay = content?.replay ?? null
-  const boards = replay === null ? [] : boardsAlong(replay)
-  const total = boards.length - 1
+  const steps = content === null ? [] : replayStepsOf(content)
+  const total = steps.length - 1
   const [step, setStep] = useState(0)
 
   useEffect(() => {
@@ -86,8 +137,11 @@ export const PuzzlesReveal: React.FC<PuzzlesRevealProps> = ({
   const isCompact = ranked.length > MOST_PAY_ROWS_FIGURED
   const payColumns = isCompact ? 2 : 1
   const shownStep = Math.min(step, total)
-  const board = boards[shownStep]
-  const lastMove = shownStep > 0 ? replay?.way[shownStep - 1] : undefined
+  const shown = steps[shownStep]
+  const replayLabel = translate('puzzles.replayTitle', {
+    number: PUZZLE_BOARD_COUNT
+  })
+  const isOut = shownStep === total && total > 0
 
   return (
     <div
@@ -98,23 +152,35 @@ export const PuzzlesReveal: React.FC<PuzzlesRevealProps> = ({
         '--pay-rows': Math.max(1, Math.ceil(ranked.length / payColumns))
       }}
     >
-      {board !== undefined && (
+      {shown !== undefined && (
         <figure className='replay'>
           <figcaption className='replay-title'>
             {translate('puzzles.replayTitle', { number: PUZZLE_BOARD_COUNT })}
           </figcaption>
           <div className='replay-board'>
-            <SlidingBoard
-              aria-label={translate('puzzles.replayTitle', {
-                number: PUZZLE_BOARD_COUNT
-              })}
-              board={board}
-              isOut={shownStep === total && total > 0}
-              lifted={lastMove?.block ?? null}
-            />
+            {shown.puzzle === 'pipes' ? (
+              <PipesBoard
+                aria-label={replayLabel}
+                board={shown.board}
+                isSolved={isOut}
+                lifted={shown.lifted}
+              />
+            ) : (
+              <SlidingBoard
+                aria-label={replayLabel}
+                board={shown.board}
+                isOut={isOut}
+                lifted={shown.lifted}
+              />
+            )}
           </div>
           <p className='replay-count'>
-            {translate('puzzles.replayCount', { step: shownStep, total })}
+            {translate(
+              shown.puzzle === 'pipes'
+                ? 'puzzles.replayTileCount'
+                : 'puzzles.replayCount',
+              { step: shownStep, total }
+            )}
           </p>
         </figure>
       )}

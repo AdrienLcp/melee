@@ -15,6 +15,8 @@ import type {
   SlidingMove
 } from '@melee/protocol/sliding-blocks'
 
+import { PIPES_SIZES } from '@melee/core/puzzles/pipes/deal'
+import { shortestPipesWay } from '@melee/core/puzzles/pipes/solver'
 import { shortestWay } from '@melee/core/puzzles/sliding-blocks/solver'
 
 import { startRoomHarness } from './node-room-harness'
@@ -101,6 +103,22 @@ const puzzlesOf = (
   return content?.kind === 'puzzles' ? content : null
 }
 
+const slidingOf = (
+  view: { round: { content: RoundContent } | null } | null
+): Extract<PuzzlesContent, { puzzle: 'slidingBlocks' }> | null => {
+  const content = puzzlesOf(view)
+
+  return content?.puzzle === 'slidingBlocks' ? content : null
+}
+
+const pipesOf = (
+  view: { round: { content: RoundContent } | null } | null
+): Extract<PuzzlesContent, { puzzle: 'pipes' }> | null => {
+  const content = puzzlesOf(view)
+
+  return content?.puzzle === 'pipes' ? content : null
+}
+
 let room: RoomHarness
 
 beforeEach(async () => {
@@ -111,8 +129,11 @@ afterEach(async () => {
   await room.stop()
 })
 
-const openPuzzles = async (nicknames: readonly string[]) => {
-  const { code, host } = await room.openRoom(PUZZLES_GAME)
+const openPuzzles = async (
+  nicknames: readonly string[],
+  settings: RoomSettings = PUZZLES_GAME
+) => {
+  const { code, host } = await room.openRoom(settings)
   const seats: Peer<PlayerServerMessage>[] = []
 
   for (const nickname of nicknames) {
@@ -190,7 +211,7 @@ describe('three boards every seat solves on its own screen', () => {
       board: 0,
       roundId,
       seat: alice,
-      way: wayFrom(puzzlesOf(playerView(alice))?.you?.board)
+      way: wayFrom(slidingOf(playerView(alice))?.you?.board)
     })
 
     await waitFor(
@@ -313,5 +334,82 @@ describe('three boards every seat solves on its own screen', () => {
       points: 0,
       verdict: { cleared: 0, covered: 0, kind: 'boards' }
     })
+  })
+})
+
+const PIPES_GAME: RoomSettings = {
+  ...PUZZLES_GAME,
+  game: { ...DEFAULT_PUZZLES_SETTINGS, puzzles: ['pipes', 'slidingBlocks'] }
+}
+
+describe('pipes, the second puzzle', () => {
+  it('[puzzles] deals pipes boards and clears one by its presses', async () => {
+    const { host, roundId, seatAt } = await openPuzzles(['Alice'], PIPES_GAME)
+    const alice = seatAt(0)
+    const board = pipesOf(playerView(alice))?.you?.board ?? null
+    const way = board === null ? null : shortestPipesWay(board)
+
+    expect(board?.size).toBe(PIPES_SIZES.easy)
+    expect(pipesOf(hostView(host))?.you).toBeNull()
+
+    for (const move of way ?? []) {
+      alice.send({ board: 0, move, roundId, type: 'puzzles.turn' })
+    }
+
+    await waitFor(
+      () => pipesOf(playerView(alice))?.you?.cleared === 1,
+      'the medium board'
+    )
+
+    expect(pipesOf(playerView(alice))?.you?.board?.size).toBe(
+      PIPES_SIZES.medium
+    )
+  })
+
+  it('[puzzles] refuses a slide on a pipes board, and a press past it', async () => {
+    const { roundId, seatAt } = await openPuzzles(['Alice'], PIPES_GAME)
+    const alice = seatAt(0)
+    const dealt = pipesOf(playerView(alice))?.you?.board
+
+    alice.send({
+      board: 0,
+      move: { block: 0, by: 1 },
+      roundId,
+      type: 'puzzles.slide'
+    })
+    alice.send({
+      board: 0,
+      move: { tile: PIPES_SIZES.easy * PIPES_SIZES.easy },
+      roundId,
+      type: 'puzzles.turn'
+    })
+
+    await waitFor(() => errorsIn(alice).length >= 2, 'the refusals')
+
+    expect(errorsIn(alice).map(({ code }) => code)).toEqual([
+      'illegal_move',
+      'illegal_move'
+    ])
+    expect(pipesOf(playerView(alice))?.you?.board).toEqual(dealt)
+  })
+
+  it('[puzzles] takes the ticked puzzles in turn, round after round', async () => {
+    const { host, roundId } = await openPuzzles(['Alice'], PIPES_GAME)
+
+    expect(puzzlesOf(hostView(host))?.puzzle).toBe('pipes')
+
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+    expect(pipesOf(hostView(host))?.replay?.way.length).toBeGreaterThan(0)
+
+    host.send({ type: 'host.nextRound' })
+    await waitFor(
+      () =>
+        hostView(host)?.phase === 'playing' &&
+        hostView(host)?.round?.id !== roundId,
+      'the second round'
+    )
+
+    expect(puzzlesOf(hostView(host))?.puzzle).toBe('slidingBlocks')
   })
 })

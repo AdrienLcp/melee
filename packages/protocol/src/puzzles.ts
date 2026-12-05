@@ -1,16 +1,19 @@
 import { z } from 'zod'
 
 import { playerIdSchema } from './identifiers'
+import { pipesBoardSchema, pipesMoveSchema } from './pipes'
 import { slidingBoardSchema, slidingMoveSchema } from './sliding-blocks'
 
 /**
- * What the puzzles game deals, one puzzle a round. Sliding blocks alone for now:
- * each puzzle after it brings its board and its move in a module of its own,
- * and the second one is what names the shape they share.
+ * What the puzzles game deals, one puzzle a round. Each brings its board and
+ * its move in a module of its own; what they share is the round below, one
+ * arm a puzzle, and `PuzzleRules` in core.
  */
-export const puzzleKinds = ['slidingBlocks'] as const
+export const puzzleKinds = ['slidingBlocks', 'pipes'] as const
 
 export const puzzleKindSchema = z.enum(puzzleKinds)
+
+export type PuzzleKind = z.infer<typeof puzzleKindSchema>
 
 /** The puzzles a room ticked, each once; with several, the rounds take them in turn. */
 export const puzzleSetSchema = z
@@ -67,52 +70,62 @@ export const puzzleSeatSchema = z.object({
 })
 
 /**
- * The reader's own race: the board in hand as it stands, after every slide
- * the server took. `null` once all three are cleared, and while the next one
- * is still being dealt — the round opens on the easy board and deals the two
- * others behind its frame.
+ * The round as a seat, the wall and the console read it, for one puzzle's
+ * board and move. Which board each seat is on is public; a board is the
+ * reader's own alone, the boards of a duel excepted, which the room watches.
  */
-export const yourPuzzleSchema = z.object({
-  board: slidingBoardSchema.nullable(),
-  cleared: puzzleClearedSchema
-})
+const puzzleRoundOf = <
+  TPuzzle extends PuzzleKind,
+  TBoard extends z.ZodType,
+  TMove extends z.ZodType
+>({
+  board,
+  move,
+  puzzle
+}: {
+  board: TBoard
+  move: TMove
+  puzzle: TPuzzle
+}) =>
+  z.object({
+    /** The two duelling seats' boards in hand, on every screen; `null` when everyone plays. */
+    duelBoards: z
+      .array(z.object({ board: board.nullable(), playerId: playerIdSchema }))
+      .nullable(),
+    kind: z.literal('puzzles'),
+    puzzle: z.literal(puzzle),
+    /**
+     * The reveal's replay: the round's last board as it was dealt, and its
+     * shortest way to solved. `null` until the reveal — a board's way is its
+     * solution.
+     */
+    replay: z.object({ board, way: z.array(move) }).nullable(),
+    /** Every seat the round opened on, a seat with nothing cleared included. */
+    seats: z.array(puzzleSeatSchema),
+    /**
+     * The reader's own race: the board in hand as it stands, after every move
+     * the server took. `board` is `null` once all three are cleared, and while
+     * the next one is still being dealt — the round opens on the easy board and
+     * deals the two others behind its frame. `null` without a seat in the round.
+     */
+    you: z
+      .object({ board: board.nullable(), cleared: puzzleClearedSchema })
+      .nullable()
+  })
 
-/** A duelling seat's board in hand, which a duel puts on every screen. */
-export const duelPuzzleBoardSchema = z.object({
-  board: slidingBoardSchema.nullable(),
-  playerId: playerIdSchema
-})
+export const puzzlesRoundContentSchema = z.discriminatedUnion('puzzle', [
+  puzzleRoundOf({
+    board: slidingBoardSchema,
+    move: slidingMoveSchema,
+    puzzle: 'slidingBlocks'
+  }),
+  puzzleRoundOf({
+    board: pipesBoardSchema,
+    move: pipesMoveSchema,
+    puzzle: 'pipes'
+  })
+])
 
-/**
- * The reveal's replay: the round's last board as it was dealt, and its
- * shortest way to the door. Never on a screen before the reveal — a board's
- * way is its solution.
- */
-export const puzzleReplaySchema = z.object({
-  board: slidingBoardSchema,
-  way: z.array(slidingMoveSchema)
-})
-
-/**
- * The round as a seat, the wall and the console read it. Which board each seat
- * is on is public; a board is the reader's own alone, the boards of a duel
- * excepted, which the room watches.
- */
-export const puzzlesRoundContentSchema = z.object({
-  /** The two duelling seats' boards, on every screen; `null` when everyone plays. */
-  duelBoards: z.array(duelPuzzleBoardSchema).nullable(),
-  kind: z.literal('puzzles'),
-  puzzle: puzzleKindSchema,
-  /** `null` until the reveal. */
-  replay: puzzleReplaySchema.nullable(),
-  /** Every seat the round opened on, a seat with nothing cleared included. */
-  seats: z.array(puzzleSeatSchema),
-  /** `null` without a seat in the round. */
-  you: yourPuzzleSchema.nullable()
-})
-
-export type PuzzleKind = z.infer<typeof puzzleKindSchema>
 export type PuzzleSeat = z.infer<typeof puzzleSeatSchema>
-export type YourPuzzle = z.infer<typeof yourPuzzleSchema>
-export type PuzzleReplay = z.infer<typeof puzzleReplaySchema>
 export type PuzzlesRoundContent = z.infer<typeof puzzlesRoundContentSchema>
+export type PuzzleReplay = NonNullable<PuzzlesRoundContent['replay']>

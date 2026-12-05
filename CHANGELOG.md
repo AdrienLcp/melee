@@ -8,6 +8,14 @@ one part.
 
 ### Features
 
+- `[Shared]` **Casse-tête deals pipes.** The second puzzle of the card: a
+  square of pipe tiles, a press turns one a quarter clockwise, solved once
+  the water from the red disc fills every tile; the tiles it reaches fill as
+  they join. Dealt with one solution, sides of 4, 5 and 6. The console ticks
+  which puzzles the rounds take in turn and sets the boards' time; the reveal
+  replays the last board a tile at a time. Protocol 88: `puzzles.turn`, and
+  the round content a union on its puzzle.
+
 - `[Game]` **Paires en mêlée is drawn on every screen.** On trial, so on
   staging alone. One board of cards every screen shares: a seat presses a
   card face down to show it to the room, ringed in its colour with a hold

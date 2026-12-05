@@ -3,30 +3,40 @@ import { Result } from '@adrienlcp/result'
 import type { ProtocolErrorCode } from '@melee/protocol/error-code'
 import type { PuzzlesSettings } from '@melee/protocol/game'
 import type { PlayerId, RoundId } from '@melee/protocol/identifiers'
+import type { PipesMove } from '@melee/protocol/pipes'
 import {
   PUZZLE_BOARD_COUNT,
+  type PuzzleKind,
   type PuzzlesRoundContent
 } from '@melee/protocol/puzzles'
 import type { BoardsVerdict } from '@melee/protocol/scoring'
-import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
+import type { SlidingMove } from '@melee/protocol/sliding-blocks'
 
-import { isSolved, slid } from '@melee/core/puzzles/sliding-blocks/board'
 import {
-  type DealtSlidingBoard,
-  dealSlidingBoard,
-  type SlidingDifficulty,
+  type DealtPuzzleBoard,
+  PUZZLE_DIFFICULTIES,
+  type PuzzleDifficulty,
+  type PuzzleRules,
   wayCovered
-} from '@melee/core/puzzles/sliding-blocks/deal'
-import { reachOf, shortestWay } from '@melee/core/puzzles/sliding-blocks/solver'
+} from '@melee/core/puzzles/puzzle-rules'
+import { PIPES_RULES, SLIDING_BLOCKS_RULES } from '@melee/core/puzzles/rules'
 import { hasJoinedAfterStart } from '@melee/core/round/round-roster'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { clockedPay } from '@melee/core/scoring/speed-bonus'
 import { isPaidForSpeed, pointsFor } from '@melee/core/scoring/verdict'
 
-import type { PuzzleRace, Room, Round } from '@/domain/room/room'
+import type { PuzzleRace, PuzzlesRound, Room, Round } from '@/domain/room/room'
 import { touch } from '@/domain/room/room-service'
 
 type PuzzlesContent = Extract<Round['content'], { kind: 'puzzles' }>
+
+/** A puzzles round whatever its puzzle, as the code every puzzle shares reads it. */
+type AnyPuzzlesRound<TBoard, TMove> = PuzzlesRound<PuzzleKind, TBoard, TMove>
+
+/** What a seat sent: a slide on sliding blocks, a press on pipes. */
+export type PuzzleMove =
+  | { move: SlidingMove; puzzle: 'slidingBlocks' }
+  | { move: PipesMove; puzzle: 'pipes' }
 
 export type PuzzleSlideRejection = Extract<
   ProtocolErrorCode,
@@ -40,15 +50,18 @@ export type PuzzleSlideRejection = Extract<
  */
 export const PUZZLES_IN_FLIGHT_GRACE_MS = 500
 
-/** The difficulty of each of the round's boards, by its place. */
-const DIFFICULTIES: readonly SlidingDifficulty[] = ['easy', 'medium', 'hard']
-
 /** How many deals a board tries before falling back on the board before it. */
 const DEAL_TRIES = 3
 
-const dealAt = (difficulty: SlidingDifficulty): DealtSlidingBoard | null => {
+const dealAt = <TBoard, TMove>({
+  difficulty,
+  rules
+}: {
+  difficulty: PuzzleDifficulty
+  rules: PuzzleRules<TBoard, TMove>
+}): DealtPuzzleBoard<TBoard> | null => {
   for (let tries = 0; tries < DEAL_TRIES; tries++) {
-    const dealt = dealSlidingBoard({ difficulty })
+    const dealt = rules.deal(difficulty)
 
     if (dealt !== null) {
       return dealt
@@ -71,9 +84,22 @@ export const puzzlesContent = ({
   openedRounds: number
   settings: PuzzlesSettings
 }): PuzzlesContent | null => {
-  const easy = dealAt('easy')
   const puzzle =
     settings.puzzles[openedRounds % settings.puzzles.length] ?? 'slidingBlocks'
+
+  return puzzle === 'pipes'
+    ? openedOn({ puzzle, rules: PIPES_RULES })
+    : openedOn({ puzzle, rules: SLIDING_BLOCKS_RULES })
+}
+
+const openedOn = <TPuzzle extends PuzzleKind, TBoard, TMove>({
+  puzzle,
+  rules
+}: {
+  puzzle: TPuzzle
+  rules: PuzzleRules<TBoard, TMove>
+}): PuzzlesRound<TPuzzle, TBoard, TMove> | null => {
+  const easy = dealAt({ difficulty: 'easy', rules })
 
   return easy === null
     ? null
@@ -102,12 +128,24 @@ export const dealRemainingBoards = (room: Room): boolean => {
     return false
   }
 
+  return content.puzzle === 'pipes'
+    ? dealtRemaining({ content, rules: PIPES_RULES })
+    : dealtRemaining({ content, rules: SLIDING_BLOCKS_RULES })
+}
+
+const dealtRemaining = <TBoard, TMove>({
+  content,
+  rules
+}: {
+  content: AnyPuzzlesRound<TBoard, TMove>
+  rules: PuzzleRules<TBoard, TMove>
+}): boolean => {
   let hasDealt = false
 
-  DIFFICULTIES.forEach((difficulty, index) => {
+  PUZZLE_DIFFICULTIES.forEach((difficulty, index) => {
     if (content.boards[index] === null) {
       content.boards[index] =
-        dealAt(difficulty) ?? content.boards[index - 1] ?? null
+        dealAt({ difficulty, rules }) ?? content.boards[index - 1] ?? null
       hasDealt = true
     }
   })
@@ -115,7 +153,10 @@ export const dealRemainingBoards = (room: Room): boolean => {
   return hasDealt
 }
 
-const raceOf = (content: PuzzlesContent, playerId: PlayerId): PuzzleRace =>
+const raceOf = <TBoard>(
+  content: AnyPuzzlesRound<TBoard, unknown>,
+  playerId: PlayerId
+): PuzzleRace<TBoard> =>
   content.seats.get(playerId) ?? {
     board: null,
     cleared: 0,
@@ -123,31 +164,31 @@ const raceOf = (content: PuzzlesContent, playerId: PlayerId): PuzzleRace =>
   }
 
 /** The board a seat holds now: as its slides left it, as dealt, or `null` once it cleared all three or while the next is being dealt. */
-const boardInHand = (
-  content: PuzzlesContent,
-  race: PuzzleRace
-): SlidingBoard | null =>
-  race.board ?? content.boards[race.cleared]?.board ?? null
+const boardInHand = <TBoard>(
+  content: AnyPuzzlesRound<TBoard, unknown>,
+  race: PuzzleRace<TBoard>
+): TBoard | null => race.board ?? content.boards[race.cleared]?.board ?? null
 
 /**
- * A slide arriving from a seat, checked against the seat's own board and
- * applied. `cleared` when it brought the marked block to the door: the seat is
- * on its next board, which every screen is told.
+ * A move arriving from a seat, checked against the seat's own board and
+ * applied. `cleared` when it solved the board: the seat is on its next board,
+ * which every screen is told. A move of the other puzzle is refused as one the
+ * board does not allow.
  */
-export const registerPuzzleSlide = ({
+export const registerPuzzleMove = ({
   board,
   elapsedMs,
-  move,
   now,
+  play,
   playerId,
   room,
   roundId
 }: {
   board: number
-  /** How far into the round the slide landed, on the round's own clock. */
+  /** How far into the round the move landed, on the round's own clock. */
   elapsedMs: number
-  move: SlidingMove
   now: number
+  play: PuzzleMove
   playerId: PlayerId
   room: Room
   roundId: RoundId
@@ -176,18 +217,66 @@ export const registerPuzzleSlide = ({
   }
 
   const content = round.content
+  const cleared =
+    content.puzzle === 'pipes'
+      ? play.puzzle === 'pipes'
+        ? applied({
+            board,
+            content,
+            elapsedMs,
+            move: play.move,
+            playerId,
+            rules: PIPES_RULES
+          })
+        : null
+      : play.puzzle === 'slidingBlocks'
+        ? applied({
+            board,
+            content,
+            elapsedMs,
+            move: play.move,
+            playerId,
+            rules: SLIDING_BLOCKS_RULES
+          })
+        : null
+
+  if (cleared === null) {
+    return Result.failure('illegal_move')
+  }
+
+  touch(room, now)
+
+  return Result.success({ cleared })
+}
+
+/** The move applied to the seat's board in hand: whether it cleared it, or `null` when the board does not allow it. */
+const applied = <TBoard, TMove>({
+  board,
+  content,
+  elapsedMs,
+  move,
+  playerId,
+  rules
+}: {
+  board: number
+  content: AnyPuzzlesRound<TBoard, TMove>
+  elapsedMs: number
+  move: TMove
+  playerId: PlayerId
+  rules: PuzzleRules<TBoard, TMove>
+}): boolean | null => {
   const race = raceOf(content, playerId)
   const inHand = boardInHand(content, race)
   const next =
     race.cleared === board && inHand !== null
-      ? slid({ board: inHand, move })
+      ? rules.moved({ board: inHand, move })
       : null
 
   if (next === null) {
-    return Result.failure('illegal_move')
+    return null
   }
 
-  const cleared = isSolved(next)
+  const cleared = rules.isSolved(next)
 
   content.seats.set(
     playerId,
@@ -199,9 +288,8 @@ export const registerPuzzleSlide = ({
         }
       : { ...race, board: next }
   )
-  touch(room, now)
 
-  return Result.success({ cleared })
+  return cleared
 }
 
 /** The seats the round opened on, the ones still in the room, in the order they sat. */
@@ -220,18 +308,19 @@ export const hasEverySeatCleared = ({
 }): boolean =>
   expectedIds.length > 0 &&
   expectedIds.every(
-    (playerId) => raceOf(content, playerId).cleared >= PUZZLE_BOARD_COUNT
+    (playerId) =>
+      (content.seats.get(playerId)?.cleared ?? 0) >= PUZZLE_BOARD_COUNT
   )
 
 /** A seat's round at the bell: the boards it cleared and the way it covered on the one in hand. */
-const verdictOf = ({
+const verdictOf = <TBoard>({
   content,
   coveredOf,
   race
 }: {
-  content: PuzzlesContent
-  coveredOf: (index: number, inHand: SlidingBoard) => number
-  race: PuzzleRace
+  content: AnyPuzzlesRound<TBoard, unknown>
+  coveredOf: (index: number, inHand: TBoard) => number
+  race: PuzzleRace<TBoard>
 }): BoardsVerdict => {
   const inHand = boardInHand(content, race)
 
@@ -242,6 +331,50 @@ const verdictOf = ({
         ? 0
         : coveredOf(race.cleared, inHand),
     kind: 'boards'
+  }
+}
+
+/**
+ * Works out the reveal's replay, and reads each seat's round at the bell. One
+ * measure per dealt board, and only for a board some seat holds: sliding
+ * blocks walks the deal's whole reach to answer.
+ */
+const verdictsAtBell = <TBoard, TMove>({
+  content,
+  rules
+}: {
+  content: AnyPuzzlesRound<TBoard, TMove>
+  rules: PuzzleRules<TBoard, TMove>
+}): ((playerId: PlayerId) => {
+  race: PuzzleRace<TBoard>
+  verdict: BoardsVerdict
+}) => {
+  const measures = new Map<number, (board: TBoard) => number | null>()
+  const coveredOf = (index: number, inHand: TBoard): number => {
+    const dealt = content.boards[index]
+
+    if (dealt == null) {
+      return 0
+    }
+
+    const measure = measures.get(index) ?? rules.distanceFrom(dealt.board)
+
+    measures.set(index, measure)
+
+    const atBell = measure(inHand)
+
+    return atBell === null ? 0 : wayCovered({ atBell, atDeal: dealt.shortest })
+  }
+  const last = content.boards.at(-1) ?? null
+  const way = last === null ? null : rules.shortestWay(last.board)
+
+  content.replay =
+    last !== null && way !== null ? { board: last.board, way } : null
+
+  return (playerId) => {
+    const race = raceOf(content, playerId)
+
+    return { race, verdict: verdictOf({ content, coveredOf, race }) }
   }
 }
 
@@ -258,33 +391,13 @@ export const payPuzzles = (room: Room): void => {
     return
   }
 
-  const content = round.content
-  // One walk per dealt board, and only for a board some seat holds at the bell.
-  const reaches = new Map<number, ReturnType<typeof reachOf>>()
-  const coveredOf = (index: number, inHand: SlidingBoard): number => {
-    const dealt = content.boards[index]
+  const verdicts =
+    round.content.puzzle === 'pipes'
+      ? verdictsAtBell({ content: round.content, rules: PIPES_RULES })
+      : verdictsAtBell({ content: round.content, rules: SLIDING_BLOCKS_RULES })
 
-    if (dealt == null) {
-      return 0
-    }
-
-    if (!reaches.has(index)) {
-      reaches.set(index, reachOf(dealt.board))
-    }
-
-    const atBell = reaches.get(index)?.distanceOf(inHand) ?? null
-
-    return atBell === null ? 0 : wayCovered({ atBell, atDeal: dealt.shortest })
-  }
-
-  const last = content.boards.at(-1) ?? null
-  const way = last === null ? null : shortestWay(last.board)
-
-  content.replay =
-    last !== null && way !== null ? { board: last.board, way } : null
   round.awards = solvingSeatIds(room, round).map((playerId) => {
-    const race = raceOf(content, playerId)
-    const verdict = verdictOf({ content, coveredOf, race })
+    const { race, verdict } = verdicts(playerId)
     const earned = pointsFor(verdict)
     const isPerfect = isPerfectPay(earned)
     const isClocked =
@@ -338,6 +451,24 @@ export const puzzlesContentView = ({
   round: Round
   youId: PlayerId | null
 }): PuzzlesRoundContent => {
+  const seen = { room, round, youId }
+
+  return content.puzzle === 'pipes'
+    ? { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
+    : { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
+}
+
+const viewOf = <TBoard, TMove>({
+  content,
+  room,
+  round,
+  youId
+}: {
+  content: AnyPuzzlesRound<TBoard, TMove>
+  room: Room
+  round: Round
+  youId: PlayerId | null
+}) => {
   const yourRace =
     youId !== null && round.openedWithPlayerIds?.has(youId) === true
       ? raceOf(content, youId)
@@ -351,8 +482,7 @@ export const puzzlesContentView = ({
             board: boardInHand(content, raceOf(content, playerId)),
             playerId
           })),
-    kind: 'puzzles',
-    puzzle: content.puzzle,
+    kind: 'puzzles' as const,
     replay: round.revealed ? content.replay : null,
     seats: solvingSeatIds(room, round).map((playerId) => ({
       cleared: raceOf(content, playerId).cleared,

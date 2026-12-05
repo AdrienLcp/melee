@@ -747,12 +747,15 @@ after every slide the server took, and `null` without a seat — the wall and
 a seatless console read no board, a board's shortest way being its answer.
 In a duel `duelBoards` carries both duelling seats' boards to every screen,
 the room watching. `replay`, the last board as dealt and its shortest way, is
-`null` until the reveal; the host and wall arms carry the kind alone. A slide
-is `puzzles.slide` (`roundId`, `board`, `move`), checked against the seat's
-own board and applied; one the board does not allow, or naming a board the
-seat is not on, is refused `illegal_move` and the room is published, so the
-screen goes back to the server's board. A slide is stored without a
-broadcast; a clear publishes. The round ends once every seat it waits for
+`null` until the reveal; the host and wall arms carry the kind alone. The arm
+is a union on `puzzle`, so `you`, `duelBoards` and `replay` hold that
+puzzle's board and move. Each puzzle sends its move in a frame of its own:
+a slide is `puzzles.slide` and a press on pipes `puzzles.turn`, both
+(`roundId`, `board`, `move`), checked against the seat's own board and
+applied. A move the board does not allow, the other puzzle's move, or a move
+naming a board the seat is not on is refused `illegal_move` and the room is
+published, so the screen goes back to the server's board. A move is stored
+without a broadcast; a clear publishes. The round ends once every seat it waits for
 has cleared all three, or at `durationMs` plus a 500 ms grace for slides in
 flight.
 

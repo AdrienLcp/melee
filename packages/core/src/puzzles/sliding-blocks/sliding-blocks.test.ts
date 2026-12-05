@@ -7,13 +7,9 @@ import {
 } from '@melee/protocol/sliding-blocks'
 
 import { seededUnits } from '../../helpers/random'
+import { PUZZLE_DIFFICULTIES } from '../puzzle-rules'
 import { frameOf, isSolved, movesOf, positionsOf, slid } from './board'
-import {
-  dealSlidingBoard,
-  SLIDING_BLOCKS_MOVES,
-  type SlidingDifficulty,
-  wayCovered
-} from './deal'
+import { dealSlidingBoard, SLIDING_BLOCKS_MOVES } from './deal'
 import { reachOf, shortestWay } from './solver'
 
 /**
@@ -111,7 +107,7 @@ describe('the solver', () => {
 })
 
 describe('a dealt board', () => {
-  const difficulties: SlidingDifficulty[] = ['easy', 'medium', 'hard']
+  const difficulties = PUZZLE_DIFFICULTIES
 
   it.each(difficulties)(
     '[sliding-blocks] is %s: its shortest way within the range, from a board that holds together',
@@ -148,17 +144,5 @@ describe('a dealt board', () => {
     })
 
     expect(second).toEqual(first)
-  })
-})
-
-describe('the way covered', () => {
-  it('[sliding-blocks] is the share of the deal’s distance played off', () => {
-    expect(wayCovered({ atBell: 4, atDeal: 10 })).toBeCloseTo(0.6)
-    expect(wayCovered({ atBell: 0, atDeal: 10 })).toBe(1)
-    expect(wayCovered({ atBell: 10, atDeal: 10 })).toBe(0)
-  })
-
-  it('[sliding-blocks] is nothing, never less, for a seat that played itself further away', () => {
-    expect(wayCovered({ atBell: 13, atDeal: 10 })).toBe(0)
   })
 })

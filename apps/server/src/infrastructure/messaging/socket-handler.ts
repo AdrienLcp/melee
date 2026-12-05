@@ -97,7 +97,10 @@ import {
   votePetitBacRow,
   writePetitBacLine
 } from '@/domain/round/petit-bac-round'
-import { registerPuzzleSlide } from '@/domain/round/puzzles-round'
+import {
+  type PuzzleMove,
+  registerPuzzleMove
+} from '@/domain/round/puzzles-round'
 import { countRefusal } from '@/domain/round/round-refusals'
 import {
   applyVerdict,
@@ -823,7 +826,25 @@ const dispatch = ({
       break
     }
     case 'puzzles.slide': {
-      slidePuzzle(message, active, outbound, engine)
+      movePuzzle({
+        active,
+        board: message.board,
+        engine,
+        outbound,
+        play: { move: message.move, puzzle: 'slidingBlocks' },
+        roundId: message.roundId
+      })
+      break
+    }
+    case 'puzzles.turn': {
+      movePuzzle({
+        active,
+        board: message.board,
+        engine,
+        outbound,
+        play: { move: message.move, puzzle: 'pipes' },
+        roundId: message.roundId
+      })
       break
     }
     case 'player.answer': {
@@ -1858,18 +1879,27 @@ const flipPairs = (
 }
 
 /**
- * A slide is kept and stored, and no screen is sent a frame for it: the seat
- * applied it already, and nobody else reads a board. A clear moves the seat
- * to its next board, which every screen shows, and may be the last the round
- * waited for. A refusal sends the room again, so the seat's screen drops the
- * slide and goes back to the server's board.
+ * A move — a slide, a press — is kept and stored, and no screen is sent a
+ * frame for it: the seat applied it already, and nobody else reads a board. A
+ * clear moves the seat to its next board, which every screen shows, and may
+ * be the last the round waited for. A refusal sends the room again, so the
+ * seat's screen drops the move and goes back to the server's board.
  */
-const slidePuzzle = (
-  message: Extract<ClientMessage, { type: 'puzzles.slide' }>,
-  active: Connection,
-  outbound: Outbound,
+const movePuzzle = ({
+  active,
+  board,
+  engine,
+  outbound,
+  play,
+  roundId
+}: {
+  active: Connection
+  board: number
   engine: RoomEngine
-): void => {
+  outbound: Outbound
+  play: PuzzleMove
+  roundId: RoundId
+}): void => {
   if (active.playerId === null) {
     sendError(outbound, {
       code: 'invalid_message',
@@ -1882,21 +1912,21 @@ const slidePuzzle = (
 
   const { room } = engine
   const now = arrivalOf(engine)
-  const slid = registerPuzzleSlide({
-    board: message.board,
+  const slid = registerPuzzleMove({
+    board,
     elapsedMs: room.round === null ? 0 : elapsedRoundMs(room.round, now),
-    move: message.move,
     now,
+    play,
     playerId: active.playerId,
     room,
-    roundId: message.roundId
+    roundId
   })
 
   if (slid.status === 'failure') {
     sendError(outbound, {
       code: slid.error,
       fatal: false,
-      message: 'That slide was not taken'
+      message: 'That move was not taken'
     })
 
     if (slid.error === 'illegal_move') {

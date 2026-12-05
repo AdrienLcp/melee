@@ -21,7 +21,7 @@ import {
   LobbyTeams,
   type TeamSeatMessage
 } from '@/features/player/player-teams'
-import type { PuzzleSlide } from '@/features/player/puzzles-seat'
+import type { PuzzleMoveFrame } from '@/features/player/puzzles-seat'
 import { YourTrackStrip } from '@/features/player/your-track-strip'
 import { tableStartHoldOf } from '@/helpers/reveal-hold'
 import { innerclockContent } from '@/helpers/round-content'
@@ -95,8 +95,8 @@ export type PlayerRoundProps = {
   }) => boolean
   /** A light or a trap hit on a Lights board; `false` from the socket means the frame was never written. */
   onTap: (tap: { cell: LightsCell; roundId: string; step: number }) => boolean
-  /** A slide on a puzzles board; `false` from the socket means the frame was never written. */
-  onSlide: (slide: PuzzleSlide) => boolean
+  /** A move on a puzzles board, a slide or a press; `false` from the socket means the frame was never written. */
+  onPuzzleMove: (frame: PuzzleMoveFrame) => boolean
   /** A turn on a trails board; `false` from the socket means the frame was never written. */
   onTurn: (turn: { roundId: string; side: TrailsSide }) => boolean
   /** A press on a card of a pairs board; `false` from the socket means the frame was never written. */

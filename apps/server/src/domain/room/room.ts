@@ -44,8 +44,9 @@ import type {
   PetitBacCategoryState,
   PetitBacLetter
 } from '@melee/protocol/petit-bac'
+import type { PipesBoard, PipesMove } from '@melee/protocol/pipes'
 import type { SeatTotal } from '@melee/protocol/played-game'
-import type { PuzzleKind, PuzzleReplay } from '@melee/protocol/puzzles'
+import type { PuzzleKind } from '@melee/protocol/puzzles'
 import type { HostQuestion, QuestionLanguage } from '@melee/protocol/question'
 import type {
   ClipPlayback,
@@ -58,7 +59,7 @@ import type {
 import type { RushTake } from '@melee/protocol/rush'
 import type { SentSize } from '@melee/protocol/scale'
 import type { Award, CellsVerdict, Verdict } from '@melee/protocol/scoring'
-import type { SlidingBoard } from '@melee/protocol/sliding-blocks'
+import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
 import type {
   ClipFault,
   SoundCheckReport,
@@ -79,7 +80,7 @@ import type { TrackHistory } from '@melee/core/blindtest/track-variety'
 import type { CluesSeat } from '@melee/core/fiveclues/clue-race'
 import type { LightsStep } from '@melee/core/lights/lights-run'
 import type { PairsBoard } from '@melee/core/pairs/pairs-board'
-import type { DealtSlidingBoard } from '@melee/core/puzzles/sliding-blocks/deal'
+import type { DealtPuzzleBoard } from '@melee/core/puzzles/puzzle-rules'
 import type { LocalizedQuestionAnswer } from '@melee/core/quiz/question-answer'
 import type { RoundRoster } from '@melee/core/round/round-roster'
 import type { ServedScaleFigure } from '@melee/core/scale/scale-pairs'
@@ -411,13 +412,30 @@ export type SeatRefusal = Extract<
 >
 
 /** One seat's race through a puzzles round's boards. */
-export type PuzzleRace = {
-  /** The board in hand as the seat's slides left it, `null` while it stands as dealt. */
-  board: SlidingBoard | null
+export type PuzzleRace<TBoard> = {
+  /** The board in hand as the seat's moves left it, `null` while it stands as dealt. */
+  board: TBoard | null
   /** How many boards the seat cleared, which is also the board it is on. */
   cleared: number
   /** How far into the round, on its own clock, the seat cleared its last board; `null` before its first. */
   lastClearedAfterMs: number | null
+}
+
+/** A puzzles round on one puzzle's board and move. */
+export type PuzzlesRound<TPuzzle extends PuzzleKind, TBoard, TMove> = {
+  /**
+   * The round's boards as dealt, easy to hard, each with its shortest way's
+   * length. The easy one is dealt as the round opens and the two others behind
+   * its frame, `null` until then. Never a reach: a room is stored after every
+   * change, and a reach holds functions.
+   */
+  boards: (DealtPuzzleBoard<TBoard> | null)[]
+  kind: 'puzzles'
+  puzzle: TPuzzle
+  /** The last board as dealt and its shortest way, worked out as the round closes for the reveal to replay. */
+  replay: { board: TBoard; way: TMove[] } | null
+  /** Each seat that has moved; a seat absent here is on the easy board as dealt. */
+  seats: Map<PlayerId, PuzzleRace<TBoard>>
 }
 
 export type Round = {
@@ -766,21 +784,8 @@ export type Round = {
         /** Stamped as the round opens, so a host moving the setting mid-round decides the next one. */
         windowMs: number
       }
-    | {
-        /**
-         * The round's boards as dealt, easy to hard, each with its shortest
-         * way's length. The easy one is dealt as the round opens and the two
-         * others behind its frame, `null` until then. Never a reach: a room
-         * is stored after every change, and a reach holds functions.
-         */
-        boards: (DealtSlidingBoard | null)[]
-        kind: 'puzzles'
-        puzzle: PuzzleKind
-        /** The last board as dealt and its shortest way, worked out as the round closes for the reveal to replay. */
-        replay: PuzzleReplay | null
-        /** Each seat that has slid; a seat absent here is on the easy board as dealt. */
-        seats: Map<PlayerId, PuzzleRace>
-      }
+    | PuzzlesRound<'slidingBlocks', SlidingBoard, SlidingMove>
+    | PuzzlesRound<'pipes', PipesBoard, PipesMove>
   /**
    * How long the open phase runs, stamped as the round opens so a host moving
    * the setting mid-round decides the next round rather than cutting this one

@@ -2598,8 +2598,14 @@ export const EN_DICTIONARY = defineDictionary({
     ),
     columnBrick: 'Standing brick, row {row:number}, column {column:number}',
     duelBoard: '{name}’s board',
+    duration: 'Time for the three boards',
     finishedSeats:
       '{count:number} of {total:number} have finished. The bell rings for the others.',
+    kinds: {
+      label: 'Which puzzles',
+      pipes: 'Pipes',
+      slidingBlocks: 'Bricks'
+    },
     markedBrick: 'Red brick, row {row:number}, column {column:number}',
     moves: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} move', other: '{?} moves' } }
@@ -2607,11 +2613,19 @@ export const EN_DICTIONARY = defineDictionary({
     name: 'Puzzles',
     payLegend:
       '20, 30 and 50 points at most. The board in hand at the bell counts for the way covered.',
+    pipeJoined: 'Full pipe, row {row:number}, column {column:number}',
+    pipeLoose: 'Empty pipe, row {row:number}, column {column:number}',
     replayCount: 'Move {step:number} of {total:number}',
+    replayTileCount: 'Pipe {step:number} of {total:number}',
     replayTitle: 'Board {number:number}, the shortest way',
     restart: 'Start this board again',
     rowBrick: 'Lying brick, row {row:number}, column {column:number}',
-    rule: 'Slide the bricks along their length to get the red brick out through the door.',
+    rules: {
+      pipes:
+        'Press a pipe to turn it, until the water from the red disc fills them all.',
+      slidingBlocks:
+        'Slide the bricks along their length to get the red brick out through the door.'
+    },
     scoring:
       'Three boards, easy to hard: 20, 30 and 50 points. At the bell, the board in hand pays for the way covered.',
     seatCleared: '{count:number} of {total:number} boards done',
@@ -2620,8 +2634,12 @@ export const EN_DICTIONARY = defineDictionary({
       later: 'Board {number:number} to come',
       now: 'Board {number:number} in hand'
     },
-    tableRule:
-      'Three boards, each on their own screen: get the red brick out through the door.',
+    tableRules: {
+      pipes:
+        'Three boards, each on its own screen: turn the pipes until the water fills them all.',
+      slidingBlocks:
+        'Three boards, each on its own screen: get the red brick out through the door.'
+    },
     total: 'Total',
     yourRound: 'Your round'
   },

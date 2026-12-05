@@ -404,7 +404,7 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
   onLean,
   onPetitBac,
   onReady,
-  onSlide,
+  onPuzzleMove,
   onTap,
   onTurn,
   onFlip,
@@ -638,7 +638,7 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
       return (
         <PuzzlesSeat
           clock={clock}
-          onSlide={onSlide}
+          onPuzzleMove={onPuzzleMove}
           round={round}
           view={view}
         />

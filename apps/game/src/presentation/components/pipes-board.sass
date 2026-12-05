@@ -1,0 +1,120 @@
+@use '../styles/focus'
+
+@layer components
+  // The bricks' tray, a field of `--size` tiles a side. Sized by
+  // `--pipes-cell`, which whoever holds the board sets from the room it has.
+  .pipes-board
+    --edge: 0.1875rem
+    --cell: var(--pipes-cell, 2.5rem)
+    --rim: calc(var(--cell) * 0.26)
+    --gap: calc(var(--cell) * 0.05)
+    background: var(--board-well)
+    border: 0
+    border-radius: var(--radius-l)
+    box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-card)
+    block-size: calc(var(--cell) * var(--size) + var(--rim) * 2)
+    inline-size: calc(var(--cell) * var(--size) + var(--rim) * 2)
+    margin: 0
+    min-inline-size: 0
+    padding: var(--rim)
+    user-select: none
+
+    > .field
+      background: var(--socket)
+      border-radius: var(--radius-s)
+      box-shadow: var(--shadow-recess)
+      display: grid
+      grid-template-columns: repeat(var(--size), var(--cell))
+      grid-template-rows: repeat(var(--size), var(--cell))
+
+    // A tile is a card laid in the field, the pipe printed on it; a board
+    // dealt lays its tiles down from the top-left corner outwards.
+    .tile
+      animation: pipes-tile-deal var(--transition-slow) var(--ease-out) backwards
+      animation-delay: calc(var(--transition-fast, 0s) * var(--order) * 0.3)
+      background: transparent
+      border: 0
+      border-radius: var(--radius-s)
+      display: block
+      outline: none
+      padding: var(--gap)
+      position: relative
+
+      &[data-focus-visible]
+        @include focus.ring
+
+    &[data-playable] .tile
+      cursor: pointer
+
+    .tile-face
+      background: var(--card)
+      block-size: calc(100% - var(--edge))
+      border-radius: var(--radius-s)
+      box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-print)
+      display: block
+      overflow: hidden
+      transition: box-shadow var(--transition-base) var(--ease-out), translate var(--transition-base) var(--ease-out), scale var(--transition-fast) var(--ease-out)
+
+    // The pipe turns, never the card: a press reads as the pipe swinging round.
+    .tile-turn
+      display: block
+      block-size: 100%
+      inline-size: 100%
+      rotate: calc(var(--quarters) * 90deg)
+      transition: rotate var(--transition-base) var(--ease-out)
+
+    .pipe
+      block-size: 100%
+      display: block
+      inline-size: 100%
+      overflow: visible
+
+    .pipe-edge
+      fill: var(--socket-line)
+      stroke: var(--socket-line)
+      stroke-width: 30
+
+    .pipe-water
+      fill: var(--board-well)
+      stroke: var(--board-well)
+      stroke-width: 18
+      transition: fill var(--transition-base) var(--ease-out), stroke var(--transition-base) var(--ease-out)
+
+    [data-joined] .pipe-edge
+      fill: var(--primary-edge)
+      stroke: var(--primary-edge)
+
+    [data-joined] .pipe-water
+      fill: var(--primary)
+      stroke: var(--primary)
+
+    .pipe-source
+      fill: var(--primary)
+      stroke: var(--primary-edge)
+      stroke-width: 6
+
+    .pipe-source-core
+      fill: var(--on-primary)
+      stroke: none
+
+    &[data-playable] .tile[data-pressed] .tile-face
+      scale: 0.94
+
+    // The replay's last turn, lifted off the field for the room to follow.
+    .tile[data-lifted] .tile-face
+      box-shadow: 0 calc(var(--edge) + var(--stroke-bold)) 0 var(--chipboard), var(--shadow-lifted)
+      translate: 0 calc(var(--stroke-bold) * -1)
+
+    // Solved: the water runs through once more, from the corner outwards.
+    &[data-solved] .tile-face
+      animation: pipes-tile-flow var(--transition-slow) var(--ease-out)
+      animation-delay: calc(var(--transition-fast, 0s) * var(--order) * 0.4)
+
+  @keyframes pipes-tile-deal
+    from
+      opacity: 0
+      scale: 0.82
+
+  @keyframes pipes-tile-flow
+    50%
+      scale: 1.06

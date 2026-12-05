@@ -7,9 +7,8 @@ import {
 } from '@melee/protocol/sliding-blocks'
 
 import { randomUnit } from '../../helpers/random'
+import type { DealtPuzzleBoard, PuzzleDifficulty } from '../puzzle-rules'
 import { type Reach, reachOf } from './solver'
-
-export type SlidingDifficulty = 'easy' | 'medium' | 'hard'
 
 /**
  * How many moves the shortest way to the door takes at each difficulty, both
@@ -18,7 +17,7 @@ export type SlidingDifficulty = 'easy' | 'medium' | 'hard'
  * Adrien's evening.
  */
 export const SLIDING_BLOCKS_MOVES: Record<
-  SlidingDifficulty,
+  PuzzleDifficulty,
   { least: number; most: number }
 > = {
   easy: { least: 4, most: 6 },
@@ -47,11 +46,7 @@ export const SLIDING_BLOCKS_DEAL_ATTEMPTS = 3_000
 /** How many changes a climb tries from one draw before drawing afresh. */
 const CLIMB_STEPS = 150
 
-export type DealtSlidingBoard = {
-  board: SlidingBoard
-  /** The fewest moves from the board to the door: its difficulty, and the way covered's yardstick. */
-  shortest: number
-}
+export type DealtSlidingBoard = DealtPuzzleBoard<SlidingBoard>
 
 const SIZE = SLIDING_BLOCKS_SIZE
 
@@ -189,7 +184,7 @@ export const dealSlidingBoard = ({
   difficulty,
   units = randomUnit
 }: {
-  difficulty: SlidingDifficulty
+  difficulty: PuzzleDifficulty
   units?: () => number
 }): DealtSlidingBoard | null => {
   const { least, most } = SLIDING_BLOCKS_MOVES[difficulty]
@@ -225,17 +220,3 @@ export const dealSlidingBoard = ({
 
   return null
 }
-
-/**
- * How much of the way a seat covered on the board in hand at the bell, from
- * nothing to one: its distance to the door at the deal against its distance
- * now. A seat that played itself further away covered nothing, never less.
- */
-export const wayCovered = ({
-  atBell,
-  atDeal
-}: {
-  atBell: number
-  atDeal: number
-}): number =>
-  atDeal <= 0 ? 1 : Math.min(Math.max((atDeal - atBell) / atDeal, 0), 1)
