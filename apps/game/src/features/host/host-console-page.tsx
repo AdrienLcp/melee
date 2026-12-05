@@ -140,6 +140,7 @@ import { useLineUpDraw } from './use-line-up-draw'
 import { useOwnLines } from './use-own-lines'
 import { useOwnLinesInRoom } from './use-own-lines-in-room'
 import { useRecordRecentTable } from './use-record-recent-table'
+import { useRememberPlayedContent } from './use-remember-played-content'
 import { useRestoreStoredSetup } from './use-restore-stored-setup'
 import { useSlateWall } from './use-slate-wall'
 
@@ -353,6 +354,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     view
   })
   useRecordRecentTable({ readyMade, view })
+  useRememberPlayedContent(view)
 
   useLineUpDraw({
     isLive,

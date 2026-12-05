@@ -58,7 +58,7 @@ import { digestOf } from '@/infrastructure/secret-digest'
 
 /**
  * A room stored before the evening kept a history of what it heard, or of
- * what it paid, or before its secrets were kept as digests — see
+ * what it paid, or of what its console played before it, or before its secrets were kept as digests — see
  * `withDigestedSecrets`.
  */
 type StoredRoom = Omit<
@@ -71,6 +71,7 @@ type StoredRoom = Omit<
   | 'paidRounds'
   | 'presenceAnnouncedUntil'
   | 'readyStartsAt'
+  | 'recentContentIds'
   | 'trackHistory'
   | 'wallKeyDigests'
 > & { hostToken?: string } & Partial<
@@ -84,6 +85,7 @@ type StoredRoom = Omit<
       | 'paidRounds'
       | 'presenceAnnouncedUntil'
       | 'readyStartsAt'
+      | 'recentContentIds'
       | 'trackHistory'
       | 'wallKeyDigests'
     >
@@ -245,6 +247,7 @@ export class RoomObject extends DurableObject<Env> {
         paidRounds: stored.paidRounds ?? [],
         presenceAnnouncedUntil: stored.presenceAnnouncedUntil ?? 0,
         readyStartsAt: stored.readyStartsAt ?? null,
+        recentContentIds: stored.recentContentIds ?? new Set(),
         round:
           stored.round === null
             ? null

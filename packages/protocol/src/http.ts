@@ -10,6 +10,7 @@ import {
   wallKeySchema
 } from './identifiers'
 import { DEFAULT_LOCALE, localeSchema } from './locale'
+import { recentContentIdsSchema } from './recent-content'
 import { roomPhaseSchema } from './room'
 import {
   hostServerMessageSchema,
@@ -77,7 +78,12 @@ export const createRoomRequestSchema = z.object({
    * Defaulted rather than required, because this door has no version handshake
    * the way the socket does: a tab opened before the field existed still posts.
    */
-  locale: localeSchema.default(DEFAULT_LOCALE)
+  locale: localeSchema.default(DEFAULT_LOCALE),
+  /**
+   * What this device's last tables played, so the bank draws steer clear of
+   * it while anything else is left — see `Room.recentContentIds`.
+   */
+  recentContentIds: recentContentIdsSchema.default([])
 })
 
 /**

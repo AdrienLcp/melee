@@ -19,6 +19,7 @@ import {
   VOLUME_KEY
 } from '@/infrastructure/storage/preferences-storage'
 import { PREPARED_KEYS_KEY } from '@/infrastructure/storage/prepared-keys-storage'
+import { RECENT_CONTENT_KEY } from '@/infrastructure/storage/recent-content-storage'
 import {
   HOST_TOKENS_KEY,
   SEATS_KEY
@@ -65,6 +66,7 @@ const LOCAL_KEYS: StoredKey[] = [
   { key: SHELF_CHANGES_KEY, what: 'legal.storage.shelfChanges' },
   { key: SAVED_EVENINGS_KEY, what: 'legal.storage.savedEvenings' },
   { key: RECENT_TABLES_KEY, what: 'legal.storage.recentTables' },
+  { key: RECENT_CONTENT_KEY, what: 'legal.storage.recentContent' },
   { key: OWN_LINE_UPS_HEIGHT_KEY, what: 'legal.storage.ownLineUpsHeight' },
   { key: OWN_LINES_KEYS.challenge, what: 'legal.storage.challengeLines' },
   { key: OWN_LINES_KEYS.mostlikely, what: 'legal.storage.mostlikelyLines' },

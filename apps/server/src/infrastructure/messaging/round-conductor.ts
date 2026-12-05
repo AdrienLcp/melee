@@ -7,6 +7,7 @@ import type { OpeningRefusal } from '@melee/protocol/room'
 
 import { randomUnit, shuffled } from '@melee/core/helpers/random'
 import { drawPlayableNumbers } from '@melee/core/makenumber/playable-draw'
+import { isOwnLineId } from '@melee/core/room/evening-decks'
 import { playedPerEntry } from '@melee/core/room/next-game'
 import { withNextEntryDealt } from '@melee/core/room/running-order'
 import { dealScalePair } from '@melee/core/scale/scale-pairs'
@@ -39,6 +40,7 @@ import {
   climbWhenEveryoneGuessed,
   fiveCluesContent
 } from '@/domain/round/five-clues-round'
+import { drawFresh } from '@/domain/round/fresh-draw'
 import {
   bankedPairOf,
   higherLowerContent
@@ -105,6 +107,7 @@ import { newRoundId } from '@/infrastructure/ids'
 import { logger } from '@/infrastructure/logging/logger'
 import {
   dealtLogFields,
+  dealtSettingsLogFields,
   roomLogFields
 } from '@/infrastructure/logging/room-log-fields'
 import { countryShapeOf } from '@/infrastructure/map/world-atlas'
@@ -391,6 +394,7 @@ export const beginRound = async (
 ): Promise<void> => {
   const { room } = engine
   const previousRoundId = room.round?.id ?? null
+  const playedBefore = room.playedContentIds.size
 
   await dealAndOpenRound(engine, press)
 
@@ -406,6 +410,13 @@ export const beginRound = async (
     ...roomLogFields(room),
     startsAt: round.startsAt,
     ...dealtLogFields(round.content),
+    ...dealtSettingsLogFields(room.settings.game),
+    // A set keeps its insertion order, so its tail is what this opening
+    // dealt; a line the host wrote is left out, its id being their words.
+    dealtIds: [...room.playedContentIds]
+      .slice(playedBefore)
+      .filter((id) => !isOwnLineId(id)),
+    playedCount: room.playedContentIds.size,
     ...(round.content.kind === 'blindtest'
       ? { poolSize: room.trackPool.length }
       : {})
@@ -515,16 +526,18 @@ const dealAndOpenRound = async (
     })
     const banked =
       fromDeck === null
-        ? drawQuestion({
-            isFamilyFriendly: room.settings.isFamilyFriendly,
-            isUsable: (row) => showsItsCandidates || !row.choiceOnly,
-            playedIds: room.playedContentIds,
-            previousCategory:
-              room.round?.content.kind === 'quiz'
-                ? room.round.content.question.category
-                : null,
-            settings: game
-          })
+        ? drawFresh(room, (playedIds) =>
+            drawQuestion({
+              isFamilyFriendly: room.settings.isFamilyFriendly,
+              isUsable: (row) => showsItsCandidates || !row.choiceOnly,
+              playedIds,
+              previousCategory:
+                room.round?.content.kind === 'quiz'
+                  ? room.round.content.question.category
+                  : null,
+              settings: game
+            })
+          )
         : null
     const question =
       fromDeck ??
@@ -557,10 +570,12 @@ const dealAndOpenRound = async (
   }
 
   if (game.kind === 'matchsticks') {
-    const content = matchsticksContent({
-      game,
-      playedIds: room.playedContentIds
-    })
+    const content = drawFresh(room, (playedIds) =>
+      matchsticksContent({
+        game,
+        playedIds
+      })
+    )
 
     if (content === null) {
       refuseOpening(engine, {
@@ -602,11 +617,13 @@ const dealAndOpenRound = async (
     })
     const banked =
       fromDeck === null
-        ? drawBlackSquareTheme({
-            difficulty: game.difficulty,
-            homeCountry: game.homeCountry,
-            playedIds: room.playedContentIds
-          })
+        ? drawFresh(room, (playedIds) =>
+            drawBlackSquareTheme({
+              difficulty: game.difficulty,
+              homeCountry: game.homeCountry,
+              playedIds
+            })
+          )
         : null
     const dealt =
       fromDeck ??
@@ -651,11 +668,13 @@ const dealAndOpenRound = async (
     })
     const events =
       fromDeck?.events ??
-      drawTimelineEvents({
-        difficulty: game.difficulty,
-        homeCountry: game.homeCountry,
-        playedIds: room.playedContentIds
-      })
+      drawFresh(room, (playedIds) =>
+        drawTimelineEvents({
+          difficulty: game.difficulty,
+          homeCountry: game.homeCountry,
+          playedIds
+        })
+      )
 
     if (events === null) {
       refuseOpening(engine, {
@@ -685,11 +704,13 @@ const dealAndOpenRound = async (
   }
 
   if (game.kind === 'atlas') {
-    const content = drawAtlasContent({
-      game,
-      isChoice: room.settings.mode.kind === 'choice',
-      playedIds: room.playedContentIds
-    })
+    const content = drawFresh(room, (playedIds) =>
+      drawAtlasContent({
+        game,
+        isChoice: room.settings.mode.kind === 'choice',
+        playedIds
+      })
+    )
 
     if (content === null) {
       refuseOpening(engine, {
@@ -721,10 +742,12 @@ const dealAndOpenRound = async (
     })[0]
     const line =
       fromEvening === undefined
-        ? drawMostLikelyLine({
-            isFamilyFriendly: room.settings.isFamilyFriendly,
-            playedIds: room.playedContentIds
-          })
+        ? drawFresh(room, (playedIds) =>
+            drawMostLikelyLine({
+              isFamilyFriendly: room.settings.isFamilyFriendly,
+              playedIds
+            })
+          )
         : {
             labels: byLocale(() => fromEvening.text),
             playedId: fromEvening.id
@@ -757,12 +780,14 @@ const dealAndOpenRound = async (
   }
 
   if (game.kind === 'fiveclues') {
-    const drawn = drawFiveCluesCard({
-      difficulty: game.difficulty,
-      homeCountry: game.homeCountry,
-      playedIds: room.playedContentIds,
-      subjects: game.subjects
-    })
+    const drawn = drawFresh(room, (playedIds) =>
+      drawFiveCluesCard({
+        difficulty: game.difficulty,
+        homeCountry: game.homeCountry,
+        playedIds,
+        subjects: game.subjects
+      })
+    )
 
     if (drawn === null) {
       refuseOpening(engine, {
@@ -802,11 +827,13 @@ const dealAndOpenRound = async (
     })[0]
     const drawn =
       fromEvening === undefined
-        ? drawThinkAlikePrompt({
-            difficulty: game.difficulty,
-            language: game.language,
-            playedIds: room.playedContentIds
-          })
+        ? drawFresh(room, (playedIds) =>
+            drawThinkAlikePrompt({
+              difficulty: game.difficulty,
+              language: game.language,
+              playedIds
+            })
+          )
         : { playedId: fromEvening.id, prompt: fromEvening.text }
 
     if (drawn === null) {
@@ -840,12 +867,14 @@ const dealAndOpenRound = async (
     })
     const row =
       fromDeck ??
-      drawQuantity({
-        difficulty: game.difficulty,
-        homeCountry: game.homeCountry,
-        playedIds: room.playedContentIds,
-        topics: game.topics
-      })
+      drawFresh(room, (playedIds) =>
+        drawQuantity({
+          difficulty: game.difficulty,
+          homeCountry: game.homeCountry,
+          playedIds,
+          topics: game.topics
+        })
+      )
 
     if (row === null) {
       refuseOpening(engine, {
@@ -883,11 +912,13 @@ const dealAndOpenRound = async (
     })
     const banked =
       fromDeck === null
-        ? drawPairs({
-            difficulty: game.difficulty,
-            homeCountry: game.homeCountry,
-            playedIds: room.playedContentIds
-          })
+        ? drawFresh(room, (playedIds) =>
+            drawPairs({
+              difficulty: game.difficulty,
+              homeCountry: game.homeCountry,
+              playedIds
+            })
+          )
         : null
     const pairs =
       fromDeck === null
@@ -1023,12 +1054,14 @@ const dealAndOpenRound = async (
 
   if (game.kind === 'mysteryword') {
     const { difficulty, language, wordLength } = game
-    const drawn = drawMysteryWord({
-      difficulty,
-      language,
-      length: wordLength,
-      playedIds: room.playedContentIds
-    })
+    const drawn = drawFresh(room, (playedIds) =>
+      drawMysteryWord({
+        difficulty,
+        language,
+        length: wordLength,
+        playedIds
+      })
+    )
 
     if (drawn === null) {
       refuseOpening(engine, {
@@ -1092,14 +1125,16 @@ const dealAndOpenRound = async (
   }
 
   if (game.kind === 'scale') {
-    const pair = dealScalePair({
-      figures: servedScaleFigures(),
-      playedTargetIds: new Set(
-        [...room.playedContentIds]
-          .filter((id) => id.startsWith(SCALE_PLAYED_PREFIX))
-          .map((id) => id.slice(SCALE_PLAYED_PREFIX.length))
-      )
-    })
+    const pair = drawFresh(room, (playedIds) =>
+      dealScalePair({
+        figures: servedScaleFigures(),
+        playedTargetIds: new Set(
+          [...playedIds]
+            .filter((id) => id.startsWith(SCALE_PLAYED_PREFIX))
+            .map((id) => id.slice(SCALE_PLAYED_PREFIX.length))
+        )
+      })
+    )
 
     if (pair === null) {
       refuseOpening(engine, {

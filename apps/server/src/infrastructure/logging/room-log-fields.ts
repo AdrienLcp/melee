@@ -53,3 +53,19 @@ export const dealtLogFields = (
       return {}
   }
 }
+
+/**
+ * The settings a round was dealt under, the ones that narrow its bank: what
+ * lets a log say why the same theme came back.
+ */
+export const dealtSettingsLogFields = (
+  game: Room['settings']['game']
+): Record<string, string | null> => ({
+  ...(game !== null && 'difficulty' in game
+    ? { difficulty: game.difficulty }
+    : {}),
+  ...(game !== null && 'homeCountry' in game
+    ? { homeCountry: game.homeCountry }
+    : {}),
+  ...(game !== null && 'language' in game ? { language: game.language } : {})
+})

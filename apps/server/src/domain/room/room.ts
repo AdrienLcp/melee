@@ -256,6 +256,13 @@ export type Room = {
    */
   playedContentIds: Set<string>
   /**
+   * What the console's device played at its last tables, sent once with the
+   * create-room request: every bank draw steers clear of it while anything
+   * else is left (`drawFresh`). Never what a host brought — a deck, a line
+   * written ahead — which is there to be played.
+   */
+  recentContentIds: ReadonlySet<string>
+  /**
    * The works and artists the curated catalogue has opened a round on this
    * evening, which an id cannot answer: the catalogue files one score cue
    * under as many ids as it has releases. Kept beside `playedContentIds` and

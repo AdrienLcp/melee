@@ -102,6 +102,7 @@ import {
   questionPromptSchema,
   revealedQuestionSchema
 } from './question'
+import { recentContentIdsSchema } from './recent-content'
 import { rushRoundContentSchema } from './rush'
 import { scaleRoundContentSchema } from './scale'
 import { awardSchema, verdictSchema } from './scoring'
@@ -1477,6 +1478,12 @@ export const hostRoomViewSchema = baseRoomViewSchema.extend({
   lineUpPlayed: z
     .array(z.number().int().nonnegative())
     .max(LINE_UP_MAX_ENTRIES),
+  /**
+   * What this table has dealt from the banks, newest last, for the console to
+   * remember across tables. Empty from a round's countdown to its reveal's
+   * end: a seated host would read the id of the round on screen.
+   */
+  playedContentIds: recentContentIdsSchema,
   remainingPoolSize: z.number().int().nonnegative(),
   /**
    * The round on screen's clip, reported silent by the screen meant to sound

@@ -105,8 +105,12 @@ describe('a round opening', () => {
       {
         code,
         contentId: expect.stringMatching(/^[1-4]$/),
+        dealtIds: [expect.stringMatching(/^[1-4]$/)],
+        difficulty: 'easy',
         game: 'blindtest',
+        homeCountry: null,
         phase: 'countdown',
+        playedCount: 1,
         poolSize: CATALOGUE.length - 1,
         roundId: round.id,
         roundIndex: 1,
@@ -121,8 +125,10 @@ describe('a round opening', () => {
     expect(linesOf({ code, message: 'Round opened' })).toEqual([
       {
         code,
+        dealtIds: [],
         game: 'innerclock',
         phase: 'countdown',
+        playedCount: 0,
         roundId: round.id,
         roundIndex: 1,
         startsAt: round.startsAt,

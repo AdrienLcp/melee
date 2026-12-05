@@ -1121,9 +1121,22 @@ The host view adds what only the host may see:
                                  "coverUrl": "…", "previewUrl": "…" } },
   "challengeHand": [],
   "deckSummaries": [null, { "size": 10, "played": 3 }],
+  "playedContentIds": [],
   "remainingPoolSize": 7
 }
 ```
+
+**What a table dealt goes home with its console, between rounds alone.**
+`playedContentIds` lists the bank ids the room dealt, newest last, at most
+`RECENT_CONTENT_MAX` — and only in the `lobby` and `finished` phases. From a
+countdown to the end of its reveal it is empty, because a seated console would
+read the id of the round on screen. A deck's item and a line the host wrote
+are left out: the host brought them to be played, and an own line's id is
+their words. The console merges the list into `melee:recent-content` and posts
+it back as `recentContentIds` with the next `POST /api/rooms`; every bank draw
+of that room steers clear of it while anything else is left (`drawFresh`),
+then falls back on the room's own `playedContentIds`. Nothing of it is kept
+server-side once the room goes.
 
 **An evening's decks reach no view.** `host.setDecks` hands the server the
 content an evening brought — a quiz about the family, one deck per line-up

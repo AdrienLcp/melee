@@ -122,9 +122,13 @@ export const createRoom = async ({
   isDriven,
   isOwnDevice,
   locale,
+  recentContentIds,
   signal
 }: Cancellable &
-  Pick<CreateRoomRequest, 'door' | 'isDriven' | 'isOwnDevice'> & {
+  Pick<
+    CreateRoomRequest,
+    'door' | 'isDriven' | 'isOwnDevice' | 'recentContentIds'
+  > & {
     /** The games ticked: none opens a room on nothing chosen, several a line-up. */
     games: readonly OpenableGame[]
     /** What the host reads, which is what a quiz opens on until they say otherwise. */
@@ -136,7 +140,8 @@ export const createRoom = async ({
       games: [...games],
       isDriven,
       isOwnDevice,
-      locale
+      locale,
+      recentContentIds
     } satisfies CreateRoomRequest),
     headers: { 'content-type': 'application/json' },
     method: 'POST',

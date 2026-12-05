@@ -5,10 +5,15 @@ import {
   CSP_REPORT_BODY_MAX_BYTES,
   REPORT_BODY_MAX_BYTES
 } from '@melee/protocol/http'
+import {
+  CONTENT_ID_MAX_LENGTH,
+  RECENT_CONTENT_MAX
+} from '@melee/protocol/recent-content'
 import { API_ROUTES, fillRoute, MCP_ROUTE } from '@melee/protocol/routes'
 
 import {
   MCP_BODY_MAX_BYTES,
+  ROOM_CREATION_BODY_MAX_BYTES,
   SMALL_BODY_MAX_BYTES
 } from '@/infrastructure/http/body-limit'
 import { inProcessReportStore } from '@/infrastructure/node/in-process-report-store'
@@ -40,7 +45,7 @@ const LIMITED_POSTS = [
   },
   {
     contentType: 'application/json',
-    maxBytes: SMALL_BODY_MAX_BYTES,
+    maxBytes: ROOM_CREATION_BODY_MAX_BYTES,
     path: API_ROUTES.rooms
   },
   {
@@ -98,10 +103,14 @@ describe('body limits', () => {
     }
   )
 
-  it('[http] still reads a body at its ceiling', async () => {
+  it('[http] still reads a body at its ceiling, a full memory of played content in it', async () => {
     const { app } = createApp()
-    const body = JSON.stringify({ games: ['quiz'] }).padEnd(
-      SMALL_BODY_MAX_BYTES,
+    const recentContentIds = Array.from(
+      { length: RECENT_CONTENT_MAX },
+      (_, at) => String(at).padEnd(CONTENT_ID_MAX_LENGTH, 'x')
+    )
+    const body = JSON.stringify({ games: ['quiz'], recentContentIds }).padEnd(
+      ROOM_CREATION_BODY_MAX_BYTES,
       ' '
     )
 

@@ -19,6 +19,7 @@ import {
   usePageNavigation
 } from '@/infrastructure/router/navigation'
 import { readOwnDevice } from '@/infrastructure/storage/own-device-storage'
+import { readRecentContent } from '@/infrastructure/storage/recent-content-storage'
 import { writeHostToken } from '@/infrastructure/storage/session-storage'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 import {
@@ -81,7 +82,8 @@ export const useCreateRoom = () => {
       games,
       isDriven: isDrivenByProgram(),
       isOwnDevice: isOwnDevice(),
-      locale
+      locale,
+      recentContentIds: readRecentContent()
     })
 
     if (created.status === 'failure') {

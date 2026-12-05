@@ -216,3 +216,11 @@ export const ownLineId = ({
 
 /** Whether an id names a line the host wrote rather than a deck's item or a bank's row. */
 export const isOwnLineId = (id: string): boolean => id.startsWith('own:')
+
+/**
+ * Whether an id names a bank's row — what a console remembers across tables,
+ * and a log may name. A deck's item and a line the host wrote are theirs to
+ * play again, and an own line's id is the host's own words.
+ */
+export const isBankContentId = (id: string): boolean =>
+  !isDeckItemId(id) && !isOwnLineId(id)

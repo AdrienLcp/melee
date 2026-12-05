@@ -8,6 +8,16 @@ one part.
 
 ### Features
 
+- `[Shared]` **A console remembers what its last tables played.** The
+  thousand latest bank ids a table dealt — questions, themes, pairs, events,
+  places, tracks — are kept on the console's device and sent with the next
+  table it opens, whose draws deal around them while anything else is left. A
+  theme of Case noire or a pair of Plus ou moins no longer comes back from one
+  evening to the next. The room hands the list to the console in the lobby and
+  on the final board only, never during a round. Every `Round opened` log line
+  now carries the ids it dealt, the room's played count, and the level, home
+  country and language it was dealt under.
+
 - `[Shared]` **A ledger of rounds and tables, and `/admin` reads it.** Every
   round revealed or dropped writes a row of figures in D1 `rounds` — game,
   rubric, level, mode, players, answers, right answers, median time, picks

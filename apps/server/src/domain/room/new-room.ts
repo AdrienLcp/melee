@@ -23,13 +23,16 @@ export type TableMarks = {
   door: TableDoor | null
   isDriven: boolean
   isOwnDevice: boolean
+  /** What that device played at its last tables — see `Room.recentContentIds`. */
+  recentContentIds: readonly string[]
 }
 
 /** A request that said nothing of itself, a test's or an older tab's. */
 export const NO_TABLE_MARKS: TableMarks = {
   door: null,
   isDriven: false,
-  isOwnDevice: false
+  isOwnDevice: false,
+  recentContentIds: []
 }
 
 /**
@@ -89,6 +92,7 @@ export const newRoom = ({
     players: new Map(),
     presenceAnnouncedUntil: now,
     readyStartsAt: null,
+    recentContentIds: new Set(marks.recentContentIds),
     round: null,
     settings: roomSettingsFor({ games, locale }),
     sound: { silentClip: null, soundCheck: null, speaker: null, volume: null },

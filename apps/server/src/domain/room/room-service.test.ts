@@ -394,6 +394,29 @@ describe('the two views', () => {
     expect(view.currentContent).toBeNull()
   })
 
+  it('[anti-cheat] lists what the table dealt to the console between rounds alone, never a line the host wrote', () => {
+    room.playedContentIds = new Set([
+      'quiz-1',
+      'own:challenge:Sing',
+      'deck:d:0'
+    ])
+
+    const viewOf = () =>
+      toHostView({
+        isHostConnected: true,
+        now: NOW,
+        room,
+        seatId: null,
+        walls: []
+      })
+
+    expect(viewOf().playedContentIds).toEqual(['quiz-1'])
+
+    room.phase = 'playing'
+
+    expect(viewOf().playedContentIds).toEqual([])
+  })
+
   // The projection is the seam the whole anti-cheat guarantee rests on: a player
   // view is built from a room that holds the answer, and must not carry it.
   it('[anti-cheat] never puts the pool or the track in a player view', () => {

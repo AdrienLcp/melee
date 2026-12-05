@@ -100,14 +100,24 @@ export const drawPlayableTrack = async ({
  * A work the evening has not shown as a decoy first. A table that read a
  * title among four picks and hears it as the answer rounds later says it had
  * the same song again: drawn from the whole pool, nine seventies evenings in
- * ten of twelve rounds did, measured 1 December 2026.
+ * ten of twelve rounds did, measured 1 December 2026. Then a track the
+ * console's last tables did not play, which the pool itself cannot leave out:
+ * emptied, it would refill on the next round.
  */
-const answerDrawnFrom = (room: Room) =>
-  pickRandom(
-    room.trackPool.filter(
-      (track) => !room.trackHistory.decoyWorks.has(workOf(track))
-    )
-  ) ?? pickRandom(room.trackPool)
+const answerDrawnFrom = (room: Room) => {
+  const unheard = room.trackPool.filter(
+    (track) => !room.trackHistory.decoyWorks.has(workOf(track))
+  )
+  const notRecent = (tracks: typeof room.trackPool) =>
+    tracks.filter((track) => !room.recentContentIds.has(track.id))
+
+  return (
+    pickRandom(notRecent(unheard)) ??
+    pickRandom(unheard) ??
+    pickRandom(notRecent(room.trackPool)) ??
+    pickRandom(room.trackPool)
+  )
+}
 
 /**
  * What a round whose clip would not load opens on instead. A preview URL is

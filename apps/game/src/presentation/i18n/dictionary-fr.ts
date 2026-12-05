@@ -1882,6 +1882,8 @@ export const FR_DICTIONARY = defineDictionary({
         'Si tu as replié le panneau à côté de la table que tu animes.',
       panelSide: 'De quel côté de l’écran tu as mis ce panneau.',
       pawn: 'Le pion que tu as choisi la dernière fois — sa couleur et sa tête —, que la table suivante te donne si personne ne l’a déjà.',
+      recentContent:
+        'Les identifiants des questions, thèmes et morceaux tirés à tes dernières tables — les mille derniers —, envoyés avec la prochaine table que tu ouvres pour qu’elle tire d’abord autre chose.',
       recentTables:
         'Les parties des dernières tables que tu as tenues, avec le code de chacune, quand elle a été jouée et combien de manches elle a duré, pour en relancer une.',
       rounds:

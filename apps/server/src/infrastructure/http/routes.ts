@@ -40,6 +40,7 @@ import { registerAdminRoutes } from '@/infrastructure/http/admin-routes'
 import {
   limitBody,
   MCP_BODY_MAX_BYTES,
+  ROOM_CREATION_BODY_MAX_BYTES,
   SMALL_BODY_MAX_BYTES
 } from '@/infrastructure/http/body-limit'
 import { registerCspReportRoute } from '@/infrastructure/http/csp-reports'
@@ -356,10 +357,10 @@ export const registerHttpRoutes = ({
   app.post(
     API_ROUTES.rooms,
     limits.roomCreation,
-    limitBody({ maxBytes: SMALL_BODY_MAX_BYTES }),
+    limitBody({ maxBytes: ROOM_CREATION_BODY_MAX_BYTES }),
     zValidator('json', createRoomRequestSchema, invalidInput),
     async (context) => {
-      const { door, games, isDriven, isOwnDevice, locale } =
+      const { door, games, isDriven, isOwnDevice, locale, recentContentIds } =
         context.req.valid('json')
 
       if (refusesTrialGames({ games, offersTrialGames: env.TRIAL_GAMES })) {
@@ -374,7 +375,7 @@ export const registerHttpRoutes = ({
       const opened = await rooms.openRoom({
         games,
         locale,
-        marks: { door, isDriven, isOwnDevice }
+        marks: { door, isDriven, isOwnDevice, recentContentIds }
       })
 
       if (opened === null) {

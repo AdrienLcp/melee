@@ -6,6 +6,12 @@ import type { ApiErrorResponse } from '@melee/protocol/http'
 /** Every JSON body a screen posts outside the reports: a room's games, a secret, a typed search. */
 export const SMALL_BODY_MAX_BYTES = 4096
 
+/**
+ * The create-room request, which carries what the console's last tables
+ * played: `RECENT_CONTENT_MAX` ids at their longest, quoted, beside a small body.
+ */
+export const ROOM_CREATION_BODY_MAX_BYTES = 131_072
+
 /** A JSON-RPC call, whose arguments carry an evening's whole line-up. */
 export const MCP_BODY_MAX_BYTES = 65_536
 

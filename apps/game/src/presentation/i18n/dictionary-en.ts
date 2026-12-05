@@ -1967,6 +1967,8 @@ export const EN_DICTIONARY = defineDictionary({
         'Whether you last folded the panel beside the table you run.',
       panelSide: 'Which side of the screen you put that panel on.',
       pawn: 'The pawn you last picked — its colour and its head — which the next table gives you if nobody there holds it yet.',
+      recentContent:
+        'The ids of the questions, themes and tracks your last tables were dealt — the last thousand —, sent with the next table you open so it deals something else first.',
       recentTables:
         'The line-ups of the last tables you ran, each with its code, when it was played and how many rounds it went, to run one again.',
       rounds:

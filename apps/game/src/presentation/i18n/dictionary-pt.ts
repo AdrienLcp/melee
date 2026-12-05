@@ -2103,6 +2103,8 @@ const PORTUGUESE = defineDictionary({
         'Se recolheste, da última vez, o painel ao lado da mesa que conduzes.',
       panelSide: 'Em que lado do ecrã puseste esse painel.',
       pawn: 'O peão que escolheste da última vez — a sua cor e a sua cabeça —, que a próxima mesa te dá se ainda ninguém lá o tiver.',
+      recentContent:
+        'Os identificadores das perguntas, temas e faixas sorteados nas tuas últimas mesas — os últimos mil —, enviados com a próxima mesa que abrires para que sorteie primeiro outra coisa.',
       recentTables:
         'As partidas das últimas mesas que conduziste, cada uma com o seu código, quando foi jogada e quantas rondas durou, para voltares a conduzir uma.',
       rounds:

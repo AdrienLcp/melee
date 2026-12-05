@@ -2,6 +2,10 @@ import { type AtlasTarget, placesOfTarget } from '@melee/protocol/atlas'
 import type { ValuedHigherLowerPair } from '@melee/protocol/higher-lower'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PetitBacProgress } from '@melee/protocol/petit-bac'
+import {
+  CONTENT_ID_MAX_LENGTH,
+  RECENT_CONTENT_MAX
+} from '@melee/protocol/recent-content'
 import type {
   HostRoomView,
   HostRoundContent,
@@ -18,6 +22,7 @@ import type { WallScreen } from '@melee/protocol/sound'
 import type { HostTrack, TrackIdentity } from '@melee/protocol/track'
 
 import { tallyBallots } from '@melee/core/mostlikely/tally'
+import { isBankContentId } from '@melee/core/room/evening-decks'
 import { playedPerEntry } from '@melee/core/room/next-game'
 import { playedGamesOf } from '@melee/core/room/played-games'
 import { isStillExpected } from '@melee/core/room/seat-presence'
@@ -116,6 +121,7 @@ export const toHostView = ({
       lineUp: room.settings.lineUp,
       opened: room.openedEntries
     }),
+    playedContentIds: rememberedContentOf(room),
     remainingPoolSize: room.trackPool.length,
     silentClip: silentClipOf({
       reported: room.sound.silentClip,
@@ -130,6 +136,19 @@ export const toHostView = ({
     youId: seatId
   }
 }
+
+/**
+ * The bank ids this table dealt, the newest `RECENT_CONTENT_MAX`, and none
+ * while a round is anywhere but the lobby or the final board.
+ */
+const rememberedContentOf = (room: Room): string[] =>
+  room.phase === 'lobby' || room.phase === 'finished'
+    ? [...room.playedContentIds]
+        .filter(
+          (id) => isBankContentId(id) && id.length <= CONTENT_ID_MAX_LENGTH
+        )
+        .slice(-RECENT_CONTENT_MAX)
+    : []
 
 /**
  * What the room's own screen reads: a seatless player's view, plus the clip it

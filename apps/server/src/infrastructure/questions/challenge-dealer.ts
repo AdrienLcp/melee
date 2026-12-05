@@ -16,6 +16,7 @@ import {
   type EveningLine,
   unplayedEveningLines
 } from '@/domain/round/deck-dealer'
+import { drawFresh } from '@/domain/round/fresh-draw'
 
 import { drawChallengeLine, playedChallengeLineId } from './challenge-bank'
 
@@ -62,8 +63,10 @@ const drawOutsideHand = (room: Room): DealtChallengeLine | null => {
   const evening = unplayedChallengeLines(room).find(({ id }) => !held.has(id))
 
   return evening === undefined
-    ? drawChallengeLine(
-        new Set([...room.playedContentIds, ...handOf(room).map(playedIdOf)])
+    ? drawFresh(room, (playedIds) =>
+        drawChallengeLine(
+          new Set([...playedIds, ...handOf(room).map(playedIdOf)])
+        )
       )
     : dealtOf(evening)
 }

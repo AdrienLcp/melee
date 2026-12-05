@@ -5,10 +5,12 @@ import {
   BUG_REPORT_NOTE_MAX,
   type BugReport,
   bugReportSchema,
+  createRoomRequestSchema,
   type ErrorReport,
   errorReportSchema,
   REPORT_FRAMES_KEPT
 } from './http'
+import { CONTENT_ID_MAX_LENGTH, RECENT_CONTENT_MAX } from './recent-content'
 
 const VALID_REPORT: ErrorReport = {
   audio: {
@@ -225,6 +227,27 @@ describe('bug report schema', () => {
   ])('[bug-reports] refuses %s', (_, override) => {
     expect(
       bugReportSchema.safeParse({ ...VALID_BUG_REPORT, ...override }).success
+    ).toBe(false)
+  })
+})
+
+describe('create-room request schema', () => {
+  it('[recent-content] reads a request from before the memory as remembering nothing', () => {
+    expect(createRoomRequestSchema.parse({}).recentContentIds).toEqual([])
+  })
+
+  it('[recent-content] refuses more ids than a console keeps, or one too long', () => {
+    const tooMany = Array.from(
+      { length: RECENT_CONTENT_MAX + 1 },
+      (_, at) => `q${at}`
+    )
+    const tooLong = ['x'.repeat(CONTENT_ID_MAX_LENGTH + 1)]
+
+    expect(
+      createRoomRequestSchema.safeParse({ recentContentIds: tooMany }).success
+    ).toBe(false)
+    expect(
+      createRoomRequestSchema.safeParse({ recentContentIds: tooLong }).success
     ).toBe(false)
   })
 })
