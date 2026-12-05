@@ -717,9 +717,27 @@ on with the turns filed so far (`trailsEndStep`: one line left, none on a board
 of one, or `maxSteps`), worked out again on every turn, plus a short hold: with
 no further turn every line runs straight into something, so the end is a
 deadline, never a tick. A room of more than eight plays in waves
-(`trailsWavesOf`), the round stamped on the wave whose turn it is as a duel is
+(`boardWavesOf`, `@melee/core/room/board-waves`), the round stamped on the wave whose turn it is as a duel is
 on its two seats. Paid as Lights is: the `count` verdict, a line's moves over
 the longest.
+
+**Paires en mêlée withholds every face no screen is shown.** The round is
+`{ kind: 'pairsbrawl', cards, holdMs, isCleared, seatIds, wave }`, each card
+`{ heldBy, picture, shownUntil, wonBy }`, the same for the wall, the console
+and every seat — the host and wall arms carry the kind alone. A card's
+`picture` travels only while it is shown at the snapshot's time, or once its
+pair is won; every face goes out at the reveal. Board time is the round's own
+elapsed time, so a pause moves nothing on; the view turns each `shownUntil`
+into server time (`boardOpensAtOf`), and a screen turns a card back on its own
+clock with no frame sent. A press is `pairsbrawl.flip` with a card index and
+nothing else, stamped on arrival and judged by `pressPairsCard`: a free card
+is shown, held by that seat; a card held by another seat or won is an
+outcome, not a refusal; a second card alike is the seat's pair at once, unlike
+both stay shown `missMs` and the seat takes no press meanwhile. A lone card
+turns back after `holdMs`. A press that changes the board arms a snapshot
+`PAIRS_PUBLISH_TICK_MS` out. The round ends `PAIRS_END_HOLD_MS` after its last
+pair, or at `PAIRS_MAX_MS`; paid as Lights is, a seat's pairs over the round's
+best. Eight seats a board, waves past it, as Sillages plays.
 
 **Casse-tête sends each seat its own board and the room which board each
 seat is on.** The public arm is `{ kind: 'puzzles', puzzle, seats, you,
@@ -953,7 +971,7 @@ anyway, and the bursts it would have shrunk are now two or three sends.
 
 **A race is stamped on arrival.** `receiveFrame` reads the clock before
 decoding a frame (`frameArrivedAt`, read through `arrivalOf`), and a buzz, a
-reflex press, an Inner clock count, a rush take, a Lights tap, a puzzles slide, a trails turn, an answer and a lean are
+reflex press, an Inner clock count, a rush take, a Lights tap, a puzzles slide, a trails turn, a pairs flip, an answer and a lean are
 stamped with that, as is a pong's `serverTime`. Measured over a full reflex
 heat, presses six milliseconds apart, the worst stamp lands 2–5 ms after the
 press was sent, the harness's own parsing included, against 8 ms before.

@@ -128,6 +128,11 @@ import {
   gradeWordTry,
   type IsWord
 } from '@/domain/round/mystery-word-round'
+import {
+  pairsBrawlOpenPhaseMs,
+  pairsBrawlSeatIds,
+  payPairsBrawl
+} from '@/domain/round/pairs-brawl-round'
 import { settleEveryCategory } from '@/domain/round/petit-bac-round'
 import {
   hasEverySeatCleared,
@@ -347,7 +352,7 @@ const rosterOf = (room: Room, round: Round): Round['openedWithPlayerIds'] => {
 
   // A trails board holds the duel or the wave whose turn it is; the others
   // watch it, as a duel's room does.
-  const onTheBoard = trailsSeatIds(round)
+  const onTheBoard = trailsSeatIds(round) ?? pairsBrawlSeatIds(round)
 
   if (onTheBoard !== null) {
     return new Set([...onTheBoard].filter((seatId) => room.players.has(seatId)))
@@ -1220,7 +1225,7 @@ export const everyoneIsDone = (room: Room, now: number): boolean => {
   }
 
   // Nor steering a line: the board's end step is the round.
-  if (round.content.kind === 'trails') {
+  if (round.content.kind === 'trails' || round.content.kind === 'pairsbrawl') {
     return false
   }
 
@@ -2385,6 +2390,13 @@ export const closeRound = (room: Room, now: number): void => {
     return
   }
 
+  if (round.content.kind === 'pairsbrawl') {
+    payPairsBrawl(room)
+    revealRound(room, now)
+
+    return
+  }
+
   if (round.content.kind === 'trails') {
     payTrails({ elapsedMs: elapsedRoundMs(round, now), room })
     revealRound(room, now)
@@ -2587,6 +2599,10 @@ const openPhaseDurationMs = (room: Room): number | null => {
     // again on every turn: the round needs no tick a step.
     case 'trails':
       return trailsOpenPhaseMs(round.content)
+    // Two minutes, or the last pair held a moment: worked out again on the
+    // press that wins it.
+    case 'pairsbrawl':
+      return pairsBrawlOpenPhaseMs(round.content)
     // The open clue's window: its end opens the next clue rather than closing
     // the round, save on the last.
     case 'fiveclues':

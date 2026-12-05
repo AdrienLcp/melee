@@ -3,11 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { TrailsStart, TrailsTurn } from '@melee/protocol/trails'
 
-import {
-  trailsBoardSizeFor,
-  trailsStartSpots,
-  trailsWavesOf
-} from './trails-board'
+import { trailsBoardSizeFor, trailsStartSpots } from './trails-board'
 import {
   playTrails,
   trailsEndStep,
@@ -222,17 +218,5 @@ describe('the board', () => {
     expect(
       trailsEndStep({ ...size, maxSteps: 400, starts, turns: [] })
     ).toBeGreaterThan(4)
-  })
-
-  it('[trails] splits twenty-four seats into three waves of eight, dealt in turn', () => {
-    const seats = Array.from({ length: 24 }, (_, index) => `s${index}`)
-    const waves = trailsWavesOf(seats)
-
-    expect(waves.map((wave) => wave.length)).toEqual([8, 8, 8])
-    expect(waves[0]?.slice(0, 2)).toEqual(['s0', 's3'])
-    expect(
-      trailsWavesOf(seats.slice(0, 10)).map((wave) => wave.length)
-    ).toEqual([5, 5])
-    expect(trailsWavesOf(seats.slice(0, 8))).toHaveLength(1)
   })
 })

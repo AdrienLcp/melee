@@ -43,6 +43,7 @@ import { lightsContentView } from '@/domain/round/lights-round'
 import { longestWordContentView } from '@/domain/round/longest-word-round'
 import { makeNumberContentView } from '@/domain/round/make-number-round'
 import { mysteryWordContentView } from '@/domain/round/mystery-word-round'
+import { pairsBrawlContentView } from '@/domain/round/pairs-brawl-round'
 import {
   canCancelPetitBacStop,
   petitBacLinesFor,
@@ -299,7 +300,8 @@ const toHostContent = ({
     content.kind === 'lights' ||
     content.kind === 'rush' ||
     content.kind === 'puzzles' ||
-    content.kind === 'trails'
+    content.kind === 'trails' ||
+    content.kind === 'pairsbrawl'
   ) {
     return { kind: content.kind }
   }
@@ -795,6 +797,15 @@ const toContentView = ({
 
   if (content.kind === 'trails') {
     return trailsContentView({ content, now, round })
+  }
+
+  if (content.kind === 'pairsbrawl') {
+    return pairsBrawlContentView({
+      at: elapsedRoundMs(round, now),
+      content,
+      now,
+      round
+    })
   }
 
   if (content.kind === 'scale') {

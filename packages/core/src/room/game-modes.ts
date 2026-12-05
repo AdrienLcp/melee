@@ -140,6 +140,7 @@ const DEFAULT_ANSWER_MODE: Record<GameKind, AnswerMode> = {
   matchsticks: 'move',
   mostlikely: 'vote',
   mysteryword: 'word',
+  pairsbrawl: 'flip',
   petitbac: 'typed',
   puzzles: 'solve',
   quiz: 'choice',

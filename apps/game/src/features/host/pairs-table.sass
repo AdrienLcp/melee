@@ -1,0 +1,139 @@
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The rule over the board and its standings, the board taking every pixel
+  // the screen leaves it: the wall never scrolls.
+  .pairs-table
+    container-type: size
+    display: grid
+    gap: var(--space-m)
+    grid-template-rows: auto minmax(0, 1fr)
+    height: 100%
+    min-height: 0
+    width: 100%
+
+    > .head
+      align-items: baseline
+      display: flex
+      flex-wrap: wrap
+      gap: var(--space-xs) var(--space-l)
+
+    .rule
+      @include typography.callout
+
+      color: var(--ink-muted)
+      flex: 1 1 20rem
+      margin: 0
+      text-wrap: balance
+
+    .wave
+      @include typography.title
+
+      color: var(--ink)
+      margin: 0
+      white-space: nowrap
+
+    > .body
+      align-items: center
+      display: grid
+      gap: var(--space-l)
+      grid-template-columns: minmax(0, 1fr) minmax(13rem, 20rem)
+      min-height: 0
+
+      @container (max-width: 40rem)
+        grid-template-columns: minmax(0, 1fr)
+        grid-template-rows: minmax(0, 1fr) auto
+
+    // On a console beside a wall the table has no height of its own: the
+    // board keeps enough of one to be read there.
+    .board-room
+      container-type: size
+      display: grid
+      height: 100%
+      min-height: clamp(12rem, 40dvh, 26rem)
+      place-items: center
+
+    .side
+      align-content: center
+      display: grid
+      gap: var(--space-s)
+      min-width: 0
+
+    .left
+      @include typography.title
+
+      color: var(--ink)
+      margin: 0
+
+    .side-head
+      @include typography.caption-strong
+
+      color: var(--ink-muted)
+      margin: 0
+
+    .rows
+      display: grid
+      gap: var(--space-2xs)
+      list-style: none
+      margin: 0
+      padding: 0
+
+      @container (max-width: 40rem)
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+
+    // One row a seat on the board, most pairs first; ringed while it shows a card.
+    .row
+      @include piece.card(var(--radius-m))
+
+      align-items: center
+      display: grid
+      gap: 0.45em
+      grid-template-columns: auto minmax(0, 1fr) auto auto
+      padding: 0.3em 0.55em
+      transition: box-shadow var(--transition-base, 0s) var(--ease-out)
+
+      .pawn
+        height: 1.4em
+        width: 1.2em
+
+      &[data-showing]
+        box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-card), inset 0 0 0 var(--stroke-bold) var(--card-ink)
+
+    .name
+      @include typography.card-name
+
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap
+
+    .tiles
+      display: flex
+      gap: 0.15em
+      max-width: 6.75em
+      overflow: hidden
+
+    .tile
+      animation: pairs-tile-in var(--transition-base, 0s) var(--ease-land) backwards
+      background: var(--card)
+      border-radius: var(--radius-xs)
+      box-shadow: 0 2px 0 var(--chipboard), var(--shadow-pressed)
+      display: inline-grid
+      flex: none
+      height: 1.35em
+      place-items: center
+      width: 1.125em
+
+      .pairs-picture
+        height: 70%
+        width: 70%
+
+    .count
+      @include typography.numeric
+
+      min-width: 1.4em
+      text-align: end
+
+    @container (max-width: 40rem)
+      .tiles
+        display: none

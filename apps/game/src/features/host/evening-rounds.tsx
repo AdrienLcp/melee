@@ -18,6 +18,7 @@ import {
 } from '@melee/protocol/room'
 
 import { racesToTheFinish } from '@melee/core/board/track-finish'
+import { seatCapOf } from '@melee/core/room/board-waves'
 import {
   eveningDifficultyOf,
   withEveningDifficulty
@@ -468,13 +469,23 @@ const EntryDetail: React.FC<{
   game: GameKind
   /** What the entry is set to, or `null` when it is set to nothing worth saying. */
   settings: string | null
-}> = ({ deck, game, settings }) =>
-  settings === null && deck === null ? null : (
+}> = ({ deck, game, settings }) => {
+  const translate = useTranslate()
+  // A game whose board seats fewer than a room says so where it is listed.
+  const cap = seatCapOf(game)
+
+  return settings === null && deck === null && cap === null ? null : (
     <span className='detail'>
       {settings}
       {deck !== null && <DeckNote game={game} left={deck.size - deck.played} />}
+      {cap !== null && (
+        <span className='seat-cap'>
+          {translate('host.seatCap.tag', { cap })}
+        </span>
+      )}
     </span>
   )
+}
 
 /**
  * Each round to come with a key that follows it through a drag: which of the

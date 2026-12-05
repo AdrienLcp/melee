@@ -20,6 +20,7 @@ import { buildTeamBoard } from '@melee/core/team/team-board'
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { LightsBoard } from '@/features/player/lights-board'
+import { PairsSeat } from '@/features/player/pairs-seat'
 import { PetitBacSheet, PetitBacVote } from '@/features/player/petit-bac-sheet'
 import { PuzzlesSeat } from '@/features/player/puzzles-seat'
 import { RushSeat } from '@/features/player/rush-seat'
@@ -49,6 +50,7 @@ import { InnerclockStage } from './innerclock-stage'
 import { LightsRace } from './lights-race'
 import { LobbyStage } from './lobby-stage'
 import { MakeNumberShortest } from './make-number-shortest'
+import { PairsTable } from './pairs-table'
 import { PetitBacStage } from './petit-bac-stage'
 import { PlayingStage } from './playing-stage'
 import { PuzzlesTable } from './puzzles-table'
@@ -252,6 +254,33 @@ const PhaseStage: React.FC<RoomStageProps> = ({
           />
         ) : (
           <LightsRace
+            clock={clock}
+            players={view.players}
+            round={round}
+            youId={youId}
+          />
+        )}
+      </div>
+    )
+  }
+
+  // A seated console turns its own cards on the board everyone sees; the room
+  // watches it on the wall, or on this screen when it is the only one.
+  if (view.phase === 'playing' && round?.content.kind === 'pairsbrawl') {
+    return (
+      <div className='stage solo pairs-stage'>
+        {youId !== null && playsThisRound ? (
+          <PairsSeat
+            clock={clock}
+            onFlip={(flip) =>
+              controls?.send({ ...flip, type: 'pairsbrawl.flip' }) ?? false
+            }
+            players={view.players}
+            round={round}
+            youId={youId}
+          />
+        ) : (
+          <PairsTable
             clock={clock}
             players={view.players}
             round={round}

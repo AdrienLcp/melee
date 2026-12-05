@@ -1,0 +1,213 @@
+@use '../styles/focus'
+
+@layer components
+  // A socket of die-cut cards, sized by the room it is given: the board keeps
+  // the cards' shape and takes the largest box that shape allows.
+  .pairs-board
+    --edge: 0.1875rem
+    --card-ratio: 0.82
+    --gap: clamp(0.25rem, 1.2cqmin, 0.75rem)
+
+    aspect-ratio: calc(var(--columns) * var(--card-ratio)) / var(--rows)
+    background: var(--socket)
+    border-radius: var(--radius-l)
+    box-shadow: var(--shadow-recess-shallow)
+    display: grid
+    gap: var(--gap)
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr))
+    grid-template-rows: repeat(var(--rows), minmax(0, 1fr))
+    list-style: none
+    margin: 0
+    max-height: 100%
+    max-width: 100%
+    padding: var(--gap)
+    perspective: 1400px
+    width: min(100cqi, 100cqb * var(--columns) * var(--card-ratio) / var(--rows))
+
+    > .card
+      --pawn: var(--board-ink)
+
+      min-height: 0
+      min-width: 0
+      position: relative
+
+    .press
+      background: none
+      border: 0
+      border-radius: var(--radius-s)
+      color: inherit
+      cursor: pointer
+      display: block
+      height: 100%
+      padding: 0
+      position: relative
+      touch-action: manipulation
+      width: 100%
+      -webkit-tap-highlight-color: transparent
+
+      @include focus.ring
+
+    span.press
+      cursor: default
+
+    .card-in
+      inset: 0
+      position: absolute
+      transform-style: preserve-3d
+      transition: transform var(--transition-base, 0s) var(--ease-glide), translate var(--transition-base, 0s) var(--ease-glide)
+
+    .back,
+    .face
+      backface-visibility: hidden
+      border-radius: var(--radius-s)
+      display: grid
+      inset: 0
+      place-items: center
+      position: absolute
+      -webkit-backface-visibility: hidden
+
+    // Face down: the raw chipboard back, the box's four marks printed in a ring.
+    .back
+      background: var(--chipboard)
+      box-shadow: 0 var(--edge) 0 var(--chipboard-dark), var(--shadow-print)
+
+      &::before
+        border: var(--stroke-thin) solid color-mix(in oklab, var(--chipboard-dark) 80%, var(--chipboard))
+        border-radius: var(--radius-xs)
+        content: ''
+        inset: 9%
+        position: absolute
+
+    // Face up: printed paper, one pictogram in one ink.
+    .face
+      background: var(--card)
+      box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-print)
+      transform: rotateY(180deg)
+      transition: background-color var(--transition-base, 0s) var(--ease-out), box-shadow var(--transition-base, 0s) var(--ease-out)
+
+    .picture
+      aspect-ratio: 1
+      display: grid
+      height: 58%
+      place-items: center
+      transition: opacity var(--transition-base, 0s) var(--ease-out)
+
+      > .pairs-picture
+        height: 100%
+        width: 100%
+
+    // Whose card it is: their pawn, in the corner.
+    .who
+      aspect-ratio: 24 / 28
+      display: grid
+      height: 30%
+      left: 5%
+      opacity: 0
+      position: absolute
+      scale: 0.4
+      top: 5%
+      transform-origin: 30% 80%
+      transition: opacity var(--transition-fast, 0s) linear, scale var(--transition-base, 0s) var(--ease-land)
+
+      .pawn
+        height: 100%
+        width: 100%
+
+    // A lone card's three seconds, draining in its holder's colour.
+    .hold
+      background: var(--card-well)
+      border-radius: var(--radius-full)
+      bottom: 8%
+      height: max(0.25rem, 5%)
+      left: 9%
+      opacity: 0
+      overflow: hidden
+      position: absolute
+      right: 9%
+      transition: opacity var(--transition-fast, 0s) linear
+
+      &::after
+        animation: pairs-hold var(--hold-ms, 0s) linear forwards
+        background: var(--pawn)
+        border-radius: inherit
+        content: ''
+        inset: 0
+        position: absolute
+        scale: var(--hold-from, 1) 1
+        transform-origin: left center
+
+    > .card[data-up] .card-in
+      transform: rotateY(180deg)
+
+    // Shown by a seat: lifted off the board, ringed in its colour.
+    > .card[data-held] .card-in
+      translate: 0 calc(var(--edge) * -2)
+
+    > .card[data-held] .face
+      box-shadow: inset 0 0 0 calc(var(--stroke-bold) + 1px) var(--pawn), 0 var(--edge) 0 var(--chipboard), var(--shadow-lifted)
+
+    > .card:is([data-held], [data-won]) .who
+      opacity: 1
+      scale: 1
+
+    > .card[data-first] .hold
+      opacity: 1
+
+    // This screen's own: a second keyline in ink outside the colour ring.
+    > .card[data-held][data-mine] .face
+      box-shadow: inset 0 0 0 calc(var(--stroke-bold) + 1px) var(--pawn), 0 0 0 var(--stroke-bold) var(--board-ink), 0 var(--edge) 0 var(--chipboard), var(--shadow-lifted)
+
+    // Two that are not alike wobble once before both turn back.
+    > .card[data-miss] .face
+      animation: pairs-miss var(--transition-slow, 0s) var(--ease-out)
+
+    > .card[data-miss] .picture
+      opacity: 0.55
+
+    // Won: the pair lies flat, tinted in its finder's colour, the pawn kept.
+    > .card[data-won] .face
+      background: color-mix(in oklab, var(--pawn) 30%, var(--card))
+      box-shadow: var(--shadow-groove)
+
+    > .card[data-won] .card-in
+      animation: pairs-take var(--transition-slow, 0s) var(--ease-land)
+      translate: 0 0.0625rem
+
+    // Met held or won: the card shakes once.
+    > .card[data-refused] .card-in
+      animation: pairs-shake var(--transition-slow, 0s) var(--ease-out)
+
+  @keyframes pairs-hold
+    to
+      scale: 0 1
+
+  @keyframes pairs-miss
+    0%, 100%
+      rotate: 0deg
+    25%
+      rotate: -3deg
+    60%
+      rotate: 2deg
+
+  @keyframes pairs-take
+    0%
+      scale: 1.08
+      translate: 0 calc(var(--edge) * -2)
+    100%
+      scale: 1
+      translate: 0 0.0625rem
+
+  @keyframes pairs-shake
+    0%, 100%
+      translate: 0 0
+    20%
+      translate: -6% 0
+    45%
+      translate: 5% 0
+    70%
+      translate: -3% 0
+
+  @media (prefers-reduced-motion: reduce)
+    .pairs-board
+      .hold::after
+        animation: none

@@ -1036,6 +1036,7 @@ export const FR_DICTIONARY = defineDictionary({
       calculation: 'On fait le compte',
       choice: 'Quatre propositions',
       colour: 'On refait la couleur',
+      flip: 'On retourne des cartes',
       label: 'Comment on répond',
       letters: 'On fait le mot le plus long',
       match: 'On pense comme la table',
@@ -1436,6 +1437,11 @@ export const FR_DICTIONARY = defineDictionary({
         aloud:
           'Les équipes répondent à voix haute et tu les juges, donc pas de place ici.'
       }
+    },
+    seatCap: {
+      tag: '{cap:number} au plus',
+      warning:
+        '{seats:number} dans la salle : {cap:number} au plus par manche, chacun son tour.'
     },
     seconds: '{seconds:number} s',
     seeResults: 'Voir les résultats',
@@ -2140,6 +2146,60 @@ export const FR_DICTIONARY = defineDictionary({
       unreachable:
         'La musique ne charge pas ici. Un bloqueur de pub, la protection contre le pistage du navigateur ou un filtre réseau la bloque souvent : autorise ce site.'
     }
+  },
+  pairsbrawl: {
+    board: 'Le plateau',
+    card: {
+      down: 'Carte {index:number}, cachée',
+      shown: 'Carte {index:number}, {picture}, montrée par {name}',
+      won: 'Carte {index:number}, {picture}, trouvée par {name}'
+    },
+    cleared: 'Toutes trouvées',
+    left: defineTranslation('{count:plural}', {
+      plural: {
+        count: { one: '{?} paire à trouver', other: '{?} paires à trouver' }
+      }
+    }),
+    mine: 'Tes paires',
+    name: 'Paires en mêlée',
+    noPair: 'Aucune paire',
+    pairs: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} paire', other: '{?} paires' } }
+    }),
+    picture: {
+      anchor: 'ancre',
+      apple: 'pomme',
+      bell: 'cloche',
+      boat: 'bateau',
+      cloud: 'nuage',
+      cup: 'tasse',
+      fish: 'poisson',
+      heart: 'cœur',
+      house: 'maison',
+      key: 'clé',
+      leaf: 'feuille',
+      moon: 'lune',
+      star: 'étoile',
+      sun: 'soleil',
+      tree: 'sapin',
+      umbrella: 'parapluie'
+    },
+    rule: 'Retourne deux cartes : si elles sont pareilles, la paire est à toi. Tout le monde joue en même temps.',
+    scoring:
+      'Chacun gagne selon ses paires : 100 points pour qui en a trouvé le plus, moitié moins pour qui en a trouvé moitié moins.',
+    standings: 'Les paires de chacun',
+    status: {
+      done: 'Toutes les paires sont trouvées',
+      find: 'Trouve l’autre {picture}',
+      held: 'Montrée par {name} : attends qu’elle se retourne',
+      idle: 'Retourne une carte',
+      late: 'Trop tard : {name} l’a eue avant toi',
+      miss: 'Pas pareilles : elles se retournent',
+      pair: 'Une paire de plus : elle est à toi !',
+      won: 'Déjà trouvée par {name}'
+    },
+    watching: 'Ta tablée joue une autre manche : regarde le plateau.',
+    wave: 'Tablée {index:number} sur {count:number}'
   },
   pawn: {
     betweenRounds: 'Il se change entre deux manches, pas pendant.',

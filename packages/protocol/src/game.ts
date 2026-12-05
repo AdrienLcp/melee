@@ -74,7 +74,8 @@ export const gameKinds = [
   'rush',
   'puzzles',
   'scale',
-  'trails'
+  'trails',
+  'pairsbrawl'
 ] as const
 
 export const gameKindSchema = z.enum(gameKinds)
@@ -134,7 +135,8 @@ export const trialGames = [
   'rush',
   'puzzles',
   'scale',
-  'trails'
+  'trails',
+  'pairsbrawl'
 ] as const satisfies readonly GameKind[]
 
 /**
@@ -454,7 +456,8 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
     /** How long the figure stays to be resized; the round closes early once every seat has sent. */
     roundDurationMs: scaleRoundMsSchema
   }),
-  z.object({ kind: z.literal('trails') })
+  z.object({ kind: z.literal('trails') }),
+  z.object({ kind: z.literal('pairsbrawl') })
 ])
 
 export type GameKind = z.infer<typeof gameKindSchema>
@@ -486,6 +489,7 @@ export type FiveCluesSettings = Extract<GameSettings, { kind: 'fiveclues' }>
 export type LightsSettings = Extract<GameSettings, { kind: 'lights' }>
 export type RushSettings = Extract<GameSettings, { kind: 'rush' }>
 export type TrailsSettings = Extract<GameSettings, { kind: 'trails' }>
+export type PairsBrawlSettings = Extract<GameSettings, { kind: 'pairsbrawl' }>
 export type PuzzlesSettings = Extract<GameSettings, { kind: 'puzzles' }>
 export type ScaleSettings = Extract<GameSettings, { kind: 'scale' }>
 
@@ -510,6 +514,7 @@ export const roundDurationMsOf = (game: GameSettings | null): number | null =>
   game.kind === 'buzzer' ||
   game.kind === 'challenge' ||
   game.kind === 'innerclock' ||
+  game.kind === 'pairsbrawl' ||
   game.kind === 'reflex' ||
   game.kind === 'rush' ||
   game.kind === 'slate' ||
@@ -695,6 +700,10 @@ export const DEFAULT_RUSH_SETTINGS: RushSettings = { kind: 'rush' }
 
 export const DEFAULT_TRAILS_SETTINGS: TrailsSettings = { kind: 'trails' }
 
+export const DEFAULT_PAIRS_BRAWL_SETTINGS: PairsBrawlSettings = {
+  kind: 'pairsbrawl'
+}
+
 export const DEFAULT_PUZZLES_SETTINGS: PuzzlesSettings = {
   kind: 'puzzles',
   puzzles: ['slidingBlocks'],
@@ -723,6 +732,7 @@ export const DEFAULT_GAME_SETTINGS: Record<GameKind, GameSettings> = {
   matchsticks: DEFAULT_MATCHSTICKS_SETTINGS,
   mostlikely: DEFAULT_MOST_LIKELY_SETTINGS,
   mysteryword: DEFAULT_MYSTERY_WORD_SETTINGS,
+  pairsbrawl: DEFAULT_PAIRS_BRAWL_SETTINGS,
   petitbac: DEFAULT_PETIT_BAC_SETTINGS,
   puzzles: DEFAULT_PUZZLES_SETTINGS,
   quiz: DEFAULT_QUIZ_SETTINGS,

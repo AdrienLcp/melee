@@ -2,18 +2,22 @@ import { Result } from '@adrienlcp/result'
 
 import type { ProtocolErrorCode } from '@melee/protocol/error-code'
 import type { PlayerId, RoundId } from '@melee/protocol/identifiers'
-import type { TrailsRoundContent, TrailsSide } from '@melee/protocol/trails'
+import {
+  TRAILS_WAVE_SIZE,
+  type TrailsRoundContent,
+  type TrailsSide
+} from '@melee/protocol/trails'
 
 import { shuffled } from '@melee/core/helpers/random'
 import { bestHitsOf } from '@melee/core/lights/hits-pay'
+import { boardWavesOf } from '@melee/core/room/board-waves'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { pointsFor } from '@melee/core/scoring/verdict'
 import {
   TRAILS_MAX_STEPS,
   TRAILS_STEP_MS,
   trailsBoardSizeFor,
-  trailsStartSpots,
-  trailsWavesOf
+  trailsStartSpots
 } from '@melee/core/trails/trails-board'
 import {
   playTrails,
@@ -81,7 +85,10 @@ export const seatTrails = (room: Room): void => {
     return
   }
 
-  const waves = trailsWavesOf([...playingSeatIds(room)])
+  const waves = boardWavesOf({
+    seatIds: [...playingSeatIds(room)],
+    size: TRAILS_WAVE_SIZE
+  })
   const waveIndex = content.wave.index % waves.length
   const seatIds =
     round.duel === null
@@ -122,7 +129,13 @@ export const trailsOpenPhaseMs = (content: TrailsContent): number =>
  * console away stops the board and it resumes where it was. Before the clock
  * starts it is the countdown's end.
  */
-const opensAtOf = ({ now, round }: { now: number; round: Round }): number =>
+export const boardOpensAtOf = ({
+  now,
+  round
+}: {
+  now: number
+  round: Round
+}): number =>
   round.runningSince !== null
     ? round.runningSince - round.elapsedMs
     : round.elapsedMs === 0 && round.startsAt !== null
@@ -298,7 +311,7 @@ export const trailsContentView = ({
   columns: content.columns,
   kind: 'trails',
   maxSteps: content.maxSteps,
-  opensAt: opensAtOf({ now, round }),
+  opensAt: boardOpensAtOf({ now, round }),
   rows: content.rows,
   starts: content.starts.map((start) => ({ ...start })),
   stepMs: content.stepMs,

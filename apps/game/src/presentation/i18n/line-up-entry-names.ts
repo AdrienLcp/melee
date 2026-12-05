@@ -441,6 +441,7 @@ const settingsOf = ({
     case 'reflex':
     case 'rush':
     case 'trails':
+    case 'pairsbrawl':
       return []
     case 'estimate':
       return [

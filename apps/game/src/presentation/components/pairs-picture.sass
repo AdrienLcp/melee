@@ -1,0 +1,23 @@
+@layer components
+  .pairs-picture
+    color: var(--card-ink)
+    display: block
+    overflow: visible
+
+    .hole
+      fill: var(--card)
+
+    .cut
+      stroke: var(--card)
+
+  .pairs-back-mark
+    aspect-ratio: 1
+    fill: var(--chipboard-dark)
+    height: 40%
+    width: auto
+
+  // A pair just won lands among its finder's small cards.
+  @keyframes pairs-tile-in
+    from
+      opacity: 0
+      scale: 0.5

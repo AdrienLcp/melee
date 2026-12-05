@@ -25,6 +25,7 @@ import { longestWordGuessSchema } from './longest-word'
 import { calculationSchema } from './make-number'
 import { stickMoveSchema } from './matchsticks'
 import { wordGuessSchema } from './mystery-word'
+import { pairsCardIndexSchema } from './pairs-brawl'
 import { petitBacAnswerSchema, petitBacCategoryIndexSchema } from './petit-bac'
 import { puzzleBoardIndexSchema } from './puzzles'
 import { MAX_PLAYERS_PER_ROOM, roomSettingsSchema } from './room'
@@ -500,6 +501,17 @@ export const turnTrailsMessageSchema = z.object({
   roundId: roundIdSchema,
   side: trailsSideSchema,
   type: z.literal('trails.turn')
+})
+
+/**
+ * A press on a card of a pairs board: which card, and nothing else — no
+ * timestamp. The first press to arrive on a free card shows it; a card
+ * another seat shows, or already won, takes none.
+ */
+export const flipPairsMessageSchema = z.object({
+  card: pairsCardIndexSchema,
+  roundId: roundIdSchema,
+  type: z.literal('pairsbrawl.flip')
 })
 
 export const updateSettingsMessageSchema = z.object({
@@ -1022,7 +1034,8 @@ export const playerClientMessageSchema = z.discriminatedUnion('type', [
   finishPetitBacVoteMessageSchema,
   tapLightsMessageSchema,
   slidePuzzleMessageSchema,
-  turnTrailsMessageSchema
+  turnTrailsMessageSchema,
+  flipPairsMessageSchema
 ])
 
 /**
@@ -1058,6 +1071,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   tapLightsMessageSchema,
   slidePuzzleMessageSchema,
   turnTrailsMessageSchema,
+  flipPairsMessageSchema,
   updateSettingsMessageSchema,
   setDecksMessageSchema,
   setOwnLinesMessageSchema,
@@ -1188,5 +1202,6 @@ export const FLOOR_MESSAGE_TYPES = new Set<ClientMessageType>([
   'petitbac.doneVoting',
   'lights.tap',
   'puzzles.slide',
-  'trails.turn'
+  'trails.turn',
+  'pairsbrawl.flip'
 ])

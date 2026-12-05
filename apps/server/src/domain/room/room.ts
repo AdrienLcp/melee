@@ -38,6 +38,7 @@ import type {
   SentMove
 } from '@melee/protocol/matchsticks'
 import type { MostLikelyLabels } from '@melee/protocol/most-likely'
+import type { PairsWave } from '@melee/protocol/pairs-brawl'
 import type {
   PetitBacCategory,
   PetitBacCategoryState,
@@ -77,6 +78,7 @@ import type {
 import type { TrackHistory } from '@melee/core/blindtest/track-variety'
 import type { CluesSeat } from '@melee/core/fiveclues/clue-race'
 import type { LightsStep } from '@melee/core/lights/lights-run'
+import type { PairsBoard } from '@melee/core/pairs/pairs-board'
 import type { DealtSlidingBoard } from '@melee/core/puzzles/sliding-blocks/deal'
 import type { LocalizedQuestionAnswer } from '@melee/core/quiz/question-answer'
 import type { RoundRoster } from '@melee/core/round/round-roster'
@@ -716,6 +718,21 @@ export type Round = {
         lastInId: PlayerId | null
         /** In arrival order, each paid what the pot held at its stamp. */
         takes: RushTake[]
+      }
+    | {
+        /** The cards and what each seat holds up, timed on the round's own clock. */
+        board: PairsBoard
+        /** Board time the last pair was won, `null` while pairs are left: the round's end. */
+        clearedAtMs: number | null
+        /** Stamped as the round opens, so a constant moved by a deploy decides the next round only. */
+        holdMs: number
+        kind: 'pairsbrawl'
+        missMs: number
+        /** When the presses since the last snapshot are due on every screen, `null` with nothing new. */
+        publishDueAt: number | null
+        /** Empty as the round opens, dealt once the duel or the wave is known. */
+        seatIds: PlayerId[]
+        wave: PairsWave
       }
     | {
         columns: number

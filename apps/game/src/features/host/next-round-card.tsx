@@ -2,6 +2,8 @@ import type React from 'react'
 
 import type { HostRoomView } from '@melee/protocol/room'
 
+import { seatCapOf } from '@melee/core/room/board-waves'
+
 import { GameIcon } from '@/presentation/components/icons'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useNextRoundName } from '@/presentation/i18n/line-up-entry-names'
@@ -32,6 +34,10 @@ export const NextRoundCard: React.FC<NextRoundCardProps> = ({
   const game = lineUpAt === null ? undefined : lineUp[lineUpAt]?.kind
   // The next press ends the game rather than opening a round: nothing to name.
   const isEveningOver = isLastRound(view)
+  // A game whose board seats fewer than the room says so before it opens,
+  // never during one: the board names its table there.
+  const seatCap = game === undefined ? null : seatCapOf(game)
+  const outgrows = seatCap !== null && view.players.length > seatCap
 
   return (
     <section
@@ -51,6 +57,14 @@ export const NextRoundCard: React.FC<NextRoundCardProps> = ({
           </h3>
           <EveningStamp kind='next' played={0} />
         </div>
+      )}
+      {!isEveningOver && outgrows && seatCap !== null && (
+        <p className='seat-cap'>
+          {translate('host.seatCap.warning', {
+            cap: seatCap,
+            seats: view.players.length
+          })}
+        </p>
       )}
       {children}
     </section>

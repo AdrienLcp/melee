@@ -4,6 +4,7 @@ import {
 } from '@melee/core/room/seat-presence'
 
 import { lightsPublishDueAt } from '@/domain/round/lights-round'
+import { pairsBrawlPublishDueAt } from '@/domain/round/pairs-brawl-round'
 import {
   advanceDueAt,
   remainingRoundMs,
@@ -77,7 +78,10 @@ export const roomDeadlines = ({
   const startAt = isHostConnected && !isDrawing ? tableStartDueAt(room) : null
   const seats = seatDeadline(room)
   const presence = presenceDeadline(room)
-  const publishAt = lightsPublishDueAt(room) ?? trailsPublishDueAt(room)
+  const publishAt =
+    lightsPublishDueAt(room) ??
+    trailsPublishDueAt(room) ??
+    pairsBrawlPublishDueAt(room)
 
   return [
     ...(round === null ? [] : [round]),

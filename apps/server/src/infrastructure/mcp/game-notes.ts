@@ -59,6 +59,8 @@ export const GAME_NOTES = {
     'Puts up a line about one of the people at the table that everyone votes on with a seat; the ballots that went with the room are paid. Flat with fewer than three players.',
   mysteryword:
     'Hides a word of five to eight letters, its first letter shown; every player has six tries on their own screen, each coloured letter by letter, and a word found in fewer tries pays more.',
+  pairsbrawl:
+    'On trial, served on staging alone: one board of face-down cards every player turns at once; two alike are the pair of whoever turned them, a card shown by one player is held by nobody else until it turns back. Paid by the pairs each won over the best; past eight players the room plays in waves of eight.',
   petitbac:
     'Deals a letter and a sheet of categories everyone fills on their own screen, then the room votes on what counts; a word nobody else wrote pays double.',
   puzzles:
@@ -107,6 +109,8 @@ export const SETTING_NOTES = {
     '`goals` lists what a round may ask, one drawn per round: "equation" fixes a false equation by moving one match, "biggest" makes the biggest number one move allows, "smallest" the smallest.',
   mostlikely: null,
   mysteryword: null,
+  pairsbrawl:
+    'Nothing to set: the board grows with the players on it, and runs until its last pair, two minutes at most.',
   petitbac:
     '`categories` is null to draw `categoryCount` categories every round, or a fixed list of 3 to 10 played every round, each `{ "kind": "own", "label": "…" }` (40 characters at most) or `{ "kind": "bank", "key": "…" }` (one of the bank’s keys, in the defaults). `categoryCount` is ignored for a fixed list, and `difficulty` applies to drawn categories only. `excludedLetters` are never dealt; `stopsWhenFull` lets a player whose every line is filled close everyone’s sheet.',
   puzzles:

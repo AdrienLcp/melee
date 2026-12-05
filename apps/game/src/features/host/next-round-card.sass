@@ -36,6 +36,15 @@
       gap: var(--space-xs)
       margin: 0
 
+    // The cap of a board that seats fewer than the room, said before it opens.
+    .seat-cap
+      @include typography.callout
+
+      animation: page-enter var(--transition-base, 0s) var(--ease-out)
+      color: var(--ink-muted)
+      margin: 0
+      text-wrap: pretty
+
     .reveal-actions
       align-items: center
       display: flex

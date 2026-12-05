@@ -82,6 +82,7 @@ import {
   spelledGridSchema,
   spelledTrySchema
 } from './mystery-word'
+import { pairsBrawlRoundContentSchema } from './pairs-brawl'
 import {
   MAX_PETIT_BAC_CATEGORIES,
   MIN_PETIT_BAC_CATEGORIES,
@@ -175,7 +176,8 @@ export const answerModes = [
   'tap',
   'solve',
   'size',
-  'steer'
+  'steer',
+  'flip'
 ] as const
 
 /**
@@ -242,7 +244,8 @@ export const modeSettingsSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('tap') }),
   z.object({ kind: z.literal('solve') }),
   z.object({ kind: z.literal('size') }),
-  z.object({ kind: z.literal('steer') })
+  z.object({ kind: z.literal('steer') }),
+  z.object({ kind: z.literal('flip') })
 ])
 
 /** The longest evening a room may be set to, in rounds. */
@@ -470,6 +473,7 @@ export const DEFAULT_MODE_SETTINGS: Record<AnswerMode, ModeSettings> = {
   calculation: { kind: 'calculation' },
   choice: { kind: 'choice' },
   colour: { kind: 'colour' },
+  flip: { kind: 'flip' },
   letters: { kind: 'letters' },
   match: { kind: 'match' },
   move: { kind: 'move' },
@@ -1016,7 +1020,8 @@ export const roundContentSchema = z.discriminatedUnion('kind', [
   rushRoundContentSchema,
   puzzlesRoundContentSchema,
   scaleRoundContentSchema,
-  trailsRoundContentSchema
+  trailsRoundContentSchema,
+  pairsBrawlRoundContentSchema
 ])
 
 /**
@@ -1394,7 +1399,9 @@ export const hostRoundContentSchema = z.discriminatedUnion('kind', [
     ratio: z.number().positive().nullable()
   }),
   /** Nothing: a board of lines has no answer, and every screen draws the same one. */
-  z.object({ kind: z.literal('trails') })
+  z.object({ kind: z.literal('trails') }),
+  /** Nothing: the faces down are withheld from every screen alike, the console's included. */
+  z.object({ kind: z.literal('pairsbrawl') })
 ])
 
 /**
@@ -1521,7 +1528,8 @@ export const wallRoundContentSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('rush') }),
   z.object({ kind: z.literal('puzzles') }),
   z.object({ kind: z.literal('scale') }),
-  z.object({ kind: z.literal('trails') })
+  z.object({ kind: z.literal('trails') }),
+  z.object({ kind: z.literal('pairsbrawl') })
 ])
 
 export const wallRoomViewSchema = baseRoomViewSchema.extend({

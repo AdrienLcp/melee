@@ -53,6 +53,11 @@ import {
 import { mostLikelyContent } from '@/domain/round/most-likely-round'
 import { mysteryWordContent } from '@/domain/round/mystery-word-round'
 import {
+  pairsBrawlContent,
+  seatPairsBrawl,
+  settlePairsBrawlPublish
+} from '@/domain/round/pairs-brawl-round'
+import {
   closePetitBacSheets,
   isPetitBacWriting,
   petitBacContent
@@ -1050,6 +1055,21 @@ const dealAndOpenRound = async (
     return
   }
 
+  if (game.kind === 'pairsbrawl') {
+    openRound({
+      content: pairsBrawlContent(room),
+      id: newRoundId(),
+      now: engine.now(),
+      room,
+      startsAt: startsAtOf(engine.now())
+    })
+    seatPairsBrawl(room)
+
+    publishRoom(engine)
+
+    return
+  }
+
   if (game.kind === 'trails') {
     openRound({
       content: trailsContent(room),
@@ -1455,6 +1475,7 @@ const runDeadline = (
     case 'publish': {
       settleLightsPublish(room)
       settleTrailsPublish(room)
+      settlePairsBrawlPublish(room)
       publishRoom(engine)
 
       return

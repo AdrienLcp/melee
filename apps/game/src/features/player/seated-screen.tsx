@@ -111,6 +111,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
                 send({ answer, roundId, type: 'player.answer' })
               }
               onBuzz={(roundId) => send({ roundId, type: 'player.buzz' })}
+              onFlip={(flip) => send({ ...flip, type: 'pairsbrawl.flip' })}
               onLean={(answer, roundId) =>
                 send({ answer, roundId, type: 'player.lean' })
               }
@@ -162,6 +163,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
                   send({ answer, roundId, type: 'player.answer' })
                 }
                 onBuzz={(roundId) => send({ roundId, type: 'player.buzz' })}
+                onFlip={(flip) => send({ ...flip, type: 'pairsbrawl.flip' })}
                 onLean={(answer, roundId) =>
                   send({ answer, roundId, type: 'player.lean' })
                 }

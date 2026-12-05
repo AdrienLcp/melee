@@ -1,0 +1,120 @@
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The rule at the top, one line of what happened, the whole board taking
+  // whatever height is left, and the seat's pairs at the foot.
+  .pairs-seat
+    display: grid
+    gap: clamp(var(--space-xs), 2cqmin, var(--space-s))
+    grid-template-rows: auto auto minmax(0, 1fr) auto
+    min-height: 0
+
+    &[data-state='watching']
+      grid-template-rows: auto minmax(0, 1fr) auto
+
+    > .rule
+      @include piece.card(var(--radius-m))
+      @include typography.callout
+
+      font-size: var(--text-s)
+      margin: 0
+      padding: var(--space-s) var(--space-m)
+      text-wrap: pretty
+
+    // The line changes colour with the moment: the seat's, a refusal, a pair.
+    > .status
+      @include typography.title
+
+      background: var(--board-well)
+      border-radius: var(--radius-m)
+      color: var(--ink)
+      margin: 0
+      min-height: 2.6em
+      padding: var(--space-xs) var(--space-m)
+      text-align: center
+      text-wrap: balance
+      transition: background-color var(--transition-base, 0s) var(--ease-out), color var(--transition-base, 0s) var(--ease-out)
+
+      &[data-tone='no']
+        background: var(--danger)
+        color: var(--danger-ink)
+
+      &[data-tone='yes'],
+      &[data-tone='done']
+        background: var(--good)
+        color: var(--good-ink)
+
+      &[data-tone='miss']
+        color: var(--ink-muted)
+
+    .status-text
+      animation: pairs-status-in var(--transition-base, 0s) var(--ease-out)
+      display: inline-block
+
+    // Square cards under the thumb: a phone is tall, and four squares a row
+    // give each card more width than the box's tall cards would.
+    > .board-room
+      container-type: size
+      display: grid
+      min-height: 10rem
+      place-items: center
+
+      .pairs-board
+        --card-ratio: 1
+
+    > .foot
+      align-items: center
+      display: flex
+      gap: var(--space-s)
+      justify-content: space-between
+      min-height: 2.75rem
+
+    .mine
+      align-items: center
+      display: flex
+      gap: var(--space-xs)
+      min-width: 0
+
+    .foot-label
+      @include typography.caption
+
+      color: var(--ink-muted)
+      white-space: nowrap
+
+    .tiles
+      display: flex
+      flex-wrap: wrap
+      gap: 0.25rem
+      min-width: 0
+
+    .tile
+      animation: pairs-tile-in var(--transition-base, 0s) var(--ease-land) backwards
+      background: var(--card)
+      border-radius: var(--radius-xs)
+      box-shadow: 0 2px 0 var(--chipboard), var(--shadow-pressed)
+      display: inline-grid
+      height: 1.9rem
+      place-items: center
+      width: 1.55rem
+
+      .pairs-picture
+        height: 70%
+        width: 70%
+
+    .none
+      @include typography.caption
+
+      color: var(--ink-muted)
+
+    .left
+      @include typography.numeric
+
+      color: var(--ink-muted)
+      font-size: var(--text-s)
+      text-align: end
+
+  @keyframes pairs-status-in
+    from
+      opacity: 0
+      translate: 0 0.35em

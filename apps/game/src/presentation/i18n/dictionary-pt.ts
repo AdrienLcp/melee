@@ -1138,6 +1138,7 @@ const PORTUGUESE = defineDictionary({
       calculation: 'Acertar na conta',
       choice: 'Quatro opções',
       colour: 'Refazer a cor',
+      flip: 'Virar cartas',
       label: 'Como se responde',
       letters: 'Fazer a palavra mais longa',
       match: 'Pensar como a mesa',
@@ -1596,6 +1597,11 @@ const PORTUGUESE = defineDictionary({
         aloud:
           'As equipas respondem em voz alta e tu decides, por isso não há lugar aqui.'
       }
+    },
+    seatCap: {
+      tag: '{cap:number} no máximo',
+      warning:
+        '{seats:number} na sala: {cap:number} no máximo por ronda, cada um na sua vez.'
     },
     seconds: '{seconds:number} s',
     seeResults: 'Ver os resultados',
@@ -2388,6 +2394,66 @@ const PORTUGUESE = defineDictionary({
       unreachable:
         'A música não carrega aqui. Um bloqueador de anúncios, a proteção contra rastreio do navegador ou um filtro de rede costuma bloqueá-la: autoriza este site.'
     }
+  },
+  pairsbrawl: {
+    board: 'O tabuleiro',
+    card: {
+      down: 'Carta {index:number}, virada para baixo',
+      shown: 'Carta {index:number}, {picture}, mostrada por {name}',
+      won: 'Carta {index:number}, {picture}, encontrada por {name}'
+    },
+    cleared: 'Todas encontradas',
+    left: defineTranslation('{count:plural}', {
+      plural: {
+        count: {
+          one: '{?} par por encontrar',
+          other: '{?} pares por encontrar',
+          zero: '{?} pares por encontrar'
+        }
+      }
+    }),
+    mine: 'Os teus pares',
+    name: 'Pares à desgarrada',
+    noPair: 'Nenhum par',
+    pairs: defineTranslation('{count:plural}', {
+      plural: {
+        count: { one: '{?} par', other: '{?} pares', zero: '{?} pares' }
+      }
+    }),
+    picture: {
+      anchor: 'âncora',
+      apple: 'maçã',
+      bell: 'sino',
+      boat: 'barco',
+      cloud: 'nuvem',
+      cup: 'chávena',
+      fish: 'peixe',
+      heart: 'coração',
+      house: 'casa',
+      key: 'chave',
+      leaf: 'folha',
+      moon: 'lua',
+      star: 'estrela',
+      sun: 'sol',
+      tree: 'pinheiro',
+      umbrella: 'guarda-chuva'
+    },
+    rule: 'Vira duas cartas: se forem iguais, o par é teu. Todos jogam ao mesmo tempo.',
+    scoring:
+      'Cada um ganha pelos seus pares: 100 pontos para quem encontrou mais, metade para quem encontrou metade.',
+    standings: 'Os pares de cada um',
+    status: {
+      done: 'Todos os pares foram encontrados',
+      find: 'Encontra o par: {picture}',
+      held: 'Mostrada por {name}: espera que se vire',
+      idle: 'Vira uma carta',
+      late: 'Tarde demais: {name} apanhou-a primeiro',
+      miss: 'Não são iguais: vão virar-se',
+      pair: 'Mais um par: é teu!',
+      won: 'Já encontrada por {name}'
+    },
+    watching: 'A tua mesa joga outra ronda: vê o tabuleiro.',
+    wave: 'Mesa {index:number} de {count:number}'
   },
   pawn: {
     /** Under the pieces while a round plays, which is when the server refuses a change. */

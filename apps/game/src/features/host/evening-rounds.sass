@@ -111,6 +111,16 @@ $row-after-the-room: calc(var(--transition-fast, 0s) * 0.5)
       grid-area: detail
       text-wrap: pretty
 
+    // The cap of a game whose board seats fewer than a room, set apart from
+    // what the entry is set to.
+    .seat-cap
+      @include typography.caption-strong
+
+      white-space: nowrap
+
+      &:not(:first-child)::before
+        content: ' · '
+
     .evening-stamp
       grid-area: stamp
 

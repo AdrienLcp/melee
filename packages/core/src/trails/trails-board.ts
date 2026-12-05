@@ -1,4 +1,3 @@
-import type { PlayerId } from '@melee/protocol/identifiers'
 import { TRAILS_WAVE_SIZE, type TrailsDirection } from '@melee/protocol/trails'
 
 /**
@@ -49,18 +48,3 @@ export const trailsStartSpots = ({
       y: Math.round(rows / 2 - 0.5 + Math.sin(angle) * rows * 0.32)
     }
   })
-
-/**
- * The room's seats split into waves of at most `TRAILS_WAVE_SIZE`, as even as
- * they come, dealt in turn so the order seats sat in spreads across them.
- */
-export const trailsWavesOf = (seatIds: readonly PlayerId[]): PlayerId[][] => {
-  const count = Math.max(1, Math.ceil(seatIds.length / TRAILS_WAVE_SIZE))
-  const waves = Array.from({ length: count }, (): PlayerId[] => [])
-
-  seatIds.forEach((seatId, index) => {
-    waves[index % count]?.push(seatId)
-  })
-
-  return waves
-}

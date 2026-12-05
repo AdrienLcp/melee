@@ -494,6 +494,14 @@ export const rushRound = (
   return content?.kind === 'rush' ? content : null
 }
 
+export const pairsBrawlRound = (
+  view: { round: RoundView | null } | null
+): Extract<RoundContent, { kind: 'pairsbrawl' }> | null => {
+  const content = view?.round?.content
+
+  return content?.kind === 'pairsbrawl' ? content : null
+}
+
 export const trailsRound = (
   view: { round: RoundView | null } | null
 ): Extract<RoundContent, { kind: 'trails' }> | null => {

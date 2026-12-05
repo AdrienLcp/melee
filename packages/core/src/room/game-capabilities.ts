@@ -75,6 +75,9 @@ const SOLVE_ONLY = ['solve'] as const satisfies readonly AnswerMode[]
 /** A figure is resized on a scale and sent once, measured against the truth by the server. */
 const SIZE_ONLY = ['size'] as const satisfies readonly AnswerMode[]
 
+/** A pairs board is played by pressing cards, the first press to arrive taking each. */
+const FLIP_ONLY = ['flip'] as const satisfies readonly AnswerMode[]
+
 /** A trails line is steered by turns the server files on its own clock. */
 const STEER_ONLY = ['steer'] as const satisfies readonly AnswerMode[]
 
@@ -386,6 +389,17 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
     case 'trails':
       return {
         answerModes: STEER_ONLY,
+        makesSound: false,
+        paysTheClock: false,
+        playsAloud: false,
+        playsDuels: true,
+        servesItsOwnContent: true
+      }
+    // Every seat turns cards on one board at once; a pair is the count, so the
+    // clock pays nothing more, and a duel is two seats on the board.
+    case 'pairsbrawl':
+      return {
+        answerModes: FLIP_ONLY,
         makesSound: false,
         paysTheClock: false,
         playsAloud: false,

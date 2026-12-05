@@ -43,6 +43,8 @@ import {
 } from '@melee/core/time/clock-sync'
 
 import { LightsRace } from '@/features/host/lights-race'
+import { PairsReveal } from '@/features/host/pairs-reveal'
+import { PairsTable } from '@/features/host/pairs-table'
 import { PuzzlesTable } from '@/features/host/puzzles-table'
 import { RushTable } from '@/features/host/rush-table'
 import { ScaleTable } from '@/features/host/scale-table'
@@ -69,6 +71,7 @@ import { MatchsticksMove } from '@/features/player/matchsticks-move'
 import { MostLikelyBallot } from '@/features/player/most-likely-ballot'
 import { MysteryWordAnswer } from '@/features/player/mystery-word-answer'
 import { MysteryWordRevealed } from '@/features/player/mystery-word-revealed'
+import { PairsSeat } from '@/features/player/pairs-seat'
 import { PetitBacReveal } from '@/features/player/petit-bac-reveal'
 import { PetitBacSheet, PetitBacVote } from '@/features/player/petit-bac-sheet'
 import type { PlayerRoundProps } from '@/features/player/player-round'
@@ -114,6 +117,7 @@ import {
   matchsticksContent,
   mostLikelyContent,
   mysteryWordContent,
+  pairsBrawlContent,
   petitBacContent,
   placesFromBestOf,
   puzzlesContent,
@@ -403,6 +407,7 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
   onSlide,
   onTap,
   onTurn,
+  onFlip,
   onTick,
   onWriteLine,
   refusal,
@@ -599,6 +604,18 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
         <LightsBoard
           clock={clock}
           onTap={onTap}
+          round={round}
+          youId={view.youId}
+        />
+      )
+    }
+
+    if (round.content.kind === 'pairsbrawl') {
+      return (
+        <PairsSeat
+          clock={clock}
+          onFlip={onFlip}
+          players={view.players}
           round={round}
           youId={view.youId}
         />
@@ -998,6 +1015,17 @@ const WatchedDuel: React.FC<{
   if (scaleContent(round) !== null) {
     return (
       <ScaleTable players={view.players} round={round} youId={view.youId} />
+    )
+  }
+
+  if (pairsBrawlContent(round) !== null) {
+    return (
+      <PairsTable
+        clock={clock}
+        players={view.players}
+        round={round}
+        youId={view.youId}
+      />
     )
   }
 
@@ -1421,6 +1449,17 @@ const Revealed: React.FC<{
 
   if (innerclockContent(round) !== null) {
     return <CountedBoard players={view.players} round={round} />
+  }
+
+  if (pairsBrawlContent(round) !== null) {
+    return (
+      <PairsReveal
+        columns={4}
+        players={view.players}
+        round={round}
+        youId={view.youId}
+      />
+    )
   }
 
   if (trailsContent(round)?.stoppedAt != null) {

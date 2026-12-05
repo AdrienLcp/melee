@@ -53,6 +53,8 @@ const DEFAULT_ROUND_COUNT: Record<GameKind, number> = {
   mostlikely: 10,
   /** A word is up to two minutes of six tries and a reveal, so six of them are an evening's game. */
   mysteryword: 6,
+  /** A board clears in under a minute, and six rounds give two and three waves the same count. */
+  pairsbrawl: 6,
   /** A letter is two minutes of writing and a vote, and six of them are an evening's game. */
   petitbac: 6,
   /** Three boards are up to three minutes, so five rounds are a quarter of an hour. */
@@ -201,6 +203,7 @@ const DEFAULT_HOLD_MS: Record<GameKind, RoomSettings['autoAdvanceMs']> = {
   matchsticks: null,
   mostlikely: null,
   mysteryword: null,
+  pairsbrawl: null,
   petitbac: null,
   puzzles: null,
   quiz: null,

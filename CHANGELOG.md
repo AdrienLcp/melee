@@ -8,6 +8,25 @@ one part.
 
 ### Features
 
+- `[Game]` **Paires en mêlée is drawn on every screen.** On trial, so on
+  staging alone. One board of cards every screen shares: a seat presses a
+  card face down to show it to the room, ringed in its colour with a hold
+  draining under it, two unlike wobble before turning back, a pair lies flat
+  in its finder's colour; the seat's line says what to find and who holds the
+  card it reached for. The wall shows the board beside each seat's pairs; the
+  reveal ranks the seats beside every face turned up. A game capped below the
+  room now says so: « 8 au plus » on its running-order row, and how many play
+  a round on the lobby's start and the next-round card once the room holds
+  more — Sillages included.
+
+- `[Server]` **Paires en mêlée is served, on trial.** Every seat turns cards
+  on one board at once; a card shown is that seat's until it turns back,
+  three seconds alone, and two alike are its pair. A face travels only while
+  it is shown or won, and each shown card carries the time it turns back, so
+  no frame is sent when it does. The round ends at its last pair or after two
+  minutes, paid by pairs over the round's best; past eight seats the room
+  plays in waves.
+
 - `[Game]` **Sillages is drawn on every screen.** On trial, so on staging
   alone. One board every screen plays from the same turns: a seat steers
   with two big buttons or the arrow keys, the two cells a press would send

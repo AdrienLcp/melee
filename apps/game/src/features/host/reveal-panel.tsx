@@ -28,6 +28,7 @@ import {
   matchsticksContent,
   mostLikelyContent,
   mysteryWordContent,
+  pairsBrawlContent,
   petitBacContent,
   puzzlesContent,
   quizContent,
@@ -78,6 +79,7 @@ import { LongestWordRanking } from './longest-word-ranking'
 import { MakeNumberRanking } from './make-number-ranking'
 import { MakeNumberShortest } from './make-number-shortest'
 import { MysteryWordGrids } from './mystery-word-grids'
+import { PairsReveal } from './pairs-reveal'
 import { PetitBacGrid, type PetitBacStrike } from './petit-bac-grid'
 import { ScaleReveal } from './scale-reveal'
 import { ThinkAlikeConsoleReveal } from './think-alike-console-reveal'
@@ -613,6 +615,28 @@ export const RevealPanel: React.FC<RevealPanelProps> = ({
           youId={youId}
         />
         <ReactionBoard players={players} round={round} />
+      </section>
+    )
+  }
+
+  // The board face up, each pair in its finder's colour, and the seats ranked.
+  const pairs = pairsBrawlContent(round)
+
+  if (pairs !== null) {
+    return (
+      <section className='reveal-panel bare' data-game='pairsbrawl'>
+        <ThisRoundHead
+          lineUp={lineUp}
+          players={players}
+          round={round}
+          youId={youId}
+        />
+        <PairsReveal
+          columns={Math.ceil(pairs.cards.length / 4)}
+          players={players}
+          round={round}
+          youId={youId}
+        />
       </section>
     )
   }

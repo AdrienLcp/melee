@@ -1091,6 +1091,7 @@ export const EN_DICTIONARY = defineDictionary({
       calculation: 'Make the number',
       choice: 'Four choices',
       colour: 'Rebuild the colour',
+      flip: 'Turn over cards',
       label: 'How to answer',
       letters: 'Make the longest word',
       match: 'Think like the table',
@@ -1514,6 +1515,11 @@ export const EN_DICTIONARY = defineDictionary({
         aloud:
           'The teams answer aloud and you judge them, so there is no seat here.'
       }
+    },
+    seatCap: {
+      tag: '{cap:number} at most',
+      warning:
+        '{seats:number} in the room: {cap:number} at most a round, everyone in turn.'
     },
     seconds: '{seconds:number}s',
     seeResults: 'See the results',
@@ -2248,6 +2254,58 @@ export const EN_DICTIONARY = defineDictionary({
       unreachable:
         'The music does not load here. An ad blocker, the browser’s tracking protection or a network filter often blocks it: allow this site.'
     }
+  },
+  pairsbrawl: {
+    board: 'The board',
+    card: {
+      down: 'Card {index:number}, face down',
+      shown: 'Card {index:number}, {picture}, shown by {name}',
+      won: 'Card {index:number}, {picture}, found by {name}'
+    },
+    cleared: 'All found',
+    left: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} pair to find', other: '{?} pairs to find' } }
+    }),
+    mine: 'Your pairs',
+    name: 'Pairs brawl',
+    noPair: 'No pair',
+    pairs: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} pair', other: '{?} pairs' } }
+    }),
+    picture: {
+      anchor: 'anchor',
+      apple: 'apple',
+      bell: 'bell',
+      boat: 'boat',
+      cloud: 'cloud',
+      cup: 'cup',
+      fish: 'fish',
+      heart: 'heart',
+      house: 'house',
+      key: 'key',
+      leaf: 'leaf',
+      moon: 'moon',
+      star: 'star',
+      sun: 'sun',
+      tree: 'fir tree',
+      umbrella: 'umbrella'
+    },
+    rule: 'Turn over two cards: if they match, the pair is yours. Everyone plays at once.',
+    scoring:
+      'Everyone is paid by their pairs: 100 points for whoever found the most, half as much for finding half as many.',
+    standings: 'Everyone’s pairs',
+    status: {
+      done: 'Every pair is found',
+      find: 'Find the other {picture}',
+      held: 'Shown by {name}: wait for it to turn back',
+      idle: 'Turn over a card',
+      late: 'Too late: {name} got it first',
+      miss: 'Not a match: they turn back',
+      pair: 'One more pair: it is yours!',
+      won: 'Already found by {name}'
+    },
+    watching: 'Your table plays another round: watch the board.',
+    wave: 'Table {index:number} of {count:number}'
   },
   pawn: {
     /** Under the pieces while a round plays, which is when the server refuses a change. */

@@ -84,6 +84,7 @@ import {
 } from '@/domain/round/innerclock-round'
 import { registerLightsTap } from '@/domain/round/lights-round'
 import { seatValueOf } from '@/domain/round/make-number-round'
+import { registerPairsFlip } from '@/domain/round/pairs-brawl-round'
 import {
   callPetitBacStopForRoom,
   cancelPetitBacStop,
@@ -815,6 +816,10 @@ const dispatch = ({
     }
     case 'trails.turn': {
       turnTrails(message, active, outbound, engine)
+      break
+    }
+    case 'pairsbrawl.flip': {
+      flipPairs(message, active, outbound, engine)
       break
     }
     case 'puzzles.slide': {
@@ -1801,6 +1806,53 @@ const turnTrails = (
   }
 
   if (turned.data.isFiled) {
+    commitRoom(engine)
+  }
+}
+
+/**
+ * A press on a card is taken on arrival; every screen is sent the board on the
+ * publish tick it arms. A turned card always commits the room: the press
+ * that wins the last pair moves the round's end.
+ */
+const flipPairs = (
+  message: Extract<ClientMessage, { type: 'pairsbrawl.flip' }>,
+  active: Connection,
+  outbound: Outbound,
+  engine: RoomEngine
+): void => {
+  if (active.playerId === null) {
+    sendError(outbound, {
+      code: 'invalid_message',
+      fatal: false,
+      message: 'Only a seated player turns a card'
+    })
+
+    return
+  }
+
+  const { room } = engine
+  const now = arrivalOf(engine)
+  const flipped = registerPairsFlip({
+    at: room.round === null ? 0 : elapsedRoundMs(room.round, now),
+    card: message.card,
+    now,
+    playerId: active.playerId,
+    room,
+    roundId: message.roundId
+  })
+
+  if (flipped.status === 'failure') {
+    sendError(outbound, {
+      code: flipped.error,
+      fatal: false,
+      message: 'That card was not turned'
+    })
+
+    return
+  }
+
+  if (flipped.data.isTurned) {
     commitRoom(engine)
   }
 }

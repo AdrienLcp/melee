@@ -66,6 +66,7 @@ const BEST_ROUND = {
   matchsticks: () => pointsForMove({ placesFromBest: 0 }),
   mostlikely: () => POINTS_FOR_VOTING_WITH_THE_ROOM,
   mysteryword: () => pointsForWord({ foundOnTry: 1 }),
+  pairsbrawl: () => pointsForCount({ bestHits: 4, hits: 4 }),
   petitbac: () =>
     petitBacSheetPoints({
       categoryCount: 6,

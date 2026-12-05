@@ -2,6 +2,7 @@ import type React from 'react'
 
 import { MAX_PLAYERS_PER_ROOM } from '@melee/protocol/room'
 
+import { seatCapOf } from '@melee/core/room/board-waves'
 import { isJudgedInEveryMode } from '@melee/core/room/game-modes'
 import { launchesWithHostSeated } from '@melee/core/room/play-right-away'
 
@@ -48,6 +49,16 @@ export const LobbyActions: React.FC<HostActionsProps> = ({
         .filter((kind) => isJudgedInEveryMode(kind))
     )
   ]
+  // A game whose board seats fewer than the room says so before it opens.
+  const firstGame = view.settings.game?.kind ?? null
+  const seatCap = firstGame === null ? null : seatCapOf(firstGame)
+  const capWarning =
+    seatCap !== null && view.players.length > seatCap
+      ? translate('host.seatCap.warning', {
+          cap: seatCap,
+          seats: view.players.length
+        })
+      : null
   const reason = hasNoGame
     ? translate('host.needsGame')
     : isRoomEmpty
@@ -59,7 +70,7 @@ export const LobbyActions: React.FC<HostActionsProps> = ({
               type: 'conjunction'
             }).format(judgedGames.map((kind) => translate(gameNameKey(kind))))
           })
-        : null
+        : capWarning
   const shownReason = useLastShown(reason)
 
   // An empty table's launch seats its host and starts, which is the one press

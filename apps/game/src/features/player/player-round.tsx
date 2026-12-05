@@ -99,6 +99,8 @@ export type PlayerRoundProps = {
   onSlide: (slide: PuzzleSlide) => boolean
   /** A turn on a trails board; `false` from the socket means the frame was never written. */
   onTurn: (turn: { roundId: string; side: TrailsSide }) => boolean
+  /** A press on a card of a pairs board; `false` from the socket means the frame was never written. */
+  onFlip: (flip: { card: number; roundId: string }) => boolean
   /** A Petit Bac line, stop, vote or done; `false` from the socket means the frame was never written. */
   onPetitBac: (message: PetitBacSeatMessage) => boolean
   /** `false` from the socket means the frame was never written. */
