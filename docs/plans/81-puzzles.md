@@ -2,7 +2,7 @@
 
 **In progress** — planned 02/12/2026, cut into four steps 04/12/2026.
 Steps 1 to 3 done 04/12/2026: Casse-tête plays on staging. Step 4's pipes,
-tiling and one stroke done 05/12/2026; links is next.
+tiling, one stroke and links done 05/12/2026; sliding tiles is next.
 
 _Casse-tête_: solo puzzles everyone solves on their own screen, the same for
 all, the fastest paid most. Asked by Adrien on 02/12/2026 — sliding blocks
@@ -217,11 +217,40 @@ puzzle is what names the shape they share.
    reveal's replay in both palettes. The console's puzzle picker, four
    labels now, folds to two by two (`.puzzle-kinds`). **Not driven**: a duel
    and the wall, which reuse the same pieces.
+   **Links done 05/12/2026.** A board is a square of 5 to 7 cells a side,
+   the pairs' dots numbered in reading order of their first, and each
+   pair's path so far from one of its dots (`@melee/protocol/links`, rules
+   in `core/puzzles/links/`). A move is a pair's whole path, one drag: it
+   steps between neighbouring cells, never through another dot, stops on its
+   own; a path it crosses is cut short of the first shared cell, and an
+   empty path rubs the pair out. The way is the pairs not drawn as the
+   nearest solution has them — a pair's solution path never crosses
+   another's, so each is one move. A deal walks rows back and forth through
+   every cell, bends the walk at random by backbites, cuts it into the pairs'
+   paths (3 cells at least) and keeps a cutting the solver finds one
+   solution for; the solver grows each path from its first dot, the head
+   with fewest ways first, and cuts a branch when a head can no longer reach
+   its dot, a free cell has fewer than two ways, or a free region borders no
+   pair. 4, 6 and 8 pairs on 5, 6 and 7 cells, after 500 cuttings at most;
+   measured over 30 deals each, every one unique, the hard one 37 ms at the
+   median and 160 ms at worst. The move is `puzzles.link` (protocol 91). On
+   screen `LinksBoard` draws the square in the tray: each cell four arms
+   from its centre, grown out when a path runs through and drawn back in
+   when rubbed, each keeping its last ink so it fades in its own colour; the
+   cells washed in the path's ink, the dots in eight inks of their own
+   (`--links-ink-*`) and numbered, so no pair hangs on colour alone. A drag
+   walks a quick finger cell by cell; Enter on a dot takes its pair, the
+   arrows draw it, Enter or Escape lets it go. A watched board — the replay,
+   a duel — draws a path from its first dot on. The console's picker, five
+   labels, folds three by three then two by two. Played at phone width with
+   a real pointer (draw, cut, rub, clear, the next board dealt) and from the
+   keyboard; the wall at 8 seats, the reveal's replay filmed, the dark
+   palette checked. **Not driven**: a duel.
 
 ## How to tell it is done
 
-- On staging, _Banc d'essai_ plays Casse-tête with sliding blocks, pipes and
-  tiling; on production a frame naming `puzzles` is refused.
+- On staging, _Banc d'essai_ plays Casse-tête with sliding blocks, pipes,
+  tiling, one stroke and links; on production a frame naming `puzzles` is refused.
 - Three boards a round, the same for every seat; a seat clearing one gets the
   next, and the bell pays the board in hand by its way covered.
 - No player frame of a live round holds a shortest way, and no wall frame a

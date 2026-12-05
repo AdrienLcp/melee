@@ -30,6 +30,7 @@ import type {
   RoundId,
   SessionId
 } from '@melee/protocol/identifiers'
+import type { LinksBoard, LinksMove } from '@melee/protocol/links'
 import type { LocalizedText } from '@melee/protocol/locale'
 import type { Calculation, CalculationStep } from '@melee/protocol/make-number'
 import type {
@@ -790,6 +791,7 @@ export type Round = {
     | PuzzlesRound<'pipes', PipesBoard, PipesMove>
     | PuzzlesRound<'tiling', TilingBoard, TilingMove>
     | PuzzlesRound<'oneStroke', OneStrokeBoard, OneStrokeMove>
+    | PuzzlesRound<'links', LinksBoard, LinksMove>
   /**
    * How long the open phase runs, stamped as the round opens so a host moving
    * the setting mid-round decides the next round rather than cutting this one

@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
+import type { LinksBoard } from '@melee/protocol/links'
 import type { OneStrokeBoard } from '@melee/protocol/one-stroke'
 import type { PipesBoard } from '@melee/protocol/pipes'
 import type { TilingBoard } from '@melee/protocol/tiling'
 
 import {
   boardsAlong,
+  LINKS_KIT,
   ONE_STROKE_KIT,
   PIPES_KIT,
   TILING_KIT
@@ -101,6 +103,40 @@ describe('puzzle kits', () => {
 
     expect(played?.stroke).toEqual([0, 1, 4, 2])
     expect(undoing).toEqual([{ to: null }, { to: null }, { to: 2 }])
+    expect(back).toEqual(start)
+  })
+
+  it('[puzzles] sends a links board back to where it was taken, a path cut short redrawn', () => {
+    const start: LinksBoard = {
+      ends: [
+        [0, 4],
+        [5, 9],
+        [10, 14],
+        [15, 19],
+        [20, 24]
+      ],
+      paths: [[], [], [], [15, 16, 17], []],
+      size: 5
+    }
+    const moves = [
+      { pair: 0, path: [0, 1, 2] },
+      { pair: 2, path: [10, 11, 16, 21] }
+    ]
+    const played = boardsAlong({ board: start, kit: LINKS_KIT, way: moves }).at(
+      -1
+    )
+    const undoing = LINKS_KIT.undoing({ moves, start })
+    const back =
+      played === undefined
+        ? undefined
+        : boardsAlong({ board: played, kit: LINKS_KIT, way: undoing }).at(-1)
+
+    expect(played?.paths[3]).toEqual([])
+    expect(undoing).toEqual([
+      { pair: 0, path: [] },
+      { pair: 2, path: [] },
+      { pair: 3, path: [15, 16, 17] }
+    ])
     expect(back).toEqual(start)
   })
 })

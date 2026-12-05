@@ -8,6 +8,18 @@ one part.
 
 ### Features
 
+- `[Shared]` **Casse-tête deals links.** The fifth puzzle of the card: pairs
+  of numbered dots to join, the paths never crossing and filling every cell.
+  A drag from a dot draws its pair in its ink, crossing another path cuts it,
+  going back over a path rubs it, and a press on a drawn pair's dot rubs it
+  out; Enter on a dot then the arrows draw it from the keyboard. Squares of
+  5, 6 and 7 cells holding 4, 6 and 8 pairs, each with one solution; a board
+  in hand at the bell is paid by the pairs drawn as the solution has them.
+  Protocol 91: `puzzles.link`.
+
+- `[Game]` **The console's puzzle picker folds three by three**, then two by
+  two, now that it holds five labels.
+
 - `[Shared]` **Casse-tête deals one stroke.** The fourth puzzle of the card:
   a figure of grey lines between dots, drawn over in red without going over
   a line twice. A press sets the pen down, a drag draws from dot to dot, and

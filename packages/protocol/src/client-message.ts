@@ -21,6 +21,7 @@ import {
 } from './identifiers'
 import { innerclockTargetSecondsSchema } from './innerclock'
 import { lightsCellSchema, lightsStepSchema } from './lights'
+import { linksMoveSchema } from './links'
 import { longestWordGuessSchema } from './longest-word'
 import { calculationSchema } from './make-number'
 import { stickMoveSchema } from './matchsticks'
@@ -527,6 +528,17 @@ export const drawPuzzleMessageSchema = z.object({
   move: oneStrokeMoveSchema,
   roundId: roundIdSchema,
   type: z.literal('puzzles.draw')
+})
+
+/**
+ * One move on a links board: which of the round's boards the screen was on,
+ * and a pair's whole path. Checked and applied as a slide is.
+ */
+export const linkPuzzleMessageSchema = z.object({
+  board: puzzleBoardIndexSchema,
+  move: linksMoveSchema,
+  roundId: roundIdSchema,
+  type: z.literal('puzzles.link')
 })
 
 /**
@@ -1076,6 +1088,7 @@ export const playerClientMessageSchema = z.discriminatedUnion('type', [
   turnPuzzleMessageSchema,
   placePuzzleMessageSchema,
   drawPuzzleMessageSchema,
+  linkPuzzleMessageSchema,
   turnTrailsMessageSchema,
   flipPairsMessageSchema
 ])
@@ -1115,6 +1128,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   turnPuzzleMessageSchema,
   placePuzzleMessageSchema,
   drawPuzzleMessageSchema,
+  linkPuzzleMessageSchema,
   turnTrailsMessageSchema,
   flipPairsMessageSchema,
   updateSettingsMessageSchema,
@@ -1250,6 +1264,7 @@ export const FLOOR_MESSAGE_TYPES = new Set<ClientMessageType>([
   'puzzles.turn',
   'puzzles.place',
   'puzzles.draw',
+  'puzzles.link',
   'trails.turn',
   'pairsbrawl.flip'
 ])

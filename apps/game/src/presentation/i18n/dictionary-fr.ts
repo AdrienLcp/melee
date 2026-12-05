@@ -2473,11 +2473,18 @@ export const FR_DICTIONARY = defineDictionary({
       '{count:number} sur {total:number} ont fini. La fin sonnera pour les autres.',
     kinds: {
       label: 'Quels casse-tête',
+      links: 'Liaisons',
       oneStroke: 'Un seul trait',
       pipes: 'Tuyaux',
       slidingBlocks: 'Briques',
       tiling: 'Pièces'
     },
+    linksDot:
+      'Rond {number:number}, ligne {row:number}, colonne {column:number}',
+    linksDotHeld:
+      'Rond {number:number}, au tracé : les flèches avancent, Entrée termine',
+    linksDotJoined:
+      'Rond {number:number}, relié, ligne {row:number}, colonne {column:number}',
     markedBrick: 'Brique rouge, ligne {row:number}, colonne {column:number}',
     moves: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} coup', other: '{?} coups' } }
@@ -2488,12 +2495,15 @@ export const FR_DICTIONARY = defineDictionary({
     pipeJoined: 'Tuyau rempli, ligne {row:number}, colonne {column:number}',
     pipeLoose: 'Tuyau vide, ligne {row:number}, colonne {column:number}',
     replayCount: 'Coup {step:number} sur {total:number}',
+    replayPairCount: 'Paire {step:number} sur {total:number}',
     replayPieceCount: 'Pièce {step:number} sur {total:number}',
     replayTileCount: 'Tuyau {step:number} sur {total:number}',
     replayTitle: 'Le plateau {number:number}, par le plus court',
     restart: 'Recommencer ce plateau',
     rowBrick: 'Brique couchée, ligne {row:number}, colonne {column:number}',
     rules: {
+      links:
+        'Relie les deux ronds de chaque numéro : glisse de l’un à l’autre sans croiser un autre chemin, jusqu’à remplir toutes les cases.',
       oneStroke:
         'Repasse sur tous les traits gris sans passer deux fois sur le même : glisse d’un point à l’autre. Reviens sur tes pas pour effacer.',
       pipes:
@@ -2515,6 +2525,8 @@ export const FR_DICTIONARY = defineDictionary({
     strokeDotPen: 'Le crayon, ligne {row:number}, colonne {column:number}',
     strokeDotSpent: 'Point fini, ligne {row:number}, colonne {column:number}',
     tableRules: {
+      links:
+        'Trois plateaux, chacun sur son écran : relier les paires sans se croiser, en remplissant toutes les cases.',
       oneStroke:
         'Trois plateaux, chacun sur son écran : dessiner la figure d’un seul trait.',
       pipes:

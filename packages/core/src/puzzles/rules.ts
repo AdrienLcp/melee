@@ -1,8 +1,17 @@
+import type { LinksBoard, LinksMove } from '@melee/protocol/links'
 import type { OneStrokeBoard, OneStrokeMove } from '@melee/protocol/one-stroke'
 import type { PipesBoard, PipesMove } from '@melee/protocol/pipes'
 import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
 import type { TilingBoard, TilingMove } from '@melee/protocol/tiling'
 
+import { isLinksSolved, linksMoved } from './links/board'
+import { dealLinksBoard } from './links/deal'
+import {
+  LINKS_MOST_SOLUTIONS,
+  linksMovesTo,
+  linksSolutionsOf,
+  shortestLinksWay
+} from './links/solver'
 import { isOneStrokeSolved, strokeMoved } from './one-stroke/board'
 import { dealOneStrokeBoard } from './one-stroke/deal'
 import { shortestStrokeWay, strokeDistance } from './one-stroke/solver'
@@ -73,4 +82,19 @@ export const ONE_STROKE_RULES: PuzzleRules<OneStrokeBoard, OneStrokeMove> = {
   isSolved: isOneStrokeSolved,
   moved: strokeMoved,
   shortestWay: shortestStrokeWay
+}
+
+export const LINKS_RULES: PuzzleRules<LinksBoard, LinksMove> = {
+  deal: (difficulty) => dealLinksBoard({ difficulty }),
+  distanceFrom: (dealt) => {
+    const solutions =
+      linksSolutionsOf({ board: dealt, most: LINKS_MOST_SOLUTIONS }) ?? []
+    const dots = dealt.ends.join(' ')
+
+    return (board) =>
+      board.ends.join(' ') === dots ? linksMovesTo({ board, solutions }) : null
+  },
+  isSolved: isLinksSolved,
+  moved: linksMoved,
+  shortestWay: shortestLinksWay
 }

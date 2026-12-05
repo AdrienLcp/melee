@@ -1,0 +1,129 @@
+@use '../styles/focus'
+@use '../styles/typography'
+
+@layer components
+  // The bricks' tray once more, a square of `--size` cells a side on its
+  // socket. Sized by `--links-cell`, which whoever holds the board sets from
+  // the room it has; the square is drawn in cells.
+  .links-board
+    --edge: 0.1875rem
+    --cell: var(--links-cell, 2.5rem)
+    --rim: calc(var(--cell) * 0.2)
+    background: var(--board-well)
+    border: 0
+    border-radius: var(--radius-l)
+    box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-card)
+    block-size: calc(var(--cell) * var(--size) + var(--rim) * 2)
+    inline-size: calc(var(--cell) * var(--size) + var(--rim) * 2)
+    margin: 0
+    min-inline-size: 0
+    padding: var(--rim)
+    touch-action: none
+    user-select: none
+
+    > .field
+      background: var(--socket)
+      block-size: calc(var(--cell) * var(--size))
+      border-radius: var(--radius-s)
+      box-shadow: var(--shadow-recess)
+      inline-size: calc(var(--cell) * var(--size))
+      position: relative
+
+    &[data-playable] > .field
+      cursor: pointer
+
+    .grid
+      block-size: 100%
+      display: block
+      inline-size: 100%
+      overflow: visible
+
+    // The cells, recessed squares laid one after another, washed in the ink
+    // of the path that runs through them.
+    .cell
+      animation: links-deal var(--transition-slow) var(--ease-out) backwards
+      animation-delay: calc(var(--transition-fast, 0s) * var(--order) * 0.04)
+      fill: var(--socket-line)
+      fill-opacity: 0.35
+      transition: fill var(--transition-base) var(--ease-out), fill-opacity var(--transition-base) var(--ease-out)
+
+      &[data-filled]
+        fill: var(--ink)
+        fill-opacity: 0.28
+
+    // Half a path step each: from the cell's centre to its side, grown out
+    // from the centre when drawn and drawn back in when rubbed out. Two arms
+    // meeting at a side are one step.
+    .arm
+      stroke: var(--ink)
+      stroke-dasharray: 1
+      stroke-dashoffset: 1
+      stroke-linecap: round
+      stroke-width: 0.3
+      transition: stroke-dashoffset var(--transition-fast) var(--ease-out), stroke-width var(--transition-base) var(--ease-out)
+
+      &[data-on]
+        stroke-dashoffset: 0
+
+    // A board only watched draws a path from its first dot on.
+    &:not([data-playable]) .arm[data-on]
+      transition-delay: calc(var(--transition-fast, 0s) * var(--step) * 0.6)
+
+    .dot
+      animation: links-deal var(--transition-slow) var(--ease-out) backwards
+      animation-delay: calc(var(--transition-base, 0s) + var(--transition-fast, 0s) * var(--order) * 0.3)
+
+    .dot-face
+      fill: var(--ink)
+      stroke: var(--card)
+      stroke-width: 0.05
+      transition: r var(--transition-base) var(--ease-out), stroke var(--transition-base) var(--ease-out), stroke-width var(--transition-base) var(--ease-out)
+
+    .dot-number
+      @include typography.numeric
+
+      dominant-baseline: central
+      fill: var(--on-primary)
+      pointer-events: none
+      text-anchor: middle
+
+    // A pair joined: its dots ringed in its ink, done.
+    .dot[data-joined] .dot-face
+      stroke: var(--ink)
+      stroke-width: 0.1
+
+    // The pair the reveal's replay just drew.
+    .dot[data-lifted] .dot-face
+      r: 0.42px
+      stroke: var(--primary)
+      stroke-width: 0.08
+
+    // Solved: every path swells once more.
+    &[data-solved] .arm[data-on]
+      animation: links-flow var(--transition-slow) var(--ease-out)
+
+    .reach
+      background: transparent
+      block-size: calc(var(--cell) * 0.8)
+      border: 0
+      border-radius: 50%
+      inline-size: calc(var(--cell) * 0.8)
+      inset-block-start: 0
+      inset-inline-start: 0
+      outline: none
+      padding: 0
+      pointer-events: none
+      position: absolute
+      translate: calc(var(--x) * var(--cell) - 50%) calc(var(--y) * var(--cell) - 50%)
+
+      &[data-focus-visible],
+      &[aria-pressed='true']
+        @include focus.ring
+
+  @keyframes links-deal
+    from
+      opacity: 0
+
+  @keyframes links-flow
+    50%
+      stroke-width: 0.44

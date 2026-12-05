@@ -2768,11 +2768,18 @@ const PORTUGUESE = defineDictionary({
       '{count:number} de {total:number} já acabaram. O fim soa para os outros.',
     kinds: {
       label: 'Que quebra-cabeças',
+      links: 'Ligações',
       oneStroke: 'Um só traço',
       pipes: 'Canos',
       slidingBlocks: 'Tijolos',
       tiling: 'Peças'
     },
+    linksDot:
+      'Círculo {number:number}, linha {row:number}, coluna {column:number}',
+    linksDotHeld:
+      'Círculo {number:number}, a traçar: as setas avançam, Enter termina',
+    linksDotJoined:
+      'Círculo {number:number}, ligado, linha {row:number}, coluna {column:number}',
     markedBrick: 'Peça vermelha, linha {row:number}, coluna {column:number}',
     moves: defineTranslation('{count:plural}', {
       plural: {
@@ -2785,12 +2792,15 @@ const PORTUGUESE = defineDictionary({
     pipeJoined: 'Cano cheio, linha {row:number}, coluna {column:number}',
     pipeLoose: 'Cano vazio, linha {row:number}, coluna {column:number}',
     replayCount: 'Jogada {step:number} de {total:number}',
+    replayPairCount: 'Par {step:number} de {total:number}',
     replayPieceCount: 'Peça {step:number} de {total:number}',
     replayTileCount: 'Cano {step:number} de {total:number}',
     replayTitle: 'O tabuleiro {number:number}, pelo caminho mais curto',
     restart: 'Recomeçar este tabuleiro',
     rowBrick: 'Peça deitada, linha {row:number}, coluna {column:number}',
     rules: {
+      links:
+        'Liga os dois círculos de cada número: desliza de um ao outro sem cruzar outro caminho, até preencher todas as casas.',
       oneStroke:
         'Passa por todas as linhas cinzentas sem passar duas vezes pela mesma: desliza de ponto em ponto. Volta atrás para apagar.',
       pipes:
@@ -2812,6 +2822,8 @@ const PORTUGUESE = defineDictionary({
     strokeDotPen: 'O lápis, linha {row:number}, coluna {column:number}',
     strokeDotSpent: 'Ponto acabado, linha {row:number}, coluna {column:number}',
     tableRules: {
+      links:
+        'Três tabuleiros, cada um no seu ecrã: ligar os pares sem se cruzarem, preenchendo todas as casas.',
       oneStroke:
         'Três tabuleiros, cada um no seu ecrã: desenhar a figura de um só traço.',
       pipes:

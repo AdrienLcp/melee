@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import { playerIdSchema } from './identifiers'
+import { linksBoardSchema, linksMoveSchema } from './links'
 import { oneStrokeBoardSchema, oneStrokeMoveSchema } from './one-stroke'
 import { pipesBoardSchema, pipesMoveSchema } from './pipes'
 import { slidingBoardSchema, slidingMoveSchema } from './sliding-blocks'
@@ -15,7 +16,8 @@ export const puzzleKinds = [
   'slidingBlocks',
   'pipes',
   'tiling',
-  'oneStroke'
+  'oneStroke',
+  'links'
 ] as const
 
 export const puzzleKindSchema = z.enum(puzzleKinds)
@@ -140,6 +142,11 @@ export const puzzlesRoundContentSchema = z.discriminatedUnion('puzzle', [
     board: oneStrokeBoardSchema,
     move: oneStrokeMoveSchema,
     puzzle: 'oneStroke'
+  }),
+  puzzleRoundOf({
+    board: linksBoardSchema,
+    move: linksMoveSchema,
+    puzzle: 'links'
   })
 ])
 

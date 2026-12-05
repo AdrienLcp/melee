@@ -2603,11 +2603,17 @@ export const EN_DICTIONARY = defineDictionary({
       '{count:number} of {total:number} have finished. The bell rings for the others.',
     kinds: {
       label: 'Which puzzles',
+      links: 'Links',
       oneStroke: 'One stroke',
       pipes: 'Pipes',
       slidingBlocks: 'Bricks',
       tiling: 'Pieces'
     },
+    linksDot: 'Dot {number:number}, row {row:number}, column {column:number}',
+    linksDotHeld:
+      'Dot {number:number}, drawing: the arrows go on, Enter finishes',
+    linksDotJoined:
+      'Dot {number:number}, joined, row {row:number}, column {column:number}',
     markedBrick: 'Red brick, row {row:number}, column {column:number}',
     moves: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} move', other: '{?} moves' } }
@@ -2618,12 +2624,15 @@ export const EN_DICTIONARY = defineDictionary({
     pipeJoined: 'Full pipe, row {row:number}, column {column:number}',
     pipeLoose: 'Empty pipe, row {row:number}, column {column:number}',
     replayCount: 'Move {step:number} of {total:number}',
+    replayPairCount: 'Pair {step:number} of {total:number}',
     replayPieceCount: 'Piece {step:number} of {total:number}',
     replayTileCount: 'Pipe {step:number} of {total:number}',
     replayTitle: 'Board {number:number}, the shortest way',
     restart: 'Start this board again',
     rowBrick: 'Lying brick, row {row:number}, column {column:number}',
     rules: {
+      links:
+        'Join the two dots of each number: slide from one to the other without crossing another path, until every cell is filled.',
       oneStroke:
         'Go over every grey line without going over one twice: slide from dot to dot. Go back to rub out.',
       pipes:
@@ -2645,6 +2654,8 @@ export const EN_DICTIONARY = defineDictionary({
     strokeDotPen: 'The pen, row {row:number}, column {column:number}',
     strokeDotSpent: 'Finished dot, row {row:number}, column {column:number}',
     tableRules: {
+      links:
+        'Three boards, each on its own screen: join the pairs without crossing, filling every cell.',
       oneStroke:
         'Three boards, each on its own screen: draw the figure in one stroke.',
       pipes:
