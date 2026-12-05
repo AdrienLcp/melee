@@ -1,9 +1,9 @@
-# 85 — Pairs brawl
+# 85 — Pairs
 
 **Done** 05/12/2026, on trial. The last of the five trial games
 kept after the mock-ups (Adrien, 03/12/2026).
 
-_Paires en mêlée_: one board of face-down cards every screen shows, every
+_Paires_: one board of face-down cards every screen shows, every
 seat turning cards at once; two alike are the pair of whoever turned them.
 The rule on screen: « Retourne deux cartes : si elles sont pareilles, la
 paire est à toi. Tout le monde joue en même temps. »

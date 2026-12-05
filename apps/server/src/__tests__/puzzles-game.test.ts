@@ -22,6 +22,8 @@ import { shortestStrokeWay } from '@melee/core/puzzles/one-stroke/solver'
 import { PIPES_SIZES } from '@melee/core/puzzles/pipes/deal'
 import { shortestPipesWay } from '@melee/core/puzzles/pipes/solver'
 import { shortestWay } from '@melee/core/puzzles/sliding-blocks/solver'
+import { SLIDING_TILES_RANGES } from '@melee/core/puzzles/sliding-tiles/deal'
+import { shortestSlidingTilesWay } from '@melee/core/puzzles/sliding-tiles/solver'
 import { TILING_LAYOUTS } from '@melee/core/puzzles/tiling/deal'
 import { shortestTilingWay } from '@melee/core/puzzles/tiling/solver'
 
@@ -677,6 +679,99 @@ describe('links, the fifth puzzle', () => {
     })
     expect(linksOf(hostView(host))?.replay?.way.length).toBe(
       LINKS_LAYOUTS.hard.pairs
+    )
+  })
+})
+
+const tilesOf = (
+  view: { round: { content: RoundContent } | null } | null
+): Extract<PuzzlesContent, { puzzle: 'slidingTiles' }> | null => {
+  const content = puzzlesOf(view)
+
+  return content?.puzzle === 'slidingTiles' ? content : null
+}
+
+const TILES_GAME: RoomSettings = {
+  ...PUZZLES_GAME,
+  game: { ...DEFAULT_PUZZLES_SETTINGS, puzzles: ['slidingTiles'] }
+}
+
+describe('sliding tiles, the sixth puzzle', () => {
+  it('[puzzles] deals a flag cut in nine and clears it by sliding every piece home', async () => {
+    const { host, roundId, seatAt } = await openPuzzles(['Alice'], TILES_GAME)
+    const alice = seatAt(0)
+    const board = tilesOf(playerView(alice))?.you?.board ?? null
+    const way = board === null ? null : shortestSlidingTilesWay(board)
+
+    expect(way?.length).toBeGreaterThanOrEqual(SLIDING_TILES_RANGES.easy.least)
+    expect(tilesOf(hostView(host))?.you).toBeNull()
+
+    for (const move of way ?? []) {
+      alice.send({ board: 0, move, roundId, type: 'puzzles.shift' })
+    }
+
+    await waitFor(
+      () => tilesOf(playerView(alice))?.you?.cleared === 1,
+      'the medium board'
+    )
+
+    expect(tilesOf(playerView(alice))?.you?.board?.flag).not.toBe(board?.flag)
+  })
+
+  it('[puzzles] refuses a piece away from the hole, and a slide sent as a press', async () => {
+    const { roundId, seatAt } = await openPuzzles(['Alice'], TILES_GAME)
+    const alice = seatAt(0)
+    const dealt = tilesOf(playerView(alice))?.you?.board
+    const hole = dealt?.tiles.indexOf(8) ?? 0
+    const far = [0, 1, 2, 3, 4, 5, 6, 7, 8].find(
+      (cell) =>
+        cell !== hole &&
+        Math.abs(Math.floor(cell / 3) - Math.floor(hole / 3)) +
+          Math.abs((cell % 3) - (hole % 3)) >
+          1
+    )
+
+    alice.send({ board: 0, move: { tile: 0 }, roundId, type: 'puzzles.turn' })
+    alice.send({
+      board: 0,
+      move: { cell: far ?? 0 },
+      roundId,
+      type: 'puzzles.shift'
+    })
+
+    await waitFor(() => errorsIn(alice).length >= 2, 'the refusals')
+
+    expect(errorsIn(alice).map(({ code }) => code)).toEqual([
+      'illegal_move',
+      'illegal_move'
+    ])
+    expect(tilesOf(playerView(alice))?.you?.board).toEqual(dealt)
+  })
+
+  it('[puzzles] pays a taquin in hand by the slides covered, and replays the last board', async () => {
+    const { host, roundId, seatAt } = await openPuzzles(['Alice'], TILES_GAME)
+    const alice = seatAt(0)
+    const board = tilesOf(playerView(alice))?.you?.board ?? null
+    const way = (board === null ? null : shortestSlidingTilesWay(board)) ?? []
+    const [first, second] = way
+
+    for (const move of [first, second]) {
+      if (move !== undefined) {
+        alice.send({ board: 0, move, roundId, type: 'puzzles.shift' })
+      }
+    }
+
+    await sleep(50)
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    expect(hostView(host)?.round?.awards[0]?.verdict).toEqual({
+      cleared: 0,
+      covered: 2 / way.length,
+      kind: 'boards'
+    })
+    expect(tilesOf(hostView(host))?.replay?.way.length).toBeGreaterThanOrEqual(
+      SLIDING_TILES_RANGES.hard.least
     )
   })
 })

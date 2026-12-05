@@ -45,6 +45,7 @@ import {
   slateKeySchema
 } from './slate'
 import { slidingMoveSchema } from './sliding-blocks'
+import { slidingTilesMoveSchema } from './sliding-tiles'
 import {
   clipFaultSchema,
   roomVolumeSchema,
@@ -539,6 +540,18 @@ export const linkPuzzleMessageSchema = z.object({
   move: linksMoveSchema,
   roundId: roundIdSchema,
   type: z.literal('puzzles.link')
+})
+
+/**
+ * One move on a taquin: which of the round's boards the screen was on, and
+ * the cell whose piece slides into the hole. Checked and applied as a slide
+ * is.
+ */
+export const shiftPuzzleMessageSchema = z.object({
+  board: puzzleBoardIndexSchema,
+  move: slidingTilesMoveSchema,
+  roundId: roundIdSchema,
+  type: z.literal('puzzles.shift')
 })
 
 /**
@@ -1089,6 +1102,7 @@ export const playerClientMessageSchema = z.discriminatedUnion('type', [
   placePuzzleMessageSchema,
   drawPuzzleMessageSchema,
   linkPuzzleMessageSchema,
+  shiftPuzzleMessageSchema,
   turnTrailsMessageSchema,
   flipPairsMessageSchema
 ])
@@ -1129,6 +1143,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   placePuzzleMessageSchema,
   drawPuzzleMessageSchema,
   linkPuzzleMessageSchema,
+  shiftPuzzleMessageSchema,
   turnTrailsMessageSchema,
   flipPairsMessageSchema,
   updateSettingsMessageSchema,
@@ -1265,6 +1280,7 @@ export const FLOOR_MESSAGE_TYPES = new Set<ClientMessageType>([
   'puzzles.place',
   'puzzles.draw',
   'puzzles.link',
+  'puzzles.shift',
   'trails.turn',
   'pairsbrawl.flip'
 ])

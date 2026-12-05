@@ -880,6 +880,17 @@ const dispatch = ({
       })
       break
     }
+    case 'puzzles.shift': {
+      movePuzzle({
+        active,
+        board: message.board,
+        engine,
+        outbound,
+        play: { move: message.move, puzzle: 'slidingTiles' },
+        roundId: message.roundId
+      })
+      break
+    }
     case 'player.answer': {
       answer(message, active, outbound, engine)
       break

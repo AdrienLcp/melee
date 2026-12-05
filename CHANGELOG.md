@@ -8,6 +8,18 @@ one part.
 
 ### Features
 
+- `[Shared]` **Casse-tête deals the taquin.** The sixth and last puzzle of
+  the card: a flag cut in nine, its bottom-right ninth missing, the whole
+  flag shown above as the model. A press or a drag slides a piece beside the
+  hole into it, and the arrows push one from the keyboard; each piece
+  carries a small number in its corner, and once the flag is whole the ninth
+  drops in and the seams close. Dealt only from the 35 flags whose nine
+  pieces all differ, at 6–8, 11–14 and 17–20 slides; a board in hand at the
+  bell is paid by the slides covered. Protocol 92: `puzzles.shift`.
+
+- `[Game]` **Paires en mêlée is now Paires**: the product's name was said
+  twice.
+
 - `[Shared]` **Casse-tête deals links.** The fifth puzzle of the card: pairs
   of numbered dots to join, the paths never crossing and filling every cell.
   A drag from a dot draws its pair in its ink, crossing another path cuts it,

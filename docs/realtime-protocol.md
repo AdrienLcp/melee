@@ -721,7 +721,7 @@ deadline, never a tick. A room of more than eight plays in waves
 on its two seats. Paid as Lights is: the `count` verdict, a line's moves over
 the longest.
 
-**Paires en mêlée withholds every face no screen is shown.** The round is
+**Paires withholds every face no screen is shown.** The round is
 `{ kind: 'pairsbrawl', cards, holdMs, isCleared, seatIds, wave }`, each card
 `{ heldBy, picture, shownUntil, wonBy }`, the same for the wall, the console
 and every seat — the host and wall arms carry the kind alone. A card's
@@ -751,8 +751,9 @@ the room watching. `replay`, the last board as dealt and its shortest way, is
 is a union on `puzzle`, so `you`, `duelBoards` and `replay` hold that
 puzzle's board and move. Each puzzle sends its move in a frame of its own:
 a slide is `puzzles.slide`, a press on pipes `puzzles.turn`, a piece
-laid on tiling `puzzles.place`, a dot on one stroke `puzzles.draw` and a
-pair's path on links `puzzles.link`, all five (`roundId`, `board`, `move`), checked against the seat's own board and
+laid on tiling `puzzles.place`, a dot on one stroke `puzzles.draw`, a
+pair's path on links `puzzles.link` and a piece slid into the taquin's hole
+`puzzles.shift`, all six (`roundId`, `board`, `move`), checked against the seat's own board and
 applied. A move the board does not allow, the other puzzle's move, or a move
 naming a board the seat is not on is refused `illegal_move` and the room is
 published, so the screen goes back to the server's board. A move is stored

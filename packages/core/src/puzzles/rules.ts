@@ -2,6 +2,10 @@ import type { LinksBoard, LinksMove } from '@melee/protocol/links'
 import type { OneStrokeBoard, OneStrokeMove } from '@melee/protocol/one-stroke'
 import type { PipesBoard, PipesMove } from '@melee/protocol/pipes'
 import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
+import type {
+  SlidingTilesBoard,
+  SlidingTilesMove
+} from '@melee/protocol/sliding-tiles'
 import type { TilingBoard, TilingMove } from '@melee/protocol/tiling'
 
 import { isLinksSolved, linksMoved } from './links/board'
@@ -22,6 +26,9 @@ import type { PuzzleRules } from './puzzle-rules'
 import { isSolved, slid } from './sliding-blocks/board'
 import { dealSlidingBoard } from './sliding-blocks/deal'
 import { reachOf, shortestWay } from './sliding-blocks/solver'
+import { isSlidingTilesSolved, tilesShiftedOn } from './sliding-tiles/board'
+import { dealSlidingTilesBoard } from './sliding-tiles/deal'
+import { shortestSlidingTilesWay, tilesDistance } from './sliding-tiles/solver'
 import { isTilingSolved, tilingMoved } from './tiling/board'
 import { dealTilingBoard } from './tiling/deal'
 import {
@@ -82,6 +89,18 @@ export const ONE_STROKE_RULES: PuzzleRules<OneStrokeBoard, OneStrokeMove> = {
   isSolved: isOneStrokeSolved,
   moved: strokeMoved,
   shortestWay: shortestStrokeWay
+}
+
+export const SLIDING_TILES_RULES: PuzzleRules<
+  SlidingTilesBoard,
+  SlidingTilesMove
+> = {
+  deal: (difficulty) => dealSlidingTilesBoard({ difficulty }),
+  distanceFrom: (dealt) => (board) =>
+    board.flag === dealt.flag ? tilesDistance(board.tiles) : null,
+  isSolved: isSlidingTilesSolved,
+  moved: tilesShiftedOn,
+  shortestWay: shortestSlidingTilesWay
 }
 
 export const LINKS_RULES: PuzzleRules<LinksBoard, LinksMove> = {

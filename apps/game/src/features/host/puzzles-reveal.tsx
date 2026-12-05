@@ -11,6 +11,7 @@ import {
 } from '@melee/protocol/puzzles'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 import type { SlidingBoard as SlidingBoardShape } from '@melee/protocol/sliding-blocks'
+import type { SlidingTilesBoard as SlidingTilesBoardShape } from '@melee/protocol/sliding-tiles'
 import type { TilingBoard as TilingBoardShape } from '@melee/protocol/tiling'
 
 import {
@@ -19,6 +20,7 @@ import {
   ONE_STROKE_KIT,
   PIPES_KIT,
   SLIDING_KIT,
+  SLIDING_TILES_KIT,
   TILING_KIT
 } from '@/helpers/puzzle-kits'
 import { boardPaysOf, boardsVerdictOf } from '@/helpers/puzzle-pay'
@@ -29,6 +31,7 @@ import { OneStrokeBoard } from '@/presentation/components/one-stroke-board'
 import { Pawn } from '@/presentation/components/pawn'
 import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
+import { SlidingTilesBoard } from '@/presentation/components/sliding-tiles-board'
 import { TilingBoard } from '@/presentation/components/tiling-board'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -49,6 +52,7 @@ const REPLAY_COUNT_KEYS = {
   oneStroke: 'puzzles.replayCount',
   pipes: 'puzzles.replayTileCount',
   slidingBlocks: 'puzzles.replayCount',
+  slidingTiles: 'puzzles.replayCount',
   tiling: 'puzzles.replayPieceCount'
 } as const satisfies Record<PuzzleKind, string>
 
@@ -58,6 +62,11 @@ type ReplayStep =
   | { board: OneStrokeBoardShape; lifted: number | null; puzzle: 'oneStroke' }
   | { board: PipesBoardShape; lifted: number | null; puzzle: 'pipes' }
   | { board: SlidingBoardShape; lifted: number | null; puzzle: 'slidingBlocks' }
+  | {
+      board: SlidingTilesBoardShape
+      lifted: number | null
+      puzzle: 'slidingTiles'
+    }
   | { board: TilingBoardShape; lifted: number | null; puzzle: 'tiling' }
 
 /**
@@ -115,6 +124,22 @@ const replayStepsOf = (content: PuzzlesRoundContent): ReplayStep[] => {
       lifted: way[index - 1]?.piece ?? null,
       puzzle: 'tiling' as const
     }))
+  }
+
+  if (content.puzzle === 'slidingTiles' && content.replay !== null) {
+    const { board, way } = content.replay
+    const boards = boardsAlong({ board, kit: SLIDING_TILES_KIT, way })
+
+    return boards.map((shown, index) => {
+      const cell = way[index - 1]?.cell
+
+      return {
+        board: shown,
+        lifted:
+          cell === undefined ? null : (boards[index - 1]?.tiles[cell] ?? null),
+        puzzle: 'slidingTiles' as const
+      }
+    })
   }
 
   if (content.puzzle === 'slidingBlocks' && content.replay !== null) {
@@ -242,6 +267,14 @@ export const PuzzlesReveal: React.FC<PuzzlesRevealProps> = ({
             )}
             {shown.puzzle === 'tiling' && (
               <TilingBoard
+                aria-label={replayLabel}
+                board={shown.board}
+                isSolved={isOut}
+                lifted={shown.lifted}
+              />
+            )}
+            {shown.puzzle === 'slidingTiles' && (
+              <SlidingTilesBoard
                 aria-label={replayLabel}
                 board={shown.board}
                 isSolved={isOut}

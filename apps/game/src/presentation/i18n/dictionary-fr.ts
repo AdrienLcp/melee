@@ -2159,7 +2159,7 @@ export const FR_DICTIONARY = defineDictionary({
       }
     }),
     mine: 'Tes paires',
-    name: 'Paires en mêlée',
+    name: 'Paires',
     noPair: 'Aucune paire',
     pairs: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} paire', other: '{?} paires' } }
@@ -2477,6 +2477,7 @@ export const FR_DICTIONARY = defineDictionary({
       oneStroke: 'Un seul trait',
       pipes: 'Tuyaux',
       slidingBlocks: 'Briques',
+      slidingTiles: 'Taquin',
       tiling: 'Pièces'
     },
     linksDot:
@@ -2510,6 +2511,8 @@ export const FR_DICTIONARY = defineDictionary({
         'Appuie sur un tuyau pour le tourner, jusqu’à ce que l’eau du rond rouge les remplisse tous.',
       slidingBlocks:
         'Fais glisser les briques dans le sens de leur longueur pour faire sortir la brique rouge par la porte.',
+      slidingTiles:
+        'Fais glisser les morceaux dans la case vide pour reformer le drapeau.',
       tiling:
         'Glisse les pièces dans la forme jusqu’à la remplir. Appuie sur une pièce de la réserve pour la tourner.'
     },
@@ -2533,9 +2536,17 @@ export const FR_DICTIONARY = defineDictionary({
         'Trois plateaux, chacun sur son écran : tourner les tuyaux jusqu’à ce que l’eau les remplisse tous.',
       slidingBlocks:
         'Trois plateaux, chacun sur son écran : faire sortir la brique rouge par la porte.',
+      slidingTiles:
+        'Trois plateaux, chacun sur son écran : reformer le drapeau en faisant glisser les morceaux.',
       tiling:
         'Trois plateaux, chacun sur son écran : remplir la forme avec toutes les pièces.'
     },
+    tilesModel: 'Le modèle',
+    tilesModelAlt: 'Le drapeau à reformer',
+    tilesPiece:
+      'Morceau {number:number}, ligne {row:number}, colonne {column:number}',
+    tilesPieceMovable:
+      'Morceau {number:number}, à côté de la case vide, ligne {row:number}, colonne {column:number}',
     tilingPiecePlaced: 'Pièce {number:number}, dans la forme',
     tilingPieceTray: 'Pièce {number:number}, dans la réserve',
     total: 'Total',

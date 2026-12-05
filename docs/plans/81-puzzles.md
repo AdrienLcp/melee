@@ -1,8 +1,9 @@
 # 81 — Puzzles
 
-**In progress** — planned 02/12/2026, cut into four steps 04/12/2026.
+**Done** — planned 02/12/2026, cut into four steps 04/12/2026.
 Steps 1 to 3 done 04/12/2026: Casse-tête plays on staging. Step 4's pipes,
-tiling, one stroke and links done 05/12/2026; sliding tiles is next.
+tiling, one stroke, links and sliding tiles done 05/12/2026: all six puzzles
+are dealt, on trial.
 
 _Casse-tête_: solo puzzles everyone solves on their own screen, the same for
 all, the fastest paid most. Asked by Adrien on 02/12/2026 — sliding blocks
@@ -42,8 +43,8 @@ other_, the trial switch).
 4. **One stroke** — draw the figure without lifting or going over a line
    twice.
 5. **Links** — join each pair of dots, no crossing, every cell used.
-6. **Sliding tiles** — a flag or a silhouette cut in nine; the pictures
-   exist.
+6. **Sliding tiles** — a flag cut in nine, never a silhouette: one cut in
+   nine leaves blank pieces nobody can place.
 
 Left out: sudoku and nonograms, which need a rule known before the round, and
 crate pushing, where one wrong push kills the board.
@@ -246,11 +247,35 @@ puzzle is what names the shape they share.
    a real pointer (draw, cut, rub, clear, the next board dealt) and from the
    keyboard; the wall at 8 seats, the reveal's replay filmed, the dark
    palette checked. **Not driven**: a duel.
+   **Sliding tiles done 05/12/2026**, as Adrien approved it on the mock-up.
+   A board is the flag cut into it and the piece on each cell, the
+   bottom-right ninth the hole; a move the cell whose piece slides into the
+   hole (`@melee/protocol/sliding-tiles`, rules in
+   `core/puzzles/sliding-tiles/`). The solver deepens a search bounded by
+   the pieces' distance from home (IDA*), the farthest board's 31 slides in
+   milliseconds, so the way covered is exact on any board. A deal walks the
+   solved flag at random, never undoing the slide before, and keeps a board
+   the solver measures at 6–8, 11–14 or 17–20 slides. The flags are those
+   whose nine pieces all differ, drawn in a real browser and compared piece
+   by piece by `scripts/measure-tile-flags.ts` (`pnpm tiles:measure`), which
+   writes `tile-flags.ts`: 35 of the bank's 229, Brazil's mirrored corners
+   kept, Japan's white ones and every plain stripe left out. Each difficulty
+   deals from its own third of them, so a round never cuts one flag twice.
+   The move is `puzzles.shift` (protocol 92). On screen
+   `SlidingTilesBoard` draws the model as a thumbnail above the tray, the
+   pieces cut from the flag with a number in their corner, those beside the
+   hole lifted with an arrow on a chip towards it; a press or a drag slides
+   one in, and the arrows push the piece on their far side. Solved, the
+   ninth drops in, the seams close and the numbers go, and the seat's card
+   waits for it before covering the flag. Played at phone width with a real
+   pointer (press, drag) and from the keyboard, the clear and the next deal
+   captured frame by frame, the reveal's replay watched on the console.
+   **Not driven**: a duel, the wall full.
 
 ## How to tell it is done
 
 - On staging, _Banc d'essai_ plays Casse-tête with sliding blocks, pipes,
-  tiling, one stroke and links; on production a frame naming `puzzles` is refused.
+  tiling, one stroke, links and sliding tiles; on production a frame naming `puzzles` is refused.
 - Three boards a round, the same for every seat; a seat clearing one gets the
   next, and the bell pays the board in hand by its way covered.
 - No player frame of a live round holds a shortest way, and no wall frame a

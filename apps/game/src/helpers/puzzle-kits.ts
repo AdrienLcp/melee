@@ -2,6 +2,10 @@ import type { LinksBoard, LinksMove } from '@melee/protocol/links'
 import type { OneStrokeBoard, OneStrokeMove } from '@melee/protocol/one-stroke'
 import type { PipesBoard, PipesMove } from '@melee/protocol/pipes'
 import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
+import type {
+  SlidingTilesBoard,
+  SlidingTilesMove
+} from '@melee/protocol/sliding-tiles'
 import type { TilingBoard, TilingMove } from '@melee/protocol/tiling'
 
 import { isLinksSolved, linksMoved } from '@melee/core/puzzles/links/board'
@@ -15,6 +19,11 @@ import {
   turned
 } from '@melee/core/puzzles/pipes/board'
 import { isSolved, slid } from '@melee/core/puzzles/sliding-blocks/board'
+import {
+  holeOf,
+  isSlidingTilesSolved,
+  tilesShiftedOn
+} from '@melee/core/puzzles/sliding-tiles/board'
 import {
   coveredByPiece,
   isTilingSolved,
@@ -160,6 +169,22 @@ export const LINKS_KIT: PuzzleKit<LinksBoard, LinksMove> = {
     ]
   }
 }
+
+/**
+ * A slide is undone by sliding the piece back from where the hole was before
+ * it: the moves taken back last first, each pressing the cell the hole left.
+ */
+export const SLIDING_TILES_KIT: PuzzleKit<SlidingTilesBoard, SlidingTilesMove> =
+  {
+    isSame: (one, other) => one.tiles.join() === other.tiles.join(),
+    isSolved: isSlidingTilesSolved,
+    moved: tilesShiftedOn,
+    undoing: ({ moves, start }) =>
+      boardsAlong({ board: start, kit: SLIDING_TILES_KIT, way: moves })
+        .slice(0, moves.length)
+        .map((board) => ({ cell: holeOf(board.tiles) }))
+        .toReversed()
+  }
 
 /** The board after each move of a way, the dealt board first. */
 export const boardsAlong = <TBoard, TMove>({

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { LinksBoard } from '@melee/protocol/links'
 import type { OneStrokeBoard } from '@melee/protocol/one-stroke'
 import type { PipesBoard } from '@melee/protocol/pipes'
+import type { SlidingTilesBoard } from '@melee/protocol/sliding-tiles'
 import type { TilingBoard } from '@melee/protocol/tiling'
 
 import {
@@ -10,6 +11,7 @@ import {
   LINKS_KIT,
   ONE_STROKE_KIT,
   PIPES_KIT,
+  SLIDING_TILES_KIT,
   TILING_KIT
 } from './puzzle-kits'
 
@@ -137,6 +139,32 @@ describe('puzzle kits', () => {
       { pair: 2, path: [] },
       { pair: 3, path: [15, 16, 17] }
     ])
+    expect(back).toEqual(start)
+  })
+
+  it('[puzzles] slides a taquin back to the deal, the last slide undone first', () => {
+    const start: SlidingTilesBoard = {
+      flag: '000000000000.svg',
+      tiles: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    }
+    const moves = [{ cell: 7 }, { cell: 4 }, { cell: 3 }]
+    const played = boardsAlong({
+      board: start,
+      kit: SLIDING_TILES_KIT,
+      way: moves
+    }).at(-1)
+    const undoing = SLIDING_TILES_KIT.undoing({ moves, start })
+    const back =
+      played === undefined
+        ? undefined
+        : boardsAlong({
+            board: played,
+            kit: SLIDING_TILES_KIT,
+            way: undoing
+          }).at(-1)
+
+    expect(played?.tiles).toEqual([0, 1, 2, 8, 3, 5, 6, 4, 7])
+    expect(undoing).toEqual([{ cell: 4 }, { cell: 7 }, { cell: 8 }])
     expect(back).toEqual(start)
   })
 })

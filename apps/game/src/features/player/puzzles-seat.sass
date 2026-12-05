@@ -44,6 +44,8 @@
         --one-stroke-cell: min(100cqi / (var(--size) + 0.6), 100cqb / (var(--size) + 0.6))
       .links-board
         --links-cell: min(100cqi / (var(--size) + 0.5), 100cqb / (var(--size) + 0.5))
+      .sliding-tiles-board
+        --sliding-tiles-cell: min(100cqi / 3.35, (100cqb - 3.6rem) / 2.6)
       .tiling-board
         --tiling-cell: min(100cqi / (var(--width) + 0.6), 100cqb / (var(--height) + 0.6))
 
@@ -106,6 +108,13 @@
     &[data-state='done'] .board-holder
       opacity: 0
       translate: 0 -1rem
+
+    // A taquin made whole: the ninth drops in and the seams close before the
+    // card comes over the flag.
+    &[data-puzzle='slidingTiles'][data-state='cleared']
+      [data-over='cleared'],
+      .board-holder
+        transition-delay: calc(var(--transition-slow) * 1.6)
 
     > .foot
       align-items: center

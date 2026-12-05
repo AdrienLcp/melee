@@ -2411,7 +2411,7 @@ const PORTUGUESE = defineDictionary({
       }
     }),
     mine: 'Os teus pares',
-    name: 'Pares à desgarrada',
+    name: 'Pares',
     noPair: 'Nenhum par',
     pairs: defineTranslation('{count:plural}', {
       plural: {
@@ -2772,6 +2772,7 @@ const PORTUGUESE = defineDictionary({
       oneStroke: 'Um só traço',
       pipes: 'Canos',
       slidingBlocks: 'Tijolos',
+      slidingTiles: 'Deslizar',
       tiling: 'Peças'
     },
     linksDot:
@@ -2807,6 +2808,8 @@ const PORTUGUESE = defineDictionary({
         'Carrega num cano para o rodar, até a água do disco vermelho os encher a todos.',
       slidingBlocks:
         'Desliza as peças no sentido do comprimento para tirar a peça vermelha pela porta.',
+      slidingTiles:
+        'Desliza as peças para a casa vazia para refazer a bandeira.',
       tiling:
         'Arrasta as peças para dentro da forma até a encheres. Carrega numa peça da reserva para a rodar.'
     },
@@ -2830,9 +2833,17 @@ const PORTUGUESE = defineDictionary({
         'Três tabuleiros, cada um no seu ecrã: rodar os canos até a água os encher a todos.',
       slidingBlocks:
         'Três tabuleiros, cada um no seu ecrã: tirar a peça vermelha pela porta.',
+      slidingTiles:
+        'Três tabuleiros, cada um no seu ecrã: refazer a bandeira deslizando as peças.',
       tiling:
         'Três tabuleiros, cada um no seu ecrã: encher a forma com todas as peças.'
     },
+    tilesModel: 'O modelo',
+    tilesModelAlt: 'A bandeira a refazer',
+    tilesPiece:
+      'Peça {number:number}, linha {row:number}, coluna {column:number}',
+    tilesPieceMovable:
+      'Peça {number:number}, ao lado da casa vazia, linha {row:number}, coluna {column:number}',
     tilingPiecePlaced: 'Peça {number:number}, na forma',
     tilingPieceTray: 'Peça {number:number}, na reserva',
     total: 'Total',

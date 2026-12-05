@@ -176,6 +176,7 @@ const PUZZLE_KIND_KEYS = {
   oneStroke: 'puzzles.kinds.oneStroke',
   pipes: 'puzzles.kinds.pipes',
   slidingBlocks: 'puzzles.kinds.slidingBlocks',
+  slidingTiles: 'puzzles.kinds.slidingTiles',
   tiling: 'puzzles.kinds.tiling'
 } as const satisfies Record<PuzzleKind, PlainTranslationKey>
 

@@ -42,6 +42,7 @@
     "test:core:watch": "pnpm --filter @melee/core test:watch",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "tsc --noEmit -p e2e && playwright test -c e2e",
+    "tiles:measure": "node --import tsx scripts/measure-tile-flags.ts",
     "typecheck": "pnpm -r --parallel exec tsc --noEmit && tsc --noEmit -p e2e && tsc --noEmit -p tsconfig.root.json",
     "validate": "pnpm lint:ci && pnpm spell && pnpm build && pnpm typecheck && pnpm test:coverage"
   },

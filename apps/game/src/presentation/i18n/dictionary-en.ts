@@ -2265,7 +2265,7 @@ export const EN_DICTIONARY = defineDictionary({
       plural: { count: { one: '{?} pair to find', other: '{?} pairs to find' } }
     }),
     mine: 'Your pairs',
-    name: 'Pairs brawl',
+    name: 'Pairs',
     noPair: 'No pair',
     pairs: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} pair', other: '{?} pairs' } }
@@ -2607,6 +2607,7 @@ export const EN_DICTIONARY = defineDictionary({
       oneStroke: 'One stroke',
       pipes: 'Pipes',
       slidingBlocks: 'Bricks',
+      slidingTiles: 'Sliding tiles',
       tiling: 'Pieces'
     },
     linksDot: 'Dot {number:number}, row {row:number}, column {column:number}',
@@ -2639,6 +2640,8 @@ export const EN_DICTIONARY = defineDictionary({
         'Press a pipe to turn it, until the water from the red disc fills them all.',
       slidingBlocks:
         'Slide the bricks along their length to get the red brick out through the door.',
+      slidingTiles:
+        'Slide the pieces into the empty square to put the flag back together.',
       tiling:
         'Drag the pieces into the shape until it is full. Press a piece in the tray to turn it.'
     },
@@ -2662,9 +2665,17 @@ export const EN_DICTIONARY = defineDictionary({
         'Three boards, each on its own screen: turn the pipes until the water fills them all.',
       slidingBlocks:
         'Three boards, each on its own screen: get the red brick out through the door.',
+      slidingTiles:
+        'Three boards, each on its own screen: put the flag back together by sliding the pieces.',
       tiling:
         'Three boards, each on its own screen: fill the shape with every piece.'
     },
+    tilesModel: 'The model',
+    tilesModelAlt: 'The flag to put back together',
+    tilesPiece:
+      'Piece {number:number}, row {row:number}, column {column:number}',
+    tilesPieceMovable:
+      'Piece {number:number}, beside the empty square, row {row:number}, column {column:number}',
     tilingPiecePlaced: 'Piece {number:number}, in the shape',
     tilingPieceTray: 'Piece {number:number}, in the tray',
     total: 'Total',

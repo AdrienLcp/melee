@@ -18,6 +18,7 @@ import {
   PIPES_KIT,
   type PuzzleKit,
   SLIDING_KIT,
+  SLIDING_TILES_KIT,
   TILING_KIT
 } from '@/helpers/puzzle-kits'
 import { puzzlesContent } from '@/helpers/round-content'
@@ -27,6 +28,7 @@ import { LinksBoard } from '@/presentation/components/links-board'
 import { OneStrokeBoard } from '@/presentation/components/one-stroke-board'
 import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
+import { SlidingTilesBoard } from '@/presentation/components/sliding-tiles-board'
 import { TilingBoard } from '@/presentation/components/tiling-board'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -37,7 +39,7 @@ import './puzzles-seat.sass'
 /** How long a cleared board's card stays up before the next board is dealt. */
 const CLEARED_HOLD_MS = 1800
 
-/** A move as the seat sends it: a slide on sliding blocks, a press on pipes, a piece laid on tiling, a dot on one stroke, a path on links. */
+/** A move as the seat sends it: a slide on sliding blocks, a press on pipes, a piece laid on tiling, a dot on one stroke, a path on links, a cell on sliding tiles. */
 export type PuzzleMoveFrame = Extract<
   PlayerClientMessage,
   {
@@ -45,6 +47,7 @@ export type PuzzleMoveFrame = Extract<
       | 'puzzles.draw'
       | 'puzzles.link'
       | 'puzzles.place'
+      | 'puzzles.shift'
       | 'puzzles.slide'
       | 'puzzles.turn'
   }
@@ -65,6 +68,7 @@ export const PUZZLE_RULE_KEYS = {
   oneStroke: 'puzzles.rules.oneStroke',
   pipes: 'puzzles.rules.pipes',
   slidingBlocks: 'puzzles.rules.slidingBlocks',
+  slidingTiles: 'puzzles.rules.slidingTiles',
   tiling: 'puzzles.rules.tiling'
 } as const satisfies Record<PuzzleKind, string>
 
@@ -139,6 +143,33 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
             board={board}
             isSolved={isOut}
             onDraw={onMoves}
+          />
+        )}
+        round={round}
+      />
+    )
+  }
+
+  if (content?.puzzle === 'slidingTiles') {
+    return (
+      <SeatPlay
+        {...rest}
+        content={content}
+        kit={SLIDING_TILES_KIT}
+        onMove={(board, move) =>
+          onPuzzleMove({
+            board,
+            move,
+            roundId: round.id,
+            type: 'puzzles.shift'
+          })
+        }
+        renderBoard={({ board, isOut, label, onMove }) => (
+          <SlidingTilesBoard
+            aria-label={label}
+            board={board}
+            isSolved={isOut}
+            onShift={onMove}
           />
         )}
         round={round}
@@ -362,6 +393,7 @@ const SeatPlay = <TBoard, TMove>({
     <section
       aria-label={translate('puzzles.name')}
       className='player-round puzzles-seat'
+      data-puzzle={content.puzzle}
       data-state={state}
     >
       <p className='rule'>{translate(PUZZLE_RULE_KEYS[content.puzzle])}</p>

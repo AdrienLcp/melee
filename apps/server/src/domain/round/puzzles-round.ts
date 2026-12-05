@@ -13,6 +13,7 @@ import {
 } from '@melee/protocol/puzzles'
 import type { BoardsVerdict } from '@melee/protocol/scoring'
 import type { SlidingMove } from '@melee/protocol/sliding-blocks'
+import type { SlidingTilesMove } from '@melee/protocol/sliding-tiles'
 import type { TilingMove } from '@melee/protocol/tiling'
 
 import {
@@ -27,6 +28,7 @@ import {
   ONE_STROKE_RULES,
   PIPES_RULES,
   SLIDING_BLOCKS_RULES,
+  SLIDING_TILES_RULES,
   TILING_RULES
 } from '@melee/core/puzzles/rules'
 import { hasJoinedAfterStart } from '@melee/core/round/round-roster'
@@ -43,13 +45,14 @@ type PuzzlesContent = Extract<Round['content'], { kind: 'puzzles' }>
 type AnyPuzzlesRound<TBoard, TMove> = PuzzlesRound<PuzzleKind, TBoard, TMove>
 
 /** What a seat sent: a slide on sliding blocks, a press on pipes, a piece laid on tiling, a dot on one stroke,
- * a path on links. */
+ * a path on links, a cell on sliding tiles. */
 export type PuzzleMove =
   | { move: SlidingMove; puzzle: 'slidingBlocks' }
   | { move: PipesMove; puzzle: 'pipes' }
   | { move: TilingMove; puzzle: 'tiling' }
   | { move: OneStrokeMove; puzzle: 'oneStroke' }
   | { move: LinksMove; puzzle: 'links' }
+  | { move: SlidingTilesMove; puzzle: 'slidingTiles' }
 
 export type PuzzleSlideRejection = Extract<
   ProtocolErrorCode,
@@ -109,6 +112,8 @@ export const puzzlesContent = ({
       return openedOn({ puzzle, rules: ONE_STROKE_RULES })
     case 'links':
       return openedOn({ puzzle, rules: LINKS_RULES })
+    case 'slidingTiles':
+      return openedOn({ puzzle, rules: SLIDING_TILES_RULES })
     case 'slidingBlocks':
       return openedOn({ puzzle, rules: SLIDING_BLOCKS_RULES })
   }
@@ -159,6 +164,8 @@ export const dealRemainingBoards = (room: Room): boolean => {
       return dealtRemaining({ content, rules: ONE_STROKE_RULES })
     case 'links':
       return dealtRemaining({ content, rules: LINKS_RULES })
+    case 'slidingTiles':
+      return dealtRemaining({ content, rules: SLIDING_TILES_RULES })
     case 'slidingBlocks':
       return dealtRemaining({ content, rules: SLIDING_BLOCKS_RULES })
   }
@@ -295,6 +302,15 @@ const appliedOfItsPuzzle = ({
 
   if (content.puzzle === 'links' && play.puzzle === 'links') {
     return applied({ ...rest, content, move: play.move, rules: LINKS_RULES })
+  }
+
+  if (content.puzzle === 'slidingTiles' && play.puzzle === 'slidingTiles') {
+    return applied({
+      ...rest,
+      content,
+      move: play.move,
+      rules: SLIDING_TILES_RULES
+    })
   }
 
   if (content.puzzle === 'slidingBlocks' && play.puzzle === 'slidingBlocks') {
@@ -500,6 +516,8 @@ const verdictsOfItsPuzzle = (
       return verdictsAtBell({ content, rules: ONE_STROKE_RULES })
     case 'links':
       return verdictsAtBell({ content, rules: LINKS_RULES })
+    case 'slidingTiles':
+      return verdictsAtBell({ content, rules: SLIDING_TILES_RULES })
     case 'slidingBlocks':
       return verdictsAtBell({ content, rules: SLIDING_BLOCKS_RULES })
   }
@@ -538,6 +556,8 @@ export const puzzlesContentView = ({
     case 'oneStroke':
       return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
     case 'links':
+      return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
+    case 'slidingTiles':
       return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
     case 'slidingBlocks':
       return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }

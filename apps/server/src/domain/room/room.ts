@@ -63,6 +63,10 @@ import type { SentSize } from '@melee/protocol/scale'
 import type { Award, CellsVerdict, Verdict } from '@melee/protocol/scoring'
 import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
 import type {
+  SlidingTilesBoard,
+  SlidingTilesMove
+} from '@melee/protocol/sliding-tiles'
+import type {
   ClipFault,
   SoundCheckReport,
   Speaker,
@@ -792,6 +796,7 @@ export type Round = {
     | PuzzlesRound<'tiling', TilingBoard, TilingMove>
     | PuzzlesRound<'oneStroke', OneStrokeBoard, OneStrokeMove>
     | PuzzlesRound<'links', LinksBoard, LinksMove>
+    | PuzzlesRound<'slidingTiles', SlidingTilesBoard, SlidingTilesMove>
   /**
    * How long the open phase runs, stamped as the round opens so a host moving
    * the setting mid-round decides the next round rather than cutting this one
