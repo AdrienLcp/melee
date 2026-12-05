@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
 import type { PipesBoard } from '@melee/protocol/pipes'
+import type { TilingBoard } from '@melee/protocol/tiling'
 
-import { boardsAlong, PIPES_KIT } from './puzzle-kits'
+import { boardsAlong, PIPES_KIT, TILING_KIT } from './puzzle-kits'
 
 const DEALT: PipesBoard = {
   size: 3,
@@ -13,7 +14,7 @@ const DEALT: PipesBoard = {
 describe('puzzle kits', () => {
   it('[puzzles] sends a pipes board back to the deal with presses that only turn clockwise', () => {
     const moves = [0, 0, 5, 6, 6, 6, 6].map((tile) => ({ tile }))
-    const undoing = PIPES_KIT.undoing(moves)
+    const undoing = PIPES_KIT.undoing({ moves, start: DEALT })
     const played = boardsAlong({ board: DEALT, kit: PIPES_KIT, way: moves }).at(
       -1
     )
@@ -24,5 +25,46 @@ describe('puzzle kits', () => {
 
     expect(undoing).toHaveLength(5)
     expect(back).toEqual(DEALT)
+  })
+
+  it('[puzzles] sends a tiling board back to where it was taken, the pieces bumped included', () => {
+    const start: TilingBoard = {
+      columns: 3,
+      pieces: [
+        {
+          at: { column: 0, row: 0, turns: 0 },
+          cells: [
+            { column: 0, row: 0 },
+            { column: 1, row: 0 },
+            { column: 2, row: 0 }
+          ]
+        },
+        {
+          at: null,
+          cells: [
+            { column: 0, row: 0 },
+            { column: 0, row: 1 },
+            { column: 1, row: 1 }
+          ]
+        }
+      ],
+      rows: 3,
+      shape: [0, 1, 2, 3, 6, 7]
+    }
+    const moves = [{ at: { column: 0, row: 0, turns: 1 }, piece: 1 }]
+    const played = boardsAlong({
+      board: start,
+      kit: TILING_KIT,
+      way: moves
+    }).at(-1)
+    const undoing =
+      played === undefined ? [] : TILING_KIT.undoing({ moves, start })
+    const back =
+      played === undefined
+        ? undefined
+        : boardsAlong({ board: played, kit: TILING_KIT, way: undoing }).at(-1)
+
+    expect(played?.pieces[0]?.at).toBeNull()
+    expect(back).toEqual(start)
   })
 })

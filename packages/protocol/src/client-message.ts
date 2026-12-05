@@ -62,6 +62,7 @@ import {
   teamVerdictSchema
 } from './team'
 import { thinkAlikeAnswerSchema } from './think-alike'
+import { tilingMoveSchema } from './tiling'
 import { timelineOrderSchema } from './timeline'
 import { trailsSideSchema } from './trails'
 
@@ -501,6 +502,18 @@ export const turnPuzzleMessageSchema = z.object({
   move: pipesMoveSchema,
   roundId: roundIdSchema,
   type: z.literal('puzzles.turn')
+})
+
+/**
+ * One move on a tiling board: which of the round's boards the screen was on,
+ * and a piece laid in the frame or sent back to the tray. Checked and applied
+ * as a slide is; a piece laid over others sends them back to the tray.
+ */
+export const placePuzzleMessageSchema = z.object({
+  board: puzzleBoardIndexSchema,
+  move: tilingMoveSchema,
+  roundId: roundIdSchema,
+  type: z.literal('puzzles.place')
 })
 
 /**
@@ -1048,6 +1061,7 @@ export const playerClientMessageSchema = z.discriminatedUnion('type', [
   tapLightsMessageSchema,
   slidePuzzleMessageSchema,
   turnPuzzleMessageSchema,
+  placePuzzleMessageSchema,
   turnTrailsMessageSchema,
   flipPairsMessageSchema
 ])
@@ -1085,6 +1099,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   tapLightsMessageSchema,
   slidePuzzleMessageSchema,
   turnPuzzleMessageSchema,
+  placePuzzleMessageSchema,
   turnTrailsMessageSchema,
   flipPairsMessageSchema,
   updateSettingsMessageSchema,
@@ -1218,6 +1233,7 @@ export const FLOOR_MESSAGE_TYPES = new Set<ClientMessageType>([
   'lights.tap',
   'puzzles.slide',
   'puzzles.turn',
+  'puzzles.place',
   'trails.turn',
   'pairsbrawl.flip'
 ])

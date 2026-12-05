@@ -8,6 +8,14 @@ one part.
 
 ### Features
 
+- `[Shared]` **Casse-tête deals tiling.** The third puzzle of the card: a
+  shape cut into the board and the pieces that fill it in a tray under it.
+  A piece is dragged into the shape and lands on the nearest cells, sending
+  back to the tray whatever lay under it; a press turns a piece in the tray,
+  or takes one out of the shape. Dealt with one solution: three, four and
+  six pieces of three to five cells, in six inks of their own. The reveal
+  lays the last board a piece at a time. Protocol 89: `puzzles.place`.
+
 - `[Shared]` **Casse-tête deals pipes.** The second puzzle of the card: a
   square of pipe tiles, a press turns one a quarter clockwise, solved once
   the water from the red disc fills every tile; the tiles it reaches fill as

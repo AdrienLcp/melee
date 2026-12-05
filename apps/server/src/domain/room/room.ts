@@ -68,6 +68,7 @@ import type {
 } from '@melee/protocol/sound'
 import type { ColourHex, SentColour } from '@melee/protocol/swatch'
 import type { PawnHead, TeamId, TeamName } from '@melee/protocol/team'
+import type { TilingBoard, TilingMove } from '@melee/protocol/tiling'
 import type { DatedTimelineEvent } from '@melee/protocol/timeline'
 import type { ClipSpan, HostTrack, TrackIdentity } from '@melee/protocol/track'
 import type {
@@ -786,6 +787,7 @@ export type Round = {
       }
     | PuzzlesRound<'slidingBlocks', SlidingBoard, SlidingMove>
     | PuzzlesRound<'pipes', PipesBoard, PipesMove>
+    | PuzzlesRound<'tiling', TilingBoard, TilingMove>
   /**
    * How long the open phase runs, stamped as the round opens so a host moving
    * the setting mid-round decides the next round rather than cutting this one

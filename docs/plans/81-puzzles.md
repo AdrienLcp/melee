@@ -166,11 +166,36 @@ puzzle is what names the shape they share.
    red. The reveal replays a tile a beat, however many presses it took. The
    console ticks the puzzles and sets the boards' time. Filmed: a press, a
    clear, the replay; checked at 8 seats at phone width.
+   **Tiling done 05/12/2026.** A board is a frame, the cells of it the
+   shape fills, and pieces of three to five cells, each as dealt and where
+   it lies — `null` in the tray (`@melee/protocol/tiling`, rules in
+   `core/puzzles/tiling/`). A move lays a piece at a turn and a cell, or
+   sends it to the tray; a piece laid over others sends them back to the
+   tray, so a move never fails for want of room and a board's way is
+   exactly its pieces out of place, measured to the nearest of its
+   solutions. A deal grows the pieces one after another in a square, each
+   seeded on the most hemmed-in free cell so the shape stays a block, deals
+   each at a random turn in a shuffled tray, refuses two pieces of one shape,
+   and keeps the cutting the solver — the shape filled from its first empty
+   cell, each turn of each piece tried at one place — finds one solution
+   for. Three, four and six pieces (`TILING_LAYOUTS`); measured over 60
+   deals each, every one unique, the hard one 5 ms at the median and 50 ms
+   at worst. The move is `puzzles.place` (protocol 89), and the kit's
+   `undoing` now takes the board it starts from: a piece bumped by another
+   is laid back where it was. On screen `TilingBoard` draws the shape and a
+   tray in one layer of cells, so a piece crosses the board rather than
+   remounting; a press turns a piece in the tray or takes one out of the
+   shape, a drag lays it, the cells it would land on lit as it goes; the
+   pieces are printed in six inks of their own (`--tiling-piece-*`, both
+   palettes). Played end to end at phone width with a real pointer (turn,
+   drag, clear, the next board dealt); the wall checked at 24 seats, the
+   reveal's replay in both palettes. **Not driven**: the keyboard (Enter,
+   the arrows, R) and a duel, which reuse the same pieces.
 
 ## How to tell it is done
 
-- On staging, _Banc d'essai_ plays Casse-tête with sliding blocks and pipes; on
-  production a frame naming `puzzles` is refused.
+- On staging, _Banc d'essai_ plays Casse-tête with sliding blocks, pipes and
+  tiling; on production a frame naming `puzzles` is refused.
 - Three boards a round, the same for every seat; a seat clearing one gets the
   next, and the bell pays the board in hand by its way covered.
 - No player frame of a live round holds a shortest way, and no wall frame a

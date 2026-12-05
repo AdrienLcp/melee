@@ -10,12 +10,14 @@ import {
 } from '@melee/protocol/puzzles'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 import type { SlidingBoard as SlidingBoardShape } from '@melee/protocol/sliding-blocks'
+import type { TilingBoard as TilingBoardShape } from '@melee/protocol/tiling'
 
 import { PuzzleSteps } from '@/features/player/puzzle-steps'
 import { puzzlesContent } from '@/helpers/round-content'
 import { Pawn } from '@/presentation/components/pawn'
 import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
+import { TilingBoard } from '@/presentation/components/tiling-board'
 import { useRowsTravel } from '@/presentation/components/use-rows-travel'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -24,19 +26,30 @@ import './puzzles-table.sass'
 /** A puzzle's rule as the room reads it, the whole table at once. */
 const TABLE_RULE_KEYS = {
   pipes: 'puzzles.tableRules.pipes',
-  slidingBlocks: 'puzzles.tableRules.slidingBlocks'
+  slidingBlocks: 'puzzles.tableRules.slidingBlocks',
+  tiling: 'puzzles.tableRules.tiling'
 } as const satisfies Record<PuzzleKind, string>
 
 type DuelBoard = {
   board:
     | { board: PipesBoardShape; puzzle: 'pipes' }
     | { board: SlidingBoardShape; puzzle: 'slidingBlocks' }
+    | { board: TilingBoardShape; puzzle: 'tiling' }
     | null
   playerId: PlayerId
 }
 
 /** A duel's two boards, each told which puzzle it is; `null` when everyone plays. */
 const duelBoardsOf = (content: PuzzlesRoundContent): DuelBoard[] | null => {
+  if (content.puzzle === 'tiling') {
+    return (
+      content.duelBoards?.map(({ board, playerId }) => ({
+        board: board === null ? null : { board, puzzle: content.puzzle },
+        playerId
+      })) ?? null
+    )
+  }
+
   if (content.puzzle === 'pipes') {
     return (
       content.duelBoards?.map(({ board, playerId }) => ({
@@ -136,6 +149,9 @@ export const PuzzlesTable: React.FC<PuzzlesTableProps> = ({
                 <div className='duel-board'>
                   {board?.puzzle === 'pipes' && (
                     <PipesBoard aria-label={label} board={board.board} />
+                  )}
+                  {board?.puzzle === 'tiling' && (
+                    <TilingBoard aria-label={label} board={board.board} />
                   )}
                   {board?.puzzle === 'slidingBlocks' && (
                     <SlidingBoard aria-label={label} board={board.board} />

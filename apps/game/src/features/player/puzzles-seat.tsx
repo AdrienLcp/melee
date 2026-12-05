@@ -12,12 +12,18 @@ import type { PlayerRoomView, RoundView } from '@melee/protocol/room'
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { RoundClock } from '@/features/player/round-clock'
-import { PIPES_KIT, type PuzzleKit, SLIDING_KIT } from '@/helpers/puzzle-kits'
+import {
+  PIPES_KIT,
+  type PuzzleKit,
+  SLIDING_KIT,
+  TILING_KIT
+} from '@/helpers/puzzle-kits'
 import { puzzlesContent } from '@/helpers/round-content'
 import { Button } from '@/presentation/components/button'
 import { CheckIcon } from '@/presentation/components/icons'
 import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
+import { TilingBoard } from '@/presentation/components/tiling-board'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { PuzzleSteps } from './puzzle-steps'
@@ -27,10 +33,10 @@ import './puzzles-seat.sass'
 /** How long a cleared board's card stays up before the next board is dealt. */
 const CLEARED_HOLD_MS = 1800
 
-/** A move as the seat sends it: a slide on sliding blocks, a press on pipes. */
+/** A move as the seat sends it: a slide on sliding blocks, a press on pipes, a piece laid on tiling. */
 export type PuzzleMoveFrame = Extract<
   PlayerClientMessage,
-  { type: 'puzzles.slide' | 'puzzles.turn' }
+  { type: 'puzzles.place' | 'puzzles.slide' | 'puzzles.turn' }
 >
 
 /** The board in hand as this screen plays it, ahead of the server by the moves in flight. */
@@ -45,7 +51,8 @@ type Play<TBoard, TMove> = {
 /** A puzzle's rule on the seat's card, and on the wall's. */
 export const PUZZLE_RULE_KEYS = {
   pipes: 'puzzles.rules.pipes',
-  slidingBlocks: 'puzzles.rules.slidingBlocks'
+  slidingBlocks: 'puzzles.rules.slidingBlocks',
+  tiling: 'puzzles.rules.tiling'
 } as const satisfies Record<PuzzleKind, string>
 
 type PuzzlesSeatProps = {
@@ -97,6 +104,33 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
             board={board}
             isSolved={isOut}
             onTurn={onMove}
+          />
+        )}
+        round={round}
+      />
+    )
+  }
+
+  if (content?.puzzle === 'tiling') {
+    return (
+      <SeatPlay
+        {...rest}
+        content={content}
+        kit={TILING_KIT}
+        onMove={(board, move) =>
+          onPuzzleMove({
+            board,
+            move,
+            roundId: round.id,
+            type: 'puzzles.place'
+          })
+        }
+        renderBoard={({ board, isOut, label, onMove }) => (
+          <TilingBoard
+            aria-label={label}
+            board={board}
+            isSolved={isOut}
+            onPlace={onMove}
           />
         )}
         round={round}
@@ -234,15 +268,17 @@ const SeatPlay = <TBoard, TMove>({
       return
     }
 
-    for (const undo of kit.undoing(shown.moves)) {
+    const start = shown.boards[0]
+
+    if (start === undefined) {
+      return
+    }
+
+    for (const undo of kit.undoing({ moves: shown.moves, start })) {
       onMove(shown.board, undo)
     }
 
-    const dealt = shown.boards[0]
-
-    if (dealt !== undefined) {
-      setPlay({ ...shown, boards: [dealt], moves: [] })
-    }
+    setPlay({ ...shown, boards: [start], moves: [] })
   }
 
   return (

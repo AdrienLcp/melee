@@ -2769,7 +2769,8 @@ const PORTUGUESE = defineDictionary({
     kinds: {
       label: 'Que quebra-cabeças',
       pipes: 'Canos',
-      slidingBlocks: 'Peças'
+      slidingBlocks: 'Peças',
+      tiling: 'Peças'
     },
     markedBrick: 'Peça vermelha, linha {row:number}, coluna {column:number}',
     moves: defineTranslation('{count:plural}', {
@@ -2783,6 +2784,7 @@ const PORTUGUESE = defineDictionary({
     pipeJoined: 'Cano cheio, linha {row:number}, coluna {column:number}',
     pipeLoose: 'Cano vazio, linha {row:number}, coluna {column:number}',
     replayCount: 'Jogada {step:number} de {total:number}',
+    replayPieceCount: 'Peça {step:number} de {total:number}',
     replayTileCount: 'Cano {step:number} de {total:number}',
     replayTitle: 'O tabuleiro {number:number}, pelo caminho mais curto',
     restart: 'Recomeçar este tabuleiro',
@@ -2791,7 +2793,9 @@ const PORTUGUESE = defineDictionary({
       pipes:
         'Carrega num cano para o rodar, até a água do disco vermelho os encher a todos.',
       slidingBlocks:
-        'Desliza as peças no sentido do comprimento para tirar a peça vermelha pela porta.'
+        'Desliza as peças no sentido do comprimento para tirar a peça vermelha pela porta.',
+      tiling:
+        'Arrasta as peças para dentro da forma até a encheres. Carrega numa peça da reserva para a rodar.'
     },
     scoring:
       'Três tabuleiros, do mais fácil ao mais difícil: 20, 30 e 50 pontos. No fim, o tabuleiro em curso paga o caminho percorrido.',
@@ -2805,8 +2809,12 @@ const PORTUGUESE = defineDictionary({
       pipes:
         'Três tabuleiros, cada um no seu ecrã: rodar os canos até a água os encher a todos.',
       slidingBlocks:
-        'Três tabuleiros, cada um no seu ecrã: tirar a peça vermelha pela porta.'
+        'Três tabuleiros, cada um no seu ecrã: tirar a peça vermelha pela porta.',
+      tiling:
+        'Três tabuleiros, cada um no seu ecrã: encher a forma com todas as peças.'
     },
+    tilingPiecePlaced: 'Peça {number:number}, na forma',
+    tilingPieceTray: 'Peça {number:number}, na reserva',
     total: 'Total',
     yourRound: 'A tua ronda'
   },

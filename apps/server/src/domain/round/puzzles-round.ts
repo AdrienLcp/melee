@@ -11,6 +11,7 @@ import {
 } from '@melee/protocol/puzzles'
 import type { BoardsVerdict } from '@melee/protocol/scoring'
 import type { SlidingMove } from '@melee/protocol/sliding-blocks'
+import type { TilingMove } from '@melee/protocol/tiling'
 
 import {
   type DealtPuzzleBoard,
@@ -19,7 +20,11 @@ import {
   type PuzzleRules,
   wayCovered
 } from '@melee/core/puzzles/puzzle-rules'
-import { PIPES_RULES, SLIDING_BLOCKS_RULES } from '@melee/core/puzzles/rules'
+import {
+  PIPES_RULES,
+  SLIDING_BLOCKS_RULES,
+  TILING_RULES
+} from '@melee/core/puzzles/rules'
 import { hasJoinedAfterStart } from '@melee/core/round/round-roster'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { clockedPay } from '@melee/core/scoring/speed-bonus'
@@ -33,10 +38,11 @@ type PuzzlesContent = Extract<Round['content'], { kind: 'puzzles' }>
 /** A puzzles round whatever its puzzle, as the code every puzzle shares reads it. */
 type AnyPuzzlesRound<TBoard, TMove> = PuzzlesRound<PuzzleKind, TBoard, TMove>
 
-/** What a seat sent: a slide on sliding blocks, a press on pipes. */
+/** What a seat sent: a slide on sliding blocks, a press on pipes, a piece laid on tiling. */
 export type PuzzleMove =
   | { move: SlidingMove; puzzle: 'slidingBlocks' }
   | { move: PipesMove; puzzle: 'pipes' }
+  | { move: TilingMove; puzzle: 'tiling' }
 
 export type PuzzleSlideRejection = Extract<
   ProtocolErrorCode,
@@ -87,9 +93,14 @@ export const puzzlesContent = ({
   const puzzle =
     settings.puzzles[openedRounds % settings.puzzles.length] ?? 'slidingBlocks'
 
-  return puzzle === 'pipes'
-    ? openedOn({ puzzle, rules: PIPES_RULES })
-    : openedOn({ puzzle, rules: SLIDING_BLOCKS_RULES })
+  switch (puzzle) {
+    case 'pipes':
+      return openedOn({ puzzle, rules: PIPES_RULES })
+    case 'tiling':
+      return openedOn({ puzzle, rules: TILING_RULES })
+    case 'slidingBlocks':
+      return openedOn({ puzzle, rules: SLIDING_BLOCKS_RULES })
+  }
 }
 
 const openedOn = <TPuzzle extends PuzzleKind, TBoard, TMove>({
@@ -128,9 +139,14 @@ export const dealRemainingBoards = (room: Room): boolean => {
     return false
   }
 
-  return content.puzzle === 'pipes'
-    ? dealtRemaining({ content, rules: PIPES_RULES })
-    : dealtRemaining({ content, rules: SLIDING_BLOCKS_RULES })
+  switch (content.puzzle) {
+    case 'pipes':
+      return dealtRemaining({ content, rules: PIPES_RULES })
+    case 'tiling':
+      return dealtRemaining({ content, rules: TILING_RULES })
+    case 'slidingBlocks':
+      return dealtRemaining({ content, rules: SLIDING_BLOCKS_RULES })
+  }
 }
 
 const dealtRemaining = <TBoard, TMove>({
@@ -216,29 +232,13 @@ export const registerPuzzleMove = ({
     return Result.failure('joined_mid_round')
   }
 
-  const content = round.content
-  const cleared =
-    content.puzzle === 'pipes'
-      ? play.puzzle === 'pipes'
-        ? applied({
-            board,
-            content,
-            elapsedMs,
-            move: play.move,
-            playerId,
-            rules: PIPES_RULES
-          })
-        : null
-      : play.puzzle === 'slidingBlocks'
-        ? applied({
-            board,
-            content,
-            elapsedMs,
-            move: play.move,
-            playerId,
-            rules: SLIDING_BLOCKS_RULES
-          })
-        : null
+  const cleared = appliedOfItsPuzzle({
+    board,
+    content: round.content,
+    elapsedMs,
+    play,
+    playerId
+  })
 
   if (cleared === null) {
     return Result.failure('illegal_move')
@@ -247,6 +247,38 @@ export const registerPuzzleMove = ({
   touch(room, now)
 
   return Result.success({ cleared })
+}
+
+/** A move applied when it is of the round's puzzle; `null` for one of another, as a move the board does not allow. */
+const appliedOfItsPuzzle = ({
+  content,
+  play,
+  ...rest
+}: {
+  board: number
+  content: PuzzlesContent
+  elapsedMs: number
+  play: PuzzleMove
+  playerId: PlayerId
+}): boolean | null => {
+  if (content.puzzle === 'pipes' && play.puzzle === 'pipes') {
+    return applied({ ...rest, content, move: play.move, rules: PIPES_RULES })
+  }
+
+  if (content.puzzle === 'tiling' && play.puzzle === 'tiling') {
+    return applied({ ...rest, content, move: play.move, rules: TILING_RULES })
+  }
+
+  if (content.puzzle === 'slidingBlocks' && play.puzzle === 'slidingBlocks') {
+    return applied({
+      ...rest,
+      content,
+      move: play.move,
+      rules: SLIDING_BLOCKS_RULES
+    })
+  }
+
+  return null
 }
 
 /** The move applied to the seat's board in hand: whether it cleared it, or `null` when the board does not allow it. */
@@ -391,10 +423,7 @@ export const payPuzzles = (room: Room): void => {
     return
   }
 
-  const verdicts =
-    round.content.puzzle === 'pipes'
-      ? verdictsAtBell({ content: round.content, rules: PIPES_RULES })
-      : verdictsAtBell({ content: round.content, rules: SLIDING_BLOCKS_RULES })
+  const verdicts = verdictsOfItsPuzzle(round.content)
 
   round.awards = solvingSeatIds(room, round).map((playerId) => {
     const { race, verdict } = verdicts(playerId)
@@ -428,6 +457,22 @@ export const payPuzzles = (room: Room): void => {
   })
 }
 
+const verdictsOfItsPuzzle = (
+  content: PuzzlesContent
+): ((playerId: PlayerId) => {
+  race: PuzzleRace<unknown>
+  verdict: BoardsVerdict
+}) => {
+  switch (content.puzzle) {
+    case 'pipes':
+      return verdictsAtBell({ content, rules: PIPES_RULES })
+    case 'tiling':
+      return verdictsAtBell({ content, rules: TILING_RULES })
+    case 'slidingBlocks':
+      return verdictsAtBell({ content, rules: SLIDING_BLOCKS_RULES })
+  }
+}
+
 /** How long the round's clock runs: the boards' time, then the last slides still in the air. */
 export const puzzlesOpenPhaseMs = (round: Round): number | null =>
   round.durationMs === null
@@ -453,9 +498,14 @@ export const puzzlesContentView = ({
 }): PuzzlesRoundContent => {
   const seen = { room, round, youId }
 
-  return content.puzzle === 'pipes'
-    ? { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
-    : { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
+  switch (content.puzzle) {
+    case 'pipes':
+      return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
+    case 'tiling':
+      return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
+    case 'slidingBlocks':
+      return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
+  }
 }
 
 const viewOf = <TBoard, TMove>({

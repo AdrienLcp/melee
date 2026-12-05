@@ -1,5 +1,6 @@
 import type { PipesBoard, PipesMove } from '@melee/protocol/pipes'
 import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
+import type { TilingBoard, TilingMove } from '@melee/protocol/tiling'
 
 import {
   isPipesSolved,
@@ -7,6 +8,11 @@ import {
   turned
 } from '@melee/core/puzzles/pipes/board'
 import { isSolved, slid } from '@melee/core/puzzles/sliding-blocks/board'
+import {
+  coveredByPiece,
+  isTilingSolved,
+  tilingMoved
+} from '@melee/core/puzzles/tiling/board'
 
 import { isSameBoard, undoneMove } from './sliding-play'
 
@@ -19,15 +25,15 @@ export type PuzzleKit<TBoard, TMove> = {
   isSame: (one: TBoard, other: TBoard) => boolean
   isSolved: (board: TBoard) => boolean
   moved: (play: { board: TBoard; move: TMove }) => TBoard | null
-  /** The moves that undo `moves`, in the order they are sent. */
-  undoing: (moves: readonly TMove[]) => TMove[]
+  /** The moves that take the board back to `start` after `moves` were made on it, in the order they are sent. */
+  undoing: (play: { moves: readonly TMove[]; start: TBoard }) => TMove[]
 }
 
 export const SLIDING_KIT: PuzzleKit<SlidingBoard, SlidingMove> = {
   isSame: (one, other) => isSameBoard({ one, other }),
   isSolved,
   moved: slid,
-  undoing: (moves) => moves.toReversed().map(undoneMove)
+  undoing: ({ moves }) => moves.toReversed().map(undoneMove)
 }
 
 /**
@@ -38,7 +44,7 @@ export const PIPES_KIT: PuzzleKit<PipesBoard, PipesMove> = {
   isSame: (one, other) => one.tiles.join() === other.tiles.join(),
   isSolved: isPipesSolved,
   moved: turned,
-  undoing: (moves) => {
+  undoing: ({ moves }) => {
     const presses = new Map<number, number>()
 
     for (const { tile } of moves) {
@@ -48,6 +54,43 @@ export const PIPES_KIT: PuzzleKit<PipesBoard, PipesMove> = {
     return [...presses].flatMap(([tile, count]) =>
       Array.from({ length: (4 - (count % 4)) % 4 }, () => ({ tile }))
     )
+  }
+}
+
+/**
+ * A piece laid where the start had it goes back there; first every piece the
+ * start does not have where it lies now is sent to the tray, so laying the
+ * others sends nothing back.
+ */
+export const TILING_KIT: PuzzleKit<TilingBoard, TilingMove> = {
+  isSame: (one, other) =>
+    JSON.stringify(one.pieces.map((piece) => piece.at)) ===
+    JSON.stringify(other.pieces.map((piece) => piece.at)),
+  isSolved: isTilingSolved,
+  moved: tilingMoved,
+  undoing: ({ moves, start }) => {
+    const end = boardsAlong({ board: start, kit: TILING_KIT, way: moves }).at(
+      -1
+    )
+
+    if (end === undefined) {
+      return []
+    }
+
+    const wanted = coveredByPiece(start)
+    const now = coveredByPiece(end)
+    const astray = now.flatMap((cells, piece) =>
+      cells !== null && cells.join() !== wanted[piece]?.join()
+        ? [{ at: null, piece }]
+        : []
+    )
+    const back = start.pieces.flatMap((piece, index) =>
+      piece.at !== null && wanted[index]?.join() !== now[index]?.join()
+        ? [{ at: piece.at, piece: index }]
+        : []
+    )
+
+    return [...astray, ...back]
   }
 }
 

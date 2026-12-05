@@ -173,7 +173,8 @@ const asMatchsticksGoal = (
 
 const PUZZLE_KIND_KEYS = {
   pipes: 'puzzles.kinds.pipes',
-  slidingBlocks: 'puzzles.kinds.slidingBlocks'
+  slidingBlocks: 'puzzles.kinds.slidingBlocks',
+  tiling: 'puzzles.kinds.tiling'
 } as const satisfies Record<PuzzleKind, PlainTranslationKey>
 
 const asPuzzleKind = (value: string | number): PuzzleKind | undefined =>

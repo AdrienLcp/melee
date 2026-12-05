@@ -4,18 +4,26 @@ import { useEffect, useState } from 'react'
 import type { PipesBoard as PipesBoardShape } from '@melee/protocol/pipes'
 import {
   PUZZLE_BOARD_COUNT,
+  type PuzzleKind,
   type PuzzlesRoundContent
 } from '@melee/protocol/puzzles'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 import type { SlidingBoard as SlidingBoardShape } from '@melee/protocol/sliding-blocks'
+import type { TilingBoard as TilingBoardShape } from '@melee/protocol/tiling'
 
-import { boardsAlong, PIPES_KIT, SLIDING_KIT } from '@/helpers/puzzle-kits'
+import {
+  boardsAlong,
+  PIPES_KIT,
+  SLIDING_KIT,
+  TILING_KIT
+} from '@/helpers/puzzle-kits'
 import { boardPaysOf, boardsVerdictOf } from '@/helpers/puzzle-pay'
 import { puzzlesContent } from '@/helpers/round-content'
 import { shownPoints } from '@/helpers/shown-points'
 import { Pawn } from '@/presentation/components/pawn'
 import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
+import { TilingBoard } from '@/presentation/components/tiling-board'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import './puzzles-reveal.sass'
@@ -29,10 +37,18 @@ const REPLAY_REST_MS = 2600
 /** Past this many seats the pay list takes two columns and its steps lose their figures. */
 const MOST_PAY_ROWS_FIGURED = 8
 
+/** How the replay counts its beats: a move, a tile, a piece. */
+const REPLAY_COUNT_KEYS = {
+  pipes: 'puzzles.replayTileCount',
+  slidingBlocks: 'puzzles.replayCount',
+  tiling: 'puzzles.replayPieceCount'
+} as const satisfies Record<PuzzleKind, string>
+
 /** One beat of the replay: the board as it stands, the piece just moved lifted. */
 type ReplayStep =
   | { board: PipesBoardShape; lifted: number | null; puzzle: 'pipes' }
   | { board: SlidingBoardShape; lifted: number | null; puzzle: 'slidingBlocks' }
+  | { board: TilingBoardShape; lifted: number | null; puzzle: 'tiling' }
 
 /**
  * The replay a beat at a time: a slide a beat, and a tile turned to its place
@@ -57,6 +73,16 @@ const replayStepsOf = (content: PuzzlesRoundContent): ReplayStep[] => {
             }
           ]
     })
+  }
+
+  if (content.puzzle === 'tiling' && content.replay !== null) {
+    const { board, way } = content.replay
+
+    return boardsAlong({ board, kit: TILING_KIT, way }).map((shown, index) => ({
+      board: shown,
+      lifted: way[index - 1]?.piece ?? null,
+      puzzle: 'tiling' as const
+    }))
   }
 
   if (content.puzzle === 'slidingBlocks' && content.replay !== null) {
@@ -158,14 +184,23 @@ export const PuzzlesReveal: React.FC<PuzzlesRevealProps> = ({
             {translate('puzzles.replayTitle', { number: PUZZLE_BOARD_COUNT })}
           </figcaption>
           <div className='replay-board'>
-            {shown.puzzle === 'pipes' ? (
+            {shown.puzzle === 'pipes' && (
               <PipesBoard
                 aria-label={replayLabel}
                 board={shown.board}
                 isSolved={isOut}
                 lifted={shown.lifted}
               />
-            ) : (
+            )}
+            {shown.puzzle === 'tiling' && (
+              <TilingBoard
+                aria-label={replayLabel}
+                board={shown.board}
+                isSolved={isOut}
+                lifted={shown.lifted}
+              />
+            )}
+            {shown.puzzle === 'slidingBlocks' && (
               <SlidingBoard
                 aria-label={replayLabel}
                 board={shown.board}
@@ -175,12 +210,10 @@ export const PuzzlesReveal: React.FC<PuzzlesRevealProps> = ({
             )}
           </div>
           <p className='replay-count'>
-            {translate(
-              shown.puzzle === 'pipes'
-                ? 'puzzles.replayTileCount'
-                : 'puzzles.replayCount',
-              { step: shownStep, total }
-            )}
+            {translate(REPLAY_COUNT_KEYS[shown.puzzle], {
+              step: shownStep,
+              total
+            })}
           </p>
         </figure>
       )}

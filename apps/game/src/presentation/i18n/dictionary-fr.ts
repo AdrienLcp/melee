@@ -2474,7 +2474,8 @@ export const FR_DICTIONARY = defineDictionary({
     kinds: {
       label: 'Quels casse-tête',
       pipes: 'Tuyaux',
-      slidingBlocks: 'Briques'
+      slidingBlocks: 'Briques',
+      tiling: 'Pièces'
     },
     markedBrick: 'Brique rouge, ligne {row:number}, colonne {column:number}',
     moves: defineTranslation('{count:plural}', {
@@ -2486,6 +2487,7 @@ export const FR_DICTIONARY = defineDictionary({
     pipeJoined: 'Tuyau rempli, ligne {row:number}, colonne {column:number}',
     pipeLoose: 'Tuyau vide, ligne {row:number}, colonne {column:number}',
     replayCount: 'Coup {step:number} sur {total:number}',
+    replayPieceCount: 'Pièce {step:number} sur {total:number}',
     replayTileCount: 'Tuyau {step:number} sur {total:number}',
     replayTitle: 'Le plateau {number:number}, par le plus court',
     restart: 'Recommencer ce plateau',
@@ -2494,7 +2496,9 @@ export const FR_DICTIONARY = defineDictionary({
       pipes:
         'Appuie sur un tuyau pour le tourner, jusqu’à ce que l’eau du rond rouge les remplisse tous.',
       slidingBlocks:
-        'Fais glisser les briques dans le sens de leur longueur pour faire sortir la brique rouge par la porte.'
+        'Fais glisser les briques dans le sens de leur longueur pour faire sortir la brique rouge par la porte.',
+      tiling:
+        'Glisse les pièces dans la forme jusqu’à la remplir. Appuie sur une pièce de la réserve pour la tourner.'
     },
     scoring:
       'Trois plateaux, du plus simple au plus dur : 20, 30 et 50 points. À la fin, celui en cours paie le chemin parcouru.',
@@ -2508,8 +2512,12 @@ export const FR_DICTIONARY = defineDictionary({
       pipes:
         'Trois plateaux, chacun sur son écran : tourner les tuyaux jusqu’à ce que l’eau les remplisse tous.',
       slidingBlocks:
-        'Trois plateaux, chacun sur son écran : faire sortir la brique rouge par la porte.'
+        'Trois plateaux, chacun sur son écran : faire sortir la brique rouge par la porte.',
+      tiling:
+        'Trois plateaux, chacun sur son écran : remplir la forme avec toutes les pièces.'
     },
+    tilingPiecePlaced: 'Pièce {number:number}, dans la forme',
+    tilingPieceTray: 'Pièce {number:number}, dans la réserve',
     total: 'Total',
     yourRound: 'Ta manche'
   },

@@ -1,0 +1,160 @@
+@use '../styles/focus'
+
+@layer components
+  // The bricks' tray once more: the shape cut into the board's blue on top,
+  // the tray recessed under it. Sized by `--tiling-cell`, which whoever holds
+  // the board sets from the room it has; everything inside is placed in cells.
+  .tiling-board
+    --edge: 0.1875rem
+    --cell: var(--tiling-cell, 2.5rem)
+    --rim: calc(var(--cell) * 0.26)
+    background: var(--board-well)
+    border: 0
+    border-radius: var(--radius-l)
+    box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-card)
+    block-size: calc(var(--cell) * var(--height) + var(--rim) * 2)
+    inline-size: calc(var(--cell) * var(--width) + var(--rim) * 2)
+    margin: 0
+    min-inline-size: 0
+    padding: var(--rim)
+    touch-action: none
+    user-select: none
+
+    > .field
+      block-size: calc(var(--cell) * var(--height))
+      inline-size: calc(var(--cell) * var(--width))
+      position: relative
+
+    .tray,
+    .socket,
+    .piece,
+    .reach
+      inset-block-start: 0
+      inset-inline-start: 0
+      position: absolute
+
+    // The tray: a well along the foot, a slot a piece.
+    .tray
+      background: var(--socket-well)
+      block-size: calc(var(--cell) * (var(--tray-rows) * 2 + 0.2))
+      border-radius: var(--radius-m)
+      box-shadow: var(--shadow-recess)
+      inline-size: 100%
+      translate: 0 calc(var(--cell) * (var(--tray-row) - 0.1))
+
+    // The shape: a socket a cell, side by side so they read as one hollow, a
+    // dot printed in each so a piece is counted in cells.
+    .socket
+      animation: tiling-socket-deal var(--transition-slow) var(--ease-out) backwards
+      animation-delay: calc(var(--transition-fast, 0s) * var(--order) * 0.25)
+      background: var(--socket)
+      block-size: var(--cell)
+      inline-size: var(--cell)
+      transition: background var(--transition-fast) var(--ease-out)
+      translate: calc(var(--x) * var(--cell)) calc(var(--y) * var(--cell))
+
+      &::after
+        background: var(--socket-line)
+        block-size: calc(var(--cell) * 0.1)
+        border-radius: 50%
+        content: ''
+        inline-size: calc(var(--cell) * 0.1)
+        inset-block-start: 50%
+        inset-inline-start: 50%
+        opacity: 0.55
+        position: absolute
+        translate: -50% -50%
+
+      // Where a carried piece would land.
+      &[data-aimed]
+        background: var(--ticked)
+
+    // A piece is placed by its box's top-left in cells, drawn at full size in
+    // the shape and smaller in its slot; moving between the two is the move.
+    .piece,
+    .reach
+      block-size: calc(var(--rows) * var(--cell) * var(--scale))
+      inline-size: calc(var(--columns) * var(--cell) * var(--scale))
+      translate: calc(var(--x) * var(--cell)) calc(var(--y) * var(--cell))
+
+    .piece
+      animation: tiling-piece-deal var(--transition-slow) var(--ease-out) backwards
+      animation-delay: calc(var(--transition-fast, 0s) * var(--order) * 0.4)
+      transition: translate var(--transition-slow) var(--ease-out), inline-size var(--transition-slow) var(--ease-out), block-size var(--transition-slow) var(--ease-out), filter var(--transition-base) var(--ease-out)
+      z-index: 1
+
+      &[data-placed]
+        z-index: 2
+
+      &[data-carried]
+        filter: drop-shadow(0 0.75rem 0.6rem var(--shadow-ink))
+        transition: inline-size var(--transition-fast) var(--ease-out), block-size var(--transition-fast) var(--ease-out), filter var(--transition-base) var(--ease-out)
+        z-index: 3
+
+      &[data-lifted]
+        filter: drop-shadow(0 0.5rem 0.5rem var(--shadow-ink))
+        translate: calc(var(--x) * var(--cell)) calc(var(--y) * var(--cell) - var(--stroke-bold))
+
+    &[data-playable] .piece
+      cursor: grab
+
+    &[data-playable] .piece[data-carried]
+      cursor: grabbing
+
+    // A turn in the tray swings the piece round the last quarter.
+    .piece-turn
+      animation: tiling-piece-turn var(--transition-base) var(--ease-out)
+      block-size: 100%
+      inline-size: 100%
+
+    .piece-shape
+      block-size: 100%
+      display: block
+      inline-size: 100%
+      overflow: visible
+
+    .piece-edge
+      fill: var(--chipboard)
+
+    .piece-face
+      fill: var(--ink)
+
+    .piece-seams
+      stroke: color-mix(in oklab, var(--ink) 70%, var(--card-ink))
+      stroke-linecap: round
+      stroke-opacity: 0.35
+      stroke-width: 0.035
+
+    .reach
+      background: transparent
+      border: 0
+      border-radius: var(--radius-s)
+      outline: none
+      padding: 0
+      pointer-events: none
+      z-index: 4
+
+      &[data-focus-visible]
+        @include focus.ring
+
+    // Solved: every piece lifts in turn from the first.
+    &[data-solved] .piece-shape
+      animation: tiling-piece-flow var(--transition-slow) var(--ease-out)
+      animation-delay: calc(var(--transition-fast, 0s) * var(--order) * 0.6)
+
+  @keyframes tiling-socket-deal
+    from
+      opacity: 0
+
+  @keyframes tiling-piece-deal
+    from
+      opacity: 0
+      scale: 0.8
+
+  @keyframes tiling-piece-turn
+    from
+      rotate: -90deg
+
+  @keyframes tiling-piece-flow
+    50%
+      scale: 1.06

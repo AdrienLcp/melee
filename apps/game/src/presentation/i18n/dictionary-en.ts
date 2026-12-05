@@ -2604,7 +2604,8 @@ export const EN_DICTIONARY = defineDictionary({
     kinds: {
       label: 'Which puzzles',
       pipes: 'Pipes',
-      slidingBlocks: 'Bricks'
+      slidingBlocks: 'Bricks',
+      tiling: 'Pieces'
     },
     markedBrick: 'Red brick, row {row:number}, column {column:number}',
     moves: defineTranslation('{count:plural}', {
@@ -2616,6 +2617,7 @@ export const EN_DICTIONARY = defineDictionary({
     pipeJoined: 'Full pipe, row {row:number}, column {column:number}',
     pipeLoose: 'Empty pipe, row {row:number}, column {column:number}',
     replayCount: 'Move {step:number} of {total:number}',
+    replayPieceCount: 'Piece {step:number} of {total:number}',
     replayTileCount: 'Pipe {step:number} of {total:number}',
     replayTitle: 'Board {number:number}, the shortest way',
     restart: 'Start this board again',
@@ -2624,7 +2626,9 @@ export const EN_DICTIONARY = defineDictionary({
       pipes:
         'Press a pipe to turn it, until the water from the red disc fills them all.',
       slidingBlocks:
-        'Slide the bricks along their length to get the red brick out through the door.'
+        'Slide the bricks along their length to get the red brick out through the door.',
+      tiling:
+        'Drag the pieces into the shape until it is full. Press a piece in the tray to turn it.'
     },
     scoring:
       'Three boards, easy to hard: 20, 30 and 50 points. At the bell, the board in hand pays for the way covered.',
@@ -2638,8 +2642,12 @@ export const EN_DICTIONARY = defineDictionary({
       pipes:
         'Three boards, each on its own screen: turn the pipes until the water fills them all.',
       slidingBlocks:
-        'Three boards, each on its own screen: get the red brick out through the door.'
+        'Three boards, each on its own screen: get the red brick out through the door.',
+      tiling:
+        'Three boards, each on its own screen: fill the shape with every piece.'
     },
+    tilingPiecePlaced: 'Piece {number:number}, in the shape',
+    tilingPieceTray: 'Piece {number:number}, in the tray',
     total: 'Total',
     yourRound: 'Your round'
   },

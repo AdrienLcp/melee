@@ -18,6 +18,8 @@ import type {
 import { PIPES_SIZES } from '@melee/core/puzzles/pipes/deal'
 import { shortestPipesWay } from '@melee/core/puzzles/pipes/solver'
 import { shortestWay } from '@melee/core/puzzles/sliding-blocks/solver'
+import { TILING_LAYOUTS } from '@melee/core/puzzles/tiling/deal'
+import { shortestTilingWay } from '@melee/core/puzzles/tiling/solver'
 
 import { startRoomHarness } from './node-room-harness'
 import {
@@ -411,5 +413,91 @@ describe('pipes, the second puzzle', () => {
     )
 
     expect(puzzlesOf(hostView(host))?.puzzle).toBe('slidingBlocks')
+  })
+})
+
+const tilingOf = (
+  view: { round: { content: RoundContent } | null } | null
+): Extract<PuzzlesContent, { puzzle: 'tiling' }> | null => {
+  const content = puzzlesOf(view)
+
+  return content?.puzzle === 'tiling' ? content : null
+}
+
+const TILING_GAME: RoomSettings = {
+  ...PUZZLES_GAME,
+  game: { ...DEFAULT_PUZZLES_SETTINGS, puzzles: ['tiling'] }
+}
+
+describe('tiling, the third puzzle', () => {
+  it('[puzzles] deals tiling boards and clears one by laying its pieces', async () => {
+    const { host, roundId, seatAt } = await openPuzzles(['Alice'], TILING_GAME)
+    const alice = seatAt(0)
+    const board = tilingOf(playerView(alice))?.you?.board ?? null
+    const way = board === null ? null : shortestTilingWay(board)
+
+    expect(board?.pieces).toHaveLength(TILING_LAYOUTS.easy.pieces)
+    expect(tilingOf(hostView(host))?.you).toBeNull()
+
+    for (const move of way ?? []) {
+      alice.send({ board: 0, move, roundId, type: 'puzzles.place' })
+    }
+
+    await waitFor(
+      () => tilingOf(playerView(alice))?.you?.cleared === 1,
+      'the medium board'
+    )
+
+    expect(tilingOf(playerView(alice))?.you?.board?.pieces).toHaveLength(
+      TILING_LAYOUTS.medium.pieces
+    )
+  })
+
+  it('[puzzles] refuses a press on a tiling board, and a piece laid off the shape', async () => {
+    const { roundId, seatAt } = await openPuzzles(['Alice'], TILING_GAME)
+    const alice = seatAt(0)
+    const dealt = tilingOf(playerView(alice))?.you?.board
+
+    alice.send({ board: 0, move: { tile: 0 }, roundId, type: 'puzzles.turn' })
+    alice.send({
+      board: 0,
+      move: { at: { column: 6, row: 6, turns: 0 }, piece: 0 },
+      roundId,
+      type: 'puzzles.place'
+    })
+
+    await waitFor(() => errorsIn(alice).length >= 2, 'the refusals')
+
+    expect(errorsIn(alice).map(({ code }) => code)).toEqual([
+      'illegal_move',
+      'illegal_move'
+    ])
+    expect(tilingOf(playerView(alice))?.you?.board).toEqual(dealt)
+  })
+
+  it('[puzzles] pays a tiling board in hand by the pieces laid where they go', async () => {
+    const { host, roundId, seatAt } = await openPuzzles(['Alice'], TILING_GAME)
+    const alice = seatAt(0)
+    const board = tilingOf(playerView(alice))?.you?.board ?? null
+    const [first] = (board === null ? null : shortestTilingWay(board)) ?? []
+
+    if (first !== undefined) {
+      alice.send({ board: 0, move: first, roundId, type: 'puzzles.place' })
+    }
+
+    await sleep(50)
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const verdict = hostView(host)?.round?.awards[0]?.verdict
+
+    expect(verdict).toEqual({
+      cleared: 0,
+      covered: 1 / TILING_LAYOUTS.easy.pieces,
+      kind: 'boards'
+    })
+    expect(tilingOf(hostView(host))?.replay?.way.length).toBe(
+      TILING_LAYOUTS.hard.pieces
+    )
   })
 })

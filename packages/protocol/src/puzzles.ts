@@ -3,13 +3,14 @@ import { z } from 'zod'
 import { playerIdSchema } from './identifiers'
 import { pipesBoardSchema, pipesMoveSchema } from './pipes'
 import { slidingBoardSchema, slidingMoveSchema } from './sliding-blocks'
+import { tilingBoardSchema, tilingMoveSchema } from './tiling'
 
 /**
  * What the puzzles game deals, one puzzle a round. Each brings its board and
  * its move in a module of its own; what they share is the round below, one
  * arm a puzzle, and `PuzzleRules` in core.
  */
-export const puzzleKinds = ['slidingBlocks', 'pipes'] as const
+export const puzzleKinds = ['slidingBlocks', 'pipes', 'tiling'] as const
 
 export const puzzleKindSchema = z.enum(puzzleKinds)
 
@@ -123,6 +124,11 @@ export const puzzlesRoundContentSchema = z.discriminatedUnion('puzzle', [
     board: pipesBoardSchema,
     move: pipesMoveSchema,
     puzzle: 'pipes'
+  }),
+  puzzleRoundOf({
+    board: tilingBoardSchema,
+    move: tilingMoveSchema,
+    puzzle: 'tiling'
   })
 ])
 

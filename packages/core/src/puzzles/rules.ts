@@ -1,5 +1,6 @@
 import type { PipesBoard, PipesMove } from '@melee/protocol/pipes'
 import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
+import type { TilingBoard, TilingMove } from '@melee/protocol/tiling'
 
 import { isPipesSolved, turned } from './pipes/board'
 import { dealPipesBoard } from './pipes/deal'
@@ -8,6 +9,14 @@ import type { PuzzleRules } from './puzzle-rules'
 import { isSolved, slid } from './sliding-blocks/board'
 import { dealSlidingBoard } from './sliding-blocks/deal'
 import { reachOf, shortestWay } from './sliding-blocks/solver'
+import { isTilingSolved, tilingMoved } from './tiling/board'
+import { dealTilingBoard } from './tiling/deal'
+import {
+  shortestTilingWay,
+  TILING_MOST_SOLUTIONS,
+  tilingMovesTo,
+  tilingSolutionsOf
+} from './tiling/solver'
 
 export const SLIDING_BLOCKS_RULES: PuzzleRules<SlidingBoard, SlidingMove> = {
   deal: (difficulty) => dealSlidingBoard({ difficulty }),
@@ -32,4 +41,19 @@ export const PIPES_RULES: PuzzleRules<PipesBoard, PipesMove> = {
   isSolved: isPipesSolved,
   moved: turned,
   shortestWay: shortestPipesWay
+}
+
+export const TILING_RULES: PuzzleRules<TilingBoard, TilingMove> = {
+  deal: (difficulty) => dealTilingBoard({ difficulty }),
+  distanceFrom: (dealt) => {
+    const solutions = tilingSolutionsOf({
+      board: dealt,
+      most: TILING_MOST_SOLUTIONS
+    })
+
+    return (board) => tilingMovesTo({ board, solutions })
+  },
+  isSolved: isTilingSolved,
+  moved: tilingMoved,
+  shortestWay: shortestTilingWay
 }
