@@ -900,6 +900,9 @@ one part.
 
 ### Internal
 
+- **The pre-push hook runs no test, and `/speed` lands a hotfix.** The hook
+  keeps lint, spell and typecheck; the tests are `pnpm validate`'s before an
+  ordinary push and CI's after. `/speed` skips validate and e2e.
 - `[Game]` **A hidden design comparison at `/design/`.** The current screens
   beside the two neo-brutalist palettes, A and B, screen by screen, each
   proposal opening as a live page: a static folder in `public/`, linked from

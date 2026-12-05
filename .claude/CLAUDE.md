@@ -99,7 +99,8 @@ and `pnpm test:e2e` runs three Playwright journeys on ports of their own.
 **Before a push: `pnpm validate`** — lint, spell, build, typecheck, tests with
 coverage — **plus only the e2e specs the change touches**
 (`pnpm test:e2e <spec>`, or `--grep`), and no e2e at all when nothing can show
-on a screen. **Markdown alone is pushed as it is**: lint and spell are all a
+on a screen. **`/speed` is the exception Adrien calls for a hotfix**: no
+validate, no e2e. **Markdown alone is pushed as it is**: lint and spell are all a
 document can break, and the pre-push hook runs both. The whole e2e suite is CI's (`.github/workflows/ci.yaml`, seven
 shards gating staging): **nobody waits for it**. Push and move on; the next
 session, or the next step, opens by reading that run (`gh run view`) and fixes
