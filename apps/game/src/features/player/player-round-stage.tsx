@@ -584,6 +584,26 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
     )
   }
 
+  // The count-in is the board standing still under the countdown, one tree
+  // with the round, so the line starts where the seat was looking.
+  if (
+    (view.phase === 'playing' || view.phase === 'countdown') &&
+    view.round?.content.kind === 'trails'
+  ) {
+    return (
+      <TrailsSeat
+        clock={clock}
+        countsInTo={
+          view.phase === 'countdown' ? (view.round.startsAt ?? null) : null
+        }
+        onTurn={onTurn}
+        players={view.players}
+        round={view.round}
+        youId={view.youId}
+      />
+    )
+  }
+
   if (view.phase === 'playing' && view.round !== null) {
     const round = view.round
 
@@ -615,18 +635,6 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
         <PairsSeat
           clock={clock}
           onFlip={onFlip}
-          players={view.players}
-          round={round}
-          youId={view.youId}
-        />
-      )
-    }
-
-    if (round.content.kind === 'trails') {
-      return (
-        <TrailsSeat
-          clock={clock}
-          onTurn={onTurn}
           players={view.players}
           round={round}
           youId={view.youId}
@@ -1014,7 +1022,12 @@ const WatchedDuel: React.FC<{
 
   if (scaleContent(round) !== null) {
     return (
-      <ScaleTable players={view.players} round={round} youId={view.youId} />
+      <ScaleTable
+        players={view.players}
+        round={round}
+        roundClock={null}
+        youId={view.youId}
+      />
     )
   }
 
@@ -1033,6 +1046,7 @@ const WatchedDuel: React.FC<{
     return (
       <TrailsTable
         clock={clock}
+        countsInTo={null}
         players={view.players}
         round={round}
         youId={view.youId}
@@ -1042,7 +1056,12 @@ const WatchedDuel: React.FC<{
 
   if (puzzlesContent(round) !== null) {
     return (
-      <PuzzlesTable players={view.players} round={round} youId={view.youId} />
+      <PuzzlesTable
+        players={view.players}
+        round={round}
+        roundClock={null}
+        youId={view.youId}
+      />
     )
   }
 

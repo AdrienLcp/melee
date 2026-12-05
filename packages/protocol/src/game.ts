@@ -117,7 +117,12 @@ export const shelvedGames = [
   'makenumber',
   'thinkalike',
   'fiveclues',
-  'lights'
+  'lights',
+  'rush',
+  'puzzles',
+  'scale',
+  'trails',
+  'pairsbrawl'
 ] as const satisfies readonly GameKind[]
 
 export const shelvedGameSchema = z.enum(shelvedGames)
@@ -131,13 +136,7 @@ export const shelvedGameSchema = z.enum(shelvedGames)
  * Promoting one is one commit: out of here, into `shelvedGames`. One that did
  * not work is deleted. When this is empty the trial line-up stays hidden.
  */
-export const trialGames = [
-  'rush',
-  'puzzles',
-  'scale',
-  'trails',
-  'pairsbrawl'
-] as const satisfies readonly GameKind[]
+export const trialGames = [] as const satisfies readonly GameKind[]
 
 /**
  * What the create-room request may name: the shelf, and the games on trial,

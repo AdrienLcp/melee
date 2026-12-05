@@ -139,11 +139,11 @@ export const turnCellsOf = ({
   return { left: beside(-1), right: beside(1) }
 }
 
-/** Seconds a line lasted, said with one decimal: a line out on move nine lasted eight moves. */
-export const trailsSecondsOf = ({
+/** How long a line lasted: a line out on move nine lasted eight moves. */
+export const trailsLastedMs = ({
   moves,
   stepMs
 }: {
   moves: number
   stepMs: number
-}): number => Math.round((moves * stepMs) / 100) / 10
+}): number => moves * stepMs

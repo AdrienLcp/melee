@@ -2,8 +2,6 @@ import type React from 'react'
 import { useRef } from 'react'
 
 import type { PlayerId } from '@melee/protocol/identifiers'
-import type { LinksBoard as LinksBoardShape } from '@melee/protocol/links'
-import type { OneStrokeBoard as OneStrokeBoardShape } from '@melee/protocol/one-stroke'
 import type { PipesBoard as PipesBoardShape } from '@melee/protocol/pipes'
 import {
   PUZZLE_BOARD_COUNT,
@@ -17,8 +15,6 @@ import type { TilingBoard as TilingBoardShape } from '@melee/protocol/tiling'
 
 import { PuzzleSteps } from '@/features/player/puzzle-steps'
 import { puzzlesContent } from '@/helpers/round-content'
-import { LinksBoard } from '@/presentation/components/links-board'
-import { OneStrokeBoard } from '@/presentation/components/one-stroke-board'
 import { Pawn } from '@/presentation/components/pawn'
 import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
@@ -31,8 +27,6 @@ import './puzzles-table.sass'
 
 /** A puzzle's rule as the room reads it, the whole table at once. */
 const TABLE_RULE_KEYS = {
-  links: 'puzzles.tableRules.links',
-  oneStroke: 'puzzles.tableRules.oneStroke',
   pipes: 'puzzles.tableRules.pipes',
   slidingBlocks: 'puzzles.tableRules.slidingBlocks',
   slidingTiles: 'puzzles.tableRules.slidingTiles',
@@ -41,8 +35,6 @@ const TABLE_RULE_KEYS = {
 
 type DuelBoard = {
   board:
-    | { board: LinksBoardShape; puzzle: 'links' }
-    | { board: OneStrokeBoardShape; puzzle: 'oneStroke' }
     | { board: PipesBoardShape; puzzle: 'pipes' }
     | { board: SlidingBoardShape; puzzle: 'slidingBlocks' }
     | { board: SlidingTilesBoardShape; puzzle: 'slidingTiles' }
@@ -63,24 +55,6 @@ const duelBoardsOf = (content: PuzzlesRoundContent): DuelBoard[] | null => {
   }
 
   if (content.puzzle === 'tiling') {
-    return (
-      content.duelBoards?.map(({ board, playerId }) => ({
-        board: board === null ? null : { board, puzzle: content.puzzle },
-        playerId
-      })) ?? null
-    )
-  }
-
-  if (content.puzzle === 'links') {
-    return (
-      content.duelBoards?.map(({ board, playerId }) => ({
-        board: board === null ? null : { board, puzzle: content.puzzle },
-        playerId
-      })) ?? null
-    )
-  }
-
-  if (content.puzzle === 'oneStroke') {
     return (
       content.duelBoards?.map(({ board, playerId }) => ({
         board: board === null ? null : { board, puzzle: content.puzzle },
@@ -119,6 +93,8 @@ const columnsOf = (seats: number): number => {
 
 type PuzzlesTableProps = {
   players: readonly PublicPlayer[]
+  /** The round's clock, drawn over the rule so the room sees the boards run out. */
+  roundClock: React.ReactNode
   round: RoundView
   /** The seat this screen plays for, underlined; `null` on a wall. */
   youId: PlayerId | null
@@ -135,6 +111,7 @@ type PuzzlesTableProps = {
 export const PuzzlesTable: React.FC<PuzzlesTableProps> = ({
   players,
   round,
+  roundClock,
   youId
 }) => {
   const translate = useTranslate()
@@ -170,7 +147,10 @@ export const PuzzlesTable: React.FC<PuzzlesTableProps> = ({
         className='puzzles-table'
         data-duel
       >
-        <p className='rule'>{translate(TABLE_RULE_KEYS[content.puzzle])}</p>
+        <header className='table-head'>
+          {roundClock}
+          <p className='rule'>{translate(TABLE_RULE_KEYS[content.puzzle])}</p>
+        </header>
         <div className='duel'>
           {duellists.map(({ board, playerId }) => {
             const seat = seats.find((each) => each.playerId === playerId)
@@ -188,12 +168,6 @@ export const PuzzlesTable: React.FC<PuzzlesTableProps> = ({
                 <div className='duel-board'>
                   {board?.puzzle === 'pipes' && (
                     <PipesBoard aria-label={label} board={board.board} />
-                  )}
-                  {board?.puzzle === 'links' && (
-                    <LinksBoard aria-label={label} board={board.board} />
-                  )}
-                  {board?.puzzle === 'oneStroke' && (
-                    <OneStrokeBoard aria-label={label} board={board.board} />
                   )}
                   {board?.puzzle === 'tiling' && (
                     <TilingBoard aria-label={label} board={board.board} />
@@ -224,7 +198,10 @@ export const PuzzlesTable: React.FC<PuzzlesTableProps> = ({
         '--rows': Math.max(1, Math.ceil(seats.length / columns))
       }}
     >
-      <p className='rule'>{translate(TABLE_RULE_KEYS[content.puzzle])}</p>
+      <header className='table-head'>
+        {roundClock}
+        <p className='rule'>{translate(TABLE_RULE_KEYS[content.puzzle])}</p>
+      </header>
       <ol className='race' ref={list}>
         {seats.map(({ cleared, player, playerId, seat }) => (
           <li

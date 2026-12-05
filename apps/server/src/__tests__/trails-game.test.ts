@@ -44,6 +44,7 @@ const STEP_MS = 60
 
 vi.mock('@melee/core/trails/trails-board', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@melee/core/trails/trails-board')>()),
+  TRAILS_LEAD_IN_MS: 0,
   TRAILS_STEP_MS: 60
 }))
 

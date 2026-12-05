@@ -30,7 +30,6 @@ import type {
   RoundId,
   SessionId
 } from '@melee/protocol/identifiers'
-import type { LinksBoard, LinksMove } from '@melee/protocol/links'
 import type { LocalizedText } from '@melee/protocol/locale'
 import type { Calculation, CalculationStep } from '@melee/protocol/make-number'
 import type {
@@ -39,7 +38,6 @@ import type {
   SentMove
 } from '@melee/protocol/matchsticks'
 import type { MostLikelyLabels } from '@melee/protocol/most-likely'
-import type { OneStrokeBoard, OneStrokeMove } from '@melee/protocol/one-stroke'
 import type { PairsWave } from '@melee/protocol/pairs-brawl'
 import type {
   PetitBacCategory,
@@ -439,8 +437,8 @@ export type PuzzlesRound<TPuzzle extends PuzzleKind, TBoard, TMove> = {
   boards: (DealtPuzzleBoard<TBoard> | null)[]
   kind: 'puzzles'
   puzzle: TPuzzle
-  /** The last board as dealt and its shortest way, worked out as the round closes for the reveal to replay. */
-  replay: { board: TBoard; way: TMove[] } | null
+  /** Each board as dealt and its shortest way, worked out as the round closes for the reveal to replay; empty before. */
+  replays: ({ board: TBoard; way: TMove[] } | null)[]
   /** Each seat that has moved; a seat absent here is on the easy board as dealt. */
   seats: Map<PlayerId, PuzzleRace<TBoard>>
 }
@@ -794,8 +792,6 @@ export type Round = {
     | PuzzlesRound<'slidingBlocks', SlidingBoard, SlidingMove>
     | PuzzlesRound<'pipes', PipesBoard, PipesMove>
     | PuzzlesRound<'tiling', TilingBoard, TilingMove>
-    | PuzzlesRound<'oneStroke', OneStrokeBoard, OneStrokeMove>
-    | PuzzlesRound<'links', LinksBoard, LinksMove>
     | PuzzlesRound<'slidingTiles', SlidingTilesBoard, SlidingTilesMove>
   /**
    * How long the open phase runs, stamped as the round opens so a host moving

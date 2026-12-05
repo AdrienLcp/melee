@@ -1522,7 +1522,6 @@ export const EN_DICTIONARY = defineDictionary({
       warning:
         '{seats:number} in the room: {cap:number} at most a round, everyone in turn.'
     },
-    seconds: '{seconds:number}s',
     seeResults: 'See the results',
     setup: {
       group: {
@@ -2262,6 +2261,19 @@ export const EN_DICTIONARY = defineDictionary({
       won: 'Card {index:number}, {picture}, found by {name}'
     },
     cleared: 'All found',
+    home: {
+      description:
+        'One board of face-down cards, the same on every screen, and everyone turns them over at once. Two matching cards, and the pair is yours. A card turned over shows to the whole table for a moment: keep an eye on what the others uncover. Past eight players, the table plays in waves, a round each.',
+      rules: {
+        first: 'The same board of face-down cards shows on every screen.',
+        points:
+          'Everyone is paid by their pairs: 100 points for whoever found the most, half as much for finding half as many.',
+        second:
+          'Everyone turns cards over at once, and each card turned over shows to the whole table for a moment.',
+        third:
+          'Two matching cards turned by the same player win them the pair. The round ends when every pair is taken.'
+      }
+    },
     left: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} pair to find', other: '{?} pairs to find' } }
     }),
@@ -2289,6 +2301,7 @@ export const EN_DICTIONARY = defineDictionary({
       tree: 'fir tree',
       umbrella: 'umbrella'
     },
+    play: 'Play Pairs',
     rule: 'Turn over two cards: if they match, the pair is yours. Everyone plays at once.',
     scoring:
       'Everyone is paid by their pairs: 100 points for whoever found the most, half as much for finding half as many.',
@@ -2303,6 +2316,7 @@ export const EN_DICTIONARY = defineDictionary({
       pair: 'One more pair: it is yours!',
       won: 'Already found by {name}'
     },
+    tagline: 'One deck of cards, everyone at once.',
     watching: 'Your table plays another round: watch the board.',
     wave: 'Table {index:number} of {count:number}'
   },
@@ -2602,20 +2616,27 @@ export const EN_DICTIONARY = defineDictionary({
     duration: 'Time for the three boards',
     finishedSeats:
       '{count:number} of {total:number} have finished. The bell rings for the others.',
+    home: {
+      description:
+        'Everyone gets the same three puzzles on their own screen, easy to hard: bricks to slide, pipes to turn, pieces to fit, a flag to put back in order. One minute to get as far as you can. The big screen shows where everyone stands, and the end replays the board the table got stuck on.',
+      rules: {
+        first:
+          'Three boards of the same puzzle open one after another on every screen, easy to hard.',
+        points:
+          'The three boards pay 20, 30 and 50 points. The one in hand at the bell pays for the way covered: nothing is lost by not finishing.',
+        second:
+          'Everyone solves their own, and moves on as soon as one is done.',
+        third:
+          'When time is up, the board the table got stuck on is replayed move by move.'
+      }
+    },
     kinds: {
       label: 'Which puzzles',
-      links: 'Links',
-      oneStroke: 'One stroke',
       pipes: 'Pipes',
       slidingBlocks: 'Bricks',
       slidingTiles: 'Sliding tiles',
       tiling: 'Pieces'
     },
-    linksDot: 'Dot {number:number}, row {row:number}, column {column:number}',
-    linksDotHeld:
-      'Dot {number:number}, drawing: the arrows go on, Enter finishes',
-    linksDotJoined:
-      'Dot {number:number}, joined, row {row:number}, column {column:number}',
     markedBrick: 'Red brick, row {row:number}, column {column:number}',
     moves: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} move', other: '{?} moves' } }
@@ -2625,18 +2646,14 @@ export const EN_DICTIONARY = defineDictionary({
       '20, 30 and 50 points at most. The board in hand at the bell counts for the way covered.',
     pipeJoined: 'Full pipe, row {row:number}, column {column:number}',
     pipeLoose: 'Empty pipe, row {row:number}, column {column:number}',
+    play: 'Play Puzzles',
     replayCount: 'Move {step:number} of {total:number}',
-    replayPairCount: 'Pair {step:number} of {total:number}',
     replayPieceCount: 'Piece {step:number} of {total:number}',
     replayTileCount: 'Pipe {step:number} of {total:number}',
     replayTitle: 'Board {number:number}, the shortest way',
     restart: 'Start this board again',
     rowBrick: 'Lying brick, row {row:number}, column {column:number}',
     rules: {
-      links:
-        'Join the two dots of each number: slide from one to the other without crossing another path, until every cell is filled.',
-      oneStroke:
-        'Go over every grey line without going over one twice: slide from dot to dot. Go back to rub out.',
       pipes:
         'Press a pipe to turn it, until the water from the red disc fills them all.',
       slidingBlocks:
@@ -2654,14 +2671,7 @@ export const EN_DICTIONARY = defineDictionary({
       later: 'Board {number:number} to come',
       now: 'Board {number:number} in hand'
     },
-    strokeDot: 'Dot, row {row:number}, column {column:number}',
-    strokeDotPen: 'The pen, row {row:number}, column {column:number}',
-    strokeDotSpent: 'Finished dot, row {row:number}, column {column:number}',
     tableRules: {
-      links:
-        'Three boards, each on its own screen: join the pairs without crossing, filling every cell.',
-      oneStroke:
-        'Three boards, each on its own screen: draw the figure in one stroke.',
       pipes:
         'Three boards, each on its own screen: turn the pipes until the water fills them all.',
       slidingBlocks:
@@ -2671,6 +2681,7 @@ export const EN_DICTIONARY = defineDictionary({
       tiling:
         'Three boards, each on its own screen: fill the shape with every piece.'
     },
+    tagline: 'Three puzzles, one minute. Get as far as you can.',
     tilesModel: 'The model',
     tilesModelAlt: 'The flag to put back together',
     tilesPiece:
@@ -2903,6 +2914,13 @@ export const EN_DICTIONARY = defineDictionary({
       }),
       seconds: '{seconds:number}'
     },
+    duration: {
+      minutes: '{minutes:number} min',
+      minutesSeconds: '{minutes:number} min {seconds:number} s',
+      seconds: defineTranslation('{seconds:number} s', {
+        number: { seconds: { maximumFractionDigits: 1 } }
+      })
+    },
     /** One entry of an evening's line-up nothing else tells from another of its game. */
     entryNumbered: '{name} {number:number}',
     /** The ruled heading over the board that ends the game. */
@@ -2945,11 +2963,6 @@ export const EN_DICTIONARY = defineDictionary({
      * paid — your own result, its podium, who found it.
      */
     thisRound: 'This round',
-    took: defineTranslation('{seconds:number} s', {
-      number: {
-        seconds: { maximumFractionDigits: 1, minimumFractionDigits: 1 }
-      }
-    }),
     /** A seat that never sent, paid on what its screen held as the round closed. */
     unsent: 'Never sent: taken as your screen held it.',
     unsentSeats:
@@ -2961,6 +2974,19 @@ export const EN_DICTIONARY = defineDictionary({
     burstNote:
       'It burst at {points:number}. Everyone keeps what they took; whoever was still in, nothing.',
     burstWhy: 'You were still in: nothing this round.',
+    home: {
+      description:
+        'A pot climbs on every screen, and everyone presses whenever they like to take it: the take is worth what it held at that moment. Waiting pays more, but the pot bursts in the end, and whoever is still in walks away with nothing, like the last one left. The big screen shows who got out, and when.',
+      rules: {
+        first: 'A pot climbs on every screen.',
+        points:
+          'Your take is worth what the pot held when you pressed, up to 100 points. Still in when it bursts, or the last one left: nothing.',
+        second:
+          'Everyone presses whenever they like to take it, and leaves with what it is worth at that moment.',
+        third:
+          'It bursts in the end: whoever is still in gets nothing, and so does the last one left.'
+      }
+    },
     inAtBurst: 'still in when it burst',
     lastIn: 'Last one in',
     lastInRow: 'last one in',
@@ -2970,6 +2996,7 @@ export const EN_DICTIONARY = defineDictionary({
     nobodyYet: 'Nobody has taken yet.',
     notYet: 'About to climb…',
     once: 'Only once: then you watch.',
+    play: 'Play The rush',
     pot: 'Pot: {points:number} points',
     potBurst: 'Pot burst at {points:number} points',
     rule: 'The pot is climbing: press to take it before it bursts. The last one left in gets nothing.',
@@ -2979,6 +3006,7 @@ export const EN_DICTIONARY = defineDictionary({
     seatsIn: '{count:number} in out of {total:number}',
     stillIn: 'Still in',
     stillInCount: '{count:number} still in out of {total:number}',
+    tagline: 'The pot is climbing. Take it before it bursts.',
     take: 'Take it',
     taken: 'Took it',
     took: 'You took',
@@ -2998,11 +3026,25 @@ export const EN_DICTIONARY = defineDictionary({
     answered: 'locked in',
     centimetres: '{size} cm',
     hint: 'Drag the handle up or down, pinch the drawing, or use the up and down arrow keys.',
+    home: {
+      description:
+        'Two silhouettes side by side on every screen, an animal, a landmark, an object, and one of them is the wrong size. Everyone stretches or shrinks it with a finger until it stands at its true size beside the other. The reveal draws the true height and sets every try against it: the closer you are, the more you score.',
+      rules: {
+        first:
+          'Two drawings show side by side on every screen, one of them the wrong size.',
+        points:
+          'Spot on, within 3%, scores 100 points, then less and less down to nothing at twice or half the size.',
+        second:
+          'Everyone resizes it with a finger until it looks to scale beside the other.',
+        third: 'The answer draws the true size and sets every try beside it.'
+      }
+    },
     metres: '{size} m',
     millimetres: '{size} mm',
     name: 'To scale',
     noSize: 'No size sent',
     notToScale: 'Not to scale',
+    play: 'Play To scale',
     prompt: 'at its true size beside: {reference}',
     roundDuration: 'Time to resize',
     rule: 'Give the drawing its true size beside the other one: the closer you get, the more you score.',
@@ -3015,6 +3057,7 @@ export const EN_DICTIONARY = defineDictionary({
     sizeLabel: 'Size: {name}',
     spotOn: 'Within {percent:number}%',
     tableRule: 'Everyone gives the drawing its true size on their own screen.',
+    tagline: 'Two drawings, one true size.',
     tooBig: '{percent:number}% too big',
     tooSmall: '{percent:number}% too small',
     truth: '{name}: {size}',
@@ -3414,17 +3457,32 @@ export const EN_DICTIONARY = defineDictionary({
       trail: 'Hit'
     },
     hint: 'The left and right arrow keys turn too.',
-    lasted: '{seconds} s',
+    home: {
+      description:
+        'Every player steers a line that moves on its own across one shared board, leaving a trail behind it. Two buttons, left and right, to dodge the edges, the other trails and your own: the last one on the track wins. Past eight players, the table plays in waves, a round each.',
+      rules: {
+        first:
+          'Every line appears on the board, still while the countdown runs, then moves on its own.',
+        points:
+          'Everyone is paid by how long they lasted: 100 points for the last one on the track, half as much for lasting half as long.',
+        second:
+          'Two buttons turn it left or right: dodge the edges and every trail, your own included.',
+        third:
+          'Touching anything takes the line out. The last one on the track wins the round.'
+      }
+    },
     left: 'Left',
     name: 'Trails',
     onTrack: 'on the track',
     onTrackCount: '{count:number} on the track',
     outTitle: 'Your line has stopped',
+    play: 'Play Trails',
     right: 'Right',
     rule: 'Your line moves on its own. Turn left or right to touch neither a line nor the edge: the last one on the track wins.',
     scoring:
       'Everyone is paid by how long they lasted: 100 points for the last one on the track, half as much for lasting half as long.',
     tableRule: 'Everyone steers their line on their own screen.',
+    tagline: 'Your line keeps moving. Touch nothing.',
     turnLeft: 'Turn left',
     turnRight: 'Turn right',
     watching: 'Your wave plays another round: watch the race.',
@@ -3432,7 +3490,7 @@ export const EN_DICTIONARY = defineDictionary({
     waves:
       '{seats:number} in the room: eight lines at most a round, everyone in turn.',
     winner: 'Last on the track',
-    youLasted: 'You lasted {seconds} s'
+    youLasted: 'You lasted {duration}'
   },
   wall: {
     arriving: 'The table is on its way…',

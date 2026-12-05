@@ -13,14 +13,20 @@
     min-height: 0
     width: 100%
 
-    > .rule
-      @include typography.caption-strong
+    // The round's clock, then the rule.
+    > .table-head
+      display: grid
+      gap: var(--space-xs)
+      min-width: 0
 
-      color: var(--board-muted)
-      font-size: clamp(var(--text-s), 2.6cqh, var(--text-xl))
-      margin: 0
-      text-align: center
-      text-wrap: balance
+      > .rule
+        @include typography.caption-strong
+
+        color: var(--board-muted)
+        font-size: clamp(var(--text-s), 2.6cqh, var(--text-xl))
+        margin: 0
+        text-align: center
+        text-wrap: balance
 
     // A row is about 2.5 of the race's ems tall and fourteen wide.
     > .race
@@ -141,10 +147,6 @@
         --sliding-cell: min(100cqi / 6.9, 100cqb / 6.8)
       .pipes-board
         --pipes-cell: min(100cqi / (var(--size) + 0.6), 100cqb / (var(--size) + 0.6))
-      .one-stroke-board
-        --one-stroke-cell: min(100cqi / (var(--size) + 0.6), 100cqb / (var(--size) + 0.6))
-      .links-board
-        --links-cell: min(100cqi / (var(--size) + 0.5), 100cqb / (var(--size) + 0.5))
       .sliding-tiles-board
         --sliding-tiles-cell: min(100cqi / 3.35, (100cqb - 3.6rem) / 2.6)
       .tiling-board

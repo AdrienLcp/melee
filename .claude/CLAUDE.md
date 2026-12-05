@@ -54,7 +54,14 @@ every screen, the earlier the clue a seat names it on the
 more it pays, and **Lumières** — a format of Reflex with a kind of its own —
 lights one cell at a time on a board of nine
 that every screen chases for twenty seconds, a trap beside it freezing the
-board for a second, the wall racing one bar a seat.
+board for a second, the wall racing one bar a seat. **La ruée** climbs a pot
+on every screen that each seat takes with one press, nothing for whoever is
+still in when it bursts nor for the last one left, **Casse-tête** deals the
+same three puzzle boards to every screen, easy to hard, a minute to get as
+far as each can, **À l'échelle** has every seat resize a silhouette until it
+stands to scale beside another, **Sillages** steers one line a seat across
+a shared board that the last line on wins, and **Paires** lays one board of
+face-down cards that every seat turns at once, a pair to whoever turns it.
 
 A phone is the common case, not the contract: the room code is displayed to be
 read aloud and typed, so a laptop in the same room joins the same way. Nothing
@@ -424,7 +431,7 @@ are the reasons.
 
 ## The blind test is the first game, not the product
 
-Twenty-two games — twenty cards, a format being a game without one — share the room, the QR code and every screen, and the rule that got
+Twenty-seven games — twenty-five cards, a format being a game without one — share the room, the QR code and every screen, and the rule that got
 them there has not changed: **do not weld a seam shut, and do not invent a
 shared shape before there is a second case to measure it against.** **Read
 [`docs/game-catalogue.md`](../docs/game-catalogue.md) before generalising

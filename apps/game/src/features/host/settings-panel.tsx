@@ -172,8 +172,6 @@ const asMatchsticksGoal = (
   matchsticksGoals.find((goal) => goal === value)
 
 const PUZZLE_KIND_KEYS = {
-  links: 'puzzles.kinds.links',
-  oneStroke: 'puzzles.kinds.oneStroke',
   pipes: 'puzzles.kinds.pipes',
   slidingBlocks: 'puzzles.kinds.slidingBlocks',
   slidingTiles: 'puzzles.kinds.slidingTiles',
@@ -183,8 +181,8 @@ const PUZZLE_KIND_KEYS = {
 const asPuzzleKind = (value: string | number): PuzzleKind | undefined =>
   puzzleKinds.find((puzzle) => puzzle === value)
 
-/** One minute keeps the fast busy on the easy board; five let everyone reach the hard one. */
-const PUZZLES_ROUND_MS = [60_000, 120_000, 180_000, 300_000] as const
+/** Thirty seconds is the sprint, a minute the default, five let everyone reach the hard board. */
+const PUZZLES_ROUND_MS = [30_000, 60_000, 120_000, 180_000, 300_000] as const
 
 const ANSWER_WINDOWS_MS = [5_000, 10_000, 20_000, NO_LIMIT] as const
 

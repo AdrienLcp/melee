@@ -19,14 +19,20 @@
       grid-template-columns: minmax(0, 1fr)
       grid-template-rows: auto minmax(0, 1fr) auto
 
-    > .rule
-      @include typography.caption-strong
-
-      color: var(--board-muted)
-      font-size: clamp(var(--text-s), 2.6cqh, var(--text-xl))
+    // The round's clock, then the rule.
+    > .table-head
+      display: grid
+      gap: var(--space-xs)
       grid-area: rule
-      text-align: center
-      text-wrap: balance
+      min-width: 0
+
+      > .rule
+        @include typography.caption-strong
+
+        color: var(--board-muted)
+        font-size: clamp(var(--text-s), 2.6cqh, var(--text-xl))
+        text-align: center
+        text-wrap: balance
 
     > .pair
       display: grid

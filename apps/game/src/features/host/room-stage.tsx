@@ -23,6 +23,7 @@ import { LightsBoard } from '@/features/player/lights-board'
 import { PairsSeat } from '@/features/player/pairs-seat'
 import { PetitBacSheet, PetitBacVote } from '@/features/player/petit-bac-sheet'
 import { PuzzlesSeat } from '@/features/player/puzzles-seat'
+import { RoundClock } from '@/features/player/round-clock'
 import { RushSeat } from '@/features/player/rush-seat'
 import { ScaleSeat } from '@/features/player/scale-seat'
 import { TrailsSeat } from '@/features/player/trails-seat'
@@ -173,6 +174,43 @@ const PhaseStage: React.FC<RoomStageProps> = ({
     isSeated &&
     seatPlaysRound({ duel: round?.duel ?? null, seatId: view.youId })
 
+  // A seated console steers its own line on the board everyone sees; the room
+  // watches it on the wall, or on this screen when it is the only one. The
+  // count-in is the same board standing still under the countdown, one tree
+  // with the round, so the lines start where the room was looking.
+  const trailsCountsInTo =
+    view.phase === 'countdown' ? (round?.startsAt ?? null) : null
+
+  if (
+    (view.phase === 'playing' || trailsCountsInTo !== null) &&
+    round?.content.kind === 'trails'
+  ) {
+    return (
+      <div className='stage solo trails-stage'>
+        {youId !== null && playsThisRound ? (
+          <TrailsSeat
+            clock={clock}
+            countsInTo={trailsCountsInTo}
+            onTurn={(turn) =>
+              controls?.send({ ...turn, type: 'trails.turn' }) ?? false
+            }
+            players={view.players}
+            round={round}
+            youId={youId}
+          />
+        ) : (
+          <TrailsTable
+            clock={clock}
+            countsInTo={trailsCountsInTo}
+            players={view.players}
+            round={round}
+            youId={youId}
+          />
+        )}
+      </div>
+    )
+  }
+
   // The count is said before it starts, so the room has read the target by
   // the time the countdown lands rather than reading it while counting.
   const counting = innerclockContent(round)
@@ -291,33 +329,6 @@ const PhaseStage: React.FC<RoomStageProps> = ({
     )
   }
 
-  // A seated console steers its own line on the board everyone sees; the room
-  // watches it on the wall, or on this screen when it is the only one.
-  if (view.phase === 'playing' && round?.content.kind === 'trails') {
-    return (
-      <div className='stage solo trails-stage'>
-        {youId !== null && playsThisRound ? (
-          <TrailsSeat
-            clock={clock}
-            onTurn={(turn) =>
-              controls?.send({ ...turn, type: 'trails.turn' }) ?? false
-            }
-            players={view.players}
-            round={round}
-            youId={youId}
-          />
-        ) : (
-          <TrailsTable
-            clock={clock}
-            players={view.players}
-            round={round}
-            youId={youId}
-          />
-        )}
-      </div>
-    )
-  }
-
   // A seated console plays its own boards; the room watches which board each
   // seat is on, on the wall or on this screen when it is the only one.
   if (view.phase === 'playing' && round?.content.kind === 'puzzles') {
@@ -331,7 +342,12 @@ const PhaseStage: React.FC<RoomStageProps> = ({
             view={view}
           />
         ) : (
-          <PuzzlesTable players={view.players} round={round} youId={youId} />
+          <PuzzlesTable
+            players={view.players}
+            round={round}
+            roundClock={<RoundClock clock={clock} view={view} />}
+            youId={youId}
+          />
         )}
       </div>
     )
@@ -365,7 +381,12 @@ const PhaseStage: React.FC<RoomStageProps> = ({
             youId={youId}
           />
         ) : (
-          <ScaleTable players={view.players} round={round} youId={youId} />
+          <ScaleTable
+            players={view.players}
+            round={round}
+            roundClock={<RoundClock clock={clock} view={view} />}
+            youId={youId}
+          />
         )}
       </div>
     )

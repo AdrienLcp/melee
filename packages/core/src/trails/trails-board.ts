@@ -1,13 +1,22 @@
 import { TRAILS_WAVE_SIZE, type TrailsDirection } from '@melee/protocol/trails'
 
 /**
- * How long one step lasts. The mock-ups' 180 ms slowed for the grandparents:
- * a turn already waits a step between its press and the move it lands on.
+ * How long one step lasts. The mock-ups' 180 ms slowed twice: to 200 for the
+ * grandparents, then to 260 once the 05/12 trial found the board gone before
+ * anyone understood it. A turn already waits a step between its press and the
+ * move it lands on.
  */
-export const TRAILS_STEP_MS = 200
+export const TRAILS_STEP_MS = 260
+
+/**
+ * The least a trails round counts in, whatever the room's countdown: the
+ * board stands still over it, every line's head and colour drawn and the two
+ * turn buttons shown, so a seat finds its line before it moves.
+ */
+export const TRAILS_LEAD_IN_MS = 5_000
 
 /** Ninety seconds of board: lines still running then share the top. */
-export const TRAILS_MAX_STEPS = 450
+export const TRAILS_MAX_STEPS = 350
 
 /**
  * The board grows with the lines on it, so two are not lost on a field made

@@ -1,8 +1,6 @@
 import { z } from 'zod'
 
 import { playerIdSchema } from './identifiers'
-import { linksBoardSchema, linksMoveSchema } from './links'
-import { oneStrokeBoardSchema, oneStrokeMoveSchema } from './one-stroke'
 import { pipesBoardSchema, pipesMoveSchema } from './pipes'
 import { slidingBoardSchema, slidingMoveSchema } from './sliding-blocks'
 import {
@@ -20,8 +18,6 @@ export const puzzleKinds = [
   'slidingBlocks',
   'pipes',
   'tiling',
-  'oneStroke',
-  'links',
   'slidingTiles'
 ] as const
 
@@ -46,15 +42,15 @@ export const PUZZLE_BOARD_COUNT = 3
 export const PUZZLE_BOARD_SHARES = [0.2, 0.3, 0.5] as const
 
 /**
- * How long the boards stay open. One board takes a seat fifteen seconds and
- * another three minutes; three of them keep the fast busy and let everyone
- * clear one.
+ * How long the boards stay open. A minute by default: the easy board takes a
+ * newcomer a quarter of it, and a round longer than that bored the table on
+ * the 05/12 trial. Thirty seconds is the sprint, five minutes the slow table.
  */
-export const MIN_PUZZLES_ROUND_MS = 60_000
+export const MIN_PUZZLES_ROUND_MS = 30_000
 export const MAX_PUZZLES_ROUND_MS = 300_000
-export const DEFAULT_PUZZLES_ROUND_MS = 180_000
+export const DEFAULT_PUZZLES_ROUND_MS = 60_000
 
-/** Five rounds: each is three minutes of boards, so five make a quarter of an hour. */
+/** Five rounds: each a minute of boards and a reveal. */
 export const DEFAULT_PUZZLES_ROUND_COUNT = 5
 
 export const puzzlesRoundMsSchema = z
@@ -109,11 +105,14 @@ const puzzleRoundOf = <
     kind: z.literal('puzzles'),
     puzzle: z.literal(puzzle),
     /**
-     * The reveal's replay: the round's last board as it was dealt, and its
-     * shortest way to solved. `null` until the reveal — a board's way is its
-     * solution.
+     * The reveal's replay: a board as it was dealt, which of the three it is,
+     * and its shortest way to solved — the board the reader was stuck on, or
+     * the one the table was (`replayedBoardOf`). `null` until the reveal — a
+     * board's way is its solution.
      */
-    replay: z.object({ board, way: z.array(move) }).nullable(),
+    replay: z
+      .object({ at: puzzleBoardIndexSchema, board, way: z.array(move) })
+      .nullable(),
     /** Every seat the round opened on, a seat with nothing cleared included. */
     seats: z.array(puzzleSeatSchema),
     /**
@@ -142,16 +141,6 @@ export const puzzlesRoundContentSchema = z.discriminatedUnion('puzzle', [
     board: tilingBoardSchema,
     move: tilingMoveSchema,
     puzzle: 'tiling'
-  }),
-  puzzleRoundOf({
-    board: oneStrokeBoardSchema,
-    move: oneStrokeMoveSchema,
-    puzzle: 'oneStroke'
-  }),
-  puzzleRoundOf({
-    board: linksBoardSchema,
-    move: linksMoveSchema,
-    puzzle: 'links'
   }),
   puzzleRoundOf({
     board: slidingTilesBoardSchema,

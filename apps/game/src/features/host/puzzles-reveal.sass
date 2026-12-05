@@ -32,48 +32,9 @@
       grid-template-columns: minmax(0, 1fr)
       grid-template-rows: minmax(0, 1fr) auto
 
-    .replay
-      display: grid
-      gap: var(--space-s)
-      grid-template-rows: auto minmax(0, 1fr) auto
-      justify-items: center
-      margin: 0
+    // The replay gives way first: it keeps the room its column leaves.
+    .puzzle-replay
       min-height: 0
-
-    .replay-title
-      @include typography.title
-
-      font-size: clamp(var(--text-m), 4cqmin, var(--text-2xl))
-      text-align: center
-      text-wrap: balance
-
-    .replay-board
-      container-type: size
-      display: grid
-      inline-size: 100%
-      min-height: 8rem
-      place-items: center
-
-      .sliding-board
-        --sliding-cell: min(100cqi / 6.9, 100cqb / 6.8)
-      .pipes-board
-        --pipes-cell: min(100cqi / (var(--size) + 0.6), 100cqb / (var(--size) + 0.6))
-      .one-stroke-board
-        --one-stroke-cell: min(100cqi / (var(--size) + 0.6), 100cqb / (var(--size) + 0.6))
-      .links-board
-        --links-cell: min(100cqi / (var(--size) + 0.5), 100cqb / (var(--size) + 0.5))
-      .sliding-tiles-board
-        --sliding-tiles-cell: min(100cqi / 3.35, (100cqb - 3.6rem) / 2.6)
-      .tiling-board
-        --tiling-cell: min(100cqi / (var(--width) + 0.6), 100cqb / (var(--height) + 0.6))
-
-    .replay-count
-      @include typography.caption-strong
-      @include typography.numeric
-
-      color: var(--board-muted)
-      font-size: clamp(var(--text-s), 2.6cqmin, var(--text-xl))
-      margin: 0
 
     .pay-side
       align-content: center

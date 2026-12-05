@@ -1,6 +1,7 @@
 import type React from 'react'
 
 import { SegmentedControl } from '@/presentation/components/segmented-control'
+import { durationFigure } from '@/presentation/i18n/duration-figure'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 /**
@@ -74,7 +75,7 @@ export const useDurationLabels = (): {
   const translate = useTranslate()
 
   const seconds = (milliseconds: number): string =>
-    translate('host.seconds', { seconds: milliseconds / 1_000 })
+    durationFigure({ milliseconds, translate })
 
   return {
     openEnded: (milliseconds: number): string =>

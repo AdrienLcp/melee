@@ -16,6 +16,7 @@ import {
 } from '@/helpers/round-content'
 import { PODIUM_MOST_ROWS, roundScorers } from '@/helpers/round-scorers'
 import { shownPoints } from '@/helpers/shown-points'
+import { durationFigure } from '@/presentation/i18n/duration-figure'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { usePlaysOnTrack } from './board-kind'
@@ -197,8 +198,9 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
               wordsCell(award.playerId),
               award.scoredAfterMs !== null && (
                 <span className='took'>
-                  {translate('round.took', {
-                    seconds: award.scoredAfterMs / 1000
+                  {durationFigure({
+                    milliseconds: award.scoredAfterMs,
+                    translate
                   })}
                 </span>
               )

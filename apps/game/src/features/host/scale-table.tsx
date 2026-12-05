@@ -16,6 +16,8 @@ const MOST_SEATS_IN_ONE_COLUMN = 8
 
 type ScaleTableProps = {
   players: readonly PublicPlayer[]
+  /** The round's clock, drawn over the rule so the room sees the time run out. */
+  roundClock: React.ReactNode
   round: RoundView
   /** The seat this screen plays for, underlined; `null` on a wall. */
   youId: PlayerId | null
@@ -29,6 +31,7 @@ type ScaleTableProps = {
 export const ScaleTable: React.FC<ScaleTableProps> = ({
   players,
   round,
+  roundClock,
   youId
 }) => {
   const translate = useTranslate()
@@ -55,7 +58,10 @@ export const ScaleTable: React.FC<ScaleTableProps> = ({
         '--rows': Math.max(1, Math.ceil(seats.length / columns))
       }}
     >
-      <p className='rule'>{translate('scale.tableRule')}</p>
+      <header className='table-head'>
+        {roundClock}
+        <p className='rule'>{translate('scale.tableRule')}</p>
+      </header>
       <div className='pair'>
         <ScaleFigureCard figure={content.reference} />
         <ScaleFigureCard

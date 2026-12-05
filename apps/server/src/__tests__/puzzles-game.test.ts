@@ -15,10 +15,6 @@ import type {
   SlidingMove
 } from '@melee/protocol/sliding-blocks'
 
-import { LINKS_LAYOUTS } from '@melee/core/puzzles/links/deal'
-import { shortestLinksWay } from '@melee/core/puzzles/links/solver'
-import { ONE_STROKE_LAYOUTS } from '@melee/core/puzzles/one-stroke/deal'
-import { shortestStrokeWay } from '@melee/core/puzzles/one-stroke/solver'
 import { PIPES_SIZES } from '@melee/core/puzzles/pipes/deal'
 import { shortestPipesWay } from '@melee/core/puzzles/pipes/solver'
 import { shortestWay } from '@melee/core/puzzles/sliding-blocks/solver'
@@ -297,6 +293,7 @@ describe('three boards every seat solves on its own screen', () => {
     expect(award?.speedBonus).toBeGreaterThan(9 * POINT)
     expect(award?.points).toBe(90 * POINT + (award?.speedBonus ?? 0))
     expect(puzzlesOf(hostView(host))?.replay).toEqual({
+      at: 2,
       board: { blocks: PINNED.hard },
       way: wayFrom({ blocks: PINNED.hard })
     })
@@ -341,6 +338,17 @@ describe('three boards every seat solves on its own screen', () => {
     expect(awardOf(1)).toMatchObject({
       points: 0,
       verdict: { cleared: 0, covered: 0, kind: 'boards' }
+    })
+    // Each seat is replayed the board it was stuck on, and the room the
+    // earliest board half the table did not clear.
+    expect(puzzlesOf(playerView(alice))?.replay).toMatchObject({
+      at: 1,
+      board: { blocks: PINNED.medium }
+    })
+    expect(puzzlesOf(playerView(seatAt(1)))?.replay?.at).toBe(0)
+    expect(puzzlesOf(hostView(host))?.replay).toMatchObject({
+      at: 1,
+      board: { blocks: PINNED.medium }
     })
   })
 })
@@ -503,182 +511,7 @@ describe('tiling, the third puzzle', () => {
       kind: 'boards'
     })
     expect(tilingOf(hostView(host))?.replay?.way.length).toBe(
-      TILING_LAYOUTS.hard.pieces
-    )
-  })
-})
-
-const oneStrokeOf = (
-  view: { round: { content: RoundContent } | null } | null
-): Extract<PuzzlesContent, { puzzle: 'oneStroke' }> | null => {
-  const content = puzzlesOf(view)
-
-  return content?.puzzle === 'oneStroke' ? content : null
-}
-
-const ONE_STROKE_GAME: RoomSettings = {
-  ...PUZZLES_GAME,
-  game: { ...DEFAULT_PUZZLES_SETTINGS, puzzles: ['oneStroke'] }
-}
-
-describe('one stroke, the fourth puzzle', () => {
-  it('[puzzles] deals one-stroke figures and clears one by drawing every line', async () => {
-    const { host, roundId, seatAt } = await openPuzzles(
-      ['Alice'],
-      ONE_STROKE_GAME
-    )
-    const alice = seatAt(0)
-    const board = oneStrokeOf(playerView(alice))?.you?.board ?? null
-    const way = board === null ? null : shortestStrokeWay(board)
-
-    expect(board?.lines).toHaveLength(ONE_STROKE_LAYOUTS.easy.lines)
-    expect(board?.stroke).toEqual([])
-    expect(oneStrokeOf(hostView(host))?.you).toBeNull()
-
-    for (const move of way ?? []) {
-      alice.send({ board: 0, move, roundId, type: 'puzzles.draw' })
-    }
-
-    await waitFor(
-      () => oneStrokeOf(playerView(alice))?.you?.cleared === 1,
-      'the medium board'
-    )
-
-    expect(oneStrokeOf(playerView(alice))?.you?.board?.lines).toHaveLength(
-      ONE_STROKE_LAYOUTS.medium.lines
-    )
-  })
-
-  it('[puzzles] refuses a slide on a one-stroke board, and a line the figure does not have', async () => {
-    const { roundId, seatAt } = await openPuzzles(['Alice'], ONE_STROKE_GAME)
-    const alice = seatAt(0)
-    const dealt = oneStrokeOf(playerView(alice))?.you?.board
-
-    alice.send({ board: 0, move: { tile: 0 }, roundId, type: 'puzzles.turn' })
-    alice.send({ board: 0, move: { to: null }, roundId, type: 'puzzles.draw' })
-
-    await waitFor(() => errorsIn(alice).length >= 2, 'the refusals')
-
-    expect(errorsIn(alice).map(({ code }) => code)).toEqual([
-      'illegal_move',
-      'illegal_move'
-    ])
-    expect(oneStrokeOf(playerView(alice))?.you?.board).toEqual(dealt)
-  })
-
-  it('[puzzles] pays a one-stroke board in hand by the lines drawn on the way', async () => {
-    const { host, roundId, seatAt } = await openPuzzles(
-      ['Alice'],
-      ONE_STROKE_GAME
-    )
-    const alice = seatAt(0)
-    const board = oneStrokeOf(playerView(alice))?.you?.board ?? null
-    const [pen, line] = (board === null ? null : shortestStrokeWay(board)) ?? []
-
-    for (const move of [pen, line]) {
-      if (move !== undefined) {
-        alice.send({ board: 0, move, roundId, type: 'puzzles.draw' })
-      }
-    }
-
-    await sleep(50)
-    host.send({ roundId, type: 'host.reveal' })
-    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
-
-    expect(hostView(host)?.round?.awards[0]?.verdict).toEqual({
-      cleared: 0,
-      covered: 2 / (ONE_STROKE_LAYOUTS.easy.lines + 1),
-      kind: 'boards'
-    })
-    expect(oneStrokeOf(hostView(host))?.replay?.way.length).toBe(
-      ONE_STROKE_LAYOUTS.hard.lines + 1
-    )
-  })
-})
-
-const linksOf = (
-  view: { round: { content: RoundContent } | null } | null
-): Extract<PuzzlesContent, { puzzle: 'links' }> | null => {
-  const content = puzzlesOf(view)
-
-  return content?.puzzle === 'links' ? content : null
-}
-
-const LINKS_GAME: RoomSettings = {
-  ...PUZZLES_GAME,
-  game: { ...DEFAULT_PUZZLES_SETTINGS, puzzles: ['links'] }
-}
-
-describe('links, the fifth puzzle', () => {
-  it('[puzzles] deals links boards and clears one by joining every pair', async () => {
-    const { host, roundId, seatAt } = await openPuzzles(['Alice'], LINKS_GAME)
-    const alice = seatAt(0)
-    const board = linksOf(playerView(alice))?.you?.board ?? null
-    const way = board === null ? null : shortestLinksWay(board)
-
-    expect(board?.ends).toHaveLength(LINKS_LAYOUTS.easy.pairs)
-    expect(board?.paths.flat()).toEqual([])
-    expect(linksOf(hostView(host))?.you).toBeNull()
-
-    for (const move of way ?? []) {
-      alice.send({ board: 0, move, roundId, type: 'puzzles.link' })
-    }
-
-    await waitFor(
-      () => linksOf(playerView(alice))?.you?.cleared === 1,
-      'the medium board'
-    )
-
-    expect(linksOf(playerView(alice))?.you?.board?.ends).toHaveLength(
-      LINKS_LAYOUTS.medium.pairs
-    )
-  })
-
-  it('[puzzles] refuses a line drawn on a links board, and a path from no dot', async () => {
-    const { roundId, seatAt } = await openPuzzles(['Alice'], LINKS_GAME)
-    const alice = seatAt(0)
-    const dealt = linksOf(playerView(alice))?.you?.board
-    const [first] = dealt?.ends[0] ?? [0]
-    const stray = first === 12 ? 13 : 12
-
-    alice.send({ board: 0, move: { to: null }, roundId, type: 'puzzles.draw' })
-    alice.send({
-      board: 0,
-      move: { pair: 0, path: [stray, stray + 1] },
-      roundId,
-      type: 'puzzles.link'
-    })
-
-    await waitFor(() => errorsIn(alice).length >= 2, 'the refusals')
-
-    expect(errorsIn(alice).map(({ code }) => code)).toEqual([
-      'illegal_move',
-      'illegal_move'
-    ])
-    expect(linksOf(playerView(alice))?.you?.board).toEqual(dealt)
-  })
-
-  it('[puzzles] pays a links board in hand by the pairs joined on the way', async () => {
-    const { host, roundId, seatAt } = await openPuzzles(['Alice'], LINKS_GAME)
-    const alice = seatAt(0)
-    const board = linksOf(playerView(alice))?.you?.board ?? null
-    const [move] = (board === null ? null : shortestLinksWay(board)) ?? []
-
-    if (move !== undefined) {
-      alice.send({ board: 0, move, roundId, type: 'puzzles.link' })
-    }
-
-    await sleep(50)
-    host.send({ roundId, type: 'host.reveal' })
-    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
-
-    expect(hostView(host)?.round?.awards[0]?.verdict).toEqual({
-      cleared: 0,
-      covered: 1 / LINKS_LAYOUTS.easy.pairs,
-      kind: 'boards'
-    })
-    expect(linksOf(hostView(host))?.replay?.way.length).toBe(
-      LINKS_LAYOUTS.hard.pairs
+      TILING_LAYOUTS.easy.pieces
     )
   })
 })
@@ -696,7 +529,7 @@ const TILES_GAME: RoomSettings = {
   game: { ...DEFAULT_PUZZLES_SETTINGS, puzzles: ['slidingTiles'] }
 }
 
-describe('sliding tiles, the sixth puzzle', () => {
+describe('sliding tiles, the fourth puzzle', () => {
   it('[puzzles] deals a flag cut in nine and clears it by sliding every piece home', async () => {
     const { host, roundId, seatAt } = await openPuzzles(['Alice'], TILES_GAME)
     const alice = seatAt(0)
@@ -771,7 +604,7 @@ describe('sliding tiles, the sixth puzzle', () => {
       kind: 'boards'
     })
     expect(tilesOf(hostView(host))?.replay?.way.length).toBeGreaterThanOrEqual(
-      SLIDING_TILES_RANGES.hard.least
+      SLIDING_TILES_RANGES.easy.least
     )
   })
 })

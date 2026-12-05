@@ -5,7 +5,7 @@ import type { TrailsRoundContent } from '@melee/protocol/trails'
 import {
   lineFrameAt,
   projectedTrails,
-  trailsSecondsOf,
+  trailsLastedMs,
   trailsStepAt,
   turnCellsOf
 } from './trails-frame'
@@ -92,7 +92,7 @@ describe('the frame', () => {
     })
   })
 
-  it('[trails] says a time with one decimal', () => {
-    expect(trailsSecondsOf({ moves: 8, stepMs: 200 })).toBe(1.6)
+  it('[trails] counts a line out on move nine eight moves long', () => {
+    expect(trailsLastedMs({ moves: 8, stepMs: 260 })).toBe(2_080)
   })
 })

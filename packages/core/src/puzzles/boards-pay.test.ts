@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest'
 
 import { MOST_A_ROUND_PAYS, POINT } from '@melee/protocol/scoring'
 
-import { isEveryBoardCleared, pointsForBoards } from './boards-pay'
+import {
+  isEveryBoardCleared,
+  pointsForBoards,
+  replayedBoardOf
+} from './boards-pay'
 
 describe('what three boards pay', () => {
   it('[puzzles] pays each cleared board its share, easy to hard', () => {
@@ -20,5 +24,23 @@ describe('what three boards pay', () => {
   it('[puzzles] banks the whole round only once every board is cleared', () => {
     expect(isEveryBoardCleared({ cleared: 2, covered: 1 })).toBe(false)
     expect(isEveryBoardCleared({ cleared: 3, covered: 0 })).toBe(true)
+  })
+})
+
+describe('the board the reveal replays', () => {
+  it('[puzzles] replays a seat the board it was stuck on', () => {
+    expect(replayedBoardOf({ cleared: [3, 3, 0], yours: 0 })).toBe(0)
+    expect(replayedBoardOf({ cleared: [3, 1, 1], yours: 1 })).toBe(1)
+  })
+
+  it('[puzzles] replays the room the earliest board fewer than half the seats cleared', () => {
+    expect(replayedBoardOf({ cleared: [0, 0, 3], yours: null })).toBe(0)
+    expect(replayedBoardOf({ cleared: [1, 1, 2, 3], yours: null })).toBe(2)
+    expect(replayedBoardOf({ cleared: [1, 1, 2, 3], yours: 3 })).toBe(2)
+  })
+
+  it('[puzzles] replays the last board when the table got past them all', () => {
+    expect(replayedBoardOf({ cleared: [3, 3], yours: null })).toBe(2)
+    expect(replayedBoardOf({ cleared: [], yours: null })).toBe(2)
   })
 })

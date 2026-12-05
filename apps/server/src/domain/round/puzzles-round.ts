@@ -3,8 +3,6 @@ import { Result } from '@adrienlcp/result'
 import type { ProtocolErrorCode } from '@melee/protocol/error-code'
 import type { PuzzlesSettings } from '@melee/protocol/game'
 import type { PlayerId, RoundId } from '@melee/protocol/identifiers'
-import type { LinksMove } from '@melee/protocol/links'
-import type { OneStrokeMove } from '@melee/protocol/one-stroke'
 import type { PipesMove } from '@melee/protocol/pipes'
 import {
   PUZZLE_BOARD_COUNT,
@@ -16,6 +14,7 @@ import type { SlidingMove } from '@melee/protocol/sliding-blocks'
 import type { SlidingTilesMove } from '@melee/protocol/sliding-tiles'
 import type { TilingMove } from '@melee/protocol/tiling'
 
+import { replayedBoardOf } from '@melee/core/puzzles/boards-pay'
 import {
   type DealtPuzzleBoard,
   PUZZLE_DIFFICULTIES,
@@ -24,8 +23,6 @@ import {
   wayCovered
 } from '@melee/core/puzzles/puzzle-rules'
 import {
-  LINKS_RULES,
-  ONE_STROKE_RULES,
   PIPES_RULES,
   SLIDING_BLOCKS_RULES,
   SLIDING_TILES_RULES,
@@ -44,14 +41,11 @@ type PuzzlesContent = Extract<Round['content'], { kind: 'puzzles' }>
 /** A puzzles round whatever its puzzle, as the code every puzzle shares reads it. */
 type AnyPuzzlesRound<TBoard, TMove> = PuzzlesRound<PuzzleKind, TBoard, TMove>
 
-/** What a seat sent: a slide on sliding blocks, a press on pipes, a piece laid on tiling, a dot on one stroke,
- * a path on links, a cell on sliding tiles. */
+/** What a seat sent: a slide on sliding blocks, a press on pipes, a piece laid on tiling, a cell on sliding tiles. */
 export type PuzzleMove =
   | { move: SlidingMove; puzzle: 'slidingBlocks' }
   | { move: PipesMove; puzzle: 'pipes' }
   | { move: TilingMove; puzzle: 'tiling' }
-  | { move: OneStrokeMove; puzzle: 'oneStroke' }
-  | { move: LinksMove; puzzle: 'links' }
   | { move: SlidingTilesMove; puzzle: 'slidingTiles' }
 
 export type PuzzleSlideRejection = Extract<
@@ -108,10 +102,6 @@ export const puzzlesContent = ({
       return openedOn({ puzzle, rules: PIPES_RULES })
     case 'tiling':
       return openedOn({ puzzle, rules: TILING_RULES })
-    case 'oneStroke':
-      return openedOn({ puzzle, rules: ONE_STROKE_RULES })
-    case 'links':
-      return openedOn({ puzzle, rules: LINKS_RULES })
     case 'slidingTiles':
       return openedOn({ puzzle, rules: SLIDING_TILES_RULES })
     case 'slidingBlocks':
@@ -137,7 +127,7 @@ const openedOn = <TPuzzle extends PuzzleKind, TBoard, TMove>({
         ],
         kind: 'puzzles',
         puzzle,
-        replay: null,
+        replays: [],
         seats: new Map()
       }
 }
@@ -160,10 +150,6 @@ export const dealRemainingBoards = (room: Room): boolean => {
       return dealtRemaining({ content, rules: PIPES_RULES })
     case 'tiling':
       return dealtRemaining({ content, rules: TILING_RULES })
-    case 'oneStroke':
-      return dealtRemaining({ content, rules: ONE_STROKE_RULES })
-    case 'links':
-      return dealtRemaining({ content, rules: LINKS_RULES })
     case 'slidingTiles':
       return dealtRemaining({ content, rules: SLIDING_TILES_RULES })
     case 'slidingBlocks':
@@ -289,19 +275,6 @@ const appliedOfItsPuzzle = ({
 
   if (content.puzzle === 'tiling' && play.puzzle === 'tiling') {
     return applied({ ...rest, content, move: play.move, rules: TILING_RULES })
-  }
-
-  if (content.puzzle === 'oneStroke' && play.puzzle === 'oneStroke') {
-    return applied({
-      ...rest,
-      content,
-      move: play.move,
-      rules: ONE_STROKE_RULES
-    })
-  }
-
-  if (content.puzzle === 'links' && play.puzzle === 'links') {
-    return applied({ ...rest, content, move: play.move, rules: LINKS_RULES })
   }
 
   if (content.puzzle === 'slidingTiles' && play.puzzle === 'slidingTiles') {
@@ -441,11 +414,11 @@ const verdictsAtBell = <TBoard, TMove>({
 
     return atBell === null ? 0 : wayCovered({ atBell, atDeal: dealt.shortest })
   }
-  const last = content.boards.at(-1) ?? null
-  const way = last === null ? null : rules.shortestWay(last.board)
+  content.replays = content.boards.map((dealt) => {
+    const way = dealt === null ? null : rules.shortestWay(dealt.board)
 
-  content.replay =
-    last !== null && way !== null ? { board: last.board, way } : null
+    return dealt !== null && way !== null ? { board: dealt.board, way } : null
+  })
 
   return (playerId) => {
     const race = raceOf(content, playerId)
@@ -512,10 +485,6 @@ const verdictsOfItsPuzzle = (
       return verdictsAtBell({ content, rules: PIPES_RULES })
     case 'tiling':
       return verdictsAtBell({ content, rules: TILING_RULES })
-    case 'oneStroke':
-      return verdictsAtBell({ content, rules: ONE_STROKE_RULES })
-    case 'links':
-      return verdictsAtBell({ content, rules: LINKS_RULES })
     case 'slidingTiles':
       return verdictsAtBell({ content, rules: SLIDING_TILES_RULES })
     case 'slidingBlocks':
@@ -533,7 +502,7 @@ export const puzzlesOpenPhaseMs = (round: Round): number | null =>
  * The round as a seat, the wall and the console read it. Every screen reads
  * which board each seat is on; the reader reads its own board in hand, and
  * nothing else of a board — save in a duel, where the room watches both — and
- * the reveal replays the last board's shortest way.
+ * the reveal replays a board's shortest way, the one the reader was stuck on.
  */
 export const puzzlesContentView = ({
   content,
@@ -552,10 +521,6 @@ export const puzzlesContentView = ({
     case 'pipes':
       return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
     case 'tiling':
-      return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
-    case 'oneStroke':
-      return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
-    case 'links':
       return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
     case 'slidingTiles':
       return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
@@ -580,6 +545,16 @@ const viewOf = <TBoard, TMove>({
       ? raceOf(content, youId)
       : null
 
+  const seats = solvingSeatIds(room, round).map((playerId) => ({
+    cleared: raceOf(content, playerId).cleared,
+    playerId
+  }))
+  const at = replayedBoardOf({
+    cleared: seats.map((seat) => seat.cleared),
+    yours: yourRace?.cleared ?? null
+  })
+  const replay = content.replays[at] ?? null
+
   return {
     duelBoards:
       round.duel === null
@@ -589,11 +564,8 @@ const viewOf = <TBoard, TMove>({
             playerId
           })),
     kind: 'puzzles' as const,
-    replay: round.revealed ? content.replay : null,
-    seats: solvingSeatIds(room, round).map((playerId) => ({
-      cleared: raceOf(content, playerId).cleared,
-      playerId
-    })),
+    replay: round.revealed && replay !== null ? { ...replay, at } : null,
+    seats,
     you:
       yourRace === null
         ? null

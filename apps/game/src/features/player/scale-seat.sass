@@ -37,6 +37,11 @@
       min-height: 0
       touch-action: none
 
+      // The seat's own figure follows the finger, slider or pinch: an eased
+      // size trailed every move by a beat on the 05/12 trial.
+      .scale-figure[data-target]
+        transition: none
+
     > .foot
       display: grid
 

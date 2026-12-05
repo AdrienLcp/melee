@@ -60,17 +60,17 @@ export const GAME_NOTES = {
   mysteryword:
     'Hides a word of five to eight letters, its first letter shown; every player has six tries on their own screen, each coloured letter by letter, and a word found in fewer tries pays more.',
   pairsbrawl:
-    'On trial, served on staging alone: one board of face-down cards every player turns at once; two alike are the pair of whoever turned them, a card shown by one player is held by nobody else until it turns back. Paid by the pairs each won over the best; past eight players the room plays in waves of eight.',
+    'One board of face-down cards every player turns at once; two alike are the pair of whoever turned them, a card shown by one player is held by nobody else until it turns back. Paid by the pairs each won over the best; past eight players the room plays in waves of eight.',
   petitbac:
     'Deals a letter and a sheet of categories everyone fills on their own screen, then the room votes on what counts; a word nobody else wrote pays double.',
   puzzles:
-    'On trial, served on staging alone: three puzzle boards a round, easy to hard, the same for every player, each solved on their own screen; a cleared board pays its share of the round, and at the bell the board in hand pays by how much of its way was covered.',
+    'Three puzzle boards a round, easy to hard, the same for every player, each solved on their own screen; a cleared board pays its share of the round, and at the bell the board in hand pays by how much of its way was covered.',
   quiz: 'Questions from banks bundled in French, English and European Portuguese, by subject and difficulty, plus rubrics: flags, emoji rebuses, capitals, country outlines and questions a child can answer.',
   reflex:
     'A race against a screen about to change colour; a press before it changes is a false start and costs the round.',
-  rush: 'On trial, served on staging alone: a pot climbs on every screen and each player takes it with one press, paid what it held; whoever is still in when it bursts gets nothing, and so does the last player left in once every other has taken.',
+  rush: 'A pot climbs on every screen and each player takes it with one press, paid what it held; whoever is still in when it bursts gets nothing, and so does the last player left in once every other has taken.',
   scale:
-    'On trial, served on staging alone: two silhouettes side by side, one at the wrong size; every player resizes it on their own screen until it is to scale with the other, paid by how close the ratio lands.',
+    'Two silhouettes side by side, one at the wrong size; every player resizes it on their own screen until it is to scale with the other, paid by how close the ratio lands.',
   slate:
     'A private answer sheet on every screen that the host marks on the wall, one item at a time; the host prepares the items.',
   swatch:
@@ -80,7 +80,7 @@ export const GAME_NOTES = {
   timeline:
     'Deals five dated events that every player puts in order on their own screen; the years are held back until the reveal.',
   trails:
-    'On trial, served on staging alone: every player steers a line that never stops on one board, left or right; touching a line or the edge is out, and the last line on the board wins. Paid by the moves each line lasted; past eight players the room plays in waves of eight.'
+    'Every player steers a line that never stops on one board, left or right; touching a line or the edge is out, and the last line on the board wins. Paid by the moves each line lasted; past eight players the room plays in waves of eight.'
 } as const satisfies Record<GameKind, string>
 
 /**
@@ -114,7 +114,7 @@ export const SETTING_NOTES = {
   petitbac:
     '`categories` is null to draw `categoryCount` categories every round, or a fixed list of 3 to 10 played every round, each `{ "kind": "own", "label": "…" }` (40 characters at most) or `{ "kind": "bank", "key": "…" }` (one of the bank’s keys, in the defaults). `categoryCount` is ignored for a fixed list, and `difficulty` applies to drawn categories only. `excludedLetters` are never dealt; `stopsWhenFull` lets a player whose every line is filled close everyone’s sheet.',
   puzzles:
-    '`puzzles` lists the puzzles dealt, one a round, taken in turn: "slidingBlocks", "pipes", "tiling", "oneStroke", "links" and "slidingTiles" (a flag cut in nine). `roundDurationMs` is how long the three boards stay open, 60 to 300 seconds.',
+    '`puzzles` lists the puzzles dealt, one a round, taken in turn: "slidingBlocks", "pipes", "tiling" and "slidingTiles" (a flag cut in nine). `roundDurationMs` is how long the three boards stay open, 30 to 300 seconds.',
   quiz: '`categories` lists the subjects a round may be drawn from, the rubrics among them — "flags", "capitals", "silhouettes" (a country’s outline, or a landmark, character or animal drawn as one), "rebus" (a title in emojis), "kids" (questions a ten-year-old answers beside the adults); empty is every subject. `language` is the bank the questions are dealt from, "fr", "en" or "pt"; the flags, capitals and outlines are dealt whatever it is, each screen reading them in its own language.',
   reflex: null,
   rush: 'Nothing to set: the burst is drawn between 10 and 100 points each round.',

@@ -1444,7 +1444,6 @@ export const FR_DICTIONARY = defineDictionary({
       warning:
         '{seats:number} dans la salle : {cap:number} au plus par manche, chacun son tour.'
     },
-    seconds: '{seconds:number} s',
     seeResults: 'Voir les résultats',
     setup: {
       group: {
@@ -2154,6 +2153,20 @@ export const FR_DICTIONARY = defineDictionary({
       won: 'Carte {index:number}, {picture}, trouvée par {name}'
     },
     cleared: 'Toutes trouvées',
+    home: {
+      description:
+        'Un seul plateau de cartes face cachée, le même sur tous les écrans, et tout le monde retourne en même temps. Deux cartes pareilles, et la paire est à toi. Une carte retournée se montre à toute la table quelques instants\u00a0: garde l’œil sur ce que les autres découvrent. Au-delà de huit joueurs, la table joue par vagues, une manche chacune.',
+      rules: {
+        first:
+          'Le même plateau de cartes face cachée s’affiche sur chaque écran.',
+        points:
+          'Chacun gagne selon ses paires : 100 points pour qui en a trouvé le plus, moitié moins pour qui en a trouvé moitié moins.',
+        second:
+          'Tout le monde retourne des cartes en même temps, et chaque carte retournée se montre à toute la table quelques instants.',
+        third:
+          'Deux cartes pareilles retournées par le même joueur lui donnent la paire. La manche s’arrête quand toutes sont prises.'
+      }
+    },
     left: defineTranslation('{count:plural}', {
       plural: {
         count: { one: '{?} paire à trouver', other: '{?} paires à trouver' }
@@ -2183,6 +2196,7 @@ export const FR_DICTIONARY = defineDictionary({
       tree: 'sapin',
       umbrella: 'parapluie'
     },
+    play: 'Jouer à Paires',
     rule: 'Retourne deux cartes : si elles sont pareilles, la paire est à toi. Tout le monde joue en même temps.',
     scoring:
       'Chacun gagne selon ses paires : 100 points pour qui en a trouvé le plus, moitié moins pour qui en a trouvé moitié moins.',
@@ -2197,6 +2211,7 @@ export const FR_DICTIONARY = defineDictionary({
       pair: 'Une paire de plus : elle est à toi !',
       won: 'Déjà trouvée par {name}'
     },
+    tagline: 'Un seul jeu de cartes, tout le monde en même temps.',
     watching: 'Ta tablée joue une autre manche : regarde le plateau.',
     wave: 'Tablée {index:number} sur {count:number}'
   },
@@ -2472,21 +2487,27 @@ export const FR_DICTIONARY = defineDictionary({
     duration: 'Temps des trois plateaux',
     finishedSeats:
       '{count:number} sur {total:number} ont fini. La fin sonnera pour les autres.',
+    home: {
+      description:
+        'Chacun reçoit les trois mêmes casse-tête sur son écran, du plus simple au plus dur\u00a0: des briques à faire glisser, des tuyaux à tourner, des pièces à caser, un drapeau à remettre en ordre. Une minute pour aller le plus loin possible. Le grand écran montre où en est chacun, et la fin rejoue la solution du plateau où la table a calé.',
+      rules: {
+        first:
+          'Trois plateaux du même casse-tête s’ouvrent l’un après l’autre sur chaque écran, du plus simple au plus dur.',
+        points:
+          'Les trois plateaux rapportent 20, 30 et 50 points. Celui en cours à la fin paie le chemin parcouru\u00a0: rien n’est perdu à ne pas finir.',
+        second:
+          'Chacun résout les siens de son côté, et passe au suivant dès qu’il en a fini un.',
+        third:
+          'À la fin du temps, la solution du plateau où la table a calé est rejouée coup par coup.'
+      }
+    },
     kinds: {
       label: 'Quels casse-tête',
-      links: 'Liaisons',
-      oneStroke: 'Un seul trait',
       pipes: 'Tuyaux',
       slidingBlocks: 'Briques',
       slidingTiles: 'Taquin',
       tiling: 'Pièces'
     },
-    linksDot:
-      'Rond {number:number}, ligne {row:number}, colonne {column:number}',
-    linksDotHeld:
-      'Rond {number:number}, au tracé : les flèches avancent, Entrée termine',
-    linksDotJoined:
-      'Rond {number:number}, relié, ligne {row:number}, colonne {column:number}',
     markedBrick: 'Brique rouge, ligne {row:number}, colonne {column:number}',
     moves: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} coup', other: '{?} coups' } }
@@ -2496,18 +2517,14 @@ export const FR_DICTIONARY = defineDictionary({
       '20, 30 et 50 points au plus. Le plateau en cours à la fin compte pour le chemin fait.',
     pipeJoined: 'Tuyau rempli, ligne {row:number}, colonne {column:number}',
     pipeLoose: 'Tuyau vide, ligne {row:number}, colonne {column:number}',
+    play: 'Jouer aux Casse-tête',
     replayCount: 'Coup {step:number} sur {total:number}',
-    replayPairCount: 'Paire {step:number} sur {total:number}',
     replayPieceCount: 'Pièce {step:number} sur {total:number}',
     replayTileCount: 'Tuyau {step:number} sur {total:number}',
     replayTitle: 'Le plateau {number:number}, par le plus court',
     restart: 'Recommencer ce plateau',
     rowBrick: 'Brique couchée, ligne {row:number}, colonne {column:number}',
     rules: {
-      links:
-        'Relie les deux ronds de chaque numéro : glisse de l’un à l’autre sans croiser un autre chemin, jusqu’à remplir toutes les cases.',
-      oneStroke:
-        'Repasse sur tous les traits gris sans passer deux fois sur le même : glisse d’un point à l’autre. Reviens sur tes pas pour effacer.',
       pipes:
         'Appuie sur un tuyau pour le tourner, jusqu’à ce que l’eau du rond rouge les remplisse tous.',
       slidingBlocks:
@@ -2525,14 +2542,7 @@ export const FR_DICTIONARY = defineDictionary({
       later: 'Plateau {number:number} à venir',
       now: 'Plateau {number:number} en cours'
     },
-    strokeDot: 'Point, ligne {row:number}, colonne {column:number}',
-    strokeDotPen: 'Le crayon, ligne {row:number}, colonne {column:number}',
-    strokeDotSpent: 'Point fini, ligne {row:number}, colonne {column:number}',
     tableRules: {
-      links:
-        'Trois plateaux, chacun sur son écran : relier les paires sans se croiser, en remplissant toutes les cases.',
-      oneStroke:
-        'Trois plateaux, chacun sur son écran : dessiner la figure d’un seul trait.',
       pipes:
         'Trois plateaux, chacun sur son écran : tourner les tuyaux jusqu’à ce que l’eau les remplisse tous.',
       slidingBlocks:
@@ -2542,6 +2552,7 @@ export const FR_DICTIONARY = defineDictionary({
       tiling:
         'Trois plateaux, chacun sur son écran : remplir la forme avec toutes les pièces.'
     },
+    tagline: 'Trois casse-tête, une minute. Va le plus loin possible.',
     tilesModel: 'Le modèle',
     tilesModelAlt: 'Le drapeau à reformer',
     tilesPiece:
@@ -2751,6 +2762,13 @@ export const FR_DICTIONARY = defineDictionary({
       }),
       seconds: '{seconds:number}'
     },
+    duration: {
+      minutes: '{minutes:number} min',
+      minutesSeconds: '{minutes:number} min {seconds:number} s',
+      seconds: defineTranslation('{seconds:number} s', {
+        number: { seconds: { maximumFractionDigits: 1 } }
+      })
+    },
     entryNumbered: '{name} {number:number}',
     finalStandings: 'Classement final',
     found: 'Trouvé : {found:number} sur {total:number}',
@@ -2769,11 +2787,6 @@ export const FR_DICTIONARY = defineDictionary({
     speedRule:
       'Sur la montre, une réponse parfaite garde 90 points, et la donner tôt ajoute jusqu’à 10 de plus.',
     thisRound: 'Cette manche',
-    took: defineTranslation('{seconds:number} s', {
-      number: {
-        seconds: { maximumFractionDigits: 1, minimumFractionDigits: 1 }
-      }
-    }),
     unsent: 'Pas envoyé : pris tel quel sur ton écran.',
     unsentSeats: 'Pas envoyé, pris tel quel sur l’écran : <name>{names}</name>'
   },
@@ -2783,6 +2796,19 @@ export const FR_DICTIONARY = defineDictionary({
     burstNote:
       'Elle a éclaté à {points:number}. Chacun gagne ce qu’il a pris ; ceux restés dedans, rien.',
     burstWhy: 'Tu étais encore dedans : rien cette manche.',
+    home: {
+      description:
+        'Une cagnotte monte sur tous les écrans, et chacun appuie quand il veut pour la prendre\u00a0: sa prise vaut ce qu’elle contenait à cet instant. Attendre rapporte plus, mais la cagnotte finit par éclater, et qui est encore dedans repart sans rien, comme le dernier à rester. Le grand écran montre qui sort, et quand.',
+      rules: {
+        first: 'Une cagnotte monte sur chaque écran.',
+        points:
+          'Ta prise vaut ce que contenait la cagnotte quand tu as appuyé, jusqu’à 100 points. Encore dedans quand elle éclate, ou dernier à rester\u00a0: rien.',
+        second:
+          'Chacun appuie quand il veut pour la prendre, et sort avec ce qu’elle vaut à cet instant.',
+        third:
+          'Elle finit par éclater\u00a0: qui est encore dedans ne gagne rien, et le dernier à rester non plus.'
+      }
+    },
     inAtBurst: 'encore dedans à l’éclatement',
     lastIn: 'Dernier dedans',
     lastInRow: 'dernier dedans',
@@ -2793,6 +2819,7 @@ export const FR_DICTIONARY = defineDictionary({
     nobodyYet: 'Personne n’a encore pris.',
     notYet: 'Elle va monter…',
     once: 'Une seule fois : ensuite tu regardes.',
+    play: 'Jouer à la Ruée',
     pot: 'Cagnotte : {points:number} points',
     potBurst: 'Cagnotte éclatée à {points:number} points',
     rule: 'La cagnotte monte : appuie pour la prendre avant qu’elle éclate. Le dernier à rester ne gagne rien.',
@@ -2802,6 +2829,7 @@ export const FR_DICTIONARY = defineDictionary({
     seatsIn: '{count:number} dedans sur {total:number}',
     stillIn: 'Encore dedans',
     stillInCount: 'Encore {count:number} dedans sur {total:number}',
+    tagline: 'La cagnotte monte. Prends-la avant qu’elle éclate.',
     take: 'Je prends',
     taken: 'Ont pris',
     took: 'Tu as pris',
@@ -2821,11 +2849,25 @@ export const FR_DICTIONARY = defineDictionary({
     answered: 'validé',
     centimetres: '{size} cm',
     hint: 'Tire la poignée vers le haut ou le bas, pince le dessin, ou les flèches haut et bas du clavier.',
+    home: {
+      description:
+        'Deux silhouettes côte à côte sur tous les écrans, un animal, un monument, un objet, et l’une des deux n’est pas à la bonne taille. Chacun l’agrandit ou la rétrécit du doigt jusqu’à sa vraie taille à côté de l’autre. Le dévoilement trace la vraie hauteur et pose chaque essai contre elle\u00a0: plus tu es près, plus tu gagnes.',
+      rules: {
+        first:
+          'Deux dessins s’affichent côte à côte sur chaque écran, l’un d’eux pas à la bonne taille.',
+        points:
+          'Pile à la bonne taille, à 3 % près, ça rapporte 100 points, puis de moins en moins jusqu’à rien au double ou à la moitié.',
+        second:
+          'Chacun le redimensionne du doigt jusqu’à ce qu’il lui semble à l’échelle de l’autre.',
+        third: 'La réponse trace la vraie taille et pose chaque essai à côté.'
+      }
+    },
     metres: '{size} m',
     millimetres: '{size} mm',
     name: 'À l’échelle',
     noSize: 'Pas de taille envoyée',
     notToScale: 'Pas à l’échelle',
+    play: 'Jouer à À l’échelle',
     prompt: 'à sa vraie taille à côté de : {reference}',
     roundDuration: 'Temps pour ajuster',
     rule: 'Redonne au dessin sa vraie taille à côté de l’autre : plus tu es près, plus tu gagnes.',
@@ -2838,6 +2880,7 @@ export const FR_DICTIONARY = defineDictionary({
     sizeLabel: 'Taille : {name}',
     spotOn: 'À {percent:number} % près',
     tableRule: 'Chacun redonne au dessin sa vraie taille sur son écran.',
+    tagline: 'Deux dessins, une seule vraie taille.',
     tooBig: '{percent:number} % trop grand',
     tooSmall: '{percent:number} % trop petit',
     truth: '{name} : {size}',
@@ -3225,17 +3268,32 @@ export const FR_DICTIONARY = defineDictionary({
       trail: 'Touché'
     },
     hint: 'Les flèches gauche et droite du clavier tournent aussi.',
-    lasted: '{seconds} s',
+    home: {
+      description:
+        'Chaque joueur dirige une ligne qui avance toute seule sur le même plateau et laisse un sillage derrière elle. Deux boutons, gauche et droite, pour éviter les bords, les sillages des autres et le sien\u00a0: le dernier en piste gagne. Au-delà de huit joueurs, la table joue par vagues, une manche chacune.',
+      rules: {
+        first:
+          'Chaque ligne apparaît sur le plateau, immobile le temps du compte à rebours, puis avance toute seule.',
+        points:
+          'Chacun gagne selon le temps tenu : 100 points pour le dernier en piste, moitié moins pour qui a tenu moitié moins.',
+        second:
+          'Deux boutons la font tourner à gauche ou à droite\u00a0: évite les bords et tous les sillages, le tien compris.',
+        third:
+          'Toucher quoi que ce soit sort la ligne. Le dernier en piste gagne la manche.'
+      }
+    },
     left: 'Gauche',
     name: 'Sillages',
     onTrack: 'en piste',
     onTrackCount: '{count:number} en piste',
     outTitle: 'Ta ligne est arrêtée',
+    play: 'Jouer à Sillages',
     right: 'Droite',
     rule: 'Ta ligne avance toute seule. Tourne à gauche ou à droite pour ne toucher ni une ligne ni le bord : le dernier en piste gagne.',
     scoring:
       'Chacun gagne selon le temps tenu : 100 points pour le dernier en piste, moitié moins pour qui a tenu moitié moins.',
     tableRule: 'Chacun dirige sa ligne sur son écran.',
+    tagline: 'Ta ligne avance. Ne touche rien.',
     turnLeft: 'Tourner à gauche',
     turnRight: 'Tourner à droite',
     watching: 'Ta vague joue une autre manche : regarde la course.',
@@ -3243,7 +3301,7 @@ export const FR_DICTIONARY = defineDictionary({
     waves:
       '{seats:number} dans la salle : huit lignes au plus par manche, chacun son tour.',
     winner: 'Dernier en piste',
-    youLasted: 'Tu as tenu {seconds} s'
+    youLasted: 'Tu as tenu {duration}'
   },
   wall: {
     arriving: 'La table arrive…',

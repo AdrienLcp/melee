@@ -17,17 +17,17 @@ import { TILE_FLAGS } from './tile-flags'
 
 /**
  * The fewest and the most slides a board takes at each difficulty: the first
- * cleared in a quarter of a minute, the last a couple of minutes in, since a
- * hand takes two or three times the shortest way. Opening guesses, to be
- * tuned on Adrien's evening.
+ * cleared in a quarter of a minute, the last within the round's default minute,
+ * since a hand takes two or three times the shortest way. Shortened after
+ * the 05/12 trial.
  */
 export const SLIDING_TILES_RANGES: Record<
   PuzzleDifficulty,
   { least: number; most: number }
 > = {
-  easy: { least: 6, most: 8 },
-  hard: { least: 17, most: 20 },
-  medium: { least: 11, most: 14 }
+  easy: { least: 3, most: 5 },
+  hard: { least: 13, most: 16 },
+  medium: { least: 8, most: 11 }
 }
 
 /** How many walks a deal tries before giving up on one in its range. */

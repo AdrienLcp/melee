@@ -13,8 +13,6 @@ import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { RoundClock } from '@/features/player/round-clock'
 import {
-  LINKS_KIT,
-  ONE_STROKE_KIT,
   PIPES_KIT,
   type PuzzleKit,
   SLIDING_KIT,
@@ -24,8 +22,6 @@ import {
 import { puzzlesContent } from '@/helpers/round-content'
 import { Button } from '@/presentation/components/button'
 import { CheckIcon } from '@/presentation/components/icons'
-import { LinksBoard } from '@/presentation/components/links-board'
-import { OneStrokeBoard } from '@/presentation/components/one-stroke-board'
 import { PipesBoard } from '@/presentation/components/pipes-board'
 import { SlidingBoard } from '@/presentation/components/sliding-board'
 import { SlidingTilesBoard } from '@/presentation/components/sliding-tiles-board'
@@ -39,17 +35,11 @@ import './puzzles-seat.sass'
 /** How long a cleared board's card stays up before the next board is dealt. */
 const CLEARED_HOLD_MS = 1800
 
-/** A move as the seat sends it: a slide on sliding blocks, a press on pipes, a piece laid on tiling, a dot on one stroke, a path on links, a cell on sliding tiles. */
+/** A move as the seat sends it: a slide on sliding blocks, a press on pipes, a piece laid on tiling, a cell on sliding tiles. */
 export type PuzzleMoveFrame = Extract<
   PlayerClientMessage,
   {
-    type:
-      | 'puzzles.draw'
-      | 'puzzles.link'
-      | 'puzzles.place'
-      | 'puzzles.shift'
-      | 'puzzles.slide'
-      | 'puzzles.turn'
+    type: 'puzzles.place' | 'puzzles.shift' | 'puzzles.slide' | 'puzzles.turn'
   }
 >
 
@@ -64,8 +54,6 @@ type Play<TBoard, TMove> = {
 
 /** A puzzle's rule on the seat's card, and on the wall's. */
 export const PUZZLE_RULE_KEYS = {
-  links: 'puzzles.rules.links',
-  oneStroke: 'puzzles.rules.oneStroke',
   pipes: 'puzzles.rules.pipes',
   slidingBlocks: 'puzzles.rules.slidingBlocks',
   slidingTiles: 'puzzles.rules.slidingTiles',
@@ -128,28 +116,6 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
     )
   }
 
-  if (content?.puzzle === 'oneStroke') {
-    return (
-      <SeatPlay
-        {...rest}
-        content={content}
-        kit={ONE_STROKE_KIT}
-        onMove={(board, move) =>
-          onPuzzleMove({ board, move, roundId: round.id, type: 'puzzles.draw' })
-        }
-        renderBoard={({ board, isOut, label, onMoves }) => (
-          <OneStrokeBoard
-            aria-label={label}
-            board={board}
-            isSolved={isOut}
-            onDraw={onMoves}
-          />
-        )}
-        round={round}
-      />
-    )
-  }
-
   if (content?.puzzle === 'slidingTiles') {
     return (
       <SeatPlay
@@ -170,28 +136,6 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
             board={board}
             isSolved={isOut}
             onShift={onMove}
-          />
-        )}
-        round={round}
-      />
-    )
-  }
-
-  if (content?.puzzle === 'links') {
-    return (
-      <SeatPlay
-        {...rest}
-        content={content}
-        kit={LINKS_KIT}
-        onMove={(board, move) =>
-          onPuzzleMove({ board, move, roundId: round.id, type: 'puzzles.link' })
-        }
-        renderBoard={({ board, isOut, label, onMove }) => (
-          <LinksBoard
-            aria-label={label}
-            board={board}
-            isSolved={isOut}
-            onLink={onMove}
           />
         )}
         round={round}

@@ -13,12 +13,14 @@ import {
 } from '@melee/core/trails/trails-play'
 
 import { trailsContent } from '@/helpers/round-content'
-import { projectedTrails, trailsSecondsOf } from '@/helpers/trails-frame'
+import { projectedTrails, trailsLastedMs } from '@/helpers/trails-frame'
 import { buzzFeedback, onPhysicalKeyDown } from '@/infrastructure/browser'
 import { nowMs } from '@/infrastructure/clock'
+import { Countdown } from '@/presentation/components/countdown'
 import { TurnLeftIcon, TurnRightIcon } from '@/presentation/components/icons'
 import { Pawn } from '@/presentation/components/pawn'
 import { TrailsBoard } from '@/presentation/components/trails-board'
+import { durationFigure } from '@/presentation/i18n/duration-figure'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useTrailsWholeStep } from '@/presentation/theme/use-trails-step'
 
@@ -49,6 +51,11 @@ type Press = {
 
 type TrailsSeatProps = {
   clock: ClockEstimate | null
+  /**
+   * Server time of move nought while the round counts in, `null` once it
+   * runs: the board stands still under the countdown and the buttons wait.
+   */
+  countsInTo: number | null
   /** `false` from the socket means the frame was never written. */
   onTurn: (turn: { roundId: string; side: TrailsSide }) => boolean
   players: readonly PublicPlayer[]
@@ -64,7 +71,8 @@ type TrailsSeatProps = {
  * there at once, and fills the cell it will turn into, so the press is seen
  * before the server's snapshot comes back. Out, the buttons give way to the
  * card saying what stopped it and how long it lasted; the board stays, so the
- * end is watched. A seat whose wave plays another round watches the board.
+ * end is watched. Counting in, the same screen stands still under the
+ * countdown, so a seat finds its line and its buttons before anything moves. A seat whose wave plays another round watches the board.
  */
 export const TrailsSeat: React.FC<TrailsSeatProps> = (props) => {
   const content = trailsContent(props.round)
@@ -74,7 +82,7 @@ export const TrailsSeat: React.FC<TrailsSeatProps> = (props) => {
 
 const SeatBoard: React.FC<
   TrailsSeatProps & { content: TrailsRoundContent }
-> = ({ clock, content, onTurn, players, round, youId }) => {
+> = ({ clock, content, countsInTo, onTurn, players, round, youId }) => {
   const translate = useTranslate()
   const [presses, setPresses] = useState<readonly Press[]>([])
 
@@ -120,7 +128,7 @@ const SeatBoard: React.FC<
   const isOver =
     content.stoppedAt !== null ||
     (play.endStep !== null && whole >= play.endStep)
-  const canSteer = own !== null && !isOut && !isOver
+  const canSteer = own !== null && !isOut && !isOver && countsInTo === null
   const pendingSide =
     waiting.findLast((press) => press.step > whole)?.side ?? null
 
@@ -196,6 +204,11 @@ const SeatBoard: React.FC<
           seatOf={seatOf}
           youId={youId}
         />
+        <div className='lead-in' data-open={countsInTo !== null || undefined}>
+          {countsInTo !== null && (
+            <Countdown clock={clock} target={countsInTo} />
+          )}
+        </div>
       </div>
       <div className='on-track'>
         <p className='count' role='status'>
@@ -251,10 +264,13 @@ const SeatBoard: React.FC<
               </span>
               <b className='lasted'>
                 {translate('trails.youLasted', {
-                  seconds: trailsSecondsOf({
-                    moves: own.crash.step - 1,
-                    stepMs: content.stepMs
-                  }).toLocaleString()
+                  duration: durationFigure({
+                    milliseconds: trailsLastedMs({
+                      moves: own.crash.step - 1,
+                      stepMs: content.stepMs
+                    }),
+                    translate
+                  })
                 })}
               </b>
               <span className='detail'>{translate('trails.outTitle')}</span>

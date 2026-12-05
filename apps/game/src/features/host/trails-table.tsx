@@ -7,9 +7,11 @@ import type { TrailsRoundContent } from '@melee/protocol/trails'
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { trailsContent } from '@/helpers/round-content'
-import { projectedTrails, trailsSecondsOf } from '@/helpers/trails-frame'
+import { projectedTrails, trailsLastedMs } from '@/helpers/trails-frame'
+import { Countdown } from '@/presentation/components/countdown'
 import { Pawn } from '@/presentation/components/pawn'
 import { TrailsBoard } from '@/presentation/components/trails-board'
+import { durationFigure } from '@/presentation/i18n/duration-figure'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useTrailsWholeStep } from '@/presentation/theme/use-trails-step'
 
@@ -17,6 +19,8 @@ import './trails-table.sass'
 
 type TrailsTableProps = {
   clock: ClockEstimate | null
+  /** Server time of move nought while the round counts in, `null` once it runs: the board stands still under the countdown. */
+  countsInTo: number | null
   players: readonly PublicPlayer[]
   round: RoundView
   /** The seat this screen holds, ringed on the board; `null` on the wall. */
@@ -38,7 +42,7 @@ export const TrailsTable: React.FC<TrailsTableProps> = (props) => {
 
 const TableBoard: React.FC<
   TrailsTableProps & { content: TrailsRoundContent }
-> = ({ clock, content, players, youId }) => {
+> = ({ clock, content, countsInTo, players, youId }) => {
   const translate = useTranslate()
   const play = projectedTrails({ content, ownTurns: [] })
   const whole = useTrailsWholeStep({ clock, content, play })
@@ -76,6 +80,11 @@ const TableBoard: React.FC<
             showsStamps
             youId={youId}
           />
+          <div className='lead-in' data-open={countsInTo !== null || undefined}>
+            {countsInTo !== null && (
+              <Countdown clock={clock} target={countsInTo} />
+            )}
+          </div>
         </div>
         <div className='roster'>
           <h3 className='roster-head'>
@@ -105,13 +114,13 @@ const TableBoard: React.FC<
                   <span className='out'>
                     {row.crash === null
                       ? ''
-                      : `${translate(`trails.cause.${row.crash.cause}`)} · ${translate(
-                          'trails.lasted',
+                      : `${translate(`trails.cause.${row.crash.cause}`)} · ${durationFigure(
                           {
-                            seconds: trailsSecondsOf({
+                            milliseconds: trailsLastedMs({
                               moves: row.crash.step - 1,
                               stepMs: content.stepMs
-                            }).toLocaleString()
+                            }),
+                            translate
                           }
                         )}`}
                   </span>

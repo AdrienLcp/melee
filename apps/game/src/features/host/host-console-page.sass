@@ -654,6 +654,12 @@
     > .stage
       container-type: size
 
+  // Sillages counts in on the board it plays on: the footer keeps the line its
+  // early-reveal link takes once the lines start, or the board drops as the
+  // countdown fades.
+  .host-console-page:has(> .stage.solo.trails-stage) > footer
+    min-block-size: var(--control-height)
+
   .stage.solo.lights-stage > .lights-board,
   .stage.solo.rush-stage > .rush-seat,
   .stage.solo.puzzles-stage > *,

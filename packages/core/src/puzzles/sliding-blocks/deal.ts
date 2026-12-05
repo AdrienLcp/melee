@@ -13,16 +13,16 @@ import { type Reach, reachOf } from './solver'
 /**
  * How many moves the shortest way to the door takes at each difficulty, both
  * ends included: a round's three boards, the first cleared in a quarter of a
- * minute and the last a few minutes in. Opening guesses, to be tuned on
- * Adrien's evening.
+ * minute and the last within the round's default minute, shortened after
+ * the 05/12 trial found every board too long.
  */
 export const SLIDING_BLOCKS_MOVES: Record<
   PuzzleDifficulty,
   { least: number; most: number }
 > = {
-  easy: { least: 4, most: 6 },
-  hard: { least: 14, most: 22 },
-  medium: { least: 8, most: 12 }
+  easy: { least: 3, most: 4 },
+  hard: { least: 11, most: 16 },
+  medium: { least: 6, most: 9 }
 }
 
 /**

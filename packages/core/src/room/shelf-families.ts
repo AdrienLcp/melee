@@ -18,15 +18,24 @@ export type ShelfFamily = (typeof shelfFamilies)[number]
 export const gamesOfFamily: Readonly<
   Record<ShelfFamily, readonly ShelvedGame[]>
 > = {
-  culture: ['quiz', 'blindtest', 'atlas', 'fiveclues', 'timeline', 'estimate'],
-  instinct: ['reflex', 'innerclock', 'swatch'],
+  culture: [
+    'quiz',
+    'blindtest',
+    'atlas',
+    'fiveclues',
+    'timeline',
+    'estimate',
+    'scale'
+  ],
+  instinct: ['reflex', 'innerclock', 'swatch', 'pairsbrawl', 'rush', 'trails'],
   letters: [
     'mysteryword',
     'longestword',
     'petitbac',
     'blacksquare',
     'makenumber',
-    'matchsticks'
+    'matchsticks',
+    'puzzles'
   ],
   table: ['mostlikely', 'thinkalike']
 }

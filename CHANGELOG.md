@@ -8,6 +8,11 @@ one part.
 
 ### Features
 
+- `[Shared]` **La ruée, Casse-tête, À l'échelle, Sillages and Paires are on
+  the shelf.** Each has its card, its own page and its spine, and joins
+  _Mêlée générale_ and _Sans frontières_; the trial list is empty again and
+  the test bench line-up hides with it.
+
 - `[Shared]` **Casse-tête deals the taquin.** The sixth and last puzzle of
   the card: a flag cut in nine, its bottom-right ninth missing, the whole
   flag shown above as the model. A press or a drag slides a piece beside the
@@ -687,6 +692,30 @@ one part.
   rather than running past it.
 
 ### Improvements
+
+- `[Shared]` **Casse-tête plays a minute.** Rounds open on 60 seconds, with
+  30 for a sprint and up to five minutes kept, and every board is easier:
+  two pieces on tiling's first, a 3×3 pipes board, 3–4 moves of sliding
+  blocks and 3–5 slides of taquin. One stroke and links are gone: the card
+  deals four puzzles. Protocol 93.
+
+- `[Shared]` **The puzzles reveal replays the board you were stuck on.** The
+  wall and a seatless console replay the earliest board fewer than half the
+  table cleared; each phone replays its own, under its pay.
+
+- `[Game]` **Casse-tête and À l'échelle show the clock on the wall and the
+  console**, over the rule.
+
+- `[Shared]` **Sillages counts in on the board.** Five seconds at least, the
+  board standing still under the countdown with every line's head drawn and
+  the turn buttons shown, then a step of 260 ms instead of 200.
+
+- `[Game]` **À l'échelle's figure follows the finger**: no easing on the
+  seat's own figure, and a slider step of a quarter of a per cent.
+
+- `[Game]` **Durations read as a table says them**: `37,6 s` under a minute,
+  `2 min 38 s` past it — a line's time on Sillages, a podium's time, every
+  setting's length.
 
 - `[Game]` **The menu no longer links to the source code nor credits its
   author.** The repository stays named on the credits page, where the

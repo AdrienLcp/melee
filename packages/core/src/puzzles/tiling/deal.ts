@@ -8,15 +8,16 @@ import { TILING_MOST_SOLUTIONS, tilingSolutionsOf } from './solver'
 /**
  * Each difficulty's pieces, their sizes and the frame they are grown in: a
  * round's three boards, the first filled in a quarter of a minute and the
- * last a few minutes in. Opening guesses, to be tuned on Adrien's evening.
+ * last within the minute: two pieces on the first, because a newcomer could not
+ * finish three on the 05/12 trial, and struggling there was no fun.
  */
 export const TILING_LAYOUTS: Record<
   PuzzleDifficulty,
   { least: number; most: number; pieces: number; side: number }
 > = {
-  easy: { least: 3, most: 4, pieces: 3, side: 4 },
-  hard: { least: 4, most: 5, pieces: 6, side: 6 },
-  medium: { least: 4, most: 5, pieces: 4, side: 5 }
+  easy: { least: 3, most: 4, pieces: 2, side: 4 },
+  hard: { least: 4, most: 5, pieces: 4, side: 5 },
+  medium: { least: 3, most: 4, pieces: 3, side: 4 }
 }
 
 /** How many cuttings a deal draws before keeping the one with the fewest solutions. */

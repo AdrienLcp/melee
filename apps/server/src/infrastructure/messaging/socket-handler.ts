@@ -858,28 +858,6 @@ const dispatch = ({
       })
       break
     }
-    case 'puzzles.draw': {
-      movePuzzle({
-        active,
-        board: message.board,
-        engine,
-        outbound,
-        play: { move: message.move, puzzle: 'oneStroke' },
-        roundId: message.roundId
-      })
-      break
-    }
-    case 'puzzles.link': {
-      movePuzzle({
-        active,
-        board: message.board,
-        engine,
-        outbound,
-        play: { move: message.move, puzzle: 'links' },
-        roundId: message.roundId
-      })
-      break
-    }
     case 'puzzles.shift': {
       movePuzzle({
         active,

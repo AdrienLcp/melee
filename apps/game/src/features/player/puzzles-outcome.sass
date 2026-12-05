@@ -74,3 +74,14 @@
         @include typography.solid
 
         font-size: var(--text-3xl)
+
+    // The board this seat was stuck on, replayed under its pay, on the card's
+    // own ink and at a height a phone shows beside the total.
+    > .puzzle-replay
+      --replay-muted: var(--card-muted)
+
+      block-size: min(22rem, 70vw)
+      padding-block-start: var(--space-xs)
+
+      .replay-title
+        font-size: var(--text-l)

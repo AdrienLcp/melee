@@ -9,10 +9,11 @@ import { trailsLastedOf } from '@melee/core/trails/trails-play'
 
 import { trailsContent } from '@/helpers/round-content'
 import { shownPoints } from '@/helpers/shown-points'
-import { projectedTrails, trailsSecondsOf } from '@/helpers/trails-frame'
+import { projectedTrails, trailsLastedMs } from '@/helpers/trails-frame'
 import { usePlaysOnTrack } from '@/presentation/components/board-kind'
 import { Pawn } from '@/presentation/components/pawn'
 import { TrailsBoard } from '@/presentation/components/trails-board'
+import { durationFigure } from '@/presentation/i18n/duration-figure'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import './trails-reveal.sass'
@@ -103,11 +104,12 @@ const RevealBoard: React.FC<
                   ? translate('trails.winner')
                   : translate(`trails.cause.${row.crash.cause}`)}
                 {' · '}
-                {translate('trails.lasted', {
-                  seconds: trailsSecondsOf({
+                {durationFigure({
+                  milliseconds: trailsLastedMs({
                     moves: row.moves,
                     stepMs: content.stepMs
-                  }).toLocaleString()
+                  }),
+                  translate
                 })}
               </span>
             </span>

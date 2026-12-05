@@ -10,6 +10,7 @@ import { drawPlayableNumbers } from '@melee/core/makenumber/playable-draw'
 import { playedPerEntry } from '@melee/core/room/next-game'
 import { withNextEntryDealt } from '@melee/core/room/running-order'
 import { dealScalePair } from '@melee/core/scale/scale-pairs'
+import { TRAILS_LEAD_IN_MS } from '@melee/core/trails/trails-board'
 
 import type { AtlasRoundTarget, Room, Round } from '@/domain/room/room'
 import type { RoomDeadlineKind } from '@/domain/room/room-deadlines'
@@ -1071,12 +1072,17 @@ const dealAndOpenRound = async (
   }
 
   if (game.kind === 'trails') {
+    const now = engine.now()
+
     openRound({
       content: trailsContent(room),
       id: newRoundId(),
-      now: engine.now(),
+      now,
       room,
-      startsAt: startsAtOf(engine.now())
+      startsAt: Math.max(
+        startsAtOf(now) ?? 0,
+        now + Math.max(room.settings.countdownMs, TRAILS_LEAD_IN_MS)
+      )
     })
     seatTrails(room)
 

@@ -7,8 +7,12 @@ import { ResizeIcon } from './icons'
 
 import './scale-handle.sass'
 
-/** One arrow press: one per cent of size, the eye's step and no finer. */
-const LOG_STEP = Math.log(1.01)
+/**
+ * The finest move, a quarter of a per cent of size: a drag reads as
+ * continuous under the finger, where a whole per cent showed as steps on the
+ * 05/12 trial. An arrow key held down repeats it.
+ */
+const LOG_STEP = Math.log(1.0025)
 
 const LOG_RANGE = Math.log(MAX_SCALE_ANSWER_RATIO)
 
@@ -24,7 +28,7 @@ type ScaleHandleProps = {
 /**
  * The handle a seat resizes the figure with: a rail standing beside the
  * stage, on a logarithmic scale, so doubling is the same pull at any size
- * and an arrow key moves one per cent either way.
+ * and the figure follows the finger without a visible step.
  */
 export const ScaleHandle: React.FC<ScaleHandleProps> = ({
   isDisabled = false,

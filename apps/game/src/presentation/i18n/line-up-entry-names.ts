@@ -18,6 +18,7 @@ import {
   eveningDifficultyOf
 } from '@melee/core/room/evening-difficulty'
 
+import { durationFigure } from './duration-figure'
 import { useTranslate } from './i18n-provider'
 import { LANGUAGE_NAMES } from './language-names'
 import { petitBacCategoryName } from './petit-bac-category-name'
@@ -335,7 +336,7 @@ const secondsOf = ({
 }: {
   ms: number
   translate: Translate
-}): string => translate('host.seconds', { seconds: ms / 1000 })
+}): string => durationFigure({ milliseconds: ms, translate })
 
 /**
  * Everything an entry is set to, every pick named and its round length last:

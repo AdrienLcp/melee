@@ -1,5 +1,3 @@
-import type { LinksBoard, LinksMove } from '@melee/protocol/links'
-import type { OneStrokeBoard, OneStrokeMove } from '@melee/protocol/one-stroke'
 import type { PipesBoard, PipesMove } from '@melee/protocol/pipes'
 import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
 import type {
@@ -8,17 +6,6 @@ import type {
 } from '@melee/protocol/sliding-tiles'
 import type { TilingBoard, TilingMove } from '@melee/protocol/tiling'
 
-import { isLinksSolved, linksMoved } from './links/board'
-import { dealLinksBoard } from './links/deal'
-import {
-  LINKS_MOST_SOLUTIONS,
-  linksMovesTo,
-  linksSolutionsOf,
-  shortestLinksWay
-} from './links/solver'
-import { isOneStrokeSolved, strokeMoved } from './one-stroke/board'
-import { dealOneStrokeBoard } from './one-stroke/deal'
-import { shortestStrokeWay, strokeDistance } from './one-stroke/solver'
 import { isPipesSolved, turned } from './pipes/board'
 import { dealPipesBoard } from './pipes/deal'
 import { pipesSolutionsOf, pressesTo, shortestPipesWay } from './pipes/solver'
@@ -78,19 +65,6 @@ export const TILING_RULES: PuzzleRules<TilingBoard, TilingMove> = {
   shortestWay: shortestTilingWay
 }
 
-export const ONE_STROKE_RULES: PuzzleRules<OneStrokeBoard, OneStrokeMove> = {
-  deal: (difficulty) => dealOneStrokeBoard({ difficulty }),
-  distanceFrom: (dealt) => {
-    const figure = dealt.lines.join(' ')
-
-    return (board) =>
-      board.lines.join(' ') === figure ? strokeDistance(board) : null
-  },
-  isSolved: isOneStrokeSolved,
-  moved: strokeMoved,
-  shortestWay: shortestStrokeWay
-}
-
 export const SLIDING_TILES_RULES: PuzzleRules<
   SlidingTilesBoard,
   SlidingTilesMove
@@ -101,19 +75,4 @@ export const SLIDING_TILES_RULES: PuzzleRules<
   isSolved: isSlidingTilesSolved,
   moved: tilesShiftedOn,
   shortestWay: shortestSlidingTilesWay
-}
-
-export const LINKS_RULES: PuzzleRules<LinksBoard, LinksMove> = {
-  deal: (difficulty) => dealLinksBoard({ difficulty }),
-  distanceFrom: (dealt) => {
-    const solutions =
-      linksSolutionsOf({ board: dealt, most: LINKS_MOST_SOLUTIONS }) ?? []
-    const dots = dealt.ends.join(' ')
-
-    return (board) =>
-      board.ends.join(' ') === dots ? linksMovesTo({ board, solutions }) : null
-  },
-  isSolved: isLinksSolved,
-  moved: linksMoved,
-  shortestWay: shortestLinksWay
 }

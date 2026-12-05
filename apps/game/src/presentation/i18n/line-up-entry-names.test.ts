@@ -202,8 +202,8 @@ describe('lineUpEntrySummaries', () => {
         translate
       }).map((summary) => summary.settings)
     ).toEqual([
-      '70s, 80s, 90s\u00a0· Easy\u00a0· 20s',
-      'History, Science, Sport, Film and TV, Flags · Mixed · English · 30s'
+      '70s, 80s, 90s\u00a0· Easy\u00a0· 20 s',
+      'History, Science, Sport, Film and TV, Flags · Mixed · English · 30 s'
     ])
   })
 
@@ -213,7 +213,7 @@ describe('lineUpEntrySummaries', () => {
         lineUp: [{ ...quiz(['flags', 'capitals']), language: 'fr' }],
         translate
       }).map((summary) => summary.settings)
-    ).toEqual(['Flags, Capitals · Mixed · 30s'])
+    ).toEqual(['Flags, Capitals · Mixed · 30 s'])
   })
 
   it('[line-up] names every strand a catalogue draws from, and drops the level for film scores alone', () => {
@@ -227,9 +227,9 @@ describe('lineUpEntrySummaries', () => {
           lineUpEntrySummaries({ lineUp: [entry], translate })[0]?.settings
       )
     ).toEqual([
-      'Top charts + Every decade + Film scores · Easy · 20s',
-      'Rock, Pop + Film scores · Easy · 20s',
-      'Film scores · 20s'
+      'Top charts + Every decade + Film scores · Easy · 20 s',
+      'Rock, Pop + Film scores · Easy · 20 s',
+      'Film scores · 20 s'
     ])
   })
 
@@ -260,17 +260,17 @@ describe('lineUpEntrySummaries', () => {
       {
         name: 'Before & after 1',
         nameAlone: 'Before & after 1',
-        settings: 'Mixed · 45s'
+        settings: 'Mixed · 45 s'
       },
       {
         name: 'Before & after',
         nameAlone: 'Before & after · Easy',
-        settings: 'Easy · 45s'
+        settings: 'Easy · 45 s'
       },
       {
         name: 'Before & after 2',
         nameAlone: 'Before & after 2',
-        settings: 'Mixed · 45s'
+        settings: 'Mixed · 45 s'
       }
     ])
   })
@@ -292,22 +292,22 @@ describe('lineUpEntrySummaries', () => {
       {
         name: 'Quiz',
         nameAlone: 'Quiz · History',
-        settings: 'History · Mixed · English · 30s'
+        settings: 'History · Mixed · English · 30 s'
       },
       {
         name: 'Quiz',
         nameAlone: 'Quiz · Geography',
-        settings: 'Geography · Mixed · English · 30s'
+        settings: 'Geography · Mixed · English · 30 s'
       },
       {
         name: 'Blind test',
         nameAlone: 'Blind test · 80s',
-        settings: '80s · Easy · 20s'
+        settings: '80s · Easy · 20 s'
       },
       {
         name: 'Blind test',
         nameAlone: 'Blind test · 90s',
-        settings: '90s · Easy · 20s'
+        settings: '90s · Easy · 20 s'
       },
       {
         name: 'Slate',
@@ -332,7 +332,7 @@ describe('lineUpEntrySummaries', () => {
       {
         name: 'Quiz',
         nameAlone: 'Quiz',
-        settings: 'History · Mixed · English · 30s'
+        settings: 'History · Mixed · English · 30 s'
       }
     ])
   })
@@ -495,6 +495,6 @@ describe('playedRoundName', () => {
         ],
         translate
       }).map((summary) => summary.settings)
-    ).toEqual(['History · English · 30s', '45s'])
+    ).toEqual(['History · English · 30 s', '45 s'])
   })
 })

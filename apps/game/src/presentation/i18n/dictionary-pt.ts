@@ -1604,7 +1604,6 @@ const PORTUGUESE = defineDictionary({
       warning:
         '{seats:number} na sala: {cap:number} no máximo por ronda, cada um na sua vez.'
     },
-    seconds: '{seconds:number} s',
     seeResults: 'Ver os resultados',
     setup: {
       group: {
@@ -2402,6 +2401,20 @@ const PORTUGUESE = defineDictionary({
       won: 'Carta {index:number}, {picture}, encontrada por {name}'
     },
     cleared: 'Todas encontradas',
+    home: {
+      description:
+        'Um só tabuleiro de cartas viradas para baixo, o mesmo em todos os ecrãs, e todos viram cartas ao mesmo tempo. Duas cartas iguais, e o par é teu. Uma carta virada mostra-se a toda a mesa durante uns instantes: fica de olho no que os outros descobrem. Acima de oito jogadores, a mesa joga por vagas, uma ronda cada.',
+      rules: {
+        first:
+          'O mesmo tabuleiro de cartas viradas para baixo aparece em cada ecrã.',
+        points:
+          'Cada um ganha pelos seus pares: 100 pontos para quem encontrou mais, metade para quem encontrou metade.',
+        second:
+          'Todos viram cartas ao mesmo tempo, e cada carta virada mostra-se a toda a mesa durante uns instantes.',
+        third:
+          'Duas cartas iguais viradas pelo mesmo jogador dão-lhe o par. A ronda acaba quando todos os pares forem levados.'
+      }
+    },
     left: defineTranslation('{count:plural}', {
       plural: {
         count: {
@@ -2437,6 +2450,7 @@ const PORTUGUESE = defineDictionary({
       tree: 'pinheiro',
       umbrella: 'guarda-chuva'
     },
+    play: 'Jogar aos Pares',
     rule: 'Vira duas cartas: se forem iguais, o par é teu. Todos jogam ao mesmo tempo.',
     scoring:
       'Cada um ganha pelos seus pares: 100 pontos para quem encontrou mais, metade para quem encontrou metade.',
@@ -2451,6 +2465,7 @@ const PORTUGUESE = defineDictionary({
       pair: 'Mais um par: é teu!',
       won: 'Já encontrada por {name}'
     },
+    tagline: 'Um só baralho, todos ao mesmo tempo.',
     watching: 'A tua mesa joga outra ronda: vê o tabuleiro.',
     wave: 'Mesa {index:number} de {count:number}'
   },
@@ -2767,21 +2782,27 @@ const PORTUGUESE = defineDictionary({
     duration: 'Tempo dos três tabuleiros',
     finishedSeats:
       '{count:number} de {total:number} já acabaram. O fim soa para os outros.',
+    home: {
+      description:
+        'Cada um recebe os mesmos três quebra-cabeças no seu ecrã, do mais fácil ao mais difícil: tijolos para deslizar, canos para rodar, peças para encaixar, uma bandeira para pôr em ordem. Um minuto para ir o mais longe possível. O ecrã grande mostra onde está cada um, e o fim repete a solução do tabuleiro onde a mesa encravou.',
+      rules: {
+        first:
+          'Três tabuleiros do mesmo quebra-cabeças abrem-se um a seguir ao outro em cada ecrã, do mais fácil ao mais difícil.',
+        points:
+          'Os três tabuleiros valem 20, 30 e 50 pontos. O que está em curso no fim paga o caminho percorrido: não acabar não faz perder nada.',
+        second:
+          'Cada um resolve os seus, e passa ao seguinte assim que acaba um.',
+        third:
+          'No fim do tempo, a solução do tabuleiro onde a mesa encravou é repetida jogada a jogada.'
+      }
+    },
     kinds: {
       label: 'Que quebra-cabeças',
-      links: 'Ligações',
-      oneStroke: 'Um só traço',
       pipes: 'Canos',
       slidingBlocks: 'Tijolos',
       slidingTiles: 'Deslizar',
       tiling: 'Peças'
     },
-    linksDot:
-      'Círculo {number:number}, linha {row:number}, coluna {column:number}',
-    linksDotHeld:
-      'Círculo {number:number}, a traçar: as setas avançam, Enter termina',
-    linksDotJoined:
-      'Círculo {number:number}, ligado, linha {row:number}, coluna {column:number}',
     markedBrick: 'Peça vermelha, linha {row:number}, coluna {column:number}',
     moves: defineTranslation('{count:plural}', {
       plural: {
@@ -2793,18 +2814,14 @@ const PORTUGUESE = defineDictionary({
       '20, 30 e 50 pontos no máximo. O tabuleiro em curso no fim conta pelo caminho feito.',
     pipeJoined: 'Cano cheio, linha {row:number}, coluna {column:number}',
     pipeLoose: 'Cano vazio, linha {row:number}, coluna {column:number}',
+    play: 'Jogar aos Quebra-cabeças',
     replayCount: 'Jogada {step:number} de {total:number}',
-    replayPairCount: 'Par {step:number} de {total:number}',
     replayPieceCount: 'Peça {step:number} de {total:number}',
     replayTileCount: 'Cano {step:number} de {total:number}',
     replayTitle: 'O tabuleiro {number:number}, pelo caminho mais curto',
     restart: 'Recomeçar este tabuleiro',
     rowBrick: 'Peça deitada, linha {row:number}, coluna {column:number}',
     rules: {
-      links:
-        'Liga os dois círculos de cada número: desliza de um ao outro sem cruzar outro caminho, até preencher todas as casas.',
-      oneStroke:
-        'Passa por todas as linhas cinzentas sem passar duas vezes pela mesma: desliza de ponto em ponto. Volta atrás para apagar.',
       pipes:
         'Carrega num cano para o rodar, até a água do disco vermelho os encher a todos.',
       slidingBlocks:
@@ -2822,14 +2839,7 @@ const PORTUGUESE = defineDictionary({
       later: 'Tabuleiro {number:number} por vir',
       now: 'Tabuleiro {number:number} em curso'
     },
-    strokeDot: 'Ponto, linha {row:number}, coluna {column:number}',
-    strokeDotPen: 'O lápis, linha {row:number}, coluna {column:number}',
-    strokeDotSpent: 'Ponto acabado, linha {row:number}, coluna {column:number}',
     tableRules: {
-      links:
-        'Três tabuleiros, cada um no seu ecrã: ligar os pares sem se cruzarem, preenchendo todas as casas.',
-      oneStroke:
-        'Três tabuleiros, cada um no seu ecrã: desenhar a figura de um só traço.',
       pipes:
         'Três tabuleiros, cada um no seu ecrã: rodar os canos até a água os encher a todos.',
       slidingBlocks:
@@ -2839,6 +2849,7 @@ const PORTUGUESE = defineDictionary({
       tiling:
         'Três tabuleiros, cada um no seu ecrã: encher a forma com todas as peças.'
     },
+    tagline: 'Três quebra-cabeças, um minuto. Vai o mais longe possível.',
     tilesModel: 'O modelo',
     tilesModelAlt: 'A bandeira a refazer',
     tilesPiece:
@@ -3082,6 +3093,13 @@ const PORTUGUESE = defineDictionary({
       }),
       seconds: '{seconds:number}'
     },
+    duration: {
+      minutes: '{minutes:number} min',
+      minutesSeconds: '{minutes:number} min {seconds:number} s',
+      seconds: defineTranslation('{seconds:number} s', {
+        number: { seconds: { maximumFractionDigits: 1 } }
+      })
+    },
     /** One entry of an evening's line-up nothing else tells from another of its game. */
     entryNumbered: '{name} {number:number}',
     /** The ruled heading over the board that ends the game. */
@@ -3130,11 +3148,6 @@ const PORTUGUESE = defineDictionary({
      * paid — your own result, its podium, who found it.
      */
     thisRound: 'Esta ronda',
-    took: defineTranslation('{seconds:number} s', {
-      number: {
-        seconds: { maximumFractionDigits: 1, minimumFractionDigits: 1 }
-      }
-    }),
     /** A seat that never sent, paid on what its screen held as the round closed. */
     unsent: 'Não enviado: conta o que estava no teu ecrã.',
     unsentSeats: 'Não enviado, conta o que estava no ecrã: <name>{names}</name>'
@@ -3145,6 +3158,19 @@ const PORTUGUESE = defineDictionary({
     burstNote:
       'Rebentou aos {points:number}. Cada um ganha o que levou; quem ficou dentro, nada.',
     burstWhy: 'Ainda estavas dentro: nada nesta ronda.',
+    home: {
+      description:
+        'Um pote sobe em todos os ecrãs, e cada um carrega quando quiser para o levar: a jogada vale o que ele tinha nesse instante. Esperar rende mais, mas o pote acaba por rebentar, e quem ainda lá está sai sem nada, tal como o último a ficar. O ecrã grande mostra quem sai, e quando.',
+      rules: {
+        first: 'Um pote sobe em cada ecrã.',
+        points:
+          'A tua jogada vale o que o pote tinha quando carregaste, até 100 pontos. Ainda dentro quando rebenta, ou o último a ficar: nada.',
+        second:
+          'Cada um carrega quando quiser para o levar, e sai com o que ele vale nesse instante.',
+        third:
+          'Acaba por rebentar: quem ainda lá está não ganha nada, e o último a ficar também não.'
+      }
+    },
     inAtBurst: 'ainda dentro quando rebentou',
     lastIn: 'Último dentro',
     lastInRow: 'último dentro',
@@ -3155,6 +3181,7 @@ const PORTUGUESE = defineDictionary({
     nobodyYet: 'Ainda ninguém levou.',
     notYet: 'Vai começar a subir…',
     once: 'Só uma vez: depois ficas a ver.',
+    play: 'Jogar à Corrida',
     pot: 'Pote: {points:number} pontos',
     potBurst: 'Pote rebentado aos {points:number} pontos',
     rule: 'O pote está a subir: carrega para o levar antes que rebente. O último a ficar não ganha nada.',
@@ -3164,6 +3191,7 @@ const PORTUGUESE = defineDictionary({
     seatsIn: '{count:number} dentro de {total:number}',
     stillIn: 'Ainda dentro',
     stillInCount: 'Ainda {count:number} dentro de {total:number}',
+    tagline: 'O pote está a subir. Leva-o antes que rebente.',
     take: 'Levo',
     taken: 'Levaram',
     took: 'Levaste',
@@ -3185,11 +3213,26 @@ const PORTUGUESE = defineDictionary({
     answered: 'validado',
     centimetres: '{size} cm',
     hint: 'Puxa a pega para cima ou para baixo, belisca o desenho, ou usa as setas para cima e para baixo do teclado.',
+    home: {
+      description:
+        'Duas silhuetas lado a lado em todos os ecrãs, um animal, um monumento, um objeto, e uma delas não tem o tamanho certo. Cada um aumenta-a ou diminui-a com o dedo até ao seu verdadeiro tamanho ao lado da outra. A revelação traça a altura verdadeira e põe cada tentativa ao lado dela: quanto mais perto, mais ganhas.',
+      rules: {
+        first:
+          'Dois desenhos aparecem lado a lado em cada ecrã, um deles sem o tamanho certo.',
+        points:
+          'No tamanho certo, a 3 % de margem, vale 100 pontos, depois cada vez menos até nada no dobro ou na metade.',
+        second:
+          'Cada um redimensiona-o com o dedo até lhe parecer à escala do outro.',
+        third:
+          'A resposta traça o tamanho verdadeiro e põe cada tentativa ao lado.'
+      }
+    },
     metres: '{size} m',
     millimetres: '{size} mm',
     name: 'À escala',
     noSize: 'Nenhum tamanho enviado',
     notToScale: 'Fora de escala',
+    play: 'Jogar a À escala',
     prompt: 'no seu verdadeiro tamanho ao lado de: {reference}',
     roundDuration: 'Tempo para ajustar',
     rule: 'Devolve ao desenho o seu verdadeiro tamanho ao lado do outro: quanto mais perto, mais ganhas.',
@@ -3203,6 +3246,7 @@ const PORTUGUESE = defineDictionary({
     spotOn: 'A {percent:number} % de margem',
     tableRule:
       'Cada um devolve ao desenho o seu verdadeiro tamanho no seu ecrã.',
+    tagline: 'Dois desenhos, um só tamanho verdadeiro.',
     tooBig: '{percent:number} % grande demais',
     tooSmall: '{percent:number} % pequeno demais',
     truth: '{name}: {size}',
@@ -3635,17 +3679,32 @@ const PORTUGUESE = defineDictionary({
       trail: 'Tocou'
     },
     hint: 'As setas esquerda e direita do teclado também viram.',
-    lasted: '{seconds} s',
+    home: {
+      description:
+        'Cada jogador conduz uma linha que avança sozinha no mesmo tabuleiro e deixa um rasto atrás de si. Dois botões, esquerda e direita, para fugir das bordas, dos rastos dos outros e do teu: o último em pista ganha. Acima de oito jogadores, a mesa joga por vagas, uma ronda cada.',
+      rules: {
+        first:
+          'Cada linha aparece no tabuleiro, parada durante a contagem, e depois avança sozinha.',
+        points:
+          'Cada um ganha pelo tempo que aguentou: 100 pontos para o último em pista, metade para quem aguentou metade.',
+        second:
+          'Dois botões viram-na à esquerda ou à direita: foge das bordas e de todos os rastos, o teu incluído.',
+        third:
+          'Tocar no que quer que seja tira a linha de pista. O último em pista ganha a ronda.'
+      }
+    },
     left: 'Esquerda',
     name: 'Rastos',
     onTrack: 'em pista',
     onTrackCount: '{count:number} em pista',
     outTitle: 'A tua linha parou',
+    play: 'Jogar aos Rastos',
     right: 'Direita',
     rule: 'A tua linha avança sozinha. Vira à esquerda ou à direita para não tocares nem numa linha nem na borda: o último em pista ganha.',
     scoring:
       'Cada um ganha pelo tempo que aguentou: 100 pontos para o último em pista, metade para quem aguentou metade.',
     tableRule: 'Cada um dirige a sua linha no seu ecrã.',
+    tagline: 'A tua linha avança. Não toques em nada.',
     turnLeft: 'Virar à esquerda',
     turnRight: 'Virar à direita',
     watching: 'A tua vaga joga outra ronda: vê a corrida.',
@@ -3653,7 +3712,7 @@ const PORTUGUESE = defineDictionary({
     waves:
       '{seats:number} na sala: oito linhas no máximo por ronda, cada um na sua vez.',
     winner: 'Último em pista',
-    youLasted: 'Aguentaste {seconds} s'
+    youLasted: 'Aguentaste {duration}'
   },
   wall: {
     arriving: 'A mesa está a caminho…',

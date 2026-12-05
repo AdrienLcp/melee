@@ -13,13 +13,13 @@ import { pipesSolutionsOf, pressesTo } from './solver'
 
 /**
  * How many tiles a side holds at each difficulty: a round's three boards, the
- * first cleared in a quarter of a minute and the last a few minutes in.
- * Opening guesses, to be tuned on Adrien's evening.
+ * first cleared in a quarter of a minute and the last within the round's
+ * default minute, shortened after the 05/12 trial.
  */
 export const PIPES_SIZES: Record<PuzzleDifficulty, number> = {
-  easy: 4,
-  hard: 6,
-  medium: 5
+  easy: 3,
+  hard: 5,
+  medium: 4
 }
 
 /** How many networks a deal draws before giving up on one with a single solution. */

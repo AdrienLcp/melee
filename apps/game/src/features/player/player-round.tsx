@@ -266,7 +266,12 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
     )
   }
 
-  if (view.phase === 'countdown' && round?.startsAt != null) {
+  // A trails board counts in on the board itself, standing still.
+  if (
+    view.phase === 'countdown' &&
+    round?.startsAt != null &&
+    round.content.kind !== 'trails'
+  ) {
     const counting = innerclockContent(round)
 
     // The target before the start, never over the last reveal: a count read

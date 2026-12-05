@@ -1,15 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import type { LinksBoard } from '@melee/protocol/links'
-import type { OneStrokeBoard } from '@melee/protocol/one-stroke'
 import type { PipesBoard } from '@melee/protocol/pipes'
 import type { SlidingTilesBoard } from '@melee/protocol/sliding-tiles'
 import type { TilingBoard } from '@melee/protocol/tiling'
 
 import {
   boardsAlong,
-  LINKS_KIT,
-  ONE_STROKE_KIT,
   PIPES_KIT,
   SLIDING_TILES_KIT,
   TILING_KIT
@@ -75,70 +71,6 @@ describe('puzzle kits', () => {
         : boardsAlong({ board: played, kit: TILING_KIT, way: undoing }).at(-1)
 
     expect(played?.pieces[0]?.at).toBeNull()
-    expect(back).toEqual(start)
-  })
-
-  it('[puzzles] sends a one-stroke board back to where it was taken, the lines rubbed out redrawn', () => {
-    const start: OneStrokeBoard = {
-      lines: [
-        [0, 1],
-        [1, 2],
-        [1, 4],
-        [2, 4]
-      ],
-      size: 3,
-      stroke: [0, 1, 2]
-    }
-    const moves = [{ to: null }, { to: 4 }, { to: 2 }]
-    const played = boardsAlong({
-      board: start,
-      kit: ONE_STROKE_KIT,
-      way: moves
-    }).at(-1)
-    const undoing = ONE_STROKE_KIT.undoing({ moves, start })
-    const back =
-      played === undefined
-        ? undefined
-        : boardsAlong({ board: played, kit: ONE_STROKE_KIT, way: undoing }).at(
-            -1
-          )
-
-    expect(played?.stroke).toEqual([0, 1, 4, 2])
-    expect(undoing).toEqual([{ to: null }, { to: null }, { to: 2 }])
-    expect(back).toEqual(start)
-  })
-
-  it('[puzzles] sends a links board back to where it was taken, a path cut short redrawn', () => {
-    const start: LinksBoard = {
-      ends: [
-        [0, 4],
-        [5, 9],
-        [10, 14],
-        [15, 19],
-        [20, 24]
-      ],
-      paths: [[], [], [], [15, 16, 17], []],
-      size: 5
-    }
-    const moves = [
-      { pair: 0, path: [0, 1, 2] },
-      { pair: 2, path: [10, 11, 16, 21] }
-    ]
-    const played = boardsAlong({ board: start, kit: LINKS_KIT, way: moves }).at(
-      -1
-    )
-    const undoing = LINKS_KIT.undoing({ moves, start })
-    const back =
-      played === undefined
-        ? undefined
-        : boardsAlong({ board: played, kit: LINKS_KIT, way: undoing }).at(-1)
-
-    expect(played?.paths[3]).toEqual([])
-    expect(undoing).toEqual([
-      { pair: 0, path: [] },
-      { pair: 2, path: [] },
-      { pair: 3, path: [15, 16, 17] }
-    ])
     expect(back).toEqual(start)
   })
 

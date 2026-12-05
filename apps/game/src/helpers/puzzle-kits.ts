@@ -1,5 +1,3 @@
-import type { LinksBoard, LinksMove } from '@melee/protocol/links'
-import type { OneStrokeBoard, OneStrokeMove } from '@melee/protocol/one-stroke'
 import type { PipesBoard, PipesMove } from '@melee/protocol/pipes'
 import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
 import type {
@@ -8,11 +6,6 @@ import type {
 } from '@melee/protocol/sliding-tiles'
 import type { TilingBoard, TilingMove } from '@melee/protocol/tiling'
 
-import { isLinksSolved, linksMoved } from '@melee/core/puzzles/links/board'
-import {
-  isOneStrokeSolved,
-  strokeMoved
-} from '@melee/core/puzzles/one-stroke/board'
 import {
   isPipesSolved,
   pressesBetween,
@@ -107,66 +100,6 @@ export const TILING_KIT: PuzzleKit<TilingBoard, TilingMove> = {
     )
 
     return [...astray, ...back]
-  }
-}
-
-/**
- * The stroke is rubbed out back to where it parts from the start's, then
- * drawn on along the start's: back to the deal is every line rubbed out.
- */
-export const ONE_STROKE_KIT: PuzzleKit<OneStrokeBoard, OneStrokeMove> = {
-  isSame: (one, other) => one.stroke.join() === other.stroke.join(),
-  isSolved: isOneStrokeSolved,
-  moved: strokeMoved,
-  undoing: ({ moves, start }) => {
-    const end =
-      boardsAlong({ board: start, kit: ONE_STROKE_KIT, way: moves }).at(-1) ??
-      start
-    let shared = 0
-
-    while (
-      shared < Math.min(end.stroke.length, start.stroke.length) &&
-      end.stroke[shared] === start.stroke[shared]
-    ) {
-      shared++
-    }
-
-    return [
-      ...Array.from({ length: end.stroke.length - shared }, () => ({
-        to: null
-      })),
-      ...start.stroke.slice(shared).map((to) => ({ to }))
-    ]
-  }
-}
-
-/**
- * Every pair drawn otherwise than at the start is rubbed out, then drawn as
- * the start had it: the start's paths never cross, so drawing them cuts
- * nothing.
- */
-export const LINKS_KIT: PuzzleKit<LinksBoard, LinksMove> = {
-  isSame: (one, other) =>
-    JSON.stringify(one.paths) === JSON.stringify(other.paths),
-  isSolved: isLinksSolved,
-  moved: linksMoved,
-  undoing: ({ moves, start }) => {
-    const end =
-      boardsAlong({ board: start, kit: LINKS_KIT, way: moves }).at(-1) ?? start
-    const changed = start.paths.flatMap((path, pair) =>
-      path.join() === end.paths[pair]?.join() ? [] : [pair]
-    )
-
-    return [
-      ...changed.flatMap((pair) =>
-        (end.paths[pair]?.length ?? 0) === 0 ? [] : [{ pair, path: [] }]
-      ),
-      ...changed.flatMap((pair) => {
-        const path = start.paths[pair] ?? []
-
-        return path.length === 0 ? [] : [{ pair, path }]
-      })
-    ]
   }
 }
 

@@ -133,10 +133,20 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
         'Find the hidden word in six tries from its first letter and length, each try marked letter by letter. The table sees the colours, never the letters.',
       title: 'Mystery word — Mêlée'
     },
+    pairsbrawl: {
+      description:
+        'A memory game for the whole table: one board of cards, everyone turning them over at once. Two matching cards win the pair. No install, no account.',
+      title: 'Pairs — Mêlée'
+    },
     petitbac: {
       description:
         'Categories, the party game: a letter comes up and everyone fills the same sheet, a country, an animal, a name. A word nobody else wrote pays double.',
       title: 'Categories — Mêlée'
+    },
+    puzzles: {
+      description:
+        'Three puzzles a round on your own screen, easy to hard: slide, turn, fit. One minute to get as far as you can. Scan the QR code, no account.',
+      title: 'Puzzles — Mêlée'
     },
     quiz: {
       description:
@@ -147,6 +157,16 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
       description:
         'A reaction game: the screen changes colour, first to press wins. Each device times the flip itself, so Wi-Fi lag never counts. Going early costs the round.',
       title: 'Reflex — Mêlée'
+    },
+    rush: {
+      description:
+        'A nerve game: the pot climbs on every screen, take it before it bursts, and do not be the last one in. Scan the QR code and play, no account.',
+      title: 'The rush — Mêlée'
+    },
+    scale: {
+      description:
+        'Give a drawing its true size beside another one, with a finger on your own screen. The closer you get, the more you score. No install, no account.',
+      title: 'To scale — Mêlée'
     },
     slate: {
       description:
@@ -167,6 +187,11 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
       description:
         'A timeline game: five events, from the Moon landing to the first iPhone, to put in order on your own screen. The years come out at the reveal. No install.',
       title: 'Before & after — Mêlée'
+    },
+    trails: {
+      description:
+        'Steer your line across one shared board and touch nothing: the last one on the track wins. Two buttons on your own screen. No install, no account.',
+      title: 'Trails — Mêlée'
     }
   },
   fr: {
@@ -265,10 +290,20 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
         'Trouvez le mot caché en six essais, avec sa première lettre et sa longueur. La table voit les grilles en couleurs, jamais les lettres. Sans compte.',
       title: 'Mot mystère — Mêlée'
     },
+    pairsbrawl: {
+      description:
+        'Un jeu de mémoire pour toute la table : un seul plateau de cartes, tout le monde retourne en même temps. Deux pareilles, la paire est à vous. Sans compte.',
+      title: 'Paires — Mêlée'
+    },
     petitbac: {
       description:
         'Le Petit Bac en ligne : une lettre tombe, chacun remplit la grille sur son écran, la table vote, et un mot que personne d’autre n’a écrit rapporte double.',
       title: 'Petit Bac — Mêlée'
+    },
+    puzzles: {
+      description:
+        'Trois casse-tête par manche sur votre écran, du plus simple au plus dur : glisser, tourner, caser. Une minute pour aller le plus loin. Sans compte.',
+      title: 'Casse-tête — Mêlée'
     },
     quiz: {
       description:
@@ -279,6 +314,16 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
       description:
         'Un jeu de réflexes : l’écran change de couleur, le plus rapide gagne. Chaque appareil chronomètre seul, le Wi-Fi ne compte pas. Trop tôt, c’est perdu.',
       title: 'Réflexe — Mêlée'
+    },
+    rush: {
+      description:
+        'Un jeu de nerfs : la cagnotte monte sur tous les écrans, prenez-la avant qu’elle éclate, et ne soyez pas le dernier dedans. Sans compte.',
+      title: 'La ruée — Mêlée'
+    },
+    scale: {
+      description:
+        'Redonnez à un dessin sa vraie taille à côté d’un autre, du doigt sur votre écran. Plus vous êtes près, plus vous gagnez. Sans installation, sans compte.',
+      title: 'À l’échelle — Mêlée'
     },
     slate: {
       description:
@@ -299,6 +344,11 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
       description:
         'Une frise chronologique à remettre dans l’ordre : cinq événements, des premiers pas sur la Lune au premier iPhone. Les années tombent au dévoilement.',
       title: 'Frise chronologique — Mêlée'
+    },
+    trails: {
+      description:
+        'Dirigez votre ligne sur un plateau commun sans rien toucher : le dernier en piste gagne. Deux boutons sur votre écran. Sans installation, sans compte.',
+      title: 'Sillages — Mêlée'
     }
   },
   pt: {
@@ -397,10 +447,20 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
         'Descobre a palavra escondida em seis tentativas, a partir da primeira letra e do tamanho. A mesa vê as grelhas a cores, nunca as letras. Sem instalar nada.',
       title: 'Palavra mistério — Mêlée'
     },
+    pairsbrawl: {
+      description:
+        'Um jogo de memória para toda a mesa: um só tabuleiro de cartas, todos a virá-las ao mesmo tempo. Duas iguais, o par é teu. Sem instalação, sem conta.',
+      title: 'Pares — Mêlée'
+    },
     petitbac: {
       description:
         'Stop, o jogo das categorias: sai uma letra, cada um preenche a folha no seu ecrã, a mesa vota, e uma palavra que mais ninguém escreveu vale o dobro.',
       title: 'Stop — Mêlée'
+    },
+    puzzles: {
+      description:
+        'Três quebra-cabeças por ronda no teu ecrã, do mais fácil ao mais difícil: deslizar, rodar, encaixar. Um minuto para ir o mais longe. Sem conta.',
+      title: 'Quebra-cabeças — Mêlée'
     },
     quiz: {
       description:
@@ -411,6 +471,16 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
       description:
         'Um jogo de reflexos: o ecrã muda de cor e o primeiro a carregar ganha. Cada aparelho cronometra sozinho, o Wi-Fi não conta. Quem parte antes perde a ronda.',
       title: 'Reflexo — Mêlée'
+    },
+    rush: {
+      description:
+        'Um jogo de nervos: o pote sobe em todos os ecrãs, leva-o antes que rebente, e não sejas o último lá dentro. Lê o código QR e joga, sem conta.',
+      title: 'A corrida — Mêlée'
+    },
+    scale: {
+      description:
+        'Devolve a um desenho o seu verdadeiro tamanho ao lado de outro, com o dedo no teu ecrã. Quanto mais perto, mais ganhas. Sem instalação, sem conta.',
+      title: 'À escala — Mêlée'
     },
     slate: {
       description:
@@ -431,6 +501,11 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
       description:
         'Cinco acontecimentos para pôr por ordem no teu ecrã, da chegada à Lua ao primeiro iPhone. Os anos só saem na revelação. Lê o código QR, sem instalar nada.',
       title: 'Linha do tempo — Mêlée'
+    },
+    trails: {
+      description:
+        'Conduz a tua linha num tabuleiro comum sem tocar em nada: o último em pista ganha. Dois botões no teu ecrã. Sem instalação, sem conta.',
+      title: 'Rastos — Mêlée'
     }
   }
 }
