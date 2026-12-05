@@ -17,12 +17,10 @@ import { useI18n } from '@/presentation/i18n/i18n-provider'
 let offersTrialGamesSaid: boolean | null = null
 
 /**
- * The ready-made line-ups a page lists. The trial one is listed only where the
- * server says it plays the games on trial — staging — so the browser asks its
- * health once, and never while no game is on trial.
+ * Whether the server plays the games on trial — staging — asked of its health
+ * once a tab, and never while no game is on trial.
  */
-export const useOfferedReadyMadeLineUps = (): readonly ReadyMadeLineUp[] => {
-  const { locale } = useI18n()
+export const useOffersTrialGames = (): boolean => {
   const [offersTrialGames, setOffersTrialGames] = useState(
     offersTrialGamesSaid ?? false
   )
@@ -46,5 +44,15 @@ export const useOfferedReadyMadeLineUps = (): readonly ReadyMadeLineUp[] => {
     }
   }, [])
 
-  return offeredReadyMadeLineUps({ locale, offersTrialGames })
+  return offersTrialGames
+}
+
+/** The ready-made line-ups a page lists, the trial one only where the server plays the games on trial. */
+export const useOfferedReadyMadeLineUps = (): readonly ReadyMadeLineUp[] => {
+  const { locale } = useI18n()
+
+  return offeredReadyMadeLineUps({
+    locale,
+    offersTrialGames: useOffersTrialGames()
+  })
 }

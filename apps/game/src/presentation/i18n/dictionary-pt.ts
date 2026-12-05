@@ -1347,6 +1347,7 @@ const PORTUGUESE = defineDictionary({
     /** Beside *Next round*: opens it as two seats of two teams head to head, the room watching. */
     nextDuel: 'Em duelo',
     nextRound: 'Ronda seguinte',
+    onTrial: 'Em ensaio',
     /**
      * The console's own panel beside the stage, or its screens behind a tab bar
      * below the split. `stage` is the bar's first tab, the game itself.

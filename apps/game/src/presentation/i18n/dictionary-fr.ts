@@ -1230,6 +1230,7 @@ export const FR_DICTIONARY = defineDictionary({
     needsPlayer: 'Il faut au moins quelqu’un à table',
     nextDuel: 'En duel',
     nextRound: 'Manche suivante',
+    onTrial: 'En essai',
     panel: {
       fold: 'Replier le panneau',
       label: 'Animer la table',

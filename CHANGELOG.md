@@ -345,6 +345,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Adding a game lists the games on trial** where the server plays
+  them: the bench's games come after the shelf, marked _En essai_, so a
+  second Casse-tête on other puzzles is one press, as for any game.
+
 - `[Game]` **The blind test sounds on Safari 16.** A console on Safari 16.6
   answered neither of the two plays a press asked to switch the sound on, so
   the press was taken as broken and sixteen blind tests of one evening played

@@ -1286,6 +1286,7 @@ export const EN_DICTIONARY = defineDictionary({
     /** Beside *Next round*: opens it as two seats of two teams head to head, the room watching. */
     nextDuel: 'As a duel',
     nextRound: 'Next round',
+    onTrial: 'On trial',
     /**
      * The console's own panel beside the stage, or its screens behind a tab bar
      * below the split. `stage` is the bar's first tab, the game itself.
