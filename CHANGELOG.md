@@ -630,6 +630,9 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The menu no longer links to the source code nor credits its
+  author.** The repository stays named on the credits page, where the
+  share-alike licence needs it, and the author on the legal notice.
 - `[Server]` **Every admin read leaves a line.** Each request the admin
   key admits is logged with its path — a report by its id — and never the
   key or the filters, since a bug report holds nicknames and who read one

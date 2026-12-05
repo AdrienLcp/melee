@@ -1781,10 +1781,9 @@ opacity over _It changes between two rounds, not during one_, since the server
 refuses a recolour then, and a refusal prints in the field-error stamp in the
 line's place. The wall and a console only running the room carry none.
 At its foot, small centred caption lines read as one footer, tightened against
-each other: _Made by Adrien Lacourpaille_, the name linked to his site in the
-reader's language, and _Source code_ on every screen, then the credits at a
-front door, the legal notice everywhere but its own page, and the build. A link
-out of the site opens a tab of its own, so no room's socket closes for one.
+each other: the credits at a front door, the legal notice everywhere but its
+own page, and the build. A link out of the site opens a tab of its own, so no
+room's socket closes for one.
 On the wall the chrome goes idle
 (`data-idle`) and returns on the first pointer, key or focus.
 `ConnectionStatus` tells its four states by shape and motion, never by hue.

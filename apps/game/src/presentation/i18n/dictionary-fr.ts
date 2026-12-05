@@ -1942,7 +1942,6 @@ export const FR_DICTIONARY = defineDictionary({
   menu: {
     build: 'Version {build}',
     buildDated: 'Version du {date} · {build}',
-    credit: 'Réalisé par <author>{name}</author>',
     fullscreen: {
       enter: 'Plein écran',
       exit: 'Quitter le plein écran'
@@ -1971,7 +1970,6 @@ export const FR_DICTIONARY = defineDictionary({
       sent: 'Merci, c’est envoyé.',
       tooSoon: 'Un rapport vient de partir. Réessaie dans une minute.'
     },
-    source: 'Code source',
     thisDevice: {
       qrCode: {
         action: 'Afficher',

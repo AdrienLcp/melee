@@ -2148,7 +2148,6 @@ const PORTUGUESE = defineDictionary({
   menu: {
     build: 'Versão {build}',
     buildDated: 'Versão de {date} · {build}',
-    credit: 'Feito por <author>{name}</author>',
     fullscreen: {
       enter: 'Ecrã inteiro',
       exit: 'Sair do ecrã inteiro'
@@ -2188,7 +2187,6 @@ const PORTUGUESE = defineDictionary({
       sent: 'Obrigado, já vai a caminho.',
       tooSoon: 'Já foi um há instantes. Tenta outra vez daqui a um minuto.'
     },
-    source: 'Código-fonte',
     /** Said by the host, about the machine rather than the table: it outlives the room. */
     thisDevice: {
       qrCode: {

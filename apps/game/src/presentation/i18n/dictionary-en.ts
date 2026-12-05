@@ -2033,7 +2033,6 @@ export const EN_DICTIONARY = defineDictionary({
   menu: {
     build: 'Build {build}',
     buildDated: 'Build of {date} · {build}',
-    credit: 'Made by <author>{name}</author>',
     fullscreen: {
       enter: 'Full screen',
       exit: 'Leave full screen'
@@ -2073,7 +2072,6 @@ export const EN_DICTIONARY = defineDictionary({
       sent: 'Thanks, it is on its way.',
       tooSoon: 'One already went a moment ago. Try again in a minute.'
     },
-    source: 'Source code',
     /** Said by the host, about the machine rather than the table: it outlives the room. */
     thisDevice: {
       qrCode: {
