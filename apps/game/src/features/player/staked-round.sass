@@ -49,11 +49,9 @@
         @include fade.stepped-aside(0 0, $scale: 0.96)
 
       .label
-        @include typography.caption
+        @include typography.label
 
         color: var(--board-muted)
-        font-weight: 700
-        text-transform: uppercase
 
       ul
         display: grid
@@ -92,7 +90,7 @@
         color: var(--tile-ink)
 
       .stake-mark
-        font-size: 1.6em
+        font-size: var(--text-em-xl)
         grid-area: mark
 
       .name
@@ -109,7 +107,7 @@
       .worth
         @include typography.numeric
 
-        font-size: 1.15em
+        font-size: var(--text-em-l)
         grid-area: worth
         white-space: nowrap
 
