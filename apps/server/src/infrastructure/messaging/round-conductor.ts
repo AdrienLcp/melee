@@ -1549,7 +1549,11 @@ const runDeadline = (
 
     case 'expiry': {
       logger.info('Closed an abandoned room', roomLogFields(room))
-      closeRoomEngine(engine)
+      // The ceiling closes a room screens still hold; the grace, an empty one.
+      closeRoomEngine(
+        engine,
+        engine.connections.all().length > 0 ? 'idle' : 'abandoned'
+      )
 
       return
     }

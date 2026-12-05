@@ -11,18 +11,26 @@ import { gamesOfPlayedLineUp } from '@melee/core/room/recent-tables'
 import type { SavedEvening } from '@melee/core/room/saved-evening'
 
 import { createRoom } from '@/infrastructure/api/melee-api'
+import { isDrivenByProgram } from '@/infrastructure/browser'
 import {
   type HostArrival,
   hostArrivalState,
   hostPathFor,
   usePageNavigation
 } from '@/infrastructure/router/navigation'
+import { readOwnDevice } from '@/infrastructure/storage/own-device-storage'
 import { writeHostToken } from '@/infrastructure/storage/session-storage'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 import {
   apiErrorKey,
   type PlainTranslationKey
 } from '@/presentation/i18n/translation'
+
+const isOwnDevice = (): boolean => {
+  const own = readOwnDevice()
+
+  return own.status === 'success' && own.data
+}
 
 /** Which front door pressed, so the spinner lands on that one alone. */
 type OpeningDoor =
@@ -69,7 +77,10 @@ export const useCreateRoom = () => {
     setOpening({ ...door, status: 'opening' })
 
     const created = await createRoom({
+      door: door.door,
       games,
+      isDriven: isDrivenByProgram(),
+      isOwnDevice: isOwnDevice(),
       locale
     })
 

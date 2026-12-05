@@ -13,7 +13,7 @@ import type { Locale } from '@melee/protocol/locale'
 
 import { NOTHING_HEARD } from '@melee/core/blindtest/track-variety'
 
-import { newRoom } from '@/domain/room/new-room'
+import { newRoom, type TableMarks } from '@/domain/room/new-room'
 import type { Room } from '@/domain/room/room'
 import { noticeUnseenHostExit } from '@/domain/room/room-service'
 import {
@@ -22,6 +22,7 @@ import {
   withHoldRecord,
   withLocalizedFiveClues,
   withLocalizedQuiz,
+  withReviewFlags,
   withStakes
 } from '@/domain/room/stored-round'
 import { withSeatPieces } from '@/domain/room/stored-seats'
@@ -64,6 +65,7 @@ type StoredRoom = Omit<
   Room,
   | 'decks'
   | 'hostTokenDigest'
+  | 'ledger'
   | 'openingRefusedFor'
   | 'ownLines'
   | 'paidRounds'
@@ -76,6 +78,7 @@ type StoredRoom = Omit<
       Room,
       | 'decks'
       | 'hostTokenDigest'
+      | 'ledger'
       | 'openingRefusedFor'
       | 'ownLines'
       | 'paidRounds'
@@ -227,6 +230,17 @@ export class RoomObject extends DurableObject<Env> {
         ...stored,
         ...games,
         ...secrets,
+        // A table opened before the ledger: its row counts from the reload on.
+        ledger: stored.ledger ?? {
+          door: null,
+          gamesPlayed: [],
+          hadWall: false,
+          isDriven: false,
+          isOwnTable: false,
+          peakSeats: players.size,
+          roundsPlayed: 0,
+          tableId: crypto.randomUUID()
+        },
         openingRefusedFor: stored.openingRefusedFor ?? null,
         paidRounds: stored.paidRounds ?? [],
         presenceAnnouncedUntil: stored.presenceAnnouncedUntil ?? 0,
@@ -237,7 +251,9 @@ export class RoomObject extends DurableObject<Env> {
             : withLocalizedFiveClues(
                 withLocalizedQuiz(
                   withClipSpan(
-                    withHoldRecord(withHoldFields(withStakes(stored.round)))
+                    withHoldRecord(
+                      withHoldFields(withReviewFlags(withStakes(stored.round)))
+                    )
                   )
                 )
               ),
@@ -254,11 +270,13 @@ export class RoomObject extends DurableObject<Env> {
   open({
     code,
     games,
-    locale
+    locale,
+    marks
   }: {
     code: RoomCode
     games: readonly GameKind[]
     locale: Locale
+    marks: TableMarks
   }): CreateRoomResponse | null {
     if (this.engine !== null) {
       return null
@@ -271,6 +289,7 @@ export class RoomObject extends DurableObject<Env> {
         games,
         hostTokenDigest: digestOf(hostToken),
         locale,
+        marks,
         now: nowMs()
       })
     )

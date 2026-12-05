@@ -18,11 +18,12 @@ import type {
   FiveCluesLadder,
   FiveCluesSubject
 } from '@melee/protocol/five-clues'
-import type { GameSettings } from '@melee/protocol/game'
+import type { GameKind, GameSettings } from '@melee/protocol/game'
 import type {
   SentHigherLowerSheet,
   ValuedHigherLowerPair
 } from '@melee/protocol/higher-lower'
+import type { TableDoor } from '@melee/protocol/http'
 import type {
   Nickname,
   PlayerId,
@@ -144,6 +145,27 @@ export type TeamAward = {
  */
 export type RoomDeck = { deck: Deck; id: string }
 
+/** Who flagged a revealed question: a seat, or the console, which may hold none. */
+export type ReviewFlagger = PlayerId | 'console'
+
+/**
+ * What the table's row in `tables` says as it closes, gathered as the evening
+ * runs. On no view: the id is random so the row never names the code, and
+ * the two markers are what `/admin` leaves out by default.
+ */
+export type RoomLedger = {
+  door: TableDoor | null
+  gamesPlayed: GameKind[]
+  hadWall: boolean
+  /** Opened from a browser a program drove — `navigator.webdriver`. */
+  isDriven: boolean
+  /** Opened from a device its owner marked as theirs on `/admin`. */
+  isOwnTable: boolean
+  peakSeats: number
+  roundsPlayed: number
+  tableId: string
+}
+
 export type Room = {
   /**
    * The ready-made lines the next challenge round is picked from, dealt ahead
@@ -206,6 +228,7 @@ export type Room = {
   /** Spoken black-square lists each seat has kept this evening — see `drawSpokenTurn`. */
   keepsBySeat: Map<PlayerId, number>
   lastActivityAt: number
+  ledger: RoomLedger
   /**
    * The line-up entry each round of this game opened on, as it stood then —
    * kept by value because an edit to the line-up shifts its indices. Emptied
@@ -865,6 +888,8 @@ export type Round = {
    */
   refusals: Record<SeatRefusal, number>
   revealed: boolean
+  /** The screens that flagged this revealed question, counted on its row in `rounds`. */
+  reviewFlags: Set<ReviewFlagger>
   /** What each seat of a `staked` round took, once and for good; empty in every other mode. */
   stakes: Map<PlayerId, Stake>
   /** Server time the round last started or resumed running; `null` while paused. */

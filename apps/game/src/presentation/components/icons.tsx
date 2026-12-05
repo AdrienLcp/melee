@@ -43,6 +43,7 @@ import {
   Maximize,
   Megaphone,
   Merge,
+  MessageSquareWarning,
   Minimize,
   Minus,
   MonitorPlay,
@@ -132,6 +133,7 @@ export const MoreIcon = inFamily(Ellipsis)
 export const MoveIcon = inFamily(ArrowRightLeft)
 export const RulesIcon = inFamily(BookOpen)
 export const ReloadIcon = inFamily(RotateCw)
+export const ReviewIcon = inFamily(MessageSquareWarning)
 export const OfflineIcon = inFamily(WifiOff)
 export const PanelFoldIcon = inFamily(PanelRightClose)
 export const PanelOpenIcon = inFamily(PanelRightOpen)

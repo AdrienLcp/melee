@@ -118,6 +118,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
               onPetitBac={(message) => send(message)}
               onPuzzleMove={send}
               onReady={(isReady) => send({ isReady, type: 'player.ready' })}
+              onReviewFlag={send}
               onStake={(stake, roundId) =>
                 send({ roundId, stake, type: 'player.stake' })
               }
@@ -173,6 +174,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
                 onPetitBac={(message) => send(message)}
                 onPuzzleMove={send}
                 onReady={(isReady) => send({ isReady, type: 'player.ready' })}
+                onReviewFlag={send}
                 onStake={(stake, roundId) =>
                   send({ roundId, stake, type: 'player.stake' })
                 }

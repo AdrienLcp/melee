@@ -8,6 +8,18 @@ one part.
 
 ### Features
 
+- `[Shared]` **A ledger of rounds and tables, and `/admin` reads it.** Every
+  round revealed or dropped writes a row of figures in D1 `rounds` — game,
+  rubric, level, mode, players, answers, right answers, median time, picks
+  per candidate, flags — and every table one in `tables` as it closes, both
+  under a random id, never the code, kept 13 months. A _Question à revoir_
+  button on every reveal of a game serving its own content, on each playing
+  screen and on the console, counts one flag per screen. `/admin` gets a
+  switch marking the device as the owner's, whose tables — and a driven
+  browser's — stay out of the figures unless asked. Read with
+  `GET /api/admin/stats` or `pnpm stats`. Server log lines are objects, so
+  Workers Logs filters on `game`, `code` and `roundId`.
+
 - `[Shared]` **Duo, carré, cash: a fourth way to answer the blind test and
   the quiz.** Each seat reads the question, then takes two candidates, four
   or none; a right answer pays 40, 60 or 100, clock included, and only a

@@ -5,6 +5,11 @@ import type {
 } from '@melee/protocol/admin'
 
 import {
+  LEDGER_RETENTION_MS,
+  type RoundRow,
+  type TableRow
+} from '@/infrastructure/reports/ledger-rows'
+import {
   LIVE_ROOM_STALE_MS,
   LIVE_ROOMS_LISTED_MAX,
   parsedContext,
@@ -20,6 +25,10 @@ export type InProcessReportStore = ReportStore & {
   kept: KeptReport[]
   /** Each room's row as it last wrote it, by room code. */
   liveRoomRows: Map<string, AdminLiveRoom>
+  /** `rounds`, by round id. */
+  roundRows: Map<string, RoundRow>
+  /** `tables`, by table id. */
+  tableRows: Map<string, TableRow>
 }
 
 const summaryOf = ({
@@ -46,13 +55,50 @@ const matches =
 export const inProcessReportStore = (): InProcessReportStore => {
   const kept: KeptReport[] = []
   const liveRoomRows = new Map<string, AdminLiveRoom>()
+  const roundRows = new Map<string, RoundRow>()
+  const tableRows = new Map<string, TableRow>()
   let lastId = 0
 
+  const dropBefore = <Row>(
+    rows: Map<string, Row>,
+    endedAt: (row: Row) => number,
+    cutoff: number
+  ): number => {
+    const stale = [...rows].filter(([, row]) => endedAt(row) < cutoff)
+
+    for (const [id] of stale) {
+      rows.delete(id)
+    }
+
+    return stale.length
+  }
+
   return {
+    flagRound: async ({ flags, roundId }) => {
+      const row = roundRows.get(roundId)
+
+      if (row !== undefined) {
+        roundRows.set(roundId, { ...row, flags })
+      }
+    },
     keepLiveRoom: async (row) => {
       liveRoomRows.set(row.code, row)
     },
+    keepRound: async (row) => {
+      roundRows.set(row.roundId, row)
+    },
+    keepTable: async (row) => {
+      tableRows.set(row.tableId, row)
+    },
     kept,
+    ledger: async ({ from, to }) => ({
+      rounds: [...roundRows.values()].filter(
+        (row) => row.endedAt >= from && row.endedAt <= to
+      ),
+      tables: [...tableRows.values()].filter(
+        (row) => row.closedAt >= from && row.closedAt <= to
+      )
+    }),
     liveRoomRows,
     liveRooms: async ({ closedSince }) =>
       [...liveRoomRows.values()]
@@ -75,7 +121,14 @@ export const inProcessReportStore = (): InProcessReportStore => {
         liveRoomRows.delete(code)
       }
 
-      return { liveRooms: staleCodes.length, reports: before - kept.length }
+      const cutoff = now - LEDGER_RETENTION_MS
+
+      return {
+        liveRooms: staleCodes.length,
+        reports: before - kept.length,
+        rounds: dropBefore(roundRows, (row) => row.endedAt, cutoff),
+        tables: dropBefore(tableRows, (row) => row.closedAt, cutoff)
+      }
     },
     record: async (report) => {
       lastId += 1
@@ -99,6 +152,8 @@ export const inProcessReportStore = (): InProcessReportStore => {
           rows.length > query.limit ? (reports.at(-1)?.id ?? null) : null,
         reports
       }
-    }
+    },
+    roundRows,
+    tableRows
   }
 }

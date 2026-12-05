@@ -123,6 +123,9 @@ export const sendsGlobalPrivacyControl = (): boolean =>
   'globalPrivacyControl' in navigator && navigator.globalPrivacyControl === true
 
 /** Opened as an installed app rather than in a browser tab. */
+/** A program drives this browser — a test run, a crawler — rather than a person. */
+export const isDrivenByProgram = (): boolean => navigator.webdriver
+
 export const isStandaloneDisplay = (): boolean =>
   matchMedia('(display-mode: standalone)').matches ||
   navigator.standalone === true

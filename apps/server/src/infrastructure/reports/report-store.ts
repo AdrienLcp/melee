@@ -11,6 +11,8 @@ import type {
   ServerReportKind
 } from '@melee/protocol/http'
 
+import type { RoundRow, TableRow } from './ledger-rows'
+
 const DAY_MS = 86_400_000
 
 const BUG_REPORT_LISTED_NOTE_MAX = 500
@@ -77,6 +79,17 @@ export type StoredReport = {
  * because failing the request would only make another report.
  */
 export type ReportStore = {
+  /** Writes a round's row in `rounds`. Never throws. */
+  keepRound: (row: RoundRow) => Promise<void>
+  /** Writes a closed table's row in `tables`. Never throws. */
+  keepTable: (row: TableRow) => Promise<void>
+  /** Sets how many screens flagged a round already written. Never throws. */
+  flagRound: (input: { flags: number; roundId: string }) => Promise<void>
+  /** The rows of `rounds` and `tables` that ended inside the window, every marker included. */
+  ledger: (window: { from: number; to: number }) => Promise<{
+    rounds: RoundRow[]
+    tables: TableRow[]
+  }>
   /** Writes a room's row whole, replacing what it held: a code drawn again is a new room. Never throws. */
   keepLiveRoom: (row: AdminLiveRoom) => Promise<void>
   /** Open rooms, and the ones closed since `closedSince`, most recently moved first, `LIVE_ROOMS_LISTED_MAX` at most. */
@@ -84,6 +97,8 @@ export type ReportStore = {
   purge: (input: { now: number }) => Promise<{
     liveRooms: number
     reports: number
+    rounds: number
+    tables: number
   }>
   /** The kept row's id, `null` when it could not be kept. */
   record: (report: StoredReport) => Promise<number | null>

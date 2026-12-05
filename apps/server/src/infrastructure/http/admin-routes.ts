@@ -5,7 +5,8 @@ import { z } from 'zod'
 
 import {
   type AdminLiveRoomsResponse,
-  adminReportsQuerySchema
+  adminReportsQuerySchema,
+  adminStatsQuerySchema
 } from '@melee/protocol/admin'
 import type { ApiErrorResponse } from '@melee/protocol/http'
 import { API_PREFIX, API_ROUTES } from '@melee/protocol/routes'
@@ -14,6 +15,10 @@ import { nowMs } from '@/infrastructure/clock'
 import { requireAdminToken } from '@/infrastructure/http/admin-access'
 import { invalidInput } from '@/infrastructure/http/error-responses'
 import { logger } from '@/infrastructure/logging/logger'
+import {
+  STATS_DEFAULT_DAYS,
+  statsOf
+} from '@/infrastructure/reports/ledger-stats'
 import {
   CLOSED_ROOM_SHOWN_MS,
   type ReportStore
@@ -83,6 +88,26 @@ export const registerAdminRoutes = ({
     zValidator('query', adminReportsQuerySchema, invalidInput),
     async (context) =>
       context.json(await reports.reports(context.req.valid('query')))
+  )
+
+  app.get(
+    API_ROUTES.adminStats,
+    zValidator('query', adminStatsQuerySchema, invalidInput),
+    async (context) => {
+      const query = context.req.valid('query')
+      const to = query.to ?? nowMs()
+      const from =
+        query.from ?? to - (query.days ?? STATS_DEFAULT_DAYS) * 86_400_000
+
+      return context.json(
+        statsOf({
+          ...(await reports.ledger({ from, to })),
+          from,
+          to,
+          withOwn: query.withOwn
+        })
+      )
+    }
   )
 
   app.get(API_ROUTES.adminReport, async (context) => {

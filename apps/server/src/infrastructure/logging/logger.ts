@@ -1,7 +1,13 @@
 type LogContext = Record<string, unknown>
 
-const format = (message: string, context?: LogContext): string =>
-  context === undefined ? message : `${message} ${JSON.stringify(context)}`
+/**
+ * One object per line rather than JSON glued to the message, so Workers Logs
+ * indexes every field — `game`, `code`, `roundId` — as a filter of its own.
+ */
+const lineOf = (message: string, context?: LogContext): LogContext => ({
+  ...context,
+  message
+})
 
 /**
  * Never pass a raw inbound frame as context. A rejected message can carry a
@@ -10,12 +16,12 @@ const format = (message: string, context?: LogContext): string =>
  */
 export const logger = {
   error: (message: string, context?: LogContext): void => {
-    console.error(format(message, context))
+    console.error(lineOf(message, context))
   },
   info: (message: string, context?: LogContext): void => {
-    console.info(format(message, context))
+    console.info(lineOf(message, context))
   },
   warn: (message: string, context?: LogContext): void => {
-    console.warn(format(message, context))
+    console.warn(lineOf(message, context))
   }
 }

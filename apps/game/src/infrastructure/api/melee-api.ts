@@ -115,18 +115,25 @@ export const sendBugReport = async (
  * through the socket instead — see `infrastructure/messaging`.
  */
 export const createRoom = async ({
+  door,
   games,
+  isDriven,
+  isOwnDevice,
   locale,
   signal
-}: Cancellable & {
-  /** The games ticked: none opens a room on nothing chosen, several a line-up. */
-  games: readonly OpenableGame[]
-  /** What the host reads, which is what a quiz opens on until they say otherwise. */
-  locale: Locale
-}): Promise<Result<CreateRoomResponse, ApiFailure>> =>
+}: Cancellable &
+  Pick<CreateRoomRequest, 'door' | 'isDriven' | 'isOwnDevice'> & {
+    /** The games ticked: none opens a room on nothing chosen, several a line-up. */
+    games: readonly OpenableGame[]
+    /** What the host reads, which is what a quiz opens on until they say otherwise. */
+    locale: Locale
+  }): Promise<Result<CreateRoomResponse, ApiFailure>> =>
   request(API_ROUTES.rooms, createRoomResponseSchema, {
     body: JSON.stringify({
+      door,
       games: [...games],
+      isDriven,
+      isOwnDevice,
       locale
     } satisfies CreateRoomRequest),
     headers: { 'content-type': 'application/json' },

@@ -1,5 +1,6 @@
 import type { OwnLines } from '@melee/protocol/deck'
 import type { GameKind } from '@melee/protocol/game'
+import type { TableDoor } from '@melee/protocol/http'
 import type { RoomCode } from '@melee/protocol/identifiers'
 import type { Locale } from '@melee/protocol/locale'
 
@@ -17,6 +18,20 @@ export const NO_OWN_LINES: OwnLines = {
   thinkalike: []
 }
 
+/** What the create-room request said of the screen opening the table. */
+export type TableMarks = {
+  door: TableDoor | null
+  isDriven: boolean
+  isOwnDevice: boolean
+}
+
+/** A request that said nothing of itself, a test's or an older tab's. */
+export const NO_TABLE_MARKS: TableMarks = {
+  door: null,
+  isDriven: false,
+  isOwnDevice: false
+}
+
 /**
  * The code is the caller's because uniqueness is: the process that keeps the
  * rooms is the only one that can tell a code is free.
@@ -26,6 +41,7 @@ export const newRoom = ({
   games,
   hostTokenDigest,
   locale,
+  marks = NO_TABLE_MARKS,
   now
 }: {
   code: RoomCode
@@ -35,6 +51,8 @@ export const newRoom = ({
   hostTokenDigest: SecretDigest
   /** The host's, so a quiz opens in a language they read rather than in a fixed one. */
   locale: Locale
+  /** What the creating screen said of itself, for the table's row in `tables`. */
+  marks?: TableMarks
   now: number
 }): Room => {
   const room: Room = {
@@ -50,6 +68,17 @@ export const newRoom = ({
     isDuelAsked: false,
     keepsBySeat: new Map(),
     lastActivityAt: now,
+    ledger: {
+      door: marks.door,
+      gamesPlayed: [],
+      hadWall: false,
+      isDriven: marks.isDriven,
+      isOwnTable: marks.isOwnDevice,
+      peakSeats: 0,
+      roundsPlayed: 0,
+      // Random rather than the code, which the row in `tables` must never name.
+      tableId: crypto.randomUUID()
+    },
     openedEntries: [],
     openingRefusedFor: null,
     ownLines: NO_OWN_LINES,

@@ -19,7 +19,7 @@ describe('openRoomInProcess', () => {
     expect(new Set(engines.map(({ room }) => room.code)).size).toBe(50)
 
     for (const engine of engines) {
-      closeRoomEngine(engine)
+      closeRoomEngine(engine, 'closed')
 
       expect(findRoomEngine(engine.room.code)).toBeNull()
     }

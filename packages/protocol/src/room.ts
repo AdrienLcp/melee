@@ -1102,6 +1102,12 @@ export const roundViewSchema = z.object({
    */
   isFinal: z.boolean(),
   /**
+   * Whether the reader's screen flagged this revealed question to look at
+   * again (`round.flag`), so its button shows it and can take it back. Always
+   * `false` on the wall, which flags nothing.
+   */
+  isFlaggedForReview: z.boolean(),
+  /**
    * Whether `advancesAt` is the hold every seat being ready armed, which runs
    * `READY_HOLD_MS` rather than the setting's length.
    */

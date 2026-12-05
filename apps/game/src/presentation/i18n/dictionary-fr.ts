@@ -42,6 +42,11 @@ export const FR_DICTIONARY = defineDictionary({
       submit: 'Ouvrir',
       unreachable: 'Le serveur ne répond pas.'
     },
+    ownDevice: {
+      detail:
+        'Les tables ouvertes d’ici sont gardées mais écartées des statistiques.',
+      label: 'Cet appareil est le mien'
+    },
     reports: {
       any: 'Tous',
       empty: 'Aucun rapport',
@@ -1680,6 +1685,8 @@ export const FR_DICTIONARY = defineDictionary({
         'Les questions de « Qui de nous ? » que l’hôte a écrites à l’avance, et lesquelles ont déjà été jouées.',
       nickname:
         'Le nom sous lequel tu as joué la dernière fois, pour que la table suivante le remplisse pour toi.',
+      ownDevice:
+        'Que cet appareil est celui de l’éditeur, s’il l’a indiqué sur sa page d’administration : les tables qu’il ouvre sont écartées des statistiques.',
       ownLineUpsHeight:
         'La hauteur de tes parties sur la page d’accueil, et la largeur de fenêtre où elle a été mesurée, pour que la visite suivante leur garde la place avant qu’elles ne s’affichent.',
       panelFolded:
@@ -1688,6 +1695,8 @@ export const FR_DICTIONARY = defineDictionary({
       pawn: 'Le pion que tu as choisi la dernière fois — sa couleur et sa tête —, que la table suivante te donne si personne ne l’a déjà.',
       recentTables:
         'Les parties des dernières tables que tu as tenues, avec le code de chacune, quand elle a été jouée et combien de manches elle a duré, pour en relancer une.',
+      rounds:
+        'Pour chaque manche jouée, Mêlée garde une ligne de chiffres : le jeu, sa rubrique, son niveau et sa langue, l’identifiant de la question, le mode de réponse, combien ont joué, répondu et trouvé, le temps de réponse médian, combien ont choisi chaque proposition et combien d’écrans ont demandé à revoir la question. Pour chaque table, à sa fermeture : sa durée, le plus grand nombre de joueurs, si un grand écran l’a affichée, ses jeux et son nombre de manches, comment elle s’est terminée, d’où elle a été ouverte et si un programme pilotait le navigateur qui l’a ouverte. Les deux sont reliées par un identifiant tiré au hasard, jamais le code de la table, et ne contiennent ni pseudo, ni réponse, ni rien de ce que tu as tapé, ni adresse IP. Elles servent à corriger les questions et à équilibrer les jeux, et sont supprimées au bout de 13 mois.',
       savedEvenings:
         'Les parties que tu as enregistrées sous un nom, chaque jeu avec ses réglages, et leur déroulé, pour les relancer.',
       seats:
@@ -2786,6 +2795,9 @@ export const FR_DICTIONARY = defineDictionary({
       plural: { count: { one: '+ {?} autre', other: '+ {?} autres' } }
     }),
     overallStandings: 'Classement général',
+    reviewFlag: {
+      label: 'Question à revoir'
+    },
     scored: '+{points:number}',
     silent: 'Pas de réponse',
     speedBonus: 'dont {points:number} pour la vitesse',

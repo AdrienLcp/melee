@@ -63,7 +63,13 @@ import { thinkAlikeContentView } from '@/domain/round/think-alike-round'
 import { trailsContentView } from '@/domain/round/trails-round'
 
 import { isRoundJudgedByConsole, playingSeatIds } from './console-seat'
-import type { AtlasRoundTarget, PlayerAttempts, Room, Round } from './room'
+import type {
+  AtlasRoundTarget,
+  PlayerAttempts,
+  ReviewFlagger,
+  Room,
+  Round
+} from './room'
 import { silentClipOf } from './room-walls'
 import { toSeatBoards, toTeamViews } from './team-service'
 
@@ -94,6 +100,7 @@ export const toHostView = ({
       isHostConnected,
       isWallConnected: walls.length > 0,
       now,
+      reviewer: 'console',
       room,
       // A console playing no seat holds every candidate, as it holds the answer.
       seesEveryCandidate: playingSeatId === null,
@@ -147,6 +154,7 @@ export const toWallView = ({
     isHostConnected,
     isWallConnected: true,
     now,
+    reviewer: null,
     room,
     seesEveryCandidate: false,
     youId: null
@@ -401,6 +409,7 @@ export const toPlayerView = ({
     isHostConnected,
     isWallConnected,
     now,
+    reviewer: youId,
     room,
     seesEveryCandidate: false,
     youId
@@ -412,12 +421,15 @@ const toBaseView = ({
   isHostConnected,
   isWallConnected,
   now,
+  reviewer,
   room,
   seesEveryCandidate,
   youId
 }: {
   isHostConnected: boolean
   isWallConnected: boolean
+  /** Whose flag `isFlaggedForReview` reads: the console's, a seat's, or none on the wall. */
+  reviewer: ReviewFlagger | null
   /** The time the frame carrying this view is stamped with. */
   now: number
   room: Room
@@ -443,6 +455,7 @@ const toBaseView = ({
       ? null
       : toRoundView({
           now,
+          reviewer,
           room,
           round: room.round,
           seesEveryCandidate,
@@ -513,12 +526,14 @@ const toPublicPlayers = ({
  */
 const toRoundView = ({
   now,
+  reviewer,
   room,
   round,
   seesEveryCandidate,
   youId
 }: {
   now: number
+  reviewer: ReviewFlagger | null
   room: Room
   round: Round
   seesEveryCandidate: boolean
@@ -545,6 +560,7 @@ const toRoundView = ({
   id: round.id,
   index: round.index,
   isFinal: room.phase === 'revealed' && isFinalRound(room),
+  isFlaggedForReview: reviewer !== null && round.reviewFlags.has(reviewer),
   isReadyHold: round.isReadyHold,
   joinedAfterStart:
     youId !== null &&

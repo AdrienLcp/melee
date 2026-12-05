@@ -34,6 +34,7 @@
     "lint:ci": "biome ci",
     "prepare": "git config core.hooksPath .githooks",
     "reports": "node scripts/operations/reports.ts",
+    "stats": "node scripts/operations/stats.ts",
     "scale:measure": "node --import tsx scripts/measure-scale-figures.ts",
     "secrets:sync": "node scripts/operations/sync-secrets.ts",
     "ship": "node scripts/operations/ship.ts",

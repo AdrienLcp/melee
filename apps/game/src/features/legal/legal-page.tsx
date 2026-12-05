@@ -3,6 +3,7 @@ import { useId } from 'react'
 
 import { homePathFor } from '@/infrastructure/router/navigation'
 import { ANALYTICS_OPT_OUT_KEY } from '@/infrastructure/storage/analytics-opt-out-storage'
+import { OWN_DEVICE_KEY } from '@/infrastructure/storage/own-device-storage'
 import { OWN_LINES_KEYS } from '@/infrastructure/storage/own-lines-storage'
 import {
   HOST_SETUP_KEY,
@@ -71,7 +72,8 @@ const LOCAL_KEYS: StoredKey[] = [
   { key: VOLUME_KEY, what: 'legal.storage.volume' },
   { key: PANEL_FOLDED_KEY, what: 'legal.storage.panelFolded' },
   { key: PANEL_SIDE_KEY, what: 'legal.storage.panelSide' },
-  { key: ANALYTICS_OPT_OUT_KEY, what: 'legal.storage.analyticsOptOut' }
+  { key: ANALYTICS_OPT_OUT_KEY, what: 'legal.storage.analyticsOptOut' },
+  { key: OWN_DEVICE_KEY, what: 'legal.storage.ownDevice' }
 ]
 
 /** The keys kept in `sessionStorage`, which the tab drops when it closes. */
@@ -171,6 +173,7 @@ export const LegalPage: React.FC = () => {
         <p>{translate('legal.storage.logs')}</p>
         <p>{translate('legal.storage.errorReports')}</p>
         <p>{translate('legal.storage.bugReports')}</p>
+        <p>{translate('legal.storage.rounds')}</p>
         <p>{translate('legal.storage.history')}</p>
       </LegalSection>
 

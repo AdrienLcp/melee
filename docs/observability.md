@@ -7,6 +7,8 @@ What the deployed game tells us about itself, and where to read it.
 | Workers Logs      | every request, and every `logger` line                                             | 7 days  | Cloudflare dashboard → Workers → melee → Logs |
 | `reports` (D1)    | each screen's errors, the server's own, reported clips, reports sent from the menu | 30 days | `wrangler d1 execute` (below)                 |
 | `rooms_live` (D1) | one row per open room: game, phase, seats, walls                                   | 1 day   | written by every room as it changes           |
+| `rounds` (D1)     | one row per round revealed or dropped: game, rubric, level, tallies, flags         | 13 mo.  | `pnpm stats`, `/admin`, `GET /api/admin/stats` |
+| `tables` (D1)     | one row per closed table: length, peak seats, wall, games, ending, door, markers   | 13 mo.  | the same                                      |
 
 Workers Logs answers the Cloudflare API as well as the dashboard:
 `POST /accounts/{account_id}/workers/observability/telemetry/query`, with
@@ -347,3 +349,33 @@ What a round and a hold write, each an `info` line beside the fields above:
   left a round already paused started none — and **`awayMs`** from the last
   console's socket closing. A console back in a round its host paused writes
   `Host came back` and the round stays held until `Host resumed the round`.
+
+## The round ledger
+
+Every round revealed — or dropped before its reveal, `is_dropped` — writes a
+row in `rounds` where its `Round revealed` / `Round dropped` line goes
+(`keepRoundLedger`, `room-engine.ts`), through `waitUntil`; a table writes
+its row in `tables` as it closes (`closeRoomEngine`), saying whether its host
+closed it, it emptied out (`abandoned`) or hit the idle ceiling with screens
+still on (`idle`). Both carry a random `table_id`, never the code, and the
+build. Nothing in either names a person: counts, ids, timings.
+
+- **Correct** is a perfect award, **answers** a seat that answered, the
+  **median** the round's own clock over its timed awards.
+- **`choice_counts`** counts picks per candidate in the order the round
+  showed them, with the right one's index; only in `choice` rooms.
+- **Flags** are the screens that tapped _Question à revoir_ on the reveal of
+  a game serving its own content (`round.flag`): rewritten whole on the row
+  with each tap, one per seat and one for the console.
+- **Markers**: a table opened from a device marked on `/admin`
+  (`melee:own-device`) is `is_own`, one opened by a driven browser
+  (`navigator.webdriver`) `is_driven`. Kept and marked; every view leaves them
+  out unless `withOwn=true` (`--with-own`).
+- **Content ids and tiers** are filled for the blind test and the quiz alone;
+  rubric for the quiz, five clues, puzzles, estimate and the blind test's
+  source.
+
+Read it with `pnpm stats` (`--days`, `--env staging`, `--local`, `--json`),
+on `/admin`, or `GET /api/admin/stats?from=&to=&withOwn=` behind the admin
+key. The statistics read difficulty by rubric × tier; a question shows on its
+own from `QUESTION_STATS_MIN_ROUNDS` (15) plays, or as soon as it is flagged.

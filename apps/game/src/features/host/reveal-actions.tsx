@@ -8,6 +8,7 @@ import { offersSkip, withEntrySkipped } from '@melee/core/room/skipped-entry'
 import { canPlayDuel } from '@melee/core/team/duel'
 
 import { Button } from '@/presentation/components/button'
+import { ReviewFlag } from '@/presentation/components/review-flag'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 import { useEntryName } from '@/presentation/i18n/line-up-entry-names'
 
@@ -156,6 +157,12 @@ export const RevealActions: React.FC<HostActionsProps> = ({
       )}
       <div className='next-round-group'>
         <ConsoleReady isDisabled={!isLive} send={send} view={view} />
+        <ReviewFlag
+          isDisabled={!isLive}
+          phase={view.phase}
+          round={view.round}
+          send={send}
+        />
         <NextRoundPress
           announced={announced}
           announcementId={nextNameId}

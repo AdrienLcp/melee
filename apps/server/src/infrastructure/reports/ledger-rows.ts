@@ -1,0 +1,211 @@
+import type { GameSettings } from '@melee/protocol/game'
+import { pickedChoiceIndexOf } from '@melee/protocol/picked-choice'
+
+import { whatTheRoomNames } from '@melee/core/blindtest/typed-answer'
+
+import type { Room, Round } from '@/domain/room/room'
+import { tierOfBankedQuestion } from '@/infrastructure/questions/question-bank'
+
+/** How long a row of `rounds` or `tables` is kept, said on the legal page in all three dictionaries. */
+export const LEDGER_RETENTION_MS = 396 * 86_400_000
+
+/** One row of `rounds`: counts and ids, never a nickname, an answer or a typed word. */
+export type RoundRow = {
+  answers: number
+  build: string
+  /** Picks per candidate in the order the round showed them, and which was right; `null` outside `choice`. */
+  choiceCounts: { correct: number; counts: number[] } | null
+  contentId: string | null
+  correct: number
+  endedAt: number
+  flags: number
+  game: string
+  isDriven: boolean
+  isDropped: boolean
+  isOwn: boolean
+  language: string | null
+  level: string | null
+  /** The median of the round's timed answers, on its own clock. */
+  medianMs: number | null
+  mode: string
+  players: number
+  roundId: string
+  rubric: string | null
+  tableId: string
+  tier: string | null
+}
+
+export type TableEnding = 'abandoned' | 'closed' | 'idle'
+
+export type TableRow = {
+  build: string
+  closedAt: number
+  door: string | null
+  ending: TableEnding
+  games: string[]
+  hadWall: boolean
+  isDriven: boolean
+  isOwn: boolean
+  openedAt: number
+  peakSeats: number
+  rounds: number
+  tableId: string
+}
+
+const medianOf = (values: number[]): number | null => {
+  const sorted = values.toSorted((left, right) => left - right)
+  const middle = Math.floor(sorted.length / 2)
+
+  if (sorted.length === 0) {
+    return null
+  }
+
+  return sorted.length % 2 === 1
+    ? (sorted[middle] ?? null)
+    : Math.round(((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2)
+}
+
+/** The game's settings, only while they are still the game the round was opened on. */
+const settingsOf = (room: Room, round: Round): GameSettings | null =>
+  room.settings.game?.kind === round.content.kind ? room.settings.game : null
+
+const languageOf = (settings: GameSettings | null): string | null =>
+  settings !== null && 'language' in settings ? settings.language : null
+
+const levelOf = (settings: GameSettings | null): string | null =>
+  settings !== null && 'difficulty' in settings
+    ? String(settings.difficulty)
+    : null
+
+// shortcut: content ids and tiers for the blind test and the quiz alone, where the
+// measured repeats are; add a game's id here the day its questions need ranking.
+const dealtOf = (
+  round: Round,
+  settings: GameSettings | null
+): Pick<RoundRow, 'contentId' | 'rubric' | 'tier'> => {
+  const { content } = round
+
+  switch (content.kind) {
+    case 'blindtest':
+      return {
+        contentId: String(content.track.id),
+        rubric: settings?.kind === 'blindtest' ? settings.source.kind : null,
+        tier: null
+      }
+    case 'quiz':
+      return {
+        contentId: content.question.id,
+        rubric: content.question.category,
+        tier: tierOfBankedQuestion(content.question.id)
+      }
+    case 'fiveclues':
+      return { contentId: null, rubric: content.subject, tier: null }
+    case 'puzzles':
+      return { contentId: null, rubric: content.puzzle, tier: null }
+    case 'estimate':
+      return { contentId: null, rubric: content.question.kind, tier: null }
+    default:
+      return { contentId: null, rubric: null, tier: null }
+  }
+}
+
+/** Which candidate each attempt picked: a quiz says its index, a blind test the pick's own line. */
+const choiceCountsOf = (round: Round): RoundRow['choiceCounts'] => {
+  const { content } = round
+
+  if (
+    round.mode.kind !== 'choice' ||
+    !('correctChoiceIndex' in content) ||
+    content.correctChoiceIndex === null
+  ) {
+    return null
+  }
+
+  const counts = content.choices.map(() => 0)
+
+  for (const attempt of round.attempts) {
+    const said = attempt.landed.at(-1) ?? attempt.lastMiss
+    const index =
+      said === null
+        ? null
+        : content.kind === 'blindtest'
+          ? content.choices.findIndex(
+              (choice) =>
+                said === `${whatTheRoomNames(choice)} — ${choice.artist}`
+            )
+          : pickedChoiceIndexOf(said)
+
+    if (index !== null && index >= 0 && index < counts.length) {
+      counts[index] = (counts[index] ?? 0) + 1
+    }
+  }
+
+  return { correct: content.correctChoiceIndex, counts }
+}
+
+export const roundRowOf = ({
+  build,
+  isDropped,
+  now,
+  room,
+  round
+}: {
+  build: string
+  isDropped: boolean
+  now: number
+  room: Room
+  round: Round
+}): RoundRow => {
+  const settings = settingsOf(room, round)
+  const answered = round.awards.filter((award) => !award.isUnsent)
+
+  return {
+    ...dealtOf(round, settings),
+    answers: Math.max(answered.length, round.attempts.length),
+    build,
+    choiceCounts: choiceCountsOf(round),
+    correct: round.awards.filter((award) => award.isPerfect).length,
+    endedAt: now,
+    flags: round.reviewFlags.size,
+    game: round.content.kind,
+    isDriven: room.ledger.isDriven,
+    isDropped,
+    isOwn: room.ledger.isOwnTable,
+    language: languageOf(settings),
+    level: levelOf(settings),
+    medianMs: medianOf(
+      round.awards.flatMap((award) =>
+        award.scoredAfterMs === null ? [] : [award.scoredAfterMs]
+      )
+    ),
+    mode: round.mode.kind,
+    players: round.openedWithPlayerIds?.size ?? room.players.size,
+    roundId: round.id,
+    tableId: room.ledger.tableId
+  }
+}
+
+export const tableRowOf = ({
+  build,
+  ending,
+  now,
+  room
+}: {
+  build: string
+  ending: TableEnding
+  now: number
+  room: Room
+}): TableRow => ({
+  build,
+  closedAt: now,
+  door: room.ledger.door,
+  ending,
+  games: room.ledger.gamesPlayed,
+  hadWall: room.ledger.hadWall,
+  isDriven: room.ledger.isDriven,
+  isOwn: room.ledger.isOwnTable,
+  openedAt: room.createdAt,
+  peakSeats: room.ledger.peakSeats,
+  rounds: room.ledger.roundsPlayed,
+  tableId: room.ledger.tableId
+})

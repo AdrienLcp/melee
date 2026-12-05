@@ -1,3 +1,5 @@
+import { z } from 'zod'
+
 import {
   type AdminLiveRoom,
   type AdminReportSummary,
@@ -7,6 +9,11 @@ import {
 } from '@melee/protocol/admin'
 
 import { logger } from '@/infrastructure/logging/logger'
+import {
+  LEDGER_RETENTION_MS,
+  type RoundRow,
+  type TableRow
+} from '@/infrastructure/reports/ledger-rows'
 import {
   LIVE_ROOM_STALE_MS,
   LIVE_ROOMS_LISTED_MAX,
@@ -24,6 +31,84 @@ const SUMMARY_COLUMNS = `id, received_at AS receivedAt, source, kind, code,
 const LIVE_ROOM_COLUMNS = `code, opened_at AS openedAt, updated_at AS updatedAt,
   game, phase, round_index AS roundIndex, seat_count AS seatCount,
   wall_count AS wallCount, closed_at AS closedAt`
+
+const ROUND_COLUMNS = `round_id AS roundId, table_id AS tableId,
+  ended_at AS endedAt, game, rubric, mode, language, content_id AS contentId,
+  level, tier, players, answers, correct, median_ms AS medianMs,
+  choice_counts AS choiceCounts, flags, is_dropped AS isDropped,
+  is_own AS isOwn, is_driven AS isDriven, build`
+
+const TABLE_COLUMNS = `table_id AS tableId, opened_at AS openedAt,
+  closed_at AS closedAt, peak_seats AS peakSeats, had_wall AS hadWall, games,
+  rounds, ending, door, is_own AS isOwn, is_driven AS isDriven, build`
+
+const flag = z
+  .number()
+  .int()
+  .transform((value) => value === 1)
+
+const storedRoundRowSchema = z.object({
+  answers: z.number().int(),
+  build: z.string(),
+  choiceCounts: z
+    .string()
+    .nullable()
+    .transform((text) =>
+      text === null
+        ? null
+        : z
+            .object({
+              correct: z.number().int(),
+              counts: z.array(z.number().int())
+            })
+            .parse(JSON.parse(text))
+    ),
+  contentId: z.string().nullable(),
+  correct: z.number().int(),
+  endedAt: z.number().int(),
+  flags: z.number().int(),
+  game: z.string(),
+  isDriven: flag,
+  isDropped: flag,
+  isOwn: flag,
+  language: z.string().nullable(),
+  level: z.string().nullable(),
+  medianMs: z.number().int().nullable(),
+  mode: z.string(),
+  players: z.number().int(),
+  roundId: z.string(),
+  rubric: z.string().nullable(),
+  tableId: z.string(),
+  tier: z.string().nullable()
+}) satisfies z.ZodType<RoundRow, unknown>
+
+const storedTableRowSchema = z.object({
+  build: z.string(),
+  closedAt: z.number().int(),
+  door: z.string().nullable(),
+  ending: z.enum(['abandoned', 'closed', 'idle']),
+  games: z
+    .string()
+    .transform((text) => z.array(z.string()).parse(JSON.parse(text))),
+  hadWall: flag,
+  isDriven: flag,
+  isOwn: flag,
+  openedAt: z.number().int(),
+  peakSeats: z.number().int(),
+  rounds: z.number().int(),
+  tableId: z.string()
+}) satisfies z.ZodType<TableRow, unknown>
+
+/** Runs one write, and logs rather than throws when the database refuses it. */
+const kept = async (failure: string, write: () => Promise<unknown>) => {
+  try {
+    await write()
+  } catch (error) {
+    logger.error(failure, {
+      reason: error instanceof Error ? error.message : String(error)
+    })
+  }
+}
 
 const reportFilters = (
   query: AdminReportsQuery
@@ -55,6 +140,14 @@ const reportFilters = (
 
 /** The Worker's store: the `OBSERVABILITY` database, one per environment. */
 export const d1ReportStore = (database: D1Database): ReportStore => ({
+  flagRound: async ({ flags, roundId }) => {
+    await kept('Could not count a flagged round', () =>
+      database
+        .prepare('UPDATE rounds SET flags = ? WHERE round_id = ?')
+        .bind(flags, roundId)
+        .run()
+    )
+  },
   keepLiveRoom: async (row) => {
     try {
       await database
@@ -82,6 +175,90 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
       })
     }
   },
+  keepRound: async (row) => {
+    await kept('Could not keep a round row', () =>
+      database
+        .prepare(
+          `INSERT OR REPLACE INTO rounds (round_id, table_id, ended_at, game,
+            rubric, mode, language, content_id, level, tier, players, answers,
+            correct, median_ms, choice_counts, flags, is_dropped, is_own,
+            is_driven, build)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        )
+        .bind(
+          row.roundId,
+          row.tableId,
+          row.endedAt,
+          row.game,
+          row.rubric,
+          row.mode,
+          row.language,
+          row.contentId,
+          row.level,
+          row.tier,
+          row.players,
+          row.answers,
+          row.correct,
+          row.medianMs,
+          row.choiceCounts === null ? null : JSON.stringify(row.choiceCounts),
+          row.flags,
+          Number(row.isDropped),
+          Number(row.isOwn),
+          Number(row.isDriven),
+          row.build
+        )
+        .run()
+    )
+  },
+  keepTable: async (row) => {
+    await kept('Could not keep a table row', () =>
+      database
+        .prepare(
+          `INSERT OR REPLACE INTO tables (table_id, opened_at, closed_at,
+            peak_seats, had_wall, games, rounds, ending, door, is_own,
+            is_driven, build)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        )
+        .bind(
+          row.tableId,
+          row.openedAt,
+          row.closedAt,
+          row.peakSeats,
+          Number(row.hadWall),
+          JSON.stringify(row.games),
+          row.rounds,
+          row.ending,
+          row.door,
+          Number(row.isOwn),
+          Number(row.isDriven),
+          row.build
+        )
+        .run()
+    )
+  },
+  ledger: async ({ from, to }) => {
+    const [rounds, tables] = await database.batch<Record<string, unknown>>([
+      database
+        .prepare(
+          `SELECT ${ROUND_COLUMNS} FROM rounds WHERE ended_at BETWEEN ? AND ?`
+        )
+        .bind(from, to),
+      database
+        .prepare(
+          `SELECT ${TABLE_COLUMNS} FROM tables WHERE closed_at BETWEEN ? AND ?`
+        )
+        .bind(from, to)
+    ])
+
+    return {
+      rounds: (rounds?.results ?? []).map((row) =>
+        storedRoundRowSchema.parse(row)
+      ),
+      tables: (tables?.results ?? []).map((row) =>
+        storedTableRowSchema.parse(row)
+      )
+    }
+  },
   liveRooms: async ({ closedSince }) => {
     const { results } = await database
       .prepare(
@@ -96,18 +273,26 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
     return results.map((row): AdminLiveRoom => adminLiveRoomSchema.parse(row))
   },
   purge: async ({ now }) => {
-    const [reports, liveRooms] = await database.batch([
+    const [reports, liveRooms, rounds, tables] = await database.batch([
       database
         .prepare('DELETE FROM reports WHERE received_at < ?')
         .bind(now - REPORT_RETENTION_MS),
       database
         .prepare('DELETE FROM rooms_live WHERE updated_at < ?')
-        .bind(now - LIVE_ROOM_STALE_MS)
+        .bind(now - LIVE_ROOM_STALE_MS),
+      database
+        .prepare('DELETE FROM rounds WHERE ended_at < ?')
+        .bind(now - LEDGER_RETENTION_MS),
+      database
+        .prepare('DELETE FROM tables WHERE closed_at < ?')
+        .bind(now - LEDGER_RETENTION_MS)
     ])
 
     return {
       liveRooms: liveRooms?.meta.changes ?? 0,
-      reports: reports?.meta.changes ?? 0
+      reports: reports?.meta.changes ?? 0,
+      rounds: rounds?.meta.changes ?? 0,
+      tables: tables?.meta.changes ?? 0
     }
   },
   record: async (report) => {

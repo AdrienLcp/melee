@@ -24,6 +24,7 @@ const runningRound = {
   id: 'r1',
   index: 1,
   isFinal: false,
+  isFlaggedForReview: false,
   isReadyHold: false,
   joinedAfterStart: false,
   lineUpAt: 0,

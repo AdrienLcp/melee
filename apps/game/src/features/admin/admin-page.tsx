@@ -12,6 +12,7 @@ import { DocumentTitle } from '@/presentation/head/document-title'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { LiveRoomsView } from './live-rooms-view'
+import { OwnDeviceSwitch } from './own-device-switch'
 import { ReportsView } from './reports-view'
 
 import './admin-page.sass'
@@ -127,6 +128,7 @@ export const AdminPage: React.FC = () => {
             ]}
             value={view}
           />
+          <OwnDeviceSwitch />
           <div
             className='admin-view'
             data-leaving={isViewLeaving || undefined}

@@ -194,7 +194,9 @@ describe('error reports', () => {
 
     expect(minted).toMatch(/^[\w-]{16}$/)
     expect(rayed).toBe('8f1c2d3e4a5b6c7d-CDG')
-    expect(String(errorLog.mock.calls[0]?.[0])).toContain(String(minted))
+    expect(JSON.stringify(errorLog.mock.calls[0]?.[0])).toContain(
+      String(minted)
+    )
     await vi.waitFor(() => {
       expect(reports.kept.map((report) => report.code)).toEqual([minted, rayed])
     })

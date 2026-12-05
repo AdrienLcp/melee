@@ -4,7 +4,7 @@ import type { Locale } from '@melee/protocol/locale'
 
 import { generateRoomCode } from '@melee/core/room/room-code'
 
-import { newRoom } from '@/domain/room/new-room'
+import { newRoom, type TableMarks } from '@/domain/room/new-room'
 import type { Room } from '@/domain/room/room'
 import { nowMs } from '@/infrastructure/clock'
 import type { RoomDoor } from '@/infrastructure/http/http-ports'
@@ -35,10 +35,12 @@ export const findRoomEngine = (code: RoomCode): RoomEngine | null =>
 
 export const openRoomInProcess = ({
   games,
-  locale
+  locale,
+  marks
 }: {
   games: readonly GameKind[]
   locale: Locale
+  marks?: TableMarks
 }): { engine: RoomEngine; hostToken: HostToken } | null => {
   const code = drawUnusedCode()
 
@@ -53,6 +55,7 @@ export const openRoomInProcess = ({
       games,
       hostTokenDigest: digestOf(hostToken),
       locale,
+      marks,
       now: nowMs()
     })
   )

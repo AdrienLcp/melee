@@ -68,8 +68,10 @@ describe('admin routes', () => {
     await app.request(`${API_ROUTES.adminReports}?room=ABCD`, asAdmin)
     await app.request(fillRoute(API_ROUTES.adminReport, { id: '1' }), asAdmin)
 
-    const lines = infoLog.mock.calls.map((call) => String(call[0]))
-    const reads = lines.filter((line) => line.startsWith('An admin read'))
+    const lines = infoLog.mock.calls.map((call) => JSON.stringify(call[0]))
+    const reads = lines.filter((line) =>
+      line.includes('"message":"An admin read"')
+    )
 
     expect(reads).toHaveLength(2)
     expect(reads[1]).toContain(fillRoute(API_ROUTES.adminReport, { id: '1' }))

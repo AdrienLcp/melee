@@ -4,7 +4,10 @@ import { useId, useState } from 'react'
 import { Button as ReactAriaButton } from 'react-aria-components'
 
 import type { BlackSquareLabels } from '@melee/protocol/black-square'
-import type { LeanAnswer } from '@melee/protocol/client-message'
+import type {
+  FlagRoundMessage,
+  LeanAnswer
+} from '@melee/protocol/client-message'
 import type { SentEstimate } from '@melee/protocol/estimate'
 import { FIVE_CLUES_CLUE_COUNT } from '@melee/protocol/five-clues'
 import type { GameKind } from '@melee/protocol/game'
@@ -160,6 +163,7 @@ import { Pawn } from '@/presentation/components/pawn'
 import { PerGameList } from '@/presentation/components/per-game-list'
 import { ReactionBoard } from '@/presentation/components/reaction-board'
 import { RebusLine } from '@/presentation/components/rebus-line'
+import { ReviewFlag } from '@/presentation/components/review-flag'
 import { RoundPodium, useWordsOf } from '@/presentation/components/round-podium'
 import { Scoreboard } from '@/presentation/components/scoreboard'
 import { SeatPodium } from '@/presentation/components/seat-podium'
@@ -193,6 +197,7 @@ import { currentDeadline } from '@/presentation/timing/last-seconds'
 type RevealedRoundProps = {
   clock: ClockEstimate | null
   onReady: (isReady: boolean) => boolean
+  onReviewFlag: (message: FlagRoundMessage) => boolean
   round: RoundView
   view: PlayerRoomView
 }
@@ -324,6 +329,7 @@ const HostAwayFold: React.FC<HostAwayFoldProps> = ({ isHostConnected }) => {
 const RevealedRound: React.FC<RevealedRoundProps> = ({
   clock,
   onReady,
+  onReviewFlag,
   round,
   view
 }) => {
@@ -341,6 +347,8 @@ const RevealedRound: React.FC<RevealedRoundProps> = ({
       <div className='outcome'>
         <HostAwayFold isHostConnected={view.isHostConnected} />
         <Revealed round={round} view={view} />
+        {/* On the answer it questions, rather than among the presses. */}
+        <ReviewFlag phase={view.phase} round={round} send={onReviewFlag} />
         <ThisRoundHeading lineUp={view.settings.lineUp} round={round} />
         <YourRound round={round} view={view} />
       </div>
@@ -406,6 +414,7 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
   onStake,
   onPetitBac,
   onReady,
+  onReviewFlag,
   onPuzzleMove,
   onTap,
   onTurn,
@@ -423,6 +432,7 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
       <RevealedRound
         clock={clock}
         onReady={onReady}
+        onReviewFlag={onReviewFlag}
         round={round}
         view={view}
       />

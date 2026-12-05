@@ -334,6 +334,7 @@ export const openRound = ({
     paysForSpeed: room.settings.paysForSpeed,
     refusals: noRefusals(),
     revealed: false,
+    reviewFlags: new Set(),
     runningSince: null,
     settingHoldEndsAt: null,
     stakes: new Map(),

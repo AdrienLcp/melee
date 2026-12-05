@@ -232,6 +232,17 @@ export const hostQuestionOf = ({
 const tierOfQuestion = ({ isWellKnown, tier }: BankedQuestion): ContentTier =>
   tier ?? (isWellKnown ? 'easy' : 'hard')
 
+let tierById: Map<string, ContentTier> | undefined
+
+/** The tier of a banked question by its id, `null` for one the bank never held — a deck's line. */
+export const tierOfBankedQuestion = (id: string): ContentTier | null => {
+  tierById ??= new Map(
+    bankedQuestions().map((question) => [question.id, tierOfQuestion(question)])
+  )
+
+  return tierById.get(id) ?? null
+}
+
 /**
  * The rubrics that hold several kinds of picture, one `theme` each, and deal
  * each kind an equal share: the silhouettes hold a hundred and seventy

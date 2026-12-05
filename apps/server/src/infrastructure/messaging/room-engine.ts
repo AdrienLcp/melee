@@ -11,14 +11,24 @@ import {
   settleReadyHold,
   settleTableStart
 } from '@/domain/round/round-service'
+import { env } from '@/env'
 import { logger } from '@/infrastructure/logging/logger'
 import { roomLogFields } from '@/infrastructure/logging/room-log-fields'
+import {
+  roundRowOf,
+  type TableEnding,
+  tableRowOf
+} from '@/infrastructure/reports/ledger-rows'
 import {
   liveRoomFactsOf,
   liveRoomRowToWrite,
   type WrittenLiveRoom
 } from '@/infrastructure/reports/live-room-row'
-import { keepLiveRoom } from '@/infrastructure/reports/server-reports'
+import {
+  keepLiveRoom,
+  keepRoundRow,
+  keepTableRow
+} from '@/infrastructure/reports/server-reports'
 
 import type { Connection } from './connection'
 import { broadcastRoom } from './outbound'
@@ -165,6 +175,44 @@ export const commitRoom = (engine: RoomEngine): void => {
 }
 
 /**
+ * A round's row in `rounds`, written with its log line, and what the table's
+ * own row counts of it.
+ */
+const keepRoundLedger = (
+  engine: RoomEngine,
+  round: Round,
+  isDropped: boolean
+): void => {
+  const { ledger } = engine.room
+
+  ledger.roundsPlayed += 1
+
+  if (!ledger.gamesPlayed.includes(round.content.kind)) {
+    ledger.gamesPlayed.push(round.content.kind)
+  }
+
+  engine.background(
+    keepRoundRow(
+      roundRowOf({
+        build: env.build,
+        isDropped,
+        now: engine.now(),
+        room: engine.room,
+        round
+      })
+    )
+  )
+}
+
+/** The most seats and whether a wall ever showed the room, for the table's row. */
+const noteLedger = (engine: RoomEngine): void => {
+  const { ledger } = engine.room
+
+  ledger.peakSeats = Math.max(ledger.peakSeats, engine.room.players.size)
+  ledger.hadWall ||= wallsOf(engine).length > 0
+}
+
+/**
  * A round's one line as it reveals, with what it refused meanwhile. Written
  * here because every path to a reveal ends in `publishRoom`, and before the
  * commit, which keeps the mark that it is written.
@@ -182,6 +230,7 @@ const logRevealOnce = (engine: RoomEngine): void => {
     ranMs: elapsedRoundMs(round, engine.now()),
     refusals: { ...round.refusals }
   })
+  keepRoundLedger(engine, round, false)
 }
 
 /**
@@ -209,6 +258,7 @@ const logDropOnce = (engine: RoomEngine): void => {
     roundId: watched.id,
     roundIndex: watched.index
   })
+  keepRoundLedger(engine, watched, true)
 }
 
 /**
@@ -295,14 +345,30 @@ export const publishRoom = (engine: RoomEngine): void => {
   settleReadyHold(settling)
   settleTableStart(settling)
   electSpeakerWall(engine)
+  noteLedger(engine)
   logDropOnce(engine)
   logRevealOnce(engine)
   commitRoom(engine)
   broadcastSoon(engine)
 }
 
-export const closeRoomEngine = (engine: RoomEngine): void => {
+export const closeRoomEngine = (
+  engine: RoomEngine,
+  ending: TableEnding
+): void => {
   const now = engine.now()
+  const { round } = engine.room
+
+  if (round !== null && !round.isRevealLogged) {
+    round.isRevealLogged = true
+    keepRoundLedger(engine, round, true)
+  }
+
+  engine.background(
+    keepTableRow(
+      tableRowOf({ build: env.build, ending, now, room: engine.room })
+    )
+  )
 
   engine.isClosed = true
   engine.wakeAt(null)

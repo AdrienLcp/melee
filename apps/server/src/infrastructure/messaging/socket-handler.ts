@@ -23,7 +23,10 @@ import type { PawnPiece } from '@melee/protocol/team'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
 import { deckProblems } from '@melee/core/room/evening-decks'
-import { isPlayableWithTeams } from '@melee/core/room/game-capabilities'
+import {
+  capabilitiesOf,
+  isPlayableWithTeams
+} from '@melee/core/room/game-capabilities'
 import { offersAnswerMode } from '@melee/core/room/game-modes'
 import {
   followedByLineUp,
@@ -155,7 +158,10 @@ import {
   redealChallenge
 } from '@/infrastructure/questions/challenge-dealer'
 import { isValidWord } from '@/infrastructure/questions/word-bank'
-import { recordServerReport } from '@/infrastructure/reports/server-reports'
+import {
+  keepRoundFlags,
+  recordServerReport
+} from '@/infrastructure/reports/server-reports'
 import { digestOf } from '@/infrastructure/secret-digest'
 
 import type { Connection, Outbound, Socket } from './connection'
@@ -222,6 +228,7 @@ const UNPAUSED_MESSAGE_TYPES = new Set<ClientMessageType>([
   'player.recolourTeam',
   'player.recolourSeat',
   'player.ready',
+  'round.flag',
   'host.pause',
   'host.holdReveal',
   'host.adjustScore',
@@ -808,6 +815,10 @@ const dispatch = ({
     }
     case 'player.ready': {
       sayReady(message.isReady, active, outbound, engine)
+      break
+    }
+    case 'round.flag': {
+      flagForReview(message, active, outbound, engine)
       break
     }
     case 'player.buzz': {
@@ -1646,6 +1657,52 @@ const pickTeam = (
       teamId
     })
   })
+}
+
+/**
+ * A screen asking for the revealed question to be looked at again, or taking
+ * that back. Only on the reveal of a game serving its own content, once per
+ * seat — the console counting as one — and nothing kept but the count.
+ */
+const flagForReview = (
+  { isFlagged, roundId }: { isFlagged: boolean; roundId: string },
+  active: Connection,
+  outbound: Outbound,
+  engine: RoomEngine
+): void => {
+  const { round } = engine.room
+  const flagger = active.role === 'host' ? 'console' : (active.playerId ?? null)
+
+  if (
+    flagger === null ||
+    round === null ||
+    round.id !== roundId ||
+    !round.revealed ||
+    !capabilitiesOf(round.content.kind).servesItsOwnContent
+  ) {
+    sendError(outbound, {
+      code: 'invalid_message',
+      fatal: false,
+      message: 'Only a revealed question of the game is flagged'
+    })
+
+    return
+  }
+
+  if (round.reviewFlags.has(flagger) === isFlagged) {
+    return
+  }
+
+  if (isFlagged) {
+    round.reviewFlags.add(flagger)
+  } else {
+    round.reviewFlags.delete(flagger)
+  }
+
+  engine.background(
+    keepRoundFlags({ flags: round.reviewFlags.size, roundId: round.id })
+  )
+  publishRoom(engine)
 }
 
 const sayReady = (
@@ -2763,7 +2820,7 @@ const disband = (engine: RoomEngine): void => {
     })
   }
 
-  closeRoomEngine(engine)
+  closeRoomEngine(engine, 'closed')
 }
 
 /**

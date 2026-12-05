@@ -409,6 +409,18 @@ export const readyMessageSchema = z.object({
 })
 
 /**
+ * A screen saying the revealed question needs another look — wrong, unclear,
+ * badly translated — or taking that back. One per screen and per round,
+ * counted on the round's row in `rounds` and nowhere else: the server keeps
+ * no note, no seat and no session with it. The wall sends none.
+ */
+export const flagRoundMessageSchema = z.object({
+  isFlagged: z.boolean(),
+  roundId: roundIdSchema,
+  type: z.literal('round.flag')
+})
+
+/**
  * One line of the slate, saved on its own as it is written — an upsert, and an
  * empty `answer` takes the line back. One line per frame rather than the whole
  * sheet, so two screens of one player cannot overwrite each other's other
@@ -1064,7 +1076,8 @@ export const hostClientMessageSchema = z.discriminatedUnion('type', [
   setVolumeMessageSchema,
   reportClipMessageSchema,
   testSoundMessageSchema,
-  stopSoundTestMessageSchema
+  stopSoundTestMessageSchema,
+  flagRoundMessageSchema
 ])
 
 export const playerClientMessageSchema = z.discriminatedUnion('type', [
@@ -1092,7 +1105,8 @@ export const playerClientMessageSchema = z.discriminatedUnion('type', [
   placePuzzleMessageSchema,
   shiftPuzzleMessageSchema,
   turnTrailsMessageSchema,
-  flipPairsMessageSchema
+  flipPairsMessageSchema,
+  flagRoundMessageSchema
 ])
 
 /**
@@ -1176,12 +1190,14 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   reportClipMessageSchema,
   testSoundMessageSchema,
   stopSoundTestMessageSchema,
-  reportSoundCheckMessageSchema
+  reportSoundCheckMessageSchema,
+  flagRoundMessageSchema
 ])
 
 export type ConnectionRole = z.infer<typeof connectionRoleSchema>
 export type HelloMessage = z.infer<typeof helloMessageSchema>
 export type HostClientMessage = z.infer<typeof hostClientMessageSchema>
+export type FlagRoundMessage = z.infer<typeof flagRoundMessageSchema>
 export type PlayerClientMessage = z.infer<typeof playerClientMessageSchema>
 export type WallClientMessage = z.infer<typeof wallClientMessageSchema>
 export type ClientMessage = z.infer<typeof clientMessageSchema>

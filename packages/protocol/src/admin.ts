@@ -96,6 +96,94 @@ export const adminReportResponseSchema = adminReportSummarySchema.extend({
   context: z.record(z.string(), z.unknown())
 })
 
+/**
+ * How often a question must have been played before `/admin` shows it on its
+ * own: below that, one table's luck reads as the question's difficulty, and
+ * the page shows the rubric and level it belongs to instead.
+ */
+export const QUESTION_STATS_MIN_ROUNDS = 15
+
+/**
+ * The window the statistics cover. The rows of the owner's own tables, and of
+ * a browser a program drove, are left out unless `withOwn` says otherwise.
+ */
+export const adminStatsQuerySchema = z.object({
+  /** The window counted back from `to`, when `from` is not given. */
+  days: z.coerce.number().int().positive().max(400).optional(),
+  from: z.coerce.number().int().nonnegative().optional(),
+  to: z.coerce.number().int().nonnegative().optional(),
+  withOwn: z
+    .enum(['true', 'false'])
+    .transform((value) => value === 'true')
+    .default(false)
+})
+
+const count = z.number().int().nonnegative()
+
+/** What a set of rounds adds up to, whichever way it is grouped. */
+const roundTallySchema = z.object({
+  answers: count,
+  correct: count,
+  flags: count,
+  rounds: count
+})
+
+export const adminStatsResponseSchema = z.object({
+  byDay: z.array(
+    z.object({
+      /** The day's UTC midnight, in milliseconds. */
+      day: z.number().int(),
+      rounds: count,
+      tables: count
+    })
+  ),
+  byGame: z.array(
+    roundTallySchema.extend({
+      dropped: count,
+      game: z.string(),
+      /** The mean of each round's median answer time, `null` with no timed answer. */
+      medianMs: z.number().nonnegative().nullable(),
+      players: count
+    })
+  ),
+  byMode: z.array(
+    roundTallySchema.extend({ game: z.string(), mode: z.string() })
+  ),
+  /** Questions played at least `QUESTION_STATS_MIN_ROUNDS` times, or flagged once. */
+  byQuestion: z.array(
+    roundTallySchema.extend({
+      contentId: z.string(),
+      game: z.string(),
+      rubric: z.string().nullable(),
+      tier: z.string().nullable()
+    })
+  ),
+  /** Rubric × level, the grain the difficulty is read at. */
+  byRubric: z.array(
+    roundTallySchema.extend({
+      game: z.string(),
+      rubric: z.string().nullable(),
+      tier: z.string().nullable()
+    })
+  ),
+  from: z.number().int(),
+  /** How many rows the window holds that `withOwn: false` leaves out. */
+  hidden: z.object({ rounds: count, tables: count }),
+  tables: z.object({
+    byDoor: z.array(z.object({ door: z.string().nullable(), tables: count })),
+    byEnding: z.array(z.object({ ending: z.string(), tables: count })),
+    /** Minutes from open to close, in the buckets `/admin` draws. */
+    byLength: z.array(z.object({ minutes: z.string(), tables: count })),
+    byPeakSeats: z.array(z.object({ peakSeats: count, tables: count })),
+    count,
+    rounds: count,
+    withWall: count
+  }),
+  to: z.number().int(),
+  totals: roundTallySchema.extend({ dropped: count, players: count }),
+  withOwn: z.boolean()
+})
+
 export type AdminLiveRoom = z.infer<typeof adminLiveRoomSchema>
 export type AdminLiveRoomsResponse = z.infer<
   typeof adminLiveRoomsResponseSchema
@@ -105,3 +193,6 @@ export type AdminReportsQueryInput = z.input<typeof adminReportsQuerySchema>
 export type AdminReportSummary = z.infer<typeof adminReportSummarySchema>
 export type AdminReportsResponse = z.infer<typeof adminReportsResponseSchema>
 export type AdminReportResponse = z.infer<typeof adminReportResponseSchema>
+export type AdminStatsQuery = z.infer<typeof adminStatsQuerySchema>
+export type AdminStatsQueryInput = z.input<typeof adminStatsQuerySchema>
+export type AdminStatsResponse = z.infer<typeof adminStatsResponseSchema>

@@ -47,6 +47,11 @@ export const EN_DICTIONARY = defineDictionary({
       submit: 'Open',
       unreachable: 'The server cannot be reached.'
     },
+    ownDevice: {
+      detail:
+        'Tables opened from here are kept but left out of the statistics.',
+      label: 'This device is mine'
+    },
     reports: {
       any: 'Any',
       empty: 'No report',
@@ -1765,6 +1770,8 @@ export const EN_DICTIONARY = defineDictionary({
         'The “most likely” lines the host wrote in advance, and which of them have been played.',
       nickname:
         'The name you last played under, so the next table fills it in for you.',
+      ownDevice:
+        'That this device is the publisher’s, if they said so on their admin page: the tables it opens are left out of the statistics.',
       ownLineUpsHeight:
         'How tall your line-ups were drawn on the front door, and at what window width, so the next visit keeps their room before they load.',
       panelFolded:
@@ -1773,6 +1780,8 @@ export const EN_DICTIONARY = defineDictionary({
       pawn: 'The pawn you last picked — its colour and its head — which the next table gives you if nobody there holds it yet.',
       recentTables:
         'The line-ups of the last tables you ran, each with its code, when it was played and how many rounds it went, to run one again.',
+      rounds:
+        'For each round played, Mêlée keeps a line of figures: the game, its rubric, level and language, the question’s id, the answer mode, how many played, answered and got it right, the median answer time, how many picked each option and how many screens asked for the question to be looked at again. For each table, as it closes: how long it lasted, the most players at once, whether a big screen showed it, its games and number of rounds, how it ended, where it was opened from and whether a program drove the browser that opened it. The two are linked by an id drawn at random, never the table’s code, and hold no nickname, no answer, nothing you typed and no IP address. They are used to fix questions and balance the games, and are deleted after 13 months.',
       savedEvenings:
         'The line-ups you saved under a name, each game with its settings, and their flow, to run them again.',
       seats:
@@ -2954,6 +2963,9 @@ export const EN_DICTIONARY = defineDictionary({
      * own block: no figure under it is the round's.
      */
     overallStandings: 'Overall standings',
+    reviewFlag: {
+      label: 'Question to look at again'
+    },
     scored: '+{points:number}',
     silent: 'No answer',
     /**

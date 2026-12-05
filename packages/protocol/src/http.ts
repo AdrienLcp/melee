@@ -45,7 +45,18 @@ import {
  * another game's round. A game on trial passes here and is refused by the
  * server unless its `TRIAL_GAMES` switch is on.
  */
+/** Where a table was opened from — see `createRoomRequestSchema.door`. */
+export const tableDoors = ['game', 'lobby', 'lineUp', 'readyMade'] as const
+
+export type TableDoor = (typeof tableDoors)[number]
+
 export const createRoomRequestSchema = z.object({
+  /**
+   * The front door pressed, for the table's row in `tables`: a ready-made
+   * line-up, one the host kept or played, a game's own page, or the lobby.
+   * `null` from a tab opened before the field existed.
+   */
+  door: z.enum(tableDoors).nullable().default(null),
   games: z
     .array(openableGameSchema)
     .max(openableGames.length)
@@ -53,6 +64,10 @@ export const createRoomRequestSchema = z.object({
       message: 'A game is ticked once'
     })
     .default([]),
+  /** The browser that opened the table is driven by a program (`navigator.webdriver`). */
+  isDriven: z.boolean().default(false),
+  /** The device says it is the owner's (`/admin`), so its tables stay out of the statistics. */
+  isOwnDevice: z.boolean().default(false),
   /**
    * The host's interface language, and the only thing a room can go on for a
    * setting nobody has been asked about yet — the quiz has to be drawn in *some*

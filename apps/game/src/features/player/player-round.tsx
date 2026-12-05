@@ -3,6 +3,7 @@ import { Suspense, use, useEffect } from 'react'
 
 import type { BlackSquareCell } from '@melee/protocol/black-square'
 import type {
+  FlagRoundMessage,
   LeanAnswer,
   PlayerClientMessage
 } from '@melee/protocol/client-message'
@@ -89,6 +90,8 @@ export type PlayerRoundProps = {
   onTeam: (message: TeamSeatMessage) => boolean
   /** `false` from the socket means the frame was never written. */
   onReady: (isReady: boolean) => boolean
+  /** The revealed question flagged to look at again, or taken back. */
+  onReviewFlag: (message: FlagRoundMessage) => boolean
   /** The keeper's tick in a spoken black square; `false` from the socket means the frame was never written. */
   onTick: (tick: {
     cell: BlackSquareCell | 'blackWord'

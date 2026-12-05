@@ -49,6 +49,14 @@ export const withHoldRecord = <T extends Pick<Round, 'revealed'>>(
   refusals: round.refusals ?? noRefusals()
 })
 
+/** A round stored before a question could be flagged, which none was. */
+export const withReviewFlags = <T extends object>(
+  round: T & Partial<Pick<Round, 'reviewFlags'>>
+): T & Pick<Round, 'reviewFlags'> => ({
+  ...round,
+  reviewFlags: round.reviewFlags ?? new Set()
+})
+
 type StakeFields = Pick<Round, 'duoChoiceIndexes' | 'stakes'>
 
 /** A round stored before a seat could stake, which took none and showed no duo. */

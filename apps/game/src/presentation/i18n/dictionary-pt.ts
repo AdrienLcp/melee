@@ -40,6 +40,11 @@ const PORTUGUESE = defineDictionary({
       submit: 'Abrir',
       unreachable: 'O servidor não responde.'
     },
+    ownDevice: {
+      detail:
+        'As mesas abertas daqui são guardadas mas ficam fora das estatísticas.',
+      label: 'Este aparelho é meu'
+    },
     reports: {
       any: 'Todos',
       empty: 'Nenhum relatório',
@@ -1872,6 +1877,8 @@ const PORTUGUESE = defineDictionary({
         'As frases de «Quem de nós?» que o anfitrião escreveu antecipadamente, e quais delas já foram jogadas.',
       nickname:
         'O nome com que jogaste da última vez, para que a próxima mesa o preencha por ti.',
+      ownDevice:
+        'Que este aparelho é o do editor, se ele o indicou na sua página de administração: as mesas que abre ficam fora das estatísticas.',
       ownLineUpsHeight:
         'A altura com que as tuas partidas foram desenhadas na página inicial, e a que largura de janela, para que a próxima visita lhes guarde o espaço antes de carregarem.',
       panelFolded:
@@ -1880,6 +1887,8 @@ const PORTUGUESE = defineDictionary({
       pawn: 'O peão que escolheste da última vez — a sua cor e a sua cabeça —, que a próxima mesa te dá se ainda ninguém lá o tiver.',
       recentTables:
         'As partidas das últimas mesas que conduziste, cada uma com o seu código, quando foi jogada e quantas rondas durou, para voltares a conduzir uma.',
+      rounds:
+        'Por cada ronda jogada, o Mêlée guarda uma linha de números: o jogo, a rubrica, o nível e a língua, o identificador da pergunta, o modo de resposta, quantos jogaram, responderam e acertaram, o tempo de resposta mediano, quantos escolheram cada opção e quantos ecrãs pediram para rever a pergunta. Por cada mesa, quando fecha: quanto durou, o maior número de jogadores, se um ecrã grande a mostrou, os seus jogos e número de rondas, como terminou, de onde foi aberta e se um programa controlava o navegador que a abriu. As duas estão ligadas por um identificador tirado ao acaso, nunca o código da mesa, e não contêm alcunha, resposta, nada do que escreveste nem endereço IP. Servem para corrigir as perguntas e equilibrar os jogos, e são apagadas ao fim de 13 meses.',
       savedEvenings:
         'As partidas que guardaste com um nome, cada jogo com as suas definições, e o seu ritmo, para as voltares a conduzir.',
       seats:
@@ -3139,6 +3148,9 @@ const PORTUGUESE = defineDictionary({
      * own block: no figure under it is the round's.
      */
     overallStandings: 'Classificação geral',
+    reviewFlag: {
+      label: 'Pergunta a rever'
+    },
     scored: '+{points:number}',
     silent: 'Sem resposta',
     /**

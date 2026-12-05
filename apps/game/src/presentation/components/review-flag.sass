@@ -1,0 +1,25 @@
+@use '../styles/fold'
+
+@layer components
+  // Beside the press that goes on, folded until the reveal: it opens in its
+  // line so the press beside it gives way rather than jumping.
+  .review-flag
+    @include fold.opens-in-line(var(--space-s), $side: end)
+
+    align-self: stretch
+
+    > div
+      display: flex
+
+    // Square, the height of the press beside it: an icon needs no more width.
+    .toggle-button
+      aspect-ratio: 1
+      block-size: 100%
+      justify-content: center
+      padding-inline: 0
+
+      > svg
+        transition: transform var(--transition-base, 0s) var(--ease-out)
+
+      &[data-selected] > svg
+        transform: rotate(-8deg) scale(1.08)

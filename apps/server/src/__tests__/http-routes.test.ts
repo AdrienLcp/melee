@@ -91,7 +91,9 @@ describe('http routes', () => {
       'internal_error'
     )
     expect(errorLog).toHaveBeenCalledTimes(1)
-    expect(String(errorLog.mock.calls[0]?.[0])).toContain('The handler broke')
+    expect(JSON.stringify(errorLog.mock.calls[0]?.[0])).toContain(
+      'The handler broke'
+    )
   })
 
   it('[rate-limit] stops one address from draining the room codes', async () => {

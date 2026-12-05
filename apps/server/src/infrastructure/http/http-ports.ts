@@ -10,6 +10,8 @@ import type {
 import type { HostToken, RoomCode, WallKey } from '@melee/protocol/identifiers'
 import type { Locale } from '@melee/protocol/locale'
 
+import type { TableMarks } from '@/domain/room/new-room'
+
 /**
  * What the HTTP surface asks of wherever rooms are kept — one process's memory,
  * or one object per room. Asynchronous because the second is a call away.
@@ -27,6 +29,7 @@ export type RoomDoor = {
   openRoom: (input: {
     games: readonly GameKind[]
     locale: Locale
+    marks: TableMarks
   }) => Promise<CreateRoomResponse | null>
   roomExists: (code: RoomCode) => Promise<boolean>
 }
