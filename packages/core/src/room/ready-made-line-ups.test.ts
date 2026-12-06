@@ -84,7 +84,7 @@ const playedEntries = ({
     evening: savedEveningOfReadyMade({ lineUp, name: lineUp.id }),
     locale,
     rememberedFor: (game) =>
-      rememberedOnReadyMade({ game, locale, preferences }),
+      rememberedOnReadyMade({ game, lineUp, locale, preferences }),
     settings: DEFAULT_ROOM_SETTINGS
   })
   const filed = withReadyMadeFiled({
@@ -148,7 +148,7 @@ describe.each(LOCALES)('ready-made line-ups in %s', (locale) => {
   )
 
   it.each(lineUps)(
-    '[ready-made] $id answers every game the way it opens, whatever this host left it on',
+    '[ready-made] $id answers every game the way it opens or it plays it, whatever this host left it on',
     (lineUp) => {
       const played = playedEntries({
         lineUp,
@@ -164,7 +164,9 @@ describe.each(LOCALES)('ready-made line-ups in %s', (locale) => {
         expect(mode).toEqual(
           modeOfferedBy({
             game,
-            preferred: openedSetup({ game: game.kind, locale }).mode
+            preferred:
+              lineUp.modes?.[game.kind] ??
+              openedSetup({ game: game.kind, locale }).mode
           })
         )
       }
@@ -199,6 +201,20 @@ describe.each(LOCALES)('the grand mix in %s', (locale) => {
     throw new Error('the grand mix ships')
   }
 
+  it('[ready-made] plays every quiz round on the staked mode, whatever mode the quiz was left on', () => {
+    const played = playedEntries({
+      lineUp: grandMix,
+      locale,
+      preferences: leftEveryGameOn({ locale, mode: 'typed' })
+    })
+    const quizModes = played
+      .filter(({ game }) => game?.kind === 'quiz')
+      .map(({ mode }) => mode)
+
+    expect(quizModes.length).toBeGreaterThan(0)
+    expect(new Set(quizModes)).toEqual(new Set([DEFAULT_MODE_SETTINGS.staked]))
+  })
+
   it('[ready-made] plays no entry a host has to judge, even with every game left on the buzzer', () => {
     const played = playedEntries({
       lineUp: grandMix,
@@ -215,14 +231,14 @@ describe.each(LOCALES)('the grand mix in %s', (locale) => {
     }
   })
 
-  it('[ready-made] answers every blind test and quiz on four candidates, even left on typing', () => {
+  it('[ready-made] answers every blind test on four candidates, even left on typing', () => {
     const played = playedEntries({
       lineUp: grandMix,
       locale,
       preferences: leftEveryGameOn({ locale, mode: 'typed' })
-    }).filter(({ game }) => game?.kind === 'blindtest' || game?.kind === 'quiz')
+    }).filter(({ game }) => game?.kind === 'blindtest')
 
-    expect(played).toHaveLength(locale === 'pt' ? 22 : 23)
+    expect(played.length).toBeGreaterThan(0)
     expect(new Set(played.map(({ mode }) => mode.kind))).toEqual(
       new Set(['choice'])
     )

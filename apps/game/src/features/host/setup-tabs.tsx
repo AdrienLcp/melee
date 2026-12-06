@@ -189,7 +189,7 @@ export const GameTab: React.FC<SetupTabsProps> = ({
           evening,
           locale,
           rememberedFor: (game) =>
-            rememberedOnReadyMade({ game, locale, preferences }),
+            rememberedOnReadyMade({ game, lineUp, locale, preferences }),
           settings: view.settings
         })
       })

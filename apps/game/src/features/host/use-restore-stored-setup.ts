@@ -89,7 +89,12 @@ export const useRestoreStoredSetup = ({
       locale,
       rememberedFor: (game) =>
         readyMade !== undefined
-          ? rememberedOnReadyMade({ game, locale, preferences })
+          ? rememberedOnReadyMade({
+              game,
+              lineUp: readyMade,
+              locale,
+              preferences
+            })
           : rememberedSetupFor({ game, preferences }),
       settings: restored
     })

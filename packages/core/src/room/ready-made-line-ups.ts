@@ -31,7 +31,11 @@ import {
   type QuestionCategory,
   questionCategories
 } from '@melee/protocol/question'
-import type { RoomSettings } from '@melee/protocol/room'
+import {
+  DEFAULT_MODE_SETTINGS,
+  type ModeSettings,
+  type RoomSettings
+} from '@melee/protocol/room'
 import { SWATCH_SHOW_MS } from '@melee/protocol/swatch'
 import { catalogueOf, type GenreId, trackDecades } from '@melee/protocol/track'
 
@@ -70,6 +74,8 @@ export type ReadyMadeRoom = Partial<
  */
 export type ReadyMadeLineUp = Omit<SavedEvening, 'decks' | 'flow' | 'name'> & {
   id: ReadyMadeLineUpId
+  /** The mode a game is answered in here when it is not the one it opens on. */
+  modes?: Partial<Record<GameKind, ModeSettings>>
   room?: ReadyMadeRoom
 }
 
@@ -457,6 +463,7 @@ export const readyMadeLineUpsFor = (
     id: 'grandMix',
     lineUp: grandMixFor(locale),
     lineUpDeals: [],
+    modes: { quiz: DEFAULT_MODE_SETTINGS.staked },
     roundCount: 20,
     runningOrder: []
   },
@@ -560,8 +567,8 @@ export const gamesOfLineUp = (
 ]
 
 /**
- * What this host last left `game` set to, answered the way the game opens
- * whatever mode they left it on. A ready-made line-up is set by the app, and
+ * What this host last left `game` set to, answered the way the game opens —
+ * or the way `lineUp` plays it — whatever mode they left it on. A ready-made line-up is set by the app, and
  * the promise two of them make — nothing to judge — holds on those modes
  * alone: a blind test left on the buzzer would hand the console a verdict
  * every round, one left on typing would have the table type an artist over
@@ -569,17 +576,20 @@ export const gamesOfLineUp = (
  */
 export const rememberedOnReadyMade = ({
   game,
+  lineUp,
   locale,
   preferences
 }: {
   game: GameKind
+  lineUp?: ReadyMadeLineUp
   locale: Locale
   preferences: HostPreferences | null
 }): GameSetup => {
   const opened = openedSetup({ game, locale })
   const remembered = rememberedSetupFor({ game, preferences })
+  const mode = lineUp?.modes?.[game] ?? opened.mode
 
-  return remembered === null ? opened : { ...remembered, mode: opened.mode }
+  return { ...(remembered ?? opened), mode }
 }
 
 /**
@@ -599,7 +609,7 @@ export const withReadyMadeFiled = ({
   const games = { ...preferences.games }
 
   for (const game of new Set(lineUp.lineUp.map(gameOfEntry))) {
-    games[game] = rememberedOnReadyMade({ game, locale, preferences })
+    games[game] = rememberedOnReadyMade({ game, lineUp, locale, preferences })
   }
 
   return { ...preferences, games }

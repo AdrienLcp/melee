@@ -8,6 +8,10 @@ one part.
 
 ### Features
 
+- `[Shared]` **Mêlée générale plays its quiz rounds on duo, carré, cash.**
+  A ready-made line-up may now name the mode a game is answered in there
+  (`modes`), filed over whatever the host left the game on; the grand mix
+  uses it for the quiz, its blind tests staying on four candidates.
 - `[Shared]` **Every game's content is named, in `/admin` and in the logs.**
   A round now keeps the bank rows it dealt, and the ledger writes them for
   every game — the five pairs of a Plus ou moins or the five events of a
