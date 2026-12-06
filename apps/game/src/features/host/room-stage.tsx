@@ -45,6 +45,7 @@ import { gameNameKey } from '@/presentation/i18n/translation'
 import { currentDeadline } from '@/presentation/timing/last-seconds'
 
 import { ChallengePlacing } from './challenge-placing'
+import { ConsoleSkeleton } from './console-skeleton'
 import { FinalBoard } from './final-board'
 import { FiveCluesClimb } from './five-clues-climb'
 import { InnerclockStage } from './innerclock-stage'
@@ -154,12 +155,13 @@ const PhaseStage: React.FC<RoomStageProps> = ({
   const lastRevealed = useRoundStillBeingTalkedAbout(view)
   const rankedBefore = useStandingBeforeTheReveal(view)
 
-  // Empty, not an invitation guessed from the address bar: a reload mid-round,
-  // or a wall whose table sits down in teams, flashed the lobby's invitation
-  // before the snapshot swapped in a different stage. Keyed, so the stage the
-  // snapshot brings is a new node and runs its own arrival.
+  // A skeleton, not an invitation guessed from the address bar: a reload
+  // mid-round, or a wall whose table sits down in teams, flashed the lobby's
+  // real invitation before the snapshot swapped in a different stage. Keyed,
+  // so the stage the snapshot brings is a new node and runs its own arrival
+  // while the skeleton fades off over it (`consoleStageLanding`).
   if (view === null) {
-    return <div className='stage' key='awaiting-view' />
+    return <ConsoleSkeleton key='awaiting-view' />
   }
 
   const round = view.round

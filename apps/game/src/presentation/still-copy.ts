@@ -1,5 +1,8 @@
 const TRANSPARENT = 'rgba(0, 0, 0, 0)'
 
+/** The longest a held copy waits for what replaces it before fading anyway. */
+const HELD_COPY_LIMIT_MS = 3000
+
 const DEFAULT_EASE_IN = 'cubic-bezier(0.7, 0, 0.84, 0)'
 
 const SCROLL_ATTRIBUTE = 'data-still-scroll'
@@ -222,7 +225,8 @@ const laidOver = ({ box, copy }: { box: DOMRect; copy: HTMLElement }): void => {
 export const fadeOffAStillCopy = ({
   className,
   element,
-  isFramed = false
+  isFramed = false,
+  isHeldUntilReplaced = false
 }: {
   className: string
   element: HTMLElement
@@ -233,6 +237,12 @@ export const fadeOffAStillCopy = ({
    * around what comes in. Defaults to `false`.
    */
   isFramed?: boolean
+  /**
+   * The copy stays whole until `element` has left the page, then fades: for
+   * a skeleton the next screen takes a while to replace, which a fade begun
+   * at once would have spent before it arrived. Defaults to `false`.
+   */
+  isHeldUntilReplaced?: boolean
 }): void => {
   const holder = element.parentElement
   const style = getComputedStyle(element)
@@ -270,17 +280,42 @@ export const fadeOffAStillCopy = ({
   holder.append(copy)
   laidOver({ box, copy })
   scrolledBack(copy)
-  copy
-    .animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration,
-      easing: easeInOf(style)
-    })
-    .finished.then(
-      () => {
-        copy.remove()
-      },
-      () => {
-        copy.remove()
-      }
-    )
+
+  const fade = (): void => {
+    copy
+      .animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration,
+        easing: easeInOf(style)
+      })
+      .finished.then(
+        () => {
+          copy.remove()
+        },
+        () => {
+          copy.remove()
+        }
+      )
+  }
+
+  if (!isHeldUntilReplaced) {
+    fade()
+
+    return
+  }
+
+  const fadeOnce = (): void => {
+    replaced.disconnect()
+    window.clearTimeout(givenUp)
+    fade()
+  }
+  const replaced = new MutationObserver(() => {
+    if (!element.isConnected) {
+      fadeOnce()
+    }
+  })
+  // A copy left whole would hide the page for good: a screen that never
+  // replaces `element` still sees it fade.
+  const givenUp = window.setTimeout(fadeOnce, HELD_COPY_LIMIT_MS)
+
+  replaced.observe(holder, { childList: true })
 }

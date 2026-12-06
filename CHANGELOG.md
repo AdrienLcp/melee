@@ -8,6 +8,11 @@ one part.
 
 ### Features
 
+- `[Game]` **A table being opened draws its console's shape.** `/host/new`
+  and a console waiting for its first view show the lobby's skeleton — the
+  code, the QR and the links as shapes a sheen crosses, the empty seats —
+  laid down with the page, kept as the address becomes the table's, and
+  faded off over the console as it lands.
 - `[Game]` **Every front door is a link, and opens in a new tab.** The
   host's door, a game's own page, a ready-made lid, a ticket of the host's
   own and a shared evening link to `/host/new`, which opens the table as it

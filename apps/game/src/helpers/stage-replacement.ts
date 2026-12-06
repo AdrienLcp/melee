@@ -92,7 +92,8 @@ export const wallStageLanding = (change: {
  * while every other screen takes theirs, so the stage left fades off a copy
  * instead, over a round that answers at once. Petit Bac's vote opening is no
  * race — its sheets are already closed and the vote waits on every seat — so
- * it swaps.
+ * it swaps. The first snapshot fades the skeleton off over the stage it lays
+ * down, whatever that stage is.
  */
 export const consoleStageLanding = ({
   from,
@@ -101,7 +102,11 @@ export const consoleStageLanding = ({
   from: ConsoleStageOnScreen | null
   to: ConsoleStageOnScreen
 }): ViewLanding => {
-  if (from === null || !replacesTheStage({ from, to })) {
+  if (from === null) {
+    return 'faded-over'
+  }
+
+  if (!replacesTheStage({ from, to })) {
     return 'drawn'
   }
 

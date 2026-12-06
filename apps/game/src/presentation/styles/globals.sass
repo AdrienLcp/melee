@@ -105,6 +105,14 @@
     background: var(--selection)
     color: var(--ink)
 
+// A skeleton's sheen, crossing the block from its far edge to its near one.
+@keyframes bone-sheen
+  from
+    background-position: 100% 0
+
+  to
+    background-position: 0% 0
+
 /// Leaving with a fade, on the spot unless `--travel-offset` and
 /// `--travel-scale` say where to: a page, a notice taken down a little upward,
 /// the countdown's token lifted off a little smaller. Its own keyframe rather

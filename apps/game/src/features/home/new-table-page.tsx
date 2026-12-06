@@ -13,6 +13,8 @@ import {
   type CarriedEvening,
   useCarriedEvening
 } from '@/features/evening-link/use-carried-evening'
+import { ConsoleSkeleton } from '@/features/host/console-skeleton'
+import { HostPanel } from '@/features/host/host-panel'
 import {
   homePathFor,
   hostArrivalState,
@@ -23,9 +25,9 @@ import {
 } from '@/infrastructure/router/navigation'
 import { preloadPage } from '@/infrastructure/router/routes'
 import { Button } from '@/presentation/components/button'
-import { Loader } from '@/presentation/components/loader'
 import { Main } from '@/presentation/components/main'
 import { RefusalNote } from '@/presentation/components/refusal-note'
+import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { type TableOpening, useCreateRoom } from './use-create-room'
@@ -91,7 +93,8 @@ const openingOf = ({
  * Where every front door links to: it opens the table it was linked to as it
  * arrives, then gives its address to the console's, so a reload or a step back
  * reaches that table rather than opening another. A link no door writes goes
- * back to the home page.
+ * back to the home page. Meanwhile it is the console already, its lobby drawn
+ * as a skeleton the console keeps until its room's first snapshot.
  */
 export const NewTablePage: React.FC = () => {
   const { locale } = useI18n()
@@ -128,28 +131,44 @@ export const NewTablePage: React.FC = () => {
   }, [attempt, read.status])
 
   return (
-    <Main className='new-table-page'>
-      <div className='loading fold' data-open={!isRefused || undefined}>
-        <div>
-          <Loader label={translate('home.opening')} />
-        </div>
-      </div>
-      <RefusalNote message={refusal === null ? null : translate(refusal)} />
-      <div
-        className='retry fold'
-        data-open={isRefused || undefined}
-        inert={!isRefused}
-      >
-        <div>
-          <Button
-            onPress={() => {
-              setAttempt((last) => last + 1)
-            }}
+    <HostPanel
+      defaultTab='game'
+      isStageFull={false}
+      narrowStart={null}
+      playerCount={0}
+      tabs={null}
+    >
+      <Main className='host-console-page new-table-page'>
+        {/* Empty, as the console's is before its first view: it holds the
+            row the skeleton stands under there, so nothing moves as the
+            console takes this page's place. */}
+        <header />
+        <ConsoleSkeleton />
+        <footer>
+          <RefusalNote
+            className='error'
+            message={refusal === null ? null : translate(refusal)}
+          />
+          <div
+            className='retry fold'
+            data-open={isRefused || undefined}
+            inert={!isRefused}
           >
-            {translate('home.retryOpening')}
-          </Button>
-        </div>
-      </div>
-    </Main>
+            <div>
+              <Button
+                onPress={() => {
+                  setAttempt((last) => last + 1)
+                }}
+              >
+                {translate('home.retryOpening')}
+              </Button>
+            </div>
+          </div>
+        </footer>
+        <VisuallyHidden>
+          <p role='status'>{isRefused ? '' : translate('home.opening')}</p>
+        </VisuallyHidden>
+      </Main>
+    </HostPanel>
   )
 }

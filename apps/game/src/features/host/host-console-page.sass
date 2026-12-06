@@ -440,11 +440,13 @@
     animation: none !important
     transition: none !important
 
-  // Before the room's first view the stage is an empty box: laid down then, the
-  // arrival plays over nothing and the lobby pops in a beat later. Held, it
-  // plays once the stage has something in it.
-  .host-console-page:has(> .stage:empty)
-    animation: none
+  // Before the room's first view the stage is the lobby's skeleton, which the
+  // new-table page already laid down: laid down again, the arrival swept the
+  // same skeleton off and back under the page fading out. Finished rather
+  // than put off, so the first stage stands whole under the skeleton's copy
+  // fading off: a sweep starting then left a gap the copy had already left.
+  .host-console-page:not(.new-table-page):has(> .console-skeleton)
+    @include layout.arrived
 
   // A round in play is held to the screen the ring leaves, like the framed
   // seat: the stage takes what the header and the footer do not, and sizes its

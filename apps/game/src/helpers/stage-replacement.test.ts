@@ -104,6 +104,15 @@ describe('consoleStageLanding', () => {
     stage: Omit<ConsoleStageOnScreen, 'youId'>
   ): ConsoleStageOnScreen => ({ ...stage, youId: null })
 
+  it('[stage] fades the skeleton off over the first stage, seated or not', () => {
+    expect(
+      consoleStageLanding({ from: null, to: unseated(onStage('lobby')) })
+    ).toBe('faded-over')
+    expect(
+      consoleStageLanding({ from: null, to: seated(onStage('playing')) })
+    ).toBe('faded-over')
+  })
+
   it('[stage] fades the stage off a copy where a seated console has a race to answer', () => {
     expect(
       consoleStageLanding({
@@ -155,16 +164,10 @@ describe('consoleStageLanding', () => {
     ).toBe('swapped')
   })
 
-  it('[stage] draws a snapshot that keeps the stage, and the first one', () => {
+  it('[stage] draws a snapshot that keeps the stage', () => {
     expect(
       consoleStageLanding({
         from: seated(onStage('playing')),
-        to: seated(onStage('playing'))
-      })
-    ).toBe('drawn')
-    expect(
-      consoleStageLanding({
-        from: null,
         to: seated(onStage('playing'))
       })
     ).toBe('drawn')

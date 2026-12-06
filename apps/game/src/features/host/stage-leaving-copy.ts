@@ -54,7 +54,9 @@ export const fadeOffTheStage = (change: {
       fadeOffAStillCopy({
         className: COPY_CLASS,
         element: piece,
-        isFramed: piece.classList.contains('stage')
+        isFramed: piece.classList.contains('stage'),
+        isHeldUntilReplaced:
+          change.from === null && piece.classList.contains('stage')
       })
     }
   }

@@ -1,0 +1,14 @@
+// Pure module: mixins only, no rules of its own.
+
+/// A block standing in for a piece the screen has not received yet: the
+/// socket a piece sits in when it is absent, with a sheen sweeping across it
+/// while the wait lasts. `reduced-motion.css` stills the sweep and leaves the
+/// recess. Asks nothing of the element but a size.
+@mixin bone($radius: var(--radius-s))
+  animation: bone-sheen calc(var(--transition-slow, 0s) * 3) linear infinite
+  background-color: var(--socket)
+  background-image: linear-gradient(100deg, transparent 40%, color-mix(in oklab, var(--socket-line) 45%, transparent) 50%, transparent 60%)
+  background-repeat: no-repeat
+  background-size: 300% 100%
+  border-radius: $radius
+  box-shadow: var(--shadow-recess-shallow)

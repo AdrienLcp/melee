@@ -1746,11 +1746,20 @@ column, so it hands the gap back below it), in place rather than as a swapped
 screen.
 
 The order of preference before any spinner: draw what is already known; say it
-in words; reserve the box and let content arrive (cover art). _Known_ means
-known: the console's stage stays empty until the first snapshot, because an
-invitation drawn from the address bar was only right for a lobby without teams —
-a reload mid-round, or a wall whose table sits down in teams, flashed it before
-the real stage swapped in. The wall's pairing title waits for its code the same
+in words; draw the shape of the screen to come (a skeleton); reserve the box
+and let content arrive (cover art). _Known_ means known: the console's stage
+draws no invitation from the address bar, because one was only right for a
+lobby without teams — a reload mid-round, or a wall whose table sits down in
+teams, flashed it before the real stage swapped in. Until the first snapshot
+it is the lobby's skeleton instead (`ConsoleSkeleton`): the code, the QR and
+the links as bones of `--socket` with a sheen crossing them (`_skeleton.sass`,
+`bone-sheen`, still under reduced motion), the empty sockets of the roster,
+and the words a lobby always shows. `/host/new` lays it down while the room
+is asked for, the console takes it over without laying it down again, and
+the first stage lands whole under a still copy of it fading off
+(`isHeldUntilReplaced`), whatever phase it is: a reload mid-round crosses
+from a lobby's shape to the round, which reads as a load and not as a wrong
+screen. The wall's pairing title waits for its code the same
 way, rather than sitting centred and jumping when the code lands.
 `Loader` — a turning ring and a **required** named line — is the last rung,
 today the cold load of a route. It waits 250ms before appearing and mounts its

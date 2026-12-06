@@ -1,0 +1,35 @@
+// Side-effect module: the component's rules, in the components layer.
+
+@use '../../presentation/styles/skeleton'
+
+@layer components
+  // Each socket takes the box of the piece it waits for: a line of text keeps
+  // its line's height, so the lobby that replaces it lands where it stood.
+  .console-skeleton
+    .bone
+      @include skeleton.bone
+
+      display: inline-block
+      height: 0.8em
+      vertical-align: middle
+
+    .room-code > .bone
+      border-radius: var(--radius-m)
+      width: 3.2em
+
+    .qr-card > .bone
+      aspect-ratio: 1
+      display: block
+      height: auto
+      width: 100%
+
+    .join-url > .bone
+      width: min(16em, 100%)
+
+    .link-actions > .bone
+      border-radius: var(--radius-full)
+      height: var(--target)
+      width: 7.5rem
+
+    .roster > h2 > .bone
+      width: 5em
