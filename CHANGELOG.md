@@ -773,6 +773,10 @@ one part.
 
 ### Improvements
 
+- `[Game]` **`/admin` remembers its key.** The key the server accepted is
+  kept on the device (`melee:admin-key`, listed on `/legal`), so a reload
+  opens the console without the form; a request the server refuses forgets
+  it.
 - `[Shared]` **Casse-tête plays a minute.** Rounds open on 60 seconds, with
   30 for a sprint and up to five minutes kept, and every board is easier:
   two pieces on tiling's first, a 3×3 pipes board, 3–4 moves of sliding

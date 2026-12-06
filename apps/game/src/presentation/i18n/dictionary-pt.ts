@@ -2071,6 +2071,8 @@ const PORTUGUESE = defineDictionary({
       heading: 'Os teus direitos'
     },
     storage: {
+      adminKey:
+        'A chave da página de administração do editor, no seu próprio aparelho depois de a escrever, esquecida assim que o servidor a recusa.',
       analyticsOptOut:
         'A tua recusa da medição de audiência, se a desligares mais abaixo.',
       bugReports:

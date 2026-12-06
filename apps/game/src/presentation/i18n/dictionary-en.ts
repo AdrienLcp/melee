@@ -1935,6 +1935,8 @@ export const EN_DICTIONARY = defineDictionary({
       heading: 'Your rights'
     },
     storage: {
+      adminKey:
+        'The publisher’s key to their admin page, on their own device once they have typed it, forgotten as soon as the server refuses it.',
       analyticsOptOut:
         'Your refusal of audience measurement, if you turn it off below.',
       bugReports:

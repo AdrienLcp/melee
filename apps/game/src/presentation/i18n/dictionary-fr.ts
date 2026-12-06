@@ -1850,6 +1850,8 @@ export const FR_DICTIONARY = defineDictionary({
       heading: 'Tes droits'
     },
     storage: {
+      adminKey:
+        'La clé de la page d’administration de l’éditeur, sur son propre appareil une fois qu’il l’a saisie, oubliée dès que le serveur la refuse.',
       analyticsOptOut:
         'Ton refus de la mesure d’audience, si tu la coupes plus bas.',
       bugReports:

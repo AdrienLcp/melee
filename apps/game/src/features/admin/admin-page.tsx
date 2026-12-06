@@ -3,6 +3,10 @@ import { useState } from 'react'
 import { Form } from 'react-aria-components'
 
 import { fetchAdminRooms } from '@/infrastructure/api/melee-api'
+import {
+  readAdminKey,
+  writeAdminKey
+} from '@/infrastructure/storage/admin-key-storage'
 import { Button } from '@/presentation/components/button'
 import { Main } from '@/presentation/components/main'
 import { TextField } from '@/presentation/components/text-field'
@@ -84,17 +88,26 @@ const KeyForm: React.FC<{
 /**
  * The back office: how the tables play, the content they flag, the rooms open
  * now and the error reports kept (`docs/observability.md`). Its key is asked
- * for on arrival and held in memory alone — a password manager fills it,
- * nothing on the device keeps it — and a request the server refuses later
- * sends the page back to the form.
+ * for once and kept on the device (`melee:admin-key`), so a reload opens the
+ * console at once; a request the server refuses later forgets it and sends
+ * the page back to the form.
  */
 export const AdminPage: React.FC = () => {
   const translate = useTranslate()
-  const [adminKey, setAdminKey] = useState<string | null>(null)
+  const [adminKey, setAdminKey] = useState<string | null>(() => {
+    const stored = readAdminKey()
+
+    return stored.status === 'success' ? stored.data : null
+  })
   const admitted = useLeavingValue(adminKey)
 
+  const keepKey = (admittedKey: string | null) => {
+    writeAdminKey(admittedKey)
+    setAdminKey(admittedKey)
+  }
+
   const forgetKey = () => {
-    setAdminKey(null)
+    keepKey(null)
   }
 
   return (
@@ -107,7 +120,7 @@ export const AdminPage: React.FC = () => {
       {admitted.drawn === null ? (
         <>
           <h1>{translate('admin.title')}</h1>
-          <KeyForm onAdmitted={setAdminKey} />
+          <KeyForm onAdmitted={keepKey} />
         </>
       ) : (
         <div
