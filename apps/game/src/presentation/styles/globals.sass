@@ -105,6 +105,13 @@
     background: var(--selection)
     color: var(--ink)
 
+// A still copy of a skeleton fading off (`use-fades-off-when-replaced.ts`): a
+// clone replays every entrance and sheen it holds.
+@layer components
+  .skeleton-leaving-copy *
+    animation: none !important
+    transition: none !important
+
 // A skeleton's sheen, crossing the block from its far edge to its near one.
 @keyframes bone-sheen
   from

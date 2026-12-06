@@ -6,9 +6,10 @@ import type { AdminReportResponse } from '@melee/protocol/admin'
 import { fetchAdminReport } from '@/infrastructure/api/melee-api'
 import { Button } from '@/presentation/components/button'
 import { ArrowIcon } from '@/presentation/components/icons'
-import { Loader } from '@/presentation/components/loader'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+
+import { ReportDetailSkeleton } from './admin-skeleton'
 
 type Frame = { direction: string; type: string }
 
@@ -118,7 +119,7 @@ export const ReportDetail: React.FC<{
       {failedId === id ? (
         <p className='admin-empty'>{translate('admin.detail.failed')}</p>
       ) : report === null || report.id !== id ? (
-        <Loader label={translate('admin.detail.context')} />
+        <ReportDetailSkeleton label={translate('admin.detail.context')} />
       ) : (
         <div className='detail-body' key={report.id}>
           <h2 id='report-detail-title'>

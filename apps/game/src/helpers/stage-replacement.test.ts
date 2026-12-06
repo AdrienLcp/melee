@@ -175,13 +175,13 @@ describe('consoleStageLanding', () => {
 })
 
 describe('wallStageLanding', () => {
-  it('[stage] swaps the arrival line for the first view', () => {
+  it('[stage] fades the skeleton off over the first view', () => {
     expect(
       wallStageLanding({
         from: null,
         to: onStage('lobby')
       })
-    ).toBe('swapped')
+    ).toBe('faded-over')
   })
 
   it('[stage] draws a snapshot that keeps the stage', () => {

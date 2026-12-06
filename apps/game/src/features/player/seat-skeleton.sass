@@ -1,0 +1,24 @@
+// Side-effect module: the component's rules, in the components layer.
+
+@use '../../presentation/styles/skeleton'
+
+@layer components
+  // The page's own column, so the lobby that replaces it stands where it did.
+  .seat-skeleton
+    display: flex
+    flex-direction: column
+    gap: inherit
+    width: 100%
+
+    .bone
+      @include skeleton.bone
+
+      display: inline-block
+      height: 0.8em
+      vertical-align: middle
+
+    .name > .bone
+      width: 6em
+
+    .game-name > .bone
+      width: min(14em, 80%)

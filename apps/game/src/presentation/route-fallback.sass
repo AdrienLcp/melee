@@ -1,14 +1,40 @@
 @use 'styles/layout'
+@use 'styles/skeleton'
 
 @layer components
   .route-fallback
     @include layout.screen
 
-    align-items: center
     justify-content: center
     view-transition-name: route-fallback
 
+    .page-skeleton
+      align-items: center
+      display: flex
+      flex-direction: column
+      gap: var(--space-l)
+      width: 100%
+
+    .bone
+      @include skeleton.bone
+
+      display: block
+
+    .heading
+      height: 2.5rem
+      width: min(14rem, 70%)
+
+    .panel
+      border-radius: var(--radius-m)
+      height: min(22rem, 45svh)
+      width: 100%
+
+    .press
+      border-radius: var(--radius-full)
+      height: var(--target)
+      width: 9rem
+
   // Out of the root's picture, whose `page-leave` on `--ease-out` lost nine
-  // tenths of the loader in the first two frames the arriving page let paint.
+  // tenths of the skeleton in the first two frames the arriving page let paint.
   ::view-transition-old(route-fallback)
     animation: page-leave var(--transition-base, 0s) var(--ease-in) both

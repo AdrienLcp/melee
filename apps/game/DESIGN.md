@@ -1728,7 +1728,7 @@ file lands and the image fading in; a wall lying down sets it beside the
 name, and a phone answering upright shows none. The display
 face draws U+202F almost zero wide, so grouping uses U+00A0 instead.
 
-### Waits: `NoticeCard`, `Loader`, `Spinner`
+### Waits: `NoticeCard`, skeletons, `WaitingStatus`, `Spinner`
 
 **A wait is a paper card, never an anonymous spinner.** Every player-side wait
 (host away, round not running, …) is a `NoticeCard` (`player-round.tsx`): a
@@ -1761,10 +1761,28 @@ the first stage lands whole under a still copy of it fading off
 from a lobby's shape to the round, which reads as a load and not as a wrong
 screen. The wall's pairing title waits for its code the same
 way, rather than sitting centred and jumping when the code lands.
-`Loader` — a turning ring and a **required** named line — is the last rung,
-today the cold load of a route. It waits 250ms before appearing and mounts its
-`role='status'` empty, filling it after, so a screen reader hears the change.
-`Spinner` is decorative geometry, only ever composed.
+
+**Every other wait is a skeleton too, and no wait spins.** The wall before its
+first view draws the same `ConsoleSkeleton` and fades it off the same way
+(`wallStageLanding` returns `faded-over`: a swap left it on the root's quick
+`page-leave` and it was gone in two frames). A seat before its first view —
+the seated screen's chunk loading, then its snapshot — is `SeatSkeleton`: the
+chrome with the code written, the lid and the seats as sockets; the chunk's
+fallback copies the whole page as it goes (`isPageReplaced`), since the page
+leaves with it. _Play right away_ swaps the lobby for the countdown's token
+standing empty, which the first numeral is struck on. The cold load of a route
+is a page's skeleton — a heading, a panel, a press — rather than each page's
+own, which would load every room screen's rules on every page; the page's
+own skeleton takes its place through the view transition. The map waits
+under a sheen crossing its sea, and the admin's lists, stats and report
+detail under rows and sheets of their own classes (`admin-skeleton.tsx`). A
+skeleton replaced in place fades off a still copy as it unmounts
+(`useFadesOffWhenReplaced`); one drawn where the screen already stands waits a
+beat before fading in (`skeleton.waits-a-beat`), so an answer inside 250ms
+shows nothing new. What a skeleton says to a screen reader is
+`WaitingStatus`: out of sight, its `role='status'` mounted empty and filled
+after 250ms, so the change is heard. `Spinner` is decorative geometry, only
+ever composed — the folded press pending on itself.
 
 A verdict line above a field reserves its height and mounts empty (`.banked`
 holds `1.75em` of `caption`). A wrong guess in a retry mode is `--ink-muted`,

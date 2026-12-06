@@ -8,7 +8,6 @@ import {
   StatsIcon,
   TableIcon
 } from '@/presentation/components/icons'
-import { Loader } from '@/presentation/components/loader'
 import { SegmentedControl } from '@/presentation/components/segmented-control'
 import { Switch } from '@/presentation/components/switch'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
@@ -27,6 +26,8 @@ import { type SearchEntry, StatsSearch } from './stats-search'
 import { Unreachable } from './unreachable'
 
 import './admin-console.sass'
+
+import { AdminSheetSkeleton } from './admin-skeleton'
 import {
   DAY_MS,
   isStatsPeriod,
@@ -98,7 +99,7 @@ export const AdminConsole: React.FC<{
     return stats.status === 'unreachable' ? (
       <Unreachable />
     ) : (
-      <Loader label={translate('admin.nav.activity')} />
+      <AdminSheetSkeleton label={translate('admin.nav.activity')} />
     )
   }
 

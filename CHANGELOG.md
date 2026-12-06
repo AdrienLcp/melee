@@ -8,6 +8,11 @@ one part.
 
 ### Features
 
+- `[Game]` **No wait spins any more: each draws the screen it waits for.**
+  A cold load draws a page's shape; the wall before its first view draws its
+  lobby's, a seat its own lobby's, _play right away_ the countdown's empty
+  token, the map a sheen crossing its sea, and the admin its rows and sheets.
+  Each moves while it waits and fades off over the screen as it lands.
 - `[Game]` **A table being opened draws its console's shape.** `/host/new`
   and a console waiting for its first view show the lobby's skeleton — the
   code, the QR and the links as shapes a sheen crosses, the empty seats —

@@ -33,3 +33,12 @@
 
     .roster > h2 > .bone
       width: 5em
+
+  // The countdown's token standing empty while a table set to play right
+  // away takes its seat and asks for the first round: the numeral's place a
+  // socket, the token itself the one the countdown strikes it on.
+  .countdown-skeleton .countdown > .bone
+    @include skeleton.bone(var(--radius-m))
+
+    height: 48%
+    width: 32%

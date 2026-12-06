@@ -75,15 +75,21 @@ const opensTheRace = (change: StageChange): boolean =>
   !closesTheSheets(change)
 
 /**
- * The wall's stage: every replacement swaps, since nothing on it is pressed —
- * the first view too, which takes the place of the line saying the room is
- * on its way.
+ * The wall's stage: every replacement swaps, since nothing on it is pressed.
+ * The first view fades the skeleton off over the stage it lays down, as the
+ * console's does: swapped, the skeleton left on the root's quick fade and
+ * was gone in two frames.
  */
 export const wallStageLanding = (change: {
   from: StageOnScreen
   to: StageOnScreen
-}): ViewLanding =>
-  change.from === null || replacesTheStage(change) ? 'swapped' : 'drawn'
+}): ViewLanding => {
+  if (change.from === null) {
+    return 'faded-over'
+  }
+
+  return replacesTheStage(change) ? 'swapped' : 'drawn'
+}
 
 /**
  * The console's stage, swapped as the wall's is — save where the replacement

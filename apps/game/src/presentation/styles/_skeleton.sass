@@ -12,3 +12,9 @@
   background-size: 300% 100%
   border-radius: $radius
   box-shadow: var(--shadow-recess-shallow)
+
+/// A skeleton drawn where the screen already stands, which a wait settled
+/// inside a beat never shows: it fades in once the beat — `--transition-base`,
+/// the 250ms the rule asks for — is over.
+@mixin waits-a-beat
+  animation: page-enter var(--transition-base, 0s) var(--ease-out) var(--transition-base, 0s) backwards

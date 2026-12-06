@@ -4,11 +4,11 @@ import { useEffect, useState } from 'react'
 import type { AdminLiveRoomsResponse } from '@melee/protocol/admin'
 
 import { fetchAdminRooms } from '@/infrastructure/api/melee-api'
-import { Loader } from '@/presentation/components/loader'
 import { NoticeCard } from '@/presentation/components/notice-card'
 import { useLeavingRows } from '@/presentation/components/use-leaving-rows'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
+import { AdminRowsSkeleton } from './admin-skeleton'
 import { timeAgo } from './admin-time'
 import { Unreachable } from './unreachable'
 
@@ -73,7 +73,7 @@ export const LiveRoomsView: React.FC<{
     return isUnreachable ? (
       <Unreachable />
     ) : (
-      <Loader label={translate('admin.views.rooms')} />
+      <AdminRowsSkeleton isRoomList label={translate('admin.views.rooms')} />
     )
   }
 

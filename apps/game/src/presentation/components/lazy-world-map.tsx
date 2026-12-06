@@ -17,8 +17,8 @@ import type { MapRegion } from '@/infrastructure/map/world-geometry'
 import { holdWhileReloading } from '@/infrastructure/stale-build'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
-import { Loader } from './loader'
 import { useLeavingValue } from './use-leaving-value'
+import { WaitingStatus } from './waiting-status'
 import type { WorldMapProps } from './world-map'
 
 import './world-map.sass'
@@ -109,8 +109,8 @@ const LoadedWorldMap: React.FC<LoadedWorldMapProps> = ({
  * a player's screen together, and a join page or a lobby never draws them.
  *
  * The frame is drawn here, sea and all, so it enters with the stage whether or
- * not the chunk has landed; the map fades in over it, and the loader that
- * stood in its place fades out.
+ * not the chunk has landed; the map fades in over it, and the sheen that
+ * crossed the sea while it waited fades out.
  */
 export const LazyWorldMap: React.FC<WorldMapProps> = (props) => {
   const translate = useTranslate()
@@ -156,7 +156,8 @@ export const LazyWorldMap: React.FC<WorldMapProps> = (props) => {
           data-leaving={waiting.isLeaving || undefined}
           onAnimationEnd={waiting.onAnimationEnd}
         >
-          <Loader label={translate('atlas.map.loading')} />
+          <span aria-hidden='true' className='bone' />
+          <WaitingStatus label={translate('atlas.map.loading')} />
         </div>
       )}
     </div>

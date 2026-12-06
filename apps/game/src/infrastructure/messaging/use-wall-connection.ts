@@ -28,14 +28,18 @@ export type WallSoundTest = Extract<
  * the whole of what lets it in.
  */
 export const useWallConnection = ({
+  fadeOffTheSkeleton,
   onSoundTest,
   roomCode
 }: {
+  /** Lays a still copy of the skeleton over the stage the first snapshot brings. */
+  fadeOffTheSkeleton: () => void
   /** Called as the frame lands, which is no press: see `armSoundCheck`. */
   onSoundTest: (frame: WallSoundTest) => void
   roomCode: RoomCode
 }): WallConnection => {
   const [view, receiveView] = useRoomView<WallRoomView>({
+    fadeOffWhatIsDrawn: fadeOffTheSkeleton,
     landingOf: wallStageLanding
   })
 

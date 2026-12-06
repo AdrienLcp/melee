@@ -414,7 +414,7 @@ _does not provide an export named …_ until an edit through the editor.
 
 ## A microtask hides a phase a timer catches
 
-`Loader` mounts its live region empty and fills it 250 ms later. A
+`WaitingStatus` mounts its live region empty and fills it 250 ms later. A
 `MutationObserver` cannot prove that empty phase: its callback is a microtask,
 so it sees the filled node and reports the region was never empty. Read the DOM
 on a timer instead.

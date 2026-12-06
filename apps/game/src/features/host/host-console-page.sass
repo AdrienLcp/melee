@@ -445,7 +445,8 @@
   // same skeleton off and back under the page fading out. Finished rather
   // than put off, so the first stage stands whole under the skeleton's copy
   // fading off: a sweep starting then left a gap the copy had already left.
-  .host-console-page:not(.new-table-page):has(> .console-skeleton)
+  // A wall lays its page down with the skeleton, nothing having laid it before.
+  .host-console-page:not(.new-table-page, .wall-page):has(> .console-skeleton)
     @include layout.arrived
 
   // A round in play is held to the screen the ring leaves, like the framed

@@ -23,6 +23,7 @@ import { LiftedNotice } from './lifted-notice'
 import { PauseHold } from './pause-hold'
 import { PlayerRound, showsTheHostAwayCard } from './player-round'
 import { RoundClock } from './round-clock'
+import { SeatSkeleton } from './seat-skeleton'
 
 export type SeatedScreenProps = {
   /** The room socket the page opened, so the hello went out before this module landed. */
@@ -146,7 +147,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
       >
         {hostReturns}
         {view === null ? (
-          <p className='waiting'>{translate('player.seating')}</p>
+          <SeatSkeleton roomCode={roomCode} />
         ) : (
           <>
             <RoundChrome

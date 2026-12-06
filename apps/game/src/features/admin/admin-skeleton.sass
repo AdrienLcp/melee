@@ -1,0 +1,57 @@
+// Side-effect module: the component's rules, in the components layer.
+
+@use '../../presentation/styles/skeleton'
+
+@layer components
+  // Drawn where the page already stands, so a quick answer never shows it.
+  .admin-skeleton
+    @include skeleton.waits-a-beat
+
+    .bone
+      @include skeleton.bone
+
+      display: inline-block
+      height: 0.8em
+      vertical-align: middle
+
+    .room-code > .bone
+      width: 3em
+
+    .row-title > .bone
+      width: min(16em, 70%)
+
+    .row-facts > .bone
+      width: min(24em, 90%)
+
+    .statement .bone
+      display: block
+
+      &.label
+        width: 60%
+
+      &.figure
+        height: 1.6em
+        margin-block-start: var(--space-xs)
+        width: 40%
+
+    .sheet-head h2 > .bone
+      width: 10em
+
+    .chart
+      display: block
+      height: 12rem
+      width: 100%
+
+    &.detail-body
+      .bone
+        display: block
+
+      h2 > .bone
+        width: 12em
+
+      .line
+        width: 90%
+
+      .fields
+        height: 8rem
+        width: 100%

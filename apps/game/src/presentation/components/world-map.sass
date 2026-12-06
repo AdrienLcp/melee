@@ -1,5 +1,6 @@
 @use '../styles/focus'
 @use '../styles/typography'
+@use '../styles/skeleton'
 
 @layer components
   .world-map
@@ -19,12 +20,21 @@
       inset: 0
       position: absolute
 
+    // The sea itself the skeleton, a sheen crossing it once the wait outlasts
+    // a beat: the frame already holds the map's place and size.
     .waiting
-      align-items: center
+      @include skeleton.waits-a-beat
+
       display: flex
       inset: 0
-      justify-content: center
       position: absolute
+
+      > .bone
+        @include skeleton.bone(0)
+
+        background-color: transparent
+        box-shadow: none
+        flex: 1
 
       &[data-leaving]
         animation: page-leave var(--transition-base, 0s) var(--ease-in) both

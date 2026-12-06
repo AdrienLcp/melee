@@ -16,7 +16,6 @@ import {
 import { fetchAdminReports } from '@/infrastructure/api/melee-api'
 import { nowMs } from '@/infrastructure/clock'
 import { Button } from '@/presentation/components/button'
-import { Loader } from '@/presentation/components/loader'
 import { NoticeCard } from '@/presentation/components/notice-card'
 import { SegmentedControl } from '@/presentation/components/segmented-control'
 import { Select, type SelectOption } from '@/presentation/components/select'
@@ -25,6 +24,7 @@ import { useLeavingRows } from '@/presentation/components/use-leaving-rows'
 import { useLeavingValue } from '@/presentation/components/use-leaving-value'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
+import { AdminRowsSkeleton } from './admin-skeleton'
 import { timeAgo } from './admin-time'
 import { ReportDetail } from './report-detail'
 import { Unreachable } from './unreachable'
@@ -216,7 +216,10 @@ export const ReportsView: React.FC<{
               }}
             />
           ) : (
-            <Loader label={translate('admin.views.reports')} />
+            <AdminRowsSkeleton
+              isRoomList={false}
+              label={translate('admin.views.reports')}
+            />
           )
         ) : (
           <>

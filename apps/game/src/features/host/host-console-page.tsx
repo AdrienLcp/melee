@@ -1,6 +1,7 @@
 import { useMediaQuery, useScreenAwake } from '@adrienlcp/browser/react'
 import type React from 'react'
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 import { DEFAULT_BOARD_SETTINGS } from '@melee/protocol/board'
 import type { ScoreChange, ScoreTarget } from '@melee/protocol/client-message'
@@ -47,7 +48,11 @@ import {
   mysteryWordContent,
   petitBacContent
 } from '@/helpers/round-content'
-import { hasPageBeenPressed, onEveryPress } from '@/infrastructure/browser'
+import {
+  hasPageBeenPressed,
+  onEveryPress,
+  replaceScreen
+} from '@/infrastructure/browser'
 import { useHostConnection } from '@/infrastructure/messaging/use-host-connection'
 import {
   useCameFromWall,
@@ -83,11 +88,11 @@ import { BoardTrack } from '@/presentation/components/board-track'
 import { DuelBadge } from '@/presentation/components/duel-badge'
 import { useWorldMapAhead } from '@/presentation/components/lazy-world-map'
 import { LeavesInPlace } from '@/presentation/components/leaves-in-place'
-import { Loader } from '@/presentation/components/loader'
 import { RefusalNote } from '@/presentation/components/refusal-note'
 import { RoundChrome } from '@/presentation/components/round-chrome'
 import { RoundGame } from '@/presentation/components/round-game'
 import { RoundProgress } from '@/presentation/components/round-progress'
+import { WaitingStatus } from '@/presentation/components/waiting-status'
 import { useReportConnection } from '@/presentation/connection/connection-provider'
 import {
   reflexOutcome,
@@ -438,7 +443,13 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   const playRightAway = (nickname: string) => {
     clearError()
     takeSeat(nickname)
-    setRightAway('seating')
+    // The lobby gives way to the countdown's empty token as one screen
+    // replacing another, the press being what leaves it.
+    replaceScreen(() => {
+      flushSync(() => {
+        setRightAway('seating')
+      })
+    })
   }
 
   // A frame, and the store — never `setSeatNickname`, which is what the socket
@@ -660,19 +671,34 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
 
   // The lobby a press to play right away is on its way through: the seat is
   // being taken and the first round asked for, and drawing the table being
-  // set for a few frames would be a screen nobody chose to see.
+  // set for a few frames would be a screen nobody chose to see. What it waits
+  // for is the countdown, so its token stands there empty, and the countdown
+  // lands in it through the swap the first round's snapshot takes.
   if (
     rightAway !== 'idle' &&
     error === null &&
     (view === null || view.phase === 'lobby')
   ) {
     return (
-      <Main className='host-console-page'>
-        <RoomDocumentTitle settings={view?.settings ?? null} />
-        <div className='stage solo'>
-          <Loader label={translate('join.rightAway.starting')} />
-        </div>
-      </Main>
+      <HostPanel
+        defaultTab='game'
+        isStageFull={false}
+        narrowStart={null}
+        playerCount={view?.players.length ?? 0}
+        tabs={null}
+      >
+        <Main className='host-console-page'>
+          <RoomDocumentTitle settings={view?.settings ?? null} />
+          <header />
+          <div aria-hidden='true' className='stage solo countdown-skeleton'>
+            <p className='countdown'>
+              <span className='bone' />
+            </p>
+          </div>
+          <footer />
+          <WaitingStatus label={translate('join.rightAway.starting')} />
+        </Main>
+      </HostPanel>
     )
   }
 

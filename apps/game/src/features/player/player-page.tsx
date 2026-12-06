@@ -35,6 +35,7 @@ import {
 import { useSeatPawn } from '@/presentation/room-actions/use-seat-pawn'
 
 import { fadeOffTheCountdown } from './countdown-leaving-copy'
+import { SeatSkeleton } from './seat-skeleton'
 import type { SeatedScreenProps } from './seated-screen'
 
 import './player-page.sass'
@@ -50,15 +51,11 @@ const LoadedSeatedScreen: React.FC<SeatedScreenProps> = (props) => {
 }
 
 /** What the seated screen shows until its view arrives, drawn while its module is still on the way. */
-const SeatingWait: React.FC = () => {
-  const translate = useTranslate()
-
-  return (
-    <Main className='player-page playing'>
-      <p className='waiting'>{translate('player.seating')}</p>
-    </Main>
-  )
-}
+const SeatingWait: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => (
+  <Main className='player-page playing'>
+    <SeatSkeleton isPageReplaced roomCode={roomCode} />
+  </Main>
+)
 
 export const PlayerPage: React.FC = () => {
   const roomCode = useRoomCodeParam()
@@ -205,7 +202,7 @@ const PlayerScreen: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
           roomCode={roomCode}
         />
       ) : (
-        <Suspense fallback={<SeatingWait />}>
+        <Suspense fallback={<SeatingWait roomCode={roomCode} />}>
           <LoadedSeatedScreen connection={connection} roomCode={roomCode} />
         </Suspense>
       )}

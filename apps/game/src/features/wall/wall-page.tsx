@@ -8,6 +8,7 @@ import { trackPawnsOf } from '@melee/core/board/track-pawns'
 import { isEveningSilent } from '@melee/core/room/game-capabilities'
 
 import { clipOfferOf, useClipNotice } from '@/features/host/clip-offer'
+import { ConsoleSkeleton } from '@/features/host/console-skeleton'
 import { JoinReminder } from '@/features/host/join-reminder'
 import { RoomStage } from '@/features/host/room-stage'
 import { type ArmingAsked, useRoundAudio } from '@/features/host/round-audio'
@@ -34,6 +35,7 @@ import { LeavesInPlace } from '@/presentation/components/leaves-in-place'
 import { Link } from '@/presentation/components/link'
 import { RoundGame } from '@/presentation/components/round-game'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
+import { WaitingStatus } from '@/presentation/components/waiting-status'
 import { useReportConnection } from '@/presentation/connection/connection-provider'
 import { RoomDocumentTitle } from '@/presentation/head/room-document-title'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -59,7 +61,27 @@ import { DuelBadge } from '@/presentation/components/duel-badge'
 import { useWorldMapAhead } from '@/presentation/components/lazy-world-map'
 import { Main } from '@/presentation/components/main'
 import { PawnPiecesProvider } from '@/presentation/components/pawn-pieces'
+import { fadeOffAStillCopy } from '@/presentation/still-copy'
 import { useRoundDealt } from '@/presentation/use-round-dealt'
+
+/**
+ * The skeleton held whole over the first stage until that stage has replaced
+ * it, then faded off: the console's landing (`fadeOffTheStage`).
+ */
+const fadeOffTheSkeleton = (): void => {
+  const skeleton = document.querySelector<HTMLElement>(
+    '.wall-page > .console-skeleton'
+  )
+
+  if (skeleton !== null && skeleton.getClientRects().length > 0) {
+    fadeOffAStillCopy({
+      className: 'stage-leaving-copy',
+      element: skeleton,
+      isFramed: true,
+      isHeldUntilReplaced: true
+    })
+  }
+}
 
 /**
  * Long enough for a lid closing and reopening, or a phone's screen locking and
@@ -91,6 +113,7 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     status,
     view: wallView
   } = useWallConnection({
+    fadeOffTheSkeleton,
     onSoundTest: (frame) => {
       onSoundTest(frame)
     },
@@ -339,9 +362,10 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
         </aside>
 
         {view === null ? (
-          <div className='stage arriving'>
-            <p role='status'>{translate('wall.arriving')}</p>
-          </div>
+          <>
+            <ConsoleSkeleton />
+            <WaitingStatus label={translate('wall.arriving')} />
+          </>
         ) : (
           <RoomStage
             clock={clock}

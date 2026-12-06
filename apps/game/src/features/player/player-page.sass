@@ -12,20 +12,6 @@
 
     justify-content: center
 
-    // Seated, with the room's first view on its way. Held back a beat so a
-    // quick link never flashes it, and the page with it: laid down over this
-    // line, the arrival was spent by the time the game replaced it.
-    &:has(> .waiting)
-      animation: none
-
-    .waiting
-      @include typography.title
-
-      animation: page-enter var(--transition-base, 0s) var(--ease-out) var(--transition-slow, 0s) backwards
-      color: var(--ink-muted)
-      margin-block: auto
-      text-align: center
-
     // In game the column widens: a phone is the common case but not the only
     // one, and on a laptop a 620px ribbon down the middle of the screen wastes
     // the room every phase wants.
