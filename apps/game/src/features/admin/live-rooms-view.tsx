@@ -1,13 +1,20 @@
 import type React from 'react'
 import { useEffect, useState } from 'react'
 
-import type { AdminLiveRoomsResponse } from '@melee/protocol/admin'
+import type {
+  AdminLiveRoom,
+  AdminLiveRoomsResponse
+} from '@melee/protocol/admin'
+import { roomPhases } from '@melee/protocol/room'
+
+import { readyMadeLineUpIds } from '@melee/core/room/ready-made-line-ups'
 
 import { fetchAdminRooms } from '@/infrastructure/api/melee-api'
 import { NoticeCard } from '@/presentation/components/notice-card'
 import { useLeavingRows } from '@/presentation/components/use-leaving-rows'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
+import { useAdminFormat } from './admin-format'
 import { AdminRowsSkeleton } from './admin-skeleton'
 import { timeAgo } from './admin-time'
 import { Unreachable } from './unreachable'
@@ -22,6 +29,7 @@ export const LiveRoomsView: React.FC<{
   onRefused: () => void
 }> = ({ adminKey, onRefused }) => {
   const translate = useTranslate()
+  const format = useAdminFormat()
   const [listed, setListed] = useState<AdminLiveRoomsResponse | null>(null)
   const [isUnreachable, setIsUnreachable] = useState(false)
 
@@ -85,6 +93,31 @@ export const LiveRoomsView: React.FC<{
     return translate(ago.key, { when: ago.when })
   }
 
+  // A room is named by its evening first, and by its game when it plays one alone.
+  const titleOf = (room: AdminLiveRoom) => {
+    const readyMade = readyMadeLineUpIds.find((id) => id === room.readyMade)
+
+    if (readyMade !== undefined) {
+      return translate(`readyMade.lineUps.${readyMade}.name`)
+    }
+
+    if (room.gameCount > 1) {
+      return translate('admin.rooms.lineUp', { count: room.gameCount })
+    }
+
+    return room.game === null
+      ? translate('admin.rooms.noGame')
+      : format.game(room.game)
+  }
+
+  const phaseOf = (phase: string) => {
+    const known = roomPhases.find((each) => each === phase)
+
+    return known === undefined
+      ? phase
+      : translate(`admin.rooms.phases.${known}`)
+  }
+
   return (
     <div className='live-rooms'>
       <div className='fold' data-open={isEmpty || undefined} inert={!isEmpty}>
@@ -112,18 +145,26 @@ export const LiveRoomsView: React.FC<{
             >
               <span className='room-code'>{room.code}</span>
               <span className='row-title'>
-                {room.game ?? translate('admin.rooms.noGame')}
+                {titleOf(room)}
                 <span className='row-tag'>
                   {room.closedAt === null
-                    ? room.phase
+                    ? phaseOf(room.phase)
                     : translate('admin.rooms.closed')}
                 </span>
               </span>
               <span className='row-facts'>
                 {[
+                  room.gameCount > 1 && room.game !== null
+                    ? format.game(room.game)
+                    : null,
                   room.roundIndex === null
                     ? null
-                    : translate('admin.rooms.round', { n: room.roundIndex }),
+                    : room.roundCount === null
+                      ? translate('admin.rooms.round', { n: room.roundIndex })
+                      : translate('admin.rooms.roundOf', {
+                          n: room.roundIndex,
+                          total: room.roundCount
+                        }),
                   translate('admin.rooms.seats', { count: room.seatCount }),
                   translate('admin.rooms.walls', { count: room.wallCount }),
                   translate('admin.rooms.opened', {

@@ -35,12 +35,18 @@ import {
   type ReadyMadeLineUp,
   readyMadeLineUpIds,
   readyMadeLineUpsFor,
+  readyMadeOfSettings,
   rememberedOnReadyMade,
   savedEveningOfReadyMade,
   withReadyMadeFiled,
   withReadyMadeRoom
 } from './ready-made-line-ups'
-import { movedToEntry, openedSetup, ROUND_COUNT_STEPS } from './room-settings'
+import {
+  movedToEntry,
+  openedSetup,
+  ROUND_COUNT_STEPS,
+  roomSettingsFor
+} from './room-settings'
 import { withSavedEvening } from './saved-evening'
 
 const leftEveryGameOn = ({
@@ -597,6 +603,25 @@ describe('a ready-made line-up once loaded', () => {
       })
     ).toBe(false)
     expect(isOnReadyMade({ lineUp: quick, settings })).toBe(false)
+  })
+
+  it('[ready-made] is told apart from its settings alone, in every language, and a lone game is none', () => {
+    for (const locale of LOCALES) {
+      for (const lineUp of readyMadeLineUpsFor(locale)) {
+        const settings = withSavedEvening({
+          evening: savedEveningOfReadyMade({ lineUp, name: lineUp.id }),
+          locale,
+          rememberedFor: () => null,
+          settings: DEFAULT_ROOM_SETTINGS
+        })
+
+        expect(readyMadeOfSettings(settings)).toBe(lineUp.id)
+      }
+    }
+
+    expect(
+      readyMadeOfSettings(roomSettingsFor({ games: ['quiz'], locale: 'fr' }))
+    ).toBeNull()
   })
 
   it('[ready-made] goes back to nothing planned, in a frame the server accepts', () => {

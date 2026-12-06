@@ -25,7 +25,10 @@ const room = {
 
 const FACTS: LiveRoomFacts = {
   game: 'quiz',
+  gameCount: 1,
   phase: 'lobby',
+  readyMade: null,
+  roundCount: 10,
   roundIndex: null,
   seatCount: 2,
   wallCount: 0

@@ -218,10 +218,28 @@ const PORTUGUESE = defineDictionary({
       closed: 'Fechada',
       empty: 'Nenhuma mesa aberta',
       emptyDetail: 'Esta lista atualiza-se a cada dez segundos.',
+      lineUp: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: 'Serão de {?} jogo',
+            other: 'Serão de {?} jogos',
+            zero: 'Serão de {?} jogos'
+          }
+        }
+      }),
       moved: 'mexida {when}',
       noGame: 'Nenhum jogo escolhido',
       opened: 'aberta {when}',
+      phases: {
+        buzzed: 'Buzz',
+        countdown: 'Contagem',
+        finished: 'Terminada',
+        lobby: 'Sala',
+        playing: 'A jogar',
+        revealed: 'Resposta'
+      },
       round: 'Ronda {n:number}',
+      roundOf: 'Ronda {n:number} de {total:number}',
       seats: defineTranslation('{count:plural}', {
         plural: {
           count: {

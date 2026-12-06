@@ -202,10 +202,24 @@ export const EN_DICTIONARY = defineDictionary({
       closed: 'Closed',
       empty: 'No table open',
       emptyDetail: 'This list asks again every ten seconds.',
+      lineUp: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: 'Evening of {?} game', other: 'Evening of {?} games' }
+        }
+      }),
       moved: 'moved {when}',
       noGame: 'No game picked',
       opened: 'opened {when}',
+      phases: {
+        buzzed: 'Buzzed',
+        countdown: 'Countdown',
+        finished: 'Finished',
+        lobby: 'Lobby',
+        playing: 'Playing',
+        revealed: 'Reveal'
+      },
       round: 'Round {n:number}',
+      roundOf: 'Round {n:number} of {total:number}',
       seats: defineTranslation('{count:plural}', {
         plural: { count: { one: '{?} seat', other: '{?} seats' } }
       }),

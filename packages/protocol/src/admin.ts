@@ -20,8 +20,13 @@ export const adminLiveRoomSchema = z.object({
   closedAt: z.number().int().nullable(),
   code: z.string(),
   game: z.string().nullable(),
+  /** How many different games the evening's line-up plays. */
+  gameCount: z.number().int().nonnegative(),
   openedAt: z.number().int(),
   phase: z.string(),
+  /** The ready-made evening the room still plays (`ReadyMadeLineUpId`), `null` for anything else. */
+  readyMade: z.string().nullable(),
+  roundCount: z.number().int().nullable(),
   roundIndex: z.number().int().nullable(),
   seatCount: z.number().int().nonnegative(),
   /** When the room last wrote its row — at least every `LIVE_ROOM_TOUCH_MS` while anything happens in it. */

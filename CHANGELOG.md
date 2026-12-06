@@ -799,6 +799,11 @@ one part.
 
 ### Improvements
 
+- `[Server]` **The admin names an open table by its evening.** A room
+  playing a ready-made evening reads as _Mêlée générale_, a line-up of
+  several games as _Soirée de 6 jeux_ with the game on now beside it, a lone
+  game by its name (_Blind test_, not `blindtest`), its phase in words and
+  its round out of how many.
 - `[Game]` **The stakes take the names of the modes they play.** The mode
   is _Au choix_ (_Your call_, _À escolha_), and its presses read _Deux
   propositions · Quatre propositions · On tape_ with their points, the hint

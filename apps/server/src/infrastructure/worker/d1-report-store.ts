@@ -29,7 +29,8 @@ const SUMMARY_COLUMNS = `id, received_at AS receivedAt, source, kind, code,
   game, phase, room_code AS roomCode`
 
 const LIVE_ROOM_COLUMNS = `code, opened_at AS openedAt, updated_at AS updatedAt,
-  game, phase, round_index AS roundIndex, seat_count AS seatCount,
+  game, game_count AS gameCount, phase, ready_made AS readyMade,
+  round_count AS roundCount, round_index AS roundIndex, seat_count AS seatCount,
   wall_count AS wallCount, closed_at AS closedAt`
 
 const ROUND_COLUMNS = `round_id AS roundId, table_id AS tableId,
@@ -154,15 +155,19 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
       await database
         .prepare(
           `INSERT OR REPLACE INTO rooms_live (code, opened_at, updated_at, game,
-            phase, round_index, seat_count, wall_count, closed_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            game_count, phase, ready_made, round_count, round_index,
+            seat_count, wall_count, closed_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .bind(
           row.code,
           row.openedAt,
           row.updatedAt,
           row.game,
+          row.gameCount,
           row.phase,
+          row.readyMade,
+          row.roundCount,
           row.roundIndex,
           row.seatCount,
           row.wallCount,

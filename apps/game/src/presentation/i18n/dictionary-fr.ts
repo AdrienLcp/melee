@@ -197,10 +197,24 @@ export const FR_DICTIONARY = defineDictionary({
       closed: 'Fermée',
       empty: 'Aucune table ouverte',
       emptyDetail: 'Cette liste se met à jour toutes les dix secondes.',
+      lineUp: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: 'Soirée de {?} jeu', other: 'Soirée de {?} jeux' }
+        }
+      }),
       moved: 'bougée {when}',
       noGame: 'Aucun jeu choisi',
       opened: 'ouverte {when}',
+      phases: {
+        buzzed: 'Buzz',
+        countdown: 'Décompte',
+        finished: 'Terminée',
+        lobby: 'Salon',
+        playing: 'En jeu',
+        revealed: 'Réponse'
+      },
       round: 'Manche {n:number}',
+      roundOf: 'Manche {n:number} sur {total:number}',
       seats: defineTranslation('{count:plural}', {
         plural: { count: { one: '{?} place', other: '{?} places' } }
       }),

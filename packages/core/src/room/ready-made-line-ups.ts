@@ -25,7 +25,7 @@ import {
   shelvedGames,
   trialGames
 } from '@melee/protocol/game'
-import type { Locale } from '@melee/protocol/locale'
+import { LOCALES, type Locale } from '@melee/protocol/locale'
 import {
   everyLanguageCategories,
   type QuestionCategory,
@@ -661,3 +661,14 @@ export const isOnReadyMade = ({
   settings.lineUp.every(
     (entry, at) => entry.kind === gameOfEntry(lineUp.lineUp[at] ?? entry.kind)
   )
+
+/**
+ * The ready-made evening a room still plays, read off its settings alone — the
+ * server never learns which one a console loaded, nor in which language.
+ */
+export const readyMadeOfSettings = (
+  settings: RoomSettings
+): ReadyMadeLineUpId | null =>
+  LOCALES.flatMap((locale) => readyMadeLineUpsFor(locale)).find((lineUp) =>
+    isOnReadyMade({ lineUp, settings })
+  )?.id ?? null
