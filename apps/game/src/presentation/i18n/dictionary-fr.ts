@@ -611,7 +611,7 @@ export const FR_DICTIONARY = defineDictionary({
       choice:
         'Quatre propositions sur le même extrait, et tout le monde répond. La bonne rapporte 100 points.',
       staked:
-        'Chacun choisit son aide sur le même extrait : deux propositions, quatre, ou aucune et il tape. La bonne rapporte 40, 60 ou 100 points ; en cash, titre ou artiste seul en rapporte 40, en un seul essai.',
+        'Chacun choisit son aide sur le même extrait : deux propositions, quatre, ou aucune et il tape. La bonne rapporte 40, 60 ou 100 points ; sans aide, titre ou artiste seul en rapporte 40, en un seul essai.',
       typed:
         'Tout le monde tape, sur le même extrait. Titre ou artiste seul rapporte 40 points, les deux ensemble 100.'
     },
@@ -1244,7 +1244,7 @@ export const FR_DICTIONARY = defineDictionary({
       size: 'On remet à l’échelle',
       solve: 'On résout les casse-tête',
       spoken: 'Équipe par équipe',
-      staked: 'Duo, carré, cash',
+      staked: 'Deux, quatre ou sans aide',
       steer: 'On dirige sa ligne',
       tap: 'Toucher les lumières',
       typed: 'On tape',
@@ -2996,13 +2996,13 @@ export const FR_DICTIONARY = defineDictionary({
     speedRule:
       'Sur la montre, une réponse parfaite garde 90 points, et la donner tôt ajoute jusqu’à 10 de plus.',
     stake: {
-      cash: 'Cash',
-      cashHint: 'Tu tapes, sans aide',
-      duo: 'Duo',
+      cash: 'Sans aide',
+      cashHint: 'Tu tapes ta réponse',
+      duo: 'Deux',
       duoHint: 'Deux propositions',
       label: 'Combien d’aide ?',
       oneTry: 'Un seul essai : mets tout ce que tu sais dans la ligne.',
-      square: 'Carré',
+      square: 'Quatre',
       squareHint: 'Quatre propositions',
       worth: '{points:number} pts'
     },

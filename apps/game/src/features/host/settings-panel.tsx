@@ -203,15 +203,21 @@ const QuestionBankSettings: React.FC<{
         whatever the host was reading and moves independently after that — a
         room can play in French on an English console.
       */}
-      <LanguageChoice
-        isDisabled={isDisabled || isAskedInEveryLanguage(game.categories)}
-        label={translate('quiz.language')}
-        languages={questionLanguages}
-        onChange={(language) => {
-          onChange({ ...game, language })
-        }}
-        value={game.language}
-      />
+      <div
+        className='fold'
+        data-open={!isAskedInEveryLanguage(game.categories) || undefined}
+        inert={isAskedInEveryLanguage(game.categories)}
+      >
+        <LanguageChoice
+          isDisabled={isDisabled}
+          label={translate('quiz.language')}
+          languages={questionLanguages}
+          onChange={(language) => {
+            onChange({ ...game, language })
+          }}
+          value={game.language}
+        />
+      </div>
       <ToggleGroup
         className='question-subjects'
         isDisabled={isDisabled}

@@ -185,7 +185,10 @@ pawn are new pieces.
 
 - **The English and Portuguese words.** _Duo, carré, cash_ is a French
   television format and reads as nothing elsewhere. Opening guess: _Two ·
-  Four · Blind_, _Dois · Quatro · Às cegas_.
+  Four · Blind_, _Dois · Quatro · Às cegas_. The French followed on
+  2026-12-06: _Deux · Quatre · Sans aide_, so no mode borrows a
+  television show's words and _Quatre_ reads as the four candidates the
+  `choice` mode is named after.
 - **How a stake is drawn** on the wall's pawns and the reveal's rows at 24
   seats: a mark, never a word a row.
 

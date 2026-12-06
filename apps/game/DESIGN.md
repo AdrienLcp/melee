@@ -547,7 +547,7 @@ strip holding several has no piece at all: each ticked stamp is inked where it
 lies (_Strips_, below), so nothing travels where nothing left.
 
 **The stake step.** A `staked` round puts three presses in the choices' box
-before any candidate: _Duo_, _Carré_, _Cash_, least help first, each a piece
+before any candidate: _Deux_, _Quatre_, _Sans aide_, least help first, each a piece
 carrying its mark, its name, what it shows and its worth in figures — cash on
 the saffron tile, the one who dared. The press taken, the three shrink where
 they stand and the two tiles, the four or the one-try field rise into the

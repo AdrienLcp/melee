@@ -773,6 +773,13 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The French stakes are named for what they show.** _Duo,
+  carré, cash_ becomes _Deux, quatre ou sans aide_, as English and
+  Portuguese already read, so no mode borrows a television show's words.
+- `[Game]` **The quiz's language choice leaves when it decides nothing.**
+  With only flags, capitals or silhouettes ticked, each screen names the
+  country in its own language: the strip folds away instead of sitting
+  greyed out, and comes back with the first other subject.
 - `[Game]` **`/admin` remembers its key.** The key the server accepted is
   kept on the device (`melee:admin-key`, listed on `/legal`), so a reload
   opens the console without the form; a request the server refuses forgets
