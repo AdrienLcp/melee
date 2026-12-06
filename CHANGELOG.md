@@ -411,6 +411,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The cross on a home ticket removes it, wherever it is pressed.**
+  The ticket's folded spinner lay over the left half of the cross, so a
+  press there opened a table on the line-up instead and the ticket stayed
+  on the row. The spinner's place no longer takes the pointer.
 - `[Shared]` **A ready-made evening always asks for Prêt.** A console that
   once kept the next round to itself carried that onto Mêlée générale,
   where nobody could say they were back; a ready-made line-up now lays the

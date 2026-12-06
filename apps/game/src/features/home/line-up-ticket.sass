@@ -105,11 +105,14 @@
       white-space: nowrap
 
     // The spinner's place, folded at no width until the ticket's table opens.
+    // Folded, it still lies over the cross beside it: never the pointer's, or
+    // a press on the cross's left half opens the table instead.
     .busy
       display: grid
       flex: none
       margin-inline-end: calc(var(--space-xs) * -1 - 1.1rem)
       opacity: 0
+      pointer-events: none
       transition: margin var(--transition-base, 0s) var(--ease-in) calc(var(--transition-base, 0s) * 0.5), opacity var(--transition-base, 0s) var(--ease-in)
       width: 1.1rem
 
