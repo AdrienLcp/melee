@@ -464,6 +464,7 @@ const savedEntryOf = (stored: unknown): SavedEntry[] => {
 const storedLineUpSchema = z.object({
   lineUp: z.array(z.unknown()),
   lineUpDeals: roomSettingsSchema.shape.lineUpDeals.catch([]),
+  lineUpModes: roomSettingsSchema.shape.lineUpModes.catch([]),
   roundCount: roomSettingsSchema.shape.roundCount.catch(
     DEFAULT_ROOM_SETTINGS.roundCount
   ),
@@ -482,6 +483,7 @@ const playedLineUpOf = (
   return {
     lineUp,
     lineUpDeals: isAligned ? stored.lineUpDeals : [],
+    lineUpModes: isAligned ? stored.lineUpModes : [],
     roundCount: stored.roundCount,
     runningOrder: isAligned ? stored.runningOrder : []
   }

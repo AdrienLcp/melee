@@ -11,6 +11,7 @@ import type { TrackSource } from '@melee/protocol/track'
 import { joiningAtEveningDifficulty } from './evening-difficulty'
 import { isPlayableAloud } from './game-capabilities'
 import { dealsHold, dealsOf, defaultDealOf } from './line-up-deals'
+import { modesHold, modesOf } from './line-up-modes'
 import {
   type GameSetup,
   movedToEntry,
@@ -31,13 +32,22 @@ import { orderHolds, orderWithEntryAdded, remappedOrder } from './running-order'
  * points at entries of the line-up and nowhere else.
  */
 export const lineUpHolds = (settings: RoomSettings): boolean => {
-  const { game, lineUp, lineUpAt, lineUpDeals, runningOrder, teams } = settings
+  const {
+    game,
+    lineUp,
+    lineUpAt,
+    lineUpDeals,
+    lineUpModes,
+    runningOrder,
+    teams
+  } = settings
 
   if (game === null) {
     return (
       lineUp.length === 0 &&
       lineUpAt === null &&
       lineUpDeals.length === 0 &&
+      lineUpModes.length === 0 &&
       runningOrder.length === 0
     )
   }
@@ -46,6 +56,7 @@ export const lineUpHolds = (settings: RoomSettings): boolean => {
     lineUpAt !== null &&
     orderHolds({ lineUp, order: runningOrder }) &&
     dealsHold({ deals: lineUpDeals, lineUp }) &&
+    modesHold({ lineUp, modes: lineUpModes }) &&
     lineUp[lineUpAt]?.kind === game.kind &&
     lineUp.every((entry) => isPlayableAloud({ game: entry.kind, teams }))
   )
@@ -62,23 +73,34 @@ export const withNothingPlanned = (settings: RoomSettings): RoomSettings => ({
   lineUp: [],
   lineUpAt: null,
   lineUpDeals: [],
+  lineUpModes: [],
   mode: DEFAULT_ROOM_SETTINGS.mode,
   roundCount: DEFAULT_ROOM_SETTINGS.roundCount,
   runningOrder: []
 })
 
 /**
- * The settings with `game` written back into the entry it was opened from, so
- * a blind test moved to film scores in the fold is the film-score entry from
- * then on, and comes back on them when it is drawn again.
+ * The settings with `game` and `mode` written back into the entry they were
+ * opened from, so a blind test moved to film scores in the fold is the
+ * film-score entry from then on, and comes back on them, answered the same
+ * way, when it is drawn again.
  */
-export const followedByLineUp = (settings: RoomSettings): RoomSettings =>
-  settings.game === null || settings.lineUpAt === null
-    ? settings
-    : {
-        ...settings,
-        lineUp: settings.lineUp.with(settings.lineUpAt, settings.game)
-      }
+export const followedByLineUp = (settings: RoomSettings): RoomSettings => {
+  const { game, lineUp, lineUpAt } = settings
+
+  if (game === null || lineUpAt === null || lineUpAt >= lineUp.length) {
+    return settings
+  }
+
+  return {
+    ...settings,
+    lineUp: lineUp.with(lineUpAt, game),
+    lineUpModes: modesOf({ lineUp, modes: settings.lineUpModes }).with(
+      lineUpAt,
+      settings.mode
+    )
+  }
+}
 
 /**
  * The settings with the blind test at `at` drawing from `source`. The next
@@ -248,11 +270,16 @@ export const withEntryDuplicated = ({
     deals: followed.lineUpDeals,
     lineUp: followed.lineUp
   })
+  const modes = modesOf({
+    lineUp: followed.lineUp,
+    modes: followed.lineUpModes
+  })
 
   return {
     ...followed,
     lineUp: [...followed.lineUp, entry],
     lineUpDeals: [...deals, deals[at] ?? defaultDealOf(entry)],
+    lineUpModes: [...modes, modes[at] ?? null],
     runningOrder:
       ownRow === -1
         ? orderWithEntryAdded({ at: copyAt, order: followed.runningOrder })
@@ -306,6 +333,9 @@ const withoutEntries = ({
   const rest = kept.map(({ entry }) => entry)
   const deals = dealsOf({ deals: settings.lineUpDeals, lineUp })
   const lineUpDeals = kept.map(({ index }) => deals[index] ?? 'row')
+  const lineUpModes = kept.map(
+    ({ index }) => settings.lineUpModes[index] ?? null
+  )
   const indexAfter = (index: number) => {
     const at = kept.findIndex((candidate) => candidate.index === index)
 
@@ -323,6 +353,7 @@ const withoutEntries = ({
       lineUp: rest,
       lineUpAt: stillAt,
       lineUpDeals,
+      lineUpModes,
       runningOrder
     }
   }
@@ -339,7 +370,13 @@ const withoutEntries = ({
         at,
         locale,
         remembered: rememberedFor(landing.kind),
-        settings: { ...settings, lineUp: rest, lineUpDeals, runningOrder }
+        settings: {
+          ...settings,
+          lineUp: rest,
+          lineUpDeals,
+          lineUpModes,
+          runningOrder
+        }
       })
 }
 

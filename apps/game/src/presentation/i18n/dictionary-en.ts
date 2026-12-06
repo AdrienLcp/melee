@@ -1410,7 +1410,6 @@ export const EN_DICTIONARY = defineDictionary({
       roundNamed: 'Round {number:number}: {name}',
       rounds: 'Planned games',
       settings: 'Set up',
-      slateKeyLater: 'Its answers are typed once it is up next.',
       span: {
         all: defineTranslation('{count:plural}', {
           plural: {

@@ -1498,7 +1498,6 @@ const PORTUGUESE = defineDictionary({
       roundNamed: 'Ronda {number:number}: {name}',
       rounds: 'Jogos previstos',
       settings: 'Configurar',
-      slateKeyLater: 'As respostas escrevem-se quando for a próxima.',
       span: {
         all: defineTranslation('{count:plural}', {
           plural: {

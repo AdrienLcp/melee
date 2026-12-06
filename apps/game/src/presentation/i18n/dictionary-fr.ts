@@ -1355,7 +1355,6 @@ export const FR_DICTIONARY = defineDictionary({
       roundNamed: 'Manche {number:number} : {name}',
       rounds: 'Les jeux prévus',
       settings: 'Régler',
-      slateKeyLater: 'Ses réponses se tapent quand elle passe en prochaine.',
       span: {
         all: defineTranslation('{count:plural}', {
           plural: {

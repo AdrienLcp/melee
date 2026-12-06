@@ -413,6 +413,17 @@ export const roomSettingsSchema = z.object({
    * and in a planned row, and the draw is the evening's, not the game's.
    */
   lineUpDeals: z.array(lineUpDealSchema).max(LINE_UP_MAX_ENTRIES).default([]),
+  /**
+   * How each entry of `lineUp` is answered, by index and remapped with it as
+   * `lineUpDeals` is, so a round set far ahead keeps its mode until it is
+   * played. `null`, or an index past its end, is an entry nobody set: it opens
+   * on what the host last left its game on. The entry `lineUpAt` points at
+   * follows `mode`, as it follows `game`.
+   */
+  lineUpModes: z
+    .array(modeSettingsSchema.nullable())
+    .max(LINE_UP_MAX_ENTRIES)
+    .default([]),
   /** How a round is answered, and the settings only that mode has. */
   mode: modeSettingsSchema,
   /**
@@ -521,6 +532,7 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   lineUp: [],
   lineUpAt: null,
   lineUpDeals: [],
+  lineUpModes: [],
   /**
    * Everyone plays every round, which is what a party wants: the buzzer gives
    * the floor to whoever is quickest and leaves the rest of the room watching.

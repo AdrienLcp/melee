@@ -7,6 +7,7 @@ import {
 
 import { openingModeOf } from './game-modes'
 import { dealsOf, isDealtARow, isInTheDraw } from './line-up-deals'
+import { setModeOf } from './line-up-modes'
 import { isPlayedOut, nextEntryAt } from './next-game'
 import { spacedCycle } from './spaced-cycle'
 
@@ -165,7 +166,7 @@ export const withNextEntryDealt = ({
     ...settings,
     game: entry,
     lineUpAt: drawn,
-    mode: openingModeOf(entry)
+    mode: setModeOf({ at: drawn, settings }) ?? openingModeOf(entry)
   }
 }
 
@@ -210,7 +211,10 @@ export const rewoundToFirstRow = (settings: RoomSettings): RoomSettings => {
     ...settings,
     game: entry,
     lineUpAt: firstAt,
-    mode: firstAt === settings.lineUpAt ? settings.mode : openingModeOf(entry)
+    mode:
+      firstAt === settings.lineUpAt
+        ? settings.mode
+        : (setModeOf({ at: firstAt, settings }) ?? openingModeOf(entry))
   }
 }
 

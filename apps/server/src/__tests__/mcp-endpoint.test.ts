@@ -17,6 +17,7 @@ import { createApp } from '@/infrastructure/node/node-app'
 const EVENING = {
   lineUp: [DEFAULT_GAME_SETTINGS.quiz, 'reflex'],
   lineUpDeals: [],
+  lineUpModes: [],
   name: 'Two games',
   roundCount: 8,
   runningOrder: [0, 1]

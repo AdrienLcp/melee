@@ -95,6 +95,7 @@ describe('recentTableOf', () => {
       })
     ).toEqual({
       ...quizThenBuzzer,
+      lineUpModes: [],
       playedAt: 1_000,
       readyMade: 'quick',
       roomCode: 'ABCD',

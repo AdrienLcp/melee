@@ -13,6 +13,7 @@ import {
 
 import { fittedToAloud } from './line-up'
 import { dealsHold } from './line-up-deals'
+import { modesHold } from './line-up-modes'
 import { type GameSetup, movedToEntry, openedSetup } from './room-settings'
 import { orderHolds } from './running-order'
 
@@ -48,6 +49,8 @@ export type SavedEvening = {
   lineUp: SavedEntry[]
   /** What each entry is dealt to; empty for every entry's default. */
   lineUpDeals: RoomSettings['lineUpDeals']
+  /** How each entry is answered; absent or short for each to open on its game's. */
+  lineUpModes?: RoomSettings['lineUpModes']
   name: string
   roundCount: RoomSettings['roundCount']
   /** The order as the host left it; empty to have the room deal one. */
@@ -76,6 +79,7 @@ export const savedEveningOf = ({
   },
   lineUp: settings.lineUp,
   lineUpDeals: settings.lineUpDeals,
+  lineUpModes: settings.lineUpModes,
   name: name.trim().slice(0, EVENING_NAME_MAX_LENGTH),
   roundCount: settings.roundCount,
   runningOrder: settings.runningOrder
@@ -178,6 +182,8 @@ export const withSavedEvening = ({
   const lineUpDeals = dealsHold({ deals: evening.lineUpDeals, lineUp })
     ? evening.lineUpDeals
     : []
+  const savedModes = evening.lineUpModes ?? []
+  const lineUpModes = modesHold({ lineUp, modes: savedModes }) ? savedModes : []
   const first =
     lineUp.length > 1 ? (runningOrder.find((row) => row !== null) ?? 0) : 0
   const firstEntry = lineUp[first]
@@ -194,6 +200,7 @@ export const withSavedEvening = ({
       ...settings,
       lineUp,
       lineUpDeals,
+      lineUpModes,
       roundCount: evening.roundCount,
       runningOrder
     }

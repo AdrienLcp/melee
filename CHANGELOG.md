@@ -8,6 +8,13 @@ one part.
 
 ### Features
 
+- `[Shared]` **Every round is set as far ahead as the host likes.** The
+  answer mode, its answer window and the slate's key were offered only on
+  the round up next; every round of the line-up now offers them. Each entry
+  keeps its own mode (`lineUpModes`, parallel to `lineUp`, carried by saved
+  evenings and links), and the round opens on it whether the console or the
+  server deals it. An entry nobody set still opens on what the host last
+  left its game on.
 - `[Shared]` **Mêlée générale plays its quiz rounds on duo, carré, cash.**
   A ready-made line-up may now name the mode a game is answered in there
   (`modes`), filed over whatever the host left the game on; the grand mix

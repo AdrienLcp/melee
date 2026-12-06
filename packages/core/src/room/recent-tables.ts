@@ -46,11 +46,13 @@ export type HomeLineUp =
 const playedLineUpOf = ({
   lineUp,
   lineUpDeals,
+  lineUpModes,
   roundCount,
   runningOrder
 }: PlayedLineUp): PlayedLineUp => ({
   lineUp,
   lineUpDeals,
+  lineUpModes,
   roundCount,
   runningOrder
 })
@@ -125,7 +127,8 @@ const dealsSpelledOut = ({
 /**
  * Whether two line-ups play the same: the same entries set the same way, dealt
  * the same and over as many rounds. The running order is left out, because a
- * room deals one whenever the host leaves it empty.
+ * room deals one whenever the host leaves it empty, and so are the modes,
+ * which a room files on each entry as it plays it.
  */
 export const isSameLineUp = ({
   left,

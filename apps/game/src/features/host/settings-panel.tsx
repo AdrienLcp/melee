@@ -270,12 +270,6 @@ type SettingsPanelProps = {
   isSheetOnStage: boolean
   /** This console holds a seat, so a judged game is one it sits out rather than one somebody else judges. */
   isSeated: boolean
-  /**
-   * The entry being set is the one the next round opens on. The answer mode,
-   * its window and the slate's key on this tab are the next round's rather
-   * than an entry's, so they are offered only then.
-   */
-  isNextRound: boolean
   /** Applied to the room as it is pressed; nothing here waits for the launch. */
   onChange: (settings: RoomSettings) => void
   /** Files one key on this tab; the room hears of it only when the sheets open. */
@@ -295,7 +289,6 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
   isRoundInPlay,
   isSeated,
   isSheetOnStage,
-  isNextRound,
   onChange,
   onPrepareSlateKey,
   preparedSlateKeys,
@@ -316,7 +309,6 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
   // challenge at all, so how long a player has to answer is a setting about a
   // moment neither has.
   const asksAnswerWindow =
-    isNextRound &&
     mode.kind === 'buzzer' &&
     game?.kind !== 'reflex' &&
     game?.kind !== 'innerclock' &&
@@ -329,9 +321,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
     setLastAnswerWindowMs(mode.answerWindowMs)
   }
 
-  const offersModes = isNextRound && offeredModes.length > 1
+  const offersModes = offeredModes.length > 1
   const editsSheet = !isSheetOnStage && !isRoundInPlay
-  const preparesKey = editsSheet && isNextRound
 
   const { openEnded: openEndedSecondsLabel, seconds: secondsLabel } =
     useDurationLabels()
@@ -510,8 +501,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
 
           <div
             className='fold'
-            data-open={preparesKey || undefined}
-            inert={!preparesKey}
+            data-open={editsSheet || undefined}
+            inert={!editsSheet}
           >
             <SlateKeyEditor
               hint={translate('slate.key.hint')}

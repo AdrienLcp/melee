@@ -9,6 +9,7 @@ import {
   rememberedSetupFor
 } from '@melee/core/room/host-preferences'
 import { withEntrySource } from '@melee/core/room/line-up'
+import { withEntryMode } from '@melee/core/room/line-up-modes'
 import { isPlayedOut } from '@melee/core/room/next-game'
 import { isRoundInPlay } from '@melee/core/room/room-phase'
 import { movedToEntry } from '@melee/core/room/room-settings'
@@ -51,8 +52,8 @@ type EveningEntryPageProps = {
  *
  * The entry the next round is on is set through the room's own settings, as
  * the fold always set it. Any other is set through a copy of the room moved
- * onto it, and only its game's settings are written back into the line-up:
- * the answer mode is the next round's, so it is offered on that page alone.
+ * onto it, and its game's settings and answer mode are written back into the
+ * line-up: every round is set as far ahead as the host likes.
  */
 export const EveningEntryPage: React.FC<EveningEntryPageProps> = ({
   at,
@@ -101,18 +102,27 @@ export const EveningEntryPage: React.FC<EveningEntryPageProps> = ({
         settings
       })
   const changeEntry = (changed: RoomSettings) => {
+    if (isNext) {
+      onSettingsChange(changed)
+
+      return
+    }
+
+    const withGame = {
+      ...settings,
+      lineUp: settings.lineUp.with(at, changed.game ?? entry)
+    }
+
+    // Only a press on the mode pins it: an entry nobody set keeps following
+    // what the host last left its game on.
     onSettingsChange(
-      isNext
-        ? changed
-        : {
-            ...settings,
-            lineUp: settings.lineUp.with(at, changed.game ?? entry)
-          }
+      changed.mode === entrySettings.mode
+        ? withGame
+        : withEntryMode({ at, mode: changed.mode, settings: withGame })
     )
   }
   const card = cardOf(entry.kind)
   const deck = view.deckSummaries[at] ?? null
-  const awaitsSlateKey = entry.kind === 'slate' && !isNext
 
   return (
     <EveningPage onBack={onBack}>
@@ -160,7 +170,6 @@ export const EveningEntryPage: React.FC<EveningEntryPageProps> = ({
             )}
             <SettingsPanel
               isLive={isLive}
-              isNextRound={isNext}
               isRoundInPlay={roundInPlay && isNext}
               isSeated={view.youId !== null}
               isSheetOnStage={view.phase === 'lobby' && isNext}
@@ -171,17 +180,6 @@ export const EveningEntryPage: React.FC<EveningEntryPageProps> = ({
             />
             {entry.kind === 'challenge' && (
               <p className='hint'>{translate('host.evening.challengeLine')}</p>
-            )}
-            {entry.kind === 'slate' && (
-              <div
-                className='hint-fold'
-                data-open={awaitsSlateKey || undefined}
-                inert={!awaitsSlateKey}
-              >
-                <p className='hint'>
-                  {translate('host.evening.slateKeyLater')}
-                </p>
-              </div>
             )}
           </div>
         )}

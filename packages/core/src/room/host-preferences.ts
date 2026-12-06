@@ -6,6 +6,7 @@ import { EVERY_STRAND } from '@melee/protocol/track'
 import { questionLanguageFor } from '../quiz/question-language'
 import { homeCountryFor } from './home-country'
 import { followedByLineUp, lineUpHolds } from './line-up'
+import { setModeOf } from './line-up-modes'
 import { type GameSetup, movedToEntry } from './room-settings'
 import { rewoundToFirstRow } from './running-order'
 
@@ -33,7 +34,12 @@ export type HostPreferences = {
    */
   room: Omit<
     RoomSettings,
-    keyof GameSetup | 'lineUp' | 'lineUpAt' | 'lineUpDeals' | 'runningOrder'
+    | keyof GameSetup
+    | 'lineUp'
+    | 'lineUpAt'
+    | 'lineUpDeals'
+    | 'lineUpModes'
+    | 'runningOrder'
   >
 }
 
@@ -219,7 +225,12 @@ const restoredTable = ({
         ? settings.game
         : (lineUp[settings.lineUpAt] ?? settings.game),
     lineUp,
-    mode: remembered?.mode ?? settings.mode
+    mode:
+      (settings.lineUpAt === null
+        ? null
+        : setModeOf({ at: settings.lineUpAt, settings })) ??
+      remembered?.mode ??
+      settings.mode
   }
 }
 
@@ -283,6 +294,7 @@ export const rememberSettings = ({
     lineUp,
     lineUpAt,
     lineUpDeals,
+    lineUpModes,
     mode,
     roundCount,
     runningOrder,

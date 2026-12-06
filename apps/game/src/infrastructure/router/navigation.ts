@@ -550,8 +550,16 @@ export const hostArrivalState = (arrival: HostArrival): HostArrival => {
     return { readyMade: arrival.readyMade }
   }
 
-  const { decks, flow, lineUp, lineUpDeals, name, roundCount, runningOrder } =
-    arrival.evening
+  const {
+    decks,
+    flow,
+    lineUp,
+    lineUpDeals,
+    lineUpModes,
+    name,
+    roundCount,
+    runningOrder
+  } = arrival.evening
 
   return {
     evening: {
@@ -559,6 +567,7 @@ export const hostArrivalState = (arrival: HostArrival): HostArrival => {
       flow,
       lineUp,
       lineUpDeals,
+      lineUpModes,
       name,
       roundCount,
       runningOrder
