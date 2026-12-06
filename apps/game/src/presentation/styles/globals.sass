@@ -44,6 +44,30 @@
   ::view-transition-new(root)
     animation: none
 
+  // A part of a game's box carried from one page to the next (`Travelling`):
+  // it travels at the pace of a piece moved, above the pages lifting and
+  // landing around it. Its two pictures keep their own proportions, pinned at
+  // the corner they grow from, and the travelling box clips them: a spine
+  // stretched into a lid read as a smear, not as the same box opening.
+  ::view-transition-group(.travelling)
+    animation-duration: var(--transition-slow, 0s)
+    z-index: 2
+
+  ::view-transition-image-pair(.travelling)
+    overflow: clip
+
+  ::view-transition-old(.travelling),
+  ::view-transition-new(.travelling)
+    animation-duration: var(--transition-slow, 0s)
+    block-size: 100%
+    object-fit: cover
+    object-position: left top
+
+  // The picture it was lets go in the first half of the trip: kept to the
+  // end, a spine's colour still tinted the lid it had become.
+  ::view-transition-old(.travelling)
+    animation-duration: calc(var(--transition-slow, 0s) * 0.5)
+
   // `min-height`, and `dvh` rather than `vh` or a percentage chain. A fixed
   // `height: 100%` pins the app to the viewport it was laid out in: taller
   // content still scrolls on a desktop browser, but on a phone the height does

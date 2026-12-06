@@ -21,6 +21,7 @@ import { gameHomePathFor } from '@/infrastructure/router/navigation'
 import { Button } from '@/presentation/components/button'
 import { CheckIcon, GameIcon, RulesIcon } from '@/presentation/components/icons'
 import { ToggleButton } from '@/presentation/components/toggle-button'
+import { Travelling } from '@/presentation/components/travelling'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import { gameNameKey, gameTaglineKey } from '@/presentation/i18n/translation'
 
@@ -221,16 +222,22 @@ const ShelfSpine: React.FC<ShelfSpineProps> = ({ game, shelfIndex }) => {
       }}
       textValue={name}
     >
-      <span className='spine'>
-        <span aria-hidden='true' className='tick'>
-          <CheckIcon />
+      <Travelling game={game} part='box'>
+        <span className='spine'>
+          <span aria-hidden='true' className='tick'>
+            <CheckIcon />
+          </span>
+          <Travelling game={game} part='name'>
+            <span className='name'>
+              <GameIcon game={game} />
+              {name}
+            </span>
+          </Travelling>
+          <Travelling game={game} part='tagline'>
+            <span className='tagline'>{translate(gameTaglineKey(game))}</span>
+          </Travelling>
         </span>
-        <span className='name'>
-          <GameIcon game={game} />
-          {name}
-        </span>
-        <span className='tagline'>{translate(gameTaglineKey(game))}</span>
-      </span>
+      </Travelling>
       {isShelfCard(game) && (
         <RulesLink
           aria-label={translate('home.rulesOf', { game: name })}

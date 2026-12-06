@@ -2050,6 +2050,17 @@ holds them equal) and played over the duration tokens: the travelling rows
 are on screen at their first frame; what follows a press — the payout, the
 verdict, the standings — may take its time.
 
+- **A game's box carried across pages** — `Travelling`
+  (`presentation/components/travelling.tsx`): what one page shows of a game
+  and the next shows again is named the same on both, by game and by part —
+  the box, its name, its tagline, its band — so the rules link at a spine's
+  end opens the spine into that game's lid, its name and tagline flying into
+  the wordmark and the headline, and a chip in _the other games_ stretches
+  into the band of the page it opens. The pair travels on `slow`, above the
+  page lifting off and the one laid down; the picture it was lets go in the
+  first half so its colour never tints what it becomes, and both keep their
+  proportions inside a clipping box. React names only the pairs a change of
+  page holds, so a shelf of spines costs nothing until one travels.
 - **Page arrival** — `page-lay`, carried by the `screen` and `stage` mixins
   (`arriving`): the page is laid down top to bottom, a feathered mask sweeping
   down while it settles 8px, on `base` × 1.5. The mask staggers the blocks in

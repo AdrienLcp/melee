@@ -8,6 +8,11 @@ one part.
 
 ### Features
 
+- `[Game]` **A game's box opens into its page.** The rules link at a spine's
+  end grows the spine into that game's lid, its name and tagline flying to
+  where the page prints them, and back folds the lid into its spine; a game
+  in _the other games_ stretches its colour chip into the band of the page
+  it opens.
 - `[Game]` **No wait spins any more: each draws the screen it waits for.**
   A cold load draws a page's shape; the wall before its first view draws its
   lobby's, a seat its own lobby's, _play right away_ the countdown's empty

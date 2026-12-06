@@ -4,6 +4,7 @@ import { NotFoundPage } from '@/features/not-found/not-found-page'
 import { homePathFor, useGameParam } from '@/infrastructure/router/navigation'
 import { Link } from '@/presentation/components/link'
 import { Main } from '@/presentation/components/main'
+import { Travelling } from '@/presentation/components/travelling'
 import { PAGE_HEADS } from '@/presentation/head/document-head'
 import { DocumentTitle } from '@/presentation/head/document-title'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -51,14 +52,22 @@ const GameHome: React.FC<{ game: ShelfCard }> = ({ game }) => {
   return (
     <Main className='game-home-page' style={spineStyle(game)}>
       <DocumentTitle>{PAGE_HEADS[locale][game].title}</DocumentTitle>
-      <section className='lid'>
-        <span aria-hidden='true' className='band' />
-        <p className='wordmark'>{translate(gameNameKey(game))}</p>
-        <h1>{translate(gameTaglineKey(game))}</h1>
-        <p className='pitch'>{translate(gameDescriptionKey(game))}</p>
+      <Travelling game={game} part='box'>
+        <section className='lid'>
+          <Travelling game={game} part='band'>
+            <span aria-hidden='true' className='band' />
+          </Travelling>
+          <Travelling game={game} part='name'>
+            <p className='wordmark'>{translate(gameNameKey(game))}</p>
+          </Travelling>
+          <Travelling game={game} part='tagline'>
+            <h1>{translate(gameTaglineKey(game))}</h1>
+          </Travelling>
+          <p className='pitch'>{translate(gameDescriptionKey(game))}</p>
 
-        <GameDoors game={game} />
-      </section>
+          <GameDoors game={game} />
+        </section>
+      </Travelling>
 
       <GameRules game={game} />
 

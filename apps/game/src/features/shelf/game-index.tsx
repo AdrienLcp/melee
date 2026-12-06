@@ -6,6 +6,7 @@ import { familyGames, hostTools } from '@melee/core/room/shelf-families'
 
 import { gameHomePathFor } from '@/infrastructure/router/navigation'
 import { Link } from '@/presentation/components/link'
+import { Travelling } from '@/presentation/components/travelling'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import { gameNameKey } from '@/presentation/i18n/translation'
 
@@ -52,7 +53,9 @@ export const GameIndex: React.FC<GameIndexProps> = ({ current, title }) => {
                 size='small'
                 variant='underlined'
               >
-                <span aria-hidden='true' className='index-spine' />
+                <Travelling game={game} part='band'>
+                  <span aria-hidden='true' className='index-spine' />
+                </Travelling>
                 {translate(gameNameKey(game))}
               </Link>
             </li>
