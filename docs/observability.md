@@ -124,7 +124,11 @@ way, where it once arrived as `NonError` _Error: Na_ with nothing to trace.
 
 A `room_not_found` is reported only from a screen that was in that room. A
 QR code scanned or a console reopened after the table broke up never held
-one: twelve of the first fourteen were that, and said nothing.
+one: twelve of the first fourteen were that, and said nothing. A screen that
+slept through its host closing the table hears `room_closed` instead, which is
+never reported: the room's object keeps when its host closed it
+(`CLOSED_BY_HOST_KEY`, a day or until the code's next room), after the three
+reports of 4–5 December turned out to be phones locked through a close.
 
 Limits: identical faults are sent once and ten at most per page load
 (`helpers/report-gate.ts`); the body is refused past 16 KiB before parsing; the

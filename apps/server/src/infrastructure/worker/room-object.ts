@@ -95,6 +95,15 @@ type StoredRoom = Omit<
 const ROOM_KEY = 'room'
 
 /**
+ * When the host closed the object's last room: a screen asleep through the
+ * close is told `room_closed` on its way back rather than that the code never
+ * held a table. A timestamp alone, cleared a day on or by the next room.
+ */
+const CLOSED_BY_HOST_KEY = 'closedByHost'
+
+const CLOSED_BY_HOST_KEPT_MS = 24 * 60 * 60 * 1000
+
+/**
  * A connection holds its session id as `digestOf` left it — a hex SHA-256 —
  * never the id a screen replays, so that is all an attachment is read as.
  */
@@ -301,6 +310,7 @@ export class RoomObject extends DurableObject<Env> {
     )
 
     keepChallengeAhead(engine.room)
+    this.ctx.storage.kv.delete(CLOSED_BY_HOST_KEY)
     this.engine = engine
     commitRoom(engine)
 
@@ -360,7 +370,9 @@ export class RoomObject extends DurableObject<Env> {
         joined: this.joinedOf(socket),
         meter: this.meterOf(socket),
         raw: message,
-        socket: socketOf(socket)
+        socket: socketOf(socket),
+        wasClosedByHost: () =>
+          this.ctx.storage.kv.get(CLOSED_BY_HOST_KEY) !== undefined
       })
     } finally {
       this.arriving = null
@@ -378,9 +390,13 @@ export class RoomObject extends DurableObject<Env> {
   }
 
   override async alarm(): Promise<void> {
-    if (this.engine !== null) {
-      await wakeRoom(this.engine)
+    if (this.engine === null) {
+      this.ctx.storage.kv.delete(CLOSED_BY_HOST_KEY)
+
+      return
     }
+
+    await wakeRoom(this.engine)
   }
 
   private meterOf(socket: WebSocket): SocketMeter {
@@ -472,7 +488,7 @@ export class RoomObject extends DurableObject<Env> {
       },
       // Every socket goes with the room, a hello'd one or not: the object stays
       // to hold the next room dealt this code, which owes them nothing.
-      discard: () => {
+      discard: (ending) => {
         for (const socket of this.ctx.getWebSockets()) {
           socket.serializeAttachment(null)
           closeWhileOpen(socket, CLOSE_CODE_POLICY, 'room_closed')
@@ -481,7 +497,14 @@ export class RoomObject extends DurableObject<Env> {
         this.connections.clear()
         this.engine = null
         void this.ctx.storage.deleteAlarm()
-        void this.ctx.storage.deleteAll()
+        void this.ctx.storage.deleteAll().then(async () => {
+          if (ending === 'closed') {
+            const closedAt = nowMs()
+
+            this.ctx.storage.kv.put(CLOSED_BY_HOST_KEY, closedAt)
+            await this.ctx.storage.setAlarm(closedAt + CLOSED_BY_HOST_KEPT_MS)
+          }
+        })
       },
       now: nowMs,
       persist: (current) => {

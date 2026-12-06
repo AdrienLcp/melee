@@ -404,10 +404,13 @@ const introduce = ({
   engine,
   message,
   outbound,
+  wasClosedByHost,
   ws
 }: {
   engine: RoomEngine | null
   message: HelloMessage
+  /** The code names no room because its host closed it, not because it never held one. */
+  wasClosedByHost: boolean
   outbound: Outbound
   ws: Socket
 }): Connection | null => {
@@ -418,6 +421,12 @@ const introduce = ({
       'protocol_version_mismatch',
       'Reload the page to get the current build'
     )
+
+    return null
+  }
+
+  if (wasClosedByHost) {
+    reject(outbound, ws, 'room_closed', 'The host closed the room')
 
     return null
   }
@@ -3256,7 +3265,8 @@ export const receiveFrame = ({
   joined,
   meter,
   raw,
-  socket
+  socket,
+  wasClosedByHost
 }: {
   findEngine: () => RoomEngine | null
   joined: JoinedSocket | null
@@ -3264,6 +3274,8 @@ export const receiveFrame = ({
   meter: SocketMeter
   raw: unknown
   socket: Socket
+  /** Whether the code's last room was closed by its host, asked only when no room answers. */
+  wasClosedByHost: () => boolean
 }): JoinedSocket | null => {
   const arrivedAt = joined?.engine.now() ?? nowMs()
   const spent = spendFrame(meter, arrivedAt)
@@ -3362,6 +3374,7 @@ export const receiveFrame = ({
       engine,
       message,
       outbound: socket,
+      wasClosedByHost: engine === null && wasClosedByHost(),
       ws: socket
     })
 
@@ -3436,9 +3449,13 @@ const WEB_SOCKET_OPEN = 1
 const openSocketsByRoom = new WeakMap<RoomEngine, number>()
 
 /** The Node runtime's socket: the closure is where the joined state lives. */
-export const createRoomSocketEvents = (
+export const createRoomSocketEvents = ({
+  findEngine,
+  wasClosedByHost
+}: {
   findEngine: () => RoomEngine | null
-): WSEvents => {
+  wasClosedByHost: () => boolean
+}): WSEvents => {
   let joined: JoinedSocket | null = null
   let counted: RoomEngine | null = null
   let helloDeadline: ReturnType<typeof setTimeout> | null = null
@@ -3479,7 +3496,8 @@ export const createRoomSocketEvents = (
           send: (payload) => {
             ws.send(payload)
           }
-        }
+        },
+        wasClosedByHost
       })
     },
 

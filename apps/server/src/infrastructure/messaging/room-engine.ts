@@ -51,8 +51,12 @@ export type RoomPorts = {
     all: () => Connection[]
     remove: (connection: Connection) => void
   }
-  /** The room is over: whatever holds it lets it go, and its code stops resolving. */
-  discard: () => void
+  /**
+   * The room is over: whatever holds it lets it go, and its code stops
+   * resolving. A table the host closed is remembered as closed, so a screen
+   * asleep through the close is told so when it comes back.
+   */
+  discard: (ending: TableEnding) => void
   now: () => number
   /** Called after every accepted change, with the whole room — rule 3 applies to storage too. */
   persist: (room: Room) => void
@@ -396,5 +400,5 @@ export const closeRoomEngine = (
       updatedAt: now
     })
   )
-  engine.discard()
+  engine.discard(ending)
 }

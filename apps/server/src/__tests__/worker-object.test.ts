@@ -393,6 +393,39 @@ describe('the room object', () => {
   )
 
   it(
+    '[worker] tells a screen asleep through the close that the host closed it',
+    async () => {
+      const { code, host } = await runtime.openRoom(BUZZER_GAME)
+
+      host.send({ type: 'host.closeRoom' })
+      await waitFor(
+        () => errorsIn(host).some((error) => error.code === 'room_closed'),
+        'the table to close'
+      )
+
+      await restartRuntime()
+
+      const late = await runtime.connect(code, hostServerMessageSchema)
+
+      late.send({
+        protocolVersion: PROTOCOL_VERSION,
+        role: 'host',
+        type: 'hello'
+      })
+
+      await waitFor(
+        () => errorsIn(late).length > 0,
+        'the late screen to be told'
+      )
+      expect(errorsIn(late)[0]).toMatchObject({
+        code: 'room_closed',
+        fatal: true
+      })
+    },
+    RUNTIME_BOOT_MS
+  )
+
+  it(
     '[worker] lets no socket of a closed room into the room opened next on its code',
     async () => {
       const { code, host } = await runtime.openRoom(BUZZER_GAME)

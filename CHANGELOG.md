@@ -405,6 +405,14 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A phone asleep through the host closing the table is told so.**
+  The room's object now keeps when its host closed it, a timestamp alone,
+  for a day or until the code is dealt again, and a screen coming back to it
+  hears `room_closed` — _L'hôte a fermé la table_ — instead of
+  `room_not_found`, which read as a code that never held a table and sent an
+  error report each time: all three production reports since the 4th were
+  that.
+
 - `[Game]` **A switch beside a two-line label keeps its thumb on the track.**
   The track shrank in the row while the thumb still travelled its full width,
   so _Cet appareil est le mien_ in the admin rail drew it past the edge once on.

@@ -19,7 +19,8 @@ import { inProcessRateLimiter } from '@/infrastructure/node/in-process-rate-limi
 import { inProcessReportStore } from '@/infrastructure/node/in-process-report-store'
 import {
   findRoomEngine,
-  inProcessRoomDoor
+  inProcessRoomDoor,
+  wasClosedByHost
 } from '@/infrastructure/node/in-process-rooms'
 import { inProcessWallPairings } from '@/infrastructure/node/in-process-wall-pairings'
 import {
@@ -87,14 +88,15 @@ export const createApp = ({
     ROOM_SOCKET_ROUTE,
     refuseForeignOrigins({ allowedOrigins: env.allowedOrigins, reads: true }),
     limitRoomSocketsWith(inProcessRateLimiter(SOCKETS_BEFORE_RATE_LIMIT)),
-    upgradeWebSocket((context) =>
-      createRoomSocketEvents(() => {
-        const raw = context.req.param('code')
-        const code = raw === undefined ? null : normalizeRoomCode(raw)
+    upgradeWebSocket((context) => {
+      const raw = context.req.param('code')
+      const code = raw === undefined ? null : normalizeRoomCode(raw)
 
-        return code === null ? null : findRoomEngine(code)
+      return createRoomSocketEvents({
+        findEngine: () => (code === null ? null : findRoomEngine(code)),
+        wasClosedByHost: () => code !== null && wasClosedByHost(code)
       })
-    )
+    })
   )
 
   registerHttpRoutes({

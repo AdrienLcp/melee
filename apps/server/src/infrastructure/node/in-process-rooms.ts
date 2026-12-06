@@ -28,7 +28,13 @@ import { digestOf } from '@/infrastructure/secret-digest'
  */
 const engines = new Map<RoomCode, RoomEngine>()
 
+/** The codes whose last room its host closed, until a room is dealt the code again. */
+const closedByHost = new Set<RoomCode>()
+
 const MAX_CODE_ATTEMPTS = 20
+
+export const wasClosedByHost = (code: RoomCode): boolean =>
+  closedByHost.has(code)
 
 export const findRoomEngine = (code: RoomCode): RoomEngine | null =>
   engines.get(code) ?? null
@@ -61,6 +67,7 @@ export const openRoomInProcess = ({
   )
 
   keepChallengeAhead(engine.room)
+  closedByHost.delete(code)
   engines.set(code, engine)
   commitRoom(engine)
 
@@ -85,9 +92,13 @@ export const engineFor = (room: Room): RoomEngine => {
         connections.delete(connection)
       }
     },
-    discard: () => {
+    discard: (ending) => {
       if (engines.get(room.code) === engine) {
         engines.delete(room.code)
+      }
+
+      if (ending === 'closed') {
+        closedByHost.add(room.code)
       }
     },
     now: nowMs,

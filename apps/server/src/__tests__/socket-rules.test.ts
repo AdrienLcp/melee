@@ -148,16 +148,22 @@ describe('the rules every socket obeys', () => {
 
     // The ten-minute grace is what a reload survives on, so the room going now
     // is the whole difference between this and a host who merely walked away.
-    const late = await room.connect(code, hostServerMessageSchema)
+    // A screen asleep through the close hears it on the way back, not that the
+    // code never held a table.
+    const late = await room.connect(code, playerServerMessageSchema)
 
     late.send({
       protocolVersion: PROTOCOL_VERSION,
-      role: 'host',
+      role: 'player',
+      sessionId: 'asleep-through-the-close',
       type: 'hello'
     })
 
     expect(await late.whenClosed).toBe(1008)
-    expect(errorsIn(late)[0]).toMatchObject({ code: 'room_not_found' })
+    expect(errorsIn(late)[0]).toMatchObject({
+      code: 'room_closed',
+      fatal: true
+    })
   })
 
   it('[seat] gives a reloading player back the same seat and score', async () => {
