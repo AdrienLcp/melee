@@ -1,6 +1,6 @@
+import { WaitingStatus } from '@adrienlcp/react'
 import type React from 'react'
 
-import { WaitingStatus } from '@/presentation/components/waiting-status'
 import { useFadesOffWhenReplaced } from '@/presentation/use-fades-off-when-replaced'
 
 import './admin-skeleton.sass'

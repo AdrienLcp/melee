@@ -1,3 +1,4 @@
+import { WaitingStatus } from '@adrienlcp/react'
 import type React from 'react'
 import {
   Suspense,
@@ -18,7 +19,6 @@ import { holdWhileReloading } from '@/infrastructure/stale-build'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { useLeavingValue } from './use-leaving-value'
-import { WaitingStatus } from './waiting-status'
 import type { WorldMapProps } from './world-map'
 
 import './world-map.sass'

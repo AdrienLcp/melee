@@ -1,20 +1,19 @@
 // Pure module: mixins only, no rules of its own.
 
+@use '@adrienlcp/styles/skeleton'
+
 /// A block standing in for a piece the screen has not received yet: the
-/// socket a piece sits in when it is absent, with a sheen sweeping across it
-/// while the wait lasts. `reduced-motion.css` stills the sweep and leaves the
-/// recess. Asks nothing of the element but a size.
+/// brick's bone, tinted as the socket a piece sits in when it is absent, its
+/// sheen drawn from the socket's line. Declared on the element, so a card that
+/// redeclares `--socket` tints its own bones. Asks nothing but a size.
 @mixin bone($radius: var(--radius-s))
-  animation: bone-sheen calc(var(--transition-slow, 0s) * 3) linear infinite
-  background-color: var(--socket)
-  background-image: linear-gradient(100deg, transparent 40%, color-mix(in oklab, var(--socket-line) 45%, transparent) 50%, transparent 60%)
-  background-repeat: no-repeat
-  background-size: 300% 100%
-  border-radius: $radius
+  --bone: var(--socket)
+  --bone-sheen: color-mix(in oklab, var(--socket-line) 45%, transparent)
+
+  @include skeleton.bone($radius)
   box-shadow: var(--shadow-recess-shallow)
 
 /// A skeleton drawn where the screen already stands, which a wait settled
-/// inside a beat never shows: it fades in once the beat — `--transition-base`,
-/// the 250ms the rule asks for — is over.
+/// inside a beat never shows: it fades in once `--transition-base` is over.
 @mixin waits-a-beat
-  animation: page-enter var(--transition-base, 0s) var(--ease-out) var(--transition-base, 0s) backwards
+  @include skeleton.after-a-beat

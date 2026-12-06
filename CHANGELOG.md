@@ -1120,6 +1120,9 @@ one part.
 
 ### Internal
 
+- `[Game]` Skeleton bones, their beat and `WaitingStatus` come from
+  `@adrienlcp/styles/skeleton` and `@adrienlcp/react`: Melee's own copies are
+  gone, its bones still tinted as the socket a piece sits in.
 - **The pre-push hook runs no test, and `/speed` lands a hotfix.** The hook
   keeps lint, spell and typecheck; the tests are `pnpm validate`'s before an
   ordinary push and CI's after. `/speed` skips validate and e2e.

@@ -1,10 +1,10 @@
+import { WaitingStatus } from '@adrienlcp/react'
 import type React from 'react'
 
 import type { RoomCode } from '@melee/protocol/identifiers'
 
 import { EmptySockets } from '@/presentation/components/empty-sockets'
 import { Pawn } from '@/presentation/components/pawn'
-import { WaitingStatus } from '@/presentation/components/waiting-status'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useFadesOffWhenReplaced } from '@/presentation/use-fades-off-when-replaced'
 

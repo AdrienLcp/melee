@@ -1,4 +1,5 @@
 import { useMediaQuery, useScreenAwake } from '@adrienlcp/browser/react'
+import { WaitingStatus } from '@adrienlcp/react'
 import type React from 'react'
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
@@ -92,7 +93,6 @@ import { RefusalNote } from '@/presentation/components/refusal-note'
 import { RoundChrome } from '@/presentation/components/round-chrome'
 import { RoundGame } from '@/presentation/components/round-game'
 import { RoundProgress } from '@/presentation/components/round-progress'
-import { WaitingStatus } from '@/presentation/components/waiting-status'
 import { useReportConnection } from '@/presentation/connection/connection-provider'
 import {
   reflexOutcome,

@@ -1752,8 +1752,8 @@ draws no invitation from the address bar, because one was only right for a
 lobby without teams — a reload mid-round, or a wall whose table sits down in
 teams, flashed it before the real stage swapped in. Until the first snapshot
 it is the lobby's skeleton instead (`ConsoleSkeleton`): the code, the QR and
-the links as bones of `--socket` with a sheen crossing them (`_skeleton.sass`,
-`bone-sheen`, still under reduced motion), the empty sockets of the roster,
+the links as bones of `--socket` with a sheen crossing them (`_skeleton.sass`
+over `@adrienlcp/styles/skeleton`, still under reduced motion), the empty sockets of the roster,
 and the words a lobby always shows. `/host/new` lays it down while the room
 is asked for, the console takes it over without laying it down again, and
 the first stage lands whole under a still copy of it fading off
@@ -1778,9 +1778,9 @@ under a sheen crossing its sea, and the admin's lists, stats and report
 detail under rows and sheets of their own classes (`admin-skeleton.tsx`). A
 skeleton replaced in place fades off a still copy as it unmounts
 (`useFadesOffWhenReplaced`); one drawn where the screen already stands waits a
-beat before fading in (`skeleton.waits-a-beat`), so an answer inside 250ms
-shows nothing new. What a skeleton says to a screen reader is
-`WaitingStatus`: out of sight, its `role='status'` mounted empty and filled
+beat before fading in (`skeleton.waits-a-beat`, the brick's `after-a-beat`),
+so an answer inside 250ms shows nothing new. What a skeleton says to a
+screen reader is `WaitingStatus` from `@adrienlcp/react`: out of sight, its `role='status'` mounted empty and filled
 after 250ms, so the change is heard. `Spinner` is decorative geometry, only
 ever composed — the folded press pending on itself.
 

@@ -1,7 +1,7 @@
+import { WaitingStatus } from '@adrienlcp/react'
 import type React from 'react'
 
 import { Main } from '@/presentation/components/main'
-import { WaitingStatus } from '@/presentation/components/waiting-status'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import './route-fallback.sass'

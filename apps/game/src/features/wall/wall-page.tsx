@@ -1,4 +1,5 @@
 import { useScreenAwake } from '@adrienlcp/browser/react'
+import { WaitingStatus } from '@adrienlcp/react'
 import type React from 'react'
 import { useEffect, useEffectEvent } from 'react'
 
@@ -35,7 +36,6 @@ import { LeavesInPlace } from '@/presentation/components/leaves-in-place'
 import { Link } from '@/presentation/components/link'
 import { RoundGame } from '@/presentation/components/round-game'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
-import { WaitingStatus } from '@/presentation/components/waiting-status'
 import { useReportConnection } from '@/presentation/connection/connection-provider'
 import { RoomDocumentTitle } from '@/presentation/head/room-document-title'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
