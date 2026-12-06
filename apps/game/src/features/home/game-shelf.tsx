@@ -31,8 +31,6 @@ import './game-shelf.sass'
 type GameShelfProps = {
   /** The host's door, set at the shelf's foot. */
   door: React.ReactNode
-  /** No tick moves while a table opens on them. */
-  isDisabled: boolean
   /** The ticks the host's door opens a table on. */
   ticks: ShelfTicks
 }
@@ -63,11 +61,7 @@ const firstShelfIndexOf = (family: ShelfFamily): number =>
  * reaches a spine's rules — forty presses to cross the shelf was a keyboard
  * walking every box one by one.
  */
-export const GameShelf: React.FC<GameShelfProps> = ({
-  door,
-  isDisabled,
-  ticks
-}) => {
+export const GameShelf: React.FC<GameShelfProps> = ({ door, ticks }) => {
   const translate = useTranslate()
   const { tick, ticked } = ticks
 
@@ -84,7 +78,6 @@ export const GameShelf: React.FC<GameShelfProps> = ({
       </div>
       <div className='shelf-presets'>
         <Button
-          isDisabled={isDisabled}
           onPress={() => tick({ games: familyGames, isTicked: true })}
           size='small'
           variant='underlined'
@@ -92,7 +85,6 @@ export const GameShelf: React.FC<GameShelfProps> = ({
           {translate('home.tickAll')}
         </Button>
         <Button
-          isDisabled={isDisabled}
           onPress={() => ticks.tickOnly([])}
           size='small'
           variant='underlined'
@@ -106,7 +98,6 @@ export const GameShelf: React.FC<GameShelfProps> = ({
             firstShelfIndex={firstShelfIndexOf(family)}
             games={gamesOfFamily[family]}
             id={`shelf-family-${family}`}
-            isDisabled={isDisabled}
             key={family}
             ticks={ticks}
             ticksAsOne
@@ -118,7 +109,6 @@ export const GameShelf: React.FC<GameShelfProps> = ({
         firstShelfIndex={familyGames.length}
         games={hostTools}
         id='shelf-host-tools'
-        isDisabled={isDisabled}
         ticks={ticks}
         title={translate('home.hostTools')}
       />
@@ -133,7 +123,6 @@ type ShelfRowProps = {
   games: readonly ShelvedGame[]
   /** Ties the row's spines to its heading. */
   id: string
-  isDisabled: boolean
   ticks: ShelfTicks
   /** Gives the row a press ticking all of it — a family's, never the host's tools'. */
   ticksAsOne?: boolean
@@ -144,7 +133,6 @@ const ShelfRow: React.FC<ShelfRowProps> = ({
   firstShelfIndex,
   games,
   id,
-  isDisabled,
   ticks,
   ticksAsOne = false,
   title
@@ -164,7 +152,7 @@ const ShelfRow: React.FC<ShelfRowProps> = ({
   }
 
   return (
-    <div className='shelf-row' data-disabled={isDisabled || undefined}>
+    <div className='shelf-row'>
       <div className='row-heading'>
         <h3 className='row-title' id={id}>
           {title}
@@ -173,7 +161,6 @@ const ShelfRow: React.FC<ShelfRowProps> = ({
           <ToggleButton
             aria-label={translate('home.tickFamily', { family: title })}
             className='row-all'
-            isDisabled={isDisabled}
             isSelected={isWhollyTicked}
             onChange={(isTicked) => tick({ games, isTicked })}
             size='small'
@@ -185,8 +172,6 @@ const ShelfRow: React.FC<ShelfRowProps> = ({
       <GridList
         aria-labelledby={id}
         className='stack'
-        disabledBehavior='selection'
-        disabledKeys={isDisabled ? games : []}
         onSelectionChange={select}
         selectedKeys={games.filter((game) => ticked.includes(game))}
         selectionMode='multiple'

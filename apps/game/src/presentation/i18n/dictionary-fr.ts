@@ -1198,6 +1198,8 @@ export const FR_DICTIONARY = defineDictionary({
       })
     },
     resume: 'Reprendre la table',
+    /** The press that asks again for a table the room service refused. */
+    retryOpening: 'Réessayer',
     rules: 'Règles',
     rulesOf: 'Règles du jeu {game}',
     saveLineUp: 'Enregistrer « {name} »',

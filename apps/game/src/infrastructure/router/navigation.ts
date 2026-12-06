@@ -67,6 +67,13 @@ export const localizedPaths = {
 } as const
 
 /**
+ * The page a front door links to, which opens the table on arrival and takes
+ * its room's address in its place. A static segment, so it outranks
+ * `/host/:roomCode`, and no room code is three letters long.
+ */
+const NEW_TABLE_PATH = '/host/new'
+
+/**
  * A room is addressed by its code and nothing else. Nobody indexes an evening —
  * both of these are served `noindex` — so a locale segment would buy no
  * language back and would lengthen the two things a room is passed around by:
@@ -77,6 +84,7 @@ export const localizedPaths = {
 export const roomPaths = {
   host: '/host/:roomCode',
   invite: '/invite/:roomCode',
+  newTable: NEW_TABLE_PATH,
   play: '/play/:roomCode',
   wall: '/wall/:roomCode'
 } as const
@@ -216,6 +224,82 @@ export const gameHomePathFor = ({
 
 export const hostPathFor = (code: RoomCode): string =>
   pathFor(paths.host, { roomCode: code })
+
+/**
+ * What a front door asks the new-table page to open: a game from its own page,
+ * the games ticked on the home shelf — none for an empty lobby — a ready-made
+ * line-up, or an evening, which rides in the fragment as a shared one does.
+ */
+export type NewTable =
+  | { door: 'game'; game: ShelvedGame }
+  | { door: 'lineUp'; eveningFragment: string }
+  | { door: 'lobby'; games: readonly ShelvedGame[] }
+  | { door: 'readyMade'; readyMade: ReadyMadeLineUpId }
+
+const NEW_TABLE_GAME_PARAM = 'game'
+const NEW_TABLE_GAMES_PARAM = 'games'
+const NEW_TABLE_READY_MADE_PARAM = 'readyMade'
+const GAMES_SEPARATOR = ','
+
+/**
+ * The link a front door is: a link rather than a press, so it opens in a new
+ * tab as well, and the table opens on the page it lands on.
+ */
+export const newTablePathFor = (table: NewTable): string => {
+  switch (table.door) {
+    case 'game':
+      return `${NEW_TABLE_PATH}?${new URLSearchParams({ [NEW_TABLE_GAME_PARAM]: table.game })}`
+    case 'lineUp':
+      return `${NEW_TABLE_PATH}#${table.eveningFragment}`
+    case 'lobby':
+      return table.games.length === 0
+        ? NEW_TABLE_PATH
+        : `${NEW_TABLE_PATH}?${new URLSearchParams({ [NEW_TABLE_GAMES_PARAM]: table.games.join(GAMES_SEPARATOR) })}`
+    case 'readyMade':
+      return `${NEW_TABLE_PATH}?${new URLSearchParams({ [NEW_TABLE_READY_MADE_PARAM]: table.readyMade })}`
+    default:
+      return table satisfies never
+  }
+}
+
+/** The link that opens a table on `evening`, once its fragment is written. */
+export const newTablePathForEvening = async (
+  evening: SavedEvening
+): Promise<string> =>
+  newTablePathFor({
+    door: 'lineUp',
+    eveningFragment: await eveningFragmentOf(evening)
+  })
+
+/**
+ * The table the new-table page was linked to, or `null` for an address no
+ * front door writes.
+ */
+export const useNewTableParam = (): NewTable | null => {
+  const [searchParams] = useSearchParams()
+  const { hash } = useLocation()
+  const game = searchParams.get(NEW_TABLE_GAME_PARAM)
+  const readyMade = searchParams.get(NEW_TABLE_READY_MADE_PARAM)
+  const games = searchParams.get(NEW_TABLE_GAMES_PARAM)
+
+  if (hash.length > 1) {
+    return { door: 'lineUp', eveningFragment: hash.slice(1) }
+  }
+
+  if (game !== null) {
+    return isShelvedGame(game) ? { door: 'game', game } : null
+  }
+
+  if (readyMade !== null) {
+    const id = asReadyMadeLineUpId(readyMade)
+
+    return id === null ? null : { door: 'readyMade', readyMade: id }
+  }
+
+  const ticked = games === null ? [] : games.split(GAMES_SEPARATOR)
+
+  return ticked.every(isShelvedGame) ? { door: 'lobby', games: ticked } : null
+}
 
 const FROM_WALL_PARAM = 'from'
 const FROM_WALL_VALUE = 'wall'

@@ -104,6 +104,12 @@ const pageFor = {
     }),
     module: 'src/features/legal/legal-page.tsx'
   },
+  [paths.newTable]: {
+    lazy: async () => ({
+      Component: (await import('@/features/home/new-table-page')).NewTablePage
+    }),
+    module: 'src/features/home/new-table-page.tsx'
+  },
   [paths.pairWall]: {
     lazy: async () => ({
       Component: (await import('@/features/wall/pair-wall-page')).PairWallPage
@@ -137,6 +143,15 @@ const routeFor = (path: RoutedPath): RouteObject => ({
 })
 
 export const pageModuleFor = (path: RoutedPath): string => pageFor[path].module
+
+/**
+ * Fetches a page's chunk ahead of the navigation to it, which then commits as
+ * soon as it is asked: the router waits for a lazy route's module before it
+ * changes the address.
+ */
+export const preloadPage = (path: RoutedPath): void => {
+  void pageFor[path].lazy()
+}
 
 /**
  * Which branch a path hangs from is read off the path itself, so putting a page

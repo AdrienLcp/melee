@@ -1245,6 +1245,8 @@ export const EN_DICTIONARY = defineDictionary({
       })
     },
     resume: 'Back to table',
+    /** The press that asks again for a table the room service refused. */
+    retryOpening: 'Try again',
     /** On a spine's end, the link to that game's own page and its rules. */
     rules: 'Rules',
     /** The same link said in full, the spine's game named. */

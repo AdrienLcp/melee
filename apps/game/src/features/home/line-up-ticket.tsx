@@ -1,11 +1,14 @@
 import type React from 'react'
 import { useEffect, useRef } from 'react'
-import { Button, ToggleButton } from 'react-aria-components'
+import { Button, Link, ToggleButton } from 'react-aria-components'
+
+import type { SavedEvening } from '@melee/core/room/saved-evening'
 
 import { Button as ControlButton } from '@/presentation/components/button'
 import { CrossIcon, StarIcon } from '@/presentation/components/icons'
-import { Spinner } from '@/presentation/components/spinner'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+
+import { useEveningTablePath } from './use-evening-table-path'
 
 import './line-up-ticket.sass'
 
@@ -36,14 +39,11 @@ export type TicketUnfolding = {
 }
 
 type LineUpTicketProps = {
-  /** Another table is opening. */
-  isDisabled: boolean
-  /** This ticket's table is opening: a spinner opens beside its name. */
-  isOpening: boolean
+  /** What a table opened on the ticket lays out. */
+  evening: SavedEvening
   /** When its last table was played, or `null` for a line-up never played. */
   meta: string | null
   name: string
-  onOpen: () => void
   removal: TicketRemoval
   star: TicketStar
   /** `null` for a ticket the folded row shows. */
@@ -52,22 +52,21 @@ type LineUpTicketProps = {
 
 /**
  * One of the host's own line-ups as a paper ticket: the star that keeps it,
- * its name and when it was last played — one press opens a table on it — and
+ * its name and when it was last played — a link to a table opened on it — and
  * the cross that takes it off the row. Each is a press of its own, side by
  * side, so a host aiming at one cannot land on another.
  */
 export const LineUpTicket: React.FC<LineUpTicketProps> = ({
-  isDisabled,
-  isOpening,
+  evening,
   meta,
   name,
-  onOpen,
   removal,
   star,
   unfolding
 }) => {
   const translate = useTranslate()
-  const openRef = useRef<HTMLButtonElement>(null)
+  const href = useEveningTablePath(evening)
+  const openRef = useRef<HTMLAnchorElement>(null)
   const putBackRef = useRef<HTMLDivElement>(null)
   const wasRemoved = useRef(removal.isRemoved)
 
@@ -88,7 +87,6 @@ export const LineUpTicket: React.FC<LineUpTicketProps> = ({
   return (
     <li
       className='line-up-ticket'
-      data-opening={isOpening || undefined}
       data-removed={removal.isRemoved || undefined}
       data-unfolds={unfolding !== null || undefined}
       style={
@@ -103,28 +101,18 @@ export const LineUpTicket: React.FC<LineUpTicketProps> = ({
       <ToggleButton
         aria-label={translate('home.saveLineUp', { name })}
         className='token keep'
-        isDisabled={isDisabled}
         isSelected={star.isOn}
         onChange={star.onChange}
       >
         <StarIcon />
       </ToggleButton>
-      <Button
-        className='open'
-        isDisabled={isDisabled}
-        onPress={onOpen}
-        ref={openRef}
-      >
+      <Link className='open' href={href} ref={openRef}>
         <span className='name'>{name}</span>
         {meta !== null && <span className='meta'>{meta}</span>}
-        <span className='busy'>
-          <Spinner />
-        </span>
-      </Button>
+      </Link>
       <Button
         aria-label={translate('home.yourLineUps.remove', { name })}
         className='token remove'
-        isDisabled={isDisabled}
         onPress={removal.onRemove}
       >
         <CrossIcon />
@@ -132,7 +120,6 @@ export const LineUpTicket: React.FC<LineUpTicketProps> = ({
       <div className='removed' ref={putBackRef}>
         <p>{translate('home.yourLineUps.removed', { name })}</p>
         <ControlButton
-          isDisabled={isDisabled}
           onPress={removal.onPutBack}
           size='small'
           variant='underlined'

@@ -10,7 +10,11 @@ import { wrapLabelText } from './control-label'
 
 import './link.sass'
 
-type LinkProps = ReactAriaLinkProps & ControlAppearance
+type LinkProps = ReactAriaLinkProps &
+  ControlAppearance & {
+    /** A glyph after the label, in the box a button holds its own in. */
+    icon?: React.ReactNode
+  }
 
 /**
  * A navigation shaped like a control. Client-side routing comes from the
@@ -23,6 +27,7 @@ type LinkProps = ReactAriaLinkProps & ControlAppearance
 export const Link: React.FC<LinkProps> = ({
   children,
   className,
+  icon,
   size,
   variant,
   ...props
@@ -36,6 +41,11 @@ export const Link: React.FC<LinkProps> = ({
       variant
     })}
   >
-    {composeRenderProps(children, wrapLabelText)}
+    {composeRenderProps(children, (resolved) => (
+      <>
+        {wrapLabelText(resolved)}
+        {icon !== undefined && <span className='control-icon'>{icon}</span>}
+      </>
+    ))}
   </ReactAriaLink>
 )

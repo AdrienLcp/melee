@@ -1318,6 +1318,8 @@ const PORTUGUESE = defineDictionary({
       })
     },
     resume: 'Voltar à mesa',
+    /** The press that asks again for a table the room service refused. */
+    retryOpening: 'Tentar outra vez',
     rules: 'Regras',
     rulesOf: 'Regras de {game}',
     /** A ticket's star, pressed when the line-up is saved, which leads the row. */

@@ -32,7 +32,6 @@ import {
   type TicketRemoval,
   type TicketStar
 } from './line-up-ticket'
-import type { CreateRoom } from './use-create-room'
 import { useLineUpFace } from './use-line-up-face'
 import { type Fold, useUnfoldingList } from './use-unfolding-list'
 
@@ -46,11 +45,6 @@ const TICKETS_SHOWN_FOLDED = 6
  * much room as the ticket itself.
  */
 const FEWEST_TICKETS_FOLDED = 2
-
-type OwnLineUpsProps = {
-  /** The home page's one room opener, shared with every ticket and the door. */
-  createRoom: CreateRoom
-}
 
 const storedRecents = (): readonly RecentTable[] => {
   const stored = readStoredRecentTables()
@@ -146,7 +140,7 @@ const useFoldedHeightRemembered = ({
  * that width, so they land in it rather than pushing the page down when the
  * app arrives.
  */
-export const OwnLineUps: React.FC<OwnLineUpsProps> = ({ createRoom }) => {
+export const OwnLineUps: React.FC = () => {
   const isPrerendering = useIsPrerendering()
 
   if (isPrerendering) {
@@ -158,10 +152,10 @@ export const OwnLineUps: React.FC<OwnLineUpsProps> = ({ createRoom }) => {
     )
   }
 
-  return <OwnTickets createRoom={createRoom} />
+  return <OwnTickets />
 }
 
-const OwnTickets: React.FC<OwnLineUpsProps> = ({ createRoom }) => {
+const OwnTickets: React.FC = () => {
   const translate = useTranslate()
   const face = useLineUpFace()
   const saved = useSavedEvenings()
@@ -186,7 +180,6 @@ const OwnTickets: React.FC<OwnLineUpsProps> = ({ createRoom }) => {
       teachesStar: lineUps.length > 0 && saved.evenings.length === 0
     }
   })
-  const { isOpeningAny, lineUpOpening, openLineUp } = createRoom
 
   useFoldedHeightRemembered({ fold, list: listRef })
 
@@ -310,8 +303,11 @@ const OwnTickets: React.FC<OwnLineUpsProps> = ({ createRoom }) => {
 
     return (
       <LineUpTicket
-        isDisabled={isOpeningAny && lineUpOpening !== key}
-        isOpening={lineUpOpening === key}
+        evening={
+          lineUp.evening === null
+            ? savedEveningOfRecent({ name, recent: lineUp.recent })
+            : lineUp.evening
+        }
         key={key}
         meta={
           recent === null
@@ -321,15 +317,6 @@ const OwnTickets: React.FC<OwnLineUpsProps> = ({ createRoom }) => {
               )
         }
         name={name}
-        onOpen={() => {
-          void openLineUp({
-            evening:
-              lineUp.evening === null
-                ? savedEveningOfRecent({ name, recent: lineUp.recent })
-                : lineUp.evening,
-            key
-          })
-        }}
         removal={removalOf(lineUp, key)}
         star={starOf(lineUp, name)}
         unfolding={

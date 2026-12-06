@@ -10,11 +10,6 @@ import { useIsPrerendering } from '@/presentation/use-is-prerendering'
 
 import './resume-table.sass'
 
-type ResumeTableProps = {
-  /** A table is opening, and no other press may land. */
-  isDisabled: boolean
-}
-
 /**
  * The way back to the last table this device opened, under the wordmark,
  * while it is still open. A player needs none: typing the code again finds the
@@ -26,7 +21,7 @@ type ResumeTableProps = {
  * table turns out closed, so nothing under it moves either way. The store is
  * pruned by that answer, so the next visit holds nothing.
  */
-export const ResumeTable: React.FC<ResumeTableProps> = ({ isDisabled }) => {
+export const ResumeTable: React.FC = () => {
   const isPrerendering = useIsPrerendering()
   const translate = useTranslate()
   const openHosted = useOpenHostedRooms()
@@ -47,7 +42,6 @@ export const ResumeTable: React.FC<ResumeTableProps> = ({ isDisabled }) => {
     <Link
       className='resume-table'
       href={hostPathFor(lastHosted)}
-      isDisabled={isDisabled}
       size='small'
       variant='underlined'
     >

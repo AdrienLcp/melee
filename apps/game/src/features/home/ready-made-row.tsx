@@ -5,20 +5,15 @@ import {
   type ReadyMadeLineUp
 } from '@melee/core/room/ready-made-line-ups'
 
+import { newTablePathFor } from '@/infrastructure/router/navigation'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useOfferedReadyMadeLineUps } from '@/presentation/use-offered-ready-made-line-ups'
 
 import { PartyLid } from './party-lid'
 import { PartyMotif } from './party-motif'
 import { PawnCrowd } from './pawn-crowd'
-import type { CreateRoom } from './use-create-room'
 
 import './ready-made-row.sass'
-
-type ReadyMadeRowProps = {
-  /** The home page's one room opener, shared with every lid and the door. */
-  createRoom: CreateRoom
-}
 
 const pictureOf = (lineUp: ReadyMadeLineUp): React.ReactNode =>
   lineUp.id === 'grandMix' ? (
@@ -32,22 +27,17 @@ const pictureOf = (lineUp: ReadyMadeLineUp): React.ReactNode =>
  * apart and wide, the others in a rack under it. One press opens a table that
  * plays them in a row, already set.
  */
-export const ReadyMadeRow: React.FC<ReadyMadeRowProps> = ({ createRoom }) => {
+export const ReadyMadeRow: React.FC = () => {
   const translate = useTranslate()
-  const { isOpeningAny, openReadyMade, readyMadeOpening } = createRoom
   const [featured, ...others] = useOfferedReadyMadeLineUps()
 
   const lidOf = (lineUp: ReadyMadeLineUp, isFeatured: boolean) => (
     <PartyLid
       caption={translate(`readyMade.lineUps.${lineUp.id}.caption`)}
+      href={newTablePathFor({ door: 'readyMade', readyMade: lineUp.id })}
       id={lineUp.id}
-      isDisabled={isOpeningAny && readyMadeOpening !== lineUp.id}
       isFeatured={isFeatured}
-      isOpening={readyMadeOpening === lineUp.id}
       name={translate(`readyMade.lineUps.${lineUp.id}.name`)}
-      onOpen={() => {
-        void openReadyMade({ id: lineUp.id })
-      }}
       picture={pictureOf(lineUp)}
     />
   )

@@ -1,6 +1,5 @@
 import { isShelfCard, type ShelfCard } from '@melee/core/room/shelf-cards'
 
-import { useCreateRoom } from '@/features/home/use-create-room'
 import { NotFoundPage } from '@/features/not-found/not-found-page'
 import { homePathFor, useGameParam } from '@/infrastructure/router/navigation'
 import { Link } from '@/presentation/components/link'
@@ -48,7 +47,6 @@ export const GameHomePage: React.FC = () => {
 const GameHome: React.FC<{ game: ShelfCard }> = ({ game }) => {
   const { locale } = useI18n()
   const translate = useTranslate()
-  const createRoom = useCreateRoom()
 
   return (
     <Main className='game-home-page' style={spineStyle(game)}>
@@ -59,7 +57,7 @@ const GameHome: React.FC<{ game: ShelfCard }> = ({ game }) => {
         <h1>{translate(gameTaglineKey(game))}</h1>
         <p className='pitch'>{translate(gameDescriptionKey(game))}</p>
 
-        <GameDoors createRoom={createRoom} game={game} />
+        <GameDoors game={game} />
       </section>
 
       <GameRules game={game} />

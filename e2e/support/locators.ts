@@ -10,7 +10,7 @@ export const homePage = (page: Page) => ({
   /** The blind test's row on the shelf: a press ticks it for the host's door. */
   blindTest: page.getByRole('row', { name: /^Blind test/ }),
   /** The host's door: a room on the ticked games, or with nothing chosen when none is. */
-  createRoom: page.getByRole('button', { name: /^Open a table/ }),
+  createRoom: page.getByRole('link', { name: /^Open a table/ }),
   /** Clears the shelf's ticks, which a fresh device opens on five of. */
   untickAll: page.getByRole('button', { name: 'Untick all' })
 })

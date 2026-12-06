@@ -8,6 +8,15 @@ one part.
 
 ### Features
 
+- `[Game]` **Every front door is a link, and opens in a new tab.** The
+  host's door, a game's own page, a ready-made lid, a ticket of the host's
+  own and a shared evening link to `/host/new`, which opens the table as it
+  arrives and gives its address to the console's (`/host/CODE`), so a
+  reload or a step back reaches the table opened rather than another. The
+  ready-made line-up rides in the query, an evening in the fragment as a
+  shared one does; the console's chunk is fetched while the room is asked
+  for. A refused opening says why on that page, with a second try, and the
+  home page lost its spinners and its disabled presses.
 - `[Shared]` **Every round is set as far ahead as the host likes.** The
   answer mode, its answer window and the slate's key were offered only on
   the round up next; every round of the line-up now offers them. Each entry

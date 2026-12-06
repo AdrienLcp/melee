@@ -23,17 +23,12 @@ import { apiErrorKey } from '@/presentation/i18n/translation'
 
 import './join-with-code.sass'
 
-type JoinWithCodeProps = {
-  /** Set while this page is already opening a room, which is where it is about to go. */
-  isDisabled: boolean
-}
-
 /**
  * The half of joining that is not a QR code, and shell rather than blind test:
  * a code is a room, and the room knows which game it is running. Someone told
  * four characters across the room types them here whatever is being played.
  */
-export const JoinWithCode: React.FC<JoinWithCodeProps> = ({ isDisabled }) => {
+export const JoinWithCode: React.FC = () => {
   const navigate = usePageNavigation()
   const translate = useTranslate()
   const [code, setCode] = useState('')
@@ -99,7 +94,6 @@ export const JoinWithCode: React.FC<JoinWithCodeProps> = ({ isDisabled }) => {
           autoCapitalize='characters'
           autoComplete='off'
           errorMessage={fieldErrorMessage({ error: codeError, translate })}
-          isDisabled={isDisabled}
           isInvalid={codeError !== null}
           label={translate('join.roomCode.label')}
           maxLength={ROOM_CODE_LENGTH + 2}
@@ -115,7 +109,6 @@ export const JoinWithCode: React.FC<JoinWithCodeProps> = ({ isDisabled }) => {
         />
         <Button
           icon={<ArrowIcon />}
-          isDisabled={isDisabled}
           isPending={isJoining}
           size='large'
           type='submit'

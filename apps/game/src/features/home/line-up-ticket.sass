@@ -15,15 +15,10 @@
     // leaves a socket no wider than its ticket and nothing beside it moves.
     min-width: 10rem
     position: relative
-    transition: background-color var(--transition-fast, 0s) var(--ease-out), filter var(--transition-base, 0s) var(--ease-out), opacity var(--transition-base, 0s) var(--ease-out)
-
-    // Another table is opening: the whole ticket sits back, as a lid does.
-    &:has(> .open[data-disabled])
-      filter: saturate(0.25)
-      opacity: 0.5
+    transition: background-color var(--transition-fast, 0s) var(--ease-out)
 
     @media (hover: hover) and (pointer: fine)
-      &:has(.open[data-hovered]:not([data-disabled]))
+      &:has(.open[data-hovered])
         background: var(--card-tint)
 
     .token
@@ -41,11 +36,8 @@
       width: var(--target)
       -webkit-tap-highlight-color: transparent
 
-      &[data-hovered]:not([data-disabled])
+      &[data-hovered]
         background: var(--card-tint)
-
-      &[data-disabled]
-        cursor: not-allowed
 
     .keep > svg
       fill: transparent
@@ -78,13 +70,8 @@
       min-width: 0
       padding: 0 var(--space-2xs)
       text-align: start
+      text-decoration: none
       -webkit-tap-highlight-color: transparent
-
-      &:is([aria-busy='true'] *)
-        cursor: progress
-
-      &[data-disabled]
-        cursor: not-allowed
 
     .name
       @include typography.lid-name
@@ -103,28 +90,6 @@
       flex: none
       font-size: var(--text-2xs)
       white-space: nowrap
-
-    // The spinner's place, folded at no width until the ticket's table opens.
-    // Folded, it still lies over the cross beside it: never the pointer's, or
-    // a press on the cross's left half opens the table instead.
-    .busy
-      display: grid
-      flex: none
-      margin-inline-end: calc(var(--space-xs) * -1 - 1.1rem)
-      opacity: 0
-      pointer-events: none
-      transition: margin var(--transition-base, 0s) var(--ease-in) calc(var(--transition-base, 0s) * 0.5), opacity var(--transition-base, 0s) var(--ease-in)
-      width: 1.1rem
-
-      > .spinner
-        height: 1.1rem
-        margin: 0
-        width: 1.1rem
-
-    &[data-opening] .busy
-      margin-inline-end: 0
-      opacity: 1
-      transition: margin var(--transition-base, 0s) var(--ease-out), opacity var(--transition-base, 0s) var(--ease-out) calc(var(--transition-base, 0s) * 0.5)
 
     // Cut into the ticket's own paper rather than set beside it, so the socket
     // takes exactly the ticket's room; putting it back plays the fade the

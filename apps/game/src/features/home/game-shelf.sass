@@ -88,9 +88,6 @@
       outline: 0
       -webkit-tap-highlight-color: transparent
 
-      &:is(.shelf-row[data-disabled] *)
-        cursor: not-allowed
-
       &[data-has-rules]
         grid-template-columns: minmax(0, 1fr) 3.5rem
 
@@ -184,10 +181,6 @@
         background: var(--socket)
         box-shadow: var(--shadow-recess)
         color: var(--socket-ink)
-
-      &:is(.shelf-row[data-disabled] *)
-        filter: saturate(0.25)
-        opacity: 0.5
 
     .spine-rules
       @include piece.piece(var(--radius-s), $nubs: false)

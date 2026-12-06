@@ -57,6 +57,23 @@
   @include -changes
   white-space: nowrap
 
+  // The glyph after the label, a button's or a link's, in a box a button's
+  // pending spinner takes over at the same size.
+  > .control-icon
+    align-items: center
+    display: inline-flex
+    flex: none
+    height: 1.25em
+    justify-content: center
+    width: 1.25em
+
+    > svg
+      transition: translate var(--transition-fast, 0s) var(--ease-out)
+
+  @media (hover: hover) and (pointer: fine)
+    &[data-hovered] > .control-icon > svg
+      translate: var(--space-2xs) 0
+
   &.small
     font-size: var(--text-s)
     gap: var(--space-2xs)

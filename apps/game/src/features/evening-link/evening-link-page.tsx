@@ -6,16 +6,17 @@ import {
 } from '@melee/core/room/recent-tables'
 import { isSameName, type SavedEvening } from '@melee/core/room/saved-evening'
 
-import { useCreateRoom } from '@/features/home/use-create-room'
 import { useLineUpFace, useRoundsText } from '@/features/home/use-line-up-face'
 import { useSavedEvenings } from '@/features/host/use-saved-evenings'
-import { homePathFor } from '@/infrastructure/router/navigation'
-import { Button } from '@/presentation/components/button'
+import {
+  homePathFor,
+  newTablePathFor,
+  useLocationHash
+} from '@/infrastructure/router/navigation'
 import { DeckNote } from '@/presentation/components/deck-note'
 import { ArrowIcon, GameIcon, StarIcon } from '@/presentation/components/icons'
 import { Link } from '@/presentation/components/link'
 import { Main } from '@/presentation/components/main'
-import { RefusalNote } from '@/presentation/components/refusal-note'
 import { ToggleButton } from '@/presentation/components/toggle-button'
 import { DocumentTitle } from '@/presentation/head/document-title'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -24,15 +25,12 @@ import { useCarriedEvening } from './use-carried-evening'
 
 import './evening-link-page.sass'
 
-/** The one line-up this page can open, so its press alone shows the spinner. */
-const SHARED_LINE_UP_KEY = 'shared'
-
 /**
  * Where a line-up shared as a link lands — written by a host on another
  * machine, or by an assistant through `/mcp`. It lays the line-up out as the
- * lid it becomes on the home page, opens a table on it, and keeps it among the
- * host's own. It opens nothing by itself: the table is opened by the press,
- * through the same door as every lid.
+ * lid it becomes on the home page, links to a table opened on it, and keeps it
+ * among the host's own. It opens nothing by itself: the table is opened by the
+ * link, through the same new-table page as every lid.
  */
 export const EveningLinkPage: React.FC = () => {
   const carried = useCarriedEvening()
@@ -50,7 +48,7 @@ const SharedLineUp: React.FC<{ evening: SavedEvening }> = ({ evening }) => {
   const face = useLineUpFace()
   const roundsText = useRoundsText()
   const saved = useSavedEvenings()
-  const { lineUpOpening, openLineUp, refusal } = useCreateRoom()
+  const hash = useLocationHash()
   const isSaved = saved.evenings.some(
     (kept) =>
       isSameName(kept.name, evening.name) &&
@@ -95,17 +93,17 @@ const SharedLineUp: React.FC<{ evening: SavedEvening }> = ({ evening }) => {
       </article>
 
       <div className='presses'>
-        <Button
+        <Link
+          href={newTablePathFor({
+            door: 'lineUp',
+            eveningFragment: hash.slice(1)
+          })}
           icon={<ArrowIcon />}
-          isPending={lineUpOpening === SHARED_LINE_UP_KEY}
-          onPress={() => {
-            void openLineUp({ evening, key: SHARED_LINE_UP_KEY })
-          }}
           size='large'
           variant='filled'
         >
           {translate('eveningLink.open')}
-        </Button>
+        </Link>
         <ToggleButton
           aria-label={translate('home.saveLineUp', { name: evening.name })}
           className='save'
@@ -133,8 +131,6 @@ const SharedLineUp: React.FC<{ evening: SavedEvening }> = ({ evening }) => {
       <p aria-hidden={!isSaved} className='saved-where' data-shown={isSaved}>
         {translate('eveningLink.savedWhere')}
       </p>
-
-      <RefusalNote message={refusal === null ? null : translate(refusal)} />
     </>
   )
 }

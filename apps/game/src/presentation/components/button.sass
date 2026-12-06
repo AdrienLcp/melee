@@ -11,26 +11,11 @@
       margin: auto
       position: absolute
 
-    // The glyph's box, held whichever of the two is in it.
-    > .control-icon
-      align-items: center
-      display: inline-flex
-      flex: none
-      height: 1.25em
-      justify-content: center
-      width: 1.25em
-
-      > svg
-        transition: translate var(--transition-fast, 0s) var(--ease-out)
-
-      > .spinner
-        height: 1em
-        margin: 0
-        width: 1em
+    // The glyph's box holds the spinner at the glyph's size.
+    > .control-icon > .spinner
+      height: 1em
+      margin: 0
+      width: 1em
 
     &[data-pending]:has(> .control-icon)
       color: var(--on-control)
-
-    @media (hover: hover) and (pointer: fine)
-      &[data-hovered] > .control-icon > svg
-        translate: var(--space-2xs) 0

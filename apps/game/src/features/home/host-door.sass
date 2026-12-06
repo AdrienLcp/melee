@@ -17,8 +17,6 @@ $door-at-start: 60rem
     .door-band
       background: var(--board)
       border-block-start: var(--stroke-thin) solid transparent
-      --refusal-note-gap: var(--space-xs)
-
       align-items: stretch
       display: flex
       flex-direction: column
@@ -29,7 +27,7 @@ $door-at-start: 60rem
       @media (width >= $door-at-start)
         align-items: flex-start
 
-        > .button
+        > .link
           min-width: 18rem
 
     // Ruled off and lifted only while it floats over the spines; at rest at
@@ -46,6 +44,6 @@ $door-at-start: 60rem
     // Printed on the board, no lid under it: a door is the piece itself.
     // A label that cannot fit on one line at 200 % text wraps rather than
     // running out of the piece.
-    .door-band > .button
+    .door-band > .link
       text-wrap: balance
       white-space: normal

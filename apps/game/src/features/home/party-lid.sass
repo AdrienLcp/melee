@@ -24,7 +24,8 @@
     overflow: hidden
     padding: var(--space-m)
     text-align: start
-    transition: transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out), filter var(--transition-base, 0s) var(--ease-out), opacity var(--transition-base, 0s) var(--ease-out)
+    text-decoration: none
+    transition: transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out)
     width: 100%
     -webkit-tap-highlight-color: transparent
 
@@ -51,14 +52,6 @@
 
     &[data-party='trial']
       --party: var(--party-trial)
-
-    &:is([aria-busy='true'] *)
-      cursor: progress
-
-    &[data-disabled]
-      cursor: not-allowed
-      filter: saturate(0.25)
-      opacity: 0.5
 
     // The pill keeps to the lid's foot whatever its name and caption take,
     // so a rack of lids reads its presses on one line.
@@ -97,29 +90,10 @@
       margin-block-start: var(--space-s)
       padding: var(--space-2xs) var(--space-s)
 
-    // The arrow and the spinner share one place, and the opening lid fades
-    // one into the other.
-    .go-mark
-      display: grid
+    .go > svg
       height: 1.1em
+      transition: translate var(--transition-fast, 0s) var(--ease-out)
       width: 1.1em
-
-      > *
-        grid-area: 1 / 1
-        height: 100%
-        margin: 0
-        transition: opacity var(--transition-base, 0s) var(--ease-out), translate var(--transition-fast, 0s) var(--ease-out)
-        width: 100%
-
-      > .spinner
-        opacity: 0
-
-    &[data-opening] .go-mark
-      > svg
-        opacity: 0
-
-      > .spinner
-        opacity: 1
 
     .party-motif
       color: var(--party-ink)
@@ -139,8 +113,8 @@
         stroke: currentColor
 
     @media (hover: hover) and (pointer: fine)
-      &[data-hovered]:not([data-disabled])
-        .go-mark > svg
+      &[data-hovered]
+        .go > svg
           translate: var(--space-2xs) 0
 
         .party-motif

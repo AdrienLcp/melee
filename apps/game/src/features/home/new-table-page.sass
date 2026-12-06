@@ -1,0 +1,18 @@
+// Side-effect module: the component's rules, in the components layer.
+
+@use '../../presentation/styles/fold'
+@use '../../presentation/styles/layout'
+
+@layer components
+  // Held while its table opens, the refusal and the second try folding in
+  // under the loader when the room service says no.
+  .new-table-page
+    @include layout.screen
+
+    --refusal-note-gap: var(--space-s)
+    align-items: center
+    gap: var(--space-s)
+    justify-content: center
+
+    > .fold
+      @include fold.opens-in-column

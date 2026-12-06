@@ -1,7 +1,5 @@
 import { JoinWithCode } from '@/features/join/join-with-code'
 import { Main } from '@/presentation/components/main'
-import { RefusalNote } from '@/presentation/components/refusal-note'
-import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { PAGE_HEADS } from '@/presentation/head/document-head'
 import { DocumentTitle } from '@/presentation/head/document-title'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -11,7 +9,6 @@ import { HostDoor } from './host-door'
 import { OwnLineUps } from './own-line-ups'
 import { ReadyMadeRow } from './ready-made-row'
 import { ResumeTable } from './resume-table'
-import { useCreateRoom } from './use-create-room'
 import { useShelfTicks } from './use-shelf-ticks'
 
 import './home-page.sass'
@@ -32,7 +29,6 @@ import './home-page.sass'
 export const HomePage: React.FC = () => {
   const { locale } = useI18n()
   const translate = useTranslate()
-  const createRoom = useCreateRoom()
   const ticks = useShelfTicks()
 
   return (
@@ -47,38 +43,19 @@ export const HomePage: React.FC = () => {
               .
             </span>
           </h1>
-          <ResumeTable isDisabled={createRoom.isOpeningAny} />
+          <ResumeTable />
         </div>
         <div className='join-box'>
-          <JoinWithCode isDisabled={createRoom.isOpeningAny} />
+          <JoinWithCode />
         </div>
       </header>
 
-      <div aria-busy={createRoom.isOpeningAny} className='line-up-rows'>
-        <OwnLineUps createRoom={createRoom} />
-        <ReadyMadeRow createRoom={createRoom} />
-        <RefusalNote
-          message={
-            createRoom.refusal !== null &&
-            (createRoom.refusedDoor === 'lineUp' ||
-              createRoom.refusedDoor === 'readyMade')
-              ? translate(createRoom.refusal)
-              : null
-          }
-        />
+      <div className='line-up-rows'>
+        <OwnLineUps />
+        <ReadyMadeRow />
       </div>
 
-      <GameShelf
-        door={<HostDoor createRoom={createRoom} ticked={ticks.ticked} />}
-        isDisabled={createRoom.isOpeningAny}
-        ticks={ticks}
-      />
-
-      <VisuallyHidden>
-        <p role='status'>
-          {createRoom.isOpeningAny ? translate('home.opening') : ''}
-        </p>
-      </VisuallyHidden>
+      <GameShelf door={<HostDoor ticked={ticks.ticked} />} ticks={ticks} />
     </Main>
   )
 }
