@@ -48,6 +48,9 @@
       border: var(--stroke-thin) solid var(--ink-muted)
       border-radius: var(--radius-full)
       display: inline-flex
+      // A label wrapping onto two lines would squeeze it, and the thumb's
+      // travel is computed from the full width.
+      flex-shrink: 0
       height: 1.75rem
       padding: var(--switch-inset)
       transition: background var(--transition-fast, 0s), border-color var(--transition-fast, 0s)

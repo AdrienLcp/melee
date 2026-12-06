@@ -405,6 +405,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A switch beside a two-line label keeps its thumb on the track.**
+  The track shrank in the row while the thumb still travelled its full width,
+  so _Cet appareil est le mien_ in the admin rail drew it past the edge once on.
+
 - `[Shared]` **Plus ou moins for children stops dealing the same pair every
   evening.** The table's own country was preferred on both sides of a pair, so
   two French rows found each other first: Eiffel against Montparnasse was one
