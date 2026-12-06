@@ -259,6 +259,8 @@ export const EN_DICTIONARY = defineDictionary({
         tip: 'Rounds started then dropped before their reveal: the table changed game, closed or emptied.'
       },
       length: {
+        hours: '{h:number} h {m} min',
+        hoursFlat: '{h:number} h',
         label: 'Table length',
         minutes: '{n:number} min',
         tip: 'Median time between a table opening and closing.'

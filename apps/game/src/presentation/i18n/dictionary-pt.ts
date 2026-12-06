@@ -293,6 +293,8 @@ const PORTUGUESE = defineDictionary({
         tip: 'Rondas começadas e abandonadas antes da revelação: a mesa mudou de jogo, fechou ou esvaziou.'
       },
       length: {
+        hours: '{h:number} h {m}',
+        hoursFlat: '{h:number} h',
         label: 'Duração de uma mesa',
         minutes: '{n:number} min',
         tip: 'Duração mediana entre a abertura e o fecho de uma mesa.'

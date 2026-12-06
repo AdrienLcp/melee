@@ -132,20 +132,12 @@ const Statement: React.FC<{ format: AdminFormat; reading: StatsReading }> = ({
         tip={translate('admin.statement.length.tip')}
       >
         <span className='figure'>
-          {medianMinutes === null
-            ? '—'
-            : translate('admin.statement.length.minutes', {
-                n: Math.round(medianMinutes)
-              })}
+          {medianMinutes === null ? '—' : format.length(medianMinutes)}
         </span>
         {medianMinutes !== null && minutesBefore !== null && (
           <>
             <Delta before={minutesBefore} now={medianMinutes} />
-            {before(
-              translate('admin.statement.length.minutes', {
-                n: Math.round(minutesBefore)
-              })
-            )}
+            {before(format.length(minutesBefore))}
           </>
         )}
       </StatementCell>

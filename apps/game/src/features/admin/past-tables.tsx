@@ -70,11 +70,7 @@ export const PastTables: React.FC<{ stats: AdminStatsResponse }> = ({
             {shown.map((table) => (
               <tr key={`${table.closedAt}-${table.rounds}-${table.peakSeats}`}>
                 <th scope='row'>{format.moment(table.closedAt)}</th>
-                <td className='num'>
-                  {translate('admin.statement.length.minutes', {
-                    n: Math.round(table.minutes)
-                  })}
-                </td>
+                <td className='num'>{format.length(table.minutes)}</td>
                 <td className='num wide-only'>{table.rounds}</td>
                 <td className='num'>{table.peakSeats}</td>
                 <td className='num wide-only'>

@@ -256,6 +256,8 @@ export const FR_DICTIONARY = defineDictionary({
         tip: 'Manches commencées puis abandonnées avant leur révélation : la table a changé de jeu, fermé ou s’est vidée.'
       },
       length: {
+        hours: '{h:number} h {m}',
+        hoursFlat: '{h:number} h',
         label: 'Durée d’une table',
         minutes: '{n:number} min',
         tip: 'Durée médiane entre l’ouverture et la fermeture d’une table.'

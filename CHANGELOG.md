@@ -799,6 +799,8 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The admin writes a table's length in hours past the hour.**
+  _1 h 16_ rather than _76 min_, in the statement and the closed tables.
 - `[Server]` **The admin names an open table by its evening.** A room
   playing a ready-made evening reads as _Mêlée générale_, a line-up of
   several games as _Soirée de 6 jeux_ with the game on now beside it, a lone

@@ -40,6 +40,21 @@ export const useAdminFormat = () => {
 
       return kind.success ? translate(gameNameKey(kind.data)) : game
     },
+    /** A table's length: minutes under the hour, then `1 h 16`. */
+    length: (minutes: number) => {
+      const { h, m } = hoursAndMinutesOf(minutes)
+
+      if (h === 0) {
+        return translate('admin.statement.length.minutes', { n: m })
+      }
+
+      return m === 0
+        ? translate('admin.statement.length.hoursFlat', { h })
+        : translate('admin.statement.length.hours', {
+            h,
+            m: String(m).padStart(2, '0')
+          })
+    },
     moment: (at: number) => moment.format(at),
     month: (at: number) => month.format(at),
     share: (part: number, whole: number) =>
@@ -50,6 +65,15 @@ export const useAdminFormat = () => {
 }
 
 export type AdminFormat = ReturnType<typeof useAdminFormat>
+
+/** A length in minutes, rounded to the minute and split at the hour. */
+export const hoursAndMinutesOf = (
+  minutes: number
+): { h: number; m: number } => {
+  const rounded = Math.round(minutes)
+
+  return { h: Math.floor(rounded / 60), m: rounded % 60 }
+}
 
 /** The gap to the period before, in whole percent; `null` with nothing to set it against. */
 export const deltaOf = (now: number, before: number): number | null =>
