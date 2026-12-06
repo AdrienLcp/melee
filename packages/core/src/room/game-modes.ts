@@ -117,17 +117,18 @@ export const modeOfferedBy = ({
  * it, so an entry naming a mode its own game does not offer is corrected rather
  * than served.
  *
- * Both games that serve their own content open on four candidates. A quiz
- * question is a sentence with one fact missing, and a table reads it faster
- * than it types it — the shape most of the bank was written in. A blind test
- * was opened on typing until a table played it over lunch: a clip leaves no
- * time to type an artist on a phone, and the room it was played in asked for
- * the four.
+ * A quiz opens on four candidates: its question is a sentence with one fact
+ * missing, and a table reads it faster than it types it — the shape most of
+ * the bank was written in. A blind test was opened on typing until a table
+ * played it over lunch: a clip leaves no time to type an artist on a phone,
+ * and the room asked for the four. It opens on `staked` since 2026-12-06,
+ * Adrien's call: each seat picks two candidates, four or typing, so the one
+ * who knows the track is paid for knowing it.
  */
 const DEFAULT_ANSWER_MODE: Record<GameKind, AnswerMode> = {
   atlas: 'point',
   blacksquare: 'typed',
-  blindtest: 'choice',
+  blindtest: 'staked',
   buzzer: 'buzzer',
   challenge: 'buzzer',
   estimate: 'number',

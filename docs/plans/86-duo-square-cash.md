@@ -6,8 +6,14 @@ lands without its screens.
 
 What the session decided and found, against the plan below:
 
-- **The words**: _Two · Four · Blind_ and _Dois · Quatro · Às cegas_, the
-  mode _Two, four or blind_ and _Dois, quatro ou às cegas_.
+- **The words** (settled with Adrien on 2026-12-06): the mode is _Au choix_ /
+  _Your call_ / _À escolha_, and its three presses carry the names of the
+  modes they play — _Deux propositions · Quatre propositions · On tape_,
+  _Two choices · Four choices · Type it_, _Duas opções · Quatro opções ·
+  Escrever_ — so the list of modes never repeats a word and a press says
+  what it plays. _Cash_ could not name `typed`: a typed blind test allows
+  as many guesses as the clip, and _cash_ is one shot. The blind test opens
+  on this mode since the same day.
 - **The mark**: `StakeMark`, the choice tiles' own shapes — two for the duo,
   four for the square — and an empty field for cash, on the pawn's foot and
   before the figure on a row.
@@ -184,11 +190,7 @@ pawn are new pieces.
 ## Left to the session
 
 - **The English and Portuguese words.** _Duo, carré, cash_ is a French
-  television format and reads as nothing elsewhere. Opening guess: _Two ·
-  Four · Blind_, _Dois · Quatro · Às cegas_. The French followed on
-  2026-12-06: _Deux · Quatre · Sans aide_, so no mode borrows a
-  television show's words and _Quatre_ reads as the four candidates the
-  `choice` mode is named after.
+  television format and reads as nothing elsewhere. Settled above, under _The words_.
 - **How a stake is drawn** on the wall's pawns and the reveal's rows at 24
   seats: a mark, never a word a row.
 

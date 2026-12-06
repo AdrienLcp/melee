@@ -61,7 +61,7 @@ describe('roomSettingsFor', () => {
     )
     expect(
       roomSettingsFor({ games: ['blindtest'], locale: 'fr' }).mode
-    ).toEqual(DEFAULT_MODE_SETTINGS.choice)
+    ).toEqual(DEFAULT_MODE_SETTINGS.staked)
     expect(
       roomSettingsFor({ games: ['matchsticks'], locale: 'fr' }).mode
     ).toEqual(DEFAULT_MODE_SETTINGS.move)
@@ -128,7 +128,7 @@ describe('roomSettingsFor', () => {
     expect(settings.autoAdvanceMs).toBeNull()
     expect(settings.teams).toEqual({ kind: 'off' })
     expect(settings.board).toEqual({ kind: 'points' })
-    expect(settings.mode).toEqual(DEFAULT_MODE_SETTINGS.choice)
+    expect(settings.mode).toEqual(DEFAULT_MODE_SETTINGS.staked)
   })
 
   it('[room-settings] opens a line-up on a count the setup strip offers', () => {
@@ -179,7 +179,7 @@ describe('movedToGame', () => {
       settings: onTheBuzzer
     })
 
-    expect(moved.mode).toEqual(DEFAULT_MODE_SETTINGS.choice)
+    expect(moved.mode).toEqual(DEFAULT_MODE_SETTINGS.staked)
     expect(moved.roundCount).toBe(10)
     expect(moved.game?.kind).toBe('blindtest')
   })

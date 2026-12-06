@@ -83,6 +83,8 @@
 
         // Read from across the room, like the card above it.
         .hint
+          @include typography.description
+
           font-size: clamp(var(--text-s), 3cqmin, 2rem)
 
       // An upright room screen: the whole width in the world's own
@@ -135,6 +137,8 @@
             grid-area: map
 
           .hint
+            @include typography.description
+
             grid-area: hint
 
         > .answered-pawns

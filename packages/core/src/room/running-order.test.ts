@@ -255,7 +255,7 @@ describe('rewoundToFirstRow', () => {
     })
 
     expect(rewound.game).toEqual(DEFAULT_GAME_SETTINGS.blindtest)
-    expect(rewound.mode).toEqual(DEFAULT_MODE_SETTINGS.choice)
+    expect(rewound.mode).toEqual(DEFAULT_MODE_SETTINGS.staked)
   })
 
   it('[running-order] replays on the first game’s own mode even when the last one offered another', () => {
@@ -264,7 +264,7 @@ describe('rewoundToFirstRow', () => {
       mode: DEFAULT_MODE_SETTINGS.typed
     })
 
-    expect(rewound.mode).toEqual(DEFAULT_MODE_SETTINGS.choice)
+    expect(rewound.mode).toEqual(DEFAULT_MODE_SETTINGS.staked)
   })
 
   it('[running-order] keeps the mode of an entry replayed on the row it was just played on', () => {
@@ -303,7 +303,7 @@ describe('withNextEntryDealt', () => {
     })
 
     expect(dealt.game).toEqual(DEFAULT_GAME_SETTINGS.blindtest)
-    expect(dealt.mode).toEqual(DEFAULT_MODE_SETTINGS.choice)
+    expect(dealt.mode).toEqual(DEFAULT_MODE_SETTINGS.staked)
   })
 })
 

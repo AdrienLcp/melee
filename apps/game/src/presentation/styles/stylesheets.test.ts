@@ -19,6 +19,54 @@ const SOURCES = globSync('**/*.{sass,css,ts,tsx}', { cwd: SOURCE_ROOT }).map(
   (path) => readFileSync(join(SOURCE_ROOT, path), 'utf8')
 )
 const TEXT_VOICE_SOURCES = ['_typography.sass', '_text-box.sass']
+const DESCRIPTION_SELECTOR =
+  /^(\s*)&?(\.(?:[a-z-]+-)?(?:hint|description|blurb|tagline|pitch|caption)|\.react-aria-Text\[slot='description'\])\s*$/
+
+/**
+ * The description selectors of `stylesheet` — a class named for the lines
+ * under a title — none of whose blocks takes `typography.description`.
+ */
+const selectorsMissingDescription = (stylesheet: string): string[] => {
+  const lines = stylesheet.split('\n')
+  const blocks = lines.flatMap((line, at) => {
+    const match = DESCRIPTION_SELECTOR.exec(line)
+
+    if (match === null) {
+      return []
+    }
+
+    const indent = match[1]?.length ?? 0
+    const following = lines.slice(at + 1)
+    const end = following.findIndex(
+      (next) =>
+        next.trim() !== '' && next.length - next.trimStart().length <= indent
+    )
+    const block = end === -1 ? following : following.slice(0, end)
+
+    return [
+      {
+        isDescribed: block.some((next) =>
+          next.includes('typography.description')
+        ),
+        selector: match[2] ?? line.trim()
+      }
+    ]
+  })
+  const described = new Set(
+    blocks
+      .filter(({ isDescribed }) => isDescribed)
+      .map(({ selector }) => selector)
+  )
+
+  return [
+    ...new Set(
+      blocks
+        .map(({ selector }) => selector)
+        .filter((selector) => !described.has(selector))
+    )
+  ]
+}
+
 const WEB_FONTS = webFontFamilies(
   STYLESHEETS.map((path) => readFileSync(join(SOURCE_ROOT, path), 'utf8'))
 )
@@ -34,6 +82,13 @@ describe.each(STYLESHEETS)('%s', (path) => {
     '[type] takes its text voice from the typography mixins',
     () => {
       expect(findTypeLiterals(stylesheet)).toEqual([])
+    }
+  )
+
+  it.skipIf(path.endsWith('_typography.sass'))(
+    '[type] sets every description under a title through typography.description',
+    () => {
+      expect(selectorsMissingDescription(stylesheet)).toEqual([])
     }
   )
 

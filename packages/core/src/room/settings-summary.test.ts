@@ -13,7 +13,7 @@ describe('settingsSummary', () => {
     expect(settingsSummary(blindtest)).toEqual([
       { game: 'blindtest', kind: 'game' },
       { kind: 'source', source: EVERY_STRAND },
-      { kind: 'answerMode', mode: 'choice' },
+      { kind: 'answerMode', mode: 'staked' },
       { count: 10, kind: 'roundCount' }
     ])
   })

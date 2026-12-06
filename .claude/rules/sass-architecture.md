@@ -203,6 +203,15 @@ variation becomes a new mixin named for its role, never a declaration beside the
 include. Why the registers are sized as they are, and what they were measured
 on, is in `apps/game/DESIGN.md`.
 
+**The lines under a title take `typography.description`**, after any size or
+voice mixin: leading 1.25 and a quarter em above, so the gap to the title is
+always wider than the gap between its own lines. Body's 1.45, inherited by a
+short text, read as one paragraph cut under the wrong line — Adrien raised it
+about ten times. A class named `.description`, `.hint`, `.blurb`, `.tagline`,
+`.pitch` or `.caption` (or `-hint`, `-description`…) is held to it by
+`stylesheets.test.ts`; a class with that suffix that is not a description —
+an icon — takes another name (`sliding-board`'s `.exit-arrow`).
+
 ## Colours come in two palettes
 
 Every colour token in `_tokens.sass` is one `light-dark()` — or a single value

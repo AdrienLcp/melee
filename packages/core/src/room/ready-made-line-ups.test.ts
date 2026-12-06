@@ -231,7 +231,7 @@ describe.each(LOCALES)('the grand mix in %s', (locale) => {
     }
   })
 
-  it('[ready-made] answers every blind test on four candidates, even left on typing', () => {
+  it('[ready-made] answers every blind test on its own staked mode, even left on typing', () => {
     const played = playedEntries({
       lineUp: grandMix,
       locale,
@@ -240,7 +240,7 @@ describe.each(LOCALES)('the grand mix in %s', (locale) => {
 
     expect(played.length).toBeGreaterThan(0)
     expect(new Set(played.map(({ mode }) => mode.kind))).toEqual(
-      new Set(['choice'])
+      new Set(['staked'])
     )
   })
 
@@ -463,6 +463,15 @@ describe.each(LOCALES)('the family evening in %s', (locale) => {
     lineUp: family,
     locale,
     preferences: leftEveryGameOn({ locale, mode: 'buzzer' })
+  })
+
+  it('[ready-made] runs on the table’s ready over a console that kept the presses', () => {
+    const settings = withReadyMadeRoom({
+      lineUp: family,
+      settings: { ...DEFAULT_ROOM_SETTINGS, hostOpensNextRound: true }
+    })
+
+    expect(settings.hostOpensNextRound).toBe(false)
   })
 
   it('[ready-made] pays the answer alone, in a room that deals nothing for adults', () => {

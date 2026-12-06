@@ -150,12 +150,12 @@ test('[e2e] two players stake differently on the same clip, and each answers in 
   // No candidate reaches a seat before it stakes: the duo's two are the
   // first it ever holds.
   await expect(zoe.tiles).toHaveCount(0)
-  await zoe.stake('Two').click()
+  await zoe.stake('Two choices').click()
   await expect(zoe.tiles).toHaveCount(2)
   await zoe.tiles.first().click()
 
-  // Blind is one line, sent once: the field closes behind it.
-  await max.stake('Blind').click()
+  // Typed is one line, sent once: the field closes behind it.
+  await max.stake('Type it').click()
   await max.answerGuess.fill('a wild guess')
   await max.sendAnswer.click()
   await expect(max.answerGuess).toHaveCount(0)

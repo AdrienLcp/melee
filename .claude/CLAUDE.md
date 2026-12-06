@@ -294,8 +294,9 @@ are the reasons.
   plays every other round, because a round played by one team makes
   spectators of the rest
 - **Answer mode** — `typed` (one field), `choice` (four candidates, what the
-  blind test and the quiz open on), `staked` (_Deux, quatre ou sans aide_, theirs
-  alone: each seat takes two candidates, four or none, once, and a right
+  quiz opens on), `staked` (_Au choix_, what the blind test opens on, theirs
+  alone: each seat takes two candidates, four or types, once — each press
+  named as the mode it plays — and a right
   answer pays 40, 60 or 100 — the seat prices its own answer, the ceiling
   unmoved) or `buzzer` (one player, judged by the host); a game with an answer of its own shape takes a mode of its own —
   `point` on the map, `order` on the timeline, `move` for a matchstick, and

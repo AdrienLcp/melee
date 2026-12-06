@@ -166,9 +166,14 @@
   font-weight: 700
   line-height: 1.3
 
-/// A short description printed under a name.
-@mixin blurb
+/// The lines under a title: a setting's reason, a card's pitch, a field's
+/// hint. Set at 1.25, with as much again above its first line, so the gap to
+/// the title it explains is never narrower than the gap between its own lines:
+/// body's 1.45, inherited, read as a paragraph cut under the wrong line.
+/// Include it after any size or voice mixin, whose leading it replaces.
+@mixin description
   line-height: 1.25
+  margin-block-start: 0.25em
 
 /// The question on its card, in the read face whatever surrounds it. The host's
 /// stage sets it a hair tighter, against four tiles sharing its height.

@@ -512,7 +512,7 @@ describe('replayedSettings', () => {
       settings: endedOnAPawn
     })
 
-    expect(replayed.mode).toEqual(DEFAULT_MODE_SETTINGS.choice)
+    expect(replayed.mode).toEqual(DEFAULT_MODE_SETTINGS.staked)
   })
 
   it('[host-preferences] leaves one game played again on the mode it was played on', () => {

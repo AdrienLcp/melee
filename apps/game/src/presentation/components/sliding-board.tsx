@@ -222,8 +222,8 @@ export const SlidingBoard: React.FC<SlidingBoardProps> = ({
                 <span className='grain' />
               )}
             </span>
-            <ChevronRightIcon className='hint' data-end='start' />
-            <ChevronRightIcon className='hint' data-end='end' />
+            <ChevronRightIcon className='exit-arrow' data-end='start' />
+            <ChevronRightIcon className='exit-arrow' data-end='end' />
           </div>
         ))}
       </div>

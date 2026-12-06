@@ -1,4 +1,5 @@
 @use '../styles/piece'
+@use '../styles/typography'
 
 @layer components
   .hand-over-door
@@ -23,5 +24,7 @@
         inline-size: 100%
 
     .hint
+      @include typography.description
+
       color: var(--ink-muted)
       font-size: var(--text-s)

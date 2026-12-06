@@ -615,14 +615,18 @@ export const withReadyMadeFiled = ({
   return { ...preferences, games }
 }
 
-/** `settings` with what `lineUp` answers of the room laid over them. */
+/**
+ * `settings` with what `lineUp` answers of the room laid over them. Every
+ * ready-made line-up runs on the table's ready: a console that once kept the
+ * presses to itself would otherwise leave nobody able to say they are back.
+ */
 export const withReadyMadeRoom = ({
   lineUp,
   settings
 }: {
   lineUp: ReadyMadeLineUp
   settings: RoomSettings
-}): RoomSettings => ({ ...settings, ...lineUp.room })
+}): RoomSettings => ({ ...settings, hostOpensNextRound: false, ...lineUp.room })
 
 /** A ready-made line-up as a saved one, under the name the dictionary gives it. */
 export const savedEveningOfReadyMade = ({

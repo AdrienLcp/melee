@@ -78,7 +78,7 @@
       cursor: pointer
       display: grid
       font-size: clamp(var(--text-s), min(7cqi, 3.6cqh), var(--text-2xl))
-      grid-template: 'mark name worth' auto 'mark hint worth' auto / auto minmax(0, 1fr) auto
+      grid-template: 'mark name worth' auto / auto minmax(0, 1fr) auto
       height: 100%
       padding: 0.45em 0.8em
       text-align: start
@@ -97,12 +97,6 @@
         @include typography.answer
 
         grid-area: name
-
-      .hint
-        @include typography.aside
-
-        font-size: var(--text-em-s)
-        grid-area: hint
 
       .worth
         @include typography.numeric
@@ -130,7 +124,7 @@
 
       .stake-press
         font-size: clamp(var(--text-s), min(2.6cqi, 5.4cqh), var(--text-xl))
-        grid-template: 'mark' auto 'name' auto 'hint' auto 'worth' 1fr / minmax(0, 1fr)
+        grid-template: 'mark' auto 'name' auto 'worth' 1fr / minmax(0, 1fr)
         justify-items: center
         row-gap: 0.25em
         text-align: center

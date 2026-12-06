@@ -424,7 +424,7 @@ pin 140 km off placed at once beat one inside placed last, so the clock now
 pays a perfect answer alone: an imperfect one keeps its nine tenths, a
 better answer is always paid more, and speed only orders the perfect ones.
 
-_Deux, quatre ou sans aide_ (`staked`, stage 86) prices the answer again, and stays
+_Au choix_ (`staked`, stage 86) prices the answer again, and stays
 inside the ruling: the room still plays one mode, and inside it **the seat**
 chooses how much help it takes, so the ratio between a duo's 40, a square's 60
 and cash's 100 prices one answer against another at one table, never one game

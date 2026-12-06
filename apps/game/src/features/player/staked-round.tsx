@@ -108,7 +108,7 @@ export const StakedRound: React.FC<StakedRoundProps> = ({
   )
 }
 
-/** The three stakes, least help first, each naming what it shows and what a right answer pays. */
+/** The three stakes, least help first, each named as the mode it plays and with what a right answer pays. */
 const StakePresses: React.FC<{
   /** A stake is taken once: the presses go dead the moment one lands and leave. */
   isSpent: boolean
@@ -136,9 +136,6 @@ const StakePresses: React.FC<{
             >
               <StakeMark isNamed={false} stake={stake} />
               <span className='name'>{translate(`round.stake.${stake}`)}</span>
-              <span className='hint'>
-                {translate(`round.stake.${stake}Hint`)}
-              </span>
               <span className='worth'>
                 {translate('round.stake.worth', {
                   points: (MOST_A_ROUND_PAYS * STAKE_SHARES[stake]) / POINT

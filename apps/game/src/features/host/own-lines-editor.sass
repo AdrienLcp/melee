@@ -21,6 +21,7 @@
     .summary,
     .hint
       @include typography.caption
+      @include typography.description
 
       color: var(--ink-muted)
 
@@ -32,6 +33,8 @@
         transition-timing-function: var(--ease-in)
 
     .hint
+      @include typography.description
+
       max-inline-size: var(--measure)
       text-wrap: pretty
 

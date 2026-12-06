@@ -639,9 +639,9 @@ export const EN_DICTIONARY = defineDictionary({
       buzzer:
         'First to buzz answers out loud. The host judges the title and the artist, 40 points each and 100 for both — a wrong answer sits you out for the rest of the round.',
       choice:
-        'Four answers over the same clip, everyone at once. The right one scores 100 points.',
+        'Four choices over the same clip, everyone at once. The right one scores 100 points.',
       staked:
-        'Everyone picks their help over the same clip: two answers, four, or none and they type. The right one scores 40, 60 or 100 points; blind, title or artist alone scores 40, in one go.',
+        'Everyone picks how they answer over the same clip: two choices, four choices, or they type it. The right one scores 40, 60 or 100 points; typed, title or artist alone scores 40, in one go.',
       typed:
         'Everyone types, over the same clip. Title or artist alone scores 40 points, and both together score 100.'
     },
@@ -1299,7 +1299,7 @@ export const EN_DICTIONARY = defineDictionary({
       size: 'Resize to scale',
       solve: 'Solve the puzzles',
       spoken: 'Team by team',
-      staked: 'Two, four or blind',
+      staked: 'Your call',
       steer: 'Steer your line',
       tap: 'Hit the lights',
       typed: 'Type it',
@@ -2959,9 +2959,9 @@ export const EN_DICTIONARY = defineDictionary({
       buzzer:
         'First to buzz answers out loud, and the host says right or wrong. 100 points for right — and a wrong answer sits you out for the rest of the round.',
       choice:
-        'Four answers, everyone at once. The right one scores 100 points.',
+        'Four choices, everyone at once. The right one scores 100 points.',
       staked:
-        'Everyone picks their help: two answers, four, or none and they type it. The right one scores 40, 60 or 100 points, in one go.',
+        'Everyone picks how they answer: two choices, four choices, or they type it. The right one scores 40, 60 or 100 points, in one go.',
       typed:
         'Everyone types their answer at once. The right one scores 100 points.'
     },
@@ -3168,14 +3168,11 @@ export const EN_DICTIONARY = defineDictionary({
     speedRule:
       'On the clock, a perfect answer keeps 90 points and giving it early adds up to 10 more.',
     stake: {
-      cash: 'Blind',
-      cashHint: 'Type it, no help',
-      duo: 'Two',
-      duoHint: 'Two answers',
+      cash: 'Type it',
+      duo: 'Two choices',
       label: 'How much help?',
       oneTry: 'One go: put everything you know in the line.',
-      square: 'Four',
-      squareHint: 'Four answers',
+      square: 'Four choices',
       worth: '{points:number} pts'
     },
     /**

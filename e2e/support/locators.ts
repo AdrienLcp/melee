@@ -80,7 +80,7 @@ export const hostConsole = (page: Page) => ({
       .getByRole('listitem')
       .filter({ hasText: nickname }),
   /** The staked journey's pick, found the same way as `buzzerMode`. */
-  stakedMode: page.getByText('Two, four or blind', { exact: true }),
+  stakedMode: page.getByText('Your call', { exact: true }),
   /** The board under the reveal — beside a wall, the players' column ranks them instead. */
   standings: page.getByRole('region', { name: 'Standings' }),
   startGame: page.getByRole('button', { name: 'Gather round' }),
@@ -101,8 +101,8 @@ export const playerScreen = (page: Page) => ({
   scored: (points: number) =>
     page.getByRole('paragraph').filter({ hasText: `+${points}` }),
   sendAnswer: page.getByRole('button', { name: 'Send it' }),
-  /** One of a staked round's three presses, named by its stake and then what it shows and pays. */
-  stake: (name: 'Blind' | 'Four' | 'Two') =>
+  /** One of a staked round's three presses, named by the mode it plays and then what it pays. */
+  stake: (name: 'Four choices' | 'Two choices' | 'Type it') =>
     page.getByRole('button', { name: new RegExp(`^${name} `) }),
   /** The candidates a stake bought, one tile each. */
   tiles: page.getByRole('list').locator('.answer-tile')

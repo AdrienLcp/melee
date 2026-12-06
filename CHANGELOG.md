@@ -15,10 +15,10 @@ one part.
   evenings and links), and the round opens on it whether the console or the
   server deals it. An entry nobody set still opens on what the host last
   left its game on.
-- `[Shared]` **Mêlée générale plays its quiz rounds on duo, carré, cash.**
+- `[Shared]` **Mêlée générale plays its quiz rounds on Au choix.**
   A ready-made line-up may now name the mode a game is answered in there
   (`modes`), filed over whatever the host left the game on; the grand mix
-  uses it for the quiz, its blind tests staying on four candidates.
+  uses it for the quiz, and its blind tests open on it like everywhere else.
 - `[Shared]` **Every game's content is named, in `/admin` and in the logs.**
   A round now keeps the bank rows it dealt, and the ledger writes them for
   every game — the five pairs of a Plus ou moins or the five events of a
@@ -60,15 +60,14 @@ one part.
   the picks on each decoy and how much of each bank was served. Every figure
   says what it counts on hover, focus or tap.
 
-- `[Shared]` **Duo, carré, cash: a fourth way to answer the blind test and
+- `[Shared]` **Au choix: a fourth way to answer the blind test and
   the quiz.** Each seat reads the question, then takes two candidates, four
   or none; a right answer pays 40, 60 or 100, clock included, and only a
   right cash answer takes the top step. One try whatever the stake — a blind
   test cash line banks the halves it holds. A seat is sent its stake's
   candidates alone, the duo's two the same for everyone, and the wall none
   before the reveal; each stake shows as a mark on the seat's pawn and on its
-  row of the reveal. English _Two, four or blind_, Portuguese _Dois, quatro
-  ou às cegas_. Protocol 94: `player.stake`, `round.stakes`.
+  row of the reveal. English _Your call_, Portuguese _À escolha_. Protocol 94: `player.stake`, `round.stakes`.
 
 - `[Shared]` **La ruée, Casse-tête, À l'échelle, Sillages and Paires are on
   the shelf.** Each has its card, its own page and its spine, and joins
@@ -412,6 +411,10 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **A ready-made evening always asks for Prêt.** A console that
+  once kept the next round to itself carried that onto Mêlée générale,
+  where nobody could say they were back; a ready-made line-up now lays the
+  table's ready over it.
 - `[Server]` **A phone asleep through the host closing the table is told so.**
   The room's object now keeps when its host closed it, a timestamp alone,
   for a day or until the code is dealt again, and a screen coming back to it
@@ -773,9 +776,18 @@ one part.
 
 ### Improvements
 
-- `[Game]` **The French stakes are named for what they show.** _Duo,
-  carré, cash_ becomes _Deux, quatre ou sans aide_, as English and
-  Portuguese already read, so no mode borrows a television show's words.
+- `[Game]` **The stakes take the names of the modes they play.** The mode
+  is _Au choix_ (_Your call_, _À escolha_), and its presses read _Deux
+  propositions · Quatre propositions · On tape_ with their points, the hint
+  line under each gone: one vocabulary in the mode list, the presses and
+  every description.
+- `[Shared]` **The blind test opens on _Au choix_.** Each seat picks two
+  candidates, four or typing; a game left on another mode keeps it.
+- `[Game]` **A description sits under its title, not under the line before
+  it.** Every line under a title — a setting's reason, a card's pitch, a
+  field's hint — takes one mixin, `typography.description`: leading 1.25
+  and a quarter em above, so the gap to the title is wider than its own
+  line spacing. A stylesheet test holds every description class to it.
 - `[Game]` **The quiz's language choice leaves when it decides nothing.**
   With only flags, capitals or silhouettes ticked, each screen names the
   country in its own language: the strip folds away instead of sitting
