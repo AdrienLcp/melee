@@ -1770,10 +1770,11 @@ the seated screen's chunk loading, then its snapshot — is `SeatSkeleton`: the
 chrome with the code written, the lid and the seats as sockets; the chunk's
 fallback copies the whole page as it goes (`isPageReplaced`), since the page
 leaves with it. _Play right away_ swaps the lobby for the countdown's token
-standing empty, which the first numeral is struck on. The cold load of a route
-is a page's skeleton — a heading, a panel, a press — rather than each page's
-own, which would load every room screen's rules on every page; the page's
-own skeleton takes its place through the view transition. The map waits
+standing empty, which the first numeral is struck on. The cold load of a route,
+before its chunk, draws no blocks: its shape lives in that chunk, and a
+guessed one — a heading, a panel, a press — announced blocks the page never
+had. It says _Chargement…_ in muted words after a beat, and the page's own
+skeleton takes its place through the view transition. The map waits
 under a sheen crossing its sea, and the admin's lists, stats and report
 detail under rows and sheets of their own classes (`admin-skeleton.tsx`). A
 skeleton replaced in place fades off a still copy as it unmounts

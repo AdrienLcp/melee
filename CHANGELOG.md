@@ -1123,6 +1123,12 @@ one part.
   every seat without scrolling, and a regroup moves only the rows it
   changes.
 
+### Fixes
+
+- `[Game]` **A cold load no longer draws blocks the page does not have.** Until
+  a screen's code arrives the page says _Chargement…_ after a beat; the screen's
+  own skeleton, the real one, takes over as soon as it can.
+
 ### Internal
 
 - `[Game]` Skeleton bones, their beat and `WaitingStatus` come from

@@ -18,10 +18,11 @@ export const ROUTE_FALLBACK_CLASS = 'route-fallback'
  * screen up while the next chunk arrives, so what reaches this is the player
  * who scanned the QR code and is downloading the app on a party's Wi-Fi.
  *
- * A page's skeleton rather than each page's own: the screens it stands for —
- * a console, a seat, a wall, the admin — bring their own skeleton with their
- * chunk, which takes this one's place through the view transition, and
- * drawing each here would load every room screen's rules on every page.
+ * It draws no blocks. The shape of the screen to come lives in that screen's
+ * chunk — a console, a seat, a wall and the admin each bring their own
+ * skeleton, which takes this one's place through the view transition — and a
+ * guessed shape announces blocks the page never has. So the wait is said in
+ * words, once it outlasts a beat.
  *
  * It replaces the shell for the same reason `ErrorScreen` does — the menu reads
  * a connection no page has reported yet.
@@ -31,11 +32,9 @@ export const RouteFallback: React.FC = () => {
 
   return (
     <Main className={ROUTE_FALLBACK_CLASS}>
-      <div aria-hidden='true' className='page-skeleton'>
-        <span className='bone heading' />
-        <span className='bone panel' />
-        <span className='bone press' />
-      </div>
+      <p aria-hidden='true' className='route-fallback-words'>
+        {translate('loading')}
+      </p>
       <WaitingStatus label={translate('loading')} />
     </Main>
   )
