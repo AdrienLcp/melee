@@ -272,6 +272,7 @@ describe('a table of several games', () => {
     settings: {
       ...onTheQuiz,
       board: DEFAULT_TRACK_SETTINGS,
+      endsAtFinish: false,
       roundCount: 20,
       teams: { count: 3, kind: 'drawn' }
     }
@@ -336,6 +337,22 @@ describe('a table of several games', () => {
 
     expect(restored.roundCount).toBe(evening.roundCount)
     expect(restored.autoAdvanceMs).toBe(evening.autoAdvanceMs)
+  })
+
+  it('[host-preferences] races a table to the finish for a host who left the track on it', () => {
+    const racer = rememberSettings({
+      preferences: null,
+      settings: {
+        ...onTheQuiz,
+        board: DEFAULT_TRACK_SETTINGS,
+        endsAtFinish: true,
+        roundCount: null
+      }
+    })
+
+    const restored = restoredSettings({ preferences: racer, settings: evening })
+
+    expect(restored.roundCount).toBeNull()
   })
 
   it('[host-preferences] keeps the door’s teams when the host’s would refuse a game ticked', () => {

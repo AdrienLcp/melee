@@ -53,6 +53,7 @@ import type { HostPreferences } from '@melee/core/room/host-preferences'
 import { readyMadeLineUpIds } from '@melee/core/room/ready-made-line-ups'
 import type { PlayedLineUp, RecentTable } from '@melee/core/room/recent-tables'
 import { withCurrentGameKinds } from '@melee/core/room/renamed-game-kinds'
+import { withPuzzlesOnTheMinute } from '@melee/core/room/retired-puzzles-length'
 import { withQuizSwitchAsLevel } from '@melee/core/room/retired-quiz-switch'
 import type { SavedEntry, SavedEvening } from '@melee/core/room/saved-evening'
 import { cardOfFormat } from '@melee/core/room/shelf-cards'
@@ -76,7 +77,7 @@ export const VOLUME_KEY = 'melee:volume'
 
 /** Stored JSON read under today's game ids and settings, whatever build wrote it. */
 const withCurrentStoredShape = (stored: unknown): unknown =>
-  withQuizSwitchAsLevel(withCurrentGameKinds(stored))
+  withPuzzlesOnTheMinute(withQuizSwitchAsLevel(withCurrentGameKinds(stored)))
 
 /**
  * Composed out of the protocol's own schemas rather than restated, so a setting

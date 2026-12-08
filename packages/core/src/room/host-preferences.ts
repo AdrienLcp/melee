@@ -3,6 +3,7 @@ import type { Locale } from '@melee/protocol/locale'
 import type { RoomSettings } from '@melee/protocol/room'
 import { EVERY_STRAND } from '@melee/protocol/track'
 
+import { lengthOnTrack } from '../board/track-finish'
 import { questionLanguageFor } from '../quiz/question-language'
 import { homeCountryFor } from './home-country'
 import { followedByLineUp, lineUpHolds } from './line-up'
@@ -263,9 +264,15 @@ export const restoredSettings = ({
     ? restoredTable({ preferences, remembered, settings })
     : followedByLineUp({ ...settings, ...preferences.room, ...remembered })
 
-  return lineUpHolds(restored)
-    ? restored
-    : { ...restored, teams: settings.teams }
+  const raced = {
+    ...restored,
+    roundCount: lengthOnTrack({
+      roundCount: restored.roundCount,
+      settings: restored
+    })
+  }
+
+  return lineUpHolds(raced) ? raced : { ...raced, teams: settings.teams }
 }
 
 /**

@@ -435,6 +435,17 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A host who races to the finish keeps racing to it.** A
+  ready-made evening laid twenty rounds over a track set to end at the
+  finish, so _Arrivée_ fell back to _20_ on every relaunch; it now runs to the
+  finish, and turning the track on picks _Arrivée_ too.
+- `[Game]` **Casse-tête opens on its minute for a host who played it on
+  trial.** A setup filed at the trial's three minutes reads as today's minute.
+- `[Shared]` **The grand mix deals every Casse-tête**, one entry per puzzle,
+  each named by it, where it dealt the sliding blocks alone.
+- `[Game]` **À l'échelle has an icon of its own**, where it shared the ruler
+  with _Le juste chiffre_.
+
 - `[Game]` **The cross on a home ticket removes it, wherever it is pressed.**
   The ticket's folded spinner lay over the left half of the cross, so a
   press there opened a table on the line-up instead and the ticket stayed

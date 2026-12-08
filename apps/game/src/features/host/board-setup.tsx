@@ -87,10 +87,14 @@ export const BoardSetup: React.FC<BoardSetupProps> = ({
         onChange={(length) => {
           if (length === ON_POINTS) {
             onChange({ ...settings, board: DEFAULT_BOARD_SETTINGS })
+          } else if (board.kind === 'track') {
+            changeTrack({ ...board, length })
           } else {
-            changeTrack({
-              ...(board.kind === 'track' ? board : DEFAULT_TRACK_SETTINGS),
-              length
+            onChange({
+              ...settings,
+              board: { ...DEFAULT_TRACK_SETTINGS, length },
+              endsAtFinish: true,
+              roundCount: null
             })
           }
         }}

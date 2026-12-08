@@ -15,6 +15,7 @@ import {
   DEFAULT_MATCHSTICKS_SETTINGS,
   DEFAULT_MYSTERY_WORD_SETTINGS,
   DEFAULT_PETIT_BAC_SETTINGS,
+  DEFAULT_PUZZLES_SETTINGS,
   DEFAULT_QUIZ_SETTINGS,
   DEFAULT_SWATCH_SETTINGS,
   DEFAULT_THINK_ALIKE_SETTINGS,
@@ -26,6 +27,7 @@ import {
   trialGames
 } from '@melee/protocol/game'
 import { LOCALES, type Locale } from '@melee/protocol/locale'
+import { puzzleKinds } from '@melee/protocol/puzzles'
 import {
   everyLanguageCategories,
   type QuestionCategory,
@@ -285,6 +287,10 @@ const grandMixVarietiesOf = (
     },
     { ...DEFAULT_PETIT_BAC_SETTINGS, categoryCount: 6 }
   ],
+  puzzles: puzzleKinds.map((puzzle) => ({
+    ...DEFAULT_PUZZLES_SETTINGS,
+    puzzles: [puzzle]
+  })),
   quiz: questionCategories.filter(isForEveryTable).map((category) =>
     quizOn({
       categories: [category],

@@ -11,6 +11,7 @@ import {
   RUNNING_ORDER_MAX_ROWS
 } from '@melee/protocol/room'
 
+import { lengthOnTrack } from '../board/track-finish'
 import { fittedToAloud } from './line-up'
 import { dealsHold } from './line-up-deals'
 import { modesHold } from './line-up-modes'
@@ -176,6 +177,7 @@ export const withSavedEvening = ({
     return settings
   }
 
+  const roundCount = lengthOnTrack({ roundCount: evening.roundCount, settings })
   const runningOrder = orderHolds({ lineUp, order: evening.runningOrder })
     ? evening.runningOrder.slice(0, RUNNING_ORDER_MAX_ROWS)
     : []
@@ -201,7 +203,7 @@ export const withSavedEvening = ({
       lineUp,
       lineUpDeals,
       lineUpModes,
-      roundCount: evening.roundCount,
+      roundCount,
       runningOrder
     }
   })
@@ -209,6 +211,6 @@ export const withSavedEvening = ({
   return fittedToAloud({
     locale,
     rememberedFor,
-    settings: { ...moved, ...evening.flow, roundCount: evening.roundCount }
+    settings: { ...moved, ...evening.flow, roundCount }
   })
 }

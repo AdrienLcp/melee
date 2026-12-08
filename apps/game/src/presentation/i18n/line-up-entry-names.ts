@@ -275,6 +275,13 @@ const namingOf = ({
         ? [translate(`matchsticks.goals.${goal}`)]
         : []
     }
+    case 'puzzles': {
+      const [puzzle, ...others] = entry.puzzles
+
+      return puzzle !== undefined && others.length === 0
+        ? [translate(`puzzles.kinds.${puzzle}`)]
+        : []
+    }
     case 'quiz': {
       const pick = onePick(
         subjectsOf({ categories: entry.categories, translate })
@@ -469,8 +476,14 @@ const settingsOf = ({
         LANGUAGE_NAMES[entry.language],
         secondsOf({ ms: entry.roundDurationMs, translate })
       ]
-    case 'makenumber':
     case 'puzzles':
+      return [
+        listed(
+          entry.puzzles.map((puzzle) => translate(`puzzles.kinds.${puzzle}`))
+        ),
+        secondsOf({ ms: entry.roundDurationMs, translate })
+      ]
+    case 'makenumber':
     case 'scale':
       return [secondsOf({ ms: entry.roundDurationMs, translate })]
     case 'thinkalike':

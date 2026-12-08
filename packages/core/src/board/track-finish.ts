@@ -31,3 +31,17 @@ export const racesToTheFinish = (
   settings.board.kind === 'track' &&
   settings.roundCount === null &&
   settings.endsAtFinish
+
+/**
+ * The length an evening takes over `settings`: none on a track whose finish
+ * ends it, so a table laid over a host who races to the finish — a ready-made
+ * one counts twenty — still does, and `roundCount` otherwise.
+ */
+export const lengthOnTrack = ({
+  roundCount,
+  settings
+}: {
+  roundCount: number | null
+  settings: Pick<RoomSettings, 'board' | 'endsAtFinish'>
+}): number | null =>
+  settings.board.kind === 'track' && settings.endsAtFinish ? null : roundCount

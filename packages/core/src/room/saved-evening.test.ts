@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { DEFAULT_TRACK_SETTINGS } from '@melee/protocol/board'
 import {
   DEFAULT_BLINDTEST_SETTINGS,
   DEFAULT_GAME_SETTINGS,
@@ -60,6 +61,21 @@ describe('withSavedEvening', () => {
     expect(loaded.lineUpAt).toBe(1)
     expect(loaded.game).toEqual(FILM_SCORES)
     expect(lineUpHolds(loaded)).toBe(true)
+  })
+
+  it('[saved-evening] races a counted evening to the finish on a room that races to it', () => {
+    const loaded = withSavedEvening({
+      evening: gameNight,
+      locale: 'fr',
+      rememberedFor: neverPlayed,
+      settings: {
+        ...onNothing,
+        board: DEFAULT_TRACK_SETTINGS,
+        endsAtFinish: true
+      }
+    })
+
+    expect(loaded.roundCount).toBeNull()
   })
 
   it('[saved-evening] opens an entry whose settings were lost on what its game was last left at', () => {
