@@ -7,7 +7,7 @@
     "@adrienlcp/react-router": "^0.3.0",
     "@adrienlcp/result": "^0.1.1",
     "@adrienlcp/safe-storage": "^0.1.1",
-    "@adrienlcp/styles": "^0.21.0",
+    "@adrienlcp/styles": "^0.22.0",
     "@adrienlcp/theme-preference": "^0.5.0",
     "@melee/core": "workspace:*",
     "@melee/protocol": "workspace:*",

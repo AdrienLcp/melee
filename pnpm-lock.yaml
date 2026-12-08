@@ -236,8 +236,8 @@ importers:
         specifier: ^0.1.1
         version: 0.1.1
       '@adrienlcp/styles':
-        specifier: ^0.21.0
-        version: 0.21.0(sass@1.107.1)
+        specifier: ^0.22.0
+        version: 0.22.0(sass@1.107.1)
       '@adrienlcp/theme-preference':
         specifier: ^0.5.0
         version: 0.5.0(react@19.3.1)(sass@1.107.1)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)(sass@1.107.1)(tsx@4.23.15)(yaml@2.9.1))
@@ -501,8 +501,8 @@ packages:
   '@adrienlcp/safe-storage@0.1.1':
     resolution: {integrity: sha512-zDhZcQi2OVy3EijNi0hvZG0tnM2zRAP3oZpqy7RbAqn4dozFfltzImN8CN/Ntjkhx02QgO+PJ6m3abrSGG4qxQ==}
 
-  '@adrienlcp/styles@0.21.0':
-    resolution: {integrity: sha512-vbefilTHlCoPasgx5v4Ww7rKByM9UbcUB8/AVBkdpDlNyCQFwGBSeHK5MnoIfvUIraGXuYpb19DcmXLXutiZeQ==}
+  '@adrienlcp/styles@0.22.0':
+    resolution: {integrity: sha512-TcPPDIBU8c4AfIX4eqWZcNfWCozs6W9oiETG8XBbH1Ax4ANaqERnhRP6N6HDMlLYc/7+Gcjv6yBO6zUIh2+uQw==}
     peerDependencies:
       sass: '>=1.80.0'
     peerDependenciesMeta:
@@ -4048,7 +4048,7 @@ snapshots:
     dependencies:
       '@adrienlcp/result': 0.1.1
 
-  '@adrienlcp/styles@0.21.0(sass@1.107.1)':
+  '@adrienlcp/styles@0.22.0(sass@1.107.1)':
     dependencies:
       '@adrienlcp/result': 0.1.1
       culori: 4.0.2
