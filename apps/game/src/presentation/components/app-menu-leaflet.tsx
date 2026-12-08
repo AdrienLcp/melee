@@ -6,6 +6,7 @@ import {
 import { useThemePreference } from '@adrienlcp/theme-preference/react'
 import type React from 'react'
 import { useState, useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
 
 import { LOCALES } from '@melee/protocol/locale'
 
@@ -15,7 +16,8 @@ import {
   isStandaloneDisplay,
   onFullscreenChange,
   reloadPage,
-  toggleFullscreen
+  toggleFullscreen,
+  turnFromPress
 } from '@/infrastructure/browser'
 import { promptInstall, useInstallState } from '@/infrastructure/install-prompt'
 import {
@@ -492,10 +494,24 @@ export const AppMenuLeaflet: React.FC<AppMenuLeafletProps> = ({
           />
 
           <SegmentedControl
+            className='theme-choice'
             label={translate('preferences.theme.label')}
             onChange={(next) => {
               if (isThemePreference(next)) {
-                setPreference(next)
+                // Found by its value: at `onChange` the focus has not reached
+                // the segment picked yet.
+                turnFromPress({
+                  pressed:
+                    document
+                      .querySelector(`.theme-choice input[value="${next}"]`)
+                      ?.closest('.segment-field')
+                      ?.querySelector('.segment') ?? null,
+                  update: () => {
+                    flushSync(() => {
+                      setPreference(next)
+                    })
+                  }
+                })
               }
             }}
             options={THEME_PREFERENCES.map((value) => ({

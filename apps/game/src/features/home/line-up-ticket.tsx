@@ -6,6 +6,7 @@ import type { SavedEvening } from '@melee/core/room/saved-evening'
 
 import { Button as ControlButton } from '@/presentation/components/button'
 import { CrossIcon, StarIcon } from '@/presentation/components/icons'
+import { TableOpener } from '@/presentation/components/table-ticket'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { useEveningTablePath } from './use-evening-table-path'
@@ -85,48 +86,57 @@ export const LineUpTicket: React.FC<LineUpTicketProps> = ({
   }, [removal.isRemoved])
 
   return (
-    <li
-      className='line-up-ticket'
-      data-removed={removal.isRemoved || undefined}
-      data-unfolds={unfolding !== null || undefined}
-      style={
-        unfolding === null
-          ? undefined
-          : {
-              '--fold-order': unfolding.fromEnd,
-              '--unfold-order': unfolding.order
-            }
-      }
-    >
-      <ToggleButton
-        aria-label={translate('home.saveLineUp', { name })}
-        className='token keep'
-        isSelected={star.isOn}
-        onChange={star.onChange}
-      >
-        <StarIcon />
-      </ToggleButton>
-      <Link className='open' href={href} ref={openRef}>
-        <span className='name'>{name}</span>
-        {meta !== null && <span className='meta'>{meta}</span>}
-      </Link>
-      <Button
-        aria-label={translate('home.yourLineUps.remove', { name })}
-        className='token remove'
-        onPress={removal.onRemove}
-      >
-        <CrossIcon />
-      </Button>
-      <div className='removed' ref={putBackRef}>
-        <p>{translate('home.yourLineUps.removed', { name })}</p>
-        <ControlButton
-          onPress={removal.onPutBack}
-          size='small'
-          variant='underlined'
+    <TableOpener opener={`line-up-${href ?? name}`}>
+      {(onPressStart) => (
+        <li
+          className='line-up-ticket'
+          data-removed={removal.isRemoved || undefined}
+          data-unfolds={unfolding !== null || undefined}
+          style={
+            unfolding === null
+              ? undefined
+              : {
+                  '--fold-order': unfolding.fromEnd,
+                  '--unfold-order': unfolding.order
+                }
+          }
         >
-          {translate('home.yourLineUps.putBack')}
-        </ControlButton>
-      </div>
-    </li>
+          <ToggleButton
+            aria-label={translate('home.saveLineUp', { name })}
+            className='token keep'
+            isSelected={star.isOn}
+            onChange={star.onChange}
+          >
+            <StarIcon />
+          </ToggleButton>
+          <Link
+            className='open'
+            href={href}
+            onPressStart={onPressStart}
+            ref={openRef}
+          >
+            <span className='name'>{name}</span>
+            {meta !== null && <span className='meta'>{meta}</span>}
+          </Link>
+          <Button
+            aria-label={translate('home.yourLineUps.remove', { name })}
+            className='token remove'
+            onPress={removal.onRemove}
+          >
+            <CrossIcon />
+          </Button>
+          <div className='removed' ref={putBackRef}>
+            <p>{translate('home.yourLineUps.removed', { name })}</p>
+            <ControlButton
+              onPress={removal.onPutBack}
+              size='small'
+              variant='underlined'
+            >
+              {translate('home.yourLineUps.putBack')}
+            </ControlButton>
+          </div>
+        </li>
+      )}
+    </TableOpener>
   )
 }

@@ -4,6 +4,7 @@ import {
   EmptySockets,
   PAWNS_IN_THE_BOX
 } from '@/presentation/components/empty-sockets'
+import { TableTicket } from '@/presentation/components/table-ticket'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 // The lobby's own rules, which lay the skeleton out: drawn before the console's
@@ -29,12 +30,14 @@ export const ConsoleSkeleton: React.FC = () => {
   return (
     <div aria-hidden='true' className='stage lobby console-skeleton'>
       <section className='room-invitation'>
-        <div className='code'>
-          <p className='room-code'>
-            <span className='bone' />
-          </p>
-          <p className='code-caption'>{translate('invite.typeIt')}</p>
-        </div>
+        <TableTicket>
+          <div className='code'>
+            <p className='room-code'>
+              <span className='bone' />
+            </p>
+            <p className='code-caption'>{translate('invite.typeIt')}</p>
+          </div>
+        </TableTicket>
         <div className='qr'>
           <div className='qr-card'>
             <span className='bone' />

@@ -4,6 +4,7 @@ import { Link } from 'react-aria-components'
 import type { ReadyMadeLineUpId } from '@melee/core/room/ready-made-line-ups'
 
 import { ArrowIcon } from '@/presentation/components/icons'
+import { TableOpener } from '@/presentation/components/table-ticket'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import './party-lid.sass'
@@ -37,21 +38,26 @@ export const PartyLid: React.FC<PartyLidProps> = ({
   const translate = useTranslate()
 
   return (
-    <Link
-      className='party-lid'
-      data-featured={isFeatured || undefined}
-      data-party={id}
-      href={href}
-    >
-      <span className='words'>
-        <span className='name'>{name}</span>
-        <span className='caption'>{caption}</span>
-        <span className='go'>
-          {translate('readyMade.open')}
-          <ArrowIcon />
-        </span>
-      </span>
-      {picture}
-    </Link>
+    <TableOpener opener={`party-${id}`}>
+      {(onPressStart) => (
+        <Link
+          className='party-lid'
+          data-featured={isFeatured || undefined}
+          data-party={id}
+          href={href}
+          onPressStart={onPressStart}
+        >
+          <span className='words'>
+            <span className='name'>{name}</span>
+            <span className='caption'>{caption}</span>
+            <span className='go'>
+              {translate('readyMade.open')}
+              <ArrowIcon />
+            </span>
+          </span>
+          {picture}
+        </Link>
+      )}
+    </TableOpener>
   )
 }

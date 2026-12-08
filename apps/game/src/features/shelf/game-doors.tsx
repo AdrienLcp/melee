@@ -5,6 +5,7 @@ import type { ShelvedGame } from '@melee/protocol/game'
 import { newTablePathFor } from '@/infrastructure/router/navigation'
 import { ArrowIcon } from '@/presentation/components/icons'
 import { Link } from '@/presentation/components/link'
+import { TableOpener } from '@/presentation/components/table-ticket'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import './game-doors.sass'
@@ -23,13 +24,18 @@ export const GameDoors: React.FC<GameDoorsProps> = ({ game }) => {
 
   return (
     <div className='game-doors'>
-      <Link
-        href={newTablePathFor({ door: 'game', game })}
-        icon={<ArrowIcon />}
-        size='large'
-      >
-        {translate('join.host.action')}
-      </Link>
+      <TableOpener opener={`game-${game}`}>
+        {(onPressStart) => (
+          <Link
+            href={newTablePathFor({ door: 'game', game })}
+            icon={<ArrowIcon />}
+            onPressStart={onPressStart}
+            size='large'
+          >
+            {translate('join.host.action')}
+          </Link>
+        )}
+      </TableOpener>
     </div>
   )
 }

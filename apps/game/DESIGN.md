@@ -2064,6 +2064,27 @@ verdict, the standings — may take its time.
   first half so its colour never tints what it becomes, and both keep their
   proportions inside a clipping box. React names only the pairs a change of
   page holds, so a shelf of spines costs nothing until one travels.
+- **Whatever opens a table becomes its code ticket** — `TableOpener` and
+  `TableTicket` (`presentation/components/table-ticket.tsx`): a ready-made
+  lid, a line-up ticket, the door under the shelf or a game's own door,
+  pressed, flies and shrinks into the code ticket of the console's skeleton
+  on `/host/new`, which the console then keeps in place. Only the opener a
+  press has started on carries the name, so a home page of thirty openers
+  names one piece; the name is taken on the press's start because the link
+  navigates on its end.
+- **Joining grows one card into the next** — `JoinCard`: the home page's
+  code card opens into the seat form's card. The name typed there then folds
+  into the seat's chrome and _Table XXXX_ climbs beside it (`seat-asked`, a
+  `replaceScreen` type, in `player-page.sass`), each word keeping its own
+  size while its box shrinks around it. The seat skeleton writes the name
+  asked for, and the room's first view waits for the flight to land
+  (`useFirstViewAfterMove`): a carried piece taken out of the page mid-flight
+  makes the browser drop the whole transition.
+- **The theme turns over from the segment picked** — `turnFromPress`
+  (`infrastructure/browser.ts`): the new scheme opens as a circle from the
+  segment's middle over the old one, which holds still, eased in and out on
+  `slow`; every colour transition is held off meanwhile, or the live new
+  picture would still fade from the old colours inside the circle.
 - **Page arrival** — `page-lay`, carried by the `screen` and `stage` mixins
   (`arriving`): the page is laid down top to bottom, a feathered mask sweeping
   down while it settles 8px, on `base` × 1.5. The mask staggers the blocks in

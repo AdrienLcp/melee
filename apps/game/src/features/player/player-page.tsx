@@ -40,6 +40,7 @@ import type { SeatedScreenProps } from './seated-screen'
 
 import './player-page.sass'
 
+import { JoinCard } from '@/presentation/components/join-card'
 import { Main } from '@/presentation/components/main'
 
 const seatedScreenModule = lazyModule(() => import('./seated-screen'))
@@ -51,9 +52,12 @@ const LoadedSeatedScreen: React.FC<SeatedScreenProps> = (props) => {
 }
 
 /** What the seated screen shows until its view arrives, drawn while its module is still on the way. */
-const SeatingWait: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => (
+const SeatingWait: React.FC<{ nickname: string; roomCode: RoomCode }> = ({
+  nickname,
+  roomCode
+}) => (
   <Main className='player-page playing'>
-    <SeatSkeleton isPageReplaced roomCode={roomCode} />
+    <SeatSkeleton isPageReplaced nickname={nickname} roomCode={roomCode} />
   </Main>
 )
 
@@ -188,7 +192,7 @@ const PlayerScreen: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
                 setTakesBackAwaySeat(false)
                 setNickname(submitted)
               })
-            })
+            }, 'seat-asked')
           }}
           onTakeBack={() => {
             replaceScreen(() => {
@@ -202,8 +206,14 @@ const PlayerScreen: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
           roomCode={roomCode}
         />
       ) : (
-        <Suspense fallback={<SeatingWait roomCode={roomCode} />}>
-          <LoadedSeatedScreen connection={connection} roomCode={roomCode} />
+        <Suspense
+          fallback={<SeatingWait nickname={nickname} roomCode={roomCode} />}
+        >
+          <LoadedSeatedScreen
+            connection={connection}
+            nickname={nickname}
+            roomCode={roomCode}
+          />
         </Suspense>
       )}
     </>
@@ -254,50 +264,54 @@ const NicknameForm: React.FC<{
 
   return (
     <Main className='player-page nickname-form'>
-      <div className='lid'>
-        <header>
-          <h1>{translate('player.nickname.title')}</h1>
-          <p className='room'>{translate('player.room', { code: roomCode })}</p>
-        </header>
-        <Form onSubmit={submit}>
-          <TextField
-            autoComplete='nickname'
-            errorMessage={
-              isRefused && rejection !== null
-                ? translate(protocolErrorKey(rejection))
-                : undefined
-            }
-            isInvalid={isRefused}
-            label={translate('player.nickname.label')}
-            maxLength={NICKNAME_MAX_LENGTH}
-            name='nickname'
-            onChange={(next) => {
-              setDraft(next)
-              void seatedScreenModule.load()
-            }}
-            value={draft}
-          />
-          <div
-            className='take-back'
-            data-open={isAwaySeat || undefined}
-            inert={!isAwaySeat}
-          >
-            <div>
-              <p>{translate('player.nickname.takeBack.question')}</p>
-              <Button onPress={onTakeBack} size='large'>
-                {translate('player.nickname.takeBack.action')}
-              </Button>
+      <JoinCard>
+        <div className='lid'>
+          <header>
+            <h1>{translate('player.nickname.title')}</h1>
+            <p className='room'>
+              {translate('player.room', { code: roomCode })}
+            </p>
+          </header>
+          <Form onSubmit={submit}>
+            <TextField
+              autoComplete='nickname'
+              errorMessage={
+                isRefused && rejection !== null
+                  ? translate(protocolErrorKey(rejection))
+                  : undefined
+              }
+              isInvalid={isRefused}
+              label={translate('player.nickname.label')}
+              maxLength={NICKNAME_MAX_LENGTH}
+              name='nickname'
+              onChange={(next) => {
+                setDraft(next)
+                void seatedScreenModule.load()
+              }}
+              value={draft}
+            />
+            <div
+              className='take-back'
+              data-open={isAwaySeat || undefined}
+              inert={!isAwaySeat}
+            >
+              <div>
+                <p>{translate('player.nickname.takeBack.question')}</p>
+                <Button onPress={onTakeBack} size='large'>
+                  {translate('player.nickname.takeBack.action')}
+                </Button>
+              </div>
             </div>
-          </div>
-          <Button
-            isDisabled={draft.trim().length === 0 || isAwaySeat}
-            size='large'
-            type='submit'
-          >
-            {translate('player.nickname.action')}
-          </Button>
-        </Form>
-      </div>
+            <Button
+              isDisabled={draft.trim().length === 0 || isAwaySeat}
+              size='large'
+              type='submit'
+            >
+              {translate('player.nickname.action')}
+            </Button>
+          </Form>
+        </div>
+      </JoinCard>
     </Main>
   )
 }

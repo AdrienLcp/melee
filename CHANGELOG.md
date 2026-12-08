@@ -8,6 +8,12 @@ one part.
 
 ### Features
 
+- `[Game]` **What opens a table becomes its code, and joining carries the
+  name.** A ready-made lid, a line-up ticket, the shelf's door or a game's
+  own door flies and shrinks into the console's code ticket; the home page's
+  code card grows into the seat form, whose name then folds into the seat's
+  chrome with the table's code beside it; and the theme turns over as a
+  circle from the segment picked in the menu.
 - `[Game]` **A game's box opens into its page.** The rules link at a spine's
   end grows the spine into that game's lid, its name and tagline flying to
   where the page prints them, and back folds the lid into its spine; a game

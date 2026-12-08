@@ -24,10 +24,13 @@ import { PauseHold } from './pause-hold'
 import { PlayerRound, showsTheHostAwayCard } from './player-round'
 import { RoundClock } from './round-clock'
 import { SeatSkeleton } from './seat-skeleton'
+import { useFirstViewAfterMove } from './use-first-view-after-move'
 
 export type SeatedScreenProps = {
   /** The room socket the page opened, so the hello went out before this module landed. */
   connection: PlayerConnection
+  /** The name the hello asked a seat under, which the skeleton writes in. */
+  nickname: string
   roomCode: RoomCode
 }
 
@@ -39,10 +42,12 @@ export type SeatedScreenProps = {
  */
 export const SeatedScreen: React.FC<SeatedScreenProps> = ({
   connection,
+  nickname,
   roomCode
 }) => {
   const translate = useTranslate()
-  const { clock, error, openings, send, status, view } = connection
+  const { clock, error, openings, send, status } = connection
+  const view = useFirstViewAfterMove(connection.view)
 
   useWorldMapAhead(view?.settings.lineUp ?? [])
 
@@ -147,7 +152,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
       >
         {hostReturns}
         {view === null ? (
-          <SeatSkeleton roomCode={roomCode} />
+          <SeatSkeleton nickname={nickname} roomCode={roomCode} />
         ) : (
           <>
             <RoundChrome

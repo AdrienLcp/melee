@@ -68,6 +68,30 @@
   ::view-transition-old(.travelling)
     animation-duration: calc(var(--transition-slow, 0s) * 0.5)
 
+  // The theme turned over from the segment picked (`turnFromPress`): the new
+  // scheme opens as a circle from its middle over the old one, which holds
+  // still. Eased in and out: eased out, the radius covers the screen in the
+  // first tenth. Every colour transition is held off meanwhile, or the new
+  // picture, which is live, would still be fading from the old colours inside
+  // the circle.
+  html:active-view-transition-type(turn-from-press)
+    &, *
+      transition: none !important
+
+    &::view-transition-old(root)
+      animation: none
+      z-index: auto
+
+    &::view-transition-new(root)
+      animation: turn-from-press var(--transition-slow, 0s) cubic-bezier(0.55, 0, 0.35, 1) both
+      z-index: 1
+
+  @keyframes turn-from-press
+    from
+      clip-path: circle(0 at var(--press-x) var(--press-y))
+    to
+      clip-path: circle(calc(100vw + 100vh) at var(--press-x) var(--press-y))
+
   // `min-height`, and `dvh` rather than `vh` or a percentage chain. A fixed
   // `height: 100%` pins the app to the viewport it was laid out in: taller
   // content still scrolls on a desktop browser, but on a phone the height does

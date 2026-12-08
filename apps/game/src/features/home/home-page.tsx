@@ -1,4 +1,5 @@
 import { JoinWithCode } from '@/features/join/join-with-code'
+import { JoinCard } from '@/presentation/components/join-card'
 import { Main } from '@/presentation/components/main'
 import { PAGE_HEADS } from '@/presentation/head/document-head'
 import { DocumentTitle } from '@/presentation/head/document-title'
@@ -45,9 +46,11 @@ export const HomePage: React.FC = () => {
           </h1>
           <ResumeTable />
         </div>
-        <div className='join-box'>
-          <JoinWithCode />
-        </div>
+        <JoinCard>
+          <div className='join-box'>
+            <JoinWithCode />
+          </div>
+        </JoinCard>
       </header>
 
       <div className='line-up-rows'>

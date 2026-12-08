@@ -190,5 +190,46 @@
           .large
             min-height: var(--control-height)
 
+  // A name typed into the seat form (`seat-asked`): the field folds into the
+  // name the seat's chrome writes, and the table's code climbs to its place
+  // beside it, above the form lifting off. The field lets go of its picture
+  // in the first half, or its frame still rings the name as it lands.
+  html:active-view-transition-type(seat-asked)
+    .nickname-form input[name='nickname'],
+    .seat-skeleton .you .name
+      view-transition-name: seat-name
+
+    .nickname-form header .room,
+    .seat-skeleton .room
+      view-transition-name: seat-room
+
+    &::view-transition-group(seat-name),
+    &::view-transition-group(seat-room)
+      animation-duration: var(--transition-slow, 0s)
+      z-index: 2
+
+    // Each word keeps its own size, pinned at the line's start, while its box
+    // shrinks around it: stretched to the field's width, the name landed as a
+    // headline shrinking into a label.
+    &::view-transition-image-pair(seat-name),
+    &::view-transition-image-pair(seat-room)
+      overflow: clip
+
+    &::view-transition-old(seat-name),
+    &::view-transition-new(seat-name),
+    &::view-transition-old(seat-room),
+    &::view-transition-new(seat-room)
+      block-size: 100%
+      object-fit: none
+      object-position: left center
+
+    &::view-transition-new(seat-name),
+    &::view-transition-new(seat-room),
+    &::view-transition-old(seat-room)
+      animation-duration: var(--transition-slow, 0s)
+
+    &::view-transition-old(seat-name)
+      animation-duration: calc(var(--transition-slow, 0s) * 0.5)
+
   .player-page.framed
     @include framed.page

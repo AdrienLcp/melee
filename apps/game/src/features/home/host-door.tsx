@@ -5,6 +5,7 @@ import type { ShelvedGame } from '@melee/protocol/game'
 import { newTablePathFor } from '@/infrastructure/router/navigation'
 import { ArrowIcon } from '@/presentation/components/icons'
 import { Link } from '@/presentation/components/link'
+import { TableOpener } from '@/presentation/components/table-ticket'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import './host-door.sass'
@@ -30,15 +31,20 @@ export const HostDoor: React.FC<HostDoorProps> = ({ ticked }) => {
   return (
     <div className='host-door'>
       <div className='door-band'>
-        <Link
-          href={newTablePathFor({ door: 'lobby', games: ticked })}
-          icon={<ArrowIcon />}
-          size='large'
-        >
-          {ticked.length > 0
-            ? translate('home.openWith', { count: ticked.length })
-            : translate('join.host.action')}
-        </Link>
+        <TableOpener opener='host-door'>
+          {(onPressStart) => (
+            <Link
+              href={newTablePathFor({ door: 'lobby', games: ticked })}
+              icon={<ArrowIcon />}
+              onPressStart={onPressStart}
+              size='large'
+            >
+              {ticked.length > 0
+                ? translate('home.openWith', { count: ticked.length })
+                : translate('join.host.action')}
+            </Link>
+          )}
+        </TableOpener>
       </div>
     </div>
   )

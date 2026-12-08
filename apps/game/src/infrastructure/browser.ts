@@ -325,8 +325,41 @@ export const playsEasing = (easing: string): boolean =>
 
 let viewTransitionsRunning = 0
 
+const viewTransitionsEndedListeners = new Set<() => void>()
+
 const markViewTransitionEnded = (): void => {
   viewTransitionsRunning -= 1
+
+  if (viewTransitionsRunning === 0) {
+    for (const listener of viewTransitionsEndedListeners) {
+      listener()
+    }
+
+    viewTransitionsEndedListeners.clear()
+  }
+}
+
+/** Whether a view transition is playing, which `afterViewTransitions` waits out. */
+export const isViewTransitionPlaying = (): boolean => viewTransitionsRunning > 0
+
+/**
+ * Calls `listener` once no view transition is playing, at once if none is,
+ * and answers how to stop waiting. A piece a transition carries, taken out of
+ * the page mid-flight, makes the browser drop the whole transition, so what
+ * would replace one waits here.
+ */
+export const afterViewTransitions = (listener: () => void): (() => void) => {
+  if (viewTransitionsRunning === 0) {
+    listener()
+
+    return () => undefined
+  }
+
+  viewTransitionsEndedListeners.add(listener)
+
+  return () => {
+    viewTransitionsEndedListeners.delete(listener)
+  }
 }
 
 /**
@@ -410,12 +443,51 @@ export const moveLayout = (update: () => void, type?: LayoutMoveType): void => {
   transition.finished.then(markLayoutMoveEnded, markLayoutMoveEnded)
 }
 
+const TURN_FROM_PRESS_TYPE = 'turn-from-press'
+
+/**
+ * Turns the whole screen over from the piece pressed: the new picture opens
+ * as a circle growing from its middle over the old one, which holds still
+ * (`turn-from-press` in `globals.sass`). `update` must reach the DOM before
+ * it returns.
+ */
+export const turnFromPress = ({
+  pressed,
+  update
+}: {
+  pressed: Element | null
+  update: () => void
+}): void => {
+  if (
+    pressed === null ||
+    prefersReducedMotion() ||
+    typeof document.startViewTransition !== 'function'
+  ) {
+    update()
+
+    return
+  }
+
+  const { height, left, top, width } = pressed.getBoundingClientRect()
+  const root = document.documentElement
+  root.style.setProperty('--press-x', `${left + width / 2}px`)
+  root.style.setProperty('--press-y', `${top + height / 2}px`)
+  document.startViewTransition({ types: [TURN_FROM_PRESS_TYPE], update })
+}
+
 /**
  * The view transition type a screen swapped inside a page carries, which
  * stylesheets read to tell it from a page change: the page stays, so nothing
  * a page change holds still for it has to be.
  */
 const SCREEN_SWAP_TYPE = 'screen-swap'
+
+/**
+ * What a stylesheet must tell apart from any other swap: `seat-asked`, a name
+ * typed into the seat form, carries the name and the table's code to where
+ * the seat's chrome writes them.
+ */
+export type ScreenSwapType = 'seat-asked'
 
 /**
  * Plays one screen replaced by another inside a page the way a page change
@@ -428,7 +500,10 @@ const SCREEN_SWAP_TYPE = 'screen-swap'
  * A transition already playing — a page being left — is never cut for it:
  * starting another skips the one running, and the update lands inside it.
  */
-export const replaceScreen = (update: () => void): void => {
+export const replaceScreen = (
+  update: () => void,
+  type?: ScreenSwapType
+): void => {
   if (
     prefersReducedMotion() ||
     typeof document.startViewTransition !== 'function' ||
@@ -439,7 +514,10 @@ export const replaceScreen = (update: () => void): void => {
     return
   }
 
-  document.startViewTransition({ types: [SCREEN_SWAP_TYPE], update })
+  document.startViewTransition({
+    types: type === undefined ? [SCREEN_SWAP_TYPE] : [SCREEN_SWAP_TYPE, type],
+    update
+  })
 }
 
 /**
