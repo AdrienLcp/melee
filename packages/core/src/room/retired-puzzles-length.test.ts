@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { DEFAULT_PUZZLES_ROUND_MS } from '@melee/protocol/puzzles'
 

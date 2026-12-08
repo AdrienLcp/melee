@@ -1,10 +1,10 @@
 import { homePathFor } from '@/infrastructure/router/navigation'
 import { Link } from '@/presentation/components/link'
+import { Main } from '@/presentation/components/main'
 import { DocumentTitle } from '@/presentation/head/document-title'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import './not-found-page.sass'
-import { Main } from '@/presentation/components/main'
 
 /**
  * Rendered in place, never navigated to, so the URL survives: a mistyped room

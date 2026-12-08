@@ -1,4 +1,25 @@
 {
+  "name": "@melee/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Authoritative game server for the blind test",
+  "type": "module",
+  "scripts": {
+    "blacksquare:build": "node --import tsx scripts/build-black-square-bank.ts",
+    "build": "wrangler types && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && wrangler deploy --dry-run --outdir dist",
+    "capitals:build": "node --import tsx scripts/build-capital-bank.ts",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler d1 migrations apply OBSERVABILITY --local && wrangler dev --var DURABLE_OBJECT_JURISDICTION:none --var TRIAL_GAMES:true",
+    "flags:build": "node --import tsx scripts/build-flag-bank.ts",
+    "pictures:build": "node --import tsx scripts/build-picture-bank.ts",
+    "quantities:build": "node --import tsx scripts/build-quantity-bank.ts",
+    "questions:build": "node --import tsx scripts/build-question-bank.ts",
+    "silhouettes:build": "node --import tsx scripts/build-silhouette-bank.ts",
+    "silhouettes:drawings": "node --import tsx scripts/build-silhouette-drawings.ts",
+    "test": "vp test run",
+    "test:watch": "vp test --watch",
+    "words:build": "node --import tsx scripts/build-word-bank.ts"
+  },
   "dependencies": {
     "@adrienlcp/i18n": "^0.7.0",
     "@adrienlcp/result": "^0.1.1",
@@ -12,7 +33,6 @@
     "world-atlas": "^2.0.2",
     "zod": "^4.6.7"
   },
-  "description": "Authoritative game server for the blind test",
   "devDependencies": {
     "@hono/node-server": "^2.1.11",
     "@melee/game": "workspace:*",
@@ -21,33 +41,13 @@
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-specification": "^1.0.5",
     "@types/ws": "^8.18.2",
-    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/coverage-v8": "catalog:",
     "flag-icons": "7.6.0",
     "hyparquet": "^1.34.3",
     "sharp": "0.35.6",
     "tsx": "^4.23.15",
-    "vitest": "^5.1.2",
+    "vitest": "catalog:",
     "wrangler": "^4.171.1",
     "ws": "^8.23.1"
-  },
-  "name": "@melee/server",
-  "private": true,
-  "scripts": {
-    "blacksquare:build": "node --import tsx scripts/build-black-square-bank.ts",
-    "build": "wrangler types && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && wrangler deploy --dry-run --outdir dist",
-    "capitals:build": "node --import tsx scripts/build-capital-bank.ts",
-    "deploy": "wrangler deploy",
-    "dev": "wrangler d1 migrations apply OBSERVABILITY --local && wrangler dev --var DURABLE_OBJECT_JURISDICTION:none --var TRIAL_GAMES:true",
-    "flags:build": "node --import tsx scripts/build-flag-bank.ts",
-    "pictures:build": "node --import tsx scripts/build-picture-bank.ts",
-    "quantities:build": "node --import tsx scripts/build-quantity-bank.ts",
-    "questions:build": "node --import tsx scripts/build-question-bank.ts",
-    "silhouettes:build": "node --import tsx scripts/build-silhouette-bank.ts",
-    "silhouettes:drawings": "node --import tsx scripts/build-silhouette-drawings.ts",
-    "test": "vitest run",
-    "test:watch": "vitest --watch",
-    "words:build": "node --import tsx scripts/build-word-bank.ts"
-  },
-  "type": "module",
-  "version": "0.1.0"
+  }
 }

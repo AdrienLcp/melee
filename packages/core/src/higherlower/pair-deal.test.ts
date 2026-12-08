@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import {
   QUANTITY_FAMILIES,
@@ -62,7 +62,10 @@ describe('dealPairs', () => {
     const sharedPlaces = [
       ...rowsOf({ count: 6, family: 'area.country' }),
       ...rowsOf({ count: 6, family: 'population.country' }).map(
-        (row, index) => ({ ...row, entity: `area.country-${index}` })
+        (row, index) => ({
+          ...row,
+          entity: `area.country-${index}`
+        })
       ),
       ...rowsOf({ count: 6, family: 'length.river' })
     ]

@@ -8,13 +8,12 @@ import { Button } from '@/presentation/components/button'
 import { MoveIcon } from '@/presentation/components/icons'
 import { Leaflet } from '@/presentation/components/leaflet'
 import { Pawn } from '@/presentation/components/pawn'
+import { typedName } from '@/presentation/components/typed-name'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { RichText } from '@/presentation/i18n/rich-text'
 import { useTeamName } from '@/presentation/i18n/use-team-name'
 
 import './team-leaflet.sass'
-
-import { typedName } from '@/presentation/components/typed-name'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 type MoveSeatProps = {
   onMove: (teamId: TeamId) => void

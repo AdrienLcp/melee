@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import type { PipesBoard } from '@melee/protocol/pipes'
 import type { SlidingTilesBoard } from '@melee/protocol/sliding-tiles'

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import type { FiveCluesClue } from '@melee/protocol/five-clues'
 import { DEFAULT_FIVE_CLUES_SETTINGS } from '@melee/protocol/game'

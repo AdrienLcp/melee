@@ -148,16 +148,14 @@ export const createRoom = async ({
     signal
   })
 
-export const fetchHealth = async ({
-  signal
-}: Cancellable = {}): Promise<Result<HealthResponse, ApiFailure>> =>
-  request(API_ROUTES.health, healthResponseSchema, { signal })
+export const fetchHealth = async ({ signal }: Cancellable = {}): Promise<
+  Result<HealthResponse, ApiFailure>
+> => request(API_ROUTES.health, healthResponseSchema, { signal })
 
 /** A sample the console plays to check the room hears it, signed afresh. */
-export const fetchSoundCheck = async ({
-  signal
-}: Cancellable = {}): Promise<Result<SoundCheckResponse, ApiFailure>> =>
-  request(API_ROUTES.soundCheck, soundCheckResponseSchema, { signal })
+export const fetchSoundCheck = async ({ signal }: Cancellable = {}): Promise<
+  Result<SoundCheckResponse, ApiFailure>
+> => request(API_ROUTES.soundCheck, soundCheckResponseSchema, { signal })
 
 type AdminRequest = Cancellable & {
   /** `ADMIN_TOKEN`; a wrong one fails with `rejected`, as the server answers 404. */
@@ -241,9 +239,9 @@ export const roomExists = async ({
     : Result.success(answer.data.exists)
 }
 
-export const openWallPairing = async ({
-  signal
-}: Cancellable = {}): Promise<Result<OpenWallPairingResponse, ApiFailure>> =>
+export const openWallPairing = async ({ signal }: Cancellable = {}): Promise<
+  Result<OpenWallPairingResponse, ApiFailure>
+> =>
   request(API_ROUTES.walls, openWallPairingResponseSchema, {
     method: 'POST',
     signal

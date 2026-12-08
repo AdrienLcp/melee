@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 
 import { findContrastFailures, WCAG_AA } from '@adrienlcp/styles/contrast'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { shelvedGames } from '@melee/protocol/game'
 

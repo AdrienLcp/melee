@@ -1,4 +1,20 @@
 {
+  "name": "@melee/game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && pnpm build:client && pnpm build:ssr && pnpm build:legacy-css && pnpm prerender && pnpm build:inline-script-hashes",
+    "build:client": "vp build",
+    "build:inline-script-hashes": "node --import tsx scripts/inline-script-hashes.ts",
+    "build:legacy-css": "node --import tsx scripts/legacy-stylesheets.ts",
+    "build:ssr": "vp build --ssr src/entry-server.tsx --outDir dist-ssr",
+    "dev": "vp dev",
+    "prerender": "node --no-experimental-webstorage --import tsx scripts/prerender.ts",
+    "preview": "vp preview",
+    "test": "vp test run",
+    "test:watch": "vp test --watch"
+  },
   "dependencies": {
     "@adrienlcp/browser": "^0.6.0",
     "@adrienlcp/i18n": "^0.7.0",
@@ -38,23 +54,7 @@
     "oxc-transform-react": "^0.156.0",
     "postcss": "^8.5.34",
     "sass": "^1.108.2",
-    "vite": "^8.4.1",
-    "vitest": "^5.1.2"
-  },
-  "name": "@melee/game",
-  "private": true,
-  "scripts": {
-    "build": "tsc --noEmit && pnpm build:client && pnpm build:ssr && pnpm build:legacy-css && pnpm prerender && pnpm build:inline-script-hashes",
-    "build:client": "vite build",
-    "build:inline-script-hashes": "node --import tsx scripts/inline-script-hashes.ts",
-    "build:legacy-css": "node --import tsx scripts/legacy-stylesheets.ts",
-    "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
-    "dev": "vite",
-    "prerender": "node --no-experimental-webstorage --import tsx scripts/prerender.ts",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "test:watch": "vitest --watch"
-  },
-  "type": "module",
-  "version": "0.1.0"
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
 }

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import {
   armingOutcomeOf,
@@ -177,7 +177,9 @@ describe('armingOutcomeOf', () => {
   it('[clip] arms a screen that let both decks play', () => {
     expect(
       armingOutcomeOf([{ outcome: 'played' }, { outcome: 'played' }])
-    ).toEqual({ kind: 'armed' })
+    ).toEqual({
+      kind: 'armed'
+    })
   })
 
   /**
@@ -194,7 +196,9 @@ describe('armingOutcomeOf', () => {
     ).toEqual({ kind: 'oneAfterTheOther' })
     expect(
       armingOutcomeOf([{ outcome: 'unsettled' }, { outcome: 'played' }])
-    ).toEqual({ kind: 'oneAfterTheOther' })
+    ).toEqual({
+      kind: 'oneAfterTheOther'
+    })
   })
 
   /**
@@ -204,7 +208,9 @@ describe('armingOutcomeOf', () => {
   it('[clip] arms a screen that answered neither deck', () => {
     expect(
       armingOutcomeOf([{ outcome: 'unsettled' }, { outcome: 'unsettled' }])
-    ).toEqual({ kind: 'armed' })
+    ).toEqual({
+      kind: 'armed'
+    })
   })
 
   it('[clip] takes a policy refusal as final', () => {

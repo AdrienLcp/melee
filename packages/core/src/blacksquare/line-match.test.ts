@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { gradeLine } from './line-match'
 
@@ -61,7 +61,9 @@ describe('a black-square line', () => {
     })
     expect(
       gradeLine({ ...board, leftOut: ['Ireland'], line: 'Ireland' })
-    ).toEqual({ kind: 'nothing' })
+    ).toEqual({
+      kind: 'nothing'
+    })
   })
 
   it('[blacksquare] never forgives a true answer the deal left out into the black word', () => {
@@ -72,6 +74,8 @@ describe('a black-square line', () => {
     })
     expect(
       gradeLine({ ...board, leftOut: ['Salamanders'], line: 'Salamanders' })
-    ).toEqual({ kind: 'nothing' })
+    ).toEqual({
+      kind: 'nothing'
+    })
   })
 })

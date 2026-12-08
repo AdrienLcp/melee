@@ -1,5 +1,6 @@
 import { homePathFor } from '@/infrastructure/router/navigation'
 import { Link } from '@/presentation/components/link'
+import { Main } from '@/presentation/components/main'
 import { TextLink } from '@/presentation/components/text-link'
 import { PAGE_HEADS } from '@/presentation/head/document-head'
 import { DocumentTitle } from '@/presentation/head/document-title'
@@ -7,10 +8,9 @@ import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import type { PlainTranslationKey } from '@/presentation/i18n/translation'
 import { SOURCE_REPOSITORY_HREF } from '@/presentation/site-credits'
 
-import './credits-page.sass'
-import { Main } from '@/presentation/components/main'
-
 import pictureCredits from './picture-credits.json' with { type: 'json' }
+
+import './credits-page.sass'
 
 /**
  * The licences the bundled banks are published under, which are not all the

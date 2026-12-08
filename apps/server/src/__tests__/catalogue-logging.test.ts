@@ -7,7 +7,7 @@ import {
   it,
   type MockInstance,
   vi
-} from 'vitest'
+} from 'vite-plus/test'
 
 import { API_ROUTES, fillRoute } from '@melee/protocol/routes'
 
@@ -96,7 +96,10 @@ describe('a catalogue failure is logged once, where it is decided', () => {
     expect(error).not.toHaveBeenCalled()
     expect(warn).toHaveBeenCalledExactlyOnceWith(
       'Listed tracks past failing catalogue paths',
-      { faults: [TYPO], path: PLAYLIST_TRACKS }
+      {
+        faults: [TYPO],
+        path: PLAYLIST_TRACKS
+      }
     )
   })
 
@@ -130,7 +133,12 @@ describe('a catalogue failure is logged once, where it is decided', () => {
     expect(error).not.toHaveBeenCalled()
     expect(warn).toHaveBeenCalledExactlyOnceWith(
       'Drew a track past failing catalogue paths',
-      { code, faults: [TYPO], game: 'blindtest', phase: 'lobby' }
+      {
+        code,
+        faults: [TYPO],
+        game: 'blindtest',
+        phase: 'lobby'
+      }
     )
   })
 })

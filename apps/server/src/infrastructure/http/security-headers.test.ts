@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { createHttpApp } from '@/infrastructure/http/http-app'
 import { SECURITY_HEADERS } from '@/infrastructure/http/security-headers'

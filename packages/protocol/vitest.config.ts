@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config'
+import { defineConfig } from 'vite-plus'
 
 // The wire contract is pure schema: no browser, no server, no network. Its
 // suite runs in plain Node and is the fastest feedback loop in the repo.

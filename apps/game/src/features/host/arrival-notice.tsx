@@ -8,13 +8,12 @@ import { arrivedPlayers } from '@melee/core/room/arrivals'
 import { isGameInPlay } from '@melee/core/room/room-phase'
 
 import { Pawn } from '@/presentation/components/pawn'
+import { typedName } from '@/presentation/components/typed-name'
 import { useLeavingValue } from '@/presentation/components/use-leaving-value'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { RichText } from '@/presentation/i18n/rich-text'
 
 import './arrival-notice.sass'
-
-import { typedName } from '@/presentation/components/typed-name'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 /** Long enough to read a name, short enough to be gone by the next question. */
 const ARRIVAL_SHOWN_MS = 4_500

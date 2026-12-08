@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import type { ContentTier } from '../round/difficulty-draw'
 import { blackSquareTierQuotas, dealBlackSquareAnswers } from './answer-deal'

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 
 import { trackListResponseSchema } from '@melee/protocol/http'
 import { API_ROUTES, fillRoute } from '@melee/protocol/routes'

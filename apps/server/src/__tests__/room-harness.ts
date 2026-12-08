@@ -1,4 +1,4 @@
-import { vi } from 'vitest'
+import { vi } from 'vite-plus/test'
 import type { z } from 'zod'
 
 import type { ClientMessage, LeanAnswer } from '@melee/protocol/client-message'
@@ -254,7 +254,11 @@ export const SEATED_CONSOLE_GAME: RoomSettings = {
 export const halves = (
   titleCorrect: boolean,
   artistCorrect: boolean
-): Verdict => ({ artistCorrect, kind: 'halves', titleCorrect })
+): Verdict => ({
+  artistCorrect,
+  kind: 'halves',
+  titleCorrect
+})
 
 /**
  * The halves the reader has banked, or `null` in a game judged on one claim.

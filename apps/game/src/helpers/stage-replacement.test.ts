@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { playerIdSchema } from '@melee/protocol/identifiers'
 import type { RoomPhase } from '@melee/protocol/room'
@@ -99,10 +99,16 @@ describe('replacesTheStage', () => {
 describe('consoleStageLanding', () => {
   const seated = (
     stage: Omit<ConsoleStageOnScreen, 'youId'>
-  ): ConsoleStageOnScreen => ({ ...stage, youId: SEAT })
+  ): ConsoleStageOnScreen => ({
+    ...stage,
+    youId: SEAT
+  })
   const unseated = (
     stage: Omit<ConsoleStageOnScreen, 'youId'>
-  ): ConsoleStageOnScreen => ({ ...stage, youId: null })
+  ): ConsoleStageOnScreen => ({
+    ...stage,
+    youId: null
+  })
 
   it('[stage] fades the skeleton off over the first stage, seated or not', () => {
     expect(

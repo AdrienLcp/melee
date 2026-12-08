@@ -99,14 +99,12 @@ const pagesFor = (locale: Locale): PrerenderedPage[] => [
     page: 'assistant',
     path: assistantPathFor(locale)
   },
-  ...shelfCards.map(
-    (game): PrerenderedPage => ({
-      locale,
-      module: pageModuleFor(paths.game),
-      page: game,
-      path: gameHomePathFor({ game, locale })
-    })
-  )
+  ...shelfCards.map((game): PrerenderedPage => ({
+    locale,
+    module: pageModuleFor(paths.game),
+    page: game,
+    path: gameHomePathFor({ game, locale })
+  }))
 ]
 
 /**

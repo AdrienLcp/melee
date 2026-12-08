@@ -12,6 +12,7 @@ import {
   isEveryTeamItsOwnSeat
 } from '@melee/core/team/team-board'
 
+import { shownPoints } from '@/helpers/shown-points'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useTeamName } from '@/presentation/i18n/use-team-name'
 
@@ -22,7 +23,6 @@ import { useRowsTravel } from './use-rows-travel'
 import { VisuallyHidden } from './visually-hidden'
 
 import './team-roster.sass'
-import { shownPoints } from '@/helpers/shown-points'
 
 type TeamRosterProps = {
   /** Names the list where the screen around it does not. */

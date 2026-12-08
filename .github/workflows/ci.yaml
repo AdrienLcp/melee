@@ -46,7 +46,7 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # `pnpm lint` is `biome check --write`: it repairs the drift and exits 0,
+      # `pnpm lint` is `vp check --fix`: it repairs the drift and exits 0,
       # so running it here would pass on exactly the code CI exists to reject.
       - name: Lint
         run: pnpm lint:ci
@@ -58,7 +58,7 @@ jobs:
         run: pnpm build
 
       # Each package's build type-checks it, but neither `e2e/` nor the root
-      # `vitest.config.ts` (`tsconfig.root.json`) belongs to a package.
+      # `vite.config.ts` (`tsconfig.root.json`) belongs to a package.
       - name: Typecheck
         run: pnpm typecheck
 

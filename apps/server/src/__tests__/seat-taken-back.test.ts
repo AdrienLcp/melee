@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import { playerServerMessageSchema } from '@melee/protocol/server-message'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
@@ -117,7 +117,11 @@ describe('a seat taken back by its name', () => {
     expect(hostView(host)?.players).toHaveLength(2)
     expect(
       hostView(host)?.players.find((seat) => seat.id === zoeId)
-    ).toMatchObject({ isConnected: true, nickname: 'Zoe', score: ZOE_EARNED })
+    ).toMatchObject({
+      isConnected: true,
+      nickname: 'Zoe',
+      score: ZOE_EARNED
+    })
   })
 
   it('[seat-back] never takes a seat whose screen is still there', async () => {

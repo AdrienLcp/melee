@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { LAST_LEAN_LEAD_MS, LEAN_INTERVAL_MS, leanDelayMs } from './lean-delay'
 

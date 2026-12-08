@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { DEFAULT_MODE_SETTINGS } from '@melee/protocol/room'
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { generateHostToken } from '@melee/core/room/host-token'
 import { RECONNECT_GRACE_MS } from '@melee/core/room/seat-presence'

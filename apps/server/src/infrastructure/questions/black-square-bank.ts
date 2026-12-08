@@ -13,9 +13,7 @@ import {
 } from '@melee/core/round/difficulty-draw'
 
 import culture from './black-square-authored-culture.json' with { type: 'json' }
-import everyday from './black-square-authored-everyday.json' with {
-  type: 'json'
-}
+import everyday from './black-square-authored-everyday.json' with { type: 'json' }
 import food from './black-square-authored-food.json' with { type: 'json' }
 import home from './black-square-authored-home.json' with { type: 'json' }
 import leisure from './black-square-authored-leisure.json' with { type: 'json' }

@@ -4,7 +4,7 @@ import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test'
 import { unstable_startWorker } from 'wrangler'
 
 import {
@@ -439,7 +439,9 @@ describe('the room object', () => {
       const framesWhenClosed = host.frames.length
       const reopened = await fetch(
         `http://${runtime.origin}/test/reopen/${code}`,
-        { method: 'POST' }
+        {
+          method: 'POST'
+        }
       )
       const { hostToken } = createRoomResponseSchema.parse(
         await reopened.json()

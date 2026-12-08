@@ -1,5 +1,5 @@
 // cspell:words Lisbonne Séville
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import {
   QUANTITY_TOPICS,
@@ -315,22 +315,28 @@ describe('the quantity bank', () => {
   // famous share sits near 0.37 (measured over 20 000 draws), not a third.
   // The bounds are four standard deviations either side of that, so they
   // hold on every run: 0.42 was two, and failed about once in a hundred.
-  it('[difficulty] asks a third of its estimates from the famous tier when mixed', {
-    timeout: 15_000
-  }, () => {
-    const draws = 450
-    const famous = Array.from({ length: draws }, () =>
-      drawQuantity({
-        difficulty: 'mixed',
-        homeCountry: 'FRA',
-        playedIds: new Set(),
-        topics: QUANTITY_TOPICS
-      })
-    ).filter((row) => row !== null && tierAtFrenchTable(row) === 'easy').length
+  it(
+    '[difficulty] asks a third of its estimates from the famous tier when mixed',
+    {
+      timeout: 15_000
+    },
+    () => {
+      const draws = 450
+      const famous = Array.from({ length: draws }, () =>
+        drawQuantity({
+          difficulty: 'mixed',
+          homeCountry: 'FRA',
+          playedIds: new Set(),
+          topics: QUANTITY_TOPICS
+        })
+      ).filter(
+        (row) => row !== null && tierAtFrenchTable(row) === 'easy'
+      ).length
 
-    expect(famous / draws).toBeGreaterThan(0.27)
-    expect(famous / draws).toBeLessThan(0.46)
-  })
+      expect(famous / draws).toBeGreaterThan(0.27)
+      expect(famous / draws).toBeLessThan(0.46)
+    }
+  )
 
   it.each(TABLES)(
     '[difficulty] deals four evenings of famous pairs at easy without comparing a row twice at a table of %s',
@@ -358,22 +364,26 @@ describe('the quantity bank', () => {
   )
 
   // Four standard deviations either side of a fifth, so the bounds hold on every run.
-  it('[estimate] asks a price in a fifth of the rounds of a room on every topic', {
-    timeout: 15_000
-  }, () => {
-    const draws = 450
-    const prices = Array.from({ length: draws }, () =>
-      drawQuantity({
-        difficulty: 'mixed',
-        homeCountry: 'FRA',
-        playedIds: new Set(),
-        topics: QUANTITY_TOPICS
-      })
-    ).filter((row) => row?.family === 'price.item').length
+  it(
+    '[estimate] asks a price in a fifth of the rounds of a room on every topic',
+    {
+      timeout: 15_000
+    },
+    () => {
+      const draws = 450
+      const prices = Array.from({ length: draws }, () =>
+        drawQuantity({
+          difficulty: 'mixed',
+          homeCountry: 'FRA',
+          playedIds: new Set(),
+          topics: QUANTITY_TOPICS
+        })
+      ).filter((row) => row?.family === 'price.item').length
 
-    expect(prices / draws).toBeGreaterThan(0.12)
-    expect(prices / draws).toBeLessThan(0.28)
-  })
+      expect(prices / draws).toBeGreaterThan(0.12)
+      expect(prices / draws).toBeLessThan(0.28)
+    }
+  )
 
   it('[estimate] asks only the topics the room ticked, and stops once they are spent', () => {
     const playedIds = new Set<string>()

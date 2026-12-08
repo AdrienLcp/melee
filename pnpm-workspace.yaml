@@ -20,11 +20,20 @@ minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - '@adrienlcp/*'
 
-publicHoistPattern:
-  - '@biomejs/*'
-
 # miniflare pins `ws` exactly, below the fix for GHSA-37g9-w4hg-h9qr (unbounded pong
 # responses); a patch of the same major is all it takes. Drop the line once a
 # wrangler release carries ws >= 8.23.0. See docs/operations/vulnerabilities.md.
 overrides:
   miniflare>ws: ^8.23.1
+  vite@*: 'catalog:'
+  vitest@*: 'catalog:'
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vitest: 5.1.2
+  vite-plus: 1.9.0
+  '@vitest/coverage-v8': 5.1.2
+peerDependencyRules:
+  allowAny:
+    - vitest
+  allowedVersions:
+    vitest: '*'

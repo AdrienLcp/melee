@@ -63,7 +63,7 @@ in epoch milliseconds because every deadline on the wire and every `setTimeout`
 is written in them. Domain functions take `now` as an argument, so a test sets
 the time by passing a number; code that reads the clock itself is moved with
 fake timers, which steer `nowMs()` because it reads `Date.now()`. Test files
-follow the `Date` ban too: `biome.json` exempts `clock.ts` and `dates.ts`, and
+follow the `Date` ban too: the root `vite.config.ts` exempts `clock.ts` and `dates.ts`, and
 nothing else. Nothing here parses date
 text or hands a `Date` to a library; the day one does, it gets a `dates.ts`
 beside the clock that returns a `Result`, and the value is a Temporal type.

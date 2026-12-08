@@ -15,6 +15,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { ActivityView } from './activity-view'
 import { useAdminFormat } from './admin-format'
+import { AdminSheetSkeleton } from './admin-skeleton'
 import { type AdminView, isAdminView } from './admin-views'
 import { ContentsView } from './contents-view'
 import { LiveRoomsView } from './live-rooms-view'
@@ -24,10 +25,6 @@ import { ReportsView } from './reports-view'
 import { StatTip } from './stat-tip'
 import { type SearchEntry, StatsSearch } from './stats-search'
 import { Unreachable } from './unreachable'
-
-import './admin-console.sass'
-
-import { AdminSheetSkeleton } from './admin-skeleton'
 import {
   DAY_MS,
   isStatsPeriod,
@@ -35,6 +32,8 @@ import {
   useAdminStats
 } from './use-admin-stats'
 import { useRecentReports } from './use-recent-reports'
+
+import './admin-console.sass'
 
 const VIEW_ICONS = {
   activity: StatsIcon,

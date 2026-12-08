@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { type BoardStrategy, POINTS_PER_CASE } from '@melee/protocol/board'
 import { MOST_A_ROUND_PAYS, POINT } from '@melee/protocol/scoring'

@@ -6,7 +6,7 @@ import {
   it,
   type MockInstance,
   vi
-} from 'vitest'
+} from 'vite-plus/test'
 
 import { DEFAULT_INNERCLOCK_SETTINGS } from '@melee/protocol/game'
 import {

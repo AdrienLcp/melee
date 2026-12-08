@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import type { AtlasCityPlaces } from '@melee/protocol/atlas'
 import type { difficulties } from '@melee/protocol/difficulty'

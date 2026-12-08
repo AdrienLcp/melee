@@ -407,6 +407,7 @@ _does not provide an export named …_ until an edit through the editor.
   is `id` rather than `roundId`: the field is named for the object it is on, and
   only the _client_ frames that reference a round spell it `roundId`. Guessing
   the second name finds nothing and reads exactly like a fiber walk that failed.
+
 - **What an autoplay refusal looks like.** Replace
   `HTMLMediaElement.prototype.play` with one returning a promise that rejects
   with a chosen `DOMException` name. That is how all three refusal messages on

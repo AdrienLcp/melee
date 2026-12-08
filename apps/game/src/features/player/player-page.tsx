@@ -24,6 +24,8 @@ import {
 } from '@/infrastructure/storage/preferences-storage'
 import { forgetSessionId } from '@/infrastructure/storage/session-storage'
 import { Button } from '@/presentation/components/button'
+import { JoinCard } from '@/presentation/components/join-card'
+import { Main } from '@/presentation/components/main'
 import { TextField } from '@/presentation/components/text-field'
 import { RoomDocumentTitle } from '@/presentation/head/room-document-title'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -39,9 +41,6 @@ import { SeatSkeleton } from './seat-skeleton'
 import type { SeatedScreenProps } from './seated-screen'
 
 import './player-page.sass'
-
-import { JoinCard } from '@/presentation/components/join-card'
-import { Main } from '@/presentation/components/main'
 
 const seatedScreenModule = lazyModule(() => import('./seated-screen'))
 

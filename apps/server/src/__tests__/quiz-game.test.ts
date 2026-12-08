@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import { DEFAULT_QUIZ_SETTINGS } from '@melee/protocol/game'
 import { pickedChoiceIndexOf } from '@melee/protocol/picked-choice'

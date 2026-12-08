@@ -1,5 +1,5 @@
 // cspell:words Catmandu
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { countryCodeSchema } from '@melee/protocol/country-code'
 import { fiveCluesLadderSchema } from '@melee/protocol/five-clues'

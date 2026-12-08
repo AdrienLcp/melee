@@ -1,5 +1,5 @@
-import { DurableObject } from 'cloudflare:workers'
 import { Result } from '@adrienlcp/result'
+import { DurableObject } from 'cloudflare:workers'
 
 import type { WallPairingPollResponse } from '@melee/protocol/http'
 import type { RoomCode, WallKey } from '@melee/protocol/identifiers'

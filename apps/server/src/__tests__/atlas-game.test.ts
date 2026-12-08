@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import { DEFAULT_ATLAS_SETTINGS } from '@melee/protocol/game'
 import { pickedChoiceIndexOf } from '@melee/protocol/picked-choice'
@@ -439,7 +439,11 @@ describe('a French city round through the seam', () => {
 
     expect(
       view?.round?.awards.find((award) => award.playerId === zoeId)?.verdict
-    ).toEqual({ distanceKm: 9, kind: 'distance', places: 'frenchCities' })
+    ).toEqual({
+      distanceKm: 9,
+      kind: 'distance',
+      places: 'frenchCities'
+    })
     expect(basePointsFor({ playerId: zoeId, view })).toBe(WHOLE_MARKER)
 
     const maxVerdict = view?.round?.awards.find(

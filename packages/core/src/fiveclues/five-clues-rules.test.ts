@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { FIVE_CLUES_CLUE_COUNT } from '@melee/protocol/five-clues'
 import { MOST_A_ROUND_PAYS, POINT } from '@melee/protocol/scoring'

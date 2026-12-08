@@ -7,7 +7,7 @@ import { themePreferencePlugin } from '@adrienlcp/theme-preference/vite'
 import optimizeLocales from '@react-aria/optimize-locales-plugin'
 import react from '@vitejs/plugin-react'
 import fontaine from 'fontaine/postcss'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, type Plugin } from 'vite-plus'
 
 import { DEFAULT_LOCALE } from '@melee/protocol/locale'
 import { API_PREFIX, SOCKET_PREFIX } from '@melee/protocol/routes'

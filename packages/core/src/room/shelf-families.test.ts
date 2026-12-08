@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { isJudgedInEveryMode } from './game-modes'
 import { shelfCards } from './shelf-cards'

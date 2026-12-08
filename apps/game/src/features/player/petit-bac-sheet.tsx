@@ -29,16 +29,15 @@ import { Pawn } from '@/presentation/components/pawn'
 import { RoundProgress } from '@/presentation/components/round-progress'
 import { TextField } from '@/presentation/components/text-field'
 import { ToggleButton } from '@/presentation/components/toggle-button'
+import { typedName } from '@/presentation/components/typed-name'
 import { useLastShown } from '@/presentation/components/use-last-shown'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { petitBacCategoryName } from '@/presentation/i18n/petit-bac-category-name'
+import { RichText } from '@/presentation/i18n/rich-text'
 import { currentDeadline } from '@/presentation/timing/last-seconds'
 
 import './petit-bac-sheet.sass'
-
-import { typedName } from '@/presentation/components/typed-name'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 /**
  * The list scrolls inside its card, and a keyboard coming up shrinks that box

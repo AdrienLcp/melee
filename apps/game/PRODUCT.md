@@ -175,6 +175,7 @@ on the shelf inherits it.
   Rejected before Taverla as an unprotectable common noun: _La Taverne_ — hundreds of French
   bars carry it, its `.com` and `.fr` are both taken, and a descriptive phrase
   is close to impossible to defend or to rank for.
+
 - The tone must work with a grandparent and a drunk friend in the same room, so
   it is warm and federating rather than laddish. No in-jokes, no swearing, no
   content that would need explaining to a child.

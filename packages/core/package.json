@@ -1,22 +1,22 @@
 {
+  "name": "@melee/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "vp test run",
+    "test:watch": "vp test --watch"
+  },
   "dependencies": {
     "@melee/protocol": "workspace:*",
     "nanoid": "^6.0.2"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "5.1.2",
-    "vitest": "^5.1.2"
-  },
-  "exports": {
-    "./*": "./src/*.ts"
-  },
-  "name": "@melee/core",
-  "private": true,
-  "scripts": {
-    "build": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest --watch"
-  },
-  "type": "module",
-  "version": "0.1.0"
+    "@vitest/coverage-v8": "catalog:",
+    "vitest": "catalog:"
+  }
 }

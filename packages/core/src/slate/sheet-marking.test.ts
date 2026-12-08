@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { MOST_A_ROUND_PAYS } from '@melee/protocol/scoring'
 
@@ -30,7 +30,11 @@ const marked = ({
 const closedFor = (
   marking: ItemMarking,
   roster: readonly string[] = [ANA]
-): SheetItem => ({ marking, roster: new Set(roster), state: 'closed' })
+): SheetItem => ({
+  marking,
+  roster: new Set(roster),
+  state: 'closed'
+})
 
 describe('lineVerdict', () => {
   it('[slate] owes no verdict before the host has said anything', () => {

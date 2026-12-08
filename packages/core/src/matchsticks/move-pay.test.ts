@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import type { MatchsticksPuzzle } from '@melee/protocol/matchsticks'
 import { MOST_A_ROUND_PAYS } from '@melee/protocol/scoring'

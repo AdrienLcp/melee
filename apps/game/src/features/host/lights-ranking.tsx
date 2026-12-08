@@ -9,6 +9,7 @@ import { Pawn } from '@/presentation/components/pawn'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { MOST_LANES_IN_ONE_COLUMN } from './lights-race'
+
 import './lights-race.sass'
 
 type LightsRankingProps = {

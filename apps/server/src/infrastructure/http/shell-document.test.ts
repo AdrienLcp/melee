@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { LOCALES } from '@melee/protocol/locale'
 import { LOCALE_FREE_PAGES } from '@melee/protocol/routes'

@@ -33,7 +33,7 @@ the run: `gh run download <id> -n <name>`, then
 | ------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | Push                | The pre-push hook stops it                        | It runs `lint:ci`, `spell` and `typecheck` over every file on disk: see `.claude/rules/worktrees.md`.                               |
 | CI `pnpm install`   | `ERR_PNPM_OUTDATED_LOCKFILE`                      | `pnpm install` here, commit `pnpm-lock.yaml`, ship.                                                                                 |
-| CI lint             | `biome ci` errors                                 | `pnpm lint` here, commit, ship.                                                                                                     |
+| CI lint             | `vp check` errors                                 | `pnpm lint` here, commit, ship.                                                                                                     |
 | CI spelling         | `Unknown word`                                    | Fix the typo, or add a real word to `cspell.json` → `words`.                                                                        |
 | CI build or tests   | A failing test or type error                      | Reproduce with `pnpm validate` here; fix; ship.                                                                                     |
 | CI end-to-end       | A journey fails on CI only                        | Read its trace (above); `pnpm test:e2e` here reproduces it on ports of its own.                                                     |

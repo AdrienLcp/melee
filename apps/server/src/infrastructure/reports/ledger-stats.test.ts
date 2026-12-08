@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { QUESTION_STATS_MIN_ROUNDS } from '@melee/protocol/admin'
 

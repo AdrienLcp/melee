@@ -7,12 +7,11 @@ import type { Team } from '@melee/protocol/team'
 import { playsThisRound } from '@melee/core/team/duel'
 
 import { Pawn } from '@/presentation/components/pawn'
+import { typedName } from '@/presentation/components/typed-name'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { RichText } from '@/presentation/i18n/rich-text'
 
 import './duel-badge.sass'
-
-import { typedName } from '@/presentation/components/typed-name'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 type DuelBadgeProps = {
   duel: RoundDuel

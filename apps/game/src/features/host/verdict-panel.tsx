@@ -14,12 +14,12 @@ import { FiveCluesSummit } from '@/presentation/components/five-clues-reveal'
 import { FloorClock } from '@/presentation/components/floor-clock'
 import { MatchstickRow } from '@/presentation/components/matchstick-row'
 import { Pawn } from '@/presentation/components/pawn'
+import { typedName } from '@/presentation/components/typed-name'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import { RichText } from '@/presentation/i18n/rich-text'
 import type { PlainTranslationKey } from '@/presentation/i18n/translation'
 
 import './verdict-panel.sass'
-import { typedName } from '@/presentation/components/typed-name'
 
 type VerdictChoice = {
   /**

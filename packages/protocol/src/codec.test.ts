@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { clientMessageSchema } from './client-message'
 import { decodeMessage, encodeChecked } from './codec'

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { LONGEST_WORD_LETTER_COUNT } from '@melee/protocol/longest-word'
 

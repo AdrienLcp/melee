@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import type { BlackSquareDeckItem } from '@melee/protocol/deck'
 import { DEFAULT_BLACK_SQUARE_SETTINGS } from '@melee/protocol/game'

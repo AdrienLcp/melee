@@ -1,6 +1,6 @@
 // cspell:words Amoureuse Remasterisé Garota Ipanema
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { MOST_A_ROUND_PAYS } from '@melee/protocol/scoring'
 
@@ -44,7 +44,11 @@ describe('gradeGuess', () => {
 
     expect(
       gradeGuess({ guess: 'interstellar hans zimmer', track: SCORE_CUE })
-    ).toEqual({ artistCorrect: true, kind: 'halves', titleCorrect: true })
+    ).toEqual({
+      artistCorrect: true,
+      kind: 'halves',
+      titleCorrect: true
+    })
   })
 
   it('[typed] banks whichever half the guess is, without being told which', () => {
@@ -56,7 +60,11 @@ describe('gradeGuess', () => {
 
     expect(
       gradeGuess({ guess: 'harder better faster stronger', track: TRACK })
-    ).toEqual({ artistCorrect: false, kind: 'halves', titleCorrect: true })
+    ).toEqual({
+      artistCorrect: false,
+      kind: 'halves',
+      titleCorrect: true
+    })
   })
 
   // What a room actually types into one field: both halves on one line, in

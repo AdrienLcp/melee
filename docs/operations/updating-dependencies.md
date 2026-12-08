@@ -1,7 +1,7 @@
 # Updating the dependencies
 
-Brings every dependency of every workspace package, pnpm itself and Biome's
-configuration to their latest.
+Brings every dependency of every workspace package, and pnpm itself to
+their latest.
 
 Prerequisites: on `main`, everything committed; Node 26 (`node --version`).
 
@@ -11,7 +11,9 @@ pnpm deps:upgrade
 
 It runs `corepack use pnpm@latest`, `pnpm -r up -L` (every dependency to its
 latest, majors included, in the root and in each of `apps/*` and
-`packages/*`) and `biome migrate --write`.
+`packages/*`). Vite+ itself is `vite-plus` in the catalog of
+`pnpm-workspace.yaml`, and `vp migrate --no-interactive` moves its config after a
+major.
 
 Then:
 
@@ -33,6 +35,7 @@ Then:
    Expected: lint, spelling, build, typecheck and tests with coverage all
    pass. A dependency reaches every screen, so the end-to-end journeys run in
    CI after the push: read that run before trying staging.
+
 3. Commit, then `pnpm ship` ([deploying.md](deploying.md)), and try staging
    before production.
 
@@ -59,7 +62,7 @@ in [vulnerabilities.md](vulnerabilities.md).
 | Symptom                                     | Fix                                                                                                                                                                        |
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ERR_PNPM_PEER_DEP_ISSUES` or peer warnings | A package has not caught up with a new major of its peer. Hold the peer one major back in `package.json` (`"name": "^<previous major>"`), `pnpm install`, and retry later. |
-| Biome errors after the upgrade              | Run `pnpm lint` (it fixes what it can), then read what remains: a new rule, or a renamed option `biome migrate` could not move.                                            |
+| `vp check` errors after the upgrade         | Run `pnpm lint` (it fixes what it can), then read what remains: a new rule, or a renamed option in the root `vite.config.ts`.                                              |
 | Playwright cannot launch Chromium           | Playwright moved to a new browser build: `pnpm exec playwright install chromium`.                                                                                          |
 | TypeScript errors in code nobody touched    | A dependency's types changed: read its release notes; fix the call sites.                                                                                                  |
 | `corepack` refuses to download pnpm         | `corepack enable` (as administrator once), or update Node.                                                                                                                 |

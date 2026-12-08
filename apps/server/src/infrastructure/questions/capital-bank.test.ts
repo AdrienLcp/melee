@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { bankedCapitals } from './capital-bank'
 import bank from './capital-bank.json' with { type: 'json' }

@@ -188,9 +188,7 @@ const extremeNumberSolutions = ({
 }
 
 /** Every move that answers the puzzle; empty when nothing does. */
-export const solutionsOf = (
-  puzzle: MatchsticksPuzzle
-): MatchsticksSolution[] =>
+export const solutionsOf = (puzzle: MatchsticksPuzzle): MatchsticksSolution[] =>
   puzzle.goal === 'equation'
     ? equationSolutions(puzzle.glyphs)
     : extremeNumberSolutions({ glyphs: puzzle.glyphs, goal: puzzle.goal })

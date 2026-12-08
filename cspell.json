@@ -530,7 +530,6 @@
     "bertrand",
     "bezier",
     "bidone",
-    "biomejs",
     "Blanchett",
     "blindtest",
     "boeuf",
@@ -934,6 +933,8 @@
     "Salvator",
     "touchend",
     "Vaiana",
-    "Vanellope"
+    "Vanellope",
+    "vitest",
+    "voidzero"
   ]
 }

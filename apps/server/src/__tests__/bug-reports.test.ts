@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { BUG_REPORT_BODY_MAX_BYTES, type BugReport } from '@melee/protocol/http'
 import { ROOM_CODE_ALPHABET } from '@melee/protocol/identifiers'

@@ -31,7 +31,7 @@ export const lazyModule = <Module>(
           landed = module
           // The fields React's `use` reads to answer a thenable synchronously.
           if (loading !== null) {
-            Object.assign(loading, { status: 'fulfilled', value: module })
+            void Object.assign(loading, { status: 'fulfilled', value: module })
           }
           return module
         },

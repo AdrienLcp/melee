@@ -11,8 +11,9 @@ import { Link } from '@/presentation/components/link'
 import { Main } from '@/presentation/components/main'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 
-import './error-screen.sass'
 import unstyledFallback from './error-screen-fallback.css?raw'
+
+import './error-screen.sass'
 
 /** `TypeError: e.toSorted is not a function` — what a person reads out to us. */
 const describe = (error: unknown): string =>

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import {
   hostTrackSchema,
@@ -110,7 +110,10 @@ describe('trackSourceSchema', () => {
   it('[track-source] keeps a playlist and a search as they are', () => {
     expect(
       trackSourceSchema.parse({ kind: 'playlist', playlistId: '908622995' })
-    ).toEqual({ kind: 'playlist', playlistId: '908622995' })
+    ).toEqual({
+      kind: 'playlist',
+      playlistId: '908622995'
+    })
     expect(trackSourceSchema.parse({ kind: 'search', query: 'abba' })).toEqual({
       kind: 'search',
       query: 'abba'

@@ -48,8 +48,9 @@ export const buildReactionBoard = ({
 
   return [
     ...reacted,
-    ...jumpedPlayerIds.map(
-      (playerId): ReactionRow => ({ kind: 'jumped', playerId })
-    )
+    ...jumpedPlayerIds.map((playerId): ReactionRow => ({
+      kind: 'jumped',
+      playerId
+    }))
   ]
 }

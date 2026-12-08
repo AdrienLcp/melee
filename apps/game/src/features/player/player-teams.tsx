@@ -12,6 +12,7 @@ import {
   teamOfSeat
 } from '@melee/core/team/team-board'
 
+import { shownPoints } from '@/helpers/shown-points'
 import { Button } from '@/presentation/components/button'
 import { OwnSeatPress } from '@/presentation/components/own-seat-press'
 import { Pawn } from '@/presentation/components/pawn'
@@ -24,7 +25,6 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useTeamName } from '@/presentation/i18n/use-team-name'
 
 import './player-teams.sass'
-import { shownPoints } from '@/helpers/shown-points'
 
 /** What a seat may say about its own team: which one it sits in. */
 export type TeamSeatMessage = Extract<

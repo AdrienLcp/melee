@@ -190,15 +190,13 @@ export const homeLineUps = ({
   const latestFirst = recents.toSorted(
     (left, right) => right.playedAt - left.playedAt
   )
-  const saved = evenings.map(
-    (evening): HomeLineUp => ({
-      evening,
-      recent:
-        latestFirst.find((recent) =>
-          isSameLineUp({ left: evening, right: recent })
-        ) ?? null
-    })
-  )
+  const saved = evenings.map((evening): HomeLineUp => ({
+    evening,
+    recent:
+      latestFirst.find((recent) =>
+        isSameLineUp({ left: evening, right: recent })
+      ) ?? null
+  }))
   const unsaved = latestFirst
     .filter(
       (recent) =>

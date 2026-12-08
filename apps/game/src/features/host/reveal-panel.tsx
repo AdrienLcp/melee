@@ -42,6 +42,7 @@ import {
   trailsContent
 } from '@/helpers/round-content'
 import { PODIUM_PLACES, roundScorers } from '@/helpers/round-scorers'
+import { shownPoints } from '@/helpers/shown-points'
 import { coverSourceOf } from '@/infrastructure/api/melee-api'
 import { BlackSquareReveal } from '@/presentation/components/black-square-reveal'
 import { usePlaysOnTrack } from '@/presentation/components/board-kind'
@@ -90,7 +91,6 @@ import { useFittedGrid } from './use-fitted-grid'
 import { useWholeChips } from './use-whole-chips'
 
 import './reveal-panel.sass'
-import { shownPoints } from '@/helpers/shown-points'
 
 type RevealPanelProps = {
   /** The room's line-up, which names the round's block after the entry it was opened from. */

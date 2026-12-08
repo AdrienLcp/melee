@@ -11,7 +11,7 @@ import {
   findUnnamedValues,
   webFontFamilies
 } from '@adrienlcp/styles/audit'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 const SOURCE_ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const STYLESHEETS = globSync('**/*.{sass,css}', { cwd: SOURCE_ROOT })

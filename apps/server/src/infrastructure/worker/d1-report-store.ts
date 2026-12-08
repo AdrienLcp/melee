@@ -364,8 +364,8 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
       )
       .bind(...binds, query.limit + 1)
       .all()
-    const rows = results.map(
-      (row): AdminReportSummary => adminReportSummarySchema.parse(row)
+    const rows = results.map((row): AdminReportSummary =>
+      adminReportSummarySchema.parse(row)
     )
     const reports = rows.slice(0, query.limit)
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { FALSE_START_FLOOR_MS, isFalseStart, reactionMsOf } from './reaction'
 

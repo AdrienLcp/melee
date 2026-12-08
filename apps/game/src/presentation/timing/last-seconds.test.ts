@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { currentDeadline, markSecond, type TimedView } from './last-seconds'
 
@@ -174,6 +174,8 @@ describe('markSecond', () => {
   it('[clock] ends at nought', () => {
     expect(
       markSecond({ fromSecond: 5, kind: 'round', leftMs: 0, markedSecond: 1 })
-    ).toEqual({ kind: 'end' })
+    ).toEqual({
+      kind: 'end'
+    })
   })
 })

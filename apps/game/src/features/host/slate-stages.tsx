@@ -18,7 +18,9 @@ import { Button } from '@/presentation/components/button'
 import { CheckIcon, LockIcon } from '@/presentation/components/icons'
 import { Pawn } from '@/presentation/components/pawn'
 import { ToggleButton } from '@/presentation/components/toggle-button'
+import { typedName } from '@/presentation/components/typed-name'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { RichText } from '@/presentation/i18n/rich-text'
 
 import type { StageControls } from './room-stage'
 import { ScoreTrack, type SeatProgress } from './score-track'
@@ -29,9 +31,6 @@ import { useFittedGrid } from './use-fitted-grid'
 import type { SlateWall } from './use-slate-wall'
 
 import './slate-stages.sass'
-
-import { typedName } from '@/presentation/components/typed-name'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 type SlateStageProps = {
   /** The socket is open. Every control here sends a frame, so none of them work without it. */

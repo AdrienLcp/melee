@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import {
   DEFAULT_BLINDTEST_SETTINGS,
@@ -340,127 +340,133 @@ describe('spacedCycle', () => {
  */
 const PLAYED_THROUGH_TIMEOUT_MS = 60_000
 
-describe('a ready-made evening, played through', {
-  timeout: PLAYED_THROUGH_TIMEOUT_MS
-}, () => {
-  it.each(['grandMix', 'international'] as const)(
-    '[line-up] keeps %s’s games half their share apart, past its last row',
-    (id) => {
-      const { lineUp, runningOrder } = readyMade(id)
-      const keys = lineUp.map((entry) => spacingKeyOf(entry.kind))
-      const shareOf = (key: string) =>
-        Math.floor(lineUp.length / keys.filter((other) => other === key).length)
+describe(
+  'a ready-made evening, played through',
+  {
+    timeout: PLAYED_THROUGH_TIMEOUT_MS
+  },
+  () => {
+    it.each(['grandMix', 'international'] as const)(
+      '[line-up] keeps %s’s games half their share apart, past its last row',
+      (id) => {
+        const { lineUp, runningOrder } = readyMade(id)
+        const keys = lineUp.map((entry) => spacingKeyOf(entry.kind))
+        const shareOf = (key: string) =>
+          Math.floor(
+            lineUp.length / keys.filter((other) => other === key).length
+          )
 
-      for (const seed of SEEDS.slice(0, 10)) {
-        const kinds = playedKinds({
-          lineUp,
-          order: runningOrder,
-          rounds: 2 * lineUp.length,
-          seed
-        }).map(spacingKeyOf)
-
-        expect(kinds).toHaveLength(2 * lineUp.length)
-        expect(
-          shortGaps({
-            isShort: ({ gap, kind }) =>
-              gap < Math.max(2, Math.floor(shareOf(kind) / 2)),
-            kinds
-          })
-        ).toEqual([])
-      }
-    }
-  )
-
-  it.each(['grandMix', 'international'] as const)(
-    '[line-up] never runs one game of %s twice in a row over 150 rounds, played again or drawn',
-    (id) => {
-      const { lineUp, runningOrder } = readyMade(id)
-
-      for (const seed of SEEDS.slice(0, 10)) {
-        for (const repeatsOrder of [false, true]) {
+        for (const seed of SEEDS.slice(0, 10)) {
           const kinds = playedKinds({
             lineUp,
             order: runningOrder,
-            repeatsOrder,
-            rounds: 150,
+            rounds: 2 * lineUp.length,
             seed
-          })
+          }).map(spacingKeyOf)
 
-          expect(kinds).toHaveLength(150)
+          expect(kinds).toHaveLength(2 * lineUp.length)
           expect(
             shortGaps({
-              isShort: ({ gap }) => gap < 2,
-              kinds: kinds.map(spacingKeyOf)
+              isShort: ({ gap, kind }) =>
+                gap < Math.max(2, Math.floor(shareOf(kind) / 2)),
+              kinds
             })
           ).toEqual([])
         }
       }
-    }
-  )
+    )
 
-  it('[line-up] moves Free-for-all off the game just played when the console’s draw never lands', () => {
-    const { lineUp, runningOrder } = readyMade('grandMix')
+    it.each(['grandMix', 'international'] as const)(
+      '[line-up] never runs one game of %s twice in a row over 150 rounds, played again or drawn',
+      (id) => {
+        const { lineUp, runningOrder } = readyMade(id)
 
-    for (const seed of SEEDS.slice(0, 10)) {
-      const kinds = playedKinds({
-        isDrawMissed: (roundAt) => roundAt % 3 === 0 || roundAt > 40,
-        lineUp,
-        order: runningOrder,
-        rounds: 150,
-        seed
-      })
+        for (const seed of SEEDS.slice(0, 10)) {
+          for (const repeatsOrder of [false, true]) {
+            const kinds = playedKinds({
+              lineUp,
+              order: runningOrder,
+              repeatsOrder,
+              rounds: 150,
+              seed
+            })
 
-      expect(kinds).toHaveLength(150)
-      expect(
-        shortGaps({
-          isShort: ({ gap }) => gap < 2,
-          kinds: kinds.map(spacingKeyOf)
+            expect(kinds).toHaveLength(150)
+            expect(
+              shortGaps({
+                isShort: ({ gap }) => gap < 2,
+                kinds: kinds.map(spacingKeyOf)
+              })
+            ).toEqual([])
+          }
+        }
+      }
+    )
+
+    it('[line-up] moves Free-for-all off the game just played when the console’s draw never lands', () => {
+      const { lineUp, runningOrder } = readyMade('grandMix')
+
+      for (const seed of SEEDS.slice(0, 10)) {
+        const kinds = playedKinds({
+          isDrawMissed: (roundAt) => roundAt % 3 === 0 || roundAt > 40,
+          lineUp,
+          order: runningOrder,
+          rounds: 150,
+          seed
         })
-      ).toEqual([])
-    }
-  })
 
-  it('[line-up] never runs the quick game’s two clock races back to back, nor any game within three rounds', () => {
-    const { lineUp, roundCount, runningOrder } = readyMade('quick')
+        expect(kinds).toHaveLength(150)
+        expect(
+          shortGaps({
+            isShort: ({ gap }) => gap < 2,
+            kinds: kinds.map(spacingKeyOf)
+          })
+        ).toEqual([])
+      }
+    })
 
-    for (const seed of SEEDS) {
-      const kinds = playedKinds({
-        lineUp,
-        order: runningOrder,
-        rounds: roundCount ?? 0,
-        seed
-      })
-      const families = kinds.map((kind) =>
-        kind === 'reflex' || kind === 'innerclock' ? 'clockRaces' : kind
-      )
+    it('[line-up] never runs the quick game’s two clock races back to back, nor any game within three rounds', () => {
+      const { lineUp, roundCount, runningOrder } = readyMade('quick')
 
-      expect(shortGaps({ isShort: ({ gap }) => gap < 3, kinds })).toEqual([])
-      expect(
-        shortGaps({ isShort: ({ gap }) => gap < 2, kinds: families })
-      ).toEqual([])
-    }
-  })
-
-  it('[line-up] keeps General knowledge’s quizzes apart and its other games four rounds apart', () => {
-    const { lineUp, roundCount, runningOrder } = readyMade('generalKnowledge')
-
-    for (const seed of SEEDS) {
-      const kinds = playedKinds({
-        lineUp,
-        order: runningOrder,
-        rounds: roundCount ?? 0,
-        seed
-      })
-
-      expect(
-        shortGaps({
-          isShort: ({ gap, kind }) => gap < (kind === 'quiz' ? 2 : 4),
-          kinds
+      for (const seed of SEEDS) {
+        const kinds = playedKinds({
+          lineUp,
+          order: runningOrder,
+          rounds: roundCount ?? 0,
+          seed
         })
-      ).toEqual([])
-    }
-  })
-})
+        const families = kinds.map((kind) =>
+          kind === 'reflex' || kind === 'innerclock' ? 'clockRaces' : kind
+        )
+
+        expect(shortGaps({ isShort: ({ gap }) => gap < 3, kinds })).toEqual([])
+        expect(
+          shortGaps({ isShort: ({ gap }) => gap < 2, kinds: families })
+        ).toEqual([])
+      }
+    })
+
+    it('[line-up] keeps General knowledge’s quizzes apart and its other games four rounds apart', () => {
+      const { lineUp, roundCount, runningOrder } = readyMade('generalKnowledge')
+
+      for (const seed of SEEDS) {
+        const kinds = playedKinds({
+          lineUp,
+          order: runningOrder,
+          rounds: roundCount ?? 0,
+          seed
+        })
+
+        expect(
+          shortGaps({
+            isShort: ({ gap, kind }) => gap < (kind === 'quiz' ? 2 : 4),
+            kinds
+          })
+        ).toEqual([])
+      }
+    })
+  }
+)
 
 describe('withNextEntryDealt', () => {
   const lineUp = [

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { TrailsStart, TrailsTurn } from '@melee/protocol/trails'

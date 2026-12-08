@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import { DEFAULT_MODE_SETTINGS, type RoomSettings } from '@melee/protocol/room'
 import { MOST_A_ROUND_PAYS } from '@melee/protocol/scoring'

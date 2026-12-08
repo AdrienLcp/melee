@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { HIGHER_LOWER_PAIR_COUNT } from '@melee/protocol/higher-lower'
 import { MOST_A_ROUND_PAYS } from '@melee/protocol/scoring'

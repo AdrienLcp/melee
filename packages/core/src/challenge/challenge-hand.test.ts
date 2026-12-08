@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { challengeHandOf, challengePickOf } from './challenge-hand'
 
@@ -25,10 +25,14 @@ describe('challengePickOf', () => {
   it('[challenge-hand] names a line by its server slot, the host’s own included', () => {
     expect(
       challengePickOf({ choice: { at: 1, kind: 'line' }, hand, typed: '' })
-    ).toEqual({ challengeAt: 1 })
+    ).toEqual({
+      challengeAt: 1
+    })
     expect(
       challengePickOf({ choice: { at: 2, kind: 'line' }, hand, typed: '' })
-    ).toEqual({ challengeAt: 2 })
+    ).toEqual({
+      challengeAt: 2
+    })
   })
 
   it('[challenge-hand] lets a typed line win, and reads a blank one as the hand’s first', () => {
@@ -41,13 +45,17 @@ describe('challengePickOf', () => {
     ).toEqual({ challengeText: 'Hop on one foot' })
     expect(
       challengePickOf({ choice: { kind: 'typed' }, hand, typed: '  ' })
-    ).toEqual({ challengeAt: 0 })
+    ).toEqual({
+      challengeAt: 0
+    })
   })
 
   it('[challenge-hand] says aloud with no line, and falls back to the first once a slot is gone', () => {
     expect(
       challengePickOf({ choice: { kind: 'aloud' }, hand, typed: 'ignored' })
-    ).toEqual({ isChallengeSaidAloud: true })
+    ).toEqual({
+      isChallengeSaidAloud: true
+    })
     expect(
       challengePickOf({
         choice: { at: 2, kind: 'line' },

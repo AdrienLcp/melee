@@ -31,3 +31,4 @@ playwright-report
 !.claude/skills/speed/
 
 .lighthouseci
+.vitest/

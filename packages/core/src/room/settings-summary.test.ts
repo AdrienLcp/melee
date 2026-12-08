@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { shelvedGames } from '@melee/protocol/game'
 import { EVERY_STRAND } from '@melee/protocol/track'
@@ -93,7 +93,10 @@ describe('settingsSummary', () => {
     for (const game of shelvedGames) {
       expect(
         settingsSummary(roomSettingsFor({ games: [game], locale: 'fr' }))
-      ).toContainEqual({ game, kind: 'game' })
+      ).toContainEqual({
+        game,
+        kind: 'game'
+      })
     }
   })
 

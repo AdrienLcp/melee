@@ -9,16 +9,15 @@ import {
   blackSquareGridStyle
 } from '@/helpers/black-square-cell-place'
 import { scaleForLength } from '@/helpers/length-scale'
+import { typedName } from '@/presentation/components/typed-name'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
+import { RichText } from '@/presentation/i18n/rich-text'
 
 import { BlackSquarePips, MOST_PIPS } from './black-square-pips'
 import { Pawn } from './pawn'
 import { VisuallyHidden } from './visually-hidden'
 
 import './black-square-reveal.sass'
-
-import { typedName } from '@/presentation/components/typed-name'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 /** The longest name the grid's type was fitted on; nine in ten of the bank's answers are no longer. */
 const NAME_LENGTH_AT_FULL_SIZE = 26

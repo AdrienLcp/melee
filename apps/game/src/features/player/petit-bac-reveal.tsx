@@ -7,13 +7,13 @@ import { linePoints } from '@melee/core/petitbac/sheet-pay'
 
 import { petitBacCategoryId } from '@/features/player/petit-bac-sheet'
 import { petitBacContent } from '@/helpers/round-content'
+import { shownPoints } from '@/helpers/shown-points'
 import { usePlaysOnTrack } from '@/presentation/components/board-kind'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { petitBacCategoryName } from '@/presentation/i18n/petit-bac-category-name'
 
 import './petit-bac-reveal.sass'
-import { shownPoints } from '@/helpers/shown-points'
 
 const OUTCOME_WORDS = {
   empty: 'petitbac.reveal.outcome.empty',

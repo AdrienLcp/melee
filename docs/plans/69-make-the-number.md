@@ -131,6 +131,7 @@ tiles — and the reveal's solution, in one pass.
    67's row does (`ddfdf70a`) — a seat that merged its way to 703 and ran out
    of clock before the send press would otherwise lose a round it won. That lean
    arm is step 2's, built with the seat.
+
 2. **On the shelf.** `/impeccable` first, an example page per direction behind
    one link: the tiles, the operators and the merge on a seat, the wall's
    target with every seat's value, the reveal with the solution. Then screens,

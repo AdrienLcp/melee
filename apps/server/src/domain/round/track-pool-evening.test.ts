@@ -1,5 +1,5 @@
 import { Result } from '@adrienlcp/result'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 
 import { DEFAULT_BLINDTEST_SETTINGS } from '@melee/protocol/game'
 import type { CatalogueTrack } from '@melee/protocol/http'

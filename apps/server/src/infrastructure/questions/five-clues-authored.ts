@@ -20,8 +20,8 @@ import animals from './five-clues-animal.json' with { type: 'json' }
 import characters from './five-clues-character.json' with { type: 'json' }
 import films from './five-clues-film.json' with { type: 'json' }
 import landmarks from './five-clues-landmark.json' with { type: 'json' }
-import people from './five-clues-person.json' with { type: 'json' }
 import peopleAtHome from './five-clues-person-home.json' with { type: 'json' }
+import people from './five-clues-person.json' with { type: 'json' }
 import { photoOf } from './picture-bank'
 
 /** The subjects written by hand, every one but the country, which is composed from the other games' banks. */

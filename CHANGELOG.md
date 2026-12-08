@@ -1176,6 +1176,13 @@ one part.
 
 ### Internal
 
+- **Lint and format run on Vite+: Oxlint and Oxfmt replace Biome.** `vp check`
+  formats, lints with the type-aware rules — the floating promise and the
+  unsafe assertion among them, which caught two promises Biome let through —
+  and runs in a few seconds on the whole tree. Vitest is the one Vite+ ships,
+  imported from `vite-plus/test`, and the root `vite.config.ts` holds the test,
+  lint and format settings in place of `vitest.config.ts` and `biome.json`.
+  Biome's JSX attribute and JSON key sorting have no equivalent and are gone.
 - **Every dependency at its latest, by hand.** Motion 15, Playwright 1.65,
   Vite 8.4, plugin-react 6.3, react-aria-components 1.23, Biome 2.6.10,
   cspell 10.7, hyparquet 1.34, Wrangler 4.171 and pnpm 12.26, with the
@@ -3681,8 +3688,7 @@ one part.
   chance, which a line under the list says (_14 more rounds, by chance_). A
   game taken out or skipped hands its place to the next planned one.
 
-- `[Shared]` **Every evening is in order**, and `PROTOCOL_VERSION` goes to
-  46. The _In order_ switch is gone: an evening of several games is dealt
+- `[Shared]` **Every evening is in order**, and `PROTOCOL_VERSION` goes to 46. The _In order_ switch is gone: an evening of several games is dealt
   round by round the moment it is made — every game at least once, never the
   same game twice in a row when it can help it — and _The rounds_ lists it,
   numbered, to drag into another order with a mouse, the keyboard or a finger.
@@ -3785,8 +3791,7 @@ one part.
   _Blind test · Film scores_ — on the console, the wall and every player's
   screen. The draw prefers another game before another entry of the same one.
 
-- `[Shared]` **Inner clock, the eighth game**, and `PROTOCOL_VERSION` goes to
-  35. The wall says _count to 42 seconds in your head_, a countdown, a start —
+- `[Shared]` **Inner clock, the eighth game**, and `PROTOCOL_VERSION` goes to 35. The wall says _count to 42 seconds in your head_, a countdown, a start —
   and then nothing on any screen moves: no clock, no bar, no name appearing as
   someone stops. Each player presses once; the server stamps the press and pays
   its gap to the target, 3 points on the dot falling to nothing a quarter of
@@ -4076,8 +4081,7 @@ one part.
 
 ### Breaking Changes
 
-- `[Shared]` **No more _A screen per team_**, and `PROTOCOL_VERSION` goes to
-  47. It made each joining screen a team named after it — every player for
+- `[Shared]` **No more _A screen per team_**, and `PROTOCOL_VERSION` goes to 47. It made each joining screen a team named after it — every player for
   themselves with a colour on the board — so a table that shares a screen
   joins under the team's name and plays without teams. A setup remembered on it
   opens without teams; the rest of it is kept.
@@ -7606,6 +7610,7 @@ one part.
   `timeOutBuzz` and the lockout button ask `round.content` which game they are
   in, because that is the game the round was _opened_ on. `settings.game` is
   what the room is set to next
+
 - `[Shared]` `no_game_chosen` is the refusal a room with no game answers a
   launch with. Its own code rather than `wrong_phase`, because the phase is
   right — the lobby is exactly where this happens — and what is missing is a

@@ -7,7 +7,7 @@ ones accepted for now, each with its date.
 
 - **Every CI run** (`checks` in `.github/workflows/ci.yaml`): a critical
   advisory on a production dependency (`pnpm audit --prod --audit-level
-critical`) turns the run red, so staging is not deployed. Every high
+  critical`) turns the run red, so staging is not deployed. Every high
   advisory of the whole tree is written to the run's summary, without
   blocking.
 - **Every Monday** (`.github/workflows/audit.yaml`): the same two audits with

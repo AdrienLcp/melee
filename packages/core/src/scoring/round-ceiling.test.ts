@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import type { GameKind } from '@melee/protocol/game'
 import { playerIdSchema } from '@melee/protocol/identifiers'

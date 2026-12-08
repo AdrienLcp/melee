@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import type { Difficulty } from '@melee/protocol/difficulty'
 import { catalogueOf, EVERY_STRAND, trackDecades } from '@melee/protocol/track'

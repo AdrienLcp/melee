@@ -16,6 +16,7 @@ import {
 } from '@/infrastructure/router/navigation'
 import { writeWallKey } from '@/infrastructure/storage/wall-key-storage'
 import { Button } from '@/presentation/components/button'
+import { Main } from '@/presentation/components/main'
 import { CodeAndSquare } from '@/presentation/components/room-invitation'
 import { DocumentTitle } from '@/presentation/head/document-title'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -23,7 +24,6 @@ import { usePhaseField } from '@/presentation/theme/use-phase-field'
 import { useIdleChrome } from '@/presentation/use-idle-chrome'
 
 import './wall-pairing-page.sass'
-import { Main } from '@/presentation/components/main'
 
 /**
  * Often enough that the wall changes while the host is still looking up from

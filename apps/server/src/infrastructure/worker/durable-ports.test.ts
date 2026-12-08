@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 
 import { normalizeRoomCode } from '@melee/core/room/room-code'
 
@@ -36,9 +36,8 @@ vi.mock('cloudflare:workers', () => ({
   }
 }))
 
-const { durableRoomDoor, durableWallPairings, roomObjectFor } = await import(
-  './durable-ports'
-)
+const { durableRoomDoor, durableWallPairings, roomObjectFor } =
+  await import('./durable-ports')
 
 describe('the Durable Object doors', () => {
   it('[jurisdiction] names every room in the eu namespace', async () => {

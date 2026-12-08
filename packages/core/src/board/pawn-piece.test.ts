@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { MAX_PLAYERS_PER_ROOM } from '@melee/protocol/room'
 import {
@@ -76,7 +76,10 @@ describe('pawn pieces', () => {
   it('[pawn] stands a table of twelve in round heads, and the thirteenth in the first square one', () => {
     expect(
       pawnPieceForArrival({ asked: null, heldByOthers: everyColourIn('round') })
-    ).toEqual({ colour: 1, head: 'square' })
+    ).toEqual({
+      colour: 1,
+      head: 'square'
+    })
   })
 
   it('[pawn] deals a colour its heads in the order round, square, point', () => {
@@ -102,9 +105,15 @@ describe('pawn pieces', () => {
 
     expect(
       pawnPieceOf({ player: { colour: 2, head: 'point', id: 'anna' }, teams })
-    ).toEqual({ colour: 9, head: 'round' })
+    ).toEqual({
+      colour: 9,
+      head: 'round'
+    })
     expect(
       pawnPieceOf({ player: { colour: 2, head: 'point', id: 'ben' }, teams })
-    ).toEqual({ colour: 2, head: 'point' })
+    ).toEqual({
+      colour: 2,
+      head: 'point'
+    })
   })
 })

@@ -82,8 +82,8 @@ removed.
 | --------------- | --------------------------------------------- |
 | `pnpm dev`      | Server and app together                       |
 | `pnpm build`    | Type-check everything, build the app          |
-| `pnpm lint`     | Biome, with fixes applied                     |
-| `pnpm lint:ci`  | Biome, reporting instead of fixing            |
+| `pnpm lint`     | `vp check`, with fixes applied                |
+| `pnpm lint:ci`  | `vp check`, reporting instead of fixing       |
 | `pnpm test`     | protocol + core + server                      |
 | `pnpm test:e2e` | Three Playwright journeys, on their own ports |
 | `pnpm validate` | lint, spell, build, typecheck, tests          |

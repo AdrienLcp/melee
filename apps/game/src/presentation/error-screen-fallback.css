@@ -17,7 +17,7 @@
     justify-content: center;
     min-height: 100vh;
     padding: 2rem 1.25rem;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     color: #16242f;
     text-align: center;
     background: #d3ebf3;
@@ -65,31 +65,31 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .error-screen {
+    :root:not([data-theme='light']) .error-screen {
       color: #eef4f7;
       background: #132f3b;
     }
 
-    :root:not([data-theme="light"]) .error-screen p {
+    :root:not([data-theme='light']) .error-screen p {
       color: #b9cbd4;
     }
 
-    :root:not([data-theme="light"]) .error-screen button {
+    :root:not([data-theme='light']) .error-screen button {
       color: #132f3b;
       background: #eef4f7;
     }
   }
 
-  :root[data-theme="dark"] .error-screen {
+  :root[data-theme='dark'] .error-screen {
     color: #eef4f7;
     background: #132f3b;
   }
 
-  :root[data-theme="dark"] .error-screen p {
+  :root[data-theme='dark'] .error-screen p {
     color: #b9cbd4;
   }
 
-  :root[data-theme="dark"] .error-screen button {
+  :root[data-theme='dark'] .error-screen button {
     color: #132f3b;
     background: #eef4f7;
   }

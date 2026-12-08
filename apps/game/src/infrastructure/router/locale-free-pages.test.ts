@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { LOCALE_FREE_PAGES } from '@melee/protocol/routes'
 

@@ -7,6 +7,7 @@ import {
   useRoomCodeParam
 } from '@/infrastructure/router/navigation'
 import { Link } from '@/presentation/components/link'
+import { Main } from '@/presentation/components/main'
 import { RoomInvitation } from '@/presentation/components/room-invitation'
 import { DocumentTitle } from '@/presentation/head/document-title'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -14,7 +15,6 @@ import { usePhaseField } from '@/presentation/theme/use-phase-field'
 import { useIdleChrome } from '@/presentation/use-idle-chrome'
 
 import './invite-page.sass'
-import { Main } from '@/presentation/components/main'
 
 /**
  * The invitation on a screen with nothing else on it, for the machine wired to

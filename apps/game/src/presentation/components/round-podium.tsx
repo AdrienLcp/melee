@@ -16,8 +16,10 @@ import {
 } from '@/helpers/round-content'
 import { PODIUM_MOST_ROWS, roundScorers } from '@/helpers/round-scorers'
 import { shownPoints } from '@/helpers/shown-points'
+import { typedName } from '@/presentation/components/typed-name'
 import { durationFigure } from '@/presentation/i18n/duration-figure'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { RichText } from '@/presentation/i18n/rich-text'
 
 import { usePlaysOnTrack } from './board-kind'
 import { MatchstickRow } from './matchstick-row'
@@ -29,9 +31,6 @@ import { VisuallyHidden } from './visually-hidden'
 import { useWalkedLabel } from './walked-label'
 
 import './round-podium.sass'
-
-import { typedName } from '@/presentation/components/typed-name'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 type RoundPodiumProps = {
   /**

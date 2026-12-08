@@ -16,6 +16,7 @@ import { type ArmingAsked, useRoundAudio } from '@/features/host/round-audio'
 import { useSilentClipReport } from '@/features/host/silent-clip-report'
 import { useSlateWall } from '@/features/host/use-slate-wall'
 import { NotFoundPage } from '@/features/not-found/not-found-page'
+import { blackSquareContent } from '@/helpers/round-content'
 import { useWallConnection } from '@/infrastructure/messaging/use-wall-connection'
 import {
   hostFromWallPathFor,
@@ -28,12 +29,17 @@ import { useBuzzCue } from '@/presentation/audio/buzz-cue'
 import { unlockCues } from '@/presentation/audio/cue-audio'
 import { useTimerCue } from '@/presentation/audio/timer-cue'
 import { useVolume } from '@/presentation/audio/volume-provider'
+import { BlackSquareTurn } from '@/presentation/components/black-square-turn'
 import { BoardTrack } from '@/presentation/components/board-track'
 import { Button } from '@/presentation/components/button'
 import { ConnectionRefused } from '@/presentation/components/connection-refused'
+import { DuelBadge } from '@/presentation/components/duel-badge'
 import { SoundIcon } from '@/presentation/components/icons'
+import { useWorldMapAhead } from '@/presentation/components/lazy-world-map'
 import { LeavesInPlace } from '@/presentation/components/leaves-in-place'
 import { Link } from '@/presentation/components/link'
+import { Main } from '@/presentation/components/main'
+import { PawnPiecesProvider } from '@/presentation/components/pawn-pieces'
 import { RoundGame } from '@/presentation/components/round-game'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useReportConnection } from '@/presentation/connection/connection-provider'
@@ -43,9 +49,11 @@ import {
   NOBODY,
   useReportRoomActions
 } from '@/presentation/room-actions/room-actions-provider'
+import { fadeOffAStillCopy } from '@/presentation/still-copy'
 import { useMarkingField } from '@/presentation/theme/use-marking-field'
 import { usePhaseField } from '@/presentation/theme/use-phase-field'
 import { useIdleChrome } from '@/presentation/use-idle-chrome'
+import { useRoundDealt } from '@/presentation/use-round-dealt'
 
 import { publishHostAwayHeight } from './host-away-height'
 import { useAbsentFor } from './use-absent-for'
@@ -54,15 +62,6 @@ import { asRoomScreenView } from './wall-view'
 
 import '@/features/host/host-console-page.sass'
 import './wall-page.sass'
-
-import { blackSquareContent } from '@/helpers/round-content'
-import { BlackSquareTurn } from '@/presentation/components/black-square-turn'
-import { DuelBadge } from '@/presentation/components/duel-badge'
-import { useWorldMapAhead } from '@/presentation/components/lazy-world-map'
-import { Main } from '@/presentation/components/main'
-import { PawnPiecesProvider } from '@/presentation/components/pawn-pieces'
-import { fadeOffAStillCopy } from '@/presentation/still-copy'
-import { useRoundDealt } from '@/presentation/use-round-dealt'
 
 /**
  * The skeleton held whole over the first stage until that stage has replaced

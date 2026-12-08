@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import { DEFAULT_LIGHTS_SETTINGS } from '@melee/protocol/game'
 import type { LightsRoundContent } from '@melee/protocol/lights'
@@ -49,9 +49,8 @@ vi.mock('@/domain/round/lights-round', async (importOriginal) => {
   const original =
     await importOriginal<typeof import('@/domain/round/lights-round')>()
   const { lightsRunOf: runOf } = await import('@melee/core/lights/lights-run')
-  const { lightsRunLengthOf: lengthOf } = await import(
-    '@melee/core/lights/counted-tap'
-  )
+  const { lightsRunLengthOf: lengthOf } =
+    await import('@melee/core/lights/counted-tap')
 
   return {
     ...original,

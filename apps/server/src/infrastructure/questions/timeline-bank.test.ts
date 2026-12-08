@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { difficulties } from '@melee/protocol/difficulty'
 import { TIMELINE_EVENTS_PER_ROUND } from '@melee/protocol/timeline'

@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config'
+import { defineConfig } from 'vite-plus'
 
 // Pure TypeScript by construction: no browser, no server, no network. This is
 // the suite to run in watch mode while writing a rule — see

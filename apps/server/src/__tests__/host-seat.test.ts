@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import { DEFAULT_BUZZER_SETTINGS } from '@melee/protocol/game'
 import { DEFAULT_MODE_SETTINGS, type RoomSettings } from '@melee/protocol/room'

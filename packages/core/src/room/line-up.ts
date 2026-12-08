@@ -402,7 +402,7 @@ export const fittedToAloud = ({
     isPlayableAloud({ game, teams: settings.teams })
   const kinds = kindsInLineUp(settings.lineUp)
 
-  if (kinds.length === 0 || kinds.every(playsAloud)) {
+  if (kinds.every(playsAloud)) {
     return settings
   }
 

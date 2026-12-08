@@ -13,16 +13,15 @@ import {
   blackSquareGridStyle
 } from '@/helpers/black-square-cell-place'
 import { Button } from '@/presentation/components/button'
+import { typedName } from '@/presentation/components/typed-name'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
+import { RichText } from '@/presentation/i18n/rich-text'
 
 import { BlackSquarePips } from './black-square-pips'
 import { BlackSquareSheet } from './black-square-sheet'
 import { CheckIcon } from './icons'
 
 import './black-square-keeper.sass'
-
-import { typedName } from '@/presentation/components/typed-name'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 /** A cell's place on the grid is its identity: the list is dealt once a round and never reordered. */
 const cellKeyOf = (cell: number): string => `cell-${cell}`

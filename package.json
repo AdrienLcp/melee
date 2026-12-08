@@ -1,37 +1,18 @@
 {
-  "author": "Adrien Lacourpaille",
-  "devDependencies": {
-    "@adrienlcp/biome-config": "^0.3.1",
-    "@adrienlcp/result": "^0.1.1",
-    "@adrienlcp/tsconfig": "^0.1.1",
-    "@biomejs/biome": "2.6.10",
-    "@cspell/dict-fr-fr": "^2.3.2",
-    "@cspell/dict-pt-pt": "3.0.8",
-    "@lhci/cli": "^0.16.1",
-    "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11",
-    "@vitest/coverage-v8": "5.1.2",
-    "cspell": "^10.7.0",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
-  },
-  "engines": {
-    "node": ">=26.0.0",
-    "pnpm": ">=12.0.0"
-  },
-  "license": "AGPL-3.0-or-later",
   "name": "melee",
-  "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9",
+  "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-or-later",
+  "author": "Adrien Lacourpaille",
+  "type": "module",
   "scripts": {
     "build": "pnpm -r build",
     "deploy:production": "node scripts/operations/deploy-production.ts",
-    "deps:upgrade": "corepack use pnpm@latest && pnpm -r up -L && biome migrate --write",
+    "deps:upgrade": "corepack use pnpm@latest && pnpm -r up -L",
     "dev": "pnpm --parallel --filter @melee/server --filter @melee/game dev",
     "lighthouse": "pnpm build && node --import tsx scripts/lighthouse.ts",
-    "lint": "biome check --write",
-    "lint:ci": "biome ci",
+    "lint": "vp check --fix",
+    "lint:ci": "pnpm --filter @melee/server exec wrangler types && vp check",
     "prepare": "git config core.hooksPath .githooks",
     "reports": "node scripts/operations/reports.ts",
     "scale:measure": "node --import tsx scripts/measure-scale-figures.ts",
@@ -41,12 +22,30 @@
     "stats": "node scripts/operations/stats.ts",
     "test": "pnpm --filter @melee/protocol --filter @melee/core --filter @melee/server --filter @melee/game test",
     "test:core:watch": "pnpm --filter @melee/core test:watch",
-    "test:coverage": "vitest run --coverage",
+    "test:coverage": "vp test run --coverage",
     "test:e2e": "tsc --noEmit -p e2e && playwright test -c e2e",
     "tiles:measure": "node --import tsx scripts/measure-tile-flags.ts",
     "typecheck": "pnpm -r --parallel exec tsc --noEmit && tsc --noEmit -p e2e && tsc --noEmit -p tsconfig.root.json",
     "validate": "pnpm lint:ci && pnpm spell && pnpm build && pnpm typecheck && pnpm test:coverage"
   },
-  "type": "module",
-  "version": "0.1.0"
+  "devDependencies": {
+    "@adrienlcp/result": "^0.1.1",
+    "@adrienlcp/tsconfig": "^0.1.1",
+    "@cspell/dict-fr-fr": "^2.3.2",
+    "@cspell/dict-pt-pt": "3.0.8",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "catalog:",
+    "cspell": "^10.7.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.0.0",
+    "pnpm": ">=12.0.0"
+  },
+  "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9"
 }

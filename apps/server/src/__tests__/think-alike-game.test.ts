@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import {
   DEFAULT_THINK_ALIKE_SETTINGS,
@@ -266,7 +266,10 @@ describe('a think-alike round through the seam', () => {
 
     expect(
       thinkAlikeRound(playerView(lou))?.groups?.[0]?.merged.map(
-        ({ authors, key }) => ({ authors, key })
+        ({ authors, key }) => ({
+          authors,
+          key
+        })
       )
     ).toEqual([{ authors: [idOf(lou)], key: lone }])
     expect(paidTo({ host, seat: lou })).toMatchObject({

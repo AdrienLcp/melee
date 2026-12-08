@@ -1,14 +1,12 @@
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { questionLanguages } from '@melee/protocol/question'
 
 import { drawQuestion } from './question-bank'
-import silhouetteDrawings from './silhouette-drawings.json' with {
-  type: 'json'
-}
+import silhouetteDrawings from './silhouette-drawings.json' with { type: 'json' }
 import {
   bankedSilhouetteDrawingQuestions,
   bankedSilhouetteQuestions,

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { fittedGrid } from './fitted-grid'
 
@@ -20,6 +20,9 @@ describe('fittedGrid', () => {
   it('[layout] lays a few cells in one row across a wide box', () => {
     expect(
       fittedGrid({ aspect: 1, count: 4, gap: 0, height: 300, width: 1200 })
-    ).toEqual({ columns: 4, side: 300 })
+    ).toEqual({
+      columns: 4,
+      side: 300
+    })
   })
 })

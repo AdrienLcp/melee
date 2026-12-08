@@ -8,7 +8,9 @@ import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PublicPlayer, RoundContent } from '@melee/protocol/room'
 import type { Team } from '@melee/protocol/team'
 
+import { typedName } from '@/presentation/components/typed-name'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { RichText } from '@/presentation/i18n/rich-text'
 import { useTeamName } from '@/presentation/i18n/use-team-name'
 
 import { BlackSquareKeeper } from './black-square-keeper'
@@ -16,9 +18,6 @@ import { BlackSquareSheet } from './black-square-sheet'
 import { BlackSquareTurn } from './black-square-turn'
 
 import './black-square-spoken.sass'
-
-import { typedName } from '@/presentation/components/typed-name'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 type BlackSquareSpokenProps = {
   /** The tier of every answer the round dealt, three to nine of them. */

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import { z } from 'zod'
 
 import { countryCodeSchema } from '@melee/protocol/country-code'
@@ -45,17 +45,21 @@ describe('the flags rubric', () => {
    * `flag-icons` writes the country's code into every id and class it draws
    * with, and a player can fetch the file the prompt names.
    */
-  it('[flags] serves files that never name their country', {
-    timeout: 20_000
-  }, () => {
-    const telling = readdirSync(SERVED_FLAGS).filter((file) =>
-      /flag-icons|(?:id="|#|class="|\.)(?!f-)[a-z]{2}-[a-z]/.test(
-        readFileSync(join(SERVED_FLAGS, file), 'utf8')
+  it(
+    '[flags] serves files that never name their country',
+    {
+      timeout: 20_000
+    },
+    () => {
+      const telling = readdirSync(SERVED_FLAGS).filter((file) =>
+        /flag-icons|(?:id="|#|class="|\.)(?!f-)[a-z]{2}-[a-z]/.test(
+          readFileSync(join(SERVED_FLAGS, file), 'utf8')
+        )
       )
-    )
 
-    expect(telling).toEqual([])
-  })
+      expect(telling).toEqual([])
+    }
+  )
 
   it('[flags] deals the flag of a state, never of a territory', () => {
     const asked = new Set(bankedFlagQuestions().map(({ answer }) => answer.en))

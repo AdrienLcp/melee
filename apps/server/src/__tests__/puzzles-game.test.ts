@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import { DEFAULT_PUZZLES_SETTINGS } from '@melee/protocol/game'
 import {
@@ -71,9 +71,8 @@ vi.mock('@melee/core/puzzles/sliding-blocks/deal', async (importOriginal) => {
     await importOriginal<
       typeof import('@melee/core/puzzles/sliding-blocks/deal')
     >()
-  const { shortestWay: wayOf } = await import(
-    '@melee/core/puzzles/sliding-blocks/solver'
-  )
+  const { shortestWay: wayOf } =
+    await import('@melee/core/puzzles/sliding-blocks/solver')
 
   return {
     ...original,

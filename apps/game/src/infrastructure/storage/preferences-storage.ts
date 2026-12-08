@@ -527,14 +527,12 @@ export const savedEveningSchema = storedLineUpSchema
     flow: eveningFlowSchema.nullable().catch(null),
     name: z.string().trim().min(1).max(EVENING_NAME_MAX_LENGTH)
   })
-  .transform(
-    ({ decks, flow, name, ...stored }): SavedEvening => ({
-      ...playedLineUpOf(stored),
-      decks: decksOfStored({ decks, lineUp: stored.lineUp }),
-      flow,
-      name
-    })
-  )
+  .transform(({ decks, flow, name, ...stored }): SavedEvening => ({
+    ...playedLineUpOf(stored),
+    decks: decksOfStored({ decks, lineUp: stored.lineUp }),
+    flow,
+    name
+  }))
 
 /**
  * Item by item, so one this build cannot read — or one whose every game is

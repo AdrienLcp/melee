@@ -137,14 +137,12 @@ printStep(SCOPE, `${shellPath} and ${scriptPath} served, cache headers right`)
 const lookupPath = `/api/rooms/${LOOKUP_CODE}`
 const lookup = await request(lookupPath)
 const answer: unknown = lookup.ok ? await lookup.json() : null
-if (
-  !(
-    typeof answer === 'object' &&
-    answer !== null &&
-    'exists' in answer &&
-    typeof answer.exists === 'boolean'
-  )
-) {
+if (!(
+  typeof answer === 'object' &&
+  answer !== null &&
+  'exists' in answer &&
+  typeof answer.exists === 'boolean'
+)) {
   exitWithError(
     SCOPE,
     `${lookupPath} answered ${lookup.status} without "exists"`

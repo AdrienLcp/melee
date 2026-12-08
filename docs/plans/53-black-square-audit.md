@@ -140,8 +140,7 @@ then no third title a table says unaided. A painting filed apart from its
 series is joined by hand — `sameThing` on the theme spec: _Le Bassin aux
 nymphéas, harmonie verte_ is in no Nymphéas series on Wikidata.
 
-The bank is 59 Wikidata themes; the floor in `black-square-bank.test.ts` is
-55. Views did not move on the rebuild — the build reads them from its cache —
+The bank is 59 Wikidata themes; the floor in `black-square-bank.test.ts` is 55. Views did not move on the rebuild — the build reads them from its cache —
 so every theme not named above banks the same nine.
 
 ## Step 2 — rank on a year, not on sixty days — done 12/11/2026

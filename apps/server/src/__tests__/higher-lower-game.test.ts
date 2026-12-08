@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import type { HigherLowerDeckItem } from '@melee/protocol/deck'
 import { DEFAULT_HIGHER_LOWER_SETTINGS } from '@melee/protocol/game'

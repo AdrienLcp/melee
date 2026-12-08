@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { RECENT_CONTENT_MAX } from '@melee/protocol/recent-content'
 

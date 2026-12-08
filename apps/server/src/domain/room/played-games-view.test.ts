@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { DEFAULT_GAME_SETTINGS } from '@melee/protocol/game'
 import type { Award } from '@melee/protocol/scoring'

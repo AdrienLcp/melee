@@ -135,7 +135,8 @@ const isStats = (value: unknown): value is Stats =>
   )
 
 if (!isStats(body)) {
-  process.stderr.write(`${SCOPE}: ${origin} answered something other than the statistics
+  process.stderr
+    .write(`${SCOPE}: ${origin} answered something other than the statistics
 `)
   process.exit(1)
 }

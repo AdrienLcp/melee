@@ -17,16 +17,15 @@ import {
 import { petitBacContent } from '@/helpers/round-content'
 import { Pawn } from '@/presentation/components/pawn'
 import { RoundProgress } from '@/presentation/components/round-progress'
+import { typedName } from '@/presentation/components/typed-name'
 import { useLastShown } from '@/presentation/components/use-last-shown'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { petitBacCategoryName } from '@/presentation/i18n/petit-bac-category-name'
+import { RichText } from '@/presentation/i18n/rich-text'
 
 import { ScoreTrack, type SeatProgress } from './score-track'
 
 import './petit-bac-stage.sass'
-
-import { typedName } from '@/presentation/components/typed-name'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 type PetitBacStageProps = {
   round: RoundView

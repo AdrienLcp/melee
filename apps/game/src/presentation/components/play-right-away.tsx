@@ -6,15 +6,14 @@ import { Form, type FormProps } from 'react-aria-components'
 import { NICKNAME_MAX_LENGTH } from '@melee/protocol/identifiers'
 
 import { readStoredNickname } from '@/infrastructure/storage/preferences-storage'
+import { typedName } from '@/presentation/components/typed-name'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { RichText } from '@/presentation/i18n/rich-text'
 
 import { Button } from './button'
 import { TextField } from './text-field'
 
 import './play-right-away.sass'
-
-import { typedName } from '@/presentation/components/typed-name'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 type PlayRightAwayProps = Omit<FormProps, 'children' | 'onSubmit'> & {
   /** The socket or the network is not there to carry the press. */

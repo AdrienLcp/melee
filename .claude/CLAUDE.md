@@ -75,7 +75,7 @@ its own translation prefix — `blindtest.*`, `buzzer.*`, `quiz.*`, `reflex.*`,
 ## Tech stack
 
 pnpm monorepo · TypeScript 7 · React 19 (+ React Compiler) · Vite 8 · Hono ·
-native WebSocket · Zod 4 · react-aria-components · SASS · Biome · Vitest.
+native WebSocket · Zod 4 · react-aria-components · SASS · Vite+ (Oxlint, Oxfmt) · Vitest.
 
 **No Socket.IO, and no OpenAPI codegen.** Realtime is a raw WebSocket carrying
 messages defined in `packages/protocol`; the small HTTP surface is defined in
@@ -171,7 +171,7 @@ with the path that proves it: [`docs/saas-rules.md`](../docs/saas-rules.md).
 - Write a colour in a component — it belongs in both palettes as a token
 - Use `npm` or `yarn` — `pnpm` only
 - Use `as any`, `as unknown as`, or any unsafe cast — `as const` is fine
-- Use `// biome-ignore`, `@ts-ignore`, `@ts-expect-error`
+- Use `// oxlint-disable`, `@ts-ignore`, `@ts-expect-error`
 - Write `function` declarations — `const` arrow functions (overloads excepted)
 - Create a barrel `index.ts` that only re-exports
 - Send a player frame with bare `JSON.stringify` / `encodeMessage`

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import {
   DEFAULT_ATLAS_SETTINGS,
@@ -55,7 +55,9 @@ describe('a setup stored before the level existed', () => {
       })
     ).toEqual({ ...DEFAULT_BLINDTEST_SETTINGS, difficulty: 'hard' })
     expect(playlistPreviewQuerySchema.parse({ difficulty: 'obscure' })).toEqual(
-      { difficulty: 'hard' }
+      {
+        difficulty: 'hard'
+      }
     )
   })
 

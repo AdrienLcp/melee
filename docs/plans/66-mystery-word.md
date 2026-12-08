@@ -142,6 +142,7 @@ only the 64 MiB uncompressed size counts now, and the startup second
    `MYSTERY_WORD_TRY_COUNT`. The bank: `isValidWord`, `mysteryWordAnswers`,
    `drawMysteryWord`, `playedMysteryWordId`, `wordFormsByLength` and
    `isFamiliarWord` for 67.
+
 2. **Served.** Protocol arms, capabilities, the round builder and grader, the
    conductor's draw, the views, `GAME_NOTES`, the socket suite. Reachable by a
    settings frame, not on the shelf.
@@ -181,6 +182,7 @@ only the 64 MiB uncompressed size counts now, and the startup second
    over a whole round with a seated console, colours without letters, the four
    refusals at no cost, the tries cap, the early close, the pay by try and the
    found try's time, and the played ids.
+
 3. **On the shelf.** Starts with `/impeccable`: one complete example page per
    direction — the seat's grid and keyboard, the wall's colour grids at
    `MAX_PLAYERS_PER_ROOM`, the reveal — behind one index link for Adrien to

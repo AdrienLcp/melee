@@ -20,9 +20,7 @@ import {
 } from './country-answers'
 import type { BankedQuestion } from './question-bank'
 import silhouetteBank from './silhouette-bank.json' with { type: 'json' }
-import silhouetteDrawings from './silhouette-drawings.json' with {
-  type: 'json'
-}
+import silhouetteDrawings from './silhouette-drawings.json' with { type: 'json' }
 
 /**
  * The silhouettes rubric, dealt from `silhouette-bank.json` like the flags

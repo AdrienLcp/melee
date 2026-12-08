@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import {
   type QuestionLanguage,
@@ -7,9 +7,7 @@ import {
 
 import { contentTiers } from '@melee/core/round/difficulty-draw'
 
-import blocklist from '../../../scripts/word-answer-blocklist.json' with {
-  type: 'json'
-}
+import blocklist from '../../../scripts/word-answer-blocklist.json' with { type: 'json' }
 import {
   drawLongestWord,
   drawMysteryWord,

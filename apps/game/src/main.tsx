@@ -1,5 +1,4 @@
 import '@/infrastructure/polyfills'
-
 import type React from 'react'
 import { StrictMode } from 'react'
 import { flushSync } from 'react-dom'
@@ -127,7 +126,7 @@ const start = (): void => {
 
 // Not a top-level `await`, which Chrome 89 and Safari 15 are the first to run.
 // A failed load leaves the page in English, which is what it would show anyway.
-i18n
+void i18n
   .load(initialLocale)
   .catch(() => undefined)
   .then(start)

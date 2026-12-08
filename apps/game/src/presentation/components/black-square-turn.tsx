@@ -5,13 +5,12 @@ import type { PublicPlayer, RoundContent } from '@melee/protocol/room'
 import type { Team } from '@melee/protocol/team'
 
 import { Pawn } from '@/presentation/components/pawn'
+import { typedName } from '@/presentation/components/typed-name'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { RichText } from '@/presentation/i18n/rich-text'
 import { useTeamName } from '@/presentation/i18n/use-team-name'
 
 import './black-square-turn.sass'
-
-import { typedName } from '@/presentation/components/typed-name'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 type BlackSquareTurnProps = {
   /** Who keeps the list is named by. */

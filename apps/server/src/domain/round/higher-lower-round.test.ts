@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import type { PairPicture } from '@melee/protocol/higher-lower'
 
@@ -22,7 +22,10 @@ describe('a banked pair', () => {
   it('[higherlower] is pictured on both sides when both are', () => {
     expect(
       bankedPairOf({ left: sideOf(TOWER), right: sideOf(TOWER) }).pictures
-    ).toEqual({ left: TOWER, right: TOWER })
+    ).toEqual({
+      left: TOWER,
+      right: TOWER
+    })
   })
 
   it('[higherlower] is pictured on neither side when one is bare', () => {

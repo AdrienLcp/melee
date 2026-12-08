@@ -575,6 +575,7 @@ see one of them.
   wired link to the edge measured 18–26 ms a round trip (p99), 66 at worst,
   and a phone's bad seconds on 4G run several times that; 300 ms covers them
   and is under what a table can tell apart.
+
 - **Catch-up is the track's, not a strategy's.** With `catchUp` on,
   `advanceOnTrack` gives one case more to a pawn standing _alone_ on the
   rearmost case, on a round it scored in — a pawn whose answer walked nought
@@ -1341,8 +1342,7 @@ ends on by its length and the seat resumes with what it had left.
 seat's count and nothing else; the round sends the whole snapshot on a tick
 (`LIGHTS_PUBLISH_TICK_MS`, 250 ms) while a count moved since the last, through
 a `publish` deadline. The snapshot rule holds — only its rate is chosen — and
-24 seats tapping five times a second cost four snapshots a second instead of
-120. The tap that arms the tick commits the room so its wake is set; the rest
+24 seats tapping five times a second cost four snapshots a second instead of 120. The tap that arms the tick commits the room so its wake is set; the rest
 touch memory alone.
 
 **Shades borrows the scheduling and not the floor.** Its colour hides at

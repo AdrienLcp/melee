@@ -7,6 +7,7 @@ import type { Team } from '@melee/protocol/team'
 
 import { teamOfSeat } from '@melee/core/team/team-board'
 
+import { shownPoints } from '@/helpers/shown-points'
 import { DuelBadge } from '@/presentation/components/duel-badge'
 import { Pawn } from '@/presentation/components/pawn'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
@@ -20,7 +21,6 @@ import { useTeamName } from '@/presentation/i18n/use-team-name'
 import { SpineMark } from './spine-mark'
 
 import './round-chrome.sass'
-import { shownPoints } from '@/helpers/shown-points'
 
 const MOST_PIPS = 15
 

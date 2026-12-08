@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import {
   clampedView,
@@ -214,13 +214,19 @@ describe('perched over a pawn', () => {
   it('[map] sits centred above the pawn, clear of its head', () => {
     expect(
       perchedOver({ anchor: [200, 300], box, frame, lift, margin })
-    ).toEqual({ at: [100, 190], isBelow: false })
+    ).toEqual({
+      at: [100, 190],
+      isBelow: false
+    })
   })
 
   it('[map] flips under the tip when the frame top would cut it', () => {
     expect(
       perchedOver({ anchor: [200, 80], box, frame, lift, margin })
-    ).toEqual({ at: [100, 90], isBelow: true })
+    ).toEqual({
+      at: [100, 90],
+      isBelow: true
+    })
   })
 
   it('[map] slides along an edge rather than past it', () => {
