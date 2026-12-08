@@ -7,6 +7,7 @@ import {
 
 import { type ControlSize, controlClassName } from './control-appearance'
 import { wrapLabelText } from './control-label'
+import { isWordless, LabelTip } from './label-tip'
 
 import './toggle-button.sass'
 
@@ -26,15 +27,17 @@ export const ToggleButton: React.FC<ToggleButtonProps> = ({
   size,
   ...props
 }) => (
-  <ReactAriaToggleButton
-    {...props}
-    className={controlClassName({
-      className,
-      rootClassName: 'toggle-button',
-      size,
-      variant: 'outlined'
-    })}
-  >
-    {composeRenderProps(children, wrapLabelText)}
-  </ReactAriaToggleButton>
+  <LabelTip isShown={isWordless(children)} label={props['aria-label']}>
+    <ReactAriaToggleButton
+      {...props}
+      className={controlClassName({
+        className,
+        rootClassName: 'toggle-button',
+        size,
+        variant: 'outlined'
+      })}
+    >
+      {composeRenderProps(children, wrapLabelText)}
+    </ReactAriaToggleButton>
+  </LabelTip>
 )

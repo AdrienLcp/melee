@@ -7,6 +7,7 @@ import {
 
 import { type ControlAppearance, controlClassName } from './control-appearance'
 import { wrapLabelText } from './control-label'
+import { isWordless, LabelTip } from './label-tip'
 import { Spinner } from './spinner'
 
 import './button.sass'
@@ -31,24 +32,31 @@ export const Button: React.FC<ButtonProps> = ({
   variant,
   ...props
 }) => (
-  <ReactAriaButton
-    {...props}
-    className={controlClassName({
-      className,
-      rootClassName: 'button',
-      size,
-      variant
-    })}
+  <LabelTip
+    isShown={isWordless(children) && icon === undefined}
+    label={props['aria-label']}
   >
-    {composeRenderProps(children, (resolved, { isPending }) => (
-      <>
-        {wrapLabelText(resolved)}
-        {icon === undefined ? (
-          isPending && <Spinner />
-        ) : (
-          <span className='control-icon'>{isPending ? <Spinner /> : icon}</span>
-        )}
-      </>
-    ))}
-  </ReactAriaButton>
+    <ReactAriaButton
+      {...props}
+      className={controlClassName({
+        className,
+        rootClassName: 'button',
+        size,
+        variant
+      })}
+    >
+      {composeRenderProps(children, (resolved, { isPending }) => (
+        <>
+          {wrapLabelText(resolved)}
+          {icon === undefined ? (
+            isPending && <Spinner />
+          ) : (
+            <span className='control-icon'>
+              {isPending ? <Spinner /> : icon}
+            </span>
+          )}
+        </>
+      ))}
+    </ReactAriaButton>
+  </LabelTip>
 )

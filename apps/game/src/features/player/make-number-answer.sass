@@ -341,10 +341,10 @@
         position: absolute
         transition: opacity var(--transition-base, 0s) var(--ease-in)
 
-      // The notch in the lifted tile's own edge, so it still reads where its
-      // tip lands on the tile's face.
+      // The tray's own tail, in its rule's colour, pointing at the lifted
+      // tile: the tile's red would vanish into the tile's own edge.
       &::after
-        background: var(--primary-edge)
+        background: var(--socket-line)
         block-size: var(--notch-block)
         clip-path: polygon(50% 0, 100% 100%, 0 100%)
         content: ''

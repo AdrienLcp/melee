@@ -16,8 +16,10 @@
 
     // Folded, its box still reaches below the line it closed into: hidden
     // once the fold has closed, shown the moment it opens.
+    // The fold clips its box, and the press's edge hangs below it.
     > div
       display: flex
+      overflow-clip-margin: var(--space-2xs)
       transition: visibility 0s linear calc(var(--transition-base, 0s) * 1.5)
       visibility: hidden
 

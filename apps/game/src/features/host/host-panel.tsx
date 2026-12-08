@@ -28,6 +28,7 @@ import {
   StageIcon,
   TableIcon
 } from '@/presentation/components/icons'
+import { LabelTip } from '@/presentation/components/label-tip'
 import { useLastShown } from '@/presentation/components/use-last-shown'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import type { PlainTranslationKey } from '@/presentation/i18n/translation'
@@ -202,16 +203,20 @@ export const HostPanel: React.FC<HostPanelProps> = ({
       </span>
     ) : null
 
+  const foldLabel = translate(isRail ? 'host.panel.unfold' : 'host.panel.fold')
+
   const foldTool = (
-    <ReactAriaButton
-      aria-label={translate(isRail ? 'host.panel.unfold' : 'host.panel.fold')}
-      className='panel-tool'
-      onPress={() => {
-        fold(!isRail)
-      }}
-    >
-      {isRail ? <PanelOpenIcon /> : <PanelFoldIcon />}
-    </ReactAriaButton>
+    <LabelTip isShown label={foldLabel}>
+      <ReactAriaButton
+        aria-label={foldLabel}
+        className='panel-tool'
+        onPress={() => {
+          fold(!isRail)
+        }}
+      >
+        {isRail ? <PanelOpenIcon /> : <PanelFoldIcon />}
+      </ReactAriaButton>
+    </LabelTip>
   )
 
   const sideLabel = translate(
@@ -219,16 +224,18 @@ export const HostPanel: React.FC<HostPanelProps> = ({
   )
 
   const sideTool = (
-    <ReactAriaButton
-      aria-label={isRail ? sideLabel : undefined}
-      className='panel-tool side-tool'
-      onPress={() => {
-        moveTo(side === 'right' ? 'left' : 'right')
-      }}
-    >
-      <PanelSideIcon />
-      {!isRail && sideLabel}
-    </ReactAriaButton>
+    <LabelTip isShown={isRail} label={sideLabel}>
+      <ReactAriaButton
+        aria-label={isRail ? sideLabel : undefined}
+        className='panel-tool side-tool'
+        onPress={() => {
+          moveTo(side === 'right' ? 'left' : 'right')
+        }}
+      >
+        <PanelSideIcon />
+        {!isRail && sideLabel}
+      </ReactAriaButton>
+    </LabelTip>
   )
 
   return (

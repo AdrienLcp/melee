@@ -6,6 +6,7 @@ import type { SavedEvening } from '@melee/core/room/saved-evening'
 
 import { Button as ControlButton } from '@/presentation/components/button'
 import { CrossIcon, StarIcon } from '@/presentation/components/icons'
+import { LabelTip } from '@/presentation/components/label-tip'
 import { TableOpener } from '@/presentation/components/table-ticket'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -101,14 +102,16 @@ export const LineUpTicket: React.FC<LineUpTicketProps> = ({
                 }
           }
         >
-          <ToggleButton
-            aria-label={translate('home.saveLineUp', { name })}
-            className='token keep'
-            isSelected={star.isOn}
-            onChange={star.onChange}
-          >
-            <StarIcon />
-          </ToggleButton>
+          <LabelTip isShown label={translate('home.saveLineUp', { name })}>
+            <ToggleButton
+              aria-label={translate('home.saveLineUp', { name })}
+              className='token keep'
+              isSelected={star.isOn}
+              onChange={star.onChange}
+            >
+              <StarIcon />
+            </ToggleButton>
+          </LabelTip>
           <Link
             className='open'
             href={href}
@@ -118,13 +121,18 @@ export const LineUpTicket: React.FC<LineUpTicketProps> = ({
             <span className='name'>{name}</span>
             {meta !== null && <span className='meta'>{meta}</span>}
           </Link>
-          <Button
-            aria-label={translate('home.yourLineUps.remove', { name })}
-            className='token remove'
-            onPress={removal.onRemove}
+          <LabelTip
+            isShown
+            label={translate('home.yourLineUps.remove', { name })}
           >
-            <CrossIcon />
-          </Button>
+            <Button
+              aria-label={translate('home.yourLineUps.remove', { name })}
+              className='token remove'
+              onPress={removal.onRemove}
+            >
+              <CrossIcon />
+            </Button>
+          </LabelTip>
           <div className='removed' ref={putBackRef}>
             <p>{translate('home.yourLineUps.removed', { name })}</p>
             <ControlButton

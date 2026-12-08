@@ -445,6 +445,17 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A press drawn as a glyph says its name on hover.** Every icon
+  button with no words of its own — the review flag, the panel's fold, a
+  ticket's star and cross, _Le compte est bon_'s undo and start over — shows
+  its label in a tip on hover and keyboard focus; the review flag's edge is
+  no longer cut by its fold.
+- `[Game]` **The candidates a stake buys fill the screen again.** Two or four
+  candidates taken _Au choix_, in the blind test or the quiz, take the whole
+  box instead of a corner of it.
+- `[Game]` **The operator tray's tail shows on the lifted tile.** In _Le
+  compte est bon_ it was the tile's own red, and drawn on the tile it vanished.
+- `[Game]` **The speaker choice spans its panel**, its two halves equal.
 - `[Game]` **A cold load says its wait before the app has downloaded.** On a
   slow network the board stood bare until the bundle ran: the shell now
   carries _Chargement…_ in every language and shows the one it is served in,

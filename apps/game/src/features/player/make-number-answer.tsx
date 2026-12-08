@@ -39,6 +39,7 @@ import {
   TrophyIcon,
   UndoIcon
 } from '@/presentation/components/icons'
+import { LabelTip } from '@/presentation/components/label-tip'
 import { RefusalNote } from '@/presentation/components/refusal-note'
 import { useLastShown } from '@/presentation/components/use-last-shown'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
@@ -497,30 +498,34 @@ export const MakeNumberAnswer: React.FC<MakeNumberAnswerProps> = ({
         </Group>
       </Group>
       <div className='actions'>
-        <Button
-          aria-label={translate('makenumber.undo')}
-          className='action'
-          isDisabled={rack.merges.length === 0 && lifted === null}
-          onPress={(event) => {
-            releaseFocus(event)
-            undo()
-          }}
-          preventFocusOnPress
-        >
-          <UndoIcon />
-        </Button>
-        <Button
-          aria-label={translate('makenumber.startOver')}
-          className='action'
-          isDisabled={rack.merges.length === 0}
-          onPress={(event) => {
-            releaseFocus(event)
-            startOver()
-          }}
-          preventFocusOnPress
-        >
-          <ReplayIcon />
-        </Button>
+        <LabelTip isShown label={translate('makenumber.undo')}>
+          <Button
+            aria-label={translate('makenumber.undo')}
+            className='action'
+            isDisabled={rack.merges.length === 0 && lifted === null}
+            onPress={(event) => {
+              releaseFocus(event)
+              undo()
+            }}
+            preventFocusOnPress
+          >
+            <UndoIcon />
+          </Button>
+        </LabelTip>
+        <LabelTip isShown label={translate('makenumber.startOver')}>
+          <Button
+            aria-label={translate('makenumber.startOver')}
+            className='action'
+            isDisabled={rack.merges.length === 0}
+            onPress={(event) => {
+              releaseFocus(event)
+              startOver()
+            }}
+            preventFocusOnPress
+          >
+            <ReplayIcon />
+          </Button>
+        </LabelTip>
         <Button
           className='action send'
           isDisabled={!canSend}
