@@ -150,7 +150,10 @@ test('[e2e] the first countdown lands where it stays on a wall and the console b
   const wall = await bigScreen.context().newPage()
   await wall.goto(`/wall/${roomCode}`)
   await expect(host.startGame).toBeEnabled()
-  await expect(wall.locator('.stage.lobby')).toBeVisible()
+  // The skeleton fading off is a copy of the lobby's stage, still in the page.
+  await expect(
+    wall.locator('.stage.lobby:not(.stage-leaving-copy)')
+  ).toBeVisible()
   // The wall arms its sound unasked, here where the browser lets it, and the
   // offer leaving the header on that clock took 8.5px off it: crossing the
   // launch, it slid the token 4px that the countdown never moved.
