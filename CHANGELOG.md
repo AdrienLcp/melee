@@ -1176,6 +1176,15 @@ one part.
 
 ### Internal
 
+- **Every dependency at its latest, by hand.** Motion 15, Playwright 1.65,
+  Vite 8.4, plugin-react 6.3, react-aria-components 1.23, Biome 2.6.10,
+  cspell 10.7, hyparquet 1.34, Wrangler 4.171 and pnpm 12.26, with the
+  Worker's `compatibility_date` moved to 2026-12-08. Hono stays on 4.x and
+  `oxc-transform-react` on 0.156, which plugin-react caps. The font loader's
+  inline script is lowered differently, so its hash moved in both content
+  policies, and the Sass `if()` and global `unquote` the compiler now warns
+  about are gone. `.github/dependabot.yml` is deleted: the bumps are made by
+  hand (`docs/operations/updating-dependencies.md`).
 - `[Game]` Skeleton bones, their beat and `WaitingStatus` come from
   `@adrienlcp/styles/skeleton` and `@adrienlcp/react`: Melee's own copies are
   gone, its bones still tinted as the socket a piece sits in.

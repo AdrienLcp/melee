@@ -1,5 +1,6 @@
 // Pure module: mixins only, no top-level CSS. Safe to @use from any component.
 @use 'sass:list'
+@use 'sass:string'
 
 @function -with-scale($transitions, $scale, $scaling)
   @if $scale == null
@@ -46,7 +47,7 @@
   @if $beside == null
     @return $own
 
-  @return unquote('#{$beside}, #{$own}')
+  @return string.unquote('#{$beside}, #{$own}')
 
 /// The leaving half of `shows-in-place`: the piece fades where it stands in
 /// half a beat on `--ease-in`, then is hidden from the pointer and the reader.

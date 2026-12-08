@@ -13,7 +13,7 @@ import { API_ROUTES } from '@melee/protocol/routes'
  * to paste here and in `_headers`.
  */
 const INLINE_SCRIPT_HASHES = [
-  "'sha256-0ERBoMbyB8VqU9wNVnkrQ6/Z9n9l2FfFidxZNtC2Pfg='",
+  "'sha256-x2DXse43nNpKV5rTNU6sOqCRcY14wsWc5sSsKlZONt8='",
   "'sha256-2BMqqcnolbVI9sApUryZ2gE6aSErSEQUUF2gLoaS2kU='",
   "'sha256-4SmG2DuU1q8FkuEWCnUo6bQIVWFbDfM1o63uXDjjPkg='",
   "'sha256-AZg4p4UEgRmOBlseDd3JpdL9J/dxxR3dn5GZRyT5Kx8='",

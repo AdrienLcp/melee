@@ -39,21 +39,20 @@ Then:
 The CI actions (the `uses:` lines under `.github/`) are not touched by this
 command. Each is pinned to a full commit SHA with its `# vX.Y.Z` beside it,
 and the repository refuses any action that is not
-(`sha_pinning_required`): Dependabot's weekly `github-actions` pull request
-moves the pin and the comment together (`.github/dependabot.yml`). By hand,
-take the SHA a release tag points at, never the tag:
+(`sha_pinning_required`): the pin and the comment move together, by hand.
+Take the SHA a release tag points at, never the tag:
 
 ```powershell
 gh api repos/<owner>/<action>/commits/<tag> -q .sha
 ```
 
 The two images CI runs, actionlint and gitleaks, are pinned by `@sha256:`
-digest the same way; Dependabot does not move those, so bump them here.
+digest the same way: bump them here too.
 
-Dependabot also opens a weekly grouped pull request of the npm minor and
-patch bumps, and a security pull request as soon as an advisory has a fix.
-Either one is checked out, validated and landed on `main` like any other
-change; what a fix may wait is in [vulnerabilities.md](vulnerabilities.md).
+Nothing opens these bumps automatically: they are made by hand, here. A
+security pull request GitHub opens when an advisory has a fix is checked out,
+validated and landed on `main` like any other change; what a fix may wait is
+in [vulnerabilities.md](vulnerabilities.md).
 
 ## Common errors
 

@@ -12,9 +12,10 @@ critical`) turns the run red, so staging is not deployed. Every high
   blocking.
 - **Every Monday** (`.github/workflows/audit.yaml`): the same two audits with
   no push needed, and no deploy. A red run mails the owner.
-- **Dependabot** (alerts and security updates are on): an alert on the
-  repository's _Security_ tab, and a pull request as soon as a fixed version
-  exists. Weekly grouped bumps come from `.github/dependabot.yml`.
+- **GitHub's security alerts** (alerts and automated security fixes are
+  on): an alert on the repository's _Security_ tab, and a pull request as
+  soon as a fixed version exists. Every other bump is made by hand
+  ([updating-dependencies.md](updating-dependencies.md)).
 
 Locally: `pnpm audit` for everything, `pnpm audit --prod` for what reaches the
 Worker and the page.

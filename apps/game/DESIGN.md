@@ -198,6 +198,7 @@ player's screen is read at forty centimetres in glances, and the round on it
 never scrolls.
 
 **Key Characteristics:**
+
 - One flat board colour on every screen at every phase; the phase is said by
   the ink of the round's own marks — its sand and its pips.
 - Every control is a die-cut piece: a 3px chipboard edge, sprue nubs, lift
@@ -474,6 +475,7 @@ forwarded by `_layout.sass` with `wide` and `narrow`). A second width,
 (`poster`, columns 1.35fr / 1fr).
 
 **Three page shapes** (`_layout.sass`, `_framed.sass`):
+
 - **`screen`** — the player's column: 38.75rem (`--column-max-width`), widening
   to 56.25rem past the split, gap `--space-l`. It widens because the type grows
   with `--stage-unit` and the measure has to grow with it.
@@ -875,6 +877,7 @@ and a card), and every move reads it twice — the shadow's offset and the
 travel — so the two stay in step at any root size: lifted, the edge grows by
 three quarters of itself as the piece rises as much; pressed, it sinks by three
 quarters and a quarter stays showing.
+
 - **Piece at rest** (`0 var(--edge) 0 0 var(--chipboard), var(--shadow-piece)`):
   every die-cut piece (`piece` mixin).
 - **Piece lifted** (edge × 1.75, `translateY(calc(var(--edge) * -0.75))`, with

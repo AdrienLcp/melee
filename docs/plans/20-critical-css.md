@@ -3,7 +3,6 @@
 Served, a page now carries its own styles and its own theme. Nothing between
 the document arriving and the room seeing the screen.
 
-
 ## Why
 
 [19](19-locale-urls.md) put a whole page in the served document and the scores
@@ -21,7 +20,6 @@ does not run until React has hydrated.
 Two faults, one shape: the document holds everything it needs to paint except
 one thing it has to go and ask for.
 
-
 ## What was found before anything was written
 
 **The three linked stylesheets were not the whole set.** `home-page.css` is not
@@ -34,7 +32,6 @@ the paint to ~646 ms and hold a structurally unstyled page for two seconds
 instead of four hundred milliseconds: a better FCP and a worse page. The unit is
 not "the render-blocking sheets". It is **every stylesheet this document's own
 markup paints under**, linked or lazy.
-
 
 ## What is decided
 
@@ -89,7 +86,6 @@ markup paints under**, linked or lazy.
   the page had just left — visible on a phone, and wrong for the whole session
   rather than for a second. The script flips their `media` in the same breath.
 
-
 ## Steps
 
 1. `build.manifest: true` in `apps/game/vite.config.ts`.
@@ -104,7 +100,6 @@ markup paints under**, linked or lazy.
    where and only where the document already drew one.
 7. `index.html` gains the theme script, so the SPA fallback — `/host/:code` and
    the `/play/:code` a QR code lands on — gets it too.
-
 
 ## What it measured
 
@@ -153,7 +148,6 @@ wordmark arriving at 35 ms and **never leaving** — where the same observer
 against the previous build recorded the route fallback holding the screen from
 1 739 to 1 940 ms. `/play/ABCD` still shows its loader, 1 627 to 1 954 ms,
 which is the case that had to keep working.
-
 
 ## Traps found while building
 
@@ -205,7 +199,6 @@ which is the case that had to keep working.
   run then reads a manifest mixing two URLs, which is where a phantom SEO 0.92
   came from. One URL per invocation, and kill whatever still listens before
   retrying.
-
 
 ## What it did not buy
 

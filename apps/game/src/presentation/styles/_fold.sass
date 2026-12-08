@@ -1,5 +1,6 @@
 // Pure module: mixins only, no top-level CSS. Safe to @use from any component.
 
+@use 'sass:string'
 @use 'focus'
 
 $-opens: var(--transition-base, 0s) var(--ease-out)
@@ -10,7 +11,7 @@ $-after-the-room: calc(var(--transition-fast, 0s) * 0.5)
   @if not $until-found
     @return $own
 
-  @return unquote('#{$own}, content-visibility #{$duration} allow-discrete')
+  @return string.unquote('#{$own}, content-visibility #{$duration} allow-discrete')
 
 @mixin -column-closed($gap, $side, $trades-places, $until-found)
   grid-template-rows: 0fr

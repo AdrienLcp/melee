@@ -34,5 +34,5 @@
     --scrollbar-size: var(--scrollbar-size-thin)
 
   @supports not selector(::-webkit-scrollbar)
-    scrollbar-color: if($thumb, $thumb, var(--rule-strong)) transparent
+    scrollbar-color: if(sass($thumb): $thumb; else: var(--rule-strong)) transparent
     scrollbar-width: $size

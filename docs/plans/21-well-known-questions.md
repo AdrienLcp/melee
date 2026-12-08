@@ -3,7 +3,6 @@
 A quiz the host can hold to subjects everybody at the table knows, in French as
 well as in English.
 
-
 ## Why
 
 A family playtest asked for a difficulty control, and the room was entirely
@@ -15,7 +14,6 @@ left to this stage because the answer needed measuring first.
 Open Trivia DB declares an `easy | medium | hard` on every English row and the
 cache already holds it, 4 510 of 4 510. Nothing declares anything on the French
 half.
-
 
 ## What was measured before anything was written
 
@@ -70,7 +68,6 @@ _who directed Apocalypse Now_. A threshold reads them as not-well-known, which
 is the safe way round: they are dropped from a filtered game rather than
 promoted into it.
 
-
 ## What is decided
 
 - **One switch, not a level picker.** `isWellKnown` on every banked row, and a
@@ -94,7 +91,6 @@ promoted into it.
   `.cache/opentdb-*.json` at any time, and a field nothing reads is dead weight.
   The day a hard mode has somewhere to work — the English bank could serve one
   today — is the day to add it.
-
 
 ## What it touches
 
@@ -121,13 +117,11 @@ third multiplicative filter on `eligible` after categories and adult content.
 `stacks-below()` threshold in `settings-panel.sass`, `STRIPS_EXPECTED` in
 `e2e/strip-rows.spec.ts`.
 
-
 ## Left open for the session
 
 - Whether the switch also holds when the room's questions are English. It reads
   the same in both halves, so the default is yes and the reason to split them
   would have to be found rather than assumed.
-
 
 ## How to tell it is done
 
@@ -138,7 +132,6 @@ third multiplicative filter on `eligible` after categories and adult content.
 - The switch is visible on the host console in both locales, its strip does not
   overflow at 320 px, and a game played with it on is visibly easier — checked
   in a browser, muted.
-
 
 ## What shipped, and where it diverged
 

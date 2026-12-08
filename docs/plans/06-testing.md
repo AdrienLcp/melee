@@ -74,8 +74,8 @@ genuinely cannot move into `core`.
 - [x] The transcript assertion runs over a full simulated game
 - [x] Playwright journeys pass against the dev stack
 - [x] Every new test has been seen to fail — the guard, the reclaim, the offset,
-  the fatal close, the verdict and the refusal screen were each broken on
-  purpose and watched
+      the fatal close, the verdict and the refusal screen were each broken on
+      purpose and watched
 - [x] `pnpm validate` runs the lot
 
 ## Out of scope

@@ -86,7 +86,6 @@ instead of reordering it, and the ceiling underneath is the document's own
 concern first — a reader on a phone waits two seconds for a page the server
 finished sending in one.
 
-
 ## What is already decided
 
 - **Path prefix**, `/fr/…` and `/en/…`. Subdomains and ccTLDs are for when the
