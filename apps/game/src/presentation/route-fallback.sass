@@ -16,7 +16,22 @@
 
       color: var(--ink-muted)
 
+      // The shell's copy stood since the first paint: React's takes its place
+      // at once rather than waiting a second beat.
+      &[data-stood]
+        animation: none
+
+      // The shell writes one line per language and shows the one it is served in.
+      &[lang]
+        display: none
+
+    @each $locale in en, fr, pt
+      :root[lang|='#{$locale}'] & .route-fallback-words[lang='#{$locale}']
+        display: block
+
   // Out of the root's picture, whose `page-leave` on `--ease-out` lost nine
   // tenths of the wait in the first two frames the arriving page let paint.
+  // Short: the screen arriving fades in at once, and the words must not stand
+  // over its skeleton.
   ::view-transition-old(route-fallback)
-    animation: page-leave var(--transition-base, 0s) var(--ease-in) both
+    animation: page-leave calc(var(--transition-base, 0s) * 0.4) var(--ease-in) both

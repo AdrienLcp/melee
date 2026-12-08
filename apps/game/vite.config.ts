@@ -7,7 +7,7 @@ import { themePreferencePlugin } from '@adrienlcp/theme-preference/vite'
 import optimizeLocales from '@react-aria/optimize-locales-plugin'
 import react from '@vitejs/plugin-react'
 import fontaine from 'fontaine/postcss'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 
 import { DEFAULT_LOCALE } from '@melee/protocol/locale'
 import { API_PREFIX, SOCKET_PREFIX } from '@melee/protocol/routes'
@@ -17,6 +17,9 @@ import {
   OPEN_GRAPH_LOCALES,
   PAGE_HEADS
 } from './src/presentation/head/document-head.ts'
+import { EN_DICTIONARY } from './src/presentation/i18n/dictionary-en.ts'
+import { FR_DICTIONARY } from './src/presentation/i18n/dictionary-fr.ts'
+import { PT_DICTIONARY } from './src/presentation/i18n/dictionary-pt.ts'
 import { themeStore } from './src/presentation/theme/theme-store.ts'
 
 /**
@@ -30,6 +33,29 @@ const FALLBACK_FACES_WRITTEN_BY_HAND = new Set([
 ])
 
 const HOME_HEAD = PAGE_HEADS[DEFAULT_LOCALE].home
+
+const LOADING_WORDS = {
+  en: EN_DICTIONARY.loading,
+  fr: FR_DICTIONARY.loading,
+  pt: PT_DICTIONARY.loading
+}
+
+/** `RouteFallback`'s markup in the shell, one line of words per language. */
+const routeFallbackShell = (): Plugin => ({
+  name: 'route-fallback-shell',
+  transformIndexHtml: (html) =>
+    html.replace(
+      '<!--route-fallback-->',
+      `<main class="route-fallback" id="main" tabindex="-1">${Object.entries(
+        LOADING_WORDS
+      )
+        .map(
+          ([locale, words]) =>
+            `<p class="route-fallback-words" lang="${locale}" role="status">${words}</p>`
+        )
+        .join('')}</main>`
+    )
+})
 
 /**
  * The oldest browsers the syntax is lowered for — a TV of 2020 among them.
@@ -97,7 +123,8 @@ export default defineConfig({
       },
       title: HOME_HEAD.title
     }),
-    themePreferencePlugin(themeStore)
+    themePreferencePlugin(themeStore),
+    routeFallbackShell()
   ],
   resolve: {
     alias: [

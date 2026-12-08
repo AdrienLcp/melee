@@ -435,6 +435,12 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A cold load says its wait before the app has downloaded.** On a
+  slow network the board stood bare until the bundle ran: the shell now
+  carries _Chargement…_ in every language and shows the one it is served in,
+  the app takes it over without waiting a second beat, and the words leave
+  before the console's skeleton arrives instead of standing over it.
+
 - `[Game]` **A crawler no longer opens tables.** `robots.txt` bars
   `/host/new`, which every game's page links to and which opens a real room
   as it loads: one crawler walking the shelf opened seven, nobody seated.

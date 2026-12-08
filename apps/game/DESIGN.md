@@ -1773,8 +1773,10 @@ leaves with it. _Play right away_ swaps the lobby for the countdown's token
 standing empty, which the first numeral is struck on. The cold load of a route,
 before its chunk, draws no blocks: its shape lives in that chunk, and a
 guessed one — a heading, a panel, a press — announced blocks the page never
-had. It says _Chargement…_ in muted words after a beat, and the page's own
-skeleton takes its place through the view transition. The map waits
+had. It says _Chargement…_ in muted words after a beat — written into the
+shell itself, so they stand before the bundle runs, in the language the shell
+is served in — and the page's own skeleton takes its place through the view
+transition once the words have left. The map waits
 under a sheen crossing its sea, and the admin's lists, stats and report
 detail under rows and sheets of their own classes (`admin-skeleton.tsx`). A
 skeleton replaced in place fades off a still copy as it unmounts

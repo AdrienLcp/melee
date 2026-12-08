@@ -149,7 +149,14 @@
       FINISH: unreviewed and undocumented is unfinished; this build ends with
       the finish review, the verdict, and DESIGN.md.
     -->
-    <div id="root"></div>
+    <!--
+      The wait said before the bundle runs: the stylesheets block the first
+      paint and the script does not, so a slow network would show the bare
+      board until it lands. Written from the dictionaries by `routeFallbackShell`
+      in `vite.config.ts`, every language at once: the Worker serves the shell
+      in the request's language, and `route-fallback.sass` shows that one.
+    -->
+    <div id="root"><!--route-fallback--></div>
     <script src="/src/main.tsx" type="module"></script>
   </body>
 </html>

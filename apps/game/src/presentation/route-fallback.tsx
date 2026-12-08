@@ -14,6 +14,16 @@ import './route-fallback.sass'
 export const ROUTE_FALLBACK_CLASS = 'route-fallback'
 
 /**
+ * The shell's own words (`index.html`) are on screen as the bundle starts:
+ * read before React replaces them, and never on the server.
+ */
+const shellWordsStood =
+  typeof document !== 'undefined' &&
+  [...document.querySelectorAll('#root > .route-fallback > p')].some(
+    (words) => Number(getComputedStyle(words).opacity) > 0
+  )
+
+/**
  * Only ever seen on a cold load: a client-side navigation holds the current
  * screen up while the next chunk arrives, so what reaches this is the player
  * who scanned the QR code and is downloading the app on a party's Wi-Fi.
@@ -32,7 +42,11 @@ export const RouteFallback: React.FC = () => {
 
   return (
     <Main className={ROUTE_FALLBACK_CLASS}>
-      <p aria-hidden='true' className='route-fallback-words'>
+      <p
+        aria-hidden='true'
+        className='route-fallback-words'
+        data-stood={shellWordsStood || undefined}
+      >
         {translate('loading')}
       </p>
       <WaitingStatus label={translate('loading')} />
