@@ -147,10 +147,11 @@ export const pageModuleFor = (path: RoutedPath): string => pageFor[path].module
 /**
  * Fetches a page's chunk ahead of the navigation to it, which then commits as
  * soon as it is asked: the router waits for a lazy route's module before it
- * changes the address.
+ * changes the address. A preload that fails is dropped: the navigation fetches
+ * the chunk again, and its failure is the one the error screen shows.
  */
 export const preloadPage = (path: RoutedPath): void => {
-  void pageFor[path].lazy()
+  void holdWhileReloading(pageFor[path].lazy)().catch(() => undefined)
 }
 
 /**

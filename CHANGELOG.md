@@ -435,6 +435,13 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A crawler no longer opens tables.** `robots.txt` bars
+  `/host/new`, which every game's page links to and which opens a real room
+  as it loads: one crawler walking the shelf opened seven, nobody seated.
+- `[Game]` **A console preload that fails is no longer reported.** The
+  new-table page's head start on the console's chunk dropped its failure
+  as an unhandled rejection, logged twice on `/admin` for one flaky load;
+  the navigation that follows fetches it again and says so itself.
 - `[Game]` **A host who races to the finish keeps racing to it.** A
   ready-made evening laid twenty rounds over a track set to end at the
   finish, so _Arrivée_ fell back to _20_ on every relaunch; it now runs to the

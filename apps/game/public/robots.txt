@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+# Every game's page links here, and loading it opens a real room on the server:
+# a crawler walking the shelf opened one per game, nobody ever seated.
+Disallow: /host/new
 
 # A room is one evening long and its code is shared by hand, so a link pasted
 # into a public place must not put a dead room in an index. Those screens are
