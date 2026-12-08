@@ -7,3 +7,8 @@
 
     &[inert]
       opacity: 0.45
+
+    // A page the menu opens is already drawn inside the circle it grows in
+    // (`page-off-the-menu.tsx`): laid down as well, it opened twice.
+    html[data-page-opens] &
+      animation-duration: 0s

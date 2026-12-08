@@ -8,6 +8,10 @@ one part.
 
 ### Features
 
+- `[Game]` **A page the menu opens grows from the link pressed.** The legal
+  notice, the credits and the assistant open as a circle from their link in
+  the menu, over the page left, and fold back into that point as they are
+  left.
 - `[Game]` **What opens a table becomes its code, and joining carries the
   name.** A ready-made lid, a line-up ticket, the shelf's door or a game's
   own door flies and shrinks into the console's code ticket; the home page's

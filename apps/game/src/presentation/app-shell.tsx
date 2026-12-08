@@ -1,14 +1,19 @@
 import { AriaRouterProvider } from '@adrienlcp/react-router'
 import type React from 'react'
-import { ViewTransition } from 'react'
+import { useLayoutEffect, ViewTransition } from 'react'
 import { Outlet } from 'react-router'
 
 import {
+  paths,
   useNewPageOpensAtTop,
   usePageKey
 } from '@/infrastructure/router/navigation'
 import { AppMenu } from '@/presentation/components/app-menu'
 import { LazyNoticeRegion } from '@/presentation/components/lazy-notice-region'
+import {
+  PageOffTheMenu,
+  pageOpensNoLonger
+} from '@/presentation/components/page-off-the-menu'
 import { SkipLink } from '@/presentation/components/skip-link'
 import { ConnectionProvider } from '@/presentation/connection/connection-provider'
 import { ReconnectingNotice } from '@/presentation/connection/reconnecting-notice'
@@ -21,6 +26,13 @@ import { useUntranslatedRooms } from '@/presentation/use-untranslated-rooms'
 
 import './app-shell.sass'
 
+/** The pages the menu opens, as `usePageKey` names them. */
+const PAGES_OFF_THE_MENU = new Set(
+  [paths.assistant, paths.credits, paths.legal].map((path) =>
+    path.replace('/:locale', '')
+  )
+)
+
 /**
  * The router provider is what makes an `href` on a `Link` a client-side
  * navigation. Without it the browser reloads the page, which on the player
@@ -29,15 +41,24 @@ import './app-shell.sass'
  * A change of page is a view transition React starts around the outlet: the
  * page left lifts off above the one arriving (`page-leaving` and
  * `page-arriving` in `globals.sass`), and nothing else on a page animates
- * through it (`default='none'`).
+ * through it (`default='none'`). A page the menu opens grows from the link
+ * pressed as a circle instead, and folds back into it as it is left
+ * (`open-from-press`, `close-to-press`).
  */
 export const AppShell: React.FC = () => {
   const pageKey = usePageKey()
+  const isOffTheMenu = PAGES_OFF_THE_MENU.has(pageKey)
   useNewPageOpensAtTop()
   useFocusMainOnNavigation()
   useResumeLandingArrival()
   usePublishShownViewport()
   useUntranslatedRooms()
+
+  useLayoutEffect(() => {
+    if (!isOffTheMenu) {
+      pageOpensNoLonger()
+    }
+  }, [isOffTheMenu])
 
   return (
     <AriaRouterProvider>
@@ -49,11 +70,17 @@ export const AppShell: React.FC = () => {
             <AppMenu />
             <ViewTransition
               default='none'
-              enter='page-arriving'
-              exit='page-leaving'
+              enter={isOffTheMenu ? 'open-from-press' : 'page-arriving'}
+              exit={isOffTheMenu ? 'close-to-press' : 'page-leaving'}
               key={pageKey}
             >
-              <Outlet />
+              {isOffTheMenu ? (
+                <PageOffTheMenu>
+                  <Outlet />
+                </PageOffTheMenu>
+              ) : (
+                <Outlet />
+              )}
             </ViewTransition>
             <ReconnectingNotice />
             <LazyNoticeRegion />

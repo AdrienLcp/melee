@@ -11,6 +11,10 @@
 @use './tokens'
 @use './typography'
 
+// A circle grows its area with the square of its radius: eased in and out, its
+// edge is seen travelling rather than covering the screen at once.
+$circle-ease: cubic-bezier(0.55, 0, 0.35, 1)
+
 @layer base
   @include focus.ring-focusables
   @include scrollbar.pills-everywhere
@@ -67,6 +71,29 @@
   // end, a spine's colour still tinted the lid it had become.
   ::view-transition-old(.travelling)
     animation-duration: calc(var(--transition-slow, 0s) * 0.5)
+
+  // A page the menu opens grows as a circle from the link pressed and folds
+  // back into it as it is left (`page-off-the-menu.tsx`). Each picture carries the field, or the page
+  // under it showed through every line. The page it opens over stays whole
+  // until covered rather than lifting off under it (`data-page-opens`).
+  // Unplaced, the point is the menu's corner.
+  ::view-transition-group(.open-from-press),
+  ::view-transition-group(.close-to-press)
+    z-index: 1
+
+  ::view-transition-new(.open-from-press)
+    animation: open-from-press var(--transition-slow, 0s) $circle-ease both
+    background: var(--field)
+
+  ::view-transition-old(.close-to-press)
+    animation: close-to-press var(--transition-slow, 0s) $circle-ease both
+    background: var(--field)
+
+  html[data-page-opens]::view-transition-group(.page-leaving)
+    z-index: auto
+
+  html[data-page-opens]::view-transition-old(.page-leaving)
+    animation: none
 
   // The theme turned over from the segment picked (`turnFromPress`): the new
   // scheme opens as a circle from its middle over the old one, which holds
@@ -165,6 +192,18 @@
 /// the countdown's token lifted off a little smaller. Its own keyframe rather
 /// than `page-enter` reversed: the same name with a new direction resumes the
 /// finished entry and never ends again.
+@keyframes open-from-press
+  from
+    clip-path: circle(0 at var(--press-x, 100%) var(--press-y, 0%))
+  to
+    clip-path: circle(150vmax at var(--press-x, 100%) var(--press-y, 0%))
+
+@keyframes close-to-press
+  from
+    clip-path: circle(150vmax at var(--press-x, 100%) var(--press-y, 0%))
+  to
+    clip-path: circle(0 at var(--press-x, 100%) var(--press-y, 0%))
+
 @keyframes page-leave
   to
     opacity: 0

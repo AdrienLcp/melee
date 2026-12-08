@@ -6,6 +6,7 @@ import {
 import { useThemePreference } from '@adrienlcp/theme-preference/react'
 import type React from 'react'
 import { useState, useSyncExternalStore } from 'react'
+import type { PressEvent } from 'react-aria-components'
 import { flushSync } from 'react-dom'
 
 import { LOCALES } from '@melee/protocol/locale'
@@ -54,6 +55,7 @@ import {
 import { LanguageChoice } from './language-choice'
 import { Leaflet } from './leaflet'
 import { Link } from './link'
+import { opensFromPress } from './page-off-the-menu'
 import { ProjectWithCode } from './project-with-code'
 import { ReportProblem } from './report-problem'
 import { SegmentedControl } from './segmented-control'
@@ -397,158 +399,164 @@ export const AppMenuLeaflet: React.FC<AppMenuLeafletProps> = ({
       maxHeight={MENU_MAX_HEIGHT_PX}
       placement='bottom end'
     >
-      {({ close }) => (
-        <>
-          {connection !== null && (
-            <ConnectionStatus
-              clock={connection.clock}
-              status={connection.status}
-            />
-          )}
+      {({ close }) => {
+        const openFromPress = (event: PressEvent): void => {
+          opensFromPress(event.target)
+          close()
+        }
 
-          {/* First, because it is the one thing a seated host opens the
+        return (
+          <>
+            {connection !== null && (
+              <ConnectionStatus
+                clock={connection.clock}
+                status={connection.status}
+              />
+            )}
+
+            {/* First, because it is the one thing a seated host opens the
                   menu mid-round to press. */}
-          <HeldPress isOpen={revealRound !== null}>
-            <Button
-              isDisabled={connection?.status !== 'open'}
-              onPress={() => {
-                revealRound?.()
-                close()
-              }}
-              variant='outlined'
-            >
-              {translate('host.reveal')}
-            </Button>
-          </HeldPress>
+            <HeldPress isOpen={revealRound !== null}>
+              <Button
+                isDisabled={connection?.status !== 'open'}
+                onPress={() => {
+                  revealRound?.()
+                  close()
+                }}
+                variant='outlined'
+              >
+                {translate('host.reveal')}
+              </Button>
+            </HeldPress>
 
-          <HeldPress isOpen={pauseRound !== null}>
-            <Button
-              isDisabled={connection?.status !== 'open'}
-              onPress={() => {
-                pauseRound?.()
-                close()
-              }}
-              variant='outlined'
-            >
-              {translate('room.pause.press')}
-            </Button>
-          </HeldPress>
+            <HeldPress isOpen={pauseRound !== null}>
+              <Button
+                isDisabled={connection?.status !== 'open'}
+                onPress={() => {
+                  pauseRound?.()
+                  close()
+                }}
+                variant='outlined'
+              >
+                {translate('room.pause.press')}
+              </Button>
+            </HeldPress>
 
-          {/* Under the round's two presses, which a seated host opens the
+            {/* Under the round's two presses, which a seated host opens the
                   menu mid-round for, and above everything that scrolls: a
                   screen across the room is put full screen first. */}
-          <Fullscreen />
+            <Fullscreen />
 
-          {/*
+            {/*
                 The room's volume, on the console alone: it reaches whichever
                 screen is sounding, so a wall carries no slider of its own. In
                 the menu because a buzz sounds under every game, not only the
                 one that carries a track.
               */}
-          {roomVolume !== null && setRoomVolume !== null && (
-            <Slider
-              formatOptions={{ style: 'percent' }}
-              label={translate('preferences.volume')}
-              maxValue={1}
-              minValue={0}
-              onChange={setRoomVolume}
-              step={0.05}
-              value={roomVolume}
-            />
-          )}
+            {roomVolume !== null && setRoomVolume !== null && (
+              <Slider
+                formatOptions={{ style: 'percent' }}
+                label={translate('preferences.volume')}
+                maxValue={1}
+                minValue={0}
+                onChange={setRoomVolume}
+                step={0.05}
+                value={roomVolume}
+              />
+            )}
 
-          {musicChoice}
+            {musicChoice}
 
-          {/* Beside the level it checks, and the menu stays open on it: the
+            {/* Beside the level it checks, and the menu stays open on it: the
                   same press stops the sample while the level is set. */}
-          <HeldPress isOpen={testSound !== null}>
-            <Button
-              className='sound-check-press'
-              isDisabled={connection?.status !== 'open'}
-              onPress={() => {
-                testSound?.()
+            <HeldPress isOpen={testSound !== null}>
+              <Button
+                className='sound-check-press'
+                isDisabled={connection?.status !== 'open'}
+                onPress={() => {
+                  testSound?.()
+                }}
+                size='small'
+                variant='outlined'
+              >
+                {isTestingSound ? <StopIcon /> : <SoundIcon />}
+                {translate(
+                  isTestingSound
+                    ? 'preferences.soundCheck.stop'
+                    : 'preferences.soundCheck.press'
+                )}
+              </Button>
+            </HeldPress>
+
+            {seatRows}
+
+            <LanguageChoice
+              label={translate('preferences.language')}
+              languages={LOCALES}
+              onChange={(next) => {
+                if (!navigateToLocale(next)) {
+                  setLocale(next)
+                }
               }}
-              size='small'
-              variant='outlined'
-            >
-              {isTestingSound ? <StopIcon /> : <SoundIcon />}
-              {translate(
-                isTestingSound
-                  ? 'preferences.soundCheck.stop'
-                  : 'preferences.soundCheck.press'
-              )}
-            </Button>
-          </HeldPress>
+              value={locale}
+            />
 
-          {seatRows}
+            <SegmentedControl
+              className='theme-choice'
+              label={translate('preferences.theme.label')}
+              onChange={(next) => {
+                if (isThemePreference(next)) {
+                  // Found by its value: at `onChange` the focus has not reached
+                  // the segment picked yet.
+                  turnFromPress({
+                    pressed:
+                      document
+                        .querySelector(`.theme-choice input[value="${next}"]`)
+                        ?.closest('.segment-field')
+                        ?.querySelector('.segment') ?? null,
+                    update: () => {
+                      flushSync(() => {
+                        setPreference(next)
+                      })
+                    }
+                  })
+                }
+              }}
+              options={THEME_PREFERENCES.map((value) => ({
+                label: translate(THEME_KEYS[value]),
+                value
+              }))}
+              value={preference}
+            />
 
-          <LanguageChoice
-            label={translate('preferences.language')}
-            languages={LOCALES}
-            onChange={(next) => {
-              if (!navigateToLocale(next)) {
-                setLocale(next)
-              }
-            }}
-            value={locale}
-          />
+            <InstallApp />
 
-          <SegmentedControl
-            className='theme-choice'
-            label={translate('preferences.theme.label')}
-            onChange={(next) => {
-              if (isThemePreference(next)) {
-                // Found by its value: at `onChange` the focus has not reached
-                // the segment picked yet.
-                turnFromPress({
-                  pressed:
-                    document
-                      .querySelector(`.theme-choice input[value="${next}"]`)
-                      ?.closest('.segment-field')
-                      ?.querySelector('.segment') ?? null,
-                  update: () => {
-                    flushSync(() => {
-                      setPreference(next)
-                    })
-                  }
-                })
-              }
-            }}
-            options={THEME_PREFERENCES.map((value) => ({
-              label: translate(THEME_KEYS[value]),
-              value
-            }))}
-            value={preference}
-          />
+            <ReloadApp />
 
-          <InstallApp />
+            <ReportProblem />
 
-          <ReloadApp />
+            {!isInsideRoom && !isOnWall && (
+              <div className='this-device'>
+                {!isOnWallPairing && (
+                  <Link
+                    className='become-wall'
+                    href={paths.wallPairing}
+                    onPress={close}
+                    variant='outlined'
+                  >
+                    <ScreenIcon />
+                    <span className='name'>
+                      {translate('menu.thisDevice.wall.label')}
+                    </span>
+                  </Link>
+                )}
+                <ProjectWithCode onDone={close} />
+              </div>
+            )}
 
-          <ReportProblem />
+            <RoomExit onDone={close} />
 
-          {!isInsideRoom && !isOnWall && (
-            <div className='this-device'>
-              {!isOnWallPairing && (
-                <Link
-                  className='become-wall'
-                  href={paths.wallPairing}
-                  onPress={close}
-                  variant='outlined'
-                >
-                  <ScreenIcon />
-                  <span className='name'>
-                    {translate('menu.thisDevice.wall.label')}
-                  </span>
-                </Link>
-              )}
-              <ProjectWithCode onDone={close} />
-            </div>
-          )}
-
-          <RoomExit onDone={close} />
-
-          {/*
+            {/*
                 The credit itself is a page. CC BY-SA §3(a)(2) names a link to
                 a resource holding the required information as a reasonable
                 way to satisfy attribution, and the list it asks for is longer
@@ -566,59 +574,63 @@ export const AppMenuLeaflet: React.FC<AppMenuLeafletProps> = ({
                 above is absent on the front door: a link to the screen it is
                 drawn on is pressed and nothing happens.
               */}
-          {!isInsideRoom && !isOnCredits && (
-            <p className='credit'>
-              <TextLink href={creditsPathFor(locale)} onPress={close}>
-                {translate('credits.title')}
-              </TextLink>
-            </p>
-          )}
+            {!isInsideRoom && !isOnCredits && (
+              <p className='credit'>
+                <TextLink href={creditsPathFor(locale)} onPress={openFromPress}>
+                  {translate('credits.title')}
+                </TextLink>
+              </p>
+            )}
 
-          {/* Out of a room for the reason the credits are. */}
-          {!isInsideRoom && !isOnAssistant && (
-            <p className='credit'>
-              <TextLink href={assistantPathFor(locale)} onPress={close}>
-                {translate('assistant.title')}
-              </TextLink>
-            </p>
-          )}
+            {/* Out of a room for the reason the credits are. */}
+            {!isInsideRoom && !isOnAssistant && (
+              <p className='credit'>
+                <TextLink
+                  href={assistantPathFor(locale)}
+                  onPress={openFromPress}
+                >
+                  {translate('assistant.title')}
+                </TextLink>
+              </p>
+            )}
 
-          {/*
+            {/*
                 The law asks for this one on every screen, a room's included,
                 so inside a room it opens a tab of its own instead: following
                 it there would close the socket the credits above are kept
                 out of a room to spare.
               */}
-          {!isOnLegal && (
-            <p className='credit'>
-              {isInsideRoom ? (
-                <TextLink href={legalPathFor(locale)} target='_blank'>
-                  {translate('legal.title')}
-                </TextLink>
-              ) : (
-                <TextLink href={legalPathFor(locale)} onPress={close}>
-                  {translate('legal.title')}
-                </TextLink>
-              )}
-            </p>
-          )}
+            {!isOnLegal && (
+              <p className='credit'>
+                {isInsideRoom ? (
+                  <TextLink href={legalPathFor(locale)} target='_blank'>
+                    {translate('legal.title')}
+                  </TextLink>
+                ) : (
+                  <TextLink href={legalPathFor(locale)} onPress={openFromPress}>
+                    {translate('legal.title')}
+                  </TextLink>
+                )}
+              </p>
+            )}
 
-          {/* Asked for as the menu opens, so it unfolds once the answer lands. */}
-          <div className='build-fold' data-open={build !== null || undefined}>
-            <p className='build'>
-              {build !== null &&
-                (build.committedAt === null
-                  ? translate('menu.build', { build: build.commit })
-                  : translate('menu.buildDated', {
-                      build: build.commit,
-                      date: new Intl.DateTimeFormat(locale, {
-                        dateStyle: 'medium'
-                      }).format(build.committedAt)
-                    }))}
-            </p>
-          </div>
-        </>
-      )}
+            {/* Asked for as the menu opens, so it unfolds once the answer lands. */}
+            <div className='build-fold' data-open={build !== null || undefined}>
+              <p className='build'>
+                {build !== null &&
+                  (build.committedAt === null
+                    ? translate('menu.build', { build: build.commit })
+                    : translate('menu.buildDated', {
+                        build: build.commit,
+                        date: new Intl.DateTimeFormat(locale, {
+                          dateStyle: 'medium'
+                        }).format(build.committedAt)
+                      }))}
+              </p>
+            </div>
+          </>
+        )
+      }}
     </Leaflet>
   )
 }
