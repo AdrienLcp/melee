@@ -4916,8 +4916,11 @@ const measureAnswering = ({
           style.backgroundColor !== 'rgba(0, 0, 0, 0)'
         const slack = Math.max(4, 0.25 * Number.parseFloat(style.fontSize))
 
+        // The lit light's hit area is a `::before` over the half of each gap
+        // around it: it reaches past the cell by design and paints nothing.
         return (
           isPainted &&
+          !element.matches('.lights-cell') &&
           !isScrolling(element) &&
           element.getBoundingClientRect().height < innerHeight &&
           (element.textContent ?? '').trim() !== '' &&
@@ -5209,7 +5212,7 @@ test('[layout] lights, the ranking: a lane that pressed no trap says nothing, on
   ])
 })
 
-test('[layout] player, lights: on a 360px phone the board takes the width a thumb needs, and every phone the same', async ({
+test('[layout] player, lights: the board grows to a 412px phone and every wider screen keeps that square', async ({
   page
 }) => {
   await serveRoom({ page, view: lightsScreen() })
@@ -5225,16 +5228,23 @@ test('[layout] player, lights: on a 360px phone the board takes the width a thum
     page
       .locator('.lights-tray')
       .evaluate((tray) => tray.getBoundingClientRect().width)
-  const small = await trayWidth()
-  const cell = await page
-    .locator('.lights-cell')
-    .first()
-    .evaluate((button) => button.getBoundingClientRect().width)
+  const cellWidth = () =>
+    page
+      .locator('.lights-cell')
+      .first()
+      .evaluate((button) => button.getBoundingClientRect().width)
+
+  expect(await cellWidth()).toBeGreaterThanOrEqual(94)
+
+  await resizeTo({ height: 915, page, width: 412 })
+
+  const phone = await trayWidth()
+
+  expect(await cellWidth()).toBeGreaterThanOrEqual(109)
 
   await resizeTo({ height: 932, page, width: 430 })
 
-  expect(cell).toBeGreaterThanOrEqual(84)
-  expect(await trayWidth()).toBe(small)
+  expect(await trayWidth()).toBe(phone)
 })
 
 test('[layout] player, think alike: the field is one line tall, empty and with a word in it', async ({

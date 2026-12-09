@@ -10,7 +10,6 @@ README with the last one.
 | 1   | `01-wall-screens.md`                 | Pairing a wall: loaders, landing on the wall at once, telling Screen 1 from Screen 2 | none                               |
 | 2   | `02-lobby-name-and-ready.md`         | The lobby names the partie, not its first game; who is ready is visible              | none                               |
 | 3   | `03-seats-self-first-not-buttons.md` | My seat first in unranked lists; seat pieces stop looking like buttons               | **after 2** (shares the seat rows) |
-| 4   | `04-lights-bigger-grid.md`           | Lumières grid up to a S25 Ultra's width                                              | none                               |
 
 Order: 1, 2, 4 and 5 touch disjoint files and may run side by side. 3 starts
 once 2 is on `main`.

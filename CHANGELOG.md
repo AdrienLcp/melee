@@ -835,6 +835,10 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Lumières' cells are bigger.** The board grows with the screen up
+  to a 412px phone's width, a Galaxy S25 Ultra: the cap was 19.5rem (312px
+  and a 93px cell), it is 22.75rem (364px and a 110px cell), and a 320px
+  phone still fits its screen.
 - `[Game]` **The admin writes a table's length in hours past the hour.**
   _1 h 16_ rather than _76 min_, in the statement and the closed tables.
 - `[Server]` **The admin names an open table by its evening.** A room

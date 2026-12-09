@@ -286,6 +286,12 @@ changes:
   is 19.5rem, the 313px a 360px phone leaves the board, so every phone still
   plays the same square; the lit light's hit area takes the half of each gap
   around it.
+  _Widened again 09/12/2026_, asked a second time: the cap is 22.75rem, the
+  364px a 412px phone (a Galaxy S25 Ultra) leaves the board, so the cell goes
+  from 93px to 110px there and the width, not the height, decides on every
+  9:16 phone (at 412×732 the room above the line is 602px). Below 412 the
+  board takes the whole width (320: 273px, 360: 313px, 390: 343px); above it
+  every screen plays the same square.
 - **A trap lays the seat's pawn down on its wall bar for the second it
   freezes**, borrowed from the pawn race, so the room sees who fell in.
 
