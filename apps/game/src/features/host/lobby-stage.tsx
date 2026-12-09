@@ -5,6 +5,7 @@ import type { HostRoomView } from '@melee/protocol/room'
 import { MIN_TEAMS } from '@melee/protocol/team'
 
 import { TEAM_PAWN_HEAD } from '@melee/core/board/pawn-piece'
+import { readyMadeOfSettings } from '@melee/core/room/ready-made-line-ups'
 import { isShelvedGame } from '@melee/core/room/shelved-game'
 import { MIN_SEATS_FOR_TEAMS, teamCountOf } from '@melee/core/team/team-count'
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
@@ -14,6 +15,7 @@ import {
   EmptySockets,
   PAWNS_IN_THE_BOX
 } from '@/presentation/components/empty-sockets'
+import { LeavesInPlace } from '@/presentation/components/leaves-in-place'
 import { PawnPiecePress } from '@/presentation/components/pawn-piece-press'
 import { RoomInvitation } from '@/presentation/components/room-invitation'
 import { Scoreboard } from '@/presentation/components/scoreboard'
@@ -82,8 +84,15 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
       <div className='host-side'>
         {controls === null && (
           <section className='game-choice'>
-            {entryName !== null && <h2 className='game-name'>{entryName}</h2>}
-            <GamePitch view={view} />
+            <PartieHeading view={view} />
+            {view.settings.lineUp.length < 2 && (
+              <>
+                {entryName !== null && (
+                  <h2 className='game-name'>{entryName}</h2>
+                )}
+                <GamePitch view={view} />
+              </>
+            )}
           </section>
         )}
 
@@ -127,6 +136,7 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
             <Scoreboard
               hasPawns
               isRoster
+              marksReady
               players={view.players}
               youId={youId}
             />
@@ -201,6 +211,7 @@ const LobbyTeams: React.FC<{
       )}
       <TeamRoster
         label={translate('team.title')}
+        marksReady
         players={view.players}
         seatAction={
           controls === null
@@ -264,6 +275,52 @@ const LobbyTeams: React.FC<{
         )}
         youId={youId}
       />
+    </>
+  )
+}
+
+/**
+ * On the wall, what a line-up of several games is called: the ready-made
+ * partie the room still plays, read off its settings as the console does, with
+ * its caption beneath; a line-up the host made says its length alone. Never its
+ * first game, which the countdown names as the round opens.
+ */
+const PartieHeading: React.FC<{ view: HostRoomView }> = ({ view }) => {
+  const translate = useTranslate()
+  const { lineUp, roundCount } = view.settings
+  const readyMade =
+    lineUp.length > 1 ? readyMadeOfSettings(view.settings) : null
+  // Kept mounted below two games, so the title plays its exit rather than
+  // being cut when the table goes back to one.
+  const name =
+    lineUp.length < 2
+      ? null
+      : readyMade !== null
+        ? translate(`readyMade.lineUps.${readyMade}.name`)
+        : roundCount === null
+          ? translate('host.saved.endless')
+          : translate('readyMade.rounds', { count: roundCount })
+  const caption =
+    readyMade === null
+      ? null
+      : translate(`readyMade.lineUps.${readyMade}.caption`)
+
+  return (
+    <>
+      <LeavesInPlace value={name}>
+        {(shown) => (
+          <h2 className='game-name' key={shown}>
+            {shown}
+          </h2>
+        )}
+      </LeavesInPlace>
+      <LeavesInPlace value={caption}>
+        {(shown) => (
+          <p className='pitch' key={shown}>
+            {shown}
+          </p>
+        )}
+      </LeavesInPlace>
     </>
   )
 }

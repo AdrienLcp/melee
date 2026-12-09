@@ -431,6 +431,14 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The wall's lobby names the partie, not its first game.** A
+  ready-made line-up reads _Mêlée générale_ with its caption beneath, a line-up
+  the host made its length, and the first game is named by the countdown as the
+  round opens; the title opens and folds away with the piece it belongs to.
+- `[Game]` **Who is ready shows in the lobby.** The check beside a name, which
+  stood only on the reveals, now stands on the wall's and the console's
+  roster, the player's own table and the console's players panel, its own
+  column in a seat so the name never wraps under it.
 - `[Game]` **A press drawn as a glyph says its name on hover.** Every icon
   button with no words of its own — the review flag, the panel's fold, a
   ticket's star and cross, _Le compte est bon_'s undo and start over — shows

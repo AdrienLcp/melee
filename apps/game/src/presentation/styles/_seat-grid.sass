@@ -3,11 +3,13 @@
 $-cell-height: clamp(2.5rem, calc(var(--stage-unit) * 5.6), 3.5rem)
 
 // The width of one letter of a name, in its own em, averaged over long names
-// in the read face; and what a chip spends beside its name.
+// in the read face; and what a chip spends beside its name, the check of a
+// seat that is ready included, held back whether or not it shows so a name
+// does not shrink as its seat is ticked.
 $-name-advance: 0.58
-$-chip-trim: 4rem
+$-chip-trim: 6rem
 // The reader's own chip is a press, its chevron beside the name.
-$-own-chip-trim: 5.5rem
+$-own-chip-trim: 7.5rem
 
 /// Who has sat down, each on a chip beside their pawn, and a socket for every
 /// pawn still in the box — the roster a `Scoreboard` with pawns and an
@@ -71,15 +73,18 @@ $-own-chip-trim: 5.5rem
     // A chip a third of the roster wide has no room for `away` beside a
     // name, and the word never shrinks: it goes under the name rather than
     // cutting `Camille` to its `C`.
+    // The gaps are margins beside the name and the pawn, not a column gap: a
+    // mark folded to no width would still be paid one.
     .nickname
       align-items: center
-      column-gap: var(--space-xs)
+      column-gap: 0
       display: grid
       font-size: clamp(1rem, min(calc(var(--stage-unit) * 2.2), 3.3cqi), 1.375rem)
-      grid-template-columns: auto minmax(0, 1fr) auto
+      grid-template-columns: auto minmax(0, 1fr) auto auto
 
     .pawn
       font-size: var(--text-em-xl)
+      margin-inline-end: var(--space-xs)
 
     // One line, its type taking the name's length down to the floor, and an
     // ellipsis only past it: cut at full size, a chip a third of the roster
@@ -87,12 +92,19 @@ $-own-chip-trim: 5.5rem
     // same seat; wrapped, the rows of one roster stood at three heights.
     .name
       font-size: max(var(--text-xs), min(1em, calc((var(--seat-chip-width) - var(--seat-chip-trim)) / var(--name-length, 1) / #{$-name-advance})))
+      margin-inline-end: var(--space-xs)
       overflow: hidden
       text-overflow: ellipsis
       white-space: nowrap
 
-    .away-mark
+    // Folded to no width until the seat says it is back, so the row keeps its
+    // height and `away` its column.
+    .ready-mark
       grid-column: 3
+      grid-row: 1
+
+    .away-mark
+      grid-column: 4
       grid-row: 1
 
     // The reader's own row is the press, so it takes the chip's padding and
@@ -104,11 +116,12 @@ $-own-chip-trim: 5.5rem
 
     > .own-seat-press
       align-self: stretch
-      grid-template-columns: auto minmax(0, 1fr) auto auto
+      grid-template-columns: auto minmax(0, 1fr) auto auto auto
       padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-s)
 
       > .chevron
-        grid-column: 4
+        grid-column: 5
+        margin-inline-start: var(--space-xs)
         grid-row: 1
 
   // A chip already has its own box, so the ruled board's bleed comes off it.

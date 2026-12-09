@@ -57,6 +57,7 @@ export const LobbyTeams: React.FC<LobbyTeamsProps> = ({ onTeam, view }) => {
       )}
       <TeamRoster
         label={translate('team.title')}
+        marksReady
         ownRow={(cell) => <OwnSeatPress {...cell} />}
         players={view.players}
         teamAction={(team) =>

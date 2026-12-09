@@ -163,7 +163,9 @@ export const PodiumRoster: React.FC<PodiumRosterProps> = ({
                 <span className='podium-who'>
                   <span className='podium-line'>
                     <span className='podium-name'>{player.nickname}</span>
-                    {isBetweenRounds && <ReadyMark isReady={player.isReady} />}
+                    {(isBetweenRounds || isInLobby) && (
+                      <ReadyMark isReady={player.isReady} />
+                    )}
                   </span>
                   {notes.length > 0 && (
                     <span className='podium-note'>{notes.join(' · ')}</span>

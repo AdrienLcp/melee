@@ -249,6 +249,7 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
                   hasPawns
                   isRoster
                   label={translate('player.table')}
+                  marksReady
                   ownRow={(cell) => <OwnSeatPress {...cell} />}
                   players={view.players}
                   youId={view.youId}
