@@ -222,6 +222,7 @@ describe('a room restored from a snapshot', () => {
     })
     const restored = restore(lobby, { at: OPENED_AT })
     const wall: Connection = {
+      aspect: null,
       close: () => {},
       isSpeaker: true,
       number: 1,
@@ -247,6 +248,7 @@ describe('a published room', () => {
   it('[persistence] is handed to storage before any screen is sent it', () => {
     const events: string[] = []
     const wall: Extract<Connection, { role: 'wall' }> = {
+      aspect: null,
       close: () => {},
       isSpeaker: false,
       number: 1,

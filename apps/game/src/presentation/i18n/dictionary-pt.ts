@@ -1697,6 +1697,7 @@ const PORTUGUESE = defineDictionary({
       },
       sound: {
         here: 'Aqui',
+        identify: 'Mostrar qual ecrã é qual',
         playsOn: 'Toca em',
         title: 'O som',
         wall: 'O ecrã grande',

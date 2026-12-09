@@ -38,12 +38,12 @@ export const sendError = (
   outbound.onRefusal?.(code)
 }
 
-/** A wall frame that is not a view: the sound check's start and stop. */
+/** A wall frame that is not a view: the sound check's start and stop, and the console's ask to say which wall is which. */
 export const sendToWall = (
   outbound: Outbound,
   frame: Extract<
     WallServerMessage,
-    { type: 'wall.stopSoundTest' | 'wall.testSound' }
+    { type: 'wall.identify' | 'wall.stopSoundTest' | 'wall.testSound' }
   >
 ): void => {
   outbound.send(encodeChecked(wallServerMessageSchema, frame))
@@ -142,9 +142,9 @@ const encodeViewFor = (
 const wallScreensOf = (engine: RoomEngine): WallScreen[] =>
   [
     ...new Map(
-      wallsOf(engine).map(({ isSpeaker, number, sessionId }) => [
+      wallsOf(engine).map(({ aspect, isSpeaker, number, sessionId }) => [
         sessionId,
-        { id: sessionId, isSpeaker, number }
+        { aspect, id: sessionId, isSpeaker, number }
       ])
     ).values()
   ].toSorted((one, other) => one.number - other.number)

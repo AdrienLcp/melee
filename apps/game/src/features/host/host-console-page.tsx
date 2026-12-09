@@ -940,6 +940,9 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     onDismissWall: () => {
       send({ type: 'host.dismissWall' })
     },
+    onIdentifyWalls: () => {
+      send({ type: 'host.identifyWalls' })
+    },
     onLeaveSeat: leaveSeat,
     onLoadDecks: loadDecks,
     onReadyMade: markReadyMade,

@@ -903,4 +903,51 @@ describe('the wall', () => {
     )
     expect(hostView(host)?.silentClip?.wallNumber).toBeNull()
   })
+
+  const identifiesIn = (wall: Peer<WallServerMessage>) =>
+    wall.frames.filter(({ message }) => message.type === 'wall.identify')
+
+  it('[wall] tells the console its shape, and flashes its number on every wall the console asks', async () => {
+    const { code, host, hostToken } = await harness.openRoom()
+    const first = await pairedWall({ code, hostToken })
+    const second = await pairedWall({ code, hostToken })
+
+    await waitFor(
+      () => hostView(host)?.walls.length === 2,
+      'the console to list both walls'
+    )
+    expect(hostView(host)?.walls.map((wall) => wall.aspect)).toEqual([
+      null,
+      null
+    ])
+
+    first.send({ aspect: 1.7777, type: 'wall.reportShape' })
+    second.send({ aspect: 0.5625, type: 'wall.reportShape' })
+    await waitFor(
+      () =>
+        hostView(host)
+          ?.walls.map((wall) => wall.aspect)
+          .toString() === '1.78,0.56',
+      'the console to hear both shapes'
+    )
+
+    host.send({ type: 'host.identifyWalls' })
+    await waitFor(
+      () =>
+        identifiesIn(first).length === 1 && identifiesIn(second).length === 1,
+      'both walls to be asked to say which they are'
+    )
+  })
+
+  it('[wall] is not asked to identify by anybody but the console', async () => {
+    const { code, hostToken } = await harness.openRoom()
+    const wall = await pairedWall({ code, hostToken })
+
+    wall.send({ type: 'host.identifyWalls' })
+    await waitFor(
+      () => errorsIn(wall).length > 0,
+      'the wall to be refused a console frame'
+    )
+    expect(identifiesIn(wall)).toEqual([])
+  })
 })

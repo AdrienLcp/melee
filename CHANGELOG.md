@@ -15,6 +15,10 @@ one part.
 
 ### Features
 
+- `[Shared]` **The console tells its screens apart.** Each screen in the
+  sound strip is drawn as the rectangle it is, a television beside a phone held
+  upright, and a press beside the title makes every wall show its own number
+  across the whole screen for two seconds.
 - `[Shared]` **La ruée at two seats no longer ends on the first take.** The last
   seat in gets nothing from three seats up only; at two, the second keeps
   pressing until a take or the burst, and the _only two left_ alert stays

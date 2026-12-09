@@ -534,6 +534,7 @@ const seatWall = ({
   }
 
   return {
+    aspect: null,
     close: ws.close,
     isSpeaker: false,
     number: freeWallNumber(wallsOf(engine)),
@@ -1261,6 +1262,23 @@ const dispatch = ({
 
       if (speaking !== undefined) {
         sendToWall(speaking, { type: 'wall.stopSoundTest' })
+      }
+      break
+    }
+    case 'host.identifyWalls': {
+      for (const wall of wallsOf(engine)) {
+        sendToWall(wall, { type: 'wall.identify' })
+      }
+      break
+    }
+    case 'wall.reportShape': {
+      // Rounded to a hundredth so a wall dragged to resize publishes the room
+      // only when its shape moved enough to be redrawn.
+      const aspect = Math.round(message.aspect * 100) / 100
+
+      if (active.role === 'wall' && active.aspect !== aspect) {
+        active.aspect = aspect
+        publishRoom(engine)
       }
       break
     }

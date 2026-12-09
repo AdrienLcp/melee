@@ -65,6 +65,8 @@ export type SetupTabsProps = {
   onChooseSpeaker: (speaker: Speaker) => void
   /** Lets the room's screen go, so this one is the speaker again. */
   onDismissWall: () => void
+  /** Has every wall show its own number for a moment. */
+  onIdentifyWalls: () => void
   /** Gives up the seat this console holds. */
   onLeaveSeat: () => void
   /** Hands the room the decks of an evening laid over it; refused once a round has opened. */
@@ -541,6 +543,7 @@ export const RoomTab: React.FC<SetupTabsProps> = ({
   isLive,
   onChooseSpeaker,
   onDismissWall,
+  onIdentifyWalls,
   onLeaveSeat,
   onSettingsChange,
   onTakeSeat,
@@ -558,6 +561,7 @@ export const RoomTab: React.FC<SetupTabsProps> = ({
         isLive={isLive}
         onChooseSpeaker={onChooseSpeaker}
         onDismissWall={onDismissWall}
+        onIdentifyWalls={onIdentifyWalls}
         onLeaveSeat={onLeaveSeat}
         onTakeSeat={onTakeSeat}
         view={view}

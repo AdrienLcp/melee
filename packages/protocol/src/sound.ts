@@ -20,6 +20,13 @@ export const speakerSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('wall'), wallId: wallIdSchema })
 ])
 
+/**
+ * The widest and the narrowest viewport a wall may report: a phone held
+ * upright is about 0.4, an ultrawide about 3.6, and the server refuses what is
+ * outside rather than store a shape no screen has.
+ */
+export const WALL_ASPECT_RANGE = { max: 6, min: 0.15 } as const
+
 /** 0 to 1, the scale an `HTMLMediaElement` takes. */
 export const roomVolumeSchema = z.number().min(0).max(1)
 
@@ -28,6 +35,12 @@ export const wallScreenSchema = z.object({
   id: wallIdSchema,
   /** Whether this wall is the one sounding right now. */
   isSpeaker: z.boolean(),
+  /**
+   * The shape of the wall's viewport, width over height, as the wall last
+   * reported it — `null` until it has. What lets the console draw a screen as
+   * the rectangle it is, beside the number it is called by.
+   */
+  aspect: z.number().positive().nullable(),
   /**
    * What the wall shows of itself and the console calls it by, from 1: the
    * lowest number no other wall holds as it arrives.

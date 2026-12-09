@@ -13,7 +13,11 @@ import { isRoundInPlay } from '@melee/core/room/room-phase'
 import { inviteUrlFor, wallUrlFor } from '@/infrastructure/router/navigation'
 import { Button } from '@/presentation/components/button'
 import { HandOverDoor } from '@/presentation/components/hand-over-door'
-import { PlusIcon, ScreenIcon } from '@/presentation/components/icons'
+import {
+  IdentifyIcon,
+  PlusIcon,
+  ScreenIcon
+} from '@/presentation/components/icons'
 import { Link } from '@/presentation/components/link'
 import { Pawn } from '@/presentation/components/pawn'
 import { SegmentedControl } from '@/presentation/components/segmented-control'
@@ -50,6 +54,8 @@ type RoomSceneProps = {
   onChooseSpeaker: (speaker: Speaker) => void
   /** Lets every wall go, so this screen is the room's speaker again. */
   onDismissWall: () => void
+  /** Has every wall show its own number for a moment. */
+  onIdentifyWalls: () => void
   onLeaveSeat: () => void
   onTakeSeat: (nickname: string) => void
   view: HostRoomView
@@ -68,6 +74,7 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
   isLive,
   onChooseSpeaker,
   onDismissWall,
+  onIdentifyWalls,
   onLeaveSeat,
   onTakeSeat,
   view
@@ -197,6 +204,7 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
             isLive={isLive}
             onChooseSpeaker={onChooseSpeaker}
             onDismissWall={onDismissWall}
+            onIdentifyWalls={onIdentifyWalls}
             view={view}
           />
         )}
@@ -213,6 +221,7 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
             hasWall={hasWall}
             isSeated={seatedAs !== null}
             onChooseSpeaker={onChooseSpeaker}
+            onIdentifyWalls={onIdentifyWalls}
             view={view}
           />
         )}
@@ -280,8 +289,9 @@ const speakerOf = (value: string): Speaker =>
  */
 const SoundWay: React.FC<{
   onChooseSpeaker: (speaker: Speaker) => void
+  onIdentifyWalls: () => void
   walls: readonly WallScreen[]
-}> = ({ onChooseSpeaker, walls }) => {
+}> = ({ onChooseSpeaker, onIdentifyWalls, walls }) => {
   const translate = useTranslate()
   const speaking = walls.find((wall) => wall.isSpeaker)?.id ?? CONSOLE_SPEAKER
 
@@ -291,7 +301,19 @@ const SoundWay: React.FC<{
 
   return (
     <div className='way sound'>
-      <h4>{translate('host.roomScene.sound.title')}</h4>
+      <div className='sound-head'>
+        <h4>{translate('host.roomScene.sound.title')}</h4>
+        {walls.length > 1 && (
+          <Button
+            aria-label={translate('host.roomScene.sound.identify')}
+            onPress={onIdentifyWalls}
+            size='small'
+            variant='outlined'
+          >
+            <IdentifyIcon />
+          </Button>
+        )}
+      </div>
       <SegmentedControl
         label={translate('host.roomScene.sound.playsOn')}
         onChange={(value) => {
@@ -303,6 +325,14 @@ const SoundWay: React.FC<{
             value: CONSOLE_SPEAKER
           },
           ...walls.map((wall) => ({
+            glyph: (
+              <span
+                aria-hidden='true'
+                className='wall-shape'
+                data-known={wall.aspect !== null || undefined}
+                style={{ '--aspect': wall.aspect ?? 1 }}
+              />
+            ),
             label:
               walls.length === 1
                 ? translate('host.roomScene.sound.wall')
@@ -323,8 +353,16 @@ const WallDetail: React.FC<{
   isLive: boolean
   onChooseSpeaker: (speaker: Speaker) => void
   onDismissWall: () => void
+  onIdentifyWalls: () => void
   view: HostRoomView
-}> = ({ hasWall, isLive, onChooseSpeaker, onDismissWall, view }) => {
+}> = ({
+  hasWall,
+  isLive,
+  onChooseSpeaker,
+  onDismissWall,
+  onIdentifyWalls,
+  view
+}) => {
   const translate = useTranslate()
   const isDesk = useMediaQuery(DESK_SCREEN_QUERY)
 
@@ -343,7 +381,11 @@ const WallDetail: React.FC<{
         >
           {translate('host.roomScene.wall.dismiss', { count: view.wallCount })}
         </Button>
-        <SoundWay onChooseSpeaker={onChooseSpeaker} walls={view.walls} />
+        <SoundWay
+          onChooseSpeaker={onChooseSpeaker}
+          onIdentifyWalls={onIdentifyWalls}
+          walls={view.walls}
+        />
         <div className='way'>
           <h4>{translate('host.roomScene.wall.anotherTitle')}</h4>
           <WallPairingForm
@@ -426,8 +468,9 @@ const HereDetail: React.FC<{
   hasWall: boolean
   isSeated: boolean
   onChooseSpeaker: (speaker: Speaker) => void
+  onIdentifyWalls: () => void
   view: HostRoomView
-}> = ({ hasWall, isSeated, onChooseSpeaker, view }) => {
+}> = ({ hasWall, isSeated, onChooseSpeaker, onIdentifyWalls, view }) => {
   const translate = useTranslate()
   const isDesk = useMediaQuery(DESK_SCREEN_QUERY)
 
@@ -440,7 +483,11 @@ const HereDetail: React.FC<{
         {isSeated && ` ${translate('host.roomScene.here.playsToo')}`}
       </p>
       {!hasWall && isDesk && <HandOverWay roomCode={view.code} />}
-      <SoundWay onChooseSpeaker={onChooseSpeaker} walls={view.walls} />
+      <SoundWay
+        onChooseSpeaker={onChooseSpeaker}
+        onIdentifyWalls={onIdentifyWalls}
+        walls={view.walls}
+      />
       <RoomRecovery roomCode={view.code} />
     </>
   )

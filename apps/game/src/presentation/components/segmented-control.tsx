@@ -15,6 +15,8 @@ import { SelectionIndicator } from './selection-indicator'
 import './segmented-control.sass'
 
 type SegmentedControlOption = {
+  /** A drawing before the label, hidden from a reader: the label already says it. */
+  glyph?: React.ReactNode
   label: string
   /** A word printed under the label, read with it: what choosing this one commits the room to. */
   mark?: string
@@ -71,6 +73,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
               {({ isSelected }) => (
                 <>
                   {isSelected && <SelectionIndicator strip={strip} />}
+                  {option.glyph}
                   {option.label}
                   {option.mark !== undefined && (
                     <span className='mark'>{option.mark}</span>

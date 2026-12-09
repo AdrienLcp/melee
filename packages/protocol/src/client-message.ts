@@ -49,6 +49,7 @@ import {
   roomVolumeSchema,
   soundCheckOutcomeSchema,
   soundCheckUrlSchema,
+  WALL_ASPECT_RANGE,
   speakerSchema
 } from './sound'
 import { colourHexSchema } from './swatch'
@@ -1000,6 +1001,25 @@ export const reportSoundCheckMessageSchema = z.object({
 })
 
 /**
+ * The console asking every wall to say which one it is: each shows its own
+ * number, large, for a couple of seconds. An event rather than state — a wall
+ * that reloads afterwards must not flash again.
+ */
+export const identifyWallsMessageSchema = z.object({
+  type: z.literal('host.identifyWalls')
+})
+
+/**
+ * A wall saying what shape it is — its viewport's width over its height —
+ * once it is up and again when it turns or is resized, so the console can draw
+ * it as the rectangle it is.
+ */
+export const reportWallShapeMessageSchema = z.object({
+  aspect: z.number().min(WALL_ASPECT_RANGE.min).max(WALL_ASPECT_RANGE.max),
+  type: z.literal('wall.reportShape')
+})
+
+/**
  * The speaker saying its clip is not sounding, or — `fault: null` — sounding
  * again. Sent by whichever screen plays the clip, console or wall, because the
  * wall that most often does is the screen the host is not looking at, and a
@@ -1063,6 +1083,7 @@ export const hostClientMessageSchema = z.discriminatedUnion('type', [
   reportClipMessageSchema,
   testSoundMessageSchema,
   stopSoundTestMessageSchema,
+  identifyWallsMessageSchema,
   flagRoundMessageSchema
 ])
 
@@ -1102,7 +1123,8 @@ export const wallClientMessageSchema = z.discriminatedUnion('type', [
   helloMessageSchema,
   timePingMessageSchema,
   reportClipMessageSchema,
-  reportSoundCheckMessageSchema
+  reportSoundCheckMessageSchema,
+  reportWallShapeMessageSchema
 ])
 
 /** Everything the server's decoder accepts, before it knows which role sent it. */
@@ -1174,7 +1196,9 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   reportClipMessageSchema,
   testSoundMessageSchema,
   stopSoundTestMessageSchema,
+  identifyWallsMessageSchema,
   reportSoundCheckMessageSchema,
+  reportWallShapeMessageSchema,
   flagRoundMessageSchema
 ])
 
@@ -1237,7 +1261,8 @@ export const HOST_ONLY_MESSAGE_TYPES = new Set<ClientMessageType>([
   'host.chooseSpeaker',
   'host.setVolume',
   'host.testSound',
-  'host.stopSoundTest'
+  'host.stopSoundTest',
+  'host.identifyWalls'
 ])
 
 /**

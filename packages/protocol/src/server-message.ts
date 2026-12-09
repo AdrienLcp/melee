@@ -89,6 +89,15 @@ export const wallStopSoundTestMessageSchema = z.object({
 })
 
 /**
+ * To every wall when the console asks which is which: the screen shows its own
+ * number — which its view already carries — for a moment. An event, for the
+ * same reason as the two above.
+ */
+export const wallIdentifyMessageSchema = z.object({
+  type: z.literal('wall.identify')
+})
+
+/**
  * Split by role so that handing a player the answer is a compile error rather
  * than a review comment: only the host variants reference `hostRoomViewSchema`,
  * the one place `HostTrack` — title, artist, audio — reaches the wire before a
@@ -113,6 +122,7 @@ export const wallServerMessageSchema = z.discriminatedUnion('type', [
   wallRoomUpdatedMessageSchema,
   wallTestSoundMessageSchema,
   wallStopSoundTestMessageSchema,
+  wallIdentifyMessageSchema,
   timePongMessageSchema,
   protocolErrorMessageSchema
 ])

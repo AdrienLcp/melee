@@ -31,6 +31,7 @@ import {
   Ellipsis,
   Flag,
   Flame,
+  Focus,
   Grid3x3,
   GripVertical,
   Hourglass,
@@ -153,6 +154,7 @@ export const PenIcon = inFamily(PenLine)
 export const PilesIcon = inFamily(Layers)
 export const PlusIcon = inFamily(Plus)
 export const QrCodeIcon = inFamily(QrCode)
+export const IdentifyIcon = inFamily(Focus)
 export const ScreenIcon = inFamily(Tv)
 export const SoundIcon = inFamily(Volume2)
 export const StageIcon = inFamily(MonitorPlay)

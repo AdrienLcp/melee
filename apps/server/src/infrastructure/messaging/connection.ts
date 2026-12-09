@@ -42,6 +42,8 @@ export type Connection = Socket &
     | { playerId: PlayerId | null; role: 'host' }
     | { playerId: PlayerId; role: 'player' }
     | {
+        /** The wall's viewport, width over height, once it has said. */
+        aspect: number | null
         isSpeaker: boolean
         /** What the console calls this wall — see `freeWallNumber`. */
         number: number

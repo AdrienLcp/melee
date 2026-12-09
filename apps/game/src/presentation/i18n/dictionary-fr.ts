@@ -1527,6 +1527,7 @@ export const FR_DICTIONARY = defineDictionary({
       },
       sound: {
         here: 'Ici',
+        identify: 'Montrer quel écran est lequel',
         playsOn: 'Joué sur',
         title: 'Le son',
         wall: 'Le grand écran',

@@ -29,11 +29,14 @@ export type WallSoundTest = Extract<
  */
 export const useWallConnection = ({
   fadeOffTheSkeleton,
+  onIdentify,
   onSoundTest,
   roomCode
 }: {
   /** Lays a still copy of the skeleton over the stage the first snapshot brings. */
   fadeOffTheSkeleton: () => void
+  /** The console asking which screen this is, as the frame lands. */
+  onIdentify: () => void
   /** Called as the frame lands, which is no press: see `armSoundCheck`. */
   onSoundTest: (frame: WallSoundTest) => void
   roomCode: RoomCode
@@ -57,6 +60,12 @@ export const useWallConnection = ({
       decoded.message.type === 'wall.stopSoundTest'
     ) {
       onSoundTest(decoded.message)
+
+      return
+    }
+
+    if (decoded.message.type === 'wall.identify') {
+      onIdentify()
 
       return
     }

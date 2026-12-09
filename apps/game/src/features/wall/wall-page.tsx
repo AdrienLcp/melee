@@ -1,7 +1,7 @@
 import { useScreenAwake } from '@adrienlcp/browser/react'
 import { WaitingStatus } from '@adrienlcp/react'
 import type React from 'react'
-import { useEffect, useEffectEvent } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 
 import type { RoomCode } from '@melee/protocol/identifiers'
 
@@ -57,6 +57,8 @@ import { useRoundDealt } from '@/presentation/use-round-dealt'
 
 import { publishHostAwayHeight } from './host-away-height'
 import { useAbsentFor } from './use-absent-for'
+import { useWallShape } from './use-wall-shape'
+import { WallIdentify } from './wall-identify'
 import { useWallSoundCheck } from './wall-sound-check'
 import { asRoomScreenView } from './wall-view'
 
@@ -104,6 +106,7 @@ export const WallPage: React.FC = () => {
  */
 const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   const translate = useTranslate()
+  const [identifyAsks, setIdentifyAsks] = useState(0)
   const {
     clock,
     error,
@@ -113,12 +116,16 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     view: wallView
   } = useWallConnection({
     fadeOffTheSkeleton,
+    onIdentify: () => {
+      setIdentifyAsks((previous) => previous + 1)
+    },
     onSoundTest: (frame) => {
       onSoundTest(frame)
     },
     roomCode
   })
   const view = wallView === null ? null : asRoomScreenView(wallView)
+  useWallShape({ openings, send })
   useWorldMapAhead(view?.settings.lineUp ?? [])
   const isSpeaker = wallView?.isSpeaker === true
   const speakingView = isSpeaker ? view : null
@@ -359,6 +366,11 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
             {translate('wall.hostAway.takeOver')}
           </Link>
         </aside>
+
+        <WallIdentify
+          asks={identifyAsks}
+          number={wallView?.wallNumber ?? null}
+        />
 
         {view === null ? (
           <>

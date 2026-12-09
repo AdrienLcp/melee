@@ -133,6 +133,7 @@ const seatAttachmentSchema = z.discriminatedUnion('role', [
     sessionId: seatDigestSchema
   }),
   z.object({
+    aspect: z.number().positive().nullable().default(null),
     isSpeaker: z.boolean().default(false),
     number: z.number().int().positive().default(1),
     playerId: z.null(),
