@@ -20,6 +20,13 @@ export const timePongMessageSchema = z.object({
   type: z.literal('time.pong')
 })
 
+/**
+ * The reason a socket that never said hello is closed on. Shared so a screen
+ * can tell it from a frame it built wrong: a browser that froze the page — a
+ * locked phone — says its hello late, and its reconnect is the whole cure.
+ */
+export const HELLO_DEADLINE_REFUSAL = 'No hello before the deadline'
+
 export const protocolErrorMessageSchema = z.object({
   code: protocolErrorCodeSchema,
   /** The socket is being closed after this frame; reconnecting will not help. */

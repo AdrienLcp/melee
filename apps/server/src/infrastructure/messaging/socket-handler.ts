@@ -19,6 +19,7 @@ import type {
   SessionId
 } from '@melee/protocol/identifiers'
 import type { RoomSettings } from '@melee/protocol/room'
+import { HELLO_DEADLINE_REFUSAL } from '@melee/protocol/server-message'
 import type { PawnPiece } from '@melee/protocol/team'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
@@ -361,7 +362,7 @@ export const closeSilentSocket = (meter: SocketMeter, socket: Socket): void => {
   sendError(socket, {
     code: 'invalid_message',
     fatal: false,
-    message: `No hello within ${HELLO_DEADLINE_MS} ms`
+    message: HELLO_DEADLINE_REFUSAL
   })
   socket.close(CLOSE_CODE_POLICY, 'invalid_message')
 }

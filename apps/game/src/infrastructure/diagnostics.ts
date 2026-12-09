@@ -14,7 +14,10 @@ import {
   reportAudioContextStates
 } from '@melee/protocol/http'
 import type { RoomCode } from '@melee/protocol/identifiers'
-import type { ProtocolErrorMessage } from '@melee/protocol/server-message'
+import {
+  HELLO_DEADLINE_REFUSAL,
+  type ProtocolErrorMessage
+} from '@melee/protocol/server-message'
 import type { ClipFault } from '@melee/protocol/sound'
 
 import type { Blessing } from '@melee/core/blindtest/clip-audio'
@@ -263,6 +266,10 @@ export const isOurOwnMalformedFrame = (error: ProtocolErrorMessage): boolean =>
 
 /** The server's reason names the field and the rule, never the value. */
 export const reportRefusedFrame = (error: ProtocolErrorMessage): void => {
+  if (error.message === HELLO_DEADLINE_REFUSAL) {
+    return
+  }
+
   console.error('The server refused a frame this app built', error.message)
   reportFault({
     code: error.code,

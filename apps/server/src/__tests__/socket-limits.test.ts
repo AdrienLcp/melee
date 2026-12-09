@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
-import { playerServerMessageSchema } from '@melee/protocol/server-message'
+import {
+  HELLO_DEADLINE_REFUSAL,
+  playerServerMessageSchema
+} from '@melee/protocol/server-message'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
 import {
@@ -157,7 +160,8 @@ describe('what one socket and one room may cost', () => {
     expect(await silent.whenClosed).toBe(1008)
     expect(errorsIn(silent)[0]).toMatchObject({
       code: 'invalid_message',
-      fatal: false
+      fatal: false,
+      message: HELLO_DEADLINE_REFUSAL
     })
   })
 

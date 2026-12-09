@@ -450,6 +450,9 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **A locked phone's late hello is no longer a report.** The socket
+  it reopened answers too late for the server's deadline, the reconnect that
+  follows heals it, and the admin's reports kept a fault nobody could fix.
 - `[Game]` **The wall's lobby names the partie, not its first game.** A
   ready-made line-up reads _Mêlée générale_ with its caption beneath, a line-up
   the host made its length, and the first game is named by the countdown as the
