@@ -5,7 +5,7 @@ import {
 } from '@adrienlcp/theme-preference'
 import { useThemePreference } from '@adrienlcp/theme-preference/react'
 import type React from 'react'
-import { useState, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import type { PressEvent } from 'react-aria-components'
 import { flushSync } from 'react-dom'
 
@@ -31,6 +31,7 @@ import {
   useIsOnWall,
   useNavigateToLocale
 } from '@/infrastructure/router/navigation'
+import { preloadPage } from '@/infrastructure/router/routes'
 import { useConnection } from '@/presentation/connection/connection-provider'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import type { PlainTranslationKey } from '@/presentation/i18n/translation'
@@ -80,6 +81,31 @@ const MENU_MAX_HEIGHT_PX = 520
  * code stops resolving, so a player cannot reload their way back in. Changing
  * the game asks twice too, because it wipes every score on one press.
  */
+/**
+ * Its page's chunk is fetched the moment the menu shows the way to it: the
+ * router holds the address until a lazy page has landed, so a press that has
+ * to fetch it first is a second of nothing on the screen it leaves.
+ */
+const BecomeWallLink: React.FC<{ onPress: () => void }> = ({ onPress }) => {
+  const translate = useTranslate()
+
+  useEffect(() => {
+    preloadPage(paths.wallPairing)
+  }, [])
+
+  return (
+    <Link
+      className='become-wall'
+      href={paths.wallPairing}
+      onPress={onPress}
+      variant='outlined'
+    >
+      <ScreenIcon />
+      <span className='name'>{translate('menu.thisDevice.wall.label')}</span>
+    </Link>
+  )
+}
+
 const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const { locale } = useI18n()
   const { changeGame, closeRoom, endGame, leaveSeat } = useRoomActions()
@@ -537,19 +563,7 @@ export const AppMenuLeaflet: React.FC<AppMenuLeafletProps> = ({
 
             {!isInsideRoom && !isOnWall && (
               <div className='this-device'>
-                {!isOnWallPairing && (
-                  <Link
-                    className='become-wall'
-                    href={paths.wallPairing}
-                    onPress={close}
-                    variant='outlined'
-                  >
-                    <ScreenIcon />
-                    <span className='name'>
-                      {translate('menu.thisDevice.wall.label')}
-                    </span>
-                  </Link>
-                )}
+                {!isOnWallPairing && <BecomeWallLink onPress={close} />}
                 <ProjectWithCode onDone={close} />
               </div>
             )}

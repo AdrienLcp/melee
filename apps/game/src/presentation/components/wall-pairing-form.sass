@@ -4,3 +4,15 @@
     display: flex
     flex-direction: column
     gap: var(--space-s)
+
+    // Asked and not yet answered, which a pairing takes a second or two to be:
+    // the whole form steps back and the field is a field nobody can type in,
+    // where a button's spinner alone read as nothing having happened.
+    .text-field
+      transition: opacity var(--transition-base) var(--ease-out)
+
+    &[data-pending]
+      cursor: progress
+
+      .text-field
+        opacity: 0.45

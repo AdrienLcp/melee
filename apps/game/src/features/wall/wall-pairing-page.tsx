@@ -76,11 +76,17 @@ const PairingScreen: React.FC<{ onStale: () => void }> = ({ onStale }) => {
       const opened = await openWallPairing({ signal: controller.signal })
 
       if (!controller.signal.aborted) {
-        setPairing(
-          opened.status === 'success'
-            ? { ...opened.data, status: 'waiting' }
-            : { status: 'failed' }
-        )
+        // The skeleton gives way to the code the way every screen gives way:
+        // a swap, never a cut.
+        replaceScreen(() => {
+          flushSync(() => {
+            setPairing(
+              opened.status === 'success'
+                ? { ...opened.data, status: 'waiting' }
+                : { status: 'failed' }
+            )
+          })
+        })
       }
     }
 
@@ -168,21 +174,56 @@ const PairingScreen: React.FC<{ onStale: () => void }> = ({ onStale }) => {
   }
 
   return (
-    <Main className='wall-pairing-page'>
+    <Main
+      aria-busy={pairing.status === 'opening' || undefined}
+      className='wall-pairing-page'
+    >
       <DocumentTitle>{translate('wall.pairing.documentTitle')}</DocumentTitle>
-      {/* Drawn alone while the code is fetched, the centred title jumps when the invitation lands under it. */}
-      {pairing.status === 'waiting' && (
-        <>
-          <h1>{translate('wall.pairing.title')}</h1>
-          <CodeAndSquare
-            caption={translate('wall.pairing.caption')}
-            code={pairing.pairingCode}
-            codeCaption={translate('wall.pairing.codeCaption')}
-            isUnattended
-            url={pairWallUrlFor(pairing.pairingCode)}
-          />
-        </>
+      <h1>{translate('wall.pairing.title')}</h1>
+      {pairing.status === 'waiting' ? (
+        <CodeAndSquare
+          caption={translate('wall.pairing.caption')}
+          code={pairing.pairingCode}
+          codeCaption={translate('wall.pairing.codeCaption')}
+          isUnattended
+          url={pairWallUrlFor(pairing.pairingCode)}
+        />
+      ) : (
+        <CodeAndSquareSkeleton />
       )}
     </Main>
+  )
+}
+
+/**
+ * The page the moment it is asked for, before the server has opened a code —
+ * a Durable Object spun up for it, a second and a half on staging. The
+ * invitation's own classes at their real places, so the code lands where its
+ * socket stood; the words that wait on a code are the ones every code shares,
+ * and the rest are bones.
+ */
+const CodeAndSquareSkeleton: React.FC = () => {
+  const translate = useTranslate()
+
+  return (
+    <section aria-hidden='true' className='room-invitation skeleton'>
+      <div className='code'>
+        <p className='room-code'>
+          <span className='bone' />
+        </p>
+        <p className='code-caption'>{translate('wall.pairing.codeCaption')}</p>
+      </div>
+      <div className='qr'>
+        <div className='qr-card'>
+          <span className='bone' />
+        </div>
+        <div className='qr-words'>
+          <p className='invite'>{translate('wall.pairing.caption')}</p>
+          <p className='join-url'>
+            <span className='bone' />
+          </p>
+        </div>
+      </div>
+    </section>
   )
 }

@@ -68,7 +68,9 @@ export const WallPairingForm: React.FC<{
 
   return (
     <Form
+      aria-busy={outcome === 'pairing' || undefined}
       className='wall-pairing-form'
+      data-pending={outcome === 'pairing' || undefined}
       onSubmit={(event) => {
         void pair(event)
       }}

@@ -1,4 +1,5 @@
 @use '../../presentation/styles/layout'
+@use '../../presentation/styles/skeleton'
 @use '../../presentation/styles/typography'
 
 @layer components
@@ -29,11 +30,6 @@
     // narrow screen opening this to show somebody, it is not.
     padding-block: var(--menu-block-inset) var(--layout-padding-block-end)
 
-    // Empty while the code is fetched: laid down then, the arrival played over
-    // nothing and the code cut in. A fresh code, every ten minutes, is laid
-    // down the same way.
-    &:empty
-      animation: none
     padding-inline: var(--gutter-left) var(--gutter-right)
     width: 100%
 
@@ -106,6 +102,29 @@
 
       .join-url
         font-size: clamp(var(--text-xs), calc(var(--stage-unit) * 2.4), 2.5rem)
+
+    // The invitation before its code exists, its sockets the size of what
+    // they wait for: a code of six, the square, the address on its line.
+    .skeleton
+      .bone
+        @include skeleton.bone
+
+        display: inline-block
+        height: 0.8em
+        vertical-align: middle
+
+      .room-code > .bone
+        border-radius: var(--radius-m)
+        width: 5.2em
+
+      .qr-card > .bone
+        aspect-ratio: 1
+        display: block
+        height: auto
+        width: 100%
+
+      .join-url > .bone
+        width: min(16em, 100%)
 
     // No code to show, because the server could not be reached for one.
     &.failed
