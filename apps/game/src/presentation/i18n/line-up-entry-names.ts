@@ -448,7 +448,6 @@ const settingsOf = ({
     case 'innerclock':
     case 'reflex':
     case 'rush':
-    case 'trails':
     case 'pairsbrawl':
       return []
     case 'estimate':

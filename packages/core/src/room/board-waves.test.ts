@@ -24,9 +24,8 @@ describe('board waves', () => {
     )
   })
 
-  it('[board-waves] caps the two board games at eight and no other', () => {
+  it('[board-waves] caps the board game at eight and no other', () => {
     expect(seatCapOf('pairsbrawl')).toBe(8)
-    expect(seatCapOf('trails')).toBe(8)
     expect(seatCapOf('quiz')).toBeNull()
   })
 

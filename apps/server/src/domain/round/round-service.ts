@@ -152,11 +152,6 @@ import { gradeColour, isColourShown } from '@/domain/round/swatch-round'
 import { payThinkAlike } from '@/domain/round/think-alike-round'
 import { gradeOrder } from '@/domain/round/timeline-round'
 import { drawChoices } from '@/domain/round/track-pool'
-import {
-  payTrails,
-  trailsOpenPhaseMs,
-  trailsSeatIds
-} from '@/domain/round/trails-round'
 
 export type VerdictRejection = Extract<
   ProtocolErrorCode,
@@ -392,9 +387,9 @@ const rosterOf = (room: Room, round: Round): Round['openedWithPlayerIds'] => {
     )
   }
 
-  // A trails board holds the duel or the wave whose turn it is; the others
+  // A pairs board holds the duel or the wave whose turn it is; the others
   // watch it, as a duel's room does.
-  const onTheBoard = trailsSeatIds(round) ?? pairsBrawlSeatIds(round)
+  const onTheBoard = pairsBrawlSeatIds(round)
 
   if (onTheBoard !== null) {
     return new Set([...onTheBoard].filter((seatId) => room.players.has(seatId)))
@@ -1357,8 +1352,8 @@ export const everyoneIsDone = (room: Room, now: number): boolean => {
     return false
   }
 
-  // Nor steering a line: the board's end step is the round.
-  if (round.content.kind === 'trails' || round.content.kind === 'pairsbrawl') {
+  // Nor turning cards: the board's end is the round.
+  if (round.content.kind === 'pairsbrawl') {
     return false
   }
 
@@ -2541,13 +2536,6 @@ export const closeRound = (room: Room, now: number): void => {
     return
   }
 
-  if (round.content.kind === 'trails') {
-    payTrails({ elapsedMs: elapsedRoundMs(round, now), room })
-    revealRound(room, now)
-
-    return
-  }
-
   if (round.content.kind === 'lights') {
     payLights(room)
     revealRound(room, now)
@@ -2739,10 +2727,6 @@ const openPhaseDurationMs = (room: Room): number | null => {
     // The burst: a round no take ended runs to it and no further.
     case 'rush':
       return rushOpenPhaseMs(round.content)
-    // The step the board ends on with the turns filed so far, worked out
-    // again on every turn: the round needs no tick a step.
-    case 'trails':
-      return trailsOpenPhaseMs(round.content)
     // Two minutes, or the last pair held a moment: worked out again on the
     // press that wins it.
     case 'pairsbrawl':

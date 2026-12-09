@@ -27,7 +27,7 @@ export const gamesOfFamily: Readonly<
     'estimate',
     'scale'
   ],
-  instinct: ['reflex', 'innerclock', 'swatch', 'pairsbrawl', 'rush', 'trails'],
+  instinct: ['reflex', 'innerclock', 'swatch', 'pairsbrawl', 'rush'],
   letters: [
     'mysteryword',
     'longestword',

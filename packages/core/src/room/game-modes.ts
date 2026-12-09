@@ -151,8 +151,7 @@ const DEFAULT_ANSWER_MODE: Record<GameKind, AnswerMode> = {
   slate: 'typed',
   swatch: 'colour',
   thinkalike: 'match',
-  timeline: 'order',
-  trails: 'steer'
+  timeline: 'order'
 }
 
 /**

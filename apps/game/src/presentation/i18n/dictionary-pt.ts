@@ -1398,7 +1398,6 @@ const PORTUGUESE = defineDictionary({
       solve: 'Resolver os quebra-cabeças',
       spoken: 'Equipa a equipa',
       staked: 'À escolha',
-      steer: 'Dirigir a linha',
       tap: 'Tocar nas luzes',
       typed: 'Escrever',
       vote: 'Votar em alguém',
@@ -3938,49 +3937,6 @@ const PORTUGUESE = defineDictionary({
     scoring:
       'Cinco acontecimentos para pôr por ordem, do mais antigo ao mais recente. Tudo certo vale 100 pontos, um par trocado 67, dois pares 33.',
     tagline: 'Cinco acontecimentos. Qual veio primeiro?'
-  },
-  trails: {
-    board: 'A pista',
-    cause: {
-      edge: 'A borda',
-      head: 'Frente a frente',
-      trail: 'Tocou'
-    },
-    hint: 'As setas esquerda e direita do teclado também viram.',
-    home: {
-      description:
-        'Cada jogador conduz uma linha que avança sozinha no mesmo tabuleiro e deixa um rasto atrás de si. Dois botões, esquerda e direita, para fugir das bordas, dos rastos dos outros e do teu: o último em pista ganha. Acima de oito jogadores, a mesa joga por vagas, uma ronda cada.',
-      rules: {
-        first:
-          'Cada linha aparece no tabuleiro, parada durante a contagem, e depois avança sozinha.',
-        points:
-          'Cada um ganha pelo tempo que aguentou: 100 pontos para o último em pista, metade para quem aguentou metade.',
-        second:
-          'Dois botões viram-na à esquerda ou à direita: foge das bordas e de todos os rastos, o teu incluído.',
-        third:
-          'Tocar no que quer que seja tira a linha de pista. O último em pista ganha a ronda.'
-      }
-    },
-    left: 'Esquerda',
-    name: 'Rastos',
-    onTrack: 'em pista',
-    onTrackCount: '{count:number} em pista',
-    outTitle: 'A tua linha parou',
-    play: 'Jogar aos Rastos',
-    right: 'Direita',
-    rule: 'A tua linha avança sozinha. Vira à esquerda ou à direita para não tocares nem numa linha nem na borda: o último em pista ganha.',
-    scoring:
-      'Cada um ganha pelo tempo que aguentou: 100 pontos para o último em pista, metade para quem aguentou metade.',
-    tableRule: 'Cada um dirige a sua linha no seu ecrã.',
-    tagline: 'A tua linha avança. Não toques em nada.',
-    turnLeft: 'Virar à esquerda',
-    turnRight: 'Virar à direita',
-    watching: 'A tua vaga joga outra ronda: vê a corrida.',
-    wave: 'Vaga {index:number} de {count:number}',
-    waves:
-      '{seats:number} na sala: oito linhas no máximo por ronda, cada um na sua vez.',
-    winner: 'Último em pista',
-    youLasted: 'Aguentaste {duration}'
   },
   wall: {
     arriving: 'A mesa está a caminho…',

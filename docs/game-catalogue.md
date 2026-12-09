@@ -105,7 +105,6 @@ team on the player model and a turn owner.
 | **Puzzles** (_Casse-tête_) — solo puzzles, three boards a round: sliding blocks first, then pipes, tiling, sliding tiles — stage [81](plans/81-puzzles.md)                                                                | Everyone at once                           | A generator and a solver in core for each puzzle, a move checked by the server, a board unfinished at the bell paid by the way covered; Matchsticks would join the card                                                                                                                                                                                                                                                                                                                                                          | shelved 05/12/2026, 4 dealt                                                     |
 | **To scale** (_À l'échelle_) — two silhouettes, one resized by hand until it is to scale with the other                                                                                                                   | Everyone at once, a format of the estimate | The estimate's question answered by eye: a size set by a handle, a pinch on a touch screen and keys elsewhere, paid by its own ratio to the truth; silhouettes drawn by hand, one height or length each; pairs kept within about one to fifteen, or a view that zooms, since a giraffe to scale beside the Eiffel tower is six pixels                                                                                                                                                                                            | a session, and the drawings                                                     |
 | **The rush** (_La ruée_) — a pot climbs and each seat takes it with one press; the last seat in gets nothing, nor anyone still in when it bursts — stage [82](plans/82-rush.md)                                           | Buzz-first, paid by the others             | Nothing but the buzz's stamped order and a burst the server alone knows                                                                                                                                                                                                                                                                                                                                                                                                                                                          | a session                                                                       |
-| **Trails** (_Sillages_) — every seat steers a line that never stops; touching a line is out                                                                                                                               | Shared board, stepped                      | The server moving every line on a step several times a second, a turn applied on the step after it arrives; the one game here where Wi-Fi and age weigh most; not designed past eight seats                                                                                                                                                                                                                                                                                                                                      | two sessions                                                                    |
 | **Pairs** (_Paires_) — pairs on one board, every seat turning cards at once, every card seen by all, a pair to the first                                                                                                  | Shared board, real time                    | A card held face up by one seat at a time; **eight seats at most**, so it owes the cap's warning (_Games that act on each other_)                                                                                                                                                                                                                                                                                                                                                                                                | **shelved** 05/12/2026 ([stage 85](plans/85-pairs.md))                          |
 
 Submit-then-vote is the shape that unlocks the most: five games share it. Their
@@ -146,7 +145,7 @@ hundred and fifty milliseconds from the server, and a game steered in
 continuous time is decided by that gap. What the shell guarantees is arrival
 order, so a real-time game here is made of single presses contested on
 arrival — a cell, a card, a pot — with its state published whole on a tick,
-as Lights does. _Trails_ is the one that strains it, and is ranked for it.
+as Lights does.
 
 **A game that cannot seat the room says so first.** A room holds
 `MAX_PLAYERS_PER_ROOM`, and a game capped below it — _Pairs_ at eight —
@@ -154,7 +153,7 @@ warns where it is chosen, on its card and on its row of a line-up, and again
 when the room has outgrown it, before a round opens and never during one
 (Adrien: « si un jeu est limité à 8 joueurs il faudra prévenir »). Built
 with _Pairs_ (stage 85): `seatCapOf` in `core/room/board-waves.ts`
-caps it and _Trails_ at eight, a tag on the running order's row says « 8 au
+caps it at eight, a tag on the running order's row says « 8 au
 plus », and the lobby's start and the next-round card say how many play a
 round once the room holds more; past the cap the room plays in waves.
 
@@ -192,10 +191,11 @@ first step:
 
 After the mock-ups Adrien kept five (03/12/2026), built in this order: the
 rush (stage 82, which builds the switch), puzzles (stage 81), to scale,
-trails, pairs brawl. **All five were shelved 05/12/2026**, after the
-staging evening: one stroke and links were cut from Casse-tête, its rounds
-shortened to a minute, and `trialGames` is empty again — the switch stays
-for the next game to try.
+a line steered on a shared board, pairs brawl. **Four were shelved 05/12/2026**,
+after the staging evening: one stroke and links were cut from Casse-tête, its
+rounds shortened to a minute, and `trialGames` is empty again — the switch
+stays for the next game to try. The steered line did not please and was
+deleted on 09/12/2026, as this list says a game that did not work is.
 
 ## The quiz, costed — and it needs no database
 

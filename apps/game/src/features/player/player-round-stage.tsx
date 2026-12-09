@@ -51,8 +51,6 @@ import { PairsTable } from '@/features/host/pairs-table'
 import { PuzzlesTable } from '@/features/host/puzzles-table'
 import { RushTable } from '@/features/host/rush-table'
 import { ScaleTable } from '@/features/host/scale-table'
-import { TrailsReveal } from '@/features/host/trails-reveal'
-import { TrailsTable } from '@/features/host/trails-table'
 import { type PlayerAnswer, TypedAnswer } from '@/features/player/answer-forms'
 import { BackAtTheTable } from '@/features/player/back-at-the-table'
 import { BlackSquareAnswer } from '@/features/player/black-square-answer'
@@ -98,7 +96,6 @@ import { SwatchRound } from '@/features/player/swatch-round'
 import { ThinkAlikeAnswer } from '@/features/player/think-alike-answer'
 import { ThinkAlikeRevealed } from '@/features/player/think-alike-revealed'
 import { TimelineAnswer } from '@/features/player/timeline-answer'
-import { TrailsSeat } from '@/features/player/trails-seat'
 import { YourTrackStrip } from '@/features/player/your-track-strip'
 import { answerFitting } from '@/helpers/answer-fitting'
 import {
@@ -134,8 +131,7 @@ import {
   swappedPairsOf,
   swatchContent,
   thinkAlikeContent,
-  timelineContent,
-  trailsContent
+  timelineContent
 } from '@/helpers/round-content'
 import { shownPoints } from '@/helpers/shown-points'
 import { slateLabelsOf } from '@/helpers/slate-labels'
@@ -422,7 +418,6 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
   onReviewFlag,
   onPuzzleMove,
   onTap,
-  onTurn,
   onFlip,
   onTick,
   onWriteLine,
@@ -598,26 +593,6 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
           />
         )}
       </section>
-    )
-  }
-
-  // The count-in is the board standing still under the countdown, one tree
-  // with the round, so the line starts where the seat was looking.
-  if (
-    (view.phase === 'playing' || view.phase === 'countdown') &&
-    view.round?.content.kind === 'trails'
-  ) {
-    return (
-      <TrailsSeat
-        clock={clock}
-        countsInTo={
-          view.phase === 'countdown' ? (view.round.startsAt ?? null) : null
-        }
-        onTurn={onTurn}
-        players={view.players}
-        round={view.round}
-        youId={view.youId}
-      />
     )
   }
 
@@ -1074,18 +1049,6 @@ const WatchedDuel: React.FC<{
     )
   }
 
-  if (trailsContent(round) !== null) {
-    return (
-      <TrailsTable
-        clock={clock}
-        countsInTo={null}
-        players={view.players}
-        round={round}
-        youId={view.youId}
-      />
-    )
-  }
-
   if (puzzlesContent(round) !== null) {
     return (
       <PuzzlesTable
@@ -1508,17 +1471,6 @@ const Revealed: React.FC<{
     return (
       <PairsReveal
         columns={4}
-        players={view.players}
-        round={round}
-        youId={view.youId}
-      />
-    )
-  }
-
-  if (trailsContent(round)?.stoppedAt != null) {
-    return (
-      <TrailsReveal
-        clock={null}
         players={view.players}
         round={round}
         youId={view.youId}

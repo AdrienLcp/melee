@@ -1,15 +1,13 @@
 import type { GameKind } from '@melee/protocol/game'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import { PAIRS_WAVE_SIZE } from '@melee/protocol/pairs-brawl'
-import { TRAILS_WAVE_SIZE } from '@melee/protocol/trails'
 
 /**
  * The games whose board holds fewer seats than a room: a round seats this many
  * at most, and a room of more plays in waves, a round each in turn.
  */
 const SEAT_CAP: Partial<Record<GameKind, number>> = {
-  pairsbrawl: PAIRS_WAVE_SIZE,
-  trails: TRAILS_WAVE_SIZE
+  pairsbrawl: PAIRS_WAVE_SIZE
 }
 
 /** How many seats a round of `game` holds, `null` for a game that seats the room. */

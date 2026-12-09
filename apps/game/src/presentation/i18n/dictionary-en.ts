@@ -1318,7 +1318,6 @@ export const EN_DICTIONARY = defineDictionary({
       solve: 'Solve the puzzles',
       spoken: 'Team by team',
       staked: 'Your call',
-      steer: 'Steer your line',
       tap: 'Hit the lights',
       typed: 'Type it',
       vote: 'Vote for someone',
@@ -3683,49 +3682,6 @@ export const EN_DICTIONARY = defineDictionary({
     scoring:
       'Five events to put in order, earliest first. All of them right is 100 points, one pair the wrong way round 67, two pairs 33.',
     tagline: 'Five events. Which came first?'
-  },
-  trails: {
-    board: 'The track',
-    cause: {
-      edge: 'The edge',
-      head: 'Head-on',
-      trail: 'Hit'
-    },
-    hint: 'The left and right arrow keys turn too.',
-    home: {
-      description:
-        'Every player steers a line that moves on its own across one shared board, leaving a trail behind it. Two buttons, left and right, to dodge the edges, the other trails and your own: the last one on the track wins. Past eight players, the table plays in waves, a round each.',
-      rules: {
-        first:
-          'Every line appears on the board, still while the countdown runs, then moves on its own.',
-        points:
-          'Everyone is paid by how long they lasted: 100 points for the last one on the track, half as much for lasting half as long.',
-        second:
-          'Two buttons turn it left or right: dodge the edges and every trail, your own included.',
-        third:
-          'Touching anything takes the line out. The last one on the track wins the round.'
-      }
-    },
-    left: 'Left',
-    name: 'Trails',
-    onTrack: 'on the track',
-    onTrackCount: '{count:number} on the track',
-    outTitle: 'Your line has stopped',
-    play: 'Play Trails',
-    right: 'Right',
-    rule: 'Your line moves on its own. Turn left or right to touch neither a line nor the edge: the last one on the track wins.',
-    scoring:
-      'Everyone is paid by how long they lasted: 100 points for the last one on the track, half as much for lasting half as long.',
-    tableRule: 'Everyone steers their line on their own screen.',
-    tagline: 'Your line keeps moving. Touch nothing.',
-    turnLeft: 'Turn left',
-    turnRight: 'Turn right',
-    watching: 'Your wave plays another round: watch the race.',
-    wave: 'Wave {index:number} of {count:number}',
-    waves:
-      '{seats:number} in the room: eight lines at most a round, everyone in turn.',
-    winner: 'Last on the track',
-    youLasted: 'You lasted {duration}'
   },
   wall: {
     arriving: 'The table is on its way…',

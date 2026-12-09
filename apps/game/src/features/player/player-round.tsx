@@ -10,7 +10,6 @@ import type {
 import type { LightsCell } from '@melee/protocol/lights'
 import type { PlayerRoomView, RoomPhase, Stake } from '@melee/protocol/room'
 import type { ProtocolErrorMessage } from '@melee/protocol/server-message'
-import type { TrailsSide } from '@melee/protocol/trails'
 
 import { isShelvedGame } from '@melee/core/room/shelved-game'
 import { teamOfSeat } from '@melee/core/team/team-board'
@@ -102,8 +101,6 @@ export type PlayerRoundProps = {
   onTap: (tap: { cell: LightsCell; roundId: string; step: number }) => boolean
   /** A move on a puzzles board, a slide or a press; `false` from the socket means the frame was never written. */
   onPuzzleMove: (frame: PuzzleMoveFrame) => boolean
-  /** A turn on a trails board; `false` from the socket means the frame was never written. */
-  onTurn: (turn: { roundId: string; side: TrailsSide }) => boolean
   /** A press on a card of a pairs board; `false` from the socket means the frame was never written. */
   onFlip: (flip: { card: number; roundId: string }) => boolean
   /** A Petit Bac line, stop, vote or done; `false` from the socket means the frame was never written. */
@@ -271,12 +268,7 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
     )
   }
 
-  // A trails board counts in on the board itself, standing still.
-  if (
-    view.phase === 'countdown' &&
-    round?.startsAt != null &&
-    round.content.kind !== 'trails'
-  ) {
+  if (view.phase === 'countdown' && round?.startsAt != null) {
     const counting = innerclockContent(round)
 
     // The target before the start, never over the last reveal: a count read

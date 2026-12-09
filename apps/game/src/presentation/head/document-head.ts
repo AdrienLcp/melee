@@ -187,11 +187,6 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
       description:
         'A timeline game: five events, from the Moon landing to the first iPhone, to put in order on your own screen. The years come out at the reveal. No install.',
       title: 'Before & after — Mêlée'
-    },
-    trails: {
-      description:
-        'Steer your line across one shared board and touch nothing: the last one on the track wins. Two buttons on your own screen. No install, no account.',
-      title: 'Trails — Mêlée'
     }
   },
   fr: {
@@ -344,11 +339,6 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
       description:
         'Une frise chronologique à remettre dans l’ordre : cinq événements, des premiers pas sur la Lune au premier iPhone. Les années tombent au dévoilement.',
       title: 'Frise chronologique — Mêlée'
-    },
-    trails: {
-      description:
-        'Dirigez votre ligne sur un plateau commun sans rien toucher : le dernier en piste gagne. Deux boutons sur votre écran. Sans installation, sans compte.',
-      title: 'Sillages — Mêlée'
     }
   },
   pt: {
@@ -501,11 +491,6 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
       description:
         'Cinco acontecimentos para pôr por ordem no teu ecrã, da chegada à Lua ao primeiro iPhone. Os anos só saem na revelação. Lê o código QR, sem instalar nada.',
       title: 'Linha do tempo — Mêlée'
-    },
-    trails: {
-      description:
-        'Conduz a tua linha num tabuleiro comum sem tocar em nada: o último em pista ganha. Dois botões no teu ecrã. Sem instalação, sem conta.',
-      title: 'Rastos — Mêlée'
     }
   }
 }

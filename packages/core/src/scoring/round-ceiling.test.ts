@@ -92,8 +92,7 @@ const BEST_ROUND = {
     }),
   swatch: () => pointsForColour({ distance: 0 }),
   thinkalike: () => pointsForMatch({ matched: 7, others: 7 }),
-  timeline: () => pointsForOrder({ swappedPairs: 0 }),
-  trails: () => pointsForCount({ bestHits: 120, hits: 120 })
+  timeline: () => pointsForOrder({ swappedPairs: 0 })
 } as const satisfies Record<GameKind, () => number>
 
 describe('one scale for every game', () => {

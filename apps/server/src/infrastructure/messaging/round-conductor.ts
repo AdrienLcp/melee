@@ -11,7 +11,6 @@ import { isOwnLineId } from '@melee/core/room/evening-decks'
 import { playedPerEntry } from '@melee/core/room/next-game'
 import { withNextEntryDealt } from '@melee/core/room/running-order'
 import { dealScalePair } from '@melee/core/scale/scale-pairs'
-import { TRAILS_LEAD_IN_MS } from '@melee/core/trails/trails-board'
 
 import type { AtlasRoundTarget, Room, Round } from '@/domain/room/room'
 import type { RoomDeadlineKind } from '@/domain/room/room-deadlines'
@@ -99,11 +98,6 @@ import {
   drawPlayableTrack,
   replacementTrackFor
 } from '@/domain/round/track-pool'
-import {
-  seatTrails,
-  settleTrailsPublish,
-  trailsContent
-} from '@/domain/round/trails-round'
 import { newRoundId } from '@/infrastructure/ids'
 import { logger } from '@/infrastructure/logging/logger'
 import {
@@ -1110,26 +1104,6 @@ const dealAndOpenRound = async (
     return
   }
 
-  if (game.kind === 'trails') {
-    const now = engine.now()
-
-    openRound({
-      content: trailsContent(room),
-      id: newRoundId(),
-      now,
-      room,
-      startsAt: Math.max(
-        startsAtOf(now) ?? 0,
-        now + Math.max(room.settings.countdownMs, TRAILS_LEAD_IN_MS)
-      )
-    })
-    seatTrails(room)
-
-    publishRoom(engine)
-
-    return
-  }
-
   if (game.kind === 'scale') {
     const pair = drawFresh(room, (playedIds) =>
       dealScalePair({
@@ -1521,7 +1495,6 @@ const runDeadline = (
     // rather than on every tap.
     case 'publish': {
       settleLightsPublish(room)
-      settleTrailsPublish(room)
       settlePairsBrawlPublish(room)
       publishRoom(engine)
 

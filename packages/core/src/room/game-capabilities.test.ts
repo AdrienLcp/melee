@@ -75,7 +75,6 @@ describe('answerModesFor', () => {
       'tap',
       'solve',
       'size',
-      'steer',
       'flip',
       'staked'
     ])

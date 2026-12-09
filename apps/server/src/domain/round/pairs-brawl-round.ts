@@ -29,9 +29,25 @@ import { playingSeatIds } from '@/domain/room/console-seat'
 import type { Room, Round } from '@/domain/room/room'
 import { touch } from '@/domain/room/room-service'
 
-import { boardOpensAtOf } from './trails-round'
-
 type PairsBrawlContent = Extract<Round['content'], { kind: 'pairsbrawl' }>
+
+/**
+ * Server time of move nought, read off the round's own clock so a pause or the
+ * console away stops the board and it resumes where it was. Before the clock
+ * starts it is the countdown's end.
+ */
+const boardOpensAtOf = ({
+  now,
+  round
+}: {
+  now: number
+  round: Round
+}): number =>
+  round.runningSince !== null
+    ? round.runningSince - round.elapsedMs
+    : round.elapsedMs === 0 && round.startsAt !== null
+      ? round.startsAt
+      : now - round.elapsedMs
 
 /**
  * How long a press waits for others before every screen is sent the board:

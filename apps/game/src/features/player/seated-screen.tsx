@@ -131,7 +131,6 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
               onTap={(tap) => send({ ...tap, type: 'lights.tap' })}
               onTeam={(message) => send(message)}
               onTick={(tick) => send({ ...tick, type: 'blacksquare.tick' })}
-              onTurn={(turn) => send({ ...turn, type: 'trails.turn' })}
               onWriteLine={(itemIndex, answer, roundId) =>
                 send({ answer, itemIndex, roundId, type: 'slate.write' })
               }
@@ -187,7 +186,6 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
                 onTap={(tap) => send({ ...tap, type: 'lights.tap' })}
                 onTeam={(message) => send(message)}
                 onTick={(tick) => send({ ...tick, type: 'blacksquare.tick' })}
-                onTurn={(turn) => send({ ...turn, type: 'trails.turn' })}
                 onWriteLine={(itemIndex, answer, roundId) =>
                   send({ answer, itemIndex, roundId, type: 'slate.write' })
                 }

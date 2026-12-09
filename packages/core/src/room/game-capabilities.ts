@@ -88,9 +88,6 @@ const SIZE_ONLY = ['size'] as const satisfies readonly AnswerMode[]
 /** A pairs board is played by pressing cards, the first press to arrive taking each. */
 const FLIP_ONLY = ['flip'] as const satisfies readonly AnswerMode[]
 
-/** A trails line is steered by turns the server files on its own clock. */
-const STEER_ONLY = ['steer'] as const satisfies readonly AnswerMode[]
-
 /** Make the number is answered by calculations over the tiles, which the server checks and keeps the nearest of. */
 const CALCULATION_ONLY = [
   'calculation'
@@ -390,17 +387,6 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         answerModes: SIZE_ONLY,
         makesSound: false,
         paysTheClock: true,
-        playsAloud: false,
-        playsDuels: true,
-        servesItsOwnContent: true
-      }
-    // Every seat steers its line on one board; time on the board is the pay,
-    // so the clock pays nothing more, and a duel is two lines head to head.
-    case 'trails':
-      return {
-        answerModes: STEER_ONLY,
-        makesSound: false,
-        paysTheClock: false,
         playsAloud: false,
         playsDuels: true,
         servesItsOwnContent: true

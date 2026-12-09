@@ -38,8 +38,7 @@ import {
   scaleContent,
   swatchContent,
   thinkAlikeContent,
-  timelineContent,
-  trailsContent
+  timelineContent
 } from '@/helpers/round-content'
 import { PODIUM_PLACES, roundScorers } from '@/helpers/round-scorers'
 import { shownPoints } from '@/helpers/shown-points'
@@ -86,7 +85,6 @@ import { ScaleReveal } from './scale-reveal'
 import { ThinkAlikeConsoleReveal } from './think-alike-console-reveal'
 import { ThinkAlikePiles } from './think-alike-piles'
 import type { ThinkAlikeRegroup } from './think-alike-sorting'
-import { TrailsReveal } from './trails-reveal'
 import { useFittedGrid } from './use-fitted-grid'
 import { useWholeChips } from './use-whole-chips'
 
@@ -633,26 +631,6 @@ export const RevealPanel: React.FC<RevealPanelProps> = ({
         />
         <PairsReveal
           columns={Math.ceil(pairs.cards.length / 4)}
-          players={players}
-          round={round}
-          youId={youId}
-        />
-      </section>
-    )
-  }
-
-  // The board as it stopped, and the lines ranked by how long they lasted.
-  if (trailsContent(round)?.stoppedAt != null) {
-    return (
-      <section className='reveal-panel bare' data-game='trails'>
-        <ThisRoundHead
-          lineUp={lineUp}
-          players={players}
-          round={round}
-          youId={youId}
-        />
-        <TrailsReveal
-          clock={null}
           players={players}
           round={round}
           youId={youId}

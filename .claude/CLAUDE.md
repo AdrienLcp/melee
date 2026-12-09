@@ -59,8 +59,7 @@ on every screen that each seat takes with one press, nothing for whoever is
 still in when it bursts nor for the last one left, **Casse-tête** deals the
 same three puzzle boards to every screen, easy to hard, a minute to get as
 far as each can, **À l'échelle** has every seat resize a silhouette until it
-stands to scale beside another, **Sillages** steers one line a seat across
-a shared board that the last line on wins, and **Paires** lays one board of
+stands to scale beside another, and **Paires** lays one board of
 face-down cards that every seat turns at once, a pair to whoever turns it.
 
 A phone is the common case, not the contract: the room code is displayed to be
@@ -70,7 +69,7 @@ user-facing may assume the device.
 Two names, two scopes, and the distinction is load-bearing. The product owns
 `@melee/*`, the `melee:*` storage keys and the repository name. A game owns
 its own translation prefix — `blindtest.*`, `buzzer.*`, `quiz.*`, `reflex.*`,
-`slate.*`, `atlas.*`, `challenge.*`, `innerclock.*`, `matchsticks.*`, `timeline.*`, `blacksquare.*`, `petitbac.*`, `swatch.*`, `mostlikely.*`, `estimate.*`, `higherlower.*`, `mysteryword.*`, `longestword.*`, `makenumber.*`, `thinkalike.*`, `fiveclues.*`, `lights.*`, `rush.*`, `puzzles.*`, `scale.*`, `trails.*`, `pairsbrawl.*` — and nothing else. A string the next game would show unchanged is the shell's.
+`slate.*`, `atlas.*`, `challenge.*`, `innerclock.*`, `matchsticks.*`, `timeline.*`, `blacksquare.*`, `petitbac.*`, `swatch.*`, `mostlikely.*`, `estimate.*`, `higherlower.*`, `mysteryword.*`, `longestword.*`, `makenumber.*`, `thinkalike.*`, `fiveclues.*`, `lights.*`, `rush.*`, `puzzles.*`, `scale.*`, `pairsbrawl.*` — and nothing else. A string the next game would show unchanged is the shell's.
 
 ## Tech stack
 
@@ -434,7 +433,7 @@ are the reasons.
 
 ## The blind test is the first game, not the product
 
-Twenty-seven games — twenty-five cards, a format being a game without one — share the room, the QR code and every screen, and the rule that got
+Twenty-six games — twenty-four cards, a format being a game without one — share the room, the QR code and every screen, and the rule that got
 them there has not changed: **do not weld a seam shut, and do not invent a
 shared shape before there is a second case to measure it against.** **Read
 [`docs/game-catalogue.md`](../docs/game-catalogue.md) before generalising

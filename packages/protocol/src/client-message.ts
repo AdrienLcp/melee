@@ -65,7 +65,6 @@ import {
 import { thinkAlikeAnswerSchema } from './think-alike'
 import { tilingMoveSchema } from './tiling'
 import { timelineOrderSchema } from './timeline'
-import { trailsSideSchema } from './trails'
 
 /**
  * `wall` is the room's own screen: it shows the game to everyone and holds no
@@ -553,19 +552,6 @@ export const shiftPuzzleMessageSchema = z.object({
   move: slidingTilesMoveSchema,
   roundId: roundIdSchema,
   type: z.literal('puzzles.shift')
-})
-
-/**
- * A turn on a trails board: left or right, and nothing else — no step and no
- * timestamp. The server reads which move is next on its own clock and files
- * the turn on the move after it, so every screen hears of it a step before
- * the line turns. In the game's namespace: a turn is no answer, and a seat
- * sends a few a second.
- */
-export const turnTrailsMessageSchema = z.object({
-  roundId: roundIdSchema,
-  side: trailsSideSchema,
-  type: z.literal('trails.turn')
 })
 
 /**
@@ -1104,7 +1090,6 @@ export const playerClientMessageSchema = z.discriminatedUnion('type', [
   turnPuzzleMessageSchema,
   placePuzzleMessageSchema,
   shiftPuzzleMessageSchema,
-  turnTrailsMessageSchema,
   flipPairsMessageSchema,
   flagRoundMessageSchema
 ])
@@ -1145,7 +1130,6 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   turnPuzzleMessageSchema,
   placePuzzleMessageSchema,
   shiftPuzzleMessageSchema,
-  turnTrailsMessageSchema,
   flipPairsMessageSchema,
   updateSettingsMessageSchema,
   setDecksMessageSchema,
@@ -1283,6 +1267,5 @@ export const FLOOR_MESSAGE_TYPES = new Set<ClientMessageType>([
   'puzzles.turn',
   'puzzles.place',
   'puzzles.shift',
-  'trails.turn',
   'pairsbrawl.flip'
 ])

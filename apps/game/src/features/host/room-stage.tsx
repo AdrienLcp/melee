@@ -26,7 +26,6 @@ import { PuzzlesSeat } from '@/features/player/puzzles-seat'
 import { RoundClock } from '@/features/player/round-clock'
 import { RushSeat } from '@/features/player/rush-seat'
 import { ScaleSeat } from '@/features/player/scale-seat'
-import { TrailsSeat } from '@/features/player/trails-seat'
 import { revealHoldOf } from '@/helpers/reveal-hold'
 import {
   holdsTheAnswer,
@@ -66,7 +65,6 @@ import { type StandingBefore, Standings, standingsRowsOf } from './standings'
 import { isSetAsTable, TableLobby } from './table-lobby'
 import { TableStartHold } from './table-start-hold'
 import { TeamVerdicts } from './team-verdicts'
-import { TrailsTable } from './trails-table'
 import type { SlateWall } from './use-slate-wall'
 import { VerdictPanel } from './verdict-panel'
 
@@ -175,43 +173,6 @@ const PhaseStage: React.FC<RoomStageProps> = ({
   const playsThisRound =
     isSeated &&
     seatPlaysRound({ duel: round?.duel ?? null, seatId: view.youId })
-
-  // A seated console steers its own line on the board everyone sees; the room
-  // watches it on the wall, or on this screen when it is the only one. The
-  // count-in is the same board standing still under the countdown, one tree
-  // with the round, so the lines start where the room was looking.
-  const trailsCountsInTo =
-    view.phase === 'countdown' ? (round?.startsAt ?? null) : null
-
-  if (
-    (view.phase === 'playing' || trailsCountsInTo !== null) &&
-    round?.content.kind === 'trails'
-  ) {
-    return (
-      <div className='stage solo trails-stage'>
-        {youId !== null && playsThisRound ? (
-          <TrailsSeat
-            clock={clock}
-            countsInTo={trailsCountsInTo}
-            onTurn={(turn) =>
-              controls?.send({ ...turn, type: 'trails.turn' }) ?? false
-            }
-            players={view.players}
-            round={round}
-            youId={youId}
-          />
-        ) : (
-          <TrailsTable
-            clock={clock}
-            countsInTo={trailsCountsInTo}
-            players={view.players}
-            round={round}
-            youId={youId}
-          />
-        )}
-      </div>
-    )
-  }
 
   // The count is said before it starts, so the room has read the target by
   // the time the countdown lands rather than reading it while counting.

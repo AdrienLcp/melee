@@ -77,7 +77,6 @@ type ServedMode = Exclude<
   | 'match'
   | 'tap'
   | 'solve'
-  | 'steer'
   | 'flip'
 >
 
@@ -114,7 +113,6 @@ type ScoringKey = BuiltKey<
   | 'swatch.scoring'
   | 'thinkalike.scoring'
   | 'timeline.scoring'
-  | 'trails.scoring'
   | 'pairsbrawl.scoring'
   | 'atlas.scoring'
   | 'atlas.scoringCapitals'
@@ -209,7 +207,6 @@ export const scoringKey = ({
     answerMode === 'tap' ||
     answerMode === 'solve' ||
     answerMode === 'size' ||
-    answerMode === 'steer' ||
     answerMode === 'flip'
       ? 'choice'
       : answerMode
@@ -278,8 +275,6 @@ export const scoringKey = ({
       return 'rush.scoring'
     case 'scale':
       return 'scale.scoring'
-    case 'trails':
-      return 'trails.scoring'
     case 'pairsbrawl':
       return 'pairsbrawl.scoring'
     case 'slate':

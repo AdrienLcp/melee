@@ -117,11 +117,6 @@ export const rushContent = (
 ): Extract<RoundContent, { kind: 'rush' }> | null =>
   round?.content.kind === 'rush' ? round.content : null
 
-export const trailsContent = (
-  round: RoundView | null
-): Extract<RoundContent, { kind: 'trails' }> | null =>
-  round?.content.kind === 'trails' ? round.content : null
-
 export const pairsBrawlContent = (
   round: RoundView | null
 ): Extract<RoundContent, { kind: 'pairsbrawl' }> | null =>
@@ -209,7 +204,6 @@ export const holdsTheAnswer = (content: HostRoundContent): boolean => {
     case 'reflex':
     case 'rush':
     case 'slate':
-    case 'trails':
     case 'pairsbrawl':
     case 'atlas':
     case 'swatch':

@@ -508,14 +508,6 @@ export const pairsBrawlRound = (
   return content?.kind === 'pairsbrawl' ? content : null
 }
 
-export const trailsRound = (
-  view: { round: RoundView | null } | null
-): Extract<RoundContent, { kind: 'trails' }> | null => {
-  const content = view?.round?.content
-
-  return content?.kind === 'trails' ? content : null
-}
-
 export const slateRound = (
   view: { round: RoundView | null } | null
 ): Extract<RoundContent, { kind: 'slate' }> | null => {

@@ -143,7 +143,6 @@ import {
   previewUrlSchema,
   trackIdentitySchema
 } from './track'
-import { trailsRoundContentSchema } from './trails'
 
 export const MAX_PLAYERS_PER_ROOM = 24
 
@@ -177,7 +176,6 @@ export const answerModes = [
   'tap',
   'solve',
   'size',
-  'steer',
   'flip',
   'staked'
 ] as const
@@ -250,7 +248,6 @@ export const modeSettingsSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('tap') }),
   z.object({ kind: z.literal('solve') }),
   z.object({ kind: z.literal('size') }),
-  z.object({ kind: z.literal('steer') }),
   z.object({ kind: z.literal('flip') }),
   z.object({ kind: z.literal('staked') })
 ])
@@ -513,7 +510,6 @@ export const DEFAULT_MODE_SETTINGS: Record<AnswerMode, ModeSettings> = {
   solve: { kind: 'solve' },
   spoken: { kind: 'spoken' },
   staked: { kind: 'staked' },
-  steer: { kind: 'steer' },
   tap: { kind: 'tap' },
   typed: { kind: 'typed' },
   vote: { kind: 'vote' },
@@ -1058,7 +1054,6 @@ export const roundContentSchema = z.discriminatedUnion('kind', [
   rushRoundContentSchema,
   puzzlesRoundContentSchema,
   scaleRoundContentSchema,
-  trailsRoundContentSchema,
   pairsBrawlRoundContentSchema
 ])
 
@@ -1448,8 +1443,6 @@ export const hostRoundContentSchema = z.discriminatedUnion('kind', [
     kind: z.literal('scale'),
     ratio: z.number().positive().nullable()
   }),
-  /** Nothing: a board of lines has no answer, and every screen draws the same one. */
-  z.object({ kind: z.literal('trails') }),
   /** Nothing: the faces down are withheld from every screen alike, the console's included. */
   z.object({ kind: z.literal('pairsbrawl') })
 ])
@@ -1584,7 +1577,6 @@ export const wallRoundContentSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('rush') }),
   z.object({ kind: z.literal('puzzles') }),
   z.object({ kind: z.literal('scale') }),
-  z.object({ kind: z.literal('trails') }),
   z.object({ kind: z.literal('pairsbrawl') })
 ])
 

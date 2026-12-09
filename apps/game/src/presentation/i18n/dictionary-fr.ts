@@ -1263,7 +1263,6 @@ export const FR_DICTIONARY = defineDictionary({
       solve: 'On résout les casse-tête',
       spoken: 'Équipe par équipe',
       staked: 'Au choix',
-      steer: 'On dirige sa ligne',
       tap: 'Toucher les lumières',
       typed: 'On tape',
       vote: 'On vote pour quelqu’un',
@@ -3494,49 +3493,6 @@ export const FR_DICTIONARY = defineDictionary({
     scoring:
       'Cinq événements à remettre dans l’ordre, du plus ancien au plus récent. Tout juste vaut 100 points, une paire inversée 67, deux paires 33.',
     tagline: 'Cinq événements. Lequel d’abord ?'
-  },
-  trails: {
-    board: 'La piste',
-    cause: {
-      edge: 'Le bord',
-      head: 'Face à face',
-      trail: 'Touché'
-    },
-    hint: 'Les flèches gauche et droite du clavier tournent aussi.',
-    home: {
-      description:
-        'Chaque joueur dirige une ligne qui avance toute seule sur le même plateau et laisse un sillage derrière elle. Deux boutons, gauche et droite, pour éviter les bords, les sillages des autres et le sien\u00a0: le dernier en piste gagne. Au-delà de huit joueurs, la table joue par vagues, une manche chacune.',
-      rules: {
-        first:
-          'Chaque ligne apparaît sur le plateau, immobile le temps du compte à rebours, puis avance toute seule.',
-        points:
-          'Chacun gagne selon le temps tenu : 100 points pour le dernier en piste, moitié moins pour qui a tenu moitié moins.',
-        second:
-          'Deux boutons la font tourner à gauche ou à droite\u00a0: évite les bords et tous les sillages, le tien compris.',
-        third:
-          'Toucher quoi que ce soit sort la ligne. Le dernier en piste gagne la manche.'
-      }
-    },
-    left: 'Gauche',
-    name: 'Sillages',
-    onTrack: 'en piste',
-    onTrackCount: '{count:number} en piste',
-    outTitle: 'Ta ligne est arrêtée',
-    play: 'Jouer à Sillages',
-    right: 'Droite',
-    rule: 'Ta ligne avance toute seule. Tourne à gauche ou à droite pour ne toucher ni une ligne ni le bord : le dernier en piste gagne.',
-    scoring:
-      'Chacun gagne selon le temps tenu : 100 points pour le dernier en piste, moitié moins pour qui a tenu moitié moins.',
-    tableRule: 'Chacun dirige sa ligne sur son écran.',
-    tagline: 'Ta ligne avance. Ne touche rien.',
-    turnLeft: 'Tourner à gauche',
-    turnRight: 'Tourner à droite',
-    watching: 'Ta vague joue une autre manche : regarde la course.',
-    wave: 'Vague {index:number} sur {count:number}',
-    waves:
-      '{seats:number} dans la salle : huit lignes au plus par manche, chacun son tour.',
-    winner: 'Dernier en piste',
-    youLasted: 'Tu as tenu {duration}'
   },
   wall: {
     arriving: 'La table arrive…',

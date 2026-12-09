@@ -17,15 +17,13 @@ The direction is the mock-ups in `C:/git/wt-territory/.mockups/`,
 The catalogue (_Games that act on each other_) holds that a game capped
 below `MAX_PLAYERS_PER_ROOM` says so where it is chosen and again when the
 room has outgrown it, before a round opens and never during one, and that
-the first capped game builds it. Pairs is that game, and Trails, built just
-before it, already plays in waves of eight with no warning: the second case
-is there, so the shape is measured against two.
+the first capped game builds it. Pairs is that game.
 
 - **`seatCap` on the game's capabilities**, `null` for every game that seats
-  the room, eight for `pairsbrawl` and `trails`. Built as `seatCapOf(kind)` beside the
+  the room, eight for `pairsbrawl`. Built as `seatCapOf(kind)` beside the
   waves rather than on the capabilities: the waves are what it counts. What it means is one rule for
   both: a board holds `seatCap` seats, and a room of more plays in **waves**
-  (`boardWavesOf`, `core/room/board-waves.ts`, hoisted from Trails), a round
+  (`boardWavesOf`, `core/room/board-waves.ts`), a round
   each in turn, the others watching on their own screen.
 - **Where it is said**: a tag on the game's row of the running order and of
   the line-up rows the console lists (« 8 au plus »), and, once the room
@@ -65,7 +63,7 @@ is there, so the shape is measured against two.
 - **A duel** puts two seats on the board and nobody else; **waves past
   eight**, six rounds by default, which two and three waves both divide.
 - **Published on a short tick** after a press (`PAIRS_PUBLISH_TICK_MS`,
-  40 ms), as Lights and Trails publish, so eight hands are one snapshot.
+  40 ms), as Lights publishes, so eight hands are one snapshot.
 
 ## Steps
 

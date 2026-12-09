@@ -107,7 +107,7 @@ one part.
   before the reveal; each stake shows as a mark on the seat's pawn and on its
   row of the reveal. English _Your call_, Portuguese _À escolha_. Protocol 94: `player.stake`, `round.stakes`.
 
-- `[Shared]` **La ruée, Casse-tête, À l'échelle, Sillages and Paires are on
+- `[Shared]` **La ruée, Casse-tête, À l'échelle and Paires are on
   the shelf.** Each has its card, its own page and its spine, and joins
   _Mêlée générale_ and _Sans frontières_; the trial list is empty again and
   the test bench line-up hides with it.
@@ -175,7 +175,7 @@ one part.
   reveal ranks the seats beside every face turned up. A game capped below the
   room now says so: « 8 au plus » on its running-order row, and how many play
   a round on the lobby's start and the next-round card once the room holds
-  more — Sillages included.
+  more.
 
 - `[Server]` **Paires en mêlée is served, on trial.** Every seat turns cards
   on one board at once; a card shown is that seat's until it turns back,
@@ -184,24 +184,6 @@ one part.
   no frame is sent when it does. The round ends at its last pair or after two
   minutes, paid by pairs over the round's best; past eight seats the room
   plays in waves.
-
-- `[Game]` **Sillages is drawn on every screen.** On trial, so on staging
-  alone. One board every screen plays from the same turns: a seat steers
-  with two big buttons or the arrow keys, the two cells a press would send
-  its line to marked beside its head; the wall shows the board, a word
-  beside each crash and a roster whose pawns lie down as their lines go
-  out; the reveal ranks the lines by how long each lasted beside the board
-  as it stopped. Past eight seats the wall says which wave is playing.
-
-- `[Server]` **Sillages is served, on trial.** Every seat steers a line that
-  never stops on one board, left or right; touching a line or the edge is
-  out, and the last line on the board wins, paid by the moves each line
-  lasted over the longest. A turn carries no step: the server files it on the
-  move after the next one its clock has not played, so every screen hears of
-  it before the line turns, and the board — starts and turns alone — is played
-  by the same function on the server and every screen. The round ends on the
-  step one line is left, a deadline worked out again on every turn rather
-  than a tick a step. Past eight seats the room plays in waves of eight.
 
 - `[Game]` **À l'échelle is drawn on every screen.** On trial, so on staging
   alone. A seat drags a handle, pinches the stage or presses the arrows to
@@ -893,16 +875,11 @@ one part.
 - `[Game]` **Casse-tête and À l'échelle show the clock on the wall and the
   console**, over the rule.
 
-- `[Shared]` **Sillages counts in on the board.** Five seconds at least, the
-  board standing still under the countdown with every line's head drawn and
-  the turn buttons shown, then a step of 260 ms instead of 200.
-
 - `[Game]` **À l'échelle's figure follows the finger**: no easing on the
   seat's own figure, and a slider step of a quarter of a per cent.
 
 - `[Game]` **Durations read as a table says them**: `37,6 s` under a minute,
-  `2 min 38 s` past it — a line's time on Sillages, a podium's time, every
-  setting's length.
+  `2 min 38 s` past it — a podium's time, every setting's length.
 
 - `[Game]` **The menu no longer links to the source code nor credits its
   author.** The repository stays named on the credits page, where the

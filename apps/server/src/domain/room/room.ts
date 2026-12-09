@@ -77,11 +77,6 @@ import type { PawnHead, TeamId, TeamName } from '@melee/protocol/team'
 import type { TilingBoard, TilingMove } from '@melee/protocol/tiling'
 import type { DatedTimelineEvent } from '@melee/protocol/timeline'
 import type { ClipSpan, HostTrack, TrackIdentity } from '@melee/protocol/track'
-import type {
-  TrailsStart,
-  TrailsTurn,
-  TrailsWave
-} from '@melee/protocol/trails'
 
 import type { TrackHistory } from '@melee/core/blindtest/track-variety'
 import type { CluesSeat } from '@melee/core/fiveclues/clue-race'
@@ -787,24 +782,6 @@ export type Round = {
         /** Empty as the round opens, dealt once the duel or the wave is known. */
         seatIds: PlayerId[]
         wave: PairsWave
-      }
-    | {
-        columns: number
-        /** The move the board ends on with the turns filed so far, worked out again on every turn: the round's deadline. */
-        endStep: number
-        kind: 'trails'
-        maxSteps: number
-        /** When the turns filed since the last snapshot are due on every screen, `null` with nothing new. */
-        publishDueAt: number | null
-        rows: number
-        /** Empty as the round opens, drawn once the duel or the wave is known. */
-        starts: TrailsStart[]
-        /** Stamped as the round opens, so a constant moved by a deploy decides the next round only. */
-        stepMs: number
-        /** The move the board stopped on, set as the round closes. */
-        stoppedAt: number | null
-        turns: TrailsTurn[]
-        wave: TrailsWave
       }
     | {
         hasTraps: boolean
