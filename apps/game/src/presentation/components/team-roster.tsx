@@ -12,6 +12,7 @@ import {
   isEveryTeamItsOwnSeat
 } from '@melee/core/team/team-board'
 
+import { selfFirst } from '@/helpers/self-first'
 import { shownPoints } from '@/helpers/shown-points'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useTeamName } from '@/presentation/i18n/use-team-name'
@@ -213,7 +214,7 @@ const SeatChips: React.FC<SeatChipsProps> = ({
 
   return (
     <ul className='members'>
-      {players.map((player) => {
+      {selfFirst(players, (player) => player.id === youId).map((player) => {
         const isYou = player.id === youId
         const chip = (
           <>

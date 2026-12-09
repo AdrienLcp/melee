@@ -12,6 +12,7 @@ import type {
 import { racesToTheFinish } from '@melee/core/board/track-finish'
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
+import { selfFirst } from '@/helpers/self-first'
 import { AwayMark } from '@/presentation/components/away-mark'
 import { GameIcon } from '@/presentation/components/icons'
 import { Pawn } from '@/presentation/components/pawn'
@@ -244,7 +245,7 @@ const SeatChips: React.FC<{
 
   return (
     <ul className='seat-chips' ref={listRef}>
-      {players.map((player) => (
+      {selfFirst(players, (player) => player.id === youId).map((player) => (
         <li
           className={classNames(
             'seat-chip',

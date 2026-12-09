@@ -5,6 +5,7 @@ import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 
 import { mostLikelyContent } from '@/helpers/round-content'
+import { selfFirst } from '@/helpers/self-first'
 import { SeatTile } from '@/presentation/components/seat-tile'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -42,11 +43,14 @@ export const MostLikelyBallot: React.FC<MostLikelyBallotProps> = ({
   const ballot = castFor ?? mostLikelyContent(round)?.yourBallot ?? null
   const hasVoted =
     ballot !== null || round.answers.some((answer) => answer.playerId === youId)
-  const seats = players
-    .map((player, seat) => ({ player, seat }))
-    .filter(
-      ({ player }) => round.openedWithPlayerIds?.includes(player.id) ?? true
-    )
+  const seats = selfFirst(
+    players
+      .map((player, seat) => ({ player, seat }))
+      .filter(
+        ({ player }) => round.openedWithPlayerIds?.includes(player.id) ?? true
+      ),
+    ({ player }) => player.id === youId
+  )
   const list = useRef<HTMLUListElement>(null)
 
   useSeatColumns({ count: seats.length, list })

@@ -1,5 +1,7 @@
 // Pure module: one mixin, no top-level CSS.
 
+@use './piece'
+
 $-cell-height: clamp(2.5rem, calc(var(--stage-unit) * 5.6), 3.5rem)
 
 // The width of one letter of a name, in its own em, averaged over long names
@@ -62,7 +64,6 @@ $-own-chip-trim: 7.5rem
     animation: page-enter var(--transition-slow, 0s) var(--ease-out)
     background: var(--track-a)
     border: none
-    box-shadow: 0 2px 0 color-mix(in oklab, var(--rule-strong) 55%, var(--field))
     padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-s)
     position: relative
     z-index: 1
@@ -125,9 +126,14 @@ $-own-chip-trim: 7.5rem
         grid-row: 1
 
   // A chip already has its own box, so the ruled board's bleed comes off it.
+  // Flat, like every chip that only informs; the one that opens the seat's
+  // sheet is the piece.
   .scoreboard li.you
-    box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink), 0 2px 0 color-mix(in oklab, var(--rule-strong) 55%, var(--field))
+    box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink)
     margin: 0
+
+  .scoreboard li.you:has(> .own-seat-press)
+    @include piece.own-seat-piece
 
   // A seat pinned on its socket is out of the grid, and its row would take
   // its height in one frame once it is back: the socket takes that height

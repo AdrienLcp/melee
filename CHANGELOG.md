@@ -8,6 +8,14 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Your own seat leads every list with no order.** The lobby's
+  roster, a team's seats, the arrivals and Most likely's seats put the seat of
+  the device first and leave the rest as they were; a ranking keeps its places
+  and holds your own row at the edge of its box until its place comes into
+  view.
+- `[Game]` **Only a press looks like one.** Seat chips, team trays, the tally
+  rows, the duel and turn badges and the readout between a team's steppers lose
+  their raised edge; the one chip that opens your seat's sheet keeps it.
 - `[Game]` **Becoming the wall lands at once.** The menu fetches the wall page
   a moment after it opens, the page draws the invitation's shape while its
   code is opened (a second or two on the server), and the console's pairing

@@ -12,6 +12,7 @@ import {
   standsOnPodium
 } from '@melee/core/scoring/scoreboard'
 
+import { selfFirst } from '@/helpers/self-first'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { AwayMark } from './away-mark'
@@ -141,9 +142,18 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
   youId
 }) => {
   const translate = useTranslate()
+  const isRanked = isRoster !== true && hasAnybodyScored(players)
+  // A list that ranks nobody has no order to keep: the reader's own seat
+  // leads. A ranked one reads as places, so it keeps them.
   const { endExitOf, rows } = useLeavingRows({
     exitAnimation: ROW_EXIT_ANIMATION,
-    rows: (isRoster === true ? buildRoster : buildScoreboard)(players)
+    rows: (isRanked
+      ? buildScoreboard(players)
+      : selfFirst(
+          (isRoster === true ? buildRoster : buildScoreboard)(players),
+          ({ player }) => player.id === youId
+        )
+    )
       .filter((row) => !(skipsPodium && standsOnPodium(row)))
       .map((row) => ({
         ...row,
@@ -167,7 +177,6 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
     pace: 'gather'
   })
 
-  const isRanked = isRoster !== true && hasAnybodyScored(players)
   // A seat walking a pawn prints its case and nothing else: the room plays for
   // the track or for points, never both.
   const isOnTrack = players.some((player) => player.board !== null)

@@ -870,6 +870,17 @@ Depth is physical and shallow: a printed piece sits a few millimetres proud of
 the board. The edge is a **hard** offset shadow in chipboard, not a blur; a
 soft `--shadow-*` layer underneath only grounds it. Nothing floats, nothing glows.
 
+### A raised edge means a press
+
+Only a press is a piece. What informs — a seat's chip, a team's tray, a tally
+row, a readout beside a stepper, a duel or turn badge — is **flat**: its fill
+and, where it is the reader's own, an inset keyline, with no chipboard edge, no
+`--shadow-piece` and no lift. A printed card is the other quiet thing, never
+pressed. The one chip on the lobby's roster that has the edge is the reader's
+own, because it opens their seat's sheet (`piece.own-seat-piece`), which is
+also why it leads the list. A real button that looks flat by mistake is a bug
+the other way.
+
 ### Shadow Vocabulary
 
 The edge's depth is `--edge` (0.1875rem, 3px at the default size, on a piece

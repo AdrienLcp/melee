@@ -164,6 +164,16 @@
       margin-inline: calc(var(--space-xs) * -1)
       padding-inline: var(--space-xs)
 
+    // In a ranking the own row keeps its place and stays findable: held at the
+    // edge of the box the list scrolls in once its place has gone past it,
+    // over the rows it crosses, never reordered. A row that is in view is
+    // where it stands.
+    &.ranked li.you
+      background: var(--field)
+      inset-block: var(--space-2xs)
+      position: sticky
+      z-index: 2
+
 @keyframes standing-moves
   from
     translate: 0 var(--moved-travel)

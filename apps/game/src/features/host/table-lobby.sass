@@ -1,7 +1,6 @@
 @use '@adrienlcp/styles/accessibility'
 @use '../../presentation/styles/box-lid'
 @use '../../presentation/styles/layout'
-@use '../../presentation/styles/piece'
 @use '../../presentation/styles/typography'
 @use '../../presentation/styles/text-box'
 
@@ -204,13 +203,11 @@
 
   // The game the next round comes out of the box on, by its spine.
   .table-lobby .next-spine
-    @include piece.piece(var(--radius-s), $nubs: false)
     @include typography.spine-name
-
-    --edge: 0.125rem
 
     align-items: center
     background: var(--spine)
+    border-radius: var(--radius-s)
     color: var(--spine-ink)
     display: inline-flex
     font-size: clamp(var(--text-s), calc(var(--stage-unit) * 2), var(--text-l))
@@ -273,7 +270,7 @@
     align-content: start
     background: var(--track-b)
     border-radius: var(--radius-m)
-    box-shadow: inset 0 0.5rem 0 var(--team), 0 2px 0 color-mix(in oklab, var(--rule-strong) 55%, var(--field))
+    box-shadow: inset 0 0.5rem 0 var(--team)
     display: grid
     gap: var(--space-xs)
     grid-template-rows: auto minmax(0, auto)
@@ -292,7 +289,7 @@
       min-block-size: 2rem
 
     &.yours
-      box-shadow: inset 0 0.5rem 0 var(--team), inset 0 0 0 var(--stroke-bold) var(--ink), 0 2px 0 color-mix(in oklab, var(--rule-strong) 55%, var(--field))
+      box-shadow: inset 0 0.5rem 0 var(--team), inset 0 0 0 var(--stroke-bold) var(--ink)
 
     // An empty tray waiting for the deal: the recess its seats will fill.
     &[data-waiting]
@@ -364,7 +361,6 @@
     animation: page-enter var(--transition-slow, 0s) var(--ease-out) both
     background: var(--track-a)
     border-radius: var(--radius-s)
-    box-shadow: 0 2px 0 color-mix(in oklab, var(--rule-strong) 55%, var(--field))
     display: flex
     font-size: clamp(var(--text-m), calc(var(--stage-unit) * 2), var(--text-xl))
     gap: var(--space-2xs)

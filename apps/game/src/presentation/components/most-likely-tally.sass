@@ -1,4 +1,3 @@
-@use '../styles/piece'
 @use '../styles/typography'
 
 @layer components
@@ -24,11 +23,11 @@
       padding: 0
 
     ol > li
-      @include piece.piece($nubs: false)
       @include typography.caption-strong
 
       align-items: center
       background: var(--track-a)
+      border-radius: var(--radius-m)
       color: var(--ink)
       column-gap: var(--space-s)
       display: grid
@@ -50,11 +49,11 @@
       font-size: clamp(var(--text-m), calc(var(--stage-unit) * 3.2), var(--text-xl))
 
     ol > li[data-yours]
-      box-shadow: 0 var(--edge) 0 var(--chipboard), inset 0 0 0 var(--stroke-bold) var(--ink)
+      box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink)
       grid-template-areas: 'pawn name count' 'pawn mark count' 'pawn voters voters'
 
     ol > li[data-chosen][data-yours]
-      box-shadow: 0 var(--edge) 0 var(--chipboard), inset 0 0 0 var(--stroke-bold) var(--tile-ink)
+      box-shadow: inset 0 0 0 var(--stroke-bold) var(--tile-ink)
 
     .nickname
       @include typography.typed
