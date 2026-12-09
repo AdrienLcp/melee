@@ -632,7 +632,12 @@ export const withReadyMadeRoom = ({
 }: {
   lineUp: ReadyMadeLineUp
   settings: RoomSettings
-}): RoomSettings => ({ ...settings, hostOpensNextRound: false, ...lineUp.room })
+}): RoomSettings => ({
+  ...settings,
+  hostOpensNextRound: false,
+  lineUpName: null,
+  ...lineUp.room
+})
 
 /** A ready-made line-up as a saved one, under the name the dictionary gives it. */
 export const savedEveningOfReadyMade = ({

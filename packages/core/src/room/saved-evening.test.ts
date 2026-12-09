@@ -63,6 +63,10 @@ describe('withSavedEvening', () => {
     expect(lineUpHolds(loaded)).toBe(true)
   })
 
+  it('[saved-evening] titles the partie with the name it was kept under', () => {
+    expect(load(gameNight).lineUpName).toBe('Game night')
+  })
+
   it('[saved-evening] races a counted evening to the finish on a room that races to it', () => {
     const loaded = withSavedEvening({
       evening: gameNight,

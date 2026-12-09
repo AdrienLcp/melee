@@ -274,6 +274,9 @@ export const ROUND_COUNT_MAX = 50
  */
 export const LINE_UP_MAX_ENTRIES = 100
 
+/** The longest name a line-up is kept, shared or shown on the wall under. */
+export const LINE_UP_NAME_MAX_LENGTH = 40
+
 /**
  * How many rows a running order holds at most: every entry twice over, the
  * rows of an evening with no count being counted from its first round.
@@ -400,6 +403,20 @@ export const roomSettingsSchema = z.object({
    * drawn again later opens on what it was last left at.
    */
   lineUpAt: lineUpAtSchema,
+  /**
+   * The name its host kept this line-up under, for the wall's lobby to title
+   * the partie with. `null` for one nobody named: a ready-made one is named
+   * from its games on every screen (`readyMadeOfSettings`) and never by this.
+   * The server drops it the moment the games of the line-up change, unless the
+   * same frame names it again, so a name never outlives what it was given to.
+   */
+  lineUpName: z
+    .string()
+    .trim()
+    .min(1)
+    .max(LINE_UP_NAME_MAX_LENGTH)
+    .nullable()
+    .default(null),
   /**
    * What each entry of `lineUp` is dealt to, by index and remapped with it on
    * every edit, as `runningOrder` is. An index past its end reads as its
@@ -529,6 +546,7 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   lineUpAt: null,
   lineUpDeals: [],
   lineUpModes: [],
+  lineUpName: null,
   /**
    * Everyone plays every round, which is what a party wants: the buzzer gives
    * the floor to whoever is quickest and leaves the rest of the room watching.

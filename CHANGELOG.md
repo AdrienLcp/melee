@@ -446,6 +446,12 @@ one part.
   ready-made line-up reads _Mêlée générale_ with its caption beneath, a line-up
   the host made its length, and the first game is named by the countdown as the
   round opens; the title opens and folds away with the piece it belongs to.
+- `[Shared]` **A partie the host named keeps its name on the wall.** Saving a
+  line-up, or running a saved one, writes its name into the room's settings
+  (`lineUpName`, `PROTOCOL_VERSION` 96) and the wall's lobby titles the partie
+  with it; the server drops it the moment the line-up's games change, and any
+  other line-up of several games reads _Partie sur mesure_ with its length
+  beneath.
 - `[Game]` **Who is ready shows in the lobby.** The check beside a name, which
   stood only on the reveals, now stands on the wall's and the console's
   roster, the player's own table and the console's players panel, its own

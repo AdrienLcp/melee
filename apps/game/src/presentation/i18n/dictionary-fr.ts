@@ -2857,6 +2857,7 @@ export const FR_DICTIONARY = defineDictionary({
   },
   readyMade: {
     change: 'Changer',
+    custom: 'Partie sur mesure',
     heading: 'Des parties toutes prêtes',
     hint: 'Un appui ouvre une table qui les enchaîne, déjà réglée.',
     lineUps: {

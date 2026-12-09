@@ -128,6 +128,38 @@ describe('an evening of several games', () => {
     expect(hostView(host)?.settings.game?.kind).toBe('blindtest')
   })
 
+  it('[line-up] keeps the name a line-up was given until its games change', async () => {
+    const { host } = await harness.openRoom(EVENING)
+
+    host.send({
+      settings: { ...EVENING, lineUpName: 'Friday table' },
+      type: 'host.updateSettings'
+    })
+    await waitFor(
+      () => hostView(host)?.settings.lineUpName === 'Friday table',
+      'the name'
+    )
+    host.send({
+      settings: { ...EVENING, lineUpName: 'Friday table', roundCount: 8 },
+      type: 'host.updateSettings'
+    })
+    await waitFor(() => hostView(host)?.settings.roundCount === 8, 'the count')
+
+    expect(hostView(host)?.settings.lineUpName).toBe('Friday table')
+
+    host.send({
+      settings: {
+        ...EVENING,
+        lineUp: [EVENING.lineUp[0] ?? ON_THE_CHARTS],
+        lineUpName: 'Friday table'
+      },
+      type: 'host.updateSettings'
+    })
+    await waitFor(() => hostView(host)?.settings.lineUp.length === 1, 'the cut')
+
+    expect(hostView(host)?.settings.lineUpName).toBeNull()
+  })
+
   it('[running-order] keeps one row per entry, in the order the host put them', async () => {
     const { host } = await harness.openRoom(EVENING)
 

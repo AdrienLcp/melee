@@ -203,6 +203,7 @@ export const withSavedEvening = ({
       lineUp,
       lineUpDeals,
       lineUpModes,
+      lineUpName: evening.name,
       roundCount,
       runningOrder
     }

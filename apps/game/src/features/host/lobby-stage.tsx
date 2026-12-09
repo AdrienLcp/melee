@@ -280,16 +280,23 @@ const LobbyTeams: React.FC<{
 }
 
 /**
- * On the wall, what a line-up of several games is called: the ready-made
- * partie the room still plays, read off its settings as the console does, with
- * its caption beneath; a line-up the host made says its length alone. Never its
- * first game, which the countdown names as the round opens.
+ * On the wall, what a line-up of several games is called: the name its host
+ * kept it under, else the ready-made partie the room still plays, read off its
+ * settings as the console does, with its caption beneath, else a plain custom
+ * one. A name without a caption of its own says the line-up's length. Never
+ * the first game, which the countdown names as the round opens.
  */
 const PartieHeading: React.FC<{ view: HostRoomView }> = ({ view }) => {
   const translate = useTranslate()
-  const { lineUp, roundCount } = view.settings
+  const { lineUp, lineUpName, roundCount } = view.settings
   const readyMade =
-    lineUp.length > 1 ? readyMadeOfSettings(view.settings) : null
+    lineUp.length > 1 && lineUpName === null
+      ? readyMadeOfSettings(view.settings)
+      : null
+  const length =
+    roundCount === null
+      ? translate('host.saved.endless')
+      : translate('readyMade.rounds', { count: roundCount })
   // Kept mounted below two games, so the title plays its exit rather than
   // being cut when the table goes back to one.
   const name =
@@ -297,13 +304,13 @@ const PartieHeading: React.FC<{ view: HostRoomView }> = ({ view }) => {
       ? null
       : readyMade !== null
         ? translate(`readyMade.lineUps.${readyMade}.name`)
-        : roundCount === null
-          ? translate('host.saved.endless')
-          : translate('readyMade.rounds', { count: roundCount })
+        : (lineUpName ?? translate('readyMade.custom'))
   const caption =
-    readyMade === null
+    lineUp.length < 2
       ? null
-      : translate(`readyMade.lineUps.${readyMade}.caption`)
+      : readyMade === null
+        ? length
+        : translate(`readyMade.lineUps.${readyMade}.caption`)
 
   return (
     <>

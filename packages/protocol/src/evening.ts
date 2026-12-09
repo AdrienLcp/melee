@@ -2,10 +2,14 @@ import { z } from 'zod'
 
 import { decksSchema } from './deck'
 import { gameKindSchema, gameSettingsSchema } from './game'
-import { LINE_UP_MAX_ENTRIES, roomSettingsSchema } from './room'
+import {
+  LINE_UP_MAX_ENTRIES,
+  LINE_UP_NAME_MAX_LENGTH,
+  roomSettingsSchema
+} from './room'
 
 /** The longest name an evening is kept or shared under, in characters. */
-export const EVENING_NAME_MAX_LENGTH = 40
+export const EVENING_NAME_MAX_LENGTH = LINE_UP_NAME_MAX_LENGTH
 
 /**
  * The longest fragment `prepare_evening` hands back. An assistant re-types the

@@ -3191,6 +3191,7 @@ const PORTUGUESE = defineDictionary({
   },
   readyMade: {
     change: 'Mudar',
+    custom: 'Partida à medida',
     heading: 'Partidas já prontas',
     hint: 'Um toque abre uma mesa já preparada, com os jogos de seguida.',
     lineUps: {

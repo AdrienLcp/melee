@@ -40,6 +40,7 @@ export type HostPreferences = {
     | 'lineUpAt'
     | 'lineUpDeals'
     | 'lineUpModes'
+    | 'lineUpName'
     | 'runningOrder'
   >
 }
@@ -302,6 +303,7 @@ export const rememberSettings = ({
     lineUpAt,
     lineUpDeals,
     lineUpModes,
+    lineUpName,
     mode,
     roundCount,
     runningOrder,

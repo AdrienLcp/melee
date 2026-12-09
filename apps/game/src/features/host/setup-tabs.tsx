@@ -143,6 +143,7 @@ export const GameTab: React.FC<SetupTabsProps> = ({
 
     saved.save(evening)
     setLoadedName(evening.name)
+    onSettingsChange({ ...view.settings, lineUpName: evening.name })
   }
   const holdsDecks = view.deckSummaries.some((summary) => summary !== null)
   // A line-up laid over the lobby replaces the room's decks with its own, or

@@ -2990,6 +2990,7 @@ export const EN_DICTIONARY = defineDictionary({
   },
   readyMade: {
     change: 'Change',
+    custom: 'Custom line-up',
     heading: 'Ready-made line-ups',
     hint: 'One press opens a table that plays them in a row, already set.',
     lineUps: {

@@ -74,6 +74,7 @@ export const withNothingPlanned = (settings: RoomSettings): RoomSettings => ({
   lineUpAt: null,
   lineUpDeals: [],
   lineUpModes: [],
+  lineUpName: null,
   mode: DEFAULT_ROOM_SETTINGS.mode,
   roundCount: DEFAULT_ROOM_SETTINGS.roundCount,
   runningOrder: []

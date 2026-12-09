@@ -435,6 +435,26 @@ export const markReady = ({
 }
 
 /**
+ * The name a line-up keeps through a frame: the one the frame carries, unless
+ * it only repeats the name the room holds over different games, which is a
+ * name that no longer fits what it was given to.
+ */
+const lineUpNameKept = ({
+  held,
+  sent
+}: {
+  held: RoomSettings
+  sent: RoomSettings
+}): string | null => {
+  const kindsOf = (settings: RoomSettings) =>
+    settings.lineUp.map((entry) => entry.kind).join()
+
+  return sent.lineUpName === held.lineUpName && kindsOf(sent) !== kindsOf(held)
+    ? null
+    : sent.lineUpName
+}
+
+/**
  * Writes the settings a host sent, with the running order dealt over them
  * (`dealtOrder`). The round about to open is settled in the lobby, and on a
  * reveal once the console has drawn it off the entry just played.
@@ -462,6 +482,7 @@ export const updateSettings = (
   room.settings = {
     ...settings,
     lineUpDeals: dealsOf({ deals: lineUpDeals, lineUp }),
+    lineUpName: lineUpNameKept({ held: room.settings, sent: settings }),
     runningOrder: dealtOrder({
       deals: lineUpDeals,
       drawnAt: isNextSettled ? lineUpAt : null,
