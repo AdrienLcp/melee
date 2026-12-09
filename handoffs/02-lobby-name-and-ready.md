@@ -2,8 +2,8 @@
 
 ## Adrien's words
 
-> Quand je lance une mêlée générale (mais surement pareil avec d'autres parties
-> préfaites), je vois "blind test" parce que c'est le premier jeu, avant que qui
+> Quand je lance une mêlée générale (mais sûrement pareil avec d'autres parties
+> prédéfinies), je vois "blind test" parce que c'est le premier jeu, avant que qui
 > que ce soit n'aie scanné le qr code, c'est nul et moche. Faut mettre le nom de
 > la partie. Et "blind test" plus discret, ou dans le "3 2 1", ou je sais pas.
 > Fais moi des propositions aussi.

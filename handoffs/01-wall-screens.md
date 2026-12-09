@@ -8,7 +8,7 @@
 > indicateur et quelque chose load ou autre. Vaut mieux arriver sur la page
 > direct et afficher un loader ou des skeletons.
 >
-> Comment reconnaitre écran1 / écran2 (screen) ? Ajouter un bouton "identifier"
+> Comment reconnaître écran1 / écran2 (screen) ? Ajouter un bouton "identifier"
 > comme sur windows quand on a plusieurs écrans ? Ou dessiner leur ratio ? Les
 > deux ? Autre ? Fais moi des propositions.
 
