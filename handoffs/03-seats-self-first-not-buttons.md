@@ -1,6 +1,6 @@
 # 03 — Seats: my own first, and pieces that are not buttons
 
-**Start after `02-lobby-name-and-ready.md` is on `main`**: both edit the seat rows.
+Session 2 is on `main` (`2c72c66c`): the seat chip's `.nickname` grid in `_seat-grid.sass` now has the ready check in column 3, `away` in 4 and the own row's chevron in 5, the gaps being margins on the pawn and the name; a name's width reserve (`$-chip-trim`) holds the check's room.
 
 ## Adrien's words
 
