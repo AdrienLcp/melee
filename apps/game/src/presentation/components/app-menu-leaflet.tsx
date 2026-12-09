@@ -81,16 +81,26 @@ const MENU_MAX_HEIGHT_PX = 520
  * code stops resolving, so a player cannot reload their way back in. Changing
  * the game asks twice too, because it wipes every score on one press.
  */
+/** Long enough for the menu to have drawn, short enough to land before a press that reads it. */
+const WALL_PRELOAD_DELAY_MS = 600
+
 /**
- * Its page's chunk is fetched the moment the menu shows the way to it: the
- * router holds the address until a lazy page has landed, so a press that has
- * to fetch it first is a second of nothing on the screen it leaves.
+ * Its page's chunk is fetched once the menu has been open a moment, never as it
+ * opens — a press on the menu must fetch nothing — so the press that follows
+ * commits at once: the router holds the address until a lazy page has landed,
+ * which on staging was a second of nothing on the screen it left.
  */
 const BecomeWallLink: React.FC<{ onPress: () => void }> = ({ onPress }) => {
   const translate = useTranslate()
 
   useEffect(() => {
-    preloadPage(paths.wallPairing)
+    const timer = window.setTimeout(() => {
+      preloadPage(paths.wallPairing)
+    }, WALL_PRELOAD_DELAY_MS)
+
+    return () => {
+      window.clearTimeout(timer)
+    }
   }, [])
 
   return (

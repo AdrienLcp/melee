@@ -13,8 +13,9 @@ the code on screen: **about 2.6 s**, none of it signalled.
 object `walls.open()` spins up in its jurisdiction, not the network. It is not
 cut here: the page arrives first and draws what it waits for.
 
-- The menu fetches the `/wall` chunk as soon as it shows the way to it
-  (`BecomeWallLink`), so the press commits at once.
+- The menu fetches the `/wall` chunk 600 ms after it opens (`BecomeWallLink`),
+  never as it opens: `e2e/menu-opens.spec.ts` holds that a press on the menu
+  fetches nothing. A press inside those 600 ms still pays the chunk.
 - `/wall` draws the invitation's own shape while the code is opened — the
   ticket's words, sockets for the code, the square and the address — and swaps
   to the code with a view transition.

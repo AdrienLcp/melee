@@ -9,7 +9,7 @@ one part.
 ### Improvements
 
 - `[Game]` **Becoming the wall lands at once.** The menu fetches the wall page
-  as it shows the way to it, the page draws the invitation's shape while its
+  a moment after it opens, the page draws the invitation's shape while its
   code is opened (a second or two on the server), and the console's pairing
   form steps back while a code is sent.
 
