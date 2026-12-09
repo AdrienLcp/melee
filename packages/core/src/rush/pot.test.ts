@@ -93,4 +93,10 @@ describe('the last seat in', () => {
   it('[rush] is nobody in a round of one seat, which plays the burst alone', () => {
     expect(lastSeatIn({ expected: ['a'], taken: new Set() })).toBeNull()
   })
+
+  it('[rush] is nobody at two seats, whose survivor plays on to the burst', () => {
+    expect(
+      lastSeatIn({ expected: ['a', 'b'], taken: new Set(['a']) })
+    ).toBeNull()
+  })
 })

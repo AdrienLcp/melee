@@ -5,6 +5,7 @@ import { Button as ReactAriaButton } from 'react-aria-components'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 
+import { RUSH_MIN_SEATS_FOR_LAST_IN } from '@melee/core/rush/pot'
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { rushContent } from '@/helpers/round-content'
@@ -70,7 +71,10 @@ export const RushSeat: React.FC<RushSeatProps> = ({
   const isClimbing = pot !== null
   const isSent = sentRoundId === round.id
   const footState = yours?.take != null ? 'taken' : 'in'
-  const isLastTwo = footState === 'in' && inCount === 2
+  const isLastTwo =
+    footState === 'in' &&
+    inCount === 2 &&
+    seats.length >= RUSH_MIN_SEATS_FOR_LAST_IN
 
   const take = (): void => {
     if (!isClimbing || isSent) {

@@ -80,11 +80,19 @@ export const drawBurst = (): number =>
   randomIntBetween(RUSH_BURST_FLOOR, MOST_A_ROUND_PAYS)
 
 /**
+ * The fewest seats a round waits for before the last one in is left with
+ * nothing. Below it the survivor rides the pot on to a take or the burst: at
+ * two seats the rule would leave the second no decision at all, the game being
+ * who presses first.
+ */
+export const RUSH_MIN_SEATS_FOR_LAST_IN = 3
+
+/**
  * The one seat still in once every other seat the round waits for has taken,
- * and `null` while two or more are still in, or for a round of one seat, which
- * plays against the burst alone. That seat gets nothing, and the round ends on
- * it rather than waiting for the burst: it is what stops a table waiting
- * forever.
+ * and `null` while two or more are still in, or for a round of fewer than
+ * `RUSH_MIN_SEATS_FOR_LAST_IN` seats, whose survivor plays against the burst.
+ * That seat gets nothing, and the round ends on it rather than waiting for the
+ * burst.
  */
 export const lastSeatIn = <TSeat>({
   expected,
@@ -93,7 +101,7 @@ export const lastSeatIn = <TSeat>({
   expected: readonly TSeat[]
   taken: ReadonlySet<TSeat>
 }): TSeat | null => {
-  if (expected.length < 2) {
+  if (expected.length < RUSH_MIN_SEATS_FOR_LAST_IN) {
     return null
   }
 

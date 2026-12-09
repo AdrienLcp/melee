@@ -3428,15 +3428,15 @@ const PORTUGUESE = defineDictionary({
     burstWhy: 'Ainda estavas dentro: nada nesta ronda.',
     home: {
       description:
-        'Um pote sobe em todos os ecrãs, e cada um carrega quando quiser para o levar: a jogada vale o que ele tinha nesse instante. Esperar rende mais, mas o pote acaba por rebentar, e quem ainda lá está sai sem nada, tal como o último a ficar. O ecrã grande mostra quem sai, e quando.',
+        'Um pote sobe em todos os ecrãs, e cada um carrega quando quiser para o levar: a jogada vale o que ele tinha nesse instante. Esperar rende mais, mas o pote acaba por rebentar, e quem ainda lá está sai sem nada. A partir de três jogadores, o último a ficar também não ganha nada. O ecrã grande mostra quem sai, e quando.',
       rules: {
         first: 'Um pote sobe em cada ecrã.',
         points:
-          'A tua jogada vale o que o pote tinha quando carregaste, até 100 pontos. Ainda dentro quando rebenta, ou o último a ficar: nada.',
+          'A tua jogada vale o que o pote tinha quando carregaste, até 100 pontos. Ainda dentro quando rebenta: nada. A partir de três jogadores, o último a ficar: nada também.',
         second:
           'Cada um carrega quando quiser para o levar, e sai com o que ele vale nesse instante.',
         third:
-          'Acaba por rebentar: quem ainda lá está não ganha nada, e o último a ficar também não.'
+          'Acaba por rebentar: quem ainda lá está não ganha nada. A partir de três jogadores, o último a ficar também não.'
       }
     },
     inAtBurst: 'ainda dentro quando rebentou',
@@ -3452,10 +3452,10 @@ const PORTUGUESE = defineDictionary({
     play: 'Jogar à Corrida',
     pot: 'Pote: {points:number} pontos',
     potBurst: 'Pote rebentado aos {points:number} pontos',
-    rule: 'O pote está a subir: carrega para o levar antes que rebente. O último a ficar não ganha nada.',
+    rule: 'O pote está a subir: carrega para o levar antes que rebente.',
     safe: 'pontos guardados · vê os outros a aguentar',
     scoring:
-      'A tua jogada vale o que o pote tinha nesse instante, até 100 pontos. Ainda dentro quando rebenta, ou o último a ficar: nada.',
+      'A tua jogada vale o que o pote tinha nesse instante, até 100 pontos. Ainda dentro quando rebenta: nada. A partir de três jogadores, o último a ficar: nada também.',
     seatsIn: '{count:number} dentro de {total:number}',
     stillIn: 'Ainda dentro',
     stillInCount: 'Ainda {count:number} dentro de {total:number}',

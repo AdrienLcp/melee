@@ -8,6 +8,10 @@ one part.
 
 ### Features
 
+- `[Shared]` **La ruée at two seats no longer ends on the first take.** The last
+  seat in gets nothing from three seats up only; at two, the second keeps
+  pressing until a take or the burst, and the _only two left_ alert stays
+  quiet.
 - `[Game]` **A page the menu opens grows from the link pressed.** The legal
   notice, the credits and the assistant open as a circle from their link in
   the menu, over the page left, and fold back into that point as they are

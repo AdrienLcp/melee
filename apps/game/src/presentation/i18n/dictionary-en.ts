@@ -3211,15 +3211,15 @@ export const EN_DICTIONARY = defineDictionary({
     burstWhy: 'You were still in: nothing this round.',
     home: {
       description:
-        'A pot climbs on every screen, and everyone presses whenever they like to take it: the take is worth what it held at that moment. Waiting pays more, but the pot bursts in the end, and whoever is still in walks away with nothing, like the last one left. The big screen shows who got out, and when.',
+        'A pot climbs on every screen, and everyone presses whenever they like to take it: the take is worth what it held at that moment. Waiting pays more, but the pot bursts in the end, and whoever is still in walks away with nothing. From three players up, the last one left gets nothing either. The big screen shows who got out, and when.',
       rules: {
         first: 'A pot climbs on every screen.',
         points:
-          'Your take is worth what the pot held when you pressed, up to 100 points. Still in when it bursts, or the last one left: nothing.',
+          'Your take is worth what the pot held when you pressed, up to 100 points. Still in when it bursts: nothing. From three players up, the last one left: nothing too.',
         second:
           'Everyone presses whenever they like to take it, and leaves with what it is worth at that moment.',
         third:
-          'It bursts in the end: whoever is still in gets nothing, and so does the last one left.'
+          'It bursts in the end: whoever is still in gets nothing. From three players up, so does the last one left.'
       }
     },
     inAtBurst: 'still in when it burst',
@@ -3234,10 +3234,10 @@ export const EN_DICTIONARY = defineDictionary({
     play: 'Play The rush',
     pot: 'Pot: {points:number} points',
     potBurst: 'Pot burst at {points:number} points',
-    rule: 'The pot is climbing: press to take it before it bursts. The last one left in gets nothing.',
+    rule: 'The pot is climbing: press to take it before it bursts.',
     safe: 'points banked · watch the others hold on',
     scoring:
-      'Your take is worth what the pot held at that moment, up to 100 points. Still in when it bursts, or the last one in: nothing.',
+      'Your take is worth what the pot held at that moment, up to 100 points. Still in when it bursts: nothing. From three players up, the last one in: nothing too.',
     seatsIn: '{count:number} in out of {total:number}',
     stillIn: 'Still in',
     stillInCount: '{count:number} still in out of {total:number}',

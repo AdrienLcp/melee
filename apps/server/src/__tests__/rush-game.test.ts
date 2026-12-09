@@ -202,7 +202,7 @@ describe('a pot nobody judges', () => {
     ).toBe(false)
   })
 
-  it('[rush] leaves the second of two seats out the moment the first takes', async () => {
+  it('[rush] lets the second of two seats press after the first takes', async () => {
     const { host, idOf, round, seatAt, startsAt } = await openRush([
       'Alice',
       'Bob'
@@ -210,10 +210,21 @@ describe('a pot nobody judges', () => {
 
     await untilClimbed(startsAt, 200)
     seatAt(1).send({ roundId: round.id, type: 'player.buzz' })
+    await waitFor(
+      () => rushRound(hostView(host))?.takes.length === 1,
+      'the first take',
+      300
+    )
+
+    expect(hostView(host)?.phase).toBe('playing')
+
+    seatAt(0).send({ roundId: round.id, type: 'player.buzz' })
     await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal', 300)
 
-    expect(rushRound(hostView(host))?.lastInId).toBe(idOf(0))
-    expect(rushRound(hostView(host))?.takes).toHaveLength(1)
+    expect(rushRound(hostView(host))?.lastInId).toBeNull()
+    expect(
+      rushRound(hostView(host))?.takes.map((take) => take.playerId)
+    ).toEqual([idOf(1), idOf(0)])
   })
 
   it('[rush] bursts on its own, paying nobody still in', async () => {

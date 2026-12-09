@@ -5,11 +5,12 @@ The first of the trial games to be built, so it builds the trial switch too.
 It now waits on staging for Adrien's evening.
 
 _La ruée_: a pot climbs on every screen and each seat takes it with one
-press; whoever is still in when it bursts gets nothing, and so does the last
-seat left in once every other has taken. Chosen first of the five games kept
+press; whoever is still in when it bursts gets nothing, and from three seats
+up so does the last seat left in once every other has taken. Chosen first of the five games kept
 after the mock-ups (Adrien, 03/12/2026) for the simplest rule and the one he
 liked first. The rule on screen: « La cagnotte monte : appuie pour la prendre
-avant qu'elle éclate. Le dernier à rester ne gagne rien. »
+avant qu'elle éclate. » (the last-one rule left it on 09/12/2026: the
+_Plus que deux dedans_ alert carries it, from three seats)
 
 The direction is the mock-ups in `C:/git/wt-territory/.mockups/`, `rush-*`,
 `rush.css`, `rush.js` (git-excluded; served by
@@ -33,8 +34,10 @@ Opening guesses, every number a named constant in `core/rush/`.
   and the server owns time.
 - **The last seat in** gets nothing the moment every other stamped seat has
   taken, and the round ends there, without waiting for the burst. It is what
-  stops a table waiting forever. It needs two seats: a room of one plays
-  against the burst alone.
+  stops a table waiting forever. It needs three seats
+  (`RUSH_MIN_SEATS_FOR_LAST_IN`): at two it left the second no decision, the
+  game being who presses first, and the pot already bursts inside 25 s. A
+  room of one or two plays against the burst.
 - **A press before the pot moves** is refused with a code of its own and
   costs nothing: the pot is worth nothing then, so there is nothing to
   defend.
@@ -120,6 +123,7 @@ his word alone (`game-catalogue.md`, how a game is promoted or deleted).
   is refused.
 - A round's reveal shows the burst, each seat's take and the seats left in;
   the player frames of a live round hold no burst.
-- Two seats: the second is out with nothing the moment the first takes.
+- Two seats: the second still presses after the first, to a take or the burst
+  (09/12/2026; it was out with nothing the moment the first took).
 
 <!-- cspell:locale en,en-GB,fr -->

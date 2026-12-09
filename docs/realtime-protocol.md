@@ -695,7 +695,7 @@ paid `potAt` at its stamp, in `POINT`s, carried on the take. One landing in
 the countdown is refused `pot_not_climbing` and costs nothing. One stamped
 at or past the burst is no refusal: the seat is still in, and the round ends
 there. The round ends once every seat it waits for has taken, or as soon as
-one is left in (`lastSeatIn`, two seats or more), who gets nothing — and
+one is left in (`lastSeatIn`, three seats or more), who gets nothing — and
 otherwise at the burst, which is its `openPhaseDurationMs`. No judge:
 buzzer-moded like the reflex race, `isJudgedByHost` false, never `buzzed`.
 

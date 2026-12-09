@@ -3033,15 +3033,15 @@ export const FR_DICTIONARY = defineDictionary({
     burstWhy: 'Tu étais encore dedans : rien cette manche.',
     home: {
       description:
-        'Une cagnotte monte sur tous les écrans, et chacun appuie quand il veut pour la prendre\u00a0: sa prise vaut ce qu’elle contenait à cet instant. Attendre rapporte plus, mais la cagnotte finit par éclater, et qui est encore dedans repart sans rien, comme le dernier à rester. Le grand écran montre qui sort, et quand.',
+        'Une cagnotte monte sur tous les écrans, et chacun appuie quand il veut pour la prendre\u00a0: sa prise vaut ce qu’elle contenait à cet instant. Attendre rapporte plus, mais la cagnotte finit par éclater, et qui est encore dedans repart sans rien. À partir de trois joueurs, le dernier à rester ne gagne rien non plus. Le grand écran montre qui sort, et quand.',
       rules: {
         first: 'Une cagnotte monte sur chaque écran.',
         points:
-          'Ta prise vaut ce que contenait la cagnotte quand tu as appuyé, jusqu’à 100 points. Encore dedans quand elle éclate, ou dernier à rester\u00a0: rien.',
+          'Ta prise vaut ce que contenait la cagnotte quand tu as appuyé, jusqu’à 100 points. Encore dedans quand elle éclate\u00a0: rien. À partir de trois joueurs, dernier à rester\u00a0: rien aussi.',
         second:
           'Chacun appuie quand il veut pour la prendre, et sort avec ce qu’elle vaut à cet instant.',
         third:
-          'Elle finit par éclater\u00a0: qui est encore dedans ne gagne rien, et le dernier à rester non plus.'
+          'Elle finit par éclater\u00a0: qui est encore dedans ne gagne rien. À partir de trois joueurs, le dernier à rester non plus.'
       }
     },
     inAtBurst: 'encore dedans à l’éclatement',
@@ -3057,10 +3057,10 @@ export const FR_DICTIONARY = defineDictionary({
     play: 'Jouer à la Ruée',
     pot: 'Cagnotte : {points:number} points',
     potBurst: 'Cagnotte éclatée à {points:number} points',
-    rule: 'La cagnotte monte : appuie pour la prendre avant qu’elle éclate. Le dernier à rester ne gagne rien.',
+    rule: 'La cagnotte monte : appuie pour la prendre avant qu’elle éclate.',
     safe: 'points à l’abri · regarde les autres tenir',
     scoring:
-      'Ta prise vaut ce que la cagnotte contenait à cet instant, jusqu’à 100 points. Encore dedans quand elle éclate, ou dernier à rester : rien.',
+      'Ta prise vaut ce que la cagnotte contenait à cet instant, jusqu’à 100 points. Encore dedans quand elle éclate : rien. À partir de trois joueurs, dernier à rester : rien aussi.',
     seatsIn: '{count:number} dedans sur {total:number}',
     stillIn: 'Encore dedans',
     stillInCount: 'Encore {count:number} dedans sur {total:number}',

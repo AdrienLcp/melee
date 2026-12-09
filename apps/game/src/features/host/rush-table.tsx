@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 
+import { RUSH_MIN_SEATS_FOR_LAST_IN } from '@melee/core/rush/pot'
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { RushPot } from '@/features/player/rush-pot'
@@ -70,6 +71,8 @@ export const RushTable: React.FC<RushTableProps> = ({
         takenOrder.indexOf(one.player.id) - takenOrder.indexOf(other.player.id)
     )
   const columns = seats.length > MOST_SEATS_IN_ONE_COLUMN ? 2 : 1
+  const isLastTwo =
+    stillIn.length === 2 && seats.length >= RUSH_MIN_SEATS_FOR_LAST_IN
 
   useRowsTravel({
     isOrderedByStyle: true,
@@ -116,10 +119,10 @@ export const RushTable: React.FC<RushTableProps> = ({
           <RushPot points={pot ?? 0} />
           <p
             className='warning'
-            data-alert={stillIn.length === 2 || undefined}
+            data-alert={isLastTwo || undefined}
             role='status'
           >
-            {stillIn.length === 2
+            {isLastTwo
               ? translate('rush.twoLeftRoom')
               : translate('rush.seatsIn', {
                   count: stillIn.length,
