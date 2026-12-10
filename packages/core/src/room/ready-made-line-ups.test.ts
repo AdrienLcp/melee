@@ -47,6 +47,7 @@ import {
   ROUND_COUNT_STEPS,
   roomSettingsFor
 } from './room-settings'
+import { dealtOrder } from './running-order'
 import { withSavedEvening } from './saved-evening'
 
 const leftEveryGameOn = ({
@@ -330,7 +331,7 @@ describe.each(LOCALES)('the best-of in %s', (locale) => {
     )
   })
 
-  it('[ready-made] draws every round, and ends when the first pawn reaches the end of forty cases', () => {
+  it('[ready-made] spaces its games as the grand mix does, and ends when the first pawn reaches the end of forty cases', () => {
     const settings = withReadyMadeRoom({
       lineUp: bestOf,
       settings: withSavedEvening({
@@ -341,7 +342,22 @@ describe.each(LOCALES)('the best-of in %s', (locale) => {
       })
     })
 
-    expect(settings.lineUpDeals).toEqual(bestOf.lineUp.map(() => 'chance'))
+    const order = dealtOrder({
+      deals: settings.lineUpDeals,
+      drawnAt: null,
+      lineUp: settings.lineUp,
+      order: [],
+      played: settings.lineUp.map(() => 0),
+      random: Math.random,
+      tours: [],
+      upcoming: 0
+    }).filter((row) => row !== null)
+    const games = order.map((at) => settings.lineUp[at]?.kind)
+
+    expect(order.toSorted((a, b) => a - b)).toEqual(
+      settings.lineUp.map((_entry, at) => at)
+    )
+    expect(games.some((game, at) => game === games[at + 1])).toBe(false)
     expect(settings.roundCount).toBeNull()
     expect(settings.board).toEqual({
       catchUp: true,

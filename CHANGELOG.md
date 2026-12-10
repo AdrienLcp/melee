@@ -8,6 +8,9 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Best-of plays in a planned order.** Its games are dealt as the
+  grand mix's are, each as far from its last round as the line-up allows, and
+  the panel lists them, rather than drawing every round at random.
 - `[Game]` **The panel's _Exporter_ carries the table's evening alone.** The
   file holds the evening the room is on, under its name; it no longer
   bundles every kept evening and the lines written ahead. _Importer_ still

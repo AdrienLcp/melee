@@ -335,9 +335,9 @@ const LEFT_OUT_OF_THE_BEST_OF = new Set<ShelvedGame>([
 ])
 
 /**
- * The grand mix short of the games that need showing, every entry drawn at
- * random (`chance`) and the evening ended by the first pawn home rather than a
- * round count: a replay draws a new evening rather than the same one again.
+ * The grand mix short of the games that need showing, in an order dealt as the
+ * grand mix's is — each game as far from its last round as the entries allow —
+ * and the evening ended by the first pawn home rather than a round count.
  */
 const bestOfLineUp = (locale: Locale): ReadyMadeLineUp => {
   const lineUp = grandMixFor(locale).filter(
@@ -347,7 +347,7 @@ const bestOfLineUp = (locale: Locale): ReadyMadeLineUp => {
   return {
     id: 'bestOf',
     lineUp,
-    lineUpDeals: lineUp.map(() => 'chance'),
+    lineUpDeals: [],
     modes: { quiz: DEFAULT_MODE_SETTINGS.staked },
     room: { board: DEFAULT_TRACK_SETTINGS },
     roundCount: null,
