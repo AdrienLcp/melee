@@ -3230,8 +3230,7 @@ const PORTUGUESE = defineDictionary({
     hint: 'Um toque abre uma mesa já preparada, com os jogos de seguida.',
     lineUps: {
       bestOf: {
-        caption:
-          'Quase todos os jogos, tirados à sorte: ganha quem chegar primeiro à casa 40.',
+        caption: 'Quase todos os jogos: ganha quem chegar primeiro à casa 40.',
         name: 'Best-of'
       },
       family: {

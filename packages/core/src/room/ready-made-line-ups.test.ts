@@ -321,7 +321,13 @@ describe.each(LOCALES)('the best-of in %s', (locale) => {
   }
 
   it('[ready-made] plays the grand mix but the games that need showing', () => {
-    const left = new Set(['innerclock', 'pairsbrawl', 'puzzles', 'rush'])
+    const left = new Set([
+      'innerclock',
+      'pairsbrawl',
+      'petitbac',
+      'puzzles',
+      'rush'
+    ])
 
     expect(bestOf.lineUp).toEqual(
       grandMix.lineUp.filter((entry) => !left.has(gameOfEntry(entry)))

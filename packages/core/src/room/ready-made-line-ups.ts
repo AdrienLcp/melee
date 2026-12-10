@@ -325,11 +325,13 @@ const grandMixFor = (locale: Locale): SavedEntry[] => {
 
 /**
  * The games the best-of leaves out: the ones a table has to be shown before it
- * plays them, and the count in silence, which a late, loud table sits through.
+ * plays them, the count in silence, which a late, loud table sits through, and
+ * Petit Bac, whose minute of writing and vote stall a quick evening.
  */
 const LEFT_OUT_OF_THE_BEST_OF = new Set<ShelvedGame>([
   'innerclock',
   'pairsbrawl',
+  'petitbac',
   'puzzles',
   'rush'
 ])

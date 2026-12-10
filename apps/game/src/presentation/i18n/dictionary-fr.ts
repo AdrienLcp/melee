@@ -2896,8 +2896,7 @@ export const FR_DICTIONARY = defineDictionary({
     hint: 'Un appui ouvre une table qui les enchaîne, déjà réglée.',
     lineUps: {
       bestOf: {
-        caption:
-          'Presque tous les jeux, tirés au hasard : le premier à la case 40 gagne.',
+        caption: 'Presque tous les jeux : le premier à la case 40 gagne.',
         name: 'Best-of'
       },
       family: {

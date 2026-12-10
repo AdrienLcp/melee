@@ -8,6 +8,8 @@ one part.
 
 ### Improvements
 
+- `[Shared]` **Best-of leaves Petit Bac out**, as it does the games that need
+  showing.
 - `[Shared]` **A table picks its order: _Équilibré_ or _Au hasard_.** The
   panel and the composer carry _Ordre_ above the planned games. _Équilibré_
   is the order dealt and dragged as before; _Au hasard_ draws every round

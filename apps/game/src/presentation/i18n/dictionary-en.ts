@@ -3029,7 +3029,7 @@ export const EN_DICTIONARY = defineDictionary({
     hint: 'One press opens a table that plays them in a row, already set.',
     lineUps: {
       bestOf: {
-        caption: 'Nearly every game, drawn at random: first to square 40 wins.',
+        caption: 'Nearly every game: first to square 40 wins.',
         name: 'Best-of'
       },
       family: {
