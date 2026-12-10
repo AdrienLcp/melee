@@ -78,6 +78,8 @@ export const SavedEveningsDoor: React.FC<SavedEveningsDoorProps> = ({
 }
 
 type SavedEveningsPageProps = {
+  /** The evening the table is on, as a file would carry it; `null` before a game is chosen. */
+  current: SavedEvening | null
   evenings: readonly SavedEvening[]
   isLive: boolean
   /** The kept evening this console last ran or kept, which a press saves the room over; `null` for none. */
@@ -97,9 +99,10 @@ type SavedEveningsPageProps = {
  * The evenings this host kept, each run again with one press while the table
  * is still in its lobby, and — once the room is on a game — the field that
  * keeps this one, replacing a kept evening of the same name — and the file
- * that carries them, with the host's own lines, to another machine.
+ * that carries the table's evening to another machine, or brings one in.
  */
 export const SavedEveningsPage: React.FC<SavedEveningsPageProps> = ({
+  current,
   evenings,
   isLive,
   loadedName,
@@ -219,7 +222,7 @@ export const SavedEveningsPage: React.FC<SavedEveningsPageProps> = ({
             </>
           )}
         </div>
-        <SavedEveningsTransfer evenings={evenings} onImport={onImport} />
+        <SavedEveningsTransfer current={current} onImport={onImport} />
       </section>
     </EveningPage>
   )

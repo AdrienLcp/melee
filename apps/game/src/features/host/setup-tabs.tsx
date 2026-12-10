@@ -130,8 +130,8 @@ export const GameTab: React.FC<SetupTabsProps> = ({
     box: list,
     shape: view.settings.game === null ? 'choosing' : 'planned'
   })
-  const keep = (name: string) => {
-    const evening = savedEveningOf({
+  const eveningOfTable = (name: string) =>
+    savedEveningOf({
       decks: decksKeptOver({
         evenings: saved.evenings,
         name,
@@ -140,6 +140,8 @@ export const GameTab: React.FC<SetupTabsProps> = ({
       name,
       settings: view.settings
     })
+  const keep = (name: string) => {
+    const evening = eveningOfTable(name)
 
     saved.save(evening)
     setLoadedName(evening.name)
@@ -218,6 +220,15 @@ export const GameTab: React.FC<SetupTabsProps> = ({
   if (page.kind === 'saved') {
     return (
       <SavedEveningsPage
+        current={
+          view.settings.game === null
+            ? null
+            : eveningOfTable(
+                view.settings.lineUpName ??
+                  loadedName ??
+                  translate('compose.name.placeholder')
+              )
+        }
         evenings={saved.evenings}
         isLive={isLive}
         loadedName={loadedName}

@@ -1814,7 +1814,6 @@ const PORTUGUESE = defineDictionary({
         'Ainda não há partidas guardadas. Dá um nome a esta para a repetir noutro dia.',
       endless: 'Sem fim',
       export: 'Exportar',
-      exportFileName: 'melee-partidas.json',
       forget: 'Esquecer {name}',
       heading: 'Partidas guardadas',
       import: 'Importar',
@@ -1848,9 +1847,7 @@ const PORTUGUESE = defineDictionary({
       save: 'Guardar',
       savedOver: '«{name}» está atualizada',
       saveOver: 'Guardar por cima',
-      saveOverNamed: 'Guardar por cima de «{name}»',
-      transferHint:
-        'As tuas partidas e as tuas frases cabem num ficheiro, para as recuperares noutro ecrã.'
+      saveOverNamed: 'Guardar por cima de «{name}»'
     },
     seat: {
       action: 'Ocupar um lugar',

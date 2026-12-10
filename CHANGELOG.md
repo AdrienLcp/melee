@@ -8,6 +8,10 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The panel's _Exporter_ carries the table's evening alone.** The
+  file holds the evening the room is on, under its name; it no longer
+  bundles every kept evening and the lines written ahead. _Importer_ still
+  reads the older files whole.
 - `[Game]` **Your own seat leads every list with no order.** The lobby's
   roster, a team's seats, the arrivals and Most likely's seats put the seat of
   the device first and leave the rest as they were; a ranking keeps its places

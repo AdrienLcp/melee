@@ -1701,7 +1701,6 @@ export const EN_DICTIONARY = defineDictionary({
         'No line-up saved yet. Name this one to run it again another time.',
       endless: 'No end',
       export: 'Export',
-      exportFileName: 'melee-line-ups.json',
       forget: 'Forget {name}',
       heading: 'Saved line-ups',
       import: 'Import',
@@ -1733,9 +1732,7 @@ export const EN_DICTIONARY = defineDictionary({
       save: 'Save it',
       savedOver: '“{name}” is up to date',
       saveOver: 'Save over it',
-      saveOverNamed: 'Save over “{name}”',
-      transferHint:
-        'Your line-ups and your lines fit in one file, to pick up on another machine.'
+      saveOverNamed: 'Save over “{name}”'
     },
     seat: {
       action: 'Take a seat',

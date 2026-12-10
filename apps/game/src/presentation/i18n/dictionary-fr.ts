@@ -1633,7 +1633,6 @@ export const FR_DICTIONARY = defineDictionary({
         'Aucune partie enregistrée pour l’instant. Donne un nom à celle-ci pour la relancer une autre fois.',
       endless: 'Sans fin',
       export: 'Exporter',
-      exportFileName: 'melee-parties.json',
       forget: 'Oublier {name}',
       heading: 'Parties enregistrées',
       import: 'Importer',
@@ -1665,9 +1664,7 @@ export const FR_DICTIONARY = defineDictionary({
       save: 'L’enregistrer',
       savedOver: '« {name} » est à jour',
       saveOver: 'Enregistrer par-dessus',
-      saveOverNamed: 'Enregistrer par-dessus « {name} »',
-      transferHint:
-        'Tes parties et tes défis tiennent dans un fichier, pour les retrouver sur une autre machine.'
+      saveOverNamed: 'Enregistrer par-dessus « {name} »'
     },
     seat: {
       action: 'Prendre place',

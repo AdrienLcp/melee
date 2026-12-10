@@ -11,7 +11,6 @@ import { ExportIcon, ImportIcon } from '@/presentation/components/icons'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { useHostImport } from './use-host-import'
-import { useOwnLines } from './use-own-lines'
 
 type ImportOutcome =
   | { evenings: number; lines: number; status: 'imported' }
@@ -19,24 +18,22 @@ type ImportOutcome =
   | { status: 'refused' }
 
 type SavedEveningsTransferProps = {
-  evenings: readonly SavedEvening[]
+  /** The evening the table is on, which the file carries; `null` before a game is chosen. */
+  current: SavedEvening | null
   /** Folds the evenings a file carried in among the kept ones. */
   onImport: (evenings: readonly SavedEvening[]) => void
 }
 
 /**
- * Carries what this host spent effort on — the kept line-ups and the lines
- * they wrote ahead — to another machine as one file, and folds such a file in
- * here without losing anything already kept.
+ * Carries the evening on the table to another machine as a file, and folds
+ * such a file in here — any host export, older ones holding every kept
+ * evening and lines written ahead included — without losing anything kept.
  */
 export const SavedEveningsTransfer: React.FC<SavedEveningsTransferProps> = ({
-  evenings,
+  current,
   onImport
 }) => {
   const translate = useTranslate()
-  const challengeLines = useOwnLines('challenge')
-  const mostlikelyLines = useOwnLines('mostlikely')
-  const thinkalikeLines = useOwnLines('thinkalike')
   const [outcome, setOutcome] = useState<ImportOutcome>({ status: 'idle' })
 
   const readImport = useHostImport(onImport)
@@ -57,23 +54,21 @@ export const SavedEveningsTransfer: React.FC<SavedEveningsTransferProps> = ({
 
   return (
     <div className='transfer'>
-      <p className='hint'>{translate('host.saved.transferHint')}</p>
       <div className='presses'>
         <Button
-          isDisabled={
-            evenings.length === 0 &&
-            challengeLines.length === 0 &&
-            mostlikelyLines.length === 0 &&
-            thinkalikeLines.length === 0
-          }
+          isDisabled={current === null}
           onPress={() => {
+            if (current === null) {
+              return
+            }
+
             saveTextFile({
-              name: translate('host.saved.exportFileName'),
+              name: `${current.name}.json`,
               text: hostExportText({
-                challengeLines,
-                mostlikelyLines,
-                savedEvenings: evenings,
-                thinkalikeLines
+                challengeLines: [],
+                mostlikelyLines: [],
+                savedEvenings: [current],
+                thinkalikeLines: []
               })
             })
           }}
