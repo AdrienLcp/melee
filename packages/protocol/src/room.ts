@@ -480,6 +480,18 @@ export const roomSettingsSchema = z.object({
    */
   repeatsRunningOrder: z.boolean().default(false),
   /**
+   * Whether every round is drawn as it comes rather than read off a planned
+   * order: the table's random order. Each round is drawn among the
+   * entries as the rounds past the rows are (`lineUpDeals` set aside), every
+   * game played before any comes back and never the same one twice in a row;
+   * an entry whose content the host brings keeps its planned row, being drawn
+   * never.
+   *
+   * Off by default, and defaulted, so a stored setup from before it plays the
+   * planned order, as every evening did.
+   */
+  drawsEveryRound: z.boolean().default(false),
+  /**
    * How many rounds the game runs for, or `null` for "until the host ends it".
    *
    * A fixed count is the blind test's shape — a playlist runs out — and it is
@@ -573,6 +585,7 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   mode: DEFAULT_MODE_SETTINGS.typed,
   paysForSpeed: true,
   repeatsRunningOrder: false,
+  drawsEveryRound: false,
   roundCount: 10,
   runningOrder: [],
   soundtrack: 'mix',

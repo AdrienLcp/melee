@@ -9,6 +9,7 @@ import {
 } from '@melee/protocol/room'
 
 import { offersAnswerMode } from './game-modes'
+import { orderDealsOf } from './line-up-deals'
 import {
   comingRounds,
   dealtOrder,
@@ -637,5 +638,57 @@ describe('orderWithEntryNext', () => {
     expect(
       orderWithEntryNext({ at: 3, order: [0, 1, 2, null], upcoming: 1 })
     ).toEqual([0, 3, 2, 1])
+  })
+})
+
+describe('a table drawing every round', () => {
+  const settings = {
+    ...DEFAULT_ROOM_SETTINGS,
+    drawsEveryRound: true,
+    lineUp,
+    lineUpDeals: ['row', 'row', 'row', 'row'] satisfies LineUpDeal[]
+  }
+
+  it('[order] plans a row for the games the host brings alone, whatever the deals said', () => {
+    const order = dealtOrder({
+      deals: orderDealsOf(settings),
+      drawnAt: null,
+      lineUp,
+      order: [],
+      played: [0, 0, 0, 0],
+      random: () => 0.5,
+      tours: [],
+      upcoming: 0
+    })
+
+    expect(order.toSorted()).toEqual([1, 3])
+  })
+
+  it('[order] draws each round past them among the games serving their own, never the same twice in a row', () => {
+    const drawn = ROLLS.map((roll) =>
+      scheduledEntryAt({
+        deals: orderDealsOf(settings),
+        lastAt: 0,
+        lineUp,
+        order: [1, 3, 0],
+        played: [1, 1, 0, 1],
+        random: () => roll,
+        repeatsOrder: false,
+        roundAt: 3,
+        roundsLeft: null,
+        tours: []
+      })
+    )
+
+    expect(new Set(drawn)).toEqual(new Set([2]))
+  })
+
+  it('[order] reads the planned order again once it is off', () => {
+    expect(orderDealsOf({ ...settings, drawsEveryRound: false })).toEqual([
+      'row',
+      'row',
+      'row',
+      'row'
+    ])
   })
 })

@@ -10,7 +10,7 @@ import {
 } from '@melee/core/board/pawn-piece'
 import { randomUnit } from '@melee/core/helpers/random'
 import { decksFollowingLineUp } from '@melee/core/room/evening-decks'
-import { dealsOf } from '@melee/core/room/line-up-deals'
+import { dealsOf, orderDealsOf } from '@melee/core/room/line-up-deals'
 import { playedPerEntry } from '@melee/core/room/next-game'
 import { isRoundInPlay } from '@melee/core/room/room-phase'
 import { dealtOrder } from '@melee/core/room/running-order'
@@ -484,7 +484,11 @@ export const updateSettings = (
     lineUpDeals: dealsOf({ deals: lineUpDeals, lineUp }),
     lineUpName: lineUpNameKept({ held: room.settings, sent: settings }),
     runningOrder: dealtOrder({
-      deals: lineUpDeals,
+      deals: orderDealsOf({
+        drawsEveryRound: settings.drawsEveryRound,
+        lineUp,
+        lineUpDeals
+      }),
       drawnAt: isNextSettled ? lineUpAt : null,
       lineUp,
       order: runningOrder,

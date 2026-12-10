@@ -1531,8 +1531,13 @@ const PORTUGUESE = defineDictionary({
       later: 'Mais tarde',
       next: 'O que falta',
       once: 'Joga-se uma vez',
+      order: {
+        balanced: 'Equilibrada',
+        label: 'Ordem',
+        random: 'Ao acaso'
+      },
       pastThePlan: {
-        draw: 'Ao acaso',
+        draw: 'Sorteio',
         label: 'Depois',
         repeat: 'Do início'
       },

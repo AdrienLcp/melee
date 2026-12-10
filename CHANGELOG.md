@@ -8,6 +8,12 @@ one part.
 
 ### Improvements
 
+- `[Shared]` **A table picks its order: _Équilibré_ or _Au hasard_.** The
+  panel and the composer carry _Ordre_ above the planned games. _Équilibré_
+  is the order dealt and dragged as before; _Au hasard_ draws every round
+  among the games serving their own content, a game the host brings keeping
+  its row (`drawsEveryRound`). _Ensuite_'s draw past the rows is now called
+  _Tirage_, so the two no longer share a word.
 - `[Game]` **Best-of plays in a planned order.** Its games are dealt as the
   grand mix's are, each as far from its last round as the line-up allows, and
   the panel lists them, rather than drawing every round at random.

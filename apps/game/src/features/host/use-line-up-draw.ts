@@ -6,6 +6,7 @@ import {
   type HostPreferences,
   rememberedSetupFor
 } from '@melee/core/room/host-preferences'
+import { orderDealsOf } from '@melee/core/room/line-up-deals'
 import { movedToEntry } from '@melee/core/room/room-settings'
 import { scheduledEntryAt } from '@melee/core/room/running-order'
 
@@ -66,7 +67,7 @@ export const useLineUpDraw = ({
     }
 
     const drawn = scheduledEntryAt({
-      deals: settings.lineUpDeals,
+      deals: orderDealsOf(settings),
       lastAt: round.lineUpAt,
       lineUp: settings.lineUp,
       order: settings.runningOrder,

@@ -1390,8 +1390,13 @@ export const FR_DICTIONARY = defineDictionary({
       later: 'Plus tard',
       next: 'La suite',
       once: 'Se joue une fois',
+      order: {
+        balanced: 'Équilibré',
+        label: 'Ordre',
+        random: 'Au hasard'
+      },
       pastThePlan: {
-        draw: 'Au hasard',
+        draw: 'Tirage',
         label: 'Ensuite',
         repeat: 'On recommence'
       },

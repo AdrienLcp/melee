@@ -21,6 +21,20 @@ export const dealsOf = ({
   lineUp: readonly GameSettings[]
 }): LineUpDeal[] => lineUp.map((entry, at) => deals[at] ?? defaultDealOf(entry))
 
+/**
+ * How the order deals each entry: the host's deals, or — on a table drawing
+ * every round — the draw for every entry that may sit in it, the ones whose
+ * content the host brings keeping their row.
+ */
+export const orderDealsOf = (
+  settings: Pick<RoomSettings, 'drawsEveryRound' | 'lineUp' | 'lineUpDeals'>
+): LineUpDeal[] =>
+  settings.drawsEveryRound
+    ? settings.lineUp.map((entry) =>
+        defaultDealOf(entry) === 'row' ? 'row' : 'chance'
+      )
+    : dealsOf({ deals: settings.lineUpDeals, lineUp: settings.lineUp })
+
 /** Whether an entry dealt `deal` is owed a planned row. */
 export const isDealtARow = (deal: LineUpDeal | undefined): boolean =>
   deal !== 'chance'

@@ -6,7 +6,12 @@ import {
 } from '@melee/protocol/room'
 
 import { openingModeOf } from './game-modes'
-import { dealsOf, isDealtARow, isInTheDraw } from './line-up-deals'
+import {
+  dealsOf,
+  isDealtARow,
+  isInTheDraw,
+  orderDealsOf
+} from './line-up-deals'
 import { setModeOf } from './line-up-modes'
 import { rowsWithinTours } from './line-up-tours'
 import { isPlayedOut, nextEntryAt } from './next-game'
@@ -31,10 +36,13 @@ export const canRepeatTheOrder = ({
 
 /** Whether the rounds past the order's last row play it again rather than being drawn. */
 export const repeatsTheOrder = (
-  settings: Pick<RoomSettings, 'lineUp' | 'lineUpDeals' | 'repeatsRunningOrder'>
+  settings: Pick<
+    RoomSettings,
+    'drawsEveryRound' | 'lineUp' | 'lineUpDeals' | 'repeatsRunningOrder'
+  >
 ): boolean =>
   settings.repeatsRunningOrder &&
-  canRepeatTheOrder({ deals: settings.lineUpDeals, lineUp: settings.lineUp })
+  canRepeatTheOrder({ deals: orderDealsOf(settings), lineUp: settings.lineUp })
 
 /**
  * Which entry the round at `roundAt` is on: its row, or the next row the
@@ -150,7 +158,7 @@ export const withNextEntryDealt = ({
   }
 
   const drawn = scheduledEntryAt({
-    deals: settings.lineUpDeals,
+    deals: orderDealsOf(settings),
     lastAt,
     lineUp,
     order: runningOrder,

@@ -11,6 +11,7 @@ import {
 
 import { MAX_PLAYERS_PER_ROOM } from '@melee/protocol/room'
 
+import { orderDealsOf } from '@melee/core/room/line-up-deals'
 import { toursOf } from '@melee/core/room/line-up-tours'
 import {
   gameOfEntry,
@@ -420,9 +421,13 @@ export const ComposeEveningPage: React.FC = () => {
               label={translate('compose.table')}
               summary={[
                 summary.table,
-                isRepeated
-                  ? translate('host.evening.pastThePlan.repeat')
-                  : translate('host.evening.pastThePlan.draw')
+                translate(
+                  settings.drawsEveryRound
+                    ? 'host.evening.order.random'
+                    : isRepeated
+                      ? 'host.evening.pastThePlan.repeat'
+                      : 'host.evening.pastThePlan.draw'
+                )
               ].join(' · ')}
             >
               <div className='table-fields'>
@@ -440,10 +445,31 @@ export const ComposeEveningPage: React.FC = () => {
                   settings={settings}
                 />
                 <SegmentedControl
+                  className='order-choice'
+                  label={translate('host.evening.order.label')}
+                  onChange={(value) => {
+                    composition.setTable({
+                      ...settings,
+                      drawsEveryRound: value === 'random'
+                    })
+                  }}
+                  options={[
+                    {
+                      label: translate('host.evening.order.balanced'),
+                      value: 'balanced'
+                    },
+                    {
+                      label: translate('host.evening.order.random'),
+                      value: 'random'
+                    }
+                  ]}
+                  value={settings.drawsEveryRound ? 'random' : 'balanced'}
+                />
+                <SegmentedControl
                   isDisabled={
                     cards.length > 1 &&
                     !canRepeatTheOrder({
-                      deals: settings.lineUpDeals,
+                      deals: orderDealsOf(settings),
                       lineUp: settings.lineUp
                     })
                   }

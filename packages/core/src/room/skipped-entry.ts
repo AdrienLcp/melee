@@ -3,7 +3,7 @@ import type { Locale } from '@melee/protocol/locale'
 import type { RoomSettings } from '@melee/protocol/room'
 
 import { capabilitiesOf } from './game-capabilities'
-import { dealsOf } from './line-up-deals'
+import { dealsOf, orderDealsOf } from './line-up-deals'
 import { modesOf } from './line-up-modes'
 import { toursOf } from './line-up-tours'
 import { isPlayedOut } from './next-game'
@@ -156,7 +156,11 @@ export const withEntrySkipped = ({
     order: settings.runningOrder
   })
   const drawn = scheduledEntryAt({
-    deals: lineUpDeals,
+    deals: orderDealsOf({
+      drawsEveryRound: settings.drawsEveryRound,
+      lineUp: rest,
+      lineUpDeals
+    }),
     lastAt: shiftedLastAt,
     lineUp: rest,
     order: runningOrder,

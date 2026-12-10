@@ -28,7 +28,11 @@ import {
   rememberedSetupFor
 } from '@melee/core/room/host-preferences'
 import { withEntryDuplicated, withoutEntry } from '@melee/core/room/line-up'
-import { dealsOf, isInTheDraw } from '@melee/core/room/line-up-deals'
+import {
+  dealsOf,
+  isInTheDraw,
+  orderDealsOf
+} from '@melee/core/room/line-up-deals'
 import { isRoundInPlay } from '@melee/core/room/room-phase'
 import { ROUND_COUNT_STEPS } from '@melee/core/room/room-settings'
 import {
@@ -272,6 +276,12 @@ export const EveningRounds: React.FC<EveningRoundsProps> = ({
         firstNumber={(coming[0]?.roundAt ?? upcoming) + 1}
         isEveningOver={isEveningOver}
         view={view}
+      />
+      <EveningOrder
+        isLive={isLive}
+        isOpen={isOrdered && !isEveningOver}
+        onSettingsChange={change}
+        settings={view.settings}
       />
       <div
         className='undo-fold'
@@ -825,7 +835,7 @@ const PastThePlan: React.FC<{
   return (
     <div className='past-the-plan' data-repeated={isRepeated || undefined}>
       {canRepeatTheOrder({
-        deals: settings.lineUpDeals,
+        deals: orderDealsOf(settings),
         lineUp: settings.lineUp
       }) && (
         <SegmentedControl
@@ -909,6 +919,50 @@ const DrawnRounds: React.FC<{
  * they agree and lifting none once two differ. Folded away while fewer than
  * two games take a level: one game's level is set on its own page.
  */
+/**
+ * Whether the evening plays the order dealt and dragged in the list, or draws
+ * every round as it comes; folded away while the line-up holds one game.
+ */
+export const EveningOrder: React.FC<{
+  isLive: boolean
+  isOpen: boolean
+  onSettingsChange: (settings: RoomSettings) => void
+  settings: RoomSettings
+}> = ({ isLive, isOpen, onSettingsChange, settings }) => {
+  const translate = useTranslate()
+
+  return (
+    <div
+      className='evening-order'
+      data-open={isOpen || undefined}
+      inert={!isOpen}
+    >
+      <SegmentedControl
+        className='choice'
+        isDisabled={!isLive}
+        label={translate('host.evening.order.label')}
+        onChange={(value) => {
+          onSettingsChange({
+            ...settings,
+            drawsEveryRound: value === 'random'
+          })
+        }}
+        options={[
+          {
+            label: translate('host.evening.order.balanced'),
+            value: 'balanced'
+          },
+          {
+            label: translate('host.evening.order.random'),
+            value: 'random'
+          }
+        ]}
+        value={settings.drawsEveryRound ? 'random' : 'balanced'}
+      />
+    </div>
+  )
+}
+
 const EveningLevel: React.FC<{
   /** Folds the level away once the last round is played. */
   isEveningOver: boolean

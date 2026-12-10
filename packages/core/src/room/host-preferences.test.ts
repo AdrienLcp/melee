@@ -51,6 +51,7 @@ describe('rememberSettings', () => {
     expect(remembered.room).toEqual({
       board: { kind: 'points' },
       countdownMs: 10_000,
+      drawsEveryRound: false,
       endsAtFinish: true,
       hostOpensNextRound: false,
       isFamilyFriendly: true,
@@ -246,6 +247,7 @@ describe('rememberedSetupFor', () => {
       room: {
         board: { kind: 'points' },
         countdownMs: 3_000,
+        drawsEveryRound: false,
         endsAtFinish: true,
         hostOpensNextRound: false,
         isFamilyFriendly: true,
