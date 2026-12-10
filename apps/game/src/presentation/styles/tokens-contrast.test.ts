@@ -27,6 +27,7 @@ const PHASE_MARKS = [
 
 /** The phase inks a running clock or the reveal's hold drains in: playing, buzzed or marking, revealed. */
 const PARTY_FILLS = [
+  '--party-best-of',
   '--party-grand-mix',
   '--party-international',
   '--party-family',

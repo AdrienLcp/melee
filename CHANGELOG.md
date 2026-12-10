@@ -27,6 +27,9 @@ one part.
   ready-made evening plays the free-for-all's games but La ruée, Paires,
   Casse-tête and Inner clock, every round drawn at random, on a forty-case
   board that the first pawn home ends; a replay draws a new evening.
+- `[Game]` **The ready-made evenings are laid as a bento.** Best-of leads as
+  a large square, the free-for-all a wide band beside it and the others small
+  under them, so no one evening stands alone over the rest.
 - `[Shared]` **The console tells its screens apart.** Each screen in the
   sound strip is drawn as the rectangle it is, a television beside a phone held
   upright, and a press beside the title makes every wall show its own number

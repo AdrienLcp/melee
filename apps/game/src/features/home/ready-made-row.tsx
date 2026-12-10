@@ -23,9 +23,9 @@ const pictureOf = (lineUp: ReadyMadeLineUp): React.ReactNode =>
   )
 
 /**
- * The line-ups the app ships, each a lid in its own colour: the first set
- * apart and wide, the others in a rack under it. One press opens a table that
- * plays them in a row, already set.
+ * The line-ups the app ships, each a lid in its own colour, laid as a bento:
+ * the first a large square, the second a wide band beside it, the others small
+ * under them. One press opens a table that plays them in a row, already set.
  */
 export const ReadyMadeRow: React.FC = () => {
   const translate = useTranslate()
@@ -57,11 +57,14 @@ export const ReadyMadeRow: React.FC = () => {
         </p>
       </div>
       <ul aria-labelledby='ready-made-title' className='rack'>
-        {featured !== undefined && (
-          <li className='featured'>{lidOf(featured, true)}</li>
-        )}
+        {featured !== undefined && <li>{lidOf(featured, true)}</li>}
         {others.map((lineUp) => (
-          <li key={lineUp.id}>{lidOf(lineUp, false)}</li>
+          <li
+            className={lineUp.id === 'trial' ? 'trial' : undefined}
+            key={lineUp.id}
+          >
+            {lidOf(lineUp, false)}
+          </li>
         ))}
       </ul>
     </section>

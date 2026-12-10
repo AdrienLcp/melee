@@ -54,6 +54,7 @@ colors:
   pawn-10: "oklch(50% 0.085 55)"
   pawn-11: "oklch(54% 0.22 345)"
   pawn-12: "oklch(80% 0.09 235)"
+  party-best-of: "oklch(80% 0.14 22)"
   party-grand-mix: "oklch(86% 0.15 88)"
   party-international: "oklch(82% 0.1 300)"
   party-first-game: "oklch(85% 0.11 160)"
@@ -276,7 +277,8 @@ A cool printed board under warm, saturated die-cut inks, every value one
   heads, and the thirteenth seat is the first square one. A team's pawn always
   wears the round head. A pawn's colour is never a ground text is printed on.
 
-- **Party lids** (`--party-grand-mix` saffron, `--party-international`
+- **Party lids** (`--party-best-of` coral, `--party-grand-mix` saffron,
+  `--party-international`
   lavender, `--party-first-game` mint,
   `--party-music` pink, `--party-general-knowledge` sky, `--party-quick`
   peach, all printed in `--party-ink`): each ready-made line-up's lid on the
@@ -1154,17 +1156,23 @@ under every answer mode a verdict is owed in.
     on it in `--party-ink` — its name in `party-name`, a caption-strong
     caption, and an _Open →_ pill in the ink with the fill as its text, at
     the lid's foot; the opening lid fades the pill's arrow into the spinner,
-    and the others sit back as tickets do. The first, the grand mix, is
-    **featured**, alone on a row: its name in `party-feature-name` at
-    `clamp(--text-3xl, 9cqi, 6.5rem)`, and a **crowd of pawns** beside the
-    words from a 48rem row and under them before — thirteen of the product's
+    and the others sit back as tickets do. They are laid as a **bento**, so
+    no one evening stands alone over the rest: from a 47.5rem row four
+    columns, the first lid — the best-of — a square two wide and two tall,
+    the second — the grand mix — a band two wide beside it, the others one
+    cell each under them and the trial lid a band of its own; two columns
+    from 31.25rem with the first two across both, one under that. The first
+    is **featured**: its name in `party-feature-name` at
+    `clamp(--text-3xl, 9cqi, 6.5rem)` of its own width, over its caption and
+    pill, its motif grown to 62% of the lid in its corner — a star. The grand
+    mix carries a **crowd of pawns** in the corner a motif takes, under the
+    words, at most 55% of the lid — thirteen of the product's
     own pawns (`PawnShape`), one per game it plays in that game's spine,
     wearing the three heads in turn, the tallest in front, each drawn first
     in the lid's colour with a 2.4-unit stroke so one in front parts from
     the one behind without cutting its own head from its body. A few hop
-    0.375 to 0.625rem when the lid is hovered. The four others sit in a
-    rack, `auto-fill` at 15rem down to one column and four across from a
-    64rem row, each 12rem tall (9rem under 30rem) with a large tone-on-tone
+    0.375 to 0.625rem when the lid is hovered. The others are each 12rem tall
+    (9rem under 30rem), with a large tone-on-tone
     **motif** (`PartyMotif`) cropped by its corner at 16% of the ink — a die
     for a first game, a record for music, a question mark for general
     knowledge, a bolt for the quick one — which tilts a little on hover.
@@ -2223,7 +2231,7 @@ verdict, the standings — may take its time.
   after the other as it opens (`piece.shelved`, keyframe `piece-shelve`):
   each slides 1.25rem in from its row's start with a fade on `slow`, the
   first a `fast` in and each next one `fast` × 0.3 later. The shelf staggers
-  ten, the tickets six — the folded row — and the ready-made lids four, the
+  ten, the tickets six — the folded row — and the ready-made lids eight, the
   featured one first; the rest land together, so a piece off screen never
   holds back one on it.
 - **Countdown** — each second struck onto the token (`countdown-strike`,

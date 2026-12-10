@@ -10,9 +10,10 @@
     grid-template-columns: minmax(0, 1fr)
     min-width: 0
 
-    // One lid wide over the rest, then a cascade that never strands a lid on
-    // a row of its own: one column on a phone, three pairs once two fit, and
-    // two rows of three once three fit.
+    // A bento: the first lid a square two wide and two tall, the second a
+    // band two wide beside it, the rest one cell each under them, the trial
+    // lid a band of its own. A phone stacks them; two columns once two fit,
+    // the first two across both.
     .rack
       display: grid
       gap: var(--space-m)
@@ -22,22 +23,31 @@
       padding: 0
 
       > li
-        --lid-order: 7
+        --lid-order: 8
 
-        @include piece.shelved(var(--lid-order), 7)
+        @include piece.shelved(var(--lid-order), 8)
 
+        container: lid / inline-size
         display: grid
         min-width: 0
 
-        @for $order from 0 through 6
+        @for $order from 0 through 7
           &:nth-child(#{$order + 1})
             --lid-order: #{$order}
-
-      > .featured
-        grid-column: 1 / -1
 
       @container ready-made (width >= 31.25rem)
         grid-template-columns: repeat(2, minmax(0, 1fr))
 
+        > :nth-child(-n + 2),
+        > .trial
+          grid-column: 1 / -1
+
       @container ready-made (width >= 47.5rem)
-        grid-template-columns: repeat(3, minmax(0, 1fr))
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+
+        > :first-child
+          grid-column: span 2
+          grid-row: span 2
+
+        > :nth-child(2)
+          grid-column: span 2

@@ -51,8 +51,8 @@ import type { SavedEntry, SavedEvening } from './saved-evening'
 import { hasGamesOnTrial, isOpenableGame } from './trial-games'
 
 export const readyMadeLineUpIds = [
-  'grandMix',
   'bestOf',
+  'grandMix',
   'international',
   'firstGame',
   'family',
@@ -500,6 +500,7 @@ const familyFor = (locale: Locale): SavedEntry[] => {
 export const readyMadeLineUpsFor = (
   locale: Locale
 ): readonly ReadyMadeLineUp[] => [
+  bestOfLineUp(locale),
   {
     id: 'grandMix',
     lineUp: grandMixFor(locale),
@@ -508,7 +509,6 @@ export const readyMadeLineUpsFor = (
     roundCount: 20,
     runningOrder: []
   },
-  bestOfLineUp(locale),
   {
     id: 'international',
     lineUp: internationalFor(locale),

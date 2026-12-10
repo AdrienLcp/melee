@@ -130,11 +130,19 @@
         height: 7.5rem
         width: 7.5rem
 
-    // The featured lid: its name set large, the crowd standing on its foot
-    // under the words, and beside them once the row is wide enough.
+    // The crowd stands in the corner a motif takes, under the words.
+    &:not([data-featured]) .pawn-crowd
+      inset-block-end: var(--space-s)
+      inset-inline-end: var(--space-s)
+      position: absolute
+      width: min(55%, 16rem)
+      z-index: -1
+
+    // The featured lid: its name set large over its caption, its motif grown
+    // with the square it fills.
     &[data-featured]
       align-content: start
-      padding: var(--space-l) var(--space-l) 0
+      padding: var(--space-l)
 
       .words
         gap: var(--space-s)
@@ -153,10 +161,8 @@
         font-size: var(--text-s)
         max-width: var(--measure-hint)
 
-      @container ready-made (width >= 48rem)
-        align-items: end
-        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr)
-        padding: var(--space-xl) var(--space-xl) 0
-
-        .words
-          padding-block-end: var(--space-xl)
+      .party-motif
+        height: 62cqi
+        inset-block-end: -8cqi
+        inset-inline-end: -6cqi
+        width: 62cqi
