@@ -8,6 +8,10 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Skeletons breathe instead of shining.** A sheen crossed each
+  block at a speed its width set, so the lobby's QR and the presses under it
+  seemed to slide sideways while a table opened; every bone now breathes its
+  tint in place.
 - `[Shared]` **Best-of leaves Petit Bac out**, as it does the games that need
   showing.
 - `[Shared]` **A table picks its order: _Équilibré_ or _Au hasard_.** The

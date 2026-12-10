@@ -1774,8 +1774,10 @@ draws no invitation from the address bar, because one was only right for a
 lobby without teams — a reload mid-round, or a wall whose table sits down in
 teams, flashed it before the real stage swapped in. Until the first snapshot
 it is the lobby's skeleton instead (`ConsoleSkeleton`): the code, the QR and
-the links as bones of `--socket` with a sheen crossing them (`_skeleton.sass`
-over `@adrienlcp/styles/skeleton`, still under reduced motion), the empty sockets of the roster,
+the links as bones of `--socket` breathing toward its line (`_skeleton.sass`
+over `@adrienlcp/styles/skeleton`, still under reduced motion) — never the
+brick's sheen, which crosses each bone at a speed its width sets, so the QR
+and the presses under it read as sliding sideways — the empty sockets of the roster,
 and the words a lobby always shows. `/host/new` lays it down while the room
 is asked for, the console takes it over without laying it down again, and
 the first stage lands whole under a still copy of it fading off
@@ -1799,7 +1801,7 @@ had. It says _Chargement…_ in muted words after a beat — written into the
 shell itself, so they stand before the bundle runs, in the language the shell
 is served in — and the page's own skeleton takes its place through the view
 transition once the words have left. The map waits
-under a sheen crossing its sea, and the admin's lists, stats and report
+under its sea breathing, and the admin's lists, stats and report
 detail under rows and sheets of their own classes (`admin-skeleton.tsx`). A
 skeleton replaced in place fades off a still copy as it unmounts
 (`useFadesOffWhenReplaced`); one drawn where the screen already stands waits a

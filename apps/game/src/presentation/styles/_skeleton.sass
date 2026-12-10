@@ -3,17 +3,30 @@
 @use '@adrienlcp/styles/skeleton'
 
 /// A block standing in for a piece the screen has not received yet: the
-/// brick's bone, tinted as the socket a piece sits in when it is absent, its
-/// sheen drawn from the socket's line. Declared on the element, so a card that
-/// redeclares `--socket` tints its own bones. Asks nothing but a size.
+/// brick's bone, tinted as the socket a piece sits in when it is absent,
+/// breathing toward the socket's line rather than swept by the brick's sheen.
+/// A sheen crosses each bone at a speed its own width sets, so bones stacked
+/// on one screen read as sliding sideways. Declared on the element, so a card
+/// that redeclares `--socket` tints its own bones. Asks nothing but a size.
+/// Under reduced motion it rests on the socket's tint.
 @mixin bone($radius: var(--radius-s))
   --bone: var(--socket)
-  --bone-sheen: color-mix(in oklab, var(--socket-line) 45%, transparent)
 
   @include skeleton.bone($radius)
+  animation: bone-breathe calc(var(--transition-slow) * 3) ease-in-out infinite alternate
+  background-image: none
   box-shadow: var(--shadow-recess-shallow)
+
+  @if not $_breathe-written
+    $_breathe-written: true !global
+    @at-root (without: all)
+      @keyframes bone-breathe
+        from
+          background-color: color-mix(in oklab, var(--socket-line) 30%, var(--socket))
 
 /// A skeleton drawn where the screen already stands, which a wait settled
 /// inside a beat never shows: it fades in once `--transition-base` is over.
 @mixin waits-a-beat
   @include skeleton.after-a-beat
+
+$_breathe-written: false
