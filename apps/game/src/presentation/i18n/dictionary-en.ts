@@ -875,6 +875,37 @@ export const EN_DICTIONARY = defineDictionary({
     tagline: 'Played at the table, counted in the standings.',
     untitled: 'A challenge at the table'
   },
+  compose: {
+    addGame: 'Add a game',
+    entry: {
+      drag: 'Move {name}',
+      fewerTours: 'One round fewer',
+      moreTours: 'One round more',
+      remove: 'Remove',
+      tours: 'Number of rounds',
+      variant: 'Variant'
+    },
+    lid: {
+      caption: 'Compose',
+      name: 'Your line-up'
+    },
+    name: {
+      label: 'Line-up name',
+      placeholder: 'My line-up'
+    },
+    or: 'or',
+    order: 'Games, in order',
+    play: 'Play',
+    save: 'Save',
+    saved: 'Saved',
+    shelf: {
+      done: 'OK',
+      title: 'Add'
+    },
+    startFrom: 'Start from',
+    table: 'Table',
+    templateName: '{name}, my way'
+  },
   connection: {
     closed: 'Reconnecting',
     connecting: 'Connecting',

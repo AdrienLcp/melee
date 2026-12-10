@@ -840,6 +840,37 @@ export const FR_DICTIONARY = defineDictionary({
     tagline: 'Joué à table, compté au classement.',
     untitled: 'Défi à table'
   },
+  compose: {
+    addGame: 'Ajouter un jeu',
+    entry: {
+      drag: 'Déplacer {name}',
+      fewerTours: 'Un tour de moins',
+      moreTours: 'Un tour de plus',
+      remove: 'Retirer',
+      tours: 'Nombre de tours',
+      variant: 'Variante'
+    },
+    lid: {
+      caption: 'Composer',
+      name: 'Ta partie'
+    },
+    name: {
+      label: 'Nom de la partie',
+      placeholder: 'Ma partie'
+    },
+    or: 'ou',
+    order: 'Jeux, dans l’ordre',
+    play: 'Jouer',
+    save: 'Enregistrer',
+    saved: 'Enregistrée',
+    shelf: {
+      done: 'OK',
+      title: 'Ajouter'
+    },
+    startFrom: 'Partir de',
+    table: 'Table',
+    templateName: '{name} à ma façon'
+  },
   connection: {
     closed: 'Reconnexion…',
     connecting: 'Connexion…',

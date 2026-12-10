@@ -943,6 +943,37 @@ const PORTUGUESE = defineDictionary({
     tagline: 'Joga-se à mesa, conta para a classificação.',
     untitled: 'Um desafio à mesa'
   },
+  compose: {
+    addGame: 'Adicionar um jogo',
+    entry: {
+      drag: 'Mover {name}',
+      fewerTours: 'Menos uma volta',
+      moreTours: 'Mais uma volta',
+      remove: 'Retirar',
+      tours: 'Número de voltas',
+      variant: 'Variante'
+    },
+    lid: {
+      caption: 'Compor',
+      name: 'A tua partida'
+    },
+    name: {
+      label: 'Nome da partida',
+      placeholder: 'A minha partida'
+    },
+    or: 'ou',
+    order: 'Jogos, por ordem',
+    play: 'Jogar',
+    save: 'Guardar',
+    saved: 'Guardada',
+    shelf: {
+      done: 'OK',
+      title: 'Adicionar'
+    },
+    startFrom: 'Partir de',
+    table: 'Mesa',
+    templateName: '{name} à minha maneira'
+  },
   connection: {
     closed: 'A voltar a ligar…',
     connecting: 'A ligar…',
