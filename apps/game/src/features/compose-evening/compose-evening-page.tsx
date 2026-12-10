@@ -2,6 +2,7 @@ import type React from 'react'
 import { useRef, useState } from 'react'
 import {
   DropIndicator,
+  FileTrigger,
   GridList,
   Input,
   TextField,
@@ -25,17 +26,22 @@ import { cardOf } from '@melee/core/room/shelf-cards'
 
 import { BoardSetup } from '@/features/host/board-setup'
 import { TeamsSetup } from '@/features/host/teams-setup'
+import { useHostImport } from '@/features/host/use-host-import'
 import { useSavedEvenings } from '@/features/host/use-saved-evenings'
 import { useSetupSummaries } from '@/features/host/use-settings-summary'
+import { saveTextFile } from '@/infrastructure/browser'
 import {
   newTablePathForEvening,
   usePageNavigation
 } from '@/infrastructure/router/navigation'
+import { hostExportText } from '@/infrastructure/storage/host-export-file'
 import { Button } from '@/presentation/components/button'
 import { Disclosure } from '@/presentation/components/disclosure'
 import {
   ArrowIcon,
   CheckIcon,
+  ExportIcon,
+  ImportIcon,
   PlusIcon,
   RenameIcon,
   SavedIcon
@@ -136,6 +142,8 @@ export const ComposeEveningPage: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(null)
   const [isShelfOpen, setIsShelfOpen] = useState(false)
   const [isTearing, setIsTearing] = useState(false)
+  const [isImportRefused, setIsImportRefused] = useState(false)
+  const readImport = useHostImport(savedEvenings.importEvenings)
   const list = useRef<HTMLDivElement>(null)
   const order = cards.map((card) => card.id).join(' ')
   const lineUp = cards.flatMap((card) => {
@@ -180,6 +188,32 @@ export const ComposeEveningPage: React.FC = () => {
   const save = () => {
     savedEvenings.save(composition.evening())
     composition.markSaved()
+  }
+
+  // One evening in the lobby's own file, so either side reads what the other wrote.
+  const exportEvening = () => {
+    const evening = composition.evening()
+
+    saveTextFile({
+      name: `${evening.name}.json`,
+      text: hostExportText({
+        challengeLines: [],
+        mostlikelyLines: [],
+        savedEvenings: [evening],
+        thinkalikeLines: []
+      })
+    })
+  }
+
+  const importFile = async (file: File) => {
+    const read = await readImport(file)
+    const first = read.status === 'imported' ? read.evenings[0] : undefined
+
+    setIsImportRefused(read.status === 'refused')
+
+    if (first !== undefined) {
+      composition.load({ evening: first, isSaved: true, name: first.name })
+    }
   }
 
   const play = () => {
@@ -302,7 +336,28 @@ export const ComposeEveningPage: React.FC = () => {
                       />
                     )
                   })}
+                  <FileTrigger
+                    acceptedFileTypes={['application/json', '.json']}
+                    onSelect={(files) => {
+                      const file = files?.[0]
+
+                      if (file !== undefined) {
+                        void importFile(file)
+                      }
+                    }}
+                  >
+                    <Button
+                      className='start start-file'
+                      icon={<ImportIcon />}
+                      variant='outlined'
+                    >
+                      {translate('host.saved.import')}
+                    </Button>
+                  </FileTrigger>
                 </div>
+                <p className='import-refused' role='status'>
+                  {isImportRefused && translate('host.saved.importRefused')}
+                </p>
                 <p className='or'>{translate('compose.or')}</p>
               </div>
             </div>
@@ -423,6 +478,15 @@ export const ComposeEveningPage: React.FC = () => {
           </section>
 
           <footer className='foot'>
+            <Button
+              aria-label={translate('host.saved.export')}
+              className='export'
+              isDisabled={cards.length === 0}
+              onPress={exportEvening}
+              variant='outlined'
+            >
+              <ExportIcon />
+            </Button>
             <Button
               className='save'
               data-saved={composition.isSaved || undefined}

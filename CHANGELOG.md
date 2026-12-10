@@ -30,6 +30,10 @@ one part.
   table, then save it or play it. `[Shared]` A line-up entry carries how many
   rows of the order it is owed (`lineUpTours`), so a repeat the host planned
   is no longer taken for a drawn round.
+- `[Game]` **A composed evening travels as a file.** The ticket exports
+  itself as the lobby's own `.json` export, and _Importer_ among its starts
+  reads one — the lobby's or the ticket's — keeps its evenings and opens the
+  first.
 
 - `[Game]` **Best-of, a shorter evening that draws everything.** A new
   ready-made evening plays the free-for-all's games but La ruée, Paires,

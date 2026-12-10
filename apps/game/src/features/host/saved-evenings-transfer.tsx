@@ -2,20 +2,16 @@ import type React from 'react'
 import { useState } from 'react'
 import { FileTrigger } from 'react-aria-components'
 
-import { withOwnLinesImported } from '@melee/core/challenge/own-lines-import'
 import type { SavedEvening } from '@melee/core/room/saved-evening'
 
-import { readFileText, saveTextFile } from '@/infrastructure/browser'
-import {
-  hostExportText,
-  parseHostExport
-} from '@/infrastructure/storage/host-export-file'
-import { OWN_LINES_MAX } from '@/infrastructure/storage/own-lines-storage'
+import { saveTextFile } from '@/infrastructure/browser'
+import { hostExportText } from '@/infrastructure/storage/host-export-file'
 import { Button } from '@/presentation/components/button'
 import { ExportIcon, ImportIcon } from '@/presentation/components/icons'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
-import { setOwnLines, useOwnLines } from './use-own-lines'
+import { useHostImport } from './use-host-import'
+import { useOwnLines } from './use-own-lines'
 
 type ImportOutcome =
   | { evenings: number; lines: number; status: 'imported' }
@@ -43,47 +39,20 @@ export const SavedEveningsTransfer: React.FC<SavedEveningsTransferProps> = ({
   const thinkalikeLines = useOwnLines('thinkalike')
   const [outcome, setOutcome] = useState<ImportOutcome>({ status: 'idle' })
 
+  const readImport = useHostImport(onImport)
+
   const importFile = async (file: File) => {
-    const text = await readFileText(file)
-    const read = text.status === 'success' ? parseHostExport(text.data) : text
+    const read = await readImport(file)
 
-    if (read.status === 'failure') {
-      setOutcome({ status: 'refused' })
-
-      return
-    }
-
-    const challenge = withOwnLinesImported({
-      imported: read.data.challengeLines,
-      lines: challengeLines,
-      max: OWN_LINES_MAX
-    })
-    const mostlikely = withOwnLinesImported({
-      imported: read.data.mostlikelyLines,
-      lines: mostlikelyLines,
-      max: OWN_LINES_MAX
-    })
-    const thinkalike = withOwnLinesImported({
-      imported: read.data.thinkalikeLines,
-      lines: thinkalikeLines,
-      max: OWN_LINES_MAX
-    })
-
-    onImport(read.data.savedEvenings)
-    setOwnLines({ game: 'challenge', lines: challenge })
-    setOwnLines({ game: 'mostlikely', lines: mostlikely })
-    setOwnLines({ game: 'thinkalike', lines: thinkalike })
-    setOutcome({
-      evenings: read.data.savedEvenings.length,
-      lines:
-        challenge.length +
-        mostlikely.length +
-        thinkalike.length -
-        challengeLines.length -
-        mostlikelyLines.length -
-        thinkalikeLines.length,
-      status: 'imported'
-    })
+    setOutcome(
+      read.status === 'imported'
+        ? {
+            evenings: read.evenings.length,
+            lines: read.lines,
+            status: 'imported'
+          }
+        : read
+    )
   }
 
   return (
