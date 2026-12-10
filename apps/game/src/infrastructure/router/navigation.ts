@@ -74,6 +74,12 @@ export const localizedPaths = {
 const NEW_TABLE_PATH = '/host/new'
 
 /**
+ * The page that composes an evening before any room exists. Beside the
+ * new-table page it opens, and static for the same reason.
+ */
+export const COMPOSE_PATH = '/host/compose'
+
+/**
  * A room is addressed by its code and nothing else. Nobody indexes an evening —
  * both of these are served `noindex` — so a locale segment would buy no
  * language back and would lengthen the two things a room is passed around by:
@@ -82,6 +88,7 @@ const NEW_TABLE_PATH = '/host/new'
  * watching.
  */
 export const roomPaths = {
+  compose: COMPOSE_PATH,
   host: '/host/:roomCode',
   invite: '/invite/:roomCode',
   newTable: NEW_TABLE_PATH,

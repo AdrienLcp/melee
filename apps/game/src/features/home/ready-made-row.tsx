@@ -9,6 +9,7 @@ import { newTablePathFor } from '@/infrastructure/router/navigation'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useOfferedReadyMadeLineUps } from '@/presentation/use-offered-ready-made-line-ups'
 
+import { ComposeLid } from './compose-lid'
 import { PartyLid } from './party-lid'
 import { PartyMotif } from './party-motif'
 import { PawnCrowd } from './pawn-crowd'
@@ -58,6 +59,9 @@ export const ReadyMadeRow: React.FC = () => {
       </div>
       <ul aria-labelledby='ready-made-title' className='rack'>
         {featured !== undefined && <li>{lidOf(featured, true)}</li>}
+        <li className='compose'>
+          <ComposeLid />
+        </li>
         {others.map((lineUp) => (
           <li
             className={lineUp.id === 'trial' ? 'trial' : undefined}

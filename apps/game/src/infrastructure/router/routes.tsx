@@ -60,6 +60,14 @@ const pageFor = {
     }),
     module: 'src/features/assistant/assistant-page.tsx'
   },
+  [paths.compose]: {
+    lazy: async () => ({
+      Component: (
+        await import('@/features/compose-evening/compose-evening-page')
+      ).ComposeEveningPage
+    }),
+    module: 'src/features/compose-evening/compose-evening-page.tsx'
+  },
   [paths.credits]: {
     lazy: async () => ({
       Component: (await import('@/features/credits/credits-page')).CreditsPage

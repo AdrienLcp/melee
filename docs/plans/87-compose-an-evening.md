@@ -1,8 +1,7 @@
 # 87 — Compose an evening
 
-**Half done.** One branch (`custom-evening`), committed locally, pushed once
-at the end. The server and the words have landed on the branch; the page has
-not been written yet.
+**Done** 10/12/2026: the server, the words, the page, its route and the home
+lid.
 
 An evening of one's own was built only by opening a table first, then setting
 the line-up in the lobby. A lid on the home page, _Ta partie / Composer_,
@@ -62,43 +61,37 @@ round in play order, in each game's spine colour.
   three dictionaries. _Équipes, Plateau, Ensuite, En boucle, Au hasard, La
   vitesse compte_ are the lobby's own controls and keep their own words.
 
-## What is left: the page
+## The page as it landed
 
-Everything below reuses what the lobby already has, rather than copying it.
+`features/compose-evening/`: `use-composition.ts` holds a draft
+`RoomSettings` (the defaults under the host's remembered room settings) and
+one stable id per card; `runningOrder` is `composedOrder` — `passesOf(tours)`
+through the card order — and `roundCount` is `null`, so the board, the host or
+_Ensuite_ ends a composed evening. A ready-made start is
+`savedEveningOfReadyMade` with its deals reset; the cards of a saved one are
+`cardsOfOrder`.
 
-- **The model**: a draft `RoomSettings` (the defaults under the host's
-  remembered room settings, `readStoredHostPreferences`) holding `lineUp`,
-  `lineUpModes`, `lineUpTours` and `lineUpName`, plus one stable id per card
-  for React keys and the drag. `runningOrder` is `passesOf(tours)` remapped
-  through the card order, so it never needs storing apart.
-- **A card's fold**: `SettingsPanel` and `PlaylistPicker`
-  (`features/host/`), fed a `movedToEntry` copy of the draft and written back
-  the way `EveningEntryPage.changeEntry` does (`withEntryMode` only when the
-  mode was pressed). _Variante_ is `withEntryDuplicated`, _Retirer_
-  `withoutEntry`.
-- **The order**: `GridList` and `useDragAndDrop` with `usePointerReorder`
-  and `useRowsTravel`, as `OrderedRounds` in `evening-rounds.tsx` does.
-  Tours: react-aria `NumberField`. Folds: `presentation/components/disclosure.tsx`.
-  The sheet: `Modal`/`Dialog`.
-- **The table**: `TeamsSetup`, `BoardSetup`, `EveningEndChoice` and the
-  speed `Switch`, as `TableTab` in `setup-tabs.tsx` lays them; the summary
-  from `useSetupSummaries`. These are the host's own settings, never the
-  evening's: on _Jouer_ and _Enregistrer_ they are written to the host's
-  preferences, which the console lays over every table.
-- **Saving and playing**: `savedEveningOf({ decks: [], name, settings })`,
-  kept through `useSavedEvenings().save`; _Jouer_ saves, then navigates to
-  `newTablePathForEvening(evening)`, whose page runs the opening sequence. An
-  edit of a saved evening (a ticket on the home row) opens this same page.
-- **The route**: a localized path (`/:locale/compose`) in
-  `infrastructure/router/navigation.ts`, its page in `routes.tsx`, the feature
-  in `features/compose-evening/`. The lid goes into the bento of
-  `features/home/ready-made-row.tsx` (it became a bento on 2026-12-10), with
-  the `compose` view-transition morph into the ticket.
-- **Motion**: cards drop in staggered, _Retirer_ slides out, folds open on
-  `grid-template-rows`, the order travels (FLIP), the tours figure rolls, the
-  sheet rises, the edge bands grow, a template fills through a view
-  transition, the ticket tears on _Jouer_, the lid morphs into the ticket.
-  Filmed before it is called done (`docs/browser-driving.md`).
-- **Checks**: muted, full (many cards, long names), at phone width;
-  `pnpm validate` and the touched e2e specs; a CHANGELOG entry; this plan
-  closed.
+- **A card's fold** is the lobby's `SettingsPanel` and `PlaylistPicker`, fed
+  `movedToEntry` and written back the way `EveningEntryPage` does.
+- **The order** is a `GridList` with `useDragAndDrop`, `usePointerReorder`
+  and `useRowsTravel`, as `OrderedRounds` lays it; tours are a react-aria
+  `NumberField`; _Ajouter un jeu_ is a `Modal`.
+- **_Table_** is `TeamsSetup`, `BoardSetup`, the order's own _Ensuite_ control
+  and the speed `Switch`, written straight to the host's preferences: they are
+  the host's, never the evening's. Teams answering aloud take games out, and
+  the cards are laid again from the order.
+- **_Jouer_** saves, tears the ticket and goes to
+  `newTablePathForEvening(evening)`. The route is `/host/compose`, beside the
+  new-table page, because a host's page carries no locale.
+- **The lid** sits second in the home bento (`compose-lid.tsx`) and shares the
+  `compose` view-transition name with the ticket.
+- **_Retirer_** waits for the card's slide-out (`getAnimations`, settled, not
+  resolved: the arrival it replaces is cancelled) before the entry goes.
+
+The motions were checked in the browser pane by the animations each press
+starts, name and duration; the pane's frames were throttled too far for a
+filmstrip, and the Playwright MCP the filming helper needs was down. Seen at
+phone width, where a card hides its glyph and narrows its steps
+(`@container composed-card`).
+
+<!-- cspell:words Partir Ajouter façon Variante Enregistrer Enregistrée Jouer Équipes Ensuite hasard vitesse -->

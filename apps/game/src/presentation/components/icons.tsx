@@ -21,6 +21,7 @@ import {
   Copy,
   CornerUpLeft,
   CornerUpRight,
+  createLucideIcon,
   Crown,
   Delete,
   Dice5,
@@ -153,6 +154,29 @@ export const SavedIcon = inFamily(Bookmark)
 export const PenIcon = inFamily(PenLine)
 export const PilesIcon = inFamily(Layers)
 export const PlusIcon = inFamily(Plus)
+/** Another of this game: a second card fanned behind the first, a plus on the front one. */
+export const VariantIcon = inFamily(
+  createLucideIcon('variant', [
+    [
+      'rect',
+      {
+        height: '14',
+        key: 'back',
+        rx: '2',
+        transform: 'rotate(14 15 9.5)',
+        width: '11',
+        x: '9.5',
+        y: '2.5'
+      }
+    ],
+    [
+      'rect',
+      { height: '14', key: 'front', rx: '2', width: '11', x: '3.5', y: '7.5' }
+    ],
+    ['path', { d: 'M9 11.5v6M6 14.5h6', key: 'plus' }]
+  ]),
+  { strokeWidth: 2.5 }
+)
 export const QrCodeIcon = inFamily(QrCode)
 export const IdentifyIcon = inFamily(Focus)
 export const ScreenIcon = inFamily(Tv)

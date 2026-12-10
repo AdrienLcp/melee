@@ -1,0 +1,132 @@
+// Side-effect module: the component's rules, in the components layer.
+
+@use '../../presentation/styles/focus'
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  .shelf-sheet-veil
+    align-items: end
+    background: color-mix(in oklab, var(--shadow-ink) 40%, transparent)
+    display: grid
+    inset: 0
+    position: fixed
+    z-index: 30
+
+    &[data-entering]
+      animation: shelf-veil-in var(--transition-slow, 0s) var(--ease-out)
+
+    &[data-exiting]
+      animation: shelf-veil-in var(--transition-base, 0s) var(--ease-in) reverse
+
+  .shelf-sheet
+    background: var(--board)
+    border-radius: var(--radius-l) var(--radius-l) 0 0
+    box-shadow: var(--shadow-sheet)
+    color: var(--ink)
+    display: grid
+    justify-self: center
+    max-height: 88dvh
+    max-width: 56rem
+    outline: none
+    width: 100%
+
+    &[data-entering]
+      animation: shelf-sheet-rise var(--transition-slow, 0s) var(--ease-glide)
+
+    &[data-exiting]
+      animation: shelf-sheet-rise var(--transition-base, 0s) var(--ease-in) reverse
+
+  .shelf-dialog
+    display: grid
+    grid-template-rows: auto minmax(0, 1fr)
+    max-height: inherit
+    outline: none
+
+    .shelf-top
+      align-items: center
+      display: flex
+      gap: var(--space-m)
+      justify-content: space-between
+      padding: var(--space-m) var(--space-l) var(--space-s)
+
+      .react-aria-Heading
+        @include typography.title
+
+        font-size: var(--text-xl)
+        margin: 0
+
+    .shelf-rows
+      display: flex
+      flex-direction: column
+      gap: var(--space-l)
+      overflow-y: auto
+      padding: 0 var(--space-l) var(--space-l)
+
+    .family-title
+      @include typography.label
+
+      margin: 0 0 var(--space-xs)
+
+    .family-games
+      display: grid
+      gap: var(--space-xs)
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr))
+
+    .pick
+      @include focus.ring
+      @include piece.pressable
+
+      align-items: center
+      background: var(--spine)
+      border: 0
+      border-radius: var(--radius-m)
+      color: var(--spine-ink)
+      column-gap: var(--space-s)
+      cursor: pointer
+      display: grid
+      grid-template-columns: auto auto minmax(0, 1fr)
+      min-height: calc(var(--control-height) + var(--space-s))
+      padding: var(--space-xs) var(--space-s)
+      text-align: start
+
+    .pick-count
+      @include typography.numeric
+
+      animation: shelf-count-pop var(--transition-base, 0s) var(--ease-land)
+      background: color-mix(in oklab, var(--spine-ink) 16%, transparent)
+      border-radius: var(--radius-full)
+      display: grid
+      height: 1.75rem
+      place-items: center
+      transition: background-color var(--transition-fast, 0s) var(--ease-out), color var(--transition-fast, 0s) var(--ease-out)
+      width: 1.75rem
+
+    .pick[data-count] .pick-count
+      background: var(--spine-ink)
+      color: var(--spine)
+
+    .pick-text
+      display: flex
+      flex-direction: column
+      min-width: 0
+
+    .pick-name
+      @include typography.card-name
+
+    .pick-tagline
+      @include typography.description
+
+      opacity: 0.9
+
+  @keyframes shelf-veil-in
+    from
+      opacity: 0
+
+  @keyframes shelf-sheet-rise
+    from
+      translate: 0 100%
+
+  @keyframes shelf-count-pop
+    30%
+      scale: 1.2

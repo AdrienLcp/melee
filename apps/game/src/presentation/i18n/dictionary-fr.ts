@@ -847,6 +847,7 @@ export const FR_DICTIONARY = defineDictionary({
       fewerTours: 'Un tour de moins',
       moreTours: 'Un tour de plus',
       remove: 'Retirer',
+      times: '×',
       tours: 'Nombre de tours',
       variant: 'Variante'
     },

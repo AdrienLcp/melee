@@ -950,6 +950,7 @@ const PORTUGUESE = defineDictionary({
       fewerTours: 'Menos uma volta',
       moreTours: 'Mais uma volta',
       remove: 'Retirar',
+      times: '×',
       tours: 'Número de voltas',
       variant: 'Variante'
     },

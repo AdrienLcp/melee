@@ -23,6 +23,14 @@ one part.
 
 ### Features
 
+- `[Game]` **Compose an evening before any table exists.** A _Ta partie_ lid
+  on the home page opens a paper ticket: start from a saved evening, a
+  ready-made one (_« … à ma façon »_) or nothing, add games from the shelf,
+  drag them into the running order, play each on one to nine passes, set the
+  table, then save it or play it. `[Shared]` A line-up entry carries how many
+  rows of the order it is owed (`lineUpTours`), so a repeat the host planned
+  is no longer taken for a drawn round.
+
 - `[Game]` **Best-of, a shorter evening that draws everything.** A new
   ready-made evening plays the free-for-all's games but La ruée, Paires,
   Casse-tête and Inner clock, every round drawn at random, on a forty-case

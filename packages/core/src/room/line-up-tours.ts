@@ -49,3 +49,48 @@ export const passesOf = (tours: readonly number[]): number[] =>
   Array.from({ length: Math.max(0, ...tours) }, (_, pass) =>
     tours.flatMap((count, at) => (count > pass ? [at] : []))
   ).flat()
+
+/**
+ * The running order a composer's cards play: their passes, in the cards'
+ * order, as the entries they stand for.
+ */
+export const composedOrder = ({
+  cards,
+  tours
+}: {
+  /** The entries, in the order the cards are laid. */
+  cards: readonly number[]
+  /** The settings' `lineUpTours`, by entry. */
+  tours: readonly number[]
+}): number[] =>
+  passesOf(cards.map((at) => tours[at] ?? 1)).flatMap((card) => {
+    const at = cards[card]
+
+    return at === undefined ? [] : [at]
+  })
+
+/**
+ * The cards a composer lays out for an evening: its entries in the order their
+ * first rows come, then every entry holding no row.
+ */
+export const cardsOfOrder = ({
+  entries,
+  order
+}: {
+  /** How many entries the line-up holds. */
+  entries: number
+  order: readonly (number | null)[]
+}): number[] => {
+  const placed = [
+    ...new Set(
+      order.filter((row): row is number => row !== null && row < entries)
+    )
+  ]
+
+  return [
+    ...placed,
+    ...Array.from({ length: entries }, (_, at) => at).filter(
+      (at) => !placed.includes(at)
+    )
+  ]
+}

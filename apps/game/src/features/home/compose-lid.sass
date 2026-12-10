@@ -1,0 +1,88 @@
+// Side-effect module: the component's rules, in the components layer.
+
+@use '../../presentation/styles/focus'
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The empty box among the lids: sockets a pointer fills, a plus, its name.
+  .compose-lid
+    @include focus.ring
+
+    --edge: 0.1875rem
+
+    align-content: space-between
+    background: var(--track-a)
+    border-radius: var(--radius-l)
+    box-shadow: inset 0 0 0 var(--stroke-bold) var(--socket-line), 0 var(--edge) 0 var(--chipboard-dark), var(--shadow-card)
+    color: var(--ink)
+    display: grid
+    gap: var(--space-m)
+    grid-template-columns: auto minmax(0, 1fr)
+    min-height: 11rem
+    overflow: hidden
+    padding: var(--space-m)
+    text-decoration: none
+    transition: transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out)
+    view-transition-name: compose
+
+    &[data-hovered]
+      box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink), 0 calc(var(--edge) * 2) 0 var(--chipboard-dark), var(--shadow-lifted)
+      transform: translateY(calc(var(--edge) * -1))
+
+    .sockets
+      display: flex
+      gap: var(--space-2xs)
+      grid-column: 1 / -1
+
+      > span
+        background: var(--socket)
+        border-radius: var(--radius-xs)
+        box-shadow: inset 0 0 0 var(--stroke-thin) var(--socket-line)
+        flex: 1
+        height: 1.25rem
+        overflow: hidden
+        position: relative
+
+        &::after
+          background: var(--spine)
+          content: ''
+          inset: 0
+          position: absolute
+          transition: translate var(--transition-base, 0s) var(--ease-out) calc(var(--at) * var(--transition-fast, 0s) * 0.4)
+          translate: 0 -105%
+
+    &[data-hovered] .sockets > span::after,
+    &[data-focus-visible] .sockets > span::after
+      translate: 0 0
+
+    .plus
+      background: var(--socket)
+      border-radius: var(--radius-m)
+      box-shadow: inset 0 0 0 var(--stroke-bold) var(--socket-line)
+      display: grid
+      height: 3rem
+      place-items: center
+      transition: rotate var(--transition-slow, 0s) var(--ease-land)
+      width: 3rem
+
+    &[data-hovered] .plus
+      rotate: 90deg
+
+    .name
+      @include typography.lid-name
+
+      align-self: center
+      font-size: var(--text-xl)
+
+    .go
+      @include typography.caption-strong
+
+      align-items: center
+      background: var(--primary)
+      border-radius: var(--radius-full)
+      color: var(--on-primary)
+      display: inline-flex
+      gap: var(--space-2xs)
+      grid-column: 1 / -1
+      justify-self: start
+      padding: var(--space-2xs) var(--space-s)

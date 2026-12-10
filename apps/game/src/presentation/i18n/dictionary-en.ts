@@ -882,6 +882,7 @@ export const EN_DICTIONARY = defineDictionary({
       fewerTours: 'One round fewer',
       moreTours: 'One round more',
       remove: 'Remove',
+      times: '×',
       tours: 'Number of rounds',
       variant: 'Variant'
     },
