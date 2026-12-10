@@ -640,6 +640,7 @@ export const hostArrivalState = (arrival: HostArrival): HostArrival => {
     lineUp,
     lineUpDeals,
     lineUpModes,
+    lineUpTours,
     name,
     roundCount,
     runningOrder
@@ -652,6 +653,7 @@ export const hostArrivalState = (arrival: HostArrival): HostArrival => {
       lineUp,
       lineUpDeals,
       lineUpModes,
+      lineUpTours,
       name,
       roundCount,
       runningOrder

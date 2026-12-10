@@ -106,6 +106,7 @@ const playedKinds = ({
     lineUpAt: at,
     runningOrder: dealtOrder({
       deals: [],
+      tours: [],
       drawnAt: at,
       lineUp,
       order: settings.runningOrder,
@@ -140,6 +141,7 @@ const playedKinds = ({
 
     const drawn = scheduledEntryAt({
       deals: [],
+      tours: [],
       lastAt: at,
       lineUp,
       order: settings.runningOrder,

@@ -18,6 +18,7 @@ const EVENING = {
   lineUp: [DEFAULT_GAME_SETTINGS.quiz, 'reflex'],
   lineUpDeals: [],
   lineUpModes: [],
+  lineUpTours: [],
   name: 'Two games',
   roundCount: 8,
   runningOrder: [0, 1]

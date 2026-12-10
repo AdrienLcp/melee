@@ -5,6 +5,7 @@ import type { RoomSettings } from '@melee/protocol/room'
 import { capabilitiesOf } from './game-capabilities'
 import { dealsOf } from './line-up-deals'
 import { modesOf } from './line-up-modes'
+import { toursOf } from './line-up-tours'
 import { isPlayedOut } from './next-game'
 import { type GameSetup, movedToEntry } from './room-settings'
 import { remappedOrder, scheduledEntryAt } from './running-order'
@@ -139,6 +140,10 @@ export const withEntrySkipped = ({
     modesOf({ lineUp, modes: settings.lineUpModes }),
     lineUpAt
   )
+  const lineUpTours = withoutIndex(
+    toursOf({ lineUp, tours: settings.lineUpTours }),
+    lineUpAt
+  )
   const shiftedLastAt =
     lastAt === null || lastAt === lineUpAt
       ? null
@@ -159,7 +164,8 @@ export const withEntrySkipped = ({
     random,
     repeatsOrder: settings.repeatsRunningOrder,
     roundAt,
-    roundsLeft
+    roundsLeft,
+    tours: lineUpTours
   })
   const landing = drawn === null ? undefined : rest[drawn]
 
@@ -179,6 +185,7 @@ export const withEntrySkipped = ({
         lineUp: rest,
         lineUpDeals,
         lineUpModes,
+        lineUpTours,
         runningOrder
       }
     }),

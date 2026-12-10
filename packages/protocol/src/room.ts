@@ -283,6 +283,12 @@ export const LINE_UP_NAME_MAX_LENGTH = 40
  */
 export const RUNNING_ORDER_MAX_ROWS = 2 * LINE_UP_MAX_ENTRIES
 
+/**
+ * How many passes of the running order one entry plays at most: the composer's
+ * counter tops out here, and a pass is one round of that entry.
+ */
+export const LINE_UP_TOURS_MAX = 9
+
 const lineUpAtSchema = z
   .number()
   .int()
@@ -438,6 +444,18 @@ export const roomSettingsSchema = z.object({
     .array(modeSettingsSchema.nullable())
     .max(LINE_UP_MAX_ENTRIES)
     .default([]),
+  /**
+   * How many rows of the running order each entry of `lineUp` is owed, by
+   * index and remapped with it as `lineUpDeals` is: the composer's passes, so
+   * a quiz on three spaces its rounds through the evening with no draw. An
+   * index past its end reads as 1, which is every evening made in the lobby.
+   * It is what tells the host's repeated rows from rounds drawn past the
+   * order, which a replay and a loop must not play again.
+   */
+  lineUpTours: z
+    .array(z.number().int().min(1).max(LINE_UP_TOURS_MAX))
+    .max(LINE_UP_MAX_ENTRIES)
+    .default([]),
   /** How a round is answered, and the settings only that mode has. */
   mode: modeSettingsSchema,
   /**
@@ -547,6 +565,7 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   lineUpDeals: [],
   lineUpModes: [],
   lineUpName: null,
+  lineUpTours: [],
   /**
    * Everyone plays every round, which is what a party wants: the buzzer gives
    * the floor to whoever is quickest and leaves the rest of the room watching.

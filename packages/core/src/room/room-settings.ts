@@ -175,6 +175,7 @@ export const roomSettingsFor = ({
       order: [],
       played: lineUp.map(() => 0),
       random: randomUnit,
+      tours: [],
       upcoming: 0
     })
   }

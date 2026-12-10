@@ -252,6 +252,7 @@ describe('readStoredSavedEvenings', () => {
     lineUp: [DEFAULT_QUIZ_SETTINGS, DEFAULT_BLINDTEST_SETTINGS],
     lineUpDeals: ['chance', 'both'],
     lineUpModes: [],
+    lineUpTours: [],
     name: 'Game night',
     roundCount: 8,
     runningOrder: [1, 0]
@@ -383,6 +384,7 @@ describe('savedEveningSchema', () => {
       lineUp: [DEFAULT_QUIZ_SETTINGS, DEFAULT_BLINDTEST_SETTINGS],
       lineUpDeals: ['both', 'both'],
       lineUpModes: [],
+      lineUpTours: [],
       name: 'Friday',
       roundCount: 8,
       runningOrder: []
@@ -419,6 +421,7 @@ describe('savedEveningSchema', () => {
       lineUp: [DEFAULT_BLINDTEST_SETTINGS, 'quiz'],
       lineUpDeals: [],
       lineUpModes: [],
+      lineUpTours: [],
       name: 'Chez Léa',
       roundCount: 12,
       runningOrder: []
@@ -446,6 +449,7 @@ describe('readStoredRecentTables', () => {
     lineUp: [DEFAULT_QUIZ_SETTINGS, DEFAULT_BLINDTEST_SETTINGS],
     lineUpDeals: ['chance', 'both'],
     lineUpModes: [],
+    lineUpTours: [],
     playedAt: 1_700_000_000_000,
     readyMade: 'music',
     roomCode: 'ABCD',

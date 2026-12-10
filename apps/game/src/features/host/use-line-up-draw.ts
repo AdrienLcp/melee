@@ -75,7 +75,8 @@ export const useLineUpDraw = ({
       repeatsOrder: settings.repeatsRunningOrder,
       roundAt: round.index,
       roundsLeft:
-        settings.roundCount === null ? null : settings.roundCount - round.index
+        settings.roundCount === null ? null : settings.roundCount - round.index,
+      tours: settings.lineUpTours
     })
     const entry = drawn === null ? undefined : settings.lineUp[drawn]
 

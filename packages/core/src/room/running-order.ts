@@ -8,6 +8,7 @@ import {
 import { openingModeOf } from './game-modes'
 import { dealsOf, isDealtARow, isInTheDraw } from './line-up-deals'
 import { setModeOf } from './line-up-modes'
+import { rowsWithinTours } from './line-up-tours'
 import { isPlayedOut, nextEntryAt } from './next-game'
 import { spacedCycle } from './spaced-cycle'
 
@@ -56,7 +57,8 @@ export const scheduledEntryAt = ({
   random,
   repeatsOrder,
   roundAt,
-  roundsLeft
+  roundsLeft,
+  tours
 }: {
   /** The settings' `lineUpDeals`. */
   deals: readonly LineUpDeal[]
@@ -74,6 +76,8 @@ export const scheduledEntryAt = ({
   roundAt: number
   /** As `nextEntryAt`'s. */
   roundsLeft: number | null
+  /** The settings' `lineUpTours`. */
+  tours: readonly number[]
 }): number | null => {
   const isOwed = isOwedItsRow({ deals, lineUp, played })
   const placed = order.slice(roundAt).find(isOwed)
@@ -84,7 +88,7 @@ export const scheduledEntryAt = ({
 
   const repeated =
     repeatsOrder && canRepeatTheOrder({ deals, lineUp })
-      ? entryAfterInOrder({ isOwed, lastAt, order })
+      ? entryAfterInOrder({ isOwed, lastAt, order, roundAt, tours })
       : undefined
 
   if (repeated !== undefined) {
@@ -154,7 +158,8 @@ export const withNextEntryDealt = ({
     random,
     repeatsOrder: settings.repeatsRunningOrder,
     roundAt,
-    roundsLeft: roundCount === null ? null : roundCount - roundAt
+    roundsLeft: roundCount === null ? null : roundCount - roundAt,
+    tours: settings.lineUpTours
   })
   const entry = drawn === null ? undefined : lineUp[drawn]
 
@@ -170,21 +175,75 @@ export const withNextEntryDealt = ({
   }
 }
 
+/**
+ * The entry after the one just played in the order played again: its rows as
+ * the host planned them, each entry's passes included, resumed after the row
+ * the rounds just played line up with — an entry on two passes sits in the
+ * loop twice, and only the rounds before it say which of the two just played.
+ */
 const entryAfterInOrder = ({
   isOwed,
   lastAt,
-  order
+  order,
+  roundAt,
+  tours
 }: {
   isOwed: (row: number | null) => row is number
   lastAt: number | null
   order: Order
+  roundAt: number
+  tours: readonly number[]
 }): number | undefined => {
-  const cycle = [...new Set(order.filter((row) => row !== null))]
-  const after = lastAt === null ? -1 : cycle.indexOf(lastAt)
+  const cycle = rowsWithinTours({
+    rows: order.filter((row) => row !== null),
+    tours
+  })
+  const after = rowLastPlayed({
+    cycle,
+    played: order.slice(0, roundAt),
+    lastAt
+  })
 
   return cycle
     .map((_row, step) => cycle[(after + 1 + step) % cycle.length] ?? null)
     .find(isOwed)
+}
+
+/**
+ * Where in `cycle` the round just played sits: of the rows holding `lastAt`,
+ * the one the most rounds before it line up behind. -1 when it holds none.
+ */
+export const rowLastPlayed = ({
+  cycle,
+  lastAt,
+  played
+}: {
+  cycle: readonly number[]
+  lastAt: number | null
+  /** The rounds played so far, the last one `lastAt`'s. */
+  played: readonly (number | null)[]
+}): number => {
+  const matched = (row: number) => {
+    let length = 0
+
+    while (
+      length < cycle.length &&
+      played.at(-1 - length) ===
+        cycle[(row - length + cycle.length) % cycle.length]
+    ) {
+      length += 1
+    }
+
+    return length
+  }
+
+  return cycle.reduce(
+    (best, row, at) =>
+      row === lastAt && (best === -1 || matched(at) > matched(best))
+        ? at
+        : best,
+    -1
+  )
 }
 
 /**
@@ -253,13 +312,14 @@ export const orderWithEntryAdded = ({
 }): Order => [...order, at]
 
 /**
- * The order the evening plays: one row per entry still to come, the host's
- * rows first in the host's order, then every entry never played and given no
+ * The order the evening plays: one row per entry still to come — or one per
+ * pass the composer gave it (`lineUpTours`) — the host's rows first in the
+ * host's order, then every entry never played and given no
  * row yet — save one the host put in the draw alone — dealt by `spacedCycle`
  * after the rows before them, each game as far from its last round as its
  * share of the entries allows — and from the first row, which an order played
  * again comes back to after its last (`loops`). A row the evening no longer holds — an entry
- * taken out or played out, a second row for one entry — is dropped, and the
+ * taken out or played out, a row past its entry's passes — is dropped, and the
  * list closes up. The round about to open is `drawnAt`'s when it is settled. Every round
  * past the last row is drawn as it comes (`scheduledEntryAt`), and a row past
  * a counted evening's end is never reached, which the console shows the host.
@@ -273,6 +333,7 @@ export const dealtOrder = ({
   order,
   played,
   random,
+  tours,
   upcoming
 }: {
   /** The settings' `lineUpDeals`. */
@@ -285,6 +346,8 @@ export const dealtOrder = ({
   played: readonly number[]
   /** In `[0, 1)`, as `Math.random`. */
   random: () => number
+  /** The settings' `lineUpTours`. */
+  tours: readonly number[]
   /** The round about to open, counted from 0. */
   upcoming: number
 }): Order => {
@@ -299,12 +362,14 @@ export const dealtOrder = ({
   const isOwed = isOwedItsRow({ deals, lineUp, played })
   const isDrawnHere = (row: number | null, index: number) =>
     index === 0 && drawnAt !== null && row === drawnAt
-  const kept = placed
-    .slice(upcoming)
-    .filter(
-      (row, index, rows): row is number =>
-        (isDrawnHere(row, index) || isOwed(row)) && rows.indexOf(row) === index
-    )
+  const kept = rowsWithinTours({
+    rows: placed
+      .slice(upcoming)
+      .filter(
+        (row, index): row is number => isDrawnHere(row, index) || isOwed(row)
+      ),
+    tours
+  })
   const dealt = dealsOf({ deals, lineUp })
   const owed = lineUp.flatMap((_entry, at) =>
     (played[at] ?? 0) === 0 && isDealtARow(dealt[at]) && !kept.includes(at)

@@ -469,7 +469,7 @@ export const updateSettings = (
   settings: RoomSettings,
   now: number
 ): void => {
-  const { lineUp, lineUpAt, lineUpDeals, runningOrder } = settings
+  const { lineUp, lineUpAt, lineUpDeals, lineUpTours, runningOrder } = settings
   const isNextSettled =
     room.phase === 'lobby' ||
     (room.phase === 'revealed' && room.round?.lineUpAt !== lineUpAt)
@@ -490,6 +490,7 @@ export const updateSettings = (
       order: runningOrder,
       played: playedPerEntry({ lineUp, opened: room.openedEntries }),
       random: randomUnit,
+      tours: lineUpTours,
       upcoming: room.round?.index ?? 0
     })
   }

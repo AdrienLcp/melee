@@ -85,6 +85,7 @@ const playedEvening = (seed: number) => {
 
     const drawn = scheduledEntryAt({
       deals: settings.lineUpDeals,
+      tours: [],
       lastAt: at,
       lineUp: settings.lineUp,
       order: settings.runningOrder,

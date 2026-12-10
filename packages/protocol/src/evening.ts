@@ -50,6 +50,7 @@ export const eveningSchema = z.object({
     .max(LINE_UP_MAX_ENTRIES),
   lineUpDeals: roomSettingsSchema.shape.lineUpDeals,
   lineUpModes: roomSettingsSchema.shape.lineUpModes,
+  lineUpTours: roomSettingsSchema.shape.lineUpTours,
   name: z.string().trim().min(1).max(EVENING_NAME_MAX_LENGTH),
   roundCount: roomSettingsSchema.shape.roundCount,
   runningOrder: roomSettingsSchema.shape.runningOrder.default([])

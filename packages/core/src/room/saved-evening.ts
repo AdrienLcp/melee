@@ -15,6 +15,7 @@ import { lengthOnTrack } from '../board/track-finish'
 import { fittedToAloud } from './line-up'
 import { dealsHold } from './line-up-deals'
 import { modesHold } from './line-up-modes'
+import { toursHold } from './line-up-tours'
 import { type GameSetup, movedToEntry, openedSetup } from './room-settings'
 import { orderHolds } from './running-order'
 
@@ -52,6 +53,8 @@ export type SavedEvening = {
   lineUpDeals: RoomSettings['lineUpDeals']
   /** How each entry is answered; absent or short for each to open on its game's. */
   lineUpModes?: RoomSettings['lineUpModes']
+  /** How many passes each entry plays; absent or short for one each. */
+  lineUpTours?: RoomSettings['lineUpTours']
   name: string
   roundCount: RoomSettings['roundCount']
   /** The order as the host left it; empty to have the room deal one. */
@@ -81,6 +84,7 @@ export const savedEveningOf = ({
   lineUp: settings.lineUp,
   lineUpDeals: settings.lineUpDeals,
   lineUpModes: settings.lineUpModes,
+  lineUpTours: settings.lineUpTours,
   name: name.trim().slice(0, EVENING_NAME_MAX_LENGTH),
   roundCount: settings.roundCount,
   runningOrder: settings.runningOrder
@@ -186,6 +190,8 @@ export const withSavedEvening = ({
     : []
   const savedModes = evening.lineUpModes ?? []
   const lineUpModes = modesHold({ lineUp, modes: savedModes }) ? savedModes : []
+  const savedTours = evening.lineUpTours ?? []
+  const lineUpTours = toursHold({ lineUp, tours: savedTours }) ? savedTours : []
   const first =
     lineUp.length > 1 ? (runningOrder.find((row) => row !== null) ?? 0) : 0
   const firstEntry = lineUp[first]
@@ -204,6 +210,7 @@ export const withSavedEvening = ({
       lineUpDeals,
       lineUpModes,
       lineUpName: evening.name,
+      lineUpTours,
       roundCount,
       runningOrder
     }

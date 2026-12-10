@@ -47,12 +47,14 @@ const playedLineUpOf = ({
   lineUp,
   lineUpDeals,
   lineUpModes,
+  lineUpTours,
   roundCount,
   runningOrder
 }: PlayedLineUp): PlayedLineUp => ({
   lineUp,
   lineUpDeals,
   lineUpModes,
+  lineUpTours,
   roundCount,
   runningOrder
 })

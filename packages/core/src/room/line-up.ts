@@ -12,6 +12,7 @@ import { joiningAtEveningDifficulty } from './evening-difficulty'
 import { isPlayableAloud } from './game-capabilities'
 import { dealsHold, dealsOf, defaultDealOf } from './line-up-deals'
 import { modesHold, modesOf } from './line-up-modes'
+import { toursHold, toursOf } from './line-up-tours'
 import {
   type GameSetup,
   movedToEntry,
@@ -38,6 +39,7 @@ export const lineUpHolds = (settings: RoomSettings): boolean => {
     lineUpAt,
     lineUpDeals,
     lineUpModes,
+    lineUpTours,
     runningOrder,
     teams
   } = settings
@@ -48,6 +50,7 @@ export const lineUpHolds = (settings: RoomSettings): boolean => {
       lineUpAt === null &&
       lineUpDeals.length === 0 &&
       lineUpModes.length === 0 &&
+      lineUpTours.length === 0 &&
       runningOrder.length === 0
     )
   }
@@ -57,6 +60,7 @@ export const lineUpHolds = (settings: RoomSettings): boolean => {
     orderHolds({ lineUp, order: runningOrder }) &&
     dealsHold({ deals: lineUpDeals, lineUp }) &&
     modesHold({ lineUp, modes: lineUpModes }) &&
+    toursHold({ lineUp, tours: lineUpTours }) &&
     lineUp[lineUpAt]?.kind === game.kind &&
     lineUp.every((entry) => isPlayableAloud({ game: entry.kind, teams }))
   )
@@ -75,6 +79,7 @@ export const withNothingPlanned = (settings: RoomSettings): RoomSettings => ({
   lineUpDeals: [],
   lineUpModes: [],
   lineUpName: null,
+  lineUpTours: [],
   mode: DEFAULT_ROOM_SETTINGS.mode,
   roundCount: DEFAULT_ROOM_SETTINGS.roundCount,
   runningOrder: []
@@ -275,12 +280,17 @@ export const withEntryDuplicated = ({
     lineUp: followed.lineUp,
     modes: followed.lineUpModes
   })
+  const tours = toursOf({
+    lineUp: followed.lineUp,
+    tours: followed.lineUpTours
+  })
 
   return {
     ...followed,
     lineUp: [...followed.lineUp, entry],
     lineUpDeals: [...deals, deals[at] ?? defaultDealOf(entry)],
     lineUpModes: [...modes, modes[at] ?? null],
+    lineUpTours: [...tours, tours[at] ?? 1],
     runningOrder:
       ownRow === -1
         ? orderWithEntryAdded({ at: copyAt, order: followed.runningOrder })
@@ -337,6 +347,7 @@ const withoutEntries = ({
   const lineUpModes = kept.map(
     ({ index }) => settings.lineUpModes[index] ?? null
   )
+  const lineUpTours = kept.map(({ index }) => settings.lineUpTours[index] ?? 1)
   const indexAfter = (index: number) => {
     const at = kept.findIndex((candidate) => candidate.index === index)
 
@@ -355,6 +366,7 @@ const withoutEntries = ({
       lineUpAt: stillAt,
       lineUpDeals,
       lineUpModes,
+      lineUpTours,
       runningOrder
     }
   }
@@ -376,6 +388,7 @@ const withoutEntries = ({
           lineUp: rest,
           lineUpDeals,
           lineUpModes,
+          lineUpTours,
           runningOrder
         }
       })
