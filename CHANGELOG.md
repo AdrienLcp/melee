@@ -23,6 +23,10 @@ one part.
 
 ### Features
 
+- `[Game]` **Best-of, a shorter evening that draws everything.** A new
+  ready-made evening plays the free-for-all's games but La ruée, Paires,
+  Casse-tête and Inner clock, every round drawn at random, on a forty-case
+  board that the first pawn home ends; a replay draws a new evening.
 - `[Shared]` **The console tells its screens apart.** Each screen in the
   sound strip is drawn as the rectangle it is, a television beside a phone held
   upright, and a press beside the title makes every wall show its own number

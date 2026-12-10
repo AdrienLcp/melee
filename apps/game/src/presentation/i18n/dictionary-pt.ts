@@ -3195,6 +3195,11 @@ const PORTUGUESE = defineDictionary({
     heading: 'Partidas já prontas',
     hint: 'Um toque abre uma mesa já preparada, com os jogos de seguida.',
     lineUps: {
+      bestOf: {
+        caption:
+          'Quase todos os jogos, tirados à sorte: ganha quem chegar primeiro à casa 40.',
+        name: 'Best-of'
+      },
       family: {
         caption: 'Miúdos e graúdos à mesma mesa, a rapidez não conta.',
         name: 'Em família'

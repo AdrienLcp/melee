@@ -1,4 +1,5 @@
 import type { AtlasCityPlaces } from '@melee/protocol/atlas'
+import { DEFAULT_TRACK_SETTINGS } from '@melee/protocol/board'
 import type { CountryCode } from '@melee/protocol/country-code'
 import type { Difficulty } from '@melee/protocol/difficulty'
 import { fiveCluesSubjects } from '@melee/protocol/five-clues'
@@ -51,6 +52,7 @@ import { hasGamesOnTrial, isOpenableGame } from './trial-games'
 
 export const readyMadeLineUpIds = [
   'grandMix',
+  'bestOf',
   'international',
   'firstGame',
   'family',
@@ -64,7 +66,7 @@ export type ReadyMadeLineUpId = (typeof readyMadeLineUpIds)[number]
 
 /** The room settings a ready-made line-up may answer beside its entries. */
 export type ReadyMadeRoom = Partial<
-  Pick<RoomSettings, 'isFamilyFriendly' | 'paysForSpeed'>
+  Pick<RoomSettings, 'board' | 'isFamilyFriendly' | 'paysForSpeed'>
 >
 
 /**
@@ -322,6 +324,38 @@ const grandMixFor = (locale: Locale): SavedEntry[] => {
 }
 
 /**
+ * The games the best-of leaves out: the ones a table has to be shown before it
+ * plays them, and the count in silence, which a late, loud table sits through.
+ */
+const LEFT_OUT_OF_THE_BEST_OF = new Set<ShelvedGame>([
+  'innerclock',
+  'pairsbrawl',
+  'puzzles',
+  'rush'
+])
+
+/**
+ * The grand mix short of the games that need showing, every entry drawn at
+ * random (`chance`) and the evening ended by the first pawn home rather than a
+ * round count: a replay draws a new evening rather than the same one again.
+ */
+const bestOfLineUp = (locale: Locale): ReadyMadeLineUp => {
+  const lineUp = grandMixFor(locale).filter(
+    (entry) => !LEFT_OUT_OF_THE_BEST_OF.has(gameOfEntry(entry))
+  )
+
+  return {
+    id: 'bestOf',
+    lineUp,
+    lineUpDeals: lineUp.map(() => 'chance'),
+    modes: { quiz: DEFAULT_MODE_SETTINGS.staked },
+    room: { board: DEFAULT_TRACK_SETTINGS },
+    roundCount: null,
+    runningOrder: []
+  }
+}
+
+/**
  * The games a table split between two languages cannot play fairly: a word
  * matched between two dictionaries never matches, and Petit Bac would pay a
  * word in the other language double as nobody else's.
@@ -452,13 +486,14 @@ const familyFor = (locale: Locale): SavedEntry[] => {
 }
 
 /**
- * The seven, in the order the home page and the lobby draw them, and the
+ * The eight, in the order the home page and the lobby draw them, and the
  * trial line-up last while a game is on trial. A game named
  * bare takes what this host last left it at, or its opening settings; a
  * variant — a blind test on one source, a quiz on one subject — is spelled out.
  * Every game is answered the way it opens (`rememberedOnReadyMade`).
  * *First game* leaves out most likely: it falls flat with two players.
- * *Free-for-all* is a bit of every game nobody has to judge, and *Without
+ * *Free-for-all* is a bit of every game nobody has to judge, *Best-of* the
+ * same short of the games that need showing, and *Without
  * borders* the same with nothing from one country — twenty rounds each, like
  * the others: an evening with no last round was one nobody saw ending.
  */
@@ -473,6 +508,7 @@ export const readyMadeLineUpsFor = (
     roundCount: 20,
     runningOrder: []
   },
+  bestOfLineUp(locale),
   {
     id: 'international',
     lineUp: internationalFor(locale),

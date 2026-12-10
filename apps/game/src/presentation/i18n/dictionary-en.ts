@@ -2994,6 +2994,10 @@ export const EN_DICTIONARY = defineDictionary({
     heading: 'Ready-made line-ups',
     hint: 'One press opens a table that plays them in a row, already set.',
     lineUps: {
+      bestOf: {
+        caption: 'Nearly every game, drawn at random: first to square 40 wins.',
+        name: 'Best-of'
+      },
       family: {
         caption: 'Young and old at one table, and speed doesn’t count.',
         name: 'Family game'

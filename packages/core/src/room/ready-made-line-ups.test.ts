@@ -310,6 +310,49 @@ it.each(['quiz', 'mysteryword', 'longestword', 'thinkalike'] as const)(
   }
 )
 
+describe.each(LOCALES)('the best-of in %s', (locale) => {
+  const lineUps = readyMadeLineUpsFor(locale)
+  const bestOf = lineUps.find(({ id }) => id === 'bestOf')
+  const grandMix = lineUps.find(({ id }) => id === 'grandMix')
+
+  if (bestOf === undefined || grandMix === undefined) {
+    throw new Error('the best-of and the grand mix ship')
+  }
+
+  it('[ready-made] plays the grand mix but the games that need showing', () => {
+    const left = new Set(['innerclock', 'pairsbrawl', 'puzzles', 'rush'])
+
+    expect(bestOf.lineUp).toEqual(
+      grandMix.lineUp.filter((entry) => !left.has(gameOfEntry(entry)))
+    )
+    expect(bestOf.lineUp.some((entry) => left.has(gameOfEntry(entry)))).toBe(
+      false
+    )
+  })
+
+  it('[ready-made] draws every round, and ends when the first pawn reaches the end of forty cases', () => {
+    const settings = withReadyMadeRoom({
+      lineUp: bestOf,
+      settings: withSavedEvening({
+        evening: savedEveningOfReadyMade({ lineUp: bestOf, name: 'bestOf' }),
+        locale,
+        rememberedFor: () => null,
+        settings: DEFAULT_ROOM_SETTINGS
+      })
+    })
+
+    expect(settings.lineUpDeals).toEqual(bestOf.lineUp.map(() => 'chance'))
+    expect(settings.roundCount).toBeNull()
+    expect(settings.board).toEqual({
+      catchUp: true,
+      kind: 'track',
+      length: 40,
+      strategy: 'onePointOneCase'
+    })
+    expect(lineUpHolds(settings)).toBe(true)
+  })
+})
+
 describe('a Portuguese table', () => {
   const lineUps = readyMadeLineUpsFor('pt')
   const entriesOf = (game: string) =>

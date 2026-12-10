@@ -22,6 +22,12 @@ const KITE_BOWS = [
 ] as const
 
 const MOTIFS = {
+  bestOf: (
+    <path
+      d='M50 6 62 38l34 1-27 21 9 33-28-19-28 19 9-33L4 39l34-1z'
+      transform='rotate(-10 50 50)'
+    />
+  ),
   family: (
     <g transform='rotate(-14 50 50)'>
       <path
@@ -117,7 +123,7 @@ const MOTIFS = {
 
 /**
  * What a ready-made line-up plays, as one large mark printed tone on tone in
- * its lid's corner and cropped by it: a die for a first game, a record for
+ * its lid's corner and cropped by it: a star for the best-of, a die for a first game, a record for
  * music, a question mark for general knowledge, a bolt for the quick one,
  * a kite for the one a child plays beside the adults, a flask for the
  * games on trial, and a globe with no border drawn on it for the evening every screen reads
