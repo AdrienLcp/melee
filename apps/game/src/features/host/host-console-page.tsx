@@ -80,6 +80,7 @@ import {
   writeSeatNickname
 } from '@/infrastructure/storage/session-storage'
 import { useAmbientMusic } from '@/presentation/audio/ambient-music'
+import { audibleVolume } from '@/presentation/audio/audible-volume'
 import { useBuzzCue } from '@/presentation/audio/buzz-cue'
 import { unlockCues } from '@/presentation/audio/cue-audio'
 import { useTimerCue } from '@/presentation/audio/timer-cue'
@@ -151,6 +152,7 @@ import { useOwnLinesInRoom } from './use-own-lines-in-room'
 import { useRecordRecentTable } from './use-record-recent-table'
 import { useRememberPlayedContent } from './use-remember-played-content'
 import { useRestoreStoredSetup } from './use-restore-stored-setup'
+import { useRoomVolume } from './use-room-volume'
 import { useSlateWall } from './use-slate-wall'
 
 import './host-console-page.sass'
@@ -236,13 +238,20 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   // measured — so the console falls silent while a wall is the speaker, and
   // picks the clip up again where the room's clock says it is.
   const isSpeaker = view?.walls.some((wall) => wall.isSpeaker) !== true
-  const roomVolume = view?.volume ?? ownVolume
+  const roomVolume = useRoomVolume({
+    keep: keepVolume,
+    roomVolume: view?.volume ?? ownVolume,
+    send: (volume) => {
+      send({ type: 'host.setVolume', volume })
+    }
+  })
+  const playedVolume = audibleVolume(roomVolume.volume)
   const isLaidOutForWall = useLaidOutWall(view?.isWallConnected ?? null)
   const isDesk = useMediaQuery(DESK_SCREEN_QUERY)
   const { canPlay, fault, refusal, unlock } = useRoundAudio({
     clock,
     view: isSpeaker ? view : null,
-    volume: roomVolume
+    volume: playedVolume
   })
 
   useSilentClipReport({
@@ -255,9 +264,9 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     buzzedAt: isSpeaker
       ? (view?.round?.activeBuzz?.atServerTime ?? null)
       : null,
-    volume: roomVolume
+    volume: playedVolume
   })
-  useTimerCue({ clock, view: isSpeaker ? view : null, volume: roomVolume })
+  useTimerCue({ clock, view: isSpeaker ? view : null, volume: playedVolume })
   useTimeOutNudge({ clock, view: view?.youId == null ? null : view })
   useBuzzOutcome(
     reflexOutcome({ round: view?.round ?? null, youId: view?.youId ?? null })
@@ -513,16 +522,6 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     }
   }, [choosingRoundId, send])
 
-  // Kept on this machine as well, so the next room this console opens starts
-  // where this one was left.
-  const setRoomVolume = useCallback(
-    (volume: number) => {
-      keepVolume(volume)
-      send({ type: 'host.setVolume', volume })
-    },
-    [keepVolume, send]
-  )
-
   const setSoundtrack = useCallback(
     (soundtrack: Soundtrack) => {
       if (view !== null) {
@@ -536,13 +535,13 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     isSpeaker,
     send,
     soundCheck: view?.soundCheck ?? null,
-    volume: roomVolume
+    volume: playedVolume
   })
 
   useAmbientMusic({
     isTestingSound: soundCheck.isTesting,
     view: isSpeaker ? view : null,
-    volume: roomVolume
+    volume: playedVolume
   })
 
   const isVolumeUnsaid = isLive && view?.volume === null
@@ -582,11 +581,11 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
         : null,
     rename: seatedAs === null ? null : renameSeat,
     revealRound: choosing === null ? null : revealRound,
-    roomVolume: view === null ? null : roomVolume,
+    roomVolume: view === null ? null : roomVolume.volume,
     scoredPlayers: view?.players ?? NOBODY,
     scoredTeams: view?.teams ?? NOBODY,
     seatNickname: seatedAs,
-    setRoomVolume: view === null ? null : setRoomVolume,
+    setRoomVolume: view === null ? null : roomVolume.setVolume,
     setSoundtrack: view === null ? null : setSoundtrack,
     soundtrack: view?.settings.soundtrack ?? null,
     testSound:

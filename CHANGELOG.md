@@ -8,6 +8,11 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The room volume moves by the notch and sounds as it reads.** The
+  slider steps by 1% (10% on Page Up/Down) and plays the square of its
+  position, so its whole travel is heard rather than a jump at the bottom and
+  nothing past the middle. A drag reaches the room at most every 100 ms, its
+  last notch always landing, where every notch used to republish the room.
 - `[Game]` **Mêlée générale's pawns take the lids' ink.** Its crowd stood in
   every game's colour, the one lid in colours; it is now drawn in its lid's
   ink at the motifs' 16%.

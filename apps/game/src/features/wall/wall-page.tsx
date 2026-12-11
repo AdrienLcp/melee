@@ -25,6 +25,7 @@ import {
   useRoomCodeParam
 } from '@/infrastructure/router/navigation'
 import { useAmbientMusic } from '@/presentation/audio/ambient-music'
+import { audibleVolume } from '@/presentation/audio/audible-volume'
 import { useBuzzCue } from '@/presentation/audio/buzz-cue'
 import { unlockCues } from '@/presentation/audio/cue-audio'
 import { useTimerCue } from '@/presentation/audio/timer-cue'
@@ -130,7 +131,7 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   const isSpeaker = wallView?.isSpeaker === true
   const speakingView = isSpeaker ? view : null
   const { volume: ownVolume } = useVolume()
-  const volume = wallView?.volume ?? ownVolume
+  const volume = audibleVolume(wallView?.volume ?? ownVolume)
   const { isTesting: isTestingSound, onSoundTest } = useWallSoundCheck({
     send,
     volume

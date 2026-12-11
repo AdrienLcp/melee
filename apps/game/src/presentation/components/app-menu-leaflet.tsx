@@ -496,7 +496,7 @@ export const AppMenuLeaflet: React.FC<AppMenuLeafletProps> = ({
                 maxValue={1}
                 minValue={0}
                 onChange={setRoomVolume}
-                step={0.05}
+                step={0.01}
                 value={roomVolume}
               />
             )}
