@@ -1,0 +1,1096 @@
+[
+  {
+    "accepted": [],
+    "answer": "Adele",
+    "decoys": ["Duffy", "Amy Winehouse", "Florence Welch"],
+    "id": "celebrities-en-adele-rolling-in-the-deep",
+    "isWellKnown": true,
+    "note": "It was the lead single from her album 21.",
+    "prompt": "Who sang \"Rolling in the Deep\" in 2010?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Prince",
+    "decoys": ["Michael Jackson", "Stevie Wonder", "George Michael"],
+    "id": "celebrities-en-prince-purple-rain",
+    "isWellKnown": true,
+    "note": "The film and its soundtrack album share the title.",
+    "prompt": "Who sang \"Purple Rain\", the title song of a 1984 film he starred in?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Madonna",
+    "decoys": ["Cyndi Lauper", "Whitney Houston", "Kylie Minogue"],
+    "id": "celebrities-en-madonna-like-a-prayer",
+    "isWellKnown": true,
+    "note": "It was the lead single and title track of her fourth studio album.",
+    "prompt": "Who sang \"Like a Prayer\" in 1989?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Elton"],
+    "answer": "Elton John",
+    "decoys": ["David Bowie", "Rod Stewart", "Billy Joel"],
+    "id": "celebrities-en-elton-john-rocket-man",
+    "isWellKnown": true,
+    "note": "Bernie Taupin wrote the lyrics, as for most of his hits.",
+    "prompt": "Who sang \"Rocket Man\" in 1972?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Swift"],
+    "answer": "Taylor Swift",
+    "decoys": ["Katy Perry", "Ariana Grande", "Selena Gomez"],
+    "id": "celebrities-en-taylor-swift-shake-it-off",
+    "isWellKnown": true,
+    "note": "It was the lead single from her album 1989.",
+    "prompt": "Who sang \"Shake It Off\" in 2014?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Beyonce"],
+    "answer": "Beyoncé",
+    "decoys": ["Rihanna", "Alicia Keys", "Christina Aguilera"],
+    "id": "celebrities-en-beyonce-crazy-in-love",
+    "isWellKnown": true,
+    "note": "It came from her debut solo album, Dangerously in Love.",
+    "prompt": "Who sang \"Crazy in Love\" with Jay-Z in 2003?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Kylie", "Minogue"],
+    "answer": "Kylie Minogue",
+    "decoys": ["Sophie Ellis-Bextor", "Geri Halliwell", "Britney Spears"],
+    "id": "celebrities-en-kylie-minogue-cant-get-you-out-of-my-head",
+    "isWellKnown": true,
+    "note": "It sold over 1.5 million copies in the UK alone.",
+    "prompt": "Who sang \"Can't Get You Out of My Head\" in 2001?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Winehouse"],
+    "answer": "Amy Winehouse",
+    "decoys": ["Duffy", "Lily Allen", "Paloma Faith"],
+    "id": "celebrities-en-amy-winehouse-back-to-black",
+    "isWellKnown": true,
+    "note": "Mark Ronson produced the song and the album of the same name.",
+    "prompt": "Who sang \"Back to Black\" in 2007?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Parton", "Dolly"],
+    "answer": "Dolly Parton",
+    "decoys": ["Tammy Wynette", "Loretta Lynn", "Linda Ronstadt"],
+    "id": "celebrities-en-dolly-parton-i-will-always-love-you",
+    "isWellKnown": false,
+    "note": "Whitney Houston's cover for The Bodyguard in 1992 became the bigger hit.",
+    "prompt": "Who wrote and first recorded \"I Will Always Love You\", in 1974?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Michael Jackson",
+    "decoys": ["Prince", "Lionel Richie", "Stevie Wonder"],
+    "id": "celebrities-en-michael-jackson-billie-jean",
+    "isWellKnown": true,
+    "note": "It helped Thriller become the best-selling album of all time.",
+    "prompt": "Who sang \"Billie Jean\" in 1983?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Eilish"],
+    "answer": "Billie Eilish",
+    "decoys": ["Lorde", "Olivia Rodrigo", "Dua Lipa"],
+    "id": "celebrities-en-billie-eilish-bad-guy",
+    "isWellKnown": true,
+    "note": "She wrote it with her brother Finneas, who produced it.",
+    "prompt": "Who sang \"Bad Guy\" in 2019?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Sheeran"],
+    "answer": "Ed Sheeran",
+    "decoys": ["Sam Smith", "Lewis Capaldi", "Harry Styles"],
+    "id": "celebrities-en-ed-sheeran-shape-of-you",
+    "isWellKnown": true,
+    "note": "It was a joint lead single from his album ÷ (Divide).",
+    "prompt": "Who sang \"Shape of You\" in 2017?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Diamond"],
+    "answer": "Neil Diamond",
+    "decoys": ["Tom Jones", "Johnny Cash", "Engelbert Humperdinck"],
+    "id": "celebrities-en-neil-diamond-sweet-caroline",
+    "isWellKnown": false,
+    "note": "It has been played at Fenway Park, home of the Boston Red Sox, since the 1990s.",
+    "prompt": "Who wrote and sang \"Sweet Caroline\" in 1969?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Tyler"],
+    "answer": "Bonnie Tyler",
+    "decoys": ["Kim Wilde", "Pat Benatar", "Cher"],
+    "id": "celebrities-en-bonnie-tyler-total-eclipse-of-the-heart",
+    "isWellKnown": false,
+    "note": "Jim Steinman wrote and produced it for the Welsh singer.",
+    "prompt": "Who sang \"Total Eclipse of the Heart\" in 1983?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Atkinson"],
+    "answer": "Rowan Atkinson",
+    "decoys": ["Hugh Laurie", "Stephen Fry", "John Cleese"],
+    "id": "celebrities-en-rowan-atkinson-mr-bean",
+    "isWellKnown": true,
+    "note": "He co-created the character with Richard Curtis.",
+    "prompt": "Who played the almost silent Mr. Bean on television?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Watson"],
+    "answer": "Emma Watson",
+    "decoys": ["Emma Stone", "Keira Knightley", "Emma Roberts"],
+    "id": "celebrities-en-emma-watson-hermione-granger",
+    "isWellKnown": true,
+    "note": "She was nine at her first audition.",
+    "prompt": "Who played Hermione Granger in the Harry Potter films?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Depp"],
+    "answer": "Johnny Depp",
+    "decoys": ["Orlando Bloom", "Jude Law", "Russell Brand"],
+    "id": "celebrities-en-johnny-depp-jack-sparrow",
+    "isWellKnown": true,
+    "note": "He said he based the character partly on Keith Richards.",
+    "prompt": "Who played Captain Jack Sparrow in Pirates of the Caribbean?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Aniston"],
+    "answer": "Jennifer Aniston",
+    "decoys": ["Courteney Cox", "Lisa Kudrow", "Jennifer Garner"],
+    "id": "celebrities-en-jennifer-aniston-rachel-green",
+    "isWellKnown": true,
+    "note": "The character's first-season haircut became a worldwide trend.",
+    "prompt": "Who played Rachel Green in Friends?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Cranston"],
+    "answer": "Bryan Cranston",
+    "decoys": ["Aaron Paul", "Bob Odenkirk", "Jon Hamm"],
+    "id": "celebrities-en-bryan-cranston-walter-white",
+    "isWellKnown": false,
+    "note": "Aaron Paul played his partner, Jesse Pinkman.",
+    "prompt": "Who played chemistry teacher Walter White in Breaking Bad?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Cleese"],
+    "answer": "John Cleese",
+    "decoys": ["Michael Palin", "Eric Idle", "Ronnie Barker"],
+    "id": "celebrities-en-john-cleese-basil-fawlty",
+    "isWellKnown": false,
+    "note": "He wrote the series with Connie Booth, who played Polly.",
+    "prompt": "Who played hotelier Basil Fawlty in Fawlty Towers?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Jackman"],
+    "answer": "Hugh Jackman",
+    "decoys": ["Russell Crowe", "Chris Hemsworth", "Eric Bana"],
+    "id": "celebrities-en-hugh-jackman-wolverine",
+    "isWellKnown": true,
+    "note": "He played the role from X-Men (2000) to Deadpool & Wolverine (2024).",
+    "prompt": "Who played Wolverine in the X-Men films from 2000?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Robert Downey Jr", "Robert Downey", "Downey"],
+    "answer": "Robert Downey Jr.",
+    "decoys": ["Chris Evans", "Mark Ruffalo", "Jeremy Renner"],
+    "id": "celebrities-en-robert-downey-jr-iron-man",
+    "isWellKnown": true,
+    "note": "The film opened the Marvel Cinematic Universe.",
+    "prompt": "Who played Tony Stark in the 2008 film Iron Man?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Hanks"],
+    "answer": "Tom Hanks",
+    "decoys": ["Kevin Costner", "Robin Williams", "Bill Murray"],
+    "id": "celebrities-en-tom-hanks-forrest-gump",
+    "isWellKnown": true,
+    "note": "The film won six Oscars, including Best Actor for him.",
+    "prompt": "Who played the title role in Forrest Gump (1994)?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Jason"],
+    "answer": "David Jason",
+    "decoys": ["Nicholas Lyndhurst", "Ronnie Barker", "Warren Clarke"],
+    "id": "celebrities-en-david-jason-del-boy",
+    "isWellKnown": false,
+    "note": "Nicholas Lyndhurst played his younger brother Rodney.",
+    "prompt": "Who played Del Boy Trotter in Only Fools and Horses?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Renee Zellweger", "Zellweger"],
+    "answer": "Renée Zellweger",
+    "decoys": ["Gwyneth Paltrow", "Kate Winslet", "Rachel Weisz"],
+    "id": "celebrities-en-renee-zellweger-bridget-jones",
+    "isWellKnown": true,
+    "note": "The American actress worked with a dialect coach on her English accent.",
+    "prompt": "Who played Bridget Jones in the 2001 film Bridget Jones's Diary?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Williams"],
+    "answer": "Robin Williams",
+    "decoys": ["Steve Martin", "Dustin Hoffman", "Billy Crystal"],
+    "id": "celebrities-en-robin-williams-mrs-doubtfire",
+    "isWellKnown": true,
+    "note": "Sally Field played his former wife.",
+    "prompt": "Who played the disguised nanny in Mrs. Doubtfire (1993)?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Clarke"],
+    "answer": "Emilia Clarke",
+    "decoys": ["Sophie Turner", "Natalie Dormer", "Maisie Williams"],
+    "id": "celebrities-en-emilia-clarke-daenerys",
+    "isWellKnown": false,
+    "note": "Her character is known as the Mother of Dragons.",
+    "prompt": "Who played Daenerys Targaryen in Game of Thrones?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Connery"],
+    "answer": "Sean Connery",
+    "decoys": ["Roger Moore", "George Lazenby", "David Niven"],
+    "id": "celebrities-en-sean-connery-dr-no",
+    "isWellKnown": true,
+    "note": "Ursula Andress co-starred in it.",
+    "prompt": "Who played James Bond in the first Bond film, Dr. No (1962)?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Weaver"],
+    "answer": "Sigourney Weaver",
+    "decoys": ["Jamie Lee Curtis", "Linda Hamilton", "Glenn Close"],
+    "id": "celebrities-en-sigourney-weaver-ripley",
+    "isWellKnown": false,
+    "note": "She played Ripley again in the sequel Aliens (1986).",
+    "prompt": "Who played Ellen Ripley in Alien (1979)?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Gaga"],
+    "answer": "Lady Gaga",
+    "decoys": ["Katy Perry", "Gwen Stefani", "Madonna"],
+    "id": "celebrities-en-lady-gaga-germanotta",
+    "isWellKnown": false,
+    "note": "Her stage name nods to the Queen song \"Radio Ga Ga\".",
+    "prompt": "Which singer was born Stefani Joanne Angelina Germanotta?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Elton"],
+    "answer": "Elton John",
+    "decoys": ["Rod Stewart", "Cliff Richard", "Tom Jones"],
+    "id": "celebrities-en-elton-john-reginald-dwight",
+    "isWellKnown": true,
+    "note": "He changed his name legally in 1972.",
+    "prompt": "Which singer was born Reginald Kenneth Dwight?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Mercury", "Freddie"],
+    "answer": "Freddie Mercury",
+    "decoys": ["David Bowie", "George Michael", "Brian May"],
+    "id": "celebrities-en-freddie-mercury-farrokh-bulsara",
+    "isWellKnown": false,
+    "note": "He was the lead singer of Queen.",
+    "prompt": "Which singer was born Farrokh Bulsara?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Bono",
+    "decoys": ["The Edge", "Bob Geldof", "Sting"],
+    "id": "celebrities-en-bono-paul-hewson",
+    "isWellKnown": false,
+    "note": "He is the lead singer of U2.",
+    "prompt": "Which singer was born Paul David Hewson?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Sting",
+    "decoys": ["Bono", "Phil Collins", "Mark Knopfler"],
+    "id": "celebrities-en-sting-gordon-sumner",
+    "isWellKnown": false,
+    "note": "His nickname came from a black and yellow striped jumper.",
+    "prompt": "Which singer was born Gordon Matthew Thomas Sumner?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Perry"],
+    "answer": "Katy Perry",
+    "decoys": ["Lady Gaga", "Pink", "Kesha"],
+    "id": "celebrities-en-katy-perry-katheryn-hudson",
+    "isWellKnown": false,
+    "note": "She took her mother's maiden name, Perry, to avoid confusion with actress Kate Hudson.",
+    "prompt": "Which singer was born Katheryn Elizabeth Hudson?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Mars"],
+    "answer": "Bruno Mars",
+    "decoys": ["Pitbull", "Usher", "Ne-Yo"],
+    "id": "celebrities-en-bruno-mars-peter-hernandez",
+    "isWellKnown": false,
+    "note": "His father nicknamed him Bruno as a toddler.",
+    "prompt": "Which singer was born Peter Gene Hernandez?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Cliff"],
+    "answer": "Cliff Richard",
+    "decoys": ["Tom Jones", "Adam Faith", "Engelbert Humperdinck"],
+    "id": "celebrities-en-cliff-richard-harry-webb",
+    "isWellKnown": false,
+    "note": "He first found fame with the Shadows.",
+    "prompt": "Which singer was born Harry Rodger Webb?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Turner"],
+    "answer": "Tina Turner",
+    "decoys": ["Diana Ross", "Aretha Franklin", "Gladys Knight"],
+    "id": "celebrities-en-tina-turner-anna-mae-bullock",
+    "isWellKnown": false,
+    "note": "She was crowned the Queen of Rock 'n' Roll.",
+    "prompt": "Which singer was born Anna Mae Bullock?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Monroe", "Marilyn"],
+    "answer": "Marilyn Monroe",
+    "decoys": ["Jayne Mansfield", "Grace Kelly", "Rita Hayworth"],
+    "id": "celebrities-en-marilyn-monroe-norma-jeane",
+    "isWellKnown": true,
+    "note": "She was born in Los Angeles in 1926.",
+    "prompt": "Which actress was born Norma Jeane Mortenson?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Snoop"],
+    "answer": "Snoop Dogg",
+    "decoys": ["Dr. Dre", "Ice Cube", "50 Cent"],
+    "id": "celebrities-en-snoop-dogg-calvin-broadus",
+    "isWellKnown": false,
+    "note": "Dr. Dre produced his debut album, Doggystyle.",
+    "prompt": "Which rapper was born Calvin Cordozar Broadus Jr.?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Eminem",
+    "decoys": ["Kanye West", "Machine Gun Kelly", "Vanilla Ice"],
+    "id": "celebrities-en-eminem-marshall-mathers",
+    "isWellKnown": true,
+    "note": "His stage name grew out of \"M&M\", a name he rapped under as a teenager.",
+    "prompt": "Which rapper was born Marshall Bruce Mathers III?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Caine"],
+    "answer": "Michael Caine",
+    "decoys": ["Sean Connery", "Roger Moore", "Albert Finney"],
+    "id": "celebrities-en-michael-caine-maurice-micklewhite",
+    "isWellKnown": false,
+    "note": "He took his surname from the film The Caine Mutiny.",
+    "prompt": "Which actor was born Maurice Joseph Micklewhite?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Grant"],
+    "answer": "Cary Grant",
+    "decoys": ["Clark Gable", "Gregory Peck", "James Stewart"],
+    "id": "celebrities-en-cary-grant-archibald-leach",
+    "isWellKnown": false,
+    "note": "He left England as a teenager and became an American citizen in 1942.",
+    "prompt": "Which Hollywood star was born Archibald Alec Leach in Bristol?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Whoopi", "Goldberg"],
+    "answer": "Whoopi Goldberg",
+    "decoys": ["Oprah Winfrey", "Queen Latifah", "Halle Berry"],
+    "id": "celebrities-en-whoopi-goldberg-caryn-johnson",
+    "isWellKnown": false,
+    "note": "Her role as a psychic in Ghost (1990) won her an Oscar.",
+    "prompt": "Which actress was born Caryn Elaine Johnson?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Johnson", "Dwayne"],
+    "answer": "Dwayne Johnson",
+    "decoys": ["John Cena", "Dave Bautista", "Hulk Hogan"],
+    "id": "celebrities-en-dwayne-johnson-the-rock",
+    "isWellKnown": true,
+    "note": "He played college football for the University of Miami before wrestling.",
+    "prompt": "Which actor wrestled under the name The Rock?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Elvis", "Presley"],
+    "answer": "Elvis Presley",
+    "decoys": ["Chuck Berry", "Little Richard", "Jerry Lee Lewis"],
+    "id": "celebrities-en-elvis-presley-king-of-rock-and-roll",
+    "isWellKnown": true,
+    "note": "He was often called simply \"the King\".",
+    "prompt": "Which singer is known as the King of Rock and Roll?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Aretha", "Franklin"],
+    "answer": "Aretha Franklin",
+    "decoys": ["Diana Ross", "Tina Turner", "Etta James"],
+    "id": "celebrities-en-aretha-franklin-queen-of-soul",
+    "isWellKnown": true,
+    "note": "Her run of hits on the Atlantic label began in 1967.",
+    "prompt": "Which singer is known as the Queen of Soul?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Springsteen"],
+    "answer": "Bruce Springsteen",
+    "decoys": ["Bob Dylan", "Tom Petty", "Bob Seger"],
+    "id": "celebrities-en-bruce-springsteen-the-boss",
+    "isWellKnown": true,
+    "note": "His backing band is called the E Street Band.",
+    "prompt": "Which rock singer is nicknamed \"The Boss\"?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Nicklaus"],
+    "answer": "Jack Nicklaus",
+    "decoys": ["Arnold Palmer", "Gary Player", "Tom Watson"],
+    "id": "celebrities-en-jack-nicklaus-golden-bear",
+    "isWellKnown": false,
+    "note": "He won 18 major championships.",
+    "prompt": "Which golfer was nicknamed \"the Golden Bear\"?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Jose Mourinho", "Mourinho"],
+    "answer": "José Mourinho",
+    "decoys": ["Alex Ferguson", "Arsène Wenger", "Rafael Benítez"],
+    "id": "celebrities-en-jose-mourinho-special-one",
+    "isWellKnown": false,
+    "note": "The press shortened it to \"The Special One\".",
+    "prompt": "Which football manager called himself \"a special one\" on arriving at Chelsea in 2004?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Ali"],
+    "answer": "Muhammad Ali",
+    "decoys": ["Mike Tyson", "Joe Frazier", "George Foreman"],
+    "id": "celebrities-en-muhammad-ali-the-greatest",
+    "isWellKnown": true,
+    "note": "He was born Cassius Clay.",
+    "prompt": "Which boxer called himself \"The Greatest\"?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Brown"],
+    "answer": "James Brown",
+    "decoys": ["Ray Charles", "Marvin Gaye", "Otis Redding"],
+    "id": "celebrities-en-james-brown-godfather-of-soul",
+    "isWellKnown": false,
+    "note": "He was also billed as \"the hardest-working man in show business\".",
+    "prompt": "Which singer is known as the Godfather of Soul?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Gascoigne"],
+    "answer": "Paul Gascoigne",
+    "decoys": ["Alan Shearer", "Wayne Rooney", "Stuart Pearce"],
+    "id": "celebrities-en-paul-gascoigne-gazza",
+    "isWellKnown": false,
+    "note": "His tears at the 1990 World Cup semi-final became famous.",
+    "prompt": "Which England footballer was nicknamed \"Gazza\"?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Clapton"],
+    "answer": "Eric Clapton",
+    "decoys": ["Jimmy Page", "Jeff Beck", "Keith Richards"],
+    "id": "celebrities-en-eric-clapton-slowhand",
+    "isWellKnown": false,
+    "note": "He was inducted into the Rock and Roll Hall of Fame three times: solo, with the Yardbirds and with Cream.",
+    "prompt": "Which guitarist is nicknamed \"Slowhand\"?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Jackson"],
+    "answer": "Michael Jackson",
+    "decoys": ["Prince", "Justin Timberlake", "Lionel Richie"],
+    "id": "celebrities-en-michael-jackson-king-of-pop",
+    "isWellKnown": true,
+    "note": "He began singing as a child with the Jackson 5.",
+    "prompt": "Which singer is known as the King of Pop?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": [],
+    "answer": "Barbados",
+    "decoys": ["Jamaica", "Trinidad and Tobago", "Bahamas"],
+    "id": "celebrities-en-rihanna-barbados",
+    "isWellKnown": true,
+    "note": "The island named her a National Hero in 2021.",
+    "prompt": "In which country was Rihanna born?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Colombia",
+    "decoys": ["Venezuela", "Mexico", "Argentina"],
+    "id": "celebrities-en-shakira-colombia",
+    "isWellKnown": true,
+    "note": "She was born in the port city of Barranquilla.",
+    "prompt": "In which country was Shakira born?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Iceland",
+    "decoys": ["Norway", "Denmark", "Finland"],
+    "id": "celebrities-en-bjork-iceland",
+    "isWellKnown": true,
+    "note": "She first found fame abroad with the Sugarcubes.",
+    "prompt": "In which country was Björk born?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Canada",
+    "decoys": ["France", "Belgium", "Switzerland"],
+    "id": "celebrities-en-celine-dion-canada",
+    "isWellKnown": true,
+    "note": "She was born in Quebec, the youngest of fourteen children.",
+    "prompt": "In which country was Céline Dion born?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "New Zealand",
+    "decoys": ["Australia", "South Africa", "Canada"],
+    "id": "celebrities-en-russell-crowe-new-zealand",
+    "isWellKnown": false,
+    "note": "He moved to Australia as a child.",
+    "prompt": "In which country was Gladiator star Russell Crowe born?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Liverpool",
+    "decoys": ["Manchester", "Birmingham", "Leeds"],
+    "id": "celebrities-en-paul-mccartney-liverpool",
+    "isWellKnown": true,
+    "note": "The Beatles formed there in 1960.",
+    "prompt": "In which city were Paul McCartney and John Lennon born?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Zanzibar",
+    "decoys": ["Mauritius", "Madagascar", "Sri Lanka"],
+    "id": "celebrities-en-freddie-mercury-zanzibar",
+    "isWellKnown": false,
+    "note": "He spent much of his childhood at school in India.",
+    "prompt": "On which island was Freddie Mercury born?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Austria",
+    "decoys": ["Germany", "Switzerland", "Netherlands"],
+    "id": "celebrities-en-arnold-schwarzenegger-austria",
+    "isWellKnown": true,
+    "note": "He won Mr. Olympia seven times before Hollywood.",
+    "prompt": "In which country was Arnold Schwarzenegger born?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "South Africa",
+    "decoys": ["Australia", "Netherlands", "New Zealand"],
+    "id": "celebrities-en-charlize-theron-south-africa",
+    "isWellKnown": false,
+    "note": "Her first language is Afrikaans.",
+    "prompt": "In which country was Charlize Theron born?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Dublin",
+    "decoys": ["Belfast", "Cork", "Galway"],
+    "id": "celebrities-en-bono-dublin",
+    "isWellKnown": false,
+    "note": "U2 formed at a school in Dublin in 1976.",
+    "prompt": "In which city was U2's singer Bono born?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Sweden",
+    "decoys": ["Norway", "Denmark", "Finland"],
+    "id": "celebrities-en-abba-sweden",
+    "isWellKnown": true,
+    "note": "They won the Eurovision Song Contest in 1974 with \"Waterloo\".",
+    "prompt": "From which country did ABBA come?",
+    "shape": "origin"
+  },
+  {
+    "accepted": ["Garland"],
+    "answer": "Judy Garland",
+    "decoys": ["Doris Day", "Ava Gardner", "Lauren Bacall"],
+    "id": "celebrities-en-judy-garland-liza-minnelli",
+    "isWellKnown": false,
+    "note": "Her father was the film director Vincente Minnelli.",
+    "prompt": "Which star of The Wizard of Oz is Liza Minnelli's mother?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Griffith"],
+    "answer": "Melanie Griffith",
+    "decoys": ["Michelle Pfeiffer", "Kim Basinger", "Sharon Stone"],
+    "id": "celebrities-en-melanie-griffith-dakota-johnson",
+    "isWellKnown": false,
+    "note": "Her father is the actor Don Johnson.",
+    "prompt": "Which actress is Dakota Johnson's mother?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Hawn", "Goldie"],
+    "answer": "Goldie Hawn",
+    "decoys": ["Meg Ryan", "Diane Keaton", "Sally Field"],
+    "id": "celebrities-en-goldie-hawn-kate-hudson",
+    "isWellKnown": false,
+    "note": "She was raised by her mother and Kurt Russell.",
+    "prompt": "Which actress is Kate Hudson's mother?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Leigh"],
+    "answer": "Janet Leigh",
+    "decoys": ["Grace Kelly", "Tippi Hedren", "Kim Novak"],
+    "id": "celebrities-en-janet-leigh-jamie-lee-curtis",
+    "isWellKnown": false,
+    "note": "Her father is the actor Tony Curtis.",
+    "prompt": "Which star of Psycho (1960) is Jamie Lee Curtis's mother?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Liam"],
+    "answer": "Liam Gallagher",
+    "decoys": ["Damon Albarn", "Richard Ashcroft", "Jarvis Cocker"],
+    "id": "celebrities-en-liam-gallagher-noel",
+    "isWellKnown": true,
+    "note": "He was the band's lead singer.",
+    "prompt": "Which singer's older brother Noel wrote most of Oasis's songs?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Garfunkel"],
+    "answer": "Art Garfunkel",
+    "decoys": ["Cat Stevens", "James Taylor", "Don Everly"],
+    "id": "celebrities-en-art-garfunkel-paul-simon",
+    "isWellKnown": true,
+    "note": "The two had been friends since school in Queens, New York.",
+    "prompt": "Which singer was Paul Simon's partner in a famous folk duo?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Ant", "McPartlin", "Anthony McPartlin"],
+    "answer": "Ant McPartlin",
+    "decoys": ["Phillip Schofield", "Vernon Kay", "Stephen Mulhern"],
+    "id": "celebrities-en-ant-mcpartlin-dec",
+    "isWellKnown": true,
+    "note": "The pair met as child actors on Byker Grove.",
+    "prompt": "Which TV presenter is Declan Donnelly's lifelong on-screen partner?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Serena", "Williams"],
+    "answer": "Serena Williams",
+    "decoys": ["Maria Sharapova", "Kim Clijsters", "Justine Henin"],
+    "id": "celebrities-en-serena-williams-venus",
+    "isWellKnown": true,
+    "note": "The sisters also won 14 Grand Slam doubles titles together.",
+    "prompt": "Which tennis champion is the younger sister of Venus, five times Wimbledon singles champion?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Solange", "Knowles"],
+    "answer": "Solange Knowles",
+    "decoys": ["Kelly Rowland", "Michelle Williams", "Ciara"],
+    "id": "celebrities-en-solange-beyonce",
+    "isWellKnown": false,
+    "note": "Kelly Rowland and Michelle Williams were Beyoncé's bandmates in Destiny's Child.",
+    "prompt": "Which singer is Beyoncé's younger sister?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Bergman"],
+    "answer": "Ingrid Bergman",
+    "decoys": ["Greta Garbo", "Sophia Loren", "Lauren Bacall"],
+    "id": "celebrities-en-ingrid-bergman-isabella-rossellini",
+    "isWellKnown": false,
+    "note": "Her father was the Italian director Roberto Rossellini.",
+    "prompt": "Which star of Casablanca is Isabella Rossellini's mother?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Hardy"],
+    "answer": "Oliver Hardy",
+    "decoys": ["Lou Costello", "Bud Abbott", "Charlie Chaplin"],
+    "id": "celebrities-en-oliver-hardy-stan-laurel",
+    "isWellKnown": true,
+    "note": "They made over a hundred films together.",
+    "prompt": "Which comedian was Stan Laurel's partner on screen?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Saunders"],
+    "answer": "Jennifer Saunders",
+    "decoys": ["Joanna Lumley", "Victoria Wood", "Ruby Wax"],
+    "id": "celebrities-en-jennifer-saunders-dawn-french",
+    "isWellKnown": false,
+    "note": "Saunders went on to write and star in Absolutely Fabulous.",
+    "prompt": "Who is Dawn French's long-standing comedy partner?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Tarrant"],
+    "answer": "Chris Tarrant",
+    "decoys": ["Bruce Forsyth", "Noel Edmonds", "Des O'Connor"],
+    "id": "celebrities-en-chris-tarrant-millionaire",
+    "isWellKnown": false,
+    "note": "He presented the show until 2014.",
+    "prompt": "Who hosted the original Who Wants to Be a Millionaire? in the UK, from 1998?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Phelps"],
+    "answer": "Michael Phelps",
+    "decoys": ["Mark Spitz", "Ian Thorpe", "Ryan Lochte"],
+    "id": "celebrities-en-michael-phelps-beijing-golds",
+    "isWellKnown": true,
+    "note": "It beat the seven golds Mark Spitz won in 1972.",
+    "prompt": "Which swimmer won eight gold medals at the 2008 Beijing Olympics?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Forsyth", "Brucie"],
+    "answer": "Bruce Forsyth",
+    "decoys": ["Len Goodman", "Terry Wogan", "Des O'Connor"],
+    "id": "celebrities-en-bruce-forsyth-strictly",
+    "isWellKnown": false,
+    "note": "His catchphrase was \"Nice to see you, to see you nice\".",
+    "prompt": "Who presented Strictly Come Dancing with Tess Daly from 2004?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Bannister"],
+    "answer": "Roger Bannister",
+    "decoys": ["Sebastian Coe", "Steve Ovett", "Steve Cram"],
+    "id": "celebrities-en-roger-bannister-four-minute-mile",
+    "isWellKnown": true,
+    "note": "He went on to a career as a neurologist.",
+    "prompt": "Who ran the first mile in under four minutes, in 1954?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Bolt"],
+    "answer": "Usain Bolt",
+    "decoys": ["Asafa Powell", "Yohan Blake", "Carl Lewis"],
+    "id": "celebrities-en-usain-bolt-958",
+    "isWellKnown": true,
+    "note": "He set it at the World Championships in Berlin.",
+    "prompt": "Which sprinter set the 100 m world record of 9.58 seconds in 2009?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Carson"],
+    "answer": "Johnny Carson",
+    "decoys": ["Jay Leno", "David Letterman", "Dick Cavett"],
+    "id": "celebrities-en-johnny-carson-tonight-show",
+    "isWellKnown": false,
+    "note": "Jay Leno was his regular guest host from 1987.",
+    "prompt": "Who hosted The Tonight Show from 1962 to 1992?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Clarkson"],
+    "answer": "Jeremy Clarkson",
+    "decoys": ["Quentin Willson", "Tiff Needell", "Paddy McGuinness"],
+    "id": "celebrities-en-jeremy-clarkson-top-gear",
+    "isWellKnown": true,
+    "note": "The three later made The Grand Tour together.",
+    "prompt": "Who presented Top Gear alongside Richard Hammond and James May?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Murray"],
+    "answer": "Andy Murray",
+    "decoys": ["Tim Henman", "Greg Rusedski", "Cameron Norrie"],
+    "id": "celebrities-en-andy-murray-wimbledon-2013",
+    "isWellKnown": true,
+    "note": "Perry had won it in 1936.",
+    "prompt": "Who became the first British man since Fred Perry to win Wimbledon singles, in 2013?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Oprah"],
+    "answer": "Oprah Winfrey",
+    "decoys": ["Ellen DeGeneres", "Ricki Lake", "Jerry Springer"],
+    "id": "celebrities-en-oprah-winfrey-show",
+    "isWellKnown": true,
+    "note": "It ran for 4,561 episodes, taped in Chicago.",
+    "prompt": "Whose talk show ran in national syndication from 1986 to 2011?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Tiger", "Woods"],
+    "answer": "Tiger Woods",
+    "decoys": ["Phil Mickelson", "Ernie Els", "Rory McIlroy"],
+    "id": "celebrities-en-tiger-woods-masters-1997",
+    "isWellKnown": true,
+    "note": "He won by twelve strokes, a Masters record.",
+    "prompt": "Which golfer won the Masters in 1997, aged 21?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Fry"],
+    "answer": "Stephen Fry",
+    "decoys": ["Alan Davies", "Jimmy Carr", "David Mitchell"],
+    "id": "celebrities-en-stephen-fry-qi",
+    "isWellKnown": false,
+    "note": "Alan Davies was its permanent panellist.",
+    "prompt": "Who hosted the quiz show QI from 2003 to 2016?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Berry"],
+    "answer": "Mary Berry",
+    "decoys": ["Delia Smith", "Nigella Lawson", "Prue Leith"],
+    "id": "celebrities-en-mary-berry-bake-off",
+    "isWellKnown": true,
+    "note": "Prue Leith took her place when the show moved to Channel 4.",
+    "prompt": "Which cook judged The Great British Bake Off with Paul Hollywood from 2010 to 2016?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Ramsay"],
+    "answer": "Gordon Ramsay",
+    "decoys": ["Jamie Oliver", "Marco Pierre White", "Heston Blumenthal"],
+    "id": "celebrities-en-gordon-ramsay-kitchen-nightmares",
+    "isWellKnown": true,
+    "note": "He trained under Marco Pierre White.",
+    "prompt": "Which chef fronted the British TV series Kitchen Nightmares from 2004?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Rihanna",
+    "decoys": ["Beyoncé", "Ciara", "Nelly Furtado"],
+    "id": "celebrities-en-rihanna-umbrella",
+    "isWellKnown": true,
+    "note": "It topped the UK chart for ten weeks.",
+    "prompt": "Who sang \"Umbrella\" with Jay-Z in 2007?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Shakira",
+    "decoys": ["Jennifer Lopez", "Gloria Estefan", "Nelly Furtado"],
+    "id": "celebrities-en-shakira-hips-dont-lie",
+    "isWellKnown": true,
+    "note": "It became one of the best-selling singles of the 2000s.",
+    "prompt": "Who sang \"Hips Don't Lie\" with Wyclef Jean in 2006?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Britney", "Spears"],
+    "answer": "Britney Spears",
+    "decoys": ["Christina Aguilera", "Jessica Simpson", "Mandy Moore"],
+    "id": "celebrities-en-britney-spears-baby-one-more-time",
+    "isWellKnown": true,
+    "note": "It was her debut single, written by Max Martin.",
+    "prompt": "Who sang \"...Baby One More Time\" in 1998?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Celine Dion", "Dion", "Celine"],
+    "answer": "Céline Dion",
+    "decoys": ["Mariah Carey", "Whitney Houston", "Shania Twain"],
+    "id": "celebrities-en-celine-dion-my-heart-will-go-on",
+    "isWellKnown": true,
+    "note": "It won the Academy Award for Best Original Song.",
+    "prompt": "Who sang \"My Heart Will Go On\", the theme from Titanic (1997)?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Perry"],
+    "answer": "Katy Perry",
+    "decoys": ["Lady Gaga", "Kesha", "Pink"],
+    "id": "celebrities-en-katy-perry-firework",
+    "isWellKnown": true,
+    "note": "It was a single from her album Teenage Dream.",
+    "prompt": "Who sang \"Firework\" in 2010?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Radcliffe"],
+    "answer": "Daniel Radcliffe",
+    "decoys": ["Rupert Grint", "Tom Felton", "Elijah Wood"],
+    "id": "celebrities-en-daniel-radcliffe-harry-potter",
+    "isWellKnown": true,
+    "note": "Rupert Grint played his best friend, Ron Weasley.",
+    "prompt": "Who played Harry Potter in the films?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["DiCaprio", "Leonardo Di Caprio"],
+    "answer": "Leonardo DiCaprio",
+    "decoys": ["Brad Pitt", "Matt Damon", "Johnny Depp"],
+    "id": "celebrities-en-leonardo-dicaprio-titanic",
+    "isWellKnown": true,
+    "note": "Kate Winslet played Rose opposite him.",
+    "prompt": "Who played Jack Dawson in Titanic (1997)?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Stallone"],
+    "answer": "Sylvester Stallone",
+    "decoys": ["Jean-Claude Van Damme", "Bruce Willis", "Dolph Lundgren"],
+    "id": "celebrities-en-sylvester-stallone-rocky",
+    "isWellKnown": true,
+    "note": "The film won the Academy Award for Best Picture.",
+    "prompt": "Who wrote and played the title role in Rocky (1976)?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Ford"],
+    "answer": "Harrison Ford",
+    "decoys": ["Tom Selleck", "Kevin Costner", "Mel Gibson"],
+    "id": "celebrities-en-harrison-ford-indiana-jones",
+    "isWellKnown": true,
+    "note": "Tom Selleck was first choice but could not leave his TV series.",
+    "prompt": "Who played Indiana Jones in Raiders of the Lost Ark (1981)?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Andrews"],
+    "answer": "Julie Andrews",
+    "decoys": ["Audrey Hepburn", "Debbie Reynolds", "Doris Day"],
+    "id": "celebrities-en-julie-andrews-mary-poppins",
+    "isWellKnown": true,
+    "note": "It won her the Academy Award for Best Actress.",
+    "prompt": "Who played Mary Poppins in the 1964 film?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Reeves", "Keanu"],
+    "answer": "Keanu Reeves",
+    "decoys": ["Brad Pitt", "Tom Cruise", "Nicolas Cage"],
+    "id": "celebrities-en-keanu-reeves-neo",
+    "isWellKnown": true,
+    "note": "Laurence Fishburne played his mentor, Morpheus.",
+    "prompt": "Who played Neo in The Matrix (1999)?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Ronaldo", "Cristiano"],
+    "answer": "Cristiano Ronaldo",
+    "decoys": ["Lionel Messi", "Neymar", "Kylian Mbappé"],
+    "id": "celebrities-en-cristiano-ronaldo-cr7",
+    "isWellKnown": true,
+    "note": "He was born on the Portuguese island of Madeira.",
+    "prompt": "Which footballer is known by the initials and shirt number CR7?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Victoria", "Victoria Adams", "Beckham"],
+    "answer": "Victoria Beckham",
+    "decoys": ["Geri Halliwell", "Emma Bunton", "Melanie Brown"],
+    "id": "celebrities-en-victoria-beckham-posh-spice",
+    "isWellKnown": true,
+    "note": "The Spice Girls broke through in 1996 with \"Wannabe\".",
+    "prompt": "Which Spice Girl was nicknamed \"Posh Spice\"?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Emma", "Bunton"],
+    "answer": "Emma Bunton",
+    "decoys": ["Melanie Chisholm", "Geri Halliwell", "Melanie Brown"],
+    "id": "celebrities-en-emma-bunton-baby-spice",
+    "isWellKnown": true,
+    "note": "She was the youngest member of the group.",
+    "prompt": "Which Spice Girl was nicknamed \"Baby Spice\"?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Oliver", "Jamie"],
+    "answer": "Jamie Oliver",
+    "decoys": [
+      "Gordon Ramsay",
+      "Nigella Lawson",
+      "Hugh Fearnley-Whittingstall"
+    ],
+    "id": "celebrities-en-jamie-oliver-naked-chef",
+    "isWellKnown": true,
+    "note": "The BBC Two series ran until 2001.",
+    "prompt": "Which cook presented The Naked Chef on the BBC from 1999?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Jamaica",
+    "decoys": ["Barbados", "Trinidad and Tobago", "Cuba"],
+    "id": "celebrities-en-bob-marley-jamaica",
+    "isWellKnown": true,
+    "note": "He fronted Bob Marley and the Wailers.",
+    "prompt": "In which country was Bob Marley born?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Canada",
+    "decoys": ["United States", "Australia", "Ireland"],
+    "id": "celebrities-en-justin-bieber-canada",
+    "isWellKnown": true,
+    "note": "He was discovered through videos he posted on YouTube.",
+    "prompt": "In which country was Justin Bieber born?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Australia",
+    "decoys": ["New Zealand", "Ireland", "South Africa"],
+    "id": "celebrities-en-kylie-minogue-australia",
+    "isWellKnown": true,
+    "note": "She first found fame in the soap opera Neighbours.",
+    "prompt": "In which country was Kylie Minogue born?",
+    "shape": "origin"
+  }
+]

@@ -2825,6 +2825,7 @@ export const FR_DICTIONARY = defineDictionary({
     category: {
       arts: 'Arts et culture',
       capitals: 'Capitales',
+      celebrities: 'Célébrités',
       cinema: 'Cinéma et télé',
       everyday: 'Quotidien',
       flags: 'Drapeaux',
@@ -2857,7 +2858,7 @@ export const FR_DICTIONARY = defineDictionary({
         'De l’histoire, des sciences, du sport, et des questions que personne ne voit venir. Tout le monde répond en même temps, et la bonne réponse la plus rapide rafle la manche.',
       rules: {
         first:
-          'Une question s’affiche sur chaque écran\u00a0: histoire, géographie, sciences, arts, cinéma et séries, sport, jeux vidéo, vie quotidienne. Certaines rubriques montrent un drapeau, la silhouette d’un pays, une capitale à trouver ou un titre écrit en emojis.',
+          'Une question s’affiche sur chaque écran\u00a0: histoire, géographie, sciences, arts, cinéma et séries, célébrités, sport, jeux vidéo, vie quotidienne. Certaines rubriques montrent un drapeau, la silhouette d’un pays, une capitale à trouver ou un titre écrit en emojis.',
         points:
           'Une bonne réponse rapporte jusqu’à 100 points, tapée ou choisie. Les neuf dixièmes paient la justesse et le dernier la rapidité\u00a0: la bonne réponse la plus rapide prend le plus. Une mauvaise ne rapporte rien. Les questions existent en français, en anglais et en portugais.',
         second:

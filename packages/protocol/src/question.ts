@@ -25,6 +25,10 @@ import { localizedTextSchema, sameInEveryLocale } from './locale'
  * written in emojis. `capitals` the fourth: the room names a country's capital.
  * `silhouettes` the fifth: a country's outline alone, or a landmark, a
  * character or an animal drawn as one, and the room names it.
+ * `celebrities` left `arts` and `cinema` like them: people appeared there only
+ * askance, as a film's director or a book's author, and a table asking for
+ * people — who sang it, who plays them, what their real name is — got none.
+ * Written in each language on its own rows, since a country's stars are its own.
  * `kids` names who it is for rather than a subject: questions a ten-year-old
  * answers beside the adults, because the bank's `easy` is a subject the room
  * has heard of, not a question a child can answer. Written in each language
@@ -39,6 +43,7 @@ export const questionCategories = [
   'science',
   'arts',
   'cinema',
+  'celebrities',
   'quotes',
   'rebus',
   'kids',

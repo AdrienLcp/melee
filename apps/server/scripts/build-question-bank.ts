@@ -8,6 +8,7 @@ import { gradeQuizGuess } from '@melee/core/quiz/question-answer'
 import { normalizeAnswer } from '@melee/core/round/answer-matching'
 
 import { meleeAttribution } from './authored-questions'
+import { ingestCelebrities } from './celebrities-source'
 import { orStop, readJsonFile } from './json-file'
 import { ingestMintaka } from './mintaka-source'
 import { ingestMmmlu } from './mmmlu-source'
@@ -270,6 +271,8 @@ const run = async (): Promise<void> => {
   const frenchQuotes = ingestQuotes('fr')
   const englishQuotes = ingestQuotes('en')
   const frenchVideoGames = ingestVideoGames()
+  const frenchCelebrities = ingestCelebrities('fr')
+  const englishCelebrities = ingestCelebrities('en')
   const portuguese = ingestPortuguese({
     mintaka: mintaka.attribution,
     oqdb: french.attribution,
@@ -287,6 +290,8 @@ const run = async (): Promise<void> => {
     ...frenchQuotes.questions,
     ...englishQuotes.questions,
     ...frenchVideoGames.questions,
+    ...frenchCelebrities.questions,
+    ...englishCelebrities.questions,
     ...portuguese.questions
   ]
   const offered = sourced
@@ -320,6 +325,8 @@ const run = async (): Promise<void> => {
   report(frenchQuotes)
   report(englishQuotes)
   report(frenchVideoGames)
+  report(frenchCelebrities)
+  report(englishCelebrities)
   report({
     attribution: meleeAttribution('pt'),
     questions: portuguese.questions,

@@ -9,7 +9,8 @@ with no content at all — the host brings the charade, the quiz on paper or the
 lesson. **Quiz** serves its own, three question banks bundled with the server in
 French, English and European Portuguese, a flags rubric dealt from every state the map
 names, an emoji rebus rubric — a title written in emojis — a capitals
-rubric, a silhouettes rubric — a country's outline alone, or a landmark, a
+rubric, a celebrities rubric — who sang it, who plays them, the name a star
+was born with — a silhouettes rubric — a country's outline alone, or a landmark, a
 character or an animal drawn as one — and a kids'
 rubric a ten-year-old answers beside the adults. **Reflex** is a race against a screen about to change colour, **Slate** is a private answer sheet on every screen that the host
 marks on the wall, one item at a time, **Atlas** names a place that

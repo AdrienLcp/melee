@@ -107,7 +107,8 @@ on the shelf inherits it.
   - **Quiz** — a bundled bank of 12 458 questions (7 473 French, 4 985 English)
     over nine subjects: history, geography, science, arts, film and TV, quotes (a
     line from a film, a series, a game, an ad or a real person — name where
-    it comes from), video games, sport,
+    it comes from), celebrities (who sang it, who plays them, a star's real
+    name), video games, sport,
     everyday. Sources and licences are on the credits page.
   - **Buzzer** — a bare race for the floor; the host brings the content.
   - **Reflex** — a race against a screen about to change colour; a false start

@@ -2954,6 +2954,7 @@ export const EN_DICTIONARY = defineDictionary({
     category: {
       arts: 'Arts and culture',
       capitals: 'Capitals',
+      celebrities: 'Celebrities',
       cinema: 'Film and TV',
       everyday: 'Everyday',
       flags: 'Flags',
@@ -2990,7 +2991,7 @@ export const EN_DICTIONARY = defineDictionary({
       /** A round of it in three steps and what it pays, on the game’s own page. */
       rules: {
         first:
-          'A question comes up on every screen: history, geography, science, arts, film and TV, sport, video games, everyday life. Some rubrics show a flag, a country’s outline, a capital to find or a title written in emojis.',
+          'A question comes up on every screen: history, geography, science, arts, film and TV, celebrities, sport, video games, everyday life. Some rubrics show a flag, a country’s outline, a capital to find or a title written in emojis.',
         points:
           'A right answer is worth up to 100 points, typed or picked alike. Nine tenths pay for being right and the last tenth for being quick, so the fastest right answer takes the most. A wrong one scores nothing. The questions come in English, French and Portuguese.',
         second:

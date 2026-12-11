@@ -63886,5 +63886,1836 @@
     ],
     "accepted": [],
     "note": null
+  },
+  {
+    "id": "pt-celebrities-amar-pelos-dois",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Quem cantou «Amar pelos Dois», a canção que deu a Portugal a primeira vitória na Eurovisão, em 2017?",
+    "answer": "Salvador Sobral",
+    "decoys": [
+      "Diogo Piçarra",
+      "Agir",
+      "David Carreira"
+    ],
+    "accepted": [
+      "Sobral"
+    ],
+    "note": "Venceu com 758 pontos, a pontuação mais alta de sempre de uma canção vencedora."
+  },
+  {
+    "id": "pt-celebrities-grandola-vila-morena",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Quem compôs e cantou «Grândola, Vila Morena», a senha da Revolução de 25 de Abril de 1974?",
+    "answer": "José Afonso",
+    "decoys": [
+      "Sérgio Godinho",
+      "José Mário Branco",
+      "Fausto"
+    ],
+    "accepted": [
+      "Zeca Afonso",
+      "Zeca"
+    ],
+    "note": "Foi a segunda senha do Movimento das Forças Armadas para pôr as tropas em marcha."
+  },
+  {
+    "id": "pt-celebrities-chico-fininho",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Quem lançou «Chico Fininho», um marco do rock cantado em português, no álbum «Ar de Rock»?",
+    "answer": "Rui Veloso",
+    "decoys": [
+      "Jorge Palma",
+      "Pedro Abrunhosa",
+      "Sérgio Godinho"
+    ],
+    "accepted": [
+      "Veloso"
+    ],
+    "note": "Foi o primeiro single de Rui Veloso e da Banda Sonora, com letra de Carlos Tê."
+  },
+  {
+    "id": "pt-celebrities-contentores",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que banda de rock lançou «Contentores» no álbum «Circo de Feras», em 1987?",
+    "answer": "Xutos & Pontapés",
+    "decoys": [
+      "GNR",
+      "UHF",
+      "Delfins"
+    ],
+    "accepted": [
+      "Xutos",
+      "Xutos e Pontapés"
+    ],
+    "note": "O mesmo disco trouxe «Não Sou o Único» e «N'América»."
+  },
+  {
+    "id": "pt-celebrities-dunas",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que banda do Porto, com Rui Reininho na voz, tem «Dunas» entre os temas mais conhecidos?",
+    "answer": "GNR",
+    "decoys": [
+      "Xutos & Pontapés",
+      "Trovante",
+      "Táxi"
+    ],
+    "accepted": [
+      "Grupo Novo Rock"
+    ],
+    "note": "Ao lado de «Pronúncia do Norte» e «Efectivamente»."
+  },
+  {
+    "id": "pt-celebrities-cancao-do-mar",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que cantora gravou em 1993, no álbum «Lágrimas», a versão mais conhecida de «Canção do Mar»?",
+    "answer": "Dulce Pontes",
+    "decoys": [
+      "Mariza",
+      "Mísia",
+      "Ana Moura"
+    ],
+    "accepted": [
+      "Dulce"
+    ],
+    "note": "A versão entrou na banda sonora do filme «A Raiz do Medo», a pedido de Richard Gere."
+  },
+  {
+    "id": "pt-celebrities-desfolhada",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que cantora levou «Desfolhada Portuguesa», com letra de Ary dos Santos, à Eurovisão de 1969?",
+    "answer": "Simone de Oliveira",
+    "decoys": [
+      "Madalena Iglésias",
+      "Amália Rodrigues",
+      "Florbela Queiroz"
+    ],
+    "accepted": [
+      "Simone"
+    ],
+    "note": "No regresso a Lisboa, de comboio, foi ovacionada por milhares de pessoas."
+  },
+  {
+    "id": "pt-celebrities-desfado",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que fadista teve em «Desfado», de 2012, a canção mais bem-sucedida até então da sua carreira?",
+    "answer": "Ana Moura",
+    "decoys": [
+      "Mariza",
+      "Carminho",
+      "Kátia Guerreiro"
+    ],
+    "accepted": [
+      "Moura"
+    ],
+    "note": "O álbum homónimo teve uma longa vida na tabela portuguesa de álbuns."
+  },
+  {
+    "id": "pt-celebrities-luisa-sobral",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/family",
+    "prompt": "Quem compôs «Amar pelos Dois», a canção que o irmão levou à vitória na Eurovisão de 2017?",
+    "answer": "Luísa Sobral",
+    "decoys": [
+      "Carolina Deslandes",
+      "Aurea",
+      "Rita Redshoes"
+    ],
+    "accepted": [
+      "Luisa Sobral"
+    ],
+    "note": "Salvador Sobral cantou a canção escrita pela irmã."
+  },
+  {
+    "id": "pt-celebrities-carreira-sons",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/family",
+    "prompt": "De que cantor são filhos os cantores Mickael e David Carreira?",
+    "answer": "Tony Carreira",
+    "decoys": [
+      "Marco Paulo",
+      "Toy",
+      "Emanuel"
+    ],
+    "accepted": [
+      "Carreira"
+    ],
+    "note": "Mickael herdou o apelido artístico Carreira do nome artístico do pai."
+  },
+  {
+    "id": "pt-celebrities-agir-father",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/family",
+    "prompt": "Que cantor, vencedor do Festival RTP da Canção de 1974, é pai do músico Agir?",
+    "answer": "Paulo de Carvalho",
+    "decoys": [
+      "Fernando Tordo",
+      "Carlos Mendes",
+      "José Cid"
+    ],
+    "accepted": [
+      "Paulo Carvalho"
+    ],
+    "note": "A mãe de Agir é a atriz Helena Isabel."
+  },
+  {
+    "id": "pt-celebrities-carlos-do-carmo-mother",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/family",
+    "prompt": "Que fadista célebre era mãe de Carlos do Carmo?",
+    "answer": "Lucília do Carmo",
+    "decoys": [
+      "Hermínia Silva",
+      "Maria Teresa de Noronha",
+      "Berta Cardoso"
+    ],
+    "accepted": [
+      "Lucilia do Carmo"
+    ],
+    "note": "Nasceu em Portalegre, em 1919."
+  },
+  {
+    "id": "pt-celebrities-camane-brothers",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/family",
+    "prompt": "Que fadista é o irmão mais velho dos fadistas Hélder Moutinho e Pedro Moutinho?",
+    "answer": "Camané",
+    "decoys": [
+      "Ricardo Ribeiro",
+      "Marco Rodrigues",
+      "Rodrigo Costa Félix"
+    ],
+    "accepted": [
+      "Carlos Manuel Moutinho"
+    ],
+    "note": "Nasceu em Oeiras, em 1966."
+  },
+  {
+    "id": "pt-celebrities-lucia-moniz-father",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/family",
+    "prompt": "Que cantora e atriz é filha do músico açoriano Carlos Alberto Moniz?",
+    "answer": "Lúcia Moniz",
+    "decoys": [
+      "Anabela",
+      "Sara Tavares",
+      "Dulce Pontes"
+    ],
+    "accepted": [
+      "Lucia Moniz"
+    ],
+    "note": "Cresceu entre dois músicos: o pai e a mãe, Maria do Amparo."
+  },
+  {
+    "id": "pt-celebrities-tony-carreira-name",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/stageName",
+    "prompt": "Que cantor português nasceu com o nome António Manuel Mateus Antunes?",
+    "answer": "Tony Carreira",
+    "decoys": [
+      "Toy",
+      "Marco Paulo",
+      "Emanuel"
+    ],
+    "accepted": [
+      "Carreira"
+    ],
+    "note": "Nasceu em 1963, em Cabril, no concelho da Pampilhosa da Serra."
+  },
+  {
+    "id": "pt-celebrities-herman-name",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/stageName",
+    "prompt": "Que humorista nasceu com o nome Hermann José von Krippahl?",
+    "answer": "Herman José",
+    "decoys": [
+      "Nicolau Breyner",
+      "Raul Solnado",
+      "José Pedro Gomes"
+    ],
+    "accepted": [
+      "Herman"
+    ],
+    "note": "Nasceu em Lisboa, em 1954, com ascendência alemã."
+  },
+  {
+    "id": "pt-celebrities-marco-paulo-name",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/stageName",
+    "prompt": "Que cantor, recordista de vendas em Portugal, nasceu com o nome João Simão da Silva?",
+    "answer": "Marco Paulo",
+    "decoys": [
+      "Tony Carreira",
+      "José Cid",
+      "Paulo de Carvalho"
+    ],
+    "accepted": [
+      "Marco"
+    ],
+    "note": "Nasceu em Mourão, em 1945."
+  },
+  {
+    "id": "pt-celebrities-emanuel-name",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/stageName",
+    "prompt": "Que cantor de «Pimba Pimba» nasceu com o nome Américo Pinto da Silva Monteiro?",
+    "answer": "Emanuel",
+    "decoys": [
+      "Quim Barreiros",
+      "Toy",
+      "Ruth Marlene"
+    ],
+    "accepted": [],
+    "note": "Foi a partir de «Pimba Pimba», de 1995, que o termo passou a rotular um género musical."
+  },
+  {
+    "id": "pt-celebrities-agata-name",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/stageName",
+    "prompt": "Que cantora nasceu com o nome Maria Fernanda Pereira de Sousa?",
+    "answer": "Ágata",
+    "decoys": [
+      "Ruth Marlene",
+      "Romana",
+      "Rosinha"
+    ],
+    "accepted": [
+      "Agata"
+    ],
+    "note": "Chegou a cantar nas Doce, a substituir Lena Coelho e depois Fá."
+  },
+  {
+    "id": "pt-celebrities-boss-ac-name",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/stageName",
+    "prompt": "Que rapper, pioneiro do hip hop português, nasceu com o nome Ângelo César do Rosário Firmino?",
+    "answer": "Boss AC",
+    "decoys": [
+      "Valete",
+      "Sam the Kid",
+      "Regula"
+    ],
+    "accepted": [
+      "Boss A.C."
+    ],
+    "note": "Nasceu no Mindelo, em Cabo Verde, em 1975."
+  },
+  {
+    "id": "pt-celebrities-toy-name",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/stageName",
+    "prompt": "Que cantor de Setúbal nasceu com o nome António Manuel Neves Ferrão?",
+    "answer": "Toy",
+    "decoys": [
+      "Tony Carreira",
+      "Emanuel",
+      "José Malhoa"
+    ],
+    "accepted": [],
+    "note": "Nasceu em Setúbal, em 1963."
+  },
+  {
+    "id": "pt-celebrities-mariza-name",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/stageName",
+    "prompt": "Que fadista nasceu com o nome Marisa dos Reis Nunes?",
+    "answer": "Mariza",
+    "decoys": [
+      "Ana Moura",
+      "Carminho",
+      "Kátia Guerreiro"
+    ],
+    "accepted": [],
+    "note": "Cresceu na Mouraria, em Lisboa, onde os pais tinham um restaurante."
+  },
+  {
+    "id": "pt-celebrities-rainha-do-fado",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que fadista ficou conhecida no mundo inteiro como a Rainha do Fado?",
+    "answer": "Amália Rodrigues",
+    "decoys": [
+      "Hermínia Silva",
+      "Maria da Fé",
+      "Lucília do Carmo"
+    ],
+    "accepted": [
+      "Amália",
+      "Amalia"
+    ],
+    "note": "A sua «Coimbra» chegou ao segundo lugar de uma tabela da Billboard, em 1952."
+  },
+  {
+    "id": "pt-celebrities-pantera-negra",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que futebolista do Benfica era alcunhado de Pantera Negra?",
+    "answer": "Eusébio",
+    "decoys": [
+      "Mário Coluna",
+      "José Águas",
+      "José Augusto"
+    ],
+    "accepted": [
+      "Eusebio",
+      "Eusébio da Silva Ferreira"
+    ],
+    "note": "Também lhe chamavam Pérola Negra e King; ganhou a Bola de Ouro em 1965."
+  },
+  {
+    "id": "pt-celebrities-special-one",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que treinador português se intitulou «The Special One» na primeira entrevista no Chelsea?",
+    "answer": "José Mourinho",
+    "decoys": [
+      "Fernando Santos",
+      "André Villas-Boas",
+      "Carlos Queiroz"
+    ],
+    "accepted": [
+      "Mourinho"
+    ],
+    "note": "O apelido ficou-lhe colado no Reino Unido."
+  },
+  {
+    "id": "pt-celebrities-cr7",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que futebolista português é conhecido pela sigla CR7?",
+    "answer": "Cristiano Ronaldo",
+    "decoys": [
+      "Ricardo Quaresma",
+      "Nani",
+      "Ricardo Carvalho"
+    ],
+    "accepted": [
+      "Ronaldo",
+      "Cristiano"
+    ],
+    "note": "As irmãs abriram lojas com o mesmo nome, com produtos do irmão."
+  },
+  {
+    "id": "pt-celebrities-monstro-sagrado",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que médio do Benfica, capitão de Portugal no Mundial de 1966, era conhecido como o Monstro Sagrado?",
+    "answer": "Mário Coluna",
+    "decoys": [
+      "Eusébio",
+      "José Torres",
+      "Simões"
+    ],
+    "accepted": [
+      "Coluna"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-pequeno-genial",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que futebolista do Benfica a imprensa apelidou de Pequeno Genial?",
+    "answer": "Fernando Chalana",
+    "decoys": [
+      "Paulo Futre",
+      "Rui Costa",
+      "Diamantino"
+    ],
+    "accepted": [
+      "Chalana"
+    ],
+    "note": "Do Benfica, seguiu para o Bordéus, campeão francês."
+  },
+  {
+    "id": "pt-celebrities-mustang",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que futebolista português foi por vezes apelidado de Mustang?",
+    "answer": "Ricardo Quaresma",
+    "decoys": [
+      "Nani",
+      "Simão Sabrosa",
+      "Bernardo Silva"
+    ],
+    "accepted": [
+      "Quaresma"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-maestro",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que médio português do Benfica, da Fiorentina e do Milan foi apelidado de O Maestro?",
+    "answer": "Rui Costa",
+    "decoys": [
+      "João Pinto",
+      "Paulo Sousa",
+      "Deco"
+    ],
+    "accepted": [
+      "Rui Manuel César Costa"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-cr-funchal",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "Em que cidade nasceu Cristiano Ronaldo, em 1985?",
+    "answer": "Funchal",
+    "decoys": [
+      "Porto",
+      "Ponta Delgada",
+      "Lisboa"
+    ],
+    "accepted": [
+      "Madeira"
+    ],
+    "note": "Nasceu na freguesia de São Pedro e cresceu na vizinha Santo António."
+  },
+  {
+    "id": "pt-celebrities-eusebio-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "Em que país nasceu Eusébio, em 1942?",
+    "answer": "Moçambique",
+    "decoys": [
+      "Angola",
+      "Cabo Verde",
+      "Portugal"
+    ],
+    "accepted": [
+      "Mocambique"
+    ],
+    "note": "Nasceu no bairro de Mafalala, em Lourenço Marques, a atual Maputo."
+  },
+  {
+    "id": "pt-celebrities-mourinho-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "Em que cidade nasceu José Mourinho, em 1963?",
+    "answer": "Setúbal",
+    "decoys": [
+      "Lisboa",
+      "Porto",
+      "Leiria"
+    ],
+    "accepted": [
+      "Setubal"
+    ],
+    "note": "Antes de treinador principal, trabalhou no Vitória de Setúbal."
+  },
+  {
+    "id": "pt-celebrities-carlos-lopes-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "De que cidade é natural o campeão olímpico Carlos Lopes?",
+    "answer": "Viseu",
+    "decoys": [
+      "Guarda",
+      "Coimbra",
+      "Leiria"
+    ],
+    "accepted": [],
+    "note": "O Lusitano de Vildemoinhos rejeitou-o no futebol por ser magro demais."
+  },
+  {
+    "id": "pt-celebrities-ana-moura-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "Em que cidade nasceu a fadista Ana Moura?",
+    "answer": "Santarém",
+    "decoys": [
+      "Coimbra",
+      "Évora",
+      "Leiria"
+    ],
+    "accepted": [
+      "Santarem"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-dulce-pontes-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "Em que cidade da margem sul do Tejo nasceu Dulce Pontes?",
+    "answer": "Montijo",
+    "decoys": [
+      "Barreiro",
+      "Almada",
+      "Seixal"
+    ],
+    "accepted": [],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-daniela-ruah-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "Em que cidade dos Estados Unidos nasceu a atriz Daniela Ruah?",
+    "answer": "Boston",
+    "decoys": [
+      "Nova Iorque",
+      "Los Angeles",
+      "Miami"
+    ],
+    "accepted": [],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-boss-ac-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "Em que país nasceu o rapper Boss AC?",
+    "answer": "Cabo Verde",
+    "decoys": [
+      "Angola",
+      "São Tomé e Príncipe",
+      "Guiné-Bissau"
+    ],
+    "accepted": [],
+    "note": "Nasceu no Mindelo, na ilha de São Vicente."
+  },
+  {
+    "id": "pt-celebrities-dino-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "De que terra algarvia é Dino D'Santiago, de ascendência cabo-verdiana?",
+    "answer": "Quarteira",
+    "decoys": [
+      "Portimão",
+      "Olhão",
+      "Lagos"
+    ],
+    "accepted": [],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-rosa-mota-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "Em que cidade nasceu a maratonista Rosa Mota?",
+    "answer": "Porto",
+    "decoys": [
+      "Braga",
+      "Coimbra",
+      "Lisboa"
+    ],
+    "accepted": [],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-figo-ballon",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que futebolista português venceu a Bola de Ouro em 2000?",
+    "answer": "Luís Figo",
+    "decoys": [
+      "Rui Costa",
+      "João Pinto",
+      "Paulo Futre"
+    ],
+    "accepted": [
+      "Figo"
+    ],
+    "note": "No mesmo ano passou do Barcelona para o Real Madrid por 60 milhões de euros."
+  },
+  {
+    "id": "pt-celebrities-rosa-mota-seoul",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que atleta portuguesa ganhou o ouro na maratona dos Jogos Olímpicos de Seul, em 1988?",
+    "answer": "Rosa Mota",
+    "decoys": [
+      "Fernanda Ribeiro",
+      "Aurora Cunha",
+      "Manuela Machado"
+    ],
+    "accepted": [
+      "Mota"
+    ],
+    "note": "Atacou Lisa Martin a 2 quilómetros da meta e venceu por 13 segundos."
+  },
+  {
+    "id": "pt-celebrities-carlos-lopes-la",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que atleta português ganhou o ouro na maratona dos Jogos Olímpicos de Los Angeles, em 1984?",
+    "answer": "Carlos Lopes",
+    "decoys": [
+      "Fernando Mamede",
+      "António Pinto",
+      "Domingos Castro"
+    ],
+    "accepted": [
+      "Lopes"
+    ],
+    "note": "Foi o primeiro ouro olímpico de Portugal; Rosa Mota e Fernanda Ribeiro seguiram-se."
+  },
+  {
+    "id": "pt-celebrities-fernanda-ribeiro-atlanta",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que atleta portuguesa foi campeã olímpica dos 10 000 metros em Atlanta, em 1996?",
+    "answer": "Fernanda Ribeiro",
+    "decoys": [
+      "Rosa Mota",
+      "Albertina Dias",
+      "Sara Moreira"
+    ],
+    "accepted": [
+      "Ribeiro"
+    ],
+    "note": "Foi a terceira campeã olímpica portuguesa, depois de Carlos Lopes e Rosa Mota."
+  },
+  {
+    "id": "pt-celebrities-nelson-evora",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que atleta português foi campeão olímpico do triplo salto em Pequim, em 2008?",
+    "answer": "Nelson Évora",
+    "decoys": [
+      "Pedro Pichardo",
+      "Francis Obikwelu",
+      "Naide Gomes"
+    ],
+    "accepted": [
+      "Nelson Evora",
+      "Évora"
+    ],
+    "note": "Um ano antes fora campeão do mundo da mesma prova."
+  },
+  {
+    "id": "pt-celebrities-telma-monteiro",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que judoca portuguesa ganhou a medalha de bronze nos Jogos Olímpicos do Rio, em 2016?",
+    "answer": "Telma Monteiro",
+    "decoys": [
+      "Joana Ramos",
+      "Bárbara Timo",
+      "Patrícia Sampaio"
+    ],
+    "accepted": [
+      "Telma"
+    ],
+    "note": "É a atleta mais titulada do judo português."
+  },
+  {
+    "id": "pt-celebrities-lucia-moniz-eurovision",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que cantora levou Portugal ao 6.º lugar na Eurovisão de 1996, com «O Meu Coração Não Tem Cor»?",
+    "answer": "Lúcia Moniz",
+    "decoys": [
+      "Dulce Pontes",
+      "Sara Tavares",
+      "Anabela"
+    ],
+    "accepted": [
+      "Lucia Moniz"
+    ],
+    "note": "Tinha 19 anos quando venceu o Festival RTP da Canção."
+  },
+  {
+    "id": "pt-celebrities-tal-canal",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que humorista teve o seu primeiro programa de humor, «O Tal Canal», em 1983?",
+    "answer": "Herman José",
+    "decoys": [
+      "Raul Solnado",
+      "Nicolau Breyner",
+      "Fernando Mendes"
+    ],
+    "accepted": [
+      "Herman"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-kensi-blye",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Que atriz portuguesa interpretou Kensi Blye na série «NCIS: Los Angeles»?",
+    "answer": "Daniela Ruah",
+    "decoys": [
+      "Soraia Chaves",
+      "Daniela Melchior",
+      "Sara Sampaio"
+    ],
+    "accepted": [
+      "Ruah"
+    ],
+    "note": "Deu vida à mesma personagem em três séries diferentes."
+  },
+  {
+    "id": "pt-celebrities-diacono-remedios",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Que humorista criou e interpretou a personagem Diácono Remédios?",
+    "answer": "Herman José",
+    "decoys": [
+      "Ricardo Araújo Pereira",
+      "José Pedro Gomes",
+      "Fernando Mendes"
+    ],
+    "accepted": [
+      "Herman"
+    ],
+    "note": "Fez parte de uma galeria com a Super Tia e o Engenheiro Passos de Ferreira."
+  },
+  {
+    "id": "pt-celebrities-ramon-salazar",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Que ator português interpretou o traficante Ramon Salazar na série «24»?",
+    "answer": "Joaquim de Almeida",
+    "decoys": [
+      "Nuno Lopes",
+      "Diogo Morgado",
+      "Ricardo Pereira"
+    ],
+    "accepted": [
+      "Joaquim Almeida"
+    ],
+    "note": "Fez carreira em Hollywood sobretudo em papéis de vilão."
+  },
+  {
+    "id": "pt-celebrities-bem-bom",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que grupo feminino venceu o Festival RTP da Canção de 1982 com «Bem Bom»?",
+    "answer": "Doce",
+    "decoys": [
+      "Cocktail",
+      "Gemini",
+      "Sheiks"
+    ],
+    "accepted": [
+      "As Doce"
+    ],
+    "note": "Fá, Teresa Miguel, Lena Coelho e Laura Diogo levaram a canção à Eurovisão desse ano."
+  },
+  {
+    "id": "pt-celebrities-bacalhau",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que cantor e acordeonista de Vila Praia de Âncora lançou «Bacalhau à Portuguesa», em 1986?",
+    "answer": "Quim Barreiros",
+    "decoys": [
+      "Emanuel",
+      "Marco Paulo",
+      "José Malhoa"
+    ],
+    "accepted": [
+      "Quim",
+      "Barreiros"
+    ],
+    "note": "Também é dele «A Garagem da Vizinha», de 2000."
+  },
+  {
+    "id": "pt-celebrities-jardins-proibidos",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que cantor gravou «Jardins Proibidos», lançada em 1992 e regravada com Olavo Bilac?",
+    "answer": "Paulo Gonzo",
+    "decoys": [
+      "Rui Veloso",
+      "Pedro Abrunhosa",
+      "João Pedro Pais"
+    ],
+    "accepted": [
+      "Gonzo"
+    ],
+    "note": "Foi o seu primeiro disco cantado em português, «Pedras da Calçada»."
+  },
+  {
+    "id": "pt-celebrities-ao-passar-um-navio",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que banda, com Miguel Ângelo na voz, gravou «Ao Passar um Navio»?",
+    "answer": "Delfins",
+    "decoys": [
+      "Trovante",
+      "Táxi",
+      "Heróis do Mar"
+    ],
+    "accepted": [
+      "Os Delfins"
+    ],
+    "note": "O teledisco foi filmado na praia da Ursa, com imagens subaquáticas."
+  },
+  {
+    "id": "pt-celebrities-play-back",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que cantor levou «Play-back», uma crítica a quem canta em playback, à Eurovisão de 1981?",
+    "answer": "Carlos Paião",
+    "decoys": [
+      "José Cid",
+      "Carlos Mendes",
+      "Fernando Tordo"
+    ],
+    "accepted": [
+      "Paião",
+      "Paiao"
+    ],
+    "note": "A canção ficou em penúltimo lugar, em Dublin."
+  },
+  {
+    "id": "pt-celebrities-grande-grande-amor",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que cantor venceu o Festival RTP da Canção de 1980 com «Um Grande, Grande Amor»?",
+    "answer": "José Cid",
+    "decoys": [
+      "Carlos Paião",
+      "Paulo de Carvalho",
+      "Tozé Brito"
+    ],
+    "accepted": [
+      "Cid"
+    ],
+    "note": "Venceu com 93 pontos."
+  },
+  {
+    "id": "pt-celebrities-e-depois-do-adeus",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que cantor venceu o Festival RTP da Canção de 1974 com «E Depois do Adeus»?",
+    "answer": "Paulo de Carvalho",
+    "decoys": [
+      "Fernando Tordo",
+      "José Cid",
+      "Carlos Mendes"
+    ],
+    "accepted": [
+      "Paulo Carvalho"
+    ],
+    "note": "A canção passou à história como a primeira senha do 25 de Abril."
+  },
+  {
+    "id": "pt-celebrities-i-will-always-love-you",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que cantora gravou «I Will Always Love You» para o filme «O Guarda-Costas»?",
+    "answer": "Whitney Houston",
+    "decoys": [
+      "Mariah Carey",
+      "Céline Dion",
+      "Tina Turner"
+    ],
+    "accepted": [
+      "Whitney"
+    ],
+    "note": "A canção foi escrita e gravada primeiro por Dolly Parton."
+  },
+  {
+    "id": "pt-celebrities-i-will-survive",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que cantora norte-americana lançou o êxito disco «I Will Survive», em 1978?",
+    "answer": "Gloria Gaynor",
+    "decoys": [
+      "Donna Summer",
+      "Diana Ross",
+      "Tina Turner"
+    ],
+    "accepted": [
+      "Gaynor"
+    ],
+    "note": "Saiu primeiro como lado B de um single."
+  },
+  {
+    "id": "pt-celebrities-evaristo",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Que ator interpretou Evaristo, o merceeiro de «O Pátio das Cantigas», de 1942?",
+    "answer": "António Silva",
+    "decoys": [
+      "Vasco Santana",
+      "Ribeirinho",
+      "Raul Solnado"
+    ],
+    "accepted": [
+      "Antonio Silva"
+    ],
+    "note": "Vasco Santana fazia de Narciso, o rival do bairro."
+  },
+  {
+    "id": "pt-celebrities-vasco-leitao",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Que ator interpretou Vasco Leitão, o estudante de «A Canção de Lisboa», de 1933?",
+    "answer": "Vasco Santana",
+    "decoys": [
+      "António Silva",
+      "Ribeirinho",
+      "Nicolau Breyner"
+    ],
+    "accepted": [
+      "Vasco"
+    ],
+    "note": "É ele quem canta o famoso «Fado do Estudante»."
+  },
+  {
+    "id": "pt-celebrities-tony-silva",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Que humorista criou Tony Silva, o cantor latino-romântico de brilhantina e lantejoulas?",
+    "answer": "Herman José",
+    "decoys": [
+      "Ricardo Araújo Pereira",
+      "Bruno Nogueira",
+      "Fernando Mendes"
+    ],
+    "accepted": [
+      "Herman"
+    ],
+    "note": "A personagem conquistou o grande público em «O Tal Canal»."
+  },
+  {
+    "id": "pt-celebrities-senhor-feliz",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Com que jovem humorista fez Nicolau Breyner a rábula «Senhor Feliz e Senhor Contente»?",
+    "answer": "Herman José",
+    "decoys": [
+      "Raul Solnado",
+      "José Pedro Gomes",
+      "Camilo de Oliveira"
+    ],
+    "accepted": [
+      "Herman"
+    ],
+    "note": "A rábula fazia parte do programa «Nicolau no País das Maravilhas»."
+  },
+  {
+    "id": "pt-celebrities-jack-sparrow",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Que ator interpretou o pirata Jack Sparrow em «Piratas das Caraíbas»?",
+    "answer": "Johnny Depp",
+    "decoys": [
+      "Orlando Bloom",
+      "Geoffrey Rush",
+      "Javier Bardem"
+    ],
+    "accepted": [
+      "Depp"
+    ],
+    "note": "O papel valeu-lhe uma nomeação para o Óscar de melhor ator."
+  },
+  {
+    "id": "pt-celebrities-mr-bean",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Que ator britânico deu vida a Mr. Bean?",
+    "answer": "Rowan Atkinson",
+    "decoys": [
+      "Hugh Laurie",
+      "John Cleese",
+      "Ricky Gervais"
+    ],
+    "accepted": [
+      "Atkinson"
+    ],
+    "note": "A série original passou entre 1990 e 1995."
+  },
+  {
+    "id": "pt-celebrities-indiana-jones",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Que ator interpretou o arqueólogo Indiana Jones?",
+    "answer": "Harrison Ford",
+    "decoys": [
+      "Kevin Costner",
+      "Mel Gibson",
+      "Michael Douglas"
+    ],
+    "accepted": [
+      "Ford"
+    ],
+    "note": "Também é o Han Solo da «Guerra das Estrelas»."
+  },
+  {
+    "id": "pt-celebrities-rachel-green",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Que atriz interpretou Rachel Green na série «Friends»?",
+    "answer": "Jennifer Aniston",
+    "decoys": [
+      "Courteney Cox",
+      "Lisa Kudrow",
+      "Sarah Jessica Parker"
+    ],
+    "accepted": [
+      "Aniston"
+    ],
+    "note": "Fez primeiro a audição para Monica, que coube a Courteney Cox."
+  },
+  {
+    "id": "pt-celebrities-harry-potter",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Que ator interpretou Harry Potter nos oito filmes da saga?",
+    "answer": "Daniel Radcliffe",
+    "decoys": [
+      "Rupert Grint",
+      "Tom Felton",
+      "Elijah Wood"
+    ],
+    "accepted": [
+      "Radcliffe"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-preco-certo",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que humorista começou a apresentar «O Preço Certo», na RTP1, em 2003?",
+    "answer": "Fernando Mendes",
+    "decoys": [
+      "Jorge Gabriel",
+      "José Carlos Malato",
+      "Herman José"
+    ],
+    "accepted": [
+      "Mendes"
+    ],
+    "note": "Estreou-se no concurso a 29 de setembro de 2003."
+  },
+  {
+    "id": "pt-celebrities-gato-fedorento",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que humorista fez parte dos Gato Fedorento?",
+    "answer": "Ricardo Araújo Pereira",
+    "decoys": [
+      "Bruno Nogueira",
+      "Nilton",
+      "Herman José"
+    ],
+    "accepted": [
+      "Ricardo Araujo Pereira",
+      "RAP"
+    ],
+    "note": "Ao lado de José Diogo Quintela, Miguel Góis e Tiago Dores."
+  },
+  {
+    "id": "pt-celebrities-guerra-1908",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que humorista tornou célebre o monólogo «A Guerra de 1908», em 1961?",
+    "answer": "Raul Solnado",
+    "decoys": [
+      "Herman José",
+      "Nicolau Breyner",
+      "Camilo de Oliveira"
+    ],
+    "accepted": [
+      "Solnado"
+    ],
+    "note": "O disco de 1962 bateu todos os recordes de vendas."
+  },
+  {
+    "id": "pt-celebrities-chuva-de-estrelas",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que apresentadora conduziu «Chuva de Estrelas», o programa que pôs a SIC na liderança das audiências?",
+    "answer": "Catarina Furtado",
+    "decoys": [
+      "Bárbara Guimarães",
+      "Teresa Guilherme",
+      "Júlia Pinheiro"
+    ],
+    "accepted": [
+      "Catarina"
+    ],
+    "note": "Começou a apresentá-lo em 1993."
+  },
+  {
+    "id": "pt-celebrities-madredeus-voz",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que cantora deu voz aos Madredeus na fundação do grupo?",
+    "answer": "Teresa Salgueiro",
+    "decoys": [
+      "Dulce Pontes",
+      "Mísia",
+      "Cristina Branco"
+    ],
+    "accepted": [
+      "Teresa"
+    ],
+    "note": "O grupo entrou no filme «Viagem a Lisboa», de Wim Wenders."
+  },
+  {
+    "id": "pt-celebrities-victoria-angel",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que modelo portuguesa, nascida no Porto, se tornou um Anjo da Victoria's Secret?",
+    "answer": "Sara Sampaio",
+    "decoys": [
+      "Isabel Figueira",
+      "Cláudia Vieira",
+      "Luísa Beirão"
+    ],
+    "accepted": [
+      "Sampaio"
+    ],
+    "note": "Venceu a seleção para desfilar pela marca em 2013."
+  },
+  {
+    "id": "pt-celebrities-bolt-958",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que atleta jamaicano bateu o recorde mundial dos 100 metros com 9,58 segundos, em 2009?",
+    "answer": "Usain Bolt",
+    "decoys": [
+      "Asafa Powell",
+      "Yohan Blake",
+      "Carl Lewis"
+    ],
+    "accepted": [
+      "Bolt"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-phelps-23",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que nadador norte-americano somou 23 medalhas de ouro olímpicas, um recorde?",
+    "answer": "Michael Phelps",
+    "decoys": [
+      "Mark Spitz",
+      "Ian Thorpe",
+      "Ryan Lochte"
+    ],
+    "accepted": [
+      "Phelps"
+    ],
+    "note": "Também detém o recorde de ouros em provas individuais, 13."
+  },
+  {
+    "id": "pt-celebrities-mala-de-cartao",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/career",
+    "prompt": "Que cantora portuguesa emigrada em França ficou para sempre ligada à sua «mala de cartão»?",
+    "answer": "Linda de Suza",
+    "decoys": [
+      "Dulce Pontes",
+      "Ágata",
+      "Lena d'Água"
+    ],
+    "accepted": [
+      "Linda de Sousa"
+    ],
+    "note": "O livro autobiográfico com esse título foi um êxito de vendas."
+  },
+  {
+    "id": "pt-celebrities-enrique-father",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/family",
+    "prompt": "Que cantor espanhol é pai de Enrique Iglesias?",
+    "answer": "Julio Iglesias",
+    "decoys": [
+      "Raphael",
+      "Camilo Sesto",
+      "José Luis Perales"
+    ],
+    "accepted": [
+      "Júlio Iglesias",
+      "Julio"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-michael-douglas-father",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/family",
+    "prompt": "Que ator de Hollywood é pai de Michael Douglas?",
+    "answer": "Kirk Douglas",
+    "decoys": [
+      "Burt Lancaster",
+      "Gregory Peck",
+      "Tony Curtis"
+    ],
+    "accepted": [
+      "Kirk"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-shakira-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "De que país é a cantora Shakira?",
+    "answer": "Colômbia",
+    "decoys": [
+      "México",
+      "Venezuela",
+      "Argentina"
+    ],
+    "accepted": [
+      "Colombia"
+    ],
+    "note": "Nasceu em Barranquilla, na costa das Caraíbas."
+  },
+  {
+    "id": "pt-celebrities-rihanna-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "Em que ilha das Caraíbas nasceu Rihanna?",
+    "answer": "Barbados",
+    "decoys": [
+      "Jamaica",
+      "Trindade",
+      "Porto Rico"
+    ],
+    "accepted": [],
+    "note": "Foi declarada heroína nacional do país em 2021."
+  },
+  {
+    "id": "pt-celebrities-celine-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "De que país é a cantora Céline Dion?",
+    "answer": "Canadá",
+    "decoys": [
+      "França",
+      "Bélgica",
+      "Suíça"
+    ],
+    "accepted": [
+      "Canada"
+    ],
+    "note": "Nasceu em Charlemagne, no Quebeque, a mais nova de 14 irmãos."
+  },
+  {
+    "id": "pt-celebrities-linda-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "De que distrito alentejano era natural Linda de Suza?",
+    "answer": "Beja",
+    "decoys": [
+      "Évora",
+      "Portalegre",
+      "Setúbal"
+    ],
+    "accepted": [],
+    "note": "Nasceu em Beringel e atravessou a fronteira «a salto» em 1970."
+  },
+  {
+    "id": "pt-celebrities-roberto-leal-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "Para que país emigrou em criança o cantor Roberto Leal, nascido em Macedo de Cavaleiros?",
+    "answer": "Brasil",
+    "decoys": [
+      "França",
+      "Canadá",
+      "Venezuela"
+    ],
+    "accepted": [],
+    "note": "Partiu em 1962, aos onze anos, com os pais e nove irmãos."
+  },
+  {
+    "id": "pt-celebrities-quim-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "De que vila do Alto Minho é natural Quim Barreiros?",
+    "answer": "Vila Praia de Âncora",
+    "decoys": [
+      "Ponte de Lima",
+      "Viana do Castelo",
+      "Caminha"
+    ],
+    "accepted": [
+      "Âncora"
+    ],
+    "note": "A vila pertence ao concelho de Caminha."
+  },
+  {
+    "id": "pt-celebrities-o-rei",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que futebolista brasileiro ficou conhecido como O Rei depois do Mundial de 1958?",
+    "answer": "Pelé",
+    "decoys": [
+      "Garrincha",
+      "Zico",
+      "Didi"
+    ],
+    "accepted": [
+      "Pele",
+      "Edson Arantes do Nascimento"
+    ],
+    "note": "Nasceu Edson Arantes do Nascimento, em Três Corações."
+  },
+  {
+    "id": "pt-celebrities-ol-blue-eyes",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que cantor norte-americano era alcunhado de «Ol' Blue Eyes» e «The Voice»?",
+    "answer": "Frank Sinatra",
+    "decoys": [
+      "Dean Martin",
+      "Bing Crosby",
+      "Tony Bennett"
+    ],
+    "accepted": [
+      "Sinatra"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-linda-name",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/stageName",
+    "prompt": "Que cantora nasceu com o nome Teolinda Joaquina de Sousa Lança?",
+    "answer": "Linda de Suza",
+    "decoys": [
+      "Ágata",
+      "Romana",
+      "Lena d'Água"
+    ],
+    "accepted": [
+      "Linda de Sousa"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-roberto-leal-name",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": false,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/stageName",
+    "prompt": "Que cantor português radicado no Brasil nasceu com o nome António Joaquim Fernandes?",
+    "answer": "Roberto Leal",
+    "decoys": [
+      "Roberto Carlos",
+      "Marco Paulo",
+      "José Malhoa"
+    ],
+    "accepted": [
+      "Leal"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-first-bond",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/role",
+    "prompt": "Que ator foi o primeiro a interpretar James Bond no cinema, em 1962?",
+    "answer": "Sean Connery",
+    "decoys": [
+      "Roger Moore",
+      "David Niven",
+      "George Lazenby"
+    ],
+    "accepted": [
+      "Connery"
+    ],
+    "note": "Fez de 007 em sete filmes, entre 1962 e 1983."
+  },
+  {
+    "id": "pt-celebrities-king-of-pop",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que cantor ficou conhecido como o Rei da Pop?",
+    "answer": "Michael Jackson",
+    "decoys": [
+      "Prince",
+      "Elvis Presley",
+      "Stevie Wonder"
+    ],
+    "accepted": [
+      "Jackson",
+      "Michael"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-king-of-rock",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que cantor norte-americano é conhecido como o Rei do Rock and Roll?",
+    "answer": "Elvis Presley",
+    "decoys": [
+      "Chuck Berry",
+      "Jerry Lee Lewis",
+      "Little Richard"
+    ],
+    "accepted": [
+      "Elvis",
+      "Presley"
+    ],
+    "note": null
+  },
+  {
+    "id": "pt-celebrities-pibe-de-oro",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que futebolista argentino era conhecido como «El Pibe de Oro»?",
+    "answer": "Diego Maradona",
+    "decoys": [
+      "Lionel Messi",
+      "Mario Kempes",
+      "Gabriel Batistuta"
+    ],
+    "accepted": [
+      "Maradona",
+      "Diego Armando Maradona"
+    ],
+    "note": "Partilhou com Pelé o prémio de Jogador do Século da FIFA, em 2000."
+  },
+  {
+    "id": "pt-celebrities-the-boss",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/nickname",
+    "prompt": "Que cantor norte-americano ganhou a alcunha de «The Boss»?",
+    "answer": "Bruce Springsteen",
+    "decoys": [
+      "Bob Dylan",
+      "Jon Bon Jovi",
+      "Tom Petty"
+    ],
+    "accepted": [
+      "Springsteen"
+    ],
+    "note": "Era ele quem recebia o pagamento de cada noite e o repartia pela banda."
+  },
+  {
+    "id": "pt-celebrities-like-a-prayer",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/song",
+    "prompt": "Que cantora lançou «Like a Prayer», em 1989?",
+    "answer": "Madonna",
+    "decoys": [
+      "Cyndi Lauper",
+      "Kylie Minogue",
+      "Whitney Houston"
+    ],
+    "accepted": [],
+    "note": "Chamam-lhe a Rainha da Pop."
+  },
+  {
+    "id": "pt-celebrities-nelly-furtado-origin",
+    "from": null,
+    "category": "celebrities",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "celebrities/authored/origin",
+    "prompt": "De que ilha açoriana são os pais da cantora canadiana Nelly Furtado?",
+    "answer": "São Miguel",
+    "decoys": [
+      "Terceira",
+      "Pico",
+      "Faial"
+    ],
+    "accepted": [
+      "Sao Miguel"
+    ],
+    "note": "Emigraram para o Canadá no fim dos anos 60; ela nasceu em Victoria."
   }
 ]

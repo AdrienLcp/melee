@@ -286,7 +286,7 @@ describe.each(LOCALES)('the grand mix in %s', (locale) => {
         source: expect.objectContaining({ charts: null, hasClassics: true })
       })
     ])
-    expect(countOf('quiz')).toBe(13)
+    expect(countOf('quiz')).toBe(14)
     expect(countOf('atlas')).toBe(6)
     expect(countOf('fiveclues')).toBe(fiveCluesSubjects.length)
   })

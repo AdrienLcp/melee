@@ -3155,6 +3155,7 @@ const PORTUGUESE = defineDictionary({
     category: {
       arts: 'Artes e cultura',
       capitals: 'Capitais',
+      celebrities: 'Celebridades',
       cinema: 'Cinema e TV',
       everyday: 'Dia a dia',
       flags: 'Bandeiras',
@@ -3191,7 +3192,7 @@ const PORTUGUESE = defineDictionary({
         'História, ciência, desporto e perguntas que ninguém vê chegar. Toda a gente responde ao mesmo tempo, e a resposta certa mais rápida leva a ronda.',
       rules: {
         first:
-          'Aparece uma pergunta em cada ecrã: história, geografia, ciência, artes, cinema e televisão, desporto, videojogos, dia a dia. Algumas rubricas mostram uma bandeira, o contorno de um país, uma capital para descobrir ou um título escrito em emojis.',
+          'Aparece uma pergunta em cada ecrã: história, geografia, ciência, artes, cinema e televisão, celebridades, desporto, videojogos, dia a dia. Algumas rubricas mostram uma bandeira, o contorno de um país, uma capital para descobrir ou um título escrito em emojis.',
         points:
           'Uma resposta certa vale até 100 pontos, escrita ou escolhida. Nove décimas partes pagam acertar e a última paga a rapidez, por isso a resposta certa mais rápida leva mais. Uma errada não vale nada. As perguntas existem em português, francês e inglês.',
         second:

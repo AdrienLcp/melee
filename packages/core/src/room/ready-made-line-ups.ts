@@ -196,6 +196,7 @@ const GENERAL_QUIZ_CATEGORIES = [
 const GRAND_MIX_QUIZ_DIFFICULTY: Record<QuestionCategory, Difficulty> = {
   arts: 'easy',
   capitals: 'mixed',
+  celebrities: 'mixed',
   cinema: 'mixed',
   everyday: 'easy',
   flags: 'mixed',

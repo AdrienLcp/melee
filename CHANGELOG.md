@@ -6,6 +6,16 @@ one part.
 
 ## Unreleased
 
+### Features
+
+- `[Shared]` **The quiz has a Célébrités subject.** Who sang a hit, who plays
+  a cult role, the name a star was born with, where they come from, the duo
+  they made, the title they won: 171 French, 109 English and 97 Portuguese
+  questions written by hand, each language with its own stars, each fact read
+  on Wikipedia, nothing about the news. The fifteen subject chips tile five
+  and three to a row. `PROTOCOL_VERSION` goes to 97, since a player tab reads
+  the subject as an enum.
+
 ### Improvements
 
 - `[Shared]` **Catch-up is off unless the family evening turns it on.** A new

@@ -1,0 +1,1716 @@
+[
+  {
+    "accepted": ["Johnny"],
+    "answer": "Johnny Hallyday",
+    "decoys": ["Eddy Mitchell", "Michel Sardou", "Jacques Dutronc"],
+    "id": "celebrities-fr-johnny-hallyday-name",
+    "isWellKnown": true,
+    "note": "Son nom de scène vient de Lee Halliday, un cousin américain par alliance.",
+    "prompt": "Quel chanteur est né Jean-Philippe Smet ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Mitchell"],
+    "answer": "Eddy Mitchell",
+    "decoys": ["Dick Rivers", "Hugues Aufray", "Johnny Hallyday"],
+    "id": "celebrities-fr-eddy-mitchell-name",
+    "isWellKnown": false,
+    "note": "Il chante d’abord avec les Chaussettes noires.",
+    "prompt": "Sous quel nom de scène connaît-on Claude Moine ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Dalida",
+    "decoys": ["Mireille Mathieu", "Nana Mouskouri", "Sheila"],
+    "id": "celebrities-fr-dalida-name",
+    "isWellKnown": false,
+    "note": "Elle se présente au concours Miss Ondine du Caire avant de chanter en France.",
+    "prompt": "Quelle chanteuse est née Iolanda Gigliotti ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Sheila",
+    "decoys": ["Sylvie Vartan", "France Gall", "Françoise Hardy"],
+    "id": "celebrities-fr-sheila-name",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Sous quel nom de scène connaît-on Anny Chancel ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Bourvil",
+    "decoys": ["Fernandel", "Louis de Funès", "Jean Gabin"],
+    "id": "celebrities-fr-bourvil-name",
+    "isWellKnown": false,
+    "note": "Son nom vient de Bourville, le village normand de son enfance.",
+    "prompt": "Sous quel nom de scène connaît-on André Raimbourg ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Fernandel",
+    "decoys": ["Raimu", "Bourvil", "Jean Gabin"],
+    "id": "celebrities-fr-fernandel-name",
+    "isWellKnown": false,
+    "note": "Il joue Don Camillo à partir de 1952.",
+    "prompt": "Quel acteur marseillais est né Fernand Contandin ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Coluche",
+    "decoys": ["Pierre Desproges", "Thierry Le Luron", "Guy Bedos"],
+    "id": "celebrities-fr-coluche-name",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Sous quel nom de scène connaît-on Michel Colucci ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Solaar"],
+    "answer": "MC Solaar",
+    "decoys": ["Oxmo Puccino", "Doc Gynéco", "Booba"],
+    "id": "celebrities-fr-mc-solaar-name",
+    "isWellKnown": false,
+    "note": "Son premier album, Qui sème le vent récolte le tempo, sort en 1991.",
+    "prompt": "Quel rappeur est né Claude M’Barali ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Orelsan",
+    "decoys": ["Nekfeu", "Vald", "Bigflo"],
+    "id": "celebrities-fr-orelsan-name",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel rappeur normand est né Aurélien Cotentin ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Zaz",
+    "decoys": ["Olivia Ruiz", "Nolwenn Leroy", "Jenifer"],
+    "id": "celebrities-fr-zaz-name",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quelle chanteuse est née Isabelle Geffroy ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Barbara",
+    "decoys": ["Juliette Gréco", "Anne Sylvestre", "Dalida"],
+    "id": "celebrities-fr-barbara-name",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quelle chanteuse est née Monique Serf ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Piaf"],
+    "answer": "Édith Piaf",
+    "decoys": ["Fréhel", "Juliette Gréco", "Barbara"],
+    "id": "celebrities-fr-edith-piaf-name",
+    "isWellKnown": false,
+    "note": "Son premier nom de scène, « la Môme Piaf », lui est donné en 1935.",
+    "prompt": "Quelle chanteuse est née Édith Gassion ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Maître Gims"],
+    "answer": "Gims",
+    "decoys": ["Soprano", "Black M", "Dadju"],
+    "id": "celebrities-fr-gims-name",
+    "isWellKnown": false,
+    "note": "Il commence avec le groupe Sexion d’Assaut.",
+    "prompt": "Quel chanteur est né Gandhi Djuna ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Louane",
+    "decoys": ["Joyce Jonathan", "Vitaa", "Amel Bent"],
+    "id": "celebrities-fr-louane-name",
+    "isWellKnown": false,
+    "note": "Elle joue Paula dans La Famille Bélier (2014).",
+    "prompt": "Quelle chanteuse révélée par The Voice est née Anne Peichert ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Dany Boon",
+    "decoys": ["Kad Merad", "Franck Dubosc", "Élie Semoun"],
+    "id": "celebrities-fr-dany-boon-name",
+    "isWellKnown": false,
+    "note": "Son nom de scène vient de Daniel Boone, héros d’une série télévisée.",
+    "prompt": "Quel humoriste est né Daniel Hamidou ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Gainsbourg"],
+    "answer": "Serge Gainsbourg",
+    "decoys": ["Boris Vian", "Léo Ferré", "Serge Reggiani"],
+    "id": "celebrities-fr-serge-gainsbourg-name",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel chanteur est né Lucien Ginsburg ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Montand"],
+    "answer": "Yves Montand",
+    "decoys": ["Serge Reggiani", "Gilbert Bécaud", "Charles Aznavour"],
+    "id": "celebrities-fr-yves-montand-name",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel chanteur et acteur est né Ivo Livi ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Julien Clerc",
+    "decoys": ["Michel Delpech", "Alain Souchon", "Laurent Voulzy"],
+    "id": "celebrities-fr-julien-clerc-name",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel chanteur est né Paul-Alain Leclerc ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Booba",
+    "decoys": ["Rohff", "Kaaris", "La Fouine"],
+    "id": "celebrities-fr-booba-name",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel rappeur est né Élie Yaffa ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Nakamura"],
+    "answer": "Aya Nakamura",
+    "decoys": ["Wejdene", "Angèle", "Vitaa"],
+    "id": "celebrities-fr-aya-nakamura-name",
+    "isWellKnown": false,
+    "note": "Elle a pris Nakamura d’un personnage de la série Heroes.",
+    "prompt": "Quelle chanteuse est née Aya Danioko ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Stromae",
+    "decoys": ["Angèle", "Arno", "Roméo Elvis"],
+    "id": "celebrities-fr-stromae-name",
+    "isWellKnown": true,
+    "note": "Il est né Paul Van Haver en 1985.",
+    "prompt": "Quel artiste belge a pris pour nom de scène « maestro » en verlan ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Mercury"],
+    "answer": "Freddie Mercury",
+    "decoys": ["Brian May", "Roger Taylor", "John Deacon"],
+    "id": "celebrities-fr-freddie-mercury-name",
+    "isWellKnown": false,
+    "note": "Il naît en 1946 à Zanzibar.",
+    "prompt": "Quel chanteur de Queen est né Farrokh Bulsara ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Elton John",
+    "decoys": ["Rod Stewart", "Phil Collins", "George Michael"],
+    "id": "celebrities-fr-elton-john-name",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel chanteur britannique est né Reginald Dwight ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": ["Gaga"],
+    "answer": "Lady Gaga",
+    "decoys": ["Katy Perry", "Madonna", "Pink"],
+    "id": "celebrities-fr-lady-gaga-name",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quelle chanteuse américaine est née Stefani Germanotta ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Bono",
+    "decoys": ["The Edge", "Sting", "Slash"],
+    "id": "celebrities-fr-bono-name",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Sous quel nom de scène connaît-on Paul Hewson, chanteur de U2 ?",
+    "shape": "stageName"
+  },
+  {
+    "accepted": [],
+    "answer": "Zaz",
+    "decoys": ["Indila", "Louane", "Nolwenn Leroy"],
+    "id": "celebrities-fr-je-veux",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Je veux » (2010) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Stromae",
+    "decoys": ["Gims", "Christophe Maé", "Bob Sinclar"],
+    "id": "celebrities-fr-alors-on-danse",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Alors on danse » (2009) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Indila",
+    "decoys": ["Zaz", "Louane", "Nolwenn Leroy"],
+    "id": "celebrities-fr-derniere-danse",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Dernière danse » (2013) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Nakamura"],
+    "answer": "Aya Nakamura",
+    "decoys": ["Wejdene", "Vitaa", "Angèle"],
+    "id": "celebrities-fr-djadja",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Djadja » (2018) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Angèle",
+    "decoys": ["Clara Luciani", "Louane", "Pomme"],
+    "id": "celebrities-fr-balance-ton-quoi",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Balance ton quoi » (2019) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Luciani"],
+    "answer": "Clara Luciani",
+    "decoys": ["Angèle", "Juliette Armanet", "Pomme"],
+    "id": "celebrities-fr-la-grenade",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui chante « La Grenade » (2017) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Sardou"],
+    "answer": "Michel Sardou",
+    "decoys": ["Julien Clerc", "Gérard Lenorman", "Johnny Hallyday"],
+    "id": "celebrities-fr-lacs-du-connemara",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Les Lacs du Connemara » (1981) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Cloclo"],
+    "answer": "Claude François",
+    "decoys": ["Joe Dassin", "Michel Polnareff", "Johnny Hallyday"],
+    "id": "celebrities-fr-comme-d-habitude",
+    "isWellKnown": true,
+    "note": "Paul Anka en tire « My Way », que chante Frank Sinatra en 1969.",
+    "prompt": "Qui chante le premier « Comme d’habitude » (1967) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Dassin"],
+    "answer": "Joe Dassin",
+    "decoys": ["Claude François", "Michel Delpech", "Hugues Aufray"],
+    "id": "celebrities-fr-les-champs-elysees",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Les Champs-Élysées » (1969) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Aznavour"],
+    "answer": "Charles Aznavour",
+    "decoys": ["Gilbert Bécaud", "Jacques Brel", "Georges Brassens"],
+    "id": "celebrities-fr-la-boheme",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « La Bohème » (1965) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Brel"],
+    "answer": "Jacques Brel",
+    "decoys": ["Léo Ferré", "Charles Aznavour", "Georges Brassens"],
+    "id": "celebrities-fr-ne-me-quitte-pas",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Ne me quitte pas » (1959) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Barbara",
+    "decoys": ["Juliette Gréco", "Dalida", "Édith Piaf"],
+    "id": "celebrities-fr-l-aigle-noir",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui chante « L’Aigle noir » (1970) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Piaf"],
+    "answer": "Édith Piaf",
+    "decoys": ["Dalida", "Barbara", "Mireille Mathieu"],
+    "id": "celebrities-fr-non-je-ne-regrette-rien",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Non, je ne regrette rien » (1960) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Dalida",
+    "decoys": ["Sheila", "Mireille Mathieu", "Nana Mouskouri"],
+    "id": "celebrities-fr-gigi-l-amoroso",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui chante « Gigi l’amoroso » (1974) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Christophe",
+    "decoys": ["Hervé Vilard", "Michel Polnareff", "Antoine"],
+    "id": "celebrities-fr-aline",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Aline » (1965) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Renaud",
+    "decoys": ["Alain Souchon", "Francis Cabrel", "Jean-Jacques Goldman"],
+    "id": "celebrities-fr-mistral-gagnant",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Mistral gagnant » (1985) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Cabrel"],
+    "answer": "Francis Cabrel",
+    "decoys": ["Alain Souchon", "Maxime Le Forestier", "Laurent Voulzy"],
+    "id": "celebrities-fr-je-l-aime-a-mourir",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Je l’aime à mourir » (1979) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Souchon"],
+    "answer": "Alain Souchon",
+    "decoys": ["Laurent Voulzy", "Francis Cabrel", "Jean-Jacques Goldman"],
+    "id": "celebrities-fr-foule-sentimentale",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Foule sentimentale » (1993) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Voulzy"],
+    "answer": "Laurent Voulzy",
+    "decoys": ["Alain Souchon", "Michel Berger", "Daniel Balavoine"],
+    "id": "celebrities-fr-rockollection",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui chante « Rockollection » (1977) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Indochine",
+    "decoys": ["Téléphone", "Noir Désir", "Les Rita Mitsouko"],
+    "id": "celebrities-fr-l-aventurier",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel groupe chante « L’Aventurier » (1982) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Rita Mitsouko"],
+    "answer": "Les Rita Mitsouko",
+    "decoys": ["Indochine", "Niagara", "Téléphone"],
+    "id": "celebrities-fr-marcia-baila",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel groupe chante « Marcia Baila » (1984) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Farmer"],
+    "answer": "Mylène Farmer",
+    "decoys": ["Jeanne Mas", "Patricia Kaas", "Vanessa Paradis"],
+    "id": "celebrities-fr-desenchantee",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Désenchantée » (1991) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Paradis"],
+    "answer": "Vanessa Paradis",
+    "decoys": ["Elsa", "Jeanne Mas", "Mylène Farmer"],
+    "id": "celebrities-fr-joe-le-taxi",
+    "isWellKnown": true,
+    "note": "Elle a quatorze ans à sa sortie.",
+    "prompt": "Qui chante « Joe le taxi » (1987) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "France Gall",
+    "decoys": ["Véronique Sanson", "Sheila", "Jeanne Mas"],
+    "id": "celebrities-fr-il-jouait-du-piano-debout",
+    "isWellKnown": false,
+    "note": "La chanson est écrite par Michel Berger, son mari.",
+    "prompt": "Qui chante « Il jouait du piano debout » (1980) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Images",
+    "decoys": ["Début de soirée", "Gold", "Partenaire particulier"],
+    "id": "celebrities-fr-les-demons-de-minuit",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel groupe chante « Les Démons de minuit » (1986) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Début de soirée",
+    "decoys": ["Images", "Gold", "Indochine"],
+    "id": "celebrities-fr-nuit-de-folie",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel groupe chante « Nuit de folie » (1988) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "K-Maro",
+    "decoys": ["Corneille", "M. Pokora", "Lorie"],
+    "id": "celebrities-fr-femme-like-u",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui chante « Femme Like U » (2004) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Manau",
+    "decoys": ["IAM", "Alliance Ethnik", "Tryo"],
+    "id": "celebrities-fr-la-tribu-de-dana",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel groupe chante « La Tribu de Dana » (1998) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Johnny"],
+    "answer": "Johnny Hallyday",
+    "decoys": ["Eddy Mitchell", "Michel Sardou", "Florent Pagny"],
+    "id": "celebrities-fr-allumer-le-feu",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Allumer le feu » (1998) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Ferrer"],
+    "answer": "Nino Ferrer",
+    "decoys": ["Joe Dassin", "Michel Delpech", "Hugues Aufray"],
+    "id": "celebrities-fr-le-sud",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui chante « Le Sud » (1975) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Céline"],
+    "answer": "Céline Dion",
+    "decoys": ["Lara Fabian", "Patricia Kaas", "Mylène Farmer"],
+    "id": "celebrities-fr-pour-que-tu-m-aimes-encore",
+    "isWellKnown": true,
+    "note": "La chanson est écrite par Jean-Jacques Goldman.",
+    "prompt": "Qui chante « Pour que tu m’aimes encore » (1995) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Alizée",
+    "decoys": ["Lorie", "Jenifer", "Priscilla"],
+    "id": "celebrities-fr-moi-lolita",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Moi… Lolita » (2000) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Balavoine"],
+    "answer": "Daniel Balavoine",
+    "decoys": ["Michel Berger", "Jean-Jacques Goldman", "Gérard Lenorman"],
+    "id": "celebrities-fr-sos-d-un-terrien",
+    "isWellKnown": false,
+    "note": "Il la crée dans l’opéra-rock Starmania.",
+    "prompt": "Qui chante « SOS d’un terrien en détresse » (1978) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Goldman"],
+    "answer": "Jean-Jacques Goldman",
+    "decoys": ["Daniel Balavoine", "Michel Berger", "Francis Cabrel"],
+    "id": "celebrities-fr-quand-la-musique-est-bonne",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Quand la musique est bonne » (1982) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Brassens"],
+    "answer": "Georges Brassens",
+    "decoys": ["Jacques Brel", "Léo Ferré", "Boby Lapointe"],
+    "id": "celebrities-fr-les-copains-d-abord",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Les Copains d’abord » (1964) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Berger"],
+    "answer": "Michel Berger",
+    "decoys": ["Michel Jonasz", "Alain Chamfort", "Daniel Balavoine"],
+    "id": "celebrities-fr-la-groupie-du-pianiste",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui chante « La Groupie du pianiste » (1980) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Michael Jackson",
+    "decoys": ["Prince", "Lionel Richie", "Stevie Wonder"],
+    "id": "celebrities-fr-thriller",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Thriller » (1982) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Madonna",
+    "decoys": ["Cyndi Lauper", "Whitney Houston", "Kylie Minogue"],
+    "id": "celebrities-fr-like-a-virgin",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui chante « Like a Virgin » (1984) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": [],
+    "answer": "Adele",
+    "decoys": ["Amy Winehouse", "Duffy", "Lana Del Rey"],
+    "id": "celebrities-fr-rolling-in-the-deep",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui chante « Rolling in the Deep » (2010) ?",
+    "shape": "song"
+  },
+  {
+    "accepted": ["Tautou"],
+    "answer": "Audrey Tautou",
+    "decoys": ["Juliette Binoche", "Sophie Marceau", "Cécile de France"],
+    "id": "celebrities-fr-amelie-poulain",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue Amélie Poulain dans Le Fabuleux Destin d’Amélie Poulain (2001) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Clavier"],
+    "answer": "Christian Clavier",
+    "decoys": ["Jean Reno", "Gérard Jugnot", "Thierry Lhermitte"],
+    "id": "celebrities-fr-jacquouille",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue Jacquouille la Fripouille dans Les Visiteurs (1993) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Reno"],
+    "answer": "Jean Reno",
+    "decoys": ["Christian Clavier", "Gérard Lanvin", "Jean Dujardin"],
+    "id": "celebrities-fr-godefroy",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui joue Godefroy de Montmirail dans Les Visiteurs (1993) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Dujardin"],
+    "answer": "Jean Dujardin",
+    "decoys": ["Gilles Lellouche", "José Garcia", "Guillaume Canet"],
+    "id": "celebrities-fr-oss-117",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue l’agent secret OSS 117 dans Le Caire, nid d’espions (2006) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["de Funès", "Funès"],
+    "answer": "Louis de Funès",
+    "decoys": ["Bourvil", "Fernandel", "Michel Galabru"],
+    "id": "celebrities-fr-ludovic-cruchot",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue le maréchal des logis-chef Cruchot dans Le Gendarme de Saint-Tropez (1964) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": [],
+    "answer": "Bourvil",
+    "decoys": ["Louis de Funès", "Fernandel", "Jean Lefebvre"],
+    "id": "celebrities-fr-augustin-bouvet",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui joue le peintre Augustin Bouvet dans La Grande Vadrouille (1966) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Merad"],
+    "answer": "Kad Merad",
+    "decoys": ["Dany Boon", "Franck Dubosc", "Gad Elmaleh"],
+    "id": "celebrities-fr-philippe-abrams",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue le directeur de poste Philippe Abrams dans Bienvenue chez les Ch’tis (2008) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": [],
+    "answer": "Omar Sy",
+    "decoys": ["Jamel Debbouze", "Ramzy Bedia", "Kad Merad"],
+    "id": "celebrities-fr-driss",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue Driss dans Intouchables (2011) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Jamel", "Debbouze"],
+    "answer": "Jamel Debbouze",
+    "decoys": ["Alain Chabat", "Gérard Darmon", "Édouard Baer"],
+    "id": "celebrities-fr-numerobis",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue l’architecte Numérobis dans Astérix et Obélix : Mission Cléopâtre (2002) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Cassel"],
+    "answer": "Vincent Cassel",
+    "decoys": ["Saïd Taghmaoui", "Hubert Koundé", "Mathieu Kassovitz"],
+    "id": "celebrities-fr-vinz",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui joue Vinz dans La Haine (1995) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Villeret"],
+    "answer": "Jacques Villeret",
+    "decoys": ["Thierry Lhermitte", "Daniel Prévost", "Francis Huster"],
+    "id": "celebrities-fr-francois-pignon",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue François Pignon dans Le Dîner de cons (1998) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": [],
+    "answer": "Michel Blanc",
+    "decoys": ["Gérard Jugnot", "Christian Clavier", "Thierry Lhermitte"],
+    "id": "celebrities-fr-jean-claude-dusse",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue Jean-Claude Dusse dans Les Bronzés (1978) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Reno"],
+    "answer": "Jean Reno",
+    "decoys": ["Gérard Lanvin", "Vincent Cassel", "Tchéky Karyo"],
+    "id": "celebrities-fr-leon",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue le tueur à gages Léon dans le film de Luc Besson (1994) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Marceau"],
+    "answer": "Sophie Marceau",
+    "decoys": ["Isabelle Adjani", "Vanessa Paradis", "Charlotte Gainsbourg"],
+    "id": "celebrities-fr-vic-la-boum",
+    "isWellKnown": true,
+    "note": "C’est son premier film, à treize ans.",
+    "prompt": "Qui joue Vic dans La Boum (1980) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": [],
+    "answer": "Anémone",
+    "decoys": ["Josiane Balasko", "Marie-Anne Chazel", "Valérie Lemercier"],
+    "id": "celebrities-fr-therese-pere-noel",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui joue Thérèse dans Le père Noël est une ordure (1982) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Astier"],
+    "answer": "Alexandre Astier",
+    "decoys": ["Franck Pitiot", "Jean-Christophe Hembert", "Thomas Cousseau"],
+    "id": "celebrities-fr-roi-arthur-kaamelott",
+    "isWellKnown": true,
+    "note": "Il en est aussi le cocréateur.",
+    "prompt": "Qui joue le roi Arthur dans la série Kaamelott ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Dubosc"],
+    "answer": "Franck Dubosc",
+    "decoys": ["Gérard Lanvin", "Antoine Duléry", "Christian Clavier"],
+    "id": "celebrities-fr-patrick-chirac",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue Patrick Chirac dans Camping (2006) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Ventura"],
+    "answer": "Lino Ventura",
+    "decoys": ["Bernard Blier", "Jean Gabin", "Francis Blanche"],
+    "id": "celebrities-fr-fernand-naudin",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui joue Fernand Naudin dans Les Tontons flingueurs (1963) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": [],
+    "answer": "Michèle Mercier",
+    "decoys": ["Brigitte Bardot", "Mylène Demongeot", "Catherine Deneuve"],
+    "id": "celebrities-fr-angelique",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui joue Angélique dans Angélique, marquise des anges (1964) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Jugnot"],
+    "answer": "Gérard Jugnot",
+    "decoys": ["François Berléand", "Jacques Perrin", "Kad Merad"],
+    "id": "celebrities-fr-clement-mathieu",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui joue le surveillant Clément Mathieu dans Les Choristes (2004) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Cotillard"],
+    "answer": "Marion Cotillard",
+    "decoys": ["Audrey Tautou", "Emmanuelle Béart", "Juliette Binoche"],
+    "id": "celebrities-fr-la-mome",
+    "isWellKnown": true,
+    "note": "Le rôle lui vaut l’Oscar de la meilleure actrice en 2008.",
+    "prompt": "Qui joue Édith Piaf dans La Môme (2007) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": [],
+    "answer": "Mimie Mathy",
+    "decoys": ["Line Renaud", "Véronique Genest", "Corinne Touzet"],
+    "id": "celebrities-fr-josephine-ange-gardien",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue Joséphine dans la série Joséphine, ange gardien ?",
+    "shape": "role"
+  },
+  {
+    "accepted": [],
+    "answer": "Véronique Genest",
+    "decoys": ["Corinne Touzet", "Mimie Mathy", "Ingrid Chauvin"],
+    "id": "celebrities-fr-julie-lescaut",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui joue la commissaire Julie Lescaut à la télévision ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Hanin"],
+    "answer": "Roger Hanin",
+    "decoys": ["Pierre Mondy", "Victor Lanoux", "Claude Brasseur"],
+    "id": "celebrities-fr-navarro",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui joue le commissaire Navarro à la télévision ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Chabat"],
+    "answer": "Alain Chabat",
+    "decoys": ["Dominique Farrugia", "Gérard Darmon", "Édouard Baer"],
+    "id": "celebrities-fr-serge-karamazov",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui joue le garde du corps Serge Karamazov dans La Cité de la peur (1994) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Kassovitz"],
+    "answer": "Mathieu Kassovitz",
+    "decoys": ["Vincent Cassel", "Jean-Pierre Darroussin", "Gilles Lellouche"],
+    "id": "celebrities-fr-malotru",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui joue Malotru dans la série Le Bureau des légendes ?",
+    "shape": "role"
+  },
+  {
+    "accepted": [],
+    "answer": "Omar Sy",
+    "decoys": ["Jamel Debbouze", "Lucien Jean-Baptiste", "Eriq Ebouaney"],
+    "id": "celebrities-fr-assane-diop",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue Assane Diop dans la série Lupin (2021) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Connery"],
+    "answer": "Sean Connery",
+    "decoys": ["Roger Moore", "George Lazenby", "Pierce Brosnan"],
+    "id": "celebrities-fr-james-bond-first",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel acteur incarne le premier James Bond du cinéma dans James Bond 007 contre Dr No (1962) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Radcliffe"],
+    "answer": "Daniel Radcliffe",
+    "decoys": ["Rupert Grint", "Tom Felton", "Elijah Wood"],
+    "id": "celebrities-fr-harry-potter",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue Harry Potter au cinéma ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["DiCaprio"],
+    "answer": "Leonardo DiCaprio",
+    "decoys": ["Brad Pitt", "Matt Damon", "Johnny Depp"],
+    "id": "celebrities-fr-jack-dawson",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue Jack Dawson dans Titanic (1997) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Stallone"],
+    "answer": "Sylvester Stallone",
+    "decoys": ["Arnold Schwarzenegger", "Bruce Willis", "Robert De Niro"],
+    "id": "celebrities-fr-rocky",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue le boxeur Rocky Balboa ?",
+    "shape": "role"
+  },
+  {
+    "accepted": ["Hanks"],
+    "answer": "Tom Hanks",
+    "decoys": ["Kevin Costner", "Tom Cruise", "Robin Williams"],
+    "id": "celebrities-fr-forrest-gump",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Qui joue Forrest Gump (1994) ?",
+    "shape": "role"
+  },
+  {
+    "accepted": [],
+    "answer": "Belgique",
+    "decoys": ["Suisse", "Canada", "Luxembourg"],
+    "id": "celebrities-fr-stromae-origin",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "De quel pays vient Stromae ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Belgique",
+    "decoys": ["Suisse", "Luxembourg", "Canada"],
+    "id": "celebrities-fr-jacques-brel-origin",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "De quel pays vient Jacques Brel ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": ["Caire"],
+    "answer": "Le Caire",
+    "decoys": ["Alexandrie", "Rome", "Tunis"],
+    "id": "celebrities-fr-dalida-origin",
+    "isWellKnown": false,
+    "note": "Ses parents sont italiens.",
+    "prompt": "Dans quelle ville est née Dalida ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Canada",
+    "decoys": ["Belgique", "Suisse", "Irlande"],
+    "id": "celebrities-fr-mylene-farmer-origin",
+    "isWellKnown": false,
+    "note": "Elle naît près de Montréal et arrive en France enfant.",
+    "prompt": "Dans quel pays est née Mylène Farmer ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Québec",
+    "decoys": ["Ontario", "Nouveau-Brunswick", "Manitoba"],
+    "id": "celebrities-fr-celine-dion-origin",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "De quelle province canadienne vient Céline Dion ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Bamako",
+    "decoys": ["Dakar", "Abidjan", "Conakry"],
+    "id": "celebrities-fr-aya-nakamura-origin",
+    "isWellKnown": false,
+    "note": "Elle grandit à Aulnay-sous-Bois.",
+    "prompt": "Dans quelle ville est née Aya Nakamura ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Marseille",
+    "decoys": ["Lyon", "Toulouse", "Nice"],
+    "id": "celebrities-fr-zidane-origin",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Dans quelle ville est né Zinédine Zidane ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Bondy",
+    "decoys": ["Saint-Denis", "Montreuil", "Aubervilliers"],
+    "id": "celebrities-fr-mbappe-origin",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Dans quelle ville de Seine-Saint-Denis Kylian Mbappé a-t-il grandi ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Trappes",
+    "decoys": ["Mantes-la-Jolie", "Les Mureaux", "Poissy"],
+    "id": "celebrities-fr-omar-sy-origin",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Dans quelle ville des Yvelines Omar Sy a-t-il grandi ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Astaffort",
+    "decoys": ["Marmande", "Nérac", "Villeneuve-sur-Lot"],
+    "id": "celebrities-fr-cabrel-origin",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Dans quel village du Lot-et-Garonne Francis Cabrel a-t-il grandi ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Maroc",
+    "decoys": ["Algérie", "Tunisie", "Israël"],
+    "id": "celebrities-fr-gad-elmaleh-origin",
+    "isWellKnown": false,
+    "note": "Il naît à Casablanca en 1971.",
+    "prompt": "Dans quel pays est né Gad Elmaleh ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Casablanca",
+    "decoys": ["Alger", "Tunis", "Oran"],
+    "id": "celebrities-fr-jean-reno-origin",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Dans quelle ville est né Jean Reno ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Italie",
+    "decoys": ["Espagne", "Grèce", "Portugal"],
+    "id": "celebrities-fr-yves-montand-origin",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Dans quel pays est né Yves Montand ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Grèce",
+    "decoys": ["Chypre", "Italie", "Turquie"],
+    "id": "celebrities-fr-nana-mouskouri-origin",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "De quel pays vient Nana Mouskouri ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Madère",
+    "decoys": ["Les Açores", "Les Canaries", "La Sicile"],
+    "id": "celebrities-fr-cristiano-ronaldo-origin",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Sur quelle île est né Cristiano Ronaldo ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Colombie",
+    "decoys": ["Mexique", "Venezuela", "Argentine"],
+    "id": "celebrities-fr-shakira-origin",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "De quel pays vient Shakira ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": ["Barbade"],
+    "answer": "La Barbade",
+    "decoys": ["La Jamaïque", "Trinité-et-Tobago", "Les Bahamas"],
+    "id": "celebrities-fr-rihanna-origin",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "De quelle île vient Rihanna ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": [],
+    "answer": "Canada",
+    "decoys": ["Belgique", "Suisse", "Irlande"],
+    "id": "celebrities-fr-garou-origin",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "De quel pays vient Garou, le Quasimodo de Notre-Dame de Paris ?",
+    "shape": "origin"
+  },
+  {
+    "accepted": ["Charlotte"],
+    "answer": "Charlotte Gainsbourg",
+    "decoys": ["Lou Doillon", "Chiara Mastroianni", "Vanessa Paradis"],
+    "id": "celebrities-fr-charlotte-gainsbourg",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quelle actrice et chanteuse est la fille de Serge Gainsbourg et Jane Birkin ?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["David"],
+    "answer": "David Hallyday",
+    "decoys": ["Thomas Dutronc", "Arthur H", "Matthieu Chedid"],
+    "id": "celebrities-fr-david-hallyday",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel chanteur est le fils de Johnny Hallyday et Sylvie Vartan ?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Thomas"],
+    "answer": "Thomas Dutronc",
+    "decoys": ["David Hallyday", "Arthur H", "Louis Chedid"],
+    "id": "celebrities-fr-thomas-dutronc",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel guitariste est le fils de Jacques Dutronc et Françoise Hardy ?",
+    "shape": "family"
+  },
+  {
+    "accepted": [],
+    "answer": "Andrée Chedid",
+    "decoys": ["Marguerite Duras", "Nathalie Sarraute", "Marguerite Yourcenar"],
+    "id": "celebrities-fr-andree-chedid",
+    "isWellKnown": false,
+    "note": "Son fils Louis Chedid est le père de Matthieu.",
+    "prompt": "Quelle poétesse est la grand-mère du chanteur -M- ?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Baye"],
+    "answer": "Nathalie Baye",
+    "decoys": ["Sylvie Vartan", "Catherine Deneuve", "Isabelle Huppert"],
+    "id": "celebrities-fr-nathalie-baye",
+    "isWellKnown": false,
+    "note": "Son père est Johnny Hallyday.",
+    "prompt": "Quelle actrice est la mère de Laura Smet ?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Dorléac"],
+    "answer": "Françoise Dorléac",
+    "decoys": ["Brigitte Bardot", "Jeanne Moreau", "Romy Schneider"],
+    "id": "celebrities-fr-francoise-dorleac",
+    "isWellKnown": false,
+    "note": "Les deux sœurs jouent ensemble dans Les Demoiselles de Rochefort (1967).",
+    "prompt": "Quelle actrice était la sœur aînée de Catherine Deneuve ?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Chiara"],
+    "answer": "Chiara Mastroianni",
+    "decoys": ["Charlotte Gainsbourg", "Léa Seydoux", "Ludivine Sagnier"],
+    "id": "celebrities-fr-chiara-mastroianni",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quelle actrice est la fille de Catherine Deneuve et Marcello Mastroianni ?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Birkin"],
+    "answer": "Jane Birkin",
+    "decoys": ["Françoise Hardy", "France Gall", "Catherine Deneuve"],
+    "id": "celebrities-fr-jane-birkin-duet",
+    "isWellKnown": true,
+    "note": "Brigitte Bardot l’avait enregistrée la première, en 1967, mais cette version n’est sortie qu’en 1986.",
+    "prompt": "Avec quelle chanteuse Serge Gainsbourg chante-t-il « Je t’aime… moi non plus » en 1969 ?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Berger"],
+    "answer": "Michel Berger",
+    "decoys": ["Jean-Jacques Goldman", "Michel Legrand", "Daniel Balavoine"],
+    "id": "celebrities-fr-michel-berger-france-gall",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel compositeur, mari de France Gall, lui écrit ses chansons à partir de 1974 ?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Vartan"],
+    "answer": "Sylvie Vartan",
+    "decoys": ["Françoise Hardy", "Sheila", "France Gall"],
+    "id": "celebrities-fr-sylvie-vartan",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quelle chanteuse Johnny Hallyday épouse-t-il en 1965 ?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Testot"],
+    "answer": "Fred Testot",
+    "decoys": ["Fred Chichin", "Frédéric Diefenthal", "Fred Musa"],
+    "id": "celebrities-fr-fred-testot",
+    "isWellKnown": false,
+    "note": "Le duo se fait connaître avec le SAV des émissions sur Canal+.",
+    "prompt": "Qui forme le duo Omar et Fred avec Omar Sy ?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Campan"],
+    "answer": "Bernard Campan",
+    "decoys": ["Élie Semoun", "Kad Merad", "José Garcia"],
+    "id": "celebrities-fr-bernard-campan",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Qui forme Les Inconnus avec Didier Bourdon et Pascal Légitimus ?",
+    "shape": "family"
+  },
+  {
+    "accepted": ["Laspalès"],
+    "answer": "Régis Laspalès",
+    "decoys": ["Bernard Campan", "Élie Semoun", "Pascal Légitimus"],
+    "id": "celebrities-fr-regis-laspales",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Avec qui Philippe Chevallier formait-il un duo comique de 1981 à 2016 ?",
+    "shape": "family"
+  },
+  {
+    "accepted": [],
+    "answer": "Louis Chedid",
+    "decoys": ["Alain Souchon", "Laurent Voulzy", "Michel Jonasz"],
+    "id": "celebrities-fr-louis-chedid-son",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel chanteur est le père de Matthieu Chedid ?",
+    "shape": "family"
+  },
+  {
+    "accepted": [],
+    "answer": "Coluche",
+    "decoys": ["Pierre Desproges", "Thierry Le Luron", "Guy Bedos"],
+    "id": "celebrities-fr-restos-du-coeur",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel humoriste fonde les Restos du Cœur en 1985 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Omar Sy",
+    "decoys": ["François Cluzet", "Jean Dujardin", "Kad Merad"],
+    "id": "celebrities-fr-omar-sy-cesar",
+    "isWellKnown": false,
+    "note": "Il est le premier acteur noir à le recevoir.",
+    "prompt": "Quel acteur reçoit le César du meilleur acteur pour Intouchables en 2012 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Foucault"],
+    "answer": "Jean-Pierre Foucault",
+    "decoys": ["Nagui", "Julien Lepers", "Laurent Ruquier"],
+    "id": "celebrities-fr-qui-veut-gagner-des-millions",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel animateur présente « Qui veut gagner des millions ? » sur TF1 à partir de 2000 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Lepers"],
+    "answer": "Julien Lepers",
+    "decoys": ["Jean-Pierre Foucault", "Nagui", "Patrice Laffont"],
+    "id": "celebrities-fr-questions-pour-un-champion",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel animateur présente « Questions pour un champion » de 1988 à 2016 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Nagui",
+    "decoys": ["Laurent Ruquier", "Cyril Féraud", "Jean-Luc Reichmann"],
+    "id": "celebrities-fr-n-oubliez-pas-les-paroles",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel animateur lance « N’oubliez pas les paroles ! » sur France 2 en 2007 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Reichmann"],
+    "answer": "Jean-Luc Reichmann",
+    "decoys": ["Nagui", "Jean-Pierre Foucault", "Christophe Dechavanne"],
+    "id": "celebrities-fr-douze-coups-de-midi",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel animateur présente « Les 12 coups de midi ! » dès sa création en 2010 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Drucker"],
+    "answer": "Michel Drucker",
+    "decoys": ["Jacques Martin", "Pascal Sevran", "Patrick Sabatier"],
+    "id": "celebrities-fr-vivement-dimanche",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel animateur lance « Vivement dimanche » sur France 2 en 1998 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Martin"],
+    "answer": "Jacques Martin",
+    "decoys": ["Michel Drucker", "Patrick Sabatier", "Christophe Dechavanne"],
+    "id": "celebrities-fr-ecole-des-fans",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel animateur crée « L’École des fans » en 1977 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Dechavanne"],
+    "answer": "Christophe Dechavanne",
+    "decoys": ["Patrick Sabatier", "Jean-Pierre Foucault", "Arthur"],
+    "id": "celebrities-fr-ciel-mon-mardi",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel animateur présente « Ciel, mon mardi ! » sur TF1 à la fin des années 1980 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Pernaut"],
+    "answer": "Jean-Pierre Pernaut",
+    "decoys": ["Claire Chazal", "Yves Mourousi", "Jean-Claude Narcy"],
+    "id": "celebrities-fr-jean-pierre-pernaut",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel journaliste présente le 13 heures de TF1 de 1988 à 2020 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Bern"],
+    "answer": "Stéphane Bern",
+    "decoys": ["Franck Ferrand", "Lorànt Deutsch", "Michel Drucker"],
+    "id": "celebrities-fr-secrets-d-histoire",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel animateur présente « Secrets d’histoire » dès sa création en 2007 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Jamy"],
+    "answer": "Jamy Gourmaud",
+    "decoys": ["Michel Chevalet", "Jean-Pierre Coffe", "Patrick Baudry"],
+    "id": "celebrities-fr-c-est-pas-sorcier",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel animateur fait ses expériences dans le camion de « C’est pas sorcier » ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Etchebest"],
+    "answer": "Philippe Etchebest",
+    "decoys": ["Cyril Lignac", "Thierry Marx", "Jean-François Piège"],
+    "id": "celebrities-fr-cauchemar-en-cuisine",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel chef présente « Cauchemar en cuisine » dès son lancement sur M6 en 2011 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Judo",
+    "decoys": ["Lutte", "Boxe", "Karaté"],
+    "id": "celebrities-fr-teddy-riner",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Dans quel sport Teddy Riner est-il champion olympique ?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Brésil",
+    "decoys": ["Italie", "Croatie", "Allemagne"],
+    "id": "celebrities-fr-zidane-1998",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Contre quel pays Zinédine Zidane marque-t-il deux buts de la tête en finale de la Coupe du monde 1998 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Noah"],
+    "answer": "Yannick Noah",
+    "decoys": ["Henri Leconte", "Guy Forget", "Cédric Pioline"],
+    "id": "celebrities-fr-yannick-noah",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel Français remporte Roland-Garros en 1983 avant de devenir chanteur ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Spurs"],
+    "answer": "San Antonio Spurs",
+    "decoys": ["Los Angeles Lakers", "Chicago Bulls", "Boston Celtics"],
+    "id": "celebrities-fr-tony-parker",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Avec quelle équipe de NBA Tony Parker remporte-t-il quatre titres ?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Natation",
+    "decoys": ["Athlétisme", "Escrime", "Gymnastique"],
+    "id": "celebrities-fr-laure-manaudou",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Dans quel sport Laure Manaudou est-elle championne olympique en 2004 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Pérec"],
+    "answer": "Marie-José Pérec",
+    "decoys": ["Christine Arron", "Muriel Hurtis", "Eunice Barber"],
+    "id": "celebrities-fr-marie-jose-perec",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quelle athlète française remporte le 200 m et le 400 m aux Jeux d’Atlanta en 1996 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Rallye",
+    "decoys": ["Formule 1", "Motocross", "Endurance"],
+    "id": "celebrities-fr-sebastien-loeb",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Dans quelle discipline Sébastien Loeb est-il neuf fois champion du monde ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Prost"],
+    "answer": "Alain Prost",
+    "decoys": ["Jean Alesi", "René Arnoux", "Jacques Laffite"],
+    "id": "celebrities-fr-alain-prost",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel pilote français est quatre fois champion du monde de Formule 1 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Biathlon",
+    "decoys": ["Ski alpin", "Ski de fond", "Saut à ski"],
+    "id": "celebrities-fr-martin-fourcade",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Dans quel sport Martin Fourcade est-il champion olympique ?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Natation",
+    "decoys": ["Athlétisme", "Cyclisme", "Aviron"],
+    "id": "celebrities-fr-leon-marchand",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Dans quel sport Léon Marchand gagne-t-il quatre titres olympiques aux Jeux de Paris en 2024 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Rugby",
+    "decoys": ["Football", "Handball", "Basket-ball"],
+    "id": "celebrities-fr-antoine-dupont",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Dans quel sport Antoine Dupont est-il élu meilleur joueur du monde en 2021 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Suisse",
+    "decoys": ["France", "Belgique", "Luxembourg"],
+    "id": "celebrities-fr-celine-dion-eurovision",
+    "isWellKnown": false,
+    "note": "Elle chante « Ne partez pas sans moi ».",
+    "prompt": "Pour quel pays Céline Dion remporte-t-elle l’Eurovision en 1988 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Luxembourg",
+    "decoys": ["Monaco", "Belgique", "Suisse"],
+    "id": "celebrities-fr-france-gall-eurovision",
+    "isWellKnown": false,
+    "note": "Elle chante « Poupée de cire, poupée de son », écrite par Serge Gainsbourg.",
+    "prompt": "Pour quel pays France Gall remporte-t-elle l’Eurovision en 1965 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": [],
+    "answer": "Marie Myriam",
+    "decoys": ["Mireille Mathieu", "Sheila", "Nicole Croisille"],
+    "id": "celebrities-fr-marie-myriam",
+    "isWellKnown": false,
+    "note": "Elle chante « L’Oiseau et l’Enfant ».",
+    "prompt": "Quelle chanteuse remporte l’Eurovision pour la France en 1977 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Artist"],
+    "answer": "The Artist",
+    "decoys": [
+      "OSS 117 : Rio ne répond plus",
+      "Les Petits Mouchoirs",
+      "Brice de Nice"
+    ],
+    "id": "celebrities-fr-jean-dujardin-oscar",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Pour quel film Jean Dujardin reçoit-il l’Oscar du meilleur acteur en 2012 ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Pesquet"],
+    "answer": "Thomas Pesquet",
+    "decoys": ["Jean-Loup Chrétien", "Claudie Haigneré", "Patrick Baudry"],
+    "id": "celebrities-fr-thomas-pesquet",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel astronaute français séjourne deux fois dans la Station spatiale internationale ?",
+    "shape": "career"
+  },
+  {
+    "accepted": ["Zidane"],
+    "answer": "Zinédine Zidane",
+    "decoys": ["Youri Djorkaeff", "Thierry Henry", "Robert Pirès"],
+    "id": "celebrities-fr-zizou",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel footballeur surnomme-t-on « Zizou » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Johnny"],
+    "answer": "Johnny Hallyday",
+    "decoys": ["Claude François", "Eddy Mitchell", "Dick Rivers"],
+    "id": "celebrities-fr-idole-des-jeunes",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel chanteur surnomme-t-on « l’idole des jeunes » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": [],
+    "answer": "Claude François",
+    "decoys": ["Claude Nougaro", "Christophe", "Michel Delpech"],
+    "id": "celebrities-fr-cloclo",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel chanteur surnomme-t-on « Cloclo » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Belmondo"],
+    "answer": "Jean-Paul Belmondo",
+    "decoys": ["Alain Delon", "Lino Ventura", "Jean Gabin"],
+    "id": "celebrities-fr-bebel",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel acteur surnomme-t-on « Bébel » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Hinault"],
+    "answer": "Bernard Hinault",
+    "decoys": ["Laurent Fignon", "Raymond Poulidor", "Jacques Anquetil"],
+    "id": "celebrities-fr-le-blaireau",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel cycliste surnomme-t-on « le Blaireau » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Poulidor", "Poupou"],
+    "answer": "Raymond Poulidor",
+    "decoys": ["Jacques Anquetil", "Laurent Fignon", "Bernard Hinault"],
+    "id": "celebrities-fr-eternel-second",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel cycliste surnomme-t-on « l’éternel second » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Fignon"],
+    "answer": "Laurent Fignon",
+    "decoys": ["Bernard Hinault", "Greg LeMond", "Richard Virenque"],
+    "id": "celebrities-fr-le-professeur",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel cycliste à lunettes surnomme-t-on « le Professeur » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Bardot"],
+    "answer": "Brigitte Bardot",
+    "decoys": ["Jane Birkin", "Catherine Deneuve", "Jeanne Moreau"],
+    "id": "celebrities-fr-bb",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quelle actrice est connue sous les initiales « BB » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Mathieu"],
+    "answer": "Mireille Mathieu",
+    "decoys": ["Nana Mouskouri", "Dalida", "Sheila"],
+    "id": "celebrities-fr-demoiselle-d-avignon",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quelle chanteuse surnomme-t-on « la Demoiselle d’Avignon » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Elvis"],
+    "answer": "Elvis Presley",
+    "decoys": ["Johnny Cash", "Chuck Berry", "Frank Sinatra"],
+    "id": "celebrities-fr-the-king",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel chanteur surnomme-t-on « le King » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": [],
+    "answer": "Michael Jackson",
+    "decoys": ["Prince", "George Michael", "Justin Timberlake"],
+    "id": "celebrities-fr-king-of-pop",
+    "isWellKnown": true,
+    "note": null,
+    "prompt": "Quel chanteur surnomme-t-on « le roi de la pop » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Sinatra"],
+    "answer": "Frank Sinatra",
+    "decoys": ["Dean Martin", "Bing Crosby", "Nat King Cole"],
+    "id": "celebrities-fr-la-voix",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel chanteur américain surnomme-t-on « The Voice » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Platini"],
+    "answer": "Michel Platini",
+    "decoys": ["Jean Tigana", "Alain Giresse", "Dominique Rocheteau"],
+    "id": "celebrities-fr-platoche",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel footballeur surnomme-t-on « Platoche » ?",
+    "shape": "nickname"
+  },
+  {
+    "accepted": ["Springsteen"],
+    "answer": "Bruce Springsteen",
+    "decoys": ["Bob Dylan", "Bon Jovi", "Tom Petty"],
+    "id": "celebrities-fr-le-boss",
+    "isWellKnown": false,
+    "note": null,
+    "prompt": "Quel chanteur américain surnomme-t-on « le Boss » ?",
+    "shape": "nickname"
+  }
+]
