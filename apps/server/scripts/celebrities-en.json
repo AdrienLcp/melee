@@ -65,7 +65,7 @@
     "decoys": ["Sophie Ellis-Bextor", "Geri Halliwell", "Britney Spears"],
     "id": "celebrities-en-kylie-minogue-cant-get-you-out-of-my-head",
     "isWellKnown": true,
-    "note": "It sold over 1.5 million copies in the UK alone.",
+    "note": "It was the lead single from her album Fever.",
     "prompt": "Who sang \"Can't Get You Out of My Head\" in 2001?",
     "shape": "song"
   },
@@ -75,14 +75,14 @@
     "decoys": ["Duffy", "Lily Allen", "Paloma Faith"],
     "id": "celebrities-en-amy-winehouse-back-to-black",
     "isWellKnown": true,
-    "note": "Mark Ronson produced the song and the album of the same name.",
+    "note": "Mark Ronson produced it and co-wrote it with her.",
     "prompt": "Who sang \"Back to Black\" in 2007?",
     "shape": "song"
   },
   {
     "accepted": ["Parton", "Dolly"],
     "answer": "Dolly Parton",
-    "decoys": ["Tammy Wynette", "Loretta Lynn", "Linda Ronstadt"],
+    "decoys": ["Tammy Wynette", "Loretta Lynn", "Emmylou Harris"],
     "id": "celebrities-en-dolly-parton-i-will-always-love-you",
     "isWellKnown": false,
     "note": "Whitney Houston's cover for The Bodyguard in 1992 became the bigger hit.",
@@ -145,7 +145,7 @@
     "decoys": ["Hugh Laurie", "Stephen Fry", "John Cleese"],
     "id": "celebrities-en-rowan-atkinson-mr-bean",
     "isWellKnown": true,
-    "note": "He co-created the character with Richard Curtis.",
+    "note": "He created the series with Richard Curtis.",
     "prompt": "Who played the almost silent Mr. Bean on television?",
     "shape": "role"
   },
@@ -205,7 +205,7 @@
     "decoys": ["Russell Crowe", "Chris Hemsworth", "Eric Bana"],
     "id": "celebrities-en-hugh-jackman-wolverine",
     "isWellKnown": true,
-    "note": "He played the role from X-Men (2000) to Deadpool & Wolverine (2024).",
+    "note": "He returned to the role in Deadpool & Wolverine (2024).",
     "prompt": "Who played Wolverine in the X-Men films from 2000?",
     "shape": "role"
   },
@@ -325,7 +325,7 @@
     "decoys": ["The Edge", "Bob Geldof", "Sting"],
     "id": "celebrities-en-bono-paul-hewson",
     "isWellKnown": false,
-    "note": "He is the lead singer of U2.",
+    "note": "He found fame as the lead singer of U2.",
     "prompt": "Which singer was born Paul David Hewson?",
     "shape": "stageName"
   },
@@ -365,7 +365,7 @@
     "decoys": ["Tom Jones", "Adam Faith", "Engelbert Humperdinck"],
     "id": "celebrities-en-cliff-richard-harry-webb",
     "isWellKnown": false,
-    "note": "He first found fame with the Shadows.",
+    "note": "His backing band, first called the Drifters, became the Shadows.",
     "prompt": "Which singer was born Harry Rodger Webb?",
     "shape": "stageName"
   },
@@ -452,7 +452,7 @@
   {
     "accepted": ["Elvis", "Presley"],
     "answer": "Elvis Presley",
-    "decoys": ["Chuck Berry", "Little Richard", "Jerry Lee Lewis"],
+    "decoys": ["Chuck Berry", "Buddy Holly", "Jerry Lee Lewis"],
     "id": "celebrities-en-elvis-presley-king-of-rock-and-roll",
     "isWellKnown": true,
     "note": "He was often called simply \"the King\".",
@@ -625,7 +625,7 @@
     "decoys": ["Germany", "Switzerland", "Netherlands"],
     "id": "celebrities-en-arnold-schwarzenegger-austria",
     "isWellKnown": true,
-    "note": "He won Mr. Olympia seven times before Hollywood.",
+    "note": "He won the Mr. Olympia bodybuilding title seven times.",
     "prompt": "In which country was Arnold Schwarzenegger born?",
     "shape": "origin"
   },
@@ -695,7 +695,7 @@
     "decoys": ["Grace Kelly", "Tippi Hedren", "Kim Novak"],
     "id": "celebrities-en-janet-leigh-jamie-lee-curtis",
     "isWellKnown": false,
-    "note": "Her father is the actor Tony Curtis.",
+    "note": "Her father was the actor Tony Curtis.",
     "prompt": "Which star of Psycho (1960) is Jamie Lee Curtis's mother?",
     "shape": "family"
   },
@@ -805,7 +805,7 @@
     "decoys": ["Len Goodman", "Terry Wogan", "Des O'Connor"],
     "id": "celebrities-en-bruce-forsyth-strictly",
     "isWellKnown": false,
-    "note": "His catchphrase was \"Nice to see you, to see you nice\".",
+    "note": "His catchphrase \"Nice to see you, to see you...\" had the audience answer \"nice!\"",
     "prompt": "Who presented Strictly Come Dancing with Tess Daly from 2004?",
     "shape": "career"
   },
@@ -835,7 +835,7 @@
     "decoys": ["Jay Leno", "David Letterman", "Dick Cavett"],
     "id": "celebrities-en-johnny-carson-tonight-show",
     "isWellKnown": false,
-    "note": "Jay Leno was his regular guest host from 1987.",
+    "note": "Jay Leno, his sole permanent guest host from 1988, succeeded him.",
     "prompt": "Who hosted The Tonight Show from 1962 to 1992?",
     "shape": "career"
   },
@@ -995,7 +995,7 @@
     "decoys": ["Tom Selleck", "Kevin Costner", "Mel Gibson"],
     "id": "celebrities-en-harrison-ford-indiana-jones",
     "isWellKnown": true,
-    "note": "Tom Selleck was first choice but could not leave his TV series.",
+    "note": "Tom Selleck was cast first but had to withdraw for his TV series, Magnum, P.I.",
     "prompt": "Who played Indiana Jones in Raiders of the Lost Ark (1981)?",
     "shape": "role"
   },

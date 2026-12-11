@@ -63904,7 +63904,7 @@
     "accepted": [
       "Sobral"
     ],
-    "note": "Venceu com 758 pontos, a pontuação mais alta de sempre de uma canção vencedora."
+    "note": "Venceu com 758 pontos, a pontuação mais alta da história do festival na altura."
   },
   {
     "id": "pt-celebrities-grandola-vila-morena",
@@ -64077,7 +64077,7 @@
     "accepted": [
       "Carreira"
     ],
-    "note": "Mickael herdou o apelido artístico Carreira do nome artístico do pai."
+    "note": "Carreira é um apelido artístico: Mickael nasceu Mickael Araújo Antunes."
   },
   {
     "id": "pt-celebrities-agir-father",
@@ -64200,7 +64200,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "celebrities/authored/stageName",
-    "prompt": "Que cantor, recordista de vendas em Portugal, nasceu com o nome João Simão da Silva?",
+    "prompt": "Que cantor, um dos que mais discos venderam em Portugal, nasceu com o nome João Simão da Silva?",
     "answer": "Marco Paulo",
     "decoys": [
       "Tony Carreira",
@@ -64319,7 +64319,7 @@
       "Amália",
       "Amalia"
     ],
-    "note": "A sua «Coimbra» chegou ao segundo lugar de uma tabela da Billboard, em 1952."
+    "note": "Morreu em 1999 e foi trasladada para o Panteão Nacional em 2001."
   },
   {
     "id": "pt-celebrities-pantera-negra",
@@ -64378,7 +64378,7 @@
       "Ronaldo",
       "Cristiano"
     ],
-    "note": "As irmãs abriram lojas com o mesmo nome, com produtos do irmão."
+    "note": "O pai deu-lhe o nome Ronaldo em homenagem a Ronald Reagan."
   },
   {
     "id": "pt-celebrities-monstro-sagrado",
@@ -64416,7 +64416,7 @@
     "accepted": [
       "Chalana"
     ],
-    "note": "Do Benfica, seguiu para o Bordéus, campeão francês."
+    "note": "Do Benfica, seguiu para o Bordéus, então campeão francês em título."
   },
   {
     "id": "pt-celebrities-mustang",
@@ -64487,7 +64487,7 @@
     "decoys": [
       "Angola",
       "Cabo Verde",
-      "Portugal"
+      "São Tomé e Príncipe"
     ],
     "accepted": [
       "Mocambique"
@@ -64881,7 +64881,7 @@
       "Quim",
       "Barreiros"
     ],
-    "note": "Também é dele «A Garagem da Vizinha», de 2000."
+    "note": "Era uma versão de uma canção do brasileiro Zenilton, de 1981."
   },
   {
     "id": "pt-celebrities-jardins-proibidos",
@@ -64900,7 +64900,7 @@
     "accepted": [
       "Gonzo"
     ],
-    "note": "Foi o seu primeiro disco cantado em português, «Pedras da Calçada»."
+    "note": "A primeira versão saiu em «Pedras da Calçada», o seu primeiro disco cantado em português."
   },
   {
     "id": "pt-celebrities-ao-passar-um-navio",
@@ -64958,7 +64958,7 @@
     "accepted": [
       "Cid"
     ],
-    "note": "Venceu com 93 pontos."
+    "note": "Na Eurovisão desse ano, ficou em 7.º lugar."
   },
   {
     "id": "pt-celebrities-e-depois-do-adeus",
@@ -65009,7 +65009,7 @@
     "answer": "Gloria Gaynor",
     "decoys": [
       "Donna Summer",
-      "Diana Ross",
+      "Chaka Khan",
       "Tina Turner"
     ],
     "accepted": [
@@ -65072,7 +65072,7 @@
     "accepted": [
       "Herman"
     ],
-    "note": "A personagem conquistou o grande público em «O Tal Canal»."
+    "note": "A personagem conquistou o grande público em «O Passeio dos Alegres», de Júlio Isidro."
   },
   {
     "id": "pt-celebrities-senhor-feliz",
@@ -65167,7 +65167,7 @@
     "accepted": [
       "Aniston"
     ],
-    "note": "Fez primeiro a audição para Monica, que coube a Courteney Cox."
+    "note": "Courteney Cox foi a primeira escolha para Rachel, mas preferiu fazer de Monica."
   },
   {
     "id": "pt-celebrities-harry-potter",
@@ -65253,17 +65253,17 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "celebrities/authored/career",
-    "prompt": "Que apresentadora conduziu «Chuva de Estrelas», o programa que pôs a SIC na liderança das audiências?",
+    "prompt": "Que apresentadora conduziu a primeira temporada de «Chuva de Estrelas», na SIC, em 1993?",
     "answer": "Catarina Furtado",
     "decoys": [
-      "Bárbara Guimarães",
+      "Fátima Lopes",
       "Teresa Guilherme",
       "Júlia Pinheiro"
     ],
     "accepted": [
       "Catarina"
     ],
-    "note": "Começou a apresentá-lo em 1993."
+    "note": "Bárbara Guimarães apresentou o programa mais tarde, de 1997 a 2000."
   },
   {
     "id": "pt-celebrities-madredeus-voz",
@@ -65301,7 +65301,7 @@
     "accepted": [
       "Sampaio"
     ],
-    "note": "Venceu a seleção para desfilar pela marca em 2013."
+    "note": "Desfilou pela marca pela primeira vez em 2013 e tornou-se Anjo em 2015."
   },
   {
     "id": "pt-celebrities-bolt-958",
@@ -65329,7 +65329,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "celebrities/authored/career",
-    "prompt": "Que nadador norte-americano somou 23 medalhas de ouro olímpicas, um recorde?",
+    "prompt": "Que nadador norte-americano somou 23 medalhas de ouro olímpicas?",
     "answer": "Michael Phelps",
     "decoys": [
       "Mark Spitz",
@@ -65339,13 +65339,13 @@
     "accepted": [
       "Phelps"
     ],
-    "note": "Também detém o recorde de ouros em provas individuais, 13."
+    "note": "Treze desses ouros foram em provas individuais."
   },
   {
     "id": "pt-celebrities-mala-de-cartao",
     "from": null,
     "category": "celebrities",
-    "isWellKnown": true,
+    "isWellKnown": false,
     "choiceOnly": false,
     "theme": "celebrities/authored/career",
     "prompt": "Que cantora portuguesa emigrada em França ficou para sempre ligada à sua «mala de cartão»?",
@@ -65514,7 +65514,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "celebrities/authored/nickname",
-    "prompt": "Que futebolista brasileiro ficou conhecido como O Rei depois do Mundial de 1958?",
+    "prompt": "Que futebolista brasileiro, campeão do mundo aos 17 anos em 1958, ficou conhecido como O Rei?",
     "answer": "Pelé",
     "decoys": [
       "Garrincha",
@@ -65680,7 +65680,7 @@
     "accepted": [
       "Springsteen"
     ],
-    "note": "Era ele quem recebia o pagamento de cada noite e o repartia pela banda."
+    "note": "Diz-se que vem de ser ele a receber o pagamento de cada noite e a reparti-lo pela banda."
   },
   {
     "id": "pt-celebrities-like-a-prayer",
