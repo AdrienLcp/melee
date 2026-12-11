@@ -284,7 +284,11 @@ export const ComposeEveningPage: React.FC = () => {
               onChange={composition.rename}
               value={composition.name}
             >
-              <Input autoComplete='off' placeholder={placeholder} />
+              <Input
+                autoComplete='off'
+                placeholder={placeholder}
+                style={{ '--placeholder-chars': placeholder.length }}
+              />
               <RenameIcon className='pen' />
             </TextField>
           </header>

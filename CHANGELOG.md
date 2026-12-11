@@ -82,6 +82,12 @@ one part.
   code is opened (a second or two on the server), and the console's pairing
   form steps back while a code is sent.
 
+### Fixes
+
+- `[Game]` **The composed evening's name reads as a hint until it is one.**
+  _Ma partie_ is drawn muted, so an empty field no longer passes for a name
+  that will not erase, and it keeps its width as the first letter goes in.
+
 ### Features
 
 - `[Shared]` **A race to the finish plays on past its final board.** The

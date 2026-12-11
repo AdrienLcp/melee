@@ -78,14 +78,15 @@
         field-sizing: content
         font-size: var(--text-2xl)
         max-width: 100%
-        min-width: 4em
+        // As wide empty as with its first letter typed: the width only grows.
+        min-width: calc(var(--placeholder-chars, 8) * 0.47em)
         outline: none
         padding: 0
         text-overflow: ellipsis
         transition: border-color var(--transition-base, 0s) var(--ease-out)
 
         &::placeholder
-          color: var(--card-ink)
+          color: var(--card-muted)
           opacity: 1
 
         &[data-focused]
