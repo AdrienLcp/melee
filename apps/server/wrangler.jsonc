@@ -32,8 +32,11 @@
     ]
   },
   "compatibility_date": "2026-12-08",
-  // `process.env` is how `env.ts` reads its variables on both runtimes.
-  "compatibility_flags": ["nodejs_compat"],
+  // `process.env` is how `env.ts` reads its variables on both runtimes. The
+  // module registry every date from 2026-11-17 defaults to takes this bundle's
+  // startup from ~100 ms to ~480 ms of the second Cloudflare allows
+  // (`docs/plans/28-cloudflare.md`), so the legacy one stays.
+  "compatibility_flags": ["nodejs_compat", "legacy_module_registry"],
   // Error reports and the live-room list (`docs/observability.md`), one
   // database per environment, created in the `eu` jurisdiction so it runs and
   // stores its rows in the European Union alone (`docs/operations/hosting.md`).

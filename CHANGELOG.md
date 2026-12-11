@@ -503,6 +503,11 @@ one part.
 
 ### Fixes
 
+- `[Server]` **The Worker starts in a fifth of the time again.** The module
+  registry Cloudflare made the default for compatibility dates from 2026-11-17
+  took its startup from about 100 ms to 480 ms of the one second allowed, and
+  a production deploy was refused once for it; `legacy_module_registry` keeps
+  the old one.
 - `[Shared]` **A locked phone's late hello is no longer a report.** The socket
   it reopened answers too late for the server's deadline, the reconnect that
   follows heals it, and the admin's reports kept a fault nobody could fix.

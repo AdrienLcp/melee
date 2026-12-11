@@ -94,6 +94,28 @@ Cloudflare dropped the 3 MB compressed cap on 2026-09-04 — so the startup
 second is the one to watch, and the deploy log prints it
 (`Worker Startup Time`).
 
+**Measured again on 2026-12-11**, after a production deploy was refused with
+`Script startup exceeded CPU time limit` (code 10021) and went through on the
+retry. The bundle had barely grown (16 435 KiB, 3 105 KiB gzipped, 13.4 MiB of
+it the question banks), but `Worker Startup Time` had gone from 93 ms to
+430–580 ms on 2026-12-08, the day the compatibility date moved from
+`2026-11-05` to `2026-12-08`. Versions uploaded to `melee-staging` without
+being deployed (`wrangler versions upload --env staging`) put it on one flag:
+
+| Compatibility date and flags            | Startup    |
+| --------------------------------------- | ---------- |
+| `2026-11-16`                            | 89–266 ms  |
+| `2026-11-17`                            | 439–496 ms |
+| `2026-12-08` + `disable_request_signal` | 461–545 ms |
+| `2026-12-08` + `legacy_module_registry` | 103–137 ms |
+
+The new module registry, the default from `2026-11-17`, is what costs, so
+`wrangler.jsonc` keeps `legacy_module_registry`. `wrangler check startup`
+measures on this machine and moved by 450 ms between two ways of setting the
+same date: the deploy log is the figure to trust. Revisit the flag when
+Cloudflare retires it, and move the banks out of the bundle then if the
+registry still costs what it does.
+
 ## Session A — the room engine, still on Node
 
 The refactor that carries the risk, done where every test already runs.
