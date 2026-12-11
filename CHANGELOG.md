@@ -8,6 +8,12 @@ one part.
 
 ### Features
 
+- `[Shared]` **Célébrités asks _Qui est-ce ?_ beside a face.** 193 stars of
+  the three banks are shown in a free Commons portrait, each looked at by hand,
+  and named among the three stars their own question already offered — Brian
+  May, John Deacon and Roger Taylor beside Freddie Mercury. The face takes the
+  height the four names leave on a phone, and stays beside the answer at the
+  reveal.
 - `[Shared]` **The quiz has a Célébrités subject.** Who sang a hit, who plays
   a cult role, the name a star was born with, where they come from, the duo
   they made, the title they won: 171 French, 109 English and 97 Portuguese

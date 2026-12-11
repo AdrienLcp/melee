@@ -84,6 +84,7 @@ export const bankedRebusQuestions = (): BankedQuestion[] => {
         isAdult: false,
         isWellKnown: row.tier === 'easy',
         language,
+        photo: null,
         rebus,
         silhouette: null,
         theme: 'melee-rebus'

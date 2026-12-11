@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vite-plus/test'
 
+import { celebrityPictureEntity } from './celebrity-photo-questions'
 import {
   type AuthoredSubject,
   authoredPictureEntity,
@@ -11,6 +12,7 @@ import {
 import pictureBank from './picture-bank.json' with { type: 'json' }
 import priceBank from './price-bank.json' with { type: 'json' }
 import quantityBank from './quantity-bank.json' with { type: 'json' }
+import questionBank from './question-bank.json' with { type: 'json' }
 
 /** The Five clues subjects whose last rung may be a photograph. */
 const PHOTOGRAPHED_SUBJECTS = [
@@ -55,7 +57,10 @@ describe('the picture bank', () => {
         authoredRowsOf(subject)
           .filter(({ clues }) => clues.some(({ photo }) => photo))
           .map((row) => authoredPictureEntity({ row, subject }))
-      )
+      ),
+      ...questionBank.questions
+        .filter(({ category }) => category === 'celebrities')
+        .map(({ answer }) => celebrityPictureEntity(answer))
     ])
     const strays = pictureBank.filter(({ entity }) => !banked.has(entity))
 

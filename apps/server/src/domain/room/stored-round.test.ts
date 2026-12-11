@@ -112,6 +112,7 @@ describe('a quiz round stored before a question was read in every language', () 
     id: 'question-1',
     note: null,
     prompt: 'Which mountain is the most recognisable in Switzerland?',
+    photo: null,
     rebus: null,
     silhouette: null
   }

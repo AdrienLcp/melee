@@ -3,7 +3,7 @@ import { z } from 'zod'
 import {
   type EstimatePhoto,
   estimatePhotoSchema
-} from '@melee/protocol/estimate'
+} from '@melee/protocol/question'
 
 import pictureBank from './picture-bank.json' with { type: 'json' }
 

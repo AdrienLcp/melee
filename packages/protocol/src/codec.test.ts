@@ -208,6 +208,7 @@ describe('encodeChecked', () => {
               fr: 'À qui est ce drapeau ?',
               pt: 'De quem é esta bandeira?'
             },
+            photo: null,
             rebus: null,
             silhouette: null
           },

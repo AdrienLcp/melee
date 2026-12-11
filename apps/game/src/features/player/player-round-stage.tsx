@@ -144,6 +144,7 @@ import { BlackSquareSpoken } from '@/presentation/components/black-square-spoken
 import { CountedBoard } from '@/presentation/components/counted-board'
 import { CountrySilhouette } from '@/presentation/components/country-silhouette'
 import { EstimateLine } from '@/presentation/components/estimate-line'
+import { EstimatePhoto } from '@/presentation/components/estimate-photo'
 import { EstimateQuestion } from '@/presentation/components/estimate-question'
 import { FiveCluesReveal } from '@/presentation/components/five-clues-reveal'
 import { FlagPicture } from '@/presentation/components/flag-picture'
@@ -1455,6 +1456,7 @@ const Revealed: React.FC<{
   const asked = quizContent(round)?.prompt.prompt[locale] ?? null
   const flag = quizContent(round)?.prompt.flag ?? null
   const silhouette = quizContent(round)?.prompt.silhouette ?? null
+  const photo = quizContent(round)?.prompt.photo ?? null
   const rebus = quizContent(round)?.prompt.rebus ?? null
   // The times, which a player reads for the same reason the room does: this is
   // the one game whose reveal is not an answer, so the finishing order is what
@@ -1683,6 +1685,7 @@ const Revealed: React.FC<{
         {silhouette !== null && (
           <CountrySilhouette file={silhouette} isNamedBeside />
         )}
+        {photo !== null && <EstimatePhoto photo={photo} />}
         {rebus !== null && <RebusLine isNamedBeside rebus={rebus} />}
         <div className='identity'>
           <p

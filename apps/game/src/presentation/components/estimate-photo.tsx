@@ -1,7 +1,7 @@
 import type React from 'react'
 import { useState } from 'react'
 
-import type { EstimatePhoto as Photo } from '@melee/protocol/estimate'
+import type { EstimatePhoto as Photo } from '@melee/protocol/question'
 
 import './estimate-photo.sass'
 

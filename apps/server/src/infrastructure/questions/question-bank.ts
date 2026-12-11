@@ -24,6 +24,7 @@ import {
   asksACapitalTheRubricAsks,
   bankedCapitalQuestions
 } from './capital-questions'
+import { celebrityPhotoQuestionsOf } from './celebrity-photo-questions'
 import { bankedFlagQuestions } from './flag-questions'
 import { bankedKidsQuestions } from './kids-questions'
 import bank from './question-bank.json' with { type: 'json' }
@@ -115,6 +116,7 @@ const bankedFromWritten = (row: WrittenRow): BankedQuestion => ({
   ...writtenInOneLanguage(row),
   easyDecoys: null,
   flag: null,
+  photo: null,
   rebus: null,
   silhouette: null,
   tier: null
@@ -136,19 +138,24 @@ const bankedFromWritten = (row: WrittenRow): BankedQuestion => ({
 let parsedBank: BankedQuestion[] | undefined
 
 export const bankedQuestions = (): BankedQuestion[] => {
-  parsedBank ??= [
-    ...z
+  if (parsedBank === undefined) {
+    const written = z
       .array(writtenRowSchema)
       .parse(bank.questions)
       .filter((row) => !asksACapitalTheRubricAsks(row))
-      .map(bankedFromWritten),
-    ...bankedFlagQuestions(),
-    ...bankedCapitalQuestions(),
-    ...bankedRebusQuestions(),
-    ...bankedKidsQuestions(),
-    ...bankedSilhouetteQuestions(),
-    ...bankedSilhouetteDrawingQuestions()
-  ]
+      .map(bankedFromWritten)
+
+    parsedBank = [
+      ...written,
+      ...celebrityPhotoQuestionsOf(written),
+      ...bankedFlagQuestions(),
+      ...bankedCapitalQuestions(),
+      ...bankedRebusQuestions(),
+      ...bankedKidsQuestions(),
+      ...bankedSilhouetteQuestions(),
+      ...bankedSilhouetteDrawingQuestions()
+    ]
+  }
 
   return parsedBank
 }
@@ -201,6 +208,7 @@ export const hostQuestionOf = ({
     flag,
     id,
     note,
+    photo,
     prompt,
     rebus,
     silhouette
@@ -218,6 +226,7 @@ export const hostQuestionOf = ({
     flag,
     id,
     note,
+    photo,
     prompt,
     rebus,
     silhouette

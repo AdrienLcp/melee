@@ -204,6 +204,7 @@ const choosingView = (question: Question) => ({
         flag: null,
         id: question.id,
         prompt: inEveryLocale(question.prompt),
+        photo: null,
         rebus: null,
         silhouette: null
       },
@@ -3452,6 +3453,7 @@ const quizContent = ({
   choices,
   flag = null,
   id,
+  photo = null,
   prompt,
   rebus = null,
   silhouette = null
@@ -3460,6 +3462,7 @@ const quizContent = ({
   choices: string[]
   flag?: string | null
   id: string
+  photo?: { file: string; height: number; width: number } | null
   prompt: string
   rebus?: string | null
   silhouette?: string | null
@@ -3470,6 +3473,7 @@ const quizContent = ({
     category,
     flag,
     id,
+    photo,
     prompt: inEveryLocale(prompt),
     rebus,
     silhouette
@@ -3519,6 +3523,16 @@ const SILHOUETTE_ROUND = quizContent({
   id: 'silhouette-COD',
   prompt: 'Quel pays a cette forme ?',
   silhouette: '0ca305eca97b.svg'
+})
+
+// cspell:words Campan Merad Semoun bernardcampan
+/** A face to name, on the narrowest portrait the picture bank holds: 229 by 468. */
+const PHOTO_ROUND = quizContent({
+  category: 'celebrities',
+  choices: ['Bernard Campan', 'Élie Semoun', 'Kad Merad', 'José Garcia'],
+  id: 'celebrities-photo-fr-bernardcampan',
+  photo: { file: 'dc683607ad85.webp', height: 468, width: 229 },
+  prompt: 'Qui est-ce ?'
 })
 
 const SEATED_QUIZ = { kind: 'quiz', question: null }
@@ -4371,7 +4385,8 @@ const ANSWERING_SCREENS: AnsweringScreen[] = [
     { content: FLAG_ROUND, rubric: 'flags' },
     { content: REBUS_ROUND, rubric: 'emoji rebus' },
     { content: CAPITAL_ROUND, rubric: 'capitals' },
-    { content: SILHOUETTE_ROUND, rubric: 'silhouettes' }
+    { content: SILHOUETTE_ROUND, rubric: 'silhouettes' },
+    { content: PHOTO_ROUND, rubric: 'who is this' }
   ].map(({ content, rubric }) => ({
     name: `quiz choice, ${rubric}`,
     ready: '.answer-tile',

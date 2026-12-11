@@ -104,6 +104,7 @@ export const bankedFlagQuestions = (): BankedQuestion[] => {
       isWellKnown: flag.tier === 'easy',
       language: null,
       note: null,
+      photo: null,
       prompt: FLAG_PROMPT,
       rebus: null,
       silhouette: null,

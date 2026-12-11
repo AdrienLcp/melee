@@ -333,7 +333,7 @@ describe('drawQuestion', () => {
     const repeated: string[] = []
 
     for (const question of BANKED_QUESTIONS) {
-      const key = `${question.language}::${question.flag ?? ''}::${question.rebus ?? ''}::${question.silhouette ?? ''}::${normalizeAnswer(question.prompt.en)}`
+      const key = `${question.language}::${question.flag ?? ''}::${question.rebus ?? ''}::${question.silhouette ?? ''}::${question.photo?.file ?? ''}::${normalizeAnswer(question.prompt.en)}`
 
       if (seen.has(key)) {
         repeated.push(question.id)

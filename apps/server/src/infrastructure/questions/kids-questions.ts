@@ -54,6 +54,7 @@ export const bankedKidsQuestions = (): BankedQuestion[] => {
         isAdult: false,
         isWellKnown: row.tier === 'easy',
         language,
+        photo: null,
         rebus: null,
         silhouette: null,
         theme: 'melee-kids'

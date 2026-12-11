@@ -3,6 +3,7 @@ import type React from 'react'
 import type { QuestionPrompt } from '@melee/protocol/question'
 
 import { CountrySilhouette } from '@/presentation/components/country-silhouette'
+import { EstimatePhoto } from '@/presentation/components/estimate-photo'
 import { FlagPicture } from '@/presentation/components/flag-picture'
 import { RebusLine } from '@/presentation/components/rebus-line'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
@@ -51,6 +52,7 @@ export const AskedQuestion: React.FC<AskedQuestionProps> = ({ prompt }) => {
       {prompt.silhouette !== null && (
         <CountrySilhouette file={prompt.silhouette} />
       )}
+      {prompt.photo !== null && <EstimatePhoto photo={prompt.photo} />}
     </div>
   )
 }

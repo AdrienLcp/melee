@@ -256,6 +256,7 @@ export const bankedCapitalQuestions = (): BankedQuestion[] => {
     isWellKnown: row.capital.tier === 'easy',
     language: null,
     note: null,
+    photo: null,
     prompt: capitalPrompt(row.code),
     rebus: null,
     silhouette: null,

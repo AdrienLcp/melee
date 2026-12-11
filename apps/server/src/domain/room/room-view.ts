@@ -739,8 +739,17 @@ const toContentView = ({
   }
 
   if (content.kind === 'quiz') {
-    const { answer, category, flag, id, note, prompt, rebus, silhouette } =
-      content.question
+    const {
+      answer,
+      category,
+      flag,
+      id,
+      note,
+      photo,
+      prompt,
+      rebus,
+      silhouette
+    } = content.question
 
     return {
       choices: candidatesSeenBy({
@@ -750,7 +759,7 @@ const toContentView = ({
         youId
       }),
       kind: 'quiz',
-      prompt: { category, flag, id, prompt, rebus, silhouette },
+      prompt: { category, flag, id, photo, prompt, rebus, silhouette },
       revealedQuestion: round.revealed ? { answer, note } : null
     }
   }

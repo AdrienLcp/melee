@@ -10,6 +10,7 @@ import { z } from 'zod'
 import { compareText } from '@melee/core/helpers/collation'
 import { normalizeAnswer } from '@melee/core/round/answer-matching'
 
+import { celebrityPictureEntity } from '../src/infrastructure/questions/celebrity-photo-questions'
 import { orStop, parseJson, readJsonFile } from './json-file'
 import { cached, chunked } from './question-source'
 import { wait } from './wait'
@@ -34,7 +35,10 @@ import {
  * because no query finds _a PS5 with its disc drive_. Only rows a table can be
  * expected to know are pictured — the hard tier waits for the budget. A Five
  * clues person, animal or landmark whose last rung asks for a photograph takes
- * its item's, once the item's labels are checked to name it.
+ * its item's, once the item's labels are checked to name it. A Celebrities
+ * answer naming a person takes the portrait of the item its own Wikipedia
+ * article is about — a disambiguation page or a band is not a human and is
+ * left without one — for the face a "who is this?" asks to name.
  */
 const HERE = dirname(fileURLToPath(import.meta.url))
 const CACHE_DIRECTORY = join(HERE, '.cache', 'pictures')
@@ -48,6 +52,7 @@ const QUESTIONS_DIRECTORY = join(
 )
 const QUANTITY_BANK_PATH = join(QUESTIONS_DIRECTORY, 'quantity-bank.json')
 const PRICE_BANK_PATH = join(QUESTIONS_DIRECTORY, 'price-bank.json')
+const QUESTION_BANK_PATH = join(QUESTIONS_DIRECTORY, 'question-bank.json')
 const PICTURE_BANK_PATH = join(QUESTIONS_DIRECTORY, 'picture-bank.json')
 const CREDITS_PATH = join(
   HERE,
@@ -104,6 +109,46 @@ const REFUSED_BY_EYE: ReadonlySet<string> = new Set([
   'File:Araras na margem do rio Madeira.jpg',
   'File:Toubkal 7.90965W 31.05231N.jpg'
 ])
+
+/**
+ * Stars whose portrait was looked at and refused: a face too small to tell at
+ * the far end of a stage or a track, a bib or a set that prints the name, a
+ * painting or a waxwork standing in for the person.
+ */
+// cspell:disable -- answers folded by `normalizeAnswer`, spaces and accents gone
+const FACES_REFUSED_BY_EYE: ReadonlySet<string> = new Set([
+  'celebrity-artgarfunkel',
+  'celebrity-bruceforsyth',
+  'celebrity-claraluciani',
+  'celebrity-danielbalavoine',
+  'celebrity-davidhallyday',
+  'celebrity-dulcepontes',
+  'celebrity-ericclapton',
+  'celebrity-fernandaribeiro',
+  'celebrity-fredtestot',
+  'celebrity-jamesbrown',
+  'celebrity-jeanjacquesgoldman',
+  'celebrity-joseafonso',
+  'celebrity-julienlepers',
+  'celebrity-laurentfignon',
+  'celebrity-laurentvoulzy',
+  'celebrity-lindadesuza',
+  'celebrity-madonna',
+  'celebrity-mariemyriam',
+  'celebrity-maryberry',
+  'celebrity-michelberger',
+  'celebrity-mireillemathieu',
+  'celebrity-neildiamond',
+  'celebrity-nelsonevora',
+  'celebrity-oliverhardy',
+  'celebrity-paulodecarvalho',
+  'celebrity-quimbarreiros',
+  'celebrity-robertoleal',
+  'celebrity-rogerbannister',
+  'celebrity-ruiveloso',
+  'celebrity-usainbolt'
+])
+// cspell:enable
 
 /**
  * A row read from Wikidata takes a photograph, never a drawing: the PNGs its
@@ -667,6 +712,101 @@ const wikidataLabelsOf = async (
   return labels
 }
 
+const questionBankSchema = z.object({
+  questions: z.array(
+    z.object({
+      answer: z.string(),
+      category: z.string(),
+      language: z.enum(['en', 'fr', 'pt'])
+    })
+  )
+})
+
+/** A Celebrities answer, and the wiki of the language it was written in. */
+type CelebrityName = { entity: string; language: string; name: string }
+
+const celebrityNames = (): CelebrityName[] =>
+  orStop(
+    readJsonFile(QUESTION_BANK_PATH, questionBankSchema),
+    'question-bank.json'
+  )
+    .questions.filter(({ category }) => category === 'celebrities')
+    .map(({ answer, language }) => ({
+      entity: celebrityPictureEntity(answer),
+      language,
+      name: answer
+    }))
+    .filter(
+      (name, index, all) =>
+        all.findIndex(
+          (other) =>
+            other.entity === name.entity && other.language === name.language
+        ) === index
+    )
+
+/**
+ * The human each answer's own Wikipedia article is about, in the answer's
+ * language: _Adele_ on the English one is the singer, _Prince_ is a
+ * disambiguation page and no human at all. An answer whose two languages land
+ * on two different people is left without a face rather than guessed.
+ */
+const celebrityItemsOf = async (
+  names: readonly CelebrityName[]
+): Promise<Map<string, string>> => {
+  const found = new Map<string, Set<string>>()
+
+  for (const batch of chunked({ items: [...names], size: 80 })) {
+    const query = `SELECT ?name ?site ?item WHERE {
+      VALUES (?name ?site) { ${batch.map(({ language, name }) => `(${JSON.stringify(name)}@${language} <https://${language}.wikipedia.org/>)`).join(' ')} }
+      ?article schema:about ?item; schema:isPartOf ?site; schema:name ?name.
+      ?item wdt:P31 wd:Q5.
+    }`
+    const schema = sparqlBindingsSchema({
+      item: bindingValue,
+      name: bindingValue,
+      site: bindingValue
+    })
+    const text = await cached(
+      `picture-celebrities-${shortHash(query)}.json`,
+      async () =>
+        JSON.stringify(
+          await withRetries(schema, async () =>
+            fetch(SPARQL_URL, {
+              body: new URLSearchParams({ query }),
+              headers: {
+                accept: 'application/sparql-results+json',
+                'user-agent': USER_AGENT
+              },
+              method: 'POST'
+            })
+          )
+        )
+    )
+
+    for (const { item, name } of orStop(parseJson(text, schema), 'celebrities')
+      .results.bindings) {
+      const entity = celebrityPictureEntity(name.value)
+
+      found.set(
+        entity,
+        new Set([...(found.get(entity) ?? []), entityIdOf(item.value)])
+      )
+    }
+  }
+
+  return new Map(
+    [...found].flatMap(([entity, items]): [string, string][] => {
+      const [item, ...others] = items
+
+      return item !== undefined &&
+        others.length === 0 &&
+        !FACES_REFUSED_BY_EYE.has(entity)
+        ? [[entity, item]]
+        : []
+    })
+  )
+}
+
 const main = async () => {
   const quantities = orStop(
     readJsonFile(QUANTITY_BANK_PATH, quantityBankSchema),
@@ -694,10 +834,13 @@ const main = async () => {
       !labelsName({ labels: fiveCluesLabels.get(item) ?? [], row })
   )
   const namedRows = fiveCluesRows.filter((row) => !mislabelled.includes(row))
+  const celebrities = celebrityNames()
+  const celebrityItems = await celebrityItemsOf(celebrities)
   const wikidataImages = await wikidataImagesOf([
     ...photographed,
     ...fiveCluesItems
   ])
+  const celebrityImages = await wikidataImagesOf([...celebrityItems.values()])
   const candidatesOf = new Map<string, string[]>([
     ...photographed.map((entity): [string, string[]] => [
       entity,
@@ -707,13 +850,20 @@ const main = async () => {
       entity,
       wikidataImages.get(item) ?? []
     ]),
+    ...[...celebrityItems].map(([entity, item]): [string, string[]] => [
+      entity,
+      celebrityImages.get(item) ?? []
+    ]),
     ...prices.flatMap((row): [string, string[]][] =>
       row.image === undefined ? [] : [[row.entity, [row.image]]]
     )
   ])
   const files = await commonsFilesOf([...candidatesOf.values()].flat())
   const queried = new Set(photographed)
-  const portrayed = new Set(namedRows.map(({ entity }) => entity))
+  const portrayed = new Set([
+    ...namedRows.map(({ entity }) => entity),
+    ...celebrityItems.keys()
+  ])
   const verdictOf = ({
     entity,
     title
@@ -843,6 +993,14 @@ const main = async () => {
     console.info(
       `no picture for five clues ${row.id}: ${item} is labelled ${(fiveCluesLabels.get(item) ?? ['nothing']).join(' / ')}`
     )
+  }
+
+  for (const entity of new Set(celebrities.map(({ entity }) => entity))) {
+    if (!celebrityItems.has(entity)) {
+      console.info(
+        `no picture for ${entity}: ${FACES_REFUSED_BY_EYE.has(entity) ? 'refused by eye' : 'no single human article'}`
+      )
+    }
   }
 
   for (const refusal of refusals) {

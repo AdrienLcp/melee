@@ -77,6 +77,7 @@ export const QUESTIONS: (HostQuestion & { choiceOnly: boolean })[] = [
     flag: null,
     id: 'question-1',
     note: 'Zermatt sits at its foot.',
+    photo: null,
     rebus: null,
     silhouette: null
   },
@@ -92,6 +93,7 @@ export const QUESTIONS: (HostQuestion & { choiceOnly: boolean })[] = [
     flag: null,
     id: 'question-2',
     note: 'Romansh is the fourth, spoken in Grisons.',
+    photo: null,
     rebus: null,
     silhouette: null
   },
@@ -107,6 +109,7 @@ export const QUESTIONS: (HostQuestion & { choiceOnly: boolean })[] = [
     flag: null,
     id: 'question-3',
     note: 'More than thirty per cent of its residents are foreign.',
+    photo: null,
     rebus: null,
     silhouette: null
   },
@@ -128,6 +131,7 @@ export const QUESTIONS: (HostQuestion & { choiceOnly: boolean })[] = [
       fr: 'À qui est ce drapeau ?',
       pt: 'De quem é esta bandeira?'
     },
+    photo: null,
     rebus: null,
     silhouette: null
   },
@@ -143,6 +147,7 @@ export const QUESTIONS: (HostQuestion & { choiceOnly: boolean })[] = [
     flag: null,
     id: 'rebus-en-titanic',
     note: 'James Cameron, 1997.',
+    photo: null,
     rebus: '🧊🚢💔',
     silhouette: null
   }

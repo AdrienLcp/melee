@@ -1,9 +1,12 @@
 import { z } from 'zod'
 
-import { estimatePhotoSchema } from './estimate'
 import { playerIdSchema } from './identifiers'
 import { localizedTextSchema } from './locale'
-import { flagFileSchema, silhouetteFileSchema } from './question'
+import {
+  estimatePhotoSchema,
+  flagFileSchema,
+  silhouetteFileSchema
+} from './question'
 
 /** Every round climbs five rungs, the hardest first: each names the answer to whoever knows its fact. */
 export const FIVE_CLUES_CLUE_COUNT = 5

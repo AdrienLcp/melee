@@ -120,6 +120,25 @@ export const flagFileSchema = z.string().regex(/^[0-9a-f]{12}\.svg$/)
  */
 export const silhouetteFileSchema = z.string().regex(/^[0-9a-f]{12}\.svg$/)
 
+/**
+ * A photograph the app serves under `/pictures/`, named after its own content
+ * like a flag, so a frame can never point a screen at another address.
+ */
+export const pictureFileSchema = z.string().regex(/^[0-9a-f]{12}\.webp$/)
+
+/** The longest side a bundled photograph is resized to. */
+export const PICTURE_LONG_SIDE = 640
+
+/**
+ * A photograph of what a question measures, with the size it is stored at so
+ * a screen lays its frame out before the file arrives.
+ */
+export const estimatePhotoSchema = z.object({
+  file: pictureFileSchema,
+  height: z.number().int().positive().max(PICTURE_LONG_SIDE),
+  width: z.number().int().positive().max(PICTURE_LONG_SIDE)
+})
+
 /** The half a player may see: the question without any of its answers. */
 export const questionPromptSchema = z.object({
   /** `null` for a question an evening brought with no subject of the bank's: the screen shows no chip. */
@@ -127,6 +146,8 @@ export const questionPromptSchema = z.object({
   /** The flag the question is about, drawn beside the prompt; `null` on every other question. */
   flag: flagFileSchema.nullable(),
   id: z.string().min(1),
+  /** The face a "who is this?" question asks to name, beside the prompt; `null` on every other question. */
+  photo: estimatePhotoSchema.nullable(),
   /**
    * In each screen's language. A country rubric writes it three times; every
    * other question was written in one, which stands in all three.
@@ -216,6 +237,7 @@ export type QuestionDrawSettings = z.infer<typeof questionDrawSettingsSchema>
 export type QuestionCategory = z.infer<typeof questionCategorySchema>
 export type Question = z.infer<typeof questionSchema>
 export type FlagFile = z.infer<typeof flagFileSchema>
+export type EstimatePhoto = z.infer<typeof estimatePhotoSchema>
 export type SilhouetteFile = z.infer<typeof silhouetteFileSchema>
 export type QuestionPrompt = z.infer<typeof questionPromptSchema>
 export type RevealedQuestion = z.infer<typeof revealedQuestionSchema>

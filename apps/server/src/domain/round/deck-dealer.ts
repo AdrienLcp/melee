@@ -39,6 +39,7 @@ const questionOf = ({
   flag: null,
   id,
   note: item.note,
+  photo: null,
   rebus: null,
   silhouette: null
 })

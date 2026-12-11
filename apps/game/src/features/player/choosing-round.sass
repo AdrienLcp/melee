@@ -53,6 +53,19 @@
         flex: 0 1 auto
         min-height: var(--space-2xl)
 
+    // A face is the whole question, and it is told apart at a size a name is
+    // not: it takes whatever height the four names leave, like an outline,
+    // but drawn as large as that allows rather than at an outline's size.
+    &:has(.asked-question .estimate-photo)
+      grid-template-rows: minmax(0, auto) minmax(min-content, 1fr)
+
+      .asked-question .estimate-photo
+        flex: 0 1 auto
+        height: 22rem
+        max-width: 100%
+        min-height: var(--space-2xl)
+        width: auto
+
     .answer-form.choices
       display: grid
       gap: clamp(var(--space-2xs), 1.4cqmin, var(--space-xs))

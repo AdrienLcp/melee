@@ -48,6 +48,7 @@ import { usePlaysOnTrack } from '@/presentation/components/board-kind'
 import { CountedBoard } from '@/presentation/components/counted-board'
 import { CountrySilhouette } from '@/presentation/components/country-silhouette'
 import { EstimateLine } from '@/presentation/components/estimate-line'
+import { EstimatePhoto } from '@/presentation/components/estimate-photo'
 import { EstimateQuestion } from '@/presentation/components/estimate-question'
 import {
   FiveCluesReveal,
@@ -173,6 +174,7 @@ export const RevealPanel: React.FC<RevealPanelProps> = ({
   const asked = quizContent(round)?.prompt.prompt[locale] ?? null
   const flag = quizContent(round)?.prompt.flag ?? null
   const silhouette = quizContent(round)?.prompt.silhouette ?? null
+  const photo = quizContent(round)?.prompt.photo ?? null
   const rebus = quizContent(round)?.prompt.rebus ?? null
   if (track !== null) {
     return (
@@ -230,6 +232,7 @@ export const RevealPanel: React.FC<RevealPanelProps> = ({
             {silhouette !== null && (
               <CountrySilhouette file={silhouette} isNamedBeside />
             )}
+            {photo !== null && <EstimatePhoto photo={photo} />}
             {rebus !== null && <RebusLine isNamedBeside rebus={rebus} />}
             <p className='title'>
               <VisuallyHidden elementType='span'>

@@ -1,13 +1,9 @@
 import { z } from 'zod'
 
-import {
-  bankQuantityAskSchema,
-  estimatePhotoSchema,
-  ownQuantityAskSchema
-} from './estimate'
+import { bankQuantityAskSchema, ownQuantityAskSchema } from './estimate'
 import { playerIdSchema } from './identifiers'
 import { localizedSchema } from './locale'
-import { silhouetteFileSchema } from './question'
+import { estimatePhotoSchema, silhouetteFileSchema } from './question'
 
 /**
  * One, because only a few hundred things are famous enough to rank: five a
