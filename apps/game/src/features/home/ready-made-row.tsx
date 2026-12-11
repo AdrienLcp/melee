@@ -1,9 +1,6 @@
 import type React from 'react'
 
-import {
-  gamesOfLineUp,
-  type ReadyMadeLineUp
-} from '@melee/core/room/ready-made-line-ups'
+import type { ReadyMadeLineUp } from '@melee/core/room/ready-made-line-ups'
 
 import { newTablePathFor } from '@/infrastructure/router/navigation'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -17,11 +14,7 @@ import { PawnCrowd } from './pawn-crowd'
 import './ready-made-row.sass'
 
 const pictureOf = (lineUp: ReadyMadeLineUp): React.ReactNode =>
-  lineUp.id === 'grandMix' ? (
-    <PawnCrowd games={gamesOfLineUp(lineUp)} />
-  ) : (
-    <PartyMotif id={lineUp.id} />
-  )
+  lineUp.id === 'grandMix' ? <PawnCrowd /> : <PartyMotif id={lineUp.id} />
 
 /**
  * The line-ups the app ships, each a lid in its own colour, laid as a bento:

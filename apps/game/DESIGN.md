@@ -1167,7 +1167,8 @@ under every answer mode a verdict is owed in.
     pill, its motif grown to 62% of the lid in its corner — a star. The grand
     mix carries a **crowd of pawns** in the corner a motif takes, under the
     words, at most 55% of the lid — thirteen of the product's
-    own pawns (`PawnShape`), one per game it plays in that game's spine,
+    own pawns (`PawnShape`) in the lid's ink at the motifs' 16%, never in the
+    games' spines, which made it the one lid in colours,
     wearing the three heads in turn, the tallest in front, each drawn first
     in the lid's colour with a 2.4-unit stroke so one in front parts from
     the one behind without cutting its own head from its body. A few hop

@@ -1,6 +1,5 @@
 import type React from 'react'
 
-import type { GameKind } from '@melee/protocol/game'
 import { PAWN_HEADS } from '@melee/protocol/team'
 
 import { PAWN_BOX, PawnShape } from '@/presentation/components/pawn'
@@ -37,17 +36,12 @@ const CROWD_VIEW_BOX = '0 20 316 126'
  */
 const PARTING_STROKE_WIDTH = 2.4
 
-type PawnCrowdProps = {
-  /** The games the line-up plays: a pawn each in its spine's colour, dealt round again when there are fewer games than pawns. */
-  games: readonly GameKind[]
-}
-
 /**
- * A crowd of pawns in every colour the line-up plays, wearing every head,
- * the tallest in front: the whole table at once, for the line-up that mixes
- * every game. A few hop when the lid is hovered.
+ * A crowd of pawns wearing every head, the tallest in front, in the lid's ink
+ * like every other lid's motif: the whole table at once, for the line-up that
+ * mixes every game. A few hop when the lid is hovered.
  */
-export const PawnCrowd: React.FC<PawnCrowdProps> = ({ games }) => (
+export const PawnCrowd: React.FC = () => (
   <svg
     aria-hidden='true'
     className='pawn-crowd'
@@ -55,7 +49,6 @@ export const PawnCrowd: React.FC<PawnCrowdProps> = ({ games }) => (
     viewBox={CROWD_VIEW_BOX}
   >
     {STANDS.map((stand, index) => {
-      const game = games[index % games.length]
       const head = PAWN_HEADS[index % PAWN_HEADS.length] ?? 'round'
 
       return (
@@ -63,11 +56,7 @@ export const PawnCrowd: React.FC<PawnCrowdProps> = ({ games }) => (
           key={`${stand.left}-${stand.base}`}
           transform={`translate(${stand.left} ${stand.base - PAWN_BOX.height * stand.scale}) scale(${stand.scale})`}
         >
-          <g
-            className='crowd-pawn'
-            data-hop={stand.hop}
-            style={{ '--pawn': `var(--spine-${game ?? 'quiz'})` }}
-          >
+          <g className='crowd-pawn' data-hop={stand.hop}>
             <g className='parting' strokeWidth={PARTING_STROKE_WIDTH}>
               <PawnShape head={head} />
             </g>

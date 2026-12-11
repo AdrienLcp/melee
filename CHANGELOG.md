@@ -8,6 +8,9 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Mêlée générale's pawns take the lids' ink.** Its crowd stood in
+  every game's colour, the one lid in colours; it is now drawn in its lid's
+  ink at the motifs' 16%.
 - `[Game]` **A table opens without a jolt.** On a desk the page change kept
   the window's scrollbar gutter and dropped it as it ended, so the whole
   lobby, skeleton included, spread 15px wider and the menu jumped; the desk
