@@ -1,6 +1,7 @@
 import type React from 'react'
 import { useEffect, useRef } from 'react'
 
+import { racesToTheFinish } from '@melee/core/board/track-finish'
 import { replayedSettings } from '@melee/core/room/host-preferences'
 import { gameTitlesOf } from '@melee/core/scoring/best-per-game'
 
@@ -63,6 +64,15 @@ export const FinishedActions: React.FC<HostActionsProps> = ({
     )
   }, [isLive, locale, onSettingsChange, preferences, readyStartsAt, view])
 
+  const startRound = () => {
+    send({
+      ...challengePickFor(challengeLine),
+      innerclockTargetSeconds: targetToSend(innerclockTarget),
+      slateKeys,
+      type: 'host.startRound'
+    })
+  }
+
   return (
     <>
       {innerclockTarget !== null && (
@@ -96,18 +106,26 @@ export const FinishedActions: React.FC<HostActionsProps> = ({
             // lands in is a phase nobody needs to look at when the answer to
             // "again?" was yes.
             replay()
-            send({
-              ...challengePickFor(challengeLine),
-              innerclockTargetSeconds: targetToSend(innerclockTarget),
-              slateKeys,
-              type: 'host.startRound'
-            })
+            startRound()
           }}
           size='large'
         >
           {translate('host.playAgain')}
         </Button>
       </div>
+      {racesToTheFinish(view.settings) && (
+        <Button
+          isDisabled={!isLive || view.players.length === 0}
+          onPress={() => {
+            onOpenRound()
+            send({ type: 'host.keepPlaying' })
+            startRound()
+          }}
+          variant='outlined'
+        >
+          {translate('host.keepPlaying')}
+        </Button>
+      )}
       {/*
         The lobby it lands on *is* the room's front door — the game picker, the
         settings and the roster, in that order — so the label names the

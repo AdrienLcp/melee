@@ -23,13 +23,18 @@ const casesEarned = (result: PawnRoundResult): number => {
 /**
  * The one imperfect answer that beat every other imperfect one, or `null` when
  * two share the best — a round's best answer is a round won, even where
- * nobody came near the whole of it.
+ * nobody came near the whole of it. A right answer that bought help is not
+ * near-missed but cheaper by choice, and lifted it would walk a duo as far as
+ * a square.
  */
 const loneBestImperfect = (
   results: readonly PawnRoundResult[]
 ): PawnRoundResult | null => {
   const imperfect = results.filter(
-    (result) => !result.isPerfect && answerPointsOf(result) > 0
+    (result) =>
+      !result.isPerfect &&
+      result.tookHelp !== true &&
+      answerPointsOf(result) > 0
   )
   const best = Math.max(...imperfect.map(answerPointsOf))
   const atTheTop = imperfect.filter((result) => answerPointsOf(result) === best)

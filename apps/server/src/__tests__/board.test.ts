@@ -211,6 +211,56 @@ describe('a room racing on a track', () => {
     )
   })
 
+  it('[board] plays on past the final board of a race, the pawns where they stood and the rounds counted on', async () => {
+    const room = await openTwoTeams()
+
+    room.host.send({
+      change: { cases: TRACK.length - 1, kind: 'cases' },
+      target: { kind: 'team', teamId: 'team-1' },
+      type: 'host.adjustScore'
+    })
+    room.host.send({ type: 'host.startRound' })
+    await revealAnnaRight(room)
+    room.host.send({ type: 'host.nextRound' })
+    await waitFor(
+      () => hostView(room.host)?.phase === 'finished',
+      'the final board'
+    )
+
+    room.host.send({ type: 'host.keepPlaying' })
+    room.host.send({ type: 'host.startRound' })
+    await waitFor(
+      () => hostView(room.host)?.phase === 'countdown',
+      'the next round'
+    )
+
+    const view = hostView(room.host)
+
+    expect(view?.round?.index).toBe(2)
+    expect(view?.settings.endsAtFinish).toBe(false)
+    expect(view?.teams[0]?.board?.case).toBe(TRACK.length)
+    expect(view?.teams[0]?.score).toBeGreaterThan(0)
+  })
+
+  it('[board] refuses to play on past a final board the finish did not end', async () => {
+    const room = await openTwoTeams({ endsAtFinish: false, roundCount: 1 })
+
+    room.host.send({ type: 'host.startRound' })
+    await revealAnnaRight(room)
+    room.host.send({ type: 'host.nextRound' })
+    await waitFor(
+      () => hostView(room.host)?.phase === 'finished',
+      'the final board'
+    )
+    room.host.send({ type: 'host.keepPlaying' })
+    await waitFor(
+      () => errorsIn(room.host).some(({ code }) => code === 'wrong_phase'),
+      'the refusal'
+    )
+
+    expect(hostView(room.host)?.phase).toBe('finished')
+  })
+
   it('[board] tells a seat the reveal a pawn gets home on is the last', async () => {
     const room = await openTwoTeams()
 

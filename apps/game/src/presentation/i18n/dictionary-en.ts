@@ -1528,6 +1528,7 @@ export const EN_DICTIONARY = defineDictionary({
     },
     judgesGames:
       'You judge {games} yourself: if you play too, you sit those rounds out.',
+    keepPlaying: 'Keep playing',
     lineUp: {
       takeOut: 'Take it out'
     },

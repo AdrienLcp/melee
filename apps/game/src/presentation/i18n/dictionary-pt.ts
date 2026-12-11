@@ -1622,6 +1622,7 @@ const PORTUGUESE = defineDictionary({
     },
     judgesGames:
       'Julgas {games} tu mesmo: se também jogares, ficas de fora dessas rondas.',
+    keepPlaying: 'Continuar a jogar',
     lineUp: {
       takeOut: 'Retirar'
     },

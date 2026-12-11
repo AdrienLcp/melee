@@ -8,6 +8,12 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Shades' picker opens on the middle of every channel and beckons
+  until touched.** Both thumbs pulse in turn until first moved, and the start
+  is no longer the grey at the square's edge, where dragging the hue alone
+  changed nothing. The colour to remember sits in the middle of the phone
+  rather than low on it.
+
 - `[Game]` **The room volume moves by the notch and sounds as it reads.** The
   slider steps by 1% (10% on Page Up/Down) and plays the square of its
   position, so its whole travel is heard rather than a jump at the bottom and
@@ -56,6 +62,11 @@ one part.
   form steps back while a code is sent.
 
 ### Features
+
+- `[Shared]` **A race to the finish plays on past its final board.** The
+  board a pawn home puts up offers _Continuer la partie_: scores and pawns
+  stay where they stand, the pawn home stays home, the others walk on, and
+  the host's _Terminer_ ends the evening. The rounds count on from the last.
 
 - `[Game]` **Compose an evening before any table exists.** A _Ta partie_ lid
   on the home page opens a paper ticket: start from a saved evening, a
@@ -502,6 +513,10 @@ one part.
   the new subjects themselves come next.
 
 ### Fixes
+
+- `[Shared]` **A right duo or square walks what it paid.** Alone right, it took
+  the lone best answer's extra case, so a duo walked as far as a square; the
+  help a seat bought now keeps it a case short.
 
 - `[Server]` **The Worker starts in a fifth of the time again.** The module
   registry Cloudflare made the default for compatibility dates from 2026-11-17

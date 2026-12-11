@@ -317,7 +317,9 @@ export const openRound = ({
     elapsedMs: 0,
     heldSince: null,
     id,
-    index: (room.round?.index ?? 0) + 1,
+    // A final board holds no round, and an evening played on past it counts
+    // on from the rounds it banked.
+    index: (room.round?.index ?? room.paidRounds.length) + 1,
     isHoldWaived: false,
     isPaused: false,
     isReadyHold: false,
@@ -2633,6 +2635,17 @@ export const finishGame = (room: Room, now: number): void => {
   room.phase = 'finished'
   room.round = null
   touch(room, now)
+}
+
+/**
+ * An evening raced to the finish played on past its final board: the scores
+ * and every pawn where they stand, the finish no longer ending it, and the
+ * host's *End* what does. The lobby is only the door `host.startRound` opens
+ * the next round from.
+ */
+export const keepPlaying = (room: Room, now: number): void => {
+  updateSettings(room, { ...room.settings, endsAtFinish: false }, now)
+  room.phase = 'lobby'
 }
 
 /**

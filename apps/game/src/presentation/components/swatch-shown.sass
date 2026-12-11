@@ -1,29 +1,33 @@
 @use '../styles/typography'
 
 @layer components
-  // The chip takes every row its box leaves above the caption, at a fan
-  // deck's proportions.
+  // The chip takes every row its box leaves beside the caption, at a fan
+  // deck's proportions, and the two sit together in the middle of the box —
+  // the colour to remember is where the eye already is, not low on the screen.
   .swatch-shown
-    align-items: center
+    align-content: center
+    container-type: size
     display: grid
     gap: var(--space-s)
-    grid-template-rows: minmax(0, 1fr) auto
-    justify-items: center
     inline-size: 100%
+    justify-items: center
     margin: 0
     min-height: 0
 
-    // The row the chip may fill, measured as a box of its own so the chip
-    // takes whichever of its height or width runs out first.
+    // The caption's voice, so the chip's `1lh` below is the caption's line.
+    &:has(> figcaption)
+      @include typography.title
+
     .slot
-      align-self: stretch
-      container-type: size
       display: grid
       inline-size: 100%
-      place-items: end center
+      place-items: center
 
     .swatch-chip
       block-size: min(100cqh, 125cqi)
+
+    &:has(> figcaption) .swatch-chip
+      block-size: min(100cqh - 1lh - var(--space-s, 0.75rem), 125cqi)
 
     figcaption
       @include typography.title

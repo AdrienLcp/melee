@@ -1473,6 +1473,7 @@ export const FR_DICTIONARY = defineDictionary({
     },
     judgesGames:
       'Tu juges {games} toi-même : si tu joues aussi, tu passes ces manches.',
+    keepPlaying: 'Continuer la partie',
     lineUp: {
       takeOut: 'Retirer'
     },

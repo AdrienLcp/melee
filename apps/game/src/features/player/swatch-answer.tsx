@@ -39,7 +39,7 @@ type SwatchAnswerProps = {
  * The colour rebuilt on the picker and sent once by the press beside the chip
  * that previews it: a colour is one shot a seat, like a pick.
  *
- * Mounted under `key={round.id}`, so every round opens on the neutral grey.
+ * Mounted under `key={round.id}`, so every round opens on the thumbs centred.
  */
 export const SwatchAnswer: React.FC<SwatchAnswerProps> = ({
   closesInMs,

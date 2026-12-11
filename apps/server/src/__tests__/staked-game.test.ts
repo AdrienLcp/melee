@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
+import { DEFAULT_TRACK_SETTINGS } from '@melee/protocol/board'
 import { DEFAULT_QUIZ_SETTINGS } from '@melee/protocol/game'
 import {
   DEFAULT_MODE_SETTINGS,
@@ -170,6 +171,41 @@ describe('a staked round', () => {
       false,
       true
     ])
+  })
+
+  it('[staked] walks a right duo, alone right, one case on the track', async () => {
+    const { host, seats } = await roundInPlay(
+      { ...STAKED_QUIZ, board: DEFAULT_TRACK_SETTINGS },
+      ['Zoe', 'Max']
+    )
+    const [zoe, max] = [seatAt(seats, 0), seatAt(seats, 1)]
+    const answer = hostQuestion(host)?.answer.en ?? ''
+
+    await stakeAndWait(zoe, 'duo')
+    await stakeAndWait(max, 'cash')
+    zoe.send({
+      answer: {
+        choiceIndex:
+          quizRound(playerView(zoe))?.choices.findIndex(
+            ({ en }) => en === answer
+          ) ?? -1,
+        kind: 'choice'
+      },
+      roundId: roundIdOf(zoe),
+      type: 'player.answer'
+    })
+    max.send({
+      answer: { guess: 'Nowhere near it', kind: 'typed' },
+      roundId: roundIdOf(max),
+      type: 'player.answer'
+    })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const moveOf = (seat: Peer<PlayerServerMessage>) =>
+      hostView(host)?.players.find(({ id }) => id === playerView(seat)?.youId)
+        ?.board?.move
+
+    expect([moveOf(zoe), moveOf(max)]).toEqual([1, 0])
   })
 
   it('[staked] gives a cash line one try, banking the half it holds', async () => {

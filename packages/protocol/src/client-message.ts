@@ -928,6 +928,15 @@ export const playAgainMessageSchema = z.object({
 })
 
 /**
+ * From the final board of an evening raced to the finish, back to the table
+ * with the scores and the pawns kept and no finish left to end it: a pawn
+ * home stays home and the others walk on. Followed by `host.startRound`.
+ */
+export const keepPlayingMessageSchema = z.object({
+  type: z.literal('host.keepPlaying')
+})
+
+/**
  * Back to the lobby from any phase of a game, a round in play included, with
  * the same seats, the scores at zero and nothing planned: the picker is what
  * the host came back for. Not `host.playAgain`, which keeps the evening and
@@ -1074,6 +1083,7 @@ export const hostClientMessageSchema = z.discriminatedUnion('type', [
   nextRoundMessageSchema,
   endGameMessageSchema,
   playAgainMessageSchema,
+  keepPlayingMessageSchema,
   changeGameMessageSchema,
   removePlayerMessageSchema,
   closeRoomMessageSchema,
@@ -1187,6 +1197,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   nextRoundMessageSchema,
   endGameMessageSchema,
   playAgainMessageSchema,
+  keepPlayingMessageSchema,
   changeGameMessageSchema,
   removePlayerMessageSchema,
   closeRoomMessageSchema,
@@ -1254,6 +1265,7 @@ export const HOST_ONLY_MESSAGE_TYPES = new Set<ClientMessageType>([
   'host.nextRound',
   'host.endGame',
   'host.playAgain',
+  'host.keepPlaying',
   'host.changeGame',
   'host.removePlayer',
   'host.closeRoom',

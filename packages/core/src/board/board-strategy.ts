@@ -26,6 +26,11 @@ export type PawnRoundResult = {
   scoredAfterMs: number | null
   /** How much of `points` the clock paid, which ranks two pawns and walks neither. */
   speedBonus: number
+  /**
+   * Whether the answer was right and paid short by the help its seat chose —
+   * a duo or a square of a `staked` round. Absent where no help was offered.
+   */
+  tookHelp?: boolean
 }
 
 export type PawnMove = {

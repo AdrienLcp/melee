@@ -3,6 +3,7 @@ import { Result } from '@adrienlcp/result'
 import type { BoardPosition } from '@melee/protocol/board'
 import type { ScoreChange } from '@melee/protocol/client-message'
 import type { PlayerId } from '@melee/protocol/identifiers'
+import type { Stake } from '@melee/protocol/room'
 import type { Award } from '@melee/protocol/scoring'
 import {
   DEFAULT_TEAMS_SETTINGS,
@@ -488,6 +489,30 @@ type TrackPawn = {
   points: number
   scoredAfterMs: number | null
   speedBonus: number
+  tookHelp: boolean
+}
+
+/**
+ * Whether every scoring award among these was a right duo or square: help
+ * bought, not an answer short of right.
+ */
+const tookHelpOn = ({
+  awards,
+  stakes
+}: {
+  awards: readonly Award[]
+  stakes: ReadonlyMap<PlayerId, Stake>
+}): boolean => {
+  const scoring = awards.filter((award) => award.points > 0)
+
+  return (
+    scoring.length > 0 &&
+    scoring.every((award) => {
+      const stake = stakes.get(award.playerId)
+
+      return stake === 'duo' || stake === 'square'
+    })
+  )
 }
 
 /** The quickest perfect answer among these awards, on the round's clock — `null` where the clock raced none. */
@@ -521,7 +546,13 @@ const trackPawnsOf = (room: Room): TrackPawn[] => {
               )
             )
           : null,
-        speedBonus: liveSpeedBonus(room, team.id)
+        speedBonus: liveSpeedBonus(room, team.id),
+        tookHelp: tookHelpOn({
+          awards: (room.round?.awards ?? []).filter((award) =>
+            seatIds.has(award.playerId)
+          ),
+          stakes: room.round?.stakes ?? new Map()
+        })
       }
     })
   }
@@ -542,7 +573,14 @@ const trackPawnsOf = (room: Room): TrackPawn[] => {
         isPerfect: awards.some((award) => award.isPerfect),
         points: awards.reduce((total, award) => total + award.points, 0),
         scoredAfterMs: quickestPerfectMs(awards),
-        speedBonus: awards.reduce((total, award) => total + award.speedBonus, 0)
+        speedBonus: awards.reduce(
+          (total, award) => total + award.speedBonus,
+          0
+        ),
+        tookHelp: tookHelpOn({
+          awards,
+          stakes: room.round?.stakes ?? new Map()
+        })
       }
     })
 }
@@ -571,7 +609,8 @@ const liveMoves = (room: Room): PawnMove[] => {
       pawnId: pawn.holder.id,
       points: pawn.points,
       scoredAfterMs: pawn.scoredAfterMs,
-      speedBonus: pawn.speedBonus
+      speedBonus: pawn.speedBonus,
+      tookHelp: pawn.tookHelp
     })),
     strategy: board.strategy
   }).moves

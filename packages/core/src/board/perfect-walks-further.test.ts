@@ -52,6 +52,36 @@ const movesOf = ({
   )
 
 describe('a perfect answer walks further than any other', () => {
+  it('[board] walks a right duo alone one case and a right square two, the help each bought never topped up', () => {
+    const staked = (share: number) => ({
+      isPerfect: false,
+      points: Math.round(MOST_A_ROUND_PAYS * share),
+      scoredAfterMs: null,
+      speedBonus: 0,
+      tookHelp: true
+    })
+    const wrong = {
+      isPerfect: false,
+      pawnId: 'wrong',
+      points: 0,
+      scoredAfterMs: null,
+      speedBonus: 0
+    }
+
+    expect(
+      movesOf({
+        results: [{ pawnId: 'duo', ...staked(0.4) }, wrong],
+        strategy: 'onePointOneCase'
+      })
+    ).toEqual({ duo: 1, wrong: 0 })
+    expect(
+      movesOf({
+        results: [{ pawnId: 'square', ...staked(0.6) }, wrong],
+        strategy: 'onePointOneCase'
+      })
+    ).toEqual({ square: 2, wrong: 0 })
+  })
+
   it('[board] walks the top step for a perfect answer and two at most for the nearest miss', () => {
     for (const paysForSpeed of [true, false]) {
       for (let earned = 0; earned < MOST_A_ROUND_PAYS; earned += POINT) {

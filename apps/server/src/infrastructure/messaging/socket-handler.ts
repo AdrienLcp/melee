@@ -23,6 +23,7 @@ import { HELLO_DEADLINE_REFUSAL } from '@melee/protocol/server-message'
 import type { PawnPiece } from '@melee/protocol/team'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
+import { racesToTheFinish } from '@melee/core/board/track-finish'
 import { deckProblems } from '@melee/core/room/evening-decks'
 import {
   hasAQuestionToReview,
@@ -118,6 +119,7 @@ import {
   holdReveal,
   isFinalRound,
   pauseRound,
+  keepPlaying,
   registerAnswer,
   registerBuzz,
   registerLean,
@@ -1230,6 +1232,10 @@ const dispatch = ({
     }
     case 'host.playAgain': {
       replay(outbound, engine)
+      break
+    }
+    case 'host.keepPlaying': {
+      playOn(outbound, engine)
       break
     }
     case 'host.changeGame': {
@@ -2836,6 +2842,23 @@ const replay = (outbound: Outbound, engine: RoomEngine): void => {
   }
 
   restartGame(engine.room, engine.now())
+  publishRoom(engine)
+}
+
+const playOn = (outbound: Outbound, engine: RoomEngine): void => {
+  const { room } = engine
+
+  if (room.phase !== 'finished' || !racesToTheFinish(room.settings)) {
+    sendError(outbound, {
+      code: 'wrong_phase',
+      fatal: false,
+      message: 'Only an evening raced to the finish plays on'
+    })
+
+    return
+  }
+
+  keepPlaying(room, engine.now())
   publishRoom(engine)
 }
 
