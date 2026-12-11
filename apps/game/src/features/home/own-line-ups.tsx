@@ -20,7 +20,8 @@ import { calendarDaysBetween, nowMs } from '@/infrastructure/clock'
 import {
   readStoredRecentTables,
   writeStoredOwnLineUpsHeight,
-  writeStoredRecentTables
+  writeStoredRecentTables,
+  writeStoredSavedEvenings
 } from '@/infrastructure/storage/preferences-storage'
 import { Button } from '@/presentation/components/button'
 import { StarIcon } from '@/presentation/components/icons'
@@ -182,6 +183,16 @@ const OwnTickets: React.FC = () => {
   })
 
   useFoldedHeightRemembered({ fold, list: listRef })
+
+  // The script ahead of the first paint holds the row open on a list that is
+  // merely non-empty: one whose every entry is unreadable now would open it
+  // empty on each visit, so what nobody can read is dropped from storage.
+  useEffect(() => {
+    if (shelf.lineUps.length === 0) {
+      writeStoredRecentTables([])
+      writeStoredSavedEvenings([])
+    }
+  }, [shelf])
 
   if (shelf.lineUps.length === 0) {
     return null
