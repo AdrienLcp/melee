@@ -71,10 +71,11 @@ export const boardSettingsSchema = z.preprocess(
       /**
        * A team alone at the back moves one case more on a round that walks it.
        * Defaulted, because a host's stored track predates it and must not be
-       * thrown away for lacking it — and on, because it is the one lever that
-       * shrinks a runaway lead without stretching the evening.
+       * thrown away for lacking it — and off, because a lift the table did not
+       * ask for reads as a later answer walked further; the family evening
+       * turns it on.
        */
-      catchUp: z.boolean().default(true),
+      catchUp: z.boolean().default(false),
       kind: z.literal('track'),
       /** In cases; the first pawn to reach the last one ends the evening. */
       length: z.number().int().min(MIN_BOARD_LENGTH).max(MAX_BOARD_LENGTH),
@@ -106,7 +107,7 @@ export const DEFAULT_BOARD_LENGTH = 40
 export const DEFAULT_BOARD_SETTINGS: BoardSettings = { kind: 'points' }
 
 export const DEFAULT_TRACK_SETTINGS: TrackSettings = {
-  catchUp: true,
+  catchUp: false,
   kind: 'track',
   length: DEFAULT_BOARD_LENGTH,
   strategy: 'onePointOneCase'

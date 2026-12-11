@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
 
+import { DEFAULT_TRACK_SETTINGS } from '@melee/protocol/board'
 import { fiveCluesSubjects } from '@melee/protocol/five-clues'
 import {
   gameSettingsSchema,
@@ -366,7 +367,7 @@ describe.each(LOCALES)('the best-of in %s', (locale) => {
     expect(games.some((game, at) => game === games[at + 1])).toBe(false)
     expect(settings.roundCount).toBeNull()
     expect(settings.board).toEqual({
-      catchUp: true,
+      catchUp: false,
       kind: 'track',
       length: 40,
       strategy: 'onePointOneCase'
@@ -534,6 +535,27 @@ describe.each(LOCALES)('the family evening in %s', (locale) => {
     lineUp: family,
     locale,
     preferences: leftEveryGameOn({ locale, mode: 'buzzer' })
+  })
+
+  it('[ready-made] lifts the last pawn on the family evening alone', () => {
+    const onTrack = (catchUp: boolean) => ({
+      ...DEFAULT_ROOM_SETTINGS,
+      board: { ...DEFAULT_TRACK_SETTINGS, catchUp }
+    })
+
+    for (const lineUp of readyMadeLineUpsFor(locale)) {
+      for (const catchUp of [false, true]) {
+        const { board } = withReadyMadeRoom({
+          lineUp,
+          settings: onTrack(catchUp)
+        })
+
+        expect(
+          board.kind === 'track' && board.catchUp,
+          `${lineUp.id} over ${catchUp}`
+        ).toBe(lineUp.id === 'family')
+      }
+    }
   })
 
   it('[ready-made] runs on the table’s ready over a console that kept the presses', () => {

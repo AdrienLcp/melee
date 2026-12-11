@@ -19,13 +19,13 @@ describe('board settings', () => {
     })
   })
 
-  it('[board] turns catch-up on for a track stored before it existed', () => {
+  it('[board] leaves catch-up off for a track stored before it existed', () => {
     expect(
       boardSettingsSchema.parse({
         kind: 'track',
         length: 40,
         strategy: 'onePointOneCase'
       })
-    ).toMatchObject({ catchUp: true })
+    ).toMatchObject({ catchUp: false })
   })
 })

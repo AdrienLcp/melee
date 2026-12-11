@@ -121,7 +121,8 @@ How far a round walks a pawn is one rule for every game and every table
 
 - The clock walks that one square and no other: the quickest of two or more
   perfect answers, and never in a room with `paysForSpeed` off.
-- **Catch-up** (_Coup de pouce au dernier_, **on** by default): the pawn alone
+- **Catch-up** (_Coup de pouce au dernier_, **off** by default, on in the
+  family evening alone): the pawn alone
   on the rearmost square walks one more on a round it scored in, never level
   with or past a better answer.
 - A pawn stops on the last square. A track with no round count and

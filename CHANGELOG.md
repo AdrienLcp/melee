@@ -8,6 +8,11 @@ one part.
 
 ### Improvements
 
+- `[Shared]` **Catch-up is off unless the family evening turns it on.** A new
+  track, a stored one that never said, and every ready-made evening but _En
+  famille_ now give the last pawn no extra case; Best-of had laid it on over the
+  host's own switch.
+
 - `[Game]` **Shades' picker opens on the middle of every channel and beckons
   until touched.** Both thumbs pulse in turn until first moved, and the start
   is no longer the grey at the square's edge, where dragging the hue alone

@@ -67,7 +67,13 @@ export type ReadyMadeLineUpId = (typeof readyMadeLineUpIds)[number]
 /** The room settings a ready-made line-up may answer beside its entries. */
 export type ReadyMadeRoom = Partial<
   Pick<RoomSettings, 'board' | 'isFamilyFriendly' | 'paysForSpeed'>
->
+> & {
+  /**
+   * The catch-up switch laid on whatever track the table plays, off where the
+   * line-up says nothing: only the family evening lifts the last pawn.
+   */
+  catchUp?: boolean
+}
 
 /**
  * A line-up the app ships, for a host who has never made one: a saved line-up
@@ -435,6 +441,7 @@ const internationalFor = (locale: Locale): SavedEntry[] => {
 
 /** The room a child plays in beside adults: right is what pays. */
 const FAMILY_ROOM = {
+  catchUp: true,
   isFamilyFriendly: true,
   paysForSpeed: false
 } as const satisfies ReadyMadeRoom
@@ -670,12 +677,18 @@ export const withReadyMadeRoom = ({
 }: {
   lineUp: ReadyMadeLineUp
   settings: RoomSettings
-}): RoomSettings => ({
-  ...settings,
-  hostOpensNextRound: false,
-  lineUpName: null,
-  ...lineUp.room
-})
+}): RoomSettings => {
+  const { catchUp = false, ...room } = lineUp.room ?? {}
+  const board = room.board ?? settings.board
+
+  return {
+    ...settings,
+    hostOpensNextRound: false,
+    lineUpName: null,
+    ...room,
+    board: board.kind === 'track' ? { ...board, catchUp } : board
+  }
+}
 
 /** A ready-made line-up as a saved one, under the name the dictionary gives it. */
 export const savedEveningOfReadyMade = ({

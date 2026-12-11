@@ -586,7 +586,9 @@ see one of them.
   answer beat it**: a better answer always walks further. A pawn that
   answered alike may be passed, which is what catch-up is for. Two pawns level
   at the back are a race, not a team left behind. The field defaults to
-  `true`, a track stored by a host before it existed included.
+  `false`, a track stored by a host before it existed included, and a
+  ready-made line-up lays its own on whatever track the table plays
+  (`withReadyMadeRoom`): on for the family evening, off for every other.
 - **A reveal ranks the round on the answer, never on the squares.** The
   finish stops a perfect answer one case from home at +1, beside a near one
   that walked +1 honestly, so `roundScorers` orders a track's round by
