@@ -98,6 +98,13 @@
     html:has(.host-desk):active-view-transition:not([data-layout-move], :active-view-transition-type(screen-swap))
       scrollbar-gutter: stable
 
+      // The gutter kept narrows the window by a scrollbar; the desk reaches
+      // under it, its own width unchanged, so the console does not land
+      // narrower and spread back out as the gutter goes. `--scrollbar-size`
+      // is the bar's width only where the pseudo-elements draw it.
+      @supports selector(::-webkit-scrollbar)
+        --desk-reach: var(--scrollbar-size)
+
     .host-desk > .host-console-page
       height: 100dvh
       overflow: hidden auto
@@ -107,6 +114,7 @@
     .host-desk
       display: grid
       grid-template-columns: minmax(0, 1fr) var(--host-panel-width)
+      margin-inline-end: calc(var(--desk-reach, 0px) * -1)
 
       // Where the browser plays a move as a view transition, the columns
       // change at once under it: easing them as well would animate the new

@@ -13,9 +13,11 @@
       height: 0.8em
       vertical-align: middle
 
+    // A code runs 1.2em to 2.9em in the display face, most near 1.9: wider,
+    // the socket held a phone's ticket past its column.
     .room-code > .bone
       border-radius: var(--radius-m)
-      width: 3.2em
+      width: 2em
 
     .qr-card > .bone
       aspect-ratio: 1
@@ -26,10 +28,19 @@
     .join-url > .bone
       width: min(16em, 100%)
 
-    .link-actions > .bone
-      border-radius: var(--radius-full)
-      height: var(--target)
-      width: 7.5rem
+    .press-socket
+      display: grid
+      position: relative
+
+      > *
+        visibility: hidden
+
+      &::after
+        @include skeleton.bone(var(--radius-s))
+
+        content: ''
+        inset: 0
+        position: absolute
 
     .roster > h2 > .bone
       width: 5em

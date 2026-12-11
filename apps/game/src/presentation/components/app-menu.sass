@@ -110,6 +110,9 @@
     // menu left in the true corner of a 21:9 display sits hundreds of pixels
     // clear of everything it is chrome for.
     inset-inline-end: var(--app-menu-inset-inline-end, max(var(--gutter-right), calc(50% - var(--stage-max-width) / 2 + var(--gutter-right))))
+    // Out by the gutter a page change keeps on a desk (`host-panel`), so the
+    // corner stands where it will once the gutter goes.
+    margin-inline-end: calc(var(--desk-reach, 0px) * -1)
     position: var(--app-menu-position, fixed)
     transition: var(--app-menu-transition, opacity var(--transition-base, 0s) var(--ease-out))
     // Above the podium's bar, which is sticky on the same edge.
@@ -173,6 +176,16 @@
       &[data-pressed]
         box-shadow: 0 0 0 var(--chipboard)
         transform: translateY(var(--edge))
+
+      // The dot comes with the room's first view: the trigger opens room for
+      // it rather than growing a dot and a gap wider in one frame.
+      > .connection-dot
+        transition: background-color var(--transition-fast, 0s) var(--ease-out), margin-inline-end var(--transition-base, 0s) var(--ease-out), opacity var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * 0.5), scale var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * 0.5)
+
+        @starting-style
+          margin-inline-end: calc(-1 * (0.75rem + var(--space-xs)))
+          opacity: 0
+          scale: 0.6
 
       // A press that lands before the menu's chunk, the way a `Button`
       // waits: the label and glyph keep their box, so the corner does not

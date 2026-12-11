@@ -8,6 +8,13 @@ one part.
 
 ### Improvements
 
+- `[Game]` **A table opens without a jolt.** On a desk the page change kept
+  the window's scrollbar gutter and dropped it as it ended, so the whole
+  lobby, skeleton included, spread 15px wider and the menu jumped; the desk
+  and the menu now reach under the kept gutter. The skeleton draws the copy
+  and share presses at their real size, and its code socket no longer pushes a
+  phone's ticket past its column, so the lobby lands where the skeleton stood.
+  The menu's connection dot opens its room instead of widening it in a frame.
 - `[Game]` **Skeletons breathe instead of shining.** A sheen crossed each
   block at a speed its width set, so the lobby's QR and the presses under it
   seemed to slide sideways while a table opened; every bone now breathes its

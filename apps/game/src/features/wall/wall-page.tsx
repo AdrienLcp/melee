@@ -374,7 +374,7 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
 
         {view === null ? (
           <>
-            <ConsoleSkeleton />
+            <ConsoleSkeleton isUnattended />
             <WaitingStatus label={translate('wall.arriving')} />
           </>
         ) : (
