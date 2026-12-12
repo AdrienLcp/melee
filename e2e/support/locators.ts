@@ -49,13 +49,21 @@ export const hostConsole = (page: Page) => ({
     .getByRole('list', { name: 'Planned games' })
     .getByRole('button', { name: /^Blind test/ }),
   /**
-   * The panel's games tab, where the planned games are: a tab of the open
-   * panel, or the rail's press opening it on the games — a table opened
-   * already set to its game shows the rail.
+   * The panel's games tab, where the planned games are. On a desk the
+   * corner's menu opens the panel over the stage, and a table opened already
+   * set to its game shows it closed, so the menu opens it first.
    */
-  openGamesTab: page
-    .getByRole('tab', { name: 'Games' })
-    .or(page.locator('.panel-rail').getByRole('button', { name: 'Games' })),
+  openGamesTab: {
+    click: async (): Promise<void> => {
+      const tab = page.getByRole('tab', { name: 'Games' })
+
+      if (!(await tab.isVisible())) {
+        await page.locator('.app-menu .trigger').click()
+      }
+
+      await tab.click()
+    }
+  },
   /**
    * The blind test in the games tab's pick list, shown while the room has no
    * game. A press plans it and opens its page. Its name runs on into the

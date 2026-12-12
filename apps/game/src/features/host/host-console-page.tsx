@@ -680,6 +680,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     return (
       <HostPanel
         defaultTab='game'
+        isLobby={false}
         isStageFull={false}
         narrowStart={null}
         playerCount={view?.players.length ?? 0}
@@ -997,6 +998,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
       <PawnPiecesProvider view={view}>
         <HostPanel
           defaultTab='game'
+          isLobby={false}
           isStageFull={false}
           narrowStart={null}
           playerCount={0}
@@ -1072,6 +1074,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     <PawnPiecesProvider view={view}>
       <HostPanel
         defaultTab={view.phase === 'lobby' ? 'game' : 'players'}
+        isLobby={view.phase === 'lobby'}
         isStageFull={
           view.phase === 'playing' && view.round?.answerMode === 'choice'
         }

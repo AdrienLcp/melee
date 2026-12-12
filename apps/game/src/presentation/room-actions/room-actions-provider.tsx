@@ -165,7 +165,10 @@ const NO_ACTIONS: RoomActions = {
 
 type ActionChannel = {
   actions: RoomActions
+  /** What a press on the menu opens instead of the menu, if anything. */
+  offerPanel: (show: (() => void) | null) => void
   report: (actions: RoomActions) => void
+  showPanel: (() => void) | null
 }
 
 const [ActionContext, useChannel] = createSafeContext<ActionChannel>(
@@ -176,6 +179,7 @@ export const RoomActionsProvider: React.FC<{ children: React.ReactNode }> = ({
   children
 }) => {
   const [actions, setActions] = useState<RoomActions>(NO_ACTIONS)
+  const [showPanel, setShowPanel] = useState<(() => void) | null>(null)
 
   // Stable, because it is a dependency of the effect that reports: rebuilt each
   // render, that effect would run on every one of them and set state from
@@ -184,7 +188,39 @@ export const RoomActionsProvider: React.FC<{ children: React.ReactNode }> = ({
     setActions(next)
   }, [])
 
-  return <ActionContext value={{ actions, report }}>{children}</ActionContext>
+  const offerPanel = useCallback((show: (() => void) | null) => {
+    setShowPanel(() => show)
+  }, [])
+
+  return (
+    <ActionContext value={{ actions, offerPanel, report, showPanel }}>
+      {children}
+    </ActionContext>
+  )
+}
+
+/**
+ * What a press on the menu opens in its place: the console's panel on a
+ * desk, which holds the menu's list as its last tab. `null` everywhere else,
+ * where the menu opens its own leaflet.
+ */
+export const useShowPanel = (): (() => void) | null => useChannel().showPanel
+
+/**
+ * Has a press on the menu call `show` while this screen is drawn, and the
+ * menu open its own leaflet again once it is not. `show` keeps its identity
+ * across renders, or this offers it again on every one of them.
+ */
+export const useOfferPanel = (show: (() => void) | null): void => {
+  const { offerPanel } = useChannel()
+
+  useEffect(() => {
+    offerPanel(show)
+
+    return () => {
+      offerPanel(null)
+    }
+  }, [offerPanel, show])
 }
 
 /** Every entry `null` on a screen that is not inside a room. */

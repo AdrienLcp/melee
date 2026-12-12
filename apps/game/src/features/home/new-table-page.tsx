@@ -133,6 +133,7 @@ export const NewTablePage: React.FC = () => {
   return (
     <HostPanel
       defaultTab='game'
+      isLobby={false}
       isStageFull={false}
       narrowStart={null}
       playerCount={0}

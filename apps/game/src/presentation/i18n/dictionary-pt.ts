@@ -1637,6 +1637,7 @@ const PORTUGUESE = defineDictionary({
      * below the split. `stage` is the bar's first tab, the game itself.
      */
     panel: {
+      close: 'Fechar o painel',
       fold: 'Recolher o painel',
       label: 'Conduzir a mesa',
       /** Past the lobby, in place of the teams and the board the server no longer lets change. */
@@ -1645,12 +1646,14 @@ const PORTUGUESE = defineDictionary({
         game: 'Jogos',
         players: 'Jogadores',
         room: 'Ritmo',
+        screen: 'Ecrã',
         stage: 'Jogar',
         table: 'Regras'
       },
       toLeft: 'Mover o painel para a esquerda',
       toRight: 'Mover o painel para a direita',
-      unfold: 'Abrir o painel'
+      screen: 'Este ecrã',
+      unfold: 'Manter o painel ao lado'
     },
     /** The reveal of a turn with another team still to play its round. */
     playAgain: 'Jogar outra vez',

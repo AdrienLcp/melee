@@ -32,8 +32,9 @@
     :root:has(.host-desk[data-side='right'])
       --app-menu-inset-inline-end: calc(var(--host-panel-width) + var(--gutter-right))
 
-    :root:has(.host-desk[data-side='right'][data-folded])
-      --app-menu-inset-inline-end: calc(var(--host-rail-width) + var(--gutter-right))
+    // The panel that opens over the stage leaves the corner to the menu.
+    :root:has(.host-desk[data-folded])
+      --app-menu-inset-inline-end: max(var(--gutter-right), calc(50% - var(--stage-max-width) / 2 + var(--gutter-right)))
 
   // It moves aside with the tab bar, at the bar's pace, rather than jumping
   // ahead of it.
@@ -246,7 +247,11 @@
   // A width, never a cap: shrunk to its content, a disclosure opening inside
   // widened it one step a frame, each capped by the room right of where
   // react-aria's `ResizeObserver` had just placed it — a resize loop.
-  .app-menu-leaflet
+  // `.menu-items` is the same list outside the leaflet: the console's panel
+  // on a desk draws it as its last tab, its exits at its foot, and the
+  // table's sound in its running order.
+  .app-menu-leaflet,
+  .menu-items
     &.sheet-popover
       inline-size: min(92vw, 20rem)
 
@@ -299,8 +304,7 @@
     .become-wall,
     .fullscreen,
     .install-app,
-    .reload-app,
-    .sound-check-press
+    .reload-app
       gap: var(--space-s)
       justify-content: start
       text-align: start

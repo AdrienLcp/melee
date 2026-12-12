@@ -128,14 +128,8 @@
       :root[data-layout-move] & > .host-console-page
         view-transition-name: host-stage
 
-      &[data-folded]
-        grid-template-columns: minmax(0, 1fr) var(--host-rail-width)
-
       &[data-side='left']
         grid-template-columns: var(--host-panel-width) minmax(0, 1fr)
-
-        &[data-folded]
-          grid-template-columns: var(--host-rail-width) minmax(0, 1fr)
 
         .host-panel
           --panel-arrival-from: -100%
@@ -154,14 +148,8 @@
       > .board-track
         inset-inline-end: var(--host-panel-width)
 
-      &[data-folded] > .board-track
-        inset-inline-end: var(--host-rail-width)
-
       &[data-side='left'] > .board-track
         inset-inline: var(--host-panel-width) 0
-
-      &[data-side='left'][data-folded] > .board-track
-        inset-inline: var(--host-rail-width) 0
 
       // The track's clearance is the stage's: the panel keeps its own padding.
       > .board-track ~ .host-panel
@@ -200,6 +188,9 @@
 
       > .react-aria-Tabs
         display: grid
+        // Held to the panel's width: five tabs and two tools would size an
+        // auto column past it, and every tab's content with it.
+        grid-template-columns: minmax(0, 1fr)
         grid-template-rows: auto minmax(0, 1fr) auto
         min-height: 0
 
@@ -235,13 +226,18 @@
         background: var(--well)
         color: var(--ink)
 
-    // The side is chosen once and rarely again, so it waits at the foot of
-    // the panel rather than beside the tabs, under every tab's own scroll.
+    // Under every tab's own scroll: the game's exits, then where the panel
+    // stands, chosen once and rarely again.
     .panel-foot
       border-top: var(--hairline)
-      padding: var(--space-xs) var(--space-m) var(--layout-padding-block-end)
+      padding: var(--space-s) var(--space-m) var(--layout-padding-block-end)
 
-      .side-tool
+      .layout-tools
+        display: flex
+        flex-wrap: wrap
+        gap: 0 var(--space-s)
+
+      .layout-tool
         display: flex
         font-size: var(--text-xs)
         gap: var(--space-xs)
@@ -260,25 +256,61 @@
 
       @include scrollbar.bar($size: thin)
 
-    .panel-rail
+    .panel-foot
+      display: grid
+      gap: var(--space-s)
+
+    .screen-items
       display: flex
       flex-direction: column
-      gap: var(--space-xs)
-      min-width: 0
-      padding: var(--layout-padding-block-start) var(--space-xs) var(--layout-padding-block-end)
+      gap: var(--space-m)
 
-      .panel-tool
-        width: 100%
+    // Over the stage, unless the host keeps it beside: the stage keeps its
+    // whole width, and the corner's menu opens the panel from the window's
+    // edge, its cross where the menu stood. Never over the phase's presses,
+    // which the footer moves clear of, and never over the lobby's
+    // invitation, which the panel stands beside instead.
+    .host-desk[data-folded]
+      grid-template-columns: minmax(0, 1fr)
 
-        &:first-child
-          margin-bottom: var(--space-xs)
+      > .board-track
+        inset-inline: 0
 
-      .side-tool
-        margin-top: auto
+      > .host-console-page
+        transition: margin-inline-end var(--transition-slow, 0s) var(--ease-in)
 
-      .panel-tab
-        min-height: 4.25rem
-        padding-inline: var(--space-2xs)
+        > footer
+          transition: padding-inline-end var(--transition-slow, 0s) var(--ease-in)
+
+      .host-panel
+        box-shadow: -1px 0 0 var(--card-rule), var(--shadow-panel-end)
+        inset-block: 0
+        inset-inline-end: 0
+        position: fixed
+        transition: translate var(--transition-slow, 0s) var(--ease-in), visibility 0s var(--transition-slow, 0s)
+        translate: 100% 0
+        visibility: hidden
+        width: var(--host-panel-width)
+        // Over the corner's menu, whose place its cross takes.
+        z-index: 3
+
+      &[data-open]
+        .host-panel
+          transition: translate var(--transition-slow, 0s) var(--ease-out)
+          translate: none
+          visibility: visible
+
+        > .host-console-page
+          transition-timing-function: var(--ease-out)
+
+          > footer
+            transition-timing-function: var(--ease-out)
+
+        &:not([data-lobby]) > .host-console-page > footer
+          padding-inline-end: calc(var(--host-panel-width) - var(--gutter-right, 0rem) + var(--space-m))
+
+        &[data-lobby] > .host-console-page
+          margin-inline-end: var(--host-panel-width)
 
   // Off the desk: a tab bar, the game its first tab, and each other tab the
   // whole screen in the stage's place. Along the foot when the screen stands

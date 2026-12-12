@@ -2,17 +2,20 @@ import type React from 'react'
 import { Suspense, use, useEffect, useRef, useState } from 'react'
 import { DialogTrigger, Button as ReactAriaButton } from 'react-aria-components'
 
-import { fetchHealth } from '@/infrastructure/api/melee-api'
 import { lazyModule } from '@/infrastructure/lazy-module'
 import { usePathname } from '@/infrastructure/router/navigation'
 import { useConnection } from '@/presentation/connection/connection-provider'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
-import { useRoomActions } from '@/presentation/room-actions/room-actions-provider'
+import {
+  useRoomActions,
+  useShowPanel
+} from '@/presentation/room-actions/room-actions-provider'
 
-import type { AppMenuLeaflet, DeployedBuild } from './app-menu-leaflet'
+import type { AppMenuLeaflet } from './app-menu-leaflet'
 import { ConnectionDot, connectionStatusKey } from './connection-status'
 import { MenuIcon } from './shell-icons'
 import { Spinner } from './spinner'
+import { useDeployedBuild } from './use-deployed-build'
 import { useMenuWidth } from './use-menu-width'
 
 import './app-menu.sass'
@@ -47,36 +50,19 @@ const LoadedMenuSeatRows: React.FC = () => {
   return <MenuSeatRows />
 }
 
-const musicChoiceModule = lazyModule(() => import('./menu-music-choice'))
-
-/** The console's choice of soundtrack, under the same rule as the seat rows. */
-const LoadedMenuMusicChoice: React.FC = () => {
-  const { MenuMusicChoice } = use(musicChoiceModule.load())
-
-  return <MenuMusicChoice />
-}
-
-/** The parts a screen's menu draws beside the leaflet every screen has. */
-type MenuParts = { hasMusicChoice: boolean; hasSeatRows: boolean }
-
-const loadMenu = async ({
-  hasMusicChoice,
-  hasSeatRows
-}: MenuParts): Promise<void> => {
+const loadMenu = async (hasSeatRows: boolean): Promise<void> => {
   await Promise.all([
     leafletModule.load(),
-    hasSeatRows ? seatRowsModule.load() : null,
-    hasMusicChoice ? musicChoiceModule.load() : null
+    hasSeatRows ? seatRowsModule.load() : null
   ])
 }
 
-const isMenuLoaded = ({ hasMusicChoice, hasSeatRows }: MenuParts): boolean =>
+const isMenuLoaded = (hasSeatRows: boolean): boolean =>
   leafletModule.loaded() !== null &&
-  (!hasSeatRows || seatRowsModule.loaded() !== null) &&
-  (!hasMusicChoice || musicChoiceModule.loaded() !== null)
+  (!hasSeatRows || seatRowsModule.loaded() !== null)
 
-const preloadMenu = (parts: MenuParts): void => {
-  loadMenu(parts).catch(() => undefined)
+const preloadMenu = (hasSeatRows: boolean): void => {
+  loadMenu(hasSeatRows).catch(() => undefined)
 }
 
 /**
@@ -90,14 +76,14 @@ const preloadMenu = (parts: MenuParts): void => {
 export const AppMenu: React.FC = () => {
   const { translate } = useI18n()
   const connection = useConnection()
-  const [build, setBuild] = useState<DeployedBuild | null>(null)
   const [hasOpened, setHasOpened] = useState(false)
+  const build = useDeployedBuild(hasOpened)
   const [isWaitingForMenu, setIsWaitingForMenu] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
-  const { invitation, pawnRoom, rename, soundtrack } = useRoomActions()
+  const { invitation, pawnRoom, rename } = useRoomActions()
+  const showPanel = useShowPanel()
   const hasSeatRows =
     invitation !== null || pawnRoom !== null || rename !== null
-  const hasMusicChoice = soundtrack !== null
   // Open on one page only: a console handed over becomes the wall under a menu
   // still open on the square that handed it, in front of the whole room.
   const pathname = usePathname()
@@ -109,27 +95,13 @@ export const AppMenu: React.FC = () => {
   // thing a hand does on a page, so waiting for a gesture or a quiet moment
   // left that press paying the download — 1.4s on a front door.
   useEffect(() => {
-    preloadMenu({ hasMusicChoice, hasSeatRows })
-  }, [hasMusicChoice, hasSeatRows])
+    preloadMenu(hasSeatRows)
+  }, [hasSeatRows])
 
   const alert =
     connection === null || connection.status === 'open'
       ? ''
       : translate(connectionStatusKey(connection.status))
-
-  // Asked for on the first open, unlike the menu's code: nobody needs it during
-  // a game, and a player waking a sleeping instance would spend their first
-  // request on this instead of on joining.
-  const loadBuild = async (): Promise<void> => {
-    const health = await fetchHealth()
-
-    if (health.status === 'success') {
-      setBuild({
-        commit: health.data.build,
-        committedAt: health.data.committedAt
-      })
-    }
-  }
 
   return (
     <div className='app-menu' data-connection={connection?.status}>
@@ -147,8 +119,12 @@ export const AppMenu: React.FC = () => {
             return
           }
 
-          if (build === null) {
-            void loadBuild()
+          // The console's panel holds this list on a desk, as its last tab,
+          // so the corner opens it there: one door to everything the host
+          // can open, where a player finds their own menu.
+          if (showPanel !== null) {
+            showPanel()
+            return
           }
 
           const open = () => {
@@ -158,13 +134,13 @@ export const AppMenu: React.FC = () => {
 
           // Opened once the menu's code is in hand, never on a suspended
           // render: React holds what a fallback stood in for 300ms past it.
-          if (isMenuLoaded({ hasMusicChoice, hasSeatRows })) {
+          if (isMenuLoaded(hasSeatRows)) {
             open()
             return
           }
 
           setIsWaitingForMenu(true)
-          void loadMenu({ hasMusicChoice, hasSeatRows })
+          void loadMenu(hasSeatRows)
             .catch(() => undefined)
             .then(() => {
               setIsWaitingForMenu(false)
@@ -190,7 +166,6 @@ export const AppMenu: React.FC = () => {
           <Suspense fallback={null}>
             <LoadedLeaflet
               build={build}
-              musicChoice={hasMusicChoice ? <LoadedMenuMusicChoice /> : null}
               seatRows={hasSeatRows ? <LoadedMenuSeatRows /> : null}
             />
           </Suspense>

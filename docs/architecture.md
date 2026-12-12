@@ -210,6 +210,13 @@ and the way home — beside the `Outlet`. The connection it displays is owned by
 _page_, so `presentation/connection/` carries it upwards rather than the menu
 being mounted three times.
 
+One screen opens something else with it: the console on a desk, whose panel
+holds the menu's list as its last tab (_Écran_), the game's exits at its foot
+and the table's sound in _Déroulé_. The panel offers itself through
+`useOfferPanel`, and a press on the menu then opens the panel — over the stage,
+or beside it once the host pins it — so the host has one door where a player
+finds their menu.
+
 That direction matters for the second game: the menu, the room, the seats and
 the clock are the shell, and a game supplies a surface inside it.
 

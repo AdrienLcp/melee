@@ -1543,6 +1543,7 @@ export const EN_DICTIONARY = defineDictionary({
      * below the split. `stage` is the bar's first tab, the game itself.
      */
     panel: {
+      close: 'Close the panel',
       fold: 'Fold the panel',
       label: 'Run the table',
       /** Past the lobby, in place of the teams and the board the server no longer lets change. */
@@ -1551,12 +1552,14 @@ export const EN_DICTIONARY = defineDictionary({
         game: 'Games',
         players: 'Players',
         room: 'Flow',
+        screen: 'Screen',
         stage: 'Play',
         table: 'Rules'
       },
       toLeft: 'Move the panel to the left',
       toRight: 'Move the panel to the right',
-      unfold: 'Open the panel'
+      screen: 'This screen',
+      unfold: 'Keep the panel beside'
     },
     /** The reveal of a turn with another team still to play its round. */
     playAgain: 'Play again',

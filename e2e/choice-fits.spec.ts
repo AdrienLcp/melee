@@ -4837,7 +4837,7 @@ const measureAnswering = ({
           .filter(
             (element) =>
               // The console's tab bar sets its labels under the glyphs, by design.
-              element.closest('.panel-tabs, .panel-rail') === null &&
+              element.closest('.panel-tabs') === null &&
               Number.parseFloat(getComputedStyle(element).fontSize) < floorPx
           )
           .map(

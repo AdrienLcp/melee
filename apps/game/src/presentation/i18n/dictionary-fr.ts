@@ -1483,6 +1483,7 @@ export const FR_DICTIONARY = defineDictionary({
     nextRound: 'Manche suivante',
     onTrial: 'En essai',
     panel: {
+      close: 'Fermer le panneau',
       fold: 'Replier le panneau',
       label: 'Animer la table',
       settled: 'Fixé pour la partie',
@@ -1490,12 +1491,14 @@ export const FR_DICTIONARY = defineDictionary({
         game: 'Jeu',
         players: 'Joueurs',
         room: 'Déroulé',
+        screen: 'Écran',
         stage: 'Partie',
         table: 'Règles'
       },
       toLeft: 'Mettre le panneau à gauche',
       toRight: 'Mettre le panneau à droite',
-      unfold: 'Déplier le panneau'
+      screen: 'Cet écran',
+      unfold: 'Garder le panneau à côté'
     },
     playAgain: 'Rejouer',
     players: {

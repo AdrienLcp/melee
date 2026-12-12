@@ -24,6 +24,16 @@ one part.
 
 ### Improvements
 
+- `[Game]` **On a desk, the console's Menu opens its panel, over the stage.**
+  The panel no longer takes a column of its own unless the host pins it: the
+  Menu slides it in from the edge, its cross where the Menu stood, closed by
+  Escape or a press on the stage. Its tabs gain _Écran_, the list the Menu
+  holds everywhere else, and its foot the game's exits. It never covers the
+  phase's presses, stands beside the lobby's invitation rather than over it,
+  and goes as the game starts. The table's volume, music and sound check move
+  from the Menu to _Déroulé_ on every console: they are the table's, not this
+  screen's. The folded rail is gone.
+
 - `[Shared]` **Catch-up is off unless the family evening turns it on.** A new
   track, a stored one that never said, and every ready-made evening but _En
   famille_ now give the last pawn no extra case; Best-of had laid it on over the

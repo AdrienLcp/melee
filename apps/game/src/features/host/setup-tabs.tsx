@@ -48,6 +48,7 @@ import { NumberChoice, useDurationLabels } from './number-choice'
 import { PodiumRoster } from './podium-roster'
 import { ReadyMadeNote, ReadyMadeRows } from './ready-made-line-ups'
 import { RoomScene } from './room-scene'
+import { RoomSound } from './room-sound'
 import { SavedEveningsDoor, SavedEveningsPage } from './saved-evenings-page'
 import { TeamsSetup } from './teams-setup'
 import { useCrossFadeOnReshape } from './use-cross-fade-on-reshape'
@@ -578,6 +579,7 @@ export const RoomTab: React.FC<SetupTabsProps> = ({
         onTakeSeat={onTakeSeat}
         view={view}
       />
+      <RoomSound />
       <div className='tab-column'>
         <HeldNote view={view} />
         <p className='tab-summary' key={summaries.room}>
