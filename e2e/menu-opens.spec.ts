@@ -88,10 +88,13 @@ test('[e2e] the menu opens on the frame after its first press, fetching nothing'
 
     return Number.POSITIVE_INFINITY
   }, MOST_FRAMES_TO_DRAW)
+  // The open menu fetches the wall's page a moment later, on purpose: only
+  // what left before it drew counts.
+  const fetchedBeforeDrawn = [...fetchedOnOpen]
 
   await expect(page.getByRole('dialog')).toBeVisible()
   expect(framesToDraw).toBeLessThanOrEqual(MOST_FRAMES_TO_DRAW)
-  expect(fetchedOnOpen).toEqual([])
+  expect(fetchedBeforeDrawn).toEqual([])
 })
 
 /** The seat's rows, its exits and its preferences, with the pawn picker still folded away undrawn. */
