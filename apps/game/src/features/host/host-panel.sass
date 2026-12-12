@@ -272,15 +272,13 @@
     // invitation, which the panel stands beside instead.
     .host-desk[data-folded]
       grid-template-columns: minmax(0, 1fr)
+      transition: padding-inline-end var(--transition-slow, 0s) var(--ease-in)
 
       > .board-track
         inset-inline: 0
 
-      > .host-console-page
-        transition: margin-inline-end var(--transition-slow, 0s) var(--ease-in)
-
-        > footer
-          transition: padding-inline-end var(--transition-slow, 0s) var(--ease-in)
+      > .host-console-page > footer
+        transition: padding-inline-end var(--transition-slow, 0s) var(--ease-in)
 
       .host-panel
         box-shadow: -1px 0 0 var(--card-rule), var(--shadow-panel-end)
@@ -295,22 +293,26 @@
         z-index: 3
 
       &[data-open]
+        transition-timing-function: var(--ease-out)
+
         .host-panel
           transition: translate var(--transition-slow, 0s) var(--ease-out)
           translate: none
           visibility: visible
 
-        > .host-console-page
+        > .host-console-page > footer
           transition-timing-function: var(--ease-out)
-
-          > footer
-            transition-timing-function: var(--ease-out)
 
         &:not([data-lobby]) > .host-console-page > footer
           padding-inline-end: calc(var(--host-panel-width) - var(--gutter-right, 0rem) + var(--space-m))
 
-        &[data-lobby] > .host-console-page
-          margin-inline-end: var(--host-panel-width)
+        // The desk's padding rather than the page's margin: the page is cut at
+        // its column's whole width, and a margin pushed it under the panel.
+        &[data-lobby]
+          padding-inline-end: var(--host-panel-width)
+
+          > .board-track
+            inset-inline-end: var(--host-panel-width)
 
   // Off the desk: a tab bar, the game its first tab, and each other tab the
   // whole screen in the stage's place. Along the foot when the screen stands
