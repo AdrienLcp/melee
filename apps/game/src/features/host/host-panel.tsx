@@ -105,7 +105,7 @@ const isDeskTab = (key: React.Key): key is DeskTab =>
 
 /**
  * What the menu holds on every other screen, as this screen's tab of the
- * panel: the exits are at the panel's foot, and the table's sound in
+ * panel: the exits are at the panel's foot, and the table's sound in its
  * room tab. The build is asked for as the tab is first drawn, as the menu
  * asks for it as it first opens.
  */
