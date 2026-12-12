@@ -451,7 +451,7 @@ export const AppMenuLeaflet: React.FC<AppMenuLeafletProps> = ({
  * The menu's contents, apart from what holds them: the leaflet on every
  * screen, and the console's panel on a desk, where the menu opens that panel
  * and these are its last tab. The room's sound is not among them: it is the
- * table's, not this screen's, and lives in the panel's *Déroulé*.
+ * table's, not this screen's, and lives in the panel's room tab.
  */
 export const AppMenuItems: React.FC<AppMenuItemsProps> = ({
   build,
