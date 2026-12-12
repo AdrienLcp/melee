@@ -88,6 +88,12 @@ one part.
   _Ma partie_ is drawn muted, so an empty field no longer passes for a name
   that will not erase, and it keeps its width as the first letter goes in.
 
+### Internal
+
+- **The deploy probe waits out a script the edge does not serve yet.** A
+  404 on the shell's script right after a deploy is asked again for up to
+  thirty seconds: one failed a good production deploy and skipped its release.
+
 ### Features
 
 - `[Shared]` **A race to the finish plays on past its final board.** The

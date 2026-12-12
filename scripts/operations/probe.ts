@@ -21,6 +21,11 @@ const SHORT_SHA_LENGTH = 7
 /** A Worker version reaches every edge in seconds: ninety of them is a failure. */
 const BUILD_POLL_INTERVAL_MS = 5000
 const BUILD_ATTEMPTS = 18
+/**
+ * The edge can answer the new shell a few seconds before the scripts it
+ * names: a 404 on one right after a deploy is waited out, never thirty seconds.
+ */
+const SCRIPT_ATTEMPTS = 6
 const REQUEST_TIMEOUT_MS = 10_000
 /** Any code of the alphabet: the lookup answers either way, and wakes the object. */
 const LOOKUP_CODE = 'AAAA'
@@ -123,7 +128,15 @@ expectCache(shellPath, shell, SHELL_CACHE)
 const scriptPath =
   page.match(SCRIPT_PATTERN)?.[0] ??
   exitWithError(SCOPE, `${shellPath} names no script under /assets/`)
-const script = await request(scriptPath, { method: 'HEAD' })
+let script = await request(scriptPath, { method: 'HEAD' })
+for (
+  let attempt = 1;
+  attempt < SCRIPT_ATTEMPTS && script.status === 404;
+  attempt++
+) {
+  await wait(BUILD_POLL_INTERVAL_MS)
+  script = await request(scriptPath, { method: 'HEAD' })
+}
 const contentType = script.headers.get('content-type') ?? ''
 if (!(script.ok && contentType.includes('javascript'))) {
   exitWithError(
