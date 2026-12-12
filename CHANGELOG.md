@@ -84,6 +84,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The console's panel tabs keep their labels off the edges.** A
+  label's own size overrode the tab's, and _Joueurs_ ran into the edges of a
+  quarter of the panel; it is set at the tab's smaller size again.
 - `[Game]` **The composed evening's name reads as a hint until it is one.**
   _Ma partie_ is drawn muted, so an empty field no longer passes for a name
   that will not erase, and it keeps its width as the first letter goes in.
