@@ -201,6 +201,7 @@ const choosingView = (question: Question) => ({
       kind: 'quiz',
       prompt: {
         category: question.category,
+        figure: null,
         flag: null,
         id: question.id,
         prompt: inEveryLocale(question.prompt),
@@ -889,7 +890,9 @@ const QUIZ_WITH_A_NOTE = {
   ...choosingView(LONGEST_PROMPT).round.content,
   revealedQuestion: {
     answer: inEveryLocale('France'),
-    note: 'Offerte par la France pour le centenaire de la Déclaration d’indépendance, elle fut inaugurée à New York en 1886, dix ans après la date prévue.'
+    note: inEveryLocale(
+      'Offerte par la France pour le centenaire de la Déclaration d’indépendance, elle fut inaugurée à New York en 1886, dix ans après la date prévue.'
+    )
   }
 }
 
@@ -3451,6 +3454,7 @@ const BARE_BUZZER_GAME = { kind: 'buzzer', locksOutOnMiss: true }
 const quizContent = ({
   category,
   choices,
+  figure = null,
   flag = null,
   id,
   photo = null,
@@ -3460,6 +3464,7 @@ const quizContent = ({
 }: {
   category: string
   choices: string[]
+  figure?: string | null
   flag?: string | null
   id: string
   photo?: { file: string; height: number; width: number } | null
@@ -3471,6 +3476,7 @@ const quizContent = ({
   kind: 'quiz',
   prompt: {
     category,
+    figure,
     flag,
     id,
     photo,
@@ -3515,6 +3521,16 @@ const CAPITAL_ROUND = quizContent({
   ],
   id: 'capital-KNA',
   prompt: 'Quelle est la capitale de Saint-Christophe-et-Niévès ?'
+})
+
+/** The logic bank's longest prompt over a figure: a painted cube cut into twenty-seven. */
+const FIGURE_ROUND = quizContent({
+  category: 'logic',
+  choices: ['12', '8', '6', '24'],
+  figure: '3f6a39ba8814.svg',
+  id: 'logic-33',
+  prompt:
+    'Ce cube est peint de partout, puis découpé en 27 petits cubes. Combien ont exactement deux faces peintes ?'
 })
 
 const SILHOUETTE_ROUND = quizContent({
@@ -4386,6 +4402,7 @@ const ANSWERING_SCREENS: AnsweringScreen[] = [
     { content: REBUS_ROUND, rubric: 'emoji rebus' },
     { content: CAPITAL_ROUND, rubric: 'capitals' },
     { content: SILHOUETTE_ROUND, rubric: 'silhouettes' },
+    { content: FIGURE_ROUND, rubric: 'logic' },
     { content: PHOTO_ROUND, rubric: 'who is this' }
   ].map(({ content, rubric }) => ({
     name: `quiz choice, ${rubric}`,
