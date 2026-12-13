@@ -7,6 +7,7 @@ import {
   adminLiveRoomSchema,
   adminReportSummarySchema
 } from '@melee/protocol/admin'
+import { tableConsoleSchema } from '@melee/protocol/http'
 
 import { logger } from '@/infrastructure/logging/logger'
 import {
@@ -37,11 +38,13 @@ const ROUND_COLUMNS = `round_id AS roundId, table_id AS tableId,
   ended_at AS endedAt, game, rubric, mode, language, content_id AS contentId,
   level, tier, players, answers, correct, median_ms AS medianMs,
   choice_counts AS choiceCounts, flags, is_dropped AS isDropped,
-  is_own AS isOwn, is_driven AS isDriven, build, label`
+  is_own AS isOwn, is_driven AS isDriven, build, label,
+  stake_counts AS stakeCounts`
 
 const TABLE_COLUMNS = `table_id AS tableId, opened_at AS openedAt,
   closed_at AS closedAt, peak_seats AS peakSeats, had_wall AS hadWall, games,
-  rounds, ending, door, is_own AS isOwn, is_driven AS isDriven, build`
+  rounds, ending, door, is_own AS isOwn, is_driven AS isDriven, build,
+  console_id AS consoleId, browser_name AS browserName, system`
 
 const flag = z
   .number()
@@ -80,26 +83,56 @@ const storedRoundRowSchema = z.object({
   players: z.number().int(),
   roundId: z.string(),
   rubric: z.string().nullable(),
+  stakeCounts: z
+    .string()
+    .nullable()
+    .transform((text) =>
+      text === null
+        ? null
+        : z
+            .object({
+              cash: z.number().int(),
+              duo: z.number().int(),
+              square: z.number().int()
+            })
+            .parse(JSON.parse(text))
+    ),
   tableId: z.string(),
   tier: z.string().nullable()
 }) satisfies z.ZodType<RoundRow, unknown>
 
-const storedTableRowSchema = z.object({
-  build: z.string(),
-  closedAt: z.number().int(),
-  door: z.string().nullable(),
-  ending: z.enum(['abandoned', 'closed', 'idle']),
-  games: z
-    .string()
-    .transform((text) => z.array(z.string()).parse(JSON.parse(text))),
-  hadWall: flag,
-  isDriven: flag,
-  isOwn: flag,
-  openedAt: z.number().int(),
-  peakSeats: z.number().int(),
-  rounds: z.number().int(),
-  tableId: z.string()
-}) satisfies z.ZodType<TableRow, unknown>
+const storedTableRowSchema = z
+  .object({
+    browserName: z.string().nullable(),
+    build: z.string(),
+    closedAt: z.number().int(),
+    consoleId: z.string().nullable(),
+    door: z.string().nullable(),
+    ending: z.enum(['abandoned', 'closed', 'idle']),
+    games: z
+      .string()
+      .transform((text) => z.array(z.string()).parse(JSON.parse(text))),
+    hadWall: flag,
+    isDriven: flag,
+    isOwn: flag,
+    openedAt: z.number().int(),
+    peakSeats: z.number().int(),
+    rounds: z.number().int(),
+    system: z.string().nullable(),
+    tableId: z.string()
+  })
+  .transform(({ browserName, consoleId, system, ...row }) => ({
+    ...row,
+    // Each column is written with the other two, and a row from before them holds none.
+    console:
+      consoleId === null
+        ? null
+        : (tableConsoleSchema.safeParse({
+            browser: browserName,
+            id: consoleId,
+            system
+          }).data ?? null)
+  })) satisfies z.ZodType<TableRow, unknown>
 
 /** Runs one write, and logs rather than throws when the database refuses it. */
 const kept = async (failure: string, write: () => Promise<unknown>) => {
@@ -188,8 +221,8 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           `INSERT OR REPLACE INTO rounds (round_id, table_id, ended_at, game,
             rubric, mode, language, content_id, level, tier, players, answers,
             correct, median_ms, choice_counts, flags, is_dropped, is_own,
-            is_driven, build, label)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            is_driven, build, label, stake_counts)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .bind(
           row.roundId,
@@ -212,7 +245,8 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           Number(row.isOwn),
           Number(row.isDriven),
           row.build,
-          row.label
+          row.label,
+          row.stakeCounts === null ? null : JSON.stringify(row.stakeCounts)
         )
         .run()
     )
@@ -223,8 +257,8 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
         .prepare(
           `INSERT OR REPLACE INTO tables (table_id, opened_at, closed_at,
             peak_seats, had_wall, games, rounds, ending, door, is_own,
-            is_driven, build)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            is_driven, build, console_id, browser_name, system)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .bind(
           row.tableId,
@@ -238,7 +272,10 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           row.door,
           Number(row.isOwn),
           Number(row.isDriven),
-          row.build
+          row.build,
+          row.console?.id ?? null,
+          row.console?.browser ?? null,
+          row.console?.system ?? null
         )
         .run()
     )

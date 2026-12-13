@@ -23,6 +23,21 @@ export const useAdminFormat = () => {
   const day = dateWith({ day: 'numeric', month: 'short' })
   const weekday = dateWith({ weekday: 'short' })
   const month = dateWith({ month: 'short' })
+  // A table's hours are read where the owner sits, as the screens showed them.
+  const clock = new Intl.DateTimeFormat(locale, {
+    hour: '2-digit',
+    minute: '2-digit'
+  })
+  const clockSeconds = new Intl.DateTimeFormat(locale, {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  })
+  const date = new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    weekday: 'short'
+  })
   const moment = new Intl.DateTimeFormat(locale, {
     day: 'numeric',
     hour: '2-digit',
@@ -31,7 +46,10 @@ export const useAdminFormat = () => {
   })
 
   return {
+    clock: (at: number) => clock.format(at),
+    clockSeconds: (at: number) => clockSeconds.format(at),
     count: (value: number) => count.format(value),
+    date: (at: number) => date.format(at),
     day: (at: number) => day.format(at),
     duration: (ms: number | null) =>
       ms === null ? '—' : seconds.format(ms / 1000),

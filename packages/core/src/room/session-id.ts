@@ -14,3 +14,9 @@ const SESSION_ID_LENGTH = 43
  * one, while `crypto.getRandomValues` is there in every context.
  */
 export const newSessionId = (): SessionId => nanoid(SESSION_ID_LENGTH)
+
+/** 12 symbols, 72 random bits: enough that two hosts never share one, too few to be anything but a label. */
+export const CONSOLE_ID_LENGTH = 12
+
+/** What a device opening tables calls itself in the ledger — see `tableConsoleSchema`. */
+export const newConsoleId = (): string => nanoid(CONSOLE_ID_LENGTH)

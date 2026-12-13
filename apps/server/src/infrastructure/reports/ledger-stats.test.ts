@@ -25,6 +25,7 @@ const round = (overrides: Partial<RoundRow>): RoundRow => ({
   players: 4,
   roundId: crypto.randomUUID(),
   rubric: 'history',
+  stakeCounts: null,
   tableId: 't',
   tier: 'easy',
   ...overrides
@@ -90,6 +91,7 @@ describe('the statistics', () => {
     const table = (minutes: number, peakSeats: number) => ({
       build: 'b',
       closedAt: minutes * 60_000,
+      console: null,
       door: null,
       ending: 'closed' as const,
       games: ['quiz'],
@@ -112,8 +114,5 @@ describe('the statistics', () => {
       medianMinutes: 30,
       peakSeats: { max: 11, median: 6, min: 2 }
     })
-    expect(stats.recentTables.map(({ minutes }) => minutes)).toEqual([
-      50, 30, 10
-    ])
   })
 })

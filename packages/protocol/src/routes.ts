@@ -11,6 +11,7 @@ export const API_ROUTES = {
   adminReports: `${API_PREFIX}/admin/reports`,
   adminRooms: `${API_PREFIX}/admin/rooms`,
   adminStats: `${API_PREFIX}/admin/stats`,
+  adminTables: `${API_PREFIX}/admin/tables`,
   bugReports: `${API_PREFIX}/bug-reports`,
   cover: `${API_PREFIX}/covers`,
   cspReports: `${API_PREFIX}/csp-reports`,

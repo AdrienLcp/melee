@@ -360,8 +360,15 @@ export const registerHttpRoutes = ({
     limitBody({ maxBytes: ROOM_CREATION_BODY_MAX_BYTES }),
     zValidator('json', createRoomRequestSchema, invalidInput),
     async (context) => {
-      const { door, games, isDriven, isOwnDevice, locale, recentContentIds } =
-        context.req.valid('json')
+      const {
+        console,
+        door,
+        games,
+        isDriven,
+        isOwnDevice,
+        locale,
+        recentContentIds
+      } = context.req.valid('json')
 
       if (refusesTrialGames({ games, offersTrialGames: env.TRIAL_GAMES })) {
         const error: ApiErrorResponse = {
@@ -375,7 +382,7 @@ export const registerHttpRoutes = ({
       const opened = await rooms.openRoom({
         games,
         locale,
-        marks: { door, isDriven, isOwnDevice, recentContentIds }
+        marks: { console, door, isDriven, isOwnDevice, recentContentIds }
       })
 
       if (opened === null) {

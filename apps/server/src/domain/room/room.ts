@@ -23,7 +23,7 @@ import type {
   SentHigherLowerSheet,
   ValuedHigherLowerPair
 } from '@melee/protocol/higher-lower'
-import type { TableDoor } from '@melee/protocol/http'
+import type { TableConsole, TableDoor } from '@melee/protocol/http'
 import type {
   Nickname,
   PlayerId,
@@ -149,6 +149,8 @@ export type ReviewFlagger = PlayerId | 'console'
  * the two markers are what `/admin` leaves out by default.
  */
 export type RoomLedger = {
+  /** The device that opened the table, `null` when it refused audience measurement. */
+  console: TableConsole | null
   door: TableDoor | null
   gamesPlayed: GameKind[]
   hadWall: boolean

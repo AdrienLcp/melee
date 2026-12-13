@@ -1,7 +1,6 @@
 import {
   type AdminStatsResponse,
-  QUESTION_STATS_MIN_ROUNDS,
-  RECENT_TABLES_LISTED
+  QUESTION_STATS_MIN_ROUNDS
 } from '@melee/protocol/admin'
 
 import type { RoundRow, TableRow } from './ledger-rows'
@@ -217,19 +216,6 @@ export const statsOf = ({
       rounds: allRounds.length - rounds.length,
       tables: allTables.length - tables.length
     },
-    recentTables: tables
-      .toSorted((left, right) => right.closedAt - left.closedAt)
-      .slice(0, RECENT_TABLES_LISTED)
-      .map((row) => ({
-        closedAt: row.closedAt,
-        door: row.door,
-        ending: row.ending,
-        games: row.games,
-        hadWall: row.hadWall,
-        minutes: minutesOf(row),
-        peakSeats: row.peakSeats,
-        rounds: row.rounds
-      })),
     tables: {
       byDoor: groupedBy(tables, (row) => String(row.door)).map((group) => ({
         door: group[0]?.door ?? null,

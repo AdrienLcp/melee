@@ -8,6 +8,15 @@ one part.
 
 ### Features
 
+- `[Shared]` **`/admin` opens on Sessions: who played, and when.** Each
+  device that opens tables draws an anonymous id, kept on it 13 months and
+  sent with each table unless it refused audience measurement, beside its
+  browser and system; `/admin` groups one device's tables played less than an
+  hour apart into a session, drawn on a clock above its tables. A table opens
+  on its rounds minute by minute, its games and every round, and a round on
+  its picks, its stakes — now counted on the ledger, never who took which —
+  and the same content at the period's other tables. The Tables view is
+  folded into it, and the legal page says what is kept in all three languages.
 - `[Shared]` **Célébrités asks _Qui est-ce ?_ beside a face.** 193 stars of
   the three banks are shown in a free Commons portrait, each looked at by hand,
   and named among the three stars their own question already offered — Brian

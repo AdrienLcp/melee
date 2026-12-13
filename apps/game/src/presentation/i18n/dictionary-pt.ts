@@ -141,41 +141,25 @@ const PORTUGUESE = defineDictionary({
           }
         }
       }),
-      tables: 'Mesas'
+      sessions: 'Sessões'
     },
     ownDevice: {
       label: 'Este aparelho é meu'
     },
     past: {
-      empty: 'Nenhuma mesa fechada no período.',
       ending: 'Fim',
       endings: {
         abandoned: 'Esvaziada',
         closed: 'Fechada',
         idle: 'Inativa'
       },
-      endingTip:
-        'Fechada: o anfitrião fechou a mesa. Esvaziada: nenhum ecrã ligado. Inativa: restavam ecrãs, mas nada mexeu durante uma hora.',
-      fewer: 'Menos mesas',
       games: 'Jogos',
       length: 'Duração',
       lengthTip: 'Da abertura da mesa ao seu fecho.',
-      more: defineTranslation('{count:plural}', {
-        plural: {
-          count: {
-            one: 'Mais uma mesa',
-            other: 'Mais {?} mesas',
-            zero: 'Mais {?} mesas'
-          }
-        }
-      }),
       rounds: 'Rondas',
       seats: 'Lugares',
       seatsTip: 'Lugares ocupados no pico da mesa.',
-      title: 'Mesas passadas',
       wall: 'Ecrã grande',
-      wallTip: 'Um ecrã grande foi emparelhado com a mesa pelo menos uma vez.',
-      when: 'Fechada em',
       yes: 'Sim'
     },
     period: {
@@ -259,6 +243,56 @@ const PORTUGUESE = defineDictionary({
         }
       })
     },
+    round: {
+      answeredTip: 'Lugares que deram uma resposta antes da revelação.',
+      choice: 'Opção {n:number}',
+      contentId: 'Conteúdo',
+      correctTip: 'Respostas certas, e a sua parte das respostas dadas.',
+      details: 'Detalhes',
+      dropped: 'Largada antes da revelação',
+      elsewhere: 'Noutras mesas',
+      elsewhereCount: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: 'certas em {?} outra mesa',
+            other: 'certas em {?} outras mesas',
+            zero: 'certas em {?} outras mesas'
+          }
+        }
+      }),
+      elsewhereTip:
+        'O mesmo conteúdo nas outras mesas do período: respostas certas sobre as respostas.',
+      endedAt: 'Revelada às',
+      flags: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} sinalização',
+            other: '{?} sinalizações',
+            zero: '{?} sinalizações'
+          }
+        }
+      }),
+      gone: 'Esta ronda já não está no período.',
+      medianTip: 'O tempo mediano das respostas.',
+      noFlags: 'Nenhuma sinalização',
+      noLabel: 'Nada sorteado',
+      noStakes: 'Não guardadas nesta ronda',
+      picks: 'O que a mesa escolheu',
+      picksNote:
+        'A escolha de cada um nunca é guardada, só quantos escolheram cada opção.',
+      players: 'Jogadores',
+      playersTip: 'Lugares com que a ronda abriu.',
+      position: 'Ronda {n:number} de {count:number}, {time}',
+      stake: '{stake}: {count:number}',
+      stakeNames: {
+        cash: 'Cash',
+        duo: '2 opções',
+        square: '4 opções'
+      },
+      stakes: 'Apostas',
+      steps: 'Rondas desta mesa',
+      table: 'Mesa das {time}'
+    },
     rubrics: {
       cellTip:
         '{rubric}, {tier}: {share} de respostas certas ({answers:number} respostas em {rounds:number} rondas).',
@@ -283,6 +317,106 @@ const PORTUGUESE = defineDictionary({
           count: { one: '{?} ronda', other: '{?} rondas', zero: '{?} rondas' }
         }
       })
+    },
+    sessions: {
+      browsers: {
+        chrome: 'Chrome',
+        edge: 'Edge',
+        firefox: 'Firefox',
+        opera: 'Opera',
+        other: 'Outro navegador',
+        safari: 'Safari',
+        'samsung-internet': 'Samsung Internet'
+      },
+      consoles: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} aparelho',
+            other: '{?} aparelhos',
+            zero: '{?} aparelhos'
+          }
+        }
+      }),
+      consoleTip:
+        'Identificador anónimo sorteado pelo aparelho que abriu as mesas, guardado 13 meses no máximo.',
+      device: '{browser} · {system}',
+      empty: 'Nenhuma mesa jogada no período.',
+      emptyTables: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} mesa aberta sem ronda jogada, não listada.',
+            other: '{?} mesas abertas sem ronda jogada, não listadas.',
+            zero: '{?} mesas abertas sem ronda jogada, não listadas.'
+          }
+        }
+      }),
+      gameTip: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{game}: {?} ronda',
+            other: '{game}: {?} rondas',
+            zero: '{game}: {?} rondas'
+          }
+        }
+      }),
+      mine: 'O meu aparelho',
+      moreGames: '+{count:number}',
+      open: 'Abrir a mesa das {time}',
+      opened: 'Aberta',
+      rounds: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} ronda',
+            other: '{?} rondas',
+            zero: '{?} rondas'
+          }
+        }
+      }),
+      seats: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} jogador no máximo',
+            other: '{?} jogadores no máximo',
+            zero: '{?} jogadores no máximo'
+          }
+        }
+      }),
+      span: '{from} → {to}',
+      statement: {
+        games: 'Jogos',
+        gamesTip: 'Jogos jogados pelo menos uma vez.',
+        roundsTip: 'Rondas jogadas pelas mesas listadas.',
+        seats: 'Jogadores no máximo',
+        seatsTip: 'O máximo de lugares ocupados numa mesa.',
+        sessions: 'Sessões',
+        sessionsTip:
+          'As mesas de um mesmo aparelho jogadas com menos de uma hora de intervalo.',
+        tablesTip: 'Mesas fechadas no período com pelo menos uma ronda jogada.'
+      },
+      systems: {
+        android: 'Android',
+        chromeos: 'ChromeOS',
+        ios: 'iOS',
+        linux: 'Linux',
+        macos: 'macOS',
+        other: 'outro sistema',
+        tizen: 'Tizen',
+        webos: 'webOS',
+        windows: 'Windows'
+      },
+      tables: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} mesa',
+            other: '{?} mesas',
+            zero: '{?} mesas'
+          }
+        }
+      }),
+      title: 'Quem jogou, e quando',
+      unknown: 'Aparelho desconhecido',
+      unknownTip:
+        'Aberta antes de os aparelhos serem identificados, ou por um que recusa a medição de audiência.'
     },
     statement: {
       before: '{value} antes',
@@ -312,6 +446,55 @@ const PORTUGUESE = defineDictionary({
         label: 'Mesas',
         tip: 'Mesas fechadas no período, seja qual for a forma como acabaram.'
       }
+    },
+    table: {
+      answered: 'Responderam',
+      answeredCell: '{answers:number} / {players:number}',
+      answeredColumn: 'Responderam',
+      answeredTip: 'Respostas dadas sobre os lugares de cada ronda.',
+      byGame: 'Por jogo',
+      clock: 'Minuto a minuto',
+      closedAt: 'fechada às {time}',
+      content: 'Conteúdo',
+      correct: 'Certas',
+      doors: {
+        game: 'Aberta a partir de um jogo',
+        lineUp: 'Uma noite composta',
+        lobby: 'Aberta a partir do início',
+        readyMade: 'Uma noite pronta'
+      },
+      dropped: 'Largada',
+      droppedCount: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} largada',
+            other: '{?} largadas',
+            zero: '{?} largadas'
+          }
+        }
+      }),
+      fewer: 'Menos rondas',
+      median: 'Mediana',
+      mode: 'Modo',
+      more: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: 'Mais uma ronda',
+            other: 'Mais {?} rondas',
+            zero: 'Mais {?} rondas'
+          }
+        }
+      }),
+      noRounds: 'Nenhuma ronda jogada.',
+      noWall: 'Sem ecrã grande',
+      openRound: 'Abrir a ronda das {time}',
+      pause: 'pausa de {length}',
+      rounds: 'As rondas',
+      tail: 'Nenhuma ronda depois das {time}: a mesa ficou aberta até às {end}.',
+      time: 'Hora',
+      title: 'Mesa das {time}, {day}',
+      trail: 'Onde estás',
+      wall: 'Com ecrã grande'
     },
     tier: {
       easy: 'Fácil',
@@ -2139,6 +2322,8 @@ const PORTUGUESE = defineDictionary({
         'Se carregares em «Comunicar um problema» no menu, esse ecrã envia ao Mêlée o que lá escreveste, se escreveste alguma coisa, com o que sabe nesse momento: a cadeia de identificação completa do navegador, a aplicação em que foi aberto, o tamanho do ecrã, o seu zoom e as suas margens de segurança, o teu tema e o teu idioma, o endereço da página, o código da mesa, o seu jogo, a sua fase e a sua ronda, a mesa tal como esse ecrã a mostra — incluindo os nomes de quem lá está —, o estado da sua ligação e o que o ecrã passou nos últimos dois minutos: redimensionamentos, rotações, a abertura do teclado, que tipo de campo tinha o foco — nunca o que lá foi escrito — e os seus erros. O editor é avisado por um e-mail, recebido na sua caixa do Gmail (Google), que repete a tua nota, o papel do ecrã, o jogo, a fase, o navegador e o código da mesa — nunca um nome, nem a mesa tal como esse ecrã a mostra. Nada sai antes de carregares em Enviar, nenhum endereço IP é guardado com ele, e tudo é apagado ao fim de 30 dias, incluindo o e-mail.',
       challengeLines:
         'As frases de desafio que o anfitrião escreveu antecipadamente, e quais delas já foram jogadas.',
+      consoleId:
+        'Um identificador que este aparelho sorteia da primeira vez que abre uma mesa e envia com cada mesa que abre, salvo se recusaste a medição de audiência: o editor lê as mesas de um mesmo aparelho como uma só sessão. Nunca enviado para outro lado, e sorteado de novo ao fim de 13 meses.',
       device:
         'O Mêlée não usa cookies. O que memoriza fica no teu navegador, só para este site, até o apagares:',
       errorReports:
@@ -2169,7 +2354,7 @@ const PORTUGUESE = defineDictionary({
       recentTables:
         'As partidas das últimas mesas que conduziste, cada uma com o seu código, quando foi jogada e quantas rondas durou, para voltares a conduzir uma.',
       rounds:
-        'Por cada ronda jogada, o Mêlée guarda uma linha de números: o jogo, a rubrica, o nível e a língua, o identificador do que foi tirado e o seu enunciado tal como o Mêlée o escreveu — um tema, uma pergunta, o título e o artista de uma música —, o modo de resposta, quantos jogaram, responderam e acertaram, o tempo de resposta mediano, quantos escolheram cada opção e quantos ecrãs pediram para rever a pergunta. Por cada mesa, quando fecha: quanto durou, o maior número de jogadores, se um ecrã grande a mostrou, os seus jogos e número de rondas, como terminou, de onde foi aberta e se um programa controlava o navegador que a abriu. As duas estão ligadas por um identificador tirado ao acaso, nunca o código da mesa, e não contêm alcunha, nada do que respondeste ou escreveste, nem endereço IP. Servem para corrigir as perguntas e equilibrar os jogos, e são apagadas ao fim de 13 meses.',
+        'Por cada ronda jogada, o Mêlée guarda uma linha de números: o jogo, a rubrica, o nível e a língua, o identificador do que foi tirado e o seu enunciado tal como o Mêlée o escreveu — um tema, uma pergunta, o título e o artista de uma música —, o modo de resposta, quantos jogaram, responderam e acertaram, o tempo de resposta mediano, quantos escolheram cada opção, quantos escolheram cada aposta e quantos ecrãs pediram para rever a pergunta. Por cada mesa, quando fecha: quanto durou, o maior número de jogadores, se um ecrã grande a mostrou, os seus jogos e número de rondas, como terminou, de onde foi aberta, se um programa controlava o navegador que a abriu e, salvo se esse aparelho recusar a medição de audiência, o identificador que ele sorteou para si com o seu navegador e sistema, para que as mesas que um aparelho abre seguidas se leiam como uma só sessão. As duas estão ligadas por um identificador tirado ao acaso, nunca o código da mesa, e não contêm alcunha, nada do que respondeste ou escreveste, nem endereço IP. Servem para corrigir as perguntas e equilibrar os jogos, e são apagadas ao fim de 13 meses.',
       savedEvenings:
         'As partidas que guardaste com um nome, cada jogo com as suas definições, e o seu ritmo, para as voltares a conduzir.',
       seats:

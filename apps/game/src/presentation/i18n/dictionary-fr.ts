@@ -124,37 +124,25 @@ export const FR_DICTIONARY = defineDictionary({
           }
         }
       }),
-      tables: 'Tables'
+      sessions: 'Sessions'
     },
     ownDevice: {
       label: 'Cet appareil est le mien'
     },
     past: {
-      empty: 'Aucune table fermée sur la période.',
       ending: 'Fin',
       endings: {
         abandoned: 'Vidée',
         closed: 'Fermée',
         idle: 'Inactive'
       },
-      endingTip:
-        'Fermée : l’hôte a fermé la table. Vidée : plus aucun écran connecté. Inactive : des écrans restaient, mais rien n’a bougé pendant une heure.',
-      fewer: 'Moins de tables',
       games: 'Jeux',
       length: 'Durée',
       lengthTip: 'De l’ouverture de la table à sa fermeture.',
-      more: defineTranslation('{count:plural}', {
-        plural: {
-          count: { one: 'Une table de plus', other: '{?} tables de plus' }
-        }
-      }),
       rounds: 'Manches',
       seats: 'Places',
       seatsTip: 'Places occupées au plus fort de la table.',
-      title: 'Tables passées',
       wall: 'Grand écran',
-      wallTip: 'Un grand écran a été appairé à la table au moins une fois.',
-      when: 'Fermée le',
       yes: 'Oui'
     },
     period: {
@@ -224,6 +212,54 @@ export const FR_DICTIONARY = defineDictionary({
         }
       })
     },
+    round: {
+      answeredTip: 'Places qui ont donné une réponse avant la révélation.',
+      choice: 'Proposition {n:number}',
+      contentId: 'Contenu',
+      correctTip: 'Bonnes réponses, et leur part des réponses données.',
+      details: 'Détails',
+      dropped: 'Lâchée avant la révélation',
+      elsewhere: 'Ailleurs',
+      elsewhereCount: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: 'justes sur {?} autre table',
+            other: 'justes sur {?} autres tables'
+          }
+        }
+      }),
+      elsewhereTip:
+        'Le même contenu aux autres tables de la période : bonnes réponses sur les réponses.',
+      endedAt: 'Révélée à',
+      flags: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} signalement',
+            other: '{?} signalements'
+          }
+        }
+      }),
+      gone: 'Cette manche n’est plus dans la période.',
+      medianTip: 'Le temps médian des réponses.',
+      noFlags: 'Aucun signalement',
+      noLabel: 'Rien de tiré',
+      noStakes: 'Pas gardées pour cette manche',
+      picks: 'Ce que la table a choisi',
+      picksNote:
+        'Le choix de chacun n’est jamais gardé, seulement combien sur chaque proposition.',
+      players: 'Joueurs',
+      playersTip: 'Places sur lesquelles la manche s’est ouverte.',
+      position: 'Manche {n:number} sur {count:number}, {time}',
+      stake: '{stake}\u00a0: {count:number}',
+      stakeNames: {
+        cash: 'Cash',
+        duo: '2 propositions',
+        square: '4 propositions'
+      },
+      stakes: 'Mises',
+      steps: 'Manches de cette table',
+      table: 'Table de {time}'
+    },
     rubrics: {
       cellTip:
         '{rubric}, {tier} : {share} de bonnes réponses ({answers:number} réponses sur {rounds:number} manches).',
@@ -246,6 +282,101 @@ export const FR_DICTIONARY = defineDictionary({
       rounds: defineTranslation('{count:plural}', {
         plural: { count: { one: '{?} manche', other: '{?} manches' } }
       })
+    },
+    sessions: {
+      browsers: {
+        chrome: 'Chrome',
+        edge: 'Edge',
+        firefox: 'Firefox',
+        opera: 'Opera',
+        other: 'Autre navigateur',
+        safari: 'Safari',
+        'samsung-internet': 'Samsung Internet'
+      },
+      consoles: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} appareil',
+            other: '{?} appareils'
+          }
+        }
+      }),
+      consoleTip:
+        'Identifiant anonyme tiré par l’appareil qui a ouvert les tables, gardé 13 mois au plus.',
+      device: '{browser} · {system}',
+      empty: 'Aucune table jouée sur la période.',
+      emptyTables: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} table ouverte sans manche jouée, pas listée.',
+            other: '{?} tables ouvertes sans manche jouée, pas listées.'
+          }
+        }
+      }),
+      gameTip: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{game}\u00a0: {?} manche',
+            other: '{game}\u00a0: {?} manches'
+          }
+        }
+      }),
+      mine: 'Mon appareil',
+      moreGames: '+{count:number}',
+      open: 'Ouvrir la table de {time}',
+      opened: 'Ouverte',
+      rounds: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} manche',
+            other: '{?} manches'
+          }
+        }
+      }),
+      seats: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} joueur au plus',
+            other: '{?} joueurs au plus'
+          }
+        }
+      }),
+      span: '{from} → {to}',
+      statement: {
+        games: 'Jeux',
+        gamesTip: 'Jeux joués au moins une fois.',
+        roundsTip: 'Manches jouées par les tables listées.',
+        seats: 'Joueurs au plus',
+        seatsTip: 'Le plus de places tenues par une table.',
+        sessions: 'Sessions',
+        sessionsTip:
+          'Les tables d’un même appareil jouées à moins d’une heure d’écart.',
+        tablesTip:
+          'Tables fermées sur la période avec au moins une manche jouée.'
+      },
+      systems: {
+        android: 'Android',
+        chromeos: 'ChromeOS',
+        ios: 'iOS',
+        linux: 'Linux',
+        macos: 'macOS',
+        other: 'autre système',
+        tizen: 'Tizen',
+        webos: 'webOS',
+        windows: 'Windows'
+      },
+      tables: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} table',
+            other: '{?} tables'
+          }
+        }
+      }),
+      title: 'Qui a joué, et quand',
+      unknown: 'Appareil inconnu',
+      unknownTip:
+        'Ouverte avant que les appareils soient nommés, ou par un appareil qui refuse la mesure d’audience.'
     },
     statement: {
       before: '{value} avant',
@@ -275,6 +406,53 @@ export const FR_DICTIONARY = defineDictionary({
         label: 'Tables',
         tip: 'Tables fermées sur la période, quelle que soit la façon dont elles ont fini.'
       }
+    },
+    table: {
+      answered: 'Ont répondu',
+      answeredCell: '{answers:number} / {players:number}',
+      answeredColumn: 'Répondu',
+      answeredTip: 'Réponses données sur les places de chaque manche.',
+      byGame: 'Par jeu',
+      clock: 'Minute par minute',
+      closedAt: 'fermée à {time}',
+      content: 'Contenu',
+      correct: 'Justes',
+      doors: {
+        game: 'Ouverte depuis un jeu',
+        lineUp: 'Une soirée composée',
+        lobby: 'Ouverte depuis l’accueil',
+        readyMade: 'Une soirée toute prête'
+      },
+      dropped: 'Lâchée',
+      droppedCount: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} lâchée',
+            other: '{?} lâchées'
+          }
+        }
+      }),
+      fewer: 'Moins de manches',
+      median: 'Médiane',
+      mode: 'Mode',
+      more: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: 'Une manche de plus',
+            other: '{?} manches de plus'
+          }
+        }
+      }),
+      noRounds: 'Aucune manche jouée.',
+      noWall: 'Sans grand écran',
+      openRound: 'Ouvrir la manche de {time}',
+      pause: 'pause {length}',
+      rounds: 'Les manches',
+      tail: 'Plus aucune manche après {time}\u00a0: la table est restée ouverte jusqu’à {end}.',
+      time: 'Heure',
+      title: 'Table de {time}, {day}',
+      trail: 'Où tu es',
+      wall: 'Avec grand écran'
     },
     tier: {
       easy: 'Facile',
@@ -1914,6 +2092,8 @@ export const FR_DICTIONARY = defineDictionary({
         'Si tu appuies sur « Signaler un problème » dans le menu, cet écran envoie à Mêlée ce que tu y as tapé, s’il y a quelque chose, avec ce qu’il sait à ce moment-là : la chaîne d’identification complète du navigateur, l’appli dans laquelle il a été ouvert, la taille de l’écran, son zoom et ses marges de sécurité, ton thème et ta langue, l’adresse de la page, le code de la table, son jeu, sa phase et sa manche, la table telle que cet écran l’affiche — pseudos compris —, l’état de sa connexion, et ce que l’écran a traversé ces deux dernières minutes : redimensionnements, rotations, ouverture du clavier, le type de champ qui avait le focus — jamais ce qui y a été tapé — et ses erreurs. L’éditeur en est prévenu par un mail, reçu sur sa messagerie Gmail (Google), qui reprend ta note, le rôle de l’écran, le jeu, la phase, le navigateur et le code de la table — jamais un pseudo ni la table telle que l’écran l’affiche. Rien ne part avant que tu appuies sur Envoyer, aucune adresse IP n’est gardée avec, et tout est supprimé au bout de 30 jours, le mail compris.',
       challengeLines:
         'Les défis que l’hôte a écrits à l’avance, et lesquels ont déjà été joués.',
+      consoleId:
+        'Un identifiant que cet appareil tire la première fois qu’il ouvre une table et envoie avec chaque table qu’il ouvre, sauf si tu as refusé la mesure d’audience : l’éditeur lit les tables d’un même appareil comme une seule session. Envoyé nulle part ailleurs, et tiré à nouveau au bout de 13 mois.',
       device:
         'Mêlée ne dépose aucun cookie. Ce qu’elle retient reste dans ton navigateur, pour ce site seulement, jusqu’à ce que tu l’effaces :',
       errorReports:
@@ -1944,7 +2124,7 @@ export const FR_DICTIONARY = defineDictionary({
       recentTables:
         'Les parties des dernières tables que tu as tenues, avec le code de chacune, quand elle a été jouée et combien de manches elle a duré, pour en relancer une.',
       rounds:
-        'Pour chaque manche jouée, Mêlée garde une ligne de chiffres : le jeu, sa rubrique, son niveau et sa langue, l’identifiant de ce qui a été tiré et son intitulé tel que Mêlée l’a écrit — un thème, une question, le titre et l’artiste d’un morceau —, le mode de réponse, combien ont joué, répondu et trouvé, le temps de réponse médian, combien ont choisi chaque proposition et combien d’écrans ont demandé à revoir la question. Pour chaque table, à sa fermeture : sa durée, le plus grand nombre de joueurs, si un grand écran l’a affichée, ses jeux et son nombre de manches, comment elle s’est terminée, d’où elle a été ouverte et si un programme pilotait le navigateur qui l’a ouverte. Les deux sont reliées par un identifiant tiré au hasard, jamais le code de la table, et ne contiennent ni pseudo, ni rien de ce que tu as répondu ou tapé, ni adresse IP. Elles servent à corriger les questions et à équilibrer les jeux, et sont supprimées au bout de 13 mois.',
+        'Pour chaque manche jouée, Mêlée garde une ligne de chiffres : le jeu, sa rubrique, son niveau et sa langue, l’identifiant de ce qui a été tiré et son intitulé tel que Mêlée l’a écrit — un thème, une question, le titre et l’artiste d’un morceau —, le mode de réponse, combien ont joué, répondu et trouvé, le temps de réponse médian, combien ont choisi chaque proposition, combien ont pris chaque mise et combien d’écrans ont demandé à revoir la question. Pour chaque table, à sa fermeture : sa durée, le plus grand nombre de joueurs, si un grand écran l’a affichée, ses jeux et son nombre de manches, comment elle s’est terminée, d’où elle a été ouverte, si un programme pilotait le navigateur qui l’a ouverte et, sauf si cet appareil refuse la mesure d’audience, l’identifiant qu’il a tiré pour lui-même avec son navigateur et son système, pour que les tables qu’un appareil ouvre à la suite se lisent comme une seule session. Les deux sont reliées par un identifiant tiré au hasard, jamais le code de la table, et ne contiennent ni pseudo, ni rien de ce que tu as répondu ou tapé, ni adresse IP. Elles servent à corriger les questions et à équilibrer les jeux, et sont supprimées au bout de 13 mois.',
       savedEvenings:
         'Les parties que tu as enregistrées sous un nom, chaque jeu avec ses réglages, et leur déroulé, pour les relancer.',
       seats:

@@ -5,13 +5,12 @@ import {
   type AdminStatsResponse,
   RUBRIC_CELL_MIN_ROUNDS
 } from '@melee/protocol/admin'
-import { questionCategorySchema } from '@melee/protocol/question'
 
 import { Select } from '@/presentation/components/select'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
-import { questionCategoryKey } from '@/presentation/i18n/translation'
 
 import { type AdminFormat, useAdminFormat } from './admin-format'
+import { useRubricName, useTierName } from './admin-names'
 import { StatTip } from './stat-tip'
 
 /** Under this share of its questions left, a bank is drawn as running out. */
@@ -22,35 +21,6 @@ const PICKED_QUESTIONS = 6
 const TIERS = ['easy', 'medium', 'hard', null] as const
 
 type Question = AdminStatsResponse['byQuestion'][number]
-
-const useRubricName = () => {
-  const translate = useTranslate()
-
-  return ({
-    game,
-    rubric
-  }: {
-    game: string
-    rubric: string | null
-  }): string => {
-    const category = questionCategorySchema.safeParse(rubric)
-
-    if (game === 'quiz' && category.success) {
-      return translate(questionCategoryKey(category.data))
-    }
-
-    return rubric ?? '—'
-  }
-}
-
-const useTierName = () => {
-  const translate = useTranslate()
-
-  return (tier: string | null): string =>
-    tier === 'easy' || tier === 'medium' || tier === 'hard'
-      ? translate(`admin.tier.${tier}`)
-      : translate('admin.tier.none')
-}
 
 const questionText = (format: AdminFormat, question: Question): string =>
   question.label === null

@@ -33,6 +33,42 @@ import {
  * contract?" is worth more than the handful of lines `hc<AppType>` would save,
  * and it keeps `apps/game` from depending on `apps/server`.
  */
+export const reportBrowsers = [
+  'chrome',
+  'edge',
+  'firefox',
+  'safari',
+  'samsung-internet',
+  'opera',
+  'other'
+] as const
+
+export const reportSystems = [
+  'windows',
+  'macos',
+  'ios',
+  'android',
+  'linux',
+  'chromeos',
+  'tizen',
+  'webos',
+  'other'
+] as const
+
+/**
+ * The device a table was opened from, as `/admin` groups its tables into
+ * sessions: an id the device drew for itself and keeps at most thirteen months,
+ * never the address, with the browser and the system read off its user agent.
+ * `null` from a device that refused audience measurement.
+ */
+export const tableConsoleSchema = z.strictObject({
+  browser: z.enum(reportBrowsers),
+  id: z.string().regex(/^[\w-]{12}$/),
+  system: z.enum(reportSystems)
+})
+
+export type TableConsole = z.infer<typeof tableConsoleSchema>
+
 /**
  * The room comes first and the games second: a code goes up, the players
  * arrive, and the table decides while they do. So `games` may be **empty** —
@@ -65,6 +101,8 @@ export const createRoomRequestSchema = z.object({
       message: 'A game is ticked once'
     })
     .default([]),
+  /** The device that opened it, for `/admin`'s sessions — see `tableConsoleSchema`. */
+  console: tableConsoleSchema.nullable().default(null),
   /** The browser that opened the table is driven by a program (`navigator.webdriver`). */
   isDriven: z.boolean().default(false),
   /** The device says it is the owner's (`/admin`), so its tables stay out of the statistics. */
@@ -288,28 +326,6 @@ export const clientReportKinds = [
 export const serverReportKinds = ['server-error', 'clip-reported'] as const
 
 export const clientReportKindSchema = z.enum(clientReportKinds)
-
-export const reportBrowsers = [
-  'chrome',
-  'edge',
-  'firefox',
-  'safari',
-  'samsung-internet',
-  'opera',
-  'other'
-] as const
-
-export const reportSystems = [
-  'windows',
-  'macos',
-  'ios',
-  'android',
-  'linux',
-  'chromeos',
-  'tizen',
-  'webos',
-  'other'
-] as const
 
 /**
  * What the last press arming the clip met short of playing: the rejection's

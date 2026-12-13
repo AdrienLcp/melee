@@ -4,6 +4,7 @@ import { useId } from 'react'
 import { homePathFor } from '@/infrastructure/router/navigation'
 import { ADMIN_KEY_KEY } from '@/infrastructure/storage/admin-key-storage'
 import { ANALYTICS_OPT_OUT_KEY } from '@/infrastructure/storage/analytics-opt-out-storage'
+import { CONSOLE_ID_KEY } from '@/infrastructure/storage/console-id-storage'
 import { OWN_DEVICE_KEY } from '@/infrastructure/storage/own-device-storage'
 import { OWN_LINES_KEYS } from '@/infrastructure/storage/own-lines-storage'
 import {
@@ -68,6 +69,7 @@ const LOCAL_KEYS: StoredKey[] = [
   { key: SAVED_EVENINGS_KEY, what: 'legal.storage.savedEvenings' },
   { key: RECENT_TABLES_KEY, what: 'legal.storage.recentTables' },
   { key: RECENT_CONTENT_KEY, what: 'legal.storage.recentContent' },
+  { key: CONSOLE_ID_KEY, what: 'legal.storage.consoleId' },
   { key: OWN_LINE_UPS_HEIGHT_KEY, what: 'legal.storage.ownLineUpsHeight' },
   { key: OWN_LINES_KEYS.challenge, what: 'legal.storage.challengeLines' },
   { key: OWN_LINES_KEYS.mostlikely, what: 'legal.storage.mostlikelyLines' },

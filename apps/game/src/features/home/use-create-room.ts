@@ -1,15 +1,23 @@
 import { useState } from 'react'
 
 import type { OpenableGame } from '@melee/protocol/game'
-import type { TableDoor } from '@melee/protocol/http'
+import type { TableConsole, TableDoor } from '@melee/protocol/http'
 
+import { browserIdentityOf } from '@/helpers/browser-identity'
 import { createRoom } from '@/infrastructure/api/melee-api'
-import { isDrivenByProgram } from '@/infrastructure/browser'
+import {
+  describeScreen,
+  isDrivenByProgram,
+  sendsGlobalPrivacyControl
+} from '@/infrastructure/browser'
+import { nowMs } from '@/infrastructure/clock'
 import {
   type HostArrival,
   hostPathFor,
   usePageNavigation
 } from '@/infrastructure/router/navigation'
+import { readAnalyticsOptOut } from '@/infrastructure/storage/analytics-opt-out-storage'
+import { readConsoleId } from '@/infrastructure/storage/console-id-storage'
 import { readOwnDevice } from '@/infrastructure/storage/own-device-storage'
 import { readRecentContent } from '@/infrastructure/storage/recent-content-storage'
 import { writeHostToken } from '@/infrastructure/storage/session-storage'
@@ -23,6 +31,29 @@ const isOwnDevice = (): boolean => {
   const own = readOwnDevice()
 
   return own.status === 'success' && own.data
+}
+
+/** The device opening the table, for `/admin`'s sessions, unless it refused audience measurement. */
+const consoleOf = (): TableConsole | null => {
+  const optOut = readAnalyticsOptOut()
+
+  if (
+    sendsGlobalPrivacyControl() ||
+    optOut.status === 'failure' ||
+    optOut.data
+  ) {
+    return null
+  }
+
+  const id = readConsoleId({ now: nowMs() })
+
+  if (id === null) {
+    return null
+  }
+
+  const { name, system } = browserIdentityOf(describeScreen().userAgent)
+
+  return { browser: name, id, system }
 }
 
 /** What the new-table page opens, read off the link it was reached by. */
@@ -56,6 +87,7 @@ export const useCreateRoom = () => {
     setOpening({ status: 'opening' })
 
     const created = await createRoom({
+      console: consoleOf(),
       door,
       games,
       isDriven: isDrivenByProgram(),

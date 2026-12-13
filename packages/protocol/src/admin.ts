@@ -112,9 +112,6 @@ export const QUESTION_STATS_MIN_ROUNDS = 15
 /** Below this many rounds a rubric × level cell is drawn hatched, its rate not yet worth reading. */
 export const RUBRIC_CELL_MIN_ROUNDS = 5
 
-/** How many closed tables the statistics list one by one. */
-export const RECENT_TABLES_LISTED = 50
-
 /**
  * The window the statistics cover. The rows of the owner's own tables, and of
  * a browser a program drove, are left out unless `withOwn` says otherwise.
@@ -200,19 +197,6 @@ export const adminStatsResponseSchema = z.object({
   from: z.number().int(),
   /** How many rows the window holds that `withOwn: false` leaves out. */
   hidden: z.object({ rounds: count, tables: count }),
-  /** The latest tables closed in the window, newest first, never with their code. */
-  recentTables: z.array(
-    z.object({
-      closedAt: z.number().int(),
-      door: z.string().nullable(),
-      ending: z.string(),
-      games: z.array(z.string()),
-      hadWall: z.boolean(),
-      minutes: z.number().nonnegative(),
-      peakSeats: count,
-      rounds: count
-    })
-  ),
   tables: z.object({
     byDoor: z.array(z.object({ door: z.string().nullable(), tables: count })),
     byEnding: z.array(z.object({ ending: z.string(), tables: count })),
@@ -230,6 +214,61 @@ export const adminStatsResponseSchema = z.object({
   withOwn: z.boolean()
 })
 
+/** The tables `/admin` lists, the same window and filter as the statistics. */
+export const adminTablesQuerySchema = adminStatsQuerySchema
+
+const stakeCountsSchema = z.object({ cash: count, duo: count, square: count })
+
+/** One round as the ledger kept it: counts and the bank's own words, never a name or an answer. */
+export const adminTableRoundSchema = z.object({
+  answers: count,
+  /** Picks per candidate in the order the round showed them, and which was right; `null` outside a pick. */
+  choiceCounts: z.object({ correct: count, counts: z.array(count) }).nullable(),
+  contentId: z.string().nullable(),
+  correct: count,
+  endedAt: z.number().int(),
+  flags: count,
+  game: z.string(),
+  isDropped: z.boolean(),
+  label: z.string().nullable(),
+  language: z.string().nullable(),
+  level: z.string().nullable(),
+  medianMs: z.number().int().nonnegative().nullable(),
+  mode: z.string(),
+  players: count,
+  roundId: z.string(),
+  rubric: z.string().nullable(),
+  /** How many seats took each help in a staked round; `null` in any other, and in one kept before the column. */
+  stakeCounts: stakeCountsSchema.nullable(),
+  tier: z.string().nullable()
+})
+
+/** A closed table and every round it kept, never with its code. */
+export const adminTableSchema = z.object({
+  closedAt: z.number().int(),
+  /** The device that opened it; `null` when it refused audience measurement, or opened it before the column. */
+  console: z
+    .object({ browser: z.string(), id: z.string(), system: z.string() })
+    .nullable(),
+  door: z.string().nullable(),
+  ending: z.string(),
+  games: z.array(z.string()),
+  hadWall: z.boolean(),
+  isOwn: z.boolean(),
+  openedAt: z.number().int(),
+  peakSeats: count,
+  /** Oldest first. */
+  rounds: z.array(adminTableRoundSchema),
+  tableId: z.string()
+})
+
+export const adminTablesResponseSchema = z.object({
+  from: z.number().int(),
+  /** Newest first. */
+  tables: z.array(adminTableSchema),
+  to: z.number().int()
+})
+
 export type AdminLiveRoom = z.infer<typeof adminLiveRoomSchema>
 export type AdminLiveRoomsResponse = z.infer<
   typeof adminLiveRoomsResponseSchema
@@ -242,3 +281,8 @@ export type AdminReportResponse = z.infer<typeof adminReportResponseSchema>
 export type AdminStatsQuery = z.infer<typeof adminStatsQuerySchema>
 export type AdminStatsQueryInput = z.input<typeof adminStatsQuerySchema>
 export type AdminStatsResponse = z.infer<typeof adminStatsResponseSchema>
+export type AdminTableRound = z.infer<typeof adminTableRoundSchema>
+export type AdminTable = z.infer<typeof adminTableSchema>
+export type AdminTablesQuery = z.infer<typeof adminTablesQuerySchema>
+export type AdminTablesQueryInput = z.input<typeof adminTablesQuerySchema>
+export type AdminTablesResponse = z.infer<typeof adminTablesResponseSchema>

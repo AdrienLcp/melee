@@ -1,7 +1,9 @@
 import type React from 'react'
 import { useState } from 'react'
 import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'react-aria-components'
+import { flushSync } from 'react-dom'
 
+import { replaceScreen } from '@/infrastructure/browser'
 import {
   FaultIcon,
   ReviewIcon,
@@ -20,10 +22,12 @@ import { type AdminView, isAdminView } from './admin-views'
 import { ContentsView } from './contents-view'
 import { LiveRoomsView } from './live-rooms-view'
 import { OwnDeviceSwitch } from './own-device-switch'
-import { PastTables } from './past-tables'
 import { ReportsView } from './reports-view'
+import { RoundSheet } from './round-sheet'
+import { SessionsView } from './sessions-view'
 import { StatTip } from './stat-tip'
 import { type SearchEntry, StatsSearch } from './stats-search'
+import { TableSheet } from './table-sheet'
 import { Unreachable } from './unreachable'
 import {
   DAY_MS,
@@ -31,21 +35,26 @@ import {
   type StatsPeriod,
   useAdminStats
 } from './use-admin-stats'
+import { useAdminTables } from './use-admin-tables'
 import { useRecentReports } from './use-recent-reports'
 
 import './admin-console.sass'
+
+/** The table the sessions opened, and the round that table opened, if any. */
+type Opened = { roundId: string | null; tableId: string }
 
 const VIEW_ICONS = {
   activity: StatsIcon,
   contents: ReviewIcon,
   reports: FaultIcon,
-  tables: TableIcon
+  sessions: TableIcon
 } as const satisfies Record<AdminView, React.FC>
 
 /**
  * The back office once its key is accepted: a band down the side naming the
  * four views, the search and the period over them, and every figure set
- * against the period before it.
+ * against the period before it. The sessions open on a table, and a table on
+ * one of its rounds, inside their own view.
  */
 export const AdminConsole: React.FC<{
   /** The key the server accepted. */
@@ -55,11 +64,24 @@ export const AdminConsole: React.FC<{
 }> = ({ adminKey, onRefused }) => {
   const translate = useTranslate()
   const format = useAdminFormat()
-  const [view, setView] = useState<AdminView>('activity')
+  const [view, setView] = useState<AdminView>('sessions')
+  const [opened, setOpened] = useState<Opened | null>(null)
   const [period, setPeriod] = useState<StatsPeriod>('week')
   const [withOwn, setWithOwn] = useState(false)
   const stats = useAdminStats({ adminKey, onRefused, period, withOwn })
+  const tables = useAdminTables({ adminKey, onRefused, period, withOwn })
   const recent = useRecentReports({ adminKey })
+  const open = (next: Opened | null) => {
+    replaceScreen(() => {
+      flushSync(() => {
+        setOpened(next)
+      })
+    })
+  }
+  const openedTable =
+    opened === null
+      ? undefined
+      : tables.tables?.tables.find(({ tableId }) => tableId === opened.tableId)
   const current = stats.reading?.current ?? null
   const reportCount = recent?.reports.length ?? 0
 
@@ -119,7 +141,7 @@ export const AdminConsole: React.FC<{
           aria-label={translate('admin.nav.label')}
           className='admin-tabs'
         >
-          {(['activity', 'contents', 'tables', 'reports'] as const).map(
+          {(['sessions', 'activity', 'contents', 'reports'] as const).map(
             (id) => {
               const Icon = VIEW_ICONS[id]
 
@@ -205,6 +227,59 @@ export const AdminConsole: React.FC<{
           )}
         </div>
         <TabPanels className='admin-panels'>
+          <TabPanel className='admin-panel' id='sessions'>
+            {opened === null || openedTable === undefined ? (
+              <>
+                <section className='admin-sheet'>
+                  <header className='sheet-head'>
+                    <h2>{translate('admin.live.title')}</h2>
+                  </header>
+                  <LiveRoomsView adminKey={adminKey} onRefused={onRefused} />
+                </section>
+                {tables.tables === null ? (
+                  tables.status === 'unreachable' ? (
+                    <Unreachable />
+                  ) : (
+                    <AdminSheetSkeleton
+                      label={translate('admin.nav.sessions')}
+                    />
+                  )
+                ) : (
+                  <SessionsView
+                    onOpenTable={(tableId) => {
+                      open({ roundId: null, tableId })
+                    }}
+                    tables={tables.tables}
+                  />
+                )}
+              </>
+            ) : opened.roundId === null ? (
+              <TableSheet
+                onBack={() => {
+                  open(null)
+                }}
+                onOpenRound={(roundId) => {
+                  open({ roundId, tableId: openedTable.tableId })
+                }}
+                table={openedTable}
+              />
+            ) : (
+              <RoundSheet
+                onBack={() => {
+                  open({ roundId: null, tableId: openedTable.tableId })
+                }}
+                onBackToSessions={() => {
+                  open(null)
+                }}
+                onOpenRound={(roundId) => {
+                  open({ roundId, tableId: openedTable.tableId })
+                }}
+                roundId={opened.roundId}
+                table={openedTable}
+                tables={tables.tables?.tables ?? []}
+              />
+            )}
+          </TabPanel>
           <TabPanel className='admin-panel' id='activity'>
             {statsOr(() =>
               stats.reading === null ? null : (
@@ -215,17 +290,6 @@ export const AdminConsole: React.FC<{
           <TabPanel className='admin-panel' id='contents'>
             {statsOr(() =>
               current === null ? null : <ContentsView stats={current} />
-            )}
-          </TabPanel>
-          <TabPanel className='admin-panel' id='tables'>
-            <section className='admin-sheet'>
-              <header className='sheet-head'>
-                <h2>{translate('admin.live.title')}</h2>
-              </header>
-              <LiveRoomsView adminKey={adminKey} onRefused={onRefused} />
-            </section>
-            {statsOr(() =>
-              current === null ? null : <PastTables stats={current} />
             )}
           </TabPanel>
           <TabPanel className='admin-panel' id='reports'>

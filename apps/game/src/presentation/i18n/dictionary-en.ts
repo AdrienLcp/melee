@@ -131,35 +131,25 @@ export const EN_DICTIONARY = defineDictionary({
           }
         }
       }),
-      tables: 'Tables'
+      sessions: 'Sessions'
     },
     ownDevice: {
       label: 'This device is mine'
     },
     past: {
-      empty: 'No table closed in the period.',
       ending: 'End',
       endings: {
         abandoned: 'Emptied',
         closed: 'Closed',
         idle: 'Idle'
       },
-      endingTip:
-        'Closed: the host closed the table. Emptied: no screen was connected any more. Idle: screens remained, but nothing moved for an hour.',
-      fewer: 'Fewer tables',
       games: 'Games',
       length: 'Length',
       lengthTip: 'From the table opening to its closing.',
-      more: defineTranslation('{count:plural}', {
-        plural: { count: { one: 'One more table', other: '{?} more tables' } }
-      }),
       rounds: 'Rounds',
       seats: 'Seats',
       seatsTip: 'Seats taken at the table’s peak.',
-      title: 'Past tables',
       wall: 'Big screen',
-      wallTip: 'A big screen was paired to the table at least once.',
-      when: 'Closed',
       yes: 'Yes'
     },
     period: {
@@ -227,6 +217,54 @@ export const EN_DICTIONARY = defineDictionary({
         plural: { count: { one: '{?} big screen', other: '{?} big screens' } }
       })
     },
+    round: {
+      answeredTip: 'Seats that gave an answer before the reveal.',
+      choice: 'Option {n:number}',
+      contentId: 'Content',
+      correctTip: 'Right answers, and their share of the answers given.',
+      details: 'Details',
+      dropped: 'Dropped before the reveal',
+      elsewhere: 'Elsewhere',
+      elsewhereCount: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: 'right at {?} other table',
+            other: 'right at {?} other tables'
+          }
+        }
+      }),
+      elsewhereTip:
+        'The same content at the other tables of the period: right answers against answers.',
+      endedAt: 'Revealed at',
+      flags: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} flag',
+            other: '{?} flags'
+          }
+        }
+      }),
+      gone: 'This round is no longer in the period.',
+      medianTip: 'The median time the answers took.',
+      noFlags: 'No flag',
+      noLabel: 'Nothing dealt',
+      noStakes: 'Not kept for this round',
+      picks: 'What the table picked',
+      picksNote:
+        'Who picked what is never kept, only how many picked each option.',
+      players: 'Players',
+      playersTip: 'Seats the round opened on.',
+      position: 'Round {n:number} of {count:number}, {time}',
+      stake: '{stake}: {count:number}',
+      stakeNames: {
+        cash: 'Cash',
+        duo: '2 options',
+        square: '4 options'
+      },
+      stakes: 'Stakes',
+      steps: 'Rounds of this table',
+      table: 'Table of {time}'
+    },
     rubrics: {
       cellTip:
         '{rubric}, {tier}: {share} right answers ({answers:number} answers over {rounds:number} rounds).',
@@ -249,6 +287,99 @@ export const EN_DICTIONARY = defineDictionary({
       rounds: defineTranslation('{count:plural}', {
         plural: { count: { one: '{?} round', other: '{?} rounds' } }
       })
+    },
+    sessions: {
+      browsers: {
+        chrome: 'Chrome',
+        edge: 'Edge',
+        firefox: 'Firefox',
+        opera: 'Opera',
+        other: 'Another browser',
+        safari: 'Safari',
+        'samsung-internet': 'Samsung Internet'
+      },
+      consoles: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} device',
+            other: '{?} devices'
+          }
+        }
+      }),
+      consoleTip:
+        'An anonymous id the device that opened the tables drew for itself, kept 13 months at most.',
+      device: '{browser} · {system}',
+      empty: 'No table played in the period.',
+      emptyTables: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} table opened with no round played, not listed.',
+            other: '{?} tables opened with no round played, not listed.'
+          }
+        }
+      }),
+      gameTip: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{game}: {?} round',
+            other: '{game}: {?} rounds'
+          }
+        }
+      }),
+      mine: 'My device',
+      moreGames: '+{count:number}',
+      open: 'Open the table of {time}',
+      opened: 'Opened',
+      rounds: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} round',
+            other: '{?} rounds'
+          }
+        }
+      }),
+      seats: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} player at most',
+            other: '{?} players at most'
+          }
+        }
+      }),
+      span: '{from} → {to}',
+      statement: {
+        games: 'Games',
+        gamesTip: 'Games played at least once.',
+        roundsTip: 'Rounds the listed tables played.',
+        seats: 'Players at most',
+        seatsTip: 'The most seats one table held.',
+        sessions: 'Sessions',
+        sessionsTip: 'One device’s tables played less than an hour apart.',
+        tablesTip: 'Tables closed in the period with at least one round played.'
+      },
+      systems: {
+        android: 'Android',
+        chromeos: 'ChromeOS',
+        ios: 'iOS',
+        linux: 'Linux',
+        macos: 'macOS',
+        other: 'another system',
+        tizen: 'Tizen',
+        webos: 'webOS',
+        windows: 'Windows'
+      },
+      tables: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} table',
+            other: '{?} tables'
+          }
+        }
+      }),
+      title: 'Who played, and when',
+      unknown: 'Unknown device',
+      unknownTip:
+        'Opened before devices were named, or by one that refuses audience measurement.'
     },
     statement: {
       before: '{value} before',
@@ -278,6 +409,53 @@ export const EN_DICTIONARY = defineDictionary({
         label: 'Tables',
         tip: 'Tables closed in the period, however they ended.'
       }
+    },
+    table: {
+      answered: 'Answered',
+      answeredCell: '{answers:number} / {players:number}',
+      answeredColumn: 'Answered',
+      answeredTip: 'Answers given against the seats each round opened on.',
+      byGame: 'By game',
+      clock: 'Minute by minute',
+      closedAt: 'closed at {time}',
+      content: 'Content',
+      correct: 'Right',
+      doors: {
+        game: 'Opened from a game',
+        lineUp: 'A line-up',
+        lobby: 'Opened from home',
+        readyMade: 'A ready-made evening'
+      },
+      dropped: 'Dropped',
+      droppedCount: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} dropped',
+            other: '{?} dropped'
+          }
+        }
+      }),
+      fewer: 'Fewer rounds',
+      median: 'Median',
+      mode: 'Mode',
+      more: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: 'One more round',
+            other: '{?} more rounds'
+          }
+        }
+      }),
+      noRounds: 'No round played.',
+      noWall: 'No big screen',
+      openRound: 'Open the round of {time}',
+      pause: '{length} break',
+      rounds: 'Rounds',
+      tail: 'No round after {time}: the table stayed open until {end}.',
+      time: 'Time',
+      title: 'Table of {time}, {day}',
+      trail: 'Where you are',
+      wall: 'With a big screen'
     },
     tier: {
       easy: 'Easy',
@@ -1999,6 +2177,8 @@ export const EN_DICTIONARY = defineDictionary({
         'If you press “Report a problem” in the menu, that screen sends Mêlée what you typed there, if anything, with what it knows at that moment: the browser’s full identification string, the app it was opened in, the screen’s size, zoom and safe margins, your theme and language, the page’s address, the table’s code, game, phase and round, the table as that screen shows it — the nicknames at it included —, the state of its connection, and what the screen went through in the last two minutes: resizes, rotations, the keyboard opening, which kind of field had the focus — never what was typed in it — and its errors. The publisher is told by an email, received in their Gmail inbox (Google), that repeats your note, the screen’s role, the game, the phase, the browser and the table’s code — never a nickname, nor the table as that screen shows it. Nothing leaves before you press Send, no IP address is kept with it, and it is all deleted after 30 days, the email included.',
       challengeLines:
         'The challenge lines the host wrote in advance, and which of them have been played.',
+      consoleId:
+        'An id this device draws the first time it opens a table and sends with each table it opens, unless you refused audience measurement: the publisher reads one device’s tables as one session. Never sent anywhere else, and drawn again after 13 months.',
       device:
         'Mêlée sets no cookies. What it remembers stays in your browser, for this site only, until you clear it:',
       errorReports:
@@ -2029,7 +2209,7 @@ export const EN_DICTIONARY = defineDictionary({
       recentTables:
         'The line-ups of the last tables you ran, each with its code, when it was played and how many rounds it went, to run one again.',
       rounds:
-        'For each round played, Mêlée keeps a line of figures: the game, its rubric, level and language, the id of what was dealt and its wording as Mêlée wrote it — a theme, a question, a track’s title and artist —, the answer mode, how many played, answered and got it right, the median answer time, how many picked each option and how many screens asked for the question to be looked at again. For each table, as it closes: how long it lasted, the most players at once, whether a big screen showed it, its games and number of rounds, how it ended, where it was opened from and whether a program drove the browser that opened it. The two are linked by an id drawn at random, never the table’s code, and hold no nickname, nothing you answered or typed and no IP address. They are used to fix questions and balance the games, and are deleted after 13 months.',
+        'For each round played, Mêlée keeps a line of figures: the game, its rubric, level and language, the id of what was dealt and its wording as Mêlée wrote it — a theme, a question, a track’s title and artist —, the answer mode, how many played, answered and got it right, the median answer time, how many picked each option, how many took each stake and how many screens asked for the question to be looked at again. For each table, as it closes: how long it lasted, the most players at once, whether a big screen showed it, its games and number of rounds, how it ended, where it was opened from, whether a program drove the browser that opened it and, unless that device refused audience measurement, the id it drew for itself with its browser and system, so the tables one device opens in a row read as one session. The two are linked by an id drawn at random, never the table’s code, and hold no nickname, nothing you answered or typed and no IP address. They are used to fix questions and balance the games, and are deleted after 13 months.',
       savedEvenings:
         'The line-ups you saved under a name, each game with its settings, and their flow, to run them again.',
       seats:

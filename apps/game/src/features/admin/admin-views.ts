@@ -1,4 +1,9 @@
-export const adminViews = ['activity', 'contents', 'tables', 'reports'] as const
+export const adminViews = [
+  'sessions',
+  'activity',
+  'contents',
+  'reports'
+] as const
 
 export type AdminView = (typeof adminViews)[number]
 

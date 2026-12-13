@@ -244,16 +244,21 @@ export class RoomObject extends DurableObject<Env> {
         ...games,
         ...secrets,
         // A table opened before the ledger: its row counts from the reload on.
-        ledger: stored.ledger ?? {
-          door: null,
-          gamesPlayed: [],
-          hadWall: false,
-          isDriven: false,
-          isOwnTable: false,
-          peakSeats: players.size,
-          roundsPlayed: 0,
-          tableId: crypto.randomUUID()
-        },
+        // `console` came after the ledger: a table stored before it has none.
+        ledger:
+          stored.ledger === undefined
+            ? {
+                console: null,
+                door: null,
+                gamesPlayed: [],
+                hadWall: false,
+                isDriven: false,
+                isOwnTable: false,
+                peakSeats: players.size,
+                roundsPlayed: 0,
+                tableId: crypto.randomUUID()
+              }
+            : { ...stored.ledger, console: stored.ledger.console ?? null },
         openingRefusedFor: stored.openingRefusedFor ?? null,
         paidRounds: stored.paidRounds ?? [],
         presenceAnnouncedUntil: stored.presenceAnnouncedUntil ?? 0,

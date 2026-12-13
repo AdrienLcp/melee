@@ -1,6 +1,6 @@
 import type { OwnLines } from '@melee/protocol/deck'
 import type { GameKind } from '@melee/protocol/game'
-import type { TableDoor } from '@melee/protocol/http'
+import type { TableConsole, TableDoor } from '@melee/protocol/http'
 import type { RoomCode } from '@melee/protocol/identifiers'
 import type { Locale } from '@melee/protocol/locale'
 
@@ -20,6 +20,7 @@ export const NO_OWN_LINES: OwnLines = {
 
 /** What the create-room request said of the screen opening the table. */
 export type TableMarks = {
+  console: TableConsole | null
   door: TableDoor | null
   isDriven: boolean
   isOwnDevice: boolean
@@ -29,6 +30,7 @@ export type TableMarks = {
 
 /** A request that said nothing of itself, a test's or an older tab's. */
 export const NO_TABLE_MARKS: TableMarks = {
+  console: null,
   door: null,
   isDriven: false,
   isOwnDevice: false,
@@ -72,6 +74,7 @@ export const newRoom = ({
     keepsBySeat: new Map(),
     lastActivityAt: now,
     ledger: {
+      console: marks.console,
       door: marks.door,
       gamesPlayed: [],
       hadWall: false,

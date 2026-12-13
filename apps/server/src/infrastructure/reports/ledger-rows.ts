@@ -1,4 +1,5 @@
 import type { GameSettings } from '@melee/protocol/game'
+import type { TableConsole } from '@melee/protocol/http'
 import { pickedChoiceIndexOf } from '@melee/protocol/picked-choice'
 import type { Award } from '@melee/protocol/scoring'
 
@@ -41,15 +42,20 @@ export type RoundRow = {
   players: number
   roundId: string
   rubric: string | null
+  /** How many seats took each help, in a staked round alone. */
+  stakeCounts: StakeCounts | null
   tableId: string
   tier: string | null
 }
+
+export type StakeCounts = { cash: number; duo: number; square: number }
 
 export type TableEnding = 'abandoned' | 'closed' | 'idle'
 
 export type TableRow = {
   build: string
   closedAt: number
+  console: TableConsole | null
   door: string | null
   ending: TableEnding
   games: string[]
@@ -172,6 +178,20 @@ const isRight = (round: Round, award: Award): boolean =>
   award.isPerfect ||
   (round.mode.kind === 'staked' && isPerfectPay(pointsFor(award.verdict)))
 
+const stakeCountsOf = (round: Round): StakeCounts | null => {
+  if (round.mode.kind !== 'staked') {
+    return null
+  }
+
+  const counts: StakeCounts = { cash: 0, duo: 0, square: 0 }
+
+  for (const stake of round.stakes.values()) {
+    counts[stake] += 1
+  }
+
+  return counts
+}
+
 export const roundRowOf = ({
   build,
   isDropped,
@@ -212,6 +232,7 @@ export const roundRowOf = ({
     mode: round.mode.kind,
     players: round.openedWithPlayerIds?.size ?? room.players.size,
     roundId: round.id,
+    stakeCounts: stakeCountsOf(round),
     tableId: room.ledger.tableId
   }
 }
@@ -229,6 +250,7 @@ export const tableRowOf = ({
 }): TableRow => ({
   build,
   closedAt: now,
+  console: room.ledger.console,
   door: room.ledger.door,
   ending,
   games: room.ledger.gamesPlayed,

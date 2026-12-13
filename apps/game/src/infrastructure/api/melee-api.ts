@@ -7,10 +7,12 @@ import {
   type AdminReportsQuery,
   type AdminReportsResponse,
   type AdminStatsResponse,
+  type AdminTablesResponse,
   adminLiveRoomsResponseSchema,
   adminReportResponseSchema,
   adminReportsResponseSchema,
-  adminStatsResponseSchema
+  adminStatsResponseSchema,
+  adminTablesResponseSchema
 } from '@melee/protocol/admin'
 import type { Difficulty } from '@melee/protocol/difficulty'
 import type { OpenableGame } from '@melee/protocol/game'
@@ -117,6 +119,7 @@ export const sendBugReport = async (
  * through the socket instead — see `infrastructure/messaging`.
  */
 export const createRoom = async ({
+  console,
   door,
   games,
   isDriven,
@@ -127,7 +130,7 @@ export const createRoom = async ({
 }: Cancellable &
   Pick<
     CreateRoomRequest,
-    'door' | 'isDriven' | 'isOwnDevice' | 'recentContentIds'
+    'console' | 'door' | 'isDriven' | 'isOwnDevice' | 'recentContentIds'
   > & {
     /** The games ticked: none opens a room on nothing chosen, several a line-up. */
     games: readonly OpenableGame[]
@@ -136,6 +139,7 @@ export const createRoom = async ({
   }): Promise<Result<CreateRoomResponse, ApiFailure>> =>
   request(API_ROUTES.rooms, createRoomResponseSchema, {
     body: JSON.stringify({
+      console,
       door,
       games: [...games],
       isDriven,
@@ -209,6 +213,28 @@ export const fetchAdminStats = async ({
       withOwn: String(withOwn)
     }),
     adminStatsResponseSchema,
+    asAdmin(admin)
+  )
+
+/** The tables closed in the window, each with its rounds, for `/admin`'s sessions. */
+export const fetchAdminTables = async ({
+  from,
+  to,
+  withOwn,
+  ...admin
+}: AdminRequest & {
+  from: number
+  to: number
+  /** Whether the owner's and the driven tables are listed. */
+  withOwn: boolean
+}): Promise<Result<AdminTablesResponse, ApiFailure>> =>
+  request(
+    withQuery(API_ROUTES.adminTables, {
+      from: String(from),
+      to: String(to),
+      withOwn: String(withOwn)
+    }),
+    adminTablesResponseSchema,
     asAdmin(admin)
   )
 

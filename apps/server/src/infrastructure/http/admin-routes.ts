@@ -6,7 +6,8 @@ import { z } from 'zod'
 import {
   type AdminLiveRoomsResponse,
   adminReportsQuerySchema,
-  adminStatsQuerySchema
+  adminStatsQuerySchema,
+  adminTablesQuerySchema
 } from '@melee/protocol/admin'
 import type { ApiErrorResponse } from '@melee/protocol/http'
 import { API_PREFIX, API_ROUTES } from '@melee/protocol/routes'
@@ -20,10 +21,14 @@ import {
   STATS_DEFAULT_DAYS,
   statsOf
 } from '@/infrastructure/reports/ledger-stats'
+import { tablesOf } from '@/infrastructure/reports/ledger-tables'
 import {
   CLOSED_ROOM_SHOWN_MS,
   type ReportStore
 } from '@/infrastructure/reports/report-store'
+
+/** A table lasts a day and an hour at most: its first round ended no further back than this before it closed. */
+const TABLE_SPAN_MAX_MS = 26 * 3_600_000
 
 const reportIdSchema = z.coerce.number().int().positive()
 
@@ -104,6 +109,26 @@ export const registerAdminRoutes = ({
         statsOf({
           ...(await reports.ledger({ from, to })),
           bank: quizBankFacts(),
+          from,
+          to,
+          withOwn: query.withOwn
+        })
+      )
+    }
+  )
+
+  app.get(
+    API_ROUTES.adminTables,
+    zValidator('query', adminTablesQuerySchema, invalidInput),
+    async (context) => {
+      const query = context.req.valid('query')
+      const to = query.to ?? nowMs()
+      const from =
+        query.from ?? to - (query.days ?? STATS_DEFAULT_DAYS) * 86_400_000
+
+      return context.json(
+        tablesOf({
+          ...(await reports.ledger({ from: from - TABLE_SPAN_MAX_MS, to })),
           from,
           to,
           withOwn: query.withOwn

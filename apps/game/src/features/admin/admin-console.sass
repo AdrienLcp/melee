@@ -735,3 +735,218 @@
     &[data-ending='abandoned']
       background: color-mix(in oklch, var(--admin-down) 15%, transparent)
       color: var(--admin-down)
+
+  // One device's tables, a session: who, when, on a clock, then each table.
+  .session
+    border-block-start: 1px solid var(--rule)
+    display: flex
+    flex-direction: column
+    gap: var(--space-xs)
+    padding-block: var(--space-m) var(--space-s)
+
+    &:first-of-type
+      border-block-start: 0
+      padding-block-start: 0
+
+    > header
+      align-items: baseline
+      display: flex
+      flex-wrap: wrap
+      gap: var(--space-2xs) var(--space-m)
+      justify-content: space-between
+
+    h3
+      @include typography.strong
+
+      font-size: var(--text-m)
+      margin: 0
+
+  .session-who
+    align-items: baseline
+    display: flex
+    flex-wrap: wrap
+    gap: var(--space-2xs) var(--space-s)
+
+  .console-tag
+    @include typography.strong
+
+    background: var(--admin-accent-soft)
+    border-radius: var(--radius-xs)
+    font-variant-numeric: tabular-nums
+    padding: 0 0.4em
+
+  .session-sum
+    color: var(--board-muted)
+    display: flex
+    flex-wrap: wrap
+    font-size: var(--text-s)
+    gap: var(--space-s)
+    margin: 0
+
+  // Each table a band from its first round to its last, on the session's own hours.
+  .session-clock
+    background: var(--admin-hatch)
+    block-size: 1.125rem
+    border-radius: var(--radius-xs)
+    margin-block: var(--space-2xs) var(--space-l)
+    position: relative
+
+    i
+      background: var(--admin-accent)
+      border-radius: var(--radius-xs)
+      inline-size: var(--width)
+      inset-block: 0.25rem
+      inset-inline-start: var(--at)
+      min-inline-size: 0.25rem
+      position: absolute
+
+    span
+      color: var(--board-muted)
+      font-size: var(--text-2xs)
+      font-variant-numeric: tabular-nums
+      inset-block-start: calc(100% + 0.25rem)
+      inset-inline-start: var(--at)
+      position: absolute
+      translate: -50% 0
+      white-space: nowrap
+
+      &[data-end='start']
+        inset-inline-start: 0
+        translate: none
+
+      &[data-end='end']
+        inset-inline: auto 0
+        translate: none
+
+  .admin-trail
+    align-items: center
+    color: var(--board-muted)
+    display: flex
+    flex-wrap: wrap
+    gap: var(--space-xs)
+    @include typography.strong
+
+  .admin-heading
+    display: flex
+    flex-direction: column
+    gap: var(--space-xs)
+
+    h2
+      @include typography.heading
+
+      margin: 0
+
+  .facts
+    align-items: center
+    display: flex
+    flex-wrap: wrap
+    gap: var(--space-2xs) var(--space-xs)
+    margin: 0
+
+  // Every round at its minute in its game's colour, so a pause is a gap you see.
+  .round-ticks
+    block-size: 2.75rem
+    border-block-end: 1px solid var(--rule-strong)
+    margin-block: var(--space-s) var(--space-l)
+    position: relative
+
+    i
+      background: var(--spine)
+      block-size: 1.75rem
+      border-radius: var(--radius-xs) var(--radius-xs) 0 0
+      inline-size: 0.25rem
+      inset-block-end: 0
+      inset-inline-start: var(--at)
+      position: absolute
+      translate: -50% 0
+
+    span
+      color: var(--board-muted)
+      font-size: var(--text-2xs)
+      font-variant-numeric: tabular-nums
+      inset-block-start: calc(100% + 0.25rem)
+      position: absolute
+
+      &[data-end='start']
+        inset-inline-start: 0
+
+      &[data-end='end']
+        inset-inline-end: 0
+
+    .pause
+      color: var(--admin-warn)
+      inset-block: 0 auto
+      inset-inline-start: var(--at)
+      translate: -50% 0
+      white-space: nowrap
+
+  .admin-table
+    tr[data-dropped]
+      color: var(--board-muted)
+
+    .round-label
+      max-inline-size: 22rem
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap
+
+  .round-head
+    display: flex
+    flex-direction: column
+    gap: var(--space-xs)
+
+    p
+      margin: 0
+
+    h2
+      max-inline-size: 40rem
+      text-wrap: balance
+
+  .pill[data-flagged]
+    background: var(--admin-warn-soft)
+    color: var(--admin-warn)
+
+  .picks .track i
+    inline-size: var(--share)
+
+  .round-facts
+    display: grid
+    gap: var(--space-xs) var(--space-m)
+    grid-template-columns: auto minmax(0, 1fr)
+    margin: 0
+
+    dt
+      color: var(--board-muted)
+      font-size: var(--text-xs)
+      @include typography.strong
+
+    dd
+      font-variant-numeric: tabular-nums
+      margin: 0
+      overflow-wrap: anywhere
+
+  .round-steps
+    display: flex
+    flex-wrap: wrap
+    gap: var(--space-s)
+    justify-content: space-between
+
+  // One set of columns for every session, so the tables stand under each other.
+  .session-tables
+    table-layout: fixed
+
+    @include layout.wide
+      th:nth-child(-n + 4)
+        inline-size: 6rem
+
+      th:nth-child(5)
+        inline-size: 7rem
+
+      th:last-child
+        inline-size: 7.5rem
+
+  .table-games
+    max-inline-size: 36rem
+
+  .admin-table .nowrap
+    white-space: nowrap

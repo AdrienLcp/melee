@@ -65,7 +65,7 @@ const Delta: React.FC<{ before: number; now: number }> = ({ before, now }) => {
   )
 }
 
-const StatementCell: React.FC<{
+export const StatementCell: React.FC<{
   children: React.ReactNode
   label: string
   tip: string
