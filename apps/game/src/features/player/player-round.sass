@@ -167,6 +167,11 @@
   .player-round.typed-round
     --question-k: min(72cqi, 36cqh)
     --question-cap: min(7cqi, 5.4cqh, 2.5rem)
+    // A flag, an outline, a figure or a face is read at any size, so it is
+    // sized off the height the round is given: a keyboard coming up shrinks
+    // it, where held at its own height it pushed the field under the
+    // keyboard and the subject off the top.
+    --prompt-picture-height: clamp(2.5rem, 20cqh, 16rem)
 
     container-type: size
     display: grid

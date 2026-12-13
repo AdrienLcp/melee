@@ -3551,6 +3551,15 @@ const PHOTO_ROUND = quizContent({
   prompt: 'Qui est-ce ?'
 })
 
+/** Every rubric whose question carries a picture, which a keyboard up squeezes. */
+const QUIZ_PICTURE_ROUNDS = [
+  { content: FLAG_ROUND, rubric: 'flags' },
+  { content: REBUS_ROUND, rubric: 'emoji rebus' },
+  { content: SILHOUETTE_ROUND, rubric: 'silhouettes' },
+  { content: FIGURE_ROUND, rubric: 'logic' },
+  { content: PHOTO_ROUND, rubric: 'who is this' }
+]
+
 const SEATED_QUIZ = { kind: 'quiz', question: null }
 
 const quizScreen = ({
@@ -4410,6 +4419,30 @@ const ANSWERING_SCREENS: AnsweringScreen[] = [
     seated: { currentContent: SEATED_QUIZ, ready: '.answer-tile' },
     view: quizScreen({ content })
   })),
+  ...QUIZ_PICTURE_ROUNDS.map(({ content, rubric }) => ({
+    name: `quiz typed, ${rubric}`,
+    ready: '.answer-form.typed',
+    seated: { currentContent: SEATED_QUIZ, ready: '.answer-form.typed' },
+    view: quizScreen({ content, mode: { kind: 'typed' } })
+  })),
+  // _Au choix_ once the seat has taken the field: the four tiles' screen with
+  // the field risen in their place, which is not the typed round's.
+  ...QUIZ_PICTURE_ROUNDS.map(({ content, rubric }) => {
+    const view = quizScreen({ content, mode: { kind: 'staked' } })
+
+    return {
+      name: `quiz staked cash, ${rubric}`,
+      ready: '.staked-answer .answer-form.typed',
+      seated: {
+        currentContent: SEATED_QUIZ,
+        ready: '.staked-answer .answer-form.typed'
+      },
+      view: {
+        ...view,
+        round: { ...view.round, stakes: [{ playerId: 'p1', stake: 'cash' }] }
+      }
+    }
+  }),
   {
     name: 'reflex buzzer, the wait',
     ready: '.buzzer.armed',
@@ -5727,7 +5760,19 @@ const KEYBOARD_SCREENS = [
     {
       inView: '.round-card .prompt',
       name: 'quiz typed, the longest question after a miss'
-    }
+    },
+    // Every piece of the card whole, its subject and its picture too: a
+    // figure held at its full height pushed the subject off the top.
+    ...QUIZ_PICTURE_ROUNDS.flatMap(({ rubric }) => [
+      {
+        inView: '.round-card .asked-question > *',
+        name: `quiz typed, ${rubric}`
+      },
+      {
+        inView: '.asked-question > *',
+        name: `quiz staked cash, ${rubric}`
+      }
+    ])
   ].map(({ inView, name }) => ({
     field: '.answer-form.typed input',
     inView: [
@@ -6013,6 +6058,15 @@ const measureOffTheMenuLine = (): string[] => {
         if (
           isPainted(ancestor) &&
           getComputedStyle(ancestor).display !== 'contents'
+        ) {
+          return false
+        }
+
+        // A closed fold clips what it holds to nothing: the console's
+        // refusal note keeps its badge's height inside a row of none.
+        if (
+          getComputedStyle(ancestor).overflow !== 'visible' &&
+          ancestor.getBoundingClientRect().height < 1
         ) {
           return false
         }

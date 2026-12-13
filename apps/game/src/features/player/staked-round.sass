@@ -35,8 +35,24 @@
         ul
           grid-area: auto
 
+      // A box of its own, which the field gives way inside as a keyboard
+      // takes the height (`answer-forms.sass`), following the card it
+      // answers: centred, a field taller than its box spilled over the
+      // question.
       .answer-form.typed
-        align-content: center
+        container: typed-answer / size
+        justify-content: flex-start
+
+    // Cash taken: the card gives way before the field, which keeps the rows a
+    // field and its press need. A picture is read at any size, so it is sized
+    // off the height the round is given, which a keyboard shrinks.
+    &:has(.staked-answer .answer-form.typed)
+      --prompt-picture-height: clamp(2rem, 16cqh, 16rem)
+
+      grid-template-rows: minmax(0, auto) minmax(min(5rem, 40%), 1fr)
+
+      .asked-question
+        min-height: 0
 
     .stake-presses
       display: grid

@@ -674,6 +674,12 @@
         flex: none
         margin-block: 0
 
+        // Above the seat's own field the picture gives way to it, as on a
+        // player's screen: sized off the stage's height, which a keyboard
+        // shrinks, rather than drawn for the room.
+        .asked-question :is(.flag-picture, .country-silhouette, .figure-picture, .estimate-photo)
+          --prompt-picture-height: clamp(2rem, 16cqh, 16rem)
+
       // Upright the field follows the card it answers, as on a player's
       // screen; lying down it is centred in its column.
       > .answer-form:is(.typed, .estimate-answer)

@@ -126,6 +126,14 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A quiz question with a picture keeps its field in view with the
+  keyboard up.** Taking _Cash_ in _Au choix_ drew the field over the
+  question, its subject pushed off the top; a flag, an outline, a figure or
+  a face held its full height in a typed round and pushed the field under
+  the keyboard, on a player's screen and a seated host's alike. The picture
+  now sizes off the height the round has left, and the field folds inside a
+  box of its own. Measured with the keyboard up for every picture rubric.
+
 - `[Game]` **Opening a table leaves the page at once.** Every door to a new
   table loads that page's code as it is drawn, so the router no longer holds
   the home page, still clickable and saying nothing, while it downloads.
