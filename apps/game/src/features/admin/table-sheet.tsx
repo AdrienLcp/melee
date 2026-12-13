@@ -14,7 +14,7 @@ import { type AdminFormat, useAdminFormat } from './admin-format'
 import { useModeName, useRubricName } from './admin-names'
 import { gameCountsOf } from './admin-sessions'
 import {
-  consoleLabel,
+  ConsoleName,
   EndingPill,
   minutesOf,
   playedSpanOf
@@ -146,10 +146,12 @@ const RoundRow: React.FC<{
  * round in the order it was played, and how each game did.
  */
 export const TableSheet: React.FC<{
+  /** The device's number on the sessions page; left out for a table no device opened. */
+  consoleNumber: number | undefined
   onBack: () => void
   onOpenRound: (roundId: string) => void
   table: AdminTable
-}> = ({ onBack, onOpenRound, table }) => {
+}> = ({ consoleNumber, onBack, onOpenRound, table }) => {
   const translate = useTranslate()
   const format = useAdminFormat()
   const [isAll, setIsAll] = useState(false)
@@ -178,10 +180,8 @@ export const TableSheet: React.FC<{
         </Button>
         <span aria-hidden>›</span>
         <span>
-          {table.console === null
-            ? translate('admin.sessions.unknown')
-            : consoleLabel(table.console.id)}{' '}
-          · {format.date(table.openedAt)}
+          <ConsoleName console={table.console} number={consoleNumber} /> ·{' '}
+          {format.date(table.openedAt)}
         </span>
       </nav>
       <header className='admin-heading'>

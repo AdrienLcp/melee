@@ -307,7 +307,7 @@ export const EN_DICTIONARY = defineDictionary({
         }
       }),
       consoleTip:
-        'An anonymous id the device that opened the tables drew for itself, kept 13 months at most.',
+        'Numbered in the order of its first table in the period. Anonymous id {id}, drawn by the device itself and kept 13 months at most.',
       device: '{browser} · {system}',
       empty: 'No table played in the period.',
       emptyTables: defineTranslation('{count:plural}', {
@@ -328,6 +328,7 @@ export const EN_DICTIONARY = defineDictionary({
       }),
       mine: 'My device',
       moreGames: '+{count:number}',
+      number: 'Device {number:number}',
       open: 'Open the table of {time}',
       opened: 'Opened',
       rounds: defineTranslation('{count:plural}', {

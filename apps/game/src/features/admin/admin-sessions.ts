@@ -5,10 +5,32 @@ export const SESSION_BREAK_MS = 3_600_000
 
 /** One device's tables played one after another, oldest first. */
 export type AdminSession = {
-  closedAt: number
   console: AdminTable['console']
   openedAt: number
+  /** When its last results went up: a table outlives its last screen by an hour, so its closing says nothing of the play. */
+  playedUntil: number
   tables: AdminTable[]
+}
+
+/** When a table's last results went up, or its opening with none. */
+export const playedUntilOf = (table: AdminTable): number =>
+  table.rounds.at(-1)?.endedAt ?? table.openedAt
+
+/** Each device numbered from 1 in the order it first opened a table of the period. */
+export const consoleNumbersOf = (
+  tables: readonly AdminTable[]
+): Map<string, number> => {
+  const numbers = new Map<string, number>()
+
+  for (const table of tables.toSorted(
+    (left, right) => left.openedAt - right.openedAt
+  )) {
+    if (table.console !== null && !numbers.has(table.console.id)) {
+      numbers.set(table.console.id, numbers.size + 1)
+    }
+  }
+
+  return numbers
 }
 
 /**
@@ -28,17 +50,17 @@ export const sessionsOf = (tables: readonly AdminTable[]): AdminSession[] => {
 
     if (
       last !== undefined &&
-      table.openedAt - last.closedAt < SESSION_BREAK_MS
+      table.openedAt - last.playedUntil < SESSION_BREAK_MS
     ) {
       last.tables.push(table)
-      last.closedAt = Math.max(last.closedAt, table.closedAt)
+      last.playedUntil = Math.max(last.playedUntil, playedUntilOf(table))
       continue
     }
 
     const session: AdminSession = {
-      closedAt: table.closedAt,
       console: table.console,
       openedAt: table.openedAt,
+      playedUntil: playedUntilOf(table),
       tables: [table]
     }
 

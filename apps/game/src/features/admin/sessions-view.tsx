@@ -12,8 +12,10 @@ import { StatementCell } from './activity-view'
 import { type AdminFormat, useAdminFormat } from './admin-format'
 import {
   type AdminSession,
+  consoleNumbersOf,
   gameCountsOf,
   peakSeatsOf,
+  playedUntilOf,
   sessionsOf
 } from './admin-sessions'
 import { StatTip } from './stat-tip'
@@ -37,20 +39,48 @@ const isBrowser = (name: string): name is (typeof reportBrowsers)[number] =>
 const isSystem = (name: string): name is (typeof reportSystems)[number] =>
   reportSystems.some((each) => each === name)
 
-/** The short label a device goes by on the page: its id's first four symbols. */
-export const consoleLabel = (id: string): string =>
-  `#${id.slice(0, 4).toUpperCase()}`
+/** The short label a device's id goes by: its first four symbols. */
+const consoleLabel = (id: string): string => `#${id.slice(0, 4).toUpperCase()}`
+
+/** What a device is called on the page: its number in the period, its id under the pointer. */
+export const ConsoleName: React.FC<{
+  console: AdminTable['console']
+  /** Its number from `consoleNumbersOf`; read only when `console` is set. */
+  number: number | undefined
+}> = ({ console: device, number }) => {
+  const translate = useTranslate()
+
+  if (device === null || number === undefined) {
+    return (
+      <StatTip isLabel tip={translate('admin.sessions.unknownTip')}>
+        {translate('admin.sessions.unknown')}
+      </StatTip>
+    )
+  }
+
+  return (
+    <StatTip
+      className='console-tag'
+      tip={translate('admin.sessions.consoleTip', {
+        id: consoleLabel(device.id)
+      })}
+    >
+      {translate('admin.sessions.number', { number })}
+    </StatTip>
+  )
+}
 
 /** When a table played: its first round to its last, or its whole life with none. */
 export const playedSpanOf = (
   table: AdminTable
 ): { from: number; to: number } => ({
   from: table.rounds[0]?.endedAt ?? table.openedAt,
-  to: table.rounds.at(-1)?.endedAt ?? table.closedAt
+  to: playedUntilOf(table)
 })
 
-export const minutesOf = ({ closedAt, openedAt }: AdminTable): number =>
-  (closedAt - openedAt) / 60_000
+/** How long a table played, from its opening to its last results. */
+export const minutesOf = (table: AdminTable): number =>
+  (playedUntilOf(table) - table.openedAt) / 60_000
 
 export const EndingPill: React.FC<{ ending: string }> = ({ ending }) => {
   const translate = useTranslate()
@@ -97,26 +127,20 @@ export const GameMarks: React.FC<{
   )
 }
 
-const DeviceName: React.FC<{ session: AdminSession }> = ({ session }) => {
+const DeviceName: React.FC<{
+  number: number | undefined
+  session: AdminSession
+}> = ({ number, session }) => {
   const translate = useTranslate()
   const device = session.console
 
   if (device === null) {
-    return (
-      <StatTip isLabel tip={translate('admin.sessions.unknownTip')}>
-        {translate('admin.sessions.unknown')}
-      </StatTip>
-    )
+    return <ConsoleName console={null} number={undefined} />
   }
 
   return (
     <>
-      <StatTip
-        className='console-tag'
-        tip={translate('admin.sessions.consoleTip')}
-      >
-        {consoleLabel(device.id)}
-      </StatTip>
+      <ConsoleName console={device} number={number} />
       <h3>
         {translate('admin.sessions.device', {
           browser: isBrowser(device.browser)
@@ -179,9 +203,10 @@ const SessionClock: React.FC<{
 
 const SessionArticle: React.FC<{
   format: AdminFormat
+  number: number | undefined
   onOpenTable: (tableId: string) => void
   session: AdminSession
-}> = ({ format, onOpenTable, session }) => {
+}> = ({ format, number, onOpenTable, session }) => {
   const translate = useTranslate()
   const rounds = session.tables.reduce(
     (sum, table) => sum + table.rounds.length,
@@ -193,14 +218,14 @@ const SessionArticle: React.FC<{
     <article className='session'>
       <header>
         <div className='session-who'>
-          <DeviceName session={session} />
+          <DeviceName number={number} session={session} />
           {isOwn && (
             <span className='pill'>{translate('admin.sessions.mine')}</span>
           )}
           <span className='aside'>
             {translate('admin.sessions.span', {
               from: `${format.date(session.openedAt)}, ${format.clock(session.openedAt)}`,
-              to: format.clock(session.closedAt)
+              to: format.clock(session.playedUntil)
             })}
           </span>
         </div>
@@ -292,11 +317,7 @@ export const SessionsView: React.FC<{
   const played = tables.tables.filter((table) => table.rounds.length > 0)
   const empty = tables.tables.length - played.length
   const sessions = sessionsOf(played)
-  const consoles = new Set(
-    played.flatMap((table) =>
-      table.console === null ? [] : [table.console.id]
-    )
-  )
+  const numbers = consoleNumbersOf(played)
   const rounds = played.reduce((sum, table) => sum + table.rounds.length, 0)
 
   return (
@@ -308,7 +329,7 @@ export const SessionsView: React.FC<{
         >
           <span className='figure'>{format.count(sessions.length)}</span>
           <span className='aside'>
-            {translate('admin.sessions.consoles', { count: consoles.size })}
+            {translate('admin.sessions.consoles', { count: numbers.size })}
           </span>
         </StatementCell>
         <StatementCell
@@ -347,6 +368,11 @@ export const SessionsView: React.FC<{
             <SessionArticle
               format={format}
               key={session.tables[0]?.tableId}
+              number={
+                session.console === null
+                  ? undefined
+                  : numbers.get(session.console.id)
+              }
               onOpenTable={onOpenTable}
               session={session}
             />

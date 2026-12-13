@@ -17,6 +17,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { ActivityView } from './activity-view'
 import { useAdminFormat } from './admin-format'
+import { consoleNumbersOf } from './admin-sessions'
 import { AdminSheetSkeleton } from './admin-skeleton'
 import { type AdminView, isAdminView } from './admin-views'
 import { ContentsView } from './contents-view'
@@ -255,6 +256,15 @@ export const AdminConsole: React.FC<{
               </>
             ) : opened.roundId === null ? (
               <TableSheet
+                consoleNumber={
+                  openedTable.console === null
+                    ? undefined
+                    : consoleNumbersOf(
+                        (tables.tables?.tables ?? []).filter(
+                          (table) => table.rounds.length > 0
+                        )
+                      ).get(openedTable.console.id)
+                }
                 onBack={() => {
                   open(null)
                 }}

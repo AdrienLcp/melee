@@ -17,6 +17,9 @@ one part.
   its picks, its stakes — now counted on the ledger, never who took which —
   and the same content at the period's other tables. The Tables view is
   folded into it, and the legal page says what is kept in all three languages.
+  A table and a session end on their last results, not on the closing an
+  empty room waits an hour for, and each device is named _Appareil 1_, _2_…
+  in the order it first played in the period, its id under the pointer.
 - `[Shared]` **Célébrités asks _Qui est-ce ?_ beside a face.** 193 stars of
   the three banks are shown in a free Commons portrait, each looked at by hand,
   and named among the three stars their own question already offered — Brian

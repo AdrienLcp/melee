@@ -302,7 +302,7 @@ export const FR_DICTIONARY = defineDictionary({
         }
       }),
       consoleTip:
-        'Identifiant anonyme tiré par l’appareil qui a ouvert les tables, gardé 13 mois au plus.',
+        'Numéroté dans l’ordre de sa première table sur la période. Identifiant anonyme {id}, tiré par l’appareil lui-même et gardé 13 mois au plus.',
       device: '{browser} · {system}',
       empty: 'Aucune table jouée sur la période.',
       emptyTables: defineTranslation('{count:plural}', {
@@ -323,6 +323,7 @@ export const FR_DICTIONARY = defineDictionary({
       }),
       mine: 'Mon appareil',
       moreGames: '+{count:number}',
+      number: 'Appareil {number:number}',
       open: 'Ouvrir la table de {time}',
       opened: 'Ouverte',
       rounds: defineTranslation('{count:plural}', {

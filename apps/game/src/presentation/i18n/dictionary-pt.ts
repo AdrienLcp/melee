@@ -338,7 +338,7 @@ const PORTUGUESE = defineDictionary({
         }
       }),
       consoleTip:
-        'Identificador anónimo sorteado pelo aparelho que abriu as mesas, guardado 13 meses no máximo.',
+        'Numerado pela ordem da sua primeira mesa no período. Identificador anónimo {id}, sorteado pelo próprio aparelho e guardado 13 meses no máximo.',
       device: '{browser} · {system}',
       empty: 'Nenhuma mesa jogada no período.',
       emptyTables: defineTranslation('{count:plural}', {
@@ -361,6 +361,7 @@ const PORTUGUESE = defineDictionary({
       }),
       mine: 'O meu aparelho',
       moreGames: '+{count:number}',
+      number: 'Aparelho {number:number}',
       open: 'Abrir a mesa das {time}',
       opened: 'Aberta',
       rounds: defineTranslation('{count:plural}', {
