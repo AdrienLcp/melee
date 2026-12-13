@@ -8,6 +8,13 @@ one part.
 
 ### Features
 
+- `[Shared]` **A table's sheet on `/admin` lists every setting it closed
+  on**, the table's own then each game's, and, when it loaded a ready-made
+  line-up, inks each one its host changed beside the value it replaced,
+  struck through, with the games added or taken out tagged. The row keeps
+  both sets of settings with every word the host typed written `…`, and the
+  legal page says so in all three languages, along with the ready-made
+  line-up the row already kept.
 - `[Shared]` **`/admin` names the ready-made line-up a table played, and
   says when its host changed it.** The table's row keeps the one loaded last
   and whether any setting moved after it, games added or taken out included;

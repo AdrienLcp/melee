@@ -7,6 +7,7 @@ import {
   serverReportKinds
 } from './http'
 import { localizedTextSchema } from './locale'
+import { roomSettingsSchema } from './room'
 
 /**
  * The `/admin` page's reads: the rooms open now and the error reports kept.
@@ -261,8 +262,12 @@ export const adminTableSchema = z.object({
   peakSeats: count,
   /** The ready-made line-up the table loaded; `null` on none, or closed before the column. */
   readyMade: z.string().nullable(),
+  /** The ready-made line-up's settings as the table loaded it; `null` on none, or closed before the column. */
+  readyMadeSettings: roomSettingsSchema.nullable(),
   /** Oldest first. */
   rounds: z.array(adminTableRoundSchema),
+  /** The settings it closed on, every word its host typed written `…`; `null` before the column. */
+  settings: roomSettingsSchema.nullable(),
   tableId: z.string()
 })
 

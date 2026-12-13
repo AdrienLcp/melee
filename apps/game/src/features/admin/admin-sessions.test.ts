@@ -55,7 +55,9 @@ const table = ({
   openedAt,
   peakSeats: 3,
   readyMade: null,
+  readyMadeSettings: null,
   rounds: lastResultsAt === undefined ? [] : [round(lastResultsAt)],
+  settings: null,
   tableId: `${consoleId}-${openedAt}`
 })
 

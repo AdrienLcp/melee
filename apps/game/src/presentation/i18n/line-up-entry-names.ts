@@ -350,7 +350,7 @@ const secondsOf = ({
  * what its row in the running order says, so nobody opens a page to learn
  * which decades a blind test plays.
  */
-const settingsOf = ({
+export const entrySettingsOf = ({
   entry,
   translate
 }: {
@@ -631,7 +631,7 @@ export const lineUpEntrySummaries = ({
       ? null
       : levelOf({ difficulty: eveningLevel, translate })
   const lines = lineUp.map((entry) => {
-    const settings = settingsOf({ entry, translate }).filter(
+    const settings = entrySettingsOf({ entry, translate }).filter(
       (setting) => difficultyOf(entry) === null || setting !== levelSaidAbove
     )
 

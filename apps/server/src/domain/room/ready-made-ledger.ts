@@ -7,8 +7,9 @@ import {
 
 /**
  * The ready-made line-up a table loaded, for its row in `tables`, and whether
- * the host changed anything of it since. `chosen` is what it loaded, as the
- * frame that put the room on it left the settings; `modes` is each entry's
+ * the host changed anything of it since. `loaded` is the settings as the
+ * frame that put the room on it left them, and `chosen` what of them the
+ * line-up answers, written to compare; `modes` is each entry's
  * mode as it was first set, since an entry nobody set takes one as it is first
  * drawn, which is no change of the host's.
  */
@@ -16,6 +17,7 @@ export type LedgerReadyMade = {
   chosen: string
   id: ReadyMadeLineUpId
   isChanged: boolean
+  loaded: RoomSettings
   modes: (ModeSettings | null)[]
 }
 
@@ -66,7 +68,13 @@ export const readyMadeFollowed = ({
   const chosen = chosenOf(settings)
 
   if (id !== null && (held === null || held.id !== id)) {
-    return { chosen, id, isChanged: false, modes: settings.lineUpModes }
+    return {
+      chosen,
+      id,
+      isChanged: false,
+      loaded: settings,
+      modes: settings.lineUpModes
+    }
   }
 
   if (held === null) {

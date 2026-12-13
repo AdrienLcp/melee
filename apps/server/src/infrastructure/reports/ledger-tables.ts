@@ -50,10 +50,12 @@ export const tablesOf = ({
         openedAt: row.openedAt,
         peakSeats: row.peakSeats,
         readyMade: row.readyMade,
+        readyMadeSettings: row.readyMadeSettings,
         rounds: (roundsByTable.get(row.tableId) ?? []).map(
           ({ build: _, isDriven: __, isOwn: ___, tableId: ____, ...round }) =>
             round
         ),
+        settings: row.settings,
         tableId: row.tableId
       })),
     to

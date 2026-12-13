@@ -102,7 +102,9 @@ describe('the statistics', () => {
       openedAt: 0,
       peakSeats,
       readyMade: null,
+      readyMadeSettings: null,
       rounds: 3,
+      settings: null,
       tableId: crypto.randomUUID()
     })
     const stats = statsOf({

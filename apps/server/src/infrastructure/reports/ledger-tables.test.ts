@@ -17,7 +17,9 @@ const table = (overrides: Partial<TableRow>): TableRow => ({
   openedAt: 1000,
   peakSeats: 4,
   readyMade: null,
+  readyMadeSettings: null,
   rounds: 2,
+  settings: null,
   tableId: 't1',
   ...overrides
 })

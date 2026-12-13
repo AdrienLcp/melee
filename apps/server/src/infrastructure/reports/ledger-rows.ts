@@ -1,6 +1,7 @@
 import type { GameSettings } from '@melee/protocol/game'
 import type { TableConsole } from '@melee/protocol/http'
 import { pickedChoiceIndexOf } from '@melee/protocol/picked-choice'
+import type { RoomSettings } from '@melee/protocol/room'
 import type { Award } from '@melee/protocol/scoring'
 
 import { whatTheRoomNames } from '@melee/core/blindtest/typed-answer'
@@ -14,6 +15,8 @@ import {
   isDealtFromBank
 } from '@/domain/round/dealt-label'
 import { tierOfBankedQuestion } from '@/infrastructure/questions/question-bank'
+
+import { settingsWithoutTypedText } from './ledger-settings'
 
 /** How long a row of `rounds` or `tables` is kept, said on the legal page in all three dictionaries. */
 export const LEDGER_RETENTION_MS = 396 * 86_400_000
@@ -67,7 +70,11 @@ export type TableRow = {
   openedAt: number
   peakSeats: number
   readyMade: string | null
+  /** The ready-made line-up's settings as it was loaded, none of the host's words in them. */
+  readyMadeSettings: RoomSettings | null
   rounds: number
+  /** The settings the table closed on, none of the host's words in them; `null` on a row kept before the column. */
+  settings: RoomSettings | null
   tableId: string
 }
 
@@ -264,6 +271,11 @@ export const tableRowOf = ({
   openedAt: room.createdAt,
   peakSeats: room.ledger.peakSeats,
   readyMade: room.ledger.readyMade?.id ?? null,
+  readyMadeSettings:
+    room.ledger.readyMade === null
+      ? null
+      : settingsWithoutTypedText(room.ledger.readyMade.loaded),
   rounds: room.ledger.roundsPlayed,
+  settings: settingsWithoutTypedText(room.settings),
   tableId: room.ledger.tableId
 })

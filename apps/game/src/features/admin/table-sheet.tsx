@@ -2,25 +2,25 @@ import type React from 'react'
 import { useState } from 'react'
 
 import type { AdminTable } from '@melee/protocol/admin'
-import { gameKindSchema } from '@melee/protocol/game'
 import { tableDoors } from '@melee/protocol/http'
 
 import { readyMadeLineUpIds } from '@melee/core/room/ready-made-line-ups'
 
 import { Button } from '@/presentation/components/button'
-import { SpineMark } from '@/presentation/components/spine-mark'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { StatementCell } from './activity-view'
 import { type AdminFormat, useAdminFormat } from './admin-format'
 import { useModeName, useRubricName } from './admin-names'
 import { gameCountsOf } from './admin-sessions'
+import { GameName } from './game-name'
 import {
   ConsoleName,
   EndingPill,
   minutesOf,
   playedSpanOf
 } from './sessions-view'
+import { TableSettings } from './table-settings'
 
 /** A gap between two rounds at least this long is labelled a pause on the clock. */
 const PAUSE_MS = 10 * 60_000
@@ -36,20 +36,6 @@ const isDoor = (door: string): door is (typeof tableDoors)[number] =>
 /** Where a round sits on the table's clock, as a share of the time it played. */
 const shareOf = (moment: number, span: { from: number; to: number }) =>
   `${((moment - span.from) / Math.max(span.to - span.from, 1)) * 100}%`
-
-export const GameName: React.FC<{ format: AdminFormat; game: string }> = ({
-  format,
-  game
-}) => {
-  const kind = gameKindSchema.safeParse(game)
-
-  return (
-    <span className='game-name'>
-      {kind.success && <SpineMark game={kind.data} />}
-      {format.game(game)}
-    </span>
-  )
-}
 
 /** Every round at its minute, a tick in its game's colour, so a pause is a gap you see. */
 const RoundTicks: React.FC<{ format: AdminFormat; table: AdminTable }> = ({
@@ -308,6 +294,13 @@ export const TableSheet: React.FC<{
           </tbody>
         </table>
       </section>
+      {table.settings !== null && (
+        <TableSettings
+          format={format}
+          loaded={table.readyMadeSettings}
+          settings={table.settings}
+        />
+      )}
       <section className='admin-sheet'>
         <header className='sheet-head'>
           <h2>{translate('admin.table.rounds')}</h2>

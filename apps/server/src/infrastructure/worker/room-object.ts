@@ -530,10 +530,16 @@ export class RoomObject extends DurableObject<Env> {
           )
         }
       },
+      // Two statements, not one voided ternary: `vp check --fix` strips the
+      // `void` off a ternary and leaves an unhandled promise the check refuses.
       wakeAt: (at) => {
-        void (at === null
-          ? this.ctx.storage.deleteAlarm()
-          : this.ctx.storage.setAlarm(at))
+        if (at === null) {
+          void this.ctx.storage.deleteAlarm()
+
+          return
+        }
+
+        void this.ctx.storage.setAlarm(at)
       }
     })
   }

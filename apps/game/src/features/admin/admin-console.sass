@@ -950,3 +950,87 @@
 
   .admin-table .nowrap
     white-space: nowrap
+
+  // Every setting a table closed on; what its host changed after loading a
+  // ready-made line-up is inked, and what that replaced struck beside it.
+  .table-settings
+    .legend .key
+      &[data-changed]::before
+        background: var(--admin-warn-soft)
+        border: 1.5px solid var(--admin-warn)
+
+      &[data-dropped]::before
+        background: none
+        border: 1.5px dashed var(--admin-ghost)
+
+  .setting-rows
+    display: grid
+    gap: var(--space-s) var(--space-m)
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr))
+    margin: 0 0 var(--space-l)
+
+    dt
+      color: var(--board-muted)
+      font-size: var(--text-xs)
+      @include typography.strong
+
+    dd
+      margin: var(--space-2xs) 0 0
+
+  .entry-rows
+    list-style: none
+    margin: 0
+    padding: 0
+
+    li
+      align-items: baseline
+      border-block-start: 1px solid var(--rule)
+      display: grid
+      gap: var(--space-2xs) var(--space-m)
+      grid-template-columns: minmax(0, 13rem) minmax(0, 1fr)
+      padding-block: var(--space-xs)
+
+      @include layout.narrow
+        grid-template-columns: minmax(0, 1fr)
+
+      &[data-status='removed'] .game-name
+        color: var(--board-muted)
+        text-decoration: line-through
+
+    .entry-name
+      align-items: baseline
+      display: flex
+      flex-wrap: wrap
+      gap: var(--space-2xs) var(--space-xs)
+
+    .pill
+      &[data-status='added']
+        background: var(--admin-warn-soft)
+        color: var(--admin-warn)
+
+      &[data-status='removed']
+        background: none
+        border: 1.5px dashed var(--admin-ghost)
+        color: var(--board-muted)
+
+  .setting-words
+    display: flex
+    flex-wrap: wrap
+    gap: var(--space-2xs)
+
+  .setting-word
+    border: 1px solid var(--rule)
+    border-radius: var(--radius-full)
+    font-size: var(--text-xs)
+    padding: 0.1em 0.6em
+
+    &[data-changed]
+      background: var(--admin-warn-soft)
+      border-color: var(--admin-warn)
+      color: var(--admin-warn)
+      @include typography.strong
+
+  del.setting-word
+    border-style: dashed
+    color: var(--board-muted)
+    text-decoration-thickness: 1px

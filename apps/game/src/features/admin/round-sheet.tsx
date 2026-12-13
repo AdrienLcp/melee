@@ -8,7 +8,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { StatementCell } from './activity-view'
 import { useAdminFormat } from './admin-format'
 import { useModeName, useRubricName, useTierName } from './admin-names'
-import { GameName } from './table-sheet'
+import { GameName } from './game-name'
 
 type Round = AdminTable['rounds'][number]
 

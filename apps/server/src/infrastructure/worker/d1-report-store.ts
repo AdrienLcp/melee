@@ -8,6 +8,7 @@ import {
   adminReportSummarySchema
 } from '@melee/protocol/admin'
 import { tableConsoleSchema } from '@melee/protocol/http'
+import { roomSettingsSchema } from '@melee/protocol/room'
 
 import { logger } from '@/infrastructure/logging/logger'
 import {
@@ -45,7 +46,8 @@ const TABLE_COLUMNS = `table_id AS tableId, opened_at AS openedAt,
   closed_at AS closedAt, peak_seats AS peakSeats, had_wall AS hadWall, games,
   rounds, ending, door, is_own AS isOwn, is_driven AS isDriven, build,
   console_id AS consoleId, browser_name AS browserName, system,
-  ready_made AS readyMade, ready_made_changed AS isReadyMadeChanged`
+  ready_made AS readyMade, ready_made_changed AS isReadyMadeChanged,
+  settings, ready_made_settings AS readyMadeSettings`
 
 const flag = z
   .number()
@@ -102,6 +104,19 @@ const storedRoundRowSchema = z.object({
   tier: z.string().nullable()
 }) satisfies z.ZodType<RoundRow, unknown>
 
+/**
+ * A table's settings as its row kept them, read through today's schema, which
+ * defaults what an older deploy did not write; `null` for one it cannot read.
+ */
+const storedSettings = z
+  .string()
+  .nullable()
+  .transform((text) =>
+    text === null
+      ? null
+      : (roomSettingsSchema.safeParse(JSON.parse(text)).data ?? null)
+  )
+
 const storedTableRowSchema = z
   .object({
     browserName: z.string().nullable(),
@@ -122,7 +137,9 @@ const storedTableRowSchema = z
     openedAt: z.number().int(),
     peakSeats: z.number().int(),
     readyMade: z.string().nullable(),
+    readyMadeSettings: storedSettings,
     rounds: z.number().int(),
+    settings: storedSettings,
     system: z.string().nullable(),
     tableId: z.string()
   })
@@ -263,8 +280,8 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           `INSERT OR REPLACE INTO tables (table_id, opened_at, closed_at,
             peak_seats, had_wall, games, rounds, ending, door, is_own,
             is_driven, build, console_id, browser_name, system, ready_made,
-            ready_made_changed)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            ready_made_changed, settings, ready_made_settings)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .bind(
           row.tableId,
@@ -283,7 +300,11 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           row.console?.browser ?? null,
           row.console?.system ?? null,
           row.readyMade,
-          row.readyMade === null ? null : Number(row.isReadyMadeChanged)
+          row.readyMade === null ? null : Number(row.isReadyMadeChanged),
+          row.settings === null ? null : JSON.stringify(row.settings),
+          row.readyMadeSettings === null
+            ? null
+            : JSON.stringify(row.readyMadeSettings)
         )
         .run()
     )
