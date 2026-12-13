@@ -94,6 +94,10 @@ one part.
 
 ### Fixes
 
+- `[Server]` **`/admin` counts a right staked pick as right.** A blind test
+  or a quiz played _Au choix_ wrote only the cash answers as correct, so 80
+  blind test rounds in production read 0 right: a pick among two or four
+  stays off the track's top step, and the ledger had read that as wrong.
 - `[Game]` **A seat's own reveal lines up every row.** The rows share one
   grid, so places, names, the stake each seat took and what the round paid
   stand in columns: the stake no longer fell under the place on one row and

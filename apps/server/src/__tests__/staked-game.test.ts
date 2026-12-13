@@ -22,7 +22,6 @@ import {
   type Peer,
   playerView,
   quizRound,
-  type RoomHarness,
   waitFor
 } from './room-harness'
 
@@ -72,7 +71,7 @@ const roundIdOf = (seat: Peer<PlayerServerMessage>) =>
   playerView(seat)?.round?.id ?? ''
 
 describe('a staked round', () => {
-  let harness: RoomHarness
+  let harness: Awaited<ReturnType<typeof startRoomHarness>>
 
   beforeEach(async () => {
     harness = await startRoomHarness()
@@ -171,6 +170,12 @@ describe('a staked round', () => {
       false,
       true
     ])
+
+    // Right is right in the ledger, whatever help it took.
+    const roundId = view?.round?.id ?? ''
+
+    await waitFor(() => harness.reports.roundRows.has(roundId), 'the round row')
+    expect(harness.reports.roundRows.get(roundId)?.correct).toBe(3)
   })
 
   it('[staked] walks a right duo, alone right, one case on the track', async () => {

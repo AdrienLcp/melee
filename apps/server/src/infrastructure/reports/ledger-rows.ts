@@ -1,7 +1,10 @@
 import type { GameSettings } from '@melee/protocol/game'
 import { pickedChoiceIndexOf } from '@melee/protocol/picked-choice'
+import type { Award } from '@melee/protocol/scoring'
 
 import { whatTheRoomNames } from '@melee/core/blindtest/typed-answer'
+import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
+import { pointsFor } from '@melee/core/scoring/verdict'
 
 import type { Room, Round } from '@/domain/room/room'
 import {
@@ -161,6 +164,14 @@ const choiceCountsOf = (round: Round): RoundRow['choiceCounts'] => {
   return { correct: content.correctChoiceIndex, counts }
 }
 
+/**
+ * A staked pick keeps its award off the top step on purpose
+ * (`isPerfectStake`), yet it was the right answer, and the ledger counts it.
+ */
+const isRight = (round: Round, award: Award): boolean =>
+  award.isPerfect ||
+  (round.mode.kind === 'staked' && isPerfectPay(pointsFor(award.verdict)))
+
 export const roundRowOf = ({
   build,
   isDropped,
@@ -183,7 +194,7 @@ export const roundRowOf = ({
     build,
     choiceCounts: choiceCountsOf(round),
     contentId: contentIdOf(round),
-    correct: round.awards.filter((award) => award.isPerfect).length,
+    correct: round.awards.filter((award) => isRight(round, award)).length,
     endedAt: now,
     flags: round.reviewFlags.size,
     game: round.content.kind,
