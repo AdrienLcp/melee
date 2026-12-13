@@ -274,6 +274,7 @@
       "filename": [
         "CHANGELOG.md",
         "docs/plans/79-international.md",
+        "docs/plans/88-logic.md",
         "apps/game/src/presentation/head/document-head.ts",
         "apps/server/scripts/build-capital-bank.ts",
         "apps/server/src/infrastructure/questions/capital-questions.test.ts",
