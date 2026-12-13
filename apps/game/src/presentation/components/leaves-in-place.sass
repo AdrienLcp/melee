@@ -14,11 +14,13 @@
       min-inline-size: 0
 
     // Its own keyframes rather than the entry reversed: the same name with a
-    // new direction resumes the finished entry and never ends again.
+    // new direction resumes the finished entry and never ends again. At
+    // `--piece-pace` where the line sets one: a piece whose line moves
+    // elsewhere as it leaves goes at once, at no length at all.
     &[data-leaving] > *
       --travel-offset: 0 -0.25rem
 
-      animation: page-leave calc(var(--transition-base, 0s) * 0.6) var(--ease-in) both, piece-closes var(--transition-base, 0s) var(--ease-in) calc(var(--transition-base, 0s) * 0.5) both
+      animation: page-leave calc(var(--piece-pace, var(--transition-base, 0s)) * 0.6) var(--ease-in) both, piece-closes var(--piece-pace, var(--transition-base, 0s)) var(--ease-in) calc(var(--piece-pace, var(--transition-base, 0s)) * 0.5) both
       pointer-events: none
 
   // The reset sets `text-wrap` on every paragraph and heading, which would

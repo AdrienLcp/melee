@@ -1,4 +1,4 @@
-import { type LucideIcon, type LucideProps, Menu } from 'lucide-react'
+import { type LucideIcon, type LucideProps, Menu, Settings } from 'lucide-react'
 import type React from 'react'
 
 /**
@@ -25,12 +25,22 @@ export const inFamily =
   (props) => <Glyph {...FAMILY} {...overrides} {...props} />
 
 /**
- * The one glyph the shell draws on every page. It lives apart from
- * `icons.tsx` because a module lands whole in the entry chunk once the shell
- * imports it, and every glyph of every game would ride along.
+ * The glyph the shell draws on every page. It lives apart from `icons.tsx`
+ * because a module lands whole in the entry chunk once the shell imports it,
+ * and every glyph of every game would ride along.
  */
 export const MenuIcon = inFamily(Menu, {
   className: 'menu-icon',
   strokeLinecap: 'round',
+  strokeWidth: 2.6
+})
+
+/**
+ * The corner's other press, drawn by the shell for a screen that keeps a
+ * panel of settings behind it. A cog, never the sliders: those are the
+ * panel's own running-order tab.
+ */
+export const SettingsIcon = inFamily(Settings, {
+  strokeLinejoin: 'round',
   strokeWidth: 2.6
 })

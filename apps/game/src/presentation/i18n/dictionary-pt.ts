@@ -1832,20 +1832,16 @@ const PORTUGUESE = defineDictionary({
     panel: {
       close: 'Fechar o painel',
       fold: 'Recolher o painel',
-      label: 'Conduzir a mesa',
+      label: 'Definições',
       /** Past the lobby, in place of the teams and the board the server no longer lets change. */
       settled: 'Fixado para esta partida',
       tabs: {
         game: 'Jogos',
         players: 'Jogadores',
         room: 'Ritmo',
-        screen: 'Ecrã',
         stage: 'Jogar',
         table: 'Regras'
       },
-      toLeft: 'Mover o painel para a esquerda',
-      toRight: 'Mover o painel para a direita',
-      screen: 'Este ecrã',
       unfold: 'Manter o painel ao lado'
     },
     /** The reveal of a turn with another team still to play its round. */
@@ -2357,7 +2353,6 @@ const PORTUGUESE = defineDictionary({
         'A altura com que as tuas partidas foram desenhadas na página inicial, e a que largura de janela, para que a próxima visita lhes guarde o espaço antes de carregarem.',
       panelFolded:
         'Se recolheste, da última vez, o painel ao lado da mesa que conduzes.',
-      panelSide: 'Em que lado do ecrã puseste esse painel.',
       pawn: 'O peão que escolheste da última vez — a sua cor e a sua cabeça —, que a próxima mesa te dá se ainda ninguém lá o tiver.',
       recentContent:
         'Os identificadores das perguntas, temas e faixas sorteados nas tuas últimas mesas — os últimos mil —, enviados com a próxima mesa que abrires para que sorteie primeiro outra coisa.',

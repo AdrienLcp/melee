@@ -58,6 +58,7 @@ import { opensFromPress } from './page-off-the-menu'
 import { ProjectWithCode } from './project-with-code'
 import { ReportProblem } from './report-problem'
 import { SegmentedControl } from './segmented-control'
+import { Slider } from './slider'
 import { TextLink } from './text-link'
 import type { DeployedBuild } from './use-deployed-build'
 
@@ -114,20 +115,7 @@ const BecomeWallLink: React.FC<{ onPress: () => void }> = ({ onPress }) => {
   )
 }
 
-type RoomExitProps = {
-  /** Puts away whatever holds the exits, once one has been taken. */
-  onDone: () => void
-  /**
-   * The presses' size: the menu's own, or smaller at the foot of the
-   * console's panel, which keeps them under every tab.
-   */
-  size?: 'medium' | 'small'
-}
-
-export const RoomExit: React.FC<RoomExitProps> = ({
-  onDone,
-  size = 'medium'
-}) => {
+const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const { locale } = useI18n()
   const { changeGame, closeRoom, endGame, leaveSeat } = useRoomActions()
   const [isConfirmingClose, setIsConfirmingClose] = useState(false)
@@ -166,7 +154,6 @@ export const RoomExit: React.FC<RoomExitProps> = ({
             leaveSeat?.()
             onDone()
           }}
-          size={size}
           variant='outlined'
         >
           {translate(leaveSeat === null ? 'menu.home' : 'menu.leaveRoom')}
@@ -189,7 +176,6 @@ export const RoomExit: React.FC<RoomExitProps> = ({
             leaveSeat?.()
             onDone()
           }}
-          size={size}
           variant='outlined'
         >
           {translate('host.seat.leave')}
@@ -203,7 +189,6 @@ export const RoomExit: React.FC<RoomExitProps> = ({
             endGame?.()
             onDone()
           }}
-          size={size}
           variant='outlined'
         >
           {translate('host.endGame')}
@@ -227,7 +212,6 @@ export const RoomExit: React.FC<RoomExitProps> = ({
               onPress={() => {
                 setIsConfirmingChange(true)
               }}
-              size={size}
               variant='outlined'
             >
               {translate('host.changeGame.label')}
@@ -235,7 +219,6 @@ export const RoomExit: React.FC<RoomExitProps> = ({
             <Button
               className='confirm'
               isDisabled={!isLive || !isConfirmingChange}
-              size={size}
               onPress={() => {
                 changeGame?.()
                 setIsConfirmingChange(false)
@@ -260,7 +243,6 @@ export const RoomExit: React.FC<RoomExitProps> = ({
             onPress={() => {
               setIsConfirmingClose(true)
             }}
-            size={size}
             variant='outlined'
           >
             {translate('host.closeRoom.label')}
@@ -268,7 +250,6 @@ export const RoomExit: React.FC<RoomExitProps> = ({
           <Link
             className='confirm'
             href={homePathFor(locale)}
-            size={size}
             onPress={() => {
               closeRoom()
               onDone()
@@ -404,13 +385,8 @@ type AppMenuLeafletProps = {
 }
 
 type AppMenuItemsProps = AppMenuLeafletProps & {
-  /** Puts away whatever holds the items, once a press has done its job. */
+  /** Puts the leaflet away, once a press has done its job. */
   close: () => void
-  /**
-   * Whether the ways out close the list. The console's panel on a desk draws
-   * them at its own foot instead, under every tab but this screen's.
-   */
-  hasExits: boolean
 }
 
 /**
@@ -436,27 +412,16 @@ export const AppMenuLeaflet: React.FC<AppMenuLeafletProps> = ({
       placement='bottom end'
     >
       {({ close }) => (
-        <AppMenuItems
-          build={build}
-          close={close}
-          hasExits
-          seatRows={seatRows}
-        />
+        <AppMenuItems build={build} close={close} seatRows={seatRows} />
       )}
     </Leaflet>
   )
 }
 
-/**
- * The menu's contents, apart from what holds them: the leaflet on every
- * screen, and the console's panel on a desk, where the menu opens that panel
- * and these are its last tab. The room's sound is not among them: it is the
- * table's, not this screen's, and lives in the panel's room tab.
- */
-export const AppMenuItems: React.FC<AppMenuItemsProps> = ({
+/** The leaflet's contents, which read the room once it is open. */
+const AppMenuItems: React.FC<AppMenuItemsProps> = ({
   build,
   close,
-  hasExits,
   seatRows
 }) => {
   const { locale, setLocale, translate } = useI18n()
@@ -464,7 +429,8 @@ export const AppMenuItems: React.FC<AppMenuItemsProps> = ({
   const { preference, setPreference } = useThemePreference(themeStore)
   const connection = useConnection()
   const isInsideRoom = useIsInsideRoom()
-  const { pauseRound, revealRound } = useRoomActions()
+  const { pauseRound, revealRound, roomVolume, setRoomVolume } =
+    useRoomActions()
   const isOnAssistant = useIsCurrentPath(assistantPathFor(locale))
   const isOnCredits = useIsCurrentPath(creditsPathFor(locale))
   const isOnLegal = useIsCurrentPath(legalPathFor(locale))
@@ -514,6 +480,22 @@ export const AppMenuItems: React.FC<AppMenuItemsProps> = ({
                   menu mid-round for, and above everything that scrolls: a
                   screen across the room is put full screen first. */}
       <Fullscreen />
+
+      {/* The room's volume, on the console alone: it reaches whichever
+          screen is sounding, so a wall carries no slider of its own. Here as
+          well as beside the sound check in the console's settings: a host
+          playing a round has this menu and nothing else. */}
+      {roomVolume !== null && setRoomVolume !== null && (
+        <Slider
+          formatOptions={{ style: 'percent' }}
+          label={translate('preferences.volume')}
+          maxValue={1}
+          minValue={0}
+          onChange={setRoomVolume}
+          step={0.01}
+          value={roomVolume}
+        />
+      )}
 
       {seatRows}
 
@@ -569,7 +551,7 @@ export const AppMenuItems: React.FC<AppMenuItemsProps> = ({
         </div>
       )}
 
-      {hasExits && <RoomExit onDone={close} />}
+      <RoomExit onDone={close} />
 
       {/*
                 The credit itself is a page. CC BY-SA §3(a)(2) names a link to

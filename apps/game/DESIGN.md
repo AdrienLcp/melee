@@ -768,18 +768,28 @@ the stage, so a folded panel or another tab never hides what the room waits on.
   round, _Then_ sits on the socket above it: a strip choosing the draw or the
   order again (_From the top_), and choosing the order folds the draw's row
   away — it fades, then its track closes — and opens it again the way it left.
-- **Past the split** the panel stands beside the stage, `--host-panel-width`
-  (25rem), on paper (`box-lid.paper`: rounded on the stage's side, a hairline
-  and `--shadow-panel-*` cast toward the stage), held to the viewport and
-  scrolling inside itself. The tabs run across its top, the chosen one in
-  `--card-well` with a chipboard edge; the players' tab carries the head count.
-  Beside them, two tools: the side switch (right by default) and the fold,
-  which leaves a rail of the same tabs, `--host-rail-width` (5.75rem); a rail
-  tab opens the panel on itself. A machine that never chose finds it as the
+- **On a desk** (`layout.desk`, 80rem) the panel is behind a press of its own
+  in the corner, _Settings_, before the menu's trigger (_App menu and
+  connection_). It is one piece of paper, `--host-panel-width` (25rem,
+  `box-lid.paper`, `--radius-l`, a hairline and a chipboard edge), scrolling
+  inside itself. The tabs run across its top, the chosen one in `--well` with
+  a chipboard edge; the players' tab carries the head count. Beside them, two
+  tools: the pin and the cross. A machine that never chose finds it as the
   room needs it on the first view: open on the games where the table waits
-  for one, the rail where the game is already set. It never folds on its own, and both choices are remembered on the machine
-  (`melee:panel-folded`, `melee:panel-side`).
-  The fixed menu moves off the panel when the panel is on the right.
+  for one, put away where the game is already set. A panel the lobby left
+  open goes as the game starts, unless pinned, and a table sent back to
+  choose its game (_Change game_) finds it open on the games again, grown
+  out of its press as the lobby makes room. It stands one of two ways:
+  - **Over the stage**, in play: a sheet hung under its press on
+    `--shadow-overlay`, from under the corner down to the phase's presses,
+    which it never covers (`--presses-height`, published by
+    `console-footer`). Nothing under it moves or reflows. The press, the
+    cross, Escape, a press on the stage and the menu opening each put it
+    away.
+  - **Beside the stage**, before the game starts and wherever the host pinned
+    it: the stage gives it its width and a gap, and it rests on
+    `--shadow-card` down to the page's foot. The pin is offered from the
+    first round on, and remembered on the machine (`melee:panel-folded`).
 - **Below it** the tabs are a bar along the foot, `--panel-bar-height`
   (3.625rem, the measured bar: a tab at the touch target, its glyph at
   `--text-s` over a `--text-3xs` label) on `--track-b`, with a fifth tab
@@ -1820,7 +1830,14 @@ never `--danger`: proof the frame landed, not a warning.
 
 `AppMenu` is an icon piece fixed to the corner, inside the stage's max width,
 on every screen at every phase; it carries the exits a round must keep in
-reach and, while a round is framed, _give it away_ at its head. The connection
+reach and, while a round is framed, _give it away_ at its head. It opens the
+same leaflet on every screen. On the console's desk the corner holds a second
+press before it, _Settings_ — a cog and the word, `aria-expanded` over the
+host's panel (_The setup_ above) — of the trigger's own family, and
+folded into the line as the console arrives (`LeavesInPlace`). Each stays held
+down, on `--track-b` and recessed, for as long as what it opened is open, and
+the two never stand open together: the menu opening puts away a panel hung
+over the stage. `--menu-width` measures the corner whole. The connection
 sentence takes no room on screen: its `.alert[role=status]` is announced and
 never drawn, and while the socket is not open `.app-menu` carries
 `data-connection` and the trigger turns saffron (`--spine-reflex` on
@@ -2121,10 +2138,18 @@ verdict, the standings — may take its time.
   a fresh `page-lay` and laid the whole screen down again, the player's at
   every reveal and a wide console's at every buzz. `none` stays only where
   the arrival is put off until there is something to lay down.
-  The host's panel slides in whole from the edge it is docked to
-  (`page-enter`, its own width and a fade on `slow`, the side read from
-  `--panel-arrival-from`): a rem of travel read as the panel cutting in. Off
-  the desk the tab bar docks the same way from its own edge — the foot
+  The host's panel on a desk moves three ways, each the pace of what moves
+  with it. Over the stage it grows out of its press and goes back into it
+  (a fade, `scale` from 0.96 and half a rem of rise on `base`, `ease-out` in
+  and `ease-in` out), the way the menu's leaflet does, and a second press
+  turns it back half-way. Beside the lobby it slides in by its edge from past
+  the screen's on `slow`, in step with the invitation gliding aside — by
+  `inset-inline-end`, never a transform, which the compositor ran ahead of a
+  stage laid out again each frame. Pinned beside a round, it comes and goes
+  as a layout move: the stage is laid out again once under its old picture,
+  and the panel slides from the edge. Off
+  the desk the tab bar docks from its own edge (`page-enter`,
+  `--panel-arrival-from`) — the foot
   standing up, the side lying down — held off it until the room's first view,
   where it stood a beat before the stage it serves. No
   scale and no overshoot: a page is set down, not dropped. The page being
@@ -2139,11 +2164,11 @@ verdict, the standings — may take its time.
   `moveLayout`): named on a page change, each faded in on the browser's
   default instead of arriving. The desk keeps the scrollbar gutter for as long
   as a page change runs, because the viewport changing under it makes Chromium
-  skip the transition. The console's panel stands from the first frame
-  (`tabs={null}` before the room's first view), its column kept and itself held
-  off the edge (`data-waiting`, the animation paused): drawn only with the
-  view, it pushed the invitation 330px across a 1440px desk, and slid in empty
-  it had its tabs cut in under it a beat later. The stage waits for that view
+  skip the transition. The console's panel is mounted from the first frame
+  (`tabs={null}` before the room's first view) and waits past the edge,
+  undrawn (`data-waiting`): where the table waits for its game it slides in
+  once the stage has swapped in, the invitation gliding aside with it, and a
+  press on _Settings_ made before the view is kept until then. The stage waits for that view
   the same way: empty, it is not laid down (`:has(> .stage:empty)`), so the
   room arrives once — panel, stage, menu and board together. The waiting desk
   takes the same two children as the room's, or the first view mounts the

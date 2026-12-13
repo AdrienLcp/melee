@@ -68,7 +68,6 @@ export const LOCALE_KEY = 'melee:locale'
 export const NICKNAME_KEY = 'melee:nickname'
 export const OWN_LINE_UPS_HEIGHT_KEY = 'melee:own-line-ups-height'
 export const PANEL_FOLDED_KEY = 'melee:panel-folded'
-export const PANEL_SIDE_KEY = 'melee:panel-side'
 export const PAWN_KEY = 'melee:pawn'
 export const RECENT_TABLES_KEY = 'melee:recent-tables'
 export const SAVED_EVENINGS_KEY = 'melee:saved-evenings'
@@ -259,11 +258,23 @@ const isPanelFoldedValue = (
 ): text is (typeof PANEL_FOLDED_VALUES)[number] =>
   PANEL_FOLDED_VALUES.some((value) => value === text)
 
-/** Whether the host last folded the console's panel down to its rail; `null` if they never chose. */
+/**
+ * Where the build before kept the edge of the screen the panel stood against.
+ * The panel now hangs under its press in the corner, so nothing reads it and
+ * the next read of the fold drops it.
+ */
+const PANEL_SIDE_KEY = 'melee:panel-side'
+
+/**
+ * Whether the host last put the console's panel back over the stage — `false`
+ * once they asked to keep it beside; `null` if they never chose.
+ */
 export const readStoredPanelFolded = (): Result<
   boolean | null,
   StorageReadError
 > => {
+  removeStored(PANEL_SIDE_KEY)
+
   const stored = readRecognizedText({
     isRecognized: isPanelFoldedValue,
     key: PANEL_FOLDED_KEY
@@ -278,31 +289,6 @@ export const writeStoredPanelFolded = (
   isFolded: boolean
 ): Result<void, StorageWriteError> =>
   writeStoredText({ key: PANEL_FOLDED_KEY, text: String(isFolded) })
-
-/** The edge of a wide console the panel stands against. */
-export type PanelSide = 'left' | 'right'
-
-const PANEL_SIDES = ['left', 'right'] as const satisfies readonly PanelSide[]
-
-const isPanelSide = (text: string): text is PanelSide =>
-  PANEL_SIDES.some((side) => side === text)
-
-/** The side the host last put the console's panel on; never stored means the right. */
-export const readStoredPanelSide = (): Result<PanelSide, StorageReadError> => {
-  const stored = readRecognizedText({
-    isRecognized: isPanelSide,
-    key: PANEL_SIDE_KEY
-  })
-
-  return stored.status === 'success'
-    ? Result.success(stored.data ?? 'right')
-    : stored
-}
-
-export const writeStoredPanelSide = (
-  side: PanelSide
-): Result<void, StorageWriteError> =>
-  writeStoredText({ key: PANEL_SIDE_KEY, text: side })
 
 const isVolume = (volume: number): boolean =>
   Number.isFinite(volume) && volume >= 0 && volume <= 1

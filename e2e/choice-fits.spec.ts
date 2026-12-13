@@ -4818,7 +4818,7 @@ const measureAnswering = ({
     )
   const texts = shown.filter(hasOwnText)
   const menu = document
-    .querySelector('.app-menu .trigger')
+    .querySelector('.app-menu .corner')
     ?.getBoundingClientRect()
   const isUnderTheMenu = (box: DOMRect): boolean =>
     menu !== undefined &&
@@ -5899,14 +5899,15 @@ const measureKeyboardUp = ({
 }
 
 /**
- * Every piece of the screen the corner menu's trigger is drawn over: a word, a
- * clock, the round's letter, a field or a press, each by the part of it its
- * scrolling box leaves on screen. A keyboard up packs the screen towards the
- * top, where the trigger stands.
+ * Every piece of the screen the corner is drawn over — the menu's trigger,
+ * and the press to the host's panel beside it on a desk: a word, a clock, the
+ * round's letter, a field or a press, each by the part of it its scrolling
+ * box leaves on screen. A keyboard up packs the screen towards the top, where
+ * the corner stands.
  */
 const measureUnderTheMenu = (): string[] => {
   const menu = document
-    .querySelector('.app-menu .trigger')
+    .querySelector('.app-menu .corner')
     ?.getBoundingClientRect()
 
   if (menu === undefined) {
@@ -5955,7 +5956,7 @@ const measureUnderTheMenu = (): string[] => {
 
       return Math.min(height, width) <= 1
     })()
-  const trigger = document.querySelector('.app-menu .trigger')
+  const trigger = document.querySelector('.app-menu .corner')
   // A card is drawn: its paper running on under the trigger is the round
   // under the menu as much as a word is, and the page around both is not.
   const isPainted = (element: Element): boolean => {
@@ -6018,7 +6019,7 @@ const measureUnderTheMenu = (): string[] => {
  */
 const measureOffTheMenuLine = (): string[] => {
   const menu = document
-    .querySelector('.app-menu .trigger')
+    .querySelector('.app-menu .corner')
     ?.getBoundingClientRect()
 
   if (menu === undefined) {
@@ -6573,10 +6574,10 @@ const TV_REVEALS = [
   }
 ]
 
-/** The menu's trigger drawn over a row of the standings or a press. */
+/** The corner's presses drawn over a row of the standings or a press. */
 const underTheMenu = (): string[] => {
   const trigger = document
-    .querySelector('.app-menu .trigger')
+    .querySelector('.app-menu .corner')
     ?.getBoundingClientRect()
 
   if (trigger === undefined) {

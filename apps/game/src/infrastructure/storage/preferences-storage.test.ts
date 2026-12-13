@@ -18,11 +18,9 @@ import type { RecentTable } from '@melee/core/room/recent-tables'
 
 import {
   HOST_SETUP_KEY,
-  PANEL_SIDE_KEY,
   RECENT_TABLES_KEY,
   readStoredHostPreferences,
   readStoredPanelFolded,
-  readStoredPanelSide,
   readStoredRecentTables,
   readStoredSavedEvenings,
   readStoredShelfChanges,
@@ -30,7 +28,6 @@ import {
   SHELF_CHANGES_KEY,
   savedEveningSchema,
   writeStoredPanelFolded,
-  writeStoredPanelSide,
   writeStoredRecentTables,
   writeStoredShelfChanges
 } from './preferences-storage'
@@ -161,23 +158,22 @@ describe('readStoredPanelFolded', () => {
     vi.unstubAllGlobals()
   })
 
-  it('[panel] leaves a fold never chosen to the room, on the right', () => {
+  it('[panel] leaves a fold never chosen to the room', () => {
     expect(readStoredPanelFolded()).toEqual({ data: null, status: 'success' })
-    expect(readStoredPanelSide()).toEqual({ data: 'right', status: 'success' })
   })
 
-  it('[panel] reads back the fold and the side the host left', () => {
+  it('[panel] reads back the fold the host left', () => {
     writeStoredPanelFolded(false)
-    writeStoredPanelSide('left')
 
     expect(readStoredPanelFolded()).toEqual({ data: false, status: 'success' })
-    expect(readStoredPanelSide()).toEqual({ data: 'left', status: 'success' })
   })
 
-  it('[panel] refuses a side it never writes', () => {
-    store.set(PANEL_SIDE_KEY, 'top')
+  it('[panel] drops the side an earlier build stored', () => {
+    store.set('melee:panel-side', 'left')
 
-    expect(readStoredPanelSide().status).toBe('failure')
+    readStoredPanelFolded()
+
+    expect(store.has('melee:panel-side')).toBe(false)
   })
 })
 

@@ -84,10 +84,11 @@
 
         font-size: clamp(var(--text-l), calc(var(--stage-unit) * 3), var(--text-xl))
 
-  // On a desk: the panel stands beside the stage on paper, the stage taking
-  // what is left, and each scrolls inside itself. The document never does:
-  // its scrollbar, and the gutter `globals` reserves for it, would stand
-  // between the panel and the window edge.
+  // On a desk: the panel hangs under the corner's press, a lid of its own
+  // from under the header down to the phase's presses, and the stage keeps
+  // its whole width under it. The page scrolls inside itself. The document
+  // never does: its scrollbar, and the gutter `globals` reserves for it,
+  // would stand between the corner and the window edge.
   @include layout.desk
     html:has(.host-desk)
       overflow: hidden
@@ -108,97 +109,149 @@
       @supports selector(::-webkit-scrollbar)
         --desk-reach: var(--scrollbar-size)
 
-    .host-desk > .host-console-page
-      height: 100dvh
-      overflow: hidden auto
-      overscroll-behavior: contain
-      scrollbar-gutter: stable
-
     .host-desk
       display: grid
-      grid-template-columns: minmax(0, 1fr) var(--host-panel-width)
+      grid-template-columns: minmax(0, 1fr)
       margin-inline-end: calc(var(--desk-reach, 0px) * -1)
 
-      // Where the browser plays a move as a view transition, the columns
-      // change at once under it: easing them as well would animate the new
-      // screen the transition is already moving to.
-      @supports not (view-transition-name: none)
-        transition: grid-template-columns var(--transition-base, 0s) var(--ease-out)
+      > .host-console-page
+        height: 100dvh
+        min-width: 0
+        overflow: hidden auto
+        overscroll-behavior: contain
+        scrollbar-gutter: stable
 
       :root[data-layout-move] & > .host-console-page
         view-transition-name: host-stage
 
-      &[data-side='left']
-        grid-template-columns: var(--host-panel-width) minmax(0, 1fr)
+      // Before the game starts the invitation glides aside as the panel
+      // comes, and back as it goes. A round never does: fitted to its width,
+      // it is laid out again in one step, under a layout move. On `#main`,
+      // whose own fade this keeps and whose id a class would not outweigh.
+      &[data-lobby] > #main
+        transition: opacity var(--transition-base, 0s), padding-inline-end var(--transition-slow, 0s) var(--ease-in)
 
-        .host-panel
-          --panel-arrival-from: -100%
+      &[data-lobby][data-panel='beside'] > #main
+        transition-timing-function: ease, var(--ease-out)
 
-          border-radius: 0 var(--radius-l) var(--radius-l) 0
-          box-shadow: 1px 0 0 var(--card-rule), var(--shadow-panel-start)
-          order: -1
+      // The room's first view opens the panel in the frame that swaps the
+      // stage in, the longest the console lays out: an ease-out started
+      // there had run half its course before the next frame was drawn. The
+      // two wait out the swap, then move.
+      &[data-lobby] > #main:has(> .stage-leaving-copy)
+        transition-delay: 0s, var(--transition-base, 0s)
 
-        .panel-tool svg
-          scale: -1 1
+      // Before the game starts, or kept there at the host's word, the panel
+      // stands beside the stage, which gives it its width and a gap. The
+      // corner is then over the panel, so the header takes back the room it
+      // kept for it. Neither the corner nor a board's track moves.
+      &[data-panel='beside'] > .host-console-page
+        --menu-inset: 0rem
+        --menu-width: 0rem
 
-      > .host-console-page
-        min-width: 0
-
-      // The track stands round the stage, never round the host's own panel.
-      > .board-track
-        inset-inline-end: var(--host-panel-width)
-
-      &[data-side='left'] > .board-track
-        inset-inline: var(--host-panel-width) 0
-
-      // The track's clearance is the stage's: the panel keeps its own padding.
-      > .board-track ~ .host-panel
-        --layout-padding-block-end: max(var(--layout-padding), var(--safe-area-bottom))
-        --layout-padding-block-start: max(var(--layout-padding), var(--safe-area-top))
+        padding-inline-end: calc(var(--gutter-right) + var(--host-panel-width) + var(--space-l))
 
     .host-panel
       @include box-lid.paper
 
-      --panel-arrival-from: 100%
       --tab-selected: var(--well)
-      // Slid in whole from the edge it is docked to, the way a lid is pushed
-      // onto the table: a nudge of a rem read as the panel cutting in.
-      --travel-offset: var(--panel-arrival-from)
 
-      animation: page-enter var(--transition-slow, 0s) var(--ease-out) backwards
-
-      align-self: start
-      border-radius: var(--radius-l) 0 0 var(--radius-l)
-      box-shadow: -1px 0 0 var(--card-rule), var(--shadow-panel-end)
+      border-radius: var(--radius-l)
+      box-shadow: 0 0 0 1px var(--card-rule), 0 4px 0 var(--chipboard), var(--shadow-overlay)
       display: grid
-      height: 100dvh
+      // Under the corner, whose place it reads off the root, and down to the
+      // presses the room is waiting on, which `console-footer` measures:
+      // over the stage it never covers them.
+      inset-block: calc(var(--app-menu-inset-block-start, var(--layout-padding-block-start)) + var(--control-height) + var(--space-xs)) calc(var(--layout-padding-block-end) + var(--presses-height, 0rem) + var(--space-m))
+      inset-inline: var(--app-menu-inset-inline-start, auto) var(--app-menu-inset-inline-end)
+      // Out by the gutter a page change keeps, as the corner is.
+      margin-inline-end: calc(var(--desk-reach, 0px) * -1)
       min-height: 0
+      // Put away into the press it hangs under, the way the menu's leaflet
+      // goes back into its own. Its foot holds until it has faded: the game
+      // starting shortens it in the frame that puts it away.
+      opacity: 0
       overflow: hidden
-      position: sticky
-      top: 0
-      z-index: 1
+      position: fixed
+      scale: 0.96
+      // The press stands over its far end, the menu's over its near one.
+      transform-origin: calc(100% - var(--menu-width, 15rem) * 0.7) 0
+      transition: opacity var(--transition-base, 0s) var(--ease-in), scale var(--transition-base, 0s) var(--ease-in), translate var(--transition-base, 0s) var(--ease-in), box-shadow var(--transition-base, 0s) var(--ease-in), inset-block-end 0s var(--transition-base, 0s), visibility 0s var(--transition-base, 0s)
+      translate: 0 -0.5rem
+      visibility: hidden
+      width: var(--host-panel-width)
+      // Over whatever the stage lifts, as the menu's leaflet is.
+      z-index: 3
 
-      // Held off the edge, its column kept, until the room's first view fills
-      // it, so it slides in once with its tabs rather than empty.
-      &[data-waiting]
-        animation-play-state: paused
-
+      // A layout move carries it as one picture, at the place it ends in.
       :root[data-layout-move] &
-        view-transition-name: host-panel
+        transition: none
 
       > .react-aria-Tabs
         display: grid
-        // Held to the panel's width: five tabs and two tools would size an
+        // Held to the panel's width: four tabs and two tools would size an
         // auto column past it, and every tab's content with it.
         grid-template-columns: minmax(0, 1fr)
-        grid-template-rows: auto minmax(0, 1fr) auto
+        grid-template-rows: auto minmax(0, 1fr)
         min-height: 0
+
+    // Before the game starts it stands beside the invitation, and waits past
+    // the edge it comes from, whole, as it does before the room's first
+    // view. Moved by its edge, never by a transform, which the compositor
+    // runs ahead of a stage being laid out again each frame: the panel
+    // crossed the invitation it was pushing aside.
+    .host-desk[data-lobby] > .host-panel,
+    .host-desk > .host-panel[data-waiting]
+      inset-block-end: var(--layout-padding-block-end)
+      inset-inline-end: calc(-1 * var(--host-panel-width))
+      opacity: 1
+      scale: 1
+      transition: inset-inline-end var(--transition-slow, 0s) var(--ease-in), visibility 0s var(--transition-slow, 0s)
+      translate: none
+
+    .host-desk:is([data-panel='over'], [data-panel='beside']) > .host-panel
+      opacity: 1
+      scale: 1
+      // Its foot follows the presses under it as they change, and a panel
+      // the first view finds kept beside a round comes in by its edge.
+      transition: opacity var(--transition-base, 0s) var(--ease-out), scale var(--transition-base, 0s) var(--ease-out), translate var(--transition-base, 0s) var(--ease-out), box-shadow var(--transition-base, 0s) var(--ease-out), inset-block-end var(--transition-base, 0s) var(--ease-out), inset-inline-end var(--transition-base, 0s) var(--ease-out)
+      translate: none
+      visibility: visible
+
+      // Only while it shows: put away it is no picture at all, so a panel
+      // arriving beside the stage or leaving it is alone in its group.
+      :root[data-layout-move] &
+        transition: none
+        view-transition-name: host-panel
+
+    // Beside the stage it rests on the table, down to the page's foot:
+    // nothing is under it to keep clear of, and its shadow falls short.
+    .host-desk[data-panel='beside'] > .host-panel
+      box-shadow: 0 0 0 1px var(--card-rule), 0 4px 0 var(--chipboard), var(--shadow-card)
+      inset-block-end: var(--layout-padding-block-end)
+
+    // At the pace of the invitation gliding aside. A table sent back to
+    // choose its game finds it put away under its press, not past the edge:
+    // from there it grows out of the press, as it does over a round.
+    .host-desk[data-lobby][data-panel='beside'] > .host-panel
+      inset-inline-end: var(--app-menu-inset-inline-end)
+      transition: inset-inline-end var(--transition-slow, 0s) var(--ease-out), box-shadow var(--transition-base, 0s) var(--ease-out), inset-block-end var(--transition-base, 0s) var(--ease-out), opacity var(--transition-base, 0s) var(--ease-out), scale var(--transition-base, 0s) var(--ease-out), translate var(--transition-base, 0s) var(--ease-out)
+
+    // After the stage's swap, as the invitation waits it out above.
+    .host-desk[data-panel='beside'] > #main:has(> .stage-leaving-copy) ~ .host-panel
+      transition-delay: var(--transition-base, 0s)
+
+    // A press made before the room's first view is kept, and the panel
+    // comes with the room: until then it holds nothing, and its shadow
+    // reached in from the edge it waits behind.
+    .host-desk > .host-panel[data-waiting]
+      visibility: hidden
 
     .panel-head
       align-items: center
       display: flex
       gap: var(--space-2xs)
-      padding: var(--layout-padding-block-start) var(--space-m) var(--space-s)
+      padding: var(--space-s) var(--space-s) var(--space-xs) var(--space-m)
 
     .panel-tabs
       display: flex
@@ -226,26 +279,6 @@
         background: var(--well)
         color: var(--ink)
 
-    // Under every tab's own scroll: the game's exits, then where the panel
-    // stands, chosen once and rarely again.
-    .panel-foot
-      border-top: var(--hairline)
-      padding: var(--space-s) var(--space-m) var(--layout-padding-block-end)
-
-      .layout-tools
-        display: flex
-        flex-wrap: wrap
-        gap: 0 var(--space-s)
-
-      .layout-tool
-        display: flex
-        font-size: var(--text-xs)
-        gap: var(--space-xs)
-        padding-inline: var(--space-xs)
-        width: auto
-
-        @include typography.label
-
     .panel-screen
       overflow: hidden auto
       overscroll-behavior: contain
@@ -255,64 +288,6 @@
       position: relative
 
       @include scrollbar.bar($size: thin)
-
-    .panel-foot
-      display: grid
-      gap: var(--space-s)
-
-    .screen-items
-      display: flex
-      flex-direction: column
-      gap: var(--space-m)
-
-    // Over the stage, unless the host keeps it beside: the stage keeps its
-    // whole width, and the corner's menu opens the panel from the window's
-    // edge, its cross where the menu stood. Never over the phase's presses,
-    // which the footer moves clear of, and never over the lobby's
-    // invitation, which the panel stands beside instead.
-    .host-desk[data-folded]
-      grid-template-columns: minmax(0, 1fr)
-      transition: padding-inline-end var(--transition-slow, 0s) var(--ease-in)
-
-      > .board-track
-        inset-inline: 0
-
-      > .host-console-page > footer
-        transition: padding-inline-end var(--transition-slow, 0s) var(--ease-in)
-
-      .host-panel
-        box-shadow: -1px 0 0 var(--card-rule), var(--shadow-panel-end)
-        inset-block: 0
-        inset-inline-end: 0
-        position: fixed
-        transition: translate var(--transition-slow, 0s) var(--ease-in), visibility 0s var(--transition-slow, 0s)
-        translate: 100% 0
-        visibility: hidden
-        width: var(--host-panel-width)
-        // Over the corner's menu, whose place its cross takes.
-        z-index: 3
-
-      &[data-open]
-        transition-timing-function: var(--ease-out)
-
-        .host-panel
-          transition: translate var(--transition-slow, 0s) var(--ease-out)
-          translate: none
-          visibility: visible
-
-        > .host-console-page > footer
-          transition-timing-function: var(--ease-out)
-
-        &:not([data-lobby]) > .host-console-page > footer
-          padding-inline-end: calc(var(--host-panel-width) - var(--gutter-right, 0rem) + var(--space-m))
-
-        // The desk's padding rather than the page's margin: the page is cut at
-        // its column's whole width, and a margin pushed it under the panel.
-        &[data-lobby]
-          padding-inline-end: var(--host-panel-width)
-
-          > .board-track
-            inset-inline-end: var(--host-panel-width)
 
   // Off the desk: a tab bar, the game its first tab, and each other tab the
   // whole screen in the stage's place. Along the foot when the screen stands
@@ -468,13 +443,17 @@
         .panel-tabs
           @include fade.stepped-aside(var(--panel-arrival-from), var(--transition-slow, 0s))
 
-  // A fold or a change of side is one move: the panel and the stage slide to
-  // where they now stand, each at its own size, the old picture fading into
-  // the new, so neither is stretched to the other's width on the way. A docked
-  // panel holds to its window edge while it narrows or widens.
-  ::view-transition-group(host-panel),
+  // A panel taken beside the stage or back over it is one move: the page
+  // lays itself out again under its old picture fading off, and the panel
+  // takes its new height at its own size, held to the corner it hangs under,
+  // above the page. One arriving or leaving there has no other picture to
+  // fade into: it comes from the edge it stands against and goes back past
+  // it, as it does before the game starts.
   ::view-transition-group(host-stage)
     overflow: clip
+
+  ::view-transition-group(host-panel)
+    z-index: 1
 
   ::view-transition-old(host-panel),
   ::view-transition-new(host-panel),
@@ -483,7 +462,17 @@
     block-size: auto
     inline-size: auto
 
-  html:has(.host-desk[data-side='right'])
-    &::view-transition-old(host-panel),
-    &::view-transition-new(host-panel)
-      inset-inline: auto 0
+  ::view-transition-old(host-panel),
+  ::view-transition-new(host-panel)
+    inset-inline: auto 0
+
+    &:only-child
+      --travel-offset: calc(100% + var(--app-menu-inset-inline-end)) 0
+
+      animation-fill-mode: both
+
+  ::view-transition-new(host-panel):only-child
+    animation-name: page-enter
+
+  ::view-transition-old(host-panel):only-child
+    animation-name: page-leave

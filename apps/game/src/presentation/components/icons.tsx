@@ -1,5 +1,4 @@
 import {
-  ArrowLeftRight,
   ArrowRight,
   ArrowRightLeft,
   ArrowUpDown,
@@ -143,7 +142,6 @@ export const StatsIcon = inFamily(ChartColumn)
 export const OfflineIcon = inFamily(WifiOff)
 export const PanelFoldIcon = inFamily(PanelRightClose)
 export const PanelOpenIcon = inFamily(PanelRightOpen)
-export const PanelSideIcon = inFamily(ArrowLeftRight)
 export const PaletteIcon = inFamily(Palette)
 export const PauseIcon = inFamily(Pause)
 export const PlayIcon = inFamily(Play)

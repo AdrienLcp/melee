@@ -13,7 +13,6 @@ import {
   NICKNAME_KEY,
   OWN_LINE_UPS_HEIGHT_KEY,
   PANEL_FOLDED_KEY,
-  PANEL_SIDE_KEY,
   PAWN_KEY,
   RECENT_TABLES_KEY,
   SAVED_EVENINGS_KEY,
@@ -76,7 +75,6 @@ const LOCAL_KEYS: StoredKey[] = [
   { key: OWN_LINES_KEYS.thinkalike, what: 'legal.storage.thinkalikeLines' },
   { key: VOLUME_KEY, what: 'legal.storage.volume' },
   { key: PANEL_FOLDED_KEY, what: 'legal.storage.panelFolded' },
-  { key: PANEL_SIDE_KEY, what: 'legal.storage.panelSide' },
   { key: ANALYTICS_OPT_OUT_KEY, what: 'legal.storage.analyticsOptOut' },
   { key: OWN_DEVICE_KEY, what: 'legal.storage.ownDevice' },
   { key: ADMIN_KEY_KEY, what: 'legal.storage.adminKey' }

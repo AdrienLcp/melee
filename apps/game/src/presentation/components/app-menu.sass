@@ -16,6 +16,12 @@
   :root:has(.player-page.framed, .host-console-page.framed)
     --app-menu-inset-block-start: var(--framed-padding-block-start)
 
+  // The seated host's tiles replace the page that offered the press to the
+  // panel: it goes with that page at once, never drawn folding away in the
+  // corner the menu lands in.
+  :root:has(.host-console-page.framed)
+    --app-menu-door-pace: 0s
+
   // In the podium's bar, whose padding it shares — matched as deep as the
   // framed page's rule, which the seated host's tiles also wear.
   :root:has(.host-podium .podium-bar)
@@ -26,18 +32,15 @@
   :root:has(.home-page)
     --app-menu-position: absolute
 
-  // Over the stage rather than the host's panel, when the panel stands along
-  // the same edge — or its tab bar, down the side of a screen lying down.
+  // The host's panel hangs under the corner on a desk (`host-panel`), so
+  // the corner's own place is written out there for the panel to read.
   @include layout.desk
-    :root:has(.host-desk[data-side='right'])
-      --app-menu-inset-inline-end: calc(var(--host-panel-width) + var(--gutter-right))
-
-    // The panel that opens over the stage leaves the corner to the menu.
-    :root:has(.host-desk[data-folded])
+    :root:has(.host-desk)
       --app-menu-inset-inline-end: max(var(--gutter-right), calc(50% - var(--stage-max-width) / 2 + var(--gutter-right)))
 
-  // It moves aside with the tab bar, at the bar's pace, rather than jumping
-  // ahead of it.
+  // Off the desk it clears the panel's tab bar, down the side of a screen
+  // lying down, and moves aside with it, at the bar's pace, rather than
+  // jumping ahead of it.
   @include layout.off-desk
     @media #{layout.$lying-down}
       :root:has(.host-desk)
@@ -65,6 +68,16 @@
     // climb, whose ladder takes the start of the screen whole.
     :root:has(.host-podium .podium-round),
     :root:has(.player-page.framed > .five-clues-seat, .player-page.framed > .buzzer-area > .five-clues-ladder)
+      --app-menu-align-items: flex-end
+      --app-menu-inset-inline-start: auto
+      --app-menu-inset-inline-end: max(var(--gutter-right), calc(50% - var(--stage-max-width) / 2 + var(--gutter-right)))
+      --app-menu-animation: page-enter var(--transition-base, 0s) var(--ease-out) backwards
+
+  // A panel standing beside the stage keeps the corner over it, at the end,
+  // whatever the stage holds: no column of the stage is left under it to
+  // clear. As deep as the rule that moves the corner, which it follows.
+  @include layout.desk
+    :root:has(.host-desk[data-panel='beside'] > .host-console-page > .stage)
       --app-menu-align-items: flex-end
       --app-menu-inset-inline-start: auto
       --app-menu-inset-inline-end: max(var(--gutter-right), calc(50% - var(--stage-max-width) / 2 + var(--gutter-right)))
@@ -134,8 +147,21 @@
       opacity: 0
       pointer-events: none
 
-    // **The corner is one object wide, and a dropped socket does not widen
-    // it.** Two top-anchored headers reserve against the trigger, so the
+    // The menu's trigger, and before it the press to the host's panel on a
+    // desk: two presses of one family, each opening its own thing under it.
+    .corner
+      display: flex
+      gap: var(--space-xs)
+
+      // The press folds into the line and out of it, its width alone: the
+      // corner keeps its height, and the gap it hands back is the corner's.
+      > .leaves-in-place > *
+        --piece-gap-closed: calc(-1 * var(--space-xs))
+        --piece-height-closed: auto
+        --piece-pace: var(--app-menu-door-pace, var(--transition-base, 0s))
+
+    // **The corner is as wide as its presses, and a dropped socket does not
+    // widen it.** Two top-anchored headers reserve against it, so the
     // French `connection.closed` beside it took a 390px header down to 97px;
     // hung below it instead, the sentence lay over the question card's clock
     // and the lobby's lids. So the sentence is heard and never drawn, and the
@@ -153,7 +179,8 @@
       box-shadow: 0 var(--edge) 0 var(--chipboard-dark)
       transition-delay: 0s, 0s, calc(var(--transition-slow, 0s) * 1.5), calc(var(--transition-slow, 0s) * 1.5)
 
-    .trigger
+    .trigger,
+    .panel-door
       @include typography.label
 
       --edge: 0.125rem
@@ -174,10 +201,27 @@
       position: relative
       transition: transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out), background-color var(--transition-fast, 0s) var(--ease-out), color var(--transition-fast, 0s) var(--ease-out)
 
-      &[data-pressed]
+      &[data-pressed],
+      &[aria-expanded='true']
         box-shadow: 0 0 0 var(--chipboard)
         transform: translateY(var(--edge))
 
+      // Held down for as long as what it opened is open: the press stays
+      // where it stands and says where the leaflet or the panel came from.
+      &[aria-expanded='true']
+        background: var(--track-b)
+        box-shadow: 0 0 0 var(--chipboard), var(--shadow-recess-shallow)
+
+    // Its glyph keeps its size beside a word trimmed like the menu's, so the
+    // two presses sit on one line.
+    .panel-door
+      > svg
+        flex: none
+
+      > span
+        text-box: trim-both cap alphabetic
+
+    .trigger
       // The dot comes with the room's first view: the trigger opens room for
       // it rather than growing a dot and a gap wider in one frame.
       > .connection-dot
@@ -247,9 +291,8 @@
   // A width, never a cap: shrunk to its content, a disclosure opening inside
   // widened it one step a frame, each capped by the room right of where
   // react-aria's `ResizeObserver` had just placed it — a resize loop.
-  // `.menu-items` is the same list outside the leaflet: the console's panel
-  // on a desk draws it as its last tab, its exits at its foot, and the
-  // table's sound in its running order.
+  // `.menu-items` is the same register outside the leaflet: the console's
+  // panel sets the table's sound in it, beside its running order.
   .app-menu-leaflet,
   .menu-items
     &.sheet-popover

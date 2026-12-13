@@ -749,6 +749,18 @@ What this found, each invisible in any still:
   harness keeps such a window (`keep: [from, to]`):
   `.playwright-mcp/panel-film.mjs <scenario> [width height]`, its scenarios in
   `panel-scenarios.mjs` beside it.
+- **A transform ahead of a layout**: the console's panel slid in by
+  `translate`, on the compositor, while the lobby it pushed aside was laid
+  out again on the main thread each frame, and the panel crossed the lobby's
+  presses for a few frames. Frames cropped to the seam between the two
+  showed it; both now move by layout, `inset-inline-end` beside
+  `padding-inline-end`, and the gap holds.
+- **A glide started in a long frame**: the room's first view swaps the stage
+  in over one frame of 170ms, and an ease-out started in it had run half its
+  course before the next frame was drawn, so the panel popped in. A probe of
+  its edge on every frame logged two positions; the glide now waits out the
+  swap. The desk panel's harness, a slowed socket among its scenarios:
+  `.playwright-mcp/desk-panel-film.mjs <scenario> [width height]`.
 - **A hairline that snaps on the last frame**: a border eased toward `0` is
   drawn a whole pixel wide until it reaches it, so fifty folding rows each
   kept 1px and the list dropped 54px in the final frame. A per-frame probe of

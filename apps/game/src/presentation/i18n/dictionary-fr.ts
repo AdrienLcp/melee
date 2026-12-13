@@ -1673,19 +1673,15 @@ export const FR_DICTIONARY = defineDictionary({
     panel: {
       close: 'Fermer le panneau',
       fold: 'Replier le panneau',
-      label: 'Animer la table',
+      label: 'Réglages',
       settled: 'Fixé pour la partie',
       tabs: {
         game: 'Jeu',
         players: 'Joueurs',
         room: 'Déroulé',
-        screen: 'Écran',
         stage: 'Partie',
         table: 'Règles'
       },
-      toLeft: 'Mettre le panneau à gauche',
-      toRight: 'Mettre le panneau à droite',
-      screen: 'Cet écran',
       unfold: 'Garder le panneau à côté'
     },
     playAgain: 'Rejouer',
@@ -2127,7 +2123,6 @@ export const FR_DICTIONARY = defineDictionary({
         'La hauteur de tes parties sur la page d’accueil, et la largeur de fenêtre où elle a été mesurée, pour que la visite suivante leur garde la place avant qu’elles ne s’affichent.',
       panelFolded:
         'Si tu as replié le panneau à côté de la table que tu animes.',
-      panelSide: 'De quel côté de l’écran tu as mis ce panneau.',
       pawn: 'Le pion que tu as choisi la dernière fois — sa couleur et sa tête —, que la table suivante te donne si personne ne l’a déjà.',
       recentContent:
         'Les identifiants des questions, thèmes et morceaux tirés à tes dernières tables — les mille derniers —, envoyés avec la prochaine table que tu ouvres pour qu’elle tire d’abord autre chose.',

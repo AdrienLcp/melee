@@ -1727,26 +1727,23 @@ export const EN_DICTIONARY = defineDictionary({
     nextRound: 'Next round',
     onTrial: 'On trial',
     /**
-     * The console's own panel beside the stage, or its screens behind a tab bar
-     * below the split. `stage` is the bar's first tab, the game itself.
+     * The console's own panel, behind a press of its own in the corner on a
+     * desk — `label`, the panel's name too — or its screens behind a tab bar
+     * below that width. `stage` is the bar's first tab, the game itself.
      */
     panel: {
       close: 'Close the panel',
       fold: 'Fold the panel',
-      label: 'Run the table',
+      label: 'Settings',
       /** Past the lobby, in place of the teams and the board the server no longer lets change. */
       settled: 'Settled for this game',
       tabs: {
         game: 'Games',
         players: 'Players',
         room: 'Flow',
-        screen: 'Screen',
         stage: 'Play',
         table: 'Rules'
       },
-      toLeft: 'Move the panel to the left',
-      toRight: 'Move the panel to the right',
-      screen: 'This screen',
       unfold: 'Keep the panel beside'
     },
     /** The reveal of a turn with another team still to play its round. */
@@ -2212,7 +2209,6 @@ export const EN_DICTIONARY = defineDictionary({
         'How tall your line-ups were drawn on the front door, and at what window width, so the next visit keeps their room before they load.',
       panelFolded:
         'Whether you last folded the panel beside the table you run.',
-      panelSide: 'Which side of the screen you put that panel on.',
       pawn: 'The pawn you last picked — its colour and its head — which the next table gives you if nobody there holds it yet.',
       recentContent:
         'The ids of the questions, themes and tracks your last tables were dealt — the last thousand —, sent with the next table you open so it deals something else first.',

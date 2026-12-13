@@ -56,15 +56,17 @@ one part.
 
 ### Improvements
 
-- `[Game]` **On a desk, the console's Menu opens its panel, over the stage.**
-  The panel no longer takes a column of its own unless the host pins it: the
-  Menu slides it in from the edge, its cross where the Menu stood, closed by
-  Escape or a press on the stage. Its tabs gain _Écran_, the list the Menu
-  holds everywhere else, and its foot the game's exits. It never covers the
-  phase's presses, stands beside the lobby's invitation rather than over it,
-  and goes as the game starts. The table's volume, music and sound check move
-  from the Menu to _Déroulé_ on every console: they are the table's, not this
-  screen's. The folded rail is gone.
+- `[Game]` **On a desk, the console's settings are behind a press of their
+  own, _Réglages_, beside the Menu.** The panel no longer takes a column of
+  its own unless the host pins it: in play it hangs under its press as a
+  sheet over the stage, which keeps its whole width, put away by that press,
+  its cross, Escape or a press on the stage. It never covers the phase's
+  presses, stands beside the lobby's invitation rather than over it, goes
+  as the game starts, and opens on the games again when _Changer de jeu_
+  sends the table back to choose one. The Menu opens the same list on every
+  screen, the game's exits and the table's volume in it; the volume is in
+  _Déroulé_ too, beside the music and the sound check. The folded rail and
+  the switch that moved the panel to the left are gone.
 
 - `[Shared]` **Catch-up is off unless the family evening turns it on.** A new
   track, a stored one that never said, and every ready-made evening but _En

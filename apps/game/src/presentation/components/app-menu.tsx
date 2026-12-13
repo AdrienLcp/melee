@@ -7,13 +7,14 @@ import { usePathname } from '@/infrastructure/router/navigation'
 import { useConnection } from '@/presentation/connection/connection-provider'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 import {
-  useRoomActions,
-  useShowPanel
+  usePanelDoor,
+  useRoomActions
 } from '@/presentation/room-actions/room-actions-provider'
 
 import type { AppMenuLeaflet } from './app-menu-leaflet'
 import { ConnectionDot, connectionStatusKey } from './connection-status'
-import { MenuIcon } from './shell-icons'
+import { LeavesInPlace } from './leaves-in-place'
+import { MenuIcon, SettingsIcon } from './shell-icons'
 import { Spinner } from './spinner'
 import { useDeployedBuild } from './use-deployed-build'
 import { useMenuWidth } from './use-menu-width'
@@ -79,9 +80,9 @@ export const AppMenu: React.FC = () => {
   const [hasOpened, setHasOpened] = useState(false)
   const build = useDeployedBuild(hasOpened)
   const [isWaitingForMenu, setIsWaitingForMenu] = useState(false)
-  const trigger = useRef<HTMLButtonElement>(null)
+  const corner = useRef<HTMLDivElement>(null)
   const { invitation, pawnRoom, rename } = useRoomActions()
-  const showPanel = useShowPanel()
+  const panelDoor = usePanelDoor()
   const hasSeatRows =
     invitation !== null || pawnRoom !== null || rename !== null
   // Open on one page only: a console handed over becomes the wall under a menu
@@ -89,7 +90,7 @@ export const AppMenu: React.FC = () => {
   const pathname = usePathname()
   const [openOn, setOpenOn] = useState<string | null>(null)
 
-  useMenuWidth(trigger)
+  useMenuWidth(corner)
 
   // Fetched as the page arrives: the press on the menu is often the first
   // thing a hand does on a page, so waiting for a gesture or a quiet moment
@@ -111,66 +112,76 @@ export const AppMenu: React.FC = () => {
         {alert}
       </p>
 
-      <DialogTrigger
-        isOpen={openOn === pathname}
-        onOpenChange={(isOpen) => {
-          if (!isOpen) {
-            setOpenOn(null)
-            return
-          }
+      <div className='corner' ref={corner}>
+        {/* Beside the menu and never in it: the menu is the same list on
+            every screen, and a panel is this screen's alone. Outside the
+            trigger below, which hands every press it wraps the menu. */}
+        <LeavesInPlace value={panelDoor}>
+          {(door) => (
+            <ReactAriaButton
+              aria-controls={door.panelId}
+              aria-expanded={door.isOpen}
+              className='panel-door'
+              onPress={door.toggle}
+            >
+              <SettingsIcon />
+              <span>{translate('host.panel.label')}</span>
+            </ReactAriaButton>
+          )}
+        </LeavesInPlace>
 
-          // The console's panel holds this list on a desk, as its last tab,
-          // so the corner opens it there: one door to everything the host
-          // can open, where a player finds their own menu.
-          if (showPanel !== null) {
-            showPanel()
-            return
-          }
+        <DialogTrigger
+          isOpen={openOn === pathname}
+          onOpenChange={(isOpen) => {
+            if (!isOpen) {
+              setOpenOn(null)
+              return
+            }
 
-          const open = () => {
-            setOpenOn(pathname)
-            setHasOpened(true)
-          }
+            const open = () => {
+              panelDoor?.makeWay()
+              setOpenOn(pathname)
+              setHasOpened(true)
+            }
 
-          // Opened once the menu's code is in hand, never on a suspended
-          // render: React holds what a fallback stood in for 300ms past it.
-          if (isMenuLoaded(hasSeatRows)) {
-            open()
-            return
-          }
-
-          setIsWaitingForMenu(true)
-          void loadMenu(hasSeatRows)
-            .catch(() => undefined)
-            .then(() => {
-              setIsWaitingForMenu(false)
+            // Opened once the menu's code is in hand, never on a suspended
+            // render: React holds what a fallback stood in for 300ms past it.
+            if (isMenuLoaded(hasSeatRows)) {
               open()
-            })
-        }}
-      >
-        <ReactAriaButton
-          className='trigger'
-          isPending={isWaitingForMenu}
-          ref={trigger}
-        >
-          {connection !== null && <ConnectionDot status={connection.status} />}
-          <MenuIcon />
-          <span className='trigger-label'>
-            <span>{translate('menu.label')}</span>
-          </span>
-          <Spinner />
-        </ReactAriaButton>
+              return
+            }
 
-        {/* Mounted from the first open on, so a close still plays out. */}
-        {hasOpened && (
-          <Suspense fallback={null}>
-            <LoadedLeaflet
-              build={build}
-              seatRows={hasSeatRows ? <LoadedMenuSeatRows /> : null}
-            />
-          </Suspense>
-        )}
-      </DialogTrigger>
+            setIsWaitingForMenu(true)
+            void loadMenu(hasSeatRows)
+              .catch(() => undefined)
+              .then(() => {
+                setIsWaitingForMenu(false)
+                open()
+              })
+          }}
+        >
+          <ReactAriaButton className='trigger' isPending={isWaitingForMenu}>
+            {connection !== null && (
+              <ConnectionDot status={connection.status} />
+            )}
+            <MenuIcon />
+            <span className='trigger-label'>
+              <span>{translate('menu.label')}</span>
+            </span>
+            <Spinner />
+          </ReactAriaButton>
+
+          {/* Mounted from the first open on, so a close still plays out. */}
+          {hasOpened && (
+            <Suspense fallback={null}>
+              <LoadedLeaflet
+                build={build}
+                seatRows={hasSeatRows ? <LoadedMenuSeatRows /> : null}
+              />
+            </Suspense>
+          )}
+        </DialogTrigger>
+      </div>
     </div>
   )
 }

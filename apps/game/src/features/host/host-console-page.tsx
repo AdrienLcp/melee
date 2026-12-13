@@ -119,6 +119,7 @@ import { useRoundDealt } from '@/presentation/use-round-dealt'
 import { ArrivalNotice, useArrival } from './arrival-notice'
 import type { ChallengeLine } from './challenge-line'
 import { clipOfferOf, useClipNotice } from './clip-offer'
+import { ConsoleFooter } from './console-footer'
 import {
   HostActions,
   type HostActionsProps,
@@ -979,10 +980,10 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
         view={view}
       />
 
-      <footer ref={footer}>
+      <ConsoleFooter ref={footer}>
         <RefusalNote className='error' message={shownRefusal} />
         {view !== null && <HostActions {...hostActionsProps(view)} />}
-      </footer>
+      </ConsoleFooter>
     </Main>
   )
 

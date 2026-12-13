@@ -120,6 +120,16 @@ describe('colour tokens', () => {
           minimum: WCAG_AA.text
         },
         {
+          background: '--track-a',
+          foreground: '--board-ink',
+          minimum: WCAG_AA.text
+        },
+        {
+          background: '--track-b',
+          foreground: '--board-ink',
+          minimum: WCAG_AA.text
+        },
+        {
           background: '--socket',
           foreground: '--socket-ink',
           minimum: WCAG_AA.text

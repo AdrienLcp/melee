@@ -3,7 +3,8 @@ import { type RefObject, useEffect } from 'react'
 /**
  * The menu is fixed in the corner, so the two screens whose content starts at
  * the very top reserve room for it — and a stylesheet cannot know how much. It
- * is the **trigger** that is measured, the one thing the corner draws.
+ * is the **corner** that is measured, everything it draws: the menu's
+ * trigger, and beside it the press to the host's panel on a desk.
  *
  * So the menu says what it costs and the shell spends it, the way a reveal
  * panel publishes its own header. A `ResizeObserver` rather than one
@@ -14,9 +15,9 @@ import { type RefObject, useEffect } from 'react'
  * one node every surface shares — the same reason the phase's field is stamped
  * there.
  */
-export const useMenuWidth = (trigger: RefObject<HTMLElement | null>): void => {
+export const useMenuWidth = (corner: RefObject<HTMLElement | null>): void => {
   useEffect(() => {
-    const element = trigger.current
+    const element = corner.current
 
     if (element === null) {
       return
@@ -37,5 +38,5 @@ export const useMenuWidth = (trigger: RefObject<HTMLElement | null>): void => {
       observer.disconnect()
       document.documentElement.style.removeProperty('--menu-width')
     }
-  }, [trigger])
+  }, [corner])
 }
