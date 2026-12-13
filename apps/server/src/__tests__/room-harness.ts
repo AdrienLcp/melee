@@ -69,14 +69,15 @@ export const QUESTIONS: (HostQuestion & { choiceOnly: boolean })[] = [
     ...writtenInOneLanguage({
       answer: 'Le Cervin',
       decoys: ['Le Chasseral', 'Le Suchet', 'Le Roti'],
+      note: 'Zermatt sits at its foot.',
       prompt: 'Which mountain is the most recognisable in Switzerland?'
     }),
     accepted: ['Cervin'],
     category: 'geography',
     choiceOnly: false,
+    figure: null,
     flag: null,
     id: 'question-1',
-    note: 'Zermatt sits at its foot.',
     photo: null,
     rebus: null,
     silhouette: null
@@ -85,14 +86,15 @@ export const QUESTIONS: (HostQuestion & { choiceOnly: boolean })[] = [
     ...writtenInOneLanguage({
       answer: 'Quatre',
       decoys: ['Trois', 'Deux', 'Une'],
+      note: 'Romansh is the fourth, spoken in Grisons.',
       prompt: 'How many national languages does Switzerland have?'
     }),
     accepted: [],
     category: 'geography',
     choiceOnly: false,
+    figure: null,
     flag: null,
     id: 'question-2',
-    note: 'Romansh is the fourth, spoken in Grisons.',
     photo: null,
     rebus: null,
     silhouette: null
@@ -101,14 +103,15 @@ export const QUESTIONS: (HostQuestion & { choiceOnly: boolean })[] = [
     ...writtenInOneLanguage({
       answer: 'Zurich',
       decoys: ['Lausanne', 'Geneva', 'Basel'],
+      note: 'More than thirty per cent of its residents are foreign.',
       prompt: 'Which is the largest city in Switzerland by area?'
     }),
     accepted: [],
     category: 'geography',
     choiceOnly: false,
+    figure: null,
     flag: null,
     id: 'question-3',
-    note: 'More than thirty per cent of its residents are foreign.',
     photo: null,
     rebus: null,
     silhouette: null
@@ -123,6 +126,7 @@ export const QUESTIONS: (HostQuestion & { choiceOnly: boolean })[] = [
       { en: 'Palau', fr: 'Palaos', pt: 'Palau' },
       { en: 'South Korea', fr: 'Corée du Sud', pt: 'Coreia do Sul' }
     ],
+    figure: null,
     flag: '0123456789ab.svg',
     id: 'flag-0123456789ab',
     note: null,
@@ -139,14 +143,15 @@ export const QUESTIONS: (HostQuestion & { choiceOnly: boolean })[] = [
     ...writtenInOneLanguage({
       answer: 'Titanic',
       decoys: ['The Abyss', 'Pearl Harbor', 'Jaws'],
+      note: 'James Cameron, 1997.',
       prompt: 'Which film?'
     }),
     accepted: [],
     category: 'rebus',
     choiceOnly: false,
+    figure: null,
     flag: null,
     id: 'rebus-en-titanic',
-    note: 'James Cameron, 1997.',
     photo: null,
     rebus: '🧊🚢💔',
     silhouette: null

@@ -60,6 +60,7 @@ export const bankedSilhouetteQuestions = (): BankedQuestion[] => {
       choiceOnly: false,
       decoys: localizedCountryNames(silhouette.decoys),
       easyDecoys: localizedCountryNames(silhouette.easyDecoys),
+      figure: null,
       flag: null,
       id: `silhouette-${silhouette.file.replace('.svg', '')}`,
       isAdult: false,
@@ -182,6 +183,7 @@ export const bankedSilhouetteDrawingQuestions = (): BankedQuestion[] => {
         answerOf(drawing.decoys[2])
       ],
       easyDecoys: null,
+      figure: null,
       flag: null,
       id: `silhouette-${drawing.file.replace('.svg', '')}`,
       isAdult: false,

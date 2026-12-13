@@ -36,9 +36,9 @@ const questionOf = ({
   ...writtenInOneLanguage(item),
   accepted: item.accepted,
   category: item.category,
+  figure: null,
   flag: null,
   id,
-  note: item.note,
   photo: null,
   rebus: null,
   silhouette: null

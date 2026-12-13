@@ -11,7 +11,8 @@ French, English and European Portuguese, a flags rubric dealt from every state t
 names, an emoji rebus rubric — a title written in emojis — a capitals
 rubric, a celebrities rubric — who sang it, who plays them, the name a star
 was born with — a silhouettes rubric — a country's outline alone, or a landmark, a
-character or an animal drawn as one — and a kids'
+character or an animal drawn as one — a logic rubric answered by thinking,
+a figure, a sequence or gears to read — and a kids'
 rubric a ten-year-old answers beside the adults. **Reflex** is a race against a screen about to change colour, **Slate** is a private answer sheet on every screen that the host
 marks on the wall, one item at a time, **Atlas** names a place that
 everyone puts a pawn on, paid by the kilometre to its border — or shows one

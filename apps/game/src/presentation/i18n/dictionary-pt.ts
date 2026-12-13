@@ -3360,6 +3360,7 @@ const PORTUGUESE = defineDictionary({
       geography: 'Geografia',
       history: 'História',
       kids: 'Perguntas para miúdos',
+      logic: 'Lógica',
       label: 'Que temas',
       none: 'Não escolhas nenhum e tens todos os temas.',
       quotes: 'Citações',
@@ -3417,6 +3418,9 @@ const PORTUGUESE = defineDictionary({
         'Cada um escolhe como responde: duas opções, quatro opções, ou escreve. A certa vale 40, 60 ou 100 pontos, numa só tentativa.',
       typed:
         'Toda a gente escreve a resposta ao mesmo tempo. A certa vale 100 pontos.'
+    },
+    figure: {
+      alt: 'A figura a ler'
     },
     silhouette: {
       alt: 'A silhueta a identificar'

@@ -250,6 +250,7 @@ export const bankedCapitalQuestions = (): BankedQuestion[] => {
     choiceOnly: false,
     decoys: decoysFor({ row, rows: bankedCapitals() }),
     easyDecoys: easyDecoysFor({ row, rows: askedRows() }),
+    figure: null,
     flag: null,
     id: `capital-${row.code}`,
     isAdult: false,

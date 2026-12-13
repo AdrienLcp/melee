@@ -742,6 +742,7 @@ const toContentView = ({
     const {
       answer,
       category,
+      figure,
       flag,
       id,
       note,
@@ -759,7 +760,7 @@ const toContentView = ({
         youId
       }),
       kind: 'quiz',
-      prompt: { category, flag, id, photo, prompt, rebus, silhouette },
+      prompt: { category, figure, flag, id, photo, prompt, rebus, silhouette },
       revealedQuestion: round.revealed ? { answer, note } : null
     }
   }

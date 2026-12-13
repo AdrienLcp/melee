@@ -11,6 +11,7 @@
     "deploy": "wrangler deploy",
     "dev": "wrangler d1 migrations apply OBSERVABILITY --local && wrangler dev --var DURABLE_OBJECT_JURISDICTION:none --var TRIAL_GAMES:true",
     "flags:build": "node --import tsx scripts/build-flag-bank.ts",
+    "logic:figures": "node --import tsx scripts/build-logic-figures.ts",
     "pictures:build": "node --import tsx scripts/build-picture-bank.ts",
     "quantities:build": "node --import tsx scripts/build-quantity-bank.ts",
     "questions:build": "node --import tsx scripts/build-question-bank.ts",

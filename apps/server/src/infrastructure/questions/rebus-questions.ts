@@ -80,6 +80,7 @@ export const bankedRebusQuestions = (): BankedQuestion[] => {
         category: 'rebus' as const,
         choiceOnly: false,
         easyDecoys: null,
+        figure: null,
         flag: null,
         isAdult: false,
         isWellKnown: row.tier === 'easy',

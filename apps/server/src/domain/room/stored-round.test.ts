@@ -137,8 +137,22 @@ describe('a quiz round stored before a question was read in every language', () 
         ...question,
         answer: everywhere('Le Cervin'),
         decoys: question.decoys.map(everywhere),
+        figure: null,
         prompt: everywhere(question.prompt)
       }
+    })
+  })
+
+  it('[stored] reads a note written in one language in every locale, with no figure', () => {
+    const noted = {
+      content: {
+        ...stored.content,
+        question: { ...question, note: 'Zermatt sits at its foot.' }
+      }
+    }
+
+    expect(withLocalizedQuiz(noted).content).toMatchObject({
+      question: { figure: null, note: everywhere('Zermatt sits at its foot.') }
     })
   })
 

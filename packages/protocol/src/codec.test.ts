@@ -202,6 +202,7 @@ describe('encodeChecked', () => {
           prompt: {
             category: 'flags' as const,
             flag: '0123456789ab.svg',
+            figure: null,
             id: 'flag-0123456789ab',
             prompt: {
               en: 'Whose flag is this?',

@@ -46,12 +46,27 @@
     // An outline is read whole at any size, so it gives way before a tile:
     // the card keeps what the four names leave it, and the outline shrinks
     // inside the card to fit.
-    &:has(.country-silhouette)
+    &:has(.country-silhouette, .figure-picture)
       grid-template-rows: minmax(0, auto) minmax(min-content, 1fr)
 
-      .country-silhouette
+      :is(.country-silhouette, .figure-picture)
         flex: 0 1 auto
         min-height: var(--space-2xl)
+
+      // A figure is read, labels and all, so it asks for a height of its own
+      // — a width in per cent counts for nothing when the card is measured —
+      // and gives way to the four names from there, drawn whole inside.
+      .figure-picture
+        --figure-width: auto
+
+        height: min(24rem, 66cqi)
+        max-width: 100%
+
+    // Its candidates are a letter or a number: two by two even standing up,
+    // so the height four rows would take goes to the figure.
+    &:has(.figure-picture):not([data-long-choices]) :is(.answer-form.choices ul, .printed-choices)
+      grid-template-columns: 1fr 1fr
+      grid-template-rows: repeat(2, minmax(min-content, 1fr))
 
     // A face is the whole question, and it is told apart at a size a name is
     // not: it takes whatever height the four names leave, like an outline,

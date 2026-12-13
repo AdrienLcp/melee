@@ -33,6 +33,9 @@ import { localizedTextSchema, sameInEveryLocale } from './locale'
  * answers beside the adults, because the bank's `easy` is a subject the room
  * has heard of, not a question a child can answer. Written in each language
  * on its own row, so it is not one of `everyLanguageCategories`.
+ * `logic` is answered by thinking rather than by knowing — a sequence to
+ * finish, gears to follow, a figure to read — and belongs to no country, so
+ * each row is written in all three languages.
  */
 export const questionCategories = [
   'history',
@@ -40,6 +43,7 @@ export const questionCategories = [
   'flags',
   'capitals',
   'silhouettes',
+  'logic',
   'science',
   'arts',
   'cinema',
@@ -54,11 +58,12 @@ export const questionCategories = [
 
 export const questionCategorySchema = z.enum(questionCategories)
 
-/** The subjects each screen reads in its own language: a country, named in each. */
+/** The subjects each screen reads in its own language: a country named in each, or a row written in all three. */
 export const everyLanguageCategories = [
   'flags',
   'capitals',
-  'silhouettes'
+  'silhouettes',
+  'logic'
 ] as const satisfies readonly QuestionCategory[]
 
 const EVERY_LANGUAGE_CATEGORIES = new Set<QuestionCategory>(
@@ -101,9 +106,9 @@ export const questionSchema = z.object({
    * What the room is told once the answer is public — where the beach in the
    * film actually is, why the record stood for forty years. It travels with the
    * answer and never before it, which is why it lives here rather than on the
-   * prompt.
+   * prompt. In each screen's language, like the answer.
    */
-  note: z.string().nullable()
+  note: localizedTextSchema.nullable()
 })
 
 /**
@@ -119,6 +124,12 @@ export const flagFileSchema = z.string().regex(/^[0-9a-f]{12}\.svg$/)
  * the flag's reason.
  */
 export const silhouetteFileSchema = z.string().regex(/^[0-9a-f]{12}\.svg$/)
+
+/**
+ * A figure the logic rubric asks to read, served under `/figures/` and named
+ * after its own content for the flag's reason.
+ */
+export const figureFileSchema = z.string().regex(/^[0-9a-f]{12}\.svg$/)
 
 /**
  * A photograph the app serves under `/pictures/`, named after its own content
@@ -143,6 +154,12 @@ export const estimatePhotoSchema = z.object({
 export const questionPromptSchema = z.object({
   /** `null` for a question an evening brought with no subject of the bank's: the screen shows no chip. */
   category: questionCategorySchema.nullable(),
+  /**
+   * The figure a logic question asks to read — shapes, gears, a stack of
+   * cubes — drawn larger than an outline and kept on the reveal beside the
+   * note; `null` on every other question.
+   */
+  figure: figureFileSchema.nullable(),
   /** The flag the question is about, drawn beside the prompt; `null` on every other question. */
   flag: flagFileSchema.nullable(),
   id: z.string().min(1),
@@ -170,7 +187,7 @@ export const questionPromptSchema = z.object({
  */
 export const revealedQuestionSchema = z.object({
   answer: localizedTextSchema,
-  note: z.string().nullable()
+  note: localizedTextSchema.nullable()
 })
 
 export const hostQuestionSchema = questionPromptSchema.extend(
@@ -180,23 +197,26 @@ export const hostQuestionSchema = questionPromptSchema.extend(
 /**
  * The text of a question written in one language — a bank row, a line a host
  * typed — standing in every locale, so each screen reads its own and finds
- * the same words.
+ * the same words. An empty note is no note.
  */
 export const writtenInOneLanguage = ({
   answer,
   decoys,
+  note,
   prompt
 }: {
   answer: string
   decoys: readonly [string, string, string]
+  note: string | null
   prompt: string
-}): Pick<HostQuestion, 'answer' | 'decoys' | 'prompt'> => ({
+}): Pick<HostQuestion, 'answer' | 'decoys' | 'note' | 'prompt'> => ({
   answer: sameInEveryLocale(answer),
   decoys: [
     sameInEveryLocale(decoys[0]),
     sameInEveryLocale(decoys[1]),
     sameInEveryLocale(decoys[2])
   ],
+  note: note === null || note === '' ? null : sameInEveryLocale(note),
   prompt: sameInEveryLocale(prompt)
 })
 
@@ -238,6 +258,7 @@ export type QuestionCategory = z.infer<typeof questionCategorySchema>
 export type Question = z.infer<typeof questionSchema>
 export type FlagFile = z.infer<typeof flagFileSchema>
 export type EstimatePhoto = z.infer<typeof estimatePhotoSchema>
+export type FigureFile = z.infer<typeof figureFileSchema>
 export type SilhouetteFile = z.infer<typeof silhouetteFileSchema>
 export type QuestionPrompt = z.infer<typeof questionPromptSchema>
 export type RevealedQuestion = z.infer<typeof revealedQuestionSchema>

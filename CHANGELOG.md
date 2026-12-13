@@ -8,6 +8,14 @@ one part.
 
 ### Features
 
+- `[Shared]` **The quiz gains a _Logique_ rubric: questions answered by
+  thinking rather than knowing.** Sixty of them, written in all three
+  languages — figures to read, with a rare trap among them, sequences to
+  finish, triangles and cubes to count, gears, belts and scales, and short
+  riddles — thirty-eight of them on a hand-drawn figure that stays on the
+  reveal beside a note explaining the answer, now read in each screen's own
+  language. It plays in _Sans frontières_ and turns up in the general mix.
+
 - `[Shared]` **A table's sheet on `/admin` lists every setting it closed
   on**, the table's own then each game's, and, when it loaded a ready-made
   line-up, inks each one its host changed beside the value it replaced,

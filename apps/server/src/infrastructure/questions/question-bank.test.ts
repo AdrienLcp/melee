@@ -36,6 +36,7 @@ const TIERED_RUBRICS: ReadonlySet<QuestionCategory> = new Set([
   'capitals',
   'flags',
   'kids',
+  'logic',
   'rebus',
   'silhouettes'
 ])
@@ -326,14 +327,14 @@ describe('drawQuestion', () => {
    * carried forty-one copies. The build drops them; this is what says so, and
    * what goes red the day a new source is folded in without that pass. Every
    * flag shares one sentence, so a flag's question is its sentence and its flag,
-   * a rebus is its sentence and its emojis, and an outline its sentence and its file.
+   * a rebus is its sentence and its emojis, and an outline or a figure its sentence and its file.
    */
   it('[bank] asks no question twice', () => {
     const seen = new Set<string>()
     const repeated: string[] = []
 
     for (const question of BANKED_QUESTIONS) {
-      const key = `${question.language}::${question.flag ?? ''}::${question.rebus ?? ''}::${question.silhouette ?? ''}::${question.photo?.file ?? ''}::${normalizeAnswer(question.prompt.en)}`
+      const key = `${question.language}::${question.flag ?? ''}::${question.rebus ?? ''}::${question.silhouette ?? ''}::${question.figure ?? ''}::${question.photo?.file ?? ''}::${normalizeAnswer(question.prompt.en)}`
 
       if (seen.has(key)) {
         repeated.push(question.id)
@@ -511,6 +512,17 @@ describe('drawQuestion', () => {
     const ENOUGH_FOR_AN_EVENING = 40
     /** The flags a child of eight knows, few by design (`KNOWN_TO_A_CHILD`). */
     const ENOUGH_FLAGS_FOR_AN_EVENING = 30
+    /** Every logic row is drawn by hand: a third of sixty, an evening of twenty rounds. */
+    const ENOUGH_LOGIC_FOR_AN_EVENING = 20
+    const floorOf = (category: QuestionCategory): number => {
+      if (category === 'flags') {
+        return ENOUGH_FLAGS_FOR_AN_EVENING
+      }
+
+      return category === 'logic'
+        ? ENOUGH_LOGIC_FOR_AN_EVENING
+        : ENOUGH_FOR_AN_EVENING
+    }
 
     const thin: string[] = []
 
@@ -523,12 +535,7 @@ describe('drawQuestion', () => {
             isReadIn(question, language)
         )
 
-        if (
-          rows.length <
-          (category === 'flags'
-            ? ENOUGH_FLAGS_FOR_AN_EVENING
-            : ENOUGH_FOR_AN_EVENING)
-        ) {
+        if (rows.length < floorOf(category)) {
           thin.push(`${language}/${category}: ${rows.length}`)
         }
       }

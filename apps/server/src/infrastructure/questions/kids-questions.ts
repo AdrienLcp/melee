@@ -50,6 +50,7 @@ export const bankedKidsQuestions = (): BankedQuestion[] => {
         ...writtenInOneLanguage(row),
         category: 'kids' as const,
         easyDecoys: null,
+        figure: null,
         flag: null,
         isAdult: false,
         isWellKnown: row.tier === 'easy',

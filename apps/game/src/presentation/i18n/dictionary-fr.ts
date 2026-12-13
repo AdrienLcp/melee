@@ -3025,6 +3025,7 @@ export const FR_DICTIONARY = defineDictionary({
       geography: 'Géographie',
       history: 'Histoire',
       kids: 'Questions d’enfants',
+      logic: 'Logique',
       label: 'Sur quels sujets',
       none: 'N’en choisis aucun et tu as tous les sujets.',
       quotes: 'Citations',
@@ -3078,6 +3079,9 @@ export const FR_DICTIONARY = defineDictionary({
         'Chacun choisit comment il répond : deux propositions, quatre propositions, ou il tape. La bonne rapporte 40, 60 ou 100 points, en un seul essai.',
       typed:
         'Tout le monde tape sa réponse en même temps. La bonne rapporte 100 points.'
+    },
+    figure: {
+      alt: 'La figure à lire'
     },
     silhouette: {
       alt: 'La silhouette à reconnaître'

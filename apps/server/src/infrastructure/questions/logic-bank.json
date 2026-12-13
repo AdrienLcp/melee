@@ -1,0 +1,2764 @@
+[
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "B",
+      "fr": "B",
+      "pt": "B"
+    },
+    "choiceOnly": true,
+    "decoys": [
+      {
+        "en": "A",
+        "fr": "A",
+        "pt": "A"
+      },
+      {
+        "en": "C",
+        "fr": "C",
+        "pt": "C"
+      },
+      {
+        "en": "D",
+        "fr": "D",
+        "pt": "D"
+      }
+    ],
+    "family": "figures",
+    "figure": "540ad36e9ec0.svg",
+    "id": "logic-01",
+    "note": {
+      "en": "Only B is a square: 4 × 4 = 16. A, C and D are rectangles, even if A is bigger (6 × 3 = 18).",
+      "fr": "Seul B est un carré : 4 × 4 = 16. A, C et D sont des rectangles, même si A est plus grand (6 × 3 = 18).",
+      "pt": "Só B é um quadrado: 4 × 4 = 16. A, C e D são retângulos, mesmo que A seja maior (6 × 3 = 18)."
+    },
+    "prompt": {
+      "en": "Which square has the largest area?",
+      "fr": "Quel carré a la plus grande aire ?",
+      "pt": "Qual é o quadrado com a maior área?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "A",
+      "fr": "A",
+      "pt": "A"
+    },
+    "choiceOnly": true,
+    "decoys": [
+      {
+        "en": "B",
+        "fr": "B",
+        "pt": "B"
+      },
+      {
+        "en": "C",
+        "fr": "C",
+        "pt": "C"
+      },
+      {
+        "en": "D",
+        "fr": "D",
+        "pt": "D"
+      }
+    ],
+    "family": "figures",
+    "figure": "540ad36e9ec0.svg",
+    "id": "logic-02",
+    "note": {
+      "en": "A: 6 × 3 = 18. Then B 16, D 15 and C 14.",
+      "fr": "A : 6 × 3 = 18. Puis B 16, D 15 et C 14.",
+      "pt": "A: 6 × 3 = 18. Depois B 16, D 15 e C 14."
+    },
+    "prompt": {
+      "en": "Which shape has the largest area?",
+      "fr": "Quelle forme a la plus grande aire ?",
+      "pt": "Qual é a figura com a maior área?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "C",
+      "fr": "C",
+      "pt": "C"
+    },
+    "choiceOnly": true,
+    "decoys": [
+      {
+        "en": "A",
+        "fr": "A",
+        "pt": "A"
+      },
+      {
+        "en": "B",
+        "fr": "B",
+        "pt": "B"
+      },
+      {
+        "en": "D",
+        "fr": "D",
+        "pt": "D"
+      }
+    ],
+    "family": "figures",
+    "figure": "8c6c62653abe.svg",
+    "id": "logic-03",
+    "note": {
+      "en": "B is not a triangle. C: 6 + 5 + 5 = 16, ahead of D (15) and A (12).",
+      "fr": "B n’est pas un triangle. C : 6 + 5 + 5 = 16, devant D (15) et A (12).",
+      "pt": "B não é um triângulo. C: 6 + 5 + 5 = 16, à frente de D (15) e A (12)."
+    },
+    "prompt": {
+      "en": "Which triangle has the largest perimeter?",
+      "fr": "Quel triangle a le plus grand périmètre ?",
+      "pt": "Qual é o triângulo com o maior perímetro?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "B",
+      "fr": "B",
+      "pt": "B"
+    },
+    "choiceOnly": true,
+    "decoys": [
+      {
+        "en": "A",
+        "fr": "A",
+        "pt": "A"
+      },
+      {
+        "en": "C",
+        "fr": "C",
+        "pt": "C"
+      },
+      {
+        "en": "D",
+        "fr": "D",
+        "pt": "D"
+      }
+    ],
+    "family": "figures",
+    "figure": "8c6c62653abe.svg",
+    "id": "logic-04",
+    "note": {
+      "en": "B: 4 × 5 = 20. Then C 16, D 15 and A 12.",
+      "fr": "B : 4 × 5 = 20. Puis C 16, D 15 et A 12.",
+      "pt": "B: 4 × 5 = 20. Depois C 16, D 15 e A 12."
+    },
+    "prompt": {
+      "en": "Which shape has the largest perimeter?",
+      "fr": "Quelle forme a le plus grand périmètre ?",
+      "pt": "Qual é a figura com o maior perímetro?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "B",
+      "fr": "B",
+      "pt": "B"
+    },
+    "choiceOnly": true,
+    "decoys": [
+      {
+        "en": "A",
+        "fr": "A",
+        "pt": "A"
+      },
+      {
+        "en": "C",
+        "fr": "C",
+        "pt": "C"
+      },
+      {
+        "en": "D",
+        "fr": "D",
+        "pt": "D"
+      }
+    ],
+    "family": "figures",
+    "figure": "2cf2fa3d4b0c.svg",
+    "id": "logic-05",
+    "note": {
+      "en": "B has four sides of 6, tilted as it is. A looks square but measures 9 by 10, and D has three sides of 5 beside one of 11.",
+      "fr": "B a quatre côtés de 6, même penché. A a l’air carré mais mesure 9 sur 10, et D a trois côtés de 5 pour un de 11.",
+      "pt": "B tem quatro lados de 6, mesmo inclinado. A parece quadrado mas mede 9 por 10, e D tem três lados de 5 e um de 11."
+    },
+    "prompt": {
+      "en": "Which shape has four equal sides?",
+      "fr": "Quelle forme a quatre côtés égaux ?",
+      "pt": "Qual é a figura com quatro lados iguais?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "A",
+      "fr": "A",
+      "pt": "A"
+    },
+    "choiceOnly": true,
+    "decoys": [
+      {
+        "en": "B",
+        "fr": "B",
+        "pt": "B"
+      },
+      {
+        "en": "C",
+        "fr": "C",
+        "pt": "C"
+      },
+      {
+        "en": "D",
+        "fr": "D",
+        "pt": "D"
+      }
+    ],
+    "family": "figures",
+    "figure": "2cf2fa3d4b0c.svg",
+    "id": "logic-06",
+    "note": {
+      "en": "A is a rectangle, 9 by 10. B, C and D lean.",
+      "fr": "A est un rectangle de 9 sur 10. B, C et D penchent.",
+      "pt": "A é um retângulo de 9 por 10. B, C e D estão inclinados."
+    },
+    "prompt": {
+      "en": "Which shape has four right angles?",
+      "fr": "Quelle forme a quatre angles droits ?",
+      "pt": "Qual é a figura com quatro ângulos retos?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "40",
+      "fr": "40",
+      "pt": "40"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "26",
+        "fr": "26",
+        "pt": "26"
+      },
+      {
+        "en": "13",
+        "fr": "13",
+        "pt": "13"
+      },
+      {
+        "en": "45",
+        "fr": "45",
+        "pt": "45"
+      }
+    ],
+    "family": "figures",
+    "figure": "930b19a31380.svg",
+    "id": "logic-07",
+    "note": {
+      "en": "8 × 5 = 40. 26 is its perimeter.",
+      "fr": "8 × 5 = 40. 26, c’est son périmètre.",
+      "pt": "8 × 5 = 40. 26 é o perímetro."
+    },
+    "prompt": {
+      "en": "What is the area of this rectangle?",
+      "fr": "Quelle est l’aire de ce rectangle ?",
+      "pt": "Qual é a área deste retângulo?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "20",
+      "fr": "20",
+      "pt": "20"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "16",
+        "fr": "16",
+        "pt": "16"
+      },
+      {
+        "en": "18",
+        "fr": "18",
+        "pt": "18"
+      },
+      {
+        "en": "24",
+        "fr": "24",
+        "pt": "24"
+      }
+    ],
+    "family": "figures",
+    "figure": "f947260b42fc.svg",
+    "id": "logic-08",
+    "note": {
+      "en": "Push the notch’s two sides out and it is a 6 by 4 rectangle: 2 × (6 + 4) = 20, whatever the notch.",
+      "fr": "Repousse les deux côtés de l’encoche : c’est un rectangle de 6 sur 4, soit 2 × (6 + 4) = 20, quelle que soit l’encoche.",
+      "pt": "Empurrando os dois lados do recorte para fora, fica um retângulo de 6 por 4: 2 × (6 + 4) = 20, seja qual for o recorte."
+    },
+    "prompt": {
+      "en": "Every corner is a right angle. What is the perimeter?",
+      "fr": "Tous les coins sont des angles droits. Quel est le périmètre ?",
+      "pt": "Todos os cantos são ângulos retos. Qual é o perímetro?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "A",
+      "fr": "A",
+      "pt": "A"
+    },
+    "choiceOnly": true,
+    "decoys": [
+      {
+        "en": "B",
+        "fr": "B",
+        "pt": "B"
+      },
+      {
+        "en": "C",
+        "fr": "C",
+        "pt": "C"
+      },
+      {
+        "en": "D",
+        "fr": "D",
+        "pt": "D"
+      }
+    ],
+    "family": "figures",
+    "figure": "6fd7d8e3f017.svg",
+    "id": "logic-09",
+    "note": {
+      "en": "S: 6 × 6 = 36, and A: 9 × 4 = 36. B makes 40, C 35 and D 30.",
+      "fr": "S : 6 × 6 = 36, et A : 9 × 4 = 36. B fait 40, C 35 et D 30.",
+      "pt": "S: 6 × 6 = 36, e A: 9 × 4 = 36. B dá 40, C 35 e D 30."
+    },
+    "prompt": {
+      "en": "Which shape has the same area as square S?",
+      "fr": "Quelle forme a la même aire que le carré S ?",
+      "pt": "Qual é a figura com a mesma área que o quadrado S?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [
+        "6/16",
+        "three eighths"
+      ],
+      "fr": [
+        "6/16",
+        "trois huitièmes"
+      ],
+      "pt": [
+        "6/16",
+        "três oitavos"
+      ]
+    },
+    "answer": {
+      "en": "3/8",
+      "fr": "3/8",
+      "pt": "3/8"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "1/4",
+        "fr": "1/4",
+        "pt": "1/4"
+      },
+      {
+        "en": "1/3",
+        "fr": "1/3",
+        "pt": "1/3"
+      },
+      {
+        "en": "1/2",
+        "fr": "1/2",
+        "pt": "1/2"
+      }
+    ],
+    "family": "figures",
+    "figure": "e8dedd77d125.svg",
+    "id": "logic-10",
+    "note": {
+      "en": "6 of the 16 squares: 6/16 = 3/8.",
+      "fr": "6 cases sur 16 : 6/16 = 3/8.",
+      "pt": "6 de 16 quadrados: 6/16 = 3/8."
+    },
+    "prompt": {
+      "en": "What fraction of the square is filled in?",
+      "fr": "Quelle fraction du carré est remplie ?",
+      "pt": "Que fração do quadrado está preenchida?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "B",
+      "fr": "B",
+      "pt": "B"
+    },
+    "choiceOnly": true,
+    "decoys": [
+      {
+        "en": "A",
+        "fr": "A",
+        "pt": "A"
+      },
+      {
+        "en": "C",
+        "fr": "C",
+        "pt": "C"
+      },
+      {
+        "en": "D",
+        "fr": "D",
+        "pt": "D"
+      }
+    ],
+    "family": "figures",
+    "figure": "b1741b9454f8.svg",
+    "id": "logic-11",
+    "note": {
+      "en": "B’s four in a column wrap round, and the two either side close the ends. Five in a row (C) overlap, and so do D’s two flaps on one side.",
+      "fr": "Les quatre de B en colonne font le tour, et les deux de part et d’autre ferment les bouts. Cinq en ligne (C) se chevauchent, comme les deux rabats de D du même côté.",
+      "pt": "Os quatro de B em coluna dão a volta, e os dois de cada lado fecham as pontas. Cinco em linha (C) sobrepõem-se, tal como as duas abas de D do mesmo lado."
+    },
+    "prompt": {
+      "en": "Which pattern folds into a cube?",
+      "fr": "Quel patron se replie en cube ?",
+      "pt": "Qual é a planificação que forma um cubo?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "50",
+      "fr": "50",
+      "pt": "50"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "25",
+        "fr": "25",
+        "pt": "25"
+      },
+      {
+        "en": "40",
+        "fr": "40",
+        "pt": "40"
+      },
+      {
+        "en": "75",
+        "fr": "75",
+        "pt": "75"
+      }
+    ],
+    "family": "figures",
+    "figure": "b41c482b37ef.svg",
+    "id": "logic-12",
+    "note": {
+      "en": "Its corners touch the middle of each side: fold the four corner triangles in and they cover it exactly. Half of 100.",
+      "fr": "Ses coins touchent le milieu de chaque côté : rabats les quatre triangles des coins, ils le recouvrent exactement. La moitié de 100.",
+      "pt": "Os cantos tocam o meio de cada lado: dobrando os quatro triângulos dos cantos para dentro, cobrem-no exatamente. Metade de 100."
+    },
+    "prompt": {
+      "en": "The big square is 10 by 10. What is the area of the solid square?",
+      "fr": "Le grand carré mesure 10 sur 10. Quelle est l’aire du carré plein ?",
+      "pt": "O quadrado grande mede 10 por 10. Qual é a área do quadrado preenchido?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "C",
+      "fr": "C",
+      "pt": "C"
+    },
+    "choiceOnly": true,
+    "decoys": [
+      {
+        "en": "A",
+        "fr": "A",
+        "pt": "A"
+      },
+      {
+        "en": "B",
+        "fr": "B",
+        "pt": "B"
+      },
+      {
+        "en": "D",
+        "fr": "D",
+        "pt": "D"
+      }
+    ],
+    "family": "figures",
+    "figure": "0f57f39b4cc3.svg",
+    "id": "logic-13",
+    "note": {
+      "en": "C is the others’ mirror image: no turn gives it, only flipping it over.",
+      "fr": "C est le reflet des autres dans un miroir : aucune rotation ne la donne, il faudrait la retourner.",
+      "pt": "C é a imagem das outras ao espelho: nenhuma rotação a dá, só virá-la ao contrário."
+    },
+    "prompt": {
+      "en": "Three of these pieces are the same one, turned. Which is the odd one out?",
+      "fr": "Trois de ces pièces sont la même, tournée. Laquelle est l’intruse ?",
+      "pt": "Três destas peças são a mesma, rodada. Qual é a intrusa?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "2",
+      "fr": "2",
+      "pt": "2"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "4",
+        "fr": "4",
+        "pt": "4"
+      },
+      {
+        "en": "3",
+        "fr": "3",
+        "pt": "3"
+      },
+      {
+        "en": "6",
+        "fr": "6",
+        "pt": "6"
+      }
+    ],
+    "family": "figures",
+    "figure": "699b4925a0b3.svg",
+    "id": "logic-14",
+    "note": {
+      "en": "The outline is twelve sides of a square: 24 ÷ 12 = 2.",
+      "fr": "Le contour compte douze côtés de carré : 24 ÷ 12 = 2.",
+      "pt": "O contorno tem doze lados de quadrado: 24 ÷ 12 = 2."
+    },
+    "prompt": {
+      "en": "These five squares are equal and the shape’s perimeter is 24. What is the side of one square?",
+      "fr": "Ces cinq carrés sont égaux et le périmètre de la forme est de 24. Combien mesure le côté d’un carré ?",
+      "pt": "Estes cinco quadrados são iguais e o perímetro da figura é 24. Quanto mede o lado de um quadrado?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "24",
+      "fr": "24",
+      "pt": "24"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "48",
+        "fr": "48",
+        "pt": "48"
+      },
+      {
+        "en": "30",
+        "fr": "30",
+        "pt": "30"
+      },
+      {
+        "en": "40",
+        "fr": "40",
+        "pt": "40"
+      }
+    ],
+    "family": "figures",
+    "figure": "30498cdf7369.svg",
+    "id": "logic-15",
+    "note": {
+      "en": "Half of 6 × 8. The 10 is not needed.",
+      "fr": "La moitié de 6 × 8. Le 10 ne sert à rien.",
+      "pt": "Metade de 6 × 8. O 10 não é preciso."
+    },
+    "prompt": {
+      "en": "What is the area of this triangle?",
+      "fr": "Quelle est l’aire de ce triangle ?",
+      "pt": "Qual é a área deste triângulo?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "32",
+      "fr": "32",
+      "pt": "32"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "24",
+        "fr": "24",
+        "pt": "24"
+      },
+      {
+        "en": "20",
+        "fr": "20",
+        "pt": "20"
+      },
+      {
+        "en": "30",
+        "fr": "30",
+        "pt": "30"
+      }
+    ],
+    "family": "sequences",
+    "figure": null,
+    "id": "logic-16",
+    "note": {
+      "en": "Each number doubles.",
+      "fr": "Chaque nombre double.",
+      "pt": "Cada número duplica."
+    },
+    "prompt": {
+      "en": "What comes next? 2, 4, 8, 16, …",
+      "fr": "Quelle est la suite ? 2, 4, 8, 16, …",
+      "pt": "O que vem a seguir? 2, 4, 8, 16, …"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "26",
+      "fr": "26",
+      "pt": "26"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "22",
+        "fr": "22",
+        "pt": "22"
+      },
+      {
+        "en": "24",
+        "fr": "24",
+        "pt": "24"
+      },
+      {
+        "en": "32",
+        "fr": "32",
+        "pt": "32"
+      }
+    ],
+    "family": "sequences",
+    "figure": null,
+    "id": "logic-17",
+    "note": {
+      "en": "Each number is the sum of the two before it: 10 + 16 = 26.",
+      "fr": "Chaque nombre est la somme des deux précédents : 10 + 16 = 26.",
+      "pt": "Cada número é a soma dos dois anteriores: 10 + 16 = 26."
+    },
+    "prompt": {
+      "en": "What comes next? 2, 2, 4, 6, 10, 16, …",
+      "fr": "Quelle est la suite ? 2, 2, 4, 6, 10, 16, …",
+      "pt": "O que vem a seguir? 2, 2, 4, 6, 10, 16, …"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "36",
+      "fr": "36",
+      "pt": "36"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "30",
+        "fr": "30",
+        "pt": "30"
+      },
+      {
+        "en": "34",
+        "fr": "34",
+        "pt": "34"
+      },
+      {
+        "en": "49",
+        "fr": "49",
+        "pt": "49"
+      }
+    ],
+    "family": "sequences",
+    "figure": null,
+    "id": "logic-18",
+    "note": {
+      "en": "The squares: 6 × 6 = 36.",
+      "fr": "Les carrés : 6 × 6 = 36.",
+      "pt": "Os quadrados: 6 × 6 = 36."
+    },
+    "prompt": {
+      "en": "What comes next? 1, 4, 9, 16, 25, …",
+      "fr": "Quelle est la suite ? 1, 4, 9, 16, 25, …",
+      "pt": "O que vem a seguir? 1, 4, 9, 16, 25, …"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "17",
+      "fr": "17",
+      "pt": "17"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "36",
+        "fr": "36",
+        "pt": "36"
+      },
+      {
+        "en": "19",
+        "fr": "19",
+        "pt": "19"
+      },
+      {
+        "en": "15",
+        "fr": "15",
+        "pt": "15"
+      }
+    ],
+    "family": "sequences",
+    "figure": null,
+    "id": "logic-19",
+    "note": {
+      "en": "Times two, then minus one, in turn: 18 − 1 = 17.",
+      "fr": "Fois deux, puis moins un, à tour de rôle : 18 − 1 = 17.",
+      "pt": "Vezes dois, depois menos um, alternadamente: 18 − 1 = 17."
+    },
+    "prompt": {
+      "en": "What comes next? 3, 6, 5, 10, 9, 18, …",
+      "fr": "Quelle est la suite ? 3, 6, 5, 10, 9, 18, …",
+      "pt": "O que vem a seguir? 3, 6, 5, 10, 9, 18, …"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "U",
+      "fr": "U",
+      "pt": "U"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "T",
+        "fr": "T",
+        "pt": "T"
+      },
+      {
+        "en": "V",
+        "fr": "V",
+        "pt": "V"
+      },
+      {
+        "en": "S",
+        "fr": "S",
+        "pt": "S"
+      }
+    ],
+    "family": "sequences",
+    "figure": null,
+    "id": "logic-20",
+    "note": {
+      "en": "The gaps grow by one: +2, +3, +4, +5, and +6 after O lands on U.",
+      "fr": "Les écarts grandissent d’un : +2, +3, +4, +5, et +6 après O tombe sur U.",
+      "pt": "Os saltos crescem um a um: +2, +3, +4, +5, e +6 depois do O dá U."
+    },
+    "prompt": {
+      "en": "What comes next? A, C, F, J, O, …",
+      "fr": "Quelle est la suite ? A, C, F, J, O, …",
+      "pt": "O que vem a seguir? A, C, F, J, O, …"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "J",
+      "fr": "J",
+      "pt": "J"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "A",
+        "fr": "A",
+        "pt": "A"
+      },
+      {
+        "en": "S",
+        "fr": "S",
+        "pt": "S"
+      },
+      {
+        "en": "O",
+        "fr": "O",
+        "pt": "O"
+      }
+    ],
+    "family": "sequences",
+    "figure": null,
+    "id": "logic-21",
+    "note": {
+      "en": "The months’ initials: after June comes July.",
+      "fr": "Les initiales des mois : après juin vient juillet.",
+      "pt": "As iniciais dos meses: depois de junho vem julho."
+    },
+    "prompt": {
+      "en": "What comes next? J, F, M, A, M, J, …",
+      "fr": "Quelle est la suite ? J, F, M, A, M, J, …",
+      "pt": "O que vem a seguir? J, F, M, A, M, J, …"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "S",
+      "fr": "S",
+      "pt": "S"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "M",
+        "fr": "L",
+        "pt": "T"
+      },
+      {
+        "en": "T",
+        "fr": "M",
+        "pt": "Q"
+      },
+      {
+        "en": "W",
+        "fr": "D",
+        "pt": "D"
+      }
+    ],
+    "family": "sequences",
+    "figure": null,
+    "id": "logic-22",
+    "note": {
+      "en": "The days of the week: Saturday comes next.",
+      "fr": "Les jours de la semaine : samedi arrive.",
+      "pt": "Os dias da semana: segue-se o sábado."
+    },
+    "prompt": {
+      "en": "What comes next? M, T, W, T, F, …",
+      "fr": "Quelle est la suite ? L, M, M, J, V, …",
+      "pt": "O que vem a seguir? S, T, Q, Q, S, …"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "312211",
+      "fr": "312211",
+      "pt": "312211"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "1112221",
+        "fr": "1112221",
+        "pt": "1112221"
+      },
+      {
+        "en": "312221",
+        "fr": "312221",
+        "pt": "312221"
+      },
+      {
+        "en": "211221",
+        "fr": "211221",
+        "pt": "211221"
+      }
+    ],
+    "family": "sequences",
+    "figure": null,
+    "id": "logic-23",
+    "note": {
+      "en": "Each line reads the one before aloud: 111221 is three 1s, two 2s, one 1.",
+      "fr": "Chaque ligne lit la précédente à voix haute : 111221, c’est trois 1, deux 2, un 1.",
+      "pt": "Cada linha lê a anterior em voz alta: 111221 são três 1, dois 2, um 1."
+    },
+    "prompt": {
+      "en": "What comes next? 1, 11, 21, 1211, 111221, …",
+      "fr": "Quelle est la suite ? 1, 11, 21, 1211, 111221, …",
+      "pt": "O que vem a seguir? 1, 11, 21, 1211, 111221, …"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "85",
+      "fr": "85",
+      "pt": "85"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "86",
+        "fr": "86",
+        "pt": "86"
+      },
+      {
+        "en": "84",
+        "fr": "84",
+        "pt": "84"
+      },
+      {
+        "en": "80",
+        "fr": "80",
+        "pt": "80"
+      }
+    ],
+    "family": "sequences",
+    "figure": null,
+    "id": "logic-24",
+    "note": {
+      "en": "Take away 1, 2, 3, 4, then 5.",
+      "fr": "On retire 1, 2, 3, 4, puis 5.",
+      "pt": "Tira-se 1, 2, 3, 4 e depois 5."
+    },
+    "prompt": {
+      "en": "What comes next? 100, 99, 97, 94, 90, …",
+      "fr": "Quelle est la suite ? 100, 99, 97, 94, 90, …",
+      "pt": "O que vem a seguir? 100, 99, 97, 94, 90, …"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "15",
+      "fr": "15",
+      "pt": "15"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "14",
+        "fr": "14",
+        "pt": "14"
+      },
+      {
+        "en": "16",
+        "fr": "16",
+        "pt": "16"
+      },
+      {
+        "en": "20",
+        "fr": "20",
+        "pt": "20"
+      }
+    ],
+    "family": "sequences",
+    "figure": "fd267ce01a05.svg",
+    "id": "logic-25",
+    "note": {
+      "en": "Each triangle adds a row one dot longer: 10 + 5 = 15.",
+      "fr": "Chaque triangle ajoute une rangée d’un point de plus : 10 + 5 = 15.",
+      "pt": "Cada triângulo junta uma fila com mais um ponto: 10 + 5 = 15."
+    },
+    "prompt": {
+      "en": "How many dots will the next triangle have?",
+      "fr": "Combien de points aura le triangle suivant ?",
+      "pt": "Quantos pontos terá o próximo triângulo?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [
+        "to the right"
+      ],
+      "fr": [
+        "droite",
+        "vers la droite"
+      ],
+      "pt": [
+        "direita"
+      ]
+    },
+    "answer": {
+      "en": "Right",
+      "fr": "À droite",
+      "pt": "Para a direita"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "Down",
+        "fr": "En bas",
+        "pt": "Para baixo"
+      },
+      {
+        "en": "Left",
+        "fr": "À gauche",
+        "pt": "Para a esquerda"
+      },
+      {
+        "en": "Up",
+        "fr": "En haut",
+        "pt": "Para cima"
+      }
+    ],
+    "family": "sequences",
+    "figure": "8b41a0ceab22.svg",
+    "id": "logic-26",
+    "note": {
+      "en": "It turns clockwise by an eighth, then two, then three: four eighths next, a half-turn from left to right.",
+      "fr": "Elle tourne dans le sens des aiguilles d’une montre d’un huitième, puis deux, puis trois : ensuite quatre huitièmes, un demi-tour de la gauche vers la droite.",
+      "pt": "Roda no sentido dos ponteiros do relógio um oitavo, depois dois, depois três: a seguir quatro oitavos, meia volta da esquerda para a direita."
+    },
+    "prompt": {
+      "en": "Which way will the next arrow point?",
+      "fr": "Dans quelle direction pointera la flèche suivante ?",
+      "pt": "Para onde vai apontar a próxima seta?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "31",
+      "fr": "31",
+      "pt": "31"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "40",
+        "fr": "40",
+        "pt": "40"
+      },
+      {
+        "en": "30",
+        "fr": "30",
+        "pt": "30"
+      },
+      {
+        "en": "34",
+        "fr": "34",
+        "pt": "34"
+      }
+    ],
+    "family": "sequences",
+    "figure": "e01ed22ee0ce.svg",
+    "id": "logic-27",
+    "note": {
+      "en": "Each square adds 3 matches to the first one: 1 + 3 × 10 = 31.",
+      "fr": "Chaque carré ajoute 3 allumettes à la première : 1 + 3 × 10 = 31.",
+      "pt": "Cada quadrado junta 3 fósforos ao primeiro: 1 + 3 × 10 = 31."
+    },
+    "prompt": {
+      "en": "How many matches make a row of 10 squares?",
+      "fr": "Combien d’allumettes faut-il pour une rangée de 10 carrés ?",
+      "pt": "Quantos fósforos são precisos para uma fila de 10 quadrados?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "6",
+      "fr": "6",
+      "pt": "6"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "3",
+        "fr": "3",
+        "pt": "3"
+      },
+      {
+        "en": "4",
+        "fr": "4",
+        "pt": "4"
+      },
+      {
+        "en": "5",
+        "fr": "5",
+        "pt": "5"
+      }
+    ],
+    "family": "counting",
+    "figure": "861dab8cce7f.svg",
+    "id": "logic-28",
+    "note": {
+      "en": "Three small ones, two made of two, and the whole: 3 + 2 + 1 = 6.",
+      "fr": "Trois petits, deux faits de deux, et le grand : 3 + 2 + 1 = 6.",
+      "pt": "Três pequenos, dois feitos de dois e o grande: 3 + 2 + 1 = 6."
+    },
+    "prompt": {
+      "en": "How many triangles are in this figure?",
+      "fr": "Combien de triangles compte cette figure ?",
+      "pt": "Quantos triângulos há nesta figura?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "14",
+      "fr": "14",
+      "pt": "14"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "9",
+        "fr": "9",
+        "pt": "9"
+      },
+      {
+        "en": "10",
+        "fr": "10",
+        "pt": "10"
+      },
+      {
+        "en": "13",
+        "fr": "13",
+        "pt": "13"
+      }
+    ],
+    "family": "counting",
+    "figure": "98871c1ec91a.svg",
+    "id": "logic-29",
+    "note": {
+      "en": "9 small ones, 4 of two by two and the whole one: 14.",
+      "fr": "9 petits, 4 de deux sur deux et le grand : 14.",
+      "pt": "9 pequenos, 4 de dois por dois e o grande: 14."
+    },
+    "prompt": {
+      "en": "How many squares are in this grid?",
+      "fr": "Combien de carrés compte cette grille ?",
+      "pt": "Quantos quadrados há nesta grelha?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "8",
+      "fr": "8",
+      "pt": "8"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "4",
+        "fr": "4",
+        "pt": "4"
+      },
+      {
+        "en": "6",
+        "fr": "6",
+        "pt": "6"
+      },
+      {
+        "en": "10",
+        "fr": "10",
+        "pt": "10"
+      }
+    ],
+    "family": "counting",
+    "figure": "247e0b866c0b.svg",
+    "id": "logic-30",
+    "note": {
+      "en": "Four small ones, and four made of two: 8.",
+      "fr": "Quatre petits, et quatre faits de deux : 8.",
+      "pt": "Quatro pequenos e quatro feitos de dois: 8."
+    },
+    "prompt": {
+      "en": "How many triangles are in this figure?",
+      "fr": "Combien de triangles compte cette figure ?",
+      "pt": "Quantos triângulos há nesta figura?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "14",
+      "fr": "14",
+      "pt": "14"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "9",
+        "fr": "9",
+        "pt": "9"
+      },
+      {
+        "en": "10",
+        "fr": "10",
+        "pt": "10"
+      },
+      {
+        "en": "13",
+        "fr": "13",
+        "pt": "13"
+      }
+    ],
+    "family": "counting",
+    "figure": "bab348b0756e.svg",
+    "id": "logic-31",
+    "note": {
+      "en": "9 at the bottom, 4 in the middle, 1 on top: 14, of which only 9 are in sight.",
+      "fr": "9 en bas, 4 au milieu, 1 en haut : 14, dont 9 seulement se voient.",
+      "pt": "9 em baixo, 4 no meio, 1 em cima: 14, dos quais só se veem 9."
+    },
+    "prompt": {
+      "en": "How many cubes are in this stack? Each cube rests on the one below.",
+      "fr": "Combien de cubes compte cet empilement ? Chaque cube repose sur celui du dessous.",
+      "pt": "Quantos cubos há nesta pilha? Cada cubo assenta no de baixo."
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "8",
+      "fr": "8",
+      "pt": "8"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "7",
+        "fr": "7",
+        "pt": "7"
+      },
+      {
+        "en": "6",
+        "fr": "6",
+        "pt": "6"
+      },
+      {
+        "en": "9",
+        "fr": "9",
+        "pt": "9"
+      }
+    ],
+    "family": "counting",
+    "figure": "79a9904eb79f.svg",
+    "id": "logic-32",
+    "note": {
+      "en": "Two by two by two: 8, one of them hidden at the back.",
+      "fr": "Deux sur deux sur deux : 8, dont un caché derrière.",
+      "pt": "Dois por dois por dois: 8, um deles escondido atrás."
+    },
+    "prompt": {
+      "en": "How many small cubes make this big cube?",
+      "fr": "Combien de petits cubes forment ce grand cube ?",
+      "pt": "Quantos cubos pequenos formam este cubo grande?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "12",
+      "fr": "12",
+      "pt": "12"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "8",
+        "fr": "8",
+        "pt": "8"
+      },
+      {
+        "en": "6",
+        "fr": "6",
+        "pt": "6"
+      },
+      {
+        "en": "24",
+        "fr": "24",
+        "pt": "24"
+      }
+    ],
+    "family": "counting",
+    "figure": "3f6a39ba8814.svg",
+    "id": "logic-33",
+    "note": {
+      "en": "The ones in the middle of each edge, and a cube has 12 edges. The 8 corners have three painted faces.",
+      "fr": "Ceux du milieu de chaque arête, et un cube en a 12. Les 8 coins ont trois faces peintes.",
+      "pt": "Os do meio de cada aresta, e um cubo tem 12. Os 8 cantos têm três faces pintadas."
+    },
+    "prompt": {
+      "en": "This cube is painted all over, then cut into 27 small cubes. How many have exactly two painted faces?",
+      "fr": "Ce cube est peint de partout, puis découpé en 27 petits cubes. Combien ont exactement deux faces peintes ?",
+      "pt": "Este cubo é pintado por inteiro e depois cortado em 27 cubos pequenos. Quantos têm exatamente duas faces pintadas?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "7",
+      "fr": "7",
+      "pt": "7"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "5",
+        "fr": "5",
+        "pt": "5"
+      },
+      {
+        "en": "6",
+        "fr": "6",
+        "pt": "6"
+      },
+      {
+        "en": "8",
+        "fr": "8",
+        "pt": "8"
+      }
+    ],
+    "family": "counting",
+    "figure": "07b693032ac0.svg",
+    "id": "logic-34",
+    "note": {
+      "en": "12 faces in all and 5 in sight: 3 on the top cube, 2 on the bottom one.",
+      "fr": "12 faces en tout et 5 visibles : 3 sur le cube du haut, 2 sur celui du bas.",
+      "pt": "12 faces ao todo e 5 à vista: 3 no cubo de cima, 2 no de baixo."
+    },
+    "prompt": {
+      "en": "How many faces of these two cubes are out of sight?",
+      "fr": "Combien de faces de ces deux cubes sont cachées ?",
+      "pt": "Quantas faces destes dois cubos estão escondidas?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "15",
+      "fr": "15",
+      "pt": "15"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "6",
+        "fr": "6",
+        "pt": "6"
+      },
+      {
+        "en": "14",
+        "fr": "14",
+        "pt": "14"
+      },
+      {
+        "en": "21",
+        "fr": "21",
+        "pt": "21"
+      }
+    ],
+    "family": "counting",
+    "figure": null,
+    "id": "logic-35",
+    "note": {
+      "en": "6, 5 and 4 sit opposite 1, 2 and 3: 15. Or 21, the whole die, minus the 6 in sight.",
+      "fr": "6, 5 et 4 sont en face de 1, 2 et 3 : 15. Ou 21, tout le dé, moins les 6 visibles.",
+      "pt": "6, 5 e 4 estão opostos a 1, 2 e 3: 15. Ou 21, o dado todo, menos os 6 à vista."
+    },
+    "prompt": {
+      "en": "On a die, opposite faces add up to 7. You see 1 on top, 2 in front and 3 on the right. What do the three hidden faces add up to?",
+      "fr": "Sur un dé, les faces opposées font 7. Tu vois 1 dessus, 2 devant et 3 à droite. Combien font les trois faces cachées ?",
+      "pt": "Num dado, as faces opostas somam 7. Vês 1 em cima, 2 à frente e 3 à direita. Quanto somam as três faces escondidas?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "9",
+      "fr": "9",
+      "pt": "9"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "4",
+        "fr": "4",
+        "pt": "4"
+      },
+      {
+        "en": "5",
+        "fr": "5",
+        "pt": "5"
+      },
+      {
+        "en": "8",
+        "fr": "8",
+        "pt": "8"
+      }
+    ],
+    "family": "counting",
+    "figure": "16e949eda4dc.svg",
+    "id": "logic-36",
+    "note": {
+      "en": "4 small ones, 4 made of two, and the whole: 9.",
+      "fr": "4 petits, 4 faits de deux, et le grand : 9.",
+      "pt": "4 pequenos, 4 feitos de dois e o grande: 9."
+    },
+    "prompt": {
+      "en": "How many rectangles are in this figure? A square would count.",
+      "fr": "Combien de rectangles compte cette figure ? Un carré compterait.",
+      "pt": "Quantos retângulos há nesta figura? Um quadrado também contaria."
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "3",
+      "fr": "3",
+      "pt": "3"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "2",
+        "fr": "2",
+        "pt": "2"
+      },
+      {
+        "en": "4",
+        "fr": "4",
+        "pt": "4"
+      },
+      {
+        "en": "5",
+        "fr": "5",
+        "pt": "5"
+      }
+    ],
+    "family": "counting",
+    "figure": "0064e15cf982.svg",
+    "id": "logic-37",
+    "note": {
+      "en": "The two big ones, and the small one where they overlap.",
+      "fr": "Les deux grands, et le petit là où ils se chevauchent.",
+      "pt": "Os dois grandes e o pequeno onde se sobrepõem."
+    },
+    "prompt": {
+      "en": "How many squares can you see?",
+      "fr": "Combien de carrés vois-tu ?",
+      "pt": "Quantos quadrados vês?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [
+        "clockwise",
+        "same way as A"
+      ],
+      "fr": [
+        "sens horaire",
+        "horaire"
+      ],
+      "pt": [
+        "sentido horário",
+        "horário"
+      ]
+    },
+    "answer": {
+      "en": "Clockwise",
+      "fr": "Dans le sens des aiguilles d’une montre",
+      "pt": "No sentido dos ponteiros do relógio"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "Anticlockwise",
+        "fr": "Dans le sens inverse des aiguilles d’une montre",
+        "pt": "No sentido contrário ao dos ponteiros do relógio"
+      },
+      {
+        "en": "It does not turn",
+        "fr": "Elle ne tourne pas",
+        "pt": "Não gira"
+      },
+      {
+        "en": "Back and forth",
+        "fr": "Dans les deux sens",
+        "pt": "Para os dois lados"
+      }
+    ],
+    "family": "mechanisms",
+    "figure": "138358d7a20e.svg",
+    "id": "logic-38",
+    "note": {
+      "en": "Each gear turns the other way from its neighbour: A one way, B the other, C like A.",
+      "fr": "Chaque roue tourne à l’inverse de sa voisine : A dans un sens, B dans l’autre, C comme A.",
+      "pt": "Cada roda gira ao contrário da vizinha: A para um lado, B para o outro, C como a A."
+    },
+    "prompt": {
+      "en": "Gear A turns clockwise. Which way does gear C turn?",
+      "fr": "La roue dentée A tourne dans le sens des aiguilles d’une montre. Dans quel sens tourne C ?",
+      "pt": "A roda dentada A gira no sentido dos ponteiros do relógio. Para que lado gira a C?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "It cannot turn",
+      "fr": "Elle ne peut pas tourner",
+      "pt": "Não pode girar"
+    },
+    "choiceOnly": true,
+    "decoys": [
+      {
+        "en": "Clockwise",
+        "fr": "Dans le sens des aiguilles d’une montre",
+        "pt": "No sentido dos ponteiros do relógio"
+      },
+      {
+        "en": "Anticlockwise",
+        "fr": "Dans le sens inverse des aiguilles d’une montre",
+        "pt": "No sentido contrário ao dos ponteiros do relógio"
+      },
+      {
+        "en": "Faster than A",
+        "fr": "Plus vite que A",
+        "pt": "Mais depressa do que a A"
+      }
+    ],
+    "family": "mechanisms",
+    "figure": "68c18f0aded0.svg",
+    "id": "logic-39",
+    "note": {
+      "en": "Three gears in a ring jam: A turns B the other way, B turns C the other way, and C would have to turn A both ways at once.",
+      "fr": "Trois roues en boucle se bloquent : A fait tourner B à l’inverse, B fait tourner C à l’inverse, et C devrait faire tourner A dans les deux sens à la fois.",
+      "pt": "Três rodas em anel ficam bloqueadas: A faz girar B ao contrário, B faz girar C ao contrário, e C teria de girar A para os dois lados ao mesmo tempo."
+    },
+    "prompt": {
+      "en": "Gear A turns clockwise. Which way does gear C turn?",
+      "fr": "La roue dentée A tourne dans le sens des aiguilles d’une montre. Dans quel sens tourne C ?",
+      "pt": "A roda dentada A gira no sentido dos ponteiros do relógio. Para que lado gira a C?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [
+        "counterclockwise",
+        "counter-clockwise",
+        "anti-clockwise"
+      ],
+      "fr": [
+        "sens antihoraire",
+        "antihoraire"
+      ],
+      "pt": [
+        "sentido anti-horário",
+        "anti-horário"
+      ]
+    },
+    "answer": {
+      "en": "Anticlockwise",
+      "fr": "Dans le sens inverse des aiguilles d’une montre",
+      "pt": "No sentido contrário ao dos ponteiros do relógio"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "Clockwise",
+        "fr": "Dans le sens des aiguilles d’une montre",
+        "pt": "No sentido dos ponteiros do relógio"
+      },
+      {
+        "en": "It does not turn",
+        "fr": "Elle ne tourne pas",
+        "pt": "Não gira"
+      },
+      {
+        "en": "Back and forth",
+        "fr": "Dans les deux sens",
+        "pt": "Para os dois lados"
+      }
+    ],
+    "family": "mechanisms",
+    "figure": "36e23906cb68.svg",
+    "id": "logic-40",
+    "note": {
+      "en": "A crossed belt turns the second pulley the other way.",
+      "fr": "Une courroie croisée fait tourner la seconde poulie dans l’autre sens.",
+      "pt": "Uma correia cruzada faz girar a segunda polia no sentido contrário."
+    },
+    "prompt": {
+      "en": "Pulley A turns clockwise. Which way does pulley B turn?",
+      "fr": "La poulie A tourne dans le sens des aiguilles d’une montre. Dans quel sens tourne la poulie B ?",
+      "pt": "A polia A gira no sentido dos ponteiros do relógio. Para que lado gira a polia B?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "3",
+      "fr": "3",
+      "pt": "3"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "2",
+        "fr": "2",
+        "pt": "2"
+      },
+      {
+        "en": "6",
+        "fr": "6",
+        "pt": "6"
+      },
+      {
+        "en": "10",
+        "fr": "10",
+        "pt": "10"
+      }
+    ],
+    "family": "mechanisms",
+    "figure": "b405927a7cd1.svg",
+    "id": "logic-41",
+    "note": {
+      "en": "30 teeth go past, and the small gear has 10: 30 ÷ 10 = 3 turns.",
+      "fr": "30 dents défilent, et la petite en a 10 : 30 ÷ 10 = 3 tours.",
+      "pt": "Passam 30 dentes, e a pequena tem 10: 30 ÷ 10 = 3 voltas."
+    },
+    "prompt": {
+      "en": "The numbers count each gear’s teeth. The big gear makes one turn: how many turns does the small one make?",
+      "fr": "Les nombres comptent les dents de chaque roue. La grande fait un tour : combien de tours fait la petite ?",
+      "pt": "Os números contam os dentes de cada roda. A grande dá uma volta: quantas voltas dá a pequena?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "6",
+      "fr": "6",
+      "pt": "6"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "4",
+        "fr": "4",
+        "pt": "4"
+      },
+      {
+        "en": "8",
+        "fr": "8",
+        "pt": "8"
+      },
+      {
+        "en": "12",
+        "fr": "12",
+        "pt": "12"
+      }
+    ],
+    "family": "mechanisms",
+    "figure": "1783e62f11e1.svg",
+    "id": "logic-42",
+    "note": {
+      "en": "Two circles make a square, so four make two squares, and each square is three triangles: 6.",
+      "fr": "Deux ronds font un carré, donc quatre en font deux, et chaque carré vaut trois triangles : 6.",
+      "pt": "Dois círculos fazem um quadrado, quatro fazem dois, e cada quadrado vale três triângulos: 6."
+    },
+    "prompt": {
+      "en": "Both scales balance. How many triangles weigh as much as four circles?",
+      "fr": "Les deux balances sont à l’équilibre. Combien de triangles pèsent autant que quatre ronds ?",
+      "pt": "As duas balanças estão em equilíbrio. Quantos triângulos pesam o mesmo que quatro círculos?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [
+        "triangle"
+      ],
+      "fr": [
+        "triangle"
+      ],
+      "pt": [
+        "triângulo"
+      ]
+    },
+    "answer": {
+      "en": "The triangle",
+      "fr": "Le triangle",
+      "pt": "O triângulo"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "The circle",
+        "fr": "Le rond",
+        "pt": "O círculo"
+      },
+      {
+        "en": "The square",
+        "fr": "Le carré",
+        "pt": "O quadrado"
+      },
+      {
+        "en": "They weigh the same",
+        "fr": "Ils pèsent pareil",
+        "pt": "Pesam o mesmo"
+      }
+    ],
+    "family": "mechanisms",
+    "figure": "d6f71c4079a2.svg",
+    "id": "logic-43",
+    "note": {
+      "en": "The circle outweighs the square, and the triangle outweighs the circle.",
+      "fr": "Le rond est plus lourd que le carré, et le triangle plus lourd que le rond.",
+      "pt": "O círculo pesa mais do que o quadrado, e o triângulo mais do que o círculo."
+    },
+    "prompt": {
+      "en": "Which is the heaviest?",
+      "fr": "Lequel est le plus lourd ?",
+      "pt": "Qual é o mais pesado?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [
+        "one metre",
+        "1 metre",
+        "1 meter"
+      ],
+      "fr": [
+        "un mètre",
+        "1 mètre"
+      ],
+      "pt": [
+        "um metro",
+        "1 metro"
+      ]
+    },
+    "answer": {
+      "en": "1 m",
+      "fr": "1 m",
+      "pt": "1 m"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "2 m",
+        "fr": "2 m",
+        "pt": "2 m"
+      },
+      {
+        "en": "4 m",
+        "fr": "4 m",
+        "pt": "4 m"
+      },
+      {
+        "en": "50 cm",
+        "fr": "50 cm",
+        "pt": "50 cm"
+      }
+    ],
+    "family": "mechanisms",
+    "figure": "0cac52d54684.svg",
+    "id": "logic-44",
+    "note": {
+      "en": "The weight hangs from two lengths of rope, and each shortens by half of what you pull: 1 m.",
+      "fr": "La charge pend à deux brins de corde, qui raccourcissent chacun de la moitié de ce que tu tires : 1 m.",
+      "pt": "O peso está pendurado em dois troços de corda, e cada um encurta metade do que puxas: 1 m."
+    },
+    "prompt": {
+      "en": "You pull the rope down by 2 m. How far does the weight rise?",
+      "fr": "Tu tires la corde de 2 m vers le bas. De combien monte la charge ?",
+      "pt": "Puxas a corda 2 m para baixo. Quanto sobe o peso?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [
+        "it goes up",
+        "rises"
+      ],
+      "fr": [
+        "monte"
+      ],
+      "pt": [
+        "para cima"
+      ]
+    },
+    "answer": {
+      "en": "Up",
+      "fr": "Il monte",
+      "pt": "Sobe"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "Down",
+        "fr": "Il descend",
+        "pt": "Desce"
+      },
+      {
+        "en": "It stays put",
+        "fr": "Il ne bouge pas",
+        "pt": "Não se mexe"
+      },
+      {
+        "en": "Up, then down",
+        "fr": "Il monte puis redescend",
+        "pt": "Sobe e depois desce"
+      }
+    ],
+    "family": "mechanisms",
+    "figure": "77e9a15e544c.svg",
+    "id": "logic-45",
+    "note": {
+      "en": "A turns the other gear the other way, anticlockwise, and its drum winds the rope in on the right: the bucket rises.",
+      "fr": "A fait tourner l’autre roue dans l’autre sens, et son tambour enroule la corde côté droit : le seau monte.",
+      "pt": "A faz girar a outra roda no sentido contrário, e o tambor enrola a corda do lado direito: o balde sobe."
+    },
+    "prompt": {
+      "en": "Gear A turns clockwise. Does the bucket go up or down?",
+      "fr": "La roue dentée A tourne dans le sens des aiguilles d’une montre. Le seau monte-t-il ou descend-il ?",
+      "pt": "A roda dentada A gira no sentido dos ponteiros do relógio. O balde sobe ou desce?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "6",
+      "fr": "6",
+      "pt": "6"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "3",
+        "fr": "3",
+        "pt": "3"
+      },
+      {
+        "en": "4",
+        "fr": "4",
+        "pt": "4"
+      },
+      {
+        "en": "5",
+        "fr": "5",
+        "pt": "5"
+      }
+    ],
+    "family": "mechanisms",
+    "figure": "dcb6c93d56fc.svg",
+    "id": "logic-46",
+    "note": {
+      "en": "Weight times distance on each side: 2 × 3 = 1 × 6.",
+      "fr": "Poids fois distance de chaque côté : 2 × 3 = 1 × 6.",
+      "pt": "Peso vezes distância de cada lado: 2 × 3 = 1 × 6."
+    },
+    "prompt": {
+      "en": "On which mark on the right must the 1 kg box stand to balance the 2 kg box?",
+      "fr": "Sur quel repère à droite faut-il poser la boîte de 1 kg pour équilibrer celle de 2 kg ?",
+      "pt": "Em que marca à direita se deve pôr a caixa de 1 kg para equilibrar a de 2 kg?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [
+        "clockwise",
+        "same way as A"
+      ],
+      "fr": [
+        "sens horaire",
+        "horaire"
+      ],
+      "pt": [
+        "sentido horário",
+        "horário"
+      ]
+    },
+    "answer": {
+      "en": "Clockwise",
+      "fr": "Dans le sens des aiguilles d’une montre",
+      "pt": "No sentido dos ponteiros do relógio"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "Anticlockwise",
+        "fr": "Dans le sens inverse des aiguilles d’une montre",
+        "pt": "No sentido contrário ao dos ponteiros do relógio"
+      },
+      {
+        "en": "It does not turn",
+        "fr": "Elle ne tourne pas",
+        "pt": "Não gira"
+      },
+      {
+        "en": "Back and forth",
+        "fr": "Dans les deux sens",
+        "pt": "Para os dois lados"
+      }
+    ],
+    "family": "mechanisms",
+    "figure": "c6a2378492fa.svg",
+    "id": "logic-47",
+    "note": {
+      "en": "An open belt turns both pulleys the same way.",
+      "fr": "Une courroie droite fait tourner les deux poulies dans le même sens.",
+      "pt": "Uma correia direita faz girar as duas polias no mesmo sentido."
+    },
+    "prompt": {
+      "en": "Pulley A turns clockwise. Which way does pulley B turn?",
+      "fr": "La poulie A tourne dans le sens des aiguilles d’une montre. Dans quel sens tourne la poulie B ?",
+      "pt": "A polia A gira no sentido dos ponteiros do relógio. Para que lado gira a polia B?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "3",
+      "fr": "3",
+      "pt": "3"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "100",
+        "fr": "100",
+        "pt": "100"
+      },
+      {
+        "en": "33",
+        "fr": "33",
+        "pt": "33"
+      },
+      {
+        "en": "300",
+        "fr": "300",
+        "pt": "300"
+      }
+    ],
+    "family": "riddles",
+    "figure": null,
+    "id": "logic-48",
+    "note": {
+      "en": "Each cat catches a mouse every 3 minutes, so 3 cats catch 100 in 100 minutes.",
+      "fr": "Chaque chat attrape une souris toutes les 3 minutes : 3 chats en attrapent 100 en 100 minutes.",
+      "pt": "Cada gato apanha um rato a cada 3 minutos: 3 gatos apanham 100 em 100 minutos."
+    },
+    "prompt": {
+      "en": "If 3 cats catch 3 mice in 3 minutes, how many cats catch 100 mice in 100 minutes?",
+      "fr": "Si 3 chats attrapent 3 souris en 3 minutes, combien de chats attrapent 100 souris en 100 minutes ?",
+      "pt": "Se 3 gatos apanham 3 ratos em 3 minutos, quantos gatos apanham 100 ratos em 100 minutos?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [
+        "75 degrees"
+      ],
+      "fr": [
+        "75 degrés"
+      ],
+      "pt": [
+        "75 graus"
+      ]
+    },
+    "answer": {
+      "en": "75°",
+      "fr": "75°",
+      "pt": "75°"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "90°",
+        "fr": "90°",
+        "pt": "90°"
+      },
+      {
+        "en": "60°",
+        "fr": "60°",
+        "pt": "60°"
+      },
+      {
+        "en": "105°",
+        "fr": "105°",
+        "pt": "105°"
+      }
+    ],
+    "family": "riddles",
+    "figure": "1ad10a9f5d92.svg",
+    "id": "logic-49",
+    "note": {
+      "en": "At half past three the hour hand is halfway to the 4, 15° past the 3: 90° − 15° = 75°.",
+      "fr": "À trois heures et demie, la petite aiguille est à mi-chemin du 4, 15° après le 3 : 90° − 15° = 75°.",
+      "pt": "Às três e meia, o ponteiro das horas está a meio caminho do 4, 15° depois do 3: 90° − 15° = 75°."
+    },
+    "prompt": {
+      "en": "What angle do the clock’s hands make?",
+      "fr": "Quel angle font les aiguilles de l’horloge ?",
+      "pt": "Que ângulo fazem os ponteiros do relógio?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [
+        "2 kilos",
+        "two kilos"
+      ],
+      "fr": [
+        "2 kilos",
+        "deux kilos"
+      ],
+      "pt": [
+        "2 quilos",
+        "dois quilos"
+      ]
+    },
+    "answer": {
+      "en": "2 kg",
+      "fr": "2 kg",
+      "pt": "2 kg"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "1.5 kg",
+        "fr": "1,5 kg",
+        "pt": "1,5 kg"
+      },
+      {
+        "en": "1 kg",
+        "fr": "1 kg",
+        "pt": "1 kg"
+      },
+      {
+        "en": "3 kg",
+        "fr": "3 kg",
+        "pt": "3 kg"
+      }
+    ],
+    "family": "riddles",
+    "figure": null,
+    "id": "logic-50",
+    "note": {
+      "en": "Half a brick weighs 1 kg, so a whole one weighs 2 kg.",
+      "fr": "La demi-brique pèse 1 kg, donc la brique entière 2 kg.",
+      "pt": "Meio tijolo pesa 1 kg, por isso o tijolo inteiro pesa 2 kg."
+    },
+    "prompt": {
+      "en": "A brick weighs 1 kg plus half a brick. How much does a brick weigh?",
+      "fr": "Une brique pèse 1 kg plus une demi-brique. Combien pèse une brique ?",
+      "pt": "Um tijolo pesa 1 kg mais meio tijolo. Quanto pesa um tijolo?"
+    },
+    "tier": "medium"
+  },
+  {
+    "accepted": {
+      "en": [
+        "10 cents"
+      ],
+      "fr": [
+        "10 centimes"
+      ],
+      "pt": [
+        "10 cêntimos"
+      ]
+    },
+    "answer": {
+      "en": "10",
+      "fr": "10",
+      "pt": "10"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "20",
+        "fr": "20",
+        "pt": "20"
+      },
+      {
+        "en": "5",
+        "fr": "5",
+        "pt": "5"
+      },
+      {
+        "en": "1",
+        "fr": "1",
+        "pt": "1"
+      }
+    ],
+    "family": "riddles",
+    "figure": null,
+    "id": "logic-51",
+    "note": {
+      "en": "Ball 10 cents, racket €1.10: €1 more, and €1.20 together. At 20 cents, the racket alone would cost €1.20.",
+      "fr": "Balle 10 centimes, raquette 1,10 € : 1 € de plus, et 1,20 € ensemble. À 20 centimes, la raquette coûterait déjà 1,20 € à elle seule.",
+      "pt": "Bola 10 cêntimos, raquete 1,10 €: mais 1 €, e 1,20 € juntas. A 20 cêntimos, só a raquete custaria 1,20 €."
+    },
+    "prompt": {
+      "en": "A racket and a ball cost €1.20 together. The racket costs €1 more than the ball. How many cents is the ball?",
+      "fr": "Une raquette et une balle coûtent 1,20 € ensemble. La raquette coûte 1 € de plus que la balle. Combien de centimes coûte la balle ?",
+      "pt": "Uma raquete e uma bola custam 1,20 € juntas. A raquete custa mais 1 € do que a bola. Quantos cêntimos custa a bola?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [
+        "2nd",
+        "second place"
+      ],
+      "fr": [
+        "2e",
+        "second",
+        "deuxième place"
+      ],
+      "pt": [
+        "2.º",
+        "segundo lugar"
+      ]
+    },
+    "answer": {
+      "en": "Second",
+      "fr": "Deuxième",
+      "pt": "Segundo"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "First",
+        "fr": "Premier",
+        "pt": "Primeiro"
+      },
+      {
+        "en": "Third",
+        "fr": "Troisième",
+        "pt": "Terceiro"
+      },
+      {
+        "en": "Last",
+        "fr": "Dernier",
+        "pt": "Último"
+      }
+    ],
+    "family": "riddles",
+    "figure": null,
+    "id": "logic-52",
+    "note": {
+      "en": "You take their place, and the leader is still ahead.",
+      "fr": "Tu prends sa place, et le premier est toujours devant.",
+      "pt": "Ficas com o lugar dele, e o primeiro continua à frente."
+    },
+    "prompt": {
+      "en": "In a race, you overtake the runner in second place. What place are you in now?",
+      "fr": "Dans une course, tu doubles le deuxième. À quelle place es-tu ?",
+      "pt": "Numa corrida, ultrapassas o segundo classificado. Em que lugar ficas?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [
+        "8th",
+        "the 8th"
+      ],
+      "fr": [
+        "8e",
+        "le 8e"
+      ],
+      "pt": [
+        "8.º",
+        "oitavo"
+      ]
+    },
+    "answer": {
+      "en": "8",
+      "fr": "8",
+      "pt": "8"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "10",
+        "fr": "10",
+        "pt": "10"
+      },
+      {
+        "en": "7",
+        "fr": "7",
+        "pt": "7"
+      },
+      {
+        "en": "9",
+        "fr": "9",
+        "pt": "9"
+      }
+    ],
+    "family": "riddles",
+    "figure": null,
+    "id": "logic-53",
+    "note": {
+      "en": "After 7 nights it is at 7 m, and on the 8th day it climbs the last 3 m before it can slip.",
+      "fr": "Après 7 nuits il est à 7 m, et le 8e jour il grimpe les 3 derniers mètres avant de pouvoir glisser.",
+      "pt": "Depois de 7 noites está a 7 m, e no 8.º dia sobe os últimos 3 m antes de poder escorregar."
+    },
+    "prompt": {
+      "en": "A snail climbs 3 m up a 10 m wall each day and slips back 2 m each night. On which day does it reach the top?",
+      "fr": "Un escargot grimpe de 3 m par jour sur un mur de 10 m et glisse de 2 m chaque nuit. Quel jour atteint-il le sommet ?",
+      "pt": "Um caracol sobe 3 m por dia num muro de 10 m e escorrega 2 m todas as noites. Em que dia chega ao topo?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": [
+        "quinta"
+      ]
+    },
+    "answer": {
+      "en": "Thursday",
+      "fr": "Jeudi",
+      "pt": "Quinta-feira"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "Wednesday",
+        "fr": "Mercredi",
+        "pt": "Quarta-feira"
+      },
+      {
+        "en": "Friday",
+        "fr": "Vendredi",
+        "pt": "Sexta-feira"
+      },
+      {
+        "en": "Tuesday",
+        "fr": "Mardi",
+        "pt": "Terça-feira"
+      }
+    ],
+    "family": "riddles",
+    "figure": null,
+    "id": "logic-54",
+    "note": {
+      "en": "Today is Tuesday, tomorrow Wednesday, then Thursday.",
+      "fr": "Aujourd’hui, c’est mardi, demain mercredi, puis jeudi.",
+      "pt": "Hoje é terça, amanhã quarta, depois quinta."
+    },
+    "prompt": {
+      "en": "If yesterday was Monday, what day is the day after tomorrow?",
+      "fr": "Si hier était lundi, quel jour sera après-demain ?",
+      "pt": "Se ontem foi segunda-feira, que dia é depois de amanhã?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "Chloé",
+      "fr": "Chloé",
+      "pt": "Chloé"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "Anna",
+        "fr": "Anna",
+        "pt": "Anna"
+      },
+      {
+        "en": "Ben",
+        "fr": "Ben",
+        "pt": "Ben"
+      },
+      {
+        "en": "Impossible to say",
+        "fr": "Impossible à dire",
+        "pt": "Não se sabe"
+      }
+    ],
+    "family": "riddles",
+    "figure": null,
+    "id": "logic-55",
+    "note": {
+      "en": "Anna stands above Ben, who stands above Chloé.",
+      "fr": "Anna dépasse Ben, qui dépasse Chloé.",
+      "pt": "A Anna é mais alta do que o Ben, que é mais alto do que a Chloé."
+    },
+    "prompt": {
+      "en": "Anna is taller than Ben, and Ben is taller than Chloé. Who is the shortest?",
+      "fr": "Anna est plus grande que Ben, et Ben plus grand que Chloé. Qui est le plus petit des trois ?",
+      "pt": "A Anna é mais alta do que o Ben, e o Ben é mais alto do que a Chloé. Quem é o mais baixo dos três?"
+    },
+    "tier": "easy"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "10",
+      "fr": "10",
+      "pt": "10"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "5",
+        "fr": "5",
+        "pt": "5"
+      },
+      {
+        "en": "15",
+        "fr": "15",
+        "pt": "15"
+      },
+      {
+        "en": "20",
+        "fr": "20",
+        "pt": "20"
+      }
+    ],
+    "family": "riddles",
+    "figure": null,
+    "id": "logic-56",
+    "note": {
+      "en": "Son 10, father 40. In 20 years: 30 and 60.",
+      "fr": "Fils 10 ans, père 40. Dans 20 ans : 30 et 60.",
+      "pt": "Filho 10 anos, pai 40. Daqui a 20 anos: 30 e 60."
+    },
+    "prompt": {
+      "en": "A father is four times as old as his son. In 20 years he will be twice as old. How old is the son now?",
+      "fr": "Un père a quatre fois l’âge de son fils. Dans 20 ans, il aura le double de son âge. Quel âge a le fils ?",
+      "pt": "Um pai tem quatro vezes a idade do filho. Daqui a 20 anos terá o dobro. Que idade tem o filho?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [
+        "11 seconds"
+      ],
+      "fr": [
+        "11 secondes"
+      ],
+      "pt": [
+        "11 segundos"
+      ]
+    },
+    "answer": {
+      "en": "11",
+      "fr": "11",
+      "pt": "11"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "10",
+        "fr": "10",
+        "pt": "10"
+      },
+      {
+        "en": "12",
+        "fr": "12",
+        "pt": "12"
+      },
+      {
+        "en": "6",
+        "fr": "6",
+        "pt": "6"
+      }
+    ],
+    "family": "riddles",
+    "figure": null,
+    "id": "logic-57",
+    "note": {
+      "en": "Six strokes leave five gaps of one second. Twelve leave eleven.",
+      "fr": "Six coups laissent cinq intervalles d’une seconde. Douze en laissent onze.",
+      "pt": "Seis badaladas deixam cinco intervalos de um segundo. Doze deixam onze."
+    },
+    "prompt": {
+      "en": "A clock takes 5 seconds to strike six o’clock. How many seconds does it take to strike twelve?",
+      "fr": "Une horloge met 5 secondes à sonner six coups. Combien de secondes met-elle à en sonner douze ?",
+      "pt": "Um relógio demora 5 segundos a dar seis badaladas. Quantos segundos demora a dar doze?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "20",
+      "fr": "20",
+      "pt": "20"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "10",
+        "fr": "10",
+        "pt": "10"
+      },
+      {
+        "en": "11",
+        "fr": "11",
+        "pt": "11"
+      },
+      {
+        "en": "19",
+        "fr": "19",
+        "pt": "19"
+      }
+    ],
+    "family": "riddles",
+    "figure": null,
+    "id": "logic-58",
+    "note": {
+      "en": "Ten as units (9, 19 … 99) and ten as tens (90 … 99): 20, the 99 counting twice.",
+      "fr": "Dix en unités (9, 19 … 99) et dix en dizaines (90 … 99) : 20, le 99 comptant deux fois.",
+      "pt": "Dez nas unidades (9, 19 … 99) e dez nas dezenas (90 … 99): 20, o 99 conta duas vezes."
+    },
+    "prompt": {
+      "en": "Counting from 1 to 100, how many times do you write the digit 9?",
+      "fr": "En comptant de 1 à 100, combien de fois écris-tu le chiffre 9 ?",
+      "pt": "A contar de 1 a 100, quantas vezes escreves o algarismo 9?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "answer": {
+      "en": "7",
+      "fr": "7",
+      "pt": "7"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "5",
+        "fr": "5",
+        "pt": "5"
+      },
+      {
+        "en": "6",
+        "fr": "6",
+        "pt": "6"
+      },
+      {
+        "en": "8",
+        "fr": "8",
+        "pt": "8"
+      }
+    ],
+    "family": "riddles",
+    "figure": null,
+    "id": "logic-59",
+    "note": {
+      "en": "4 boys and 3 girls: a boy has 3 brothers and 3 sisters, a girl 4 brothers and 2 sisters.",
+      "fr": "4 garçons et 3 filles : un garçon a 3 frères et 3 sœurs, une fille 4 frères et 2 sœurs.",
+      "pt": "4 rapazes e 3 raparigas: um rapaz tem 3 irmãos e 3 irmãs, uma rapariga 4 irmãos e 2 irmãs."
+    },
+    "prompt": {
+      "en": "A boy has as many brothers as sisters, but each of his sisters has twice as many brothers as sisters. How many children are in the family?",
+      "fr": "Un garçon a autant de frères que de sœurs, mais chacune de ses sœurs a deux fois plus de frères que de sœurs. Combien d’enfants compte la famille ?",
+      "pt": "Um rapaz tem tantos irmãos como irmãs, mas cada irmã dele tem o dobro de irmãos do que de irmãs. Quantos filhos tem a família?"
+    },
+    "tier": "hard"
+  },
+  {
+    "accepted": {
+      "en": [
+        "one hour",
+        "an hour"
+      ],
+      "fr": [
+        "une heure"
+      ],
+      "pt": [
+        "uma hora"
+      ]
+    },
+    "answer": {
+      "en": "60",
+      "fr": "60",
+      "pt": "60"
+    },
+    "choiceOnly": false,
+    "decoys": [
+      {
+        "en": "90",
+        "fr": "90",
+        "pt": "90"
+      },
+      {
+        "en": "120",
+        "fr": "120",
+        "pt": "120"
+      },
+      {
+        "en": "30",
+        "fr": "30",
+        "pt": "30"
+      }
+    ],
+    "family": "riddles",
+    "figure": null,
+    "id": "logic-60",
+    "note": {
+      "en": "The first at once, the second half an hour later, the third after an hour.",
+      "fr": "Le premier tout de suite, le deuxième une demi-heure après, le troisième au bout d’une heure.",
+      "pt": "O primeiro logo, o segundo meia hora depois, o terceiro ao fim de uma hora."
+    },
+    "prompt": {
+      "en": "A doctor gives you 3 pills, one to take every half hour. How many minutes do they last?",
+      "fr": "Un médecin te donne 3 comprimés, un à prendre toutes les demi-heures. Combien de minutes durent-ils ?",
+      "pt": "Um médico dá-te 3 comprimidos, um a tomar a cada meia hora. Quantos minutos duram?"
+    },
+    "tier": "medium"
+  }
+]

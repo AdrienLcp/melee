@@ -1,6 +1,25 @@
 # 88 — Logic (a quiz rubric)
 
-**To do.**
+**Done** 13/12/2026, in one session: the seam, the screens and all 60 rows.
+
+What reality changed:
+
+- **The note became `localizedText` everywhere**, `writtenInOneLanguage`
+  copying a one-language note into each locale; a round stored with a string
+  note, or with no `figure`, is read through `withLocalizedQuiz`.
+- **The figures are computed, then committed as SVG.** The geometry of the 38
+  drawings (gears, belts, isometric cubes shaded through an SVG `<mask>`,
+  triangles from their sides) came out of a throwaway script, so every length
+  drawn is the length written. The twins share their trap's drawing.
+- **A figure takes a height, never a percentage width, on a phone's
+  question card**: a width in per cent counts for nothing when the grid sizes
+  the card, and the figure shrank to a strip. Its four candidates go two by
+  two on any screen, since they are a letter or a number.
+- **A number answer stays a bare number.** _10 centimes_ beside _20 centimes_
+  is one edit apart, so the typed forgiveness paid the decoy; the unit moved
+  into the question.
+- **The evening floor for logic is twenty well-known rows**, not forty: a
+  third of sixty is what a hand-drawn rubric holds.
 
 A question you answer by thinking rather than by knowing: a number sequence to
 finish, gears to follow, triangles to count, a short riddle, or a figure to

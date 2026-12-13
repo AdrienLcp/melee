@@ -186,7 +186,8 @@ const GENERAL_QUIZ_CATEGORIES = [
   'arts',
   'cinema',
   'sport',
-  'everyday'
+  'everyday',
+  'logic'
 ] as const satisfies typeof DEFAULT_QUIZ_SETTINGS.categories
 
 /**
@@ -203,6 +204,7 @@ const GRAND_MIX_QUIZ_DIFFICULTY: Record<QuestionCategory, Difficulty> = {
   geography: 'easy',
   history: 'easy',
   kids: 'easy',
+  logic: 'mixed',
   quotes: 'easy',
   rebus: 'mixed',
   science: 'easy',

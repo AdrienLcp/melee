@@ -146,6 +146,7 @@ import { CountrySilhouette } from '@/presentation/components/country-silhouette'
 import { EstimateLine } from '@/presentation/components/estimate-line'
 import { EstimatePhoto } from '@/presentation/components/estimate-photo'
 import { EstimateQuestion } from '@/presentation/components/estimate-question'
+import { FigurePicture } from '@/presentation/components/figure-picture'
 import { FiveCluesReveal } from '@/presentation/components/five-clues-reveal'
 import { FlagPicture } from '@/presentation/components/flag-picture'
 import { FloorClock } from '@/presentation/components/floor-clock'
@@ -1455,6 +1456,7 @@ const Revealed: React.FC<{
   const question = quizContent(round)?.revealedQuestion ?? null
   const asked = quizContent(round)?.prompt.prompt[locale] ?? null
   const flag = quizContent(round)?.prompt.flag ?? null
+  const figure = quizContent(round)?.prompt.figure ?? null
   const silhouette = quizContent(round)?.prompt.silhouette ?? null
   const photo = quizContent(round)?.prompt.photo ?? null
   const rebus = quizContent(round)?.prompt.rebus ?? null
@@ -1682,6 +1684,7 @@ const Revealed: React.FC<{
       <div className='answer-card' data-game='quiz'>
         {asked !== null && <p className='asked'>{asked}</p>}
         {flag !== null && <FlagPicture file={flag} isNamedBeside />}
+        {figure !== null && <FigurePicture file={figure} isNamedBeside />}
         {silhouette !== null && (
           <CountrySilhouette file={silhouette} isNamedBeside />
         )}
@@ -1697,7 +1700,9 @@ const Revealed: React.FC<{
             </VisuallyHidden>
             {question.answer[locale]}
           </p>
-          {question.note !== null && <p className='note'>{question.note}</p>}
+          {question.note !== null && (
+            <p className='note'>{question.note[locale]}</p>
+          )}
         </div>
       </div>
     )

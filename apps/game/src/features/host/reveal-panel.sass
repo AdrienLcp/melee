@@ -48,7 +48,7 @@
       &.placeholder
         background: repeating-linear-gradient(135deg, var(--track-a) 0 10px, var(--track-b) 10px 20px)
 
-    :is(.flag-picture, .country-silhouette, .estimate-photo)
+    :is(.flag-picture, .country-silhouette, .figure-picture, .estimate-photo)
       --prompt-picture-height: min(calc(var(--stage-unit) * 18), 10rem)
 
       display: block
@@ -56,6 +56,9 @@
 
       @include layout.narrow
         --prompt-picture-height: clamp(2.75rem, 9dvh, 6rem)
+
+    .figure-picture
+      --figure-width: min(100%, 22rem)
 
     .rebus-line
       --rebus-size: min(calc(var(--stage-unit) * 9), 5rem)
@@ -500,8 +503,11 @@
       .cover
         --cover-size: min(15.625rem, 34cqh, 22cqi)
 
-      :is(.flag-picture, .country-silhouette, .estimate-photo)
+      :is(.flag-picture, .country-silhouette, .figure-picture, .estimate-photo)
         --prompt-picture-height: min(10rem, 20cqh)
+
+      .figure-picture
+        --figure-width: min(100%, 28rem, 48cqh)
 
       .rebus-line
         --rebus-size: min(5rem, 10cqh)

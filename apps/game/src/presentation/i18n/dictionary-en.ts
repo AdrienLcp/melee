@@ -3154,6 +3154,7 @@ export const EN_DICTIONARY = defineDictionary({
       geography: 'Geography',
       history: 'History',
       kids: 'Kids’ questions',
+      logic: 'Logic',
       label: 'Which subjects',
       none: 'Pick none and you get every subject.',
       quotes: 'Quotes',
@@ -3211,6 +3212,9 @@ export const EN_DICTIONARY = defineDictionary({
         'Everyone picks how they answer: two choices, four choices, or they type it. The right one scores 40, 60 or 100 points, in one go.',
       typed:
         'Everyone types their answer at once. The right one scores 100 points.'
+    },
+    figure: {
+      alt: 'The figure to read'
     },
     silhouette: {
       alt: 'The silhouette to name'

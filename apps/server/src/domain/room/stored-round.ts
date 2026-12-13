@@ -1,9 +1,6 @@
 import type { FiveCluesClue } from '@melee/protocol/five-clues'
-import { sameInEveryLocale } from '@melee/protocol/locale'
-import {
-  type HostQuestion,
-  writtenInOneLanguage
-} from '@melee/protocol/question'
+import { type LocalizedText, sameInEveryLocale } from '@melee/protocol/locale'
+import type { HostQuestion } from '@melee/protocol/question'
 
 import { clipSpanFor } from '@melee/core/blindtest/clip-audio'
 import type { QuestionAnswer } from '@melee/core/quiz/question-answer'
@@ -106,45 +103,67 @@ export const withClipSpan = <T extends { content: StoredContent }>(
 
 type QuizContent = Extract<Round['content'], { kind: 'quiz' }>
 
-/** A quiz round's content as stored before a question was read in every language. */
-type WrittenQuizContent = Omit<QuizContent, 'choices' | 'question'> & {
-  choices: string[]
-  question: Omit<HostQuestion, 'answer' | 'decoys' | 'prompt'> & {
-    answer: string
-    decoys: readonly [string, string, string]
-    prompt: string
+type StoredText = LocalizedText | string
+
+/**
+ * A quiz round's content as storage may hand it back: written in one language
+ * before a question was read in every one, or with its note in one language
+ * and no figure before the logic rubric.
+ */
+type StoredQuizContent = Omit<QuizContent, 'choices' | 'question'> & {
+  choices: StoredText[]
+  question: Omit<
+    HostQuestion,
+    'answer' | 'decoys' | 'figure' | 'note' | 'prompt'
+  > & {
+    answer: StoredText
+    decoys: readonly [StoredText, StoredText, StoredText]
+    figure?: HostQuestion['figure']
+    note: StoredText | null
+    prompt: StoredText
   }
 }
 
-const isWrittenQuiz = (
-  content: Round['content'] | WrittenQuizContent
-): content is WrittenQuizContent =>
-  content.kind === 'quiz' && typeof content.question.answer === 'string'
+const localized = (text: StoredText): LocalizedText =>
+  typeof text === 'string' ? sameInEveryLocale(text) : text
 
 /**
- * A quiz round stored before its question was read in every language, whose
- * one language's text a screen would read as a record of three and draw
- * nothing: the text it holds stands in every locale.
+ * A quiz round stored before its question was read in every language, or
+ * before its note was, whose one language's text a screen would read as a
+ * record of three and draw nothing: the text it holds stands in every locale.
  */
 export const withLocalizedQuiz = <
-  T extends { content: Round['content'] | WrittenQuizContent }
+  T extends { content: Round['content'] | StoredQuizContent }
 >(
   round: T
 ): Omit<T, 'content'> & Pick<Round, 'content'> => {
   const { content } = round
 
-  if (!isWrittenQuiz(content)) {
+  if (content.kind !== 'quiz') {
     return { ...round, content }
   }
+
+  const { question } = content
 
   return {
     ...round,
     content: {
       ...content,
-      choices: content.choices.map(sameInEveryLocale),
+      choices: content.choices.map(localized),
       question: {
-        ...content.question,
-        ...writtenInOneLanguage(content.question)
+        ...question,
+        answer: localized(question.answer),
+        decoys: [
+          localized(question.decoys[0]),
+          localized(question.decoys[1]),
+          localized(question.decoys[2])
+        ],
+        figure: question.figure ?? null,
+        note:
+          question.note === null || question.note === ''
+            ? null
+            : localized(question.note),
+        prompt: localized(question.prompt)
       }
     }
   }

@@ -53,7 +53,7 @@ const SECRETS = [
   ...QUESTIONS.flatMap((question) => Object.values(question.answer)),
   ...QUESTIONS.flatMap((question) => question.accepted),
   ...QUESTIONS.flatMap((question) =>
-    question.note === null ? [] : [question.note]
+    question.note === null ? [] : Object.values(question.note)
   )
 ]
 
@@ -151,7 +151,7 @@ describe('a quiz through the seam', () => {
     const revealed = quizRound(playerView(zoe))?.revealedQuestion
 
     expect(revealed?.answer).toEqual(QUESTIONS[0]?.answer)
-    expect(revealed?.note).toBe(QUESTIONS[0]?.note)
+    expect(revealed?.note).toEqual(QUESTIONS[0]?.note)
   })
 
   it('[quiz] hands out four candidates and never which is right', async () => {

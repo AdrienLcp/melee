@@ -27,6 +27,7 @@ import {
 import { celebrityPhotoQuestionsOf } from './celebrity-photo-questions'
 import { bankedFlagQuestions } from './flag-questions'
 import { bankedKidsQuestions } from './kids-questions'
+import { bankedLogicQuestions } from './logic-questions'
 import bank from './question-bank.json' with { type: 'json' }
 import { bankedRebusQuestions } from './rebus-questions'
 import {
@@ -115,6 +116,7 @@ const bankedFromWritten = (row: WrittenRow): BankedQuestion => ({
   ...row,
   ...writtenInOneLanguage(row),
   easyDecoys: null,
+  figure: null,
   flag: null,
   photo: null,
   rebus: null,
@@ -153,7 +155,8 @@ export const bankedQuestions = (): BankedQuestion[] => {
       ...bankedRebusQuestions(),
       ...bankedKidsQuestions(),
       ...bankedSilhouetteQuestions(),
-      ...bankedSilhouetteDrawingQuestions()
+      ...bankedSilhouetteDrawingQuestions(),
+      ...bankedLogicQuestions()
     ]
   }
 
@@ -205,6 +208,7 @@ export const hostQuestionOf = ({
     category,
     decoys,
     easyDecoys,
+    figure,
     flag,
     id,
     note,
@@ -223,6 +227,7 @@ export const hostQuestionOf = ({
       softensDecoys({ difficulty, tier: tierOfQuestion(question) })
         ? easyDecoys
         : decoys,
+    figure,
     flag,
     id,
     note,

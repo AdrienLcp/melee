@@ -1,0 +1,11 @@
+@layer components
+  // Every figure is drawn on a 4:3 page, and taller than an outline: its
+  // labels and lengths are read, not recognised at a glance. A screen with
+  // room to spare sets `--figure-width` instead, on the reveal above all,
+  // where the note explains what the figure shows.
+  .figure-picture
+    aspect-ratio: 4 / 3
+    background: var(--card-ink)
+    flex: none
+    mask: var(--figure-url) center / contain no-repeat
+    width: var(--figure-width, min(100%, calc(var(--prompt-picture-height, clamp(5rem, 32cqmin, 16rem)) * 1.6)))

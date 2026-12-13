@@ -98,6 +98,7 @@ export const bankedFlagQuestions = (): BankedQuestion[] => {
       choiceOnly: false,
       decoys: localizedCountryNames(flag.decoys),
       easyDecoys: localizedCountryNames(flag.easyDecoys),
+      figure: null,
       flag: flag.file,
       id: `flag-${flag.file.replace('.svg', '')}`,
       isAdult: false,

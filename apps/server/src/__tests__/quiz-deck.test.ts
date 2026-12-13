@@ -172,7 +172,7 @@ describe('a quiz deck', () => {
     )
     expect(quizRound(playerView(zoe))?.prompt.category).toBeNull()
     await reveal({ host, zoe })
-    expect(quizRound(playerView(zoe))?.revealedQuestion?.note).toBe(
+    expect(quizRound(playerView(zoe))?.revealedQuestion?.note?.fr).toBe(
       GRANDMOTHER.note
     )
 
