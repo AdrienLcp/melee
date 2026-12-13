@@ -94,6 +94,15 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A seat's own reveal lines up every row.** The rows share one
+  grid, so places, names, the stake each seat took and what the round paid
+  stand in columns: the stake no longer fell under the place on one row and
+  at the far end on the next. Every row prints what it walked, _+0 case_
+  included, and a reflex press the round did not pay shows its reaction in
+  ms rather than _Pas de réponse_, ahead of the seats that never pressed.
+- `[Server]` **The French rebus takes nine more original titles** — _Snow
+  White_, _Beauty and the Beast_, _101 Dalmatians_ and six others —
+  beside _Ghostbusters_, which it already took.
 - `[Game]` **The console's panel tabs keep their labels off the edges.** A
   label's own size overrode the tab's, and _Joueurs_ ran into the edges of a
   quarter of the panel; it is set at the tab's smaller size again.

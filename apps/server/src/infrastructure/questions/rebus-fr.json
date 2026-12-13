@@ -70,7 +70,7 @@
     "tier": "medium"
   },
   {
-    "accepted": ["Harry Potter"],
+    "accepted": ["Harry Potter", "Harry Potter and the Philosopher's Stone", "Harry Potter and the Sorcerer's Stone"],
     "answer": "Harry Potter à l'école des sorciers",
     "decoys": [
       "Les Animaux fantastiques",
@@ -370,7 +370,7 @@
     "tier": "easy"
   },
   {
-    "accepted": ["Blanche-Neige", "Blanche Neige"],
+    "accepted": ["Blanche-Neige", "Blanche Neige", "Snow White", "Snow White and the Seven Dwarfs"],
     "answer": "Blanche-Neige et les Sept Nains",
     "decoys": ["La Belle au bois dormant", "Cendrillon", "Raiponce"],
     "id": "rebus-fr-blanche-neige-et-les-sept-nains",
@@ -380,7 +380,7 @@
     "tier": "easy"
   },
   {
-    "accepted": ["La Belle et la Bete"],
+    "accepted": ["La Belle et la Bete", "Beauty and the Beast"],
     "answer": "La Belle et la Bête",
     "decoys": ["La Belle au bois dormant", "Cendrillon", "Shrek"],
     "id": "rebus-fr-la-belle-et-la-bete",
@@ -424,7 +424,7 @@
     "tier": "easy"
   },
   {
-    "accepted": ["101 Dalmatiens", "Les Cent Un Dalmatiens"],
+    "accepted": ["101 Dalmatiens", "Les Cent Un Dalmatiens", "101 Dalmatians", "One Hundred and One Dalmatians"],
     "answer": "Les 101 Dalmatiens",
     "decoys": ["La Belle et le Clochard", "Volt", "Beethoven"],
     "id": "rebus-fr-les-101-dalmatiens",
@@ -478,7 +478,7 @@
     "tier": "medium"
   },
   {
-    "accepted": ["Aristochats"],
+    "accepted": ["Aristochats", "The Aristocats"],
     "answer": "Les Aristochats",
     "decoys": [
       "Oliver et Compagnie",
@@ -586,7 +586,7 @@
     "tier": "easy"
   },
   {
-    "accepted": ["Alice"],
+    "accepted": ["Alice", "Alice in Wonderland"],
     "answer": "Alice au pays des merveilles",
     "decoys": ["Le Magicien d'Oz", "Peter Pan", "Pinocchio"],
     "id": "rebus-fr-alice-au-pays-des-merveilles",
@@ -596,7 +596,7 @@
     "tier": "easy"
   },
   {
-    "accepted": ["La Planete des singes"],
+    "accepted": ["La Planete des singes", "Planet of the Apes"],
     "answer": "La Planète des singes",
     "decoys": ["King Kong", "Tarzan", "Jumanji"],
     "id": "rebus-fr-la-planete-des-singes",
@@ -888,7 +888,7 @@
     "tier": "medium"
   },
   {
-    "accepted": ["La Petite Maison dans la Prairie"],
+    "accepted": ["La Petite Maison dans la Prairie", "Little House on the Prairie"],
     "answer": "La Petite Maison dans la prairie",
     "decoys": ["Docteur Quinn, femme médecin", "Heidi", "Les Feux de l'amour"],
     "id": "rebus-fr-la-petite-maison-dans-la-prairie",
@@ -928,7 +928,7 @@
     "tier": "medium"
   },
   {
-    "accepted": ["SpongeBob"],
+    "accepted": ["SpongeBob", "SpongeBob SquarePants"],
     "answer": "Bob l'éponge",
     "decoys": ["Oggy et les Cafards", "Zig et Sharko", "Les Razmoket"],
     "id": "rebus-fr-bob-l-eponge",

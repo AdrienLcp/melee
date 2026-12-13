@@ -6,11 +6,13 @@ import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 import type { Award } from '@melee/protocol/scoring'
 
 import { byBetterAnswer } from '@melee/core/board/answer-order'
+import { reactionMsOf } from '@melee/core/reflex/reaction'
 import { roundPlacingOf } from '@melee/core/scoring/scoreboard'
 import { isFoundOrMissed } from '@melee/core/scoring/verdict'
 
 import {
   matchsticksContent,
+  reflexContent,
   revealedInOrder,
   swatchContent
 } from '@/helpers/round-content'
@@ -107,10 +109,29 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
       ? scorers.filter((other) => byBetterAnswer(other, award) < 0).length + 1
       : roundPlacingOf({ awards: round.awards, playerId: award.playerId })
   const answers = revealedInOrder(round)
+  const reflex = reflexContent(round)
+  // A reflex race's answer is a press, timed from the flip rather than from
+  // the round opening, and the last to press still pressed.
+  const reactionOf = (playerId: string): number | null => {
+    const flipsAt = reflex?.flipsAt ?? null
+    const press = reflex?.presses.find((sent) => sent.playerId === playerId)
+
+    return press === undefined || flipsAt === null
+      ? null
+      : reactionMsOf({ flipsAt, pressedAt: press.atServerTime })
+  }
   const stamped =
     round.openedWithPlayerIds ?? players.map((player) => player.id)
+  // Who answered before who said nothing, the race's in the order they pressed.
+  const unpaidRank = (playerId: string): number =>
+    reactionOf(playerId) ??
+    (answers.some((said) => said.playerId === playerId)
+      ? 0
+      : Number.MAX_SAFE_INTEGER)
   const unpaid = isEverySeat
-    ? stamped.filter((id) => !scorers.some((award) => award.playerId === id))
+    ? stamped
+        .filter((id) => !scorers.some((award) => award.playerId === id))
+        .toSorted((left, right) => unpaidRank(left) - unpaidRank(right))
     : []
   const podium = isEverySeat ? scorers : scorers.slice(0, PODIUM_MOST_ROWS)
 
@@ -178,6 +199,16 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
     )
   }
 
+  // A reaction is read in milliseconds, the way the race's own board prints it.
+  const tookCell = (milliseconds: number | null): React.ReactNode =>
+    milliseconds !== null && (
+      <span className='took'>
+        {reflex === null
+          ? durationFigure({ milliseconds, translate })
+          : translate('reflex.reaction', { milliseconds })}
+      </span>
+    )
+
   const youCell = (playerId: string): React.ReactNode =>
     playerId === youId && (
       <VisuallyHidden elementType='span'>
@@ -202,14 +233,7 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
             {youCell(award.playerId)}
             {saidLine(
               wordsCell(award.playerId),
-              award.scoredAfterMs !== null && (
-                <span className='took'>
-                  {durationFigure({
-                    milliseconds: award.scoredAfterMs,
-                    translate
-                  })}
-                </span>
-              )
+              tookCell(reactionOf(award.playerId) ?? award.scoredAfterMs)
             )}
             {stakeCell(award.playerId)}
             <AwardFigure award={award} board={boardOf(award.playerId)} />
@@ -217,7 +241,11 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
         ))}
         {unpaid.map((playerId) => {
           const award = round.awards.find((paid) => paid.playerId === playerId)
-          const hasAnswered = answers.some((said) => said.playerId === playerId)
+          const reaction = reactionOf(playerId)
+          const hasAnswered =
+            reaction !== null ||
+            answers.some((said) => said.playerId === playerId)
+          const board = boardOf(playerId)
 
           return (
             <li
@@ -237,17 +265,13 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
                     {translate('round.silent')}
                   </span>
                 ),
-                false
+                tookCell(reaction)
               )}
               {stakeCell(playerId)}
               {award === undefined ? (
-                !isOnTrack && (
-                  <span className='points'>
-                    {translate('round.scored', { points: 0 })}
-                  </span>
-                )
+                <UnpaidFigure board={board} />
               ) : (
-                <AwardFigure award={award} board={boardOf(playerId)} />
+                <AwardFigure award={award} board={board} />
               )}
             </li>
           )
@@ -280,6 +304,27 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
       </p>
     </div>
   )
+}
+
+/**
+ * Nought, on a row the round paid nothing: _0 pt_, or on a track the _+0 case_
+ * its pawn walked — every row carries its figure, so none loses its column.
+ */
+const UnpaidFigure: React.FC<{
+  /** The seat's own pawn; `null` with no pawn of its own. */
+  board: BoardPosition | null
+}> = ({ board }) => {
+  const translate = useTranslate()
+  const isOnTrack = usePlaysOnTrack()
+  const walkedLabel = useWalkedLabel()
+
+  if (!isOnTrack) {
+    return (
+      <span className='points'>{translate('round.scored', { points: 0 })}</span>
+    )
+  }
+
+  return board !== null && <span className='points'>{walkedLabel(board)}</span>
 }
 
 /**
