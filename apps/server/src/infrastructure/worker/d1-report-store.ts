@@ -44,7 +44,8 @@ const ROUND_COLUMNS = `round_id AS roundId, table_id AS tableId,
 const TABLE_COLUMNS = `table_id AS tableId, opened_at AS openedAt,
   closed_at AS closedAt, peak_seats AS peakSeats, had_wall AS hadWall, games,
   rounds, ending, door, is_own AS isOwn, is_driven AS isDriven, build,
-  console_id AS consoleId, browser_name AS browserName, system`
+  console_id AS consoleId, browser_name AS browserName, system,
+  ready_made AS readyMade, ready_made_changed AS isReadyMadeChanged`
 
 const flag = z
   .number()
@@ -115,8 +116,12 @@ const storedTableRowSchema = z
     hadWall: flag,
     isDriven: flag,
     isOwn: flag,
+    isReadyMadeChanged: flag
+      .nullable()
+      .transform((isChanged) => isChanged ?? false),
     openedAt: z.number().int(),
     peakSeats: z.number().int(),
+    readyMade: z.string().nullable(),
     rounds: z.number().int(),
     system: z.string().nullable(),
     tableId: z.string()
@@ -257,8 +262,9 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
         .prepare(
           `INSERT OR REPLACE INTO tables (table_id, opened_at, closed_at,
             peak_seats, had_wall, games, rounds, ending, door, is_own,
-            is_driven, build, console_id, browser_name, system)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            is_driven, build, console_id, browser_name, system, ready_made,
+            ready_made_changed)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .bind(
           row.tableId,
@@ -275,7 +281,9 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           row.build,
           row.console?.id ?? null,
           row.console?.browser ?? null,
-          row.console?.system ?? null
+          row.console?.system ?? null,
+          row.readyMade,
+          row.readyMade === null ? null : Number(row.isReadyMadeChanged)
         )
         .run()
     )

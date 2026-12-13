@@ -81,6 +81,7 @@ export const newRoom = ({
       isDriven: marks.isDriven,
       isOwnTable: marks.isOwnDevice,
       peakSeats: 0,
+      readyMade: null,
       roundsPlayed: 0,
       // Random rather than the code, which the row in `tables` must never name.
       tableId: crypto.randomUUID()

@@ -13,8 +13,10 @@ const table = (overrides: Partial<TableRow>): TableRow => ({
   hadWall: false,
   isDriven: false,
   isOwn: false,
+  isReadyMadeChanged: false,
   openedAt: 1000,
   peakSeats: 4,
+  readyMade: null,
   rounds: 2,
   tableId: 't1',
   ...overrides

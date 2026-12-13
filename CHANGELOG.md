@@ -8,6 +8,11 @@ one part.
 
 ### Features
 
+- `[Shared]` **`/admin` names the ready-made line-up a table played, and
+  says when its host changed it.** The table's row keeps the one loaded last
+  and whether any setting moved after it, games added or taken out included;
+  rounds moving along its entries change nothing. Its admin strings say
+  _partie_ rather than _soirée_, in all three languages.
 - `[Shared]` **`/admin` opens on Sessions: who played, and when.** Each
   device that opens tables draws an anonymous id, kept on it 13 months and
   sent with each table unless it refused audience measurement, beside its

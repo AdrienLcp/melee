@@ -187,7 +187,7 @@ export const FR_DICTIONARY = defineDictionary({
       emptyDetail: 'Cette liste se met à jour toutes les dix secondes.',
       lineUp: defineTranslation('{count:plural}', {
         plural: {
-          count: { one: 'Soirée de {?} jeu', other: 'Soirée de {?} jeux' }
+          count: { one: 'Partie de {?} jeu', other: 'Partie de {?} jeux' }
         }
       }),
       moved: 'bougée {when}',
@@ -420,9 +420,9 @@ export const FR_DICTIONARY = defineDictionary({
       correct: 'Justes',
       doors: {
         game: 'Ouverte depuis un jeu',
-        lineUp: 'Une soirée composée',
+        lineUp: 'Une partie composée',
         lobby: 'Ouverte depuis l’accueil',
-        readyMade: 'Une soirée toute prête'
+        readyMade: 'Une partie toute prête'
       },
       dropped: 'Lâchée',
       droppedCount: defineTranslation('{count:plural}', {
@@ -448,6 +448,7 @@ export const FR_DICTIONARY = defineDictionary({
       noWall: 'Sans grand écran',
       openRound: 'Ouvrir la manche de {time}',
       pause: 'pause {length}',
+      readyMadeChanged: '{name}, modifiée',
       rounds: 'Les manches',
       tail: 'Plus aucune manche après {time}\u00a0: la table est restée ouverte jusqu’à {end}.',
       time: 'Heure',

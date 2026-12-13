@@ -44,6 +44,7 @@ import {
 } from '@melee/core/room/trial-games'
 
 import { isRoundJudgedByConsole } from '@/domain/room/console-seat'
+import { readyMadeFollowed } from '@/domain/room/ready-made-ledger'
 import type { Room } from '@/domain/room/room'
 import {
   claimHost,
@@ -3179,6 +3180,10 @@ const reconfigure = (
   const previousHoldMs = room.settings.autoAdvanceMs
 
   updateSettings(room, followedByLineUp(settings), now)
+  room.ledger.readyMade = readyMadeFollowed({
+    held: room.ledger.readyMade,
+    settings: room.settings
+  })
   fitTeamsToSettings(room)
   discardPoolIfStale({ previousGame, room })
   keepChallengeAhead(room)

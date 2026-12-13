@@ -205,9 +205,9 @@ const PORTUGUESE = defineDictionary({
       lineUp: defineTranslation('{count:plural}', {
         plural: {
           count: {
-            one: 'Serão de {?} jogo',
-            other: 'Serão de {?} jogos',
-            zero: 'Serão de {?} jogos'
+            one: 'Partida de {?} jogo',
+            other: 'Partida de {?} jogos',
+            zero: 'Partida de {?} jogos'
           }
         }
       }),
@@ -460,9 +460,9 @@ const PORTUGUESE = defineDictionary({
       correct: 'Certas',
       doors: {
         game: 'Aberta a partir de um jogo',
-        lineUp: 'Uma noite composta',
+        lineUp: 'Uma partida composta',
         lobby: 'Aberta a partir do início',
-        readyMade: 'Uma noite pronta'
+        readyMade: 'Uma partida já pronta'
       },
       dropped: 'Largada',
       droppedCount: defineTranslation('{count:plural}', {
@@ -490,6 +490,7 @@ const PORTUGUESE = defineDictionary({
       noWall: 'Sem ecrã grande',
       openRound: 'Abrir a ronda das {time}',
       pause: 'pausa de {length}',
+      readyMadeChanged: '{name}, alterada',
       rounds: 'As rondas',
       tail: 'Nenhuma ronda depois das {time}: a mesa ficou aberta até às {end}.',
       time: 'Hora',

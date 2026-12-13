@@ -62,8 +62,11 @@ export type TableRow = {
   hadWall: boolean
   isDriven: boolean
   isOwn: boolean
+  /** Whether the host changed the ready-made line-up after loading it. */
+  isReadyMadeChanged: boolean
   openedAt: number
   peakSeats: number
+  readyMade: string | null
   rounds: number
   tableId: string
 }
@@ -257,8 +260,10 @@ export const tableRowOf = ({
   hadWall: room.ledger.hadWall,
   isDriven: room.ledger.isDriven,
   isOwn: room.ledger.isOwnTable,
+  isReadyMadeChanged: room.ledger.readyMade?.isChanged ?? false,
   openedAt: room.createdAt,
   peakSeats: room.ledger.peakSeats,
+  readyMade: room.ledger.readyMade?.id ?? null,
   rounds: room.ledger.roundsPlayed,
   tableId: room.ledger.tableId
 })

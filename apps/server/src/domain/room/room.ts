@@ -89,6 +89,7 @@ import type { ServedScaleFigure } from '@melee/core/scale/scale-pairs'
 import type { SheetItem } from '@melee/core/slate/sheet-marking'
 import type { CrowdAnswer, CrowdMerge } from '@melee/core/thinkalike/crowd-key'
 
+import type { LedgerReadyMade } from './ready-made-ledger'
 import type { SecretDigest } from './secret-digest'
 
 /**
@@ -159,6 +160,8 @@ export type RoomLedger = {
   /** Opened from a device its owner marked as theirs on `/admin`. */
   isOwnTable: boolean
   peakSeats: number
+  /** The ready-made line-up the host loaded last, and whether they changed it since. */
+  readyMade: LedgerReadyMade | null
   roundsPlayed: number
   tableId: string
 }

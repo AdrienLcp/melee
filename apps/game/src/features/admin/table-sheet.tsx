@@ -5,6 +5,8 @@ import type { AdminTable } from '@melee/protocol/admin'
 import { gameKindSchema } from '@melee/protocol/game'
 import { tableDoors } from '@melee/protocol/http'
 
+import { readyMadeLineUpIds } from '@melee/core/room/ready-made-line-ups'
+
 import { Button } from '@/presentation/components/button'
 import { SpineMark } from '@/presentation/components/spine-mark'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -161,6 +163,7 @@ export const TableSheet: React.FC<{
   const seats = played.reduce((sum, round) => sum + round.players, 0)
   const shown = isAll ? table.rounds : table.rounds.slice(0, ROUNDS_SHOWN)
   const lastRound = table.rounds.at(-1)
+  const readyMade = readyMadeLineUpIds.find((id) => id === table.readyMade)
   const byGame = gameCountsOf([table]).map(({ count, game }) => {
     const rounds = played.filter((round) => round.game === game)
 
@@ -192,9 +195,20 @@ export const TableSheet: React.FC<{
           })}
         </h2>
         <p className='facts'>
-          {table.door !== null && isDoor(table.door) && (
+          {readyMade === undefined ? (
+            table.door !== null &&
+            isDoor(table.door) && (
+              <span className='pill'>
+                {translate(`admin.table.doors.${table.door}`)}
+              </span>
+            )
+          ) : (
             <span className='pill'>
-              {translate(`admin.table.doors.${table.door}`)}
+              {table.isReadyMadeChanged
+                ? translate('admin.table.readyMadeChanged', {
+                    name: translate(`readyMade.lineUps.${readyMade}.name`)
+                  })
+                : translate(`readyMade.lineUps.${readyMade}.name`)}
             </span>
           )}
           <span className='pill'>

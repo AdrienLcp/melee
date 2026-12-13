@@ -194,7 +194,7 @@ export const EN_DICTIONARY = defineDictionary({
       emptyDetail: 'This list asks again every ten seconds.',
       lineUp: defineTranslation('{count:plural}', {
         plural: {
-          count: { one: 'Evening of {?} game', other: 'Evening of {?} games' }
+          count: { one: 'Line-up of {?} game', other: 'Line-up of {?} games' }
         }
       }),
       moved: 'moved {when}',
@@ -425,7 +425,7 @@ export const EN_DICTIONARY = defineDictionary({
         game: 'Opened from a game',
         lineUp: 'A line-up',
         lobby: 'Opened from home',
-        readyMade: 'A ready-made evening'
+        readyMade: 'A ready-made line-up'
       },
       dropped: 'Dropped',
       droppedCount: defineTranslation('{count:plural}', {
@@ -451,6 +451,7 @@ export const EN_DICTIONARY = defineDictionary({
       noWall: 'No big screen',
       openRound: 'Open the round of {time}',
       pause: '{length} break',
+      readyMadeChanged: '{name}, changed',
       rounds: 'Rounds',
       tail: 'No round after {time}: the table stayed open until {end}.',
       time: 'Time',

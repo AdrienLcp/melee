@@ -98,8 +98,10 @@ describe('the statistics', () => {
       hadWall: false,
       isDriven: false,
       isOwn: false,
+      isReadyMadeChanged: false,
       openedAt: 0,
       peakSeats,
+      readyMade: null,
       rounds: 3,
       tableId: crypto.randomUUID()
     })

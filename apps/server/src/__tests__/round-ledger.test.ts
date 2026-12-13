@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
+import { DEFAULT_GAME_SETTINGS } from '@melee/protocol/game'
+import type { RoomSettings } from '@melee/protocol/room'
+
 import type { InProcessReportStore } from '@/infrastructure/node/in-process-report-store'
 
 import { startRoomHarness } from './node-room-harness'
@@ -109,5 +112,33 @@ describe('the round ledger', () => {
       rounds: 1
     })
     expect(table?.tableId).not.toContain(code)
+  })
+
+  it('[ledger] names the ready-made line-up the table loaded, and says it was changed', async () => {
+    const onQuick: RoomSettings = {
+      ...FAST_GAME,
+      game: DEFAULT_GAME_SETTINGS.reflex,
+      lineUp: (
+        ['reflex', 'lights', 'swatch', 'innerclock', 'matchsticks'] as const
+      ).map((game) => DEFAULT_GAME_SETTINGS[game]),
+      roundCount: 10
+    }
+    const { host } = await harness.openRoom(onQuick)
+
+    host.send({
+      settings: { ...onQuick, roundCount: 30 },
+      type: 'host.updateSettings'
+    })
+    await waitFor(
+      () => hostView(host)?.settings.roundCount === 30,
+      'the change'
+    )
+    host.send({ type: 'host.closeRoom' })
+    await waitFor(() => harness.reports.tableRows.size === 1, 'the table row')
+
+    expect([...harness.reports.tableRows.values()][0]).toMatchObject({
+      isReadyMadeChanged: true,
+      readyMade: 'quick'
+    })
   })
 })

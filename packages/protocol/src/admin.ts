@@ -255,8 +255,12 @@ export const adminTableSchema = z.object({
   games: z.array(z.string()),
   hadWall: z.boolean(),
   isOwn: z.boolean(),
+  /** Whether the host changed the ready-made line-up after loading it. */
+  isReadyMadeChanged: z.boolean(),
   openedAt: z.number().int(),
   peakSeats: count,
+  /** The ready-made line-up the table loaded; `null` on none, or closed before the column. */
+  readyMade: z.string().nullable(),
   /** Oldest first. */
   rounds: z.array(adminTableRoundSchema),
   tableId: z.string()

@@ -51,8 +51,10 @@ const table = ({
   games: [],
   hadWall: false,
   isOwn: false,
+  isReadyMadeChanged: false,
   openedAt,
   peakSeats: 3,
+  readyMade: null,
   rounds: lastResultsAt === undefined ? [] : [round(lastResultsAt)],
   tableId: `${consoleId}-${openedAt}`
 })
