@@ -1,5 +1,8 @@
 import type React from 'react'
-import { useSyncExternalStore, ViewTransition } from 'react'
+import { useEffect, useSyncExternalStore, ViewTransition } from 'react'
+
+import { paths } from '@/infrastructure/router/navigation'
+import { preloadPage } from '@/infrastructure/router/routes'
 
 /**
  * Whatever opens a table — a ready-made lid, one of the host's line-ups, the
@@ -52,6 +55,12 @@ export const TableOpener: React.FC<TableOpenerProps> = ({
     readPressedOpener,
     readPressedOpener
   )
+
+  // The router holds the page being left until the page opened has loaded,
+  // and a press then answers nothing for as long as the console's chunk takes.
+  useEffect(() => {
+    preloadPage(paths.newTable)
+  }, [])
 
   return (
     <ViewTransition

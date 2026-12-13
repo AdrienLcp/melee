@@ -16,8 +16,9 @@
     //
     //   answer mode 711 in Portuguese since the staked mode made it four,
     //     so a row, two by two (the widest, 239, twice) or a column
-    //   subjects 1 249 in French on one
-    //   row of twelve, which is also where six by two takes over
+    //   subjects never on one row since they are sixteen: eight, four, two or
+    //   one column, each cell the widest label, 225 for the Portuguese kids' questions
+    //   so N columns take N × 229 + 6
     //   rounds 276 · auto-advance and answer window 296
     //   what the map places 572 for three, in English; four since Portugal's
     //   cities, so a row, two by two or a column, swept by `strip-rows`
@@ -37,10 +38,15 @@
       @include strip.tiles-below(32rem, 1)
 
     .question-subjects
-      @include strip.stacks-below(88rem)
-      @include strip.tiles-below(88rem, 5)
-      @include strip.tiles-below(66rem, 3)
-      @include strip.tiles-below(22rem, 1)
+      container-type: inline-size
+
+      .segments
+        display: grid
+        grid-template-columns: repeat(8, 1fr)
+
+      @include strip.tiles-below(116rem, 4)
+      @include strip.tiles-below(58rem, 2)
+      @include strip.tiles-below(30rem, 1)
 
     .atlas-places
       @include strip.stacks-below(52rem)

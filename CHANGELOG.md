@@ -126,6 +126,14 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Opening a table leaves the page at once.** Every door to a new
+  table loads that page's code as it is drawn, so the router no longer holds
+  the home page, still clickable and saying nothing, while it downloads.
+
+- `[Game]` **The quiz's subjects fit the console's panel again.** Sixteen of
+  them overflowed three columns sized for twelve; they now sit eight, four,
+  two or one to a row, measured on the widest label, in Portuguese.
+
 - `[Server]` **`/admin` counts a right staked pick as right.** A blind test
   or a quiz played _Au choix_ wrote only the cash answers as correct, so 80
   blind test rounds in production read 0 right: a pick among two or four
