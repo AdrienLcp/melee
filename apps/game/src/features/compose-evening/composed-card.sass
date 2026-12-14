@@ -36,8 +36,6 @@
       scale: 1.02
       z-index: 2
 
-    // A variant wears its game's colour with a pattern, so two quizzes never
-    // look alike; the edge repeats it.
     .card-head
       --step-width: var(--control-height)
 
@@ -47,16 +45,6 @@
       display: grid
       grid-template-columns: auto minmax(0, 1fr) auto
       min-height: var(--head-height)
-
-      &[data-variant='1']
-        background-image: repeating-linear-gradient(135deg, transparent 0 0.5rem, color-mix(in oklab, var(--spine-ink) 24%, transparent) 0.5rem 0.75rem)
-
-      &[data-variant='2']
-        background-image: radial-gradient(color-mix(in oklab, var(--spine-ink) 30%, transparent) 0.1rem, transparent 0.125rem)
-        background-size: 0.5625rem 0.5625rem
-
-      &[data-variant='3']
-        background-image: repeating-linear-gradient(90deg, transparent 0 0.5625rem, color-mix(in oklab, var(--spine-ink) 24%, transparent) 0.5625rem 0.75rem)
 
     .grip
       @include focus.ring-inset
@@ -123,13 +111,8 @@
       grid-area: mode
       opacity: 0.9
 
-    // How many passes of the list the card plays in.
-    .tours-group
-      align-items: center
-      background: color-mix(in oklab, var(--spine-ink) 16%, transparent)
-      border-radius: var(--radius-full)
-      display: grid
-      grid-template-columns: var(--step-width) auto auto var(--step-width)
+    .card-actions
+      display: flex
       margin-inline: var(--space-2xs) var(--space-xs)
 
     .step
@@ -144,28 +127,13 @@
       height: var(--control-height)
       place-items: center
       transition: background-color var(--transition-fast, 0s) var(--ease-out), opacity var(--transition-fast, 0s) var(--ease-out)
+      width: var(--step-width)
 
       &[data-hovered]
         background: color-mix(in oklab, var(--spine-ink) 16%, transparent)
 
       &[data-disabled]
         opacity: 0.4
-
-    .times
-      opacity: 0.8
-
-    .tours-figure
-      @include typography.numeric
-
-      animation: composed-tours-roll var(--transition-base, 0s) var(--ease-out)
-      background: none
-      border: 0
-      color: inherit
-      field-sizing: content
-      font-size: var(--text-m)
-      min-width: 1em
-      padding: 0
-      text-align: start
 
     .card-body
       @include fold.opens-in-column(0rem, $closed: '&[hidden]', $until-found: true)
@@ -183,12 +151,6 @@
       flex-direction: column
       gap: var(--space-m)
 
-    .card-tools
-      display: flex
-      flex-wrap: wrap
-      gap: var(--space-m)
-      justify-content: flex-end
-
     // A phone's card gives its words the room: the glyph goes, the steps narrow.
     @container composed-card (width < 24rem)
       .card-head
@@ -197,7 +159,7 @@
       .card-toggle > svg:first-child
         display: none
 
-      .tours-group
+      .card-actions
         margin-inline: 0 var(--space-2xs)
 
   @keyframes composed-card-in
@@ -209,8 +171,3 @@
     to
       opacity: 0
       translate: 100% 0
-
-  @keyframes composed-tours-roll
-    from
-      opacity: 0
-      translate: 0 var(--space-2xs)

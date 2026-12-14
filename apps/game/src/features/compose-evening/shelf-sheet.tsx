@@ -17,7 +17,8 @@ import {
 } from '@melee/core/room/shelf-families'
 
 import { Button } from '@/presentation/components/button'
-import { GameIcon, PlusIcon } from '@/presentation/components/icons'
+import { GameIcon, MinusIcon, PlusIcon } from '@/presentation/components/icons'
+import { LabelTip } from '@/presentation/components/label-tip'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { gameNameKey, gameTaglineKey } from '@/presentation/i18n/translation'
 
@@ -29,19 +30,23 @@ type ShelfSheetProps = {
   isOpen: boolean
   onAdd: (game: ShelvedGame) => void
   onOpenChange: (isOpen: boolean) => void
+  /** Takes back the last card of `game`, so a press too many is undone here. */
+  onRemoveLast: (game: ShelvedGame) => void
 }
 
 /**
  * The shelf as a sheet rising over the ticket, by family, the host's tools
  * last. A press adds a card and leaves the sheet up, the spine counting the
- * cards of its game, so a host adds three games in three presses; _OK_, a
- * press on the veil or Escape lets it down.
+ * cards of its game, so a host adds three games in three presses, and the
+ * minus beside a counted game takes its last one back; _OK_, a press on the
+ * veil or Escape lets it down.
  */
 export const ShelfSheet: React.FC<ShelfSheetProps> = ({
   games,
   isOpen,
   onAdd,
-  onOpenChange
+  onOpenChange,
+  onRemoveLast
 }) => {
   const translate = useTranslate()
   const rows = [
@@ -81,32 +86,51 @@ export const ShelfSheet: React.FC<ShelfSheetProps> = ({
                       (kind) => cardOf(kind) === game
                     ).length
 
+                    const name = translate(gameNameKey(game))
+                    const removeLabel = translate('compose.shelf.removeOne', {
+                      name
+                    })
+
                     return (
-                      <AriaButton
-                        className='pick'
+                      <div
+                        className='pick-slot'
                         data-count={count || undefined}
                         key={game}
-                        onPress={() => {
-                          onAdd(game)
-                        }}
                         style={{
                           '--spine': `var(--spine-${game})`,
                           '--spine-ink': `var(--on-spine-${game})`
                         }}
                       >
-                        <span className='pick-count' key={count}>
-                          {count === 0 ? <PlusIcon /> : count}
-                        </span>
-                        <GameIcon game={game} />
-                        <span className='pick-text'>
-                          <span className='pick-name'>
-                            {translate(gameNameKey(game))}
+                        <AriaButton
+                          className='pick'
+                          onPress={() => {
+                            onAdd(game)
+                          }}
+                        >
+                          <span className='pick-count' key={count}>
+                            {count === 0 ? <PlusIcon /> : count}
                           </span>
-                          <span className='pick-tagline'>
-                            {translate(gameTaglineKey(game))}
+                          <GameIcon game={game} />
+                          <span className='pick-text'>
+                            <span className='pick-name'>{name}</span>
+                            <span className='pick-tagline'>
+                              {translate(gameTaglineKey(game))}
+                            </span>
                           </span>
-                        </span>
-                      </AriaButton>
+                        </AriaButton>
+                        <LabelTip isShown label={removeLabel}>
+                          <AriaButton
+                            aria-label={removeLabel}
+                            className='unpick'
+                            isDisabled={count === 0}
+                            onPress={() => {
+                              onRemoveLast(game)
+                            }}
+                          >
+                            <MinusIcon />
+                          </AriaButton>
+                        </LabelTip>
+                      </div>
                     )
                   })}
                 </div>

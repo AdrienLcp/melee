@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
-import type { GameKind } from '@melee/protocol/game'
+import type { GameKind, ShelvedGame } from '@melee/protocol/game'
 import type { ModeSettings, RoomSettings } from '@melee/protocol/room'
-import { DEFAULT_ROOM_SETTINGS, LINE_UP_TOURS_MAX } from '@melee/protocol/room'
+import { DEFAULT_ROOM_SETTINGS } from '@melee/protocol/room'
 import type { TrackSource } from '@melee/protocol/track'
 
 import {
@@ -18,17 +18,14 @@ import {
   withoutEntry
 } from '@melee/core/room/line-up'
 import { withEntryMode } from '@melee/core/room/line-up-modes'
-import {
-  cardsOfOrder,
-  composedOrder,
-  toursOf
-} from '@melee/core/room/line-up-tours'
+import { cardsOfOrder, composedOrder } from '@melee/core/room/line-up-tours'
 import { movedToEntry } from '@melee/core/room/room-settings'
 import {
   type SavedEvening,
   savedEveningOf,
   withSavedEvening
 } from '@melee/core/room/saved-evening'
+import { cardOf } from '@melee/core/room/shelf-cards'
 
 import {
   readStoredHostPreferences,
@@ -132,14 +129,40 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
 
   const indexOf = (id: string) => cards.findIndex((card) => card.id === id)
 
-  return {
-    add: (game: GameKind) => {
-      const added = withEntryAdded({
-        game,
+  const remove = (id: string) => {
+    const card = cards[indexOf(id)]
+
+    if (card === undefined) {
+      return
+    }
+
+    const rest = cards.filter((other) => other.id !== id)
+
+    if (rest.length === 0) {
+      compose({ cards: [], settings: withNothingPlanned(settings) })
+
+      return
+    }
+
+    compose({
+      cards: rest.map((other) => ({
+        ...other,
+        at: other.at > card.at ? other.at - 1 : other.at
+      })),
+      settings: withoutEntry({
+        at: card.at,
         locale,
-        remembered: rememberedFor(game),
+        rememberedFor,
         settings
       })
+    })
+  }
+
+  return {
+    add: (game: GameKind) => {
+      // A card opens on its game's own defaults, every subject ticked: the
+      // setup a past table left the game on is not what a new one asked for.
+      const added = withEntryAdded({ game, locale, remembered: null, settings })
 
       if (added.lineUp.length === settings.lineUp.length) {
         return
@@ -227,33 +250,18 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
     },
     name,
     preferences,
-    remove: (id: string) => {
-      const card = cards[indexOf(id)]
+    remove,
+    /** Takes out the last card of `game`'s shelf card, the one a press on it last added. */
+    removeLastOf: (game: ShelvedGame) => {
+      const last = cards.findLast((card) => {
+        const entry = settings.lineUp[card.at]
 
-      if (card === undefined) {
-        return
-      }
-
-      const rest = cards.filter((other) => other.id !== id)
-
-      if (rest.length === 0) {
-        compose({ cards: [], settings: withNothingPlanned(settings) })
-
-        return
-      }
-
-      compose({
-        cards: rest.map((other) => ({
-          ...other,
-          at: other.at > card.at ? other.at - 1 : other.at
-        })),
-        settings: withoutEntry({
-          at: card.at,
-          locale,
-          rememberedFor,
-          settings
-        })
+        return entry !== undefined && cardOf(entry.kind) === game
       })
+
+      if (last !== undefined) {
+        remove(last.id)
+      }
     },
     rename: (renamed: string) => {
       setComposition({ ...composition, name: renamed })
@@ -309,26 +317,8 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
         settings: changed
       })
     },
-    setTours: ({ id, tours }: { id: string; tours: number }) => {
-      const card = cards[indexOf(id)]
-
-      if (card === undefined) {
-        return
-      }
-
-      compose({
-        cards,
-        settings: {
-          ...settings,
-          lineUpTours: toursOf({
-            lineUp: settings.lineUp,
-            tours: settings.lineUpTours
-          }).with(card.at, Math.min(LINE_UP_TOURS_MAX, Math.max(1, tours)))
-        }
-      })
-    },
     settings,
-    variant: (id: string) => {
+    duplicate: (id: string) => {
       const from = indexOf(id)
       const card = cards[from]
 

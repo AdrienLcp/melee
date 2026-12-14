@@ -17,9 +17,9 @@ import { GamePickList } from './game-pick-list'
 import './evening-add-page.sass'
 
 /**
- * Plans a round of a game at the end of the evening, on what this host last
- * left it set to — or picks the game, in a room still deciding — and says
- * where it landed in the line-up.
+ * Plans a round of a game at the end of the evening, on the game's own
+ * defaults — or picks the game, in a room still deciding, on what this host
+ * last left it set to — and says where it landed in the line-up.
  */
 export const usePlanGame = ({
   deal,
@@ -40,7 +40,12 @@ export const usePlanGame = ({
       deal,
       game,
       locale,
-      remembered: rememberedSetupFor({ game, preferences }),
+      // A room still deciding opens on what this host left the game on; a
+      // round added to an evening opens on the game's own defaults.
+      remembered:
+        settings.game === null
+          ? rememberedSetupFor({ game, preferences })
+          : null,
       settings
     })
 

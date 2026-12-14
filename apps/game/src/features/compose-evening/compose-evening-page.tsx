@@ -12,7 +12,6 @@ import {
 import { MAX_PLAYERS_PER_ROOM } from '@melee/protocol/room'
 
 import { orderDealsOf } from '@melee/core/room/line-up-deals'
-import { toursOf } from '@melee/core/room/line-up-tours'
 import {
   gameOfEntry,
   type ReadyMadeLineUp,
@@ -153,10 +152,6 @@ export const ComposeEveningPage: React.FC = () => {
     return entry === undefined ? [] : [entry]
   })
   const summaries = useLineUpEntrySummaries(lineUp)
-  const tours = toursOf({
-    lineUp: settings.lineUp,
-    tours: settings.lineUpTours
-  })
   const summary = useSetupSummaries(settings)
   const isRepeated = repeatsTheOrder(settings)
 
@@ -231,20 +226,6 @@ export const ComposeEveningPage: React.FC = () => {
     ]).then(([path]) => navigate(path))
   }
 
-  const variantOf = (id: string): number => {
-    const at = cards.findIndex((card) => card.id === id)
-    const kind = settings.lineUp[cards[at]?.at ?? -1]?.kind
-
-    return kind === undefined
-      ? 0
-      : cards
-          .slice(0, at)
-          .filter(
-            (card) =>
-              settings.lineUp[card.at] !== undefined &&
-              cardOf(settings.lineUp[card.at]?.kind ?? kind) === cardOf(kind)
-          ).length
-  }
   const rows = (
     settings.runningOrder.length > 0
       ? settings.runningOrder
@@ -267,7 +248,6 @@ export const ComposeEveningPage: React.FC = () => {
 
             return entry === undefined || card === undefined ? null : (
               <span
-                data-variant={variantOf(card.id) || undefined}
                 key={key}
                 style={{ '--spine': `var(--spine-${cardOf(entry.kind)})` }}
               />
@@ -384,6 +364,9 @@ export const ComposeEveningPage: React.FC = () => {
                     entrySettings={composition.entrySettingsAt(card.at)}
                     isOpen={openId === card.id}
                     name={summaries[index]?.nameAlone ?? ''}
+                    onDuplicate={() => {
+                      composition.duplicate(card.id)
+                    }}
                     onOpenChange={(isOpen) => {
                       setOpenId(isOpen ? card.id : null)
                     }}
@@ -396,14 +379,6 @@ export const ComposeEveningPage: React.FC = () => {
                     onSourceChange={(source) => {
                       composition.setSource({ at: card.at, source })
                     }}
-                    onToursChange={(next) => {
-                      composition.setTours({ id: card.id, tours: next })
-                    }}
-                    onVariant={() => {
-                      composition.variant(card.id)
-                    }}
-                    tours={tours[card.at] ?? 1}
-                    variant={variantOf(card.id)}
                   />
                 )
               }}
@@ -546,6 +521,9 @@ export const ComposeEveningPage: React.FC = () => {
         isOpen={isShelfOpen}
         onAdd={(game) => {
           composition.add(game)
+        }}
+        onRemoveLast={(game) => {
+          composition.removeLastOf(game)
         }}
         onOpenChange={setIsShelfOpen}
       />

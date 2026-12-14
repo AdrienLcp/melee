@@ -37,7 +37,6 @@ import {
 import { type PuzzleKind, puzzleKinds } from '@melee/protocol/puzzles'
 import {
   isAskedInEveryLanguage,
-  type QuestionCategory,
   questionCategories,
   questionLanguages
 } from '@melee/protocol/question'
@@ -72,6 +71,7 @@ import {
 } from '@melee/core/room/game-capabilities'
 import { isJudgedByHost, modeOfferedBy } from '@melee/core/room/game-modes'
 
+import { tickedShown, tickedStored } from '@/helpers/none-means-every'
 import { LanguageChoice } from '@/presentation/components/language-choice'
 import { NumberField } from '@/presentation/components/number-field'
 import { SegmentedControl } from '@/presentation/components/segmented-control'
@@ -223,26 +223,21 @@ const QuestionBankSettings: React.FC<{
         isDisabled={isDisabled}
         label={translate('quiz.category.label')}
         onSelectionChange={(keys) => {
-          onChange({
-            ...game,
-            categories: [...keys]
-              .map(asCategory)
-              .filter((category) => category !== undefined)
-          })
+          const categories = tickedStored({ every: questionCategories, keys })
+
+          if (categories !== null) {
+            onChange({ ...game, categories })
+          }
         }}
         options={questionCategories.map((category) => ({
           label: translate(questionCategoryKey(category)),
           value: category
         }))}
-        selectedKeys={game.categories}
+        selectedKeys={tickedShown({
+          every: questionCategories,
+          ticked: game.categories
+        })}
       />
-      <div
-        className='fold hint-fold'
-        data-open={game.categories.length === 0 || undefined}
-        inert={game.categories.length > 0}
-      >
-        <p className='hint'>{translate('quiz.category.none')}</p>
-      </div>
       <DifficultyChoice
         isDisabled={isDisabled}
         onChange={(difficulty) => {
@@ -259,9 +254,6 @@ const isAtlasDirection = (value: string): value is AtlasDirection =>
 
 const isAnswerMode = (value: string): value is AnswerMode =>
   answerModes.some((mode) => mode === value)
-
-const asCategory = (value: string | number): QuestionCategory | undefined =>
-  questionCategories.find((category) => category === value)
 
 type SettingsPanelProps = {
   /** The socket is open. Every control here sends a frame, so none of them work without it. */

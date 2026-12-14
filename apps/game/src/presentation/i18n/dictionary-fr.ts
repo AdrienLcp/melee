@@ -765,8 +765,7 @@ export const FR_DICTIONARY = defineDictionary({
       '2000s': 'Années 2000',
       '2010s': 'Années 2010',
       '2020s': 'Années 2020',
-      label: 'Quelles années',
-      none: 'N’en choisis aucune et tu as toutes les décennies.'
+      label: 'Quelles années'
     },
     flash: 'Flash',
     genre: {
@@ -782,8 +781,7 @@ export const FR_DICTIONARY = defineDictionary({
       '169': 'Soul et funk',
       '197': 'Latino',
       '464': 'Metal',
-      label: 'Quelle musique',
-      none: 'N’en choisis aucun et tu as tous les genres.'
+      label: 'Quelle musique'
     },
     hearing: {
       flashOf: 'Flash de {seconds:number} s',
@@ -1034,12 +1032,8 @@ export const FR_DICTIONARY = defineDictionary({
     addGame: 'Ajouter un jeu',
     entry: {
       drag: 'Déplacer {name}',
-      fewerTours: 'Un tour de moins',
-      moreTours: 'Un tour de plus',
-      remove: 'Retirer',
-      times: '×',
-      tours: 'Nombre de tours',
-      variant: 'Variante'
+      duplicate: 'Dupliquer {name}',
+      remove: 'Supprimer {name}'
     },
     lid: {
       caption: 'Composer',
@@ -1056,6 +1050,7 @@ export const FR_DICTIONARY = defineDictionary({
     saved: 'Enregistrée',
     shelf: {
       done: 'OK',
+      removeOne: 'Retirer un {name}',
       title: 'Ajouter'
     },
     startFrom: 'Partir de',
@@ -3024,7 +3019,6 @@ export const FR_DICTIONARY = defineDictionary({
       kids: 'Questions d’enfants',
       logic: 'Logique',
       label: 'Sur quels sujets',
-      none: 'N’en choisis aucun et tu as tous les sujets.',
       quotes: 'Citations',
       rebus: 'Rébus',
       science: 'Sciences',

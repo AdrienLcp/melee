@@ -35,6 +35,7 @@ import {
 } from './petit-bac'
 import {
   DEFAULT_PUZZLES_ROUND_MS,
+  puzzleKinds,
   puzzleSetSchema,
   puzzlesRoundMsSchema
 } from './puzzles'
@@ -698,7 +699,7 @@ export const DEFAULT_PAIRS_BRAWL_SETTINGS: PairsBrawlSettings = {
 
 export const DEFAULT_PUZZLES_SETTINGS: PuzzlesSettings = {
   kind: 'puzzles',
-  puzzles: ['slidingBlocks'],
+  puzzles: [...puzzleKinds],
   roundDurationMs: DEFAULT_PUZZLES_ROUND_MS
 }
 

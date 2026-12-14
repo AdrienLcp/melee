@@ -12,6 +12,7 @@ import {
   trackDecades
 } from '@melee/protocol/track'
 
+import { tickedShown, tickedStored } from '@/helpers/none-means-every'
 import { Button } from '@/presentation/components/button'
 import { SegmentedControl } from '@/presentation/components/segmented-control'
 import { TextField } from '@/presentation/components/text-field'
@@ -19,7 +20,6 @@ import { ToggleGroup } from '@/presentation/components/toggle-group'
 import { useLastShown } from '@/presentation/components/use-last-shown'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import {
-  asDecade,
   asGenreId,
   CATALOGUE_STRANDS,
   type CatalogueStrand,
@@ -295,24 +295,28 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
               <ToggleGroup
                 label={translate('blindtest.genre.label')}
                 onSelectionChange={(keys) => {
-                  choose({
-                    charts: [...keys]
-                      .map(asGenreId)
-                      .filter((id) => id !== undefined)
+                  const charts = tickedStored({
+                    every: GENRE_IDS.map(String),
+                    keys
                   })
+
+                  if (charts !== null) {
+                    choose({
+                      charts: charts
+                        .map(asGenreId)
+                        .filter((id) => id !== undefined)
+                    })
+                  }
                 }}
                 options={GENRE_IDS.map((id) => ({
                   label: translate(genreLabelKey(id)),
                   value: String(id)
                 }))}
-                selectedKeys={draft.charts.map(String)}
+                selectedKeys={tickedShown({
+                  every: GENRE_IDS,
+                  ticked: draft.charts
+                }).map(String)}
               />
-              <div
-                className='hint-fold'
-                data-open={draft.charts.length === 0 || undefined}
-              >
-                <p className='hint'>{translate('blindtest.genre.none')}</p>
-              </div>
             </div>
           </div>
 
@@ -325,24 +329,21 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
               <ToggleGroup
                 label={translate('blindtest.decade.label')}
                 onSelectionChange={(keys) => {
-                  choose({
-                    decades: [...keys]
-                      .map(asDecade)
-                      .filter((decade) => decade !== undefined)
-                  })
+                  const decades = tickedStored({ every: trackDecades, keys })
+
+                  if (decades !== null) {
+                    choose({ decades })
+                  }
                 }}
                 options={trackDecades.map((decade) => ({
                   label: translate(decadeLabelKey(decade)),
                   value: decade
                 }))}
-                selectedKeys={draft.decades}
+                selectedKeys={tickedShown({
+                  every: trackDecades,
+                  ticked: draft.decades
+                })}
               />
-              <div
-                className='hint-fold'
-                data-open={draft.decades.length === 0 || undefined}
-              >
-                <p className='hint'>{translate('blindtest.decade.none')}</p>
-              </div>
             </div>
           </div>
 

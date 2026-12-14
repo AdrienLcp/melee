@@ -73,6 +73,14 @@
       gap: var(--space-xs)
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr))
 
+    // The minus sits over the pick's end, mounted on every game and opened by
+    // a count, so taking the last card back plays it out rather than cutting.
+    .pick-slot
+      display: grid
+
+      > *
+        grid-area: 1 / 1
+
     .pick
       @include focus.ring
       @include piece.pressable
@@ -89,6 +97,35 @@
       min-height: calc(var(--control-height) + var(--space-s))
       padding: var(--space-xs) var(--space-s)
       text-align: start
+      transition: padding var(--transition-base, 0s) var(--ease-out)
+
+    .pick-slot[data-count] .pick
+      padding-inline-end: calc(var(--control-height) + var(--space-s))
+
+    .unpick
+      @include focus.ring
+
+      align-self: center
+      background: color-mix(in oklab, var(--spine-ink) 16%, transparent)
+      border: 0
+      border-radius: var(--radius-full)
+      color: var(--spine-ink)
+      cursor: pointer
+      display: grid
+      height: var(--control-height)
+      justify-self: end
+      margin-inline-end: var(--space-xs)
+      place-items: center
+      transition: opacity var(--transition-base, 0s) var(--ease-out), scale var(--transition-base, 0s) var(--ease-out), background-color var(--transition-fast, 0s) var(--ease-out)
+      width: var(--control-height)
+
+      &[data-hovered]
+        background: color-mix(in oklab, var(--spine-ink) 28%, transparent)
+
+      &[data-disabled]
+        opacity: 0
+        pointer-events: none
+        scale: 0.6
 
     .pick-count
       @include typography.numeric
@@ -102,7 +139,7 @@
       transition: background-color var(--transition-fast, 0s) var(--ease-out), color var(--transition-fast, 0s) var(--ease-out)
       width: 1.75rem
 
-    .pick[data-count] .pick-count
+    .pick-slot[data-count] .pick-count
       background: var(--spine-ink)
       color: var(--spine)
 

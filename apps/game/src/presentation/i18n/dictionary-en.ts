@@ -794,8 +794,7 @@ export const EN_DICTIONARY = defineDictionary({
       '2000s': '2000s',
       '2010s': '2010s',
       '2020s': '2020s',
-      label: 'Which years',
-      none: 'Pick none and you get every decade.'
+      label: 'Which years'
     },
     flash: 'Flash',
     genre: {
@@ -811,8 +810,7 @@ export const EN_DICTIONARY = defineDictionary({
       '169': 'Soul and funk',
       '197': 'Latin',
       '464': 'Metal',
-      label: 'Which music',
-      none: 'Pick none and you get every genre.'
+      label: 'Which music'
     },
     hearing: {
       flashOf: '{seconds:number}-second flash',
@@ -1069,12 +1067,8 @@ export const EN_DICTIONARY = defineDictionary({
     addGame: 'Add a game',
     entry: {
       drag: 'Move {name}',
-      fewerTours: 'One round fewer',
-      moreTours: 'One round more',
-      remove: 'Remove',
-      times: '×',
-      tours: 'Number of rounds',
-      variant: 'Variant'
+      duplicate: 'Duplicate {name}',
+      remove: 'Delete {name}'
     },
     lid: {
       caption: 'Compose',
@@ -1091,6 +1085,7 @@ export const EN_DICTIONARY = defineDictionary({
     saved: 'Saved',
     shelf: {
       done: 'OK',
+      removeOne: 'Remove one {name}',
       title: 'Add'
     },
     startFrom: 'Start from',
@@ -3154,7 +3149,6 @@ export const EN_DICTIONARY = defineDictionary({
       kids: 'Kids’ questions',
       logic: 'Logic',
       label: 'Which subjects',
-      none: 'Pick none and you get every subject.',
       quotes: 'Quotes',
       rebus: 'Rebus',
       science: 'Science',

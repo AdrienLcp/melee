@@ -851,8 +851,7 @@ const PORTUGUESE = defineDictionary({
       '2000s': 'Anos 2000',
       '2010s': 'Anos 2010',
       '2020s': 'Anos 2020',
-      label: 'Que anos',
-      none: 'Se não escolheres nenhuma, tens todas as décadas.'
+      label: 'Que anos'
     },
     flash: 'Flash',
     genre: {
@@ -868,8 +867,7 @@ const PORTUGUESE = defineDictionary({
       '169': 'Soul e funk',
       '197': 'Latina',
       '464': 'Metal',
-      label: 'Que música',
-      none: 'Se não escolheres nenhum, tens todos os géneros.'
+      label: 'Que música'
     },
     hearing: {
       flashOf: 'Flash de {seconds:number} s',
@@ -1142,12 +1140,8 @@ const PORTUGUESE = defineDictionary({
     addGame: 'Adicionar um jogo',
     entry: {
       drag: 'Mover {name}',
-      fewerTours: 'Menos uma volta',
-      moreTours: 'Mais uma volta',
-      remove: 'Retirar',
-      times: '×',
-      tours: 'Número de voltas',
-      variant: 'Variante'
+      duplicate: 'Duplicar {name}',
+      remove: 'Eliminar {name}'
     },
     lid: {
       caption: 'Compor',
@@ -1164,6 +1158,7 @@ const PORTUGUESE = defineDictionary({
     saved: 'Guardada',
     shelf: {
       done: 'OK',
+      removeOne: 'Retirar um {name}',
       title: 'Adicionar'
     },
     startFrom: 'Partir de',
@@ -3359,7 +3354,6 @@ const PORTUGUESE = defineDictionary({
       kids: 'Perguntas para miúdos',
       logic: 'Lógica',
       label: 'Que temas',
-      none: 'Não escolhas nenhum e tens todos os temas.',
       quotes: 'Citações',
       rebus: 'Rébus',
       science: 'Ciências',

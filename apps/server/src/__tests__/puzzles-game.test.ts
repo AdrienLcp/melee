@@ -91,7 +91,7 @@ vi.mock('@melee/core/puzzles/sliding-blocks/deal', async (importOriginal) => {
 const PUZZLES_GAME: RoomSettings = {
   ...DEFAULT_ROOM_SETTINGS,
   countdownMs: 20,
-  game: DEFAULT_PUZZLES_SETTINGS,
+  game: { ...DEFAULT_PUZZLES_SETTINGS, puzzles: ['slidingBlocks'] },
   mode: DEFAULT_MODE_SETTINGS.solve,
   roundCount: null
 }

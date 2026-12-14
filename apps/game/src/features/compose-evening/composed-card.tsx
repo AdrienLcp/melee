@@ -4,30 +4,24 @@ import {
   Button as AriaButton,
   Disclosure,
   DisclosurePanel,
-  GridListItem,
-  Group,
-  Input,
-  NumberField
+  GridListItem
 } from 'react-aria-components'
 
 import type { RoomSettings } from '@melee/protocol/room'
-import { LINE_UP_TOURS_MAX } from '@melee/protocol/room'
 import type { TrackSource } from '@melee/protocol/track'
 
 import { cardOf } from '@melee/core/room/shelf-cards'
 
 import { PlaylistPicker } from '@/features/host/playlist-picker'
 import { SettingsPanel } from '@/features/host/settings-panel'
-import { Button } from '@/presentation/components/button'
 import {
   ChevronIcon,
+  CopyIcon,
   CrossIcon,
   GameIcon,
-  GripIcon,
-  MinusIcon,
-  PlusIcon,
-  VariantIcon
+  GripIcon
 } from '@/presentation/components/icons'
+import { LabelTip } from '@/presentation/components/label-tip'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { answerModeLabelKey } from '@/presentation/i18n/translation'
 
@@ -43,35 +37,28 @@ type ComposedCardProps = {
   /** What the card is called: its game, and what sets it apart from another of the same game. */
   name: string
   onOpenChange: (isOpen: boolean) => void
+  /** Copies the card, set as it is, right after it. */
+  onDuplicate: () => void
   onRemove: () => void
   onSettingsChange: (settings: RoomSettings) => void
   onSourceChange: (source: TrackSource) => void
-  onToursChange: (tours: number) => void
-  onVariant: () => void
-  /** How many passes of the list the card plays in. */
-  tours: number
-  /** Which card of its game it is, from 0: the second on wears a pattern. */
-  variant: number
 }
 
 /**
- * One line-up entry on the ticket: its grip, its game, how many passes it
- * plays in, and folded under it the entry's own settings — the lobby's, fed
- * the same way — then a variant of it and its removal.
+ * One line-up entry on the ticket: its grip, its game, a copy of it and its
+ * removal, and folded under it the entry's own settings — the lobby's, fed
+ * the same way.
  */
 export const ComposedCard: React.FC<ComposedCardProps> = ({
   card,
   entrySettings,
   isOpen,
   name,
+  onDuplicate,
   onOpenChange,
   onRemove,
   onSettingsChange,
-  onSourceChange,
-  onToursChange,
-  onVariant,
-  tours,
-  variant
+  onSourceChange
 }) => {
   const translate = useTranslate()
   const head = useRef<HTMLDivElement>(null)
@@ -96,6 +83,8 @@ export const ComposedCard: React.FC<ComposedCardProps> = ({
 
   const game = cardOf(entry.kind)
   const modeName = translate(answerModeLabelKey(entrySettings.mode.kind))
+  const duplicateLabel = translate('compose.entry.duplicate', { name })
+  const removeLabel = translate('compose.entry.remove', { name })
 
   return (
     <GridListItem
@@ -109,7 +98,7 @@ export const ComposedCard: React.FC<ComposedCardProps> = ({
       }}
       textValue={name}
     >
-      <div className='card-head' data-variant={variant || undefined} ref={head}>
+      <div className='card-head' ref={head}>
         <AriaButton
           aria-label={translate('compose.entry.drag', { name })}
           className='grip'
@@ -129,39 +118,28 @@ export const ComposedCard: React.FC<ComposedCardProps> = ({
           <span className='card-mode'>{modeName}</span>
           <ChevronIcon />
         </AriaButton>
-        <NumberField
-          aria-label={translate('compose.entry.tours')}
-          className='tours'
-          maxValue={LINE_UP_TOURS_MAX}
-          minValue={1}
-          onChange={(value) => {
-            if (Number.isFinite(value)) {
-              onToursChange(value)
-            }
-          }}
-          value={tours}
-        >
-          <Group className='tours-group'>
+        <span className='card-actions'>
+          <LabelTip isShown label={duplicateLabel}>
             <AriaButton
-              aria-label={translate('compose.entry.fewerTours')}
+              aria-label={duplicateLabel}
               className='step'
-              slot='decrement'
+              onPress={onDuplicate}
             >
-              <MinusIcon />
+              <CopyIcon />
             </AriaButton>
-            <span aria-hidden='true' className='times'>
-              {translate('compose.entry.times')}
-            </span>
-            <Input className='tours-figure' key={tours} />
+          </LabelTip>
+          <LabelTip isShown label={removeLabel}>
             <AriaButton
-              aria-label={translate('compose.entry.moreTours')}
+              aria-label={removeLabel}
               className='step'
-              slot='increment'
+              onPress={() => {
+                void leave()
+              }}
             >
-              <PlusIcon />
+              <CrossIcon />
             </AriaButton>
-          </Group>
-        </NumberField>
+          </LabelTip>
+        </span>
       </div>
       <Disclosure
         className='card-fold'
@@ -187,26 +165,6 @@ export const ComposedCard: React.FC<ComposedCardProps> = ({
                 preparedSlateKeys={[]}
                 settings={entrySettings}
               />
-            </div>
-            <div className='card-tools'>
-              <Button
-                icon={<VariantIcon />}
-                onPress={onVariant}
-                size='small'
-                variant='underlined'
-              >
-                {translate('compose.entry.variant')}
-              </Button>
-              <Button
-                icon={<CrossIcon />}
-                onPress={() => {
-                  void leave()
-                }}
-                size='small'
-                variant='underlined'
-              >
-                {translate('compose.entry.remove')}
-              </Button>
             </div>
           </div>
         </DisclosurePanel>

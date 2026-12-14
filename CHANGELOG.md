@@ -60,6 +60,14 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Composing a line-up undoes its own presses.** A game counted
+  on the shelf wears a minus that takes its last card back; each card carries
+  _Duplicate_ and _Delete_ beside its name in place of the pass counter; two
+  cards of one game share its colour, without a pattern; and a card added
+  opens on its game's defaults rather than the last table's.
+- `[Shared]` **A choice where none means every option is drawn with every
+  option ticked**: the quiz's subjects, the blind test's genres and decades.
+  Casse-tête opens on all four puzzles.
 - `[Game]` **On a desk, the console's settings are behind a press of their
   own, _Réglages_, beside the Menu.** The panel no longer takes a column of
   its own unless the host pins it: in play it hangs under its press as a
