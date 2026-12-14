@@ -115,29 +115,44 @@ export const savedEveningOf = ({
 })
 
 /**
- * The evenings with `evening` kept among them: in place of one of the same
- * name, which is how a host updates a saved evening — keeping its colour when
- * `evening` says none — and first otherwise. The oldest falls off past
- * `SAVED_EVENINGS_MAX`.
+ * The evenings with `evening` kept among them: in place of the one kept as
+ * `replacing` — its own name unless it was renamed — or else of one of the
+ * same name, which is how a host updates a saved evening, keeping its colour
+ * when `evening` says none; first otherwise. Another of the new name goes, so
+ * a rename onto it leaves one. The oldest falls off past `SAVED_EVENINGS_MAX`.
  */
 export const withEveningSaved = ({
   evening,
-  evenings
+  evenings,
+  replacing = evening.name
 }: {
   evening: SavedEvening
   evenings: readonly SavedEvening[]
+  replacing?: string
 }): SavedEvening[] => {
-  const at = evenings.findIndex((saved) => isSameName(saved.name, evening.name))
+  const replaced = evenings.findIndex((saved) =>
+    isSameName(saved.name, replacing)
+  )
+  const at =
+    replaced === -1
+      ? evenings.findIndex((saved) => isSameName(saved.name, evening.name))
+      : replaced
   const kept = evenings[at]
 
   if (kept === undefined) {
     return [evening, ...evenings].slice(0, SAVED_EVENINGS_MAX)
   }
 
-  return evenings.with(
-    at,
-    evening.colour === undefined ? { ...evening, colour: kept.colour } : evening
-  )
+  return evenings
+    .with(
+      at,
+      evening.colour === undefined
+        ? { ...evening, colour: kept.colour }
+        : evening
+    )
+    .filter(
+      (saved, index) => index === at || !isSameName(saved.name, evening.name)
+    )
 }
 
 /**

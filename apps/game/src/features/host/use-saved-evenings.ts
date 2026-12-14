@@ -44,10 +44,11 @@ export const useSavedEvenings = () => {
     importEvenings: (imported: readonly SavedEvening[]) => {
       keep(withEveningsImported({ evenings, imported }))
     },
-    save: (evening: SavedEvening) => {
-      const kept = evenings.find((saved) =>
-        isSameName(saved.name, evening.name)
-      )
+    /** Keeps `evening` in place of the one kept as `replacing`, its own name unless renamed. */
+    save: (evening: SavedEvening, replacing = evening.name) => {
+      const kept =
+        evenings.find((saved) => isSameName(saved.name, replacing)) ??
+        evenings.find((saved) => isSameName(saved.name, evening.name))
       const recents = readStoredRecentTables()
 
       // Kept again changed, it is still the evening its tables played.
@@ -61,7 +62,7 @@ export const useSavedEvenings = () => {
         )
       }
 
-      keep(withEveningSaved({ evening, evenings }))
+      keep(withEveningSaved({ evening, evenings, replacing }))
     }
   }
 }

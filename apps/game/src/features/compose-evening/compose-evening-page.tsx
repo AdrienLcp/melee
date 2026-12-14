@@ -35,6 +35,7 @@ import { useSetupSummaries } from '@/features/host/use-settings-summary'
 import { keyedRepeats } from '@/helpers/keyed-repeats'
 import { moveLayout, saveTextFile } from '@/infrastructure/browser'
 import {
+  composePathFor,
   newTablePathForEvening,
   useEditedEveningName,
   usePageNavigation
@@ -173,6 +174,11 @@ export const ComposeEveningPage: React.FC = () => {
 
   // The pencil on a kept evening's box opens this page on it.
   const loadEdited = useEffectEvent((name: string) => {
+    // Kept again under a new name, the address follows the ticket on screen.
+    if (composition.keptAs !== null && isSameName(composition.keptAs, name)) {
+      return
+    }
+
     const kept = savedEvenings.evenings.find((evening) =>
       isSameName(evening.name, name)
     )
@@ -240,8 +246,14 @@ export const ComposeEveningPage: React.FC = () => {
   })
 
   const save = () => {
-    savedEvenings.save(composition.evening())
+    const evening = composition.evening()
+
+    savedEvenings.save(evening, composition.keptAs ?? evening.name)
     composition.markSaved()
+
+    if (editedName !== null && !isSameName(editedName, evening.name)) {
+      void navigate(composePathFor(evening.name), { replace: true })
+    }
   }
 
   // One evening in the lobby's own file, so either side reads what the other wrote.

@@ -204,6 +204,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A kept evening renamed in the composer is renamed, not
+  copied**: saved under a new name, it takes the old one's place among
+  _Tes parties_ and the address follows it. A long name scrolls in its
+  field instead of pushing the colour press out of the head.
+
 - `[Game]` **A setting changed on the composer's first card is saved**: it
   left _Enregistrée_ checked and kept the card as it was loaded.
 

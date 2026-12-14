@@ -221,6 +221,31 @@ describe('withEveningSaved', () => {
     expect(uncoloured[0]?.colour).toBeNull()
   })
 
+  it('[saved-evening] renames an evening in its place, and merges it into one of its new name', () => {
+    const evenings = [
+      { ...evening, name: 'Christmas' },
+      evening,
+      { ...evening, name: 'Easter' }
+    ]
+    const renamed = withEveningSaved({
+      evening: { ...evening, name: 'Birthday' },
+      evenings,
+      replacing: 'game night'
+    })
+    const merged = withEveningSaved({
+      evening: { ...evening, name: 'easter' },
+      evenings,
+      replacing: 'Game night'
+    })
+
+    expect(renamed.map(({ name }) => name)).toEqual([
+      'Christmas',
+      'Birthday',
+      'Easter'
+    ])
+    expect(merged.map(({ name }) => name)).toEqual(['Christmas', 'easter'])
+  })
+
   it('[saved-evening] lets the oldest go past the most a host keeps', () => {
     const many = Array.from({ length: SAVED_EVENINGS_MAX }, (_, index) => ({
       ...evening,

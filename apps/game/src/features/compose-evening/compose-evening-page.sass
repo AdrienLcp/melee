@@ -67,6 +67,7 @@
 
       .line-up-colour-press
         color: var(--card-ink)
+        flex: none
 
     // The name reads as a field: a dashed rule under it and a pencil beside
     // it, both always there.
@@ -77,6 +78,8 @@
       display: inline-flex
       gap: var(--space-xs)
       max-width: 100%
+      // A long name scrolls in its field rather than pushing the colour out.
+      min-width: 0
       padding: var(--space-2xs) var(--space-xs)
       transition: background-color var(--transition-fast, 0s) var(--ease-out)
 
@@ -92,10 +95,10 @@
         border-bottom: var(--stroke-bold) dashed var(--card-rule)
         color: var(--card-ink)
         field-sizing: content
+        flex: 0 1 auto
         font-size: var(--text-2xl)
-        max-width: 100%
         // As wide empty as with its first letter typed: the width only grows.
-        min-width: calc(var(--placeholder-chars, 8) * 0.47em)
+        min-width: min(calc(var(--placeholder-chars, 8) * 0.47em), 100%)
         outline: none
         padding: 0
         text-overflow: ellipsis

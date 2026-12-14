@@ -129,6 +129,8 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
   }
   const evening = (): SavedEvening => eveningOf(composition)
   const [savedAs, setSavedAs] = useState<string | null>(null)
+  // The name the evening on the ticket is kept under, so a rename replaces it.
+  const [keptAs, setKeptAs] = useState<string | null>(null)
 
   const compose = (next: Pick<Composition, 'cards' | 'settings'>) => {
     setComposition({
@@ -207,6 +209,8 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
           }),
     evening,
     isSaved: savedAs !== null && savedAs === JSON.stringify(evening()),
+    /** The name the evening on the ticket is kept under, `null` before it is. */
+    keptAs,
     /**
      * Fills the ticket from `evening`, named `name`: a saved one starts as
      * saved, a ready-made one as a ticket of the host's own to keep.
@@ -250,9 +254,11 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
 
       setComposition(loadedComposition)
       setSavedAs(isSaved ? JSON.stringify(eveningOf(loadedComposition)) : null)
+      setKeptAs(isSaved ? eveningOf(loadedComposition).name : null)
     },
     markSaved: () => {
       setSavedAs(JSON.stringify(evening()))
+      setKeptAs(evening().name)
     },
     move: ({ id, to }: { id: string; to: number }) => {
       const from = indexOf(id)
