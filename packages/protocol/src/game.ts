@@ -16,6 +16,7 @@ import {
   MAX_CLUE_DURATION_MS,
   MIN_CLUE_DURATION_MS
 } from './five-clues'
+import { homeContentChoiceSchema } from './home-content'
 import {
   DEFAULT_LIGHTS_HAS_TRAPS,
   DEFAULT_LIGHTS_WINDOW_MS,
@@ -163,6 +164,14 @@ export const openableGameSchema = z.enum(openableGames)
  */
 const homeCountrySchema = countryCodeSchema.nullable().default(null)
 
+/**
+ * What a table does with its own country's content: deal it beside
+ * everyone's, deal it alone, or leave it out. Defaulted beside, which is how
+ * every table played before the host could say, so a setup remembered
+ * before it existed still parses.
+ */
+const homeContentSchema = homeContentChoiceSchema.default('beside')
+
 /** Below half a second a clip is a click, not a song. */
 const MIN_CLIP_WINDOW_MS = 500
 const MAX_CLIP_WINDOW_MS = 5_000
@@ -191,6 +200,7 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
      * everyone's alone. Defaulted so a setup remembered before it existed
      * still parses.
      */
+    homeContent: homeContentSchema,
     homeCountry: homeCountrySchema,
     kind: z.literal('blindtest'),
     /** A Deezer preview is 30 seconds, so this ceiling is a hard limit, not a taste call. */
@@ -236,6 +246,7 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
      * everyone's alone. Defaulted so a setup remembered before it existed
      * still parses.
      */
+    homeContent: homeContentSchema,
     homeCountry: homeCountrySchema,
     kind: z.literal('blacksquare'),
     /**
@@ -324,6 +335,7 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
      * a setup remembered before they existed still parses.
      */
     eras: timelineEraSetSchema.default([...timelineEras]),
+    homeContent: homeContentSchema,
     homeCountry: homeCountrySchema,
     kind: z.literal('timeline'),
     /** How long the events stay up to be ordered before the round times out. */
@@ -366,6 +378,7 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
      * everyone's alone. Defaulted so a setup remembered before it existed
      * still parses.
      */
+    homeContent: homeContentSchema,
     homeCountry: homeCountrySchema,
     kind: z.literal('estimate'),
     /** How long the field stays open; it closes early once every seat has sent. */
@@ -382,6 +395,7 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
      * everyone's alone. Defaulted so a setup remembered before it existed
      * still parses.
      */
+    homeContent: homeContentSchema,
     homeCountry: homeCountrySchema,
     kind: z.literal('higherlower'),
     /** How long the pair stays open; the round closes early once every seat has picked. */
@@ -438,6 +452,7 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
      * this game dealt one language for the table still parses, its
      * `language` dropped like any key the schema no longer names.
      */
+    homeContent: homeContentSchema,
     homeCountry: homeCountrySchema,
     kind: z.literal('fiveclues'),
     /** What a round may hide, each round drawing one of them: a room set before there was more than countries takes them all. */
@@ -553,6 +568,7 @@ export const locksOutOnMissIn = (game: GameSettings | null): boolean =>
 export const DEFAULT_BLINDTEST_SETTINGS: BlindtestSettings = {
   clipWindowMs: null,
   difficulty: 'easy',
+  homeContent: 'beside',
   homeCountry: null,
   kind: 'blindtest',
   roundDurationMs: 20_000,
@@ -572,6 +588,7 @@ export const DEFAULT_BLACK_SQUARE_SETTINGS: BlackSquareSettings = {
   answerCount: BLACK_SQUARE_DEFAULT_ANSWER_COUNT,
   difficulty: 'mixed',
   doublesLoneFinds: false,
+  homeContent: 'beside',
   homeCountry: null,
   kind: 'blacksquare',
   roundDurationMs: 60_000
@@ -617,6 +634,7 @@ export const DEFAULT_SLATE_SETTINGS: SlateSettings = {
 export const DEFAULT_TIMELINE_SETTINGS: TimelineSettings = {
   difficulty: 'mixed',
   eras: [...timelineEras],
+  homeContent: 'beside',
   homeCountry: null,
   kind: 'timeline',
   roundDurationMs: 45_000,
@@ -647,6 +665,7 @@ export const DEFAULT_MOST_LIKELY_SETTINGS: MostLikelySettings = {
 /** Thirty seconds: long enough to weigh a number, short enough that nobody looks it up. */
 export const DEFAULT_ESTIMATE_SETTINGS: EstimateSettings = {
   difficulty: 'mixed',
+  homeContent: 'beside',
   homeCountry: null,
   kind: 'estimate',
   roundDurationMs: 30_000,
@@ -656,6 +675,7 @@ export const DEFAULT_ESTIMATE_SETTINGS: EstimateSettings = {
 /** Ten seconds: enough to weigh two names, too short to look one up. */
 export const DEFAULT_HIGHER_LOWER_SETTINGS: HigherLowerSettings = {
   difficulty: 'mixed',
+  homeContent: 'beside',
   homeCountry: null,
   kind: 'higherlower',
   roundDurationMs: 10_000
@@ -695,6 +715,7 @@ export const DEFAULT_THINK_ALIKE_SETTINGS: ThinkAlikeSettings = {
 export const DEFAULT_FIVE_CLUES_SETTINGS: FiveCluesSettings = {
   clueDurationMs: DEFAULT_CLUE_DURATION_MS,
   difficulty: 'mixed',
+  homeContent: 'beside',
   homeCountry: null,
   kind: 'fiveclues',
   subjects: [...fiveCluesSubjects]

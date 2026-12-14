@@ -188,6 +188,8 @@ export const discardPoolIfStale = ({
   const isStale =
     game?.kind !== 'blindtest' ||
     previousGame?.kind !== 'blindtest' ||
+    previousGame.homeContent !== game.homeContent ||
+    previousGame.homeCountry !== game.homeCountry ||
     !isSameSource(previousGame.source, game.source)
 
   if (isStale) {
@@ -264,6 +266,7 @@ const refillWhenEmpty = async ({
   for (let attempt = 0; attempt < MAX_REFILL_ATTEMPTS; attempt++) {
     const fetched = await fetchTracksFor({
       difficulty: settings.difficulty,
+      homeContent: settings.homeContent,
       homeCountry: settings.homeCountry,
       source: settings.source
     })

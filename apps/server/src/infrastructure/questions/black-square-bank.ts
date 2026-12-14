@@ -5,6 +5,7 @@ import {
   countryCodeSchema
 } from '@melee/protocol/country-code'
 import type { Difficulty } from '@melee/protocol/difficulty'
+import { type HomeContent, isDealtHome } from '@melee/protocol/home-content'
 import { localizedSchema } from '@melee/protocol/locale'
 
 import {
@@ -203,28 +204,37 @@ export const blackSquareThemePool = (): readonly PooledBlackSquareTheme[] => {
 export const playedBlackSquareThemeId = (id: string): string =>
   `blacksquare:${id}`
 
-const isDealtAt =
-  (homeCountry: CountryCode | null) =>
-  (theme: PooledBlackSquareTheme): boolean =>
-    theme.homeCountry === null || theme.homeCountry === homeCountry
-
 /**
- * A theme at the room's level, everyone's or the table's own country's, the
- * room has not been dealt, or `null` once the bank is spent.
+ * A theme at the room's level, everyone's and the table's own country's as
+ * the host chose, the room has not been dealt, or `null` once the bank is
+ * spent. A table's own themes alone run out first, and it then goes on
+ * beside everyone's.
  */
 export const drawBlackSquareTheme = ({
   difficulty,
+  homeContent = 'beside',
   homeCountry,
   playedIds
 }: {
   difficulty: Difficulty
+  homeContent?: HomeContent
   homeCountry: CountryCode | null
   playedIds: ReadonlySet<string>
 }): PooledBlackSquareTheme | null =>
   drawByDifficulty({
     difficulty,
     pool: blackSquareThemePool()
-      .filter(isDealtAt(homeCountry))
+      .filter((theme) =>
+        isDealtHome({ homeContent, homeCountry, rowCountry: theme.homeCountry })
+      )
       .filter(({ id }) => !playedIds.has(playedBlackSquareThemeId(id))),
     tierOf: ({ tier }) => tier
-  })
+  }) ??
+  (homeContent === 'only'
+    ? drawBlackSquareTheme({
+        difficulty,
+        homeContent: 'beside',
+        homeCountry,
+        playedIds
+      })
+    : null)

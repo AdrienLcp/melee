@@ -3,6 +3,7 @@ import { z } from 'zod'
 
 import type { CountryCode } from '@melee/protocol/country-code'
 import type { Difficulty } from '@melee/protocol/difficulty'
+import type { HomeContent } from '@melee/protocol/home-content'
 import type { CatalogueTrack } from '@melee/protocol/http'
 import {
   deezerCdnUrlSchema,
@@ -144,11 +145,14 @@ type DeezerTrack = z.infer<typeof deezerTrackSchema>
  */
 export const fetchTracksFor = async ({
   difficulty,
+  homeContent = 'beside',
   homeCountry = null,
   signal,
   source
 }: {
   difficulty: Difficulty
+  /** Whether the country's own lists play beside the world's, alone, or not at all. */
+  homeContent?: HomeContent
   /** The table's own country, whose hits a decade and the classics deal beside the world's: `null` for the world's alone. */
   homeCountry?: CountryCode | null
   /**
@@ -159,7 +163,10 @@ export const fetchTracksFor = async ({
   source: TrackSource
 }): Promise<Result<CataloguePool, MusicSourceFailure>> => {
   const fetched = await Promise.all(
-    sharesOf({ homeCountry, source }).map(async (share) => ({
+    sharesOf({
+      homeCountry: { content: homeContent, country: homeCountry },
+      source
+    }).map(async (share) => ({
       ...share,
       lists: await Promise.all(
         share.paths.map(async ({ path, rankShare }) => ({
@@ -917,7 +924,7 @@ const sharesOf = ({
   homeCountry,
   source
 }: {
-  homeCountry: CountryCode | null
+  homeCountry: HomeTable
   source: TrackSource
 }): Share[] => {
   if (source.kind !== 'catalogue') {
@@ -980,7 +987,7 @@ const sharesOf = ({
     ...(hasChildrenSongs
       ? [
           {
-            paths: childrenPathsFor(homeCountry),
+            paths: childrenPathsFor(homeCountry.country),
             strand: { kind: 'children' as const },
             weight: 1
           }
@@ -1008,7 +1015,7 @@ const decadeShares = ({
 }: {
   decades: readonly TrackDecade[]
   genres: readonly number[]
-  homeCountry: CountryCode | null
+  homeCountry: HomeTable
   isMixed: boolean
 }): Share[] => {
   const held = decadesOfGenres(genres)
@@ -1042,22 +1049,56 @@ const genreDecadePathsFor = ({
 }: {
   decade: TrackDecade
   genres: readonly number[]
-  homeCountry: CountryCode | null
+  homeCountry: HomeTable
 }): SharePath[] =>
   genres.filter(isOfferedGenre).flatMap((genreId) => {
     const world: Partial<Record<TrackDecade, readonly string[]>> =
       GENRE_DECADE_PLAYLIST_IDS[genreId]
     const home =
-      homeCountry === null
+      homeCountry.country === null
         ? undefined
-        : HOME_GENRE_DECADE_PLAYLIST_IDS[homeCountry]?.[genreId]
-    const playlistIds = [...(world[decade] ?? []), ...(home?.[decade] ?? [])]
+        : HOME_GENRE_DECADE_PLAYLIST_IDS[homeCountry.country]?.[genreId]
+    const playlistIds = keptFor({
+      home: home?.[decade] ?? [],
+      homeContent: homeCountry.content,
+      world: world[decade] ?? []
+    })
 
     return playlistIds.map((playlistId) => ({
       path: playlistPath(playlistId),
       rankShare: GENRE_DECADE_RANK_SHARE[genreId]
     }))
   })
+
+/** A table's country and what it does with that country's own lists. */
+type HomeTable = {
+  content: HomeContent
+  country: CountryCode | null
+}
+
+/**
+ * The lists a table hears: the world's and its country's, its country's
+ * alone, or the world's alone — and the world's still when its country keeps
+ * none for the cell, since a round must play.
+ */
+export const keptFor = <TList>({
+  home,
+  homeContent,
+  world
+}: {
+  home: readonly TList[]
+  homeContent: HomeContent
+  world: readonly TList[]
+}): TList[] => {
+  switch (homeContent) {
+    case 'beside':
+      return [...world, ...home]
+    case 'none':
+      return [...world]
+    case 'only':
+      return home.length > 0 ? [...home] : [...world]
+  }
+}
 
 const pathsFor = (
   strand: Exclude<Strand, { kind: 'children' | 'classics' | 'decade' }>
@@ -1101,17 +1142,21 @@ const decadePathsFor = ({
   homeCountry
 }: {
   decade: TrackDecade
-  homeCountry: CountryCode | null
+  homeCountry: HomeTable
 }): SharePath[] => {
-  const home = homeDecadePlaylistsOf(homeCountry)
+  const home = homeDecadePlaylistsOf(homeCountry.country)
 
-  return [
-    atFullFloor(playlistPath(INTERNATIONAL_DECADE_PLAYLIST_IDS[decade])),
-    ...(home?.playlistIds[decade].map((playlistId) => ({
-      path: playlistPath(playlistId),
-      rankShare: home.rankShare
-    })) ?? [])
-  ]
+  return keptFor({
+    home:
+      home?.playlistIds[decade].map((playlistId) => ({
+        path: playlistPath(playlistId),
+        rankShare: home.rankShare
+      })) ?? [],
+    homeContent: homeCountry.content,
+    world: [
+      atFullFloor(playlistPath(INTERNATIONAL_DECADE_PLAYLIST_IDS[decade]))
+    ]
+  })
 }
 
 /**

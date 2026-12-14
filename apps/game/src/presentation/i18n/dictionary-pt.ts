@@ -1819,6 +1819,15 @@ const PORTUGUESE = defineDictionary({
         'Escolhe um jogo para o planear. Podes juntar outros para jogar de seguida.'
     },
     holdReveal: 'Esperar',
+    homeContent: {
+      beside: 'Também',
+      label: {
+        FRA: 'O que vem de França',
+        PRT: 'O que vem de Portugal'
+      },
+      none: 'Nada',
+      only: 'Só isso'
+    },
     hostDecides: 'Tu decides',
     inPlay: defineTranslation('{count:plural} de {total:number} em jogo', {
       plural: { count: { other: '{?}' } }

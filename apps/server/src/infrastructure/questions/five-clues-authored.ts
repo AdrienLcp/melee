@@ -10,6 +10,7 @@ import {
   type FiveCluesLadder,
   type FiveCluesSubject
 } from '@melee/protocol/five-clues'
+import { type HomeContent, isDealtHome } from '@melee/protocol/home-content'
 
 import {
   contentTiers,
@@ -103,14 +104,17 @@ export const authoredRowsOf = (
   return rowsBySubject[subject]
 }
 
-/** Whether a table sat in `homeCountry` is dealt `row`: everyone's rows, and its own country's beside them. */
+/** Whether a table sat in `homeCountry` is dealt `row`: everyone's rows and its own country's, as its host chose. */
 export const isDealtAt = ({
+  homeContent = 'beside',
   homeCountry,
   row
 }: {
+  homeContent?: HomeContent
   homeCountry: CountryCode | null
   row: AuthoredRow
-}): boolean => row.homeCountry === null || row.homeCountry === homeCountry
+}): boolean =>
+  isDealtHome({ homeContent, homeCountry, rowCountry: row.homeCountry })
 
 /** The id a dealt row takes in the room's no-repeat set. */
 export const playedAuthoredId = ({
@@ -132,21 +136,25 @@ export const authoredPictureEntity = ({
 
 /**
  * A row of the subject at the room's level, dealt at its table, that the room
- * has not climbed yet — or any such row once it has climbed them all.
+ * has not climbed yet — or any such row once it has climbed them all. A
+ * table's own rows alone are never climbed twice: `null` once they are spent,
+ * so the card goes on beside everyone's.
  */
 export const drawAuthoredRow = ({
   difficulty,
+  homeContent = 'beside',
   homeCountry,
   playedIds,
   subject
 }: {
   difficulty: Difficulty
+  homeContent?: HomeContent
   homeCountry: CountryCode | null
   playedIds: ReadonlySet<string>
   subject: AuthoredSubject
 }): AuthoredRow | null => {
   const dealt = authoredRowsOf(subject).filter((row) =>
-    isDealtAt({ homeCountry, row })
+    isDealtAt({ homeContent, homeCountry, row })
   )
   const unplayed = dealt.filter(
     (row) => !playedIds.has(playedAuthoredId({ row, subject }))
@@ -154,7 +162,7 @@ export const drawAuthoredRow = ({
 
   return drawByDifficulty({
     difficulty,
-    pool: unplayed.length > 0 ? unplayed : dealt,
+    pool: unplayed.length > 0 || homeContent === 'only' ? unplayed : dealt,
     tierOf: ({ tier }) => tier
   })
 }

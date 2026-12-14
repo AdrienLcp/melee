@@ -5,6 +5,7 @@ import {
   countryCodeSchema
 } from '@melee/protocol/country-code'
 import type { Difficulty } from '@melee/protocol/difficulty'
+import { type HomeContent, isDealtHome } from '@melee/protocol/home-content'
 import {
   type DatedTimelineEvent,
   datedTimelineEventSchema,
@@ -81,18 +82,26 @@ export const playedTimelineEventId = (id: string): string => `timeline:${id}`
 export const drawTimelineEvents = ({
   difficulty,
   eras,
+  homeContent = 'beside',
   homeCountry,
   playedIds,
   themes
 }: {
   difficulty: Difficulty
   eras: readonly TimelineEra[]
+  homeContent?: HomeContent
   homeCountry: CountryCode | null
   playedIds: ReadonlySet<string>
   themes: readonly TimelineTheme[]
 }): DatedTimelineEvent[] | null => {
-  const events = bankedTimelineEvents().filter(
-    (event) => event.homeCountry === null || event.homeCountry === homeCountry
+  // A table's own events alone run out first, and the round then goes on
+  // beside everyone's rather than stopping the evening.
+  const events = bankedTimelineEvents().filter((event) =>
+    isDealtHome({
+      homeContent: homeContent === 'only' ? 'beside' : homeContent,
+      homeCountry,
+      rowCountry: event.homeCountry
+    })
   )
   const playedEventIds = new Set(
     events
@@ -107,8 +116,10 @@ export const drawTimelineEvents = ({
       playedIds: playedEventIds
     })
   const chosen = events.filter(
-    ({ theme, year }) =>
-      themes.includes(theme) && eras.includes(timelineEraOf(year))
+    (event) =>
+      themes.includes(event.theme) &&
+      eras.includes(timelineEraOf(event.year)) &&
+      isDealtHome({ homeContent, homeCountry, rowCountry: event.homeCountry })
   )
 
   return (

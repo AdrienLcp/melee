@@ -13,6 +13,7 @@ import {
   wikidataQuantityFamilySchema
 } from '@melee/protocol/estimate'
 import type { PairPicture } from '@melee/protocol/higher-lower'
+import { type HomeContent, isDealtHome } from '@melee/protocol/home-content'
 import { localizedSchema } from '@melee/protocol/locale'
 
 import { shuffled } from '@melee/core/helpers/random'
@@ -78,9 +79,15 @@ const wikidataRowSchema = quantityRowSchema.extend({
 const TIERS_OF_A_TABLE_WITH_NO_COUNTRY: CountryCode = 'FRA'
 
 const isDealtAt =
-  (homeCountry: CountryCode | null) =>
+  ({
+    homeContent,
+    homeCountry
+  }: {
+    homeContent: HomeContent
+    homeCountry: CountryCode | null
+  }) =>
   (row: QuantityRow): boolean =>
-    row.homeCountry === null || row.homeCountry === homeCountry
+    isDealtHome({ homeContent, homeCountry, rowCountry: row.homeCountry })
 
 /**
  * A price written by hand, worded with its reference — the year, the edition,
@@ -257,17 +264,19 @@ let rowsByTopic: ReadonlyMap<QuantityTopic, readonly QuantityRow[]> | null =
  */
 export const drawQuantity = ({
   difficulty,
+  homeContent = 'beside',
   homeCountry,
   playedIds,
   topics
 }: {
   difficulty: Difficulty
+  homeContent?: HomeContent
   homeCountry: CountryCode | null
   playedIds: ReadonlySet<string>
   topics: readonly QuantityTopic[]
 }): QuantityRow | null => {
   rowsByTopic ??= estimateRowsByTopic()
-  const isDealtHere = isDealtAt(homeCountry)
+  const isDealtHere = isDealtAt({ homeContent, homeCountry })
 
   for (const topic of shuffled(topics)) {
     const drawn = drawByDifficulty({
@@ -283,7 +292,16 @@ export const drawQuantity = ({
     }
   }
 
-  return null
+  // A table's own rows alone run out first, and it goes on beside everyone's.
+  return homeContent === 'only'
+    ? drawQuantity({
+        difficulty,
+        homeContent: 'beside',
+        homeCountry,
+        playedIds,
+        topics
+      })
+    : null
 }
 
 /**
@@ -343,16 +361,17 @@ export const playedPairedQuantityId = perRow(
  */
 export const drawPairs = ({
   difficulty,
+  homeContent = 'beside',
   homeCountry,
   playedIds
 }: {
   difficulty: Difficulty
+  homeContent?: HomeContent
   homeCountry: CountryCode | null
   playedIds: ReadonlySet<string>
 }): DealtPair<QuantityRow>[] | null => {
-  const isDealtHere = isDealtAt(homeCountry)
-
-  return dealByDifficulty({
+  const isDealtHere = isDealtAt({ homeContent, homeCountry })
+  const dealt = dealByDifficulty({
     deal:
       difficulty === 'easy' ? dealPairsForChildrenAt(homeCountry) : dealPairs,
     difficulty,
@@ -364,4 +383,8 @@ export const drawPairs = ({
         ? childTierOfQuantity({ homeCountry, row })
         : tierOfQuantity({ homeCountry, row })
   })
+
+  return dealt === null && homeContent === 'only'
+    ? drawPairs({ difficulty, homeContent: 'beside', homeCountry, playedIds })
+    : dealt
 }

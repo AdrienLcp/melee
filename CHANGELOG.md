@@ -8,6 +8,17 @@ one part.
 
 ### Features
 
+- `[Shared]` **The timeline deals the themes and the years the host picks**:
+  _Questions sur_ history, film, culture, science, technology, music or
+  sport, and _Quelles années_ before 1800, 1800–1949, 1950–1999 or since 2000. A year a theme holds too few events of is struck through, and a
+  narrow evening that runs long goes on with the whole timeline.
+
+- `[Shared]` **A French or Portuguese table chooses what it hears of its own
+  country**: _Ce qui vient de France_ — _En plus_, _Seulement_ or _Pas du
+  tout_ — in the blind test, the timeline, Le juste chiffre, Plus ou moins,
+  Case noire and Cinq indices. _Seulement_ goes on with everyone's once the
+  country's own is spent.
+
 - `[Shared]` **The blind test's genres narrow its decades: rock and the
   eighties is the rock of the eighties.** Before, ticking a genre beside a
   decade dealt the rock charting today or any eighties hit, never both at

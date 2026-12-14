@@ -90,6 +90,7 @@ import {
 } from '@/presentation/i18n/translation'
 
 import { DifficultyChoice } from './difficulty-choice'
+import { HomeContentChoice } from './home-content-choice'
 import { NO_LIMIT, NumberChoice, useDurationLabels } from './number-choice'
 import { PetitBacSetup } from './petit-bac-setup'
 import { SlateKeyEditor } from './slate-key-editor'
@@ -1142,6 +1143,17 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           optionLabel={secondsLabel}
           options={TIMELINE_DURATIONS_MS}
           value={game.roundDurationMs}
+        />
+      )}
+
+      {game !== null && 'homeContent' in game && (
+        <HomeContentChoice
+          homeCountry={game.homeCountry}
+          isDisabled={isDisabled}
+          onChange={(homeContent) => {
+            onChange({ ...settings, game: { ...game, homeContent } })
+          }}
+          value={game.homeContent}
         />
       )}
 

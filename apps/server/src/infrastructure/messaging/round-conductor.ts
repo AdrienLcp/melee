@@ -621,6 +621,7 @@ const dealAndOpenRound = async (
         ? drawFresh(room, (playedIds) =>
             drawBlackSquareTheme({
               difficulty: game.difficulty,
+              homeContent: game.homeContent,
               homeCountry: game.homeCountry,
               playedIds
             })
@@ -673,6 +674,7 @@ const dealAndOpenRound = async (
         drawTimelineEvents({
           difficulty: game.difficulty,
           eras: game.eras,
+          homeContent: game.homeContent,
           homeCountry: game.homeCountry,
           playedIds,
           themes: game.themes
@@ -786,6 +788,7 @@ const dealAndOpenRound = async (
     const drawn = drawFresh(room, (playedIds) =>
       drawFiveCluesCard({
         difficulty: game.difficulty,
+        homeContent: game.homeContent,
         homeCountry: game.homeCountry,
         playedIds,
         subjects: game.subjects
@@ -873,6 +876,7 @@ const dealAndOpenRound = async (
       drawFresh(room, (playedIds) =>
         drawQuantity({
           difficulty: game.difficulty,
+          homeContent: game.homeContent,
           homeCountry: game.homeCountry,
           playedIds,
           topics: game.topics
@@ -918,6 +922,7 @@ const dealAndOpenRound = async (
         ? drawFresh(room, (playedIds) =>
             drawPairs({
               difficulty: game.difficulty,
+              homeContent: game.homeContent,
               homeCountry: game.homeCountry,
               playedIds
             })

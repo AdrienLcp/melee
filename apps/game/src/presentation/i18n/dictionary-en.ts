@@ -1720,6 +1720,15 @@ export const EN_DICTIONARY = defineDictionary({
       prompt: 'Pick a game to plan it. You can add others to play in a row.'
     },
     holdReveal: 'Wait',
+    homeContent: {
+      beside: 'As well',
+      label: {
+        FRA: 'What comes from France',
+        PRT: 'What comes from Portugal'
+      },
+      none: 'Not at all',
+      only: 'Only'
+    },
     hostDecides: 'You decide',
     inPlay: defineTranslation('{count:plural} of {total:number} in play', {
       plural: { count: { other: '{?}' } }

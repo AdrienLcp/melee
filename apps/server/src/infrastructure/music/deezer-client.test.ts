@@ -584,6 +584,33 @@ describe('the classics', () => {
     expect(paths).toContain('/playlist/791349661/tracks')
   })
 
+  it.each([
+    ['only', 1],
+    ['none', 1]
+  ] as const)(
+    '[home-content] reads the table’s own playlists %s, one a decade',
+    async (homeContent, perDecade) => {
+      const requested = catalogueByPath({})
+
+      await fetchTracksFor({
+        difficulty: 'easy',
+        homeContent,
+        homeCountry: 'FRA',
+        source: catalogueOf({ hasClassics: true })
+      })
+
+      const paths = requested().map((path) => path.split('?')[0])
+
+      expect(paths).toHaveLength(trackDecades.length * perDecade)
+      expect(paths.includes('/playlist/867825522/tracks')).toBe(
+        homeContent === 'none'
+      )
+      expect(paths.includes('/playlist/791349661/tracks')).toBe(
+        homeContent === 'only'
+      )
+    }
+  )
+
   it('[classics] pins a floor above every difficulty’s, whatever the room asked for', async () => {
     catalogueByPath({
       '/playlist/867825522/tracks': [

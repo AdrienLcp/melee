@@ -1667,6 +1667,15 @@ export const FR_DICTIONARY = defineDictionary({
         'Touche un jeu pour le prévoir. Tu pourras en ajouter d’autres pour les enchaîner.'
     },
     holdReveal: 'Attendre',
+    homeContent: {
+      beside: 'En plus',
+      label: {
+        FRA: 'Ce qui vient de France',
+        PRT: 'Ce qui vient du Portugal'
+      },
+      none: 'Pas du tout',
+      only: 'Seulement'
+    },
     hostDecides: 'Tu décides',
     inPlay: defineTranslation('{count:plural} sur {total:number} en jeu', {
       plural: { count: { other: '{?}' } }

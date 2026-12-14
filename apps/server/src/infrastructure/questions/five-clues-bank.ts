@@ -11,6 +11,7 @@ import {
   type FiveCluesSubject,
   MOST_CLUE_CITIES
 } from '@melee/protocol/five-clues'
+import type { HomeContent } from '@melee/protocol/home-content'
 import { type LocalizedText, localizedTextSchema } from '@melee/protocol/locale'
 import {
   type FlagFile,
@@ -406,16 +407,24 @@ const countryCardOf = ({
 
 const authoredCardOf = ({
   difficulty,
+  homeContent,
   homeCountry,
   playedIds,
   subject
 }: {
   difficulty: Difficulty
+  homeContent: HomeContent
   homeCountry: CountryCode | null
   playedIds: ReadonlySet<string>
   subject: AuthoredSubject
 }): FiveCluesCard | null => {
-  const row = drawAuthoredRow({ difficulty, homeCountry, playedIds, subject })
+  const row = drawAuthoredRow({
+    difficulty,
+    homeContent,
+    homeCountry,
+    playedIds,
+    subject
+  })
 
   return row === null
     ? null
@@ -443,20 +452,51 @@ const authoredCardOf = ({
  */
 export const drawFiveCluesCard = ({
   difficulty,
+  homeContent = 'beside',
   homeCountry,
   playedIds,
   subjects
 }: {
   difficulty: Difficulty
+  homeContent?: HomeContent
   homeCountry: CountryCode | null
   playedIds: ReadonlySet<string>
   subjects: readonly FiveCluesSubject[]
 }): FiveCluesCard | null => {
+  // A table's own items alone are dealt from the written subjects, the
+  // countries being everyone's, and go on beside everyone's once spent.
+  if (homeContent === 'only' && homeCountry !== null) {
+    for (const subject of shuffled(subjects)) {
+      const card =
+        subject === 'country'
+          ? null
+          : authoredCardOf({
+              difficulty,
+              homeContent,
+              homeCountry,
+              playedIds,
+              subject
+            })
+
+      if (card !== null) {
+        return card
+      }
+    }
+  }
+
+  const dealtBeside = homeContent === 'only' ? 'beside' : homeContent
+
   for (const subject of shuffled(subjects)) {
     const card =
       subject === 'country'
         ? countryCardOf({ difficulty, playedIds })
-        : authoredCardOf({ difficulty, homeCountry, playedIds, subject })
+        : authoredCardOf({
+            difficulty,
+            homeContent: dealtBeside,
+            homeCountry,
+            playedIds,
+            subject
+          })
 
     if (card !== null) {
       return card

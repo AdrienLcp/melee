@@ -499,7 +499,9 @@ rule is one more thing a host cannot see from the setup.
 (quiz, mystery word, longest word, think alike); `homeCountry` on the six
 that deal a country's own content to that country's table (estimate, higher
 or lower, the blind test's decades, timeline's dates, black square's themes
-and five clues' written ladders). Both are seeded from the host's locale as
+and five clues' written ladders), with `homeContent` beside it: that
+content `beside` everyone's, `only` it until it runs out, or `none` of it
+(`isDealtHome`), asked of a French or a Portuguese table alone. Both are seeded from the host's locale as
 the room opens and re-synced by `askedIn`, and no arm holds both, so no
 precedence rule exists to explain. Atlas holds neither: its place set names the
 country itself. The argument, measured on those three cases, is

@@ -21,7 +21,7 @@ const GENRE_LIST = Object.entries(GENRE_NAMES)
   .join(', ')
 
 const HOME_COUNTRY_NOTE =
-  '`homeCountry` is the table’s country as a three-letter ISO code — "FRA", "PRT" — whose own content is dealt beside everyone’s; null deals everyone’s alone.'
+  '`homeCountry` is the table’s country as a three-letter ISO code — "FRA", "PRT" — whose own content is dealt beside everyone’s; null deals everyone’s alone. `homeContent` says what that table does with its own: "beside" (the default), "only" its own until spent, or "none".'
 
 /**
  * Each game in a sentence or two, for an assistant composing an evening: what
@@ -78,7 +78,7 @@ export const GAME_NOTES = {
   thinkalike:
     'Puts up a prompt — a red fruit, something you find in a fridge — that every player answers with one word on their own screen; each is paid by how many of the others wrote the same, and the host may merge two answers the table calls one.',
   timeline:
-    'Deals five dated events that every player puts in order on their own screen; the years are held back until the reveal.'
+    'Deals five dated events that every player puts in order on their own screen; the years are held back until the reveal. `themes` (history, film, culture, science, tech, music, sport) and `eras` (before1800, from1800, from1950, since2000) narrow what is dealt, every one by default.'
 } as const satisfies Record<GameKind, string>
 
 /**
