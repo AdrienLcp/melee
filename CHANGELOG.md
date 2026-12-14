@@ -189,6 +189,12 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The composer loses its stripe and shows its scrollbars**: the
+  gutter kept for a page that never scrolls drew a dark band down its right
+  edge, and its columns' bars were painted in the card's own rule, nearly
+  invisible. In development the console now flags any page that leaves that
+  stripe, and a bare `scrollbar-color` fails the style tests.
+
 - `[Game]` **The last row of _Partir de_ keeps its edge**: a second clip
   inside the fold cut the ready-made evenings' bottom row flat.
 

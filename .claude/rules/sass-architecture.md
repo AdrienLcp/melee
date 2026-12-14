@@ -267,10 +267,18 @@ every page would pay the inset twice. A raw `env()` is never written.
 
 ## What `globals.sass` sets
 
-`html` reserves the scrollbar's gutter (`stable`), and every scrollbar is a
+`html` reserves the scrollbar's gutter (`stable`), so **a page held to the
+window that scrolls inside itself gives it back** —
+`html:has(.its-page) { scrollbar-gutter: auto }`, as the wall, the pairing
+page, the console's desk, the podium and the composer do — or the field shows
+as a stripe down its right edge. In development the app shell says so in the
+console (`use-gutter-stripe-warning.ts`) on any page that leaves it, which is
+why a new page's console is read on a desk-width window, not only its
+screenshot. Every scrollbar is a
 pill drawn by `scrollbar.pills-everywhere` in `--rule-strong`. A scroller
 recolours or thins its own with `scrollbar.bar($thumb, thin)`, never a bare
-`scrollbar-color` / `scrollbar-width`: Chromium drops the
+`scrollbar-color` / `scrollbar-width` (`stylesheets.test.ts` refuses one):
+Chromium drops the
 `::-webkit-scrollbar` pseudo-elements, and the round thumb with them, on any
 element where either is set; `body` sets `caret-color: var(--ink)` and
 `font-synthesis: none`, so a weight the face lacks shows as missing in review

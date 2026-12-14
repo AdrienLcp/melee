@@ -4,9 +4,16 @@
 @use '../../presentation/styles/focus'
 @use '../../presentation/styles/layout'
 @use '../../presentation/styles/piece'
+@use '../../presentation/styles/scrollbar'
 @use '../../presentation/styles/typography'
 
 @layer components
+  // The ticket is held to the window and scrolls inside itself: the gutter
+  // `html` keeps for a document that never scrolls here is a stripe of the
+  // field down the ticket's edge.
+  html:has(.compose-evening-page)
+    scrollbar-gutter: auto
+
   .compose-evening-page
     display: grid
     min-height: 100dvh
@@ -105,6 +112,7 @@
 
     .body
       @include focus.leaves-room-for-rings
+      @include scrollbar.bar
 
       display: flex
       flex-direction: column
@@ -112,7 +120,6 @@
       min-height: 0
       overflow-y: auto
       padding: var(--space-l)
-      scrollbar-color: var(--card-rule) transparent
 
     // An empty ticket: start from an evening already made, or from nothing.
     .starts
@@ -344,6 +351,8 @@
       // Padded past a ring's reach on every side, the columns need no pull
       // into their neighbours to leave a focus ring room.
       .middle
+        @include scrollbar.bar
+
         align-content: start
         display: grid
         gap: var(--space-l)
@@ -352,7 +361,6 @@
         min-height: 0
         overflow: hidden auto
         padding: var(--space-xl) var(--space-2xl) var(--space-2xl)
-        scrollbar-color: var(--card-rule) transparent
 
         // A settings form keeps a measure a strip can be read along.
         > *,
@@ -414,6 +422,8 @@
         padding-inline-end: 0
 
       .side
+        @include scrollbar.bar
+
         align-content: start
         background: var(--card-well)
         border-inline-start: var(--stroke-bold) dashed var(--card-rule)
@@ -424,7 +434,6 @@
         min-height: 0
         overflow: hidden auto
         padding: var(--space-xl) var(--space-l) var(--space-2xl)
-        scrollbar-color: var(--card-rule) transparent
 
       .side-head
         @include typography.title

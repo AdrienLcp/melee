@@ -21,6 +21,7 @@ import { CrashRehearsal } from '@/presentation/crash-rehearsal'
 import { useResumeLandingArrival } from '@/presentation/landing-arrival'
 import { RoomActionsProvider } from '@/presentation/room-actions/room-actions-provider'
 import { useFocusMainOnNavigation } from '@/presentation/use-focus-main-on-navigation'
+import { useGutterStripeWarning } from '@/presentation/use-gutter-stripe-warning'
 import { usePublishShownViewport } from '@/presentation/use-shown-viewport'
 import { useUntranslatedRooms } from '@/presentation/use-untranslated-rooms'
 
@@ -50,6 +51,7 @@ export const AppShell: React.FC = () => {
   const isOffTheMenu = PAGES_OFF_THE_MENU.has(pageKey)
   useNewPageOpensAtTop()
   useFocusMainOnNavigation()
+  useGutterStripeWarning()
   useResumeLandingArrival()
   usePublishShownViewport()
   useUntranslatedRooms()

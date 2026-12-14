@@ -92,6 +92,15 @@ describe.each(STYLESHEETS)('%s', (path) => {
     }
   )
 
+  it.skipIf(path.endsWith('_scrollbar.sass'))(
+    '[scrollbar] draws a bar through scrollbar.bar, never a bare scrollbar-color or scrollbar-width',
+    () => {
+      expect(
+        stylesheet.match(/^\s*scrollbar-(?:color|width):.*$/gm) ?? []
+      ).toEqual([])
+    }
+  )
+
   it('[tokens] takes its radii and durations from tokens', () => {
     expect(findUnnamedValues(stylesheet)).toEqual([])
   })
