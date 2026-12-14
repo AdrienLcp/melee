@@ -1,6 +1,7 @@
 // Side-effect module: the component's rules, in the components layer.
 
 @use '../../presentation/styles/piece'
+@use '../../presentation/styles/skeleton'
 @use '../../presentation/styles/typography'
 
 // Set on the root by `stored-shelf-marks.ts` before the first paint, to the
@@ -134,3 +135,25 @@
         margin: 0
         max-width: var(--measure-note)
         text-wrap: pretty
+
+  // Unscoped, so the still copy laid outside the page as the app replaces the
+  // served row (`main.tsx`) draws the same bones.
+  .tickets[data-served-skeleton]
+    display: flex
+    flex-wrap: wrap
+    gap: var(--space-s)
+    list-style: none
+    margin: 0
+    // As tall as the held row and no taller: a bone past it would push the
+    // page down, which holding the row was for.
+    max-height: max(var(--target), var(--held-own-line-ups))
+    overflow: clip
+    padding: 0
+
+  .held-bone
+    @include skeleton.bone(var(--radius-full))
+
+    display: block
+    height: var(--target)
+    max-width: 100%
+    width: var(--bone-width)

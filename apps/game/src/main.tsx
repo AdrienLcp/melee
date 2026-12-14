@@ -20,6 +20,7 @@ import { i18n } from '@/presentation/i18n/i18n'
 import { applyInitialLocale } from '@/presentation/i18n/initial-locale'
 import { holdLandingArrival } from '@/presentation/landing-arrival'
 import { RouteFallback } from '@/presentation/route-fallback'
+import { fadeOffAStillCopy } from '@/presentation/still-copy'
 
 import '@/presentation/styles/globals.sass'
 
@@ -82,7 +83,27 @@ const start = (): void => {
    */
   const root = createRoot(container, rootErrorHandlers)
 
+  // `createRoot` empties the container, so a served skeleton's copy is laid
+  // beside it to fade over what the app draws in its place.
+  const fadeOffServedSkeletons = (): void => {
+    for (const skeleton of container.querySelectorAll<HTMLElement>(
+      '[data-served-skeleton]'
+    )) {
+      if (skeleton.getClientRects().length > 0) {
+        fadeOffAStillCopy({
+          className: 'skeleton-leaving-copy',
+          element: skeleton,
+          into: document.body,
+          // The first render holds the thread: a fade begun now is spent
+          // before the app paints.
+          isHeldUntilReplaced: true
+        })
+      }
+    }
+  }
+
   const renderApp = (): void => {
+    fadeOffServedSkeletons()
     root.render(<App router={router} />)
   }
 

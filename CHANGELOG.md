@@ -146,6 +146,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **_Tes parties_ no longer reads as empty while the home page
+  loads**: the row the page holds open for them breathes with ticket-shaped
+  placeholders, as many as its remembered height fits, which fade off over
+  the tickets once they are drawn.
+
 - `[Game]` **A quiz question with a picture keeps its field in view with the
   keyboard up.** Taking _Cash_ in _Au choix_ drew the field over the
   question, its subject pushed off the top; a flag, an outline, a figure or

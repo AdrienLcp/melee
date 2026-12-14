@@ -225,11 +225,17 @@ const laidOver = ({ box, copy }: { box: DOMRect; copy: HTMLElement }): void => {
 export const fadeOffAStillCopy = ({
   className,
   element,
+  into,
   isFramed = false,
   isHeldUntilReplaced = false
 }: {
   className: string
   element: HTMLElement
+  /**
+   * Where the copy is laid, for an element whose whole page is about to be
+   * swapped: a copy beside it would go with it. Defaults to its parent.
+   */
+  into?: HTMLElement
   /**
    * The copy stands in a frame of its own rather than beside `element`, for
    * an element whose parent is styled by what it holds
@@ -277,7 +283,9 @@ export const fadeOffAStillCopy = ({
   copy.style.height = `${box.height}px`
   copy.style.width = `${box.width}px`
 
-  holder.append(copy)
+  const layer = into ?? holder
+
+  layer.append(copy)
   laidOver({ box, copy })
   scrolledBack(copy)
 
@@ -317,5 +325,7 @@ export const fadeOffAStillCopy = ({
   // replaces `element` still sees it fade.
   const givenUp = window.setTimeout(fadeOnce, HELD_COPY_LIMIT_MS)
 
-  replaced.observe(holder, { childList: true })
+  // Laid elsewhere, the copy outlives a page swapped above `holder`, which
+  // its own children never see.
+  replaced.observe(layer, { childList: true, subtree: into !== undefined })
 }

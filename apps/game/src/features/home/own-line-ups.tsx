@@ -47,6 +47,9 @@ const TICKETS_SHOWN_FOLDED = 6
  */
 const FEWEST_TICKETS_FOLDED = 2
 
+/** Stand-ins while the app loads: ticket-sized, uneven so they read as names. */
+const HELD_BONE_WIDTHS = ['13rem', '10rem', '15rem'] as const
+
 const storedRecents = (): readonly RecentTable[] => {
   const stored = readStoredRecentTables()
 
@@ -139,7 +142,7 @@ const useFoldedHeightRemembered = ({
  * held open and empty: shown only when the script ahead of the first paint
  * finds line-ups stored, and as tall as the folded tickets were last drawn at
  * that width, so they land in it rather than pushing the page down when the
- * app arrives.
+ * app arrives. Bones breathe in it meanwhile, or the held row reads as empty.
  */
 export const OwnLineUps: React.FC = () => {
   const isPrerendering = useIsPrerendering()
@@ -148,7 +151,13 @@ export const OwnLineUps: React.FC = () => {
     return (
       <section aria-hidden='true' className='own-line-ups' data-held>
         <OwnLineUpsHeading isHeld />
-        <ol className='tickets' />
+        <ol className='tickets' data-served-skeleton>
+          {HELD_BONE_WIDTHS.map((width) => (
+            <li key={width}>
+              <span className='held-bone' style={{ '--bone-width': width }} />
+            </li>
+          ))}
+        </ol>
       </section>
     )
   }
