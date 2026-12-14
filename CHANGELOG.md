@@ -241,6 +241,10 @@ one part.
 
 ### Internal
 
+- **The deploy probe waits out a script answering 5xx** as it did a 404:
+  the edge answered one of the new build's scripts 500 for a moment and failed
+  a production deploy that was serving fine.
+
 - **The deploy probe waits out a script the edge does not serve yet.** A
   404 on the shell's script right after a deploy is asked again for up to
   thirty seconds: one failed a good production deploy and skipped its release.

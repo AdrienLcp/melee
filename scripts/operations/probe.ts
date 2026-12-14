@@ -23,7 +23,8 @@ const BUILD_POLL_INTERVAL_MS = 5000
 const BUILD_ATTEMPTS = 18
 /**
  * The edge can answer the new shell a few seconds before the scripts it
- * names: a 404 on one right after a deploy is waited out, never thirty seconds.
+ * names: a 404 or a 5xx on one right after a deploy is waited out, never
+ * thirty seconds.
  */
 const SCRIPT_ATTEMPTS = 6
 const REQUEST_TIMEOUT_MS = 10_000
@@ -131,7 +132,7 @@ const scriptPath =
 let script = await request(scriptPath, { method: 'HEAD' })
 for (
   let attempt = 1;
-  attempt < SCRIPT_ATTEMPTS && script.status === 404;
+  attempt < SCRIPT_ATTEMPTS && (script.status === 404 || script.status >= 500);
   attempt++
 ) {
   await wait(BUILD_POLL_INTERVAL_MS)
