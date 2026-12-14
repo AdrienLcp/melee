@@ -94,7 +94,13 @@ const strandPicksOf = ({
 }): Picks | string => {
   switch (strand) {
     case 'charts':
-      return translate('blindtest.source.chart')
+      // Mixed, the genres are the charts' own, as they always were.
+      return narrowsDecades(source)
+        ? translate('blindtest.source.chart')
+        : {
+            everything: translate('blindtest.source.chart'),
+            picks: genresOf({ genreIds: source.genres, translate })
+          }
     case 'decades':
       return {
         everything: translate('host.evening.detail.everyDecade'),
@@ -125,10 +131,16 @@ const genresBefore = ({
 }): string => {
   const genres = genresOf({ genreIds: source.genres, translate })
   const isNarrowed =
-    genres.length > 0 && (source.hasCharts || source.decades !== null)
+    genres.length > 0 &&
+    narrowsDecades(source) &&
+    (source.hasCharts || source.decades !== null)
 
   return isNarrowed ? `${listed(genres)}${SETTINGS_SEPARATOR}` : ''
 }
+
+/** Whether the genres narrow the decades: crossed, or with no charts to narrow. */
+const narrowsDecades = (source: CatalogueSource): boolean =>
+  source.crossesGenres || !source.hasCharts
 
 /** A list the host named, by what names it. */
 const namedListOf = ({
@@ -173,6 +185,10 @@ const sourcePickOf = ({
     return strand === 'charts'
       ? onePick({ everything: picks, picks: genres })
       : picks
+  }
+
+  if (strand === 'charts') {
+    return onePick(picks)
   }
 
   const pick = onePick(picks)

@@ -892,6 +892,17 @@ const PORTUGUESE = defineDictionary({
     name: 'Adivinha a música',
     oneHearing: 'Só se ouve uma vez',
     play: 'Jogar Adivinha a música',
+    mixing: {
+      crossed: 'Cruzados',
+      crossedHint: 'Só faixas de {genres} dos {decades}.',
+      crossedHintEvery: 'Só faixas de {genres}, de todas as décadas.',
+      label: 'Géneros e décadas',
+      mixed: 'Misturados',
+      mixedHint:
+        'Uma faixa de {genres} do momento, ou qualquer faixa dos {decades}.',
+      mixedHintEvery:
+        'Uma faixa de {genres} do momento, ou qualquer faixa de qualquer década.'
+    },
     reveal: {
       title: 'Era'
     },

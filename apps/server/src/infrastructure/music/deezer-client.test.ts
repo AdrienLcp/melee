@@ -220,6 +220,28 @@ describe('fetchTracksFor', () => {
     ])
   })
 
+  it('[genre-decades] plays the rock charting today or any eighties hit when the genres are mixed with the decades', async () => {
+    const requested = catalogueByPath({
+      '/chart/152/tracks': [namedTrack('a', 'Rock today')],
+      '/playlist/867825522/tracks': [namedTrack('b', 'Take On Me')]
+    })
+
+    await fetchTracksFor({
+      difficulty: 'easy',
+      source: catalogueOf({
+        crossesGenres: false,
+        decades: ['1980s'],
+        genres: [152],
+        hasCharts: true
+      })
+    })
+
+    expect(requested().toSorted()).toEqual([
+      '/chart/152/tracks?limit=100',
+      '/playlist/867825522/tracks?limit=200'
+    ])
+  })
+
   it('[genre-decades] skips a decade the genre holds no playlist for, and deals a French table its own rap beside the world’s', async () => {
     const requested = catalogueByPath({
       '/playlist/1724212365/tracks': [namedTrack('a', 'Gin and Juice')],

@@ -15,6 +15,8 @@ one part.
   and the decades a genre holds none of are struck through in the picker —
   jazz has none, reggae three. A French table's rap of a decade deals French
   rap beside the world's.
+  _Mélangés_, beside _Croisés_, keeps the old way: each round the rock
+  charting today or any eighties hit, and an evening saved before plays it.
 
 - `[Shared]` **_Difficile_ means something on the timeline**: a hard round
   deals events a child has not heard of, all five inside fifty years, where

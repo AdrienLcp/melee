@@ -204,6 +204,7 @@ const isSameSource = (left: TrackSource, right: TrackSource): boolean => {
         left.hasClassics === right.hasClassics &&
         left.hasFilmScores === right.hasFilmScores &&
         left.hasCharts === right.hasCharts &&
+        left.crossesGenres === right.crossesGenres &&
         holdsTheSame(left.genres, right.genres) &&
         holdsTheSameStrand({ left: left.decades, right: right.decades })
       )

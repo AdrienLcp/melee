@@ -927,6 +927,7 @@ const sharesOf = ({
   }
 
   const {
+    crossesGenres,
     decades,
     genres,
     hasCharts,
@@ -957,7 +958,14 @@ const sharesOf = ({
       : []),
     ...(decades === null
       ? []
-      : decadeShares({ decades, genres, homeCountry, isMixed })),
+      : decadeShares({
+          decades,
+          // Mixed, the genres are the charts' alone, and the decades deal
+          // every genre they hold.
+          genres: crossesGenres || !hasCharts ? genres : [],
+          homeCountry,
+          isMixed
+        })),
     ...(hasClassics
       ? [
           {

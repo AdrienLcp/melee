@@ -80,6 +80,24 @@ describe('lineUpEntryNames', () => {
     ).toEqual(['Blind test · Rock · 80s', 'Blind test · Rap and hip hop · 90s'])
   })
 
+  it('[line-up] names a mixed variant as it always was, the genres the charts’ own', () => {
+    expect(
+      lineUpEntryNames({
+        lineUp: [
+          blindtest(
+            catalogueOf({
+              crossesGenres: false,
+              genres: [152],
+              hasCharts: true
+            })
+          ),
+          blindtest(catalogueOf({ hasFilmScores: true }))
+        ],
+        translate
+      })
+    ).toEqual(['Blind test · Rock', 'Blind test · Film scores'])
+  })
+
   it('[line-up] names a variant on the children’s songs by them, with no level', () => {
     expect(
       lineUpEntryNames({

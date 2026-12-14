@@ -836,6 +836,17 @@ export const EN_DICTIONARY = defineDictionary({
     name: 'Blind test',
     oneHearing: 'One hearing only',
     play: 'Play Blind test',
+    mixing: {
+      crossed: 'Crossed',
+      crossedHint: 'Only {genres} tracks from the {decades}.',
+      crossedHintEvery: 'Only {genres} tracks, from every decade.',
+      label: 'Genres and decades',
+      mixed: 'Mixed',
+      mixedHint:
+        'A {genres} track from today’s charts, or any track from the {decades}.',
+      mixedHintEvery:
+        'A {genres} track from today’s charts, or any track from any decade.'
+    },
     reveal: {
       title: 'It was'
     },

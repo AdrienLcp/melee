@@ -806,6 +806,18 @@ export const FR_DICTIONARY = defineDictionary({
     name: 'Blind test',
     oneHearing: 'Une seule écoute',
     play: 'Jouer au Blind test',
+    mixing: {
+      crossed: 'Croisés',
+      crossedHint: 'Seulement les titres {genres} des {decades}.',
+      crossedHintEvery:
+        'Seulement les titres {genres}, de toutes les décennies.',
+      label: 'Genres et décennies',
+      mixed: 'Mélangés',
+      mixedHint:
+        'Un titre {genres} du moment, ou n’importe quel titre des {decades}.',
+      mixedHintEvery:
+        'Un titre {genres} du moment, ou n’importe quel titre de n’importe quelle décennie.'
+    },
     reveal: {
       title: 'C’était'
     },

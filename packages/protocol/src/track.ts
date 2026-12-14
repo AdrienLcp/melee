@@ -159,10 +159,10 @@ const decadesOfGenre = (genreId: number): readonly TrackDecade[] =>
  * opens on the first three, because a host who has not chosen yet has not
  * narrowed anything — and has not asked for nursery rhymes either.
  *
- * **The genres narrow the charts and the decades alike**: rock and the
- * eighties is the rock of the eighties, never the rock charting today beside
- * every hit of the eighties. Before 14 December 2026 the genres belonged to
- * the charts alone, and a table asking for eighties rock got either.
+ * **The genres narrow the charts and, crossed, the decades too**: rock and
+ * the eighties is the rock of the eighties. Mixed, it is the rock charting
+ * today beside every hit of the eighties, which is all it could be before
+ * 14 December 2026.
  *
  * At least one strand is in: a catalogue of nothing is not a choice a host can
  * make, and the picker refuses to untick the last.
@@ -170,6 +170,15 @@ const decadesOfGenre = (genreId: number): readonly TrackDecade[] =>
 const catalogueSourceSchema = z
   .object({
     /** `null` leaves the decades out; **empty is every decade** the genres hold. */
+    /**
+     * Whether the genres narrow the decades too — rock and the eighties as
+     * the rock of the eighties — or the charts alone, each round then the
+     * rock charting today or any eighties hit. Both are evenings a table
+     * asks for. Only the charts can be anything but crossed: with them out,
+     * the genres would narrow nothing at all. Defaulted crossed, and a source
+     * stored before it existed reads as mixed, the way it always played.
+     */
+    crossesGenres: z.boolean().default(true),
     decades: z.array(trackDecadeSchema).nullable(),
     /**
      * Deezer's genre ids, as it publishes them at `/genre`. **Empty is every
@@ -226,6 +235,7 @@ const catalogueSourceSchema = z
   )
 
 const NO_STRAND: CatalogueSource = {
+  crossesGenres: true,
   decades: null,
   genres: [],
   hasCharts: false,
@@ -269,10 +279,9 @@ export const playlistIdSchema = z.string().min(1).max(PLAYLIST_ID_MAX_LENGTH)
  * drew: a host's setup, a saved line-up and an exported file outlive a deploy,
  * and a blind test stored on `all` is the same evening on all three strands.
  *
- * A catalogue stored before the genres narrowed the decades (protocol 100)
- * held them as `charts`, `null` for no chart: read as the same genres, which
- * now narrow its decades too — what a host who ticked rock beside the eighties
- * was asking for.
+ * A catalogue stored before the genres could narrow the decades (protocol
+ * 100) held them as `charts`, `null` for no chart: read as the same genres,
+ * mixed, so a saved evening plays as it always did.
  */
 const asCatalogue = (stored: unknown): unknown => {
   if (typeof stored !== 'object' || stored === null || !('kind' in stored)) {
@@ -309,6 +318,7 @@ const asGenres = ({
   ...stored
 }: { charts: unknown } & object): object => ({
   ...stored,
+  crossesGenres: false,
   genres: Array.isArray(charts) ? charts : [],
   hasCharts: charts !== null
 })

@@ -19,7 +19,7 @@ import { SegmentedControl } from '@/presentation/components/segmented-control'
 import { TextField } from '@/presentation/components/text-field'
 import { ToggleGroup } from '@/presentation/components/toggle-group'
 import { useLastShown } from '@/presentation/components/use-last-shown'
-import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import {
   asGenreId,
   CATALOGUE_STRANDS,
@@ -78,7 +78,11 @@ export const sourceSummary = ({
 
   // The genres narrow the charts and the decades, so a catalogue narrowed to
   // them is never the whole of it: said first, then every strand.
-  if (genres.length > 0 && (source.hasCharts || source.decades !== null)) {
+  if (
+    genres.length > 0 &&
+    (source.crossesGenres || !source.hasCharts) &&
+    (source.hasCharts || source.decades !== null)
+  ) {
     return `${genres.join(', ')} · ${strands.map(labelOf).join(' + ')}`
   }
 
@@ -104,6 +108,7 @@ const EVERY_STRAND_A_ROOM_OPENS_ON = CATALOGUE_STRANDS.filter(
  * was typed, and unticking a strand keeps its picks for when it comes back.
  */
 type Draft = {
+  crossesGenres: boolean
   decades: TrackDecade[]
   genres: GenreId[]
   place: Place
@@ -121,6 +126,7 @@ const draftFromSource = (source: TrackSource): Draft => {
   const catalogue = source.kind === 'catalogue' ? source : EVERY_STRAND
 
   return {
+    crossesGenres: catalogue.crossesGenres,
     decades: catalogue.decades ?? [],
     genres: catalogue.genres.map(asGenreId).filter((id) => id !== undefined),
     place: source.kind,
@@ -132,6 +138,7 @@ const draftFromSource = (source: TrackSource): Draft => {
 
 /** `null` while the chosen place is still missing what it needs. */
 const sourceFromDraft = ({
+  crossesGenres,
   decades,
   genres,
   place,
@@ -144,6 +151,8 @@ const sourceFromDraft = ({
       return strands.length === 0
         ? null
         : {
+            // With the charts out, the genres narrow the decades or nothing.
+            crossesGenres: crossesGenres || !strands.includes('charts'),
             decades: strands.includes('decades') ? decades : null,
             genres,
             hasCharts: strands.includes('charts'),
@@ -161,6 +170,65 @@ const sourceFromDraft = ({
         ? null
         : { kind: 'search', query: query.trim() }
   }
+}
+
+/**
+ * A label read inside a sentence: *rock*, not *Rock*, but *R&B* as it is
+ * spelled, since a label with no lower-case letter after its first is a name.
+ */
+const inSentence = ({
+  label,
+  locale
+}: {
+  label: string
+  locale: string
+}): string =>
+  /^.\p{Ll}/u.test(label)
+    ? label.charAt(0).toLocaleLowerCase(locale) + label.slice(1)
+    : label
+
+/**
+ * What the two ways of reading the genres beside the decades deal, said with
+ * the host's own picks: *only rock tracks from the 80s*, or *a rock track from
+ * today's charts, or any track from the 80s*.
+ */
+const mixingHintOf = ({
+  crossesGenres,
+  decades,
+  genres,
+  locale,
+  translate
+}: {
+  crossesGenres: boolean
+  decades: readonly TrackDecade[]
+  genres: readonly GenreId[]
+  locale: string
+  translate: Translate
+}): string => {
+  const either = new Intl.ListFormat(locale, { type: 'disjunction' })
+  const named = {
+    decades: either.format(
+      decades.map((decade) =>
+        inSentence({ label: translate(decadeLabelKey(decade)), locale })
+      )
+    ),
+    genres: either.format(
+      genres.map((genreId) =>
+        inSentence({ label: translate(genreLabelKey(genreId)), locale })
+      )
+    )
+  }
+  const isEveryDecade = decades.length === 0
+
+  if (crossesGenres) {
+    return isEveryDecade
+      ? translate('blindtest.mixing.crossedHintEvery', named)
+      : translate('blindtest.mixing.crossedHint', named)
+  }
+
+  return isEveryDecade
+    ? translate('blindtest.mixing.mixedHintEvery', named)
+    : translate('blindtest.mixing.mixedHint', named)
 }
 
 type PlaylistPickerProps = {
@@ -200,7 +268,19 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
   const drawsCharts = isCatalogue && draft.strands.includes('charts')
   const drawsDecades = isCatalogue && draft.strands.includes('decades')
   const drawsGenres = drawsCharts || drawsDecades
-  const heldDecades = decadesOfGenres(draft.genres)
+  const offersMixing = drawsCharts && drawsDecades && draft.genres.length > 0
+  const crossesGenres = draft.crossesGenres || !drawsCharts
+  const heldDecades = crossesGenres
+    ? decadesOfGenres(draft.genres)
+    : trackDecades
+  const { locale } = useI18n()
+  const mixingHint = mixingHintOf({
+    crossesGenres: draft.crossesGenres,
+    decades: draft.decades,
+    genres: draft.genres,
+    locale,
+    translate
+  })
   const drawsFilmScores = isCatalogue && draft.strands.includes('filmScores')
   const drawsChildrenSongs =
     isCatalogue && draft.strands.includes('childrenSongs')
@@ -318,7 +398,9 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
                     const genres = ticked
                       .map(asGenreId)
                       .filter((id) => id !== undefined)
-                    const held = decadesOfGenres(genres)
+                    const held = crossesGenres
+                      ? decadesOfGenres(genres)
+                      : trackDecades
 
                     // A decade the new genres hold no playlist of is let go
                     // of, rather than kept and dealt nothing.
@@ -367,6 +449,47 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
                   ticked: draft.decades
                 })}
               />
+            </div>
+          </div>
+
+          <div
+            className='fold'
+            data-open={offersMixing || undefined}
+            inert={!offersMixing}
+          >
+            <div className='mixing'>
+              <SegmentedControl
+                label={translate('blindtest.mixing.label')}
+                onChange={(value) => {
+                  const crosses = value === 'crossed'
+                  const held = decadesOfGenres(draft.genres)
+
+                  // Crossed, a decade the genres hold no playlist of goes,
+                  // as it does when a genre is pressed.
+                  choose({
+                    crossesGenres: crosses,
+                    decades: crosses
+                      ? draft.decades.filter((decade) => held.includes(decade))
+                      : draft.decades
+                  })
+                }}
+                options={[
+                  {
+                    label: translate('blindtest.mixing.crossed'),
+                    value: 'crossed'
+                  },
+                  {
+                    label: translate('blindtest.mixing.mixed'),
+                    value: 'mixed'
+                  }
+                ]}
+                value={draft.crossesGenres ? 'crossed' : 'mixed'}
+              />
+              {/* Keyed on what it says, so each new reading swaps in
+                  rather than cutting to the next. */}
+              <p className='hint' key={mixingHint}>
+                {mixingHint}
+              </p>
             </div>
           </div>
 
