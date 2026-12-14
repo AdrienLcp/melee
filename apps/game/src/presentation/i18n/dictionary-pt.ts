@@ -1138,6 +1138,12 @@ const PORTUGUESE = defineDictionary({
   },
   compose: {
     addGame: 'Adicionar um jogo',
+    count: defineTranslation('{games:plural} · {rounds:plural}', {
+      plural: {
+        games: { one: '{?} jogo', other: '{?} jogos', zero: '{?} jogos' },
+        rounds: { one: '{?} ronda', other: '{?} rondas', zero: '{?} rondas' }
+      }
+    }),
     entry: {
       drag: 'Mover {name}',
       duplicate: 'Duplicar {name}',

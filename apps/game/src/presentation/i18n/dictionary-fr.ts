@@ -1030,6 +1030,12 @@ export const FR_DICTIONARY = defineDictionary({
   },
   compose: {
     addGame: 'Ajouter un jeu',
+    count: defineTranslation('{games:plural} · {rounds:plural}', {
+      plural: {
+        games: { one: '{?} jeu', other: '{?} jeux' },
+        rounds: { one: '{?} manche', other: '{?} manches' }
+      }
+    }),
     entry: {
       drag: 'Déplacer {name}',
       duplicate: 'Dupliquer {name}',

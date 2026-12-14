@@ -1,6 +1,8 @@
+import { useMediaQuery } from '@adrienlcp/browser/react'
 import type React from 'react'
 import { useRef, useState } from 'react'
 import {
+  Button as AriaButton,
   DropIndicator,
   FileTrigger,
   GridList,
@@ -8,6 +10,7 @@ import {
   TextField,
   useDragAndDrop
 } from 'react-aria-components'
+import { flushSync } from 'react-dom'
 
 import { MAX_PLAYERS_PER_ROOM } from '@melee/protocol/room'
 
@@ -29,7 +32,7 @@ import { TeamsSetup } from '@/features/host/teams-setup'
 import { useHostImport } from '@/features/host/use-host-import'
 import { useSavedEvenings } from '@/features/host/use-saved-evenings'
 import { useSetupSummaries } from '@/features/host/use-settings-summary'
-import { saveTextFile } from '@/infrastructure/browser'
+import { moveLayout, saveTextFile } from '@/infrastructure/browser'
 import {
   newTablePathForEvening,
   usePageNavigation
@@ -41,10 +44,12 @@ import {
   ArrowIcon,
   CheckIcon,
   ExportIcon,
+  GameIcon,
   ImportIcon,
   PlusIcon,
   RenameIcon,
-  SavedIcon
+  SavedIcon,
+  TableIcon
 } from '@/presentation/components/icons'
 import { Main } from '@/presentation/components/main'
 import { SegmentedControl } from '@/presentation/components/segmented-control'
@@ -54,9 +59,14 @@ import { useRowsTravel } from '@/presentation/components/use-rows-travel'
 import { DocumentTitle } from '@/presentation/head/document-title'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useLineUpEntrySummaries } from '@/presentation/i18n/line-up-entry-names'
+import { answerModeLabelKey } from '@/presentation/i18n/translation'
+import {
+  BROAD_SCREEN_QUERY,
+  WIDE_SCREEN_QUERY
+} from '@/presentation/styles/wide-screen'
 import { useOfferedReadyMadeLineUps } from '@/presentation/use-offered-ready-made-line-ups'
 
-import { ComposedCard } from './composed-card'
+import { ComposedCard, ComposedCardSettings } from './composed-card'
 import { ShelfSheet } from './shelf-sheet'
 import { useComposition } from './use-composition'
 
@@ -64,6 +74,9 @@ import './compose-evening-page.sass'
 
 /** How long the ticket takes to tear away before the table opens. */
 const TEAR_MS = 420
+
+/** What the middle column shows when the table's settings are chosen there rather than a card. */
+const TABLE_ID = 'table'
 
 /** Each value with a key that tells it from its repeats: which of them it is. */
 const keyedRepeats = <T extends string | number>(values: readonly T[]) =>
@@ -130,6 +143,11 @@ const Start: React.FC<StartProps> = ({ evening, lid, name, onPress }) => (
  * An empty ticket starts from an evening already made — the host's own, which
  * keeps its name, or one the app ships, which becomes the host's own — or from
  * a first game added.
+ *
+ * Past the phone's width the ticket is the whole page, in columns: the cards
+ * down one side, the chosen card's settings in the middle — or the table's,
+ * chosen on a row of their own above the cards — and, on a broad screen, the
+ * table's settings always open down the other side.
  */
 export const ComposeEveningPage: React.FC = () => {
   const translate = useTranslate()
@@ -154,6 +172,32 @@ export const ComposeEveningPage: React.FC = () => {
   const summaries = useLineUpEntrySummaries(lineUp)
   const summary = useSetupSummaries(settings)
   const isRepeated = repeatsTheOrder(settings)
+  const isWide = useMediaQuery(WIDE_SCREEN_QUERY)
+  const isBroad = useMediaQuery(BROAD_SCREEN_QUERY)
+  // Beside the list, something is always shown: the card chosen, the table's
+  // settings where they have no column of their own, or else the first card.
+  const shownId = !isWide
+    ? null
+    : openId === TABLE_ID && !isBroad
+      ? TABLE_ID
+      : ((cards.find((card) => card.id === openId) ?? cards[0])?.id ?? null)
+  const shownCard = cards.find((card) => card.id === shownId)
+  const shownEntrySettings =
+    shownCard === undefined ? null : composition.entrySettingsAt(shownCard.at)
+  const shownGameSettings = shownEntrySettings?.game ?? null
+  const shownGame =
+    shownGameSettings === null ? null : cardOf(shownGameSettings.kind)
+
+  // Beside the list, what the middle column shows crossfades to the next.
+  const showInTheMiddle = (update: () => void) => {
+    if (isWide) {
+      moveLayout(() => {
+        flushSync(update)
+      })
+    } else {
+      update()
+    }
+  }
 
   const remember = useRowsTravel({ list, order, pace: 'reorder' })
   const move = (id: string, to: number) => {
@@ -232,6 +276,165 @@ export const ComposeEveningPage: React.FC = () => {
       : cards.map((card) => card.at)
   ).filter((row) => row !== null)
 
+  const tableSummary = [
+    summary.table,
+    translate(
+      settings.drawsEveryRound
+        ? 'host.evening.order.random'
+        : isRepeated
+          ? 'host.evening.pastThePlan.repeat'
+          : 'host.evening.pastThePlan.draw'
+    )
+  ].join(' · ')
+
+  const starts = (
+    <div
+      className='starts'
+      data-open={cards.length === 0 || undefined}
+      inert={cards.length > 0}
+    >
+      <div>
+        <h2 className='starts-title'>{translate('compose.startFrom')}</h2>
+        <div className='start-grid'>
+          {savedEvenings.evenings.map((evening) => (
+            <Start
+              evening={evening}
+              key={evening.name}
+              lid={null}
+              name={evening.name}
+              onPress={() => {
+                showInTheMiddle(() => {
+                  composition.load({
+                    evening,
+                    isSaved: true,
+                    name: evening.name
+                  })
+                })
+              }}
+            />
+          ))}
+          {readyMade.map((lineUp) => {
+            const name = translate(`readyMade.lineUps.${lineUp.id}.name`)
+            const evening = savedEveningOfReadyMade({ lineUp, name })
+
+            return (
+              <Start
+                evening={evening}
+                key={lineUp.id}
+                lid={lineUp.id}
+                name={name}
+                onPress={() => {
+                  showInTheMiddle(() => {
+                    composition.load({
+                      evening,
+                      isSaved: false,
+                      name: translate('compose.templateName', { name })
+                    })
+                  })
+                }}
+              />
+            )
+          })}
+          <FileTrigger
+            acceptedFileTypes={['application/json', '.json']}
+            onSelect={(files) => {
+              const file = files?.[0]
+
+              if (file !== undefined) {
+                void importFile(file)
+              }
+            }}
+          >
+            <Button
+              className='start start-file'
+              icon={<ImportIcon />}
+              variant='outlined'
+            >
+              {translate('host.saved.import')}
+            </Button>
+          </FileTrigger>
+        </div>
+        <p className='import-refused' role='status'>
+          {isImportRefused && translate('host.saved.importRefused')}
+        </p>
+        <p className='or'>{translate('compose.or')}</p>
+      </div>
+    </div>
+  )
+
+  const tableFields = (
+    <div className='table-fields'>
+      <TeamsSetup
+        hasPhones={false}
+        isDisabled={false}
+        onChange={composition.setTable}
+        preferences={composition.preferences}
+        seatCount={MAX_PLAYERS_PER_ROOM}
+        settings={settings}
+      />
+      <BoardSetup
+        isDisabled={false}
+        onChange={composition.setTable}
+        settings={settings}
+      />
+      <SegmentedControl
+        className='order-choice'
+        label={translate('host.evening.order.label')}
+        onChange={(value) => {
+          composition.setTable({
+            ...settings,
+            drawsEveryRound: value === 'random'
+          })
+        }}
+        options={[
+          {
+            label: translate('host.evening.order.balanced'),
+            value: 'balanced'
+          },
+          {
+            label: translate('host.evening.order.random'),
+            value: 'random'
+          }
+        ]}
+        value={settings.drawsEveryRound ? 'random' : 'balanced'}
+      />
+      <SegmentedControl
+        isDisabled={
+          cards.length > 1 &&
+          !canRepeatTheOrder({
+            deals: orderDealsOf(settings),
+            lineUp: settings.lineUp
+          })
+        }
+        label={translate('host.evening.pastThePlan.label')}
+        onChange={(value) => {
+          composition.setTable({
+            ...settings,
+            repeatsRunningOrder: value === 'repeat'
+          })
+        }}
+        options={[
+          {
+            label: translate('host.evening.pastThePlan.repeat'),
+            value: 'repeat'
+          },
+          {
+            label: translate('host.evening.pastThePlan.draw'),
+            value: 'draw'
+          }
+        ]}
+        value={settings.repeatsRunningOrder ? 'repeat' : 'draw'}
+      />
+      <Switch
+        isSelected={settings.paysForSpeed}
+        label={translate('host.speedBonus.label')}
+        onChange={(paysForSpeed) => {
+          composition.setTable({ ...settings, paysForSpeed })
+        }}
+      />
+    </div>
+  )
+
   return (
     <Main className='compose-evening-page'>
       <DocumentTitle>{translate('compose.lid.name')}</DocumentTitle>
@@ -274,83 +477,30 @@ export const ComposeEveningPage: React.FC = () => {
           </header>
 
           <section className='body'>
-            <div
-              className='starts'
-              data-open={cards.length === 0 || undefined}
-              inert={cards.length > 0}
-            >
-              <div>
-                <h2 className='starts-title'>
-                  {translate('compose.startFrom')}
-                </h2>
-                <div className='start-grid'>
-                  {savedEvenings.evenings.map((evening) => (
-                    <Start
-                      evening={evening}
-                      key={evening.name}
-                      lid={null}
-                      name={evening.name}
-                      onPress={() => {
-                        composition.load({
-                          evening,
-                          isSaved: true,
-                          name: evening.name
-                        })
-                      }}
-                    />
-                  ))}
-                  {readyMade.map((lineUp) => {
-                    const name = translate(
-                      `readyMade.lineUps.${lineUp.id}.name`
-                    )
-                    const evening = savedEveningOfReadyMade({ lineUp, name })
+            {!isWide && starts}
 
-                    return (
-                      <Start
-                        evening={evening}
-                        key={lineUp.id}
-                        lid={lineUp.id}
-                        name={name}
-                        onPress={() => {
-                          composition.load({
-                            evening,
-                            isSaved: false,
-                            name: translate('compose.templateName', { name })
-                          })
-                        }}
-                      />
-                    )
-                  })}
-                  <FileTrigger
-                    acceptedFileTypes={['application/json', '.json']}
-                    onSelect={(files) => {
-                      const file = files?.[0]
-
-                      if (file !== undefined) {
-                        void importFile(file)
-                      }
-                    }}
-                  >
-                    <Button
-                      className='start start-file'
-                      icon={<ImportIcon />}
-                      variant='outlined'
-                    >
-                      {translate('host.saved.import')}
-                    </Button>
-                  </FileTrigger>
-                </div>
-                <p className='import-refused' role='status'>
-                  {isImportRefused && translate('host.saved.importRefused')}
-                </p>
-                <p className='or'>{translate('compose.or')}</p>
-              </div>
-            </div>
+            {isWide && !isBroad && (
+              <AriaButton
+                aria-current={shownId === TABLE_ID ? 'true' : undefined}
+                className='table-row'
+                onPress={() => {
+                  showInTheMiddle(() => {
+                    setOpenId(TABLE_ID)
+                  })
+                }}
+              >
+                <TableIcon />
+                <span className='table-row-name'>
+                  {translate('compose.table')}
+                </span>
+                <span className='table-row-summary'>{tableSummary}</span>
+              </AriaButton>
+            )}
 
             <GridList
               aria-label={translate('compose.order')}
               className='cards'
-              dependencies={[settings, openId]}
+              dependencies={[settings, openId, shownId]}
               dragAndDropHooks={dragAndDropHooks}
               items={cards}
               ref={list}
@@ -362,13 +512,16 @@ export const ComposeEveningPage: React.FC = () => {
                   <ComposedCard
                     card={card}
                     entrySettings={composition.entrySettingsAt(card.at)}
-                    isOpen={openId === card.id}
+                    isFolding={!isWide}
+                    isOpen={isWide ? shownId === card.id : openId === card.id}
                     name={summaries[index]?.nameAlone ?? ''}
                     onDuplicate={() => {
                       composition.duplicate(card.id)
                     }}
                     onOpenChange={(isOpen) => {
-                      setOpenId(isOpen ? card.id : null)
+                      showInTheMiddle(() => {
+                        setOpenId(isOpen ? card.id : null)
+                      })
                     }}
                     onRemove={() => {
                       composition.remove(card.id)
@@ -395,94 +548,96 @@ export const ComposeEveningPage: React.FC = () => {
               {translate('compose.addGame')}
             </Button>
 
-            <Disclosure
-              className='table-part'
-              label={translate('compose.table')}
-              summary={[
-                summary.table,
-                translate(
-                  settings.drawsEveryRound
-                    ? 'host.evening.order.random'
-                    : isRepeated
-                      ? 'host.evening.pastThePlan.repeat'
-                      : 'host.evening.pastThePlan.draw'
-                )
-              ].join(' · ')}
-            >
-              <div className='table-fields'>
-                <TeamsSetup
-                  hasPhones={false}
-                  isDisabled={false}
-                  onChange={composition.setTable}
-                  preferences={composition.preferences}
-                  seatCount={MAX_PLAYERS_PER_ROOM}
-                  settings={settings}
-                />
-                <BoardSetup
-                  isDisabled={false}
-                  onChange={composition.setTable}
-                  settings={settings}
-                />
-                <SegmentedControl
-                  className='order-choice'
-                  label={translate('host.evening.order.label')}
-                  onChange={(value) => {
-                    composition.setTable({
-                      ...settings,
-                      drawsEveryRound: value === 'random'
-                    })
-                  }}
-                  options={[
-                    {
-                      label: translate('host.evening.order.balanced'),
-                      value: 'balanced'
-                    },
-                    {
-                      label: translate('host.evening.order.random'),
-                      value: 'random'
-                    }
-                  ]}
-                  value={settings.drawsEveryRound ? 'random' : 'balanced'}
-                />
-                <SegmentedControl
-                  isDisabled={
-                    cards.length > 1 &&
-                    !canRepeatTheOrder({
-                      deals: orderDealsOf(settings),
-                      lineUp: settings.lineUp
-                    })
-                  }
-                  label={translate('host.evening.pastThePlan.label')}
-                  onChange={(value) => {
-                    composition.setTable({
-                      ...settings,
-                      repeatsRunningOrder: value === 'repeat'
-                    })
-                  }}
-                  options={[
-                    {
-                      label: translate('host.evening.pastThePlan.repeat'),
-                      value: 'repeat'
-                    },
-                    {
-                      label: translate('host.evening.pastThePlan.draw'),
-                      value: 'draw'
-                    }
-                  ]}
-                  value={settings.repeatsRunningOrder ? 'repeat' : 'draw'}
-                />
-                <Switch
-                  isSelected={settings.paysForSpeed}
-                  label={translate('host.speedBonus.label')}
-                  onChange={(paysForSpeed) => {
-                    composition.setTable({ ...settings, paysForSpeed })
-                  }}
-                />
-              </div>
-            </Disclosure>
+            {!isWide && (
+              <Disclosure
+                className='table-part'
+                label={translate('compose.table')}
+                summary={tableSummary}
+              >
+                {tableFields}
+              </Disclosure>
+            )}
           </section>
 
+          {isWide && (
+            <section
+              aria-label={
+                shownId === TABLE_ID
+                  ? translate('compose.table')
+                  : shownCard === undefined
+                    ? translate('compose.startFrom')
+                    : (summaries[cards.indexOf(shownCard)]?.nameAlone ?? '')
+              }
+              className='middle'
+            >
+              {shownId === TABLE_ID ? (
+                <>
+                  <h2 className='middle-head'>
+                    <span className='middle-glyph'>
+                      <TableIcon />
+                    </span>
+                    <span className='middle-name'>
+                      {translate('compose.table')}
+                    </span>
+                  </h2>
+                  {tableFields}
+                </>
+              ) : shownCard === undefined ||
+                shownEntrySettings === null ||
+                shownGame === null ? (
+                starts
+              ) : (
+                <>
+                  <h2
+                    className='middle-head'
+                    style={{
+                      '--spine': `var(--spine-${shownGame})`,
+                      '--spine-ink': `var(--on-spine-${shownGame})`
+                    }}
+                  >
+                    <span className='middle-glyph'>
+                      <GameIcon game={shownGame} />
+                    </span>
+                    <span className='middle-name'>
+                      {summaries[cards.indexOf(shownCard)]?.nameAlone ?? ''}
+                    </span>
+                    <span className='middle-mode'>
+                      {translate(
+                        answerModeLabelKey(shownEntrySettings.mode.kind)
+                      )}
+                    </span>
+                  </h2>
+                  <ComposedCardSettings
+                    entrySettings={shownEntrySettings}
+                    onSettingsChange={(changed) => {
+                      composition.setEntry({ at: shownCard.at, changed })
+                    }}
+                    onSourceChange={(source) => {
+                      composition.setSource({ at: shownCard.at, source })
+                    }}
+                  />
+                </>
+              )}
+            </section>
+          )}
+
+          {isBroad && (
+            <section aria-label={translate('compose.table')} className='side'>
+              <h2 className='side-head'>
+                <TableIcon />
+                {translate('compose.table')}
+              </h2>
+              {tableFields}
+            </section>
+          )}
+
           <footer className='foot'>
+            <p className='count' data-empty={cards.length === 0 || undefined}>
+              {translate('compose.count', {
+                games: cards.length,
+                rounds: rows.length
+              })}
+            </p>
             <Button
               aria-label={translate('host.saved.export')}
               className='export'

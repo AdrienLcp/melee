@@ -30,6 +30,14 @@
     &[data-open]
       box-shadow: inset 0 0 0 var(--stroke-bold) var(--card-rule), var(--shadow-lifted)
 
+    // Laid out beside its settings, nothing unfolds: the chevron goes, its
+    // room to the name, and a ring of ink says which card the middle shows.
+    &[data-beside] .card-toggle > svg:last-child
+      display: none
+
+    &[data-shown]
+      box-shadow: inset 0 0 0 var(--stroke-bold) var(--card-rule), 0 0 0 var(--stroke-bold) var(--card), 0 0 0 calc(2 * var(--stroke-bold)) var(--card-ink)
+
     &[data-lifted],
     &[data-dragging]
       box-shadow: var(--shadow-lifted)

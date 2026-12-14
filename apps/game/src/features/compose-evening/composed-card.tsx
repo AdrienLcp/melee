@@ -33,6 +33,12 @@ type ComposedCardProps = {
   card: Card
   /** The settings the card's entry is set on, as the lobby's page of the entry reads them. */
   entrySettings: RoomSettings
+  /**
+   * Whether its settings fold open under it, as on a phone. Otherwise a press
+   * selects it, and the page shows its settings beside the list.
+   */
+  isFolding: boolean
+  /** Open under it while folding, selected otherwise. */
   isOpen: boolean
   /** What the card is called: its game, and what sets it apart from another of the same game. */
   name: string
@@ -44,14 +50,47 @@ type ComposedCardProps = {
   onSourceChange: (source: TrackSource) => void
 }
 
+type ComposedCardSettingsProps = Pick<
+  ComposedCardProps,
+  'entrySettings' | 'onSettingsChange' | 'onSourceChange'
+>
+
+/** One entry's own settings — the lobby's, fed the same way. */
+export const ComposedCardSettings: React.FC<ComposedCardSettingsProps> = ({
+  entrySettings,
+  onSettingsChange,
+  onSourceChange
+}) => {
+  const entry = entrySettings.game
+
+  return entry === null ? null : (
+    <div className='card-settings'>
+      {entry.kind === 'blindtest' && (
+        <PlaylistPicker onSourceChange={onSourceChange} settings={entry} />
+      )}
+      <SettingsPanel
+        isLive
+        isRoundInPlay={false}
+        isSeated={false}
+        isSheetOnStage
+        onChange={onSettingsChange}
+        onPrepareSlateKey={() => undefined}
+        preparedSlateKeys={[]}
+        settings={entrySettings}
+      />
+    </div>
+  )
+}
+
 /**
  * One line-up entry on the ticket: its grip, its game, a copy of it and its
- * removal, and folded under it the entry's own settings — the lobby's, fed
- * the same way.
+ * removal, and its own settings — folded under it on a phone, beside the list
+ * on a wider screen, where pressing it selects it.
  */
 export const ComposedCard: React.FC<ComposedCardProps> = ({
   card,
   entrySettings,
+  isFolding,
   isOpen,
   name,
   onDuplicate,
@@ -90,7 +129,9 @@ export const ComposedCard: React.FC<ComposedCardProps> = ({
     <GridListItem
       className='composed-card'
       data-leaving={isLeaving || undefined}
-      data-open={isOpen || undefined}
+      data-open={(isFolding && isOpen) || undefined}
+      data-beside={!isFolding || undefined}
+      data-shown={(!isFolding && isOpen) || undefined}
       id={card.id}
       style={{
         '--spine': `var(--spine-${game})`,
@@ -107,10 +148,11 @@ export const ComposedCard: React.FC<ComposedCardProps> = ({
           <GripIcon />
         </AriaButton>
         <AriaButton
-          aria-expanded={isOpen}
+          aria-current={!isFolding && isOpen ? 'true' : undefined}
+          aria-expanded={isFolding ? isOpen : undefined}
           className='card-toggle'
           onPress={() => {
-            onOpenChange(!isOpen)
+            onOpenChange(!isFolding || !isOpen)
           }}
         >
           <GameIcon game={game} />
@@ -141,34 +183,23 @@ export const ComposedCard: React.FC<ComposedCardProps> = ({
           </LabelTip>
         </span>
       </div>
-      <Disclosure
-        className='card-fold'
-        isExpanded={isOpen}
-        onExpandedChange={onOpenChange}
-      >
-        <DisclosurePanel className='card-body'>
-          <div className='card-body-content'>
-            <div className='card-settings'>
-              {entry.kind === 'blindtest' && (
-                <PlaylistPicker
-                  onSourceChange={onSourceChange}
-                  settings={entry}
-                />
-              )}
-              <SettingsPanel
-                isLive
-                isRoundInPlay={false}
-                isSeated={false}
-                isSheetOnStage
-                onChange={onSettingsChange}
-                onPrepareSlateKey={() => undefined}
-                preparedSlateKeys={[]}
-                settings={entrySettings}
+      {isFolding && (
+        <Disclosure
+          className='card-fold'
+          isExpanded={isOpen}
+          onExpandedChange={onOpenChange}
+        >
+          <DisclosurePanel className='card-body'>
+            <div className='card-body-content'>
+              <ComposedCardSettings
+                entrySettings={entrySettings}
+                onSettingsChange={onSettingsChange}
+                onSourceChange={onSourceChange}
               />
             </div>
-          </div>
-        </DisclosurePanel>
-      </Disclosure>
+          </DisclosurePanel>
+        </Disclosure>
+      )}
     </GridListItem>
   )
 }

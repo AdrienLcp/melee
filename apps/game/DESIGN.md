@@ -832,6 +832,38 @@ the stage, so a folded panel or another tab never hides what the room waits on.
   Room say the changes apply from the next round; the seat waits for the
   round to end, since taking it reopens the socket.
 
+### The composer (`ComposeEveningPage`, `/host/compose`)
+
+An evening composed before any table exists, on one paper ticket. On a phone
+it is that ticket and nothing else: the cards in a column, each folding its
+own settings open under it, the table's settings folded under the cards, the
+foot's three presses under a centred count of games and rounds.
+
+Past `$wide-screen` the ticket is the page (asked 2026-12-14: the 56rem
+ticket left half a 1920 screen empty and opened every card as an accordion
+that pushed the list). No board around it, no spine band down its edge, no
+paper edge: the list already shows every game's colour.
+
+- **Columns**, separated by the ticket's dashed perforation: the name and the
+  cards down the start (22–28rem), the chosen card's settings in the middle,
+  each scrolling on its own, the foot across the bottom. The middle's content
+  is held to 72rem so a strip is still read along on an ultrawide, and it only
+  ever scrolls down: its one grid column is `minmax(0, 1fr)`, since an auto
+  column grew to the 72rem measure and scrolled the panel sideways.
+- **A card is chosen, never unfolded**: a press shows it in the middle, a
+  ring of ink round the card says which, and the chevron goes. Something is
+  always shown — the card chosen, else the first; with no card, the evenings
+  to start from, without the _or_ leading back to the add press beside.
+- **The table's settings**: past `layout.broad` (100rem) a third column down
+  the end, on `--card-well`, always open. Under it, a row of its own above the
+  cards, with the summary the phone's fold shows, chosen like a card.
+- **The change in the middle** is a layout move with only the middle named
+  (`compose-middle`): the one going fades on `fast`, the one coming rises on
+  `base`. The ticket's own `compose` name is dropped for it and the page's old
+  picture hidden — a picture over the whole page hid the corner's menu for
+  the move's length, and the old picture lifting off showed the ring on the
+  card left.
+
 ### Measured traps
 
 - On the podium (a wall connected) the round on now is a paper card read at

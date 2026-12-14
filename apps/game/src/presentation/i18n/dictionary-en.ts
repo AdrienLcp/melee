@@ -1065,6 +1065,12 @@ export const EN_DICTIONARY = defineDictionary({
   },
   compose: {
     addGame: 'Add a game',
+    count: defineTranslation('{games:plural} · {rounds:plural}', {
+      plural: {
+        games: { one: '{?} game', other: '{?} games' },
+        rounds: { one: '{?} round', other: '{?} rounds' }
+      }
+    }),
     entry: {
       drag: 'Move {name}',
       duplicate: 'Duplicate {name}',

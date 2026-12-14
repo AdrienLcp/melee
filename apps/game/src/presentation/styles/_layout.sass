@@ -58,6 +58,16 @@ $podium-screen: 64rem
   @media (width < $podium-screen)
     @content
 
+/// Where the composer keeps the table's settings open in a third column beside
+/// a game's: a 1600px screen, whose middle column still holds a blind test's
+/// five-press strip on one line between two 24rem sides.
+$broad-screen: 100rem
+
+/// Wide enough for the composer's three columns.
+@mixin broad
+  @media (width >= $broad-screen)
+    @content
+
 /// Under `$rem` of screen shown, which a keyboard coming up can take a screen
 /// to. A media query alone reads the layout viewport, which an engine laying
 /// its keyboard over the page leaves whole, so the shown height

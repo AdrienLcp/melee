@@ -9,3 +9,6 @@ export const DESK_SCREEN_QUERY = '(width >= 80rem)'
 
 /** `layout.podium` for a script: where a console beside a wall lays its three zones out side by side. */
 export const PODIUM_SCREEN_QUERY = '(width >= 64rem)'
+
+/** `layout.broad` for a script: where the composer lays the table's settings open beside a game's. */
+export const BROAD_SCREEN_QUERY = '(width >= 100rem)'

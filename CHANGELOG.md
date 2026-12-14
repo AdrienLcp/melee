@@ -8,6 +8,12 @@ one part.
 
 ### Features
 
+- `[Game]` **Composing an evening on a computer takes the whole screen**:
+  the games down one side, the chosen game's settings in the middle, and on
+  a wide screen the table's settings always open down the other side. A
+  phone keeps the ticket it had. On every screen the foot counts the games
+  and rounds planned.
+
 - `[Shared]` **_Au choix_ comes to Atlas when the map shows a place to
   name**: each seat takes two names, four, or types it in one go, and a right
   answer pays 40, 60 or 100, as in the quiz.

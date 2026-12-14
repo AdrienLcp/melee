@@ -2,6 +2,7 @@
 
 @use '../../presentation/styles/fold'
 @use '../../presentation/styles/focus'
+@use '../../presentation/styles/layout'
 @use '../../presentation/styles/piece'
 @use '../../presentation/styles/typography'
 
@@ -245,12 +246,219 @@
       justify-content: flex-end
       padding: var(--space-s) var(--space-l)
 
-      .export
-        margin-inline-end: auto
+      .count
+        @include typography.caption-strong
+
+        color: var(--card-muted)
+        font-variant-numeric: tabular-nums
+        margin: 0 auto 0 0
+        transition: opacity var(--transition-base, 0s) var(--ease-out)
+
+        &[data-empty]
+          opacity: 0
 
       .save[data-saved] .control-icon
         animation: compose-saved-pop var(--transition-slow, 0s) var(--ease-land)
         color: var(--good)
+
+  // Past the phone's width the ticket is the page: its cards down the start,
+  // the chosen card's settings in the middle, and on a broad screen the
+  // table's down the end, each column scrolling on its own.
+  @include layout.wide
+    .compose-evening-page
+      padding: 0
+      place-items: stretch
+
+      .ticket
+        animation-name: compose-sheet-in
+        border-radius: 0
+        box-shadow: none
+        grid-template-columns: minmax(0, 1fr)
+        height: 100dvh
+        width: 100%
+
+      .edge
+        display: none
+
+      .ticket-sheet
+        grid-template-areas: 'head middle' 'body middle' 'foot foot'
+        grid-template-columns: minmax(22rem, 28rem) minmax(0, 1fr)
+
+      .head,
+      .body
+        border-inline-end: var(--stroke-bold) dashed var(--card-rule)
+
+      .head
+        border-bottom: 0
+        grid-area: head
+        padding: var(--space-l) var(--space-l) var(--space-s)
+
+      .body
+        grid-area: body
+        margin: 0
+        padding: var(--space-s) var(--space-l) var(--space-l)
+
+      // The table's own row, above the cards: chosen, its settings fill the
+      // middle as a card's do.
+      .table-row
+        @include focus.ring
+
+        align-items: center
+        background: var(--card-well)
+        border: 0
+        border-radius: var(--radius-l)
+        box-shadow: inset 0 0 0 var(--stroke-bold) var(--card-rule)
+        color: var(--card-ink)
+        column-gap: var(--space-xs)
+        cursor: pointer
+        display: grid
+        flex: none
+        grid-template-areas: 'icon name' 'icon summary'
+        grid-template-columns: auto minmax(0, 1fr)
+        margin-block-end: var(--space-s)
+        min-height: calc(var(--control-height) + var(--space-s))
+        padding: var(--space-xs) var(--space-s)
+        text-align: start
+        transition: box-shadow var(--transition-base, 0s) var(--ease-out), background-color var(--transition-base, 0s) var(--ease-out)
+
+        > svg
+          grid-area: icon
+
+        &[data-hovered]
+          background: color-mix(in oklab, var(--card-ink) 12%, var(--card))
+
+        &[aria-current]
+          background: var(--card)
+          box-shadow: inset 0 0 0 var(--stroke-bold) var(--card-ink)
+
+      .table-row-name
+        @include typography.card-name
+
+        font-size: var(--text-m)
+        grid-area: name
+
+      .table-row-summary
+        @include typography.caption
+
+        color: var(--card-muted)
+        grid-area: summary
+
+      // Padded past a ring's reach on every side, the columns need no pull
+      // into their neighbours to leave a focus ring room.
+      .middle
+        align-content: start
+        display: grid
+        gap: var(--space-l)
+        grid-area: middle
+        grid-template-columns: minmax(0, 1fr)
+        min-height: 0
+        overflow: hidden auto
+        padding: var(--space-xl) var(--space-2xl) var(--space-2xl)
+        scrollbar-color: var(--card-rule) transparent
+
+        // A settings form keeps a measure a strip can be read along.
+        > *,
+        .table-fields
+          max-width: 72rem
+
+        :root[data-layout-move] &
+          view-transition-name: compose-middle
+
+        // The add press sits in the list beside: the empty middle offers
+        // the evenings to start from, and no "or" leading back to it.
+        .or
+          display: none
+
+      // Its first line runs under the corner's menu press.
+      .middle-head
+        align-items: center
+        column-gap: var(--space-s)
+        display: grid
+        grid-template-areas: 'glyph name' 'glyph mode'
+        grid-template-columns: auto minmax(0, 1fr)
+        margin: 0
+        padding-inline-end: calc(var(--target) + var(--space-l))
+
+      .middle-glyph
+        background: var(--spine, var(--card-ink))
+        border-radius: var(--radius-m)
+        color: var(--spine-ink, var(--card))
+        display: grid
+        font-size: var(--text-l)
+        grid-area: glyph
+        height: 3rem
+        place-items: center
+        width: 3rem
+
+      .middle-name
+        @include typography.title
+
+        font-size: var(--text-2xl)
+        grid-area: name
+
+      .middle-mode
+        @include typography.caption
+
+        color: var(--card-muted)
+        grid-area: mode
+
+      .foot
+        grid-area: foot
+
+  @include layout.broad
+    .compose-evening-page
+      .ticket-sheet
+        grid-template-areas: 'head middle side' 'body middle side' 'foot foot foot'
+        grid-template-columns: minmax(22rem, 28rem) minmax(0, 1fr) minmax(20rem, 26rem)
+
+      // The corner's menu press now stands over the table's column.
+      .middle-head
+        padding-inline-end: 0
+
+      .side
+        align-content: start
+        background: var(--card-well)
+        border-inline-start: var(--stroke-bold) dashed var(--card-rule)
+        display: grid
+        gap: var(--space-l)
+        grid-area: side
+        grid-template-columns: minmax(0, 1fr)
+        min-height: 0
+        overflow: hidden auto
+        padding: var(--space-xl) var(--space-l) var(--space-2xl)
+        scrollbar-color: var(--card-rule) transparent
+
+      .side-head
+        @include typography.title
+
+        align-items: center
+        display: flex
+        font-size: var(--text-xl)
+        gap: var(--space-xs)
+        margin: 0
+        padding-inline-end: calc(var(--target) + var(--space-s))
+
+  // The middle column's content changes in place: the one going fades, the
+  // one coming rises into it. Only the middle moves: the ticket's own name,
+  // a picture over the whole page, hid the corner's menu for the length of
+  // the move, and the page's old picture, lifting off above the new, showed
+  // the list's ring on the card left.
+  :root[data-layout-move] .compose-evening-page .ticket
+    view-transition-name: none
+
+  html[data-layout-move]:has(.compose-evening-page)::view-transition-old(root)
+    display: none
+
+  ::view-transition-old(compose-middle)
+    animation: compose-middle-out var(--transition-fast, 0s) var(--ease-in) both
+
+  ::view-transition-new(compose-middle)
+    animation: compose-middle-in var(--transition-base, 0s) var(--ease-out) both
+
+  ::view-transition-old(compose-middle),
+  ::view-transition-new(compose-middle)
+    block-size: auto
+    inset-block-start: 0
 
   @media (max-width: 40rem)
     .compose-evening-page
@@ -272,13 +480,18 @@
       .name-edit .react-aria-Input
         font-size: var(--text-xl)
 
-      // Three presses share a phone's width: the save drops its glyph.
+      // Three presses share a phone's width, the count on its own line over
+      // them: the save drops its glyph.
       .foot
+        display: grid
         gap: var(--space-xs)
+        grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr)
         padding-inline: var(--space-s)
 
-        > .button:not(.export)
-          flex: 1
+        .count
+          grid-column: 1 / -1
+          margin: 0
+          text-align: center
 
         .save .control-icon
           display: none
@@ -298,6 +511,19 @@
       opacity: 0.6
       rotate: 7deg
       translate: 0 110vh
+
+  @keyframes compose-sheet-in
+    from
+      opacity: 0
+
+  @keyframes compose-middle-out
+    to
+      opacity: 0
+
+  @keyframes compose-middle-in
+    from
+      opacity: 0
+      translate: 0 var(--space-s)
 
   @keyframes compose-band-in
     from
