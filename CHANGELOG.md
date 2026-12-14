@@ -189,6 +189,12 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A page no longer reloads then crashes when Cloudflare
+  stumbles on one of its files**: the asset server answered a chunk 500 for
+  half a minute after a deploy, and the page reloaded, then showed the error
+  screen. The Worker now asks again for a hashed file that answers 5xx, for up
+  to eight seconds, and logs each time it had to.
+
 - `[Game]` **The composer loses its stripe and shows its scrollbars**: the
   gutter kept for a page that never scrolls drew a dark band down its right
   edge, and its columns' bars were painted in the card's own rule, nearly

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 
+import { warnOfGutterStripe } from '@/infrastructure/diagnostics'
 import { usePathname } from '@/infrastructure/router/navigation'
 
 const TRANSPARENT = 'rgba(0, 0, 0, 0)'
@@ -48,9 +49,7 @@ export const useGutterStripeWarning = (): void => {
       const field = getComputedStyle(root).backgroundColor
 
       if (isGutterKept && !scrolls && page !== null && page !== field) {
-        console.error(
-          `${pathname} does not scroll and the scrollbar gutter html keeps shows as a stripe beside it: give the gutter back on this page (scrollbar-gutter: auto)`
-        )
+        warnOfGutterStripe(pathname)
       }
     }, SETTLED_MS)
 

@@ -6,6 +6,7 @@ import { normalizeRoomCode } from '@melee/core/room/room-code'
 
 import { env as serverEnv } from '@/env'
 import {
+  fetchHashedAsset,
   HASHED_ASSET_ROUTE,
   servedHashedAsset
 } from '@/infrastructure/http/hashed-asset'
@@ -106,9 +107,22 @@ const readAsset = async (url: URL, path: string): Promise<string | null> => {
   return response.ok ? response.text() : null
 }
 
-app.get(HASHED_ASSET_ROUTE, async (context) =>
-  servedHashedAsset(await env.ASSETS.fetch(context.req.raw))
-)
+app.get(HASHED_ASSET_ROUTE, async (context) => {
+  const { asks, response } = await fetchHashedAsset({
+    fetchAsset: () => env.ASSETS.fetch(context.req.raw),
+    wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+  })
+
+  if (asks > 1) {
+    logger.warn('A hashed asset answered 5xx and was asked again', {
+      asks,
+      path: new URL(context.req.url).pathname,
+      status: response.status
+    })
+  }
+
+  return servedHashedAsset(response)
+})
 
 /**
  * The root is the language chooser the build writes apart from the shell, which

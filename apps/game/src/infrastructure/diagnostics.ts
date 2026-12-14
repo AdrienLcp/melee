@@ -233,6 +233,16 @@ export const rootErrorHandlers = {
   }
 }
 
+/**
+ * In development, a page that does not scroll beside the gutter `html` keeps
+ * for a scrollbar: the field shows there as a stripe down its edge.
+ */
+export const warnOfGutterStripe = (pathname: string): void => {
+  console.error(
+    `${pathname} does not scroll and the scrollbar gutter html keeps shows as a stripe beside it: give the gutter back on this page (scrollbar-gutter: auto)`
+  )
+}
+
 /** A throw outside React and a promise nobody awaited, from the first script on. */
 export const watchUnhandledFaults = (): void => {
   onUnhandledFaults({
