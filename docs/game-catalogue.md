@@ -219,7 +219,11 @@ filtered on its own rules and weighed against the thinnest before they meet —
 film at 0.4 of a share, so it is a round in six — which is
 also why a round, not the settings, says whether it asks for the film. One
 strand is drawn whole; two or more are sampled, a few decade playlists and a few
-composers, so a mix costs Deezer what one strand does. It replaced four arms
+composers, so a mix costs Deezer what one strand does. The genres are not a
+strand but a narrowing of two: the charts and the decades alike, so rock and
+the eighties is the rock of the eighties, each cell its genre editors' own
+playlist (protocol 100) — filtering the decade playlists by album genre left
+26 rock tracks in the eighties, measured 14 December 2026. It replaced four arms
 (`all`, `chart`, `decade`, `film`, protocol 67): `all` had been the strip with
 nothing pressed, and nobody reads an empty strip as _everything_, so the mix
 became what is ticked. A playlist and a search stay arms of their own, because a

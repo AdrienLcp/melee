@@ -26,9 +26,7 @@ export const trackAnswersOf = (source: TrackSource): TrackAnswers => {
     return 'songs'
   }
 
-  return source.charts === null &&
-    source.decades === null &&
-    !source.hasClassics
+  return !source.hasCharts && source.decades === null && !source.hasClassics
     ? 'films'
     : 'mixed'
 }
@@ -39,6 +37,4 @@ export const trackAnswersOf = (source: TrackSource): TrackAnswers => {
  * those alone has no level for the host to set.
  */
 export const pinsItsOwnFloor = (source: TrackSource): boolean =>
-  source.kind === 'catalogue' &&
-  source.charts === null &&
-  source.decades === null
+  source.kind === 'catalogue' && !source.hasCharts && source.decades === null

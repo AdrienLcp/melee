@@ -149,8 +149,11 @@
     // `stacks-below` threshold.
     padding: var(--space-2xs) var(--space-xs)
     text-align: center
+    text-decoration-color: transparent
+    text-decoration-line: line-through
+    text-decoration-thickness: var(--stroke-bold)
     text-transform: uppercase
-    transition: background-color var(--transition-fast, 0s) var(--ease-out), color var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out)
+    transition: background-color var(--transition-fast, 0s) var(--ease-out), color var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out), text-decoration-color var(--transition-fast, 0s) var(--ease-out)
     white-space: nowrap
 
     @include text-box.trimmed-block(var(--space-2xs))
@@ -158,6 +161,14 @@
     &[data-hovered],
     &[data-pressed]
       color: var(--ink)
+
+    // One option the rest of the choice leaves no room for — a decade the
+    // genres ticked hold no playlist of. Struck through rather than dimmed,
+    // and the rule draws in, so the strip says which went when a press
+    // elsewhere took it.
+    &[data-disabled]
+      cursor: not-allowed
+      text-decoration-color: currentColor
 
     &[data-selected]
       @include -lifted-piece

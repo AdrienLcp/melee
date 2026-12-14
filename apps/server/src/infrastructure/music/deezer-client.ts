@@ -10,6 +10,9 @@ import {
   previewUrlSchema,
   type TrackDecade,
   type TrackSource,
+  decadesOfGenres,
+  GENRE_IDS,
+  type GenreId,
   trackDecades
 } from '@melee/protocol/track'
 
@@ -599,6 +602,164 @@ const HOME_DECADE_PLAYLISTS = {
 >
 
 /**
+ * A genre's decades, each its Deezer editors' own playlist of it — _80s Rock_,
+ * _90s R&B_, _Bleu blanc hits 80_ — picked 14 December 2026
+ * from the playlists their genre editors sign, two where they keep two, and
+ * none where what they keep holds under 25 tracks a room would know: jazz has
+ * no decade, soul and funk three. `GENRE_DECADES` is the list of cells, and a
+ * test holds the two to each other.
+ *
+ * The world's alone: a table's own country's are `HOME_GENRE_DECADE_PLAYLIST_IDS`.
+ */
+const GENRE_DECADE_PLAYLIST_IDS = {
+  52: {
+    '1970s': ['821019291'],
+    '1980s': ['791349661'],
+    '1990s': ['1051470831'],
+    '2000s': ['713806955'],
+    '2010s': ['1162725851'],
+    '2020s': ['1139670951']
+  },
+  106: {
+    '1980s': ['1950353862'],
+    '1990s': ['1950632062', '834285741'],
+    '2000s': ['5782150322', '943229685'],
+    '2010s': ['745674991', '800563431'],
+    '2020s': ['13654771041']
+  },
+  113: {
+    '1970s': ['2015058202', '12566903723'],
+    '1980s': ['8974688542'],
+    '1990s': ['4135981802'],
+    '2000s': ['4135818362'],
+    '2010s': ['2159765062'],
+    '2020s': ['8371309342']
+  },
+  116: {
+    '1980s': ['5172233424'],
+    '1990s': ['1724212365'],
+    '2000s': ['4676818664'],
+    '2010s': ['7662551722'],
+    '2020s': ['12547421383']
+  },
+  129: {},
+  132: {
+    '1970s': ['756018311'],
+    '1980s': ['8512471762'],
+    '1990s': ['8311123682'],
+    '2000s': ['8326097522'],
+    '2010s': ['8282573142'],
+    '2020s': ['13650203641']
+  },
+  144: {
+    '1970s': ['8929743342'],
+    '1980s': ['2221494902'],
+    '2000s': ['8998390102']
+  },
+  152: {
+    '1970s': ['1405240385'],
+    '1980s': ['8621268482', '1413309725'],
+    '1990s': ['1728093421', '8027597282'],
+    '2000s': ['1419215845', '8074584322'],
+    '2010s': ['1057779131'],
+    '2020s': ['13693489781']
+  },
+  165: {
+    '1980s': ['8802867742'],
+    '1990s': ['5014738124'],
+    '2000s': ['2021626162'],
+    '2010s': ['5411628342'],
+    '2020s': ['13692821781']
+  },
+  169: {
+    '1970s': ['8374111862'],
+    '1980s': ['8494017822'],
+    '2020s': ['13671619861']
+  },
+  197: {
+    '1990s': ['7560677202'],
+    '2000s': ['6987556164'],
+    '2010s': ['5174094184'],
+    '2020s': ['13668653381']
+  },
+  464: {
+    '1970s': ['14787068723'],
+    '1980s': ['1294679255'],
+    '1990s': ['1471284255'],
+    '2000s': ['2004964442'],
+    '2010s': ['1045800791'],
+    '2020s': ['13693525421']
+  }
+} as const satisfies Record<
+  GenreId,
+  Partial<Record<TrackDecade, readonly string[]>>
+>
+
+/**
+ * A genre's decades in a table's own country, dealt beside the world's as a
+ * decade's are: a French table's rap of the nineties is IAM and NTM as much as
+ * Dr. Dre. Deezer's French editors keep a rap series and no other genre's that
+ * the world's playlists do not already cover — _Bleu blanc hits_ is French
+ * song itself, a genre of its own.
+ */
+const HOME_GENRE_DECADE_PLAYLIST_IDS: Partial<
+  Record<
+    CountryCode,
+    Partial<Record<GenreId, Partial<Record<TrackDecade, readonly string[]>>>>
+  >
+> = {
+  FRA: {
+    116: {
+      '1990s': ['1182010551'],
+      '2000s': ['4676814864'],
+      '2010s': ['5175061384'],
+      '2020s': ['9563400362']
+    }
+  }
+}
+
+/**
+ * The share of the rank floor a genre's decade is measured against. A genre
+ * a table narrows to is a genre it knows, and Deezer ranks what is played
+ * most: _80s Metal_ holds 14 tracks over the `easy` floor and 30 over half of
+ * it, _80s Reggae_ 7 and 51, where _80s Rock_ keeps 34 and 38. The niche
+ * genres are measured at half the floor, so `easy` still deals a round.
+ */
+const GENRE_DECADE_RANK_SHARE: Record<GenreId, number> = {
+  52: 1,
+  106: 0.5,
+  113: 1,
+  116: 0.5,
+  129: 0.5,
+  132: 1,
+  144: 0.5,
+  152: 1,
+  165: 1,
+  169: 0.5,
+  197: 0.5,
+  464: 0.5
+}
+
+/** Exported for the test that holds the playlists to the cells the picker offers. */
+export const genreDecadeCells = (): {
+  decade: TrackDecade
+  genreId: GenreId
+}[] =>
+  GENRE_IDS.flatMap((genreId) =>
+    trackDecades
+      .filter((decade) => {
+        const cells: Partial<Record<TrackDecade, readonly string[]>> =
+          GENRE_DECADE_PLAYLIST_IDS[genreId]
+
+        return cells[decade] !== undefined
+      })
+      .map((decade) => ({ decade, genreId }))
+  )
+
+const isOfferedGenre = (genreId: number): genreId is GenreId =>
+  GENRE_IDS.some((offered) => offered === genreId)
+
+/**
  * The decade playlists of a table's own country, `null` for a table with none:
  * an English table dealt France's hits was hearing another country's evening.
  */
@@ -765,11 +926,17 @@ const sharesOf = ({
     ]
   }
 
-  const { charts, decades, hasChildrenSongs, hasClassics, hasFilmScores } =
-    source
+  const {
+    decades,
+    genres,
+    hasCharts,
+    hasChildrenSongs,
+    hasClassics,
+    hasFilmScores
+  } = source
   const isMixed =
     [
-      charts !== null,
+      hasCharts,
       decades !== null,
       hasChildrenSongs,
       hasClassics,
@@ -777,20 +944,20 @@ const sharesOf = ({
     ].filter(Boolean).length > 1
 
   return [
-    ...(charts === null
-      ? []
-      : [
+    ...(hasCharts
+      ? [
           {
-            paths: pathsFor({ genreIds: charts, kind: 'chart' }).map(
+            paths: pathsFor({ genreIds: genres, kind: 'chart' }).map(
               atFullFloor
             ),
-            strand: { genreIds: charts, kind: 'chart' as const },
+            strand: { genreIds: genres, kind: 'chart' as const },
             weight: 1
           }
-        ]),
+        ]
+      : []),
     ...(decades === null
       ? []
-      : decadeShares({ decades, homeCountry, isMixed })),
+      : decadeShares({ decades, genres, homeCountry, isMixed })),
     ...(hasClassics
       ? [
           {
@@ -827,20 +994,29 @@ const sharesOf = ({
 
 const decadeShares = ({
   decades,
+  genres,
   homeCountry,
   isMixed
 }: {
   decades: readonly TrackDecade[]
+  genres: readonly number[]
   homeCountry: CountryCode | null
   isMixed: boolean
 }): Share[] => {
-  const chosen = decades.length === 0 ? trackDecades : decades
+  const held = decadesOfGenres(genres)
+  const chosen =
+    decades.length === 0
+      ? held
+      : decades.filter((decade) => held.includes(decade))
   const drawn = isMixed
     ? shuffled(chosen).slice(0, DECADES_PER_MIXED_POOL)
     : chosen
 
   return drawn.map((decade) => {
-    const paths = decadePathsFor({ decade, homeCountry })
+    const paths =
+      genres.length === 0
+        ? decadePathsFor({ decade, homeCountry })
+        : genreDecadePathsFor({ decade, genres, homeCountry })
 
     return {
       paths: isMixed ? shuffled(paths).slice(0, 1) : paths,
@@ -849,6 +1025,31 @@ const decadeShares = ({
     }
   })
 }
+
+/** Every playlist the genres keep for a decade, each at its genre's share of the floor. */
+const genreDecadePathsFor = ({
+  decade,
+  genres,
+  homeCountry
+}: {
+  decade: TrackDecade
+  genres: readonly number[]
+  homeCountry: CountryCode | null
+}): SharePath[] =>
+  genres.filter(isOfferedGenre).flatMap((genreId) => {
+    const world: Partial<Record<TrackDecade, readonly string[]>> =
+      GENRE_DECADE_PLAYLIST_IDS[genreId]
+    const home =
+      homeCountry === null
+        ? undefined
+        : HOME_GENRE_DECADE_PLAYLIST_IDS[homeCountry]?.[genreId]
+    const playlistIds = [...(world[decade] ?? []), ...(home?.[decade] ?? [])]
+
+    return playlistIds.map((playlistId) => ({
+      path: playlistPath(playlistId),
+      rankShare: GENRE_DECADE_RANK_SHARE[genreId]
+    }))
+  })
 
 const pathsFor = (
   strand: Exclude<Strand, { kind: 'children' | 'classics' | 'decade' }>

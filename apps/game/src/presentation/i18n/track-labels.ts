@@ -55,7 +55,7 @@ const isDrawn = ({
 }): boolean => {
   switch (strand) {
     case 'charts':
-      return source.charts !== null
+      return source.hasCharts
     case 'childrenSongs':
       return source.hasChildrenSongs
     case 'classics':

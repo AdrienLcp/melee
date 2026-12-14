@@ -37,6 +37,9 @@ import { gameNameKey, questionCategoryKey, type Translate } from './translation'
  */
 const SETTINGS_SEPARATOR = '\u00a0· '
 
+/** Between the parts of an entry's name: *Blind test · Rock · 80s*. */
+const NAME_SEPARATOR = ' · '
+
 /** Between two strands of a catalogue, whose picks are already `, ` apart. */
 const STRAND_SEPARATOR = ' + '
 
@@ -91,10 +94,7 @@ const strandPicksOf = ({
 }): Picks | string => {
   switch (strand) {
     case 'charts':
-      return {
-        everything: translate('blindtest.source.chart'),
-        picks: genresOf({ genreIds: source.charts ?? [], translate })
-      }
+      return translate('blindtest.source.chart')
     case 'decades':
       return {
         everything: translate('host.evening.detail.everyDecade'),
@@ -109,6 +109,25 @@ const strandPicksOf = ({
     case 'filmScores':
       return translate('blindtest.source.film')
   }
+}
+
+/**
+ * The genres a catalogue is narrowed to, said once before its strands and
+ * never inside one: they narrow the charts and the decades alike, so *Rock ·
+ * Top charts + 80s* and never *Rock + Rock · 80s*.
+ */
+const genresBefore = ({
+  source,
+  translate
+}: {
+  source: CatalogueSource
+  translate: Translate
+}): string => {
+  const genres = genresOf({ genreIds: source.genres, translate })
+  const isNarrowed =
+    genres.length > 0 && (source.hasCharts || source.decades !== null)
+
+  return isNarrowed ? `${listed(genres)}${SETTINGS_SEPARATOR}` : ''
 }
 
 /** A list the host named, by what names it. */
@@ -147,7 +166,26 @@ const sourcePickOf = ({
 
   const picks = strandPicksOf({ source, strand, translate })
 
-  return typeof picks === 'string' ? picks : onePick(picks)
+  const genres = genresOf({ genreIds: source.genres, translate })
+
+  if (typeof picks === 'string') {
+    // On the charts alone the genre is the whole pick, as it always was: *Rock*.
+    return strand === 'charts'
+      ? onePick({ everything: picks, picks: genres })
+      : picks
+  }
+
+  const pick = onePick(picks)
+
+  // The genres narrow a decade, so they name it beside the decade: *Rock ·
+  // 80s*.
+  if (strand !== 'decades' || genres.length === 0 || pick === null) {
+    return pick
+  }
+
+  const genre = onePick({ everything: '', picks: genres })
+
+  return genre === null ? null : `${genre}${NAME_SEPARATOR}${pick}`
 }
 
 /** Everything a blind test is drawn from, strand by strand. */
@@ -159,7 +197,8 @@ const sourceInFullOf = ({
   translate: Translate
 }): string =>
   source.kind === 'catalogue'
-    ? strandsOf(source)
+    ? genresBefore({ source, translate }) +
+      strandsOf(source)
         .map((strand) => {
           const picks = strandPicksOf({ source, strand, translate })
 
@@ -542,7 +581,7 @@ export const lineUpEntryNames = ({ lineUp, translate }: LineUp): string[] => {
   const details = lineUp.map((entry) => namingOf({ entry, translate }))
   const levels = lineUp.map((entry) => levelNamingOf({ entry, translate }))
   const said = (at: number, depth: number): string =>
-    (details[at] ?? []).slice(0, depth).join(' · ')
+    (details[at] ?? []).slice(0, depth).join(NAME_SEPARATOR)
 
   return lineUp.map((entry, at) => {
     const game = translate(gameNameKey(entry.kind))

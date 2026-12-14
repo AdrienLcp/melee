@@ -149,12 +149,12 @@ const CITIES_OF_LOCALE = {
  */
 const MUSIC_SPECIAL_OF_LOCALE = {
   en: [
-    catalogueOf({ charts: [FRENCH_CHANSON_GENRE_ID] }),
+    catalogueOf({ genres: [FRENCH_CHANSON_GENRE_ID], hasCharts: true }),
     catalogueOf({ decades: ['1980s'] }),
     catalogueOf({ hasFilmScores: true })
   ],
   fr: [
-    catalogueOf({ charts: [FRENCH_CHANSON_GENRE_ID] }),
+    catalogueOf({ genres: [FRENCH_CHANSON_GENRE_ID], hasCharts: true }),
     catalogueOf({ decades: ['1980s'] }),
     catalogueOf({ hasFilmScores: true })
   ],
@@ -269,7 +269,10 @@ const grandMixVarietiesOf = (
     ),
     blindtestOn({ locale, source: catalogueOf({ hasFilmScores: true }) }),
     ...GRAND_MIX_CHARTS_OF_LOCALE[locale].map((genre) =>
-      blindtestOn({ locale, source: catalogueOf({ charts: [genre] }) })
+      blindtestOn({
+        locale,
+        source: catalogueOf({ genres: [genre], hasCharts: true })
+      })
     ),
     flashOn(homeCountryFor(locale))
   ],

@@ -14,6 +14,8 @@ import { SelectionIndicator } from './selection-indicator'
 import './toggle-group.sass'
 
 type ToggleGroupOption = {
+  /** Shown and refused: an option the rest of the choice leaves no room for. */
+  isDisabled?: boolean
   label: string
   value: string
 }
@@ -70,6 +72,7 @@ export const ToggleGroup: React.FC<ToggleGroupProps> = ({
           <ToggleButton
             className='segment'
             id={option.value}
+            isDisabled={option.isDisabled}
             key={option.value}
           >
             {({ isSelected }) => (

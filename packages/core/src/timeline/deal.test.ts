@@ -6,6 +6,7 @@ import {
   dealEventsSparingly,
   EASY_MIN_YEARS_APART,
   earliestFirst,
+  HARD_SPAN_YEARS,
   MIN_YEARS_APART
 } from './deal'
 
@@ -100,6 +101,47 @@ describe('dealing a round of events', () => {
         })
       ).toHaveLength(2)
     }
+  })
+
+  it('[timeline] deals a hard round from events a child has not heard of, inside one lifetime', () => {
+    const fiveCenturies = Array.from({ length: 500 }, (_, index) => ({
+      ...eventIn(1500 + index),
+      knownToChildren: index % 10 === 0
+    }))
+
+    for (let draw = 0; draw < 50; draw += 1) {
+      const dealt = earliestFirst(
+        dealEventsAt({
+          count: 5,
+          difficulty: 'hard',
+          events: fiveCenturies,
+          playedIds: new Set()
+        }) ?? []
+      )
+
+      expect(dealt).toHaveLength(5)
+      expect(dealt.some(({ knownToChildren }) => knownToChildren)).toBe(false)
+      expect(
+        (dealt.at(-1)?.year ?? 0) - (dealt[0]?.year ?? 0)
+      ).toBeLessThanOrEqual(HARD_SPAN_YEARS)
+      expect(Math.min(...gapsOf(dealt))).toBeGreaterThanOrEqual(MIN_YEARS_APART)
+    }
+  })
+
+  it('[timeline] deals a hard round across the bank once no lifetime holds one', () => {
+    const sparse = [1500, 1600, 1700, 1800, 1900].map((year) => ({
+      ...eventIn(year),
+      knownToChildren: false
+    }))
+
+    expect(
+      dealEventsAt({
+        count: 5,
+        difficulty: 'hard',
+        events: sparse,
+        playedIds: new Set()
+      })
+    ).toHaveLength(5)
   })
 
   it('[timeline] spends a rare era only when a round cannot do without it', () => {

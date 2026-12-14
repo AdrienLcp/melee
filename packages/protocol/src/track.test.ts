@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test'
 
 import {
+  decadesOfGenres,
   hostTrackSchema,
   PLAYLIST_ID_MAX_LENGTH,
   trackSourceSchema
@@ -9,7 +10,8 @@ import {
 describe('trackSourceSchema', () => {
   it('[track-source] reads a source stored before the catalogue as the strands it drew', () => {
     expect(trackSourceSchema.parse({ kind: 'all' })).toEqual({
-      charts: [],
+      genres: [],
+      hasCharts: true,
       decades: [],
       hasChildrenSongs: false,
       hasClassics: false,
@@ -18,7 +20,8 @@ describe('trackSourceSchema', () => {
     })
     expect(trackSourceSchema.parse({ genreIds: [152], kind: 'chart' })).toEqual(
       {
-        charts: [152],
+        genres: [152],
+        hasCharts: true,
         decades: null,
         hasChildrenSongs: false,
         hasClassics: false,
@@ -29,7 +32,8 @@ describe('trackSourceSchema', () => {
     expect(
       trackSourceSchema.parse({ decades: ['1980s'], kind: 'decade' })
     ).toEqual({
-      charts: null,
+      genres: [],
+      hasCharts: false,
       decades: ['1980s'],
       hasChildrenSongs: false,
       hasClassics: false,
@@ -37,13 +41,41 @@ describe('trackSourceSchema', () => {
       kind: 'catalogue'
     })
     expect(trackSourceSchema.parse({ kind: 'film' })).toEqual({
-      charts: null,
+      genres: [],
+      hasCharts: false,
       decades: null,
       hasChildrenSongs: false,
       hasClassics: false,
       hasFilmScores: true,
       kind: 'catalogue'
     })
+  })
+
+  it('[track-source] reads a catalogue stored with charts as the genres it named, narrowing its decades too', () => {
+    expect(
+      trackSourceSchema.parse({
+        charts: [152],
+        decades: ['1980s'],
+        hasFilmScores: false,
+        kind: 'catalogue'
+      })
+    ).toEqual({
+      decades: ['1980s'],
+      genres: [152],
+      hasCharts: true,
+      hasChildrenSongs: false,
+      hasClassics: false,
+      hasFilmScores: false,
+      kind: 'catalogue'
+    })
+    expect(
+      trackSourceSchema.parse({
+        charts: null,
+        decades: [],
+        hasFilmScores: false,
+        kind: 'catalogue'
+      })
+    ).toMatchObject({ genres: [], hasCharts: false })
   })
 
   it('[track-source] refuses a catalogue that draws from nothing', () => {
@@ -66,7 +98,8 @@ describe('trackSourceSchema', () => {
         kind: 'catalogue'
       })
     ).toEqual({
-      charts: [],
+      genres: [],
+      hasCharts: true,
       decades: null,
       hasChildrenSongs: false,
       hasClassics: false,
@@ -178,5 +211,21 @@ describe('playlist source', () => {
     expect(playlist('https://www.deezer.com/fr/playlist/1306931615')).toBe(true)
     expect(playlist('1'.repeat(PLAYLIST_ID_MAX_LENGTH))).toBe(true)
     expect(playlist('1'.repeat(PLAYLIST_ID_MAX_LENGTH + 1))).toBe(false)
+  })
+})
+
+describe('decadesOfGenres', () => {
+  it('[genre-decades] offers every decade to every genre, and only the decades a genre holds once it is named', () => {
+    expect(decadesOfGenres([])).toHaveLength(6)
+    expect(decadesOfGenres([129])).toEqual([])
+    expect(decadesOfGenres([144])).toEqual(['1970s', '1980s', '2000s'])
+    expect(decadesOfGenres([144, 197])).toEqual([
+      '1970s',
+      '1980s',
+      '1990s',
+      '2000s',
+      '2010s',
+      '2020s'
+    ])
   })
 })

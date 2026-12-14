@@ -1233,7 +1233,8 @@ const blindTestRound = (phase: 'buzzed' | 'countdown') => {
         kind: 'blindtest',
         roundDurationMs: 30_000,
         source: {
-          charts: [],
+          genres: [],
+          hasCharts: true,
           decades: null,
           hasFilmScores: false,
           kind: 'catalogue'
@@ -1245,7 +1246,8 @@ const blindTestRound = (phase: 'buzzed' | 'countdown') => {
           kind: 'blindtest',
           roundDurationMs: 30_000,
           source: {
-            charts: [],
+            genres: [],
+            hasCharts: true,
             decades: null,
             hasFilmScores: false,
             kind: 'catalogue'
@@ -3394,7 +3396,8 @@ const BLINDTEST_GAME = {
   kind: 'blindtest',
   roundDurationMs: 30_000,
   source: {
-    charts: [],
+    genres: [],
+    hasCharts: true,
     decades: null,
     hasFilmScores: false,
     kind: 'catalogue'
@@ -6536,7 +6539,8 @@ const TV_REVEALS = [
       kind: 'blindtest',
       roundDurationMs: 30_000,
       source: {
-        charts: [],
+        genres: [],
+        hasCharts: true,
         decades: null,
         hasFilmScores: false,
         kind: 'catalogue'

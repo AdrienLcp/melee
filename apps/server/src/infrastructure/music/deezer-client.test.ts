@@ -1,9 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import type { Difficulty } from '@melee/protocol/difficulty'
-import { catalogueOf, EVERY_STRAND, trackDecades } from '@melee/protocol/track'
+import {
+  catalogueOf,
+  decadesOfGenres,
+  EVERY_STRAND,
+  GENRE_IDS,
+  trackDecades
+} from '@melee/protocol/track'
 
-import { fetchTracksFor } from './deezer-client'
+import { fetchTracksFor, genreDecadeCells } from './deezer-client'
 import { isOutage } from './music-source'
 
 /**
@@ -137,7 +143,7 @@ describe('fetchTracksFor', () => {
 
     const found = await fetchTracksFor({
       difficulty: 'easy',
-      source: catalogueOf({ charts: [132, 152] })
+      source: catalogueOf({ genres: [132, 152], hasCharts: true })
     })
 
     expect(
@@ -153,7 +159,7 @@ describe('fetchTracksFor', () => {
 
     const found = await fetchTracksFor({
       difficulty: 'easy',
-      source: catalogueOf({ charts: [] })
+      source: catalogueOf({ hasCharts: true })
     })
 
     expect(
@@ -167,7 +173,7 @@ describe('fetchTracksFor', () => {
 
     const found = await fetchTracksFor({
       difficulty: 'easy',
-      source: catalogueOf({ charts: [132, 152] })
+      source: catalogueOf({ genres: [132, 152], hasCharts: true })
     })
 
     expect(
@@ -191,6 +197,55 @@ describe('fetchTracksFor', () => {
       found.status === 'success' && found.data.tracks.map((t) => t.title)
     ).toEqual(['Wannabe', 'Alors regarde'])
     expect(requested()).toHaveLength(2)
+  })
+
+  it('[genre-decades] plays the rock of the eighties on rock and the eighties, never the rock charting today nor every eighties hit', async () => {
+    const requested = catalogueByPath({
+      '/playlist/8621268482/tracks': [namedTrack('a', 'Here I Go Again')],
+      '/playlist/1413309725/tracks': [namedTrack('b', 'Take On Me')]
+    })
+
+    const found = await fetchTracksFor({
+      difficulty: 'easy',
+      homeCountry: 'FRA',
+      source: catalogueOf({ decades: ['1980s'], genres: [152] })
+    })
+
+    expect(
+      found.status === 'success' && found.data.tracks.map((t) => t.title)
+    ).toEqual(['Here I Go Again', 'Take On Me'])
+    expect(requested().toSorted()).toEqual([
+      '/playlist/1413309725/tracks?limit=200',
+      '/playlist/8621268482/tracks?limit=200'
+    ])
+  })
+
+  it('[genre-decades] skips a decade the genre holds no playlist for, and deals a French table its own rap beside the world’s', async () => {
+    const requested = catalogueByPath({
+      '/playlist/1724212365/tracks': [namedTrack('a', 'Gin and Juice')],
+      '/playlist/1182010551/tracks': [namedTrack('b', 'Je danse le Mia')]
+    })
+
+    await fetchTracksFor({
+      difficulty: 'easy',
+      homeCountry: 'FRA',
+      source: catalogueOf({ decades: ['1970s', '1990s'], genres: [116] })
+    })
+
+    expect(requested().toSorted()).toEqual([
+      '/playlist/1182010551/tracks?limit=200',
+      '/playlist/1724212365/tracks?limit=200'
+    ])
+  })
+
+  it('[genre-decades] keeps a playlist for every cell the picker offers, and none it does not', () => {
+    expect(
+      genreDecadeCells().map(({ decade, genreId }) => `${genreId} ${decade}`)
+    ).toEqual(
+      GENRE_IDS.flatMap((genreId) =>
+        decadesOfGenres([genreId]).map((decade) => `${genreId} ${decade}`)
+      )
+    )
   })
 
   it('[decades] plays on when one playlist of a decade is withdrawn', async () => {
@@ -248,7 +303,7 @@ describe('fetchTracksFor', () => {
 
     const found = await fetchTracksFor({
       difficulty: 'easy',
-      source: catalogueOf({ charts: [132, 152] })
+      source: catalogueOf({ genres: [132, 152], hasCharts: true })
     })
 
     expect(found.status === 'success' && found.data.tracks).toHaveLength(1)
@@ -266,7 +321,7 @@ describe('fetchTracksFor', () => {
 
     const found = await fetchTracksFor({
       difficulty: 'easy',
-      source: catalogueOf({ charts: [132, 152] })
+      source: catalogueOf({ genres: [132, 152], hasCharts: true })
     })
 
     expect(found).toEqual({

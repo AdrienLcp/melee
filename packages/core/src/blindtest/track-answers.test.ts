@@ -24,7 +24,7 @@ describe('trackAnswersOf', () => {
   })
 
   it('[track-answers] asks for a song from every source the composers are not in', () => {
-    expect(trackAnswersOf(catalogueOf({ charts: [], decades: [] }))).toBe(
+    expect(trackAnswersOf(catalogueOf({ hasCharts: true, decades: [] }))).toBe(
       'songs'
     )
     expect(trackAnswersOf({ kind: 'search', query: 'john williams' })).toBe(

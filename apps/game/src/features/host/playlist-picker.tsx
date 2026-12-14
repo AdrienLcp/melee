@@ -4,6 +4,7 @@ import { Form } from 'react-aria-components'
 
 import type { BlindtestSettings } from '@melee/protocol/game'
 import {
+  decadesOfGenres,
   EVERY_STRAND,
   GENRE_IDS,
   type GenreId,
@@ -69,6 +70,18 @@ export const sourceSummary = ({
   const labelOf = (strand: CatalogueStrand): string =>
     translate(STRAND_LABEL_KEYS[strand])
 
+  const genres = source.genres.flatMap((value) => {
+    const genreId = asGenreId(value)
+
+    return genreId === undefined ? [] : [translate(genreLabelKey(genreId))]
+  })
+
+  // The genres narrow the charts and the decades, so a catalogue narrowed to
+  // them is never the whole of it: said first, then every strand.
+  if (genres.length > 0 && (source.hasCharts || source.decades !== null)) {
+    return `${genres.join(', ')} · ${strands.map(labelOf).join(' + ')}`
+  }
+
   // The classics are the decades' best known, so the strands a room opens on
   // are already the whole catalogue whether they are ticked or not. The
   // children's songs are no part of it, so they are said beside it.
@@ -91,8 +104,8 @@ const EVERY_STRAND_A_ROOM_OPENS_ON = CATALOGUE_STRANDS.filter(
  * was typed, and unticking a strand keeps its picks for when it comes back.
  */
 type Draft = {
-  charts: GenreId[]
   decades: TrackDecade[]
+  genres: GenreId[]
   place: Place
   playlistId: string
   query: string
@@ -108,10 +121,8 @@ const draftFromSource = (source: TrackSource): Draft => {
   const catalogue = source.kind === 'catalogue' ? source : EVERY_STRAND
 
   return {
-    charts: (catalogue.charts ?? [])
-      .map(asGenreId)
-      .filter((id) => id !== undefined),
     decades: catalogue.decades ?? [],
+    genres: catalogue.genres.map(asGenreId).filter((id) => id !== undefined),
     place: source.kind,
     playlistId: source.kind === 'playlist' ? source.playlistId : '',
     query: source.kind === 'search' ? source.query : '',
@@ -121,8 +132,8 @@ const draftFromSource = (source: TrackSource): Draft => {
 
 /** `null` while the chosen place is still missing what it needs. */
 const sourceFromDraft = ({
-  charts,
   decades,
+  genres,
   place,
   playlistId,
   query,
@@ -133,8 +144,9 @@ const sourceFromDraft = ({
       return strands.length === 0
         ? null
         : {
-            charts: strands.includes('charts') ? charts : null,
             decades: strands.includes('decades') ? decades : null,
+            genres,
+            hasCharts: strands.includes('charts'),
             hasChildrenSongs: strands.includes('childrenSongs'),
             hasClassics: strands.includes('classics'),
             hasFilmScores: strands.includes('filmScores'),
@@ -187,6 +199,8 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
   const isCatalogue = draft.place === 'catalogue'
   const drawsCharts = isCatalogue && draft.strands.includes('charts')
   const drawsDecades = isCatalogue && draft.strands.includes('decades')
+  const drawsGenres = drawsCharts || drawsDecades
+  const heldDecades = decadesOfGenres(draft.genres)
   const drawsFilmScores = isCatalogue && draft.strands.includes('filmScores')
   const drawsChildrenSongs =
     isCatalogue && draft.strands.includes('childrenSongs')
@@ -288,23 +302,31 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
 
           <div
             className='fold'
-            data-open={drawsCharts || undefined}
-            inert={!drawsCharts}
+            data-open={drawsGenres || undefined}
+            inert={!drawsGenres}
           >
             <div className='genres'>
               <ToggleGroup
                 label={translate('blindtest.genre.label')}
                 onSelectionChange={(keys) => {
-                  const charts = tickedStored({
+                  const ticked = tickedStored({
                     every: GENRE_IDS.map(String),
                     keys
                   })
 
-                  if (charts !== null) {
+                  if (ticked !== null) {
+                    const genres = ticked
+                      .map(asGenreId)
+                      .filter((id) => id !== undefined)
+                    const held = decadesOfGenres(genres)
+
+                    // A decade the new genres hold no playlist of is let go
+                    // of, rather than kept and dealt nothing.
                     choose({
-                      charts: charts
-                        .map(asGenreId)
-                        .filter((id) => id !== undefined)
+                      decades: draft.decades.filter((decade) =>
+                        held.includes(decade)
+                      ),
+                      genres
                     })
                   }
                 }}
@@ -314,7 +336,7 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
                 }))}
                 selectedKeys={tickedShown({
                   every: GENRE_IDS,
-                  ticked: draft.charts
+                  ticked: draft.genres
                 }).map(String)}
               />
             </div>
@@ -329,18 +351,19 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
               <ToggleGroup
                 label={translate('blindtest.decade.label')}
                 onSelectionChange={(keys) => {
-                  const decades = tickedStored({ every: trackDecades, keys })
+                  const decades = tickedStored({ every: heldDecades, keys })
 
                   if (decades !== null) {
                     choose({ decades })
                   }
                 }}
                 options={trackDecades.map((decade) => ({
+                  isDisabled: !heldDecades.includes(decade),
                   label: translate(decadeLabelKey(decade)),
                   value: decade
                 }))}
                 selectedKeys={tickedShown({
-                  every: trackDecades,
+                  every: heldDecades,
                   ticked: draft.decades
                 })}
               />

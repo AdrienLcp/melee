@@ -283,7 +283,7 @@ describe.each(LOCALES)('the grand mix in %s', (locale) => {
     ).toEqual([
       expect.objectContaining({
         clipWindowMs: 1_000,
-        source: expect.objectContaining({ charts: null, hasClassics: true })
+        source: expect.objectContaining({ hasCharts: false, hasClassics: true })
       })
     ])
     expect(countOf('quiz')).toBe(15)
@@ -507,12 +507,12 @@ describe.each(LOCALES)('the borderless evening in %s', (locale) => {
     )
     const charts = spelled.flatMap((entry) =>
       entry.kind === 'blindtest' && entry.source.kind === 'catalogue'
-        ? (entry.source.charts ?? [])
+        ? [entry.source.hasCharts]
         : []
     )
 
     expect(new Set(places)).toEqual(new Set(['countries', 'worldCapitals']))
-    expect(charts).toEqual([])
+    expect(charts).not.toContain(true)
   })
 
   it('[ready-made] asks only the quiz subjects each screen names in its own language', () => {

@@ -119,12 +119,57 @@ export const dealEventsSparingly = <TEvent extends Dated>({
 }
 
 /**
- * A round at the room's level. `mixed` and `hard` deal the whole bank as the
- * game always has: close events are what the game is, and its difficulty was
- * never in question. `easy` deals the events a child has heard of, thirty
- * years apart and sparingly; once those run out, any event thirty years
- * apart; then the usual spacing — a level never stalls a deal the bank could
- * serve.
+ * The most years a `hard` round may span, first event to last. Five events
+ * at least `MIN_YEARS_APART` inside one lifetime are ordered by knowing
+ * them, where a round across five centuries is ordered by knowing which
+ * century each belongs to.
+ */
+export const HARD_SPAN_YEARS = 50
+
+/**
+ * A round like `dealEvents`', every event inside `HARD_SPAN_YEARS` of the
+ * earliest: each unplayed event in turn, in a shuffled order, opens a window
+ * the round is dealt from, so a sparse era is tried and passed over rather
+ * than stalling the deal. `null` once no window holds that many apart.
+ */
+export const dealEventsClose = <TEvent extends Dated>({
+  count,
+  events,
+  playedIds
+}: {
+  count: number
+  events: readonly TEvent[]
+  playedIds: ReadonlySet<string>
+}): TEvent[] | null => {
+  const unplayed = events.filter(({ id }) => !playedIds.has(id))
+
+  for (const first of shuffled(unplayed)) {
+    const dealt = dealEvents({
+      count,
+      events: unplayed.filter(
+        ({ year }) => year >= first.year && year - first.year <= HARD_SPAN_YEARS
+      ),
+      playedIds: new Set()
+    })
+
+    if (dealt !== null) {
+      return dealt
+    }
+  }
+
+  return null
+}
+
+/**
+ * A round at the room's level, which never stalls a deal the bank could
+ * serve: each level falls back to the next looser draw once its own runs out.
+ *
+ * - `easy` deals the events a child has heard of, thirty years apart and
+ *   sparingly; then any event thirty years apart; then the usual spacing.
+ * - `mixed` deals the whole bank at the usual spacing, as the game always has.
+ * - `hard` deals the events a child has not heard of, inside one lifetime;
+ *   then any event inside one; then the usual spacing. Until 14 December 2026
+ *   it dealt what `mixed` does, and the level the host chose changed nothing.
  */
 export const dealEventsAt = <
   TEvent extends Dated & { knownToChildren: boolean }
@@ -138,22 +183,38 @@ export const dealEventsAt = <
   difficulty: Difficulty
   events: readonly TEvent[]
   playedIds: ReadonlySet<string>
-}): TEvent[] | null =>
-  difficulty === 'easy'
-    ? (dealEventsSparingly({
-        count,
-        events: events.filter(({ knownToChildren }) => knownToChildren),
-        minYearsApart: EASY_MIN_YEARS_APART,
-        playedIds
-      }) ??
-      dealEvents({
-        count,
-        events,
-        minYearsApart: EASY_MIN_YEARS_APART,
-        playedIds
-      }) ??
-      dealEvents({ count, events, playedIds }))
-    : dealEvents({ count, events, playedIds })
+}): TEvent[] | null => {
+  switch (difficulty) {
+    case 'easy':
+      return (
+        dealEventsSparingly({
+          count,
+          events: events.filter(({ knownToChildren }) => knownToChildren),
+          minYearsApart: EASY_MIN_YEARS_APART,
+          playedIds
+        }) ??
+        dealEvents({
+          count,
+          events,
+          minYearsApart: EASY_MIN_YEARS_APART,
+          playedIds
+        }) ??
+        dealEvents({ count, events, playedIds })
+      )
+    case 'hard':
+      return (
+        dealEventsClose({
+          count,
+          events: events.filter(({ knownToChildren }) => !knownToChildren),
+          playedIds
+        }) ??
+        dealEventsClose({ count, events, playedIds }) ??
+        dealEvents({ count, events, playedIds })
+      )
+    case 'mixed':
+      return dealEvents({ count, events, playedIds })
+  }
+}
 
 export const earliestFirst = <TEvent extends Dated>(
   events: readonly TEvent[]

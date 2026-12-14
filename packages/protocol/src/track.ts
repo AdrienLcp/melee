@@ -109,28 +109,80 @@ export const GENRE_IDS = [
 export type GenreId = (typeof GENRE_IDS)[number]
 
 /**
+ * The genres a decade can be narrowed to, and the decades each holds. Deezer
+ * has no date on a chart and no genre on a decade playlist worth filtering by
+ * — measured 14 December 2026, its album genres file four decade hits in five
+ * under pop, leaving 26 rock tracks in the eighties and no rap at all — so a
+ * genre's decade is its editors' own playlist of it, and a cell they keep no
+ * playlist for is not offered. Which playlists is a catalogue fact only
+ * `deezer-client.ts` may hold; that they exist is what the picker needs.
+ */
+export const GENRE_DECADES = {
+  52: ['1970s', '1980s', '1990s', '2000s', '2010s', '2020s'],
+  106: ['1980s', '1990s', '2000s', '2010s', '2020s'],
+  113: ['1970s', '1980s', '1990s', '2000s', '2010s', '2020s'],
+  116: ['1980s', '1990s', '2000s', '2010s', '2020s'],
+  129: [],
+  132: ['1970s', '1980s', '1990s', '2000s', '2010s', '2020s'],
+  144: ['1970s', '1980s', '2000s'],
+  152: ['1970s', '1980s', '1990s', '2000s', '2010s', '2020s'],
+  165: ['1980s', '1990s', '2000s', '2010s', '2020s'],
+  169: ['1970s', '1980s', '2020s'],
+  197: ['1990s', '2000s', '2010s', '2020s'],
+  464: ['1970s', '1980s', '1990s', '2000s', '2010s', '2020s']
+} as const satisfies Record<GenreId, readonly TrackDecade[]>
+
+/**
+ * The decades a choice of genres can be played on: every decade for every
+ * genre, which is what an empty choice means, and otherwise each decade at
+ * least one of them holds.
+ */
+export const decadesOfGenres = (
+  genreIds: readonly number[]
+): readonly TrackDecade[] =>
+  genreIds.length === 0
+    ? trackDecades
+    : trackDecades.filter((decade) =>
+        genreIds.some((genreId) => decadesOfGenre(genreId).includes(decade))
+      )
+
+const isGenreId = (genreId: number): genreId is GenreId =>
+  genreId in GENRE_DECADES
+
+const decadesOfGenre = (genreId: number): readonly TrackDecade[] =>
+  isGenreId(genreId) ? GENRE_DECADES[genreId] : []
+
+/**
  * The catalogues this product curates, drawn from side by side: Deezer's genre
  * charts, its editors' decade playlists, a table of film composers, the
  * classics and the children's songs. Each strand is in or out, and a room
  * opens on the first three, because a host who has not chosen yet has not
  * narrowed anything — and has not asked for nursery rhymes either.
  *
+ * **The genres narrow the charts and the decades alike**: rock and the
+ * eighties is the rock of the eighties, never the rock charting today beside
+ * every hit of the eighties. Before 14 December 2026 the genres belonged to
+ * the charts alone, and a table asking for eighties rock got either.
+ *
  * At least one strand is in: a catalogue of nothing is not a choice a host can
  * make, and the picker refuses to untick the last.
  */
 const catalogueSourceSchema = z
   .object({
-    /**
-     * Deezer genre charts, merged, by the ids Deezer publishes at `/genre`:
-     * each is a hundred tracks that are charting, the cheapest definition of
-     * "a song people know". `null` leaves the charts out; **empty is every
-     * genre**, the all-genres chart — a host who wants everything is the
-     * default state, and lighting twelve stamps to say so would be the wrong
-     * way round.
-     */
-    charts: z.array(z.number().int().nonnegative()).nullable(),
-    /** `null` leaves the decades out; **empty is every decade**, as for the charts. */
+    /** `null` leaves the decades out; **empty is every decade** the genres hold. */
     decades: z.array(trackDecadeSchema).nullable(),
+    /**
+     * Deezer's genre ids, as it publishes them at `/genre`. **Empty is every
+     * genre** — a host who wants everything is the default state, and
+     * lighting twelve stamps to say so would be the wrong way round.
+     */
+    genres: z.array(z.number().int().nonnegative()),
+    /**
+     * Deezer's genre charts, the genres' own or the all-genres one: each is a
+     * hundred tracks charting today, the cheapest definition of "a song people
+     * know", and the only strand that is about now.
+     */
+    hasCharts: z.boolean(),
     /**
      * Songs a child at the table knows: Disney and animated films, nursery
      * rhymes and the hits a ten-year-old hears, in the table's own language
@@ -164,8 +216,8 @@ const catalogueSourceSchema = z
     kind: z.literal('catalogue')
   })
   .refine(
-    ({ charts, decades, hasChildrenSongs, hasClassics, hasFilmScores }) =>
-      charts !== null ||
+    ({ decades, hasCharts, hasChildrenSongs, hasClassics, hasFilmScores }) =>
+      hasCharts ||
       decades !== null ||
       hasChildrenSongs ||
       hasClassics ||
@@ -173,18 +225,20 @@ const catalogueSourceSchema = z
     { message: 'A catalogue draws from at least one strand' }
   )
 
-const NO_STRAND = {
-  charts: null,
+const NO_STRAND: CatalogueSource = {
   decades: null,
+  genres: [],
+  hasCharts: false,
   hasChildrenSongs: false,
   hasClassics: false,
   hasFilmScores: false,
   kind: 'catalogue'
-} as const
+}
 
 /**
  * A catalogue on the strands named and no other: `{ hasFilmScores: true }` is
- * film scores alone, `{ decades: ['1980s'] }` the eighties alone.
+ * film scores alone, `{ decades: ['1980s'] }` the eighties alone, and
+ * `{ decades: ['1980s'], genres: [152] }` the rock of the eighties.
  */
 export const catalogueOf = (
   strands: Partial<Omit<CatalogueSource, 'kind'>>
@@ -196,8 +250,8 @@ export const catalogueOf = (
  * on purpose — they are an evening's choice, never a default's.
  */
 export const EVERY_STRAND: CatalogueSource = catalogueOf({
-  charts: [],
   decades: [],
+  hasCharts: true,
   hasFilmScores: true
 })
 
@@ -214,6 +268,11 @@ export const playlistIdSchema = z.string().min(1).max(PLAYLIST_ID_MAX_LENGTH)
  * The four arms the catalogue replaced (protocol 66), read as the strands they
  * drew: a host's setup, a saved line-up and an exported file outlive a deploy,
  * and a blind test stored on `all` is the same evening on all three strands.
+ *
+ * A catalogue stored before the genres narrowed the decades (protocol 100)
+ * held them as `charts`, `null` for no chart: read as the same genres, which
+ * now narrow its decades too — what a host who ticked rock beside the eighties
+ * was asking for.
  */
 const asCatalogue = (stored: unknown): unknown => {
   if (typeof stored !== 'object' || stored === null || !('kind' in stored)) {
@@ -223,10 +282,15 @@ const asCatalogue = (stored: unknown): unknown => {
   switch (stored.kind) {
     case 'all':
       return EVERY_STRAND
+    case 'catalogue':
+      return 'charts' in stored && !('genres' in stored)
+        ? asGenres(stored)
+        : stored
     case 'chart':
       return {
         ...NO_STRAND,
-        charts: 'genreIds' in stored ? stored.genreIds : []
+        genres: 'genreIds' in stored ? stored.genreIds : [],
+        hasCharts: true
       }
     case 'decade':
       return {
@@ -239,6 +303,15 @@ const asCatalogue = (stored: unknown): unknown => {
       return stored
   }
 }
+
+const asGenres = ({
+  charts,
+  ...stored
+}: { charts: unknown } & object): object => ({
+  ...stored,
+  genres: Array.isArray(charts) ? charts : [],
+  hasCharts: charts !== null
+})
 
 /**
  * Where a room's tracks come from. Every variant resolves, server-side, to a

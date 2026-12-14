@@ -60,12 +60,24 @@ describe('lineUpEntryNames', () => {
     expect(
       lineUpEntryNames({
         lineUp: [
-          blindtest(catalogueOf({ charts: [152] })),
+          blindtest(catalogueOf({ genres: [152], hasCharts: true })),
           blindtest(catalogueOf({ hasFilmScores: true }))
         ],
         translate
       })
     ).toEqual(['Blind test · Rock', 'Blind test · Film scores'])
+  })
+
+  it('[line-up] names a variant by its genre and its decade, the genre said once', () => {
+    expect(
+      lineUpEntryNames({
+        lineUp: [
+          blindtest(catalogueOf({ decades: ['1980s'], genres: [152] })),
+          blindtest(catalogueOf({ decades: ['1990s'], genres: [116] }))
+        ],
+        translate
+      })
+    ).toEqual(['Blind test · Rock · 80s', 'Blind test · Rap and hip hop · 90s'])
   })
 
   it('[line-up] names a variant on the children’s songs by them, with no level', () => {
@@ -220,7 +232,13 @@ describe('lineUpEntrySummaries', () => {
     expect(
       [
         blindtest(EVERY_STRAND),
-        blindtest(catalogueOf({ charts: [152, 132], hasFilmScores: true })),
+        blindtest(
+          catalogueOf({
+            genres: [152, 132],
+            hasCharts: true,
+            hasFilmScores: true
+          })
+        ),
         blindtest(catalogueOf({ hasFilmScores: true }))
       ].map(
         (entry) =>
@@ -228,7 +246,7 @@ describe('lineUpEntrySummaries', () => {
       )
     ).toEqual([
       'Top charts + Every decade + Film scores · Easy · 20 s',
-      'Rock, Pop + Film scores · Easy · 20 s',
+      'Rock, Pop · Top charts + Film scores · Easy · 20 s',
       'Film scores · 20 s'
     ])
   })

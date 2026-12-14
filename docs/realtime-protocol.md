@@ -1020,8 +1020,8 @@ Shared by all three:
                 "game": { "kind": "blindtest", "roundDurationMs": 30000,
                           "difficulty": "wellKnown",
                           // catalogue | playlist | search
-                          "source": { "kind": "catalogue", "charts": [],
-                                      "decades": null,
+                          "source": { "kind": "catalogue", "genres": [],
+                                      "hasCharts": true, "decades": null,
                                       "hasFilmScores": true } } },
   "round": {
     "id": "…",

@@ -60,8 +60,8 @@ describe('discardPoolIfStale', () => {
   it('[pool] drops what a genre change no longer asks for', () => {
     expect(
       poolSurvives({
-        from: playingFrom(catalogueOf({ charts: [132] })),
-        to: playingFrom(catalogueOf({ charts: [152] }))
+        from: playingFrom(catalogueOf({ genres: [132], hasCharts: true })),
+        to: playingFrom(catalogueOf({ genres: [152], hasCharts: true }))
       })
     ).toBe(false)
   })
@@ -78,8 +78,8 @@ describe('discardPoolIfStale', () => {
   it('[pool] keeps a pool whose selection only changed order', () => {
     expect(
       poolSurvives({
-        from: playingFrom(catalogueOf({ charts: [132, 152] })),
-        to: playingFrom(catalogueOf({ charts: [152, 132] }))
+        from: playingFrom(catalogueOf({ genres: [132, 152], hasCharts: true })),
+        to: playingFrom(catalogueOf({ genres: [152, 132], hasCharts: true }))
       })
     ).toBe(true)
   })
@@ -105,7 +105,7 @@ describe('discardPoolIfStale', () => {
     expect(
       poolSurvives({
         from: playingFrom(EVERY_STRAND),
-        to: playingFrom(catalogueOf({ charts: [], hasFilmScores: true }))
+        to: playingFrom(catalogueOf({ hasCharts: true, hasFilmScores: true }))
       })
     ).toBe(false)
     expect(
@@ -121,8 +121,8 @@ describe('discardPoolIfStale', () => {
   it('[pool] tells every decade from no decade at all', () => {
     expect(
       poolSurvives({
-        from: playingFrom(catalogueOf({ charts: [], decades: [] })),
-        to: playingFrom(catalogueOf({ charts: [] }))
+        from: playingFrom(catalogueOf({ hasCharts: true, decades: [] })),
+        to: playingFrom(catalogueOf({ hasCharts: true }))
       })
     ).toBe(false)
   })
@@ -130,7 +130,7 @@ describe('discardPoolIfStale', () => {
   it('[pool] drops the pool a room left the blind test holding', () => {
     expect(
       poolSurvives({
-        from: playingFrom(catalogueOf({ charts: [] })),
+        from: playingFrom(catalogueOf({ hasCharts: true })),
         to: null
       })
     ).toBe(false)
