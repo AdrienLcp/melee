@@ -103,6 +103,10 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The menu opens on the way home**: _Accueil_ is its first row on
+  every screen with no seat to give up, and the page composing a line-up no
+  longer offers to make this screen the big screen.
+
 - `[Game]` **The home shelf splits _Lettres et chiffres_ into _Mots_ and
   _Logique_.** _Casse-tête_ slides blocks and turns pipes, which is neither a
   letter nor a number: _Mots_ holds Mot mystère, Mot le plus long and Petit

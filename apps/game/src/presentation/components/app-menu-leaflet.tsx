@@ -146,17 +146,22 @@ const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   // player who locks their screen closes one too, and that seat has to come
   // back.
   if (closeRoom === null) {
+    // With no seat to give up it is the plain way home, drawn at the top.
+    if (leaveSeat === null) {
+      return null
+    }
+
     return (
       <div className='exits'>
         <Link
           href={homePathFor(locale)}
           onPress={() => {
-            leaveSeat?.()
+            leaveSeat()
             onDone()
           }}
           variant='outlined'
         >
-          {translate(leaveSeat === null ? 'menu.home' : 'menu.leaveRoom')}
+          {translate('menu.leaveRoom')}
         </Link>
       </div>
     )
@@ -260,6 +265,29 @@ const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         </div>
         <p className='warning'>{translate('host.closeRoom.warning')}</p>
       </div>
+    </div>
+  )
+}
+
+/**
+ * The way back to the front door from a screen with nothing to leave behind,
+ * first in the menu: the one row somebody lost on a page opens it for.
+ */
+const HomeLink: React.FC<{ onDone: () => void }> = ({ onDone }) => {
+  const { locale } = useI18n()
+  const { closeRoom, leaveSeat } = useRoomActions()
+  const translate = useTranslate()
+  const isOnHome = useIsCurrentPath(homePathFor(locale))
+
+  if (isOnHome || closeRoom !== null || leaveSeat !== null) {
+    return null
+  }
+
+  return (
+    <div className='exits'>
+      <Link href={homePathFor(locale)} onPress={onDone} variant='outlined'>
+        {translate('menu.home')}
+      </Link>
     </div>
   )
 }
@@ -435,6 +463,8 @@ const AppMenuItems: React.FC<AppMenuItemsProps> = ({
   const isOnCredits = useIsCurrentPath(creditsPathFor(locale))
   const isOnLegal = useIsCurrentPath(legalPathFor(locale))
   const isOnWallPairing = useIsCurrentPath(paths.wallPairing)
+  // Composing a line-up is a host's job: this screen is about to run the table.
+  const isOnCompose = useIsCurrentPath(paths.compose)
   const isOnWall = useIsOnWall()
 
   const openFromPress = (event: PressEvent): void => {
@@ -444,6 +474,8 @@ const AppMenuItems: React.FC<AppMenuItemsProps> = ({
 
   return (
     <>
+      <HomeLink onDone={close} />
+
       {connection !== null && (
         <ConnectionStatus clock={connection.clock} status={connection.status} />
       )}
@@ -544,7 +576,7 @@ const AppMenuItems: React.FC<AppMenuItemsProps> = ({
 
       <ReportProblem />
 
-      {!isInsideRoom && !isOnWall && (
+      {!isInsideRoom && !isOnWall && !isOnCompose && (
         <div className='this-device'>
           {!isOnWallPairing && <BecomeWallLink onPress={close} />}
           <ProjectWithCode onDone={close} />
