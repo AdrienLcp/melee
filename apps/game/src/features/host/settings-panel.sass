@@ -53,6 +53,15 @@
       @include strip.tiles-below(52rem, 2)
       @include strip.tiles-below(34rem, 1)
 
+    // Two sentences, 520px side by side in French with the check showing,
+    // and each still wider than a phone's column: they wrap rather than hang.
+    .atlas-direction
+      @include strip.stacks-below(34rem)
+
+      .segment
+        text-wrap: balance
+        white-space: normal
+
     .estimate-topics
       @include strip.stacks-below(36rem)
 

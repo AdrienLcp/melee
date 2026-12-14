@@ -426,6 +426,15 @@ export const ComposeEveningPage: React.FC = () => {
         value={settings.repeatsRunningOrder ? 'repeat' : 'draw'}
       />
       <Switch
+        description={
+          settings.board.kind === 'track'
+            ? undefined
+            : translate(
+                settings.paysForSpeed
+                  ? 'host.speedBonus.hint.on'
+                  : 'host.speedBonus.hint.off'
+              )
+        }
         isSelected={settings.paysForSpeed}
         label={translate('host.speedBonus.label')}
         onChange={(paysForSpeed) => {

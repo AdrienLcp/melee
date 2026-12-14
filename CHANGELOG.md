@@ -193,6 +193,15 @@ one part.
 
 ### Fixes
 
+- `[Game]` **No strip of options hangs over its edge any more**: every
+  option took an equal share of the row, so a long one — _Maison et
+  quotidien_ in Case noire, the topics of Le juste chiffre — ran over its
+  neighbour. Each now starts from its own label and shares what is left. The
+  two sentences Atlas asks between wrap on a phone.
+
+- `[Game]` **The composer says what the speed bonus does**, as the console
+  already did.
+
 - `[Game]` **The composer's cards drag again, and its column keeps up with
   quick presses**: react-aria's inline `pointer-events: none` on the grip let
   every press fall through, so no card moved with a mouse or a finger. A card
