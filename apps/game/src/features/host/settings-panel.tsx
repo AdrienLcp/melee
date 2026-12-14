@@ -53,6 +53,11 @@ import {
   MAX_THINK_ALIKE_ROUND_MS,
   MIN_THINK_ALIKE_ROUND_MS
 } from '@melee/protocol/think-alike'
+import {
+  erasOfThemes,
+  timelineEras,
+  timelineThemes
+} from '@melee/protocol/timeline'
 
 import { pinsItsOwnFloor } from '@melee/core/blindtest/track-answers'
 import {
@@ -1064,6 +1069,57 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           options={MOST_LIKELY_DURATIONS_MS}
           value={game.roundDurationMs}
         />
+      )}
+
+      {game?.kind === 'timeline' && (
+        <>
+          <ToggleGroup
+            className='timeline-themes'
+            isDisabled={isDisabled}
+            label={translate('timeline.themes.label')}
+            onSelectionChange={(keys) => {
+              const themes = timelineThemes.filter((theme) => keys.has(theme))
+              const held = erasOfThemes(themes)
+              const eras = game.eras.filter((era) => held.includes(era))
+
+              // An era the new themes hold too few events of goes, and a
+              // choice left with none opens on every era they hold.
+              if (themes.length > 0) {
+                onChange({
+                  ...settings,
+                  game: {
+                    ...game,
+                    eras: eras.length > 0 ? eras : [...held],
+                    themes
+                  }
+                })
+              }
+            }}
+            options={timelineThemes.map((theme) => ({
+              label: translate(`timeline.themes.${theme}`),
+              value: theme
+            }))}
+            selectedKeys={game.themes}
+          />
+          <ToggleGroup
+            className='timeline-eras'
+            isDisabled={isDisabled}
+            label={translate('timeline.eras.label')}
+            onSelectionChange={(keys) => {
+              const eras = timelineEras.filter((era) => keys.has(era))
+
+              if (eras.length > 0) {
+                onChange({ ...settings, game: { ...game, eras } })
+              }
+            }}
+            options={timelineEras.map((era) => ({
+              isDisabled: !erasOfThemes(game.themes).includes(era),
+              label: translate(`timeline.eras.${era}`),
+              value: era
+            }))}
+            selectedKeys={game.eras}
+          />
+        </>
       )}
 
       {game?.kind === 'timeline' && (

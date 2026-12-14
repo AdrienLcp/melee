@@ -4156,6 +4156,13 @@ const PORTUGUESE = defineDictionary({
       spent: 'Acontecimentos da casa esgotados'
     },
     duration: 'Tempo por ronda',
+    eras: {
+      before1800: 'Antes de 1800',
+      from1800: '1800–1949',
+      from1950: '1950–1999',
+      label: 'Que anos',
+      since2000: 'Desde 2000'
+    },
     home: {
       description:
         'Cinco acontecimentos aparecem de uma vez — os primeiros passos na Lua, a queda do Muro de Berlim, o primeiro iPhone, uma final do Mundial. Cada um põe-nos por ordem, do mais antigo ao mais recente, e os anos saem na revelação. Tudo certo vale o máximo, e um par trocado ainda pontua.',
@@ -4189,7 +4196,17 @@ const PORTUGUESE = defineDictionary({
     },
     scoring:
       'Cinco acontecimentos para pôr por ordem, do mais antigo ao mais recente. Tudo certo vale 100 pontos, um par trocado 67, dois pares 33.',
-    tagline: 'Cinco acontecimentos. Qual veio primeiro?'
+    tagline: 'Cinco acontecimentos. Qual veio primeiro?',
+    themes: {
+      culture: 'Cultura',
+      film: 'Cinema',
+      history: 'História',
+      label: 'Perguntas sobre',
+      music: 'Música',
+      science: 'Ciências',
+      sport: 'Desporto',
+      tech: 'Tecnologia'
+    }
   },
   wall: {
     arriving: 'A mesa está a caminho…',

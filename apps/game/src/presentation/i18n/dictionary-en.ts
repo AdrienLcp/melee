@@ -3900,6 +3900,13 @@ export const EN_DICTIONARY = defineDictionary({
       spent: 'Home-made events used up'
     },
     duration: 'Time per round',
+    eras: {
+      before1800: 'Before 1800',
+      from1800: '1800–1949',
+      from1950: '1950–1999',
+      label: 'Which years',
+      since2000: 'Since 2000'
+    },
     home: {
       description:
         'Five events come up at once — the first steps on the Moon, the fall of the Berlin Wall, the first iPhone, a World Cup final. Everyone puts them in order, earliest first, and the years come out at the reveal. All five right pays the most, and one pair the wrong way round still scores.',
@@ -3930,7 +3937,17 @@ export const EN_DICTIONARY = defineDictionary({
     },
     scoring:
       'Five events to put in order, earliest first. All of them right is 100 points, one pair the wrong way round 67, two pairs 33.',
-    tagline: 'Five events. Which came first?'
+    tagline: 'Five events. Which came first?',
+    themes: {
+      culture: 'Culture',
+      film: 'Film',
+      history: 'History',
+      label: 'Questions on',
+      music: 'Music',
+      science: 'Science',
+      sport: 'Sport',
+      tech: 'Technology'
+    }
   },
   wall: {
     arriving: 'The table is on its way…',

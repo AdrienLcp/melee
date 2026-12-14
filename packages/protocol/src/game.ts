@@ -47,6 +47,12 @@ import {
   MAX_THINK_ALIKE_ROUND_MS,
   MIN_THINK_ALIKE_ROUND_MS
 } from './think-alike'
+import {
+  timelineEras,
+  timelineEraSetSchema,
+  timelineThemes,
+  timelineThemeSetSchema
+} from './timeline'
 import { EVERY_STRAND, trackDifficultySchema, trackSourceSchema } from './track'
 
 export const gameKinds = [
@@ -313,10 +319,17 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
      * everyone's alone. Defaulted so a setup remembered before it existed
      * still parses.
      */
+    /**
+     * The stretches of time a round is dealt from. Defaulted to every one so
+     * a setup remembered before they existed still parses.
+     */
+    eras: timelineEraSetSchema.default([...timelineEras]),
     homeCountry: homeCountrySchema,
     kind: z.literal('timeline'),
     /** How long the events stay up to be ordered before the round times out. */
-    roundDurationMs: z.number().int().min(15_000).max(120_000)
+    roundDurationMs: z.number().int().min(15_000).max(120_000),
+    /** What a round's events are about, defaulted to every theme as the eras are. */
+    themes: timelineThemeSetSchema.default([...timelineThemes])
   }),
   z.object({
     /** Defaulted so a setup remembered before the level existed still parses. */
@@ -603,9 +616,11 @@ export const DEFAULT_SLATE_SETTINGS: SlateSettings = {
 /** Forty-five seconds, because five rows are dragged into place before anything is sent. */
 export const DEFAULT_TIMELINE_SETTINGS: TimelineSettings = {
   difficulty: 'mixed',
+  eras: [...timelineEras],
   homeCountry: null,
   kind: 'timeline',
-  roundDurationMs: 45_000
+  roundDurationMs: 45_000,
+  themes: [...timelineThemes]
 }
 
 export const DEFAULT_ATLAS_SETTINGS: AtlasSettings = {

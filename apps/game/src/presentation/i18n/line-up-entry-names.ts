@@ -10,6 +10,12 @@ import {
   type QuestionCategory
 } from '@melee/protocol/question'
 import type { RoomSettings, RoundView } from '@melee/protocol/room'
+import {
+  type TimelineEra,
+  timelineEras,
+  type TimelineTheme,
+  timelineThemes
+} from '@melee/protocol/timeline'
 import type { CatalogueSource, TrackSource } from '@melee/protocol/track'
 
 import { pinsItsOwnFloor } from '@melee/core/blindtest/track-answers'
@@ -264,6 +270,30 @@ const fiveCluesSubjectsOf = ({
       : subjects.map((subject) => translate(`fiveclues.subjects.${subject}`))
 })
 
+/** The themes an entry is narrowed to, or none once every one is ticked. */
+const timelineThemesOf = ({
+  themes,
+  translate
+}: {
+  themes: readonly TimelineTheme[]
+  translate: Translate
+}): string[][] =>
+  themes.length === timelineThemes.length
+    ? []
+    : [themes.map((theme) => translate(`timeline.themes.${theme}`))]
+
+/** The eras an entry is narrowed to, or none once every one is ticked. */
+const timelineErasOf = ({
+  eras,
+  translate
+}: {
+  eras: readonly TimelineEra[]
+  translate: Translate
+}): string[][] =>
+  eras.length === timelineEras.length
+    ? []
+    : [eras.map((era) => translate(`timeline.eras.${era}`))]
+
 const levelOf = ({
   difficulty,
   translate
@@ -387,6 +417,15 @@ const namingOf = ({
         ? [translate(`fiveclues.subjects.${subject}`)]
         : []
     }
+    case 'timeline':
+      return [
+        ...timelineThemesOf({ themes: entry.themes, translate }).flatMap(
+          (picks) => (picks.length === 1 ? picks : [])
+        ),
+        ...timelineErasOf({ eras: entry.eras, translate }).flatMap((picks) =>
+          picks.length === 1 ? picks : []
+        )
+      ]
     default:
       return []
   }
@@ -512,8 +551,15 @@ export const entrySettingsOf = ({
         secondsOf({ ms: entry.roundDurationMs, translate })
       ]
     case 'higherlower':
+      return [
+        levelOf({ difficulty: entry.difficulty, translate }),
+        secondsOf({ ms: entry.roundDurationMs, translate })
+      ]
     case 'timeline':
       return [
+        // A timeline on everything says nothing of it, as it always did.
+        ...timelineThemesOf({ themes: entry.themes, translate }).map(listed),
+        ...timelineErasOf({ eras: entry.eras, translate }).map(listed),
         levelOf({ difficulty: entry.difficulty, translate }),
         secondsOf({ ms: entry.roundDurationMs, translate })
       ]

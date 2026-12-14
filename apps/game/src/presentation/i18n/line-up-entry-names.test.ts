@@ -56,6 +56,22 @@ describe('lineUpEntryNames', () => {
     ).toEqual(['Blind test · 70s', 'Blind test · 80s'])
   })
 
+  it('[line-up] names a timeline by its one theme, and says nothing of every one', () => {
+    expect(
+      lineUpEntryNames({
+        lineUp: [
+          {
+            ...DEFAULT_TIMELINE_SETTINGS,
+            eras: ['from1950'],
+            themes: ['film']
+          },
+          DEFAULT_TIMELINE_SETTINGS
+        ],
+        translate
+      })
+    ).toEqual(['Before & after · Film', 'Before & after'])
+  })
+
   it('[line-up] names a variant by its one genre', () => {
     expect(
       lineUpEntryNames({

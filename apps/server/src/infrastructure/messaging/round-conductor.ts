@@ -672,8 +672,10 @@ const dealAndOpenRound = async (
       drawFresh(room, (playedIds) =>
         drawTimelineEvents({
           difficulty: game.difficulty,
+          eras: game.eras,
           homeCountry: game.homeCountry,
-          playedIds
+          playedIds,
+          themes: game.themes
         })
       )
 

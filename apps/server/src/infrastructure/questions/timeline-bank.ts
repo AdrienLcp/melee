@@ -8,7 +8,11 @@ import type { Difficulty } from '@melee/protocol/difficulty'
 import {
   type DatedTimelineEvent,
   datedTimelineEventSchema,
-  TIMELINE_EVENTS_PER_ROUND
+  TIMELINE_EVENTS_PER_ROUND,
+  type TimelineEra,
+  timelineEraOf,
+  type TimelineTheme,
+  timelineThemeSchema
 } from '@melee/protocol/timeline'
 
 import { dealEventsAt } from '@melee/core/timeline/deal'
@@ -34,21 +38,14 @@ const bankedEventSchema = datedTimelineEventSchema.extend({
    * whoever adds an event has to decide.
    */
   knownToChildren: z.boolean(),
-  /** What the event is about, so the bank's spread can be read at a glance. */
-  theme: z.enum([
-    'culture',
-    'film',
-    'history',
-    'music',
-    'science',
-    'sport',
-    'tech'
-  ])
+  /** What the event is about, which a host may narrow an evening to. */
+  theme: timelineThemeSchema
 })
 
 type BankedTimelineEvent = DatedTimelineEvent & {
   homeCountry: CountryCode | null
   knownToChildren: boolean
+  theme: TimelineTheme
 }
 
 /** Parsed on the first draw, like the quiz's bank, rather than on every cold start. */
@@ -58,11 +55,12 @@ export const bankedTimelineEvents = (): readonly BankedTimelineEvent[] => {
   parsed ??= z
     .array(bankedEventSchema)
     .parse(bank)
-    .map(({ homeCountry, id, knownToChildren, labels, year }) => ({
+    .map(({ homeCountry, id, knownToChildren, labels, theme, year }) => ({
       homeCountry,
       id,
       knownToChildren,
       labels,
+      theme,
       year
     }))
 
@@ -73,16 +71,25 @@ export const playedTimelineEventId = (id: string): string => `timeline:${id}`
 
 /**
  * A round's events, everyone's and the table's own country's, none the room
- * has been dealt; `null` once the bank cannot deal a round.
+ * has been dealt, on the themes and in the eras the host chose; `null` once
+ * the bank cannot deal a round.
+ *
+ * Once the themes and eras chosen are spent, the round is dealt from the
+ * whole bank rather than refused: a narrow evening that runs long goes on, as
+ * a level runs on past its own events.
  */
 export const drawTimelineEvents = ({
   difficulty,
+  eras,
   homeCountry,
-  playedIds
+  playedIds,
+  themes
 }: {
   difficulty: Difficulty
+  eras: readonly TimelineEra[]
   homeCountry: CountryCode | null
   playedIds: ReadonlySet<string>
+  themes: readonly TimelineTheme[]
 }): DatedTimelineEvent[] | null => {
   const events = bankedTimelineEvents().filter(
     (event) => event.homeCountry === null || event.homeCountry === homeCountry
@@ -92,13 +99,23 @@ export const drawTimelineEvents = ({
       .filter(({ id }) => playedIds.has(playedTimelineEventId(id)))
       .map(({ id }) => id)
   )
-
-  return (
+  const dealtFrom = (pool: readonly BankedTimelineEvent[]) =>
     dealEventsAt({
       count: TIMELINE_EVENTS_PER_ROUND,
       difficulty,
-      events,
+      events: pool,
       playedIds: playedEventIds
-    })?.map(({ id, labels, year }) => ({ id, labels, year })) ?? null
+    })
+  const chosen = events.filter(
+    ({ theme, year }) =>
+      themes.includes(theme) && eras.includes(timelineEraOf(year))
+  )
+
+  return (
+    (dealtFrom(chosen) ?? dealtFrom(events))?.map(({ id, labels, year }) => ({
+      id,
+      labels,
+      year
+    })) ?? null
   )
 }

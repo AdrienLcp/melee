@@ -3712,6 +3712,13 @@ export const FR_DICTIONARY = defineDictionary({
       spent: 'Dates maison épuisées'
     },
     duration: 'Temps par manche',
+    eras: {
+      before1800: 'Avant 1800',
+      from1800: '1800–1949',
+      from1950: '1950–1999',
+      label: 'Quelles années',
+      since2000: 'Depuis 2000'
+    },
     home: {
       description:
         'Cinq événements tombent d’un coup — les premiers pas sur la Lune, la chute du mur de Berlin, le premier iPhone, une finale de Coupe du monde. Chacun les remet dans l’ordre, du plus ancien au plus récent, et les années tombent au dévoilement. Tout juste rapporte le plus, et une paire inversée marque encore.',
@@ -3741,7 +3748,17 @@ export const FR_DICTIONARY = defineDictionary({
     },
     scoring:
       'Cinq événements à remettre dans l’ordre, du plus ancien au plus récent. Tout juste vaut 100 points, une paire inversée 67, deux paires 33.',
-    tagline: 'Cinq événements. Lequel d’abord ?'
+    tagline: 'Cinq événements. Lequel d’abord ?',
+    themes: {
+      culture: 'Culture',
+      film: 'Cinéma',
+      history: 'Histoire',
+      label: 'Questions sur',
+      music: 'Musique',
+      science: 'Sciences',
+      sport: 'Sport',
+      tech: 'Technologie'
+    }
   },
   wall: {
     arriving: 'La table arrive…',

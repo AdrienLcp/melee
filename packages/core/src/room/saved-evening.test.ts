@@ -4,6 +4,7 @@ import { DEFAULT_TRACK_SETTINGS } from '@melee/protocol/board'
 import {
   DEFAULT_BLINDTEST_SETTINGS,
   DEFAULT_GAME_SETTINGS,
+  DEFAULT_TIMELINE_SETTINGS,
   type GameKind
 } from '@melee/protocol/game'
 import { catalogueOf } from '@melee/protocol/track'
@@ -86,9 +87,8 @@ describe('withSavedEvening', () => {
     const remembered = {
       ...openedSetup({ game: 'timeline', locale: 'fr' }),
       game: {
-        difficulty: 'mixed',
+        ...DEFAULT_TIMELINE_SETTINGS,
         homeCountry: 'FRA',
-        kind: 'timeline',
         roundDurationMs: 60_000
       }
     } satisfies GameSetup
