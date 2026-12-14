@@ -1,5 +1,11 @@
 import type React from 'react'
-import { useEffect, useRef, useState } from 'react'
+import {
+  startTransition,
+  useEffect,
+  useRef,
+  useState,
+  ViewTransition
+} from 'react'
 
 import {
   gamesOfPlayedLineUp,
@@ -23,29 +29,14 @@ import {
   writeStoredRecentTables,
   writeStoredSavedEvenings
 } from '@/infrastructure/storage/preferences-storage'
-import { Button } from '@/presentation/components/button'
-import { StarIcon } from '@/presentation/components/icons'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useIsPrerendering } from '@/presentation/use-is-prerendering'
 
-import {
-  LineUpTicket,
-  type TicketRemoval,
-  type TicketStar
-} from './line-up-ticket'
+import { LineUpTicket, type TicketRemoval } from './line-up-ticket'
+import { OwnLineUpBox } from './own-line-up-box'
 import { useLineUpFace } from './use-line-up-face'
-import { type Fold, useUnfoldingList } from './use-unfolding-list'
 
 import './own-line-ups.sass'
-
-/** How many tickets the folded row shows before _and N more_. */
-const TICKETS_SHOWN_FOLDED = 6
-
-/**
- * The fewest a fold may hide: a press revealing a single ticket takes as
- * much room as the ticket itself.
- */
-const FEWEST_TICKETS_FOLDED = 2
 
 /** Stand-ins while the app loads: ticket-sized, uneven so they read as names. */
 const HELD_BONE_WIDTHS = ['13rem', '10rem', '15rem'] as const
@@ -56,53 +47,32 @@ const storedRecents = (): readonly RecentTable[] => {
   return stored.status === 'success' ? stored.data : []
 }
 
-/** What removing a ticket forgot, kept for as long as the page offers it back. */
+/** What removing a line-up forgot, kept for as long as the page offers it back. */
 type Removal = {
-  /** The saved line-up it forgot, or `null` when it was not starred. */
+  /** The saved line-up it forgot, or `null` when it was not kept. */
   kept: SavedEvening | null
   tables: readonly RecentTable[]
 }
 
-const hiddenCountOf = (lineUps: number): number =>
-  lineUps - TICKETS_SHOWN_FOLDED >= FEWEST_TICKETS_FOLDED
-    ? lineUps - TICKETS_SHOWN_FOLDED
-    : 0
+/** A line-up as the page dealt it, with a number that follows it from a ticket to a box. */
+type DealtLineUp = HomeLineUp & { id: number }
 
-type OwnLineUpsHeadingProps = {
-  /** The served page's copy, which names nothing: the app's own row carries the ids. */
-  isHeld: boolean
-}
-
-const OwnLineUpsHeading: React.FC<OwnLineUpsHeadingProps> = ({ isHeld }) => {
+const OwnLineUpsTitle: React.FC<{ id?: string }> = ({ id }) => {
   const translate = useTranslate()
 
   return (
-    <div className='shelf-heading'>
-      <h2
-        className='shelf-title'
-        id={isHeld ? undefined : 'own-line-ups-title'}
-      >
-        {translate('home.yourLineUps.title')}
-      </h2>
-      <p className='shelf-hint' id={isHeld ? undefined : 'own-line-ups-hint'}>
-        {translate('home.yourLineUps.hint')}
-      </p>
-    </div>
+    <h2 className='shelf-title' id={id}>
+      {translate('home.yourLineUps.title')}
+    </h2>
   )
 }
 
-/** Remembers how tall the folded tickets are drawn, for the next visit's served page to hold. */
-const useFoldedHeightRemembered = ({
-  fold,
-  list
-}: {
-  fold: Fold
-  list: React.RefObject<HTMLOListElement | null>
-}) => {
+/** Remembers how tall the line-ups are drawn, for the next visit's served page to hold. */
+const useHeightRemembered = (body: React.RefObject<HTMLDivElement | null>) => {
   useEffect(() => {
-    const element = list.current
+    const element = body.current
 
-    if (fold !== 'folded' || element === null) {
+    if (element === null) {
       return
     }
 
@@ -123,26 +93,41 @@ const useFoldedHeightRemembered = ({
       cancelAnimationFrame(frame)
       observer.disconnect()
     }
-  }, [fold, list])
+  }, [body])
 }
 
 /**
- * The host's own line-ups, one paper ticket each: the ones they starred
- * first, then the tables this device played, latest first — a line-up starred
- * and played shows once, as the saved one, with when it was last played.
- * Absent until there is one.
- *
- * The tickets wrap, and past the first six the row folds: _and N more_
- * unfolds the rest in place. The order is dealt once, as the page opens: a
- * star pressed here takes or gives back the line-up's place on the next
- * visit, so no ticket moves under the finger. A row of plays with no saved
- * line-up in it ends on an empty socket that says what the star is for.
+ * Names a line-up for the move from a played ticket to a kept box alone, so
+ * a star sends the ticket up into the boxes (`travelling` in `globals.sass`)
+ * and the rest of the row closes up behind it.
+ */
+const Moving: React.FC<{ children: React.ReactNode; id: number }> = ({
+  children,
+  id
+}) => (
+  <ViewTransition
+    default='none'
+    name={`own-line-up-${id}`}
+    share='travelling'
+    update='auto'
+  >
+    {children}
+  </ViewTransition>
+)
+
+/**
+ * The host's own line-ups, absent until there is one. The evenings they kept
+ * come first, as boxes in the colour each was given, in the order they were
+ * kept; under them, _Played recently_, the tables this device played on a
+ * line-up nobody kept, latest first, as tickets cut into the board — a star
+ * keeps one, and it moves up among the boxes. A line-up kept and played shows
+ * once, as its box, with when it was last played.
  *
  * The served page cannot know any of them, so it is written with the row
  * held open and empty: shown only when the script ahead of the first paint
- * finds line-ups stored, and as tall as the folded tickets were last drawn at
- * that width, so they land in it rather than pushing the page down when the
- * app arrives. Bones breathe in it meanwhile, or the held row reads as empty.
+ * finds line-ups stored, and as tall as they were last drawn at that width,
+ * so they land in it rather than pushing the page down when the app arrives.
+ * Bones breathe in it meanwhile, or the held row reads as empty.
  */
 export const OwnLineUps: React.FC = () => {
   const isPrerendering = useIsPrerendering()
@@ -150,7 +135,7 @@ export const OwnLineUps: React.FC = () => {
   if (isPrerendering) {
     return (
       <section aria-hidden='true' className='own-line-ups' data-held>
-        <OwnLineUpsHeading isHeld />
+        <OwnLineUpsTitle />
         <ol className='tickets' data-served-skeleton>
           {HELD_BONE_WIDTHS.map((width) => (
             <li key={width}>
@@ -162,92 +147,54 @@ export const OwnLineUps: React.FC = () => {
     )
   }
 
-  return <OwnTickets />
+  return <OwnShelves />
 }
 
-const OwnTickets: React.FC = () => {
+const OwnShelves: React.FC = () => {
   const translate = useTranslate()
   const face = useLineUpFace()
   const saved = useSavedEvenings()
-  const listRef = useRef<HTMLOListElement>(null)
-  const pressRef = useRef<HTMLButtonElement>(null)
-  const { fold, hasUnfolded, toggle } = useUnfoldingList({
-    list: listRef,
-    press: pressRef
-  })
+  const bodyRef = useRef<HTMLDivElement>(null)
   const [removals, setRemovals] = useState<
     Readonly<Partial<Record<string, Removal>>>
   >({})
-  const [shelf] = useState(() => {
-    const lineUps = homeLineUps({
-      evenings: saved.evenings,
-      recents: storedRecents()
-    })
+  const [now] = useState(nowMs)
+  const [lineUps, setLineUps] = useState<readonly DealtLineUp[]>(() =>
+    homeLineUps({ evenings: saved.evenings, recents: storedRecents() }).map(
+      (lineUp, id) => ({ ...lineUp, id })
+    )
+  )
 
-    return {
-      lineUps,
-      now: nowMs(),
-      teachesStar: lineUps.length > 0 && saved.evenings.length === 0
-    }
-  })
-
-  useFoldedHeightRemembered({ fold, list: listRef })
+  useHeightRemembered(bodyRef)
 
   // The script ahead of the first paint holds the row open on a list that is
   // merely non-empty: one whose every entry is unreadable now would open it
   // empty on each visit, so what nobody can read is dropped from storage.
+  const isEmpty = lineUps.length === 0
+
   useEffect(() => {
-    if (shelf.lineUps.length === 0) {
+    if (isEmpty) {
       writeStoredRecentTables([])
       writeStoredSavedEvenings([])
     }
-  }, [shelf])
+  }, [isEmpty])
 
-  if (shelf.lineUps.length === 0) {
+  if (isEmpty) {
     return null
   }
-
-  const hiddenCount = hiddenCountOf(shelf.lineUps.length)
 
   const keptAs = (lineUp: PlayedLineUp): SavedEvening | undefined =>
     saved.evenings.find((evening) =>
       isSameLineUp({ left: evening, right: lineUp })
     )
 
-  const starOf = (lineUp: HomeLineUp, name: string): TicketStar => {
-    if (lineUp.evening !== null) {
-      const { evening } = lineUp
+  const keyOf = (lineUp: HomeLineUp): string =>
+    lineUp.evening === null
+      ? `recent:${lineUp.recent.roomCode}`
+      : `evening:${lineUp.evening.name}`
 
-      return {
-        isOn: saved.evenings.some((kept) =>
-          isSameName(kept.name, evening.name)
-        ),
-        onChange: (isOn) => {
-          if (isOn) {
-            saved.save(evening)
-          } else {
-            saved.forget(evening.name)
-          }
-        }
-      }
-    }
-
-    const { recent } = lineUp
-    const kept = keptAs(recent)
-
-    return {
-      isOn: kept !== undefined,
-      onChange: (isOn) => {
-        if (isOn) {
-          saved.save(savedEveningOfRecent({ name, recent }))
-        } else if (kept !== undefined) {
-          saved.forget(kept.name)
-        }
-      }
-    }
-  }
-
-  const removalOf = (lineUp: HomeLineUp, key: string): TicketRemoval => {
+  const removalOf = (lineUp: HomeLineUp): TicketRemoval => {
+    const key = keyOf(lineUp)
     const played: PlayedLineUp = lineUp.evening ?? lineUp.recent
 
     return {
@@ -299,99 +246,101 @@ const OwnTickets: React.FC = () => {
     }
   }
 
-  const nameOf = (lineUp: HomeLineUp, gamesText: string): string => {
-    if (lineUp.evening !== null) {
-      return lineUp.evening.name
+  const playedAgo = (recent: RecentTable | null): string | null =>
+    recent === null
+      ? null
+      : face.playedAgo(calendarDaysBetween({ from: recent.playedAt, to: now }))
+
+  const nameOfPlayed = (recent: RecentTable): string =>
+    recent.readyMade === null
+      ? face.gamesName(gamesOfPlayedLineUp(recent))
+      : translate(`readyMade.lineUps.${recent.readyMade}.name`)
+
+  /** Keeps a played table, and sends its ticket up to lead the boxes. */
+  const keep = (lineUp: DealtLineUp, recent: RecentTable) => {
+    const evening = savedEveningOfRecent({ name: nameOfPlayed(recent), recent })
+
+    saved.save(evening)
+    startTransition(() => {
+      setLineUps((current) => [
+        { evening, id: lineUp.id, recent },
+        ...current.filter((other) => other.id !== lineUp.id)
+      ])
+    })
+  }
+
+  const boxes = lineUps.flatMap((lineUp) => {
+    if (lineUp.evening === null) {
+      return []
     }
 
-    const { readyMade } = lineUp.recent
+    const { name } = lineUp.evening
+    // The colour lives in the stored evening, which changes under the box.
+    const evening =
+      saved.evenings.find((kept) => isSameName(kept.name, name)) ??
+      lineUp.evening
 
-    return readyMade === null
-      ? gamesText
-      : translate(`readyMade.lineUps.${readyMade}.name`)
-  }
+    return [
+      <li key={lineUp.id}>
+        <Moving id={lineUp.id}>
+          <OwnLineUpBox
+            evening={evening}
+            meta={playedAgo(lineUp.recent)}
+            onRecolour={(colour) => {
+              saved.save({ ...evening, colour })
+            }}
+            removal={removalOf(lineUp)}
+          />
+        </Moving>
+      </li>
+    ]
+  })
 
-  const ticketOf = (lineUp: HomeLineUp, index: number) => {
-    const played: PlayedLineUp = lineUp.evening ?? lineUp.recent
-    const name = nameOf(lineUp, face.gamesName(gamesOfPlayedLineUp(played)))
+  const tickets = lineUps.flatMap((lineUp) => {
+    if (lineUp.evening !== null) {
+      return []
+    }
+
     const { recent } = lineUp
-    const key =
-      lineUp.evening === null
-        ? `recent:${lineUp.recent.roomCode}`
-        : `evening:${lineUp.evening.name}`
-    const unfoldOrder = index - TICKETS_SHOWN_FOLDED
+    const name = nameOfPlayed(recent)
 
-    return (
-      <LineUpTicket
-        evening={
-          lineUp.evening === null
-            ? savedEveningOfRecent({ name, recent: lineUp.recent })
-            : lineUp.evening
-        }
-        key={key}
-        meta={
-          recent === null
-            ? null
-            : face.playedAgo(
-                calendarDaysBetween({ from: recent.playedAt, to: shelf.now })
-              )
-        }
-        name={name}
-        removal={removalOf(lineUp, key)}
-        star={starOf(lineUp, name)}
-        unfolding={
-          hiddenCount > 0 && unfoldOrder >= 0
-            ? { fromEnd: hiddenCount - 1 - unfoldOrder, order: unfoldOrder }
-            : null
-        }
-      />
-    )
-  }
+    return [
+      <li key={lineUp.id}>
+        <Moving id={lineUp.id}>
+          <LineUpTicket
+            evening={savedEveningOfRecent({ name, recent })}
+            meta={playedAgo(recent) ?? ''}
+            name={name}
+            onSave={() => {
+              keep(lineUp, recent)
+            }}
+            removal={removalOf(lineUp)}
+          />
+        </Moving>
+      </li>
+    ]
+  })
 
   return (
-    <section
-      aria-describedby='own-line-ups-hint'
-      aria-labelledby='own-line-ups-title'
-      className='own-line-ups'
-    >
-      <OwnLineUpsHeading isHeld={false} />
-      <ol
-        aria-labelledby='own-line-ups-title'
-        className='tickets'
-        data-fold={fold}
-        id='own-line-ups-list'
-        ref={listRef}
-      >
-        {shelf.lineUps.map(ticketOf)}
-        {hiddenCount > 0 && (
-          <li
-            className='unfold'
-            data-refolded={(hasUnfolded && fold === 'folded') || undefined}
-            style={{ '--unfold-order': hiddenCount }}
-          >
-            <Button
-              aria-controls='own-line-ups-list'
-              aria-expanded={fold !== 'folded'}
-              onPress={toggle}
-              ref={pressRef}
-              size='small'
-              variant='underlined'
-            >
-              {fold === 'folded'
-                ? translate('home.yourLineUps.more', { count: hiddenCount })
-                : translate('home.yourLineUps.fewer')}
-            </Button>
-          </li>
+    <section aria-labelledby='own-line-ups-title' className='own-line-ups'>
+      <OwnLineUpsTitle id='own-line-ups-title' />
+      <div className='shelves' ref={bodyRef}>
+        {boxes.length > 0 && (
+          <ul aria-labelledby='own-line-ups-title' className='boxes'>
+            {boxes}
+          </ul>
         )}
-        {shelf.teachesStar && (
-          <li className='star-socket'>
-            <span aria-hidden='true' className='hole'>
-              <StarIcon />
-            </span>
-            <p>{translate('home.yourLineUps.starHint')}</p>
-          </li>
+        {tickets.length > 0 && (
+          <div className='played'>
+            <h3 className='played-title' id='played-line-ups-title'>
+              {translate('home.yourLineUps.played')}
+            </h3>
+            <ul aria-labelledby='played-line-ups-title' className='tickets'>
+              {tickets}
+            </ul>
+          </div>
         )}
-      </ol>
+      </div>
     </section>
   )
 }

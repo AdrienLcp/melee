@@ -55,7 +55,11 @@ import type { PlayedLineUp, RecentTable } from '@melee/core/room/recent-tables'
 import { withCurrentGameKinds } from '@melee/core/room/renamed-game-kinds'
 import { withPuzzlesOnTheMinute } from '@melee/core/room/retired-puzzles-length'
 import { withQuizSwitchAsLevel } from '@melee/core/room/retired-quiz-switch'
-import type { SavedEntry, SavedEvening } from '@melee/core/room/saved-evening'
+import {
+  LINE_UP_COLOURS,
+  type SavedEntry,
+  type SavedEvening
+} from '@melee/core/room/saved-evening'
 import { cardOfFormat } from '@melee/core/room/shelf-cards'
 
 import {
@@ -511,12 +515,14 @@ const decksOfStored = ({
  */
 export const savedEveningSchema = storedLineUpSchema
   .extend({
+    colour: z.enum(LINE_UP_COLOURS).nullable().catch(null),
     decks: z.array(z.unknown()).catch([]),
     flow: eveningFlowSchema.nullable().catch(null),
     name: z.string().trim().min(1).max(EVENING_NAME_MAX_LENGTH)
   })
-  .transform(({ decks, flow, name, ...stored }): SavedEvening => ({
+  .transform(({ colour, decks, flow, name, ...stored }): SavedEvening => ({
     ...playedLineUpOf(stored),
+    colour,
     decks: decksOfStored({ decks, lineUp: stored.lineUp }),
     flow,
     name

@@ -243,6 +243,7 @@ describe('readStoredSavedEvenings', () => {
   })
 
   const gameNight = {
+    colour: null,
     decks: [],
     flow: null,
     lineUp: [DEFAULT_QUIZ_SETTINGS, DEFAULT_BLINDTEST_SETTINGS],
@@ -375,6 +376,7 @@ describe('savedEveningSchema', () => {
     }
 
     expect(savedEveningSchema.safeParse(evening).data).toEqual({
+      colour: null,
       decks: [],
       flow: null,
       lineUp: [DEFAULT_QUIZ_SETTINGS, DEFAULT_BLINDTEST_SETTINGS],
@@ -385,6 +387,23 @@ describe('savedEveningSchema', () => {
       roundCount: 8,
       runningOrder: []
     })
+  })
+
+  it('[saved-evening] reads the colour an evening was given, and none for a colour this build does not know', () => {
+    const evening = {
+      lineUp: [DEFAULT_QUIZ_SETTINGS],
+      lineUpDeals: [],
+      name: 'Friday',
+      roundCount: 8,
+      runningOrder: []
+    }
+
+    expect(
+      savedEveningSchema.safeParse({ ...evening, colour: 'mint' }).data?.colour
+    ).toBe('mint')
+    expect(
+      savedEveningSchema.safeParse({ ...evening, colour: 'teal' }).data?.colour
+    ).toBeNull()
   })
 
   it('[saved-evening] reads a shared link back, an entry an older build set differently kept as its game', async () => {
@@ -408,6 +427,7 @@ describe('savedEveningSchema', () => {
     expect(
       savedEveningSchema.safeParse(await eveningCarriedBy(fragment)).data
     ).toEqual({
+      colour: null,
       decks: [],
       flow: {
         autoAdvanceMs: 10_000,

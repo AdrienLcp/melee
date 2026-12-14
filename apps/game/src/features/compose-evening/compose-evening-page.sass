@@ -53,9 +53,20 @@
       grid-template-rows: auto minmax(0, 1fr) auto
       min-height: 0
 
+    // The head takes the colour the host gave the evening, the press that
+    // gives it at the end of the name's line.
     .head
+      align-items: center
+      background: var(--line-up, transparent)
       border-bottom: var(--stroke-bold) dashed var(--card-rule)
+      display: flex
+      gap: var(--space-xs)
+      justify-content: space-between
       padding: var(--space-m) var(--space-l)
+      transition: background-color var(--transition-base, 0s) var(--ease-out)
+
+      .line-up-colour-press
+        color: var(--card-ink)
 
     // The name reads as a field: a dashed rule under it and a pencil beside
     // it, both always there.

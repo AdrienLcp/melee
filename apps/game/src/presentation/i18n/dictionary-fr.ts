@@ -1468,19 +1468,19 @@ export const FR_DICTIONARY = defineDictionary({
     title: 'Mêlée',
     untickAll: 'Tout décocher',
     yourLineUps: {
-      fewer: 'Moins',
+      edit: 'Modifier « {name} »',
+      editTip: 'Modifier',
+      forget: 'Oublier « {name} »',
+      forgetTip: 'Oublier',
       gamesAndMore: defineTranslation('{games} et {count:plural}', {
         plural: { count: { one: '{?} autre', other: '{?} autres' } }
       }),
-      hint: 'Tes parties enregistrées d’abord, puis celles que tu as jouées, la plus récente en premier.',
-      more: defineTranslation('et {count:plural}', {
-        plural: { count: { one: '{?} autre', other: '{?} autres' } }
-      }),
+      played: 'Jouées récemment',
       putBack: 'La remettre',
       remove: 'Retirer « {name} »',
       removed: '« {name} » retirée',
-      starHint:
-        'Mets une étoile sur une partie pour l’enregistrer : à ta prochaine visite, elle passera en tête de cette rangée.',
+      removeTip: 'Retirer',
+      saveTip: 'Enregistrer',
       title: 'Tes parties'
     }
   },
@@ -2270,6 +2270,22 @@ export const FR_DICTIONARY = defineDictionary({
     window: 'Durée'
   },
   loading: 'Chargement…',
+  lineUpColours: {
+    label: 'Couleur',
+    labelOf: 'Couleur de « {name} »',
+    names: {
+      apricot: 'Abricot',
+      blue: 'Bleuet',
+      coral: 'Corail',
+      lilac: 'Lilas',
+      lime: 'Citron vert',
+      mint: 'Menthe',
+      rose: 'Rose',
+      sky: 'Ciel',
+      sun: 'Soleil'
+    },
+    none: 'Sans couleur'
+  },
   longestword: {
     bestSaid: defineTranslation('Il y avait {word}, {count:plural}', {
       plural: { count: { one: '{?} lettre', other: '{?} lettres' } }

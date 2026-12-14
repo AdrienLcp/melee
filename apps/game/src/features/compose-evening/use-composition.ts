@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import type { Deck } from '@melee/protocol/deck'
 import type { GameKind, ShelvedGame } from '@melee/protocol/game'
 import type { ModeSettings, RoomSettings } from '@melee/protocol/room'
 import { DEFAULT_ROOM_SETTINGS } from '@melee/protocol/room'
@@ -21,6 +22,7 @@ import { withEntryMode } from '@melee/core/room/line-up-modes'
 import { cardsOfOrder, composedOrder } from '@melee/core/room/line-up-tours'
 import { movedToEntry } from '@melee/core/room/room-settings'
 import {
+  type LineUpColour,
   type SavedEvening,
   savedEveningOf,
   withSavedEvening
@@ -42,6 +44,12 @@ export type ComposedCard = {
 
 type Composition = {
   cards: ComposedCard[]
+  colour: LineUpColour | null
+  /**
+   * The content a loaded evening brought, by the id of the card it was
+   * written for, so it follows its card through a move or a removal.
+   */
+  decksByCard: Readonly<Partial<Record<string, Deck>>>
   name: string
   settings: RoomSettings
 }
@@ -64,7 +72,7 @@ const newCardId = (): string => {
 const withComposedOrder = ({
   cards,
   settings
-}: Omit<Composition, 'name'>): RoomSettings => ({
+}: Pick<Composition, 'cards' | 'settings'>): RoomSettings => ({
   ...settings,
   // An evening composed here plays until its board's finish or its host:
   // what comes after its order is the table's own choice.
@@ -96,20 +104,33 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
   })
   const [composition, setComposition] = useState<Composition>(() => ({
     cards: [],
+    colour: null,
+    decksByCard: {},
     name: '',
     settings: emptySettings()
   }))
-  const { cards, name, settings } = composition
+  const { cards, colour, name, settings } = composition
 
-  const evening = (): SavedEvening =>
-    savedEveningOf({
-      decks: [],
-      name: name.trim() === '' ? placeholder : name,
-      settings
-    })
+  const eveningOf = (of: Composition): SavedEvening => {
+    const decks = of.settings.lineUp.map(
+      (_, at) =>
+        of.decksByCard[of.cards.find((card) => card.at === at)?.id ?? ''] ??
+        null
+    )
+
+    return {
+      ...savedEveningOf({
+        decks: decks.some((deck) => deck !== null) ? decks : [],
+        name: of.name.trim() === '' ? placeholder : of.name,
+        settings: of.settings
+      }),
+      colour: of.colour
+    }
+  }
+  const evening = (): SavedEvening => eveningOf(composition)
   const [savedAs, setSavedAs] = useState<string | null>(null)
 
-  const compose = (next: Omit<Composition, 'name'>) => {
+  const compose = (next: Pick<Composition, 'cards' | 'settings'>) => {
     setComposition({
       ...composition,
       cards: next.cards,
@@ -213,24 +234,22 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
         // Every card of a ticket holds its rows, whatever the evening drew.
         settings: { ...played, lineUpDeals: [] }
       }
-      const composed = withComposedOrder(next)
-
-      setComposition({
+      const loadedComposition: Composition = {
         cards: next.cards,
+        colour: loaded.colour ?? null,
+        decksByCard: Object.fromEntries(
+          next.cards.flatMap((card) => {
+            const deck = loaded.decks[card.at]
+
+            return deck === null || deck === undefined ? [] : [[card.id, deck]]
+          })
+        ),
         name: loadedName,
-        settings: composed
-      })
-      setSavedAs(
-        isSaved
-          ? JSON.stringify(
-              savedEveningOf({
-                decks: [],
-                name: loadedName,
-                settings: composed
-              })
-            )
-          : null
-      )
+        settings: withComposedOrder(next)
+      }
+
+      setComposition(loadedComposition)
+      setSavedAs(isSaved ? JSON.stringify(eveningOf(loadedComposition)) : null)
     },
     markSaved: () => {
       setSavedAs(JSON.stringify(evening()))
@@ -263,6 +282,10 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
         remove(last.id)
       }
     },
+    colour,
+    recolour: (recoloured: LineUpColour | null) => {
+      setComposition({ ...composition, colour: recoloured })
+    },
     rename: (renamed: string) => {
       setComposition({ ...composition, name: renamed })
     },
@@ -273,8 +296,22 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
         return
       }
 
+      // The entry the room is on is set through `game` and `mode`, which the
+      // server writes back into the line-up on every frame: here nothing
+      // would, and the ticket kept the entry as it was loaded.
       if (at === settings.lineUpAt) {
-        compose({ cards, settings: changed })
+        const written = {
+          ...changed,
+          lineUp: changed.lineUp.with(at, changed.game ?? entry)
+        }
+
+        compose({
+          cards,
+          settings:
+            changed.mode === settings.mode
+              ? written
+              : withEntryMode({ at, mode: changed.mode, settings: written })
+        })
 
         return
       }
@@ -306,6 +343,8 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
       remember(changed)
       // Teams answering aloud take out the games they cannot play, which
       // shifts every entry after them: the cards are laid again.
+      // shortcut: cards laid again lose the content a loaded evening brought;
+      // follow each deck by its game if an evening with one ever meets this.
       compose({
         cards:
           changed.lineUp.length === settings.lineUp.length

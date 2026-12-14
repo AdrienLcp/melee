@@ -5,25 +5,11 @@
 @use '../../presentation/styles/typography'
 
 // Set on the root by `stored-shelf-marks.ts` before the first paint, to the
-// height the folded tickets were last drawn at on a viewport this wide.
+// height the line-ups were last drawn at on a viewport this wide.
 @property --held-own-line-ups
   syntax: '<length>'
   inherits: true
   initial-value: 0px
-
-// The fold press coming back as _and N more_: the arrival under another name,
-// since a press going on to unfold again on `page-enter` would not replay it.
-@keyframes fold-press-returns
-  from
-    opacity: 0
-    scale: 0.94
-    translate: 0 0.5rem
-
-@keyframes ticket-leaves
-  to
-    opacity: 0
-    scale: 0.94
-    translate: 0 0.5rem
 
 @layer components
   .own-line-ups
@@ -42,99 +28,60 @@
     &[data-held] .tickets
       min-height: max(var(--target), var(--held-own-line-ups))
 
-    // Lines packed at the top: while the list eases to a height between its
-    // two, a stretched wrap would spread them apart.
-    .tickets
-      align-content: flex-start
-      align-items: center
-      display: flex
-      flex-wrap: wrap
-      gap: var(--space-s)
+    .shelves
+      display: grid
+      gap: var(--space-l)
+      grid-template-columns: minmax(0, 1fr)
+
+    // The boxes stand as the ready-made lids do, set out one after the other
+    // as the page opens.
+    .boxes
+      display: grid
+      gap: var(--space-m) var(--space-s)
+      // Two to a row on a phone, or a host with twenty kept scrolls past
+      // them all to reach anything else.
+      grid-template-columns: repeat(auto-fill, minmax(min(calc(50% - var(--space-s)), 15rem), 1fr))
       list-style: none
       margin: 0
       padding: 0
 
       > li
-        --ticket-order: 6
+        --box-order: 6
 
-        @include piece.shelved(var(--ticket-order), 6)
+        container-type: inline-size
+
+        @include piece.shelved(var(--box-order), 6)
+
+        display: grid
 
         @for $order from 0 through 5
           &:nth-child(#{$order + 1})
-            --ticket-order: #{$order}
+            --box-order: #{$order}
 
-      > [data-unfolds],
-      > .unfold
-        --travel-scale: 0.94
-
-      // The tickets the folded row hides arrive one after the other once the
-      // list has begun to open, and leave the other way round before it
-      // closes over them. The press moves to the end of the row as it turns
-      // into _fewer_, so it arrives there after the last of them and leaves
-      // with the first to go: shown at once, it would stand alone under
-      // tickets not drawn yet.
-      > [data-unfolds],
-      &[data-fold='unfolded'] > .unfold
-        animation: page-enter var(--transition-base, 0s) var(--ease-out) backwards
-        animation-delay: calc(var(--transition-fast, 0s) * (0.5 + min(var(--unfold-order), 8) * 0.3))
-
-      &[data-fold='folded'] > [data-unfolds]
-        display: none
-
-      &[data-fold='folding'] > [data-unfolds]
-        animation: ticket-leaves var(--transition-base, 0s) var(--ease-in) forwards
-        animation-delay: calc(var(--transition-fast, 0s) * min(var(--fold-order), 8) * 0.3)
-
-      &[data-fold='folding'] > .unfold
-        animation: ticket-leaves var(--transition-base, 0s) var(--ease-in) forwards
-
-      // Back to _and N more_ while the list closes, rather than with the page.
-      > .unfold[data-refolded]
-        animation: fold-press-returns var(--transition-base, 0s) var(--ease-out) backwards
-        animation-delay: calc(var(--transition-fast, 0s) * 0.5)
-
-    .unfold
+    .played
       display: grid
-      min-height: var(--target)
-      place-items: center
-      padding-inline: var(--space-2xs)
+      gap: var(--space-xs)
+      grid-template-columns: minmax(0, 1fr)
 
-    // The empty socket at the row's end: the star's place, cut into the board,
-    // and what a star does written in it.
-    .star-socket
+    .played-title
+      @include typography.caption-strong
+
+      color: var(--ink-muted)
+      font-size: var(--text-s)
+      margin: 0
+
+    .tickets
+      align-content: flex-start
       align-items: center
-      background: var(--socket)
-      border-radius: var(--radius-l)
-      box-shadow: var(--shadow-recess-shallow)
-      color: var(--socket-ink)
       display: flex
-      gap: var(--space-s)
-      outline: var(--stroke-thin) dashed var(--socket-line)
-      outline-offset: calc(var(--stroke-thin) * -2)
-      padding: var(--space-2xs) var(--space-m) var(--space-2xs) var(--space-2xs)
+      flex-wrap: wrap
+      gap: var(--space-xs)
+      list-style: none
+      margin: 0
+      padding: 0
 
-      .hole
-        align-items: center
-        border-radius: var(--radius-full)
-        box-shadow: var(--shadow-recess)
-        display: grid
-        flex: none
-        height: var(--target)
-        justify-items: center
-        outline: var(--stroke-thin) dashed var(--socket-line)
-        outline-offset: calc(var(--stroke-thin) * -2)
-        width: var(--target)
-
-        > svg
-          height: 1.125rem
-          width: 1.125rem
-
-      p
-        @include typography.caption-strong
-
-        margin: 0
-        max-width: var(--measure-note)
-        text-wrap: pretty
+      > li
+        max-width: 100%
 
   // Unscoped, so the still copy laid outside the page as the app replaces the
   // served row (`main.tsx`) draws the same bones.

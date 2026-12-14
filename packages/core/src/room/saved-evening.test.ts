@@ -206,6 +206,21 @@ describe('withEveningSaved', () => {
     expect(updated.map(({ roundCount }) => roundCount)).toEqual([20, 5])
   })
 
+  it('[saved-evening] keeps the colour of an evening kept again without one, and changes it when told', () => {
+    const coloured = withEveningSaved({
+      evening: { ...evening, colour: 'mint' },
+      evenings: []
+    })
+    const keptAgain = withEveningSaved({ evening, evenings: coloured })
+    const uncoloured = withEveningSaved({
+      evening: { ...evening, colour: null },
+      evenings: keptAgain
+    })
+
+    expect(keptAgain[0]?.colour).toBe('mint')
+    expect(uncoloured[0]?.colour).toBeNull()
+  })
+
   it('[saved-evening] lets the oldest go past the most a host keeps', () => {
     const many = Array.from({ length: SAVED_EVENINGS_MAX }, (_, index) => ({
       ...evening,

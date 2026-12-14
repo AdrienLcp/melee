@@ -144,6 +144,27 @@ export const isSameLineUp = ({
   isSameValue(dealsSpelledOut(left), dealsSpelledOut(right))
 
 /**
+ * The recent tables with every one played on `from` now played on `to`: a
+ * kept evening changed under its own name is still the evening those tables
+ * played, and left on the old line-up they would stand on the home page as
+ * an evening of their own beside it.
+ */
+export const withTablesMovedTo = ({
+  from,
+  recents,
+  to
+}: {
+  from: PlayedLineUp
+  recents: readonly RecentTable[]
+  to: PlayedLineUp
+}): RecentTable[] =>
+  recents.map((recent) =>
+    isSameLineUp({ left: recent, right: from })
+      ? { ...recent, ...playedLineUpOf(to), readyMade: null }
+      : recent
+  )
+
+/**
  * The recent tables with `table` first, in place of any of the same room — a
  * table recorded again as each round goes up — or of the same line-up, which
  * one card on the home page runs either way.

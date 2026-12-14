@@ -1,6 +1,6 @@
 import { useMediaQuery } from '@adrienlcp/browser/react'
 import type React from 'react'
-import { useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   Button as AriaButton,
   DropIndicator,
@@ -24,7 +24,7 @@ import {
   canRepeatTheOrder,
   repeatsTheOrder
 } from '@melee/core/room/running-order'
-import type { SavedEvening } from '@melee/core/room/saved-evening'
+import { isSameName, type SavedEvening } from '@melee/core/room/saved-evening'
 import { cardOf } from '@melee/core/room/shelf-cards'
 
 import { BoardSetup } from '@/features/host/board-setup'
@@ -32,9 +32,11 @@ import { TeamsSetup } from '@/features/host/teams-setup'
 import { useHostImport } from '@/features/host/use-host-import'
 import { useSavedEvenings } from '@/features/host/use-saved-evenings'
 import { useSetupSummaries } from '@/features/host/use-settings-summary'
+import { keyedRepeats } from '@/helpers/keyed-repeats'
 import { moveLayout, saveTextFile } from '@/infrastructure/browser'
 import {
   newTablePathForEvening,
+  useEditedEveningName,
   usePageNavigation
 } from '@/infrastructure/router/navigation'
 import { hostExportText } from '@/infrastructure/storage/host-export-file'
@@ -51,6 +53,7 @@ import {
   SavedIcon,
   TableIcon
 } from '@/presentation/components/icons'
+import { LineUpColourPress } from '@/presentation/components/line-up-colour-press'
 import { Main } from '@/presentation/components/main'
 import { SegmentedControl } from '@/presentation/components/segmented-control'
 import { Switch } from '@/presentation/components/switch'
@@ -77,13 +80,6 @@ const TEAR_MS = 420
 
 /** What the middle column shows when the table's settings are chosen there rather than a card. */
 const TABLE_ID = 'table'
-
-/** Each value with a key that tells it from its repeats: which of them it is. */
-const keyedRepeats = <T extends string | number>(values: readonly T[]) =>
-  values.map((value, index) => ({
-    key: `${value}:${values.slice(0, index).filter((other) => other === value).length}`,
-    value
-  }))
 
 /** Past this many rounds a start's strip shows each game once: thinner bands no longer read. */
 const STRIP_MOST_ROUNDS = 12
@@ -156,6 +152,7 @@ export const ComposeEveningPage: React.FC = () => {
   const composition = useComposition({ placeholder })
   const { cards, settings } = composition
   const savedEvenings = useSavedEvenings()
+  const editedName = useEditedEveningName()
   const readyMade = useOfferedReadyMadeLineUps()
   const [openId, setOpenId] = useState<string | null>(null)
   const [isShelfOpen, setIsShelfOpen] = useState(false)
@@ -173,6 +170,23 @@ export const ComposeEveningPage: React.FC = () => {
   const summary = useSetupSummaries(settings)
   const isRepeated = repeatsTheOrder(settings)
   const isWide = useMediaQuery(WIDE_SCREEN_QUERY)
+
+  // The pencil on a kept evening's box opens this page on it.
+  const loadEdited = useEffectEvent((name: string) => {
+    const kept = savedEvenings.evenings.find((evening) =>
+      isSameName(evening.name, name)
+    )
+
+    if (kept !== undefined) {
+      composition.load({ evening: kept, isSaved: true, name: kept.name })
+    }
+  })
+
+  useEffect(() => {
+    if (editedName !== null) {
+      loadEdited(editedName)
+    }
+  }, [editedName])
   const isBroad = useMediaQuery(BROAD_SCREEN_QUERY)
   // Beside the list, something is always shown: the card chosen, the table's
   // settings where they have no column of their own, or else the first card.
@@ -462,6 +476,11 @@ export const ComposeEveningPage: React.FC = () => {
         aria-label={translate('compose.lid.name')}
         className='ticket'
         data-tearing={isTearing || undefined}
+        style={
+          composition.colour === null
+            ? undefined
+            : { '--line-up': `var(--line-up-${composition.colour})` }
+        }
       >
         <div aria-hidden='true' className='edge'>
           {keyedRepeats(rows).map(({ key, value: at }) => {
@@ -493,6 +512,13 @@ export const ComposeEveningPage: React.FC = () => {
               />
               <RenameIcon className='pen' />
             </TextField>
+            <LineUpColourPress
+              colour={composition.colour}
+              name={
+                composition.name.trim() === '' ? placeholder : composition.name
+              }
+              onChange={composition.recolour}
+            />
           </header>
 
           <section className='body'>

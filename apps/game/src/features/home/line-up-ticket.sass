@@ -1,14 +1,17 @@
 // Side-effect module: the component's rules, in the components layer.
 
-@use '../../presentation/styles/piece'
 @use '../../presentation/styles/swap'
 @use '../../presentation/styles/typography'
 
 @layer components
+  // Cut into the board rather than printed on it: a table played, not kept,
+  // quieter than the boxes the host kept above it.
   .line-up-ticket
-    @include piece.card(var(--radius-full))
-
     align-items: center
+    background: var(--socket)
+    border-radius: var(--radius-full)
+    box-shadow: var(--shadow-recess-shallow)
+    color: var(--socket-ink)
     display: flex
     max-width: 100%
     // Wide enough for the socket's put-back press, so a short name removed
@@ -19,14 +22,14 @@
 
     @media (hover: hover) and (pointer: fine)
       &:has(.open[data-hovered])
-        background: var(--card-tint)
+        background: var(--socket-well)
 
     .token
       align-items: center
       background: transparent
       border: 0
       border-radius: var(--radius-full)
-      color: var(--card-ink)
+      color: inherit
       cursor: pointer
       display: grid
       flex: none
@@ -37,46 +40,37 @@
       -webkit-tap-highlight-color: transparent
 
       &[data-hovered]
-        background: var(--card-tint)
+        background: var(--socket-well)
 
     .keep > svg
-      fill: transparent
       height: 1.125rem
-      transition: fill var(--transition-base, 0s) var(--ease-out)
       width: 1.125rem
 
-    .keep[data-selected] > svg
-      fill: currentColor
-
     .remove
-      color: var(--card-muted)
+      color: var(--ink-muted)
 
       > svg
         height: 0.95rem
         width: 0.95rem
 
     .open
-      align-items: center
-      background: transparent
-      border: 0
+      align-items: baseline
       border-radius: var(--radius-full)
       color: inherit
       cursor: pointer
       display: flex
       flex: 0 1 auto
-      font: inherit
       gap: var(--space-xs)
       min-height: var(--target)
       min-width: 0
       padding: 0 var(--space-2xs)
-      text-align: start
+      place-items: center
       text-decoration: none
       -webkit-tap-highlight-color: transparent
 
     .name
-      @include typography.lid-name
+      @include typography.strong
 
-      font-size: var(--text-m)
       min-width: 0
       overflow: hidden
       padding-block: 0.1em
@@ -86,40 +80,40 @@
     .meta
       @include typography.caption-strong
 
-      color: var(--card-muted)
+      color: var(--ink-muted)
       flex: none
       font-size: var(--text-2xs)
       white-space: nowrap
 
-    // Cut into the ticket's own paper rather than set beside it, so the socket
-    // takes exactly the ticket's room; putting it back plays the fade the
-    // other way.
-    .removed
-      align-items: center
-      background: var(--socket)
-      border-radius: var(--radius-full)
-      box-shadow: var(--shadow-recess-shallow)
-      color: var(--socket-ink)
-      display: flex
-      gap: var(--space-xs)
-      inset: 0
-      outline: var(--stroke-thin) dashed var(--socket-line)
-      outline-offset: calc(var(--stroke-thin) * -2)
-      padding: 0 var(--space-s)
-      position: absolute
-
-      p
-        @include typography.caption-strong
-
-        flex: 1
-        margin: 0
-        min-width: 0
-        overflow: hidden
-        text-overflow: ellipsis
-        white-space: nowrap
-
-      .button
-        flex: none
-
     // A piece runs one transition list, so the token's hover tint is the trade's.
     @include swap.trades-in-place('.token, .open', '.removed', '&[data-removed]', $beside: (background-color var(--transition-fast, 0s) var(--ease-out), color var(--transition-fast, 0s) var(--ease-out)))
+
+  // Cut over the line-up's own paper rather than set beside it, so the socket
+  // takes exactly its room; putting it back plays the fade the other way.
+  :is(.line-up-ticket, .own-line-up-box) .removed
+    align-items: center
+    background: var(--socket)
+    border-radius: inherit
+    box-shadow: var(--shadow-recess-shallow)
+    color: var(--socket-ink)
+    display: flex
+    gap: var(--space-xs)
+    inset: 0
+    outline: var(--stroke-thin) dashed var(--socket-line)
+    outline-offset: calc(var(--stroke-thin) * -2)
+    padding: 0 var(--space-s)
+    position: absolute
+    z-index: 2
+
+    p
+      @include typography.caption-strong
+
+      flex: 1
+      margin: 0
+      min-width: 0
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap
+
+    .button
+      flex: none

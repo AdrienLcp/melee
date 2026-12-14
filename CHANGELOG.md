@@ -8,6 +8,13 @@ one part.
 
 ### Features
 
+- `[Game]` **A kept evening has a colour, and a pencil that edits it**:
+  _Tes parties_ shows the evenings the host kept as boxes in the colour
+  they pick — nine, or none — with a pencil that opens the composer on
+  that evening, and lists the tables played on a line-up nobody kept under
+  _Jouées récemment_, a star sending one up among the boxes. Two to a row
+  on a phone.
+
 - `[Game]` **Mot mystère deals several lengths**: the host ticks any of 5,
   6, 7 and 8 letters — five to seven by default — and each round draws one.
   A setup holding one length reads as that length alone.
@@ -196,6 +203,15 @@ one part.
   form steps back while a code is sent.
 
 ### Fixes
+
+- `[Game]` **A setting changed on the composer's first card is saved**: it
+  left _Enregistrée_ checked and kept the card as it was loaded.
+
+- `[Game]` **An evening changed in the composer no longer stands twice on
+  the home page**: the tables that played it follow it, where they stayed
+  on the old line-up beside the saved one.
+
+- `[Game]` **Editing an evening that brought its own questions keeps them**.
 
 - `[Game]` **The settings nobody could read say what they do**: _Ce qui
   vient de France_ is now _Questions sur la France_ — _Musique française_ in

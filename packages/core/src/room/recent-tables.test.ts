@@ -22,7 +22,8 @@ import {
   recentTableOf,
   savedEveningOfRecent,
   withoutTablesOf,
-  withTablePlayed
+  withTablePlayed,
+  withTablesMovedTo
 } from './recent-tables'
 import {
   type SavedEntry,
@@ -252,6 +253,34 @@ describe('withoutTablesOf', () => {
         recents: [timeline, quiz]
       })
     ).toEqual([quiz])
+  })
+})
+
+describe('withTablesMovedTo', () => {
+  it('[recent-tables] moves the tables of a kept evening onto what it was changed to, and no other', () => {
+    const timeline = tableOn({
+      lineUp: timelineAlone,
+      playedAt: 2,
+      roomCode: 'ABCD'
+    })
+    const quiz = tableOn({
+      lineUp: quizThenBuzzer,
+      playedAt: 1,
+      roomCode: 'EFGH'
+    })
+    const changed: PlayedLineUp = { ...quizThenBuzzer, roundCount: null }
+
+    const moved = withTablesMovedTo({
+      from: quizThenBuzzer,
+      recents: [timeline, quiz],
+      to: changed
+    })
+
+    expect(moved[0]).toBe(timeline)
+    expect(moved[1]).toEqual({ ...quiz, roundCount: null })
+    expect(
+      homeLineUps({ evenings: [eveningOn(changed, 'Quiz')], recents: moved })
+    ).toHaveLength(2)
   })
 })
 

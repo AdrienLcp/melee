@@ -79,6 +79,20 @@ const NEW_TABLE_PATH = '/host/new'
  */
 export const COMPOSE_PATH = '/host/compose'
 
+const EDITED_EVENING_PARAM = 'evening'
+
+/**
+ * The compose page opened on an evening the host kept, by its name: in the
+ * address rather than the router's state, so it holds through a reload and a
+ * new tab.
+ */
+export const composePathFor = (name: string): string =>
+  `${COMPOSE_PATH}?${new URLSearchParams({ [EDITED_EVENING_PARAM]: name })}`
+
+/** The name of the kept evening the compose page was opened on, or `null`. */
+export const useEditedEveningName = (): string | null =>
+  useSearchParams()[0].get(EDITED_EVENING_PARAM)
+
 /**
  * A room is addressed by its code and nothing else. Nobody indexes an evening —
  * both of these are served `noindex` — so a locale segment would buy no

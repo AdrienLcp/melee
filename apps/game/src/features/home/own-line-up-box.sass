@@ -1,0 +1,165 @@
+// Side-effect module: the component's rules, in the components layer.
+
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/swap'
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The ready-made lid's material in the host's colour, or paper while it has
+  // none: the edge is the fill darkened by the lids' ink, as theirs is.
+  .own-line-up-box
+    @include piece.piece(var(--radius-l), $nubs: false)
+
+    --fill: var(--line-up, var(--card))
+    --chipboard: color-mix(in oklab, var(--line-up, var(--card-rule)) 55%, var(--party-ink))
+    --muted: color-mix(in oklab, var(--party-ink) 72%, var(--fill))
+
+    background: var(--fill)
+    color: var(--party-ink)
+    display: grid
+    grid-template-rows: minmax(0, 1fr) auto
+    isolation: isolate
+    min-height: 10rem
+    transition: background-color var(--transition-base, 0s) var(--ease-out), transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out)
+
+    // The whole lid opens the table: the link's box is stretched over it, and
+    // the presses at its foot stand above it.
+    .open
+      align-content: start
+      color: inherit
+      cursor: pointer
+      display: grid
+      gap: var(--space-2xs)
+      justify-items: start
+      padding: var(--space-m) var(--space-m) var(--space-s)
+      text-decoration: none
+      -webkit-tap-highlight-color: transparent
+
+      &::after
+        border-radius: inherit
+        content: ''
+        inset: 0
+        position: absolute
+        z-index: 0
+
+    .ticks
+      display: flex
+      flex-wrap: wrap
+      gap: 0.1875rem
+      margin-block-end: var(--space-2xs)
+      max-width: 100%
+
+      > span
+        background: var(--spine)
+        block-size: 0.5rem
+        border-radius: var(--radius-xs)
+        box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--fill) 70%, transparent)
+        inline-size: 1.25rem
+
+    .name
+      @include typography.party-name
+
+      display: -webkit-box
+      font-size: var(--text-xl)
+      hyphens: auto
+      overflow: hidden
+      text-wrap: balance
+      -webkit-box-orient: vertical
+      -webkit-line-clamp: 2
+
+    .meta
+      @include typography.caption-strong
+
+      color: var(--muted)
+      font-size: var(--text-2xs)
+
+    // The pill sits on the foot's line, under the link's stretched box.
+    .go
+      @include typography.lid-name
+
+      align-items: center
+      background: var(--party-ink)
+      border-radius: var(--radius-full)
+      color: var(--fill)
+      display: inline-flex
+      font-size: var(--text-s)
+      gap: var(--space-2xs)
+      inset-block-end: var(--space-s)
+      inset-inline-start: var(--space-m)
+      padding: var(--space-2xs) var(--space-s)
+      position: absolute
+
+      > svg
+        height: 1.1em
+        transition: translate var(--transition-fast, 0s) var(--ease-out)
+        width: 1.1em
+
+    .tools
+      display: flex
+      justify-content: flex-end
+      padding: 0 var(--space-xs) var(--space-xs)
+      position: relative
+      z-index: 1
+
+    .token
+      align-items: center
+      border-radius: var(--radius-full)
+      color: inherit
+      cursor: pointer
+      display: grid
+      height: var(--target)
+      justify-items: center
+      transition: background-color var(--transition-fast, 0s) var(--ease-out)
+      width: var(--target)
+      -webkit-tap-highlight-color: transparent
+
+      &[data-hovered],
+      &[data-pressed]
+        background: color-mix(in oklab, currentColor 12%, transparent)
+
+      > svg
+        height: 1.125rem
+        width: 1.125rem
+
+    .remove
+      background: transparent
+      border: 0
+      color: var(--muted)
+      padding: 0
+
+      > svg
+        height: 0.95rem
+        width: 0.95rem
+
+    @media (hover: hover) and (pointer: fine)
+      &:has(.open[data-hovered])
+        box-shadow: 0 calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
+        transform: translateY(calc(var(--edge) * -0.75))
+
+        .go > svg
+          translate: var(--space-2xs) 0
+
+    &:has(.open[data-pressed])
+      box-shadow: 0 calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
+      transform: translateY(calc(var(--edge) * 0.75))
+
+    // Half a phone: the lid itself is the press that opens, so the pill
+    // goes, and the name takes a size that fits two words to a line.
+    @container (width < 13rem)
+      min-height: 8.5rem
+
+      .open
+        padding: var(--space-s) var(--space-s) var(--space-2xs)
+
+      .name
+        font-size: var(--text-l)
+        -webkit-line-clamp: 3
+
+      .go
+        display: none
+
+      .tools
+        justify-content: space-between
+        padding: 0 var(--space-2xs) var(--space-2xs)
+
+    @include swap.trades-in-place('.open, .tools', '.removed', '&[data-removed]')

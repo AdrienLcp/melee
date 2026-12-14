@@ -1519,22 +1519,20 @@ export const EN_DICTIONARY = defineDictionary({
     untickAll: 'Untick all',
     /** The row of line-ups the host starred or played on this machine. */
     yourLineUps: {
-      /** Folds the row back over the tickets past its first six. */
-      fewer: 'Fewer',
+      edit: 'Edit “{name}”',
+      editTip: 'Edit',
+      forget: 'Forget “{name}”',
+      forgetTip: 'Forget',
       /** A played line-up's name, its first games then how many it leaves out. */
       gamesAndMore: defineTranslation('{games} and {count:plural}', {
         plural: { count: { other: '{?} more' } }
       }),
-      hint: 'Your saved line-ups first, then what you played, latest first.',
-      /** Unfolds the tickets the folded row hides, after its first six. */
-      more: defineTranslation('and {count:plural}', {
-        plural: { count: { other: '{?} more' } }
-      }),
+      played: 'Played recently',
       putBack: 'Put it back',
       remove: 'Remove “{name}”',
       removed: '“{name}” removed',
-      starHint:
-        'Star a line-up to save it, and on your next visit it leads this row.',
+      removeTip: 'Remove',
+      saveTip: 'Save',
       title: 'Your line-ups'
     }
   },
@@ -2357,6 +2355,22 @@ export const EN_DICTIONARY = defineDictionary({
    * to say: at this point the route has not resolved and no room is known.
    */
   loading: 'Loading…',
+  lineUpColours: {
+    label: 'Colour',
+    labelOf: 'Colour of “{name}”',
+    names: {
+      apricot: 'Apricot',
+      blue: 'Cornflower',
+      coral: 'Coral',
+      lilac: 'Lilac',
+      lime: 'Lime',
+      mint: 'Mint',
+      rose: 'Rose',
+      sky: 'Sky',
+      sun: 'Sun'
+    },
+    none: 'No colour'
+  },
   longestword: {
     bestSaid: defineTranslation('The draw held {word}, {count:plural}', {
       plural: { count: { one: '{?} letter', other: '{?} letters' } }

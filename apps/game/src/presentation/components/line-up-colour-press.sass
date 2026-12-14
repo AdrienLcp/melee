@@ -1,0 +1,103 @@
+// Side-effect module: the colour press of an evening of the host's own, and its leaflet.
+
+@use '../styles/leaflet'
+
+@layer components
+  .line-up-colour-press
+    align-items: center
+    background: transparent
+    border: 0
+    border-radius: var(--radius-full)
+    color: inherit
+    cursor: pointer
+    display: grid
+    flex: none
+    height: var(--target)
+    justify-items: center
+    padding: 0
+    transition: background-color var(--transition-fast, 0s) var(--ease-out)
+    width: var(--target)
+    -webkit-tap-highlight-color: transparent
+
+    > svg
+      height: 1.125rem
+      width: 1.125rem
+
+    &[data-hovered],
+    &[data-pressed]
+      background: color-mix(in oklab, currentColor 12%, transparent)
+
+  .line-up-colour-leaflet
+    @include leaflet.leaflet
+    @include leaflet.opens-from-trigger
+
+    > .react-aria-Dialog
+      padding: var(--space-xs)
+
+  .line-up-swatches
+    display: grid
+    gap: var(--space-2xs)
+    grid-template-columns: repeat(5, var(--target))
+
+  // A disc of the colour on its own chipboard, the tick in the lids' ink once
+  // chosen; _none_ is the paper struck through.
+  .line-up-swatch
+    align-items: center
+    border-radius: var(--radius-full)
+    color: var(--party-ink)
+    cursor: pointer
+    display: grid
+    height: var(--target)
+    justify-items: center
+    width: var(--target)
+    -webkit-tap-highlight-color: transparent
+
+    &::before
+      background: var(--swatch)
+      border-radius: var(--radius-full)
+      box-shadow: 0 0.125rem 0 color-mix(in oklab, var(--swatch) 55%, var(--party-ink))
+      content: ''
+      grid-area: 1 / 1
+      height: 2rem
+      transition: scale var(--transition-fast, 0s) var(--ease-out)
+      width: 2rem
+
+    &[data-none]
+      --swatch: var(--card)
+
+      &::before
+        box-shadow: inset 0 0 0 var(--stroke-thin) var(--rule-strong)
+
+      &::after
+        background: var(--rule-strong)
+        content: ''
+        grid-area: 1 / 1
+        height: var(--stroke-thin)
+        rotate: -45deg
+        transition: opacity var(--transition-fast, 0s) var(--ease-out)
+        width: 1.5rem
+
+      &[data-selected]::after
+        opacity: 0
+
+    > svg
+      grid-area: 1 / 1
+      height: 1rem
+      opacity: 0
+      scale: 0.6
+      stroke-width: 3.5
+      transition: opacity var(--transition-fast, 0s) var(--ease-out), scale var(--transition-base, 0s) var(--ease-out)
+      width: 1rem
+      z-index: 1
+
+    &[data-selected]
+      &::before
+        scale: 1.1
+
+      > svg
+        opacity: 1
+        scale: 1
+
+    @media (hover: hover) and (pointer: fine)
+      &[data-hovered]:not([data-selected])::before
+        scale: 1.08

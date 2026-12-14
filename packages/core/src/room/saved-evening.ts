@@ -23,6 +23,25 @@ import { orderHolds } from './running-order'
 export const SAVED_EVENINGS_MAX = 20
 
 /**
+ * The colours a host may give an evening they kept, to find it at a glance:
+ * the ready-made lids' own family, so an evening of theirs sits beside the
+ * app's at the same weight and reads under the same ink in both palettes.
+ */
+export const LINE_UP_COLOURS = [
+  'coral',
+  'apricot',
+  'sun',
+  'lime',
+  'mint',
+  'sky',
+  'blue',
+  'lilac',
+  'rose'
+] as const
+
+export type LineUpColour = (typeof LINE_UP_COLOURS)[number]
+
+/**
  * An entry as it was saved, or only its game when what it was set to no longer
  * reads — a setting changed shape, a source went away. The game is the part
  * worth keeping: the evening still plays it, on what the host last left it at.
@@ -37,6 +56,11 @@ export type SavedEntry = GameSettings | GameKind
  * table already.
  */
 export type SavedEvening = {
+  /**
+   * The colour the host gave it, `null` for none. Absent says nothing: an
+   * evening kept again without one keeps the colour it already had.
+   */
+  colour?: LineUpColour | null
   /**
    * The evening's own content, one deck per entry by index and `null` where an
    * entry brings none — see `decksSchema`. Empty for none at all.
@@ -92,8 +116,9 @@ export const savedEveningOf = ({
 
 /**
  * The evenings with `evening` kept among them: in place of one of the same
- * name, which is how a host updates a saved evening, and first otherwise. The
- * oldest falls off past `SAVED_EVENINGS_MAX`.
+ * name, which is how a host updates a saved evening — keeping its colour when
+ * `evening` says none — and first otherwise. The oldest falls off past
+ * `SAVED_EVENINGS_MAX`.
  */
 export const withEveningSaved = ({
   evening,
@@ -103,10 +128,16 @@ export const withEveningSaved = ({
   evenings: readonly SavedEvening[]
 }): SavedEvening[] => {
   const at = evenings.findIndex((saved) => isSameName(saved.name, evening.name))
+  const kept = evenings[at]
 
-  return at === -1
-    ? [evening, ...evenings].slice(0, SAVED_EVENINGS_MAX)
-    : evenings.with(at, evening)
+  if (kept === undefined) {
+    return [evening, ...evenings].slice(0, SAVED_EVENINGS_MAX)
+  }
+
+  return evenings.with(
+    at,
+    evening.colour === undefined ? { ...evening, colour: kept.colour } : evening
+  )
 }
 
 /**

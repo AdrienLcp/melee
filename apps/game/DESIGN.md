@@ -1140,57 +1140,52 @@ under every answer mode a verdict is owed in.
   carousels of paper lids banded in game segments, their arrows and their
   count pill went in November 2026, when the band and the game glyphs on a
   line-up read as noise beside the shelf's spines.
-  - **Your line-ups** (`OwnLineUps`, `LineUpTicket`) comes first, and only
-    once there is one: the line-ups the host starred (the saved evenings),
-    then the tables this device played (`melee:recent-tables`, eight at
-    most, a line-up played twice kept at its latest), each shown once. Each
-    is a **ticket**: a `piece.card` pill (`--radius-full`) holding three
-    presses side by side — the **star**, a bare 44px token printed hollow and
-    filled in `--card-ink` once kept; the name in `lid-name` at `--text-m`,
-    ellipsised on one line, with _Played yesterday_ after it in
-    `--card-muted` caption-strong at `--text-2xs` for a played table only
-    (no round count anywhere); and the **cross**, a bare 44px token in
-    `--card-muted` that takes the line-up off the row, its plays forgotten
-    and its saved line-up too when starred. Hovering the name tints the
-    whole ticket `--card-tint`. The tickets wrap (`--space-s` apart), so a
-    phone shows one or two a line and a desktop four or five. The order is
-    dealt as the page opens, so a star takes or gives back its place on the
-    next visit and no ticket moves under the finger. A row of plays with no
-    star ends on a **socket** — the star's dashed hole cut in `--socket`
-    and a line saying what it does.
-    Past the first six (`TICKETS_SHOWN_FOLDED`) the row **folds**, behind an
-    underlined _and N more_ — only when it hides two or more, since a press
-    revealing one ticket costs the ticket's room. The press unfolds the rest
-    **in place** (`useUnfoldingList`): the list eases from its height to its
-    new one on `base` `--ease-out` while the revealed tickets arrive one
-    after the other (`page-enter`, a fade and a 0.5rem rise from 0.94,
-    `fast` × 0.5 in and `fast` × 0.3 apart), and the focus goes to the first
-    of them. _Fewer_ plays it backwards: the tickets leave last first
-    (`ticket-leaves`, `--ease-in`), and once each has ended the list closes
-    over them on `--ease-in` and the focus returns to the press. The wrap is
-    `align-content: flex-start`, because a flex line stretched across the
-    easing height spread the rows apart mid-fold.
-    A removed ticket keeps its paper and fades its presses out on
-    `--ease-in`, and a dashed `--card-socket` cut in it reads _“Name”
-    removed_ with an underlined _Put it back_, laid over the ticket rather
-    than beside it — so it takes exactly the ticket's room (a ticket is
-    10rem at least, for that press to fit) and nothing beside it moves. The
+  - **Your line-ups** (`OwnLineUps`, `OwnLineUpBox`, `LineUpTicket`)
+    comes first, and only once there is one, in two parts with no hint
+    under the title (asked 2026-12-14: the host wanted a kept evening found
+    at a glance, and edited without opening a table).
+    The evenings the host **kept** come first as **boxes**: a `piece.piece`
+    without nubs in the colour the host gave it (`--line-up-*`, nine aliases
+    of the party lids' fills, ink always `--party-ink`), or `--card` paper
+    while it has none, its chipboard edge the fill mixed 55% into the ink as
+    a lid's is. A box carries a row of spine ticks (one per entry, the
+    game's `--spine`), the name in `party-name` at `--text-xl` clamped to
+    two lines, _Played yesterday_ under it when a table played it, an
+    _Open →_ ink pill at its foot, and three 44px tokens at the foot's end:
+    the **palette** (`LineUpColourPress`, a leaflet of nine discs and a
+    struck-through paper one for _No colour_; a pick closes it), the
+    **pencil**, a link to `/host/compose?evening=<name>` that opens the
+    composer on that evening, and the **cross**. The whole box is the press
+    that opens the table. They stand `repeat(auto-fill, minmax(min(50% -
+    gap, 15rem), 1fr))`, so a phone shows two a row: under 13rem a box
+    (a container query) drops its pill — the box is the press — and takes
+    the name at `--text-l` on three lines, or twenty kept evenings scrolled
+    nearly 4 000px before the ready-made row.
+    Under them, _Played recently_ (caption-strong, `--ink-muted`) lists the
+    tables this device played on a line-up nobody kept
+    (`melee:recent-tables`, eight at most) as **tickets**: a recessed
+    `--socket` pill holding a hollow **star**, the name in `lid-name`
+    ellipsised with _Played 3 days ago_ after it, and a **cross** that
+    forgets it. A star keeps the line-up and sends its ticket up to lead the
+    boxes: one `ViewTransition` named per dealt line-up (`own-line-up-<n>`,
+    `share='travelling'`) carries it across, and the tickets close up behind.
+    A kept evening changed and saved again under its name takes the tables
+    that played it along (`withTablesMovedTo`), or it would stand twice.
+    A removed box or ticket keeps its place and fades its presses out on
+    `--ease-in`, and a dashed socket laid over it reads _“Name” removed_
+    with an underlined _Put it back_ — so it takes exactly its room (a
+    ticket is 10rem at least, for that press to fit) and nothing moves. The
     focus lands on _Put it back_, and putting it back plays the fade the
-    other way. While another table opens, every other ticket sits back at
-    half opacity and a quarter saturation, and the opening one opens a
-    spinner after its name.
+    other way. While another table opens, every other one sits back.
     The served page is written at build time and knows none of them, so it
-    carries the row **held**: its title and hint over an empty list, shown
-    only when the script `stored-shelf-marks.ts` inlines before the first
-    paint finds a non-empty `melee:recent-tables` or `melee:saved-evenings`.
-    A wrapping row has no fixed height, so the app remembers the one it drew:
-    while folded it writes the list's height and the viewport's width to
-    `melee:own-line-ups-height`, and the same script sets
-    `--held-own-line-ups` to that height when the width matches. The held
-    list is never shorter than one ticket (`--target`), the floor on a
-    first visit or at a new width. Measured on a built page with the app's
-    scripts held back: the ready-made heading sat on the same pixel before
-    and after the tickets landed, at 1280 and 390, full and with three.
+    carries the row **held**: its title over an empty list, shown only when
+    the script `stored-shelf-marks.ts` inlines before the first paint finds
+    a non-empty `melee:recent-tables` or `melee:saved-evenings`. The app
+    remembers the height it drew both parts at, with the viewport's width,
+    in `melee:own-line-ups-height`, and the same script sets
+    `--held-own-line-ups` to it when the width matches. The held list is
+    never shorter than one ticket (`--target`), the floor on a first visit
+    or at a new width.
   - **Ready-made line-ups** (`ReadyMadeRow`, `PartyLid`), the ones the app
     ships, with no star, no game list and no round count. Each is a
     **party lid**: a `piece.piece` in its own colour (`--party-*`, below),

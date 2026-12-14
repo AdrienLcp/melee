@@ -1599,21 +1599,19 @@ const PORTUGUESE = defineDictionary({
     untickAll: 'Desmarcar todos',
     /** The row of line-ups the host starred or played on this machine. */
     yourLineUps: {
-      /** Folds the row back over the tickets past its first six. */
-      fewer: 'Menos',
+      edit: 'Editar «{name}»',
+      editTip: 'Editar',
+      forget: 'Esquecer «{name}»',
+      forgetTip: 'Esquecer',
       gamesAndMore: defineTranslation('{games} e {count:plural}', {
         plural: { count: { other: 'mais {?}' } }
       }),
-      hint: 'Primeiro as partidas guardadas, depois as que jogaste, da mais recente para a mais antiga.',
-      /** Unfolds the tickets the folded row hides, after its first six. */
-      more: defineTranslation('e {count:plural}', {
-        plural: { count: { other: 'mais {?}' } }
-      }),
+      played: 'Jogadas recentemente',
       putBack: 'Repor',
       remove: 'Retirar «{name}»',
       removed: '«{name}» retirada',
-      starHint:
-        'Marca uma partida com uma estrela para a guardar: na próxima visita, fica à cabeça desta fila.',
+      removeTip: 'Retirar',
+      saveTip: 'Guardar',
       title: 'As tuas partidas'
     }
   },
@@ -2504,6 +2502,22 @@ const PORTUGUESE = defineDictionary({
     window: 'Duração'
   },
   loading: 'A carregar…',
+  lineUpColours: {
+    label: 'Cor',
+    labelOf: 'Cor de «{name}»',
+    names: {
+      apricot: 'Damasco',
+      blue: 'Azul',
+      coral: 'Coral',
+      lilac: 'Lilás',
+      lime: 'Lima',
+      mint: 'Menta',
+      rose: 'Rosa',
+      sky: 'Céu',
+      sun: 'Sol'
+    },
+    none: 'Sem cor'
+  },
   longestword: {
     bestSaid: defineTranslation('O sorteio tinha {word}, {count:plural}', {
       plural: {
