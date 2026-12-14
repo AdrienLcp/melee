@@ -3,7 +3,9 @@ import { z } from 'zod'
 import { atlasDirectionSchema, atlasPlaceSetSchema } from './atlas'
 import {
   BLACK_SQUARE_DEFAULT_ANSWER_COUNT,
-  blackSquareAnswerCountSchema
+  blackSquareAnswerCountSchema,
+  blackSquareDomains,
+  blackSquareDomainSetSchema
 } from './black-square'
 import { countryCodeSchema } from './country-code'
 import { difficultySchema } from './difficulty'
@@ -194,13 +196,14 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
       .nullable()
       .default(null),
     difficulty: trackDifficultySchema,
+    /** What the table does with its own country's content (`isDealtHome`). */
+    homeContent: homeContentSchema,
     /**
      * The country whose table this is, seeded from the host's language as the
      * room opens: its own content is dealt beside everyone's, and `null` deals
      * everyone's alone. Defaulted so a setup remembered before it existed
      * still parses.
      */
-    homeContent: homeContentSchema,
     homeCountry: homeCountrySchema,
     kind: z.literal('blindtest'),
     /** A Deezer preview is 30 seconds, so this ceiling is a hard limit, not a taste call. */
@@ -241,12 +244,18 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
      */
     doublesLoneFinds: z.boolean().default(false),
     /**
+     * What a round's themes are about. Defaulted to every domain so a setup
+     * remembered before they existed still parses.
+     */
+    domains: blackSquareDomainSetSchema.default([...blackSquareDomains]),
+    /** What the table does with its own country's content (`isDealtHome`). */
+    homeContent: homeContentSchema,
+    /**
      * The country whose table this is, seeded from the host's language as the
      * room opens: its own content is dealt beside everyone's, and `null` deals
      * everyone's alone. Defaulted so a setup remembered before it existed
      * still parses.
      */
-    homeContent: homeContentSchema,
     homeCountry: homeCountrySchema,
     kind: z.literal('blacksquare'),
     /**
@@ -372,13 +381,14 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
   z.object({
     /** Defaulted so a setup remembered before the level existed still parses. */
     difficulty: difficultySchema.default('mixed'),
+    /** What the table does with its own country's content (`isDealtHome`). */
+    homeContent: homeContentSchema,
     /**
      * The country whose table this is, seeded from the host's language as the
      * room opens: its own content is dealt beside everyone's, and `null` deals
      * everyone's alone. Defaulted so a setup remembered before it existed
      * still parses.
      */
-    homeContent: homeContentSchema,
     homeCountry: homeCountrySchema,
     kind: z.literal('estimate'),
     /** How long the field stays open; it closes early once every seat has sent. */
@@ -389,13 +399,14 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
   z.object({
     /** Defaulted so a setup remembered before the level existed still parses. */
     difficulty: difficultySchema.default('mixed'),
+    /** What the table does with its own country's content (`isDealtHome`). */
+    homeContent: homeContentSchema,
     /**
      * The country whose table this is, seeded from the host's language as the
      * room opens: its own content is dealt beside everyone's, and `null` deals
      * everyone's alone. Defaulted so a setup remembered before it existed
      * still parses.
      */
-    homeContent: homeContentSchema,
     homeCountry: homeCountrySchema,
     kind: z.literal('higherlower'),
     /** How long the pair stays open; the round closes early once every seat has picked. */
@@ -444,6 +455,8 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
       .max(MAX_CLUE_DURATION_MS),
     /** The tiers of countries dealt, as the flags rubric deals them. */
     difficulty: difficultySchema,
+    /** What the table does with its own country's content (`isDealtHome`). */
+    homeContent: homeContentSchema,
     /**
      * The country whose table this is, seeded from the host's language as the
      * room opens: its own people, films and places are dealt beside
@@ -452,7 +465,6 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
      * this game dealt one language for the table still parses, its
      * `language` dropped like any key the schema no longer names.
      */
-    homeContent: homeContentSchema,
     homeCountry: homeCountrySchema,
     kind: z.literal('fiveclues'),
     /** What a round may hide, each round drawing one of them: a room set before there was more than countries takes them all. */
@@ -588,6 +600,7 @@ export const DEFAULT_BLACK_SQUARE_SETTINGS: BlackSquareSettings = {
   answerCount: BLACK_SQUARE_DEFAULT_ANSWER_COUNT,
   difficulty: 'mixed',
   doublesLoneFinds: false,
+  domains: [...blackSquareDomains],
   homeContent: 'beside',
   homeCountry: null,
   kind: 'blacksquare',

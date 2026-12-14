@@ -8,7 +8,8 @@ import {
 } from '@melee/protocol/atlas'
 import {
   BLACK_SQUARE_CELL_COUNT,
-  BLACK_SQUARE_MIN_ANSWER_COUNT
+  BLACK_SQUARE_MIN_ANSWER_COUNT,
+  blackSquareDomains
 } from '@melee/protocol/black-square'
 import { QUANTITY_TOPICS } from '@melee/protocol/estimate'
 import {
@@ -613,6 +614,28 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           optionLabel={secondsLabel}
           options={PUZZLE_DURATIONS_MS}
           value={game.roundDurationMs}
+        />
+      )}
+
+      {game?.kind === 'blacksquare' && (
+        <ToggleGroup
+          className='black-square-domains'
+          isDisabled={isDisabled}
+          label={translate('blacksquare.domains.label')}
+          onSelectionChange={(keys) => {
+            const domains = blackSquareDomains.filter((domain) =>
+              keys.has(domain)
+            )
+
+            if (domains.length > 0) {
+              onChange({ ...settings, game: { ...game, domains } })
+            }
+          }}
+          options={blackSquareDomains.map((domain) => ({
+            label: translate(`blacksquare.domains.${domain}`),
+            value: domain
+          }))}
+          selectedKeys={game.domains}
         />
       )}
 

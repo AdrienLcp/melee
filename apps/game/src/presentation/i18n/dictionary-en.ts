@@ -660,6 +660,15 @@ export const EN_DICTIONARY = defineDictionary({
       }),
       spent: 'Home-made themes used up'
     },
+    domains: {
+      culture: 'Culture',
+      food: 'Food',
+      home: 'Home and everyday',
+      label: 'Themes',
+      leisure: 'Leisure and sport',
+      nature: 'Nature and animals',
+      world: 'World'
+    },
     duration: 'Time per round',
     found: defineTranslation('{count:plural}', {
       plural: { count: { other: '{?} of {total:number} found by the table' } }

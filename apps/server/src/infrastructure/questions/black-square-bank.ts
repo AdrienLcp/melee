@@ -1,6 +1,10 @@
 import { z } from 'zod'
 
 import {
+  type BlackSquareDomain,
+  blackSquareDomains
+} from '@melee/protocol/black-square'
+import {
   type CountryCode,
   countryCodeSchema
 } from '@melee/protocol/country-code'
@@ -23,6 +27,7 @@ import pilots from './black-square-authored-pilots.json' with { type: 'json' }
 import table from './black-square-authored-table.json' with { type: 'json' }
 import world from './black-square-authored-world.json' with { type: 'json' }
 import bank from './black-square-bank.json' with { type: 'json' }
+import { domainOfBlackSquareTheme } from './black-square-domains'
 
 const bilingualSchema = localizedSchema(z.string())
 
@@ -205,36 +210,56 @@ export const playedBlackSquareThemeId = (id: string): string =>
   `blacksquare:${id}`
 
 /**
- * A theme at the room's level, everyone's and the table's own country's as
- * the host chose, the room has not been dealt, or `null` once the bank is
- * spent. A table's own themes alone run out first, and it then goes on
- * beside everyone's.
+ * A theme at the room's level, in the domains and of the country the host
+ * chose, the room has not been dealt, or `null` once the bank is spent. A
+ * narrow choice runs out first — a table's own themes alone, then the
+ * domains — and the evening goes on beside everyone's, then on every domain.
  */
 export const drawBlackSquareTheme = ({
   difficulty,
+  domains = blackSquareDomains,
   homeContent = 'beside',
   homeCountry,
   playedIds
 }: {
   difficulty: Difficulty
+  domains?: readonly BlackSquareDomain[]
   homeContent?: HomeContent
   homeCountry: CountryCode | null
   playedIds: ReadonlySet<string>
-}): PooledBlackSquareTheme | null =>
-  drawByDifficulty({
+}): PooledBlackSquareTheme | null => {
+  const drawn = drawByDifficulty({
     difficulty,
-    pool: blackSquareThemePool()
-      .filter((theme) =>
-        isDealtHome({ homeContent, homeCountry, rowCountry: theme.homeCountry })
-      )
-      .filter(({ id }) => !playedIds.has(playedBlackSquareThemeId(id))),
+    pool: blackSquareThemePool().filter(
+      (theme) =>
+        isDealtHome({
+          homeContent,
+          homeCountry,
+          rowCountry: theme.homeCountry
+        }) &&
+        domains.some(
+          (domain) => domain === domainOfBlackSquareTheme(theme.id)
+        ) &&
+        !playedIds.has(playedBlackSquareThemeId(theme.id))
+    ),
     tierOf: ({ tier }) => tier
-  }) ??
-  (homeContent === 'only'
-    ? drawBlackSquareTheme({
-        difficulty,
-        homeContent: 'beside',
-        homeCountry,
-        playedIds
-      })
-    : null)
+  })
+
+  if (drawn !== null) {
+    return drawn
+  }
+
+  if (homeContent === 'only') {
+    return drawBlackSquareTheme({
+      difficulty,
+      domains,
+      homeContent: 'beside',
+      homeCountry,
+      playedIds
+    })
+  }
+
+  return domains.length < blackSquareDomains.length
+    ? drawBlackSquareTheme({ difficulty, homeContent, homeCountry, playedIds })
+    : null
+}

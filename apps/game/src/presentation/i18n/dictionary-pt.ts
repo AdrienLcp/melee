@@ -712,6 +712,15 @@ const PORTUGUESE = defineDictionary({
       }),
       spent: 'Temas caseiros esgotados'
     },
+    domains: {
+      culture: 'Cultura',
+      food: 'Cozinha',
+      home: 'Casa e dia a dia',
+      label: 'Temas',
+      leisure: 'Lazer e desporto',
+      nature: 'Natureza e animais',
+      world: 'Mundo'
+    },
     duration: 'Tempo por ronda',
     found: defineTranslation('{count:plural}', {
       plural: {

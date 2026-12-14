@@ -8,6 +8,11 @@ one part.
 
 ### Features
 
+- `[Shared]` **Black square deals the themes the host picks**: _Thèmes_ —
+  Cuisine, Nature et animaux, Maison et quotidien, Culture, Loisirs et sport,
+  Monde — each of the 259 themes filed under one by hand. A narrow evening
+  that runs long goes on with every theme.
+
 - `[Shared]` **The timeline deals the themes and the years the host picks**:
   _Questions sur_ history, film, culture, science, technology, music or
   sport, and _Quelles années_ before 1800, 1800–1949, 1950–1999 or since 2000. A year a theme holds too few events of is struck through, and a

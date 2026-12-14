@@ -3,6 +3,26 @@ import { z } from 'zod'
 import { playerIdSchema } from './identifiers'
 import { localizedSchema } from './locale'
 
+/** What a theme is about, which a host may narrow an evening to. */
+export const blackSquareDomains = [
+  'food',
+  'nature',
+  'home',
+  'culture',
+  'leisure',
+  'world'
+] as const
+
+export const blackSquareDomainSchema = z.enum(blackSquareDomains)
+
+export type BlackSquareDomain = z.infer<typeof blackSquareDomainSchema>
+
+/** A choice of domains: never empty, never twice the same. */
+export const blackSquareDomainSetSchema = z
+  .array(blackSquareDomainSchema)
+  .min(1)
+  .refine((domains) => new Set(domains).size === domains.length)
+
 /** The most answers a round deals; every theme's pool holds at least this many, so any count a host picks can be dealt. */
 export const BLACK_SQUARE_CELL_COUNT = 9
 

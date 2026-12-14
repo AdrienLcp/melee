@@ -1,3 +1,7 @@
+import {
+  type BlackSquareDomain,
+  blackSquareDomains
+} from '@melee/protocol/black-square'
 import type { Difficulty } from '@melee/protocol/difficulty'
 import { QUANTITY_TOPICS, type QuantityTopic } from '@melee/protocol/estimate'
 import {
@@ -270,6 +274,18 @@ const fiveCluesSubjectsOf = ({
       : subjects.map((subject) => translate(`fiveclues.subjects.${subject}`))
 })
 
+/** The domains an entry is narrowed to, or none once every one is ticked. */
+const blackSquareDomainsOf = ({
+  domains,
+  translate
+}: {
+  domains: readonly BlackSquareDomain[]
+  translate: Translate
+}): string[][] =>
+  domains.length === blackSquareDomains.length
+    ? []
+    : [domains.map((domain) => translate(`blacksquare.domains.${domain}`))]
+
 /** The themes an entry is narrowed to, or none once every one is ticked. */
 const timelineThemesOf = ({
   themes,
@@ -380,6 +396,9 @@ const namingOf = ({
       return [translate('slate.items.summary', { count: entry.itemCount })]
     case 'blacksquare':
       return [
+        ...blackSquareDomainsOf({ domains: entry.domains, translate }).flatMap(
+          (picks) => (picks.length === 1 ? picks : [])
+        ),
         translate('blacksquare.answerCount.summary', {
           count: entry.answerCount
         })
@@ -477,6 +496,9 @@ export const entrySettingsOf = ({
       ]
     case 'blacksquare':
       return [
+        ...blackSquareDomainsOf({ domains: entry.domains, translate }).map(
+          listed
+        ),
         translate('blacksquare.answerCount.summary', {
           count: entry.answerCount
         }),

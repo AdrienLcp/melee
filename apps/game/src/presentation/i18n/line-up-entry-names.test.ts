@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vite-plus/test'
 
 import {
   type BlindtestSettings,
+  DEFAULT_BLACK_SQUARE_SETTINGS,
   DEFAULT_BLINDTEST_SETTINGS,
   DEFAULT_QUIZ_SETTINGS,
   DEFAULT_SLATE_SETTINGS,
@@ -54,6 +55,18 @@ describe('lineUpEntryNames', () => {
         translate
       })
     ).toEqual(['Blind test · 70s', 'Blind test · 80s'])
+  })
+
+  it('[line-up] names a black square by its one domain', () => {
+    expect(
+      lineUpEntryNames({
+        lineUp: [
+          { ...DEFAULT_BLACK_SQUARE_SETTINGS, domains: ['food'] },
+          DEFAULT_BLACK_SQUARE_SETTINGS
+        ],
+        translate
+      })
+    ).toEqual(['Black square · Food', 'Black square · 4 answers'])
   })
 
   it('[line-up] names a timeline by its one theme, and says nothing of every one', () => {

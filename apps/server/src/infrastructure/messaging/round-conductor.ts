@@ -621,6 +621,7 @@ const dealAndOpenRound = async (
         ? drawFresh(room, (playedIds) =>
             drawBlackSquareTheme({
               difficulty: game.difficulty,
+              domains: game.domains,
               homeContent: game.homeContent,
               homeCountry: game.homeCountry,
               playedIds

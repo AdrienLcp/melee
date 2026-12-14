@@ -656,6 +656,15 @@ export const FR_DICTIONARY = defineDictionary({
       }),
       spent: 'Thèmes maison épuisés'
     },
+    domains: {
+      culture: 'Culture',
+      food: 'Cuisine',
+      home: 'Maison et quotidien',
+      label: 'Thèmes',
+      leisure: 'Loisirs et sport',
+      nature: 'Nature et animaux',
+      world: 'Monde'
+    },
     duration: 'Temps par manche',
     found: defineTranslation('{count:plural}', {
       plural: {
