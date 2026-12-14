@@ -204,6 +204,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A card dragged in the composer follows the pointer**: the
+  cards it passes step aside to show where it lands, as every other list
+  drags. _Tes parties_ waits on bones shaped like its boxes, no longer like
+  the tickets they replaced.
+
 - `[Game]` **A kept evening renamed in the composer is renamed, not
   copied**: saved under a new name, it takes the old one's place among
   _Tes parties_ and the address follows it. A long name scrolls in its

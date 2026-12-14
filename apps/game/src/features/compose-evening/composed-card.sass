@@ -22,7 +22,10 @@
     &[data-leaving]
       animation: composed-card-out var(--transition-base, 0s) var(--ease-in) forwards
       pointer-events: none
-    transition: box-shadow var(--transition-base, 0s) var(--ease-out), scale var(--transition-base, 0s) var(--ease-out)
+    transition: box-shadow var(--transition-base, 0s) var(--ease-out), scale var(--transition-base, 0s) var(--ease-out), translate var(--transition-fast, 0s) var(--ease-out)
+    // A dragged card follows the pointer and the ones it passes step aside
+    // (`use-pointer-reorder`), which shows where it lands.
+    translate: 0rem var(--drag-shift, 0rem)
 
     &[data-focus-visible]
       @include focus.ring
@@ -43,6 +46,10 @@
       box-shadow: var(--shadow-lifted)
       scale: 1.02
       z-index: 2
+
+    // Under the pointer at once: only its lift eases in.
+    &[data-lifted]
+      transition: box-shadow var(--transition-base, 0s) var(--ease-out), scale var(--transition-base, 0s) var(--ease-out)
 
     .card-head
       --step-width: var(--control-height)

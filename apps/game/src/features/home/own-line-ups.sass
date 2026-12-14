@@ -23,10 +23,10 @@
     &[data-held]:is(:root:not([data-holds-line-ups]) *)
       display: none
 
-    // Never shorter than one ticket, so a height stored at another width
+    // Never shorter than one box, so a height stored at another width
     // still holds the first row's room.
-    &[data-held] .tickets
-      min-height: max(var(--target), var(--held-own-line-ups))
+    &[data-held] .boxes
+      min-height: max(10rem, var(--held-own-line-ups))
 
     .shelves
       display: grid
@@ -85,22 +85,21 @@
 
   // Unscoped, so the still copy laid outside the page as the app replaces the
   // served row (`main.tsx`) draws the same bones.
-  .tickets[data-served-skeleton]
-    display: flex
-    flex-wrap: wrap
-    gap: var(--space-s)
+  // The boxes' own grid, so each bone stands where a box will land.
+  .boxes[data-served-skeleton]
+    display: grid
+    gap: var(--space-m) var(--space-s)
+    grid-template-columns: repeat(auto-fill, minmax(min(calc(50% - var(--space-s)), 15rem), 1fr))
     list-style: none
     margin: 0
     // As tall as the held row and no taller: a bone past it would push the
     // page down, which holding the row was for.
-    max-height: max(var(--target), var(--held-own-line-ups))
+    max-height: max(10rem, var(--held-own-line-ups))
     overflow: clip
     padding: 0
 
   .held-bone
-    @include skeleton.bone(var(--radius-full))
+    @include skeleton.bone(var(--radius-l))
 
     display: block
-    height: var(--target)
-    max-width: 100%
-    width: var(--bone-width)
+    min-height: 10rem

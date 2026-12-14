@@ -39,7 +39,8 @@ import { useLineUpFace } from './use-line-up-face'
 import './own-line-ups.sass'
 
 /** Stand-ins while the app loads: ticket-sized, uneven so they read as names. */
-const HELD_BONE_WIDTHS = ['13rem', '10rem', '15rem'] as const
+/** As many box bones as a desk's first row holds. */
+const HELD_BONES = ['first', 'second', 'third'] as const
 
 const storedRecents = (): readonly RecentTable[] => {
   const stored = readStoredRecentTables()
@@ -136,10 +137,10 @@ export const OwnLineUps: React.FC = () => {
     return (
       <section aria-hidden='true' className='own-line-ups' data-held>
         <OwnLineUpsTitle />
-        <ol className='tickets' data-served-skeleton>
-          {HELD_BONE_WIDTHS.map((width) => (
-            <li key={width}>
-              <span className='held-bone' style={{ '--bone-width': width }} />
+        <ol className='boxes' data-served-skeleton>
+          {HELD_BONES.map((bone) => (
+            <li key={bone}>
+              <span className='held-bone' />
             </li>
           ))}
         </ol>
