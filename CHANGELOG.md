@@ -193,6 +193,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Picking a game in the composer's shelf no longer moves the
+  rows below**: the minus that comes with a count narrowed the card's text,
+  and half the cards grew a line under the pointer. Its room is now kept from
+  the start.
+
 - `[Server]` **A page no longer reloads then crashes when Cloudflare
   stumbles on one of its files**: the asset server answered a chunk 500 for
   half a minute after a deploy, and the page reloaded, then showed the error

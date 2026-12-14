@@ -96,11 +96,10 @@
       grid-template-columns: auto auto minmax(0, 1fr)
       min-height: calc(var(--control-height) + var(--space-s))
       padding: var(--space-xs) var(--space-s)
-      text-align: start
-      transition: padding var(--transition-base, 0s) var(--ease-out)
-
-    .pick-slot[data-count] .pick
+      // The minus's room is kept before it shows: opened by a count, it would
+      // narrow the text, re-wrap a tagline and push every row below down.
       padding-inline-end: calc(var(--control-height) + var(--space-s))
+      text-align: start
 
     .unpick
       @include focus.ring
