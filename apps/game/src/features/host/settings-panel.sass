@@ -62,8 +62,9 @@
         text-wrap: balance
         white-space: normal
 
+    // Five times _Populations_ with its check, 764px in French.
     .estimate-topics
-      @include strip.stacks-below(36rem)
+      @include strip.stacks-below(48rem)
 
     .puzzle-kinds
       @include strip.stacks-below(40rem)
@@ -77,11 +78,13 @@
       @include strip.tiles-below(35rem, 2)
       @include strip.tiles-below(23.5rem, 1)
 
+    // Six times the longest domain with its check: 1348px in a row, 680
+    // in threes, 450 in twos, measured in French.
     .black-square-domains
-      @include strip.stacks-below(62rem)
-      @include strip.tiles-below(62rem, 3)
-      @include strip.tiles-below(34rem, 2)
-      @include strip.tiles-below(19rem, 1)
+      @include strip.stacks-below(85rem)
+      @include strip.tiles-below(85rem, 3)
+      @include strip.tiles-below(43rem, 2)
+      @include strip.tiles-below(29rem, 1)
 
     .timeline-themes
       @include strip.stacks-below(76rem)

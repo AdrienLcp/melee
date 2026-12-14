@@ -219,11 +219,11 @@ one part.
   line saying what it deals. _Ordre_ and _Après la liste_, once _Ensuite_,
   say the same under each choice, in the composer and the console.
 
-- `[Game]` **No strip of options hangs over its edge any more**: every
-  option took an equal share of the row, so a long one — _Maison et
-  quotidien_ in Case noire, the topics of Le juste chiffre — ran over its
-  neighbour. Each now starts from its own label and shares what is left. The
-  two sentences Atlas asks between wrap on a phone.
+- `[Game]` **No strip of options hangs over its edge any more**: Case
+  noire's domains, Le juste chiffre's topics and the blind test's sources
+  stacked below a width measured without the check a selected option carries,
+  so their longest option ran over its neighbour. Each is measured again with
+  every check showing. The two sentences Atlas asks between wrap on a phone.
 
 - `[Game]` **The composer says what the speed bonus does**, as the console
   already did.
@@ -234,10 +234,7 @@ one part.
   pressed again no longer replays the middle column's turn, and a second
   card pressed while it turns is no longer lost under the browser's pictures.
 
-- `[Game]` **The blind test's five sources fit their strip**: each took an
-  equal share, which needed five times _Chansons pour enfants_; they now take
-  their own widths, and stack below 62rem. The film scores' note under the
-  strip is gone.
+- `[Game]` **The film scores' note under the blind test's sources is gone.**
 
 - `[Game]` **The level says nothing under it**: _Facile_, _Mélangé_ and
   _Difficile_ speak for themselves, and the line each chosen one wrote under

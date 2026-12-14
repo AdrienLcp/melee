@@ -126,11 +126,12 @@
     padding: var(--space-2xs)
     position: relative
 
-  // Each segment starts from its own label and the strip's room left over is
-  // shared out evenly, so the trailing gap between the last one and the rule
-  // cannot appear. Not equal shares: a basis of 0 asked the row for the
-  // widest label times the count, and the check a selected one carries is not
-  // in its minimum, so a long label hung over its neighbour.
+  // `flex: 1` rather than content width: the segments share the strip evenly,
+  // so the trailing gap between the last one and the rule cannot appear, and a
+  // short last row stretches to fill instead of leaving the ground showing
+  // through where an option should be. The basis is 0 but each segment's
+  // minimum is its own `nowrap` label, so a strip too narrow for its options
+  // wraps and then fills the row it landed on.
   .segment
     @include focus.ring-inset
     @include typography.caption-strong
@@ -142,7 +143,7 @@
     border-radius: calc(var(--radius-m) - var(--space-2xs))
     color: var(--ink-muted)
     cursor: pointer
-    flex: 1 1 auto
+    flex: 1
     // The tray's padding and gaps are paid for out of each stamp's own sides,
     // so no strip is wider than it was when every caller measured its
     // `stacks-below` threshold.
