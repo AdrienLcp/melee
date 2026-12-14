@@ -1190,8 +1190,8 @@ under every answer mode a verdict is owed in.
 - **`GameShelf`** (`features/home`): the games as spines, each a toggle
   ticking it for the host's door — its spine colour, its name in the display
   face at `--text-l`, its tagline at `--text-xs`, a 1.75rem tick box, at
-  least 3.75rem tall. The spines stand in **four families** —
-  _Culture_, _Letters and numbers_, _Reflexes_, _About you_ — in the order and
+  least 3.75rem tall. The spines stand in **five families** —
+  _Culture_, _Words_, _Logic_, _Instinct_, _About you_ — in the order and
   membership `gamesOfFamily` (`@melee/core/room/shelf-families`) gives,
   then the **host's tools** — Buzzer, Slate, Challenge, the games the host
   brings the questions to — on a row of their own under _You bring the
@@ -1202,7 +1202,9 @@ under every answer mode a verdict is owed in.
   one on a phone, two from about 40rem; from a 64rem container the families
   stand two across, `--space-xl` apart, each with its own two columns. Rows
   are `--space-l` apart. A flat run of seventeen spines was too long to
-  scan; four families of two to six are read at a glance. Nothing re-sorts
+  scan; five families of two to eight are read at a glance. _Letters and
+  numbers_ once held the sliding blocks and pipes of _Casse-tête_, which hold
+  neither: a row is named for what its games ask, not for the nearest one. Nothing re-sorts
   on a tick, so no spine moves under the finger. A ticked spine is pulled
   forward — twice the chipboard, `--shadow-pulled`, an inset ring of
   `--board-ink` and its tick box printed solid in `--spine-ink`; once

@@ -1536,8 +1536,9 @@ const PORTUGUESE = defineDictionary({
     families: {
       culture: 'Cultura',
       instinct: 'Instinto',
-      letters: 'Letras e números',
-      table: 'Entre vocês'
+      logic: 'Lógica',
+      table: 'Entre vocês',
+      words: 'Palavras'
     },
     /** Over the games with no content of their own, shelved under the families. */
     hostTools: 'Tu trazes as perguntas',

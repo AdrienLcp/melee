@@ -1456,8 +1456,9 @@ export const EN_DICTIONARY = defineDictionary({
     families: {
       culture: 'Culture',
       instinct: 'Instinct',
-      letters: 'Letters and numbers',
-      table: 'About you'
+      logic: 'Logic',
+      table: 'About you',
+      words: 'Words'
     },
     /** Over the games with no content of their own, shelved under the families. */
     hostTools: 'You bring the questions',

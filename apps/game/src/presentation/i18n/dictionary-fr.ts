@@ -1411,8 +1411,9 @@ export const FR_DICTIONARY = defineDictionary({
     families: {
       culture: 'Culture',
       instinct: 'Instinct',
-      letters: 'Lettres et chiffres',
-      table: 'Entre vous'
+      logic: 'Logique',
+      table: 'Entre vous',
+      words: 'Mots'
     },
     hostTools: 'Tu apportes les questions',
     opening: 'Ouverture de la table…',

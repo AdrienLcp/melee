@@ -60,6 +60,12 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The home shelf splits _Lettres et chiffres_ into _Mots_ and
+  _Logique_.** _Casse-tête_ slides blocks and turns pipes, which is neither a
+  letter nor a number: _Mots_ holds Mot mystère, Mot le plus long and Petit
+  Bac, _Logique_ Le compte est bon, Allumettes and Casse-tête, and Case noire,
+  answers named from a theme, moves to _Culture_.
+
 - `[Game]` **Composing a line-up undoes its own presses.** A game counted
   on the shelf wears a minus that takes its last card back; each card carries
   _Duplicate_ and _Delete_ beside its name in place of the pass counter; two

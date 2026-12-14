@@ -3,7 +3,8 @@ import type { ShelvedGame } from '@melee/protocol/game'
 /** The rows the home shelf groups its games into, in the order it shows them. */
 export const shelfFamilies = [
   'culture',
-  'letters',
+  'words',
+  'logic',
   'instinct',
   'table'
 ] as const
@@ -25,19 +26,13 @@ export const gamesOfFamily: Readonly<
     'fiveclues',
     'timeline',
     'estimate',
-    'scale'
+    'scale',
+    'blacksquare'
   ],
   instinct: ['reflex', 'innerclock', 'swatch', 'pairsbrawl', 'rush'],
-  letters: [
-    'mysteryword',
-    'longestword',
-    'petitbac',
-    'blacksquare',
-    'makenumber',
-    'matchsticks',
-    'puzzles'
-  ],
-  table: ['mostlikely', 'thinkalike']
+  logic: ['makenumber', 'matchsticks', 'puzzles'],
+  table: ['mostlikely', 'thinkalike'],
+  words: ['mysteryword', 'longestword', 'petitbac']
 }
 
 /**
