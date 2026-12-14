@@ -379,6 +379,11 @@ export const ComposeEveningPage: React.FC = () => {
       />
       <SegmentedControl
         className='order-choice'
+        description={translate(
+          settings.drawsEveryRound
+            ? 'host.evening.order.hint.random'
+            : 'host.evening.order.hint.balanced'
+        )}
         label={translate('host.evening.order.label')}
         onChange={(value) => {
           composition.setTable({
@@ -406,6 +411,11 @@ export const ComposeEveningPage: React.FC = () => {
             lineUp: settings.lineUp
           })
         }
+        description={translate(
+          settings.repeatsRunningOrder
+            ? 'host.evening.pastThePlan.hint.repeat'
+            : 'host.evening.pastThePlan.hint.draw'
+        )}
         label={translate('host.evening.pastThePlan.label')}
         onChange={(value) => {
           composition.setTable({

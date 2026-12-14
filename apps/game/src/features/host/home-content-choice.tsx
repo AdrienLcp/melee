@@ -22,6 +22,8 @@ type HomeContentChoiceProps = {
   /** The table's own country: a table with none, or one no bank names, is not asked. */
   homeCountry: CountryCode | null
   isDisabled: boolean
+  /** The blind test's country content is playlists, every other game's is questions. */
+  isMusic: boolean
   onChange: (homeContent: HomeContent) => void
   value: HomeContent
 }
@@ -29,6 +31,7 @@ type HomeContentChoiceProps = {
 export const HomeContentChoice: React.FC<HomeContentChoiceProps> = ({
   homeCountry,
   isDisabled,
+  isMusic,
   onChange,
   value
 }) => {
@@ -39,11 +42,14 @@ export const HomeContentChoice: React.FC<HomeContentChoiceProps> = ({
     return null
   }
 
+  const words = isMusic ? 'music' : 'questions'
+
   return (
     <SegmentedControl
       className='home-content'
+      description={translate(`host.homeContent.${words}.${home}.hint.${value}`)}
       isDisabled={isDisabled}
-      label={translate(`host.homeContent.label.${home}`)}
+      label={translate(`host.homeContent.${words}.${home}.label`)}
       onChange={(next) => {
         const parsed = homeContentChoiceSchema.safeParse(next)
 
@@ -52,7 +58,7 @@ export const HomeContentChoice: React.FC<HomeContentChoiceProps> = ({
         }
       }}
       options={homeContents.map((homeContent) => ({
-        label: translate(`host.homeContent.${homeContent}`),
+        label: translate(`host.homeContent.${words}.${home}.${homeContent}`),
         value: homeContent
       }))}
       value={value}

@@ -1743,12 +1743,20 @@ const PORTUGUESE = defineDictionary({
       once: 'Joga-se uma vez',
       order: {
         balanced: 'Equilibrada',
+        hint: {
+          balanced: 'Os jogos alternam, nunca o mesmo duas vezes seguidas.',
+          random: 'Cada ronda sorteia um jogo, e o mesmo pode voltar.'
+        },
         label: 'Ordem',
         random: 'Ao acaso'
       },
       pastThePlan: {
         draw: 'Sorteio',
-        label: 'Depois',
+        hint: {
+          draw: 'Jogada a lista, cada ronda sorteia um jogo.',
+          repeat: 'Jogada a lista, volta a jogar-se pela mesma ordem.'
+        },
+        label: 'Depois da lista',
         repeat: 'Do início'
       },
       pick: 'Adicionar um jogo',
@@ -1822,13 +1830,54 @@ const PORTUGUESE = defineDictionary({
     },
     holdReveal: 'Esperar',
     homeContent: {
-      beside: 'Também',
-      label: {
-        FRA: 'O que vem de França',
-        PRT: 'O que vem de Portugal'
+      music: {
+        FRA: {
+          beside: 'Misturada',
+          hint: {
+            beside: 'Música francesa no meio do resto.',
+            none: 'Nenhuma playlist francesa.',
+            only: 'Só música francesa, enquanto houver.'
+          },
+          label: 'Música francesa',
+          none: 'Nenhuma',
+          only: 'Só'
+        },
+        PRT: {
+          beside: 'Misturada',
+          hint: {
+            beside: 'Música portuguesa no meio do resto.',
+            none: 'Nenhuma playlist portuguesa.',
+            only: 'Só música portuguesa, enquanto houver.'
+          },
+          label: 'Música portuguesa',
+          none: 'Nenhuma',
+          only: 'Só'
+        }
       },
-      none: 'Nada',
-      only: 'Só isso'
+      questions: {
+        FRA: {
+          beside: 'Misturadas',
+          hint: {
+            beside: 'Perguntas sobre França no meio das outras.',
+            none: 'Nenhuma pergunta própria de França.',
+            only: 'Só perguntas sobre França, enquanto houver.'
+          },
+          label: 'Perguntas sobre França',
+          none: 'Nenhuma',
+          only: 'Só'
+        },
+        PRT: {
+          beside: 'Misturadas',
+          hint: {
+            beside: 'Perguntas sobre Portugal no meio das outras.',
+            none: 'Nenhuma pergunta própria de Portugal.',
+            only: 'Só perguntas sobre Portugal, enquanto houver.'
+          },
+          label: 'Perguntas sobre Portugal',
+          none: 'Nenhuma',
+          only: 'Só'
+        }
+      }
     },
     hostDecides: 'Tu decides',
     inPlay: defineTranslation('{count:plural} de {total:number} em jogo', {

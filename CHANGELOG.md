@@ -197,6 +197,12 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The settings nobody could read say what they do**: _Ce qui
+  vient de France_ is now _Questions sur la France_ — _Musique française_ in
+  the blind test — over _Mélangées_, _Seulement_ and _Aucune_, each with a
+  line saying what it deals. _Ordre_ and _Après la liste_, once _Ensuite_,
+  say the same under each choice, in the composer and the console.
+
 - `[Game]` **No strip of options hangs over its edge any more**: every
   option took an equal share of the row, so a long one — _Maison et
   quotidien_ in Case noire, the topics of Le juste chiffre — ran over its

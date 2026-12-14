@@ -1652,12 +1652,20 @@ export const EN_DICTIONARY = defineDictionary({
       once: 'Played once',
       order: {
         balanced: 'Balanced',
+        hint: {
+          balanced: 'The games take turns, never the same one twice in a row.',
+          random: 'Each round draws a game, and the same one may come back.'
+        },
         label: 'Order',
         random: 'At random'
       },
       pastThePlan: {
         draw: 'Draw',
-        label: 'Then',
+        hint: {
+          draw: 'Once the list is played, each round draws a game.',
+          repeat: 'Once the list is played, it plays again in the same order.'
+        },
+        label: 'After the list',
         repeat: 'From the top'
       },
       pick: 'Add a game',
@@ -1723,13 +1731,54 @@ export const EN_DICTIONARY = defineDictionary({
     },
     holdReveal: 'Wait',
     homeContent: {
-      beside: 'As well',
-      label: {
-        FRA: 'What comes from France',
-        PRT: 'What comes from Portugal'
+      music: {
+        FRA: {
+          beside: 'Mixed in',
+          hint: {
+            beside: 'French music among the rest.',
+            none: 'No French playlist.',
+            only: 'Only French music, while it lasts.'
+          },
+          label: 'French music',
+          none: 'None',
+          only: 'Only'
+        },
+        PRT: {
+          beside: 'Mixed in',
+          hint: {
+            beside: 'Portuguese music among the rest.',
+            none: 'No Portuguese playlist.',
+            only: 'Only Portuguese music, while it lasts.'
+          },
+          label: 'Portuguese music',
+          none: 'None',
+          only: 'Only'
+        }
       },
-      none: 'Not at all',
-      only: 'Only'
+      questions: {
+        FRA: {
+          beside: 'Mixed in',
+          hint: {
+            beside: 'Questions about France among the others.',
+            none: 'No question specific to France.',
+            only: 'Only questions about France, while they last.'
+          },
+          label: 'Questions about France',
+          none: 'None',
+          only: 'Only'
+        },
+        PRT: {
+          beside: 'Mixed in',
+          hint: {
+            beside: 'Questions about Portugal among the others.',
+            none: 'No question specific to Portugal.',
+            only: 'Only questions about Portugal, while they last.'
+          },
+          label: 'Questions about Portugal',
+          none: 'None',
+          only: 'Only'
+        }
+      }
     },
     hostDecides: 'You decide',
     inPlay: defineTranslation('{count:plural} of {total:number} in play', {

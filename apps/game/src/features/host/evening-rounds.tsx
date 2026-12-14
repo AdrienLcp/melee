@@ -841,6 +841,11 @@ const PastThePlan: React.FC<{
         <SegmentedControl
           className='choice'
           isDisabled={!isLive}
+          description={translate(
+            isRepeated
+              ? 'host.evening.pastThePlan.hint.repeat'
+              : 'host.evening.pastThePlan.hint.draw'
+          )}
           label={translate('host.evening.pastThePlan.label')}
           onChange={(value) => {
             onSettingsChange({
@@ -940,6 +945,11 @@ export const EveningOrder: React.FC<{
       <SegmentedControl
         className='choice'
         isDisabled={!isLive}
+        description={translate(
+          settings.drawsEveryRound
+            ? 'host.evening.order.hint.random'
+            : 'host.evening.order.hint.balanced'
+        )}
         label={translate('host.evening.order.label')}
         onChange={(value) => {
           onSettingsChange({

@@ -1186,6 +1186,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
         <HomeContentChoice
           homeCountry={game.homeCountry}
           isDisabled={isDisabled}
+          isMusic={game.kind === 'blindtest'}
           onChange={(homeContent) => {
             onChange({ ...settings, game: { ...game, homeContent } })
           }}
