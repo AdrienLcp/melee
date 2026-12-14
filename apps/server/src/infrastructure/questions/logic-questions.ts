@@ -64,6 +64,7 @@ export const bankedLogicQuestions = (): BankedQuestion[] => {
       answer: row.answer,
       category: 'logic' as const,
       choiceOnly: row.choiceOnly,
+      homeCountry: null,
       decoys: row.decoys,
       easyDecoys: null,
       figure: row.figure,

@@ -496,14 +496,19 @@ rule is one more thing a host cannot see from the setup.
 
 **The table's language and its country are the game's too, never the room's.**
 `language` sits on the four arms whose content is written in one language
-(quiz, mystery word, longest word, think alike); `homeCountry` on the six
+(quiz, mystery word, longest word, think alike); `homeCountry` on the seven
 that deal a country's own content to that country's table (estimate, higher
-or lower, the blind test's decades, timeline's dates, black square's themes
-and five clues' written ladders), with `homeContent` beside it: that
-content `beside` everyone's, `only` it until it runs out, or `none` of it
-(`isDealtHome`), asked of a French or a Portuguese table alone. Both are seeded from the host's locale as
-the room opens and re-synced by `askedIn`, and no arm holds both, so no
-precedence rule exists to explain. Atlas holds neither: its place set names the
+or lower, the blind test's decades, timeline's dates, black square's themes,
+five clues' written ladders and the quiz's bank rows), with `homeContent`
+beside it: that content `beside` everyone's, `only` it until it runs out, or
+`none` of it (`isDealtHome`), asked of a French or a Portuguese table alone.
+Both are seeded from the host's locale as the room opens and re-synced by
+`askedIn`. The quiz holds both, and they never compete, so still no
+precedence rule: `language` picks the bank, and `homeCountry` filters that
+bank's rows by the country a reading tagged them with
+(`home-country-questions.json` — 932 French rows, 371 Portuguese, every
+English one everyone's). A French host playing the English bank is asked
+about France and finds none of it there. Atlas holds neither: its place set names the
 country itself. The argument, measured on those three cases, is
 `docs/plans/72-portuguese.md`.
 

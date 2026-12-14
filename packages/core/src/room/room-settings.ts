@@ -253,6 +253,11 @@ const openedGameSettings = ({
 
   switch (opened.kind) {
     case 'quiz':
+      return {
+        ...opened,
+        homeCountry: homeCountryFor(locale),
+        language: questionLanguageFor(locale)
+      }
     case 'mysteryword':
     case 'longestword':
     case 'thinkalike':

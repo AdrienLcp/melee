@@ -113,7 +113,9 @@ export const SETTING_NOTES = {
     '`categories` is null to draw `categoryCount` categories every round, or a fixed list of 3 to 10 played every round, each `{ "kind": "own", "label": "…" }` (40 characters at most) or `{ "kind": "bank", "key": "…" }` (one of the bank’s keys, in the defaults). `categoryCount` is ignored for a fixed list, and `difficulty` applies to drawn categories only. `excludedLetters` are never dealt; `stopsWhenFull` lets a player whose every line is filled close everyone’s sheet.',
   puzzles:
     '`puzzles` lists the puzzles dealt, one a round, taken in turn: "slidingBlocks", "pipes", "tiling" and "slidingTiles" (a flag cut in nine). `roundDurationMs` is how long the three boards stay open, 30 to 300 seconds.',
-  quiz: '`categories` lists the subjects a round may be drawn from, the rubrics among them — "flags", "capitals", "silhouettes" (a country’s outline, or a landmark, character or animal drawn as one), "rebus" (a title in emojis), "logic" (figures, sequences, gears and riddles, worked out rather than known), "kids" (questions a ten-year-old answers beside the adults); empty is every subject. `language` is the bank the questions are dealt from, "fr", "en" or "pt"; the flags, capitals, outlines and logic are dealt whatever it is, each screen reading them in its own language.',
+  quiz:
+    '`categories` lists the subjects a round may be drawn from, the rubrics among them — "flags", "capitals", "silhouettes" (a country’s outline, or a landmark, character or animal drawn as one), "rebus" (a title in emojis), "logic" (figures, sequences, gears and riddles, worked out rather than known), "kids" (questions a ten-year-old answers beside the adults); empty is every subject. `language` is the bank the questions are dealt from, "fr", "en" or "pt"; the flags, capitals, outlines and logic are dealt whatever it is, each screen reading them in its own language. ' +
+    HOME_COUNTRY_NOTE,
   reflex: null,
   rush: 'Nothing to set: the burst is drawn between 10 and 100 points each round.',
   scale:

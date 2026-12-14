@@ -7,6 +7,7 @@ import { timelineEras, timelineThemes } from '@melee/protocol/timeline'
 import { blackSquareThemePool, drawBlackSquareTheme } from './black-square-bank'
 import { drawAuthoredRow } from './five-clues-authored'
 import { drawPairs, drawQuantity } from './quantity-bank'
+import { drawQuestion } from './question-bank'
 import { bankedTimelineEvents, drawTimelineEvents } from './timeline-bank'
 
 /** Ten draws at a French table, each row's country kept: enough to meet both kinds. */
@@ -63,6 +64,18 @@ const drawsAt = {
         playedIds: new Set()
       }) ?? []
     ).flatMap(({ left, right }) => [left.homeCountry, right.homeCountry]),
+  quiz: (homeContent: 'none' | 'only') => () => {
+    const question = drawQuestion({
+      homeContent,
+      homeCountry: 'FRA',
+      isFamilyFriendly: false,
+      isUsable: () => true,
+      playedIds: new Set(),
+      settings: { categories: [], difficulty: 'mixed', language: 'fr' }
+    })
+
+    return question === null ? [] : [question.homeCountry]
+  },
   timeline: (homeContent: 'none' | 'only') => () =>
     (
       drawTimelineEvents({

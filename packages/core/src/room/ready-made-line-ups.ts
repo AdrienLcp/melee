@@ -95,15 +95,18 @@ const RAP_GENRE_ID: GenreId = 116
 const quizOn = ({
   categories,
   locale,
-  difficulty = DEFAULT_QUIZ_SETTINGS.difficulty
+  difficulty = DEFAULT_QUIZ_SETTINGS.difficulty,
+  homeCountry = homeCountryFor(locale)
 }: {
   categories: typeof DEFAULT_QUIZ_SETTINGS.categories
   locale: Locale
   difficulty?: Difficulty
+  homeCountry?: CountryCode | null
 }): SavedEntry => ({
   ...DEFAULT_QUIZ_SETTINGS,
   categories,
   difficulty,
+  homeCountry,
   language: questionLanguageFor(locale)
 })
 
@@ -426,6 +429,7 @@ const internationalVarietiesOf = (
       quizOn({
         categories: [category],
         difficulty: GRAND_MIX_QUIZ_DIFFICULTY[category],
+        homeCountry: null,
         locale
       })
     ),

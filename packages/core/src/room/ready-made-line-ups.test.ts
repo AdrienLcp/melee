@@ -495,6 +495,7 @@ describe.each(LOCALES)('the borderless evening in %s', (locale) => {
         'estimate',
         'fiveclues',
         'higherlower',
+        'quiz',
         'timeline'
       ])
     )

@@ -52,6 +52,7 @@ export const bankedKidsQuestions = (): BankedQuestion[] => {
         easyDecoys: null,
         figure: null,
         flag: null,
+        homeCountry: null,
         isAdult: false,
         isWellKnown: row.tier === 'easy',
         language,

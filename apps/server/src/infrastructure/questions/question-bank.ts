@@ -1,6 +1,11 @@
 import { z } from 'zod'
 
+import {
+  type CountryCode,
+  countryCodeSchema
+} from '@melee/protocol/country-code'
 import type { Difficulty } from '@melee/protocol/difficulty'
+import { type HomeContent, isDealtHome } from '@melee/protocol/home-content'
 import {
   type HostQuestion,
   type QuestionCategory,
@@ -58,6 +63,12 @@ const writtenRowSchema = z.object({
    */
   choiceOnly: z.boolean(),
   decoys: z.tuple([z.string(), z.string(), z.string()]),
+  /**
+   * The country whose table alone is expected to know it — a French TV
+   * presenter, a French county — and `null` for a question of every table's.
+   * A reading, row by row: see `home-country-questions.json`.
+   */
+  homeCountry: countryCodeSchema.nullable(),
   id: z.string().min(1),
   /**
    * Drawn only for a room that is not `isFamilyFriendly`. A rating beside the
@@ -90,7 +101,10 @@ export type WrittenRow = z.infer<typeof writtenRowSchema>
  * spreading the row into a round.
  */
 export type BankedQuestion = HostQuestion &
-  Pick<WrittenRow, 'choiceOnly' | 'isAdult' | 'isWellKnown' | 'theme'> & {
+  Pick<
+    WrittenRow,
+    'choiceOnly' | 'homeCountry' | 'isAdult' | 'isWellKnown' | 'theme'
+  > & {
     category: QuestionCategory
     /**
      * The decoys an `easy` room is shown instead, from other continents — a
@@ -298,13 +312,47 @@ const RUBRICS_DEALT_BY_THEME = new Set<QuestionCategory>(['silhouettes'])
  * round in three over three rubrics, and a table reads that as a broken mix.
  */
 export const drawQuestion = ({
+  homeContent = 'beside',
+  homeCountry = null,
+  isUsable,
+  ...draw
+}: {
+  homeContent?: HomeContent
+  /** The table's country: its own rows are dealt as `homeContent` says, and a table with none is dealt everyone's alone. */
+  homeCountry?: CountryCode | null
+  /** The room's own setting: no adult-rated row is drawn while it holds. */
+  isFamilyFriendly: boolean
+  isUsable: (question: BankedQuestion) => boolean
+  playedIds: ReadonlySet<string>
+  previousCategory?: QuestionCategory | null
+  settings: QuestionDrawSettings
+}): BankedQuestion | null => {
+  const dealtAs = (dealt: HomeContent) =>
+    drawDealt({
+      ...draw,
+      isUsable: (question) =>
+        isUsable(question) &&
+        isDealtHome({
+          homeContent: dealt,
+          homeCountry,
+          rowCountry: question.homeCountry
+        })
+    })
+
+  // A table's own questions alone run out first, and the evening then goes
+  // on beside everyone's rather than stopping.
+  return homeContent === 'only'
+    ? (dealtAs('only') ?? dealtAs('beside'))
+    : dealtAs(homeContent)
+}
+
+const drawDealt = ({
   isFamilyFriendly,
   isUsable,
   playedIds,
   previousCategory = null,
   settings
 }: {
-  /** The room's own setting: no adult-rated row is drawn while it holds. */
   isFamilyFriendly: boolean
   isUsable: (question: BankedQuestion) => boolean
   playedIds: ReadonlySet<string>

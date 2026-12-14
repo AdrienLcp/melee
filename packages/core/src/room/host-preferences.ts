@@ -109,7 +109,7 @@ export const askedIn = ({
   }
 
   if (quiz?.game.kind === 'quiz') {
-    games.quiz = { ...quiz, game: { ...quiz.game, language } }
+    games.quiz = { ...quiz, game: { ...quiz.game, homeCountry, language } }
   }
 
   if (mysteryword?.game.kind === 'mysteryword') {

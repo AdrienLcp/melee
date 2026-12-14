@@ -248,6 +248,7 @@ export const bankedCapitalQuestions = (): BankedQuestion[] => {
     answer: row.capital.names,
     category: 'capitals' as const,
     choiceOnly: false,
+    homeCountry: null,
     decoys: decoysFor({ row, rows: bankedCapitals() }),
     easyDecoys: easyDecoysFor({ row, rows: askedRows() }),
     figure: null,

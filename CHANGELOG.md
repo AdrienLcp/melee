@@ -8,6 +8,13 @@ one part.
 
 ### Features
 
+- `[Shared]` **The quiz asks a French or Portuguese table what it hears of
+  its own country**: _Ce qui vient de France_ — _En plus_, _Seulement_ or
+  _Pas du tout_ — over 932 French questions and 371 Portuguese ones read one
+  by one and tagged with their country: a TV presenter, a département, a
+  Ligue 1 club, a Portuguese district. A table elsewhere is no longer dealt
+  them, _Sans frontières_ included.
+
 - `[Shared]` **Black square deals the themes the host picks**: _Thèmes_ —
   Cuisine, Nature et animaux, Maison et quotidien, Culture, Loisirs et sport,
   Monde — each of the 259 themes filed under one by hand. A narrow evening

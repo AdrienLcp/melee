@@ -309,6 +309,14 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
     stopsWhenFull: z.boolean()
   }),
   questionDrawSettingsSchema.extend({
+    /**
+     * The table's country, whose own questions — its TV, its counties,
+     * its politics — are dealt beside everyone's, and `null` for a table
+     * dealt everyone's alone. Defaulted so a setup remembered before it
+     * existed still parses.
+     */
+    homeContent: homeContentSchema,
+    homeCountry: homeCountrySchema,
     kind: z.literal('quiz'),
     /** How long a question stays open before the round times out. */
     roundDurationMs: z.number().int().min(5_000).max(120_000)
@@ -630,6 +638,8 @@ export const DEFAULT_PETIT_BAC_SETTINGS: PetitBacSettings = {
 export const DEFAULT_QUIZ_SETTINGS: QuizSettings = {
   categories: [],
   difficulty: 'mixed',
+  homeContent: 'beside',
+  homeCountry: null,
   kind: 'quiz',
   language: 'fr',
   roundDurationMs: 30_000

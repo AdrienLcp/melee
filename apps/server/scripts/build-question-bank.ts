@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 
 import { z } from 'zod'
 
+import { countryCodeSchema } from '@melee/protocol/country-code'
+
 import { gradeQuizGuess } from '@melee/core/quiz/question-answer'
 import { normalizeAnswer } from '@melee/core/round/answer-matching'
 
@@ -142,9 +144,28 @@ const choiceOnlyIds = censusIds(CHOICE_ONLY_PATH)
 const NOT_WELL_KNOWN_PATH = join(HERE, 'not-well-known-questions.json')
 const notWellKnownIds = censusIds(NOT_WELL_KNOWN_PATH)
 
+/**
+ * Rows a table outside one country is not expected to know — a French TV
+ * presenter, a Portuguese district, where an obscure French deputy died —
+ * tagged with that country, so its own table chooses whether to hear them
+ * and no other table is dealt them. Every row not listed is everyone's. No
+ * column of any source says it: a reading, row by row, like the two above.
+ */
+const HOME_COUNTRY_PATH = join(HERE, 'home-country-questions.json')
+const homeCountryById = new Map(
+  orStop(
+    readJsonFile(
+      HOME_COUNTRY_PATH,
+      z.array(z.object({ homeCountry: countryCodeSchema, id: z.string() }))
+    ),
+    HOME_COUNTRY_PATH
+  ).map(({ homeCountry, id }) => [id, homeCountry])
+)
+
 /** The ingested row with this repository's own reading laid over the source's. */
-const banked = (question: BankedQuestion): BankedQuestion => ({
+const banked = (question: BankedQuestion) => ({
   ...question,
+  homeCountry: homeCountryById.get(question.id) ?? null,
   choiceOnly: question.choiceOnly || choiceOnlyIds.has(question.id),
   isWellKnown: question.isWellKnown && !notWellKnownIds.has(question.id)
 })
@@ -368,6 +389,14 @@ const run = async (): Promise<void> => {
   for (const id of choiceOnlyIds) {
     if (!sourcedIds.has(id)) {
       console.warn(`  stale choice-only ${id}: no row carries that id any more`)
+    }
+  }
+
+  for (const id of homeCountryById.keys()) {
+    if (!sourcedIds.has(id)) {
+      console.warn(
+        `  stale home country ${id}: no row carries that id any more`
+      )
     }
   }
 

@@ -96,6 +96,7 @@ export const bankedFlagQuestions = (): BankedQuestion[] => {
       answer: localizedCountryName(flag.code),
       category: 'flags' as const,
       choiceOnly: false,
+      homeCountry: null,
       decoys: localizedCountryNames(flag.decoys),
       easyDecoys: localizedCountryNames(flag.easyDecoys),
       figure: null,

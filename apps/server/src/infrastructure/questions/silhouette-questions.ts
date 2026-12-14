@@ -58,6 +58,7 @@ export const bankedSilhouetteQuestions = (): BankedQuestion[] => {
       answer: localizedCountryName(silhouette.code),
       category: 'silhouettes' as const,
       choiceOnly: false,
+      homeCountry: null,
       decoys: localizedCountryNames(silhouette.decoys),
       easyDecoys: localizedCountryNames(silhouette.easyDecoys),
       figure: null,
@@ -177,6 +178,7 @@ export const bankedSilhouetteDrawingQuestions = (): BankedQuestion[] => {
       answer: drawing.answer,
       category: 'silhouettes' as const,
       choiceOnly: false,
+      homeCountry: null,
       decoys: [
         answerOf(drawing.decoys[0]),
         answerOf(drawing.decoys[1]),

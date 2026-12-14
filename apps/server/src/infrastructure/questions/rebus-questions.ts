@@ -79,6 +79,7 @@ export const bankedRebusQuestions = (): BankedQuestion[] => {
         }),
         category: 'rebus' as const,
         choiceOnly: false,
+        homeCountry: null,
         easyDecoys: null,
         figure: null,
         flag: null,

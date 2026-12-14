@@ -529,6 +529,8 @@ const dealAndOpenRound = async (
       fromDeck === null
         ? drawFresh(room, (playedIds) =>
             drawQuestion({
+              homeContent: game.homeContent,
+              homeCountry: game.homeCountry,
               isFamilyFriendly: room.settings.isFamilyFriendly,
               isUsable: (row) => showsItsCandidates || !row.choiceOnly,
               playedIds,
