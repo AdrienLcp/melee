@@ -47,7 +47,8 @@ place when a table disagrees.
 ## The round
 
 - **An answer mode, `staked`**, beside `choice` and `typed` on the blind test
-  and the quiz, and nowhere else. A switch laid over the other modes would
+  and the quiz, and nowhere else — the map's naming took it on 2026-12-14,
+  four names drawn for it as for a `choice` round. A switch laid over the other modes would
   leave `choice` or `typed` selected and meaning nothing, and would have to be
   refused under `buzzer`. `choice` stays what both games open on.
 - **A stake is `duo`, `square` or `cash`**, taken once a round by each seat,

@@ -624,6 +624,8 @@ export const EN_DICTIONARY = defineDictionary({
     scoringName: {
       choice:
         'The map shows a place and offers four names, everyone at once. The right one scores 100 points.',
+      staked:
+        'The map shows a place and everyone picks how they answer: two names, four names, or they type it. The right one scores 40, 60 or 100 points, in one go.',
       typed:
         'The map shows a place and everyone types its name at once. The right one scores 100 points.'
     },

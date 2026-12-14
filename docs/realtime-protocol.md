@@ -917,7 +917,8 @@ a new host message cannot quietly become player-callable.
 
 ### A stake buys the candidates
 
-In a `staked` round — the blind test's and the quiz's fourth mode —
+In a `staked` round — the blind test's, the quiz's and the map's naming's
+fourth mode —
 every seat takes `player.stake` once, after the question is up, and it is
 final. It is refused like an answer (`answerableRound`), `invalid_message`
 outside a `staked` round and `already_buzzed` once the seat holds one.

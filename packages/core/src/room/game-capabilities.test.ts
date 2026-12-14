@@ -52,7 +52,7 @@ describe('answerModesFor', () => {
     expect(answerModesFor(DEFAULT_GAME_SETTINGS.atlas)).toEqual(['point'])
     expect(
       answerModesFor({ ...DEFAULT_ATLAS_SETTINGS, direction: 'name' })
-    ).toEqual(['choice', 'typed'])
+    ).toEqual(['choice', 'typed', 'staked'])
   })
 
   it('[game-capabilities] narrows nothing before a game is picked', () => {

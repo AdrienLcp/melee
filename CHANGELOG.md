@@ -8,6 +8,10 @@ one part.
 
 ### Features
 
+- `[Shared]` **_Au choix_ comes to Atlas when the map shows a place to
+  name**: each seat takes two names, four, or types it in one go, and a right
+  answer pays 40, 60 or 100, as in the quiz.
+
 - `[Shared]` **The quiz gains a _Logique_ rubric: questions answered by
   thinking rather than knowing.** Sixty of them, written in all three
   languages — figures to read, with a rare trap among them, sequences to

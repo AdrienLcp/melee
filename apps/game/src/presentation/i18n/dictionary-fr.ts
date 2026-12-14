@@ -620,6 +620,8 @@ export const FR_DICTIONARY = defineDictionary({
     scoringName: {
       choice:
         'La carte montre un lieu et propose quatre noms, à tout le monde en même temps. Le bon rapporte 100 points.',
+      staked:
+        'La carte montre un lieu et chacun choisit comment il répond : deux noms, quatre noms, ou il tape. Le bon rapporte 40, 60 ou 100 points, en un seul essai.',
       typed:
         'La carte montre un lieu et chacun tape son nom en même temps. Le bon nom rapporte 100 points.'
     },

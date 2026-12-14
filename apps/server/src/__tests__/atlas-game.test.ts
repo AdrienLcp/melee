@@ -611,6 +611,50 @@ describe('a map round that shows a place for the table to name', () => {
     })
   })
 
+  it('[atlas] lets each seat take the duo or cash on a place to name, the duo paid less', async () => {
+    const { host, max, roundId, zoe } = await roundInPlay({
+      ...NAME_THE_COUNTRY,
+      mode: DEFAULT_MODE_SETTINGS.staked
+    })
+
+    expect(atlasRound(playerView(zoe))?.choices).toEqual([])
+
+    zoe.send({ roundId, stake: 'duo', type: 'player.stake' })
+    max.send({ roundId, stake: 'cash', type: 'player.stake' })
+    await waitFor(
+      () => atlasRound(playerView(zoe))?.choices.length === 2,
+      'the duo’s two names'
+    )
+
+    const duo = atlasRound(playerView(zoe))?.choices ?? []
+
+    expect(duo.map(({ en }) => en)).toContain('France')
+    expect(atlasRound(playerView(max))?.choices).toEqual([])
+
+    zoe.send({
+      answer: {
+        choiceIndex: duo.findIndex(({ en }) => en === 'France'),
+        kind: 'choice'
+      },
+      roundId,
+      type: 'player.answer'
+    })
+    max.send({
+      answer: { guess: 'France', kind: 'typed' },
+      roundId,
+      type: 'player.answer'
+    })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const view = hostView(host)
+    const paidTo = (seat: typeof zoe) =>
+      basePointsFor({ playerId: playerView(seat)?.youId ?? null, view }) ?? 0
+
+    expect(paidTo(zoe)).toBeGreaterThan(0)
+    expect(paidTo(max)).toBeGreaterThan(paidTo(zoe) * 2)
+    expect(errorsIn(zoe)).toEqual([])
+  })
+
   it('[atlas] pays the right pick among four and nothing for a neighbour', async () => {
     const { host, max, roundId, zoe } = await roundInPlay(NAME_THE_COUNTRY)
     const choices = atlasRound(playerView(zoe))?.choices ?? []

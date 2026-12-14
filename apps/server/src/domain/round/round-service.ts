@@ -223,7 +223,7 @@ export const quizContent = ({
 }
 
 /** A `staked` round draws its four as a `choice` one does, for the seats that take them. */
-const isDrawnOnCandidates = (mode: ModeSettings): boolean =>
+export const isDrawnOnCandidates = (mode: ModeSettings): boolean =>
   mode.kind === 'choice' || mode.kind === 'staked'
 
 /**
@@ -237,17 +237,24 @@ const drawnDuo = ({
   content: Round['content']
   mode: ModeSettings
 }): number[] => {
+  const drawn =
+    content.kind === 'blindtest' || content.kind === 'quiz'
+      ? content
+      : content.kind === 'atlas'
+        ? content.naming
+        : null
+
   if (
     mode.kind !== 'staked' ||
-    (content.kind !== 'blindtest' && content.kind !== 'quiz') ||
-    content.correctChoiceIndex === null
+    drawn === null ||
+    drawn.correctChoiceIndex === null
   ) {
     return []
   }
 
-  const correct = content.correctChoiceIndex
+  const correct = drawn.correctChoiceIndex
   const [decoy] = shuffled(
-    Array.from({ length: content.choices.length }, (_, index) => index).filter(
+    Array.from({ length: drawn.choices.length }, (_, index) => index).filter(
       (index) => index !== correct
     )
   )

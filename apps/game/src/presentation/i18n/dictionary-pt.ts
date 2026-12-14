@@ -666,6 +666,8 @@ const PORTUGUESE = defineDictionary({
     scoringName: {
       choice:
         'O mapa mostra um local e propõe quatro nomes, a toda a gente ao mesmo tempo. O certo vale 100 pontos.',
+      staked:
+        'O mapa mostra um local e cada um escolhe como responde: dois nomes, quatro nomes, ou escreve. O certo vale 40, 60 ou 100 pontos, numa só tentativa.',
       typed:
         'O mapa mostra um local e toda a gente escreve o nome ao mesmo tempo. O nome certo vale 100 pontos.'
     },

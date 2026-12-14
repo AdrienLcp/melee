@@ -929,7 +929,12 @@ const toContentView = ({
     const { naming, target } = content
 
     return {
-      choices: (naming?.choices ?? []).map((names) => ({ ...names })),
+      choices: candidatesSeenBy({
+        choices: naming?.choices ?? [],
+        round,
+        seesEveryCandidate,
+        youId
+      }).map((names) => ({ ...names })),
       direction: naming === null ? 'place' : 'name',
       kind: 'atlas',
       revealedPlacements: round.revealed

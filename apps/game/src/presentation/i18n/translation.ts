@@ -119,7 +119,7 @@ type ScoringKey = BuiltKey<
   | 'atlas.scoringCities'
   | 'atlas.scoringPortugueseCities'
   | 'atlas.scoringMixed'
-  | `atlas.scoringName.${Exclude<ServedMode, 'buzzer' | 'staked'>}`
+  | `atlas.scoringName.${Exclude<ServedMode, 'buzzer'>}`
   | `blindtest.scoring.${ServedMode}`
   | `blindtest.scoringFilm.${Exclude<ServedMode, 'choice' | 'staked'>}`
   | `blindtest.scoringMixed.${Exclude<ServedMode, 'choice' | 'staked'>}`
@@ -140,6 +140,7 @@ const CLOCK_PAID_SCORING: ReadonlySet<ScoringKey> = new Set<ScoringKey>([
   'atlas.scoringPortugueseCities',
   'atlas.scoringMixed',
   'atlas.scoringName.choice',
+  'atlas.scoringName.staked',
   'atlas.scoringName.typed',
   'blindtest.scoring.choice',
   'blindtest.scoring.staked',
@@ -285,7 +286,7 @@ export const scoringKey = ({
       return 'timeline.scoring'
     case 'atlas':
       if (atlas?.direction === 'name') {
-        return `atlas.scoringName.${served === 'typed' ? 'typed' : 'choice'}`
+        return `atlas.scoringName.${served === 'buzzer' ? 'choice' : served}`
       }
 
       return atlas !== null && atlas.places.length > 1

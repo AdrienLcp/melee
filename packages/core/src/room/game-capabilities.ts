@@ -14,7 +14,7 @@ const SERVED_MODES = [
 ] as const satisfies readonly AnswerMode[]
 
 /**
- * The blind test and the quiz add a fourth: each seat takes two candidates,
+ * The blind test, the quiz and the map's naming add a fourth: each seat takes two candidates,
  * four or none, and is paid less the more help it took. Five clues keeps the
  * three, because its ladder already pays the seat that dares early.
  */
@@ -47,10 +47,14 @@ const TYPED_OR_SPOKEN = [
  * The world map asks both ways. Placing what it names is answered by putting a
  * marker down, which is neither a pick among four nor a line typed: the answer
  * is a place, and the server measures it. Naming what it shows is a quiz
- * question, and opens on four candidates like one.
+ * question, and opens on four candidates like one — or on the quiz's stakes.
  */
 const POINT_ONLY = ['point'] as const satisfies readonly AnswerMode[]
-const NAMED = ['choice', 'typed'] as const satisfies readonly AnswerMode[]
+const NAMED = [
+  'choice',
+  'typed',
+  'staked'
+] as const satisfies readonly AnswerMode[]
 const POINT_OR_NAMED = [
   ...POINT_ONLY,
   ...NAMED

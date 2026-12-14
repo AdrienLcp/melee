@@ -76,6 +76,7 @@ import {
   everyoneIsDone,
   finishGame,
   holdRoundClock,
+  isDrawnOnCandidates,
   isFinalRound,
   openRound,
   quizContent,
@@ -707,7 +708,7 @@ const dealAndOpenRound = async (
     const content = drawFresh(room, (playedIds) =>
       drawAtlasContent({
         game,
-        isChoice: room.settings.mode.kind === 'choice',
+        isChoice: isDrawnOnCandidates(room.settings.mode),
         playedIds
       })
     )
