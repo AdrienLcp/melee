@@ -306,6 +306,11 @@ one part.
 
 ### Internal
 
+- **The deploy's probe asks for the shell again when its script is gone**:
+  an isolate still on the last build served `/fr` naming a script the new
+  deploy no longer holds, and the probe retried that dead path until it gave
+  up on a deploy that was fine.
+
 - **The deploy probe waits out a script answering 5xx** as it did a 404:
   the edge answered one of the new build's scripts 500 for a moment and failed
   a production deploy that was serving fine.

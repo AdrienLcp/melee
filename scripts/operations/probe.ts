@@ -126,16 +126,21 @@ if (!(shell.ok && page.includes('<div id="root"'))) {
 }
 expectCache(shellPath, shell, SHELL_CACHE)
 
-const scriptPath =
-  page.match(SCRIPT_PATTERN)?.[0] ??
+const scriptOf = (html: string) =>
+  html.match(SCRIPT_PATTERN)?.[0] ??
   exitWithError(SCOPE, `${shellPath} names no script under /assets/`)
+let scriptPath = scriptOf(page)
 let script = await request(scriptPath, { method: 'HEAD' })
+// Right after a deploy an isolate still on the last build can serve the
+// shell, naming a script the new deploy no longer holds: the shell is asked
+// again rather than the same dead path.
 for (
   let attempt = 1;
   attempt < SCRIPT_ATTEMPTS && (script.status === 404 || script.status >= 500);
   attempt++
 ) {
   await wait(BUILD_POLL_INTERVAL_MS)
+  scriptPath = scriptOf(await (await request(shellPath)).text())
   script = await request(scriptPath, { method: 'HEAD' })
 }
 const contentType = script.headers.get('content-type') ?? ''
