@@ -2814,6 +2814,7 @@ const PORTUGUESE = defineDictionary({
       present: 'noutro sítio'
     },
     length: '{count:number} letras',
+    lengths: '{lengths} letras',
     mark: {
       absent: 'não está na palavra',
       placed: 'no sítio',

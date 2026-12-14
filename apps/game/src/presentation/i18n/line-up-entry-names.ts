@@ -310,6 +310,17 @@ const timelineErasOf = ({
     ? []
     : [eras.map((era) => translate(`timeline.eras.${era}`))]
 
+const lengthsOf = ({
+  lengths,
+  translate
+}: {
+  lengths: readonly number[]
+  translate: Translate
+}): string =>
+  translate('mysteryword.lengths', {
+    lengths: listed(lengths.toSorted((a, b) => a - b).map(String))
+  })
+
 const levelOf = ({
   difficulty,
   translate
@@ -421,7 +432,7 @@ const namingOf = ({
           ]
         : []
     case 'mysteryword':
-      return [translate('mysteryword.length', { count: entry.wordLength })]
+      return [lengthsOf({ lengths: entry.wordLengths, translate })]
     case 'estimate': {
       const [topic, ...others] = entry.topics
 
@@ -589,7 +600,7 @@ export const entrySettingsOf = ({
       return [secondsOf({ ms: entry.roundDurationMs, translate })]
     case 'mysteryword':
       return [
-        translate('mysteryword.length', { count: entry.wordLength }),
+        lengthsOf({ lengths: entry.wordLengths, translate }),
         levelOf({ difficulty: entry.difficulty, translate }),
         secondsOf({ ms: entry.roundDurationMs, translate })
       ]

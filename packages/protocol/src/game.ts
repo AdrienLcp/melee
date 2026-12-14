@@ -25,7 +25,11 @@ import {
   lightsWindowMsSchema
 } from './lights'
 import { matchsticksGoalSchema } from './matchsticks'
-import { mysteryWordLengthSchema } from './mystery-word'
+import {
+  DEFAULT_MYSTERY_WORD_LENGTHS,
+  mysteryWordLengthSchema,
+  mysteryWordLengthsSchema
+} from './mystery-word'
 import {
   MAX_PETIT_BAC_CATEGORIES,
   MIN_PETIT_BAC_CATEGORIES,
@@ -420,15 +424,24 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
     /** How long the pair stays open; the round closes early once every seat has picked. */
     roundDurationMs: z.number().int().min(5_000).max(30_000)
   }),
-  z.object({
-    difficulty: difficultySchema,
-    kind: z.literal('mysteryword'),
-    /** The dictionary the word is drawn from and every try is checked against — the room's, like the quiz's. */
-    language: questionLanguageSchema,
-    /** How long the grids stay open; the round closes early once every seat has found the word or spent its tries. */
-    roundDurationMs: z.number().int().min(60_000).max(240_000),
-    wordLength: mysteryWordLengthSchema
-  }),
+  z
+    .object({
+      difficulty: difficultySchema,
+      kind: z.literal('mysteryword'),
+      /** The dictionary the word is drawn from and every try is checked against — the room's, like the quiz's. */
+      language: questionLanguageSchema,
+      /** How long the grids stay open; the round closes early once every seat has found the word or spent its tries. */
+      roundDurationMs: z.number().int().min(60_000).max(240_000),
+      /** The one length a setup held before a table could tick several, read as a set of one. */
+      wordLength: mysteryWordLengthSchema.optional(),
+      wordLengths: mysteryWordLengthsSchema.optional()
+    })
+    .transform(({ wordLength, wordLengths, ...settings }) => ({
+      ...settings,
+      wordLengths:
+        wordLengths ??
+        (wordLength === undefined ? DEFAULT_MYSTERY_WORD_LENGTHS : [wordLength])
+    })),
   z.object({
     kind: z.literal('longestword'),
     /** The dictionary the draw is solved against and every word is checked against — the game's own, like the mystery word's. */
@@ -704,13 +717,13 @@ export const DEFAULT_HIGHER_LOWER_SETTINGS: HigherLowerSettings = {
   roundDurationMs: 10_000
 }
 
-/** Two minutes and six letters: time for six tries, with a word a table finds by the fourth. */
+/** Two minutes and five to seven letters: time for six tries, with a word a table finds by the fourth. */
 export const DEFAULT_MYSTERY_WORD_SETTINGS: MysteryWordSettings = {
   difficulty: 'mixed',
   kind: 'mysteryword',
   language: 'fr',
   roundDurationMs: 120_000,
-  wordLength: 6
+  wordLengths: DEFAULT_MYSTERY_WORD_LENGTHS
 }
 
 /** Forty-five seconds: long enough to find a seven and try for an eight, short enough that nine letters stay a race. */

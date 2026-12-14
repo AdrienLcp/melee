@@ -2543,6 +2543,7 @@ export const FR_DICTIONARY = defineDictionary({
       present: 'ailleurs'
     },
     length: '{count:number} lettres',
+    lengths: '{lengths} lettres',
     mark: {
       absent: 'absente du mot',
       placed: 'bien placée',

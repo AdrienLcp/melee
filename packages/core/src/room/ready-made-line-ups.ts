@@ -294,7 +294,7 @@ const grandMixVarietiesOf = (
   mysteryword: GRAND_MIX_WORD_LENGTHS.map((wordLength) => ({
     ...DEFAULT_MYSTERY_WORD_SETTINGS,
     language: questionLanguageFor(locale),
-    wordLength
+    wordLengths: [wordLength]
   })),
   petitbac: [
     {

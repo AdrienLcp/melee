@@ -6571,7 +6571,7 @@ const TV_REVEALS = [
       kind: 'mysteryword',
       language: 'fr',
       roundDurationMs: 120_000,
-      wordLength: 6
+      wordLengths: [6]
     },
     mode: { kind: 'typed' },
     name: 'mot mystère'

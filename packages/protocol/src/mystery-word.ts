@@ -16,6 +16,18 @@ export const mysteryWordLengthSchema = z
   .min(MYSTERY_WORD_MIN_LENGTH)
   .max(MYSTERY_WORD_MAX_LENGTH)
 
+/** Five to seven letters: the words a table finds by the fourth try, eight left to a host who asks for it. */
+export const DEFAULT_MYSTERY_WORD_LENGTHS: readonly number[] = [5, 6, 7]
+
+/**
+ * Every length the host ticked, at least one: each round draws one of them,
+ * so an evening is not six letters every time.
+ */
+export const mysteryWordLengthsSchema = z
+  .array(mysteryWordLengthSchema)
+  .min(1)
+  .refine((lengths) => new Set(lengths).size === lengths.length)
+
 /**
  * What one letter of a try says about the hidden word: `placed` in that very
  * place, `present` somewhere else in it, `absent` not in it — or not in it

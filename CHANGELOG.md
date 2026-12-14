@@ -8,6 +8,10 @@ one part.
 
 ### Features
 
+- `[Game]` **Mot mystère deals several lengths**: the host ticks any of 5,
+  6, 7 and 8 letters — five to seven by default — and each round draws one.
+  A setup holding one length reads as that length alone.
+
 - `[Shared]` **The quiz asks a French or Portuguese table what it hears of
   its own country**: _Ce qui vient de France_ — _En plus_, _Seulement_ or
   _Pas du tout_ — over 932 French questions and 371 Portuguese ones read one

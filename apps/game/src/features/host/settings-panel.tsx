@@ -875,15 +875,28 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             }}
             value={game.language}
           />
-          <NumberChoice
+          <ToggleGroup
+            className='mystery-word-lengths'
             isDisabled={isDisabled}
             label={translate('mysteryword.wordLength')}
-            onChange={(wordLength) => {
-              onChange({ ...settings, game: { ...game, wordLength } })
+            onSelectionChange={(keys) => {
+              const ticked = MYSTERY_WORD_LENGTHS.filter((length) =>
+                keys.has(String(length))
+              )
+
+              // A round needs a length to draw: the last one stays ticked.
+              if (ticked.length > 0) {
+                onChange({
+                  ...settings,
+                  game: { ...game, wordLengths: ticked }
+                })
+              }
             }}
-            optionLabel={String}
-            options={MYSTERY_WORD_LENGTHS}
-            value={game.wordLength}
+            options={MYSTERY_WORD_LENGTHS.map((length) => ({
+              label: String(length),
+              value: String(length)
+            }))}
+            selectedKeys={game.wordLengths.map(String)}
           />
           <DifficultyChoice
             isDisabled={isDisabled}

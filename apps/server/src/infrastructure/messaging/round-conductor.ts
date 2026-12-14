@@ -1064,15 +1064,25 @@ const dealAndOpenRound = async (
   }
 
   if (game.kind === 'mysteryword') {
-    const { difficulty, language, wordLength } = game
-    const drawn = drawFresh(room, (playedIds) =>
-      drawMysteryWord({
-        difficulty,
-        language,
-        length: wordLength,
-        playedIds
-      })
-    )
+    const { difficulty, language, wordLengths } = game
+    // Each round one of the ticked lengths, the next one tried when a length
+    // has dealt every word it holds.
+    const drawn = drawFresh(room, (playedIds) => {
+      for (const length of shuffled(wordLengths)) {
+        const word = drawMysteryWord({
+          difficulty,
+          language,
+          length,
+          playedIds
+        })
+
+        if (word !== null) {
+          return word
+        }
+      }
+
+      return null
+    })
 
     if (drawn === null) {
       refuseOpening(engine, {

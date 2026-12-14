@@ -2652,6 +2652,7 @@ export const EN_DICTIONARY = defineDictionary({
       present: 'elsewhere'
     },
     length: '{count:number} letters',
+    lengths: '{lengths} letters',
     mark: {
       absent: 'not in the word',
       placed: 'in place',
