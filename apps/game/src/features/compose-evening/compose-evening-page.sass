@@ -433,7 +433,10 @@
         grid-template-columns: minmax(0, 1fr)
         min-height: 0
         overflow: hidden auto
-        padding: var(--space-xl) var(--space-l) var(--space-2xl)
+        // The corner's menu press stands alone over the column: the table's
+        // title starts under it rather than beside it, where it read as the
+        // table's own button.
+        padding: calc(var(--space-xl) + var(--control-height) + var(--space-s)) var(--space-l) var(--space-2xl)
 
       .side-head
         @include typography.title
@@ -443,7 +446,6 @@
         font-size: var(--text-xl)
         gap: var(--space-xs)
         margin: 0
-        padding-inline-end: calc(var(--target) + var(--space-s))
 
   // The middle column's content changes in place: the one going fades, the
   // one coming rises into it. Only the middle moves: the ticket's own name,
@@ -452,6 +454,12 @@
   // the list's ring on the card left.
   :root[data-layout-move] .compose-evening-page .ticket
     view-transition-name: none
+
+  // A press while the middle column turns over reaches the page under the
+  // pictures: the overlay would otherwise take it, and a quick second pick
+  // was lost.
+  html[data-layout-move]:has(.compose-evening-page)::view-transition
+    pointer-events: none
 
   html[data-layout-move]:has(.compose-evening-page)::view-transition-old(root)
     display: none

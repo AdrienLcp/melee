@@ -281,7 +281,6 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
     locale,
     translate
   })
-  const drawsFilmScores = isCatalogue && draft.strands.includes('filmScores')
   const drawsChildrenSongs =
     isCatalogue && draft.strands.includes('childrenSongs')
   const lastTypedPlace =
@@ -491,10 +490,6 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
                 {mixingHint}
               </p>
             </div>
-          </div>
-
-          <div className='fold' data-open={drawsFilmScores || undefined}>
-            <p className='hint'>{translate('blindtest.source.filmHint')}</p>
           </div>
 
           <div className='fold' data-open={drawsChildrenSongs || undefined}>

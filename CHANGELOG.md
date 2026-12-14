@@ -193,6 +193,24 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The composer's cards drag again, and its column keeps up with
+  quick presses**: react-aria's inline `pointer-events: none` on the grip let
+  every press fall through, so no card moved with a mouse or a finger. A card
+  pressed again no longer replays the middle column's turn, and a second
+  card pressed while it turns is no longer lost under the browser's pictures.
+
+- `[Game]` **The blind test's five sources fit their strip**: each took an
+  equal share, which needed five times _Chansons pour enfants_; they now take
+  their own widths, and stack below 62rem. The film scores' note under the
+  strip is gone.
+
+- `[Game]` **The level says nothing under it**: _Facile_, _Mélangé_ and
+  _Difficile_ speak for themselves, and the line each chosen one wrote under
+  the strip is gone in every game.
+
+- `[Game]` **The composer's menu stands alone in its corner**: the table's
+  column starts under it rather than beside it.
+
 - `[Game]` **Picking a game in the composer's shelf no longer moves the
   rows below**: the minus that comes with a count narrowed the card's text,
   and half the cards grew a line under the pointer. Its room is now kept from

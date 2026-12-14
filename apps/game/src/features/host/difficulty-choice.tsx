@@ -13,7 +13,7 @@ const isDifficulty = (value: string): value is Difficulty =>
 type DifficultyChoiceProps = {
   className?: string
   isDisabled: boolean
-  /** The whole evening's strip rather than one game's: a name of its own, and no line under it. */
+  /** The whole evening's strip rather than one game's: a name of its own. */
   isEvening?: boolean
   onChange: (difficulty: Difficulty) => void
   /** `custom` lifts no level: the evening's games deal at different ones. */
@@ -21,11 +21,8 @@ type DifficultyChoiceProps = {
 }
 
 /**
- * The level a game deals its content at, in the words every game shares, with
- * what the chosen one means said under it — the bank decides what easy is, the
- * strip only promises a table with children can play it. The evening's strip
- * says nothing under it: its label already says a press sets every game, and
- * a line swapped in on that press shifted the whole panel.
+ * The level a game deals its content at, in the words every game shares. No
+ * line under it: easy, mixed and hard say what they are.
  */
 export const DifficultyChoice: React.FC<DifficultyChoiceProps> = ({
   className,
@@ -40,11 +37,6 @@ export const DifficultyChoice: React.FC<DifficultyChoiceProps> = ({
     <SegmentedControl
       {...props}
       className={['difficulty-choice', className].filter(Boolean).join(' ')}
-      description={
-        isEvening || value === 'custom'
-          ? undefined
-          : translate(`host.difficulty.hint.${value}`)
-      }
       label={translate(
         isEvening ? 'host.difficulty.evening' : 'host.difficulty.label'
       )}

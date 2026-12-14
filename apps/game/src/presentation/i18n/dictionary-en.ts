@@ -889,8 +889,6 @@ export const EN_DICTIONARY = defineDictionary({
       classics: 'The classics',
       decades: 'Decades',
       film: 'Film scores',
-      filmHint:
-        'What a composer wrote for a film or a series — not the songs on its soundtrack.',
       label: 'Where the tracks come from',
       noneInPlaylist: 'Nothing playable in that playlist. Check the id.',
       noneInSearch: 'Nothing well-known enough matched. Try another search.',
@@ -1590,11 +1588,6 @@ export const EN_DICTIONARY = defineDictionary({
       easy: 'Easy',
       evening: 'Level for every game',
       hard: 'Hard',
-      hint: {
-        easy: 'Only the well known: a table with children can play.',
-        hard: 'Fewer giveaways, for a table that knows its stuff.',
-        mixed: 'From the famous to the obscure.'
-      },
       label: 'Level',
       mixed: 'Mixed'
     },

@@ -945,8 +945,6 @@ const PORTUGUESE = defineDictionary({
       classics: 'Os clássicos',
       decades: 'As décadas',
       film: 'Música de cinema',
-      filmHint:
-        'O que um compositor escreveu para um filme ou uma série — não as canções da banda sonora.',
       label: 'De onde vêm as músicas',
       noneInPlaylist:
         'Nada que se possa tocar nessa playlist. Verifica o identificador.',
@@ -1674,11 +1672,6 @@ const PORTUGUESE = defineDictionary({
       easy: 'Fácil',
       evening: 'Nível de todos os jogos',
       hard: 'Difícil',
-      hint: {
-        easy: 'Só o muito conhecido: dá para jogar com crianças.',
-        hard: 'Menos respostas óbvias, para uma mesa que sabe do assunto.',
-        mixed: 'Do mais famoso ao mais obscuro.'
-      },
       label: 'Nível',
       mixed: 'Misto'
     },

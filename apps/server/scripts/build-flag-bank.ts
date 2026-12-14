@@ -362,7 +362,7 @@ const LOOK_ALIKE_GROUPS: readonly (readonly CountryCode[])[] = [
 
 /**
  * The flags a child of eight has seen — the `easy` tier, because `easy`
- * promises a table with children (`host.difficulty.hint.easy`). Chosen by
+ * promises a table with children. Chosen by
  * hand: a flag is known from a football pitch, a beach towel or a cartoon,
  * which no traffic count measures — the burst a country takes in the news
  * put Burkina Faso above Thailand over sixty days. A flag an adult table

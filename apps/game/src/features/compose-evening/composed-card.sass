@@ -66,6 +66,9 @@
       display: grid
       opacity: 0.8
       place-items: center
+      // react-aria writes `pointer-events: none` inline on a drag button, so a
+      // press fell through to the head and `use-pointer-reorder` never saw it.
+      pointer-events: auto !important
       touch-action: none
       transition: opacity var(--transition-fast, 0s) var(--ease-out), background-color var(--transition-fast, 0s) var(--ease-out)
       width: var(--target)

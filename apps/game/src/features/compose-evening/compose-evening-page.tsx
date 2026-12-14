@@ -484,6 +484,10 @@ export const ComposeEveningPage: React.FC = () => {
                 aria-current={shownId === TABLE_ID ? 'true' : undefined}
                 className='table-row'
                 onPress={() => {
+                  if (shownId === TABLE_ID) {
+                    return
+                  }
+
                   showInTheMiddle(() => {
                     setOpenId(TABLE_ID)
                   })
@@ -519,6 +523,12 @@ export const ComposeEveningPage: React.FC = () => {
                       composition.duplicate(card.id)
                     }}
                     onOpenChange={(isOpen) => {
+                      // Pressed again, the card the middle shows stays put
+                      // rather than turning the column over onto itself.
+                      if (isWide && shownId === card.id) {
+                        return
+                      }
+
                       showInTheMiddle(() => {
                         setOpenId(isOpen ? card.id : null)
                       })

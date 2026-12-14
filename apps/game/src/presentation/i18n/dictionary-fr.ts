@@ -860,8 +860,6 @@ export const FR_DICTIONARY = defineDictionary({
       classics: 'Les classiques',
       decades: 'Les décennies',
       film: 'Musiques de films',
-      filmHint:
-        'Ce qu’un compositeur a écrit pour un film ou une série — pas les chansons de la bande originale.',
       label: 'D’où viennent les titres',
       noneInPlaylist:
         'Rien de jouable dans cette playlist. Vérifie l’identifiant.',
@@ -1534,11 +1532,6 @@ export const FR_DICTIONARY = defineDictionary({
       easy: 'Facile',
       evening: 'Niveau de tous les jeux',
       hard: 'Difficile',
-      hint: {
-        easy: 'Rien que du très connu : de quoi jouer avec des enfants.',
-        hard: 'Moins d’évidences, pour une table qui connaît son sujet.',
-        mixed: 'Du très connu au plus pointu.'
-      },
       label: 'Niveau',
       mixed: 'Mélangé'
     },

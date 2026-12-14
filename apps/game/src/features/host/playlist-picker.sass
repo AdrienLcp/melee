@@ -18,14 +18,20 @@
     padding-top: var(--space-m)
 
     // One row each, measured in French on the page: 489px for the places, and
-    // the five strands with every check showing. Five stamps have no tiling
-    // without a short row — four over one was the shape a sweep caught at
-    // 705px — so the strands go from one row straight to one column.
+    // 958px for the five strands with every check showing. They take their
+    // own widths rather than equal shares, which would need five times
+    // _Chansons pour enfants_, 1160px, and hung it over the strip's edge at
+    // 56rem. Five stamps have no tiling without a short row — four over one
+    // was the shape a sweep caught at 705px — so the strands go from one row
+    // straight to one column.
     .track-place
       @include strip.stacks-below(31rem)
 
     .strands
-      @include strip.stacks-below(56rem)
+      @include strip.stacks-below(62rem)
+
+      .segment
+        flex: 1 1 auto
 
     .catalogue
       display: flex
