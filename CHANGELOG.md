@@ -189,6 +189,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The last row of _Partir de_ keeps its edge**: a second clip
+  inside the fold cut the ready-made evenings' bottom row flat.
+
 - `[Game]` **_Tes parties_ no longer reads as empty while the home page
   loads**: the row the page holds open for them breathes with ticket-shaped
   placeholders, as many as its remembered height fits, which fade off over
