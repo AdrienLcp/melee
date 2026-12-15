@@ -94,12 +94,18 @@
         transition: translate var(--transition-fast, 0s) var(--ease-out)
         width: 1.1em
 
+    // The foot's row spans the lid under the pill: only its presses catch a
+    // pointer, so the rest of the row still opens the table.
     .tools
       display: flex
       justify-content: flex-end
       padding: 0 var(--space-xs) var(--space-xs)
+      pointer-events: none
       position: relative
       z-index: 1
+
+      > *
+        pointer-events: auto
 
     .token
       align-items: center

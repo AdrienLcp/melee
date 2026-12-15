@@ -204,6 +204,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A kept evening's _Ouvrir_ pill opens it**: the row of
+  presses at the box's foot no longer covers the pill, which showed an
+  arrow cursor and answered nothing.
+
 - `[Game]` **A card dragged in the composer follows the pointer**: the
   cards it passes step aside to show where it lands, as every other list
   drags. _Tes parties_ waits on bones shaped like its boxes, no longer like
