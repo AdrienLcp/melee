@@ -245,8 +245,12 @@
       .control-icon
         transition: rotate var(--transition-slow, 0s) var(--ease-land)
 
+      // The control's hover nudge is sideways; turned with the plus it would slide it down.
       &[data-hovered] .control-icon
         rotate: 90deg
+
+        > svg
+          translate: none
 
     .table-part
       margin-top: var(--space-l)
