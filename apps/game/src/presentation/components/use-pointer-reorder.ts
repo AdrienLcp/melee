@@ -68,11 +68,20 @@ const scrollerOf = (element: HTMLElement): Element => {
     }
   }
 
-  return element.ownerDocument.scrollingElement ?? element.ownerDocument.documentElement
+  return (
+    element.ownerDocument.scrollingElement ??
+    element.ownerDocument.documentElement
+  )
 }
 
 /** The px a frame scrolls by for a pointer at `y`: negative up, 0 away from both edges. */
-const edgeScrollAt = ({ scroller, y }: { scroller: Element; y: number }): number => {
+const edgeScrollAt = ({
+  scroller,
+  y
+}: {
+  scroller: Element
+  y: number
+}): number => {
   const { documentElement } = scroller.ownerDocument
   const rect =
     scroller === scroller.ownerDocument.scrollingElement
@@ -83,9 +92,7 @@ const edgeScrollAt = ({ scroller, y }: { scroller: Element; y: number }): number
   const depth = (into: number): number =>
     Math.min(1, Math.max(0, (SCROLL_EDGE_PX - into) / SCROLL_EDGE_PX))
 
-  return Math.round(
-    SCROLL_MOST_PX * (depth(bottom - y) - depth(y - top))
-  )
+  return Math.round(SCROLL_MOST_PX * (depth(bottom - y) - depth(y - top)))
 }
 
 const settle = (rows: readonly HTMLElement[]): void => {
@@ -243,7 +250,16 @@ export const usePointerReorder = ({
         return
       }
 
-      const { from, middles, pitch, pointerY, rows, scroller, startScroll, startY } = drag
+      const {
+        from,
+        middles,
+        pitch,
+        pointerY,
+        rows,
+        scroller,
+        startScroll,
+        startY
+      } = drag
       const offset = pointerY - startY + scroller.scrollTop - startScroll
       const middle = (middles[from] ?? 0) + offset
       const to = middles.filter(
