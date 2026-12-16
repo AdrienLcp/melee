@@ -1,5 +1,17 @@
 @use '../styles/strip'
 
 @layer components
+  .toggle-group-with-presets
+    display: grid
+    gap: var(--space-2xs)
+
+    > .presets
+      display: flex
+      flex-wrap: wrap
+      gap: var(--space-2xs) var(--space-l)
+
+      > .button
+        min-height: var(--target)
+
   .toggle-group
     @include strip.strip

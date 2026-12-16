@@ -387,6 +387,10 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
             <div className='genres'>
               <ToggleGroup
                 label={translate('blindtest.genre.label')}
+                tickAll={{
+                  every: translate('home.tickAll'),
+                  none: translate('home.untickAll')
+                }}
                 onSelectionChange={(keys) => {
                   const ticked = tickedStored({
                     every: GENRE_IDS.map(String),
@@ -431,6 +435,10 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
             <div className='decades'>
               <ToggleGroup
                 label={translate('blindtest.decade.label')}
+                tickAll={{
+                  every: translate('home.tickAll'),
+                  none: translate('home.untickAll')
+                }}
                 onSelectionChange={(keys) => {
                   const decades = tickedStored({ every: heldDecades, keys })
 

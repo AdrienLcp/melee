@@ -114,6 +114,11 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Tick every subject or none in one press**: the quiz's subjects
+  and the blind test's genres and decades carry _Tout cocher_ and _Tout
+  décocher_ under their strip, as the shelf does — keeping two subjects of
+  sixteen no longer takes fourteen presses.
+
 - `[Game]` **The ready-made evenings two to a row on a phone**: the first
   keeps the whole width, the rest go two to a row with their type and motif
   scaled to the half, and _Ta partie_ is a low band above them all — the

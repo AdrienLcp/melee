@@ -229,6 +229,10 @@ const QuestionBankSettings: React.FC<{
         className='question-subjects'
         isDisabled={isDisabled}
         label={translate('quiz.category.label')}
+        tickAll={{
+          every: translate('home.tickAll'),
+          none: translate('home.untickAll')
+        }}
         onSelectionChange={(keys) => {
           const categories = tickedStored({ every: questionCategories, keys })
 

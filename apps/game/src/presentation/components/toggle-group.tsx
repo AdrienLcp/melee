@@ -1,6 +1,6 @@
 import { composeClassName } from '@adrienlcp/react-aria'
 import type React from 'react'
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import {
   Label,
   ToggleButton,
@@ -8,6 +8,7 @@ import {
   type ToggleButtonGroupProps
 } from 'react-aria-components'
 
+import { Button } from './button'
 import { CheckIcon } from './icons'
 import { SelectionIndicator } from './selection-indicator'
 
@@ -34,6 +35,13 @@ type ToggleGroupProps = Omit<
    * empty state the question belongs to `SegmentedControl`.
    */
   selectionMode?: 'multiple' | 'single'
+  /**
+   * The names of two presses under the strip that tick every option and
+   * none, for a long list of several answers. A list whose empty choice
+   * means every option shows none ticked after the second, and stores
+   * nothing until one is ticked again.
+   */
+  tickAll?: { every: string; none: string }
 }
 
 /**
@@ -51,19 +59,27 @@ export const ToggleGroup: React.FC<ToggleGroupProps> = ({
   label,
   options,
   selectionMode = 'multiple',
+  tickAll,
   ...props
 }) => {
+  const [isCleared, setIsCleared] = useState(false)
+  const choose: NonNullable<ToggleGroupProps['onSelectionChange']> = (keys) => {
+    setIsCleared(false)
+    props.onSelectionChange?.(keys)
+  }
   // `RadioGroup` hands its `Label` an id through context and `ToggleButtonGroup`
   // does not, so the association is made here rather than assumed.
   const labelId = useId()
   const strip = useId()
   const holdsOneAnswer = selectionMode === 'single'
 
-  return (
+  const group = (
     <ToggleButtonGroup
       {...props}
       aria-labelledby={labelId}
       className={composeClassName(className, 'toggle-group')}
+      onSelectionChange={choose}
+      selectedKeys={isCleared ? [] : props.selectedKeys}
       selectionMode={selectionMode}
     >
       <Label id={labelId}>{label}</Label>
@@ -88,5 +104,44 @@ export const ToggleGroup: React.FC<ToggleGroupProps> = ({
         ))}
       </div>
     </ToggleButtonGroup>
+  )
+
+  if (tickAll === undefined) {
+    return group
+  }
+
+  return (
+    <div className='toggle-group-with-presets'>
+      {group}
+      <div className='presets'>
+        <Button
+          isDisabled={props.isDisabled}
+          onPress={() => {
+            choose(
+              new Set(
+                options
+                  .filter((option) => option.isDisabled !== true)
+                  .map((option) => option.value)
+              )
+            )
+          }}
+          size='small'
+          variant='underlined'
+        >
+          {tickAll.every}
+        </Button>
+        <Button
+          isDisabled={props.isDisabled}
+          onPress={() => {
+            choose(new Set())
+            setIsCleared(true)
+          }}
+          size='small'
+          variant='underlined'
+        >
+          {tickAll.none}
+        </Button>
+      </div>
+    </div>
   )
 }
