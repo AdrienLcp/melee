@@ -1,9 +1,18 @@
 import type React from 'react'
 import { Suspense, use, useEffect, useRef, useState } from 'react'
-import { DialogTrigger, Button as ReactAriaButton } from 'react-aria-components'
+import {
+  DialogTrigger,
+  Button as ReactAriaButton,
+  Link as ReactAriaLink
+} from 'react-aria-components'
 
 import { lazyModule } from '@/infrastructure/lazy-module'
-import { usePathname } from '@/infrastructure/router/navigation'
+import {
+  homePathFor,
+  paths,
+  usePageKey,
+  usePathname
+} from '@/infrastructure/router/navigation'
 import { useConnection } from '@/presentation/connection/connection-provider'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 import {
@@ -13,13 +22,31 @@ import {
 
 import type { AppMenuLeaflet } from './app-menu-leaflet'
 import { ConnectionDot, connectionStatusKey } from './connection-status'
+import { LabelTip } from './label-tip'
 import { LeavesInPlace } from './leaves-in-place'
-import { MenuIcon, SettingsIcon } from './shell-icons'
+import { HomeIcon, MenuIcon, SettingsIcon } from './shell-icons'
 import { Spinner } from './spinner'
 import { useDeployedBuild } from './use-deployed-build'
 import { useMenuWidth } from './use-menu-width'
 
 import './app-menu.sass'
+
+/**
+ * The pages away from any room that keep the way back to the games in the
+ * corner, beside the menu; a room's screens keep the corner to the menu alone.
+ */
+const PAGES_WITH_A_HOME_DOOR = [
+  paths.admin,
+  paths.assistant,
+  paths.compose,
+  paths.credits,
+  paths.legal
+].map((path) => path.replace('/:locale', ''))
+
+const hasHomeDoor = (pageKey: string): boolean =>
+  PAGES_WITH_A_HOME_DOOR.some(
+    (page) => pageKey === page || pageKey.startsWith(`${page}/`)
+  )
 
 const leafletModule = lazyModule(() => import('./app-menu-leaflet'))
 
@@ -75,8 +102,10 @@ const preloadMenu = (hasSeatRows: boolean): void => {
  * tints the trigger and is announced, and takes no room from the game.
  */
 export const AppMenu: React.FC = () => {
-  const { translate } = useI18n()
+  const { locale, translate } = useI18n()
   const connection = useConnection()
+  const pageKey = usePageKey()
+  const homeLabel = translate('navigation.back')
   const [hasOpened, setHasOpened] = useState(false)
   const build = useDeployedBuild(hasOpened)
   const [isWaitingForMenu, setIsWaitingForMenu] = useState(false)
@@ -116,6 +145,22 @@ export const AppMenu: React.FC = () => {
         {/* Beside the menu and never in it: the menu is the same list on
             every screen, and a panel is this screen's alone. Outside the
             trigger below, which hands every press it wraps the menu. */}
+        <LeavesInPlace
+          value={hasHomeDoor(pageKey) ? homePathFor(locale) : null}
+        >
+          {(home) => (
+            <LabelTip isShown label={homeLabel}>
+              <ReactAriaLink
+                aria-label={homeLabel}
+                className='panel-door home-door'
+                href={home}
+              >
+                <HomeIcon />
+              </ReactAriaLink>
+            </LabelTip>
+          )}
+        </LeavesInPlace>
+
         <LeavesInPlace value={panelDoor}>
           {(door) => (
             <ReactAriaButton

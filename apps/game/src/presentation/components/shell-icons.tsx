@@ -1,4 +1,10 @@
-import { type LucideIcon, type LucideProps, Menu, Settings } from 'lucide-react'
+import {
+  House,
+  type LucideIcon,
+  type LucideProps,
+  Menu,
+  Settings
+} from 'lucide-react'
 import type React from 'react'
 
 /**
@@ -44,3 +50,6 @@ export const SettingsIcon = inFamily(Settings, {
   strokeLinejoin: 'round',
   strokeWidth: 2.6
 })
+
+/** The corner's way back to the games, on a page away from any room. */
+export const HomeIcon = inFamily(House)

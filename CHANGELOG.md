@@ -114,6 +114,15 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The way back to the games stays in the corner**: the composer,
+  the back office, the credits, the legal page and the assistant page draw a
+  house beside _Menu_, a press away from the front door; a room's screens
+  keep the corner to the menu alone.
+
+- `[Game]` **A dragged row scrolls its list**: held near the top or the foot
+  of what shows the composer's cards, the evening's planned rounds or the
+  timeline, the row carries the list along, faster the nearer the edge.
+
 - `[Game]` **The menu opens on the way home**: _Accueil_ is its first row on
   every screen with no seat to give up, and the page composing a line-up no
   longer offers to make this screen the big screen.
@@ -203,6 +212,11 @@ one part.
   form steps back while a code is sent.
 
 ### Fixes
+
+- `[Game]` **A game removed from the composer leaves smoothly**: its card
+  slides out and its room closes under the cards below, where it used to
+  vanish at once and drop the list a card's height. The plus of _Ajouter un
+  jeu_ turns on hover without sliding down.
 
 - `[Shared]` **A clip that ran out under the reveal offers a replay alone**:
   the screen playing the blind test's clip tells the room when it has played
