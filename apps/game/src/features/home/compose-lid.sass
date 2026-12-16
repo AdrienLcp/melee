@@ -86,3 +86,26 @@
       grid-column: 1 / -1
       justify-self: start
       padding: var(--space-2xs) var(--space-s)
+
+    // A low band above the lids on a phone: plus, name and press on one line,
+    // the sockets left to a box with the room to show them.
+    @container ready-made (width < 31.25rem)
+      align-items: center
+      gap: var(--space-s)
+      grid-template-columns: auto minmax(0, 1fr) auto
+      min-height: 0rem
+      padding: var(--space-s) var(--space-m)
+
+      .sockets
+        display: none
+
+      .plus
+        height: 2.5rem
+        width: 2.5rem
+
+      .name
+        font-size: var(--text-l)
+
+      .go
+        grid-column: auto
+        justify-self: end

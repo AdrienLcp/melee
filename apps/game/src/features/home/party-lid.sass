@@ -123,12 +123,29 @@
         .party-motif
           transform: rotate(-6deg) scale(1.06)
 
-    @container ready-made (width < 30rem)
-      min-height: 9rem
+    // Two to a row on a phone: a lid half as wide, its type and motif with it.
+    @container ready-made (width < 31.25rem)
+      gap: var(--space-s)
+      min-height: 0rem
+      padding: var(--space-s)
+
+      .words
+        max-width: none
+
+      .name
+        font-size: var(--text-l)
+
+      .caption
+        font-size: var(--text-xs)
+
+      .go
+        margin-block-start: var(--space-2xs)
 
       .party-motif
-        height: 7.5rem
-        width: 7.5rem
+        height: 5.5rem
+        inset-block-end: calc(-1 * var(--space-s))
+        inset-inline-end: calc(-1 * var(--space-s))
+        width: 5.5rem
 
     // The crowd stands in the corner a motif takes, under the words.
     &:not([data-featured]) .pawn-crowd

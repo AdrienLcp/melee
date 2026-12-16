@@ -114,6 +114,11 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The ready-made evenings two to a row on a phone**: the first
+  keeps the whole width, the rest go two to a row with their type and motif
+  scaled to the half, and _Ta partie_ is a low band above them all — the
+  shelf reads in two screens rather than five of one lid each.
+
 - `[Game]` **The way back to the games stays in the corner**: the composer,
   the back office, the credits, the legal page and the assistant page draw a
   house beside _Menu_, a press away from the front door; a room's screens
