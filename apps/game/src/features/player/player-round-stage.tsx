@@ -46,6 +46,7 @@ import {
 } from '@melee/core/time/clock-sync'
 
 import { LightsRace } from '@/features/host/lights-race'
+import { LightsRanking } from '@/features/host/lights-ranking'
 import { PairsReveal } from '@/features/host/pairs-reveal'
 import { PairsTable } from '@/features/host/pairs-table'
 import { PuzzlesTable } from '@/features/host/puzzles-table'
@@ -1469,6 +1470,14 @@ const Revealed: React.FC<{
 
   if (innerclockContent(round) !== null) {
     return <CountedBoard players={view.players} round={round} />
+  }
+
+  // The race has no answer to print: every seat's count is what there is to
+  // read, as the room's screen ranks it.
+  if (lightsContent(round) !== null) {
+    return (
+      <LightsRanking players={view.players} round={round} youId={view.youId} />
+    )
   }
 
   if (pairsBrawlContent(round) !== null) {

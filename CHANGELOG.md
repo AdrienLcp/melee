@@ -204,6 +204,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Lumières' reveal draws the longest bar for the most hits, and
+  every phone reads it**: a lane stamped with its traps no longer shrinks its
+  own bar below a lower count's, every lane now measured on the same track,
+  and a seat's screen ranks every seat's hits, traps and pay at the reveal,
+  its own lane underlined, each bar under its name.
 - `[Shared]` **A paused clip no longer stops the table's ready**: pausing or
   resuming the blind test's clip on the reveal leaves the hold running, so a
   table ready over a paused clip opens the next round; only _Rejouer_ still

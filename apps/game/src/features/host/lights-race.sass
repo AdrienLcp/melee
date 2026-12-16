@@ -27,9 +27,11 @@
 
     .lanes
       --rows: var(--lanes)
+      --lane-size: clamp(var(--text-xs), min(calc(100cqh / var(--rows) * 0.55), 3.2cqi), var(--text-xl))
 
       column-gap: clamp(var(--space-m), 4cqmin, var(--space-xl))
       display: grid
+      font-size: var(--lane-size)
       grid-auto-flow: column
       grid-template-columns: minmax(0, 1fr)
       grid-template-rows: repeat(var(--rows), minmax(0, 1fr))
@@ -47,12 +49,9 @@
           grid-template-columns: repeat(2, minmax(0, 1fr))
 
     .lane
-      --lane-size: clamp(var(--text-xs), min(calc(100cqh / var(--rows) * 0.55), 3.2cqi), var(--text-xl))
-
       align-items: center
       border-block-end: var(--stroke-thin) solid var(--rule)
       display: grid
-      font-size: var(--lane-size)
       gap: 0.5em
       grid-template-columns: 1.3em minmax(0, 9em) minmax(3.5em, 1fr)
       min-height: 0
@@ -127,13 +126,13 @@
 
     // A duel: the two lanes alone across the stage, at billboard size.
     &[data-duel] .lanes
+      --lane-size: clamp(var(--text-l), 6cqmin, 3.5rem)
+
       align-content: center
       grid-template-rows: repeat(2, auto)
       row-gap: clamp(var(--space-l), 8cqh, var(--space-2xl))
 
       .lane
-        --lane-size: clamp(var(--text-l), 6cqmin, 3.5rem)
-
         border: 0
         height: 2.4em
 
@@ -153,8 +152,27 @@
     &[data-ranked]
       grid-template-rows: minmax(0, 1fr)
 
-      .lane
-        grid-template-columns: 1.6em 1.3em minmax(0, 9em) minmax(2.5em, 1fr) auto auto
+      // Every lane lays out on the list's own columns, so each bar is drawn
+      // on the same track: a lane of its own grid gave its trap stamp a column
+      // its neighbours did not have, and a longer count drew a shorter bar.
+      .lanes
+        --lane-columns: 1.6em 1.3em minmax(0, 9em) minmax(2.5em, 1fr) auto auto
+
+        column-gap: 0.5em
+        grid-template-columns: var(--lane-columns)
+
+        &[data-two-columns]
+          @container (aspect-ratio >= 1.6)
+            grid-template-columns: repeat(2, var(--lane-columns))
+
+            // The gap between the two halves, on the lanes: the list's own
+            // gap is the one between a lane's columns.
+            .lane
+              margin-inline-end: clamp(var(--space-m), 4cqmin, var(--space-xl))
+
+        .lane
+          grid-column: span 6
+          grid-template-columns: subgrid
 
       .bar
         transition: none

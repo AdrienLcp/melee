@@ -657,7 +657,7 @@ export const RevealPanel: React.FC<RevealPanelProps> = ({
           round={round}
           youId={youId}
         />
-        <LightsRanking players={players} round={round} />
+        <LightsRanking players={players} round={round} youId={youId} />
       </section>
     )
   }

@@ -1,5 +1,6 @@
 import type React from 'react'
 
+import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 
 import { lightsContent } from '@/helpers/round-content'
@@ -16,6 +17,8 @@ type LightsRankingProps = {
   /** Needed to turn the counts' player ids into names and pawns. */
   players: readonly PublicPlayer[]
   round: RoundView
+  /** The seat this screen holds, underlined; `null` on the room's screens. */
+  youId?: PlayerId | null
 }
 
 /**
@@ -26,7 +29,8 @@ type LightsRankingProps = {
  */
 export const LightsRanking: React.FC<LightsRankingProps> = ({
   players,
-  round
+  round,
+  youId = null
 }) => {
   const translate = useTranslate()
   const isOnTrack = usePlaysOnTrack()
@@ -65,6 +69,7 @@ export const LightsRanking: React.FC<LightsRankingProps> = ({
         {ranked.map(({ count, player, seat }) => (
           <li
             className='lane'
+            data-you={player.id === youId || undefined}
             key={player.id}
             style={{
               '--hits': count.hits,
