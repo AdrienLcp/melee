@@ -27,7 +27,10 @@
       gap: var(--space-s)
       grid-template-areas: 'hint' 'picker' 'send'
       grid-template-columns: minmax(0, 1fr)
-      grid-template-rows: auto minmax(0, 1fr) auto
+      // Upright, the square runs out of width long before height: the picker
+      // row stops at what the square and the strip under it use, and the
+      // height left over goes to the chip, so the colour being built is big.
+      grid-template-rows: auto minmax(0, calc(100cqi + var(--space-s) + var(--target))) minmax(auto, 1fr)
       min-height: 0
 
       > .hint
@@ -75,9 +78,10 @@
       display: grid
       gap: var(--space-s)
       grid-template-columns: auto minmax(0, 1fr)
+      grid-template-rows: minmax(0, 1fr)
 
     .preview
-      block-size: var(--control-height)
+      block-size: clamp(var(--control-height), 100%, calc(var(--control-height) * 3.5))
 
     .yours
       block-size: 100%

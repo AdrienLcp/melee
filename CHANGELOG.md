@@ -204,6 +204,17 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Nuancier shows the colour being built, and points at both
+  controls**: on a phone held upright the chip beside _Envoyer_ takes the
+  height the square leaves, up to three and a half presses tall, and the
+  thumb still to touch moves on its own — the square's in a small loop, then
+  the strip's to and fro once the square has been moved. Under reduced
+  motion each keeps its still ring.
+
+- `[Game]` **Cinq indices' four names span the width**: four short names
+  sat in a narrow square in the middle of the screen; they now take the
+  whole width whatever their length.
+
 - `[Game]` **Lumières' reveal draws the longest bar for the most hits, and
   every phone reads it**: a lane stamped with its traps no longer shrinks its
   own bar below a lower count's, every lane now measured on the same track,

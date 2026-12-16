@@ -79,6 +79,20 @@
         filter: none
         scale: 1.3
 
+    // The thumb itself shows the way it moves — the square's round in a small
+    // loop, the strip's to and fro — because a ring alone was read as a
+    // decoration. The strip waits for the square, so the one asking is always
+    // the one still to touch. `translate`, which the thumb's own placing in
+    // `transform` leaves free.
+    .tone[data-beckons] .react-aria-ColorThumb
+      animation: thumb-loops calc(var(--transition-slow, 0s) * 4) ease-in-out infinite
+
+    .hue[data-beckons] .react-aria-ColorThumb
+      animation: thumb-slides calc(var(--transition-slow, 0s) * 4) ease-in-out infinite
+
+    &:has(.tone[data-beckons]) .hue .react-aria-ColorThumb
+      animation: none
+
     // Half a pulse behind the square's: the two take turns, and a seat that
     // found one control sees the other still asking.
     .hue .react-aria-ColorThumb::after
@@ -96,3 +110,21 @@
     70%, 100%
       filter: opacity(0)
       scale: 1.8
+
+  @keyframes thumb-loops
+    0%, 55%, 100%
+      translate: 0 0
+    15%
+      translate: calc(var(--target) * 1.1) calc(var(--target) * -0.8)
+    30%
+      translate: calc(var(--target) * -1.1) calc(var(--target) * 0.8)
+    45%
+      translate: calc(var(--target) * 0.6) calc(var(--target) * 1)
+
+  @keyframes thumb-slides
+    0%, 50%, 100%
+      translate: 0 0
+    15%
+      translate: calc(var(--target) * 1.2) 0
+    35%
+      translate: calc(var(--target) * -1.2) 0

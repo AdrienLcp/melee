@@ -68,9 +68,12 @@
       > .ground > .answer-form.choices
         flex: 1 1 auto
 
+    // One column the ground's width: left to size itself, it took the
+    // longest name's, and four short names sat in a narrow square mid-screen.
     .answer-form.choices
       display: grid
       gap: 0rem
+      grid-template-columns: minmax(0, 1fr)
 
       ul
         display: grid
