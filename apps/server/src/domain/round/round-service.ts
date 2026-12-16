@@ -572,9 +572,11 @@ export const controlClip = ({
     action === 'restart'
       ? { isPaused: false, restarts: playback.restarts + 1 }
       : { ...playback, isPaused: action === 'pause' }
-  // A host reaching for the clip is holding the table on it: the next round
-  // waits for their press rather than cutting the argument off.
-  waiveHolds(round)
+  // Replaying the clip holds the table on it: the next round waits for the
+  // host's press. A pause only quiets the room, so the table's ready still counts.
+  if (action === 'restart') {
+    waiveHolds(round)
+  }
   touch(room, now)
 
   return Result.success()

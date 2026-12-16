@@ -23,6 +23,7 @@ import {
 import { blindtestHostContent } from '@/helpers/round-content'
 import { nowMs } from '@/infrastructure/clock'
 import { noteArmingRefusal, noteMediaError } from '@/infrastructure/diagnostics'
+import { MUSIC_SHARE } from '@/presentation/audio/ambient-music'
 
 /**
  * `setTimeout` is only accurate to a handful of milliseconds under load, which
@@ -67,6 +68,12 @@ const play = (
     }
   })
 }
+
+/** How long the reveal plays the clip at full volume before it sinks. */
+const REVEAL_DUCK_AFTER_MS = 3_000
+
+/** How long the clip takes to sink to the soundtrack's level: a fade, never a cut. */
+const REVEAL_DUCK_RAMP_MS = 1_500
 
 /**
  * The element is React state, which the compiler holds immutable inside the
@@ -396,12 +403,6 @@ export const useRoundAudio = ({
     millisecondsUntil(clock, target, nowMs())
   )
 
-  useEffect(() => {
-    for (const deck of decks ?? []) {
-      setVolume(deck, volume)
-    }
-  }, [decks, volume])
-
   // On the way out, and on the way to a disarmed screen: an element nobody is
   // going to reach again must not go on sounding, nor keep a clip to sound.
   useEffect(
@@ -431,6 +432,67 @@ export const useRoundAudio = ({
     roundId === null || previewUrl === null
       ? null
       : clipKeyOf({ roundId, url: previewUrl })
+
+  const isRevealed = phase === 'revealed'
+  const [duckedRoundId, setDuckedRoundId] = useState<string | null>(null)
+
+  // The clip lands the answer, then gives the table back its conversation:
+  // a few seconds into the reveal it sinks to the soundtrack's level. A replay
+  // is the host asking to hear it again, so it plays on at full volume.
+  useEffect(() => {
+    if (!isRevealed || roundId === null || restarts > 0) {
+      return
+    }
+
+    const timer = setTimeout(() => {
+      setDuckedRoundId(roundId)
+    }, REVEAL_DUCK_AFTER_MS)
+
+    return () => {
+      clearTimeout(timer)
+    }
+  }, [isRevealed, roundId, restarts])
+
+  const isDucked = isRevealed && restarts === 0 && duckedRoundId === roundId
+
+  useEffect(() => {
+    const ramped = decks ?? []
+    const target = isDucked ? volume * MUSIC_SHARE : volume
+
+    if (!isDucked) {
+      for (const deck of ramped) {
+        setVolume(deck, target)
+      }
+
+      return
+    }
+
+    const from = ramped.map((deck) => deck.volume)
+    let startedAt: number | null = null
+    let frame = 0
+
+    const step = (time: number): void => {
+      startedAt ??= time
+
+      const progress = Math.min(1, (time - startedAt) / REVEAL_DUCK_RAMP_MS)
+
+      ramped.forEach((deck, index) => {
+        const start = from[index] ?? target
+
+        setVolume(deck, start + (target - start) * progress)
+      })
+
+      if (progress < 1) {
+        frame = requestAnimationFrame(step)
+      }
+    }
+
+    frame = requestAnimationFrame(step)
+
+    return () => {
+      cancelAnimationFrame(frame)
+    }
+  }, [decks, volume, isDucked])
 
   // A flash past its window is silent on purpose, and a clip that does not
   // move then is neither stalled nor worth loading again.
@@ -657,6 +719,12 @@ export const useRoundAudio = ({
         if (isPaused) {
           loaded.deck.pause()
         } else {
+          // A clip that ran out picks up where the round's clip began, as a
+          // replay does, rather than from the top of the preview.
+          if (loaded.deck.ended) {
+            moveTo(loaded.deck, clipStartMs)
+          }
+
           play(loaded.deck, refuse)
         }
       }

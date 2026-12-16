@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test'
 
 import type { GameKind } from '@melee/protocol/game'
+import { READY_HOLD_MS } from '@melee/protocol/room'
 
 import { drawPlayableNumbers } from '@melee/core/makenumber/playable-draw'
 import { generateHostToken } from '@melee/core/room/host-token'
@@ -26,6 +27,7 @@ import {
   remainingRoundMs,
   resumeRoundClock,
   revealRound,
+  settleReadyHold,
   startRoundClock,
   TRACK_DRAW_LEAD_MS
 } from './round-service'
@@ -145,13 +147,48 @@ describe('controlClip', () => {
     expect(playbackOf(room)).toEqual({ isPaused: false, restarts: 1 })
   })
 
-  it('[clip] holds the reveal for the host once they reach for the clip', () => {
+  it('[clip] holds the reveal for the host once they replay the clip', () => {
     const room = revealedRoom({ game: 'blindtest', roundCount: 10 })
 
-    controlClip({ action: 'pause', now: REVEALED_AT, room, roundId: 'round-1' })
+    controlClip({
+      action: 'restart',
+      now: REVEALED_AT,
+      room,
+      roundId: 'round-1'
+    })
 
     expect(room.round?.advancesAt).toBeNull()
     expect(advanceDueAt(room)).toBeNull()
+  })
+
+  it('[clip] lets a table ready over a paused clip open the next round', () => {
+    const room = revealedRoom({ game: 'blindtest', roundCount: 10 })
+
+    joinAsPlayer({
+      askedPiece: null,
+      newPlayerId: 'player-zoe',
+      nickname: 'Zoe',
+      now: OPENED_AT,
+      room,
+      sessionId: 'session-zoe'
+    })
+    controlClip({ action: 'pause', now: REVEALED_AT, room, roundId: 'round-1' })
+    controlClip({
+      action: 'resume',
+      now: REVEALED_AT,
+      room,
+      roundId: 'round-1'
+    })
+    controlClip({ action: 'pause', now: REVEALED_AT, room, roundId: 'round-1' })
+
+    for (const seat of room.players.values()) {
+      seat.isReady = true
+    }
+
+    settleReadyHold({ isHostConnected: true, now: REVEALED_AT, room })
+
+    expect(room.round?.isReadyHold).toBe(true)
+    expect(room.round?.advancesAt).toBe(REVEALED_AT + READY_HOLD_MS)
   })
 
   it('[clip] leaves the clip of a round still running to the round', () => {

@@ -314,8 +314,10 @@ whose question the room owns has no such clock.
 else: before it the clip is the round's clock. It lands as
 `currentContent.playback` on the host's and the wall's views — `isPaused`, and
 `restarts`, a count the speaker plays the clip from the top on each time it
-moves — so it reaches whichever screen is the speaker. Reaching for the clip
-cancels the reveal's hold: the next round waits for the host's press.
+moves — so it reaches whichever screen is the speaker. Replaying the clip
+cancels the reveal's hold: the next round waits for the host's press. A pause
+or a resume leaves it running, so a table ready over a paused clip still opens
+the next round — quieting the room is not taking the hand.
 
 `host.pause` holds the whole room — somebody left the table mid-round. It is
 accepted from the countdown to the reveal and refused `wrong_phase` outside a

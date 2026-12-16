@@ -204,6 +204,13 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **A paused clip no longer stops the table's ready**: pausing or
+  resuming the blind test's clip on the reveal leaves the hold running, so a
+  table ready over a paused clip opens the next round; only _Rejouer_ still
+  waits for the host's press. A clip that ran out resumes where the round's
+  clip began, and three seconds into the reveal the clip fades down to the
+  soundtrack's level so the table can talk over it.
+
 - `[Game]` **A kept evening's _Ouvrir_ pill opens it**: the row of
   presses at the box's foot no longer covers the pill, which showed an
   arrow cursor and answered nothing.
