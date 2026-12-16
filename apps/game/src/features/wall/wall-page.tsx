@@ -154,6 +154,7 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
 
   const { canPlay, fault, refusal, unlock } = useRoundAudio({
     clock,
+    onClipEnded: (roundId) => send({ roundId, type: 'speaker.clipEnded' }),
     view: speakingView,
     volume
   })

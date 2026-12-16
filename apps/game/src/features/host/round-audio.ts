@@ -333,10 +333,16 @@ export type ArmingAsked = 'press' | 'unasked'
 
 export const useRoundAudio = ({
   clock,
+  onClipEnded,
   view,
   volume
 }: {
   clock: ClockEstimate | null
+  /**
+   * Told once a revealed clip has played out, and once more after each replay
+   * does; `false` when the frame could not go, so the next render says it again.
+   */
+  onClipEnded: (roundId: string) => boolean
   view: HostRoomView | null
   /** 0 to 1. */
   volume: number
@@ -365,9 +371,10 @@ export const useRoundAudio = ({
    * A pause or a replay is a change to it, never its value: arriving at a
    * reveal already marked paused, there is nothing to pause.
    */
-  const steeredRef = useRef<{ playback: ClipPlayback; roundId: string } | null>(
-    null
-  )
+  const steeredRef = useRef<{
+    playback: Pick<ClipPlayback, 'isPaused' | 'restarts'>
+    roundId: string
+  } | null>(null)
   /**
    * Whether the last run silenced the clip for a room the host paused. A
    * reveal only plays on a change of the host's word, so letting go of the
@@ -493,6 +500,48 @@ export const useRoundAudio = ({
       cancelAnimationFrame(frame)
     }
   }, [decks, volume, isDucked])
+
+  /** The revealed clip, and the replay of it, whose end the room has heard. */
+  const endSaidRef = useRef<string | null>(null)
+
+  const sayClipEnded = useEffectEvent((): void => {
+    const loaded = loadedRef.current
+
+    if (
+      !isRevealed ||
+      roundId === null ||
+      loaded?.roundId !== roundId ||
+      !loaded.deck.ended
+    ) {
+      return
+    }
+
+    const said = `${roundId}:${restarts}`
+
+    if (endSaidRef.current !== said && onClipEnded(roundId)) {
+      endSaidRef.current = said
+    }
+  })
+
+  useEffect(() => {
+    if (decks === null) {
+      return
+    }
+
+    const onEnded = (): void => {
+      sayClipEnded()
+    }
+
+    for (const deck of decks) {
+      deck.addEventListener('ended', onEnded)
+    }
+
+    return () => {
+      for (const deck of decks) {
+        deck.removeEventListener('ended', onEnded)
+      }
+    }
+  }, [decks])
 
   // A flash past its window is silent on purpose, and a clip that does not
   // move then is neither stalled nor worth loading again.
@@ -857,6 +906,13 @@ export const useRoundAudio = ({
     roundId,
     startsAt
   ])
+
+  // Every render as well as every end: a reveal that lands after the clip ran
+  // out has no `ended` left to hear. After the effect above, which a replay
+  // has to rewind first, or the replay reads as the end it is undoing.
+  useEffect(() => {
+    sayClipEnded()
+  })
 
   // A flash closes on the deck's own position, so a clip that started late or
   // waited on its first bytes still sounds for the whole window. A frame is

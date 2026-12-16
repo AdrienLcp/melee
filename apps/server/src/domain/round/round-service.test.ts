@@ -21,6 +21,7 @@ import {
   elapsedRoundMs,
   flipsAtOf,
   holdRoundClock,
+  markClipEnded,
   openRound,
   pauseRound,
   registerLean,
@@ -66,7 +67,7 @@ const revealedRoom = ({
             clip: { startMs: 0, windowMs: null },
             correctChoiceIndex: null,
             kind: 'blindtest',
-            playback: { isPaused: false, restarts: 0 },
+            playback: { hasEnded: false, isPaused: false, restarts: 0 },
             track: {
               artist: 'Daft Punk',
               coverUrl: null,
@@ -137,14 +138,26 @@ describe('controlClip', () => {
       controlClip({ action, now: REVEALED_AT, room, roundId: 'round-1' })
 
     steer('pause')
-    expect(playbackOf(room)).toEqual({ isPaused: true, restarts: 0 })
+    expect(playbackOf(room)).toEqual({
+      hasEnded: false,
+      isPaused: true,
+      restarts: 0
+    })
 
     steer('resume')
-    expect(playbackOf(room)).toEqual({ isPaused: false, restarts: 0 })
+    expect(playbackOf(room)).toEqual({
+      hasEnded: false,
+      isPaused: false,
+      restarts: 0
+    })
 
     steer('pause')
     steer('restart')
-    expect(playbackOf(room)).toEqual({ isPaused: false, restarts: 1 })
+    expect(playbackOf(room)).toEqual({
+      hasEnded: false,
+      isPaused: false,
+      restarts: 1
+    })
   })
 
   it('[clip] holds the reveal for the host once they replay the clip', () => {
@@ -191,6 +204,46 @@ describe('controlClip', () => {
     expect(room.round?.advancesAt).toBe(REVEALED_AT + READY_HOLD_MS)
   })
 
+  it('[clip] offers a clip that ran out a replay alone', () => {
+    const room = revealedRoom({ game: 'blindtest', roundCount: 10 })
+    const ended = () =>
+      markClipEnded({ now: REVEALED_AT, room, roundId: 'round-1' })
+
+    expect(ended()).toBe(true)
+    expect(ended()).toBe(false)
+
+    controlClip({ action: 'pause', now: REVEALED_AT, room, roundId: 'round-1' })
+    expect(playbackOf(room)).toEqual({
+      hasEnded: true,
+      isPaused: false,
+      restarts: 0
+    })
+
+    controlClip({
+      action: 'restart',
+      now: REVEALED_AT,
+      room,
+      roundId: 'round-1'
+    })
+    expect(playbackOf(room)).toEqual({
+      hasEnded: false,
+      isPaused: false,
+      restarts: 1
+    })
+  })
+
+  it('[clip] takes no end from a round still running', () => {
+    const room = revealedRoom({ game: 'blindtest', roundCount: 10 })
+
+    if (room.round !== null) {
+      room.round.revealed = false
+    }
+
+    expect(markClipEnded({ now: REVEALED_AT, room, roundId: 'round-1' })).toBe(
+      false
+    )
+  })
+
   it('[clip] leaves the clip of a round still running to the round', () => {
     const room = revealedRoom({ game: 'blindtest', roundCount: 10 })
 
@@ -206,7 +259,11 @@ describe('controlClip', () => {
     })
 
     expect(steered).toEqual({ error: 'wrong_phase', status: 'failure' })
-    expect(playbackOf(room)).toEqual({ isPaused: false, restarts: 0 })
+    expect(playbackOf(room)).toEqual({
+      hasEnded: false,
+      isPaused: false,
+      restarts: 0
+    })
   })
 })
 

@@ -113,6 +113,7 @@ import {
   clearLockouts,
   closeRound,
   controlClip,
+  markClipEnded,
   elapsedRoundMs,
   everyoneHasPressed,
   everyoneIsDone,
@@ -247,7 +248,8 @@ const UNPAUSED_MESSAGE_TYPES = new Set<ClientMessageType>([
   'host.dismissWall',
   'host.endGame',
   'host.closeRoom',
-  'speaker.reportClip'
+  'speaker.reportClip',
+  'speaker.clipEnded'
 ])
 
 const HOST_CLAIM_REFUSALS: Record<HostClaimError, string> = {
@@ -1261,6 +1263,19 @@ const dispatch = ({
       reportClip({ active, engine, message })
       break
     }
+    case 'speaker.clipEnded': {
+      if (
+        isSpeaker({ active, engine }) &&
+        markClipEnded({
+          now: engine.now(),
+          room: engine.room,
+          roundId: message.roundId
+        })
+      ) {
+        publishRoom(engine)
+      }
+      break
+    }
     case 'host.testSound': {
       testSound({ engine, outbound, url: message.url })
       break
@@ -2245,13 +2260,9 @@ const reportClip = ({
   message: Extract<RoomActionMessage, { type: 'speaker.reportClip' }>
 }): void => {
   const { room } = engine
-  const walls = wallsOf(engine)
-  const isSpeaker =
-    active.role === 'wall'
-      ? active.isSpeaker
-      : active.role === 'host' && !walls.some((wall) => wall.isSpeaker)
+  const isSpeaking = isSpeaker({ active, engine })
 
-  if (!isSpeaker || room.round?.id !== message.roundId) {
+  if (!isSpeaking || room.round?.id !== message.roundId) {
     return
   }
 
@@ -2267,7 +2278,7 @@ const reportClip = ({
     void recordServerReport({
       code: message.fault,
       game: room.settings.game?.kind ?? null,
-      isSpeaker,
+      isSpeaker: isSpeaking,
       kind: 'clip-reported',
       phase: room.phase,
       role: active.role,
@@ -2300,6 +2311,18 @@ const reportClip = ({
         }
   publishRoom(engine)
 }
+
+/** The wall that sounds, or the console when no wall does. */
+const isSpeaker = ({
+  active,
+  engine
+}: {
+  active: Connection
+  engine: RoomEngine
+}): boolean =>
+  active.role === 'wall'
+    ? active.isSpeaker
+    : active.role === 'host' && !wallsOf(engine).some((wall) => wall.isSpeaker)
 
 /**
  * Hands the sample to the wall that sounds, in the lobby alone: a round's

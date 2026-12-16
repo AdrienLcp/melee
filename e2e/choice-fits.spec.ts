@@ -1202,7 +1202,7 @@ const blindTestRound = (phase: 'buzzed' | 'countdown') => {
     currentContent: {
       audioUrl: null,
       kind: 'blindtest',
-      playback: { isPaused: false, restarts: 0 },
+      playback: { hasEnded: false, isPaused: false, restarts: 0 },
       track
     },
     phase,
@@ -3407,7 +3407,7 @@ const BLINDTEST_GAME = {
 const SEATED_BLINDTEST = {
   audioUrl: null,
   kind: 'blindtest',
-  playback: { isPaused: false, restarts: 0 },
+  playback: { hasEnded: false, isPaused: false, restarts: 0 },
   track: null
 }
 

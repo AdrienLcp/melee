@@ -1041,6 +1041,16 @@ export const reportClipMessageSchema = z.object({
 })
 
 /**
+ * The speaker saying the revealed clip played to its end, so the console
+ * offers a replay rather than a pause that would steer silence. Sent by
+ * whichever screen plays it, console or wall, and dropped from any other.
+ */
+export const clipEndedMessageSchema = z.object({
+  roundId: roundIdSchema,
+  type: z.literal('speaker.clipEnded')
+})
+
+/**
  * What a host socket may send. Splitting the union by role means a player
  * screen cannot even construct `host.judge` — the server still enforces it,
  * because a socket is whatever its owner makes it, but the client code gets the
@@ -1091,6 +1101,7 @@ export const hostClientMessageSchema = z.discriminatedUnion('type', [
   chooseSpeakerMessageSchema,
   setVolumeMessageSchema,
   reportClipMessageSchema,
+  clipEndedMessageSchema,
   testSoundMessageSchema,
   stopSoundTestMessageSchema,
   identifyWallsMessageSchema,
@@ -1133,6 +1144,7 @@ export const wallClientMessageSchema = z.discriminatedUnion('type', [
   helloMessageSchema,
   timePingMessageSchema,
   reportClipMessageSchema,
+  clipEndedMessageSchema,
   reportSoundCheckMessageSchema,
   reportWallShapeMessageSchema
 ])
@@ -1205,6 +1217,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   chooseSpeakerMessageSchema,
   setVolumeMessageSchema,
   reportClipMessageSchema,
+  clipEndedMessageSchema,
   testSoundMessageSchema,
   stopSoundTestMessageSchema,
   identifyWallsMessageSchema,

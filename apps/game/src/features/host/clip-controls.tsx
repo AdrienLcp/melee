@@ -9,6 +9,7 @@ import {
   PlayIcon,
   ReplayIcon
 } from '@/presentation/components/icons'
+import { LeavesInPlace } from '@/presentation/components/leaves-in-place'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import type { HostActionsProps } from './host-actions'
@@ -38,20 +39,25 @@ export const ClipControls: React.FC<ClipControlsProps> = ({
     send({ action, roundId, type: 'host.controlClip' })
   }
 
-  const { isPaused } = blindtest.playback
+  const { hasEnded, isPaused } = blindtest.playback
 
   return (
     <div className='clip-controls'>
-      <Button
-        icon={isPaused ? <PlayIcon /> : <PauseIcon />}
-        isDisabled={!isLive}
-        onPress={() => steer(isPaused ? 'resume' : 'pause')}
-        variant='outlined'
-      >
-        {translate(
-          isPaused ? 'blindtest.audio.resume' : 'blindtest.audio.pause'
+      {/* A clip that ran out has nothing left to pause: only a replay. */}
+      <LeavesInPlace value={hasEnded ? null : isPaused}>
+        {(isShownPaused) => (
+          <Button
+            icon={isShownPaused ? <PlayIcon /> : <PauseIcon />}
+            isDisabled={!isLive}
+            onPress={() => steer(isShownPaused ? 'resume' : 'pause')}
+            variant='outlined'
+          >
+            {translate(
+              isShownPaused ? 'blindtest.audio.resume' : 'blindtest.audio.pause'
+            )}
+          </Button>
         )}
-      </Button>
+      </LeavesInPlace>
       <Button
         icon={<ReplayIcon />}
         isDisabled={!isLive}

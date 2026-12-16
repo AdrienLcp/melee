@@ -204,6 +204,12 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **A clip that ran out under the reveal offers a replay alone**:
+  the screen playing the blind test's clip tells the room when it has played
+  out, and the console's _Pause_ fades away, leaving _Depuis le début_ — a
+  pause over a clip already silent did nothing, and the _Reprendre_ after it
+  started the track over from the top.
+
 - `[Game]` **Nuancier shows the colour being built, and points at both
   controls**: on a phone held upright the chip beside _Envoyer_ takes the
   height the square leaves, up to three and a half presses tall, and the

@@ -190,7 +190,7 @@ export const blindtestContent = ({
     ),
     correctChoiceIndex: drawn?.correctIndex ?? null,
     kind: 'blindtest',
-    playback: { isPaused: false, restarts: 0 },
+    playback: { hasEnded: false, isPaused: false, restarts: 0 },
     track
   }
 }
@@ -568,9 +568,14 @@ export const controlClip = ({
 
   const { playback } = round.content
 
+  // A press sent as the clip ran out steers nothing: only a replay moves it.
+  if (playback.hasEnded && action !== 'restart') {
+    return Result.success()
+  }
+
   round.content.playback =
     action === 'restart'
-      ? { isPaused: false, restarts: playback.restarts + 1 }
+      ? { hasEnded: false, isPaused: false, restarts: playback.restarts + 1 }
       : { ...playback, isPaused: action === 'pause' }
   // Replaying the clip holds the table on it: the next round waits for the
   // host's press. A pause only quiets the room, so the table's ready still counts.
@@ -580,6 +585,40 @@ export const controlClip = ({
   touch(room, now)
 
   return Result.success()
+}
+
+/**
+ * The speaker heard the revealed clip out. Whether it changed anything, so a
+ * repeat or a report from a round already gone publishes nothing.
+ */
+export const markClipEnded = ({
+  now,
+  room,
+  roundId
+}: {
+  now: number
+  room: Room
+  roundId: RoundId
+}): boolean => {
+  const round = room.round
+
+  if (
+    round?.id !== roundId ||
+    round.content.kind !== 'blindtest' ||
+    !round.revealed ||
+    round.content.playback.hasEnded
+  ) {
+    return false
+  }
+
+  round.content.playback = {
+    ...round.content.playback,
+    hasEnded: true,
+    isPaused: false
+  }
+  touch(room, now)
+
+  return true
 }
 
 export type AnswerRejection = Extract<

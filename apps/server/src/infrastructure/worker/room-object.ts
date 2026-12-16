@@ -17,7 +17,7 @@ import { newRoom, type TableMarks } from '@/domain/room/new-room'
 import type { Room } from '@/domain/room/room'
 import { noticeUnseenHostExit } from '@/domain/room/room-service'
 import {
-  withClipSpan,
+  withClipFields,
   withDealtIds,
   withHoldFields,
   withHoldRecord,
@@ -275,7 +275,7 @@ export class RoomObject extends DurableObject<Env> {
             ? null
             : withLocalizedFiveClues(
                 withLocalizedQuiz(
-                  withClipSpan(
+                  withClipFields(
                     withHoldRecord(
                       withHoldFields(
                         withReviewFlags(withStakes(withDealtIds(stored.round)))

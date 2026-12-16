@@ -75,15 +75,25 @@ export const withStakes = <T extends object>(
 
 type BlindtestContent = Extract<Round['content'], { kind: 'blindtest' }>
 
-/** A round's content as storage may hand it back: a blind test's without its span. */
-type StoredContent = Round['content'] | Omit<BlindtestContent, 'clip'>
+type StoredPlayback = Omit<BlindtestContent['playback'], 'hasEnded'> &
+  Partial<Pick<BlindtestContent['playback'], 'hasEnded'>>
+
+/**
+ * A round's content as storage may hand it back: a blind test's without its
+ * span, or with a playback from before the speaker said a clip ran out.
+ */
+type StoredContent =
+  | Exclude<Round['content'], BlindtestContent>
+  | (Omit<BlindtestContent, 'clip' | 'playback'> &
+      Partial<Pick<BlindtestContent, 'clip'>> & { playback: StoredPlayback })
 
 /**
  * A blind test round stored before a flash existed, which played its whole
- * clip from the top: without its span the view put `undefined` where the
- * schema wants one, and the room lost its snapshot on every screen.
+ * clip from the top, or before a clip could end under its reveal, which none
+ * had: a field missing put `undefined` where the schema wants one, and the
+ * room lost its snapshot on every screen.
  */
-export const withClipSpan = <T extends { content: StoredContent }>(
+export const withClipFields = <T extends { content: StoredContent }>(
   round: T
 ): Omit<T, 'content'> & Pick<Round, 'content'> => {
   const { content } = round
@@ -96,7 +106,11 @@ export const withClipSpan = <T extends { content: StoredContent }>(
     ...round,
     content: {
       ...content,
-      clip: 'clip' in content ? content.clip : clipSpanFor(null)
+      clip: content.clip ?? clipSpanFor(null),
+      playback: {
+        ...content.playback,
+        hasEnded: content.playback.hasEnded ?? false
+      }
     }
   }
 }

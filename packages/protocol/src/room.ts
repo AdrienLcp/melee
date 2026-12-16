@@ -1307,6 +1307,11 @@ const baseRoomViewSchema = z.object({
  * seeing it move plays the clip again from the top.
  */
 export const clipPlaybackSchema = z.object({
+  /**
+   * The speaker played the clip to its end under the reveal: there is nothing
+   * left to pause or resume, only to replay. Cleared by a replay.
+   */
+  hasEnded: z.boolean(),
   isPaused: z.boolean(),
   restarts: z.number().int().nonnegative()
 })

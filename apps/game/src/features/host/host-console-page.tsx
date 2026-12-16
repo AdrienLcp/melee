@@ -251,6 +251,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   const isDesk = useMediaQuery(DESK_SCREEN_QUERY)
   const { canPlay, fault, refusal, unlock } = useRoundAudio({
     clock,
+    onClipEnded: (roundId) => send({ roundId, type: 'speaker.clipEnded' }),
     view: isSpeaker ? view : null,
     volume: playedVolume
   })

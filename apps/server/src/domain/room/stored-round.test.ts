@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test'
 
 import {
-  withClipSpan,
+  withClipFields,
   withHoldFields,
   withHoldRecord,
   withLocalizedFiveClues,
@@ -87,18 +87,23 @@ describe('a blind test round stored before a flash existed', () => {
   }
 
   it('[stored] plays its whole clip from the top', () => {
-    expect(withClipSpan(stored).content).toEqual({
+    expect(withClipFields(stored).content).toEqual({
       ...stored.content,
-      clip: { startMs: 0, windowMs: null }
+      clip: { startMs: 0, windowMs: null },
+      playback: { hasEnded: false, isPaused: false, restarts: 0 }
     })
   })
 
-  it('[stored] keeps the span a current round carries', () => {
+  it('[stored] keeps the span and the ended clip a current round carries', () => {
     const current = {
-      content: { ...stored.content, clip: { startMs: 10_000, windowMs: 1_000 } }
+      content: {
+        ...stored.content,
+        clip: { startMs: 10_000, windowMs: 1_000 },
+        playback: { hasEnded: true, isPaused: false, restarts: 1 }
+      }
     }
 
-    expect(withClipSpan(current)).toEqual(current)
+    expect(withClipFields(current)).toEqual(current)
   })
 })
 

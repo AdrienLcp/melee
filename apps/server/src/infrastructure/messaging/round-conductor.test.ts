@@ -101,7 +101,7 @@ const revealedBlindtest = (): Room => {
       clip: { startMs: 0, windowMs: null },
       correctChoiceIndex: null,
       kind: 'blindtest',
-      playback: { isPaused: false, restarts: 0 },
+      playback: { hasEnded: false, isPaused: false, restarts: 0 },
       track: FIRST_TRACK
     },
     id: 'round-1',
