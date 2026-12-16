@@ -108,7 +108,8 @@ export const ComposedCard: React.FC<ComposedCardProps> = ({
   const leave = async () => {
     setIsLeaving(true)
     await new Promise(requestAnimationFrame)
-    const row = head.current?.parentElement
+    // The head's parent is react-aria's gridcell; the motion is on the row.
+    const row = head.current?.closest('.composed-card')
     // Settled, not resolved: the arrival a leave replaces is cancelled.
     await Promise.allSettled(
       (row?.getAnimations() ?? []).map((motion) => motion.finished)

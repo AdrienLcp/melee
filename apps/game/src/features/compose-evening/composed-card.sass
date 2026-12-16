@@ -19,9 +19,19 @@
     overflow: hidden
     position: relative
 
+    // Slid out, then its room and the gap after it close under the cards below.
     &[data-leaving]
-      animation: composed-card-out var(--transition-base, 0s) var(--ease-in) forwards
+      --row-gap-closed: calc(-1 * var(--space-s))
+
+      animation: composed-card-out var(--transition-base, 0s) var(--ease-in) forwards, row-closes var(--transition-base, 0s) var(--ease-out) calc(var(--transition-base, 0s) * 0.6) both
+      interpolate-size: allow-keywords
       pointer-events: none
+
+      // The last card has no gap after it: it hands back the one before.
+      &:last-child:not(:first-child)
+        --row-gap-closed: 0rem
+
+        animation: composed-card-out var(--transition-base, 0s) var(--ease-in) forwards, row-closes var(--transition-base, 0s) var(--ease-out) calc(var(--transition-base, 0s) * 0.6) both, composed-card-gap-closes var(--transition-base, 0s) var(--ease-out) calc(var(--transition-base, 0s) * 0.6) both
     transition: box-shadow var(--transition-base, 0s) var(--ease-out), scale var(--transition-base, 0s) var(--ease-out), translate var(--transition-fast, 0s) var(--ease-out)
     // A dragged card follows the pointer and the ones it passes step aside
     // (`use-pointer-reorder`), which shows where it lands.
@@ -188,4 +198,9 @@
   @keyframes composed-card-out
     to
       opacity: 0
+      scale: 0.96
       translate: 100% 0
+
+  @keyframes composed-card-gap-closes
+    to
+      margin-block-start: calc(-1 * var(--space-s))

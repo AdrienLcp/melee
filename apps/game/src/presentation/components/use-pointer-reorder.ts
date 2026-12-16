@@ -17,6 +17,10 @@ const LIFTED_ATTRIBUTE = 'data-lifted'
  * to come back: past it, the move was refused and the rows step home.
  */
 const HELD_DROP_MS = 2000
+/** How near the scroller's visible edge, in px, a dragged row starts scrolling it. */
+const SCROLL_EDGE_PX = 64
+/** The most a frame scrolls by, in px, reached with the pointer at the edge itself. */
+const SCROLL_MOST_PX = 14
 
 type PointerReorderOptions = {
   /** Matches the grip inside a row that a pointer picks the row up by. */
@@ -36,12 +40,52 @@ type PointerReorderOptions = {
 
 type Drag = {
   from: number
+  frame: number
   pitch: number
   pointerId: number
+  pointerY: number
   rows: HTMLElement[]
+  scroller: Element
+  startScroll: number
   startY: number
   middles: number[]
   to: number
+}
+
+const scrollerOf = (element: HTMLElement): Element => {
+  for (
+    let each = element.parentElement;
+    each !== null;
+    each = each.parentElement
+  ) {
+    const { overflowY } = getComputedStyle(each)
+
+    if (
+      (overflowY === 'auto' || overflowY === 'scroll') &&
+      each.scrollHeight > each.clientHeight
+    ) {
+      return each
+    }
+  }
+
+  return element.ownerDocument.scrollingElement ?? element.ownerDocument.documentElement
+}
+
+/** The px a frame scrolls by for a pointer at `y`: negative up, 0 away from both edges. */
+const edgeScrollAt = ({ scroller, y }: { scroller: Element; y: number }): number => {
+  const { documentElement } = scroller.ownerDocument
+  const rect =
+    scroller === scroller.ownerDocument.scrollingElement
+      ? { bottom: documentElement.clientHeight, top: 0 }
+      : scroller.getBoundingClientRect()
+  const top = Math.max(rect.top, 0)
+  const bottom = Math.min(rect.bottom, documentElement.clientHeight)
+  const depth = (into: number): number =>
+    Math.min(1, Math.max(0, (SCROLL_EDGE_PX - into) / SCROLL_EDGE_PX))
+
+  return Math.round(
+    SCROLL_MOST_PX * (depth(bottom - y) - depth(y - top))
+  )
 }
 
 const settle = (rows: readonly HTMLElement[]): void => {
@@ -152,15 +196,37 @@ export const usePointerReorder = ({
       event.preventDefault()
       handle.setPointerCapture(event.pointerId)
       row.setAttribute(LIFTED_ATTRIBUTE, '')
+      const scroller = scrollerOf(element)
       drag = {
+        frame: requestAnimationFrame(scrollAtTheEdge),
         from,
         middles: rects.map((rect) => rect.top + rect.height / 2),
         pitch: next === undefined ? own.height : Math.abs(next.top - own.top),
         pointerId: event.pointerId,
+        pointerY: event.clientY,
         rows,
+        scroller,
+        startScroll: scroller.scrollTop,
         startY: event.clientY,
         to: from
       }
+    }
+
+    // Held near the top or the foot of what scrolls the list, the row carries
+    // it along, so a row can be taken past what the screen shows.
+    const scrollAtTheEdge = (): void => {
+      if (drag === null) {
+        return
+      }
+
+      const by = edgeScrollAt({ scroller: drag.scroller, y: drag.pointerY })
+
+      if (by !== 0) {
+        drag.scroller.scrollTop += by
+        place()
+      }
+
+      drag.frame = requestAnimationFrame(scrollAtTheEdge)
     }
 
     const onPointerMove = (event: PointerEvent): void => {
@@ -168,8 +234,17 @@ export const usePointerReorder = ({
         return
       }
 
-      const { from, middles, pitch, rows, startY } = drag
-      const offset = event.clientY - startY
+      drag.pointerY = event.clientY
+      place()
+    }
+
+    const place = (): void => {
+      if (drag === null) {
+        return
+      }
+
+      const { from, middles, pitch, pointerY, rows, scroller, startScroll, startY } = drag
+      const offset = pointerY - startY + scroller.scrollTop - startScroll
       const middle = (middles[from] ?? 0) + offset
       const to = middles.filter(
         (each, at) => at !== from && each < middle
@@ -195,9 +270,10 @@ export const usePointerReorder = ({
         return
       }
 
-      const { from, rows, to } = drag
+      const { frame, from, rows, to } = drag
       const key = rows[from]?.dataset.key
 
+      cancelAnimationFrame(frame)
       drag = null
 
       if (event.type !== 'pointerup' || key === undefined || to === from) {
@@ -237,6 +313,7 @@ export const usePointerReorder = ({
       ownerDocument.removeEventListener('pointerup', onPointerEnd)
       ownerDocument.removeEventListener('pointercancel', onPointerEnd)
       if (drag !== null) {
+        cancelAnimationFrame(drag.frame)
         settle(drag.rows)
       }
     }
