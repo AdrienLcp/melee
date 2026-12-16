@@ -238,10 +238,14 @@ are the two board grounds: if `--board` changes, they change.
 
 Two defaults the browser applies to a _document_ and this is not one:
 
-- **`user-select: none` and `-webkit-touch-callout: none` on `body`.** A press
+- **`user-select: none` and `-webkit-touch-callout: none` on the screens a
+  round is pressed on** — `.player-page` and `.host-console-page`. A press
   that lands on a control the browser will not act on — a buzzer disabled
   because you already buzzed — falls through to a text selection, and Android
-  answers it with a "search for SALON" sheet over the game. What is genuinely
+  answers it with a "search for SALON" sheet over the game. Every other page,
+  the wall included (nothing is pressed on it), keeps text selectable: on
+  `body` it stopped a host copying a line from the legal page or the
+  composer (Adrien, 2026-12-16). On those two screens, what is genuinely
   worth lifting off a screen opts back in with `user-select: text` where it is
   styled: `.room-code`, `.join-url`, `.join-reminder .code`, the player
   header's own `.room`, and every input. The list grows with every surface that

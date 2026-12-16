@@ -114,6 +114,11 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Text can be selected again away from the game**: only the
+  player's screen and the host's console refuse a selection, against the
+  search sheet Android opens over a press that misses; the front door, the
+  composer, the legal page and the wall keep it.
+
 - `[Game]` **Tick every subject or none in one press**: the quiz's subjects
   and the blind test's genres and decades carry _Tout cocher_ and _Tout
   décocher_ under their strip, as the shelf does — keeping two subjects of

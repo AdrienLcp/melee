@@ -14,14 +14,18 @@
     // A media query in `rem` still reads the browser's own size.
     font-size: var(--root-size)
 
-  body
-    // A party game is an app, not a document. A press that landed on a control
-    // Android would not act on — a buzzer disabled because you already buzzed —
-    // fell through to a text selection, and Chrome answered it with a "search
-    // for SALON" sheet over the game. The two strings worth lifting off a
-    // screen opt back in where they are styled.
+  // A press that landed on a control Android would not act on — a buzzer
+  // disabled because you already buzzed — fell through to a text selection,
+  // and Chrome answered it with a "search for SALON" sheet over the game. The
+  // screens a round is pressed on refuse selection; every other page, the
+  // wall included since nothing is pressed on it, keeps it. What is worth
+  // lifting off a room screen opts back in where it is styled.
+  .player-page,
+  .host-console-page
     -webkit-touch-callout: none
     user-select: none
+
+  body
     // The grey flash follows the element's box and ignores its radius, so on
     // the one round object in the product it drew a rectangle. Every control
     // already answers a press through react-aria's `[data-pressed]`, in its own
