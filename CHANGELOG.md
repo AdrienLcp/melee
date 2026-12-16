@@ -213,6 +213,11 @@ one part.
 
 ### Fixes
 
+- `[Server]` **The assistant's door explains the latest settings**:
+  `describe_games` now says what the blind test's `crossesGenres` does, and
+  what Mot mystère's `wordLengths` and `language` and Mot le plus long's
+  `language` mean.
+
 - `[Game]` **A game removed from the composer leaves smoothly**: its card
   slides out and its room closes under the cards below, where it used to
   vanish at once and drop the list a card's height. The plus of _Ajouter un
