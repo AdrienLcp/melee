@@ -63,7 +63,8 @@ $-own-chip-trim: 7.5rem
 
     animation: page-enter var(--transition-slow, 0s) var(--ease-out)
     background: var(--track-a)
-    border: none
+    border: var(--stroke-bold) solid var(--ink)
+    box-shadow: 3px 3px 0 0 var(--chipboard)
     padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-s)
     position: relative
     z-index: 1
@@ -148,8 +149,7 @@ $-own-chip-trim: 7.5rem
 
   .socket
     animation: swap-in var(--transition-slow, 0s) var(--ease-out), socket-gives-seat-height var(--transition-slow, 0s) var(--ease-in)
-    background: var(--socket)
-    box-shadow: var(--shadow-recess)
+    border: var(--stroke-thin) dashed var(--socket-line)
     display: grid
     place-items: center
 

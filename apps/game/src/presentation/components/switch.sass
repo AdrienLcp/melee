@@ -28,14 +28,13 @@
       &[data-selected]
         color: var(--ink)
 
+      // On, the track takes the leaf ink and the thumb slides to its end.
       &[data-selected]
         .track
-          background: var(--ink)
-          border-color: var(--ink)
+          background: var(--tile-4)
 
         .thumb
-          background: var(--field)
-          transform: translateX(calc(var(--switch-track-width) - 2 * (var(--stroke-thin) + var(--switch-inset)) - var(--switch-thumb)))
+          transform: translateX(calc(var(--switch-track-width) - 2 * (var(--stroke-bold) + var(--switch-inset)) - var(--switch-thumb)))
 
       // The ring goes on the track rather than the label, because the track is
       // what the eye reads as the control.
@@ -45,20 +44,24 @@
         cursor: not-allowed
 
     .track
-      border: var(--stroke-thin) solid var(--ink-muted)
-      border-radius: var(--radius-full)
+      background: var(--track-a)
+      border: var(--stroke-bold) solid var(--ink)
+      border-radius: var(--radius-xs)
+      align-items: center
+      box-shadow: 3px 3px 0 0 var(--chipboard)
       display: inline-flex
       // A label wrapping onto two lines would squeeze it, and the thumb's
       // travel is computed from the full width.
       flex-shrink: 0
-      height: 1.75rem
+      height: 2rem
       padding: var(--switch-inset)
       transition: background var(--transition-fast, 0s), border-color var(--transition-fast, 0s)
       width: var(--switch-track-width)
 
     .thumb
-      background: var(--ink-muted)
-      border-radius: var(--radius-full)
+      background: var(--card)
+      border: var(--stroke-bold) solid var(--card-ink)
+      border-radius: var(--radius-xs)
       height: var(--switch-thumb)
       transition: transform var(--transition-fast, 0s) var(--ease-out), background var(--transition-fast, 0s)
       width: var(--switch-thumb)

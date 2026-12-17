@@ -13,18 +13,10 @@
   // Inherited already resolved to the root's board colours, like the rules.
   @include scrollbar.bar(var(--rule-strong))
 
-/// The lid of a game box: a printed card with a keyline a margin in from its
-/// edge, the way a box top frames its title. The front doors are drawn on it.
+/// The lid of a game box: a printed card, inked round its edge. The front
+/// doors are drawn on it.
 @mixin box-lid
   @include piece.card(var(--radius-l))
   @include paper
 
   position: relative
-
-  &::before
-    border: var(--stroke-thin) solid var(--card-rule)
-    border-radius: calc(var(--radius-l) - var(--space-xs))
-    content: ''
-    inset: var(--space-s)
-    pointer-events: none
-    position: absolute

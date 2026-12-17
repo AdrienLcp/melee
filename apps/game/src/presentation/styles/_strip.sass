@@ -49,7 +49,7 @@
 /// The chosen stamp: a piece lifted out of the tray in the room's colour.
 @mixin -lifted-piece
   background: var(--primary)
-  box-shadow: 2px 2px 0 0 var(--primary-edge), var(--shadow-piece)
+  box-shadow: inset 0 0 0 var(--stroke-thin) var(--ink), 2px 2px 0 0 var(--primary-edge), var(--shadow-piece)
 
 /// A stamp ticked among several: inked in the room's colour where it lies, and
 /// never lifted — twelve lifted pieces read as a wall, and as *the* answer.
@@ -115,9 +115,10 @@
   // the same space between its rows as between its stamps, and the stamp's
   // radius is the tray's less that padding, so the two curves stay concentric.
   .segments
-    background: color-mix(in oklab, var(--ink) 7%, var(--field))
-    border: var(--hairline)
+    background: var(--track-a)
+    border: var(--stroke-bold) solid var(--ink)
     border-radius: var(--radius-m)
+    box-shadow: 3px 3px 0 0 var(--chipboard)
     display: flex
     flex: none
     flex-wrap: wrap
