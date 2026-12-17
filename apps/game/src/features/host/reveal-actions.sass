@@ -26,9 +26,16 @@
       // press's label has to break.
       &:has(> .console-ready[data-open])
         > .console-ready .toggle-button
-          padding-inline: var(--space-m)
+          padding-inline: calc(var(--space-xs) - var(--stroke-bold))
+
+        // A phone lying down leaves the pair half that: the label takes the
+        // press's own width, or `suivante` is cut at its edge.
+        > .next-round-press
+          container-type: inline-size
+          padding-inline: calc(var(--space-xs) - var(--stroke-bold))
 
         > .next-round-press > .control-label
-          padding-inline: var(--space-s)
+          font-size: min(1em, 19cqi)
+          padding-inline: 0
           text-wrap: balance
           white-space: normal

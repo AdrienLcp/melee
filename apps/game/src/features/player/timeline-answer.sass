@@ -37,7 +37,7 @@
     // year slots only the reveal fills are left out, and the cards are set
     // as tight as they were while being ordered.
     > .timeline-strip .timeline-card:not([data-dated])
-      --timeline-card-padding: var(--space-2xs) var(--space-xs)
+      --timeline-card-padding: calc(var(--space-2xs) - var(--stroke-bold)) calc(var(--space-xs) - var(--stroke-bold))
       --timeline-label-size: clamp(var(--text-xs), calc(var(--stage-unit) * 2.4), 1.25rem)
 
       grid-template-columns: minmax(0, 1fr)

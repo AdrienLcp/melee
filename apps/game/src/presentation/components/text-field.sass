@@ -35,7 +35,7 @@
       caret-color: var(--card-ink)
       color: var(--card-ink)
       min-height: var(--control-height)
-      padding: 0 var(--space-s)
+      padding: 0 calc(var(--space-s) - var(--stroke-bold))
       transition: box-shadow var(--transition-fast, 0s) var(--ease-out), border-color var(--transition-fast, 0s) var(--ease-out)
       width: 100%
 
@@ -52,7 +52,7 @@
     // Grows with its line; `rows` is the floor where `field-sizing` is unknown.
     .react-aria-TextArea
       field-sizing: content
-      padding-block: var(--space-xs)
+      padding-block: calc(var(--space-xs) - var(--stroke-bold))
       resize: none
 
     &[data-invalid] .react-aria-Input,

@@ -4883,6 +4883,40 @@ const measureAnswering = ({
     return `${nameOf(press)} "${label}" ${Math.round(box.width)}×${Math.round(box.height)}`
   }
 
+  // A board's thumb reach is a `::before` past its drawing by design: it
+  // paints nothing, so a card holding one is measured without it.
+  const reachless = document.createElement('style')
+
+  reachless.textContent = '.matchstick-board::before { inset: 0 }'
+  document.head.append(reachless)
+
+  const spilledCards = shown
+    .filter((element) => {
+      const style = getComputedStyle(element)
+      const isPainted =
+        style.backgroundImage !== 'none' ||
+        style.backgroundColor !== 'rgba(0, 0, 0, 0)'
+      const slack = Math.max(4, 0.25 * Number.parseFloat(style.fontSize))
+
+      // The lit light's hit area is a `::before` over the half of each gap
+      // around it: it reaches past the cell by design and paints nothing.
+      return (
+        isPainted &&
+        !element.matches('.lights-cell') &&
+        !isScrolling(element) &&
+        element.getBoundingClientRect().height < innerHeight &&
+        (element.textContent ?? '').trim() !== '' &&
+        (element.scrollHeight > element.clientHeight + slack ||
+          element.scrollWidth > element.clientWidth + slack)
+      )
+    })
+    .map(
+      (element) =>
+        `${nameOf(element)} "${textOf(element)}" ${element.scrollWidth}/${element.clientWidth}×${element.scrollHeight}/${element.clientHeight}`
+    )
+
+  reachless.remove()
+
   return {
     belowTheFloor: [
       ...new Set(
@@ -4976,30 +5010,7 @@ const measureAnswering = ({
         (element) =>
           `${nameOf(element)} ${element.scrollWidth - element.clientWidth}×${element.scrollHeight - element.clientHeight}px`
       ),
-    spilledCards: shown
-      .filter((element) => {
-        const style = getComputedStyle(element)
-        const isPainted =
-          style.backgroundImage !== 'none' ||
-          style.backgroundColor !== 'rgba(0, 0, 0, 0)'
-        const slack = Math.max(4, 0.25 * Number.parseFloat(style.fontSize))
-
-        // The lit light's hit area is a `::before` over the half of each gap
-        // around it: it reaches past the cell by design and paints nothing.
-        return (
-          isPainted &&
-          !element.matches('.lights-cell') &&
-          !isScrolling(element) &&
-          element.getBoundingClientRect().height < innerHeight &&
-          (element.textContent ?? '').trim() !== '' &&
-          (element.scrollHeight > element.clientHeight + slack ||
-            element.scrollWidth > element.clientWidth + slack)
-        )
-      })
-      .map(
-        (element) =>
-          `${nameOf(element)} "${textOf(element)}" ${element.scrollWidth}/${element.clientWidth}×${element.scrollHeight}/${element.clientHeight}`
-      ),
+    spilledCards,
     spills: texts
       .filter((element) => {
         const style = getComputedStyle(element)

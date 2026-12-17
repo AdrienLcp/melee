@@ -4,8 +4,9 @@
 @use './typography'
 
 /// The box a control is *cut* as: the height a press aims at and the padding
-/// that holds the label off its edge. A mixin the two pieces opt into rather
-/// than a rule the root applies, because `underlined` has no box at all.
+/// that holds the label off its edge, the piece's contour paid out of it. A
+/// mixin the two pieces opt into rather than a rule the root applies, because
+/// `underlined` has no box at all.
 @mixin box
   // The height is the `min-height`, never the line, so trimming the label
   // moves nothing but its centre. A browser without `text-box` drops the
@@ -16,17 +17,17 @@
   &.small
     border-radius: var(--radius-s)
     min-height: 2.5rem
-    padding: 0 var(--space-s)
+    padding: 0 calc(var(--space-s) - var(--stroke-bold))
 
   &.medium
     border-radius: var(--radius-m)
     min-height: var(--control-height)
-    padding: 0 var(--space-m)
+    padding: 0 calc(var(--space-m) - var(--stroke-bold))
 
   &.large
     border-radius: var(--radius-m)
     min-height: 4.5rem
-    padding: 0 var(--space-l)
+    padding: 0 calc(var(--space-l) - var(--stroke-bold))
 
 /// What a control changes between two of its states — a variant traded, a
 /// piece sunk into its socket as it is disabled — on `--transition-base`, so a

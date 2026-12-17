@@ -275,7 +275,7 @@
 
       > .timeline-strip
         --timeline-label-size: clamp(var(--text-m), 3.4cqmin, 2.25rem)
-        --timeline-card-padding: clamp(var(--space-s), 2.4cqmin, var(--space-l))
+        --timeline-card-padding: calc(clamp(var(--space-s), 2.4cqmin, var(--space-l)) - var(--stroke-bold))
         --timeline-year-size: clamp(var(--text-l), 5cqmin, 3.5rem)
 
         margin-block: auto

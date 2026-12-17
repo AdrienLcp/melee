@@ -274,7 +274,7 @@
       flex-wrap: wrap
       gap: var(--space-2xs) var(--space-s)
       justify-content: space-between
-      padding: var(--space-s) var(--space-m)
+      padding: calc(var(--space-s) - var(--stroke-bold)) calc(var(--space-m) - var(--stroke-bold))
 
       &.right
         background: var(--good-soft)
@@ -366,7 +366,7 @@
         line-clamp: 2
 
       .said
-        padding: var(--space-xs) var(--space-s)
+        padding: calc(var(--space-xs) - var(--stroke-bold)) calc(var(--space-s) - var(--stroke-bold))
 
       .answer
         @include typography.title

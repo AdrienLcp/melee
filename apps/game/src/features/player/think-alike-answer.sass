@@ -29,7 +29,7 @@
 
       display: grid
       gap: var(--space-xs)
-      padding: var(--space-s) var(--space-m) var(--space-m)
+      padding: calc(var(--space-s) - var(--stroke-bold)) calc(var(--space-m) - var(--stroke-bold)) calc(var(--space-m) - var(--stroke-bold))
 
     .card-head
       align-items: center
@@ -61,7 +61,7 @@
         hyphens: auto
         // Padded up to the control's height rather than floored at it: the
         // floor's extra room fell under the word and lifted it off centre.
-        padding: max(var(--space-xs), (var(--control-height) - var(--answer-size) * 1.1) / 2) var(--space-s)
+        padding: calc(max(var(--space-xs), (var(--control-height) - var(--answer-size) * 1.1) / 2) - var(--stroke-bold)) calc(var(--space-s) - var(--stroke-bold))
         transition: box-shadow var(--transition-fast, 0s) var(--ease-out)
         user-select: text
 

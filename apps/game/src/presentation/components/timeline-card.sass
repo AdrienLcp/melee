@@ -11,7 +11,7 @@
     display: grid
     gap: var(--space-xs)
     min-width: 0
-    padding: var(--timeline-card-padding, var(--space-s) var(--space-m))
+    padding: var(--timeline-card-padding, calc(var(--space-s) - var(--stroke-bold)) calc(var(--space-m) - var(--stroke-bold)))
 
     .year
       @include typography.score

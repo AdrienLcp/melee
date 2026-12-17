@@ -430,7 +430,7 @@
     // The dates read from across the room, the line taking the whole width.
     &[data-game='timeline'] .head
       .timeline-strip
-        --timeline-card-padding: var(--space-s) clamp(var(--space-xs), calc(var(--stage-unit) * 1.4), var(--space-m))
+        --timeline-card-padding: calc(var(--space-s) - var(--stroke-bold)) calc(clamp(var(--space-xs), calc(var(--stage-unit) * 1.4), var(--space-m)) - var(--stroke-bold))
         --timeline-label-size: clamp(var(--text-xs), calc(var(--stage-unit) * 2.1), 1.5rem)
         --timeline-year-size: clamp(var(--text-xl), calc(var(--stage-unit) * 5.4), 4.5rem)
 
@@ -629,7 +629,7 @@
             gap: var(--space-2xs)
 
           .timeline-card
-            --timeline-card-padding: var(--space-2xs) var(--space-s)
+            --timeline-card-padding: calc(var(--space-2xs) - var(--stroke-bold)) calc(var(--space-s) - var(--stroke-bold))
             --timeline-year-size: clamp(var(--text-s), 5.6cqh, var(--text-l))
 
       // Under a television browser's address bar the five cards are already

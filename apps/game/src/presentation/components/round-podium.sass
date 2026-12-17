@@ -30,7 +30,7 @@
         font-size: clamp(var(--text-s), calc(var(--stage-unit) * 3), 1.75rem)
         gap: 0.5em
         min-width: 0
-        padding: 0.22em 0.6em
+        padding: calc(0.22em - var(--stroke-bold)) calc(0.6em - var(--stroke-bold))
 
         &:first-child
           font-size: clamp(var(--text-m), calc(var(--stage-unit) * 4.2), 2.5rem)

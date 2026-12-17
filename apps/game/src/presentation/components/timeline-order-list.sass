@@ -61,7 +61,7 @@
     // cards and the send press share a 568 px screen that may not scroll, so
     // a card is padded and set tighter than one standing alone.
     .timeline-card
-      --timeline-card-padding: var(--space-2xs) var(--space-xs)
+      --timeline-card-padding: calc(var(--space-2xs) - var(--stroke-bold)) calc(var(--space-xs) - var(--stroke-bold))
       --timeline-label-size: clamp(var(--text-xs), calc(var(--stage-unit) * 2.4), 1.25rem)
 
       align-content: center
