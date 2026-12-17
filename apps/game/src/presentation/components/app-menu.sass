@@ -176,20 +176,22 @@
       --trigger-ink: var(--on-spine)
 
       background: var(--spine-reflex)
-      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard-dark)
       transition-delay: 0s, 0s, calc(var(--transition-slow, 0s) * 1.5), calc(var(--transition-slow, 0s) * 1.5)
 
     .trigger,
     .panel-door
-      @include typography.label
+      @include typography.stamp
 
-      --edge: 0.125rem
+      // Stamped like every press, at the label's size the corner was measured at.
+      --edge: 0.25rem
+
+      font-size: clamp(var(--text-xs), calc(var(--stage-unit) * 1.7), 1rem)
       --on-control: var(--trigger-ink)
       --trigger-ink: var(--board-ink)
 
       align-items: center
       background: var(--track-a)
-      border: 0
+      border: var(--stroke-bold) solid var(--ink)
       border-radius: var(--radius-m)
       box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard)
       color: var(--trigger-ink)
@@ -204,7 +206,12 @@
       &[data-pressed],
       &[aria-expanded='true']
         box-shadow: 0 0 0 0 var(--chipboard)
-        transform: translateY(var(--edge))
+        transform: translate(var(--edge), var(--edge))
+
+      @media (hover: hover) and (pointer: fine)
+        &[data-hovered]:not([data-pressed], [aria-expanded='true'])
+          box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard)
+          transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
 
       // Held down for as long as what it opened is open: the press stays
       // where it stands and says where the leaflet or the panel came from.

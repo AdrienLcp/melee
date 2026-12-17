@@ -3,7 +3,8 @@
 @use './scrollbar'
 
 /// The rulebook leaflet a popover opens: the board's own ground, so every
-/// control inside keeps its tokens, on a piece with the box's edge. The piece
+/// control inside keeps its tokens, inked round like a piece and casting the
+/// hard shadow of one lifted off the table. The piece
 /// clips to its rounded corners and never scrolls itself: its dialog does,
 /// inside it, so a scrollbar never paints a square corner over the round one.
 /// The `max-height` React Aria writes inline on a popover stops the piece at
@@ -13,8 +14,9 @@
   --ground: var(--field)
 
   background: var(--field)
+  border: var(--stroke-bold) solid var(--ink)
   border-radius: var(--radius-l)
-  box-shadow: 0 0 0 1px var(--rule), 4px 4px 0 0 var(--chipboard), var(--shadow-overlay)
+  box-shadow: 0.375rem 0.375rem 0 0 var(--chipboard), var(--shadow-overlay)
   display: flex
   flex-direction: column
   overflow: clip
@@ -71,9 +73,11 @@
 /// dialog's padding rather than its width, so the dialog, and its scrollbar,
 /// still run edge to edge.
 @mixin sheet
+  border-block-end: 0
   border-end-end-radius: 0
   border-end-start-radius: 0
-  box-shadow: 0 0 0 1px var(--rule), var(--shadow-sheet)
+  border-inline: 0
+  box-shadow: var(--shadow-sheet)
 
   > .react-aria-Dialog
     // The board track widens the gutters on `:root` to keep the page clear of

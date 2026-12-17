@@ -23,9 +23,9 @@
 
     align-items: center
     background: var(--card)
-    border: 0
+    border: var(--stroke-bold) solid var(--card-ink)
     border-radius: var(--radius-m)
-    box-shadow: var(--shadow-field), inset 0 0 0 var(--stroke-thin) var(--rule-strong)
+    box-shadow: var(--shadow-field), 0 0 0 0 var(--chipboard)
     color: var(--card-ink)
     cursor: pointer
     display: flex
@@ -34,6 +34,7 @@
     min-block-size: var(--control-height)
     padding-inline: var(--space-s)
     text-align: start
+    transition: box-shadow var(--transition-fast, 0s) var(--ease-out)
     width: 100%
 
     > svg
@@ -41,7 +42,7 @@
       transition: rotate var(--transition-fast, 0s) var(--ease-out)
 
     &[aria-expanded='true']
-      box-shadow: var(--shadow-field), inset 0 0 0 var(--stroke-bold) var(--card-ink)
+      box-shadow: var(--shadow-field), 4px 4px 0 0 var(--chipboard)
 
       > svg
         rotate: 180deg
@@ -89,3 +90,7 @@
     &[data-selected]
       background: var(--card-ticked)
       color: var(--card-ticked-ink)
+
+    // Ruled from the one above, the way a listbox's rows are printed.
+    & + &
+      box-shadow: 0 calc(-1 * var(--stroke-thin)) 0 0 var(--rule)

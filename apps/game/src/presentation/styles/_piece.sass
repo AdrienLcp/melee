@@ -52,7 +52,7 @@
 /// clock's groove — prints correctly on paper and keeps its lightness when the
 /// lights go down. `--rule`, `--rule-strong` and `--hairline` are declared
 /// again because a custom property is resolved where it is declared, and the
-/// root's mix was of the board.
+/// root's mix was of the board, and so is `--primary-edge`.
 @mixin paper-inks
   --board-ink: var(--card-ink)
   --board-muted: var(--card-muted)
@@ -64,6 +64,8 @@
   --hairline: var(--stroke-thin) solid var(--rule)
   --ink: var(--card-ink)
   --ink-muted: var(--card-muted)
+  // A filled press's shadow, which the root resolved in the board's ink.
+  --primary-edge: var(--card-ink)
   --rule: color-mix(in oklab, var(--card-ink) 22%, var(--card))
   --rule-strong: color-mix(in oklab, var(--card-ink) 60%, var(--card))
   --socket: var(--card-socket)

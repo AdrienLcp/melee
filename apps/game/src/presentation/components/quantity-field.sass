@@ -17,16 +17,18 @@
     .slot
       align-items: center
       background: var(--card)
+      border: var(--stroke-bold) solid var(--card-ink)
       border-radius: var(--radius-m)
-      box-shadow: var(--shadow-field), inset 0 0 0 var(--stroke-thin) var(--rule-strong)
+      box-shadow: var(--shadow-field), 0 0 0 0 var(--chipboard)
       display: flex
       gap: var(--space-xs)
       container: quantity-slot / inline-size
       min-height: var(--control-height)
       padding-inline: var(--space-s)
+      transition: box-shadow var(--transition-fast, 0s) var(--ease-out)
 
       &[data-focus-within]
-        box-shadow: var(--shadow-field), inset 0 0 0 var(--stroke-bold) var(--card-ink)
+        box-shadow: var(--shadow-field), 4px 4px 0 0 var(--chipboard)
 
     .react-aria-Input
       @include typography.title
