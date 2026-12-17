@@ -29,13 +29,13 @@
           padding-inline: calc(var(--space-xs) - var(--stroke-bold))
 
         // A phone lying down leaves the pair half that: the label takes the
-        // press's own width, or `suivante` is cut at its edge.
+        // press's own width, or its second word is cut at its edge.
         > .next-round-press
           container-type: inline-size
           padding-inline: calc(var(--space-xs) - var(--stroke-bold))
 
         > .next-round-press > .control-label
-          font-size: min(1em, 19cqi)
+          font-size: clamp(var(--text-3xs), 19cqi, var(--text-l))
           padding-inline: 0
           text-wrap: balance
           white-space: normal

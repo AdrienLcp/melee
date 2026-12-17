@@ -28,11 +28,12 @@
     text-wrap: pretty
 
   .category
-    color: var(--tile-mark-3)
-    font-size: clamp(var(--text-xs), 2.4cqmin, 1rem)
     // One line, set tight: the leading it gives back is what the contour
     // took from a card already full on a phone lying down.
-    line-height: 1.1
+    @include typography.tight
+
+    color: var(--tile-mark-3)
+    font-size: clamp(var(--text-xs), 2.4cqmin, 1rem)
     order: -1
 
 /// Where the round's clock lies on a question card: inside its top padding,

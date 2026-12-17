@@ -4885,10 +4885,10 @@ const measureAnswering = ({
 
   // A board's thumb reach is a `::before` past its drawing by design: it
   // paints nothing, so a card holding one is measured without it.
-  const reachless = document.createElement('style')
+  const withoutReach = document.createElement('style')
 
-  reachless.textContent = '.matchstick-board::before { inset: 0 }'
-  document.head.append(reachless)
+  withoutReach.textContent = '.matchstick-board::before { inset: 0 }'
+  document.head.append(withoutReach)
 
   const spilledCards = shown
     .filter((element) => {
@@ -4915,7 +4915,7 @@ const measureAnswering = ({
         `${nameOf(element)} "${textOf(element)}" ${element.scrollWidth}/${element.clientWidth}×${element.scrollHeight}/${element.clientHeight}`
     )
 
-  reachless.remove()
+  withoutReach.remove()
 
   return {
     belowTheFloor: [
