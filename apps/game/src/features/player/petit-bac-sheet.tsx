@@ -374,9 +374,9 @@ type PetitBacVoteProps = {
 
 /**
  * The category the room is reading, one row per answer with its authors'
- * pawns. Every row counts until this seat says otherwise; its own row is
- * marked rather than votable, and struck the moment the room — or a judge —
- * refuses it. Under a judge the seat only watches the refusals land.
+ * pawns. Every row counts until this seat says otherwise, and its done locks
+ * every vote it cast; its own row is marked rather than votable, and struck
+ * the moment the room — or a judge — refuses it. Under a judge the seat only watches the refusals land.
  */
 export const PetitBacVote: React.FC<PetitBacVoteProps> = ({
   onDone,
@@ -448,6 +448,7 @@ export const PetitBacVote: React.FC<PetitBacVoteProps> = ({
                         answer: row.text
                       })}
                       className='refuse'
+                      isDisabled={hasVoted}
                       isSelected={isOut}
                       onChange={(refuses) =>
                         onVote({ categoryIndex, refuses, rowKey: row.key })

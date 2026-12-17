@@ -1235,6 +1235,7 @@ export const EN_DICTIONARY = defineDictionary({
       'Team by team needs two teams with somebody in each.',
     stale_round: 'That round is already over.',
     teams_locked: 'The teams cannot change that way now.',
+    vote_finished: 'You said you were done: your vote is in.',
     wall_dismissed: 'The host let this screen go.',
     wall_not_paired:
       'This screen is not paired. Pair it from the device running the table.',

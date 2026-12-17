@@ -497,6 +497,38 @@ describe('a Petit Bac round through the seam', () => {
     )
   })
 
+  it('[petitbac] refuses a vote from a seat that said it was done with the category', async () => {
+    const { lea, max, roundId, sheetsClosed, stop, vote, write, zoe } =
+      await roundInPlay()
+
+    await write(zoe, SHEETS.zoe)
+    await write(max, SHEETS.max)
+    await write(lea, SHEETS.lea)
+    stop(zoe)
+    await sheetsClosed()
+
+    lea.send({ categoryIndex: 0, roundId, type: 'petitbac.doneVoting' })
+    await waitFor(
+      () =>
+        petitBacRound(playerView(lea))?.votesDone?.includes(
+          playerView(lea)?.youId ?? ''
+        ) === true,
+      'Lea’s done to land'
+    )
+
+    vote({ rowKey: 'belgique', seat: lea })
+    await waitFor(
+      () => errorsIn(lea).some(({ code }) => code === 'vote_finished'),
+      'a vote after done to be refused'
+    )
+
+    expect(
+      petitBacRound(playerView(zoe))?.rows?.find(
+        (row) => row.text === 'Belgique'
+      )?.refusals
+    ).toBe(0)
+  })
+
   it('[petitbac] pays a unique answer double a shared one, and an off-the-letter line nothing', async () => {
     const { doneVoting, host, idOf, lea, max, sheetsClosed, stop, write, zoe } =
       await roundInPlay()

@@ -39,6 +39,7 @@ export type PetitBacRejection = Extract<
   | 'joined_mid_round'
   | 'sheet_not_full'
   | 'stale_round'
+  | 'vote_finished'
   | 'wrong_phase'
 >
 
@@ -401,6 +402,10 @@ export const votePetitBacRow = ({
 
   if (!isSeatedIn({ playerId, round })) {
     return Result.failure('joined_mid_round')
+  }
+
+  if (content.votesDone.has(playerId)) {
+    return Result.failure('vote_finished')
   }
 
   const row = petitBacRowsFor({ categoryIndex, room }).find(

@@ -236,6 +236,11 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **Petit Bac: _J'ai fini_ locks the seat's votes**: once a
+  seat says it is done with a category, its _Ne compte pas_ presses are
+  disabled, and the server refuses a vote sent after it (`vote_finished`)
+  rather than scoring the row again.
+
 - `[Shared]` **A typed answer may leave out what the question already
   says**: _Quel jeu Assassin's Creed…_ is answered _Odyssey_. The leading
   words of the answer that the prompt names are optional, unless what is

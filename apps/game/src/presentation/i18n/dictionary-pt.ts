@@ -1310,6 +1310,7 @@ const PORTUGUESE = defineDictionary({
       'Equipa a equipa precisa de duas equipas com alguém em cada uma.',
     stale_round: 'Essa ronda já acabou.',
     teams_locked: 'As equipas já não podem mudar assim.',
+    vote_finished: 'Disseste que terminaste: o teu voto está fechado.',
     wall_dismissed: 'O anfitrião dispensou este ecrã.',
     wall_not_paired:
       'Este ecrã não está emparelhado. Emparelha-o a partir do ecrã que conduz a mesa.',

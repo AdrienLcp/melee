@@ -142,6 +142,11 @@ export const protocolErrorCodes = [
    */
   'sheet_not_full',
   /**
+   * A Petit Bac vote from a seat that said it was done with the category.
+   * Done is final: the category settles the moment the last seat is done.
+   */
+  'vote_finished',
+  /**
    * A colour sent while the one to rebuild is still on screen. Non-fatal: the
    * seat keeps its one shot, and rebuilding a colour while looking at it is
    * copying it.

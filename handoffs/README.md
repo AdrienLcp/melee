@@ -7,7 +7,6 @@ one.
 
 | #   | File                         | Subject                                                                       | Depends on                        |
 | --- | ---------------------------- | ----------------------------------------------------------------------------- | --------------------------------- |
-| 1   | `01-petit-bac-done-locks.md` | "J'ai fini" locks the seat's votes, on screen and on the server               | none                              |
 | 2   | `02-reveals-show-why.md`     | À l'échelle prints the answer; Timeline shows the swapped pairs               | none                              |
 | 3   | `03-ready-press-in-reach.md` | The Ready press stays on screen when the page scrolls                         | rebase on 2 if 2 landed first     |
 | 4   | `04-map-pinch.md`            | Pinch and pan on the map (and À l'échelle) feel native                        | none                              |

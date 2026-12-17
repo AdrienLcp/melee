@@ -1200,6 +1200,7 @@ export const FR_DICTIONARY = defineDictionary({
       'Équipe par équipe, il faut deux équipes avec quelqu’un dans chacune.',
     stale_round: 'Cette manche est déjà terminée.',
     teams_locked: 'Les équipes ne peuvent plus changer comme ça.',
+    vote_finished: 'Tu as dit « J’ai fini » : ton vote est arrêté.',
     wall_dismissed: 'L’hôte a libéré cet écran.',
     wall_not_paired:
       'Cet écran n’est pas appairé. Appaire-le depuis l’appareil qui tient la table.',
