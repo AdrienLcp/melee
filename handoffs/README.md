@@ -5,14 +5,13 @@ Adrien's notes after a table, then the neo-brutalism audit. Six sessions, one su
 its own file here once its work is on `main`, and this README with the last
 one.
 
-| #   | File                         | Subject                                                                       | Depends on                        |
-| --- | ---------------------------- | ----------------------------------------------------------------------------- | --------------------------------- |
-| 3   | `03-ready-press-in-reach.md` | The Ready press stays on screen when the page scrolls                         | none — 2 has landed               |
-| 4   | `04-map-pinch.md`            | Pinch and pan on the map (and À l'échelle) feel native                        | none                              |
-| 5   | `05-quiz-words.md`           | The emoji rubric's name, and a question that does not say what it asks        | Adrien's words, below in the file |
-| 6   | `06-neo-brutalism-audit.md`  | Audit every screen against the neo-brutalist system, mockups behind one index | none — produces no code           |
+| #   | File                         | Subject                                                                | Depends on                        |
+| --- | ---------------------------- | ---------------------------------------------------------------------- | --------------------------------- |
+| 3   | `03-ready-press-in-reach.md` | The Ready press stays on screen when the page scrolls                  | none — 2 has landed               |
+| 4   | `04-map-pinch.md`            | Pinch and pan on the map (and À l'échelle) feel native                 | none                              |
+| 5   | `05-quiz-words.md`           | The emoji rubric's name, and a question that does not say what it asks | Adrien's words, below in the file |
 
-The rest touch disjoint code (6 writes none) and may run side by side.
+The rest touch disjoint code and may run side by side.
 
 Every UI session follows the standing rules: `impeccable` first, every
 proposal behind one index page (a plain `<a href>` per mockup, served on

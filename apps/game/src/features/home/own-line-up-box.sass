@@ -62,6 +62,9 @@
       display: -webkit-box
       font-size: var(--text-xl)
       hyphens: auto
+      // A short word is never cut: balanced, `Mêlée` broke as `Mê-` / `lée`
+      // on a phone with the whole word's room on the first line.
+      hyphenate-limit-chars: 10 4 4
       overflow: hidden
       text-wrap: balance
       -webkit-box-orient: vertical

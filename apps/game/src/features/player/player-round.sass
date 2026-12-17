@@ -627,6 +627,9 @@
       gap: var(--space-xs)
       margin-block-start: var(--space-s)
       min-width: 0
+      // The page scrolls under the corner Menu, fixed at the top: the own
+      // row held at that edge stops under the Menu, where it hid it.
+      --ranked-you-inset-start: calc(var(--layout-padding-block-start) + var(--control-height) + var(--space-s))
 
       .scoreboard li
         padding-block: var(--space-xs)

@@ -895,6 +895,13 @@ paper edge: the list already shows every game's colour.
   it at 1440×900. At `1vmin` and the column's height, the buzzer's pawn and
   the verdicts were drawn for four metres. The `--space-stage-*` role tokens
   are redeclared there, because they freeze on `:root`.
+- The corner Menu is fixed, so anything held at the top of a scrolling page
+  runs under it: the player's own standings row, sticky at that edge, hid
+  the Menu whole until it stopped at `--layout-padding-block-start` plus a
+  control's height. On a console lying down under 30rem tall, the verdict's
+  answer card started under the Menu too; the answer goes under the
+  buzzer's name there, and the four verdicts take the other side, padded
+  down by a control's height.
 - A podium column is `position: relative`: react-aria's visually hidden
   inputs inside it otherwise took the viewport as containing block, grew
   `html` to 1347px at 900, and focusing one scrolled the bar under the menu.

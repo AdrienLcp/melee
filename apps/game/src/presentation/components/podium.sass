@@ -104,7 +104,9 @@
 
     // A winner is named in full, sized from its own card's width: off the
     // podium's, a twenty-character name stood on three or four lines of a
-    // wall's card. Three lines stay the ceiling a single long word may reach.
+    // wall's card. Three lines stay the ceiling a single long word may reach:
+    // its size is taken down until it fits one line, and under the floor it
+    // breaks rather than ending on an ellipsis.
     // Centred between the rank on the card's top and the score on its foot,
     // so two tied cards print both on one line whatever each name's length.
     .name
@@ -115,10 +117,11 @@
       -webkit-box-orient: vertical
       -webkit-line-clamp: 3
       display: -webkit-box
-      font-size: clamp(var(--text-xs), 11cqi, 1em)
+      font-size: clamp(var(--text-xs), min(11cqi, calc(100cqi / (var(--longest-word-width, 8) * 0.62))), 1em)
       line-clamp: 3
       max-width: 100%
       overflow: hidden
+      overflow-wrap: anywhere
       text-overflow: ellipsis
       text-wrap: balance
 

@@ -247,6 +247,15 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Four cuts the neo-brutalism audit found**: a player's own row,
+  held at the top of the standings as the page scrolls, stops under the
+  corner Menu rather than hiding it; a console lying down and short judges
+  with the answer under the buzzer's name and the four verdicts under the
+  Menu, where the answer's title ran under it; the winner's name on the
+  final podium is sized to its longest word and never ends on an ellipsis;
+  and an evening's name on its box is no longer hyphenated inside a short
+  word (_Mê-lée générale_).
+
 - `[Shared]` **Petit Bac: _J'ai fini_ locks the seat's votes**: once a
   seat says it is done with a category, its _Ne compte pas_ presses are
   disabled, and the server refuses a vote sent after it (`vote_finished`)

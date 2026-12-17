@@ -182,6 +182,50 @@
       > .judging
         grid-area: judging
 
+  // Lying down and short, the answer's card started under the corner menu,
+  // its title cut by it: the answer goes under the name, and the presses
+  // take the other side, starting under the menu.
+  @media #{layout.$lying-down} and (height < 30rem)
+    .verdict-panel:has(> .judging):not(:has(> .matchsticks-prompt, > .five-clues-climb))
+      align-items: start
+      grid-template: 'holder choices' auto 'answer choices' minmax(0, 1fr) / minmax(0, 0.8fr) minmax(0, 1.2fr)
+      row-gap: var(--space-s)
+
+      > .holder
+        column-gap: var(--space-s)
+        display: grid
+        grid-area: holder
+        grid-template: 'pawn name' auto 'pawn clock' auto / auto minmax(0, auto)
+        justify-items: start
+        text-align: start
+
+        .pawn
+          font-size: clamp(3rem, calc(var(--stage-unit) * 16), 6rem)
+          grid-area: pawn
+
+        h2
+          font-size: clamp(1.25rem, calc(var(--stage-unit) * 6.5), 2rem)
+          grid-area: name
+
+        .floor-clock
+          grid-area: clock
+
+      > .judging
+        display: contents
+
+        > :is(.answer, .show-answer)
+          grid-area: answer
+
+        > .answer
+          padding: var(--space-s)
+
+          .title
+            font-size: clamp(1.25rem, calc(var(--stage-unit) * 6), 2rem)
+
+        > .choices
+          grid-area: choices
+          padding-block-start: calc(var(--control-height) + var(--space-xs))
+
   // Five clues' ladder stays up under the floor: the room watches a buzz
   // taken on a rung, the rung's window standing still until the verdict. The
   // ladder needs the height, so the panel takes the stage's whole box and the

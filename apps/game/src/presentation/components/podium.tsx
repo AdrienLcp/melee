@@ -3,6 +3,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import type { GameKind } from '@melee/protocol/game'
 
+import { longestRunWidth } from '@/helpers/answer-fitting'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { gameNameKey } from '@/presentation/i18n/translation'
 
@@ -113,7 +114,10 @@ export const Podium: React.FC<PodiumProps> = ({
               <span className='rank'>
                 {translate('player.final.rank', { rank: entry.rank })}
               </span>
-              <span className='name'>
+              <span
+                className='name'
+                style={{ '--longest-word-width': longestRunWidth(entry.name) }}
+              >
                 {entry.name}
                 {entry.isYou && (
                   <VisuallyHidden elementType='span'>{` (${translate('player.you')})`}</VisuallyHidden>

@@ -71,6 +71,9 @@
 
       font-size: var(--text-2xl)
       hyphens: auto
+      // A short word is never cut: balanced, `Mêlée` broke as `Mê-` / `lée`
+      // on a phone with the whole word's room on the first line.
+      hyphenate-limit-chars: 10 4 4
       text-wrap: balance
 
     .caption
