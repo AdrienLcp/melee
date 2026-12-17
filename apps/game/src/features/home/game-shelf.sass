@@ -93,13 +93,13 @@
 
       &:is(.shelf-row:not([data-disabled]) *)
         &[data-pressed]:not(:has(.spine-rules[data-pressed])) .spine
-          box-shadow: 0 calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
-          transform: translateY(calc(var(--edge) * 0.75))
+          box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
+          transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
 
         @media (hover: hover) and (pointer: fine)
           &[data-hovered]:not([data-pressed], :has(.spine-rules[data-hovered])) .spine
-            box-shadow: 0 calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
-            transform: translateY(calc(var(--edge) * -0.75))
+            box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
+            transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
 
     .spine
       @include piece.piece(var(--radius-s))
@@ -165,8 +165,8 @@
       // Pulled forward off the shelf: twice the chipboard showing, the board's
       // ink round it, and the tick printed solid.
       &:is(.spine-slot[data-selected] *)
-        box-shadow: inset 0 0 0 var(--stroke-bold) var(--board-ink), 0 calc(var(--edge) * 2) 0 0 var(--chipboard), var(--shadow-pulled)
-        transform: translateY(calc(var(--edge) * -1))
+        box-shadow: inset 0 0 0 var(--stroke-bold) var(--board-ink), calc(var(--edge) * 2) calc(var(--edge) * 2) 0 0 var(--chipboard), var(--shadow-pulled)
+        transform: translate(calc(var(--edge) * -1), calc(var(--edge) * -1))
 
         .tick
           background: var(--spine-ink)
@@ -183,7 +183,7 @@
         color: var(--socket-ink)
 
     .spine-rules
-      @include piece.piece(var(--radius-s), $nubs: false)
+      @include piece.piece(var(--radius-s))
       @include piece.pressable
       @include focus.ring
 
@@ -219,4 +219,4 @@
 
       // Pulled forward with its spine, the box's end lifted as one piece.
       &:is(.spine-slot[data-selected] *):not([data-pressed], [data-hovered])
-        transform: translateY(calc(var(--edge) * -1))
+        transform: translate(calc(var(--edge) * -1), calc(var(--edge) * -1))

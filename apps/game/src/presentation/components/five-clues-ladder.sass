@@ -63,7 +63,7 @@
 
       &[data-state='past']
         background: var(--track-a)
-        box-shadow: 0 var(--edge) 0 var(--chipboard)
+        box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard)
 
       // Never shorter than its worth: a share of the height under it let
       // the worth spill over the dashed edge and dropped the shut mark below
@@ -81,7 +81,7 @@
         @include piece.paper-inks
 
         background: var(--card)
-        box-shadow: 0 0 0 var(--stroke-bold) var(--phase-ink), 0 calc(var(--edge) * 1.6) 0 var(--chipboard), var(--shadow-pulled)
+        box-shadow: 0 0 0 var(--stroke-bold) var(--phase-ink), calc(var(--edge) * 1.6) calc(var(--edge) * 1.6) 0 0 var(--chipboard), var(--shadow-pulled)
         color: var(--card-ink)
         flex-grow: var(--open-grow)
         outline: var(--stroke-thin) dashed transparent
@@ -99,7 +99,7 @@
       aspect-ratio: 1
       background: var(--track-five)
       border-radius: var(--radius-full)
-      box-shadow: 0 var(--edge) 0 var(--chipboard)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard)
       color: var(--track-ink)
       display: grid
       font-size: max(var(--text-xs), calc(var(--worth-size) * 0.42))
@@ -292,7 +292,7 @@
 
               // Ringed in the open rung's ink: the clue it is.
               > .estimate-photo
-                box-shadow: 0 0 0 var(--stroke-bold) var(--phase-ink), 0 calc(var(--edge) * 1.6) 0 var(--chipboard), var(--shadow-pulled)
+                box-shadow: 0 0 0 var(--stroke-bold) var(--phase-ink), calc(var(--edge) * 1.6) calc(var(--edge) * 1.6) 0 0 var(--chipboard), var(--shadow-pulled)
 
         > .rung[data-still] .clue > .five-clues-clue
           animation: none

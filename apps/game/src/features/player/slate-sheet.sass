@@ -150,9 +150,9 @@
       // the arrow keys move focus without moving this, so the two never share
       // a mark.
       &[data-selected]
-        box-shadow: inset 0 0 0 var(--stroke-bold) var(--card-ink), 0 calc(var(--edge) * 2) 0 0 var(--chipboard), var(--shadow-pulled)
+        box-shadow: inset 0 0 0 var(--stroke-bold) var(--card-ink), calc(var(--edge) * 2) calc(var(--edge) * 2) 0 0 var(--chipboard), var(--shadow-pulled)
         color: var(--card-ink)
-        transform: translateY(calc(var(--edge) * -1))
+        transform: translate(calc(var(--edge) * -1), calc(var(--edge) * -1))
 
       // One line always, in a square whose size the grid decides, so the trim
       // only moves the numeral onto the piece's centre. Clipped across only:
@@ -219,7 +219,7 @@
       background: var(--tile-2)
       block-size: var(--token-size)
       border-radius: 50%
-      box-shadow: 0 4px 0 var(--chipboard), var(--shadow-raised)
+      box-shadow: 4px 4px 0 0 var(--chipboard), var(--shadow-raised)
       color: var(--tile-ink)
       display: grid
       inline-size: var(--token-size)
@@ -428,7 +428,7 @@
         &[aria-current]
           @include typography.strong
 
-          box-shadow: inset 0 0 0 var(--stroke-bold) currentColor, 0 3px 0 var(--chipboard)
+          box-shadow: inset 0 0 0 var(--stroke-bold) currentColor, 3px 3px 0 0 var(--chipboard)
 
       .index
         @include typography.title

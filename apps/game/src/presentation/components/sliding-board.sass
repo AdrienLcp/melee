@@ -11,7 +11,7 @@
     --gap: calc(var(--cell) * 0.06)
     background: var(--board-well)
     border-radius: var(--radius-l)
-    box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-card)
+    box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-card)
     block-size: calc(var(--cell) * 6 + var(--rim) * 2)
     border: 0
     margin: 0
@@ -61,7 +61,7 @@
       background: var(--primary)
       block-size: calc(var(--cell) * 0.12)
       border-radius: var(--radius-xs)
-      box-shadow: 0 2px 0 var(--primary-edge)
+      box-shadow: 2px 2px 0 0 var(--primary-edge)
       inline-size: calc(var(--rim) * 1.25)
       inset-inline-end: calc(var(--rim) * -0.25)
       position: absolute
@@ -139,7 +139,7 @@
       background: var(--card)
       block-size: calc(100% - var(--edge))
       border-radius: var(--radius-s)
-      box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-print)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-print)
       display: grid
       inline-size: 100%
       place-items: center
@@ -159,7 +159,7 @@
 
     [data-marked] .face
       background: var(--primary)
-      box-shadow: 0 var(--edge) 0 var(--primary-edge), var(--shadow-print)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--primary-edge), var(--shadow-print)
 
     .key-arrow
       block-size: calc(var(--cell) * 0.5)
@@ -169,11 +169,11 @@
 
     // Held: the brick lifts off the field, an arrow printed at each end.
     [data-held] .face
-      box-shadow: 0 calc(var(--edge) + var(--stroke-bold)) 0 var(--chipboard), var(--shadow-lifted)
+      box-shadow: calc(var(--edge) + var(--stroke-bold)) calc(var(--edge) + var(--stroke-bold)) 0 0 var(--chipboard), var(--shadow-lifted)
       translate: 0 calc(var(--stroke-bold) * -1)
 
     [data-held][data-marked] .face
-      box-shadow: 0 calc(var(--edge) + var(--stroke-bold)) 0 var(--primary-edge), var(--shadow-lifted)
+      box-shadow: calc(var(--edge) + var(--stroke-bold)) calc(var(--edge) + var(--stroke-bold)) 0 0 var(--primary-edge), var(--shadow-lifted)
 
     .exit-arrow
       block-size: calc(var(--cell) * 0.4)

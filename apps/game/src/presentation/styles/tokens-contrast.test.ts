@@ -359,7 +359,7 @@ describe('colour tokens', () => {
           foreground: '--party-ink',
           minimum: WCAG_AA.text
         })),
-        ...['--groove', '--card-socket'].flatMap((background) =>
+        ...['--groove', '--card-groove'].flatMap((background) =>
           ROUND_CLOCK_INKS.map((foreground) => ({
             background,
             foreground,

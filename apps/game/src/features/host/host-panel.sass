@@ -39,7 +39,7 @@
 
       &[data-selected]
         background: var(--tab-selected)
-        box-shadow: 0 var(--edge, 0.1875rem) 0 var(--chipboard)
+        box-shadow: var(--edge, 0.1875rem) var(--edge, 0.1875rem) 0 0 var(--chipboard)
         color: var(--ink)
 
       &[data-focus-visible]
@@ -157,7 +157,7 @@
       --tab-selected: var(--well)
 
       border-radius: var(--radius-l)
-      box-shadow: 0 0 0 1px var(--card-rule), 0 4px 0 var(--chipboard), var(--shadow-overlay)
+      box-shadow: 0 0 0 1px var(--card-rule), 4px 4px 0 0 var(--chipboard), var(--shadow-overlay)
       display: grid
       // Under the corner, whose place it reads off the root, and down to the
       // presses the room is waiting on, which `console-footer` measures:
@@ -227,7 +227,7 @@
     // Beside the stage it rests on the table, down to the page's foot:
     // nothing is under it to keep clear of, and its shadow falls short.
     .host-desk[data-panel='beside'] > .host-panel
-      box-shadow: 0 0 0 1px var(--card-rule), 0 4px 0 var(--chipboard), var(--shadow-card)
+      box-shadow: 0 0 0 1px var(--card-rule), 4px 4px 0 0 var(--chipboard), var(--shadow-card)
       inset-block-end: var(--layout-padding-block-end)
 
     // At the pace of the invitation gliding aside. A table sent back to

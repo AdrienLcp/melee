@@ -100,7 +100,7 @@
       visibility: visible
 
     .take
-      @include piece.piece(var(--radius-l), $nubs: false)
+      @include piece.piece(var(--radius-l))
       @include piece.pressable
       @include focus.ring
 
@@ -116,8 +116,8 @@
 
       // Sent and waiting for the server's word: held down, and pressed once.
       &[data-sent]
-        box-shadow: 0 calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
-        transform: translateY(calc(var(--edge) * 0.75))
+        box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
+        transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
 
       // Before the climb: the socket the button will sit in, asking to wait.
       &[data-disabled]:not([data-sent])

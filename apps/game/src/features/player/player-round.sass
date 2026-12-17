@@ -1020,7 +1020,7 @@
         --travel-scale: 1.06
 
         animation: page-enter calc(var(--transition-fast, 0s) * 5) var(--ease-out) both
-        filter: drop-shadow(0 4px 0 var(--chipboard-dark))
+        filter: drop-shadow(4px 4px 0 0 var(--chipboard-dark))
         font-size: clamp(4.5rem, calc(var(--stage-unit) * 20), 9rem)
         grid-area: pawn
 
@@ -1161,7 +1161,7 @@
       background: var(--primary)
       border: 0
       border-radius: var(--radius-full)
-      box-shadow: inset 0 0 0 calc(var(--buzzer-size) * 0.04) var(--primary), inset 0 0 0 calc(var(--buzzer-size) * 0.048) color-mix(in oklab, var(--on-primary) 55%, var(--primary)), 0 var(--buzzer-edge) 0 0 var(--primary-edge), 0 calc(var(--buzzer-edge) * 2) calc(var(--buzzer-edge) * 2.5) calc(var(--buzzer-edge) * -1) var(--shadow-ink)
+      box-shadow: inset 0 0 0 calc(var(--buzzer-size) * 0.04) var(--primary), inset 0 0 0 calc(var(--buzzer-size) * 0.048) color-mix(in oklab, var(--on-primary) 55%, var(--primary)), var(--buzzer-edge) var(--buzzer-edge) 0 0 var(--primary-edge), 0 calc(var(--buzzer-edge) * 2) calc(var(--buzzer-edge) * 2.5) calc(var(--buzzer-edge) * -1) var(--shadow-ink)
       color: var(--on-primary)
       display: flex
       justify-content: center
@@ -1180,7 +1180,7 @@
 
       &[data-pressed],
       &.claimed
-        box-shadow: inset 0 0 0 calc(var(--buzzer-size) * 0.04) var(--primary), inset 0 0 0 calc(var(--buzzer-size) * 0.048) color-mix(in oklab, var(--on-primary) 55%, var(--primary)), 0 calc(var(--buzzer-edge) * 0.25) 0 0 var(--primary-edge), var(--shadow-pressed)
+        box-shadow: inset 0 0 0 calc(var(--buzzer-size) * 0.04) var(--primary), inset 0 0 0 calc(var(--buzzer-size) * 0.048) color-mix(in oklab, var(--on-primary) 55%, var(--primary)), calc(var(--buzzer-edge) * 0.25) calc(var(--buzzer-edge) * 0.25) 0 0 var(--primary-edge), var(--shadow-pressed)
         transform: translateY(calc(var(--buzzer-edge) * 0.75))
 
       // Nothing to press: the piece is out of the box, and what is left is the
@@ -1201,7 +1201,7 @@
       justify-content: center
 
       .pawn
-        filter: drop-shadow(0 4px 0 var(--chipboard-dark))
+        filter: drop-shadow(4px 4px 0 0 var(--chipboard-dark))
         font-size: clamp(var(--text-l), min(calc(46cqh - 2.5rem), 40cqw), 16rem)
 
     // A round paper token with the window drawn as a groove around its edge,

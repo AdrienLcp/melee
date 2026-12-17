@@ -176,7 +176,7 @@
       --trigger-ink: var(--on-spine)
 
       background: var(--spine-reflex)
-      box-shadow: 0 var(--edge) 0 var(--chipboard-dark)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard-dark)
       transition-delay: 0s, 0s, calc(var(--transition-slow, 0s) * 1.5), calc(var(--transition-slow, 0s) * 1.5)
 
     .trigger,
@@ -191,7 +191,7 @@
       background: var(--track-a)
       border: 0
       border-radius: var(--radius-m)
-      box-shadow: 0 var(--edge) 0 var(--chipboard)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard)
       color: var(--trigger-ink)
       cursor: pointer
       display: flex
@@ -203,14 +203,14 @@
 
       &[data-pressed],
       &[aria-expanded='true']
-        box-shadow: 0 0 0 var(--chipboard)
+        box-shadow: 0 0 0 0 var(--chipboard)
         transform: translateY(var(--edge))
 
       // Held down for as long as what it opened is open: the press stays
       // where it stands and says where the leaflet or the panel came from.
       &[aria-expanded='true']
         background: var(--track-b)
-        box-shadow: 0 0 0 var(--chipboard), var(--shadow-recess-shallow)
+        box-shadow: 0 0 0 0 var(--chipboard), var(--shadow-recess-shallow)
 
     // Its glyph keeps its size beside a word trimmed like the menu's, so the
     // two presses sit on one line.

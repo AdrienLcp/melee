@@ -42,7 +42,7 @@
     block-size: calc(var(--ch) * 3 + var(--rim) * 2)
     border: 0
     border-radius: var(--radius-l)
-    box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-card)
+    box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-card)
     inline-size: calc(var(--cw) * 3 + var(--rim) * 2)
     margin: 0
     min-inline-size: 0
@@ -120,7 +120,7 @@
       background: var(--flag) no-repeat calc(var(--piece-column) * var(--cw) * -1 - var(--pad)) calc(var(--piece-row) * var(--ch) * -1 - var(--pad)) / calc(var(--cw) * 3) calc(var(--ch) * 3), var(--card)
       block-size: calc(100% - var(--edge))
       border-radius: var(--radius-s)
-      box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-print)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-print)
       display: block
       position: relative
       transition: box-shadow var(--transition-base) var(--ease-out), translate var(--transition-base) var(--ease-out), border-radius var(--transition-slow) var(--ease-out), block-size var(--transition-slow) var(--ease-out)
@@ -179,14 +179,14 @@
       transform: translateX(calc(var(--cw) * 0.3))
 
     [data-movable] .face
-      box-shadow: 0 calc(var(--edge) + var(--stroke-thin)) 0 var(--chipboard), var(--shadow-print)
+      box-shadow: calc(var(--edge) + var(--stroke-thin)) calc(var(--edge) + var(--stroke-thin)) 0 0 var(--chipboard), var(--shadow-print)
       translate: 0 calc(var(--stroke-thin) * -1)
 
     .piece[data-held]
       z-index: 3
 
     [data-held] .face
-      box-shadow: 0 calc(var(--edge) + var(--stroke-bold)) 0 var(--chipboard), var(--shadow-lifted)
+      box-shadow: calc(var(--edge) + var(--stroke-bold)) calc(var(--edge) + var(--stroke-bold)) 0 0 var(--chipboard), var(--shadow-lifted)
       translate: 0 calc(var(--stroke-bold) * -1)
 
   .sliding-tiles-board[data-playable] .piece[data-movable]

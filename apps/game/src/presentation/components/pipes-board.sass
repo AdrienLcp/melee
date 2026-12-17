@@ -11,7 +11,7 @@
     background: var(--board-well)
     border: 0
     border-radius: var(--radius-l)
-    box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-card)
+    box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-card)
     block-size: calc(var(--cell) * var(--size) + var(--rim) * 2)
     inline-size: calc(var(--cell) * var(--size) + var(--rim) * 2)
     margin: 0
@@ -50,7 +50,7 @@
       background: var(--card)
       block-size: calc(100% - var(--edge))
       border-radius: var(--radius-s)
-      box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-print)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-print)
       display: block
       overflow: hidden
       transition: box-shadow var(--transition-base) var(--ease-out), translate var(--transition-base) var(--ease-out), scale var(--transition-fast) var(--ease-out)
@@ -102,7 +102,7 @@
 
     // The replay's last turn, lifted off the field for the room to follow.
     .tile[data-lifted] .tile-face
-      box-shadow: 0 calc(var(--edge) + var(--stroke-bold)) 0 var(--chipboard), var(--shadow-lifted)
+      box-shadow: calc(var(--edge) + var(--stroke-bold)) calc(var(--edge) + var(--stroke-bold)) 0 0 var(--chipboard), var(--shadow-lifted)
       translate: 0 calc(var(--stroke-bold) * -1)
 
     // Solved: the water runs through once more, from the corner outwards.

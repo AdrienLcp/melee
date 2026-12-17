@@ -121,7 +121,7 @@
     .marker
       animation: swap-in var(--transition-base, 0s) var(--ease-out)
       fill: var(--pawn)
-      filter: drop-shadow(0 2px 0 var(--chipboard-dark))
+      filter: drop-shadow(2px 2px 0 0 var(--chipboard-dark))
       pointer-events: none
 
       &[data-leaving]
@@ -157,7 +157,7 @@
       animation: page-enter var(--transition-base, 0s) var(--ease-out)
       background: var(--field)
       border-radius: var(--radius-l)
-      box-shadow: 0 0 0 1px var(--rule), 0 var(--edge) 0 var(--chipboard), var(--shadow-overlay)
+      box-shadow: 0 0 0 1px var(--rule), var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-overlay)
       display: flex
       gap: var(--space-s)
       inset: 0 auto auto 0

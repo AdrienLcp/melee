@@ -1,15 +1,11 @@
 // Pure module: mixins only, no top-level CSS.
 
-/// A piece punched out of the box's card sheet: printed face, rounded corners,
-/// the 3px of raw chipboard a die-cut leaves showing under its print, and the
-/// two sprue nubs where it was held in the sheet. Lifts under a pointer, sinks
-/// under a press — the only motion a piece has in life.
+/// A piece cut out of the table's card: a flat printed face, square corners,
+/// a contour in the ink of whatever it is laid on, and a hard shadow of that
+/// ink offset down and to the right. Lifts under a pointer, sinks into its
+/// shadow under a press — the only motion a piece has in life.
 ///
-/// The nubs are notches of the ground the piece sits on, so they read
-/// `--ground`, which a card re-points at itself. They take `::before` and
-/// `::after`; a piece needing either for something else passes `$nubs: false`.
-///
-/// `--edge` is the chipboard's depth: the press, the lift and every pull read
+/// `--edge` is the shadow's offset: the press, the lift and every pull read
 /// their travel from it as well as their shadow, so the two stay in step at
 /// any root size.
 /// Pieces set out one after the other as their page opens, a shelf of spines or
@@ -22,53 +18,34 @@
   animation: piece-shelve var(--transition-slow, 0s) var(--ease-out) backwards
   animation-delay: calc(var(--transition-fast, 0s) * (1 + min(#{$order}, #{$last-staggered}) * 0.3))
 
-@mixin piece($radius: var(--radius-m), $nubs: true)
-  --edge: 0.1875rem
+@mixin piece($radius: var(--radius-m))
+  --edge: 0.25rem
 
-  border: 0
+  border: var(--stroke-bold) solid var(--ink)
   border-radius: $radius
-  box-shadow: 0 var(--edge) 0 0 var(--chipboard), var(--shadow-piece)
+  box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-piece)
   position: relative
   transition: transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out)
-
-  @if $nubs
-    &::before,
-    &::after
-      background: var(--ground, var(--board))
-      content: ''
-      height: 0.1875rem
-      inset-inline-start: 50%
-      translate: -50%
-      position: absolute
-      width: 0.625rem
-
-    &::before
-      border-radius: 0 0 var(--radius-xs) var(--radius-xs)
-      top: 0
-
-    &::after
-      border-radius: var(--radius-xs) var(--radius-xs) 0 0
-      bottom: 0
 
 /// The lift and the press, for a piece that is a control. Kept apart from the
 /// material because a printed card is a piece and is never pressed.
 @mixin pressable
   &:not([data-disabled])[data-pressed]
-    box-shadow: 0 calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
-    transform: translateY(calc(var(--edge) * 0.75))
+    box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
+    transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
 
   @media (hover: hover) and (pointer: fine)
     &:not([data-disabled])[data-hovered]:not([data-pressed])
-      box-shadow: 0 calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
-      transform: translateY(calc(var(--edge) * -0.75))
+      box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
+      transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
 
 /// A seat's chip that is a press, its own on a player's lobby: the keyline that
 /// says _yours_ over the piece's edge. Every other chip is information and is
 /// flat, so this one is the only seat that lifts.
 @mixin own-seat-piece
-  --edge: 0.1875rem
+  --edge: 0.25rem
 
-  box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink), 0 var(--edge) 0 0 var(--chipboard), var(--shadow-piece)
+  box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink), var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-piece)
 
 /// The board's inks re-pointed at the paper's, so a component written for the
 /// board — a field, a heading, a hairline, an outlined button, a socket, a
@@ -82,7 +59,7 @@
   --cut: var(--card)
   --cut-ink: var(--card-ink)
   --field: var(--card)
-  --groove: var(--card-socket)
+  --groove: var(--card-groove)
   --ground: var(--card)
   --hairline: var(--stroke-thin) solid var(--rule)
   --ink: var(--card-ink)
@@ -98,14 +75,18 @@
   --track-a: var(--card-tint)
   --well: var(--card-well)
 
-/// A printed card: paper, no sprue, a shallow edge. Question cards, the QR
-/// card, a cover's mount.
+/// A printed card: paper, inked round its edge, its shadow in the ink of the
+/// ground it lies on. Question cards, the QR card, a cover's mount.
 @mixin card($radius: var(--radius-l))
   @include paper-inks
 
-  --edge: 0.1875rem
+  // The shadow of what is laid on the paper; the card's own falls on the
+  // table, in the table's ink, as does that of a paper piece cut on its own.
+  --chipboard: var(--card-ink)
+  --edge: 0.375rem
 
   background: var(--card)
+  border: var(--stroke-bold) solid var(--card-ink)
   border-radius: $radius
-  box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-card)
+  box-shadow: var(--edge) var(--edge) 0 0 var(--table-ink), var(--shadow-card)
   color: var(--card-ink)

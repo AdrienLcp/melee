@@ -8,10 +8,10 @@
   // The ready-made lid's material in the host's colour, or paper while it has
   // none: the edge is the fill darkened by the lids' ink, as theirs is.
   .own-line-up-box
-    @include piece.piece(var(--radius-l), $nubs: false)
+    @include piece.piece(var(--radius-l))
 
     --fill: var(--line-up, var(--card))
-    --chipboard: color-mix(in oklab, var(--line-up, var(--card-rule)) 55%, var(--party-ink))
+    --chipboard: var(--party-ink)
     --muted: color-mix(in oklab, var(--party-ink) 72%, var(--fill))
 
     background: var(--fill)
@@ -139,15 +139,15 @@
 
     @media (hover: hover) and (pointer: fine)
       &:has(.open[data-hovered])
-        box-shadow: 0 calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
-        transform: translateY(calc(var(--edge) * -0.75))
+        box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
+        transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
 
         .go > svg
           translate: var(--space-2xs) 0
 
     &:has(.open[data-pressed])
-      box-shadow: 0 calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
-      transform: translateY(calc(var(--edge) * 0.75))
+      box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
+      transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
 
     // Half a phone: the lid itself is the press that opens, so the pill
     // goes, and the name takes a size that fits two words to a line.

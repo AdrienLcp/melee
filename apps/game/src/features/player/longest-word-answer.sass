@@ -143,7 +143,7 @@
       grid-template-columns: auto auto minmax(0, 1fr)
 
     .action
-      @include piece.piece($radius: var(--radius-s), $nubs: false)
+      @include piece.piece($radius: var(--radius-s))
       @include piece.pressable
       @include typography.strong
 
@@ -162,7 +162,7 @@
 
       &.send
         background: var(--primary)
-        box-shadow: 0 var(--edge) 0 0 var(--primary-edge), var(--shadow-piece)
+        box-shadow: var(--edge) var(--edge) 0 0 var(--primary-edge), var(--shadow-piece)
         color: var(--on-primary)
 
       &[data-disabled]

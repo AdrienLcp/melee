@@ -131,8 +131,19 @@ $circle-ease: cubic-bezier(0.55, 0, 0.35, 1)
   // The field is painted here and not on the body: the body is a size
   // container, and containment stops its background propagating to the
   // canvas, which left the gutter in the browser's own grey.
+  // Over it, two tiles of hand-drawn doodles at two sizes, so the repeat
+  // never lines up; the evening's pair is drawn in the felt's pale ink.
   html
     background: var(--field)
+    background-image: url('/backgrounds/doodles-a-day.svg'), url('/backgrounds/doodles-b-day.svg')
+    background-size: 56.25rem, 73.125rem
+
+    &[data-theme='dark']
+      background-image: url('/backgrounds/doodles-a-night.svg'), url('/backgrounds/doodles-b-night.svg')
+
+    @media (prefers-color-scheme: dark)
+      &:not([data-theme='light'])
+        background-image: url('/backgrounds/doodles-a-night.svg'), url('/backgrounds/doodles-b-night.svg')
     @include scrollbar.bar
 
     // A pull past the top reloads the page in Chromium on Android, mid-round

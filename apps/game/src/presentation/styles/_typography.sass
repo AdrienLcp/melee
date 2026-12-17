@@ -56,6 +56,16 @@
   letter-spacing: -0.005em
   line-height: 1.05
 
+/// A control's label: the title's size, stamped in capitals and condensed so
+/// the capitals take no more room than the title's lower case.
+@mixin stamp
+  @include title
+
+  font-stretch: 85%
+  font-weight: 800
+  letter-spacing: 0.01em
+  text-transform: uppercase
+
 @mixin body
   font-size: clamp(1rem, calc(var(--stage-unit) * 2), 1.125rem)
   font-weight: 400

@@ -36,7 +36,7 @@
           text-underline-offset: 4px
 
         .face
-          box-shadow: 0 var(--edge) 0 var(--chipboard), 0 0 0 3px var(--card), 0 0 0 6px var(--primary)
+          box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), 0 0 0 3px var(--card), 0 0 0 6px var(--primary)
 
       &[data-absent][data-selected] .face
         box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--primary)
@@ -45,7 +45,7 @@
       align-items: center
       background: var(--well)
       border-radius: var(--radius-s)
-      box-shadow: 0 var(--edge) 0 var(--chipboard)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard)
       color: var(--ink)
       display: flex
       justify-content: center
@@ -141,7 +141,7 @@
 
     background: var(--well)
     border-radius: var(--radius-l)
-    box-shadow: 0 var(--edge) 0 var(--chipboard)
+    box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard)
     display: flex
     flex-direction: column
     align-items: start

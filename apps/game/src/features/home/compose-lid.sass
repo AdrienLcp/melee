@@ -13,7 +13,7 @@
     align-content: space-between
     background: var(--track-a)
     border-radius: var(--radius-l)
-    box-shadow: inset 0 0 0 var(--stroke-bold) var(--socket-line), 0 var(--edge) 0 var(--chipboard-dark), var(--shadow-card)
+    box-shadow: inset 0 0 0 var(--stroke-bold) var(--socket-line), var(--edge) var(--edge) 0 0 var(--chipboard-dark), var(--shadow-card)
     color: var(--ink)
     display: grid
     gap: var(--space-m)
@@ -26,8 +26,8 @@
     view-transition-name: compose
 
     &[data-hovered]
-      box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink), 0 calc(var(--edge) * 2) 0 var(--chipboard-dark), var(--shadow-lifted)
-      transform: translateY(calc(var(--edge) * -1))
+      box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink), calc(var(--edge) * 2) calc(var(--edge) * 2) 0 0 var(--chipboard-dark), var(--shadow-lifted)
+      transform: translate(calc(var(--edge) * -1), calc(var(--edge) * -1))
 
     .sockets
       display: flex

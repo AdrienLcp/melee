@@ -219,7 +219,7 @@
 
         &[data-lifted]
           background: var(--primary)
-          box-shadow: 0 calc(var(--tile-edge) * 2.6) 0 var(--primary-edge), var(--shadow-pulled)
+          box-shadow: calc(var(--tile-edge) * 2.6) calc(var(--tile-edge) * 2.6) 0 0 var(--primary-edge), var(--shadow-pulled)
           color: var(--on-primary)
           scale: 1.03
           transition-timing-function: var(--ease-out)
@@ -269,7 +269,7 @@
         animation: make-number-ghost-slides calc(var(--transition-base, 0s) * 1.3) var(--ease-out) forwards
         background: var(--primary)
         border-radius: inherit
-        box-shadow: 0 var(--tile-edge) 0 var(--primary-edge), var(--shadow-lifted)
+        box-shadow: var(--tile-edge) var(--tile-edge) 0 0 var(--primary-edge), var(--shadow-lifted)
         color: var(--on-primary)
         display: grid
         font-size: calc(var(--tile-font-size) * min(1, 3 / var(--digits, 1)))
@@ -285,7 +285,7 @@
         background: var(--card)
         block-size: var(--target)
         border-radius: var(--radius-full)
-        box-shadow: 0 var(--tile-edge) 0 var(--chipboard), var(--shadow-piece)
+        box-shadow: var(--tile-edge) var(--tile-edge) 0 0 var(--chipboard), var(--shadow-piece)
         color: var(--card-ink)
         display: grid
         font-size: var(--text-m)
@@ -373,7 +373,7 @@
           transition-timing-function: var(--ease-out)
 
     .operator
-      @include piece.piece($radius: var(--radius-m), $nubs: false)
+      @include piece.piece($radius: var(--radius-m))
       @include piece.pressable
 
       --sign-order: 0
@@ -411,9 +411,9 @@
 
       &[aria-pressed='true']
         background: var(--primary)
-        box-shadow: 0 calc(var(--edge) * 0.25) 0 var(--primary-edge), var(--shadow-pressed)
+        box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--primary-edge), var(--shadow-pressed)
         color: var(--on-primary)
-        transform: translateY(calc(var(--edge) * 0.75))
+        transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
 
       &[data-disabled]
         cursor: default
@@ -425,7 +425,7 @@
       grid-template-columns: auto auto minmax(0, 1fr)
 
     .action
-      @include piece.piece($radius: var(--radius-s), $nubs: false)
+      @include piece.piece($radius: var(--radius-s))
       @include piece.pressable
       @include typography.strong
 
@@ -444,7 +444,7 @@
 
       &.send
         background: var(--primary)
-        box-shadow: 0 var(--edge) 0 0 var(--primary-edge), var(--shadow-piece)
+        box-shadow: var(--edge) var(--edge) 0 0 var(--primary-edge), var(--shadow-piece)
         color: var(--on-primary)
 
       &[data-disabled]

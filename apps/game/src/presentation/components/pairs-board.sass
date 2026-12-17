@@ -69,7 +69,7 @@
     // Face down: the raw chipboard back, the box's four marks printed in a ring.
     .back
       background: var(--chipboard)
-      box-shadow: 0 var(--edge) 0 var(--chipboard-dark), var(--shadow-print)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard-dark), var(--shadow-print)
 
       &::before
         border: var(--stroke-thin) solid color-mix(in oklab, var(--chipboard-dark) 80%, var(--chipboard))
@@ -81,7 +81,7 @@
     // Face up: printed paper, one pictogram in one ink.
     .face
       background: var(--card)
-      box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-print)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-print)
       transform: rotateY(180deg)
       transition: background-color var(--transition-base, 0s) var(--ease-out), box-shadow var(--transition-base, 0s) var(--ease-out)
 
@@ -144,7 +144,7 @@
       translate: 0 calc(var(--edge) * -2)
 
     > .card[data-held] .face
-      box-shadow: inset 0 0 0 calc(var(--stroke-bold) + 1px) var(--pawn), 0 var(--edge) 0 var(--chipboard), var(--shadow-lifted)
+      box-shadow: inset 0 0 0 calc(var(--stroke-bold) + 1px) var(--pawn), var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-lifted)
 
     > .card:is([data-held], [data-won]) .who
       opacity: 1
@@ -155,7 +155,7 @@
 
     // This screen's own: a second keyline in ink outside the colour ring.
     > .card[data-held][data-mine] .face
-      box-shadow: inset 0 0 0 calc(var(--stroke-bold) + 1px) var(--pawn), 0 0 0 var(--stroke-bold) var(--board-ink), 0 var(--edge) 0 var(--chipboard), var(--shadow-lifted)
+      box-shadow: inset 0 0 0 calc(var(--stroke-bold) + 1px) var(--pawn), 0 0 0 var(--stroke-bold) var(--board-ink), var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-lifted)
 
     // Two that are not alike wobble once before both turn back.
     > .card[data-miss] .face

@@ -5,12 +5,12 @@
 
 @layer components
   .party-lid
-    @include piece.piece(var(--radius-l), $nubs: false)
+    @include piece.piece(var(--radius-l))
     @include piece.pressable
 
     // The lid's own chipboard: its fill darkened by its ink, so the edge under
     // a saffron lid is not the grey of a paper one.
-    --chipboard: color-mix(in oklab, var(--party) 55%, var(--party-ink))
+    --chipboard: var(--party-ink)
 
     align-content: stretch
     background: var(--party)

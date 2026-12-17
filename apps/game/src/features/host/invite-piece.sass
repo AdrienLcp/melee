@@ -13,7 +13,7 @@
     background: var(--track-a)
     border: 0
     border-radius: var(--radius-m)
-    box-shadow: 0 var(--edge) 0 var(--chipboard)
+    box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard)
     color: var(--board-ink)
     cursor: pointer
     display: flex
@@ -24,7 +24,7 @@
     transition: transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out)
 
     &[data-pressed]
-      box-shadow: 0 0 0 var(--chipboard)
+      box-shadow: 0 0 0 0 var(--chipboard)
       transform: translateY(var(--edge))
 
     svg

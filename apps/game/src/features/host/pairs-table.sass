@@ -98,7 +98,7 @@
         width: 1.2em
 
       &[data-showing]
-        box-shadow: 0 var(--edge) 0 var(--chipboard), var(--shadow-card), inset 0 0 0 var(--stroke-bold) var(--card-ink)
+        box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-card), inset 0 0 0 var(--stroke-bold) var(--card-ink)
 
     .name
       @include typography.card-name
@@ -117,7 +117,7 @@
       animation: pairs-tile-in var(--transition-base, 0s) var(--ease-land) backwards
       background: var(--card)
       border-radius: var(--radius-xs)
-      box-shadow: 0 2px 0 var(--chipboard), var(--shadow-pressed)
+      box-shadow: 2px 2px 0 0 var(--chipboard), var(--shadow-pressed)
       display: inline-grid
       flex: none
       height: 1.35em

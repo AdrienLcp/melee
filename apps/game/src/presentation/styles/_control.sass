@@ -46,7 +46,7 @@
 /// variant, exposed because the pending spinner paints itself in it while the
 /// label's own `color` is turned transparent.
 @mixin control
-  @include typography.title
+  @include typography.stamp
 
   align-items: center
   display: inline-flex
@@ -90,7 +90,7 @@
   // painted when the control was disabled stays painted.
   &.filled
     @include box
-    @include piece.piece($nubs: false)
+    @include piece.piece
     @include piece.pressable
     @include -changes
 
@@ -98,19 +98,19 @@
     --on-control: var(--on-primary)
 
     background: var(--primary)
-    box-shadow: 0 var(--edge) 0 var(--primary-edge), var(--shadow-raised)
+    box-shadow: var(--edge) var(--edge) 0 0 var(--primary-edge), var(--shadow-raised)
     color: var(--on-control)
 
     &:not([data-disabled])[data-pressed]
-      box-shadow: 0 calc(var(--edge) * 0.25) 0 var(--primary-edge), var(--shadow-pressed)
+      box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--primary-edge), var(--shadow-pressed)
 
     @media (hover: hover) and (pointer: fine)
       &:not([data-disabled])[data-hovered]:not([data-pressed])
-        box-shadow: 0 calc(var(--edge) * 1.75) 0 var(--primary-edge), var(--shadow-raised)
+        box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--primary-edge), var(--shadow-raised)
 
   &.outlined
     @include box
-    @include piece.piece($nubs: false)
+    @include piece.piece
     @include piece.pressable
     @include -changes
 
@@ -164,9 +164,9 @@
   &.filled[data-disabled],
   &.outlined[data-disabled]
     background: transparent
-    box-shadow: 0 0 0 transparent, 0 0 0 transparent, var(--shadow-recess-shallow)
-    outline: var(--stroke-thin) dashed var(--socket-line)
-    outline-offset: -2px
+    border-color: var(--socket-line)
+    border-style: dashed
+    box-shadow: 0 0 0 transparent, 0 0 0 transparent
     transform: none
 
   // After the variants on purpose: same specificity, so source order is what

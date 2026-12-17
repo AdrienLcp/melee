@@ -8,6 +8,12 @@ one part.
 
 ### Features
 
+- `[Game]` **Neo-brutalism.** The app is redrawn as a card table: a pale felt
+  green by day and aubergine by evening, every piece inked round its edge with
+  a hard shadow offset down and right, square corners, dense inks under dark
+  lettering, control labels stamped in condensed capitals, and doodles over
+  the felt.
+
 - `[Game]` **A kept evening has a colour, and a pencil that edits it**:
   _Tes parties_ shows the evenings the host kept as boxes in the colour
   they pick — nine, or none — with a pencil that opens the composer on
