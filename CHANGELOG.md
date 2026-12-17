@@ -12,7 +12,9 @@ one part.
   green by day and aubergine by evening, every piece inked round its edge with
   a hard shadow offset down and right, square corners, dense inks under dark
   lettering, control labels stamped in condensed capitals, and doodles over
-  the felt.
+  the felt. What is yours, or won, is a card pulled forward off the others;
+  what paid nothing is drawn dashed. The hidden comparison at `/design/` is
+  gone with the decision it was for.
 
 - `[Game]` **A kept evening has a colour, and a pencil that edits it**:
   _Tes parties_ shows the evenings the host kept as boxes in the colour

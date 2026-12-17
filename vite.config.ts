@@ -34,7 +34,6 @@ export default defineConfig({
     },
     ignorePatterns: [
       '.claude/skills',
-      'apps/game/public/design',
       'apps/server/scripts/questions-pt.json',
       // Written by the bank scripts with `JSON.stringify(rows, null, 2)`, never by hand.
       'apps/server/src/infrastructure/**/*.json',
@@ -64,7 +63,6 @@ export default defineConfig({
     },
     ignorePatterns: [
       '.claude/skills',
-      'apps/game/public/design',
       'apps/server/scripts/questions-pt.json',
       'apps/server/src/infrastructure/questions/question-bank.json'
     ],

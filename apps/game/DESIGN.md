@@ -1,29 +1,30 @@
 ---
 name: Melee
-description: A shelf of party games on one table — every screen is a printed piece out of the box.
+description: A shelf of party games on one table — every screen is a piece cut from the table's card, inked round its edge, its shadow hard and diagonal.
 colors:
-  board: "light-dark(oklch(92.5% 0.028 218), oklch(29% 0.04 226))"
-  board-ink: "light-dark(oklch(24% 0.035 250), oklch(95% 0.012 230))"
-  board-muted: "light-dark(oklch(43% 0.035 245), oklch(79% 0.025 230))"
-  track-a: "light-dark(oklch(97.5% 0.012 218), oklch(34.5% 0.042 226))"
-  track-b: "light-dark(oklch(88.5% 0.04 218), oklch(26.5% 0.035 226))"
-  track-five: "light-dark(oklch(83% 0.06 218), oklch(41% 0.06 226))"
-  track-ink: "light-dark(oklch(32% 0.04 245), oklch(86% 0.02 226))"
-  chipboard: "light-dark(oklch(60% 0.035 68), oklch(47% 0.035 68))"
-  chipboard-dark: "light-dark(oklch(48% 0.035 68), oklch(36% 0.03 68))"
-  shadow: "light-dark(oklch(30% 0.05 250 / 0.22), oklch(8% 0.02 250 / 0.55))"
-  card: "light-dark(oklch(99.5% 0.003 95), oklch(90% 0.016 95))"
-  card-ink: "oklch(21% 0.03 255)"
-  card-muted: "oklch(42% 0.03 255)"
-  socket: "light-dark(oklch(88% 0.03 218), oklch(25% 0.035 226))"
-  socket-line: "light-dark(oklch(57.5% 0.05 225), oklch(55% 0.05 226))"
-  socket-ink: "light-dark(oklch(30% 0.04 245), oklch(92% 0.015 230))"
-  tile-ink: "oklch(20% 0.03 255)"
-  tile-1: "light-dark(oklch(75% 0.14 32), oklch(71% 0.14 32))"
-  tile-2: "light-dark(oklch(87% 0.13 88), oklch(81% 0.13 88))"
-  tile-3: "light-dark(oklch(77% 0.1 240), oklch(72% 0.1 240))"
-  tile-4: "light-dark(oklch(81% 0.12 155), oklch(75% 0.12 155))"
-  tile-mark-1: "oklch(42% 0.16 30)"
+  board: "light-dark(oklch(93% 0.028 165), oklch(24% 0.035 290))"
+  board-ink: "light-dark(oklch(23% 0.05 290), oklch(95% 0.02 165))"
+  board-muted: "light-dark(oklch(42% 0.04 285), oklch(80% 0.03 170))"
+  track-a: "light-dark(oklch(99% 0.006 165), oklch(30% 0.04 290))"
+  track-b: "light-dark(oklch(88% 0.03 165), oklch(21% 0.03 290))"
+  track-five: "light-dark(oklch(81% 0.06 165), oklch(40% 0.06 290))"
+  track-ink: "light-dark(oklch(26% 0.05 290), oklch(90% 0.02 165))"
+  chipboard: "{colors.board-ink}"
+  chipboard-dark: "{colors.board-ink}"
+  shadow: "transparent"
+  table-ink: "{colors.board-ink}"
+  card: "oklch(99% 0.006 165)"
+  card-ink: "oklch(23% 0.05 290)"
+  card-muted: "oklch(42% 0.04 285)"
+  socket: "light-dark(oklch(88% 0.03 165), oklch(20% 0.03 290))"
+  socket-line: "light-dark(oklch(50% 0.05 170), oklch(62% 0.05 290))"
+  socket-ink: "light-dark(oklch(26% 0.05 290), oklch(92% 0.02 165))"
+  tile-ink: "oklch(21% 0.05 290)"
+  tile-1: "light-dark(oklch(69% 0.18 33), oklch(66% 0.18 33))"
+  tile-2: "light-dark(oklch(85% 0.155 84), oklch(81% 0.155 84))"
+  tile-3: "light-dark(oklch(74% 0.13 245), oklch(70% 0.13 245))"
+  tile-4: "light-dark(oklch(77% 0.155 148), oklch(73% 0.155 148))"
+  tile-mark-1: "oklch(30% 0.12 30)"
   tile-mark-2: "oklch(45% 0.11 75)"
   tile-mark-3: "oklch(40% 0.14 255)"
   tile-mark-4: "oklch(42% 0.12 155)"
@@ -62,10 +63,10 @@ colors:
   party-general-knowledge: "oklch(83% 0.09 240)"
   party-quick: "oklch(83% 0.13 50)"
   party-ink: "oklch(22% 0.035 255)"
-  primary: "oklch(55% 0.19 30)"
-  primary-edge: "oklch(40% 0.14 30)"
-  on-primary: "oklch(99% 0.005 95)"
-  good: "oklch(52% 0.13 155)"
+  primary: "oklch(69% 0.18 33)"
+  primary-edge: "{colors.board-ink}"
+  on-primary: "oklch(21% 0.05 290)"
+  good: "oklch(74% 0.15 150)"
   good-edge: "oklch(38% 0.1 155)"
   good-soft: "light-dark(oklch(86% 0.09 155), oklch(75% 0.11 155))"
   ticked: "light-dark(oklch(89% 0.055 32), oklch(38% 0.095 28))"
@@ -114,9 +115,9 @@ typography:
     fontWeight: 800
     fontFeature: "tnum"
 rounded:
-  s: "8px"
-  m: "12px"
-  l: "18px"
+  s: "0px"
+  m: "0px"
+  l: "0px"
   full: "999px"
 spacing:
   2xs: "0.25rem"
@@ -172,26 +173,32 @@ components:
 
 # Design System: Melee
 
-Recorded from the world built in stage 29 (`docs/plans/29-redesign.md`), not
-from the intention that preceded it. The tokens live in
+Recorded from the world built in stage 89 (`docs/plans/89-neo-brutalism.md`),
+over the box of stage 29 (`docs/plans/29-redesign.md`), not from the intention
+that preceded either. The tokens live in
 `src/presentation/styles/_tokens.sass`; where this file and that one disagree,
 the code is right and this file is stale.
 
 ## Overview
 
-**Creative North Star: "The Game Box on the Table"**
+**Creative North Star: "Cut From the Table's Card"**
 
-Melee is a shelf of game boxes on a table, and every screen is a printed
-piece out of one of them: the matte board everything is laid on, paper cards
-for what is read, die-cut chipboard pieces for what is pressed, a pawn per
-seat, and a spine per game on the shelf. Nothing is an app panel — no rounded card floating on a dark ground,
-no glow, no gradient. The board is pale sky by day and slate blue by evening;
-the printed pieces stay printed when the lights go down.
+Melee is a shelf of party games on one table, and every screen is a piece cut
+from the table's card: a flat printed face, square corners, a contour in the
+ink of whatever it lies on, and a hard shadow of that ink offset down and to
+the right. Paper cards for what is read, cut pieces for what is pressed, a
+pawn per seat, a spine per game on the shelf. Nothing is an app panel — no
+rounded card floating on a blur, no glow, no gradient, no soft shadow. The
+table is pale mint by day and deep violet by evening, with hand-drawn doodles
+scattered over it; paper stays light when the lights go down.
 
-The world was chosen by Adrien on 2026-10-04 from three example pages
-(`.impeccable/directions/boite.html`, local and uncommitted, is the reference
-the finish is judged against). Two looks are ruled out by `PRODUCT.md`: the
-party-game app (near-black, one neon accent, glows) and any period costume.
+The world was chosen by Adrien on 2026-12-17 from the neo-brutalist mockups
+(_maison_ palette, _gribouillis_ ground); the mockups gave the system, never
+the layouts, since the app had moved on since they were drawn. It replaced the
+game box of 2026-10-04 (stage 29), whose structure — board, paper, pieces,
+sockets, spines, pawns — it keeps whole and redraws. Two looks are ruled out
+by `PRODUCT.md`: the party-game app (near-black, one neon accent, glows) and
+any period costume.
 
 Density follows the reader. The console is read by a group from up to four
 metres, so it carries one idea at a time and lets it grow into the field; a
@@ -200,29 +207,36 @@ never scrolls.
 
 **Key Characteristics:**
 
-- One flat board colour on every screen at every phase; the phase is said by
-  the ink of the round's own marks — its sand and its pips.
-- Every control is a die-cut piece: a 3px chipboard edge, sprue nubs, lift
-  under a pointer, sink under a press.
+- One flat table colour on every screen at every phase, under a scatter of
+  doodles; the phase is said by the ink of the round's own marks — its sand
+  and its pips.
+- Every piece is inked round its edge and casts a hard shadow on the diagonal,
+  in the ink of the ground it lies on; a press sinks into that shadow, a lift
+  grows it.
+- _Yours_, or won, is a card **pulled forward** — twice its shadow, the piece
+  shifted up and left. Unpaid, empty or absent is **dashed**: the same shape,
+  unfilled, its contour broken.
 - Four answer inks, each with a printed shape, so colour is never the only cue.
 - Twelve pawn colours and three heads; the same piece names the same player
   on every screen, and no two seats ever hold the same one.
-- Two faces: Bricolage Grotesque condensed for what is printed on the box,
-  Atkinson Hyperlegible Next for what is read and for everything a person
-  typed.
+- Two faces: Bricolage Grotesque condensed for what is printed on the box and
+  stamped in capitals on every control, Atkinson Hyperlegible Next for what is
+  read and for everything a person typed.
 - A question and its four choices never scroll, measured at sixteen viewports.
 
 ## Colors
 
-A cool printed board under warm, saturated die-cut inks, every value one
+A cool mint table under warm, saturated printed inks, every value one
 `light-dark()` pair read off `color-scheme` (set by
 `@adrienlcp/theme-preference/color-scheme.css`).
 
 ### Primary
 
 - **Go Coral** (`--primary`, edge `--primary-edge`, label `--on-primary`): the
-  one colour that says _go_ — the `filled` button, the player's buzzer. Same value in both palettes; its darker edge is the piece's
-  chipboard.
+  one colour that says _go_ — the `filled` button, the player's buzzer. Same
+  value in both palettes, its label in the dark table ink; its shadow is the
+  ink of the ground like every piece's (`--primary-edge` is `--board-ink`,
+  re-pointed at `--card-ink` on paper).
 
 ### Secondary
 
@@ -289,8 +303,9 @@ A cool printed board under warm, saturated die-cut inks, every value one
 
 ### Neutral
 
-- **Board** (`--board`, `--board-ink`, `--board-muted`): the ground of every
-  screen. Components read the aliases `--field`, `--ink`, `--ink-muted`, which
+- **Board** (`--board`, `--board-ink`, `--board-muted`): the table, the ground
+  of every screen — mint by day, violet by evening, doodled over
+  (`/backgrounds/doodles-*.svg`, two tiles at two sizes per scheme). Components read the aliases `--field`, `--ink`, `--ink-muted`, which
   point at the board on `:root` and are re-pointed by a lid or a flip.
 - **Printed blues** (`--track-a`, `--track-b`, `--track-five`, `--track-ink`),
   named after the score track they were printed for and kept when it went.
@@ -299,9 +314,14 @@ A cool printed board under warm, saturated die-cut inks, every value one
 - **Paper** (`--card`, `--card-ink`, `--card-muted`, `--card-rule` the keyline
   inside a lid): question cards, the QR card, cover mounts, notices, text
   fields. Paper stays light in the dark palette and its ink is one value in
-  both.
-- **Chipboard** (`--chipboard`, `--chipboard-dark`) and **`--shadow-ink`**: the
-  raw edge under a piece's print, and the colour of the soft fall under it.
+  both. A card's own shadow falls on the table in **`--table-ink`**, which no
+  paper re-points, so by evening a light card casts a light shadow; what is
+  laid on the paper casts `--card-ink` (`paper-inks`).
+- **Chipboard** (`--chipboard`, `--chipboard-dark`): the hard shadow under a
+  piece — the ink of the ground it lies on, `--board-ink` on the table and
+  `--card-ink` on paper. The name is the die-cut box the table was before.
+  **`--shadow-ink`** is `transparent`: the soft `--shadow-*` layers stay in
+  the code, named by what a piece is doing, and draw nothing.
 - **Selection** (`--selection`): a tint of the track's blue that the board's ink
   reads on, so selected text never shows the browser's own colour.
 - **Socket** (`--socket`, `--socket-line` the dashed die-line, `--socket-ink`
@@ -910,52 +930,60 @@ paper edge: the list already shows every game's colour.
 
 ## Elevation & Depth
 
-Depth is physical and shallow: a printed piece sits a few millimetres proud of
-the board. The edge is a **hard** offset shadow in chipboard, not a blur; a
-soft `--shadow-*` layer underneath only grounds it. Nothing floats, nothing glows.
+Depth is flat and graphic: a piece is printed on the table with its shadow
+beside it. The shadow is **hard** — no blur, no spread — offset down and to
+the right by the same distance, in the ink of the ground the piece lies on.
+Nothing floats, nothing glows, and no soft layer grounds anything any more.
 
 ### A raised edge means a press
 
 Only a press is a piece. What informs — a seat's chip, a team's tray, a tally
-row, a readout beside a stepper, a duel or turn badge — is **flat**: its fill
-and, where it is the reader's own, an inset keyline, with no chipboard edge, no
-`--shadow-piece` and no lift. A printed card is the other quiet thing, never
-pressed. The one chip on the lobby's roster that has the edge is the reader's
-own, because it opens their seat's sheet (`piece.own-seat-piece`), which is
-also why it leads the list. A real button that looks flat by mistake is a bug
-the other way.
+row, a readout beside a stepper, a duel or turn badge — is **flat**: its fill,
+its contour, and where it is the reader's own, a bold keyline, with no shadow
+and no lift. A printed card is the other quiet thing, never pressed. The one
+chip on the lobby's roster that has the shadow is the reader's own, because it
+opens their seat's sheet (`piece.own-seat-piece`), which is also why it leads
+the list. A real button that looks flat by mistake is a bug the other way.
 
 ### Shadow Vocabulary
 
-The edge's depth is `--edge` (0.1875rem, 3px at the default size, on a piece
-and a card), and every move reads it twice — the shadow's offset and the
-travel — so the two stay in step at any root size: lifted, the edge grows by
-three quarters of itself as the piece rises as much; pressed, it sinks by three
-quarters and a quarter stays showing.
+The shadow's offset is `--edge` (0.25rem on a piece, 0.375rem on a card), and
+every move reads it twice — the shadow's offset and the travel — so the two
+stay in step at any root size: lifted, the shadow grows by three quarters of
+itself as the piece rises up and left as much; pressed, the piece sinks three
+quarters of the way into it and a quarter stays showing.
 
-- **Piece at rest** (`0 var(--edge) 0 0 var(--chipboard), var(--shadow-piece)`):
-  every die-cut piece (`piece` mixin).
-- **Piece lifted** (edge × 1.75, `translateY(calc(var(--edge) * -0.75))`, with
-  `var(--shadow-lifted)`): hover, fine pointers only (`pressable`).
-- **Piece pressed** (edge × 0.25, `translateY(calc(var(--edge) * 0.75))`, with
-  `var(--shadow-pressed)`).
-- **Card** (`0 var(--edge) 0 var(--chipboard), var(--shadow-card)`): paper,
-  never pressed (`card` mixin).
-- **Coral piece** (`--edge: 0.25rem` in `--primary-edge`, over
-  `var(--shadow-raised)`, lifted and pressed by the same ratios): the `filled`
-  button and the buzzer take their own darker coral as the edge.
-- **Recess** (`var(--shadow-recess-shallow)` to `var(--shadow-recess)`, with
-  `inset 0 0 0 2px var(--socket-line)` or a 2px dashed outline in it): a socket,
-  a disabled control, a dead buzzer; a paper text field takes the
-  `--shadow-field` well.
-- **Pulled forward** (`0 0 0 3px var(--spine), 0 9px 0 0 var(--chipboard),
-  var(--shadow-pulled)`): the chosen lid on the shelf.
-- **Overlay** (`var(--shadow-overlay)`): the menu's popover, the one thing
-  that leaves the board.
-- **Sheet** (`var(--shadow-sheet)`, cast upward, over `--scrim`): the same
-  leaflet below the split, rising from the bottom edge.
-- **Keyline** (`inset 0 0 0 3px var(--ink)`): _this one is yours_ — the own seat,
-  the line in hand, a selected strip segment while disabled.
+- **Piece at rest** (`border: var(--stroke-bold) solid var(--ink)`,
+  `var(--edge) var(--edge) 0 0 var(--chipboard)`): every cut piece (`piece`).
+- **Piece lifted** (shadow × 1.75, `translate(-0.75 edge, -0.75 edge)`): hover,
+  fine pointers only (`pressable`).
+- **Piece pressed** (shadow × 0.25, `translate(0.75 edge, 0.75 edge)`).
+- **Card** (`border: var(--stroke-bold) solid var(--card-ink)`,
+  `var(--edge) var(--edge) 0 0 var(--table-ink)`): paper, never pressed
+  (`card`).
+- **Card pulled forward** (shadow × 2 in `--table-ink`, the card shifted one
+  edge up and left — `card-pulled`): _yours_ or won — the seat's own row, the
+  pair turned, the winning reveal row, the chosen lid.
+- **Coral piece**: the `filled` button and the buzzer, the same hard shadow in
+  `--primary-edge` (the ground's ink). The buzzer is round, ringed in `--ink`
+  with its keyline printed a margin in.
+- **Inked chip** (`inset 0 0 0 var(--stroke-thin) <ink>` before the shadow):
+  a piece drawn by a box-shadow rather than a border — a letter cell, a number
+  tile, a puzzle brick, a mark on a board — carries its contour as an inset
+  ring so its size does not move.
+- **Dashed** (`var(--stroke-thin) dashed <ink>` as an outline at
+  `-stroke` offset, or the border itself dashed, no shadow, no fill): unpaid,
+  empty, refused or absent — a seat the round paid nothing, a blank Petit Bac
+  cell, a false start, the voter's own seat on a ballot.
+- **Recess** (`var(--shadow-recess-shallow)` to `var(--shadow-recess)`, an
+  inset socket-coloured offset, with `inset 0 0 0 2px var(--socket-line)` or a
+  2px dashed outline in it): a socket, a disabled control, a dead buzzer; a
+  paper text field takes the `--shadow-field` well.
+- **Overlay** and **Sheet**: the menu's popover and the same leaflet below the
+  split are cards like any other, over `--scrim` for the sheet.
+- **Keyline** (`inset 0 0 0 3px var(--ink)`): _this one is yours_ where a piece
+  cannot be pulled — the own seat chip, the line in hand, a selected strip
+  segment while disabled.
 
 **The Ruled, Never Dimmed Rule.** A state never lowers opacity. Disabled is
 the empty socket, its label at full text contrast; a gone seat is muted ink plus
@@ -963,11 +991,10 @@ its `AwayMark` tag; a spent tile is a socket.
 
 ## Shapes
 
-- **Radii**: `--radius-xs` 3px (the sprue nubs),
-  `--radius-s` 8px (small controls), `--radius-m` 12px (pieces,
-  controls, tiles, chips), `--radius-l` 18px (cards, lids, the room-code
-  token), `--radius-full` for round tokens. Round tokens (countdown, payout,
-  place, floor clock) are `card` at 50%.
+- **Radii**: none. `--radius-xs` to `--radius-l` are all `0px`, kept as names
+  so a component still says which family it belongs to; `--radius-full` is
+  the one round, for round tokens (the buzzer, countdown, payout, place,
+  floor clock, a slider's handle), which are `card` or `piece` at 50%.
 - **Spacing** is `--space-*` only — 4, 8, 12, 20, 32, 48, 72 — floors and caps
   of every fluid `clamp()` included. A size set outside a typography register
   is a `--text-*` step: 0.75, 0.8125, 0.875, 1, 1.25, 1.5rem.
@@ -975,12 +1002,8 @@ its `AwayMark` tag; a spent tile is a socket.
   keyline, a recess ring, a dashed socket), `--stroke-bold` 3px (an ink outline,
   the _yours_ keyline). `--hairline` is the board's rule whole, declared again
   by `box-lid` beside the `--rule` it reads.
-- **Sprue nubs**: two 10×3px notches top and bottom centre, cut in the colour of
-  the ground the piece sits on (`--ground`, defaulting to `--board`; a piece on
-  paper sets `--ground: var(--card)`). They use `::before`/`::after`; a piece
-  needing those passes `$nubs: false` (buttons do).
-- **Lid keyline**: a 2px `--card-rule` border inset `--space-s`, radius
-  `--radius-l - --space-xs` (`box-lid`).
+- **Lid keyline**: a 2px `--card-rule` border inset `--space-s`, square
+  (`box-lid`).
 - **Tile marks** (`TileMark`): circle, triangle, square, diamond on a 24-unit
   grid, floated at the start of the tile's first line.
 - **The pawn** (`Pawn`): head, body, base on a 24×28 grid, `fill: var(--pawn)`
@@ -1042,8 +1065,9 @@ shelf.
 
 ### Buttons (`Button`, `Link`, `ToggleButton` — `_control.sass`)
 
-- **Shape**: a piece. Sizes `small` (40px, `--radius-s`), `medium` (52px),
-  `large` (72px), labels in `title` trimmed to cap height so only the centre
+- **Shape**: a piece, square. Sizes `small` (40px), `medium` (52px),
+  `large` (72px), labels stamped in capitals (`typography.stamp`: the
+  condensed display face, 800) and trimmed to cap height so only the centre
   moves. `large` sets its label on a steeper clamp
   (`clamp(1.375rem, calc(var(--stage-unit) * 3.3), 2.25rem)`) so it never falls under `medium`'s.
 - **`filled`**: the coral piece, _go_. One per moment.
@@ -1085,7 +1109,7 @@ socket. On the console the same faces are printed, not pressable
 
 ### Question card (`_question-card.sass`, `AskedQuestion`)
 
-Paper, `--radius-l`, the prompt in Atkinson 700 sized by the square root of its
+Paper, square, inked round its edge, the prompt in Atkinson 700 sized by the square root of its
 length, the category (quiz rubric) above it. The round's clock lies along its
 top (`.card-clock`, `RoundProgress`), its seconds in `--card-ink`; the card's
 top padding is the clock's row. The reveal is the card turned over: the answer printed on the same
@@ -2064,8 +2088,12 @@ the games are the console's.
 - **Do** keep `@layer reset, tokens, base, components` declared in
   `index.html`: a layer's position is fixed where its name first appears.
 - **Do** make every control a piece (`piece` + `pressable`) and every read
-  surface a card (`card`); print on paper by setting `--ground: var(--card)` or
-  using `box-lid`.
+  surface a card (`card`); print on paper with `paper-inks` (which `card`
+  includes) or `box-lid`.
+- **Do** give every shadow the same offset on both axes, in the ink of the
+  ground it falls on: `--table-ink` under paper, `--card-ink` on it.
+- **Do** say _yours_ or _won_ by pulling the card forward, and _nothing_ by a
+  dashed contour — never by a new colour.
 - **Do** style state from react-aria's `data-*` attributes, hover only under
   `(hover: hover) and (pointer: fine)`.
 - **Do** turn any label that would frame a heading into a `VisuallyHidden`
@@ -2092,8 +2120,10 @@ the games are the console's.
 - **Don't** tell anything apart by colour alone.
 - **Don't** dim with opacity; rule, recess or mute the ink.
 - **Don't** set danger as tinted text; stamp it.
-- **Don't** use near-black grounds, neon accents, glows, gradients, or a period
-  pastiche.
+- **Don't** use near-black grounds, neon accents, glows, gradients, blurred
+  shadows, rounded corners, or a period pastiche.
+- **Don't** cast a shadow straight down: a vertical offset is the box this
+  world replaced.
 - **Don't** animate anything inside a running round except the clock.
 - **Don't** invert the QR card in the dark palette.
 - **Don't** give a framed screen the page entrance, or a size container

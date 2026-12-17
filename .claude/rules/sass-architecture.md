@@ -155,11 +155,16 @@ style stay at the call site) and `--hairline` for the board's rule whole;
 whose zero the fallback face draws at another width, so a measure is the zero
 of its line's face measured in Chromium and written in `em`; a soft shadow is a
 `--shadow-<role>` layer whole (`--shadow-piece`, `--shadow-pressed`,
-`--shadow-recess`…, coloured `--shadow-ink`), the chipboard edge beside it
-staying the piece's own depth, `--edge`: a press, a lift or a pull reads its
-travel from `--edge` as well as its shadow's offset
-(`translateY(calc(var(--edge) * 0.75))` against `calc(var(--edge) * 0.25)`),
-since a rem travel against a px shadow stays in step at one root size only. A step the scale lacks joins it. A value that changes with the screen is a **role token** beside the
+`--shadow-recess`…, coloured `--shadow-ink`, which is `transparent` in this
+world so the layers draw nothing), the hard shadow beside it staying the
+piece's own depth, `--edge`, in `--chipboard` — the ink of the ground the piece
+lies on, `--board-ink` on the table and `--card-ink` on paper; a card's own
+shadow on the table is `--table-ink`, which no paper re-points. Every hard
+shadow is diagonal, its x offset its y offset (`var(--edge) var(--edge) 0 0`),
+and a press, a lift or a pull reads its travel from `--edge` on both axes as
+well as its shadow's offset (`translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))`
+against `calc(var(--edge) * 0.25)`), since a rem travel against a px shadow
+stays in step at one root size only. A step the scale lacks joins it. A value that changes with the screen is a **role token** beside the
 scale — `--space-stage-split`, `--space-stage-rows`, `--space-framed` — rather
 than the same `clamp()` typed into each component.
 
@@ -173,7 +178,7 @@ lands in two commits: exact tokenisation, which changes no pixel, then the snaps
 to the scale.
 
 A literal is the element's own geometry: `0`, `100%`, a grid template, an
-`em` tracking its font, a sprue nub's 10×3. A font size taken against its line
+`em` tracking its font. A font size taken against its line
 — a rank beside a fitted name, a score above it — is a `--text-em-*` step
 (`--text-em-s`, `--text-em-l`, `--text-em-xl`); only `1em` stays a literal. **Fitted display type is geometry
 too**, written on the component inside its own container and floored on the
@@ -184,7 +189,7 @@ a fitted board is drawn: the floor `e2e/choice-fits.spec.ts` holds every word
 to. The scale is a range, not a cap: it grows at either end in the same
 pattern (`--text-3xs`). A spacing `clamp()` takes its
 floor and its cap from the scale. What stays a literal is a few pixels of
-joint: a pip gap, a strip's seam, a sprue nub. The same value written a second
+joint: a pip gap, a strip's seam. The same value written a second
 time for the same purpose is promoted: `question-card.clock-margin` is where
 the sand lies on a card, wherever a card is drawn.
 
