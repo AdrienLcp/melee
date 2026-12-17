@@ -253,8 +253,22 @@ const matchesNormalized = (
     return true
   }
 
-  return allowed > 0 && editDistanceWithin(target, attempt, allowed)
+  return (
+    allowed > 0 &&
+    digitsOf(target) === digitsOf(attempt) &&
+    editDistanceWithin(target, attempt, allowed)
+  )
 }
+
+const DIGIT_RUN = /\p{N}+/gu
+
+/**
+ * A digit is never a typo: `1ere` for `2nde`, `1914` for `1915` and `5` for
+ * `7` name a different answer, however close the letters around them. So a
+ * forgiven match keeps every number of the answer exactly, in order.
+ */
+const digitsOf = (normalized: string): string =>
+  (normalized.match(DIGIT_RUN) ?? []).join(' ')
 
 /**
  * Whether the answer is *somewhere in* what was typed. One field takes one

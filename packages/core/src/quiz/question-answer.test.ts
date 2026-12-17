@@ -56,6 +56,24 @@ describe('gradeQuizGuess', () => {
     expect(isRight('deux trois quatre cinq', question)).toBe(false)
   })
 
+  it('[quiz] refuses the decoy written as a number beside an accepted spelling', () => {
+    const question: QuestionAnswer = {
+      accepted: [
+        '2de Guerre mondiale',
+        '2e Guerre mondiale',
+        '2nde Guerre mondiale',
+        'Guerre 1939-1945'
+      ],
+      answer: 'Seconde Guerre mondiale',
+      decoys: ['Première Guerre mondiale', 'guerre de Sécession', 'Vikings']
+    }
+
+    expect(isRight('1ere guerre mondiale', question)).toBe(false)
+    expect(isRight('guerre 1914-1918', question)).toBe(false)
+    expect(isRight('2nde guerre mondiale', question)).toBe(true)
+    expect(isRight('seconde guerre mondial', question)).toBe(true)
+  })
+
   it('[quiz] takes any spelling the bank named as well as the answer', () => {
     const question: QuestionAnswer = {
       accepted: ['Cervin', 'Matterhorn'],

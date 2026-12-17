@@ -228,6 +228,11 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **A digit is never a typo**: a typed answer one or two letters
+  off is still forgiven, but never across a number — _1ere guerre mondiale_
+  no longer passes for _2nde Guerre mondiale_, nor _1918_ for _1919_. In
+  every game that matches a typed answer.
+
 - `[Server]` **The assistant's door explains the latest settings**:
   `describe_games` now says what the blind test's `crossesGenres` does, and
   what Mot mystère's `wordLengths` and `language` and Mot le plus long's

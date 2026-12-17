@@ -151,6 +151,26 @@ describe('matchesAnswer, against answers the bank calls wrong', () => {
     )
   })
 
+  it('[matching] never forgives a digit, whatever the decoys spell out', () => {
+    const secondWar = {
+      distinctFrom: ['Première Guerre mondiale'],
+      expected: '2nde Guerre mondiale'
+    }
+
+    expect(matchesAnswer({ ...secondWar, given: '1ere guerre mondiale' })).toBe(
+      false
+    )
+    expect(matchesAnswer({ ...secondWar, given: '2nde guerre mondial' })).toBe(
+      true
+    )
+    expect(
+      matchesAnswer({ expected: 'Traité de 1919', given: 'traite de 1918' })
+    ).toBe(false)
+    expect(
+      matchesAnswer({ expected: 'Traité de 1919', given: 'traite de 191' })
+    ).toBe(false)
+  })
+
   it('[matching] leaves an answer nothing crowds exactly as forgiving', () => {
     const winslet = {
       distinctFrom: ['Cate Blanchett', 'Nicole Kidman', 'Naomi Watts'],
