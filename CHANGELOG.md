@@ -228,6 +228,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A pawn already home no longer reads _+0 case_**: a round that
+  walks a pawn nothing prints nothing beside it, as the standings did, and a
+  seat on the last case reads _Arrivée_ on its own reveal rather than a
+  failure.
+
 - `[Shared]` **A digit is never a typo**: a typed answer one or two letters
   off is still forgiven, but never across a number — _1ere guerre mondiale_
   no longer passes for _2nde Guerre mondiale_, nor _1918_ for _1919_. In

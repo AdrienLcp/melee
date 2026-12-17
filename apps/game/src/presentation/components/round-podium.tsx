@@ -307,8 +307,8 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
 }
 
 /**
- * Nought, on a row the round paid nothing: _0 pt_, or on a track the _+0 case_
- * its pawn walked — every row carries its figure, so none loses its column.
+ * Nought, on a row the round paid nothing: _0 pt_, or on a track an empty
+ * cell where its pawn walked none — every row keeps its figure's column.
  */
 const UnpaidFigure: React.FC<{
   /** The seat's own pawn; `null` with no pawn of its own. */
@@ -329,8 +329,8 @@ const UnpaidFigure: React.FC<{
 
 /**
  * What the round paid a seat, beside its name: points with the clock's share
- * apart, or on a track the squares its own pawn walked — _+0_ included, so a
- * row never loses its line — and nothing for a seat whose team walks, since
+ * apart, or on a track the squares its own pawn walked — an empty cell for
+ * none, which keeps the row's line — and nothing for a seat whose team walks, since
  * the team's move is the standings' to print.
  */
 export const AwardFigure: React.FC<{

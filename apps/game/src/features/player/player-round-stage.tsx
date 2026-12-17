@@ -1182,9 +1182,9 @@ const YourRound: React.FC<{
   const walked = pawn?.move ?? 0
   const { board } = view.settings
   // A pawn the finish stopped walked less than its answer earned, and _+1_
-  // beside a perfect answer would read as a punishment.
-  const hasArrived =
-    board.kind === 'track' && walked > 0 && (pawn?.case ?? 0) >= board.length
+  // beside a perfect answer would read as a punishment — nor _+0_ for one
+  // already home.
+  const hasArrived = board.kind === 'track' && (pawn?.case ?? 0) >= board.length
   const points = award?.points ?? 0
   const speedBonus = isOnTrack ? 0 : (award?.speedBonus ?? 0)
   // An answer that counted walks nought at worst, and says so rather than
