@@ -5,7 +5,7 @@
 @keyframes letter-tile-face-down
   from, to
     background: var(--spine)
-    box-shadow: 0 var(--tile-edge) 0 var(--spine-edge)
+    box-shadow: var(--tile-edge) var(--tile-edge) 0 0 var(--spine-edge)
     color: transparent
 
 @layer components
@@ -36,7 +36,7 @@
 
     &[data-face='faceDown']
       background: var(--spine)
-      box-shadow: 0 var(--tile-edge) 0 var(--spine-edge)
+      box-shadow: var(--tile-edge) var(--tile-edge) 0 0 var(--spine-edge)
       color: transparent
 
     &[data-face='faceUp']

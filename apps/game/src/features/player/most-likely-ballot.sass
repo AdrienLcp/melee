@@ -43,11 +43,13 @@
         overflow-wrap: anywhere
         white-space: normal
 
-      // The voter's own seat says so by its dashed keyline rather than by a
-      // line of its own under the name: the word is read out, not drawn.
+      // The voter's own seat says so by its edge drawn dashed rather than by
+      // a line of its own under the name: the word is read out, not drawn.
+      // The edge itself, not a keyline inside it, so a two-line name keeps
+      // the tile's whole height.
       &:has(> .mark)
-        outline: var(--stroke-bold) dashed var(--board-muted)
-        outline-offset: calc(var(--stroke-bold) * -2)
+        border-color: var(--board-muted)
+        border-style: dashed
 
         .mark
           @include accessibility.visually-hidden

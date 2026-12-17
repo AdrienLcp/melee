@@ -47,8 +47,18 @@
     &[data-won]
       @include piece.card-pulled
 
-    &[data-none] .why
-      color: var(--card-muted)
+    // A seat that turned no pair: the same row unfilled, dashed in the
+    // table's ink (the card's inks are the paper's), as every reveal draws a
+    // seat the round paid nothing.
+    &[data-none]
+      background: transparent
+      border-color: var(--table-ink)
+      border-style: dashed
+      box-shadow: none
+      color: var(--table-ink)
+
+      .why
+        color: inherit
 
     &[data-you] .name
       text-decoration: underline

@@ -45,12 +45,12 @@
 
     &[data-mark='placed']
       background: var(--letter-placed)
-      box-shadow: 0 var(--edge) 0 0 var(--letter-placed-edge), var(--shadow-piece)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--letter-placed-edge), var(--shadow-piece)
       color: var(--tile-ink)
 
     &[data-mark='present']
       background: var(--letter-present)
-      box-shadow: 0 var(--edge) 0 0 var(--letter-present-edge), var(--shadow-piece)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--letter-present-edge), var(--shadow-piece)
       color: var(--tile-ink)
 
     // A letter the word does not hold sinks into the board: still pressable,

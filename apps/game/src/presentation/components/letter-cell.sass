@@ -34,11 +34,11 @@
 
     &[data-mark='placed']
       background: var(--letter-placed)
-      box-shadow: 0 var(--cell-edge) 0 var(--letter-placed-edge)
+      box-shadow: inset 0 0 0 var(--stroke-thin) var(--tile-ink), var(--cell-edge) var(--cell-edge) 0 0 var(--letter-placed-edge)
 
     &[data-mark='present']
       background: var(--letter-present)
-      box-shadow: 0 var(--cell-edge) 0 var(--letter-present-edge)
+      box-shadow: inset 0 0 0 var(--stroke-thin) var(--tile-ink), var(--cell-edge) var(--cell-edge) 0 0 var(--letter-present-edge)
 
     &[data-mark='absent']
       background: var(--socket)

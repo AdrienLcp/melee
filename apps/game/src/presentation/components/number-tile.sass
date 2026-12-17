@@ -17,7 +17,7 @@
     background: var(--card)
     border: 0
     border-radius: var(--tile-radius, var(--radius-m))
-    box-shadow: var(--tile-edge) var(--tile-edge) 0 0 var(--chipboard), var(--shadow-piece)
+    box-shadow: inset 0 0 0 var(--stroke-thin) var(--card-ink), var(--tile-edge) var(--tile-edge) 0 0 var(--chipboard), var(--shadow-piece)
     color: var(--card-ink)
     display: grid
     font-size: var(--tile-font-size, 2rem)
@@ -32,6 +32,7 @@
     // so it reads as made without the colour.
     &[data-made]
       background: var(--tile-2)
+      box-shadow: inset 0 0 0 var(--stroke-thin) var(--tile-ink), var(--tile-edge) var(--tile-edge) 0 0 var(--chipboard), var(--shadow-piece)
       color: var(--tile-ink)
 
     > .made-mark
