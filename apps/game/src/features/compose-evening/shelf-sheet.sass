@@ -21,6 +21,7 @@
 
   .shelf-sheet
     background: var(--board)
+    border-block-start: var(--stroke-bold) solid var(--ink)
     border-radius: var(--radius-l) var(--radius-l) 0 0
     box-shadow: var(--shadow-sheet)
     color: var(--ink)
@@ -70,7 +71,7 @@
 
     .family-games
       display: grid
-      gap: var(--space-xs)
+      gap: var(--space-s)
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr))
 
     // The minus sits over the pick's end, mounted on every game and opened by
@@ -81,14 +82,14 @@
       > *
         grid-area: 1 / 1
 
+    // A spine of the shelf, inked and shadowed as on the front door.
     .pick
       @include focus.ring
+      @include piece.piece
       @include piece.pressable
 
       align-items: center
       background: var(--spine)
-      border: 0
-      border-radius: var(--radius-m)
       color: var(--spine-ink)
       column-gap: var(--space-s)
       cursor: pointer
@@ -107,7 +108,7 @@
       align-self: center
       background: color-mix(in oklab, var(--spine-ink) 16%, transparent)
       border: 0
-      border-radius: var(--radius-full)
+      border-radius: var(--radius-s)
       color: var(--spine-ink)
       cursor: pointer
       display: grid
@@ -115,6 +116,8 @@
       justify-self: end
       margin-inline-end: var(--space-xs)
       place-items: center
+      // Over the pick, which a piece positions.
+      position: relative
       transition: opacity var(--transition-base, 0s) var(--ease-out), scale var(--transition-base, 0s) var(--ease-out), background-color var(--transition-fast, 0s) var(--ease-out)
       width: var(--control-height)
 
@@ -131,7 +134,7 @@
 
       animation: shelf-count-pop var(--transition-base, 0s) var(--ease-land)
       background: color-mix(in oklab, var(--spine-ink) 16%, transparent)
-      border-radius: var(--radius-full)
+      border-radius: var(--radius-s)
       display: grid
       height: 1.75rem
       place-items: center

@@ -6,13 +6,15 @@
 
 @layer components
   .composed-card
+    --edge: 0.1875rem
     --head-height: calc(var(--control-height) + var(--space-s))
     container: composed-card / inline-size
 
     animation: composed-card-in var(--transition-slow, 0s) var(--ease-out) backwards
     background: var(--card)
+    border: var(--stroke-bold) solid var(--card-ink)
     border-radius: var(--radius-l)
-    box-shadow: inset 0 0 0 var(--stroke-bold) var(--card-rule)
+    box-shadow: var(--edge) var(--edge) 0 0 var(--card-ink)
     display: grid
     grid-template-columns: minmax(0, 1fr)
     outline: none
@@ -32,7 +34,7 @@
         --row-gap-closed: 0rem
 
         animation: composed-card-out var(--transition-base, 0s) var(--ease-in) forwards, row-closes var(--transition-base, 0s) var(--ease-out) calc(var(--transition-base, 0s) * 0.6) both, composed-card-gap-closes var(--transition-base, 0s) var(--ease-out) calc(var(--transition-base, 0s) * 0.6) both
-    transition: box-shadow var(--transition-base, 0s) var(--ease-out), scale var(--transition-base, 0s) var(--ease-out), translate var(--transition-fast, 0s) var(--ease-out)
+    transition: box-shadow var(--transition-base, 0s) var(--ease-out), scale var(--transition-base, 0s) var(--ease-out), transform var(--transition-base, 0s) var(--ease-out), translate var(--transition-fast, 0s) var(--ease-out)
     // A dragged card follows the pointer and the ones it passes step aside
     // (`use-pointer-reorder`), which shows where it lands.
     translate: 0rem var(--drag-shift, 0rem)
@@ -41,19 +43,20 @@
       @include focus.ring
 
     &[data-open]
-      box-shadow: inset 0 0 0 var(--stroke-bold) var(--card-rule), var(--shadow-lifted)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--card-ink), var(--shadow-lifted)
 
     // Laid out beside its settings, nothing unfolds: the chevron goes, its
-    // room to the name, and a ring of ink says which card the middle shows.
+    // room to the name, and the card the middle shows stands pulled forward.
     &[data-beside] .card-toggle > svg:last-child
       display: none
 
     &[data-shown]
-      box-shadow: inset 0 0 0 var(--stroke-bold) var(--card-rule), 0 0 0 var(--stroke-bold) var(--card), 0 0 0 calc(2 * var(--stroke-bold)) var(--card-ink)
+      box-shadow: calc(var(--edge) * 2) calc(var(--edge) * 2) 0 0 var(--card-ink)
+      transform: translate(calc(var(--edge) * -1), calc(var(--edge) * -1))
 
     &[data-lifted],
     &[data-dragging]
-      box-shadow: var(--shadow-lifted)
+      box-shadow: calc(var(--edge) * 3) calc(var(--edge) * 3) 0 0 var(--card-ink), var(--shadow-lifted)
       scale: 1.02
       z-index: 2
 
@@ -148,7 +151,7 @@
 
       background: none
       border: 0
-      border-radius: var(--radius-full)
+      border-radius: var(--radius-s)
       color: inherit
       cursor: pointer
       display: grid

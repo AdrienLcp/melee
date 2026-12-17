@@ -162,10 +162,10 @@
         grid-column: 2
         text-wrap: balance
 
-      // Pulled forward off the shelf: twice the chipboard showing, the board's
-      // ink round it, and the tick printed solid.
+      // Pulled forward off the shelf: twice the shadow showing, and the tick
+      // printed solid.
       &:is(.spine-slot[data-selected] *)
-        box-shadow: inset 0 0 0 var(--stroke-bold) var(--board-ink), calc(var(--edge) * 2) calc(var(--edge) * 2) 0 0 var(--chipboard), var(--shadow-pulled)
+        box-shadow: calc(var(--edge) * 2) calc(var(--edge) * 2) 0 0 var(--chipboard), var(--shadow-pulled)
         transform: translate(calc(var(--edge) * -1), calc(var(--edge) * -1))
 
         .tick
@@ -176,10 +176,12 @@
           > svg
             opacity: 1
 
-      // Once anything is ticked, the rest sit back in their socket.
+      // Once anything is ticked, the rest sit back in their socket, their
+      // contour dashed like a piece not yet cut out.
       &:is([data-any-ticked] .spine-slot:not([data-selected]) *)
         background: var(--socket)
-        box-shadow: var(--shadow-recess)
+        border-style: dashed
+        box-shadow: none
         color: var(--socket-ink)
 
     .spine-rules
@@ -187,9 +189,10 @@
       @include piece.pressable
       @include focus.ring
 
+      // The end of the box is paper, the rules printed inside it.
       align-content: center
-      background: var(--spine)
-      color: var(--spine-ink)
+      background: var(--card)
+      color: var(--card-ink)
       display: grid
       gap: 0.125rem
       justify-items: center
@@ -203,10 +206,12 @@
         height: 1.25rem
         width: 1.25rem
 
+      // Stamped condensed, so the capitals hold to the end's narrow width.
       .rules-word
-        @include typography.tagline
+        @include typography.stamp
 
         font-size: var(--text-2xs)
+        font-stretch: 75%
         max-width: 100%
         overflow-wrap: anywhere
         text-align: center
@@ -214,7 +219,8 @@
       // Sits back with its spine once another game is ticked.
       &:is([data-any-ticked] .spine-slot:not([data-selected]) *)
         background: var(--socket)
-        box-shadow: var(--shadow-recess)
+        border-style: dashed
+        box-shadow: none
         color: var(--socket-ink)
 
       // Pulled forward with its spine, the box's end lifted as one piece.
