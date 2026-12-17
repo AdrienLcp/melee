@@ -29,8 +29,8 @@ type ScaleFiguresProps = {
   ratio: number
   reference: ScaleFigure
   target: ScaleFigure
-  /** Where the true height stands, and its label; `null` before the reveal. */
-  truth?: { label: string; ratio: number } | null
+  /** Where the true height stands; `null` before the reveal. The size itself is the reveal's headline. */
+  truth?: { ratio: number } | null
 }
 
 /** A figure's box as the custom properties its mask is cut from. */
@@ -111,9 +111,7 @@ export const ScaleFigures: React.FC<ScaleFiguresProps> = ({
               className='truth'
               data-shown={truth !== null || undefined}
               style={{ '--truth': truth?.ratio ?? ratio }}
-            >
-              <span className='truth-label'>{truth?.label}</span>
-            </span>
+            />
           </span>
           <figcaption>{target.names[locale]}</figcaption>
         </figure>

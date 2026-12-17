@@ -1,5 +1,5 @@
 import type { PlayerId } from '@melee/protocol/identifiers'
-import type { ScaleRoundContent } from '@melee/protocol/scale'
+import type { ScaleRoundContent, StatedSize } from '@melee/protocol/scale'
 import type { SizeVerdict } from '@melee/protocol/scoring'
 
 import {
@@ -30,6 +30,12 @@ const drawnFigure = ({ box, file, names }: ServedScaleFigure) => ({
   names
 })
 
+const statedSizeOf = ({
+  heightMetres,
+  stated
+}: ServedScaleFigure): StatedSize =>
+  stated ?? { measure: 'height', metres: heightMetres }
+
 /** The round as a seat, the wall or the console reads it: the sizes and the truth only once revealed. */
 export const scaleContentView = ({
   content,
@@ -44,8 +50,8 @@ export const scaleContentView = ({
   reference: drawnFigure(content.reference),
   revealedMetres: isRevealed
     ? {
-        reference: content.reference.heightMetres,
-        target: content.target.heightMetres
+        reference: statedSizeOf(content.reference),
+        target: statedSizeOf(content.target)
       }
     : null,
   revealedRatio: isRevealed ? content.ratio : null,

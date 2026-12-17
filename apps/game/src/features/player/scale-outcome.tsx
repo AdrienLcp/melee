@@ -6,6 +6,7 @@ import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 import { scaleContent } from '@/helpers/round-content'
 import { shownPoints } from '@/helpers/shown-points'
 import { useSeatPawnPiece } from '@/presentation/components/pawn-pieces'
+import { ScaleAnswer } from '@/presentation/components/scale-answer'
 import { ScaleFigures } from '@/presentation/components/scale-figures'
 import { useScaleWords } from '@/presentation/components/use-scale-words'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
@@ -19,16 +20,16 @@ type ScaleOutcomeProps = {
 }
 
 /**
- * This seat's reveal: the pair to scale with its own size risen behind the
+ * This seat's reveal: the answer, the pair to scale with its own size risen behind the
  * target in its pawn's ink, the true height ruled across, and a card saying
- * how far it missed, what it was paid and both sizes in metres.
+ * how far it missed, what it was paid and the size it set.
  */
 export const ScaleOutcome: React.FC<ScaleOutcomeProps> = ({
   players,
   round,
   youId
 }) => {
-  const { locale, translate } = useI18n()
+  const { translate } = useI18n()
   const words = useScaleWords()
   const content = scaleContent(round)
   const seat = players.findIndex((player) => player.id === youId)
@@ -45,10 +46,15 @@ export const ScaleOutcome: React.FC<ScaleOutcomeProps> = ({
 
   const truth = content.revealedRatio
   const missed = award?.verdict.kind === 'size' ? award.verdict.ratio : null
-  const targetMetres = content.revealedMetres.target
+  const stated = content.revealedMetres.target
 
   return (
     <div className='scale-outcome' data-game='scale'>
+      <ScaleAnswer
+        reference={content.reference}
+        sizes={content.revealedMetres}
+        target={content.target}
+      />
       <div className='stage'>
         <ScaleFigures
           ghosts={
@@ -59,13 +65,7 @@ export const ScaleOutcome: React.FC<ScaleOutcomeProps> = ({
           ratio={truth}
           reference={content.reference}
           target={content.target}
-          truth={{
-            label: translate('scale.truth', {
-              name: content.target.names[locale],
-              size: words.size(targetMetres)
-            }),
-            ratio: truth
-          }}
+          truth={{ ratio: truth }}
         />
       </div>
       <div className='answer-card'>
@@ -82,8 +82,10 @@ export const ScaleOutcome: React.FC<ScaleOutcomeProps> = ({
             </b>
             <span className='sizes'>
               {translate('scale.yourSize', {
-                truth: words.size(targetMetres),
-                yours: words.size(targetMetres * missed)
+                yours: words.stated({
+                  ...stated,
+                  metres: stated.metres * missed
+                })
               })}
             </span>
           </>

@@ -30,41 +30,37 @@ export const isPerfectOrder = ({
 }: Pick<OrderVerdict, 'swappedPairs'>): boolean => swappedPairs === 0
 
 /**
- * The pairs of `sent` that `trueOrder` has the other way round, or `null` when
- * `sent` is not the same events once each — a frame that is not an answer to
- * this round.
+ * The pairs of `sent` that `trueOrder` has the other way round, each as the
+ * two ids in the order `sent` put them, or `null` when `sent` is not the same
+ * events once each — a frame that is not an answer to this round.
  */
-export const swappedPairsOf = <TId>({
+export const swapsOf = <TId>({
   sent,
   trueOrder
 }: {
   sent: readonly TId[]
   trueOrder: readonly TId[]
-}): number | null => {
+}): (readonly [TId, TId])[] | null => {
   const rankOf = new Map(trueOrder.map((id, rank) => [id, rank]))
-  const ranks = sent.flatMap((id) => {
-    const rank = rankOf.get(id)
-
-    return rank === undefined ? [] : [rank]
-  })
 
   if (
     sent.length !== trueOrder.length ||
     new Set(sent).size !== sent.length ||
-    ranks.length !== sent.length
+    sent.some((id) => !rankOf.has(id))
   ) {
     return null
   }
 
-  let swapped = 0
-
-  for (const [index, rank] of ranks.entries()) {
-    for (const later of ranks.slice(index + 1)) {
-      if (rank > later) {
-        swapped += 1
-      }
-    }
-  }
-
-  return swapped
+  return sent.flatMap((id, index) =>
+    sent
+      .slice(index + 1)
+      .filter((later) => (rankOf.get(id) ?? 0) > (rankOf.get(later) ?? 0))
+      .map((later) => [id, later] as const)
+  )
 }
+
+/** How many pairs of `sent` are the wrong way round: what an order is paid on, and what its reveal draws. */
+export const swappedPairsOf = <TId>(order: {
+  sent: readonly TId[]
+  trueOrder: readonly TId[]
+}): number | null => swapsOf(order)?.length ?? null

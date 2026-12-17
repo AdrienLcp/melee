@@ -3598,6 +3598,7 @@ export const EN_DICTIONARY = defineDictionary({
         third: 'The answer draws the true size and sets every try beside it.'
       }
     },
+    length: '{size} long',
     metres: '{size} m',
     millimetres: '{size} mm',
     name: 'To scale',
@@ -3605,6 +3606,9 @@ export const EN_DICTIONARY = defineDictionary({
     notToScale: 'Not to scale',
     play: 'Play To scale',
     prompt: 'at its true size beside: {reference}',
+    reveal: {
+      title: 'The answer was'
+    },
     roundDuration: 'Time to resize',
     rule: 'Give the drawing its true size beside the other one: the closer you get, the more you score.',
     scoring:
@@ -3619,8 +3623,7 @@ export const EN_DICTIONARY = defineDictionary({
     tagline: 'Two drawings, one true size.',
     tooBig: '{percent:number}% too big',
     tooSmall: '{percent:number}% too small',
-    truth: '{name}: {size}',
-    yourSize: 'Yours: {yours}, the real one: {truth}'
+    yourSize: 'Yours: {yours}'
   },
   slate: {
     board: {

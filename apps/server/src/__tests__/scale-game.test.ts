@@ -138,6 +138,7 @@ describe('a to-scale round through the seam', () => {
     expect(round?.revealedSizes).toBeNull()
     expect(transcriptOf(zoe.frames)).not.toContain(String(TRUTH))
     expect(transcriptOf(zoe.frames)).not.toContain('heightMetres')
+    expect(transcriptOf(zoe.frames)).not.toContain('"measure"')
     expect(hostView(host)?.currentContent).toEqual({
       kind: 'scale',
       ratio: TRUTH
@@ -183,8 +184,8 @@ describe('a to-scale round through the seam', () => {
 
     expect(revealed?.revealedRatio).toBe(TRUTH)
     expect(revealed?.revealedMetres).toEqual({
-      reference: figureOf('person').heightMetres,
-      target: figureOf('giraffe').heightMetres
+      reference: { measure: 'height', metres: 1.75 },
+      target: { measure: 'height', metres: 5.5 }
     })
     expect(
       revealed?.revealedSizes?.map(({ ratio }) => ratio).toSorted()

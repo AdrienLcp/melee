@@ -64,9 +64,20 @@ export const sentSizeSchema = z.object({
   ratio: sizeRatioSchema
 })
 
+/**
+ * A figure's size as a table knows it: a giraffe by its height, a bus by its
+ * length. The stage compares drawn heights, so a length is never what the
+ * ratio is taken on, only what the reveal prints.
+ */
+export const statedSizeSchema = z.object({
+  measure: z.enum(['height', 'length']),
+  metres: z.number().positive()
+})
+
 export type ScaleBox = z.infer<typeof scaleBoxSchema>
 export type ScaleFigure = z.infer<typeof scaleFigureSchema>
 export type SentSize = z.infer<typeof sentSizeSchema>
+export type StatedSize = z.infer<typeof statedSizeSchema>
 
 /**
  * The round as every screen reads it. Both figures are public from the first
@@ -78,9 +89,9 @@ export const scaleRoundContentSchema = z.object({
   kind: z.literal('scale'),
   /** The figure that stands still. */
   reference: scaleFigureSchema,
-  /** Both real sizes, in metres of their drawn height, and `null` until the reveal. */
+  /** Both real sizes as a table knows them, and `null` until the reveal. */
   revealedMetres: z
-    .object({ reference: z.number().positive(), target: z.number().positive() })
+    .object({ reference: statedSizeSchema, target: statedSizeSchema })
     .nullable(),
   /** The target's true height over the reference's, and `null` until the reveal. */
   revealedRatio: z.number().positive().nullable(),

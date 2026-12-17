@@ -20,7 +20,9 @@
       block-size: 100%
       border-block-end: 2px solid var(--board-muted)
       display: flex
-      gap: calc(var(--ref-h) * 0.18)
+      // A floor under the gap, or a speck of a reference prints its name
+      // against the target's.
+      gap: max(calc(var(--ref-h) * 0.18), var(--space-m))
       justify-content: center
 
     .stand
@@ -105,17 +107,3 @@
       &[data-shown]
         clip-path: inset(-3em -50% -3em 0)
         opacity: 1
-
-    .truth-label
-      @include typography.caption-strong
-
-      background: var(--card)
-      border-radius: var(--radius-s)
-      box-shadow: var(--shadow-print)
-      color: var(--card-ink)
-      font-size: clamp(var(--text-xs), 3.6cqh, var(--text-l))
-      inset-block-end: 0.4em
-      inset-inline-start: 0
-      padding: 0.1em 0.5em
-      position: absolute
-      white-space: nowrap

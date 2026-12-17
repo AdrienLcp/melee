@@ -30,7 +30,8 @@ export const servedScaleFigures = (): ServedScaleFigure[] => {
       file,
       heightMetres: measure === 'height' ? metres : (metres * box[3]) / box[2],
       id,
-      names
+      names,
+      stated: { measure, metres }
     }))
 
   return figures

@@ -3423,6 +3423,7 @@ export const FR_DICTIONARY = defineDictionary({
         third: 'La réponse trace la vraie taille et pose chaque essai à côté.'
       }
     },
+    length: '{size} de long',
     metres: '{size} m',
     millimetres: '{size} mm',
     name: 'À l’échelle',
@@ -3430,6 +3431,9 @@ export const FR_DICTIONARY = defineDictionary({
     notToScale: 'Pas à l’échelle',
     play: 'Jouer à À l’échelle',
     prompt: 'à sa vraie taille à côté de : {reference}',
+    reveal: {
+      title: 'La réponse était'
+    },
     roundDuration: 'Temps pour ajuster',
     rule: 'Redonne au dessin sa vraie taille à côté de l’autre : plus tu es près, plus tu gagnes.',
     scoring:
@@ -3444,8 +3448,7 @@ export const FR_DICTIONARY = defineDictionary({
     tagline: 'Deux dessins, une seule vraie taille.',
     tooBig: '{percent:number} % trop grand',
     tooSmall: '{percent:number} % trop petit',
-    truth: '{name} : {size}',
-    yourSize: 'Ta taille : {yours}, la vraie : {truth}'
+    yourSize: 'Ta taille : {yours}'
   },
   slate: {
     board: {

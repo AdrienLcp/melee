@@ -1,0 +1,114 @@
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The seat's cards and the true years in two lines of five sharing one
+  // grid, so each card and each year hold the same track: down a narrow
+  // screen, the cards in a column and the years beside them; across a wide
+  // one, the cards in a row and the years under them.
+  .timeline-threads
+    container-type: inline-size
+    min-width: 0
+
+    > .board
+      display: grid
+      grid-template-columns: minmax(0, 1fr) clamp(2.5rem, 14cqi, 5rem) auto
+      grid-template-rows: repeat(5, auto)
+      position: relative
+      row-gap: var(--space-xs)
+
+    .yours, .truth
+      display: grid
+      grid-row: 1 / -1
+      grid-template-rows: subgrid
+      list-style: none
+      margin: 0
+      padding: 0
+
+    .yours
+      grid-column: 1
+
+    .truth
+      grid-column: 3
+
+    li
+      @starting-style
+        opacity: 0
+        translate: 0 -0.5rem
+
+      display: grid
+      min-width: 0
+      transition: opacity var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * var(--order) * 0.5), translate var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * var(--order) * 0.5)
+
+    .yours .timeline-card
+      --timeline-card-padding: calc(var(--space-xs) - var(--stroke-bold)) calc(var(--space-s) - var(--stroke-bold))
+      --timeline-year-size: var(--text-l)
+
+      align-items: baseline
+      column-gap: var(--space-s)
+      grid-template-columns: 3.2em minmax(0, 1fr)
+
+    .slot
+      @include piece.card(var(--radius-s))
+      @include typography.score
+
+      align-content: center
+      display: grid
+      font-size: var(--text-m)
+      font-variant-numeric: tabular-nums
+      justify-items: center
+      padding-inline: var(--space-xs)
+
+    // Each thread draws itself in once the cards have landed; a swapped one
+    // is inked wrong and drawn heavier, so it reads without the colour.
+    .threads
+      block-size: 100%
+      inline-size: 100%
+      inset: 0
+      overflow: visible
+      pointer-events: none
+      position: absolute
+
+      path
+        @starting-style
+          stroke-dashoffset: 1
+
+        fill: none
+        stroke: var(--board-muted)
+        // No resting stroke-dashoffset here: declared after the starting
+        // style, it would win the cascade and the thread would cut in.
+        stroke-dasharray: 1
+        stroke-linecap: round
+        stroke-width: var(--stroke-thin)
+        transition: stroke-dashoffset var(--transition-slow, 0s) var(--ease-out) calc(var(--transition-slow, 0s) + var(--transition-fast, 0s) * var(--order) * 0.6)
+
+        &[data-swapped]
+          stroke: var(--wrong-ink)
+          stroke-width: calc(var(--stroke-bold) + 1px)
+
+  @container (width >= 40rem)
+    .timeline-threads > .board
+      column-gap: clamp(var(--space-xs), 1.6cqi, var(--space-m))
+      grid-template-columns: repeat(5, minmax(0, 1fr))
+      grid-template-rows: auto clamp(2.5rem, 6cqi, 4rem) auto
+
+      .yours, .truth
+        grid-column: 1 / -1
+        grid-template-columns: subgrid
+        grid-template-rows: none
+
+      .yours
+        grid-row: 1
+
+      .truth
+        grid-row: 3
+
+      .yours .timeline-card
+        --timeline-card-padding: initial
+        --timeline-year-size: initial
+
+        align-items: initial
+        grid-template-columns: initial
+
+      .slot
+        padding-block: var(--space-2xs)

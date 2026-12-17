@@ -122,6 +122,17 @@ one part.
 
 ### Improvements
 
+- `[Game]` **À l'échelle's reveal prints the answer**: the resized figure's
+  real size is the headline, the one beside it a step quieter, on the wall,
+  the console and every player's screen. A figure a table knows by its
+  length reads as one — _Bus 12 m de long_ — where the line used to print
+  the 3,4 m its drawing stands. The names under two figures no longer touch
+  when one is tiny.
+
+- `[Game]` **Frise shows which pairs were swapped**: a player's reveal
+  threads their order to the true one, each crossing one swapped pair, the
+  threads of the cards caught in a swap inked red and drawn heavier.
+
 - `[Game]` **Text can be selected again away from the game**: only the
   player's screen and the host's console refuse a selection, against the
   search sheet Android opens over a press that misses; the front door, the

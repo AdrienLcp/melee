@@ -3823,6 +3823,7 @@ const PORTUGUESE = defineDictionary({
           'A resposta traça o tamanho verdadeiro e põe cada tentativa ao lado.'
       }
     },
+    length: '{size} de comprimento',
     metres: '{size} m',
     millimetres: '{size} mm',
     name: 'À escala',
@@ -3830,6 +3831,9 @@ const PORTUGUESE = defineDictionary({
     notToScale: 'Fora de escala',
     play: 'Jogar a À escala',
     prompt: 'no seu verdadeiro tamanho ao lado de: {reference}',
+    reveal: {
+      title: 'A resposta era'
+    },
     roundDuration: 'Tempo para ajustar',
     rule: 'Devolve ao desenho o seu verdadeiro tamanho ao lado do outro: quanto mais perto, mais ganhas.',
     scoring:
@@ -3845,8 +3849,7 @@ const PORTUGUESE = defineDictionary({
     tagline: 'Dois desenhos, um só tamanho verdadeiro.',
     tooBig: '{percent:number} % grande demais',
     tooSmall: '{percent:number} % pequeno demais',
-    truth: '{name}: {size}',
-    yourSize: 'O teu: {yours}, o verdadeiro: {truth}'
+    yourSize: 'O teu: {yours}'
   },
   slate: {
     board: {

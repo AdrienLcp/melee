@@ -97,6 +97,7 @@ import { SwatchRound } from '@/features/player/swatch-round'
 import { ThinkAlikeAnswer } from '@/features/player/think-alike-answer'
 import { ThinkAlikeRevealed } from '@/features/player/think-alike-revealed'
 import { TimelineAnswer } from '@/features/player/timeline-answer'
+import { TimelineThreads } from '@/features/player/timeline-threads'
 import { YourTrackStrip } from '@/features/player/your-track-strip'
 import { answerFitting } from '@/helpers/answer-fitting'
 import {
@@ -1843,8 +1844,8 @@ const SwatchRevealed: React.FC<{
 
 /**
  * The cards turned over: this seat's own order with every year now printed on
- * it, so whatever is out of place reads at a glance, and the pairs it swapped
- * said above. A seat that sent nothing reads the true order instead.
+ * it, threaded to the true order so each pair it swapped is a crossing, and
+ * how many said above. A seat that sent nothing reads the true order instead.
  */
 const TimelineRevealed: React.FC<{
   dated: DatedTimelineEvent[]
@@ -1867,11 +1868,11 @@ const TimelineRevealed: React.FC<{
           <span className='order-words'>{orderWords(swappedPairs)}</span>
         )}
       </p>
-      <TimelineStrip
-        aria-label={title}
-        events={sent ?? dated}
-        layout='ordered'
-      />
+      {sent === null ? (
+        <TimelineStrip aria-label={title} events={dated} layout='ordered' />
+      ) : (
+        <TimelineThreads aria-label={title} dated={dated} sent={sent} />
+      )}
     </div>
   )
 }

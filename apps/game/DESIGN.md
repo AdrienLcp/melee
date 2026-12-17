@@ -337,6 +337,9 @@ A cool mint table under warm, saturated printed inks, every value one
   _revealed_ phase, the payout token.
 - **Danger** (`--danger` ground, `--danger-ink` text): always a stamped block,
   never tinted text, so its contrast is fixed in both palettes.
+- **Wrong** (`--wrong-ink`): a wrong mark drawn straight on the board, where
+  a danger block would be a slab — a timeline's swapped thread. Always drawn
+  heavier than its neighbours as well, so the colour is never the only cue.
 - **Focus**: no colour of its own. The ring is drawn in `--ink`
   (`_focus.sass`), the one colour guaranteed against whatever ground is current,
   since the phase and the reflex flip repaint the ground under it. Every
@@ -1715,6 +1718,20 @@ each, the chosen row in the _yours_ keyline with a coral dot; the host's own
 line carries a pen and _Yours_ in `--tile-mark-3`. Under them the typed line
 (a paper field) and _I'll say it aloud_ on a socket. A seated console keeps
 the single field and its die.
+
+### Reveals that show why (`ScaleAnswer`, `TimelineThreads`)
+
+- **À l'échelle** prints its answer the way the quiz does: the resized
+  figure's real size as the reveal's headline, the reference's beside it a
+  step quieter, both as a table knows them — _Bus 12 m de long_, never the
+  drawn height a length becomes. The dashed truth line carries no label: the
+  headline says it, and a label at the line's end ran off a phone.
+- **Frise** threads the seat's order to the true one on its own screen: its
+  cards in a column and the true years beside them (in a row under them past
+  40rem), a thread from each card to its year. Every crossing is one swapped
+  pair, so the count above is the number of crossings; a swap is a relation
+  between two cards, so no single card is marked wrong. The threads draw in
+  once the cards have landed.
 
 ### Slate
 

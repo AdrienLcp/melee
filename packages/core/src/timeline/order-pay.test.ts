@@ -3,7 +3,12 @@ import { describe, expect, it } from 'vite-plus/test'
 import { MOST_A_ROUND_PAYS } from '@melee/protocol/scoring'
 
 import { clockedPay } from '../scoring/speed-bonus'
-import { isPerfectOrder, pointsForOrder, swappedPairsOf } from './order-pay'
+import {
+  isPerfectOrder,
+  pointsForOrder,
+  swappedPairsOf,
+  swapsOf
+} from './order-pay'
 
 const TRUE_ORDER = ['a', 'b', 'c', 'd', 'e']
 
@@ -31,6 +36,25 @@ describe('how far an order is from the true one', () => {
     expect(swapped(['a', 'b', 'c', 'd'])).toBeNull()
     expect(swapped(['a', 'a', 'c', 'd', 'e'])).toBeNull()
     expect(swapped(['a', 'b', 'c', 'd', 'z'])).toBeNull()
+  })
+})
+
+describe('which pairs an order swapped', () => {
+  it('[timeline] names the one event that jumped and each it jumped over, in the order sent', () => {
+    expect(
+      swapsOf({ sent: ['e', 'a', 'b', 'c', 'd'], trueOrder: TRUE_ORDER })
+    ).toEqual([
+      ['e', 'a'],
+      ['e', 'b'],
+      ['e', 'c'],
+      ['e', 'd']
+    ])
+  })
+
+  it('[timeline] names two neighbours swapped and nothing else', () => {
+    expect(
+      swapsOf({ sent: ['a', 'c', 'b', 'd', 'e'], trueOrder: TRUE_ORDER })
+    ).toEqual([['c', 'b']])
   })
 })
 

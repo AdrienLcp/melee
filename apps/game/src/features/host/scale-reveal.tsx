@@ -6,9 +6,9 @@ import { scaleContent } from '@/helpers/round-content'
 import { shownPoints } from '@/helpers/shown-points'
 import { Pawn } from '@/presentation/components/pawn'
 import { useSeatPawnPieces } from '@/presentation/components/pawn-pieces'
+import { ScaleAnswer } from '@/presentation/components/scale-answer'
 import { ScaleFigures } from '@/presentation/components/scale-figures'
 import { useScaleWords } from '@/presentation/components/use-scale-words'
-import { useI18n } from '@/presentation/i18n/i18n-provider'
 
 import './scale-reveal.sass'
 
@@ -21,12 +21,11 @@ type ScaleRevealProps = {
 }
 
 /**
- * The pair at last to scale, every seat's size rising behind the target in
+ * The answer on top, the pair at last to scale beneath it, every seat's size rising behind the target in
  * its pawn's ink and the true height ruled across them; beside it, the seats
  * best first, each with how far it missed and what it was paid.
  */
 export const ScaleReveal: React.FC<ScaleRevealProps> = ({ players, round }) => {
-  const { locale, translate } = useI18n()
   const words = useScaleWords()
   const pieceOf = useSeatPawnPieces()
   const content = scaleContent(round)
@@ -55,6 +54,11 @@ export const ScaleReveal: React.FC<ScaleRevealProps> = ({ players, round }) => {
   return (
     <div className='scale-reveal'>
       <div className='stage'>
+        <ScaleAnswer
+          reference={content.reference}
+          sizes={content.revealedMetres}
+          target={content.target}
+        />
         <ScaleFigures
           ghosts={ranked.map(({ player, ratio, seat }) => ({
             colour: pieceOf(seat).colour,
@@ -64,13 +68,7 @@ export const ScaleReveal: React.FC<ScaleRevealProps> = ({ players, round }) => {
           ratio={truth}
           reference={content.reference}
           target={content.target}
-          truth={{
-            label: translate('scale.truth', {
-              name: content.target.names[locale],
-              size: words.size(content.revealedMetres.target)
-            }),
-            ratio: truth
-          }}
+          truth={{ ratio: truth }}
         />
       </div>
       <ol

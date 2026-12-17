@@ -1,0 +1,29 @@
+@use '../styles/typography'
+
+@layer components
+  // Lands as a revealed card does, once the figures have risen: a keyframe
+  // rather than a starting style, which a console's reveal mounts past.
+  .scale-answer
+    --travel-offset: 0 0
+    --travel-scale: 1.06
+
+    animation: page-enter var(--transition-slow, 0s) var(--ease-out) var(--transition-slow, 0s) both
+    align-items: baseline
+    column-gap: 0.9em
+    display: flex
+    flex-wrap: wrap
+    margin: 0
+    row-gap: var(--space-2xs)
+    transform-origin: left center
+
+    > .target
+      @include typography.billboard-revealed
+
+      color: var(--board-ink)
+      font-size: var(--scale-answer-size, clamp(var(--text-2xl), calc(var(--stage-unit) * 6), 4.5rem))
+
+    > .reference
+      @include typography.billboard-light
+
+      color: var(--board-muted)
+      font-size: max(var(--text-m), calc(var(--scale-answer-size, clamp(var(--text-2xl), calc(var(--stage-unit) * 6), 4.5rem)) * 0.45))

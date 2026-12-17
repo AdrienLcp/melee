@@ -1,4 +1,4 @@
-import type { ScaleFigure } from '@melee/protocol/scale'
+import type { ScaleFigure, StatedSize } from '@melee/protocol/scale'
 
 /** A figure as the deal reads it: what it is called in the room's played list, and how tall it stands as drawn. */
 export type SizedFigure = {
@@ -8,10 +8,14 @@ export type SizedFigure = {
 }
 
 /**
- * A figure as the server holds it: what every screen draws, and its real
- * height, which never leaves before the reveal.
+ * A figure as the server holds it: what every screen draws, its real height
+ * and the size a table knows it by, neither of which leaves before the reveal.
  */
-export type ServedScaleFigure = ScaleFigure & SizedFigure
+export type ServedScaleFigure = ScaleFigure &
+  SizedFigure & {
+    /** Missing on a round stored before it was dealt with one. */
+    stated?: StatedSize
+  }
 
 /**
  * The nearest a pair may be dealt to the same height. Every round opens on

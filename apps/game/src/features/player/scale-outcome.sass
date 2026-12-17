@@ -2,11 +2,13 @@
 
 @layer components
   .scale-outcome
+    --scale-answer-size: var(--text-2xl)
+
     display: grid
     gap: var(--space-s)
 
     > .stage
-      block-size: clamp(13rem, 44dvh, 24rem)
+      block-size: clamp(12rem, 38dvh, 22rem)
       padding-block-end: calc(var(--space-l) + var(--space-xs))
 
     > .answer-card
