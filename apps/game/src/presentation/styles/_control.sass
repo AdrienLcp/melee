@@ -3,6 +3,9 @@
 @use './piece'
 @use './typography'
 
+/// The height of a `large` control, which a band holding one is sized from.
+$large-height: 4.5rem
+
 /// The box a control is *cut* as: the height a press aims at and the padding
 /// that holds the label off its edge, the piece's contour paid out of it. A
 /// mixin the two pieces opt into rather than a rule the root applies, because
@@ -26,7 +29,7 @@
 
   &.large
     border-radius: var(--radius-m)
-    min-height: 4.5rem
+    min-height: $large-height
     padding: 0 calc(var(--space-l) - var(--stroke-bold))
 
 /// What a control changes between two of its states — a variant traded, a

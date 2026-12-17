@@ -122,6 +122,12 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The Ready press stays in reach**: on a player's lobby, reveal
+  and final board it is laid after the last row and held to the foot of the
+  screen on a ruled band while the page scrolls above it, its hold still
+  filling, and it settles after the last row once scrolled to. The own
+  standings row held at the foot stops above it.
+
 - `[Game]` **À l'échelle's reveal prints the answer**: the resized figure's
   real size is the headline, the one beside it a step quieter, on the wall,
   the console and every player's screen. A figure a table knows by its

@@ -383,15 +383,9 @@ const RevealedRound: React.FC<RevealedRoundProps> = ({
           <RoundClock clock={clock} view={view} />
         </div>
       </div>
-      <BackAtTheTable
-        clock={clock}
-        hold={readyHold}
-        onReady={onReady}
-        view={view}
-      />
-      {/* Every seat the round opened on, after the press rather than over
-        it: twenty-four rows under the seat's own result pushed the hold and
-        Ready a whole screen down. */}
+      {/* Every seat the round opened on. Twenty-four rows push the press a
+        screen down, so it is laid last and held to the foot of the screen
+        until the page scrolls to where it rests. */}
       <RoundPodium
         isEverySeat
         players={view.players}
@@ -401,6 +395,12 @@ const RevealedRound: React.FC<RevealedRoundProps> = ({
       />
       <TableColours round={round} view={view} />
       <OverallStandings view={view} />
+      <BackAtTheTable
+        clock={clock}
+        hold={readyHold}
+        onReady={onReady}
+        view={view}
+      />
     </section>
   )
 }
@@ -466,9 +466,9 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
         <HostAwayFold isHostConnected={view.isHostConnected} />
         {view.teams.length > 0 ? (
           <>
-            {again}
             <TeamFinish titles={titles} view={view} />
             {perGame}
+            {again}
           </>
         ) : (
           <>
@@ -483,9 +483,9 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
             ) : (
               <h1 className='final-nobody'>{translate('host.final.nobody')}</h1>
             )}
-            {again}
             <FinalRows titles={titles} view={view} />
             {perGame}
+            {again}
           </>
         )}
       </section>

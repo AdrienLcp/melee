@@ -35,13 +35,19 @@ Two floors hold on every role:
 
 A player's reveal scrolls, and its first viewport owes the answer, the
 round's block's head (_This round_ and the seat's own result), the hold and
-the Ready press, all in the flow — never positioned over a row. The round's
-podium comes right after the press: it lists every seat the round opened on —
-the paid ones first, then the rest at nought — and is never cut for height,
-so above the press twenty-four rows pushed Ready a whole screen down. The
-overall standings come after it, at a fixed legible size, and the page
-scrolls to the last row; nothing divides the screen by the room's size. Lying
-down, the standings take a column beside the round instead.
+the Ready press. The first three are in the flow; the press is laid **last**
+and held to the foot of the screen (`position: sticky`, on a band ruled only
+while stuck) over the rows scrolling under it, and rests after the last row
+once scrolled to, so no row is under it at the end of the scroll. The same
+goes for the lobby and the final board. A sticky held at the foot can only be
+the last thing in its box: in the middle of the flow it sticks while still
+below the screen, and leaves by the top. The round's podium lists every seat
+the round opened on — the paid ones first, then the rest at nought — and is
+never cut for height. The overall standings come after it, at a fixed legible
+size, their own row held at the foot above the press's band
+(`--ranked-you-inset-end`); nothing divides the screen by the room's size.
+Lying down, the standings take a column beside the round instead, and the
+press keeps to the round's column, in the flow: a grid area bounds a sticky.
 
 ## Two blocks on every reveal
 

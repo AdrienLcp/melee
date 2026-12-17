@@ -1,17 +1,50 @@
+@use '../../presentation/styles/control'
 @use '../../presentation/styles/fold'
 @use '../../presentation/styles/mark'
 
 @layer components
+  // The band the press is held on at the foot of the screen: a row scrolled
+  // to stops above it, as does the own standings row (`player-round.sass`).
+  :root:has(.player-round > .back-at-the-table[data-open])
+    --ready-band: calc(var(--stroke-thin) + var(--space-s) + #{control.$large-height} + max(var(--space-s), var(--safe-area-bottom)))
+
+    scroll-padding-block-end: var(--ready-band)
+
   // Where the table's next press lands — under the lobby's game, the round, or
   // the final placing: the word to the wall that this seat is back.
+  // In the flow where it is placed, and held to the foot of the screen once
+  // the page scrolls it away: bled to the gutters on a band, so the rows
+  // scrolling under it never show through. On the fold itself, because the
+  // fold clips its child, which stops a sticky inside it.
   .back-at-the-table
     @include fold.opens-in-column(var(--space-m))
 
     align-self: stretch
+    container-type: scroll-state
+    inset-block-end: 0
+    margin-inline: calc(var(--gutter-left) * -1) calc(var(--gutter-right) * -1)
+    position: sticky
+    z-index: 1
 
     > div
+      border-block-start: var(--stroke-thin) solid transparent
       display: flex
       flex-direction: column
+      padding: var(--space-s) var(--gutter-right) max(var(--space-s), var(--safe-area-bottom)) var(--gutter-left)
+      transition: background-color var(--transition-base, 0s) var(--ease-out), box-shadow var(--transition-base, 0s) var(--ease-out), border-color var(--transition-base, 0s) var(--ease-out)
+
+    // Ruled off and lifted only while it floats over the rows; at rest it is
+    // a line of the page, printed on the page.
+    @container scroll-state(stuck: bottom)
+      > div
+        background-color: var(--field)
+        border-block-start-color: var(--rule)
+        box-shadow: var(--shadow-sheet)
+
+    @supports not (container-type: scroll-state)
+      > div
+        background-color: var(--field)
+        border-block-start-color: var(--rule)
 
     .toggle-button
       position: relative

@@ -228,13 +228,6 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
           </div>
         </div>
 
-        <BackAtTheTable
-          clock={clock}
-          hold={tableStartHoldOf(view)}
-          onReady={onReady}
-          view={view}
-        />
-
         <YourTrackStrip view={view} />
 
         {/* The seats are a grid counted against the box around them, which a
@@ -265,6 +258,15 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
         {view.settings.teams.kind !== 'aloud' && (
           <RoomInvitation roomCode={view.code} />
         )}
+
+        {/* Last, held to the foot of the screen while the page scrolls
+            above it, and laid after the last row once scrolled to it. */}
+        <BackAtTheTable
+          clock={clock}
+          hold={tableStartHoldOf(view)}
+          onReady={onReady}
+          view={view}
+        />
       </section>
     )
   }
