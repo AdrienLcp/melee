@@ -228,6 +228,13 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A wall standing up gives the round its share of the height**:
+  on a tall screen the reveal's round block — Case noire's grid and black
+  word, Casse-tête's rows, Réflexe's race — was drawn a few pixels tall
+  under the standings. The round and the standings now share the height,
+  the rest of the seats stand under the podium rather than in the middle
+  of an empty band, and a full table's standings take two columns.
+
 - `[Game]` **A pawn already home no longer reads _+0 case_**: a round that
   walks a pawn nothing prints nothing beside it, as the standings did, and a
   seat on the last case reads _Arrivée_ on its own reveal rather than a

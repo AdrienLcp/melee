@@ -423,30 +423,34 @@
         > .stage.revealed
           --standings-height: calc(50dvh - 10rem)
 
+          // The round's block and the standings share the height, neither
+          // under what its own text needs. Sized to its content, a block that
+          // divides its box — the black square's grid, the puzzles' rows, the
+          // reflex race — measured 0px, and the standings were drawn over it.
           @include layout.wide
-            align-content: center
             display: grid
-            grid-template: 'panel' minmax(0, auto) 'standings' minmax(0, auto) / minmax(0, 1fr)
+            grid-template: 'panel' minmax(min-content, 1fr) 'standings' minmax(min-content, 1fr) / minmax(0, 1fr)
             row-gap: var(--space-stage-split)
 
             &.holding
-              grid-template: 'panel' minmax(0, auto) 'standings' minmax(0, auto) 'hold' auto / minmax(0, 1fr)
+              grid-template: 'panel' minmax(min-content, 1fr) 'standings' minmax(min-content, 1fr) 'hold' auto / minmax(0, 1fr)
 
-            // A list that divides its box is handed one: what the answer leaves.
-            &:has(> .standings > :is(.scoreboard, .track-podium))
-              grid-template: 'panel' minmax(0, auto) 'standings' minmax(0, 1fr) / minmax(0, 1fr)
+            // The heap stands under the steps rather than in the middle of
+            // what they leave, the two centred together: a tall wall left a
+            // band of nothing between them. It claims the height its chips
+            // take at their cap, as on the final board.
+            // Past twelve seats the rows stand in two columns, as on a
+            // narrow wall: one of twenty-four in half the height was drawn
+            // at the text floor.
+            &:has(> .standings > .scoreboard > li:nth-child(13)) .scoreboard
+              @include boxed-standings.two-ranked-columns
 
-              &.holding
-                grid-template: 'panel' minmax(0, auto) 'standings' minmax(0, 1fr) 'hold' auto / minmax(0, 1fr)
+            > .standings > .track-podium
+              align-content: center
+              grid-template-rows: auto minmax(0, auto)
 
-            // The guesses divide their box too, so the colour's panel is
-            // handed a share of the height rather than what it would ask —
-            // and so does every seat's calculation.
-            &:has(> .reveal-panel:is([data-game='swatch'], [data-game='makenumber'], [data-game='thinkalike'], [data-game='fiveclues']))
-              grid-template: 'panel' minmax(0, 1fr) 'standings' minmax(0, 1fr) / minmax(0, 1fr)
-
-              &.holding
-                grid-template: 'panel' minmax(0, 1fr) 'standings' minmax(0, 1fr) 'hold' auto / minmax(0, 1fr)
+              .rest
+                contain-intrinsic-block-size: calc(var(--rest-rows) * clamp(var(--text-xs), 2.8cqi, 1.75rem) * 2.2)
 
       > .stage.finished > .final-board
         align-content: center
