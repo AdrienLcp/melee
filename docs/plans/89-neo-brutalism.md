@@ -1,3 +1,5 @@
+<!-- cspell:words maison gribouillis brutalisme Ouvrir mystère échelle -->
+
 # 89 — Neo-brutalism
 
 The whole app moves from the die-cut game box to a neo-brutalist card table:
