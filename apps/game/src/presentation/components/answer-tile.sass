@@ -16,7 +16,9 @@
     hyphens: auto
     min-height: 4.2em
     overflow-wrap: anywhere
-    padding: 0.5em 0.8em
+    // The contour is paid out of the padding, so the words keep the room
+    // every screen was measured with.
+    padding: calc(0.5em - var(--stroke-bold)) calc(0.8em - var(--stroke-bold))
     text-align: start
     // A press has to land the moment the thumb does; this keeps WebKit from
     // holding it back to see whether a second tap makes it a zoom.

@@ -147,8 +147,9 @@
     flex: 1
     // The tray's padding and gaps are paid for out of each stamp's own sides,
     // so no strip is wider than it was when every caller measured its
-    // `stacks-below` threshold.
-    padding: var(--space-2xs) var(--space-xs)
+    // `stacks-below` threshold — the tray's contour, thicker than the hairline
+    // they were measured with, included.
+    padding: var(--space-2xs) calc(var(--space-xs) - var(--stroke-bold) + var(--stroke-thin))
     text-align: center
     text-decoration-color: transparent
     text-decoration-line: line-through

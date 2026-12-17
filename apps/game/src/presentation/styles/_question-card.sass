@@ -15,7 +15,9 @@
   container-type: normal
   gap: 0.35em
   justify-content: center
-  padding: calc(clamp(var(--space-xs), 3cqmin, var(--space-m)) + var(--space-m)) clamp(var(--space-s), 3.4cqmin, var(--space-m)) clamp(var(--space-xs), 3cqmin, var(--space-m))
+  // The contour is paid out of the padding, so the prompt keeps the room
+  // every screen was measured with and the clock laid over it stays clear.
+  padding: calc(clamp(var(--space-xs), 3cqmin, var(--space-m)) + var(--space-m) - var(--stroke-bold)) calc(clamp(var(--space-s), 3.4cqmin, var(--space-m)) - var(--stroke-bold)) calc(clamp(var(--space-xs), 3cqmin, var(--space-m)) - var(--stroke-bold))
   text-align: start
   width: auto
 
@@ -28,6 +30,9 @@
   .category
     color: var(--tile-mark-3)
     font-size: clamp(var(--text-xs), 2.4cqmin, 1rem)
+    // One line, set tight: the leading it gives back is what the contour
+    // took from a card already full on a phone lying down.
+    line-height: 1.1
     order: -1
 
 /// Where the round's clock lies on a question card: inside its top padding,

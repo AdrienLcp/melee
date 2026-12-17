@@ -910,7 +910,8 @@
       flex-direction: column
       justify-content: safe center
       min-height: 0
-      padding: calc(clamp(var(--space-xs), 3cqmin, var(--space-l)) + var(--space-m)) clamp(var(--space-s), 3.4cqmin, var(--space-l)) clamp(var(--space-xs), 3cqmin, var(--space-l))
+      // The contour is paid out of the padding, as on every question card.
+      padding: calc(clamp(var(--space-xs), 3cqmin, var(--space-l)) + var(--space-m) - var(--stroke-bold)) calc(clamp(var(--space-s), 3.4cqmin, var(--space-l)) - var(--stroke-bold)) calc(clamp(var(--space-xs), 3cqmin, var(--space-l)) - var(--stroke-bold))
       position: relative
 
       > .round-progress

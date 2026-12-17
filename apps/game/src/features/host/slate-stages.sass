@@ -411,8 +411,9 @@
       overflow-y: auto
       padding-block-end: var(--space-2xs)
 
+      // Each row's contour comes off the height before it is shared out.
       .group
-        font-size: clamp(var(--text-xs), calc((100cqh - (var(--groups, 1) - 1) * var(--space-xs)) / var(--groups, 1) / 2.85), 2.75rem)
+        font-size: clamp(var(--text-xs), calc((100cqh - (var(--groups, 1) - 1) * var(--space-xs) - var(--groups, 1) * 2 * var(--stroke-bold)) / var(--groups, 1) / 2.85), 2.75rem)
 
     // One chip per distinct answer, in the reveal's vocabulary: paper while
     // it waits on the host, the reveal's green once it is right, and an empty
@@ -424,7 +425,9 @@
       display: flex
       gap: 0.6em
       justify-content: space-between
-      padding: 0.35em 0.4em 0.35em 0.7em
+      // The contour is paid out of the padding: a short wall sets these rows
+      // at the floor, where the height is the words' and nothing else's.
+      padding: calc(0.35em - var(--stroke-bold)) calc(0.4em - var(--stroke-bold)) calc(0.35em - var(--stroke-bold)) calc(0.7em - var(--stroke-bold))
 
       &.right
         background: var(--good-soft)
@@ -435,10 +438,10 @@
       &.missed,
       &.blank
         background: transparent
+        border-color: var(--rule-strong)
+        border-style: dashed
         box-shadow: none
         color: var(--ink-muted)
-        outline: var(--stroke-thin) dashed var(--rule)
-        outline-offset: -2px
 
       &.blank
         justify-content: start
@@ -556,7 +559,7 @@
         grid-template-columns: minmax(0, 1fr)
 
         .group
-          font-size: clamp(var(--text-xs), calc((100cqh - (var(--groups, 1) - 1) * var(--space-2xs)) / var(--groups, 1) / 2.3), var(--text-l))
+          font-size: clamp(var(--text-xs), calc((100cqh - (var(--groups, 1) - 1) * var(--space-2xs) - var(--groups, 1) * 2 * var(--stroke-bold)) / var(--groups, 1) / 2.3), var(--text-l))
 
       .group
         padding: 0.15em 0.2em 0.15em 0.6em
@@ -575,6 +578,14 @@
 
         .toggle-button
           min-height: 1.75em
+
+      // The press is laid across the row's own contour, the two sharing their
+      // ink edges top and bottom, so a row is no taller than its press.
+      .group:has(> .toggle-button)
+        padding-block: 0
+
+        > .toggle-button
+          margin-block: calc(-1 * var(--stroke-bold))
 
       .group:not(.blank)
         // The pawns keep their width and the words wrap beside them, or the
