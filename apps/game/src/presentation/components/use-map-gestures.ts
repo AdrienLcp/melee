@@ -42,6 +42,8 @@ type MapGestures = {
   /** Glides to a view rather than landing on it: a wheel notch jumps, a finger never does. */
   easeView: (update: (view: MapView) => MapView) => void
   frame: Size
+  /** Stops a glide and returns the view drawn now, which a render may not have caught up with. */
+  holdView: () => MapView
   map: Size
   /** Where the pawn's foot is on the screen, or `null` with no pawn down. */
   markerAt: Point | null
@@ -49,7 +51,6 @@ type MapGestures = {
   onPlace: ((at: Point) => void) | undefined
   setView: (update: (view: MapView) => MapView) => void
   surface: RefObject<SVGSVGElement | null>
-  view: MapView
 }
 
 const distance = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1])
@@ -62,12 +63,12 @@ const distance = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1])
 export const useMapGestures = ({
   easeView,
   frame,
+  holdView,
   map,
   markerAt,
   onPlace,
   setView,
-  surface,
-  view
+  surface
 }: MapGestures) => {
   const pointers = useRef(new Map<number, Point>())
   const gesture = useRef<Gesture>({ kind: 'idle' })
@@ -93,7 +94,7 @@ export const useMapGestures = ({
     const pair = firstTwo()
 
     if (pair !== null) {
-      gesture.current = { from: pair, kind: 'pinching', view }
+      gesture.current = { from: pair, kind: 'pinching', view: holdView() }
       return
     }
 
@@ -227,10 +228,23 @@ export const useMapGestures = ({
       )
     }
 
+    // A surface that lets a page scroll through it (`touch-action: pan-y`, the
+    // reveal) would let the browser take a pinch whose fingers drift up or
+    // down, and cancel both pointers mid-gesture: two fingers are the map's.
+    const keepPinch = (event: TouchEvent) => {
+      if (event.touches.length > 1 && event.cancelable) {
+        event.preventDefault()
+      }
+    }
+
     element.addEventListener('wheel', zoomOnWheel, { passive: false })
+    element.addEventListener('touchstart', keepPinch, { passive: false })
+    element.addEventListener('touchmove', keepPinch, { passive: false })
 
     return () => {
       element.removeEventListener('wheel', zoomOnWheel)
+      element.removeEventListener('touchstart', keepPinch)
+      element.removeEventListener('touchmove', keepPinch)
     }
   }, [easeView, frame, map, setView, surface])
 

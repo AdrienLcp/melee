@@ -1,5 +1,5 @@
 import type React from 'react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import type { LeanAnswer } from '@melee/protocol/client-message'
 import type { PlayerId } from '@melee/protocol/identifiers'
@@ -25,52 +25,96 @@ const OPENING_RATIO = 1
 const withinScale = (ratio: number): number =>
   Math.min(Math.max(ratio, 1 / MAX_SCALE_ANSWER_RATIO), MAX_SCALE_ANSWER_RATIO)
 
+/** One notch of a mouse wheel resizes by about a sixth, as it zooms the map. */
+const WHEEL_SCALE_RATE = 0.0015
+
+type Finger = readonly [x: number, y: number]
+
 /**
  * Two fingers on the stage resize the figure by how far apart they move: the
- * pinch a touch screen already knows. One finger does nothing here, so a
- * scroll or a stray touch never moves the size; the handle is for one.
+ * pinch a touch screen already knows, measured from where they landed and the
+ * size they landed on, so no step's rounding piles up. One finger does
+ * nothing here, so a stray touch never moves the size; the handle is for one,
+ * and a wheel for a laptop.
  */
-const usePinch = (onScale: (factor: number) => void) => {
-  const pointers = useRef(new Map<number, number>())
-  const lastSpan = useRef<number | null>(null)
-
+const usePinch = ({
+  isOff,
+  onScale,
+  ratio
+}: {
+  isOff: boolean
+  onScale: (ratio: number) => void
+  ratio: number
+}) => {
+  const stage = useRef<HTMLDivElement>(null)
+  const fingers = useRef(new Map<number, Finger>())
+  const landed = useRef<{ ratio: number; span: number } | null>(null)
   const spanOf = (): number | null => {
-    const ys = [...pointers.current.values()]
+    const [a, b] = [...fingers.current.values()]
 
-    return ys.length === 2 ? Math.abs((ys[0] ?? 0) - (ys[1] ?? 0)) : null
+    return a === undefined || b === undefined
+      ? null
+      : Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1]))
+  }
+
+  const land = () => {
+    const span = spanOf()
+
+    landed.current = span === null ? null : { ratio, span }
   }
 
   const release = (event: React.PointerEvent) => {
-    pointers.current.delete(event.pointerId)
-    lastSpan.current = spanOf()
+    fingers.current.delete(event.pointerId)
+    land()
   }
 
+  useEffect(() => {
+    const element = stage.current
+
+    if (element === null || isOff) {
+      return
+    }
+
+    // By hand: React's wheel listener is passive, and could not keep the page still.
+    const scaleOnWheel = (event: WheelEvent) => {
+      event.preventDefault()
+      onScale(ratio * Math.exp(-event.deltaY * WHEEL_SCALE_RATE))
+    }
+
+    element.addEventListener('wheel', scaleOnWheel, { passive: false })
+
+    return () => {
+      element.removeEventListener('wheel', scaleOnWheel)
+    }
+  }, [isOff, onScale, ratio])
+
   return {
-    onPointerCancel: release,
-    onPointerDown: (event: React.PointerEvent) => {
-      if (event.pointerType !== 'touch') {
-        return
-      }
+    ref: stage,
+    ...(isOff
+      ? {}
+      : {
+          onPointerCancel: release,
+          onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
+            event.currentTarget.setPointerCapture(event.pointerId)
+            fingers.current.set(event.pointerId, [event.clientX, event.clientY])
+            land()
+          },
+          onPointerMove: (event: React.PointerEvent) => {
+            if (!fingers.current.has(event.pointerId)) {
+              return
+            }
 
-      pointers.current.set(event.pointerId, event.clientY)
-      lastSpan.current = spanOf()
-    },
-    onPointerLeave: release,
-    onPointerMove: (event: React.PointerEvent) => {
-      if (!pointers.current.has(event.pointerId)) {
-        return
-      }
+            fingers.current.set(event.pointerId, [event.clientX, event.clientY])
 
-      pointers.current.set(event.pointerId, event.clientY)
-      const span = spanOf()
+            const span = spanOf()
+            const from = landed.current
 
-      if (span !== null && lastSpan.current !== null && lastSpan.current > 8) {
-        onScale(span / lastSpan.current)
-      }
-
-      lastSpan.current = span
-    },
-    onPointerUp: release
+            if (span !== null && from !== null) {
+              onScale((from.ratio * span) / from.span)
+            }
+          },
+          onPointerUp: release
+        })
   }
 }
 
@@ -114,16 +158,17 @@ export const ScaleSeat: React.FC<ScaleSeatProps> = ({
     setRatio(held)
     leaning.lean({ kind: 'size', ratio: held })
   }
-  const pinch = usePinch((factor) => resize(ratio * factor))
+
+  // The server's record is what survives a reload, and it carries the size back.
+  const sent = sentRatio ?? content?.yourRatio ?? null
+  const hasSent =
+    sent !== null || round.answers.some((answer) => answer.playerId === youId)
+  const pinch = usePinch({ isOff: hasSent, onScale: resize, ratio })
 
   if (content === null) {
     return null
   }
 
-  // The server's record is what survives a reload, and it carries the size back.
-  const sent = sentRatio ?? content.yourRatio
-  const hasSent =
-    sent !== null || round.answers.some((answer) => answer.playerId === youId)
   const sentCount = round.answers.length
   const total = round.openedWithPlayerIds?.length ?? 0
 
@@ -142,7 +187,7 @@ export const ScaleSeat: React.FC<ScaleSeatProps> = ({
         </p>
       </header>
       <div className='bench'>
-        <div className='stage' {...(hasSent ? {} : pinch)}>
+        <div className='stage' {...pinch}>
           <ScaleFigures
             ratio={sent ?? ratio}
             reference={content.reference}

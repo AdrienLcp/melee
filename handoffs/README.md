@@ -1,13 +1,12 @@
 # Handoffs — feedback round of 17/12/2026
 
-Adrien's notes after a table, then the neo-brutalism audit. Six sessions, one subject each, each landing on
+Adrien's notes after a table, then the neo-brutalism audit. One session per subject, each landing on
 `main` from its own worktree (`.claude/rules/worktrees.md`). A session deletes
 its own file here once its work is on `main`, and this README with the last
 one.
 
 | #   | File               | Subject                                                                | Depends on                        |
 | --- | ------------------ | ---------------------------------------------------------------------- | --------------------------------- |
-| 4   | `04-map-pinch.md`  | Pinch and pan on the map (and À l'échelle) feel native                 | none                              |
 | 5   | `05-quiz-words.md` | The emoji rubric's name, and a question that does not say what it asks | Adrien's words, below in the file |
 
 The rest touch disjoint code and may run side by side.

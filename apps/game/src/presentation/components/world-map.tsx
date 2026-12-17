@@ -189,7 +189,7 @@ const MapSurface: React.FC<MapSurfaceProps> = ({
         : targetOutlineOf(geometry, shownTarget)
       : targetOutlineOf(geometry, revealed.target)
   const markers = revealed?.markers ?? []
-  const { easeView, setView, view } = useEasedMapView(() =>
+  const { easeView, holdView, setView, view } = useEasedMapView(() =>
     target === null || region !== 'world'
       ? fittedView({ frame, map })
       : clampedView({
@@ -233,12 +233,12 @@ const MapSurface: React.FC<MapSurfaceProps> = ({
   const gestures = useMapGestures({
     easeView,
     frame,
+    holdView,
     map,
     markerAt,
     onPlace: placeAt,
     setView,
-    surface,
-    view
+    surface
   })
 
   const zoomBy = (factor: number) => {

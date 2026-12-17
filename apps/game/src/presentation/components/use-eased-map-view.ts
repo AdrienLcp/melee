@@ -86,7 +86,14 @@ export const useEasedMapView = (initial: () => MapView) => {
     [setView, show]
   )
 
+  /** Stops a glide where it is drawn and returns that view, for a gesture that starts on it. */
+  const holdView = useCallback(() => {
+    cancelAnimationFrame(frame.current)
+    easing.current = null
+    return shown.current
+  }, [])
+
   useEffect(() => () => cancelAnimationFrame(frame.current), [])
 
-  return { easeView, setView, view }
+  return { easeView, holdView, setView, view }
 }

@@ -253,6 +253,14 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A pinch on the map stays a pinch.** On the reveal's map, which
+  lets the page scroll through it, the browser no longer takes two fingers
+  drifting up or down for a scroll and cancels them mid-gesture; a pinch
+  begun during a glide starts from where the map is drawn rather than
+  jumping. _À l'échelle_ measures its pinch by the straight gap between the
+  two fingers from where they landed, keeps them once they slide off the
+  stage, and a laptop's wheel resizes the figure too.
+
 - `[Game]` **À l'échelle's sizes rise again on a reveal**: every seat's
   silhouette fades up behind the figure one after another, where they stood
   there at once from the first frame.
