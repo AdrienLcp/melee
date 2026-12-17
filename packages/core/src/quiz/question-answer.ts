@@ -1,7 +1,10 @@
 import type { LocalizedText } from '@melee/protocol/locale'
 import type { SingleVerdict } from '@melee/protocol/scoring'
 
-import { matchesAnswer } from '../round/answer-matching'
+import {
+  matchesAnswer,
+  remaindersAfterWordsSaidIn
+} from '../round/answer-matching'
 
 /** Everything grading a question needs, and nothing a player may hold. */
 export type QuestionAnswer = {
@@ -14,6 +17,8 @@ export type QuestionAnswer = {
    * grader's — this reads them as a set of rivals and counts nothing.
    */
   decoys: readonly string[]
+  /** The question as asked, in every language it is read in: the words of the answer it already says need not be typed. */
+  prompts?: readonly string[]
 }
 
 /** An answer and its rivals in every language a screen reads, and every other spelling that counts in any of them. */
@@ -21,6 +26,7 @@ export type LocalizedQuestionAnswer = {
   accepted: readonly string[]
   answer: LocalizedText
   decoys: readonly LocalizedText[]
+  prompt?: LocalizedText
 }
 
 /**
@@ -38,7 +44,8 @@ export const answerInEveryLanguage = (
     answer: answer ?? '',
     decoys: [
       ...new Set(question.decoys.flatMap((decoy) => Object.values(decoy)))
-    ]
+    ],
+    prompts: [...new Set(Object.values(question.prompt ?? {}))]
   }
 }
 
@@ -64,13 +71,28 @@ export const gradeQuizGuess = ({
 }: {
   guess: string
   question: QuestionAnswer
-}): SingleVerdict => ({
-  isCorrect: [question.answer, ...question.accepted].some((expected) =>
-    matchesAnswer({
-      distinctFrom: question.decoys,
-      expected,
-      given: guess
-    })
-  ),
-  kind: 'single'
-})
+}): SingleVerdict => {
+  const expected = [question.answer, ...question.accepted]
+  const shortened = (answers: readonly string[]): string[] =>
+    answers.flatMap((answer) =>
+      remaindersAfterWordsSaidIn({ answer, said: question.prompts ?? [] })
+    )
+  const said = shortened(expected)
+  const decoys =
+    said.length > 0
+      ? [...question.decoys, ...shortened(question.decoys)]
+      : question.decoys
+  const isAnswer = (candidate: string, given: string): boolean =>
+    matchesAnswer({ distinctFrom: decoys, expected: candidate, given })
+  // A remainder a decoy also reads as is no longer the answer alone.
+  const remainders = said.filter(
+    (remainder) => !decoys.some((decoy) => isAnswer(remainder, decoy))
+  )
+
+  return {
+    isCorrect: [...expected, ...remainders].some((candidate) =>
+      isAnswer(candidate, guess)
+    ),
+    kind: 'single'
+  }
+}

@@ -23,6 +23,64 @@ describe('gradeQuizGuess', () => {
     expect(isRight('  Kate  Winslet ')).toBe(true)
   })
 
+  it('[quiz] takes an answer without the words its question already says', () => {
+    const question = answerInEveryLanguage({
+      accepted: [],
+      answer: {
+        en: "Assassin's Creed Odyssey",
+        fr: "Assassin's Creed Odyssey",
+        pt: "Assassin's Creed Odyssey"
+      },
+      decoys: [
+        {
+          en: 'League of Legends',
+          fr: 'League of Legends',
+          pt: 'League of Legends'
+        },
+        {
+          en: "Assassin's Creed IV Black Flag",
+          fr: "Assassin's Creed IV Black Flag",
+          pt: "Assassin's Creed IV Black Flag"
+        }
+      ],
+      prompt: {
+        en: 'Which Assassins Creed game is set during the Peloponnesian War?',
+        fr: 'Quel jeu Assassins Creed se déroule à l’époque de la guerre du Péloponnèse ?',
+        pt: 'Que jogo Assassins Creed se passa na Guerra do Peloponeso?'
+      }
+    })
+
+    expect(isRight('Odyssey', question)).toBe(true)
+    expect(isRight('creed odyssey', question)).toBe(true)
+    expect(isRight("Assassin's Creed Odyssey", question)).toBe(true)
+    expect(isRight('Black Flag', question)).toBe(false)
+    expect(isRight('Assassin', question)).toBe(false)
+  })
+
+  it('[quiz] keeps the words a decoy would answer with', () => {
+    const question: QuestionAnswer = {
+      accepted: [],
+      answer: 'Saint Pierre',
+      decoys: ['Pierre', 'Saint Paul', 'Saint Jean'],
+      prompts: ['Quel saint garde les clés du paradis ?']
+    }
+
+    expect(isRight('Pierre', question)).toBe(false)
+    expect(isRight('Saint Pierre', question)).toBe(true)
+  })
+
+  it('[quiz] never takes the question read back as its answer', () => {
+    const question: QuestionAnswer = {
+      accepted: ['Capital of Malta'],
+      answer: 'Valletta',
+      decoys: ['Rabat', 'Dakar', 'Hanoi'],
+      prompts: ['What is the capital of Malta?']
+    }
+
+    expect(isRight('Malta', question)).toBe(false)
+    expect(isRight('Valletta', question)).toBe(true)
+  })
+
   it('[quiz] forgives a slipped finger in proportion to the answer', () => {
     expect(isRight('kate winslett')).toBe(true)
     expect(isRight('cate winslet')).toBe(true)
@@ -184,7 +242,8 @@ describe('answerInEveryLanguage', () => {
         'Italy',
         'Italie',
         'Itália'
-      ]
+      ],
+      prompts: []
     })
   })
 })

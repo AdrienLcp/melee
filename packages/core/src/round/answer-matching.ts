@@ -144,6 +144,61 @@ const wordsOf = (folded: string): string[] => {
 }
 
 /**
+ * What is left of an answer once a leading run of its words is dropped that
+ * the question already says: _Which Assassin's Creed game is set during the
+ * Peloponnesian War?_ is answered _Odyssey_, because the franchise was
+ * never what it asked. Every run the question says gives its remainder, the
+ * whole answer never, and the words are matched by their letters alone so
+ * _Assassins Creed_ in the prompt reads _Assassin's Creed_ in the answer.
+ */
+export const remaindersAfterWordsSaidIn = ({
+  answer,
+  said
+}: {
+  answer: string
+  /** The question as asked, unnormalised, in every language it is read in. */
+  said: readonly string[]
+}): string[] => {
+  const words = wordsOf(foldCaseAndAccents(answer))
+  const saidWords = said.map((prompt) => wordsOf(foldCaseAndAccents(prompt)))
+  const isSaid = (run: string): boolean =>
+    saidWords.some((prompt) => isRunOf({ run, words: prompt }))
+  const remainders: string[] = []
+
+  for (let kept = 1; kept < words.length; kept++) {
+    const remainder = words.slice(kept)
+
+    // _Capital of Malta_ asked _What is the capital of Malta?_ leaves the question's own word.
+    if (isSaid(words.slice(0, kept).join('')) && !isSaid(remainder.join(''))) {
+      remainders.push(remainder.join(' '))
+    }
+  }
+
+  return remainders
+}
+
+const isRunOf = ({
+  run,
+  words
+}: {
+  run: string
+  words: readonly string[]
+}): boolean =>
+  words.some((_, start) => {
+    let joined = ''
+
+    for (const word of words.slice(start)) {
+      joined += word
+
+      if (joined.length >= run.length) {
+        return joined === run
+      }
+    }
+
+    return false
+  })
+
+/**
  * How many single-character corrections are forgiven, from the length of the
  * answer being matched against.
  *

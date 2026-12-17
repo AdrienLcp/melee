@@ -228,6 +228,11 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **A typed answer may leave out what the question already
+  says**: _Quel jeu Assassin's Creed…_ is answered _Odyssey_. The leading
+  words of the answer that the prompt names are optional, unless what is
+  left is also what a decoy reads as.
+
 - `[Game]` **A wall standing up gives the round its share of the height**:
   on a tall screen the reveal's round block — Case noire's grid and black
   word, Casse-tête's rows, Réflexe's race — was drawn a few pixels tall
