@@ -247,6 +247,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **À l'échelle's sizes rise again on a reveal**: every seat's
+  silhouette fades up behind the figure one after another, where they stood
+  there at once from the first frame.
+
 - `[Game]` **Four cuts the neo-brutalism audit found**: a player's own row,
   held at the top of the standings as the page scrolls, stops under the
   corner Menu rather than hiding it; a console lying down and short judges

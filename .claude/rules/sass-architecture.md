@@ -114,6 +114,12 @@ animation, a stagger's delay — is written over a shared one,
 it too; a radius is a `--radius-*` token. Non-duration tokens take their real value as
 the fallback (`var(--space-m, 1.25rem)`).
 
+**A `@starting-style` loses to a later declaration of the same property** in
+its own rule: it joins the cascade at its position, so `opacity: 0.55` written
+after it is the starting value too, and the piece cuts in. Write it first when
+the rule leaves that property at its default, last when the rule declares it
+(À l'échelle's ghosts stood at full ink from their first frame).
+
 **Reduced motion is `reduced-motion.css`'s job**: it collapses the
 `--transition-*` tokens and ends every keyframe animation at once, looping ones
 included. A component writes its own `@media (prefers-reduced-motion)` only to

@@ -84,14 +84,17 @@
 
       // Another seat's size, its pawn's ink, rising into place one after another.
       &.ghost
-        @starting-style
-          opacity: 0
-          scale: 1 0.2
-
         background: var(--ghost)
         opacity: 0.55
         transform-origin: bottom left
         transition: opacity var(--transition-slow, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * var(--order) * 0.5), scale var(--transition-slow, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * var(--order) * 0.5)
+
+        // After the resting opacity, not before: a starting style loses the
+        // cascade to a later declaration of the same weight, and the ghosts
+        // stood at 0.55 from their first frame.
+        @starting-style
+          opacity: 0
+          scale: 1 0.2
 
     // The true height, a rule across the target with its size, drawn in at the reveal.
     .truth
