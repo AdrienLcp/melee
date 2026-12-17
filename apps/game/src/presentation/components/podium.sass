@@ -80,6 +80,22 @@
       text-align: center
       width: 100%
 
+    // The three steps printed in the podium's inks, the rest left paper.
+    [data-rank='1'] .card
+      --podium-step: var(--podium-first)
+
+    [data-rank='2'] .card
+      --podium-step: var(--podium-second)
+
+    [data-rank='3'] .card
+      --podium-step: var(--podium-third)
+
+    :is([data-rank='1'], [data-rank='2'], [data-rank='3']) .card
+      --card-muted: color-mix(in oklab, var(--tile-ink) 75%, var(--podium-step))
+
+      background: var(--podium-step)
+      color: var(--tile-ink)
+
     .rank
       @include typography.score
       @include typography.solid

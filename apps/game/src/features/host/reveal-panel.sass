@@ -385,7 +385,8 @@
 
         align-items: center
         background: var(--track-a)
-        border-radius: var(--radius-full)
+        border: var(--stroke-thin) solid var(--ink)
+        border-radius: var(--radius-s)
         box-shadow: 2px 2px 0 0 var(--chipboard)
         color: var(--board-ink)
         display: flex
@@ -397,12 +398,13 @@
 
         &.right
           background: var(--good-soft)
-          box-shadow: 0 2px 0 var(--good-edge)
+          border-color: var(--tile-ink)
           color: var(--tile-ink)
 
         &.wrong
           background: transparent
-          box-shadow: inset 0 0 0 var(--stroke-thin) var(--rule)
+          border: var(--stroke-thin) dashed var(--rule-strong)
+          box-shadow: none
           color: var(--ink-muted)
 
         > svg

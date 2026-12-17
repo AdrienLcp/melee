@@ -393,6 +393,10 @@ write the file with the editor's tools in the first place. A module appended
 with `cat >>` fails the same way: Vite kept serving `connection-provider.tsx`
 without the export just appended, and every page importing it died on
 _does not provide an export named …_ until an edit through the editor.
+A Python `open(path, 'w')` rewrite does it too, and only in part: the page
+took one rule of a stylesheet rewritten in a single write and kept the old
+text of the rule beside it. `touch` the file a second later and Vite
+recompiles it whole.
 
 ## Two things a browser can be asked that no test can
 

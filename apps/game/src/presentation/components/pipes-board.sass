@@ -11,7 +11,8 @@
     background: var(--board-well)
     border: 0
     border-radius: var(--radius-l)
-    box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-card)
+    // Inked round by a ring, so the board's cells keep the box they were measured in.
+    box-shadow: 0 0 0 var(--stroke-bold) var(--ink), var(--edge) var(--edge) 0 var(--stroke-bold) var(--chipboard), var(--shadow-card)
     block-size: calc(var(--cell) * var(--size) + var(--rim) * 2)
     inline-size: calc(var(--cell) * var(--size) + var(--rim) * 2)
     margin: 0

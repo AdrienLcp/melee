@@ -10,6 +10,10 @@
     border-radius: var(--radius-m)
     box-shadow: var(--shadow-recess)
     contain: strict
+    // Inked over the drawing, inside the frame, so the map keeps the box its
+    // pins are placed in.
+    outline: var(--stroke-bold) solid var(--ink)
+    outline-offset: calc(-1 * var(--stroke-bold))
     container: map / inline-size
     min-block-size: 0
     overflow: hidden
@@ -183,7 +187,7 @@
 
       &::before
         background: var(--chipboard)
-        translate: 0 var(--edge)
+        translate: var(--edge) var(--edge)
 
       &::after
         background: var(--field)

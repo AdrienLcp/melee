@@ -81,7 +81,7 @@
         @include piece.paper-inks
 
         background: var(--card)
-        box-shadow: 0 0 0 var(--stroke-bold) var(--phase-ink), calc(var(--edge) * 1.6) calc(var(--edge) * 1.6) 0 0 var(--chipboard), var(--shadow-pulled)
+        box-shadow: 0 0 0 var(--stroke-bold) var(--ink), calc(var(--edge) * 1.6) calc(var(--edge) * 1.6) 0 0 var(--chipboard), var(--shadow-pulled)
         color: var(--card-ink)
         flex-grow: var(--open-grow)
         outline: var(--stroke-thin) dashed transparent
@@ -118,7 +118,7 @@
 
     .rung[data-state='open'] .worth
       background: var(--phase-ink)
-      box-shadow: 0 var(--edge) 0 color-mix(in oklab, var(--phase-ink) 62%, black)
+      box-shadow: var(--edge) var(--edge) 0 0 color-mix(in oklab, var(--phase-ink) 62%, black)
       color: var(--phase-on-ink, var(--on-spine))
 
     .face
@@ -292,7 +292,7 @@
 
               // Ringed in the open rung's ink: the clue it is.
               > .estimate-photo
-                box-shadow: 0 0 0 var(--stroke-bold) var(--phase-ink), calc(var(--edge) * 1.6) calc(var(--edge) * 1.6) 0 0 var(--chipboard), var(--shadow-pulled)
+                box-shadow: 0 0 0 var(--stroke-bold) var(--ink), calc(var(--edge) * 1.6) calc(var(--edge) * 1.6) 0 0 var(--chipboard), var(--shadow-pulled)
 
         > .rung[data-still] .clue > .five-clues-clue
           animation: none

@@ -82,7 +82,7 @@
       @container (max-width: 40rem)
         grid-template-columns: repeat(2, minmax(0, 1fr))
 
-    // One row a seat on the board, most pairs first; ringed while it shows a card.
+    // One row a seat on the board, most pairs first; pulled forward while it shows a card.
     .row
       @include piece.card(var(--radius-m))
 
@@ -91,14 +91,14 @@
       gap: 0.45em
       grid-template-columns: auto minmax(0, 1fr) auto auto
       padding: 0.3em 0.55em
-      transition: box-shadow var(--transition-base, 0s) var(--ease-out)
+      transition: box-shadow var(--transition-base, 0s) var(--ease-out), transform var(--transition-base, 0s) var(--ease-out)
 
       .pawn
         height: 1.4em
         width: 1.2em
 
       &[data-showing]
-        box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-card), inset 0 0 0 var(--stroke-bold) var(--card-ink)
+        @include piece.card-pulled
 
     .name
       @include typography.card-name

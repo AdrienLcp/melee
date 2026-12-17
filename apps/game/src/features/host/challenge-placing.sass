@@ -3,11 +3,15 @@
 @layer components
   // Under the line the room reads, held to a hand's width: the host places
   // the table between two shouts, so every row is one glance and one press.
+  // A full table's rows scroll in their own box, so the line keeps its card
+  // and the press stays on screen.
   .challenge-placing
     align-self: center
     display: grid
-    flex: none
+    flex: 0 1 auto
     gap: var(--space-s)
+    grid-template-rows: minmax(0, 1fr) auto
+    min-height: 0
     width: min(100%, 36rem)
 
     .challenge-placing-rows
@@ -15,6 +19,8 @@
       flex-direction: column
       gap: var(--space-xs)
       list-style: none
+      min-height: 0
+      overflow-y: auto
 
     // The rule in the team's colour finds the row, the name says whose it is,
     // as in the menu's points.

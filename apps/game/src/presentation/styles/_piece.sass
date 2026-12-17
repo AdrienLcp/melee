@@ -77,6 +77,12 @@
   --track-a: var(--card-tint)
   --well: var(--card-well)
 
+/// A card singled out — the seat's own, the one showing, the one that won —
+/// pulled forward off the others: twice its shadow showing, on the table's ink.
+@mixin card-pulled
+  box-shadow: calc(var(--edge) * 2) calc(var(--edge) * 2) 0 0 var(--table-ink)
+  transform: translate(calc(var(--edge) * -1), calc(var(--edge) * -1))
+
 /// A printed card: paper, inked round its edge, its shadow in the ink of the
 /// ground it lies on. Question cards, the QR card, a cover's mount.
 @mixin card($radius: var(--radius-l))

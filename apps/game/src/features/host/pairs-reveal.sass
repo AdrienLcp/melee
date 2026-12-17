@@ -45,7 +45,7 @@
       width: 1.2em
 
     &[data-won]
-      box-shadow: var(--shadow-print), inset 0 0 0 var(--stroke-bold) var(--card-ink)
+      @include piece.card-pulled
 
     &[data-none] .why
       color: var(--card-muted)

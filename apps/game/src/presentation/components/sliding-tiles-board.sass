@@ -42,7 +42,8 @@
     block-size: calc(var(--ch) * 3 + var(--rim) * 2)
     border: 0
     border-radius: var(--radius-l)
-    box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-card)
+    // Inked round by a ring, so the tray's cells keep the box they were measured in.
+    box-shadow: 0 0 0 var(--stroke-bold) var(--ink), var(--edge) var(--edge) 0 var(--stroke-bold) var(--chipboard), var(--shadow-card)
     inline-size: calc(var(--cw) * 3 + var(--rim) * 2)
     margin: 0
     min-inline-size: 0

@@ -35,6 +35,9 @@
         margin-block: auto
         width: min(100%, 72rem)
 
+    &:has(> .challenge-placing) > .round-card
+      flex: none
+
     &[data-choices] > .printed-choices,
     &[data-choices] > .answer-form.choices
       flex: 1 1 0
@@ -492,7 +495,7 @@
           background: var(--spine)
           block-size: 1.25em
           border-radius: var(--radius-l)
-          box-shadow: 0 0.1875rem 0 var(--spine-edge), var(--shadow-piece)
+          box-shadow: 0.1875rem 0.1875rem 0 0 var(--spine-edge), var(--shadow-piece)
           color: var(--on-spine)
           font-size: calc(var(--tile-font-size) * 1.55)
           font-stretch: 76%

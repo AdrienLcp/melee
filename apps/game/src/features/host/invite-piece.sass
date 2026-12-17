@@ -7,11 +7,11 @@
   // A twin of the menu's trigger on the same line, so the two read as the
   // corner's pair of pieces rather than as a control and a decoration.
   .invite-piece
-    --edge: 0.125rem
+    --edge: 0.25rem
 
     align-items: center
     background: var(--track-a)
-    border: 0
+    border: var(--stroke-bold) solid var(--ink)
     border-radius: var(--radius-m)
     box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard)
     color: var(--board-ink)
@@ -25,7 +25,7 @@
 
     &[data-pressed]
       box-shadow: 0 0 0 0 var(--chipboard)
-      transform: translateY(var(--edge))
+      transform: translate(var(--edge), var(--edge))
 
     svg
       flex: none
