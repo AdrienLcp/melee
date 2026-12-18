@@ -289,6 +289,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **_Jouées récemment_ has its own bones while the home page
+  loads**: the served page draws as many box and ticket bones as the row
+  held last time, under its title, and none for a row that will not come,
+  so the tickets land under a title already in place.
+
 - `[Game]` **_Jouées récemment_ is set out, not dropped in**: the row of
   played tickets slides in after the kept boxes as the home page opens,
   where it used to appear at once as the bones gave way.

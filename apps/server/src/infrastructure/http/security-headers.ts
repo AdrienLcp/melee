@@ -17,7 +17,7 @@ const INLINE_SCRIPT_HASHES = [
   "'sha256-2BMqqcnolbVI9sApUryZ2gE6aSErSEQUUF2gLoaS2kU='",
   "'sha256-4SmG2DuU1q8FkuEWCnUo6bQIVWFbDfM1o63uXDjjPkg='",
   "'sha256-AZg4p4UEgRmOBlseDd3JpdL9J/dxxR3dn5GZRyT5Kx8='",
-  "'sha256-k6EkWccYTv94vazA/QIMb1wHXTDTMQUmopiLpbh90t4='",
+  "'sha256-mzK1j9T9DVDQdujx7KbX+O7R5dMzXHnl6Fjz0dWL2t0='",
   "'sha256-ki0XA8fKF++tXfzhdzh9i5uNcmBQfpNMjjoSlAYs/Vg='"
 ] as const
 

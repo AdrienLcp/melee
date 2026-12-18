@@ -51,20 +51,37 @@ const markStoredShelves = (shelves: readonly StoredShelf[]): void => {
 }
 
 // A height drawn at another width says nothing about this one, where the
-// tickets wrap differently: the held row then keeps its one-line floor.
+// tickets wrap differently: the held row then keeps its floor. How many boxes
+// and tickets were drawn holds at any width, as `data-held-boxes` and
+// `data-held-tickets`, capped at the bones the served page draws.
 const holdStoredHeight = ({ key, property }: StoredHeight): void => {
   try {
     const stored: unknown = JSON.parse(localStorage.getItem(key) ?? 'null')
 
+    if (typeof stored !== 'object' || stored === null) {
+      return
+    }
+
+    const root = document.documentElement
+
+    if ('boxes' in stored && typeof stored.boxes === 'number') {
+      root.setAttribute('data-held-boxes', String(Math.min(stored.boxes, 3)))
+    }
+
+    if ('tickets' in stored && typeof stored.tickets === 'number') {
+      root.setAttribute(
+        'data-held-tickets',
+        String(Math.min(stored.tickets, 4))
+      )
+    }
+
     if (
-      typeof stored === 'object' &&
-      stored !== null &&
       'height' in stored &&
       'width' in stored &&
       typeof stored.height === 'number' &&
       stored.width === window.innerWidth
     ) {
-      document.documentElement.style.setProperty(property, `${stored.height}px`)
+      root.style.setProperty(property, `${stored.height}px`)
     }
   } catch {
     // Storage refused or a blob unreadable: the floor holds.

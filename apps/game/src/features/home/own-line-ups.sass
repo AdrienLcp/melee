@@ -23,10 +23,23 @@
     &[data-held]:is(:root:not([data-holds-line-ups]) *)
       display: none
 
-    // Never shorter than one box, so a height stored at another width
-    // still holds the first row's room.
-    &[data-held] .boxes
-      min-height: max(10rem, var(--held-own-line-ups))
+    &[data-held] .held-shelves
+      min-height: var(--held-height)
+
+    // The bones are set out as the boxes and tickets they stand for will be.
+    .held-boxes > li
+      --box-order: 2
+
+      @include piece.shelved(var(--box-order))
+
+      &:nth-child(1)
+        --box-order: 0
+
+      &:nth-child(2)
+        --box-order: 1
+
+    .held-played
+      @include piece.shelved(3)
 
     .shelves
       display: grid
@@ -59,58 +72,117 @@
             --box-order: #{$order}
 
     // Set out after the boxes, or the served bones hand over to a row that
-    // is simply there.
-    .played
+    // is simply there. Where bones stood under the title, it is already in
+    // place, and only the tickets come.
+    .played,
+    :root[data-held-tickets]:not([data-held-tickets='0']) & .tickets
       @include piece.shelved(6, 6)
 
-      display: grid
-      gap: var(--space-xs)
-      grid-template-columns: minmax(0, 1fr)
+    :root[data-held-tickets]:not([data-held-tickets='0']) & .played
+      animation: none
 
-    .shelves:not(:has(.boxes)) .played
+    .shelves:not(:has(.boxes)) .played,
+    :root[data-held-tickets]:not([data-held-tickets='0']) & .shelves:not(:has(.boxes)) .tickets
       @include piece.shelved(0)
 
-    .played-title
-      @include typography.caption-strong
+    .tickets > li
+      max-width: 100%
 
-      color: var(--ink-muted)
-      font-size: var(--text-s)
-      margin: 0
+  // Unscoped from here, so the still copy laid outside the page as the app
+  // replaces the served row (`main.tsx`) draws the same bones and title.
+  .played,
+  .held-played
+    display: grid
+    gap: var(--space-xs)
+    grid-template-columns: minmax(0, 1fr)
 
-    .tickets
-      align-content: flex-start
-      align-items: center
-      display: flex
-      flex-wrap: wrap
-      gap: var(--space-xs)
-      list-style: none
-      margin: 0
-      padding: 0
+  .played-title
+    @include typography.caption-strong
 
-      > li
-        max-width: 100%
+    color: var(--ink-muted)
+    font-size: var(--text-s)
+    margin: 0
 
-  // Unscoped, so the still copy laid outside the page as the app replaces the
-  // served row (`main.tsx`) draws the same bones.
+  .tickets,
+  .held-tickets
+    align-content: flex-start
+    align-items: center
+    display: flex
+    flex-wrap: wrap
+    gap: var(--space-xs)
+    list-style: none
+    margin: 0
+    padding: 0
+
+  .held-shelves
+    // Never shorter than one box, so a height stored at another width still
+    // holds the first row's room — or one line of tickets, when no box was.
+    --held-height: max(10rem, var(--held-own-line-ups))
+
+    align-content: start
+    display: grid
+    gap: var(--space-l)
+    grid-template-columns: minmax(0, 1fr)
+    // As tall as the held row and no taller: a bone past it would push the
+    // page down, which holding the row was for.
+    max-height: var(--held-height)
+    overflow: clip
+
+    :root[data-held-boxes='0'] &
+      --held-height: max(4.5rem, var(--held-own-line-ups))
+
   // The boxes' own grid, so each bone stands where a box will land.
-  .boxes[data-served-skeleton]
+  .held-boxes
     // The held height counts every row and the played tickets: the bones
     // keep a box's height at the top of it rather than stretch to fill it.
-    align-content: start
     align-items: start
     display: grid
     gap: var(--space-m) var(--space-s)
     grid-template-columns: repeat(auto-fill, minmax(min(calc(50% - var(--space-s)), 15rem), 1fr))
     list-style: none
     margin: 0
-    // As tall as the held row and no taller: a bone past it would push the
-    // page down, which holding the row was for.
-    max-height: max(10rem, var(--held-own-line-ups))
-    overflow: clip
     padding: 0
 
     > li
       container-type: inline-size
+
+    // As many bones as boxes were drawn last time; without a count stored,
+    // the first row's three.
+    :root[data-held-boxes='0'] &
+      display: none
+
+    :root[data-held-boxes='1'] & > li:nth-child(n + 2),
+    :root[data-held-boxes='2'] & > li:nth-child(n + 3)
+      display: none
+
+  // Under _Played recently_ only when tickets were drawn last time.
+  .held-played
+    :root:not([data-held-tickets]) &,
+    :root[data-held-tickets='0'] &
+      display: none
+
+  .held-tickets
+    :root[data-held-tickets='1'] & > li:nth-child(n + 2),
+    :root[data-held-tickets='2'] & > li:nth-child(n + 3),
+    :root[data-held-tickets='3'] & > li:nth-child(n + 4)
+      display: none
+
+  // A ticket's height and its least width, uneven so they read as names.
+  .held-ticket
+    @include skeleton.bone(var(--radius-s))
+
+    block-size: var(--target)
+    inline-size: 11rem
+    max-width: 100%
+
+    &:nth-child(2)
+      inline-size: 14rem
+
+    &:nth-child(3)
+      inline-size: 10rem
+
+    &:nth-child(4)
+      inline-size: 12.5rem
 
   // A box with a two-line name, measured at both widths.
   .held-bone

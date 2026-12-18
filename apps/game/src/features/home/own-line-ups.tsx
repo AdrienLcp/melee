@@ -38,9 +38,11 @@ import { useLineUpFace } from './use-line-up-face'
 
 import './own-line-ups.sass'
 
-/** Stand-ins while the app loads: ticket-sized, uneven so they read as names. */
 /** As many box bones as a desk's first row holds. */
 const HELD_BONES = ['first', 'second', 'third'] as const
+
+/** Ticket-sized stand-ins, uneven so they read as names. */
+const HELD_TICKETS = ['first', 'second', 'third', 'fourth'] as const
 
 const storedRecents = (): readonly RecentTable[] => {
   const stored = readStoredRecentTables()
@@ -68,6 +70,16 @@ const OwnLineUpsTitle: React.FC<{ id?: string }> = ({ id }) => {
   )
 }
 
+const PlayedTitle: React.FC<{ id?: string }> = ({ id }) => {
+  const translate = useTranslate()
+
+  return (
+    <h3 className='played-title' id={id}>
+      {translate('home.yourLineUps.played')}
+    </h3>
+  )
+}
+
 /** Remembers how tall the line-ups are drawn, for the next visit's served page to hold. */
 const useHeightRemembered = (body: React.RefObject<HTMLDivElement | null>) => {
   useEffect(() => {
@@ -82,7 +94,9 @@ const useHeightRemembered = (body: React.RefObject<HTMLDivElement | null>) => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         writeStoredOwnLineUpsHeight({
+          boxes: element.querySelector('.boxes')?.childElementCount ?? 0,
           height: element.getBoundingClientRect().height,
+          tickets: element.querySelector('.tickets')?.childElementCount ?? 0,
           width: viewportWidth()
         })
       })
@@ -128,7 +142,9 @@ const Moving: React.FC<{ children: React.ReactNode; id: number }> = ({
  * held open and empty: shown only when the script ahead of the first paint
  * finds line-ups stored, and as tall as they were last drawn at that width,
  * so they land in it rather than pushing the page down when the app arrives.
- * Bones breathe in it meanwhile, or the held row reads as empty.
+ * Bones breathe in it meanwhile, or the held row reads as empty: as many
+ * boxes and tickets as were drawn last time, under _Played recently_ only
+ * when there were tickets, so no bone stands for a row that will not come.
  */
 export const OwnLineUps: React.FC = () => {
   const isPrerendering = useIsPrerendering()
@@ -137,13 +153,23 @@ export const OwnLineUps: React.FC = () => {
     return (
       <section aria-hidden='true' className='own-line-ups' data-held>
         <OwnLineUpsTitle />
-        <ol className='boxes' data-served-skeleton>
-          {HELD_BONES.map((bone) => (
-            <li key={bone}>
-              <span className='held-bone' />
-            </li>
-          ))}
-        </ol>
+        <div className='held-shelves' data-served-skeleton>
+          <ol className='held-boxes'>
+            {HELD_BONES.map((bone) => (
+              <li key={bone}>
+                <span className='held-bone' />
+              </li>
+            ))}
+          </ol>
+          <div className='held-played'>
+            <PlayedTitle />
+            <ol className='held-tickets'>
+              {HELD_TICKETS.map((ticket) => (
+                <li className='held-ticket' key={ticket} />
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
     )
   }
@@ -333,9 +359,7 @@ const OwnShelves: React.FC = () => {
         )}
         {tickets.length > 0 && (
           <div className='played'>
-            <h3 className='played-title' id='played-line-ups-title'>
-              {translate('home.yourLineUps.played')}
-            </h3>
+            <PlayedTitle id='played-line-ups-title' />
             <ul aria-labelledby='played-line-ups-title' className='tickets'>
               {tickets}
             </ul>

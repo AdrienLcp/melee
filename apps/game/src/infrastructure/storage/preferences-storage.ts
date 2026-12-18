@@ -618,12 +618,16 @@ export const writeStoredRecentTables = (
   writeStoredJson({ key: RECENT_TABLES_KEY, value: recents })
 
 /**
- * How tall the host's own line-ups were drawn, folded, on a viewport this
- * wide: what the served page holds open for them on the next visit, before
- * the app has read a single one. `stored-shelf-marks.ts` reads it back.
+ * How the host's own line-ups were drawn, folded, on a viewport this wide:
+ * what the served page holds open for them on the next visit, before the app
+ * has read a single one. `stored-shelf-marks.ts` reads it back.
  */
 export type HeldHeight = {
+  /** How many kept boxes were drawn, at any width. */
+  boxes: number
   height: number
+  /** How many played tickets were drawn, at any width. */
+  tickets: number
   width: number
 }
 
