@@ -87,6 +87,10 @@
   // served row (`main.tsx`) draws the same bones.
   // The boxes' own grid, so each bone stands where a box will land.
   .boxes[data-served-skeleton]
+    // The held height counts every row and the played tickets: the bones
+    // keep a box's height at the top of it rather than stretch to fill it.
+    align-content: start
+    align-items: start
     display: grid
     gap: var(--space-m) var(--space-s)
     grid-template-columns: repeat(auto-fill, minmax(min(calc(50% - var(--space-s)), 15rem), 1fr))
@@ -98,8 +102,15 @@
     overflow: clip
     padding: 0
 
+    > li
+      container-type: inline-size
+
+  // A box with a two-line name, measured at both widths.
   .held-bone
     @include skeleton.bone(var(--radius-l))
 
+    block-size: 12rem
     display: block
-    min-height: 10rem
+
+    @container (width < 13rem)
+      block-size: 11.5rem

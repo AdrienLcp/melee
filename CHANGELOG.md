@@ -284,6 +284,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **_Tes parties_ waits on bones a box tall**: they no longer
+  stretch over every row and the played tickets the page holds room for, and
+  a kept evening's _Ouvrir_ pill sits on the line of the presses beside it.
+
 - `[Game]` **A pinch on the map stays a pinch.** On the reveal's map, which
   lets the page scroll through it, the browser no longer takes two fingers
   drifting up or down for a scroll and cancels them mid-gesture; a pinch
