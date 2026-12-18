@@ -167,29 +167,27 @@
     :root[data-held-tickets='3'] & > li:nth-child(n + 4)
       display: none
 
-  // A ticket's height and its least width, uneven so they read as names.
+  // A ticket's height, and each as wide as its ticket was drawn last time
+  // (`stored-shelf-marks.ts`), or uneven so they read as names.
   .held-ticket
     @include skeleton.bone(var(--radius-s))
 
     block-size: var(--target)
-    inline-size: 11rem
     max-width: 100%
 
-    &:nth-child(2)
-      inline-size: 14rem
+    $fallbacks: 11rem, 14rem, 10rem, 12.5rem
 
-    &:nth-child(3)
-      inline-size: 10rem
+    @for $nth from 1 through 4
+      &:nth-child(#{$nth})
+        inline-size: var(--held-ticket-#{$nth}, nth($fallbacks, $nth))
 
-    &:nth-child(4)
-      inline-size: 12.5rem
-
-  // A box with a two-line name, measured at both widths.
+  // Each bone as tall as its box was drawn last time (`stored-shelf-marks.ts`),
+  // or a box with a one-line name.
   .held-bone
     @include skeleton.bone(var(--radius-l))
 
-    block-size: 12rem
     display: block
 
-    @container (width < 13rem)
-      block-size: 11.5rem
+    @for $nth from 1 through 3
+      li:nth-child(#{$nth}) > &
+        block-size: var(--held-box-#{$nth}, 8.5rem)
