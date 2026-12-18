@@ -13,10 +13,6 @@
     box-shadow: var(--shadow-recess-shallow)
     color: var(--socket-ink)
     display: flex
-    max-width: 100%
-    // Wide enough for the socket's put-back press, so a short name removed
-    // leaves a socket no wider than its ticket and nothing beside it moves.
-    min-width: 10rem
     position: relative
     transition: background-color var(--transition-fast, 0s) var(--ease-out)
 
@@ -59,7 +55,7 @@
       color: inherit
       cursor: pointer
       display: flex
-      flex: 0 1 auto
+      flex: 1
       gap: var(--space-xs)
       min-height: var(--target)
       min-width: 0

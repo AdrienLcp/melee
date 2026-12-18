@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Children, isValidElement } from 'react'
+import { Children, isValidElement, useState } from 'react'
 import { Tooltip, TooltipTrigger } from 'react-aria-components'
 
 import './label-tip.sass'
@@ -45,3 +45,49 @@ export const LabelTip: React.FC<LabelTipProps> = ({
   ) : (
     children
   )
+
+type CutNameTipProps = {
+  /** The press, focusable, whose name may be cut short. */
+  children: React.ReactElement
+  /** The whole name. */
+  name: string
+  /** The element the name is written in, cut by an ellipsis or a line clamp. */
+  nameRef: React.RefObject<HTMLElement | null>
+}
+
+/**
+ * The whole of a name its press cuts short, written beside it on hover and
+ * keyboard focus — and nothing for a name shown whole, which needs no tip.
+ */
+export const CutNameTip: React.FC<CutNameTipProps> = ({
+  children,
+  name,
+  nameRef
+}) => {
+  const [isOpen, setOpen] = useState(false)
+
+  const openIfCut = (isOpening: boolean) => {
+    const shown = nameRef.current
+
+    setOpen(
+      isOpening &&
+        shown !== null &&
+        (shown.scrollWidth > shown.clientWidth ||
+          shown.scrollHeight > shown.clientHeight)
+    )
+  }
+
+  return (
+    <TooltipTrigger
+      closeDelay={0}
+      delay={400}
+      isOpen={isOpen}
+      onOpenChange={openIfCut}
+    >
+      {children}
+      <Tooltip className='label-tip' offset={6} placement='top'>
+        {name}
+      </Tooltip>
+    </TooltipTrigger>
+  )
+}

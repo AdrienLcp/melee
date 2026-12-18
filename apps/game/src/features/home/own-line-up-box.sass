@@ -17,9 +17,9 @@
     background: var(--fill)
     color: var(--party-ink)
     display: grid
+    block-size: var(--own-box-height)
     grid-template-rows: minmax(0, 1fr) auto
     isolation: isolate
-    min-height: 10rem
     transition: background-color var(--transition-base, 0s) var(--ease-out), transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out)
 
     // The whole lid opens the table: the link's box is stretched over it, and
@@ -42,9 +42,10 @@
         position: absolute
         z-index: 0
 
+    // One line of ticks, however many entries, so the box keeps its height.
     .ticks
       display: flex
-      flex-wrap: wrap
+      overflow: clip
       gap: 0.1875rem
       margin-block-end: var(--space-2xs)
       max-width: 100%
@@ -54,6 +55,7 @@
         block-size: 0.5rem
         border-radius: var(--radius-xs)
         box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--fill) 70%, transparent)
+        flex: none
         inline-size: 1.25rem
 
     .name
@@ -156,14 +158,13 @@
     // Half a phone: the lid itself is the press that opens, so the pill
     // goes, and the name takes a size that fits two words to a line.
     @container (width < 13rem)
-      min-height: 8.5rem
+      block-size: var(--own-box-height-narrow)
 
       .open
         padding: var(--space-s) var(--space-s) var(--space-2xs)
 
       .name
         font-size: var(--text-l)
-        -webkit-line-clamp: 3
 
       .go
         display: none

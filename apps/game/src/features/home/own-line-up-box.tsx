@@ -1,4 +1,5 @@
 import type React from 'react'
+import { useRef } from 'react'
 import { Button, Link } from 'react-aria-components'
 
 import { gameOfEntry } from '@melee/core/room/ready-made-line-ups'
@@ -12,7 +13,7 @@ import {
   CrossIcon,
   RenameIcon
 } from '@/presentation/components/icons'
-import { LabelTip } from '@/presentation/components/label-tip'
+import { CutNameTip, LabelTip } from '@/presentation/components/label-tip'
 import { LineUpColourPress } from '@/presentation/components/line-up-colour-press'
 import { TableOpener } from '@/presentation/components/table-ticket'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -53,6 +54,7 @@ export const OwnLineUpBox: React.FC<OwnLineUpBoxProps> = ({
   const href = useEveningTablePath(evening)
   const { openRef, putBackRef } = useRemovalFocus(removal.isRemoved)
   const { colour = null, name } = evening
+  const nameRef = useRef<HTMLSpanElement>(null)
 
   return (
     <TableOpener opener={`own-${href ?? name}`}>
@@ -67,26 +69,33 @@ export const OwnLineUpBox: React.FC<OwnLineUpBoxProps> = ({
               : { '--line-up': `var(--line-up-${colour})` }
           }
         >
-          <Link
-            className='open'
-            href={href}
-            onPressStart={onPressStart}
-            ref={openRef}
-          >
-            <span aria-hidden='true' className='ticks'>
-              {keyedRepeats(
-                evening.lineUp.map((entry) => cardOf(gameOfEntry(entry)))
-              ).map(({ key, value: card }) => (
-                <span key={key} style={{ '--spine': `var(--spine-${card})` }} />
-              ))}
-            </span>
-            <span className='name'>{name}</span>
-            {meta !== null && <span className='meta'>{meta}</span>}
-            <span aria-hidden='true' className='go'>
-              {translate('readyMade.open')}
-              <ArrowIcon />
-            </span>
-          </Link>
+          <CutNameTip name={name} nameRef={nameRef}>
+            <Link
+              className='open'
+              href={href}
+              onPressStart={onPressStart}
+              ref={openRef}
+            >
+              <span aria-hidden='true' className='ticks'>
+                {keyedRepeats(
+                  evening.lineUp.map((entry) => cardOf(gameOfEntry(entry)))
+                ).map(({ key, value: card }) => (
+                  <span
+                    key={key}
+                    style={{ '--spine': `var(--spine-${card})` }}
+                  />
+                ))}
+              </span>
+              <span className='name' ref={nameRef}>
+                {name}
+              </span>
+              {meta !== null && <span className='meta'>{meta}</span>}
+              <span aria-hidden='true' className='go'>
+                {translate('readyMade.open')}
+                <ArrowIcon />
+              </span>
+            </Link>
+          </CutNameTip>
           <div className='tools'>
             <LineUpColourPress
               colour={colour}

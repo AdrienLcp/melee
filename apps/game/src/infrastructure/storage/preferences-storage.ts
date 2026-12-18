@@ -623,11 +623,11 @@ export const writeStoredRecentTables = (
  * has read a single one. `stored-shelf-marks.ts` reads it back.
  */
 export type HeldHeight = {
-  /** How tall each kept box was drawn, in pixels, in order. */
-  boxes: readonly number[]
+  /** How many kept boxes were drawn. */
+  boxes: number
   height: number
-  /** How wide each played ticket was drawn, in pixels, in order. */
-  tickets: readonly number[]
+  /** How many played tickets were drawn. */
+  tickets: number
   width: number
 }
 

@@ -6,7 +6,7 @@ import type { SavedEvening } from '@melee/core/room/saved-evening'
 
 import { Button as ControlButton } from '@/presentation/components/button'
 import { CrossIcon, StarIcon } from '@/presentation/components/icons'
-import { LabelTip } from '@/presentation/components/label-tip'
+import { CutNameTip, LabelTip } from '@/presentation/components/label-tip'
 import { TableOpener } from '@/presentation/components/table-ticket'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -101,6 +101,7 @@ export const LineUpTicket: React.FC<LineUpTicketProps> = ({
   const translate = useTranslate()
   const href = useEveningTablePath(evening)
   const { openRef, putBackRef } = useRemovalFocus(removal.isRemoved)
+  const nameRef = useRef<HTMLSpanElement>(null)
 
   return (
     <TableOpener opener={`line-up-${href ?? name}`}>
@@ -118,15 +119,19 @@ export const LineUpTicket: React.FC<LineUpTicketProps> = ({
               <StarIcon />
             </Button>
           </LabelTip>
-          <Link
-            className='open'
-            href={href}
-            onPressStart={onPressStart}
-            ref={openRef}
-          >
-            <span className='name'>{name}</span>
-            <span className='meta'>{meta}</span>
-          </Link>
+          <CutNameTip name={name} nameRef={nameRef}>
+            <Link
+              className='open'
+              href={href}
+              onPressStart={onPressStart}
+              ref={openRef}
+            >
+              <span className='name' ref={nameRef}>
+                {name}
+              </span>
+              <span className='meta'>{meta}</span>
+            </Link>
+          </CutNameTip>
           <LabelTip isShown label={translate('home.yourLineUps.forgetTip')}>
             <Button
               aria-label={translate('home.yourLineUps.forget', { name })}

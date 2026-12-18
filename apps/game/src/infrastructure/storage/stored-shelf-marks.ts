@@ -53,9 +53,8 @@ const markStoredShelves = (shelves: readonly StoredShelf[]): void => {
 // A height drawn at another width says nothing about this one, where the
 // tickets wrap differently: the held row then keeps its floor. How many boxes
 // and tickets were drawn holds at any width, as `data-held-boxes` and
-// `data-held-tickets`, capped at the bones the served page draws, and each
-// bone takes the size its item was drawn at: `--held-box-N` for a box's
-// height, `--held-ticket-N` for a ticket's width.
+// `data-held-tickets`, capped at the bones the served page draws: a box and a
+// ticket are drawn at one size, which the bones take.
 const holdStoredHeight = ({ key, property }: StoredHeight): void => {
   try {
     const stored: unknown = JSON.parse(localStorage.getItem(key) ?? 'null')
@@ -66,34 +65,17 @@ const holdStoredHeight = ({ key, property }: StoredHeight): void => {
 
     const root = document.documentElement
 
-    const holdSizes = (
-      sizes: unknown,
-      { list, most, piece }: { list: string; most: number; piece: string }
-    ): void => {
-      if (!Array.isArray(sizes)) {
-        return
+    // A list of sizes is what the build before counts wrote.
+    const holdCount = (count: unknown, list: string, most: number): void => {
+      const held = Array.isArray(count) ? count.length : count
+
+      if (typeof held === 'number') {
+        root.setAttribute(`data-held-${list}`, String(Math.min(held, most)))
       }
-
-      const held = sizes.slice(0, most)
-
-      root.setAttribute(`data-held-${list}`, String(held.length))
-      held.forEach((size: unknown, index) => {
-        if (typeof size === 'number') {
-          root.style.setProperty(`--held-${piece}-${index + 1}`, `${size}px`)
-        }
-      })
     }
 
-    holdSizes('boxes' in stored ? stored.boxes : null, {
-      list: 'boxes',
-      most: 3,
-      piece: 'box'
-    })
-    holdSizes('tickets' in stored ? stored.tickets : null, {
-      list: 'tickets',
-      most: 4,
-      piece: 'ticket'
-    })
+    holdCount('boxes' in stored ? stored.boxes : null, 'boxes', 3)
+    holdCount('tickets' in stored ? stored.tickets : null, 'tickets', 4)
 
     if (
       'height' in stored &&

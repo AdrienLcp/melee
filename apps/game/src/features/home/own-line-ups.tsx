@@ -80,20 +80,6 @@ const PlayedTitle: React.FC<{ id?: string }> = ({ id }) => {
   )
 }
 
-/** The size each item of a list was drawn at, for its bone to take next visit. */
-const sizesOf = ({
-  element,
-  side,
-  within
-}: {
-  element: HTMLElement
-  side: 'height' | 'width'
-  within: string
-}): number[] =>
-  [...element.querySelectorAll(`${within} > li`)].map((item) =>
-    Math.round(item.getBoundingClientRect()[side])
-  )
-
 /** Remembers how tall the line-ups are drawn, for the next visit's served page to hold. */
 const useHeightRemembered = (body: React.RefObject<HTMLDivElement | null>) => {
   useEffect(() => {
@@ -108,9 +94,9 @@ const useHeightRemembered = (body: React.RefObject<HTMLDivElement | null>) => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         writeStoredOwnLineUpsHeight({
-          boxes: sizesOf({ element, side: 'height', within: '.boxes' }),
+          boxes: element.querySelector('.boxes')?.childElementCount ?? 0,
           height: element.getBoundingClientRect().height,
-          tickets: sizesOf({ element, side: 'width', within: '.tickets' }),
+          tickets: element.querySelector('.tickets')?.childElementCount ?? 0,
           width: viewportWidth()
         })
       })

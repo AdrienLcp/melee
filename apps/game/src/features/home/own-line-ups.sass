@@ -12,6 +12,12 @@
   initial-value: 0px
 
 @layer components
+  // A kept box's one height, read by the box and its bone: room for its ticks,
+  // a two-line name, when it was played and the presses at its foot.
+  :root
+    --own-box-height: 11.25rem
+    --own-box-height-narrow: 9.5rem
+
   .own-line-ups
     display: grid
     gap: var(--space-m)
@@ -103,13 +109,13 @@
     font-size: var(--text-s)
     margin: 0
 
+  // One cell size, so a name too long for it is cut rather than widening its
+  // ticket, and a bone fills a cell as its ticket will.
   .tickets,
   .held-tickets
-    align-content: flex-start
-    align-items: center
-    display: flex
-    flex-wrap: wrap
+    display: grid
     gap: var(--space-xs)
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr))
     list-style: none
     margin: 0
     padding: 0
@@ -167,27 +173,18 @@
     :root[data-held-tickets='3'] & > li:nth-child(n + 4)
       display: none
 
-  // A ticket's height, and each as wide as its ticket was drawn last time
-  // (`stored-shelf-marks.ts`), or uneven so they read as names.
+  // A ticket's cell, whole.
   .held-ticket
     @include skeleton.bone(var(--radius-s))
 
     block-size: var(--target)
-    max-width: 100%
 
-    $fallbacks: 11rem, 14rem, 10rem, 12.5rem
-
-    @for $nth from 1 through 4
-      &:nth-child(#{$nth})
-        inline-size: var(--held-ticket-#{$nth}, nth($fallbacks, $nth))
-
-  // Each bone as tall as its box was drawn last time (`stored-shelf-marks.ts`),
-  // or a box with a one-line name.
+  // A box's one height, at both widths (`own-line-up-box.sass`).
   .held-bone
     @include skeleton.bone(var(--radius-l))
 
+    block-size: var(--own-box-height)
     display: block
 
-    @for $nth from 1 through 3
-      li:nth-child(#{$nth}) > &
-        block-size: var(--held-box-#{$nth}, 8.5rem)
+    @container (width < 13rem)
+      block-size: var(--own-box-height-narrow)
