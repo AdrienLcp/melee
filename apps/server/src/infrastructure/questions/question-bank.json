@@ -117096,7 +117096,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Les neuronnes servent :",
+      "prompt": "À quoi servent les neurones ?",
       "theme": "Anatomie",
       "isWellKnown": true,
       "homeCountry": null
@@ -117305,7 +117305,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Un angle droit, c'est un angle dont la mesure vaut :",
+      "prompt": "Un angle droit mesure 90 degrés. Combien mesure-t-il en grades ?",
       "theme": "Angle",
       "isWellKnown": false,
       "homeCountry": null
@@ -119034,7 +119034,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Le nombre de masse A indique le nombre ........ dans un atome.",
+      "prompt": "Dans un atome, que compte le nombre de masse (noté A) ?",
       "theme": "Atome",
       "isWellKnown": true,
       "homeCountry": null
@@ -119053,7 +119053,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Le nombre atomique Z indique le nombre ......... dans un atome.",
+      "prompt": "Dans un atome, que compte le numéro atomique (noté Z) ?",
       "theme": "Atome",
       "isWellKnown": true,
       "homeCountry": null
@@ -119073,25 +119073,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quel est le symbole du numéro atomique ?",
-      "theme": "Atome",
-      "isWellKnown": true,
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Z",
-      "category": "science",
-      "choiceOnly": true,
-      "decoys": [
-        "A",
-        "Y",
-        "X"
-      ],
-      "id": "vikidia-atome-7",
-      "isAdult": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le symbole du nombre de charge ?",
       "theme": "Atome",
       "isWellKnown": true,
       "homeCountry": null
@@ -119243,7 +119224,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le nom scientifique du blob ?",
+      "prompt": "Quel est le nom scientifique du blob, cet organisme jaune fait d’une seule cellule ?",
       "theme": "Blob",
       "isWellKnown": true,
       "homeCountry": null
@@ -119281,7 +119262,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Comment s'appelle l'état de dormance dans lequel peut tomber le blob ?",
+      "prompt": "Comment s’appelle l’état de dormance dans lequel peut tomber le blob, cet organisme jaune fait d’une seule cellule ?",
       "theme": "Blob",
       "isWellKnown": true,
       "homeCountry": null
@@ -119300,7 +119281,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Comment est appelé le « sang » du blob ?",
+      "prompt": "Comment s’appelle le « sang » du blob, cet organisme jaune fait d’une seule cellule ?",
       "theme": "Blob",
       "isWellKnown": true,
       "homeCountry": null
@@ -120155,7 +120136,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Combien peut-il y avoir de point par cercle ?",
+      "prompt": "Combien de points un cercle compte-t-il ?",
       "theme": "Cercle",
       "isWellKnown": true,
       "homeCountry": null
@@ -120269,7 +120250,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Le chat a une vision de :",
+      "prompt": "Quelle est la largeur du champ de vision d’un chat ?",
       "theme": "Chat",
       "isWellKnown": true,
       "homeCountry": null
@@ -120573,7 +120554,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Un chien est?",
+      "prompt": "À quelle classe d’animaux appartient le chien ?",
       "theme": "Chien",
       "isWellKnown": true,
       "homeCountry": null
@@ -121202,25 +121183,6 @@
       "note": null,
       "prompt": "Quel est le tout premier dinosaure à avoir été nommé ?",
       "theme": "Dinosaures",
-      "isWellKnown": true,
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Dans le sens passant",
-      "category": "science",
-      "choiceOnly": false,
-      "decoys": [
-        "Dans le sens bloquant",
-        "Dans aucun des deux",
-        "Dans les deux sens"
-      ],
-      "id": "vikidia-diode-electroluminescente-4",
-      "isAdult": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Dans quel sens la diode laisse-t-elle passer le courant?",
-      "theme": "Diode électroluminescente",
       "isWellKnown": true,
       "homeCountry": null
     },
@@ -126235,7 +126197,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Le lion est :",
+      "prompt": "À quelle famille d’animaux appartient le lion ?",
       "theme": "Lion",
       "isWellKnown": true,
       "homeCountry": null
@@ -126843,7 +126805,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la particularité du lynx ?",
+      "prompt": "Quelle partie du corps du lynx porte des pinceaux de poils noirs ?",
       "theme": "Lynx",
       "isWellKnown": true,
       "homeCountry": null
@@ -127299,7 +127261,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Mars est visible…",
+      "prompt": "Comment peut-on voir Mars depuis la Terre ?",
       "theme": "Mars (planète)",
       "isWellKnown": true,
       "homeCountry": null
@@ -128480,25 +128442,6 @@
       "prompt": "Quelle particularité avait la manette de la Nintendo 64 ?",
       "theme": "Nintendo 64",
       "isWellKnown": true,
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Tous les entiers relatifs pairs",
-      "category": "science",
-      "choiceOnly": true,
-      "decoys": [
-        "Seulement 1 et -1",
-        "Seulement 2 et -2",
-        "Tous les entiers relatifs"
-      ],
-      "id": "vikidia-nombre-negatif-7",
-      "isAdult": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "On effectue un produit dont au moins un facteur est 2 ou -2. Quels sont les entiers relatifs qu'on peut alors obtenir ?",
-      "theme": "Nombre négatif",
-      "isWellKnown": false,
       "homeCountry": null
     },
     {
@@ -130890,7 +130833,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Depuis quand le Soleil s'est-il formé ?",
+      "prompt": "Il y a combien de temps le Soleil s’est-il formé ?",
       "theme": "Soleil",
       "isWellKnown": true,
       "homeCountry": null
@@ -130928,7 +130871,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "L'énergie du noyau traverse la zone convective en :",
+      "prompt": "Combien de temps l’énergie du Soleil met-elle à traverser sa couche extérieure, où la matière bouillonne ?",
       "theme": "Soleil",
       "isWellKnown": true,
       "homeCountry": null
@@ -329204,7 +329147,7 @@
       "id": "pt-vikidia-blob-1",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o nome científico do «blob»?",
+      "prompt": "Qual é o nome científico do «blob», este organismo amarelo feito de uma só célula?",
       "theme": "Blob",
       "isAdult": false,
       "language": "pt",
@@ -329225,7 +329168,7 @@
       "id": "pt-vikidia-blob-7",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Como se chama o estado de dormência em que o «blob» (Physarum polycephalum) pode entrar?",
+      "prompt": "Como se chama o estado de dormência em que pode entrar o «blob», este organismo amarelo feito de uma só célula?",
       "theme": "Blob",
       "isAdult": false,
       "language": "pt",

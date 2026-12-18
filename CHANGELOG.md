@@ -129,7 +129,11 @@ one part.
 
 - `[Server]` **_La durée d'un cycle solaire_ says which cycle it asks
   about**: the sunspot cycle, with a note under the answer. A prompt a table
-  cannot read is now a repair like a wrong answer.
+  cannot read is now a repair like a wrong answer. Fourteen more science
+  questions say what they ask — _Le lion est :_ becomes _À quelle famille
+  d'animaux appartient le lion ?_, the blob is named once for what it is —
+  and three whose answer restates the question or reads like a textbook are
+  gone.
 
 - `[Game]` **The Ready press stays in reach**: on a player's lobby, reveal
   and final board it is laid after the last row and held to the foot of the

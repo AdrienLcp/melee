@@ -4389,9 +4389,10 @@
     "why": "it answered a yes-or-no question standing above it on the quiz page; Deworming is not an established reason cats eat grass; the commonly given one is to purge their stomach."
   },
   "vikidia-chat-difficile-5": {
+    "prompt": "Quelle est la largeur du champ de vision d’un chat ?",
     "answer": "200°",
     "decoys": ["180°", "10°", "287°"],
-    "why": "A cat's field of view is commonly given as about 200°, which was a decoy; 287° is not the accepted figure."
+    "why": "A cat's field of view is commonly given as about 200°, which was a decoy; 287° is not the accepted figure. And 'Le chat a une vision de :' did not say it asks for an angle."
   },
   "vikidia-chateau-de-versailles-4": {
     "prompt": "Dans quel département se situe le château de Versailles ?",
@@ -5393,8 +5394,9 @@
     "why": "'je ne sais pas' is a junk decoy, not a candidate answer."
   },
   "vikidia-lion-2": {
+    "prompt": "À quelle famille d’animaux appartient le lion ?",
     "decoys": ["un canidé", "un oiseau", "un ursidé"],
-    "why": "'je ne sais pas' is a junk decoy, not a candidate answer."
+    "why": "'je ne sais pas' is a junk decoy, not a candidate answer, and 'Le lion est :' asks nothing in particular."
   },
   "vikidia-louis-pasteur-7": {
     "prompt": "En quelle année Louis Pasteur découvrit-il des bactéries vivant sans air (anaérobies) ?",
@@ -5738,13 +5740,14 @@
     "why": "the subject lived in the quiz page title, so the row names nobody once it is dealt alone"
   },
   "vikidia-nombre-negatif-7": {
+    "drop": true,
     "answer": "Tous les entiers relatifs pairs",
     "decoys": [
       "Seulement 1 et -1",
       "Seulement 2 et -2",
       "Tous les entiers relatifs"
     ],
-    "why": "the answer carried a trailing semicolon out of the source's list markup; the decoys kept the source list's trailing semicolons, and the answer is a descriptive phrase no typed line matches"
+    "why": "the answer carried a trailing semicolon out of the source's list markup; the decoys kept the source list's trailing semicolons, and the answer is a descriptive phrase no typed line matches Dropped: school vocabulary in both the prompt and the answer."
   },
   "vikidia-panda-geant-2": {
     "prompt": "Combien mesure la queue du panda géant ?",
@@ -6323,5 +6326,73 @@
     "prompt": "Em média, quanto dura um ciclo de atividade do Sol (das suas manchas solares)?",
     "note": "O número de manchas solares sobe e volta a descer em cerca de 11 anos, e o campo magnético do Sol inverte-se a cada ciclo.",
     "why": "Same as vikidia-soleil-8: 'um ciclo solar' does not say which cycle."
+  },
+  "vikidia-lynx-3": {
+    "prompt": "Quelle partie du corps du lynx porte des pinceaux de poils noirs ?",
+    "why": "'La particularité du lynx' could be any of a dozen things."
+  },
+  "vikidia-chien-1": {
+    "prompt": "À quelle classe d’animaux appartient le chien ?",
+    "why": "'Un chien est ?' asks nothing in particular."
+  },
+  "vikidia-mars-planete-5": {
+    "prompt": "Comment peut-on voir Mars depuis la Terre ?",
+    "why": "'Mars est visible…' is half a sentence, not a question."
+  },
+  "vikidia-anatomie-6": {
+    "prompt": "À quoi servent les neurones ?",
+    "why": "Misspelt neurones, and half a sentence rather than a question."
+  },
+  "vikidia-cercle-3": {
+    "prompt": "Combien de points un cercle compte-t-il ?",
+    "why": "The prompt is ungrammatical."
+  },
+  "vikidia-soleil-4": {
+    "prompt": "Il y a combien de temps le Soleil s’est-il formé ?",
+    "why": "'Depuis quand' asks for a date; the answer is a duration."
+  },
+  "vikidia-soleil-7": {
+    "prompt": "Combien de temps l’énergie du Soleil met-elle à traverser sa couche extérieure, où la matière bouillonne ?",
+    "why": "'Zone convective' is a term a table does not know."
+  },
+  "vikidia-atome-4": {
+    "prompt": "Dans un atome, que compte le nombre de masse (noté A) ?",
+    "why": "A fill-in-the-blanks school sentence, not a question."
+  },
+  "vikidia-atome-5": {
+    "prompt": "Dans un atome, que compte le numéro atomique (noté Z) ?",
+    "why": "A fill-in-the-blanks school sentence, not a question."
+  },
+  "vikidia-angle-1": {
+    "prompt": "Un angle droit mesure 90 degrés. Combien mesure-t-il en grades ?",
+    "why": "The answer is in grades, a unit the prompt never names."
+  },
+  "vikidia-blob-1": {
+    "prompt": "Quel est le nom scientifique du blob, cet organisme jaune fait d’une seule cellule ?",
+    "why": "Nobody at a table knows what the blob is."
+  },
+  "vikidia-blob-7": {
+    "prompt": "Comment s’appelle l’état de dormance dans lequel peut tomber le blob, cet organisme jaune fait d’une seule cellule ?",
+    "why": "Nobody at a table knows what the blob is."
+  },
+  "vikidia-blob-8": {
+    "prompt": "Comment s’appelle le « sang » du blob, cet organisme jaune fait d’une seule cellule ?",
+    "why": "Nobody at a table knows what the blob is."
+  },
+  "pt-vikidia-blob-1": {
+    "prompt": "Qual é o nome científico do «blob», este organismo amarelo feito de uma só célula?",
+    "why": "Same as vikidia-blob-1."
+  },
+  "pt-vikidia-blob-7": {
+    "prompt": "Como se chama o estado de dormência em que pode entrar o «blob», este organismo amarelo feito de uma só célula?",
+    "why": "Same as vikidia-blob-7; the old prompt also named the blob's scientific name, vikidia-blob-1's answer."
+  },
+  "vikidia-atome-7": {
+    "drop": true,
+    "why": "Same answer as vikidia-atome-6, and 'nombre de charge' is a term no table knows."
+  },
+  "vikidia-diode-electroluminescente-4": {
+    "drop": true,
+    "why": "The answer, 'dans le sens passant', restates the question."
   }
 }
