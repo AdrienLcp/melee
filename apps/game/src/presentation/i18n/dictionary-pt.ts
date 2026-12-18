@@ -1186,7 +1186,7 @@ const PORTUGUESE = defineDictionary({
       title: 'Adicionar'
     },
     startFrom: 'Partir de',
-    table: 'Mesa',
+    table: 'Regras',
     templateName: '{name} à minha maneira'
   },
   connection: {

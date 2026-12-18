@@ -134,6 +134,8 @@ one part.
   opened on the players.
   The tab wears the speaker and _Règles_ a scroll, where each kept the glyph
   of the name it had before.
+  The composer's block of the same settings is _Règles_ too, under the same
+  scroll, where it still said _Table_.
 
 - `[Game]` **A game's rules are a token on its spine**: the book glyph
   printed at the spine's end, its word on hover, instead of a paper end

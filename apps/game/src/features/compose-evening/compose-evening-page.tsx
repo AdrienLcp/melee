@@ -52,7 +52,7 @@ import {
   PlusIcon,
   RenameIcon,
   SavedIcon,
-  TableIcon
+  TableRulesIcon
 } from '@/presentation/components/icons'
 import { LineUpColourPress } from '@/presentation/components/line-up-colour-press'
 import { Main } from '@/presentation/components/main'
@@ -550,7 +550,7 @@ export const ComposeEveningPage: React.FC = () => {
                   })
                 }}
               >
-                <TableIcon />
+                <TableRulesIcon />
                 <span className='table-row-name'>
                   {translate('compose.table')}
                 </span>
@@ -641,7 +641,7 @@ export const ComposeEveningPage: React.FC = () => {
                 <>
                   <h2 className='middle-head'>
                     <span className='middle-glyph'>
-                      <TableIcon />
+                      <TableRulesIcon />
                     </span>
                     <span className='middle-name'>
                       {translate('compose.table')}
@@ -691,7 +691,7 @@ export const ComposeEveningPage: React.FC = () => {
           {isBroad && (
             <section aria-label={translate('compose.table')} className='side'>
               <h2 className='side-head'>
-                <TableIcon />
+                <TableRulesIcon />
                 {translate('compose.table')}
               </h2>
               {tableFields}

@@ -1079,7 +1079,7 @@ export const FR_DICTIONARY = defineDictionary({
       title: 'Ajouter'
     },
     startFrom: 'Partir de',
-    table: 'Table',
+    table: 'Règles',
     templateName: '{name} à ma façon'
   },
   connection: {

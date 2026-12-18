@@ -1113,7 +1113,7 @@ export const EN_DICTIONARY = defineDictionary({
       title: 'Add'
     },
     startFrom: 'Start from',
-    table: 'Table',
+    table: 'Rules',
     templateName: '{name}, my way'
   },
   connection: {
