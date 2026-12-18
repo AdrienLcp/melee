@@ -1,4 +1,5 @@
 @use '../../presentation/styles/layout'
+@use '../../presentation/styles/piece'
 @use 'boxed-standings'
 @use '../../presentation/styles/typography'
 
@@ -22,9 +23,49 @@
     height: 100%
     min-height: 0
 
+    // The steps and the games they name stand together in the middle of
+    // their column, the rest of the table on paper beside: across the foot,
+    // the legend floated far from the marks it explains, and the steps kept
+    // the top corner of half an empty screen.
     @include beside
       align-items: center
-      grid-template: 'podium standings' minmax(0, 1fr) 'games games' auto / minmax(0, 1.35fr) minmax(0, 1fr)
+      grid-template: '. standings' minmax(0, 1fr) 'podium standings' auto 'games standings' auto '. standings' minmax(0, 1fr) / minmax(0, 1.35fr) minmax(0, 1fr)
+      row-gap: var(--space-m)
+
+
+  // Lying down, the steps are the screen: taller, the names on them read from
+  // across the room, and they go up one after the other — third, second,
+  // first — before the winner's pawn drops onto the top step.
+  .final-board .podium .podium-cards
+    @include beside
+      .card
+        animation: podium-rise var(--transition-slow, 0s) var(--ease-out) calc(var(--transition-slow, 0s) * (2 - min(var(--podium-at, 0), 2)) * 0.8) backwards
+        min-block-size: 6.5em
+        transform-origin: bottom
+
+      [data-rank='2'] .stand
+        padding-block-start: 1.4em
+
+      [data-rank='3'] .stand
+        padding-block-start: 2.4em
+
+      .pawn
+        animation: podium-drop var(--transition-slow, 0s) cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--transition-slow, 0s) * ((2 - min(var(--podium-at, 0), 2)) * 0.8 + 0.6)) backwards
+
+      [data-rank='1'] .pawn
+        animation-delay: calc(var(--transition-slow, 0s) * 2.6)
+
+      .name
+        font-size: clamp(var(--text-xs), min(14cqi, calc(100cqi / (var(--longest-word-width, 8) * 0.62))), 1em)
+
+  @keyframes podium-rise
+    from
+      transform: scaleY(0)
+
+  @keyframes podium-drop
+    from
+      opacity: 0
+      translate: 0 -2.5em
 
   // Past twelve seats the standings rank in two columns, and at the podium's
   // share a 960×540 wall cut every long name in them: the steps give the
@@ -151,6 +192,21 @@
     @include boxed-standings.dividing-its-box
 
     grid-area: standings
+
+    // Beside the steps, the rest of the table on paper, as tall as its rows
+    // rather than the column: they divide the screen's height instead, and
+    // scroll inside it past the floor.
+    // The teams' trays are of uneven height and keep the felt.
+    &:not(:has(> .team-roster))
+      @include beside
+        @include piece.card
+
+        align-self: center
+        // A row reaches 2.14 of the rows' 1.75rem ceiling; with the heading
+        // and the paper's padding, that is all the height the paper asks.
+        block-size: min(100%, calc(var(--standings-rows, 8) * 3.75rem + 5.75rem))
+        padding: var(--space-m) var(--space-l) var(--space-l)
+
 
   // Upright on a stage wide enough for two names abreast, a table past twelve
   // seats ranks in two columns: one column of twenty-one rows under the steps

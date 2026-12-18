@@ -910,11 +910,23 @@
             > .score-track
               margin-inline-end: var(--menu-inset)
 
+      // The track heads the round's own column, as wide as its pieces and no
+      // wider; the cell beside it is the menu's corner, so the presses'
+      // column starts under the menu and nothing has to step round it.
       @media #{layout.$lying-down}
         &:not(.wall-page)
-          grid-template-areas: 'header header' 'track track' 'stage footer'
+          grid-template-areas: 'header header' 'track .' 'stage footer'
           grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr)
           grid-template-rows: auto auto minmax(0, 1fr)
+
+          // One line whatever the table's size, swiped sideways past what
+          // the column holds: wrapped, a second row took the round's height.
+          > .score-track
+            grid-auto-columns: var(--piece-width)
+            grid-auto-flow: column
+            grid-template-columns: none
+            overflow-x: auto
+            overscroll-behavior-x: contain
 
           > footer
             align-self: end
@@ -928,23 +940,20 @@
               white-space: normal
 
           @media (height < 36rem)
-            grid-template-areas: 'track track' 'stage footer'
+            grid-template-areas: 'track .' 'stage footer'
             grid-template-rows: auto minmax(0, 1fr)
 
             > header:not(.round-chrome)
               +hidden-header
 
-            > .score-track
-              margin-inline-end: var(--menu-inset)
-
           // The hold bar times the presses, so lying down it stands over them
           // and the answer keeps the whole height of its column.
           &:has(> .stage.revealed)
-            grid-template-areas: 'header header' 'track track' 'stage hold' 'stage footer'
+            grid-template-areas: 'header header' 'track .' 'stage hold' 'stage footer'
             grid-template-rows: auto auto minmax(0, 1fr) auto
 
             @media (height < 36rem)
-              grid-template-areas: 'track track' 'stage hold' 'stage footer'
+              grid-template-areas: 'track .' 'stage hold' 'stage footer'
               grid-template-rows: auto minmax(0, 1fr) auto
 
             > .stage.revealed

@@ -2014,6 +2014,7 @@ export const FR_DICTIONARY = defineDictionary({
       }
     },
     verdict: {
+      alsoSaid: 'Aussi répondu\u00a0:',
       right: 'Bonne réponse',
       showAnswer: 'Voir la réponse',
       wrong: 'Raté'

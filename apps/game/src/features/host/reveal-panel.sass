@@ -31,10 +31,11 @@
     // way the box's own photographs are.
     .cover
       --cover-size: min(calc(var(--stage-unit) * 34), 15.625rem)
+      --edge: 0.1875rem
 
       border: 6px solid var(--card)
       border-radius: var(--radius-s)
-      box-shadow: 3px 3px 0 0 var(--chipboard), var(--shadow-raised)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-raised)
       flex: none
       height: var(--cover-size)
       object-fit: cover
@@ -401,14 +402,33 @@
           border-color: var(--tile-ink)
           color: var(--tile-ink)
 
-        &.wrong
-          background: transparent
-          border: var(--stroke-thin) dashed var(--rule-strong)
-          box-shadow: none
-          color: var(--ink-muted)
-
         > svg
           flex: none
+
+        // One printed line on the felt, past the chips: no edge, no fill. It
+        // wraps rather than ends on an ellipsis, and goes whole, like a chip,
+        // when the panel has no room left for it (`useWholeChips`).
+        &.also-said
+          @include typography.body
+          @include piece.quiet-felt
+
+          border: 0
+          border-radius: 0
+          color: var(--ink-muted)
+          // Its whole length would otherwise be asked of its column, and
+          // widen the answer over the standings beside it.
+          contain: inline-size
+          display: block
+          flex-basis: 100%
+          padding: 0
+          white-space: normal
+
+          .words
+            color: var(--board-ink)
+
+          b
+            color: var(--board-ink)
+            font-variant-numeric: tabular-nums
 
       .words
         @include typography.typed

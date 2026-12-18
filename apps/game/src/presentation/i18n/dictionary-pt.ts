@@ -2235,6 +2235,7 @@ const PORTUGUESE = defineDictionary({
     },
     /** How the rounds from here are played, offered where a round can be one team's. */
     verdict: {
+      alsoSaid: 'Também responderam:',
       right: 'Certo',
       showAnswer: 'Mostrar a resposta',
       wrong: 'Errado'

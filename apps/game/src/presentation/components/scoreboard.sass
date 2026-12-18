@@ -1,3 +1,4 @@
+@use '../styles/piece'
 @use '../styles/rank'
 @use '../styles/typography'
 @use '../styles/text-box'
@@ -6,6 +7,8 @@
   // A results list ruled straight onto the field: hairlines between rows and
   // nothing else. No cards, no fills — the field is already the surface.
   .scoreboard
+    @include piece.quiet-felt
+
     display: flex
     flex-direction: column
     list-style: none

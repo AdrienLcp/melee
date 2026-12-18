@@ -213,6 +213,14 @@ never scrolls.
 - Every piece is inked round its edge and casts a hard shadow on the diagonal,
   in the ink of the ground it lies on; a press sinks into that shadow, a lift
   grows it.
+- Information is **printed flat** — a seat's chip, a standing, a count — and
+  only what is pressed is a piece: one contour and one shadow per level, so a
+  field on a card is a recess pressed into it, never a third frame. Where
+  the screen has the height, two stacked pieces stand at least two shadows
+  apart and keep their padding whole; a short one still pays the contour out
+  of the padding, because every row of a reveal on it comes first. Print that sits straight
+  on the felt sits on **plain felt** (`piece.quiet-felt`): the doodles step
+  aside under a standing, a podium or a count.
 - _Yours_, or won, is a card **pulled forward** — twice its shadow, the piece
   shifted up and left. Unpaid, empty or absent is **dashed**: the same shape,
   unfilled, its contour broken.
@@ -694,14 +702,20 @@ round in play, nothing behind a gesture. The page may still scroll
 standings, the next-round press — sits in the first viewport. The page is a grid of header,
 score track, stage and footer (`host-console-page.sass`); under 576px of
 height the header goes and the track keeps the menu's corner clear
-(`--menu-inset`). Lying down (`aspect-ratio >= 13/10`) the track runs across
-the top and the presses take a column beside the stage. The countdown, the
+(`--menu-inset`). Lying down (`aspect-ratio >= 13/10`) the track heads the
+stage's column, as wide as its pieces, and the presses take a column of their
+own beside it under the menu: on a phone, Ready stands over the next-round
+press, each the column's width and a control's height. Upright they share
+one line in halves. The countdown, the
 floor and the reflex race keep their footer under the stage at every ratio.
 
 - **The score track** (`ScoreTrack`) stands in for the ruled standings: one
-  piece per seat on `--track-a`, the pawn and the score in display type, the
-  name in `title` at `--text-3xs` ellipsised; ranked, the own seat in the
-  keyline, a gone seat dashed. A piece is as wide as the longest figure needs
+  flat cell per seat on `--track-a`, ruled round its edge, the pawn and the
+  score in display type and no name — cut to three letters at a full table
+  it named nobody, so it is read out and the pawn names the seat (a team's
+  piece prints its name); ranked, the own seat in the keyline, a gone seat
+  dashed. Cells keep their width and start the line rather than stretch
+  across it. A piece is as wide as the longest figure needs
   (`--figure-length`), so a table scoring in thousands deals over two rows. On
   the slate it carries each sheet's `n/26` over a groove inked as far as it is
   filled, in seat order.

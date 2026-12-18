@@ -1,3 +1,4 @@
+@use '../styles/piece'
 @use '../styles/rank'
 @use '../styles/typography'
 
@@ -6,25 +7,35 @@
   // largest, over the count of who scored: pieces, where the game so far is
   // ruled rows, so neither reads as the other.
   .round-podium
+    @include piece.quiet-felt
+
     display: flex
     flex-direction: column
     gap: var(--space-2xs)
     min-width: 0
 
+    // Two stacked pieces stand at least two shadows apart, or they touch
+    // like bricks — where the screen has the height: a short one keeps every
+    // row of the reveal on it first.
     .podium
       display: flex
       flex-direction: column
       gap: var(--space-2xs)
       list-style: none
 
+      @media (height >= 45rem)
+        gap: calc(0.1875rem * 2 + var(--space-2xs))
+
       li
         @include typography.title
+
+        --edge: 0.1875rem
 
         align-items: center
         background: var(--good-soft)
         border: var(--stroke-bold) solid var(--tile-ink)
         border-radius: var(--radius-s)
-        box-shadow: 3px 3px 0 0 var(--chipboard)
+        box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard)
         color: var(--tile-ink)
         display: flex
         font-size: clamp(var(--text-s), calc(var(--stage-unit) * 3), 1.75rem)
@@ -32,13 +43,16 @@
         min-width: 0
         padding: calc(0.22em - var(--stroke-bold)) calc(0.6em - var(--stroke-bold))
 
+        @media (height >= 45rem)
+          padding: 0.22em 0.6em
+
         &:first-child
           font-size: clamp(var(--text-m), calc(var(--stage-unit) * 4.2), 2.5rem)
 
         // The seat's own row, pulled forward off the others.
         &.you
-          box-shadow: 0.375rem 0.375rem 0 0 var(--chipboard)
-          translate: -0.1875rem -0.1875rem
+          box-shadow: calc(var(--edge) * 2) calc(var(--edge) * 2) 0 0 var(--chipboard)
+          translate: calc(var(--edge) * -1) calc(var(--edge) * -1)
 
         // A seat the round paid nothing, on a seat's own screen: the same row
         // unfilled, so the eye finds its own line and still reads who scored.

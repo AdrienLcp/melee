@@ -135,13 +135,11 @@
       --on-control: var(--on-spine)
 
       background: var(--good)
-      box-shadow: 4px 4px 0 0 var(--good-edge), var(--shadow-raised)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--good-edge), var(--shadow-raised)
 
     // The one destructive answer is the only plain piece among filled ones,
-    // and dashed, so the difference survives colour blindness.
-    .choice.miss
-      outline: var(--stroke-thin) dashed var(--rule-strong)
-      outline-offset: -6px
+    // a cross printed before its word, so the difference survives colour
+    // blindness without a dashed edge, which says unavailable everywhere else.
 
     // Every move that answers it, each drawn travelling into place.
     .solutions

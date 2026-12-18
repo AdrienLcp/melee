@@ -12,6 +12,7 @@ import type { ClockEstimate } from '@melee/core/time/clock-sync'
 import { Button } from '@/presentation/components/button'
 import { FiveCluesSummit } from '@/presentation/components/five-clues-reveal'
 import { FloorClock } from '@/presentation/components/floor-clock'
+import { CrossIcon } from '@/presentation/components/icons'
 import { MatchstickRow } from '@/presentation/components/matchstick-row'
 import { Pawn } from '@/presentation/components/pawn'
 import { typedName } from '@/presentation/components/typed-name'
@@ -181,6 +182,7 @@ const Choices: React.FC<{
           size='large'
           variant={choice.tone === 'miss' ? 'outlined' : 'filled'}
         >
+          {choice.tone === 'miss' && <CrossIcon />}
           {translate(
             asksForAFilm && choice.filmKey !== null
               ? choice.filmKey

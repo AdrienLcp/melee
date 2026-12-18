@@ -1,3 +1,4 @@
+@use '../../presentation/styles/fold'
 @use '../../presentation/styles/layout'
 
 @layer components
@@ -22,20 +23,41 @@
         inline-size: auto
         min-inline-size: 0
 
-      // Sharing 288px at the narrowest, both give up padding before the
-      // press's label has to break.
-      &:has(> .console-ready[data-open])
-        > .console-ready .toggle-button
-          padding-inline: calc(var(--space-xs) - var(--stroke-bold))
+      // Upright, Ready and the press share the line in halves: the press
+      // taking four fifths of it left Ready a stub beside a slab.
+      @media #{layout.$upright}
+        &:has(> .console-ready[data-open])
+          > .console-ready
+            flex: 1 1 0
 
-        // A phone lying down leaves the pair half that: the label takes the
-        // press's own width, or its second word is cut at its edge.
+          > .console-ready .toggle-button
+            inline-size: 100%
+            padding-inline: var(--space-xs)
+
+      // Lying down, the presses have a column of their own a third of the
+      // screen wide, too narrow for two side by side: Ready stands over the
+      // press, each the column's whole width, and folds in height instead.
+      @media #{layout.$lying-down}
+        flex-direction: column
+        inline-size: 100%
+
         > .next-round-press
-          container-type: inline-size
-          padding-inline: calc(var(--space-xs) - var(--stroke-bold))
+          inline-size: 100%
+          min-inline-size: 0
 
-        > .next-round-press > .control-label
-          font-size: clamp(var(--text-3xs), 19cqi, var(--text-l))
-          padding-inline: 0
-          text-wrap: balance
-          white-space: normal
+        // Two large presses stacked are two thirds of a phone lying down:
+        // each takes a control's height, and the hold bar keeps its room.
+        > .next-round-press,
+        > .console-ready .toggle-button
+          min-block-size: var(--control-height)
+          padding-inline: var(--space-s)
+
+        > .console-ready
+          @include fold.opens-in-column(var(--space-s), $side: end)
+
+          grid-template-columns: minmax(0, 1fr)
+          margin-inline: 0
+
+          .toggle-button
+            block-size: auto
+            inline-size: 100%

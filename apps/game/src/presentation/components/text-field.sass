@@ -18,6 +18,8 @@
     // material of the things you only look at, the QR card and the cover, and
     // an unedged white block beside a filled button is the same block twice.
     // The edge is what says control; the ground is what says which kind.
+    // On paper the field is a recess pressed into it rather than more of the
+    // same white, or a table saw a blank card and nowhere to write.
     //
     // Never taller than the button that submits it: an input that outweighs its
     // own action is what makes a form read as a wall of slabs.
@@ -26,7 +28,7 @@
       @include typography.title
       @include typography.typed
 
-      background: var(--card)
+      background: var(--input-ground, var(--card))
       border: var(--stroke-bold) solid var(--card-ink)
       border-radius: var(--radius-m)
       box-shadow: var(--shadow-field), 0 0 0 0 var(--chipboard)
@@ -39,10 +41,11 @@
       transition: box-shadow var(--transition-fast, 0s) var(--ease-out), border-color var(--transition-fast, 0s) var(--ease-out)
       width: 100%
 
-      // A tap draws no focus ring, so the field lifts off its shadow to say
-      // *typing here*.
+      // A tap draws no focus ring, so the edge takes the go colour to say
+      // *typing here* — inked, not lifted: a field that grew a shadow on a
+      // card was a third frame round one line.
       &[data-focused]
-        box-shadow: var(--shadow-field), 4px 4px 0 0 var(--chipboard)
+        border-color: var(--primary)
 
       // Measured on the tighter of the two grounds — the dark palette's cream,
       // where 0.6 lands at 4.65:1 and 0.55 falls under 4.5:1.

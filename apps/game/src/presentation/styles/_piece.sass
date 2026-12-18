@@ -1,5 +1,14 @@
 // Pure module: mixins only, no top-level CSS.
 
+/// Plain felt under what is printed straight on it: the doodles step aside
+/// for a standing or a count the room reads from across it, and no contour
+/// says so, because the felt is still the surface. A ring of the felt bleeds
+/// past the box so the first and last letters do not sit on a drawing either.
+/// On paper `--field` is the paper, and nothing shows.
+@mixin quiet-felt
+  background: var(--field)
+  box-shadow: 0 0 0 var(--space-xs) var(--field)
+
 /// A piece cut out of the table's card: a flat printed face, square corners,
 /// a contour in the ink of whatever it is laid on, and a hard shadow of that
 /// ink offset down and to the right. Lifts under a pointer, sinks into its
@@ -62,6 +71,7 @@
   --groove: var(--card-groove)
   --ground: var(--card)
   --hairline: var(--stroke-thin) solid var(--rule)
+  --input-ground: var(--card-socket-well)
   --ink: var(--card-ink)
   --ink-muted: var(--card-muted)
   // A filled press's shadow, which the root resolved in the board's ink.

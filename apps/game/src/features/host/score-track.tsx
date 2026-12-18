@@ -190,7 +190,7 @@ const TeamTrack: React.FC<{
       {ranked.map((team) => (
         <li
           className={classNames(
-            'seat',
+            'seat team-piece',
             youId !== null && team.seatIds.includes(youId) && 'you'
           )}
           key={team.id}

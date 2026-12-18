@@ -44,11 +44,13 @@
         cursor: not-allowed
 
     .track
+      --edge: 0.1875rem
+
       background: var(--track-a)
       border: var(--stroke-bold) solid var(--ink)
       border-radius: var(--radius-xs)
       align-items: center
-      box-shadow: 3px 3px 0 0 var(--chipboard)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard)
       display: inline-flex
       // A label wrapping onto two lines would squeeze it, and the thumb's
       // travel is computed from the full width.

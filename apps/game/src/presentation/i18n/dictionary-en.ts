@@ -2094,6 +2094,7 @@ export const EN_DICTIONARY = defineDictionary({
     },
     /** How the rounds from here are played, offered where a round can be one team's. */
     verdict: {
+      alsoSaid: 'Also said:',
       right: 'Right',
       showAnswer: 'Show me the answer',
       wrong: 'Wrong'

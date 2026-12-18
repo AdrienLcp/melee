@@ -63,9 +63,7 @@ $-own-chip-trim: 7.5rem
 
     animation: page-enter var(--transition-slow, 0s) var(--ease-out)
     background: var(--track-a)
-    border: var(--stroke-bold) solid var(--ink)
-    box-shadow: 3px 3px 0 0 var(--chipboard)
-    padding: calc(var(--space-2xs) - var(--stroke-bold)) calc(var(--space-xs) - var(--stroke-bold)) calc(var(--space-2xs) - var(--stroke-bold)) calc(var(--space-s) - var(--stroke-bold))
+    padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-s)
     position: relative
     z-index: 1
 
@@ -119,6 +117,8 @@ $-own-chip-trim: 7.5rem
     > .own-seat-press
       align-self: stretch
       grid-template-columns: auto minmax(0, 1fr) auto auto auto
+      // The chip's contour is drawn round the press, so the press pays it
+      // back: the own row keeps the height and the name room of every other.
       padding: calc(var(--space-2xs) - var(--stroke-bold)) calc(var(--space-xs) - var(--stroke-bold)) calc(var(--space-2xs) - var(--stroke-bold)) calc(var(--space-s) - var(--stroke-bold))
 
       > .chevron
@@ -127,14 +127,16 @@ $-own-chip-trim: 7.5rem
         grid-row: 1
 
   // A chip already has its own box, so the ruled board's bleed comes off it.
-  // Flat, like every chip that only informs; the one that opens the seat's
-  // sheet is the piece.
+  // Flat, like every chip that only informs, ringed inside so the reader
+  // finds it; the one that opens the seat's sheet is the one piece.
   .scoreboard li.you
     box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink)
     margin: 0
 
   .scoreboard li.you:has(> .own-seat-press)
     @include piece.own-seat-piece
+
+    border: var(--stroke-bold) solid var(--ink)
 
   // A seat pinned on its socket is out of the grid, and its row would take
   // its height in one frame once it is back: the socket takes that height

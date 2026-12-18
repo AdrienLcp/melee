@@ -122,6 +122,24 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The neo-brutalist audit, built.** A seat's chip is printed flat
+  and only your own is a piece; the score track over a console held in a hand
+  is a line of flat cells, a pawn and a score each, no name cut to three
+  letters. Lying down, the track heads the round's column and Ready stands
+  over the next-round press in a column of their own; upright the two share
+  the line in halves. What is printed on the felt — the standings, the
+  round's podium, the count of answers — sits on plain felt with no doodles
+  under it, and the wrong answers are one line, _Aussi répondu : Portugal 7 ·
+  Brésil 6_, under the right one's chip. A field on a card is a recess
+  pressed into it, its edge taking the go colour as you type; _Raté_ is a
+  plain piece with a cross, no longer dashed; the clock's groove has a rim
+  in the evening; on a screen with the height, the round's podium gets its
+  padding back from its contour and its rows stand two shadows apart; every
+  hard shadow follows `--edge`.
+  The final board stands its three steps with the games under them in the
+  middle of the screen, the rest of the table on paper beside, the steps
+  going up third, second, first before the winner's pawn drops.
+
 - `[Game]` **The quiz's emoji rubric is called _Emojis_**, not _Rébus_: a
   rebus spells a word by the sound of its pictures, and these rows tell a
   film, a song or a saying in emojis. The keys and the stored rounds keep

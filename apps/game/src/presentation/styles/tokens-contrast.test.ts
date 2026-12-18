@@ -350,6 +350,11 @@ describe('colour tokens', () => {
           minimum: WCAG_AA.text
         },
         {
+          background: '--card-socket-well',
+          foreground: '--card-muted',
+          minimum: WCAG_AA.text
+        },
+        {
           background: '--card-socket',
           foreground: '--card-socket-line',
           minimum: WCAG_AA.nonText
@@ -364,6 +369,11 @@ describe('colour tokens', () => {
           foreground: '--party-ink',
           minimum: WCAG_AA.text
         })),
+        {
+          background: '--board',
+          foreground: '--clock-rim',
+          minimum: WCAG_AA.nonText
+        },
         ...['--groove', '--card-groove'].flatMap((background) =>
           ROUND_CLOCK_INKS.map((foreground) => ({
             background,

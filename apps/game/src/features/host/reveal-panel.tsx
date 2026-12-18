@@ -816,6 +816,8 @@ const Outcome: React.FC<
       )
   )
   const isTallyNews = groups.some((group) => !saidOnPodium.has(group.said))
+  const rightGroups = groups.filter((group) => group.isCorrect)
+  const wrongGroups = groups.filter((group) => !group.isCorrect)
 
   const nameOf = (playerId: string): string =>
     players.find((player) => player.id === playerId)?.nickname ?? '—'
@@ -840,12 +842,9 @@ const Outcome: React.FC<
         />
         {isTallyNews && (
           <ul className='tally' ref={tally}>
-            {groups.map((group) => (
-              <li
-                className={group.isCorrect ? 'right' : 'wrong'}
-                key={group.key}
-              >
-                {group.isCorrect && <CheckIcon />}
+            {rightGroups.map((group) => (
+              <li className='right' key={group.key}>
+                <CheckIcon />
                 <span className='words'>
                   {wordsOf(group.playerIds[0] ?? '', group.said)}
                 </span>
@@ -855,10 +854,29 @@ const Outcome: React.FC<
                   ))}
                 </span>
                 <VisuallyHidden elementType='span'>
-                  {`${group.isCorrect ? ` (${translate('host.verdict.right')})` : ''} — ${group.playerIds.map(nameOf).join(', ')}`}
+                  {` (${translate('host.verdict.right')}) — ${group.playerIds.map(nameOf).join(', ')}`}
                 </VisuallyHidden>
               </li>
             ))}
+            {/* The wrong answers are one printed line for the whole table: a
+                chip each made the room read nineteen before the right one. */}
+            {wrongGroups.length > 0 && (
+              <li className='also-said'>
+                {translate('host.verdict.alsoSaid')}{' '}
+                {wrongGroups.map((group, at) => (
+                  <span key={group.key}>
+                    {at > 0 && ' · '}
+                    <span className='words'>
+                      {wordsOf(group.playerIds[0] ?? '', group.said)}
+                    </span>{' '}
+                    <b>{group.playerIds.length}</b>
+                    <VisuallyHidden elementType='span'>
+                      {` — ${group.playerIds.map(nameOf).join(', ')}`}
+                    </VisuallyHidden>
+                  </span>
+                ))}
+              </li>
+            )}
           </ul>
         )}
       </>

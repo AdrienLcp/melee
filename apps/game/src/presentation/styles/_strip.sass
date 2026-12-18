@@ -115,10 +115,12 @@
   // the same space between its rows as between its stamps, and the stamp's
   // radius is the tray's less that padding, so the two curves stay concentric.
   .segments
+    --edge: 0.1875rem
+
     background: var(--track-a)
     border: var(--stroke-bold) solid var(--ink)
     border-radius: var(--radius-m)
-    box-shadow: 3px 3px 0 0 var(--chipboard)
+    box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard)
     display: flex
     flex: none
     flex-wrap: wrap
