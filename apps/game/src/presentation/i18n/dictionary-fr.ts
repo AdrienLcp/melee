@@ -1755,7 +1755,7 @@ export const FR_DICTIONARY = defineDictionary({
       tabs: {
         game: 'Jeu',
         players: 'Joueurs',
-        room: 'Déroulé',
+        room: 'Salle',
         stage: 'Partie',
         table: 'Règles'
       },
@@ -1790,14 +1790,12 @@ export const FR_DICTIONARY = defineDictionary({
           off: 'Dès que toute la table est prête, la partie se lance, enchaîne ses manches, montre les résultats et rejoue d’elle-même.',
           on: 'Personne n’a à dire qu’il est prêt : la partie, chaque manche, les résultats et la revanche partent quand tu les lances.'
         },
-        label: 'Tu lances tout toi-même',
-        summaryOn: 'tu lances tout toi-même'
+        label: 'Tu lances tout toi-même'
       }
     },
     recovery: {
       action: 'Tenir la table d’ici',
-      description:
-        'Il est dans l’onglet Déroulé de la console, sous Cet écran.',
+      description: 'Il est dans l’onglet Salle de la console, sous Cet écran.',
       field: 'Code de reprise',
       hint: 'À saisir ailleurs pour reprendre la table depuis là-bas.',
       invalid: 'Ce n’est pas un code de reprise.',
@@ -1960,13 +1958,11 @@ export const FR_DICTIONARY = defineDictionary({
     seeResults: 'Voir les résultats',
     setup: {
       group: {
-        room: 'Le déroulé',
+        room: 'La salle',
         table: 'Les règles'
       },
       roundInPlay: 'Les changements s’appliquent à la manche suivante',
       summary: {
-        countdown: 'Décompte de {duration}',
-        hold: 'Réponse affichée {duration}',
         holdOpen: 'La suite quand tu veux'
       }
     },

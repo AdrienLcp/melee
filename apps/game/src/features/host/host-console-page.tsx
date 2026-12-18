@@ -1075,7 +1075,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   return (
     <PawnPiecesProvider view={view}>
       <HostPanel
-        defaultTab={view.phase === 'lobby' ? 'game' : 'players'}
+        defaultTab={view.phase === 'lobby' ? 'game' : 'room'}
         isLobby={view.phase === 'lobby'}
         isStageFull={
           view.phase === 'playing' && view.round?.answerMode === 'choice'

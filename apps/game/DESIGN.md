@@ -739,7 +739,7 @@ floor and the reflex race keep their footer under the stage at every ratio.
   which Chromium applied for a style pass on a 875px wall and restarted the
   pawns' entrance six times a second. Under 20rem the titles under the cards and
   the legend naming their marks go the same way.
-- **The hold strip** is not drawn; the panel's room tab carries it, and the
+- **The hold strip** is not drawn; the panel's table tab carries it, and the
   games tab the slate's key and item names while the sheets are open.
 
 ### The setup

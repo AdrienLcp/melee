@@ -31,7 +31,7 @@ import { BoardSetup } from '@/features/host/board-setup'
 import { TeamsSetup } from '@/features/host/teams-setup'
 import { useHostImport } from '@/features/host/use-host-import'
 import { useSavedEvenings } from '@/features/host/use-saved-evenings'
-import { useSetupSummaries } from '@/features/host/use-settings-summary'
+import { useTableSummary } from '@/features/host/use-settings-summary'
 import { keyedRepeats } from '@/helpers/keyed-repeats'
 import { moveLayout, saveTextFile } from '@/infrastructure/browser'
 import {
@@ -168,7 +168,7 @@ export const ComposeEveningPage: React.FC = () => {
     return entry === undefined ? [] : [entry]
   })
   const summaries = useLineUpEntrySummaries(lineUp)
-  const summary = useSetupSummaries(settings)
+  const summary = useTableSummary(settings)
   const isRepeated = repeatsTheOrder(settings)
   const isWide = useMediaQuery(WIDE_SCREEN_QUERY)
 
@@ -303,7 +303,7 @@ export const ComposeEveningPage: React.FC = () => {
   ).filter((row) => row !== null)
 
   const tableSummary = [
-    summary.table,
+    summary,
     translate(
       settings.drawsEveryRound
         ? 'host.evening.order.random'

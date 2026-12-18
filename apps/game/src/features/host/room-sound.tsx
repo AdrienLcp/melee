@@ -15,7 +15,7 @@ import './room-sound.sass'
  * How loud the room's speaker plays, what it plays between the game's own
  * sounds, and the sample that checks both. The table's sound, not this
  * screen's — it reaches whichever screen is sounding — so it is set with the
- * room's running order rather than in the menu beside the language.
+ * room's screens rather than in the menu beside the language.
  */
 export const RoomSound: React.FC = () => {
   const translate = useTranslate()

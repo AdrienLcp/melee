@@ -339,11 +339,8 @@ const switchGame = async ({
   await expect(panel.locator("[data-entry-at='1']")).toHaveCount(0)
 }
 
-/** The table's strips — the teams and the evening's length. */
+/** The table's strips — the teams, the evening's length, the hold and the countdown. */
 const openTheTable = (page: Page): Promise<void> => openTab(page, 'table')
-
-/** The room's strips — the hold and the countdown. */
-const openTheRoom = (page: Page): Promise<void> => openTab(page, 'room')
 
 for (const locale of ['en', 'fr', 'pt']) {
   test(`[layout] ${locale}: no strip on the console ever holds rows of two different lengths`, async ({
@@ -399,8 +396,9 @@ for (const locale of ['en', 'fr', 'pt']) {
         await expect(modes.first()).toHaveAttribute('data-selected')
       }
 
-      // The round's own page first, then the two tabs of the room's settings.
-      for (const open of [openTheRound, openTheTable, openTheRoom]) {
+      // The round's own page first, then the table's tab: the room's holds
+      // no strip until a second screen can take the sound.
+      for (const open of [openTheRound, openTheTable]) {
         await resizeTo({ page, width: NARROWEST_SCREEN })
         await open(page)
         await page.evaluate(loadEveryFace)

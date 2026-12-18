@@ -1814,7 +1814,7 @@ export const EN_DICTIONARY = defineDictionary({
       tabs: {
         game: 'Games',
         players: 'Players',
-        room: 'Flow',
+        room: 'Room',
         stage: 'Play',
         table: 'Rules'
       },
@@ -1858,13 +1858,12 @@ export const EN_DICTIONARY = defineDictionary({
           off: 'Once the whole table is ready, the game starts, moves on, shows the results and plays again on its own.',
           on: 'Nobody is asked whether they’re ready: the game, each round, the results and a replay start when you start them.'
         },
-        label: 'You start everything',
-        summaryOn: 'you start everything'
+        label: 'You start everything'
       }
     },
     recovery: {
       action: 'Run the table from here',
-      description: 'It is in the console’s Flow tab, under This screen.',
+      description: 'It is in the console’s Room tab, under This screen.',
       field: 'Recovery code',
       hint: 'Type it elsewhere to run the table from there.',
       invalid: 'That is not a recovery code.',
@@ -1873,7 +1872,7 @@ export const EN_DICTIONARY = defineDictionary({
       reveal: 'Show the recovery code'
     },
     reveal: 'Give it away',
-    /** The console’s Flow tab: the table drawn from above, each shape the button for what it does. */
+    /** The console’s Room tab: the table drawn from above, each shape the button for what it does. */
     roomScene: {
       here: {
         mark: 'Here',
@@ -2036,13 +2035,11 @@ export const EN_DICTIONARY = defineDictionary({
     seeResults: 'See the results',
     setup: {
       group: {
-        room: 'The flow',
+        room: 'The room',
         table: 'The rules'
       },
       roundInPlay: 'Changes apply from the next round',
       summary: {
-        countdown: 'Countdown of {duration}',
-        hold: 'Answer up for {duration}',
         holdOpen: 'Next round when you say'
       }
     },

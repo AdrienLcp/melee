@@ -125,6 +125,14 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The console's _Déroulé_ tab is _Salle_ again, and opens on the
+  sound** (_Room_, _Sala_): the table's volume, its music and the sound check
+  come first, over the drawing of the table that adds a big screen or takes a
+  seat. The hold, _Tu lances tout toi-même_ and the countdown close the
+  _Règles_ tab instead, without the line that summed them up over their own
+  controls. During a game, _Réglages_ opens on _Salle_ on a desk, where it
+  opened on the players.
+
 - `[Game]` **A game's rules are a token on its spine**: the book glyph
   printed at the spine's end, its word on hover, instead of a paper end
   standing beside it with a contour and a shadow of its own. One piece per
@@ -229,7 +237,7 @@ one part.
   as the game starts, and opens on the games again when _Changer de jeu_
   sends the table back to choose one. The Menu opens the same list on every
   screen, the game's exits and the table's volume in it; the volume is in
-  _Déroulé_ too, beside the music and the sound check. The folded rail and
+  _Salle_ too, beside the music and the sound check. The folded rail and
   the switch that moved the panel to the left are gone.
 
 - `[Shared]` **Catch-up is off unless the family evening turns it on.** A new

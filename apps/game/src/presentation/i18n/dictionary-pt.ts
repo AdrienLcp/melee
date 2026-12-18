@@ -1912,7 +1912,7 @@ const PORTUGUESE = defineDictionary({
       tabs: {
         game: 'Jogos',
         players: 'Jogadores',
-        room: 'Ritmo',
+        room: 'Sala',
         stage: 'Jogar',
         table: 'Regras'
       },
@@ -1962,13 +1962,12 @@ const PORTUGUESE = defineDictionary({
           off: 'Assim que toda a mesa disser «Cá estou», o jogo arranca, passa de ronda em ronda, mostra os resultados e recomeça sozinho.',
           on: 'Ninguém tem de dizer «Cá estou»: o jogo, cada ronda, os resultados e a desforra arrancam quando os lançares.'
         },
-        label: 'Tu lanças tudo',
-        summaryOn: 'tu lanças tudo'
+        label: 'Tu lanças tudo'
       }
     },
     recovery: {
       action: 'Conduzir a mesa daqui',
-      description: 'Está no separador Ritmo da consola, em Este ecrã.',
+      description: 'Está no separador Sala da consola, em Este ecrã.',
       field: 'Código de recuperação',
       hint: 'Escreve-o noutro ecrã para conduzir a mesa a partir de lá.',
       invalid: 'Isto não é um código de recuperação.',
@@ -2155,13 +2154,11 @@ const PORTUGUESE = defineDictionary({
     seeResults: 'Ver os resultados',
     setup: {
       group: {
-        room: 'O ritmo',
+        room: 'A sala',
         table: 'As regras'
       },
       roundInPlay: 'As alterações valem a partir da ronda seguinte',
       summary: {
-        countdown: 'Contagem de {duration}',
-        hold: 'Resposta à vista durante {duration}',
         holdOpen: 'Próxima ronda quando quiseres'
       }
     },

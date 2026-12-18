@@ -13,21 +13,15 @@ import {
   gameNameKey
 } from '@/presentation/i18n/translation'
 
-import { useDurationLabels } from './number-choice'
 import { sourceSummary } from './playlist-picker'
 
-/** What each group of the setup says while it is closed, the same way the whole of it does. */
-export type SetupSummaries = Record<'room' | 'table', string>
-
 /**
- * The setup's line cut along its groups. The table says the evening's length,
- * whichever game a round is drawn from, and its teams; the room says how a
- * round is led in and let go. What each round is set to is its own page's.
+ * The table's line: the evening's length, whichever game a round is drawn
+ * from, its teams and its board. What each round is set to is its own page's.
  */
-export const useSetupSummaries = (settings: RoomSettings): SetupSummaries => {
+export const useTableSummary = (settings: RoomSettings): string => {
   const translate = useTranslate()
   const join = useSummaryParts()
-  const { seconds } = useDurationLabels()
   const parts = settingsSummary(settings)
   const isRoundCount = (part: SettingsSummaryPart): boolean =>
     part.kind === 'roundCount'
@@ -55,37 +49,15 @@ export const useSetupSummaries = (settings: RoomSettings): SetupSummaries => {
       ? translate('host.familyFriendly.summaryOff')
       : ''
 
-  const hostAlone = settings.hostOpensNextRound
-    ? translate('host.ready.hostAlone.summaryOn')
-    : ''
-
-  const hold =
-    settings.autoAdvanceMs === null
-      ? translate('host.setup.summary.holdOpen')
-      : translate('host.setup.summary.hold', {
-          duration: seconds(settings.autoAdvanceMs)
-        })
-
-  return {
-    room: [
-      hold,
-      hostAlone,
-      translate('host.setup.summary.countdown', {
-        duration: seconds(settings.countdownMs)
-      })
-    ]
-      .filter((part) => part !== '')
-      .join(' · '),
-    table: [
-      join(parts.filter(isRoundCount)),
-      teamsSummary,
-      boardSummary,
-      speedBonus,
-      adultContent
-    ]
-      .filter((part) => part !== '')
-      .join(' · ')
-  }
+  return [
+    join(parts.filter(isRoundCount)),
+    teamsSummary,
+    boardSummary,
+    speedBonus,
+    adultContent
+  ]
+    .filter((part) => part !== '')
+    .join(' · ')
 }
 
 /** Puts a summary's parts into the reader's words, one ` · ` apart. */

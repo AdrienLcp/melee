@@ -27,7 +27,7 @@ type AutoAdvanceChoiceProps = {
 
 /**
  * How long the answer stays up before the room is moved on, in the panel's
- * room tab and never on the stage, whose reveal is the room's to read.
+ * table tab and never on the stage, whose reveal is the room's to read.
  * Chaining rounds is the room's, so it stays under every game.
  */
 export const AutoAdvanceChoice: React.FC<AutoAdvanceChoiceProps> = ({

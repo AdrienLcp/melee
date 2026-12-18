@@ -285,7 +285,7 @@ const speakerOf = (value: string): Speaker =>
 /**
  * Where the room hears the game: one screen sounds at a time, because two a
  * few metres apart are an echo. Asked only once a wall can take over; how loud
- * is the menu's, which reaches whichever screen is sounding at every phase.
+ * is the slider's over the drawing, which reaches whichever screen is sounding.
  */
 const SoundWay: React.FC<{
   onChooseSpeaker: (speaker: Speaker) => void

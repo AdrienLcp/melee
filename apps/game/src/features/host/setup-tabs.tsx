@@ -53,7 +53,7 @@ import { SavedEveningsDoor, SavedEveningsPage } from './saved-evenings-page'
 import { TeamsSetup } from './teams-setup'
 import { useCrossFadeOnReshape } from './use-cross-fade-on-reshape'
 import { useSavedEvenings } from './use-saved-evenings'
-import { useSetupSummaries } from './use-settings-summary'
+import { useTableSummary } from './use-settings-summary'
 
 import './setup-tabs.sass'
 
@@ -418,10 +418,10 @@ const HeldNote: React.FC<{ view: HostRoomView }> = ({ view }) => {
 }
 
 /**
- * The evening's shape: the teams, the board, the judge and the length. The
- * server refuses a new deal or a new board once the game runs, so past the
- * lobby the two are one line saying what they were settled on rather than
- * controls drawn dead.
+ * The evening's shape: the teams, the board, the judge and the length, then
+ * how a round is led in and let go, which no game answers. The server refuses
+ * a new deal or a new board once the game runs, so past the lobby the two are
+ * one line saying what they were settled on rather than controls drawn dead.
  */
 export const TableTab: React.FC<SetupTabsProps> = ({
   isLive,
@@ -431,7 +431,8 @@ export const TableTab: React.FC<SetupTabsProps> = ({
 }) => {
   const translate = useTranslate()
   const settings = view.settings
-  const summaries = useSetupSummaries(settings)
+  const summary = useTableSummary(settings)
+  const { seconds } = useDurationLabels()
   const isInLobby = view.phase === 'lobby'
   const teams = settings.teams
   const offersSpeedBonus = isEveningPaidForSpeed(settings)
@@ -442,6 +443,7 @@ export const TableTab: React.FC<SetupTabsProps> = ({
   */
   const showsEnd = settings.lineUp.length > 1 || settings.game?.kind !== 'slate'
   const offersFamilyFriendly = dealsAdultContent(settings)
+  const offersAutoAdvance = settings.game?.kind !== 'slate'
   const shape = useRef<HTMLDivElement>(null)
   const end = useRef<HTMLDivElement>(null)
 
@@ -461,8 +463,8 @@ export const TableTab: React.FC<SetupTabsProps> = ({
         <div className='table-shape' ref={shape}>
           {isInLobby ? (
             <>
-              <p className='tab-summary' key={summaries.table}>
-                {summaries.table}
+              <p className='tab-summary' key={summary}>
+                {summary}
               </p>
               <TeamsSetup
                 hasPhones={view.players.some(
@@ -544,47 +546,7 @@ export const TableTab: React.FC<SetupTabsProps> = ({
           />
         )}
       </div>
-    </>
-  )
-}
-
-/**
- * The room from above — which screen does what, the seat, this screen's
- * volume — then how a round is led in and let go, which no game answers.
- */
-export const RoomTab: React.FC<SetupTabsProps> = ({
-  isLive,
-  onChooseSpeaker,
-  onDismissWall,
-  onIdentifyWalls,
-  onLeaveSeat,
-  onSettingsChange,
-  onTakeSeat,
-  view
-}) => {
-  const translate = useTranslate()
-  const settings = view.settings
-  const summaries = useSetupSummaries(settings)
-  const { seconds } = useDurationLabels()
-  const offersAutoAdvance = settings.game?.kind !== 'slate'
-
-  return (
-    <>
-      <RoomScene
-        isLive={isLive}
-        onChooseSpeaker={onChooseSpeaker}
-        onDismissWall={onDismissWall}
-        onIdentifyWalls={onIdentifyWalls}
-        onLeaveSeat={onLeaveSeat}
-        onTakeSeat={onTakeSeat}
-        view={view}
-      />
-      <RoomSound />
       <div className='tab-column'>
-        <HeldNote view={view} />
-        <p className='tab-summary' key={summaries.room}>
-          {summaries.room}
-        </p>
         <div
           className='auto-advance-fold'
           data-open={offersAutoAdvance || undefined}
@@ -624,6 +586,34 @@ export const RoomTab: React.FC<SetupTabsProps> = ({
     </>
   )
 }
+
+/**
+ * What the room hears, first because it is what a host comes back for in the
+ * middle of a game, then the room from above: which screen does what, the
+ * seat and this screen.
+ */
+export const RoomTab: React.FC<SetupTabsProps> = ({
+  isLive,
+  onChooseSpeaker,
+  onDismissWall,
+  onIdentifyWalls,
+  onLeaveSeat,
+  onTakeSeat,
+  view
+}) => (
+  <>
+    <RoomSound />
+    <RoomScene
+      isLive={isLive}
+      onChooseSpeaker={onChooseSpeaker}
+      onDismissWall={onDismissWall}
+      onIdentifyWalls={onIdentifyWalls}
+      onLeaveSeat={onLeaveSeat}
+      onTakeSeat={onTakeSeat}
+      view={view}
+    />
+  </>
+)
 
 /**
  * Who is at the table, in one list: each seat's standing between the presses
