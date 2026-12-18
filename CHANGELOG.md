@@ -14,7 +14,9 @@ one part.
   lettering, control labels stamped in condensed capitals, and doodles over
   the felt. What is yours, or won, is a card pulled forward off the others;
   what paid nothing is drawn dashed. The hidden comparison at `/design/` is
-  gone with the decision it was for.
+  gone with the decision it was for. The favicon, the installed app's icons,
+  the share image and the colour a browser paints before the page loads
+  follow.
 
 - `[Game]` **A kept evening has a colour, and a pencil that edits it**:
   _Tes parties_ shows the evenings the host kept as boxes in the colour

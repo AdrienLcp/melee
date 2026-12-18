@@ -18,9 +18,9 @@
     min-height: 100vh;
     padding: 2rem 1.25rem;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    color: #16242f;
+    color: #1d1833;
     text-align: center;
-    background: #d3ebf3;
+    background: #d8eee3;
   }
 
   .error-screen h1 {
@@ -31,16 +31,16 @@
   .error-screen p {
     max-width: 32em;
     margin: 0;
-    color: #3b5160;
+    color: #4a4a62;
   }
 
   .error-screen button {
     padding: 0.75rem 1.5rem;
     font: inherit;
-    color: #f4f8fa;
-    background: #16242f;
+    color: #d8eee3;
+    background: #1d1833;
     border: 0;
-    border-radius: var(--radius-s);
+    border-radius: 0;
   }
 
   .error-screen a {
@@ -66,31 +66,31 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) .error-screen {
-      color: #eef4f7;
-      background: #132f3b;
+      color: #e3f3eb;
+      background: #1f1c2f;
     }
 
     :root:not([data-theme='light']) .error-screen p {
-      color: #b9cbd4;
+      color: #acc4bb;
     }
 
     :root:not([data-theme='light']) .error-screen button {
-      color: #132f3b;
-      background: #eef4f7;
+      color: #1f1c2f;
+      background: #e3f3eb;
     }
   }
 
   :root[data-theme='dark'] .error-screen {
-    color: #eef4f7;
-    background: #132f3b;
+    color: #e3f3eb;
+    background: #1f1c2f;
   }
 
   :root[data-theme='dark'] .error-screen p {
-    color: #b9cbd4;
+    color: #acc4bb;
   }
 
   :root[data-theme='dark'] .error-screen button {
-    color: #132f3b;
-    background: #eef4f7;
+    color: #1f1c2f;
+    background: #e3f3eb;
   }
 }

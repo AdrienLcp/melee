@@ -1072,18 +1072,19 @@ do the track's two ends on a case too narrow for their word. A glyph never trave
 beside the word, or its control carries the name.
 
 **The mark** (`public/favicon.svg`) is the four answer tokens in dealing
-order — `--tile-1..4` faces with their `--tile-mark-1..4` shapes — on a
-rounded square of the dark `--board`, in hex since a favicon reads no token.
-`public/apple-touch-icon.png` is the same mark inset at 75% on a full-bleed
-board at 180×180, since iOS rounds it itself. `og.png`, the share image, is
-one for every language and holds no words beyond the wordmark, since the link
-preview prints the page's title and description beside it: on the dark
-`--board`, the mark over the wordmark on the left, and on the right every
-game's glyph in the shelf's order on a tile of its `--spine` ground with a
-ledge of the spine at 62% over black — rounded squares, never the spine's
-lit edge, which reads as a button nobody can press. Twenty-two tiles are six
-columns of 96px with 16px between, four rows; redraw it when a game joins the
-shelf.
+order — `--tile-1..4` faces with their `--tile-mark-1..4` shapes — as square
+panels cut out of a square of the day `--board-ink`, which is their contour,
+in hex since a favicon reads no token. The PNG icons
+(`public/apple-touch-icon.png`, `public/icons/`) set that mark on a full-bleed
+day `--board` with the hard shadow of its ink, inset so the maskable one keeps
+its safe zone and iOS's rounding never reaches it. `og.png`, the share image,
+is one for every language and holds no words beyond the wordmark, since the
+link preview prints the page's title and description beside it: on the day
+`--board` under its doodles, the mark over the wordmark on the left, and on
+the right every game's glyph in the shelf's order on a square tile of its
+`--spine`, inked round and casting the hard shadow. Twenty-four tiles are six
+columns of 84px with 18px between, four rows; redraw it when a game joins the
+shelf, and the icons with any change to the felt or the tiles.
 
 ## Components
 

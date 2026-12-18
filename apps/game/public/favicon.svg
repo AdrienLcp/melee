@@ -1,12 +1,12 @@
 <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
   <title>Mêlée</title>
-  <rect fill="#132f3b" height="32" rx="7" width="32" />
-  <rect fill="#f98a74" height="12.3" rx="3" width="12.3" x="3" y="3" />
-  <circle cx="9.15" cy="9.15" fill="#901308" r="3.3" />
-  <rect fill="#f8cf68" height="12.3" rx="3" width="12.3" x="16.7" y="3" />
-  <path d="M22.85 5.6l3.6 6.2h-7.2z" fill="#784a00" />
-  <rect fill="#76bdee" height="12.3" rx="3" width="12.3" x="3" y="16.7" />
-  <rect fill="#004590" height="6" rx="0.6" width="6" x="6.15" y="19.85" />
-  <rect fill="#7dd89f" height="12.3" rx="3" width="12.3" x="16.7" y="16.7" />
-  <path d="M22.85 18.9l3.95 3.95-3.95 3.95-3.95-3.95z" fill="#005f2e" />
+  <rect fill="#1d1833" height="32" width="32" />
+  <rect fill="#f6684c" height="12.5" width="12.5" x="2.5" y="2.5" />
+  <circle cx="8.75" cy="8.75" fill="#5c0300" r="3.4" />
+  <rect fill="#fdc43f" height="12.5" width="12.5" x="17" y="2.5" />
+  <path d="M23.25 5.1l3.7 6.4h-7.4z" fill="#784a00" />
+  <rect fill="#5cb2f7" height="12.5" width="12.5" x="2.5" y="17" />
+  <rect fill="#004590" height="6.2" width="6.2" x="5.65" y="20.15" />
+  <rect fill="#66cf7a" height="12.5" width="12.5" x="17" y="17" />
+  <path d="M23.25 19.2l4.05 4.05-4.05 4.05-4.05-4.05z" fill="#005f2e" />
 </svg>

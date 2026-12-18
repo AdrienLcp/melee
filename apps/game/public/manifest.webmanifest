@@ -1,5 +1,5 @@
 {
-  "background_color": "#132f3b",
+  "background_color": "#1f1c2f",
   "categories": ["games", "entertainment"],
   "display": "standalone",
   "icons": [
@@ -27,5 +27,5 @@
   "scope": "/",
   "short_name": "Mêlée",
   "start_url": "/",
-  "theme_color": "#132f3b"
+  "theme_color": "#1f1c2f"
 }
