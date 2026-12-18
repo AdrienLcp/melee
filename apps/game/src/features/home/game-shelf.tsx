@@ -20,6 +20,7 @@ import {
 import { gameHomePathFor } from '@/infrastructure/router/navigation'
 import { Button } from '@/presentation/components/button'
 import { CheckIcon, GameIcon, RulesIcon } from '@/presentation/components/icons'
+import { LabelTip } from '@/presentation/components/label-tip'
 import { ToggleButton } from '@/presentation/components/toggle-button'
 import { Travelling } from '@/presentation/components/travelling'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -200,10 +201,9 @@ type ShelfSpineProps = {
  * The spine itself is a picture of the box — two lines on it, not a control
  * with a label — so the row carries the tick and the spine shows it.
  *
- * A game with a page of its own has its rules at the spine's end: a link laid
- * over the box's last strip, reached with the right arrow, and as tall as the
- * spine so a thumb aiming at it never ticks the game instead. A format has no
- * page, and its spine runs to the end.
+ * A game with a page of its own has its rules as a token printed at the
+ * spine's end: a link a full target wide, reached with the right arrow, its
+ * word on hover and focus. A format has no page, and no token.
  */
 const ShelfSpine: React.FC<ShelfSpineProps> = ({ game, shelfIndex }) => {
   const { locale } = useI18n()
@@ -236,20 +236,19 @@ const ShelfSpine: React.FC<ShelfSpineProps> = ({ game, shelfIndex }) => {
           <Travelling game={game} part='tagline'>
             <span className='tagline'>{translate(gameTaglineKey(game))}</span>
           </Travelling>
+          {isShelfCard(game) && (
+            <LabelTip isShown label={translate('home.rules')}>
+              <RulesLink
+                aria-label={translate('home.rulesOf', { game: name })}
+                className='spine-rules'
+                href={gameHomePathFor({ game, locale })}
+              >
+                <RulesIcon />
+              </RulesLink>
+            </LabelTip>
+          )}
         </span>
       </Travelling>
-      {isShelfCard(game) && (
-        <RulesLink
-          aria-label={translate('home.rulesOf', { game: name })}
-          className='spine-rules'
-          href={gameHomePathFor({ game, locale })}
-        >
-          <RulesIcon />
-          <span aria-hidden='true' className='rules-word'>
-            {translate('home.rules')}
-          </span>
-        </RulesLink>
-      )}
     </GridListItem>
   )
 }

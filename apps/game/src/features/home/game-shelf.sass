@@ -72,24 +72,19 @@
       margin: 0
       padding: 0
 
-    // A game with a page of its own stands as two pieces of one box: the
-    // spine that ticks it, and a narrow end that opens its rules, each lifting
-    // on its own so neither press reads as the other's. The row takes the
-    // press and the focus, so the spine reads both off it — and a hover on
-    // the end is the end's alone.
+    // A game with a page of its own carries its rules as a token printed on
+    // its spine: one piece, one contour, one shadow. The row takes the press
+    // and the focus, so the spine reads both off it — and a hover on the
+    // token tints the token alone, never lifts the spine.
     .spine-slot
       @include piece.shelved(var(--shelf-index))
       @include focus.ring('.spine')
 
       cursor: pointer
       display: grid
-      gap: 0.25rem
       grid-template-columns: minmax(0, 1fr)
       outline: 0
       -webkit-tap-highlight-color: transparent
-
-      &[data-has-rules]
-        grid-template-columns: minmax(0, 1fr) 3.5rem
 
       &:is(.shelf-row:not([data-disabled]) *)
         &[data-pressed]:not(:has(.spine-rules[data-pressed])) .spine
@@ -118,6 +113,9 @@
       padding: var(--space-xs) var(--space-s)
       text-align: start
       transition: background-color var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out), color var(--transition-fast, 0s) var(--ease-out), transform var(--transition-fast, 0s) var(--ease-out)
+
+      &:is(.spine-slot[data-has-rules] *)
+        padding-inline-end: calc(var(--target) + var(--space-xs))
 
       .tick
         align-items: center
@@ -184,45 +182,35 @@
         box-shadow: none
         color: var(--socket-ink)
 
+    // The box's own tools are printed the same way on a kept evening.
     .spine-rules
-      @include piece.piece(var(--radius-s))
-      @include piece.pressable
       @include focus.ring
 
-      // The end of the box is paper, the rules printed inside it.
-      align-content: center
-      background: var(--card)
-      color: var(--card-ink)
+      align-items: center
+      border-radius: var(--radius-s)
+      color: inherit
+      cursor: pointer
       display: grid
-      gap: 0.125rem
+      height: var(--target)
+      inset-block: 0
+      inset-inline-end: var(--space-2xs)
       justify-items: center
-      min-height: max(3.75rem, var(--target))
-      padding: var(--space-2xs) 0.125rem
-      text-decoration: none
-      transition: background-color var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out), color var(--transition-fast, 0s) var(--ease-out), transform var(--transition-fast, 0s) var(--ease-out)
+      margin-block: auto
+      position: absolute
+      transition: background-color var(--transition-fast, 0s) var(--ease-out)
+      width: var(--target)
       -webkit-tap-highlight-color: transparent
+
+      &[data-hovered],
+      &[data-pressed]
+        background: color-mix(in oklab, currentColor 14%, transparent)
 
       > svg
         height: 1.25rem
+        transition: rotate var(--transition-fast, 0s) var(--ease-out), translate var(--transition-fast, 0s) var(--ease-out)
         width: 1.25rem
 
-      // Stamped condensed, so the capitals hold to the end's narrow width.
-      .rules-word
-        @include typography.stamp
-
-        font-size: var(--text-2xs)
-        font-stretch: 75%
-        max-width: 100%
-        overflow-wrap: anywhere
-        text-align: center
-
-      // Sits back with its spine once another game is ticked.
-      &:is([data-any-ticked] .spine-slot:not([data-selected]) *)
-        background: var(--socket)
-        border-style: dashed
-        box-shadow: none
-        color: var(--socket-ink)
-
-      // Pulled forward with its spine, the box's end lifted as one piece.
-      &:is(.spine-slot[data-selected] *):not([data-pressed], [data-hovered])
-        transform: translate(calc(var(--edge) * -1), calc(var(--edge) * -1))
+      @media (hover: hover) and (pointer: fine)
+        &[data-hovered] > svg
+          rotate: -6deg
+          translate: 0 -0.125rem

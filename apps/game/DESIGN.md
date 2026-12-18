@@ -1290,8 +1290,16 @@ under every answer mode a verdict is owed in.
   since arrives ticked and a tool is only ever the host's choice:
   `melee:shelf-changes` keeps what the hand unticked and the tools it ticked,
   written on every press and never by an evening the console ran. A tool ticked alone opens a table on
-  it like any one game; beside games, it joins the line-up. A spine is no
-  longer a link to its game's page: the **game index** at the page's foot is.
+  it like any one game; beside games, it joins the line-up. A game with a
+  page of its own carries a **rules token** at its spine's end: the book
+  glyph in a `--target` square printed on the spine, flat like a kept
+  evening's palette, pencil and cross — tinted on hover and press, its word
+  _Rules_ a `LabelTip` — and the spine keeps that much room clear at its end.
+  It was a second piece, a paper end 4px from the spine with its own contour
+  and shadow, until 2026-12-18: under the neo-brutalist contour the two
+  shadows ran into each other, and twenty-four _RULES_ stamps read as noise.
+  Hovering the token never lifts the spine. The **game index** at the page's
+  foot links every game's page too.
 - **The game index** (`GameIndex`, `features/shelf`): _The rules of every
   game_ under the shelf, and _The other games_ on a game's own page — a
   heading ruled off by a hairline, then every card in the shelf's order as a

@@ -122,6 +122,11 @@ one part.
 
 ### Improvements
 
+- `[Game]` **A game's rules are a token on its spine**: the book glyph
+  printed at the spine's end, its word on hover, instead of a paper end
+  standing beside it with a contour and a shadow of its own. One piece per
+  game, and the longer names keep their words whole.
+
 - `[Game]` **The neo-brutalist audit, built.** A seat's chip is printed flat
   and only your own is a piece; the score track over a console held in a hand
   is a line of flat cells, a pawn and a score each, no name cut to three
