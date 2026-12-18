@@ -300,6 +300,12 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A ready-made start keeps its games apart in the composer**:
+  _Partir de Mêlée générale_ laid its cards in the order the line-up names
+  them, seven blind tests in a row, and the table would have played them
+  so. The composer now deals an evening that names no order the way the
+  lobby does, each game spaced from its last.
+
 - `[Game]` **_Jouées récemment_ has its own bones while the home page
   loads**: a kept box takes one height and a played ticket one cell of a
   grid, a name too long cut short with its whole in a tip, so the served

@@ -6,6 +6,7 @@ import type { ModeSettings, RoomSettings } from '@melee/protocol/room'
 import { DEFAULT_ROOM_SETTINGS } from '@melee/protocol/room'
 import type { TrackSource } from '@melee/protocol/track'
 
+import { randomUnit } from '@melee/core/helpers/random'
 import {
   type HostPreferences,
   rememberedSetupFor,
@@ -21,6 +22,7 @@ import {
 import { withEntryMode } from '@melee/core/room/line-up-modes'
 import { cardsOfOrder, composedOrder } from '@melee/core/room/line-up-tours'
 import { movedToEntry } from '@melee/core/room/room-settings'
+import { dealtOrder } from '@melee/core/room/running-order'
 import {
   type LineUpColour,
   type SavedEvening,
@@ -230,10 +232,25 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
         rememberedFor,
         settings: withNothingPlanned(emptySettings())
       })
+      // A ready-made evening names no order: deal it as the lobby would, or
+      // the cards would lay its varieties side by side, one game after another.
+      const order =
+        played.runningOrder.length > 0
+          ? played.runningOrder
+          : dealtOrder({
+              deals: [],
+              drawnAt: played.lineUpAt,
+              lineUp: played.lineUp,
+              order: [],
+              played: played.lineUp.map(() => 0),
+              random: randomUnit,
+              tours: played.lineUpTours,
+              upcoming: 0
+            })
       const next = {
         cards: cardsOfOrder({
           entries: played.lineUp.length,
-          order: played.runningOrder
+          order
         }).map((at) => ({ at, id: newCardId() })),
         // Every card of a ticket holds its rows, whatever the evening drew.
         settings: { ...played, lineUpDeals: [] }
