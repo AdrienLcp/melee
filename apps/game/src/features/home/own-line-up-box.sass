@@ -42,21 +42,21 @@
         position: absolute
         z-index: 0
 
-    // One line of ticks, however many entries, so the box keeps its height.
+    // One bar the lid's width, whatever the count: its entries share it, so
+    // a long evening thins its ticks rather than widening the box.
     .ticks
       display: flex
-      overflow: clip
-      gap: 0.1875rem
+      // A hairline apart, so a hundred still read as colour, not as gaps.
+      gap: 0.0625rem
+      inline-size: 100%
       margin-block-end: var(--space-2xs)
-      max-width: 100%
 
       > span
         background: var(--spine)
         block-size: 0.5rem
         border-radius: var(--radius-xs)
-        box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--fill) 70%, transparent)
-        flex: none
-        inline-size: 1.25rem
+        flex: 1 1 0
+        min-inline-size: 0
 
     .name
       @include typography.party-name

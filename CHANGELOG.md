@@ -21,7 +21,8 @@ one part.
   they pick — nine, or none — with a pencil that opens the composer on
   that evening, and lists the tables played on a line-up nobody kept under
   _Jouées récemment_, a star sending one up among the boxes. Two to a row
-  on a phone.
+  on a phone, every box one width: its games are one bar across the top,
+  shared out among however many it holds, a hundred included.
 
 - `[Game]` **Mot mystère deals several lengths**: the host ticks any of 5,
   6, 7 and 8 letters — five to seven by default — and each round draws one.
