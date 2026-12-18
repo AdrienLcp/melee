@@ -1,58 +1,42 @@
-# 05 — Quiz: the emoji rubric's name, and questions that do not say what they ask
+# 05 — Quiz: vikidia science prompts that do not say what they ask
 
-Both are words a player reads: nothing is written before Adrien has said yes
-to the wording.
+<!-- cspell:ignore planete neuronnes electroluminescente negatif -->
 
-## The "Rébus" rubric
+The _Emojis_ rubric and the solar-cycle question are on `main`. What is left
+is the sweep, and it is words a player reads: nothing is written before
+Adrien has said yes to the list below.
 
-> « Dans le jeu "Quiz", la variante "Rébus" est mal nommée. C'est pas vraiment
-> un rébus. Il faut revoir ça. »
+Each line goes into `apps/server/scripts/question-repairs.json` (a `prompt`,
+sometimes a `drop`, always a `why`), then into `question-bank.json`. **Do not
+take the bank `pnpm questions:build` writes in a worktree as it is**: the
+source cache (`apps/server/scripts/.cache`, git-ignored) differs from the one
+that built the committed bank, and a rebuild drifts a hundred accepted
+spellings nobody asked about. Copy the main checkout's cache first (or the
+build downloads every source again), rebuild, then carry only the repaired
+rows into the committed bank.
 
-He is right: a rebus spells a word by the _sound_ of its pictures; these rows
-(`apps/server/src/infrastructure/questions/rebus-{fr,en,pt}.json`, schema in
-`rebus-questions.ts`) summarise a film, series, song or saying in emojis
-(`🧊🚢💔` → Titanic). Shown as `quiz.category.rebus` ("Rébus", "Rebus",
-"Rébus" — `dictionary-fr.ts:3119`, `dictionary-en.ts:3246`,
-`dictionary-pt.ts:3451`) and `quiz.rebus.alt` (`:3155`, `:3286`, `:3490`).
+The PT rows were translated with the prompt already clarified for most of
+these, which is where several rewrites come from.
 
-- Proposed to Adrien: FR **Emojis**, EN **Emoji**, PT **Emojis** — a noun like
-  its neighbours (_Drapeaux_, _Silhouettes_, _Capitales_), and what the screen
-  shows. The alt becomes _Les emojis à déchiffrer_ / _The emojis to decode_.
-  His answer goes here before any edit.
-- Values only: the `rebus` keys, ids (`rebus-fr-*`) and stored rounds stay —
-  renaming them buys nothing a player sees. Update `docs/glossary.md` and the
-  `CLAUDE.md` sentence ("an emoji rebus rubric") to the new word.
-
-## "Quelle est la durée d'un cycle solaire ?"
-
-> « On a eu la question "Quelle est la durée d'un cycle solaire", il faudrait
-> ajouter une description pour expliquer de quoi on parle, ajouter des détails
-> dans la réponse, … »
-
-- FR `vikidia-soleil-8` (`question-bank.json:130936`), answer _11 ans_,
-  decoys _3 ans / 1 mois / 8 mois_, `note: null`; PT `pt-vikidia-soleil-8`
-  (source `apps/server/scripts/questions-pt.json:63374`); no EN row.
-- The bank is generated (`pnpm questions:build`,
-  `apps/server/scripts/build-question-bank.ts`): a hand edit of the JSON is
-  lost. The durable route is `apps/server/scripts/question-repairs.json`
-  (keyed by id, overrides `prompt` / `note` / …, needs a `why`, applied at
-  `build-question-bank.ts:220-230`) — but its doc comment (`:57-87`) says it
-  is "not a place to make a question better". That sentence changes with this
-  work: a prompt that does not say what it asks is a defect, like a wrong
-  answer.
-- There is no context field shown _before_ answering
-  (`questionPromptSchema`, `packages/protocol/src/question.ts:~150`); the note
-  travels with the answer only (`question.ts:111`, `room-view.ts:764`). Don't
-  add one: a prompt that needs a caption is a prompt to rewrite.
-- Proposed to Adrien: prompt _En moyenne, combien de temps dure un cycle
-  d'activité du Soleil (de ses taches solaires) ?_; note _Le nombre de taches solaires monte puis redescend en 11 ans environ, et le
-  champ magnétique du Soleil s'inverse à chaque cycle._ Same in PT.
-- Bigger than one row: 12 262 of 16 665 rows have no note, and the vikidia
-  rows are where vague prompts come from. Sweep the vikidia science rows whose
-  prompt leans on a term a table would not know, and propose the list of
-  rewrites to Adrien in one go rather than row by row.
+| Id (FR)                               | Today                                                                                          | Proposed                                                                                                   | PT twin                |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `vikidia-lynx-3`                      | Quelle est la particularité du lynx ? → ses oreilles                                           | Quelle partie du corps du lynx porte des pinceaux de poils noirs ?                                         | already clear          |
+| `vikidia-chien-1`                     | Un chien est? → un mammifère                                                                   | À quelle classe d'animaux appartient le chien ?                                                            | none                   |
+| `vikidia-lion-2`                      | Le lion est : → un félin                                                                       | À quelle famille d'animaux appartient le lion ?                                                            | already clear          |
+| `vikidia-mars-planete-5`              | Mars est visible… → simplement à l'œil nu                                                      | Comment peut-on voir Mars depuis la Terre ?                                                                | already clear          |
+| `vikidia-anatomie-6`                  | Les neuronnes servent : → À transmettre les ordres…                                            | À quoi servent les neurones ?                                                                              | none                   |
+| `vikidia-cercle-3`                    | Combien peut-il y avoir de point par cercle ?                                                  | Combien de points un cercle compte-t-il ?                                                                  | already clear          |
+| `vikidia-soleil-4`                    | Depuis quand le Soleil s'est-il formé ?                                                        | Il y a combien de temps le Soleil s'est-il formé ?                                                         | already clear          |
+| `vikidia-soleil-7`                    | L'énergie du noyau traverse la zone convective en : → 10 jours                                 | Combien de temps l'énergie du Soleil met-elle à traverser sa couche extérieure, où la matière bouillonne ? | none                   |
+| `vikidia-atome-4`                     | Le nombre de masse A indique le nombre ........ dans un atome.                                 | Dans un atome, que compte le nombre de masse (noté A) ?                                                    | already clear          |
+| `vikidia-atome-5`                     | Le nombre atomique Z indique le nombre ......... dans un atome.                                | Dans un atome, que compte le numéro atomique (noté Z) ?                                                    | already clear          |
+| `vikidia-chat-difficile-5`            | Le chat a une vision de : → 200°                                                               | Quelle est la largeur du champ de vision d'un chat ?                                                       | none                   |
+| `vikidia-angle-1`                     | Un angle droit, c'est un angle dont la mesure vaut : → 100 grades                              | Un angle droit mesure 90 degrés. Combien mesure-t-il en grades ?                                           | none                   |
+| `vikidia-blob-1`, `-7`, `-8`          | … du blob ? (nobody says what a blob is)                                                       | name it once: « le blob, cet organisme jaune fait d'une seule cellule »                                    | `-1`, `-7` same change |
+| `vikidia-atome-7`                     | Quel est le symbole du nombre de charge ? → Z                                                  | **drop**: same answer as `atome-6`, and a term no table knows                                              | none                   |
+| `vikidia-diode-electroluminescente-4` | Dans quel sens la diode laisse-t-elle passer le courant ? → Dans le sens passant               | **drop**: the answer restates the question                                                                 | none                   |
+| `vikidia-nombre-negatif-7`            | On effectue un produit dont au moins un facteur est 2 ou -2… → Tous les entiers relatifs pairs | **drop**: school vocabulary in the prompt and the answer                                                   | none                   |
 
 ## Check
 
-`pnpm questions:build` then the bank tests; a quiz round in the browser,
-muted, on the rubric chip and that question.
+The bank tests, then the rows read back from `question-bank.json`.

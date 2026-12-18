@@ -6313,5 +6313,15 @@
     ],
     "prompt": "Dans quel jeu Link Cartoon apparaît-il pour la première fois ?",
     "why": "Toon Link is playable in Hyrule Warriors Legends and appears in many games, and 'Sowald East' is not a real title."
+  },
+  "vikidia-soleil-8": {
+    "prompt": "En moyenne, combien de temps dure un cycle d’activité du Soleil (de ses taches solaires) ?",
+    "note": "Le nombre de taches solaires monte puis redescend en 11 ans environ, et le champ magnétique du Soleil s’inverse à chaque cycle.",
+    "why": "'Un cycle solaire' does not say which cycle: a table reads it as a year or a day. The prompt names the sunspot cycle, and the note says what it is."
+  },
+  "pt-vikidia-soleil-8": {
+    "prompt": "Em média, quanto dura um ciclo de atividade do Sol (das suas manchas solares)?",
+    "note": "O número de manchas solares sobe e volta a descer em cerca de 11 anos, e o campo magnético do Sol inverte-se a cada ciclo.",
+    "why": "Same as vikidia-soleil-8: 'um ciclo solar' does not say which cycle."
   }
 }

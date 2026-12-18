@@ -122,6 +122,15 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The quiz's emoji rubric is called _Emojis_**, not _Rébus_: a
+  rebus spells a word by the sound of its pictures, and these rows tell a
+  film, a song or a saying in emojis. The keys and the stored rounds keep
+  the old name.
+
+- `[Server]` **_La durée d'un cycle solaire_ says which cycle it asks
+  about**: the sunspot cycle, with a note under the answer. A prompt a table
+  cannot read is now a repair like a wrong answer.
+
 - `[Game]` **The Ready press stays in reach**: on a player's lobby, reveal
   and final board it is laid after the last row and held to the foot of the
   screen on a ruled band while the page scrolls above it, its hold still

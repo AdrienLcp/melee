@@ -80,7 +80,12 @@ const BANK_PATH = join(
  *   landed on a homonym — a video game's jester linked to the Roman orator
  *   pays a room for *Tully*.
  *
- * It is not a place to make a question better. Every row carries the `why` it
+ * - a `prompt` that does not say what it asks — _la durée d'un cycle solaire_
+ *   reads as a year or a day to a table that never met the sunspot cycle. A
+ *   question the room cannot read is a defect like a wrong answer, and it is
+ *   rewritten rather than captioned: there is no field shown before answering.
+ *
+ * It is not a place to make a good question better. Every row carries the `why` it
  * was repaired for, so a later reader can disagree with the judgement rather
  * than guess at it.
  */

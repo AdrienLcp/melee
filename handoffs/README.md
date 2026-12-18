@@ -5,9 +5,9 @@ Adrien's notes after a table, then the neo-brutalism audit. One session per subj
 its own file here once its work is on `main`, and this README with the last
 one.
 
-| #   | File               | Subject                                                                | Depends on                        |
-| --- | ------------------ | ---------------------------------------------------------------------- | --------------------------------- |
-| 5   | `05-quiz-words.md` | The emoji rubric's name, and a question that does not say what it asks | Adrien's words, below in the file |
+| #   | File               | Subject                                               | Depends on                           |
+| --- | ------------------ | ----------------------------------------------------- | ------------------------------------ |
+| 5   | `05-quiz-words.md` | Vikidia science prompts that do not say what they ask | Adrien's yes on the list in the file |
 
 The rest touch disjoint code and may run side by side.
 

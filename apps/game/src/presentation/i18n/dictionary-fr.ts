@@ -3117,7 +3117,7 @@ export const FR_DICTIONARY = defineDictionary({
       logic: 'Logique',
       label: 'Sur quels sujets',
       quotes: 'Citations',
-      rebus: 'Rébus',
+      rebus: 'Emojis',
       science: 'Sciences',
       silhouettes: 'Silhouettes',
       sport: 'Sport',
@@ -3153,7 +3153,7 @@ export const FR_DICTIONARY = defineDictionary({
     name: 'Quiz',
     play: 'Jouer au Quiz',
     rebus: {
-      alt: 'Le rébus à lire :'
+      alt: 'Les emojis à déchiffrer :'
     },
     reveal: {
       title: 'La réponse était'

@@ -8,7 +8,7 @@ classic and answers in silence. **Buzzer** is the same unforgeable race for the 
 with no content at all — the host brings the charade, the quiz on paper or the
 lesson. **Quiz** serves its own, three question banks bundled with the server in
 French, English and European Portuguese, a flags rubric dealt from every state the map
-names, an emoji rebus rubric — a title written in emojis — a capitals
+names, an emoji rubric — a title written in emojis — a capitals
 rubric, a celebrities rubric — who sang it, who plays them, the name a star
 was born with — a silhouettes rubric — a country's outline alone, or a landmark, a
 character or an animal drawn as one — a logic rubric answered by thinking,

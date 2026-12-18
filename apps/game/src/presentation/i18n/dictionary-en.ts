@@ -3244,7 +3244,7 @@ export const EN_DICTIONARY = defineDictionary({
       logic: 'Logic',
       label: 'Which subjects',
       quotes: 'Quotes',
-      rebus: 'Rebus',
+      rebus: 'Emoji',
       science: 'Science',
       silhouettes: 'Silhouettes',
       sport: 'Sport',
@@ -3284,7 +3284,7 @@ export const EN_DICTIONARY = defineDictionary({
     name: 'Quiz',
     play: 'Play Quiz',
     rebus: {
-      alt: 'The rebus to read:'
+      alt: 'The emojis to decode:'
     },
     reveal: {
       title: 'The answer was'

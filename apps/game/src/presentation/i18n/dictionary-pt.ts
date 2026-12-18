@@ -3449,7 +3449,7 @@ const PORTUGUESE = defineDictionary({
       logic: 'Lógica',
       label: 'Que temas',
       quotes: 'Citações',
-      rebus: 'Rébus',
+      rebus: 'Emojis',
       science: 'Ciências',
       silhouettes: 'Silhuetas',
       sport: 'Desporto',
@@ -3489,7 +3489,7 @@ const PORTUGUESE = defineDictionary({
     name: 'Quiz',
     play: 'Jogar Quiz',
     rebus: {
-      alt: 'O rébus a ler:'
+      alt: 'Os emojis a decifrar:'
     },
     reveal: {
       title: 'A resposta era'
