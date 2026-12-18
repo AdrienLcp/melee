@@ -9,14 +9,11 @@ import { hasAnybodyScored } from '@melee/core/scoring/scoreboard'
 
 import { Button } from '@/presentation/components/button'
 import { Disclosure } from '@/presentation/components/disclosure'
-import {
-  ControlsIcon,
-  PlayersIcon,
-  ScreenIcon
-} from '@/presentation/components/icons'
+import { PlayersIcon, ScreenIcon } from '@/presentation/components/icons'
 import { Leaflet } from '@/presentation/components/leaflet'
 import { Main } from '@/presentation/components/main'
 import { SectionHeading } from '@/presentation/components/section-heading'
+import { SettingsIcon } from '@/presentation/components/shell-icons'
 import { RoomDocumentTitle } from '@/presentation/head/room-document-title'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { PODIUM_SCREEN_QUERY } from '@/presentation/styles/wide-screen'
@@ -99,7 +96,7 @@ export const HostPodium: React.FC<HostPodiumProps> = ({
               size='small'
               variant='outlined'
             >
-              <ControlsIcon />
+              <SettingsIcon />
             </Button>
             <Leaflet
               aria-label={translate('host.podium.settings')}
