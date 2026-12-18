@@ -289,6 +289,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **_Jouées récemment_ is set out, not dropped in**: the row of
+  played tickets slides in after the kept boxes as the home page opens,
+  where it used to appear at once as the bones gave way.
+
 - `[Game]` **_Tes parties_ waits on bones a box tall**: they no longer
   stretch over every row and the played tickets the page holds room for, and
   a kept evening's _Ouvrir_ pill sits on the line of the presses beside it.

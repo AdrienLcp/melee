@@ -58,10 +58,17 @@
           &:nth-child(#{$order + 1})
             --box-order: #{$order}
 
+    // Set out after the boxes, or the served bones hand over to a row that
+    // is simply there.
     .played
+      @include piece.shelved(6, 6)
+
       display: grid
       gap: var(--space-xs)
       grid-template-columns: minmax(0, 1fr)
+
+    .shelves:not(:has(.boxes)) .played
+      @include piece.shelved(0)
 
     .played-title
       @include typography.caption-strong
