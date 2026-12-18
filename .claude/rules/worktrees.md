@@ -12,6 +12,20 @@ into a worktree of its own, whether or not another session is running: a
 sibling may start after you, and a shared tree is what made one session's
 work in progress stop another's push.
 
+**Nothing pushes the main checkout forward**, since every landing goes from a
+worktree straight to `origin/main`. A session that reads it — a question, a
+mockup, a dev server, `DESIGN.md` — first fast-forwards it, the one move it
+takes:
+
+```sh
+git -C C:/git/melee fetch origin
+git -C C:/git/melee merge --ff-only origin/main
+```
+
+Left behind, it serves the code of days ago as today's: mockups of the shelf
+were once built on the box of stage 29, 39 commits after the neo-brutalist
+redraw had landed.
+
 ```sh
 git -C C:/git/melee fetch origin
 git -C C:/git/melee worktree add -b <branch> C:/git/wt-<branch> origin/main
