@@ -43,8 +43,8 @@ export const MenuIcon = inFamily(Menu, {
 
 /**
  * The corner's other press, drawn by the shell for a screen that keeps a
- * panel of settings behind it. A cog, never the sliders: those are the
- * panel's own running-order tab.
+ * panel of settings behind it. A cog, never the sliders: those open one
+ * entry's settings in the running order.
  */
 export const SettingsIcon = inFamily(Settings, {
   strokeLinejoin: 'round',

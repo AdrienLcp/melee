@@ -132,6 +132,8 @@ one part.
   _Règles_ tab instead, without the line that summed them up over their own
   controls. During a game, _Réglages_ opens on _Salle_ on a desk, where it
   opened on the players.
+  The tab wears the speaker and _Règles_ a scroll, where each kept the glyph
+  of the name it had before.
 
 - `[Game]` **A game's rules are a token on its spine**: the book glyph
   printed at the spine's end, its word on hover, instead of a paper end

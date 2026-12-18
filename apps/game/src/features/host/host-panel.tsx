@@ -16,14 +16,14 @@ import {
   writeStoredPanelFolded
 } from '@/infrastructure/storage/preferences-storage'
 import {
-  ControlsIcon,
   CrossIcon,
   DiceIcon,
   PanelFoldIcon,
   PanelOpenIcon,
   PlayersIcon,
+  SoundIcon,
   StageIcon,
-  TableIcon
+  TableRulesIcon
 } from '@/presentation/components/icons'
 import { LabelTip } from '@/presentation/components/label-tip'
 import { useLastShown } from '@/presentation/components/use-last-shown'
@@ -62,13 +62,13 @@ const PANEL_TABS: readonly PanelTabFace[] = [
   },
   {
     heading: 'host.setup.group.table',
-    icon: TableIcon,
+    icon: TableRulesIcon,
     id: 'table',
     label: 'host.panel.tabs.table'
   },
   {
     heading: 'host.setup.group.room',
-    icon: ControlsIcon,
+    icon: SoundIcon,
     id: 'room',
     label: 'host.panel.tabs.room'
   },

@@ -66,6 +66,7 @@ import {
   RotateCcwClock,
   RotateCw,
   Ruler,
+  Scroll,
   Scaling,
   Search,
   Share,
@@ -184,6 +185,8 @@ export const StarIcon = inFamily(Star)
 export const StopIcon = inFamily(Square)
 export const StartIcon = inFamily(House)
 export const TableIcon = inFamily(PanelsTopLeft)
+/** The console's rules tab: a scroll, the open book being one game's own rules. */
+export const TableRulesIcon = inFamily(Scroll)
 export const ShareIcon = inFamily(Share)
 export const WorldIcon = inFamily(Earth)
 
