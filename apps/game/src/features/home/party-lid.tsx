@@ -4,6 +4,7 @@ import { Link } from 'react-aria-components'
 import type { ReadyMadeLineUpId } from '@melee/core/room/ready-made-line-ups'
 
 import { ArrowIcon } from '@/presentation/components/icons'
+import { PendingGlyph } from '@/presentation/components/pending-glyph'
 import { TableOpener } from '@/presentation/components/table-ticket'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -52,7 +53,9 @@ export const PartyLid: React.FC<PartyLidProps> = ({
             <span className='caption'>{caption}</span>
             <span className='go'>
               {translate('readyMade.open')}
-              <ArrowIcon />
+              <PendingGlyph>
+                <ArrowIcon />
+              </PendingGlyph>
             </span>
           </span>
           {picture}

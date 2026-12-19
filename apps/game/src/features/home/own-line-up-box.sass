@@ -95,9 +95,8 @@
       position: absolute
       translate: 0 50%
 
-      > svg
+      svg
         height: 1.1em
-        transition: translate var(--transition-fast, 0s) var(--ease-out)
         width: 1.1em
 
     // The foot's row spans the lid under the pill: only its presses catch a
@@ -148,7 +147,7 @@
         box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
         transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
 
-        .go > svg
+        .go svg
           translate: var(--space-2xs) 0
 
     &:has(.open:is([data-pressed], [data-pending]))

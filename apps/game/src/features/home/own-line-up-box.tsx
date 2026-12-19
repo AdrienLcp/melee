@@ -15,6 +15,7 @@ import {
 } from '@/presentation/components/icons'
 import { CutNameTip, LabelTip } from '@/presentation/components/label-tip'
 import { LineUpColourPress } from '@/presentation/components/line-up-colour-press'
+import { PendingGlyph } from '@/presentation/components/pending-glyph'
 import { TableOpener } from '@/presentation/components/table-ticket'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -92,7 +93,9 @@ export const OwnLineUpBox: React.FC<OwnLineUpBoxProps> = ({
               {meta !== null && <span className='meta'>{meta}</span>}
               <span aria-hidden='true' className='go'>
                 {translate('readyMade.open')}
-                <ArrowIcon />
+                <PendingGlyph>
+                  <ArrowIcon />
+                </PendingGlyph>
               </span>
             </Link>
           </CutNameTip>

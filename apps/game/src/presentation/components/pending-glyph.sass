@@ -1,0 +1,37 @@
+@layer components
+  .pending-glyph
+    // The spinner takes the glyph's ink, not the control's: a lid's pill is
+    // inked in its own colours.
+    --on-control: currentColor
+
+    display: inline-grid
+    flex: none
+    place-items: center
+
+    > *
+      grid-area: 1 / 1
+
+    > svg
+      transition: opacity var(--transition-fast, 0s) var(--ease-out), translate var(--transition-fast, 0s) var(--ease-out)
+
+    // Paused while hidden, and past the same beat as the bar along the top:
+    // a page that lands at once never shows it.
+    > .spinner
+      animation-play-state: paused
+      height: 0.9em
+      margin: 0
+      opacity: 0
+      transition: opacity var(--transition-fast, 0s) var(--ease-in)
+      width: 0.9em
+
+  a[data-pending] .pending-glyph
+    > svg
+      opacity: 0
+      transition-delay: var(--transition-fast, 0s)
+      transition-timing-function: var(--ease-in)
+
+    > .spinner
+      animation-play-state: running
+      opacity: 1
+      transition-delay: var(--transition-fast, 0s)
+      transition-timing-function: var(--ease-out)

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { hostPathFor } from '@/infrastructure/router/navigation'
 import { ArrowIcon } from '@/presentation/components/icons'
 import { Link } from '@/presentation/components/link'
+import { PendingGlyph } from '@/presentation/components/pending-glyph'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useOpenHostedRooms } from '@/presentation/room-actions/use-open-hosted-rooms'
 import { useIsPrerendering } from '@/presentation/use-is-prerendering'
@@ -48,7 +49,9 @@ export const ResumeTable: React.FC = () => {
       <span className='label'>
         {translate('home.resume')} <span className='code'>{lastHosted}</span>
       </span>
-      <ArrowIcon />
+      <PendingGlyph>
+        <ArrowIcon />
+      </PendingGlyph>
     </Link>
   )
 }

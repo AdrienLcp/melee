@@ -7,12 +7,13 @@ import {
 
 import { type ControlAppearance, controlClassName } from './control-appearance'
 import { wrapLabelText } from './control-label'
+import { PendingGlyph } from './pending-glyph'
 
 import './link.sass'
 
 type LinkProps = ReactAriaLinkProps &
   ControlAppearance & {
-    /** A glyph after the label, in the box a button holds its own in. */
+    /** A glyph after the label, in the box a button holds its own in, traded for a spinner while the link waits on its page. */
     icon?: React.ReactNode
   }
 
@@ -44,7 +45,11 @@ export const Link: React.FC<LinkProps> = ({
     {composeRenderProps(children, (resolved) => (
       <>
         {wrapLabelText(resolved)}
-        {icon !== undefined && <span className='control-icon'>{icon}</span>}
+        {icon !== undefined && (
+          <span className='control-icon'>
+            <PendingGlyph>{icon}</PendingGlyph>
+          </span>
+        )}
       </>
     ))}
   </ReactAriaLink>

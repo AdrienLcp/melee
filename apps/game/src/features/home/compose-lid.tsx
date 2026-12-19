@@ -3,6 +3,7 @@ import { Link } from 'react-aria-components'
 
 import { COMPOSE_PATH } from '@/infrastructure/router/navigation'
 import { ArrowIcon, PlusIcon } from '@/presentation/components/icons'
+import { PendingGlyph } from '@/presentation/components/pending-glyph'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import './compose-lid.sass'
@@ -34,7 +35,9 @@ export const ComposeLid: React.FC = () => {
       <span className='name'>{translate('compose.lid.name')}</span>
       <span className='go'>
         {translate('compose.lid.caption')}
-        <ArrowIcon />
+        <PendingGlyph>
+          <ArrowIcon />
+        </PendingGlyph>
       </span>
     </Link>
   )

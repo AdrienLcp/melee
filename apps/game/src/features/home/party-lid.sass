@@ -95,9 +95,8 @@
       margin-block-start: var(--space-s)
       padding: var(--space-2xs) var(--space-s)
 
-    .go > svg
+    .go svg
       height: 1.1em
-      transition: translate var(--transition-fast, 0s) var(--ease-out)
       width: 1.1em
 
     .party-motif
@@ -119,7 +118,7 @@
 
     @media (hover: hover) and (pointer: fine)
       &[data-hovered]
-        .go > svg
+        .go svg
           translate: var(--space-2xs) 0
 
         .party-motif

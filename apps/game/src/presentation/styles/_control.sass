@@ -71,11 +71,11 @@ $large-height: 4.5rem
     justify-content: center
     width: 1.25em
 
-    > svg
-      transition: translate var(--transition-fast, 0s) var(--ease-out)
+    svg
+      transition: opacity var(--transition-fast, 0s) var(--ease-out), translate var(--transition-fast, 0s) var(--ease-out)
 
   @media (hover: hover) and (pointer: fine)
-    &[data-hovered] > .control-icon > svg
+    &[data-hovered] > .control-icon svg
       translate: var(--space-2xs) 0
 
   &.small
