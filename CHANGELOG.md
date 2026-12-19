@@ -137,7 +137,8 @@ one part.
   The composer's block of the same settings is _Règles_ too, under the same
   scroll, where it still said _Table_.
   Beside a big screen, a narrow console opens its settings on the corner's
-  cog, where it drew the sliders.
+  cog, where it drew the sliders, and that console lists _La salle_ before
+  _Les règles_, the volume at the head of its settings.
 
 - `[Game]` **A game's rules are a token on its spine**: the book glyph
   printed at the spine's end, its word on hover, instead of a paper end

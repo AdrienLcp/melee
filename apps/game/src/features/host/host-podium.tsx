@@ -61,15 +61,16 @@ export const HostPodium: React.FC<HostPodiumProps> = ({
     />
   )
 
+  // The room first: its volume is what a host comes for in a hurry.
   const settings = (
     <>
       <section className='podium-group'>
-        <h2>{translate('host.setup.group.table')}</h2>
-        <TableTab {...setup} />
-      </section>
-      <section className='podium-group'>
         <h2>{translate('host.setup.group.room')}</h2>
         <RoomTab {...setup} />
+      </section>
+      <section className='podium-group'>
+        <h2>{translate('host.setup.group.table')}</h2>
+        <TableTab {...setup} />
       </section>
     </>
   )
