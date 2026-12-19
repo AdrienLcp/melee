@@ -307,6 +307,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A tooltip stays open while the pointer crosses onto it**, as
+  WCAG 1.4.13 asks: a press's name and a cut name used to vanish the moment
+  the pointer left the press, the admin's figures likewise.
+
 - `[Game]` **A ready-made start keeps its games apart in the composer**:
   _Partir de Mêlée générale_ laid its cards in the order the line-up names
   them, seven blind tests in a row, and the table would have played them

@@ -36,7 +36,7 @@ export const LabelTip: React.FC<LabelTipProps> = ({
   label
 }) =>
   isShown && label !== undefined ? (
-    <TooltipTrigger closeDelay={0} delay={400}>
+    <TooltipTrigger delay={400}>
       {children}
       <Tooltip className='label-tip' offset={6} placement='top'>
         {label}
@@ -78,12 +78,7 @@ export const CutNameTip: React.FC<CutNameTipProps> = ({
   }
 
   return (
-    <TooltipTrigger
-      closeDelay={0}
-      delay={400}
-      isOpen={isOpen}
-      onOpenChange={openIfCut}
-    >
+    <TooltipTrigger delay={400} isOpen={isOpen} onOpenChange={openIfCut}>
       {children}
       <Tooltip className='label-tip' offset={6} placement='top'>
         {name}

@@ -26,12 +26,7 @@ export const StatTip: React.FC<StatTipProps> = ({
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <TooltipTrigger
-      closeDelay={0}
-      delay={250}
-      isOpen={isOpen}
-      onOpenChange={setIsOpen}
-    >
+    <TooltipTrigger delay={250} isOpen={isOpen} onOpenChange={setIsOpen}>
       <Button
         className={classNames('stat-tip', className)}
         data-label={isLabel || undefined}
