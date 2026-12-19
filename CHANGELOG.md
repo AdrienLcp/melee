@@ -307,6 +307,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A press that waits on its page says so.** Past a quick beat, a
+  bar sweeps along the top of the screen and the pointer turns to progress
+  until the next page moves in, so a phone drawing it for half a second no
+  longer reads as a press that missed.
 - `[Game]` **A press no longer sits still before its page moves in.** A card,
   a link or a link drawn as a button stays pressed down from its release
   until the next page's transition starts, where it popped back up and left

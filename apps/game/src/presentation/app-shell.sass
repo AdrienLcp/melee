@@ -35,3 +35,50 @@
     display: flex
     flex: 1
     flex-direction: column
+
+  // A pressed link waits while React draws the page it leads to — a few
+  // hundred milliseconds on a phone — and only the press held down said so.
+  // A wait past a quick beat sweeps a bar along the top, which the page
+  // being left carries away as it lifts off. Decorative: the link is still
+  // focused and its page announces itself as it lands.
+  .navigation-progress
+    block-size: var(--stroke-bold)
+    inset-block-start: 0
+    inset-inline: 0
+    opacity: 0
+    overflow: hidden
+    pointer-events: none
+    position: fixed
+    transition: opacity var(--transition-fast, 0s) var(--ease-in)
+    z-index: 3
+
+    &::before
+      animation: navigation-sweep calc(var(--transition-base, 0s) * 4) ease-in-out infinite paused
+      background: var(--primary)
+      block-size: 100%
+      content: ''
+      inline-size: 40%
+      position: absolute
+
+    :root:has(a[data-pending]) &
+      opacity: 1
+      transition-delay: var(--transition-fast, 0s)
+      transition-timing-function: var(--ease-out)
+
+      &::before
+        animation-play-state: running
+
+    @media (prefers-reduced-motion: reduce)
+      &::before
+        animation: none
+        inline-size: 100%
+
+  :root:has(a[data-pending])
+    cursor: progress
+
+@keyframes navigation-sweep
+  from
+    translate: -100% 0
+
+  to
+    translate: 250% 0

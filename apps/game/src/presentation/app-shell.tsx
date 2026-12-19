@@ -70,6 +70,7 @@ export const AppShell: React.FC = () => {
             <CrashRehearsal />
             <SkipLink />
             <AppMenu />
+            <span aria-hidden='true' className='navigation-progress' />
             <ViewTransition
               default='none'
               enter={isOffTheMenu ? 'open-from-press' : 'page-arriving'}
