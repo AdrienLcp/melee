@@ -129,6 +129,10 @@ slept through its host closing the table hears `room_closed` instead, which is
 never reported: the room's object keeps when its host closed it
 (`CLOSED_BY_HOST_KEY`, a day or until the code's next room), after the three
 reports of 4–5 December turned out to be phones locked through a close.
+A screen that saw no snapshot for `ABANDONED_SEAT_MS` is not reported either:
+its seat was gone, and the table may have emptied and closed behind it — the
+phone that woke on W7GE at 17:57 on 19 December, forty minutes after the room
+was abandoned.
 
 Limits: identical faults are sent once and ten at most per page load
 (`helpers/report-gate.ts`); the body is refused past 16 KiB before parsing; the

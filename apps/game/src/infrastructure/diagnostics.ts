@@ -21,6 +21,7 @@ import {
 import type { ClipFault } from '@melee/protocol/sound'
 
 import type { Blessing } from '@melee/core/blindtest/clip-audio'
+import { ABANDONED_SEAT_MS } from '@melee/core/room/seat-presence'
 
 import { browserIdentityOf } from '@/helpers/browser-identity'
 import { isBrowserNotice } from '@/helpers/browser-notice'
@@ -60,6 +61,7 @@ export type RoomReportContext = Pick<
 type Frame = ErrorReport['frames'][number]
 
 let room: RoomReportContext | null = null
+let roomSeenAt = 0
 let frames: Frame[] = []
 let mediaErrorCode: number | null = null
 let armingRefusal: ErrorReport['audio']['armingRefusal'] = null
@@ -70,6 +72,7 @@ const passesGate = createReportGate()
 /** Each role's connection hook calls this on every snapshot it draws. */
 export const noteRoomView = (context: RoomReportContext): void => {
   room = context
+  roomSeenAt = nowMs()
 }
 
 /** The socket closing for good: a report after it is about no room. */
@@ -300,14 +303,19 @@ const CHOSEN_EXITS: ReadonlySet<ProtocolErrorMessage['code']> = new Set([
  *
  * A room nobody finds is a fault only for a screen that was playing in it: a
  * QR code scanned or a console reopened after the table broke up never held
- * one, and twelve of the first fourteen reports were that.
+ * one, and twelve of the first fourteen reports were that. Nor is it for a
+ * screen that slept past its seat: the table it wakes on may have emptied and
+ * closed behind it, which is the room ending, not a fault.
  */
 export const reportFatalRefusal = (error: ProtocolErrorMessage): void => {
   if (CHOSEN_EXITS.has(error.code)) {
     return
   }
 
-  if (error.code === 'room_not_found' && room === null) {
+  if (
+    error.code === 'room_not_found' &&
+    (room === null || nowMs() - roomSeenAt >= ABANDONED_SEAT_MS)
+  ) {
     return
   }
 

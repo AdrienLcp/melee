@@ -307,6 +307,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` A screen that wakes long after its table emptied and closed no
+  longer files an error report: past `ABANDONED_SEAT_MS` without a snapshot,
+  `room_not_found` is the room ending, not a fault.
 - `[Shared]` **A right square walks two cases on the track, clocked or not.**
   Where the room paid for speed, an answer short of perfect was measured
   after the clock had taken its tenth, so a right square's 54 walked one case
