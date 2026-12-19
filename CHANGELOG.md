@@ -545,6 +545,12 @@ one part.
 
 ### Internal
 
+- `[Server]` **Every round keeps how it paid.** The ledger writes each seat's
+  stake, verdict measures, points, clock share, time and pawn walk — told
+  apart by its pawn, never its name — beside the board, catch-up and clock
+  the round was paid under, and `/admin` shows it on the round sheet, so a
+  score somebody doubts can be checked from the evening it happened.
+
 - **The deploy's probe asks for the shell again when its script is gone**:
   an isolate still on the last build served `/fr` naming a script the new
   deploy no longer holds, and the probe retried that dead path until it gave

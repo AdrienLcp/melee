@@ -5,7 +5,8 @@ import {
   type AdminReportSummary,
   type AdminReportsQuery,
   adminLiveRoomSchema,
-  adminReportSummarySchema
+  adminReportSummarySchema,
+  roundPaySchema
 } from '@melee/protocol/admin'
 import { tableConsoleSchema } from '@melee/protocol/http'
 import { roomSettingsSchema } from '@melee/protocol/room'
@@ -40,7 +41,7 @@ const ROUND_COLUMNS = `round_id AS roundId, table_id AS tableId,
   level, tier, players, answers, correct, median_ms AS medianMs,
   choice_counts AS choiceCounts, flags, is_dropped AS isDropped,
   is_own AS isOwn, is_driven AS isDriven, build, label,
-  stake_counts AS stakeCounts`
+  stake_counts AS stakeCounts, pay`
 
 const TABLE_COLUMNS = `table_id AS tableId, opened_at AS openedAt,
   closed_at AS closedAt, peak_seats AS peakSeats, had_wall AS hadWall, games,
@@ -83,6 +84,15 @@ const storedRoundRowSchema = z.object({
   level: z.string().nullable(),
   medianMs: z.number().int().nullable(),
   mode: z.string(),
+  // A row a later schema cannot read is shown without its pay rather than dropping the table.
+  pay: z
+    .string()
+    .nullable()
+    .transform((text) =>
+      text === null
+        ? null
+        : (roundPaySchema.safeParse(JSON.parse(text)).data ?? null)
+    ),
   players: z.number().int(),
   roundId: z.string(),
   rubric: z.string().nullable(),
@@ -243,8 +253,8 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           `INSERT OR REPLACE INTO rounds (round_id, table_id, ended_at, game,
             rubric, mode, language, content_id, level, tier, players, answers,
             correct, median_ms, choice_counts, flags, is_dropped, is_own,
-            is_driven, build, label, stake_counts)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            is_driven, build, label, stake_counts, pay)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .bind(
           row.roundId,
@@ -268,7 +278,8 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           Number(row.isDriven),
           row.build,
           row.label,
-          row.stakeCounts === null ? null : JSON.stringify(row.stakeCounts)
+          row.stakeCounts === null ? null : JSON.stringify(row.stakeCounts),
+          row.pay === null ? null : JSON.stringify(row.pay)
         )
         .run()
     )

@@ -213,6 +213,75 @@ describe('a staked round', () => {
     expect([moveOf(zoe), moveOf(max)]).toEqual([1, 0])
   })
 
+  it('[staked] keeps each seat’s stake, pay and walk in the ledger, as the room saw them', async () => {
+    const { host, seats } = await roundInPlay(
+      { ...STAKED_QUIZ, board: DEFAULT_TRACK_SETTINGS },
+      ['Zoe', 'Max', 'Ada']
+    )
+    const [zoe, max, ada] = [
+      seatAt(seats, 0),
+      seatAt(seats, 1),
+      seatAt(seats, 2)
+    ]
+    const answer = hostQuestion(host)?.answer.en ?? ''
+    const pick = (seat: Peer<PlayerServerMessage>) => {
+      seat.send({
+        answer: {
+          choiceIndex:
+            quizRound(playerView(seat))?.choices.findIndex(
+              ({ en }) => en === answer
+            ) ?? -1,
+          kind: 'choice'
+        },
+        roundId: roundIdOf(seat),
+        type: 'player.answer'
+      })
+    }
+
+    await stakeAndWait(zoe, 'duo')
+    await stakeAndWait(max, 'square')
+    await stakeAndWait(ada, 'cash')
+    pick(zoe)
+    pick(max)
+    ada.send({
+      answer: { guess: answer, kind: 'typed' },
+      roundId: roundIdOf(ada),
+      type: 'player.answer'
+    })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const view = hostView(host)
+    const roundId = view?.round?.id ?? ''
+
+    await waitFor(() => harness.reports.roundRows.has(roundId), 'the round row')
+
+    const pay = harness.reports.roundRows.get(roundId)?.pay
+    const seen = [zoe, max, ada].map((seat) => {
+      const youId = playerView(seat)?.youId
+      const player = view?.players.find(({ id }) => id === youId)
+
+      return {
+        cases: player?.board?.move,
+        points: view?.round?.awards.find(({ playerId }) => playerId === youId)
+          ?.points
+      }
+    })
+
+    expect(pay?.board).toBe('track')
+    expect(pay?.seats.map(({ stake }) => stake)).toEqual([
+      'duo',
+      'square',
+      'cash'
+    ])
+    expect(
+      pay?.seats.map(({ awards, cases }) => ({
+        cases,
+        points: awards[0]?.points
+      }))
+    ).toEqual(seen)
+    expect(pay?.seats.every(({ caseBefore }) => caseBefore === 0)).toBe(true)
+  })
+
   it('[staked] gives a cash line one try, banking the half it holds', async () => {
     const { host, seats } = await roundInPlay(STAKED_BLINDTEST, ['Zoe', 'Max'])
     const zoe = seatAt(seats, 0)

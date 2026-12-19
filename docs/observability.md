@@ -368,6 +368,16 @@ build. Nothing in either names a person: counts, ids, timings.
   **median** the round's own clock over its timed awards.
 - **`choice_counts`** counts picks per candidate in the order the round
   showed them, with the right one's index; only in `choice` rooms.
+- **`pay`** is how the round paid, written at the reveal so a score a player
+  doubts can be checked afterwards (`roundPaySchema`): the board, catch-up,
+  the clock and the round's length, then every seat the round opened on — told
+  apart by its pawn's colour and head, never its name — with its stake, its
+  awards as paid (verdict measures, points, the clock's share, the time it
+  took, the top step) and its pawn's case before and how far it walked, and
+  every team pawn's points and walk. `/admin` shows it on the round sheet.
+  A verdict holds measures and never a typed word, which is what lets it be
+  kept whole. **A new game, mode or board rule ships with its pay readable
+  here**: a round kept without it cannot be checked later.
 - **Flags** are the screens that tapped _Question à revoir_ on the reveal of
   a game serving its own content (`round.flag`): rewritten whole on the row
   with each tap, one per seat and one for the console.

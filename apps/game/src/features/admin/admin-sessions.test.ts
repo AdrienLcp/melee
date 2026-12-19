@@ -22,6 +22,7 @@ const round = (endedAt: number): AdminTable['rounds'][number] => ({
   level: null,
   medianMs: null,
   mode: 'choice',
+  pay: null,
   players: 3,
   roundId: `round-${endedAt}`,
   rubric: null,

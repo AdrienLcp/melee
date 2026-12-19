@@ -7,7 +7,9 @@ import {
   serverReportKinds
 } from './http'
 import { localizedTextSchema } from './locale'
-import { roomSettingsSchema } from './room'
+import { roomSettingsSchema, stakeSchema } from './room'
+import { awardSchema } from './scoring'
+import { pawnHeadSchema } from './team'
 
 /**
  * The `/admin` page's reads: the rooms open now and the error reports kept.
@@ -220,6 +222,41 @@ export const adminTablesQuerySchema = adminStatsQuerySchema
 
 const stakeCountsSchema = z.object({ cash: count, duo: count, square: count })
 
+/**
+ * How a round paid, as the ledger kept it at the reveal: the rules it was paid
+ * under, every seat's awards — told apart by its pawn, never by its name — and
+ * how far each pawn walked, so a score somebody doubts can be checked later.
+ */
+export const roundPaySchema = z.object({
+  board: z.enum(['points', 'track']),
+  catchUp: z.boolean(),
+  durationMs: z.number().int().nonnegative().nullable(),
+  paysForSpeed: z.boolean(),
+  seats: z.array(
+    z.object({
+      /** Every award the round gave the seat, as paid; empty for a seat that answered nothing. */
+      awards: z.array(awardSchema.omit({ playerId: true })),
+      /** The seat's pawn before the round, on a track played without teams; `null` otherwise. */
+      caseBefore: count.nullable(),
+      /** How far the round walked the seat's pawn, on a track played without teams; `null` otherwise. */
+      cases: count.nullable(),
+      pawn: z.object({ colour: count, head: pawnHeadSchema }),
+      /** The help taken in a `staked` round; `null` for none, and in every other mode. */
+      stake: stakeSchema.nullable(),
+      /** The colour of the seat's team; `null` with no teams. */
+      team: count.nullable()
+    })
+  ),
+  teams: z.array(
+    z.object({
+      caseBefore: count.nullable(),
+      cases: count.nullable(),
+      colour: count,
+      points: z.number().int()
+    })
+  )
+})
+
 /** One round as the ledger kept it: counts and the bank's own words, never a name or an answer. */
 export const adminTableRoundSchema = z.object({
   answers: count,
@@ -236,6 +273,8 @@ export const adminTableRoundSchema = z.object({
   level: z.string().nullable(),
   medianMs: z.number().int().nonnegative().nullable(),
   mode: z.string(),
+  /** How the round paid each seat; `null` on a round kept before the column. */
+  pay: roundPaySchema.nullable(),
   players: count,
   roundId: z.string(),
   rubric: z.string().nullable(),
@@ -295,3 +334,5 @@ export type AdminTable = z.infer<typeof adminTableSchema>
 export type AdminTablesQuery = z.infer<typeof adminTablesQuerySchema>
 export type AdminTablesQueryInput = z.input<typeof adminTablesQuerySchema>
 export type AdminTablesResponse = z.infer<typeof adminTablesResponseSchema>
+
+export type RoundPay = z.infer<typeof roundPaySchema>

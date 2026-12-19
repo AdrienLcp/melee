@@ -1,3 +1,4 @@
+import type { RoundPay } from '@melee/protocol/admin'
 import type { GameSettings } from '@melee/protocol/game'
 import type { TableConsole } from '@melee/protocol/http'
 import { pickedChoiceIndexOf } from '@melee/protocol/picked-choice'
@@ -9,6 +10,7 @@ import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { pointsFor } from '@melee/core/scoring/verdict'
 
 import type { Room, Round } from '@/domain/room/room'
+import { liveMoves, liveRoundResult } from '@/domain/room/team-service'
 import {
   bankIdsOf,
   dealtLabelOf,
@@ -42,6 +44,8 @@ export type RoundRow = {
   /** The median of the round's timed answers, on its own clock. */
   medianMs: number | null
   mode: string
+  /** What the round paid each seat and walked each pawn; `null` on a row kept before the column. */
+  pay: RoundPay | null
   players: number
   roundId: string
   rubric: string | null
@@ -202,6 +206,50 @@ const stakeCountsOf = (round: Round): StakeCounts | null => {
   return counts
 }
 
+/**
+ * Read at the reveal, while the round is still on screen: its moves are the
+ * ones `bankRound` will add as it is left behind.
+ */
+const roundPayOf = (room: Room, round: Round): RoundPay => {
+  const { board } = room.settings
+  const isOnTrack = board.kind === 'track' && room.round === round
+  const moves = isOnTrack ? liveMoves(room) : []
+  const casesOf = (id: string): number =>
+    moves.find((move) => move.pawnId === id)?.cases ?? 0
+  const playedBy = new Set([
+    ...(round.openedWithPlayerIds ?? room.players.keys()),
+    ...round.awards.map((award) => award.playerId)
+  ])
+  const hasTeams = room.teams.length > 0
+
+  return {
+    board: board.kind,
+    catchUp: board.kind === 'track' && board.catchUp,
+    durationMs: round.durationMs,
+    paysForSpeed: round.paysForSpeed,
+    seats: [...room.players.values()]
+      .filter((seat) => playedBy.has(seat.id))
+      .map((seat) => ({
+        awards: round.awards
+          .filter((award) => award.playerId === seat.id)
+          .map(({ playerId: _playerId, ...award }) => award),
+        caseBefore: isOnTrack && !hasTeams ? seat.bankedCase : null,
+        cases: isOnTrack && !hasTeams ? casesOf(seat.id) : null,
+        pawn: { colour: seat.colour, head: seat.head },
+        stake: round.stakes.get(seat.id) ?? null,
+        team: hasTeams
+          ? (room.teams.find((team) => team.id === seat.teamId)?.colour ?? null)
+          : null
+      })),
+    teams: room.teams.map((team) => ({
+      caseBefore: isOnTrack ? team.bankedCase : null,
+      cases: isOnTrack ? casesOf(team.id) : null,
+      colour: team.colour,
+      points: room.round === round ? liveRoundResult(room, team.id) : 0
+    }))
+  }
+}
+
 export const roundRowOf = ({
   build,
   isDropped,
@@ -240,6 +288,7 @@ export const roundRowOf = ({
       )
     ),
     mode: round.mode.kind,
+    pay: roundPayOf(room, round),
     players: round.openedWithPlayerIds?.size ?? room.players.size,
     roundId: round.id,
     stakeCounts: stakeCountsOf(round),

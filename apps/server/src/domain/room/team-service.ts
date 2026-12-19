@@ -413,7 +413,7 @@ const placeSeat = (room: Room, participant: Participant): void => {
   )
 }
 
-const liveRoundResult = (room: Room, teamId: TeamId): number =>
+export const liveRoundResult = (room: Room, teamId: TeamId): number =>
   room.round === null
     ? 0
     : liveSeatsResult({ awards: room.round.awards, room, teamId }) +
@@ -589,7 +589,7 @@ const trackPawnsOf = (room: Room): TrackPawn[] => {
  * What the round on screen walks each pawn, from the cases they stood on
  * before it. Empty on a room that plays for points.
  */
-const liveMoves = (room: Room): PawnMove[] => {
+export const liveMoves = (room: Room): PawnMove[] => {
   const { board } = room.settings
 
   if (board.kind === 'points' || room.round === null) {

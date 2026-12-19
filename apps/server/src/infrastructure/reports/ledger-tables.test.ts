@@ -41,6 +41,7 @@ const round = (overrides: Partial<RoundRow>): RoundRow => ({
   level: null,
   medianMs: null,
   mode: 'staked',
+  pay: null,
   players: 4,
   roundId: crypto.randomUUID(),
   rubric: null,

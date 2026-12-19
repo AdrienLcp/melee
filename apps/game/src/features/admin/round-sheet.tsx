@@ -9,6 +9,7 @@ import { StatementCell } from './activity-view'
 import { useAdminFormat } from './admin-format'
 import { useModeName, useRubricName, useTierName } from './admin-names'
 import { GameName } from './game-name'
+import { RoundPaySheet } from './round-pay'
 
 type Round = AdminTable['rounds'][number]
 
@@ -47,7 +48,8 @@ const elsewhereOf = ({
 
 /**
  * One round as the ledger kept it: what was dealt, who answered and how
- * many were right, how the picks and the stakes split — never who chose what —
+ * many were right, how the picks and the stakes split, what each seat — told
+ * apart by its pawn, never its name — was paid and walked,
  * and the same content at the other tables of the period.
  */
 export const RoundSheet: React.FC<{
@@ -222,6 +224,7 @@ export const RoundSheet: React.FC<{
           </dl>
         </section>
       </div>
+      {round.pay !== null && <RoundPaySheet pay={round.pay} />}
       <nav aria-label={translate('admin.round.steps')} className='round-steps'>
         {before === undefined ? (
           <span />

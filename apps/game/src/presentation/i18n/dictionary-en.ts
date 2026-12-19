@@ -249,6 +249,22 @@ export const EN_DICTIONARY = defineDictionary({
       noFlags: 'No flag',
       noLabel: 'Nothing dealt',
       noStakes: 'Not kept for this round',
+      pay: {
+        after: 'Took',
+        cases: 'Cases',
+        catchUp: 'catch-up',
+        clockOff: 'no clock',
+        clockOn: 'clock pays',
+        none: 'No answer',
+        note: 'Each seat is told apart by its pawn, never its name. Points: the answer, then the clock’s share; ★ the top step.',
+        paid: 'Points',
+        points: 'For points',
+        seat: 'Seat',
+        team: 'Team',
+        title: 'Pay by seat',
+        track: 'On a track',
+        verdict: 'Verdict'
+      },
       picks: 'What the table picked',
       picksNote:
         'Who picked what is never kept, only how many picked each option.',
@@ -2287,7 +2303,7 @@ export const EN_DICTIONARY = defineDictionary({
       recentTables:
         'The line-ups of the last tables you ran, each with its code, when it was played and how many rounds it went, to run one again.',
       rounds:
-        'For each round played, Mêlée keeps a line of figures: the game, its rubric, level and language, the id of what was dealt and its wording as Mêlée wrote it — a theme, a question, a track’s title and artist —, the answer mode, how many played, answered and got it right, the median answer time, how many picked each option, how many took each stake and how many screens asked for the question to be looked at again. For each table, as it closes: how long it lasted, the most players at once, whether a big screen showed it, its games and number of rounds, how it ended, where it was opened from, its settings and those of the ready-made line-up it loaded — never a word the host typed, a line-up’s name, a playlist, a search or a category of their own —, whether a program drove the browser that opened it and, unless that device refused audience measurement, the id it drew for itself with its browser and system, so the tables one device opens in a row read as one session. The two are linked by an id drawn at random, never the table’s code, and hold no nickname, nothing you answered or typed and no IP address. They are used to fix questions and balance the games, and are deleted after 13 months.',
+        'For each round played, Mêlée keeps a line of figures: the game, its rubric, level and language, the id of what was dealt and its wording as Mêlée wrote it — a theme, a question, a track’s title and artist —, the answer mode, how many played, answered and got it right, the median answer time, how many picked each option, how many took each stake, how many screens asked for the question to be looked at again and, for each player told apart only by their pawn’s colour and shape, the stake they took, whether their answer was right or how far off it landed, how long they took, what the round paid them and how many cases they moved. For each table, as it closes: how long it lasted, the most players at once, whether a big screen showed it, its games and number of rounds, how it ended, where it was opened from, its settings and those of the ready-made line-up it loaded — never a word the host typed, a line-up’s name, a playlist, a search or a category of their own —, whether a program drove the browser that opened it and, unless that device refused audience measurement, the id it drew for itself with its browser and system, so the tables one device opens in a row read as one session. The two are linked by an id drawn at random, never the table’s code, and hold no nickname, never your answer itself, nothing you typed and no IP address. They are used to fix questions and balance the games, and are deleted after 13 months.',
       savedEvenings:
         'The line-ups you saved under a name, each game with its settings, and their flow, to run them again.',
       seats:
