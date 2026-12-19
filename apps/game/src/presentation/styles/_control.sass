@@ -105,11 +105,11 @@ $large-height: 4.5rem
     box-shadow: var(--edge) var(--edge) 0 0 var(--primary-edge), var(--shadow-raised)
     color: var(--on-control)
 
-    &:not([data-disabled])[data-pressed]
+    &:not([data-disabled]):is([data-pressed], [data-pending])
       box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--primary-edge), var(--shadow-pressed)
 
     @media (hover: hover) and (pointer: fine)
-      &:not([data-disabled])[data-hovered]:not([data-pressed])
+      &:not([data-disabled])[data-hovered]:not([data-pressed], [data-pending])
         box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--primary-edge), var(--shadow-raised)
 
   &.outlined
@@ -134,14 +134,14 @@ $large-height: 4.5rem
     text-decoration-thickness: var(--stroke-thin)
     text-underline-offset: 5px
 
-    &:not([data-disabled])[data-pressed]
+    &:not([data-disabled]):is([data-pressed], [data-pending])
       --on-control: var(--ink)
 
     @media (hover: hover) and (pointer: fine)
       &:not([data-disabled])[data-hovered]
         --on-control: var(--ink)
 
-  &.underlined[data-pressed]
+  &.underlined:is([data-pressed], [data-pending])
     transform: translateY(0.0625rem)
 
   // A disabled piece is the empty socket it would sit in: no fill, no edge, a
@@ -174,7 +174,8 @@ $large-height: 4.5rem
     transform: none
 
   // After the variants on purpose: same specificity, so source order is what
-  // lets the pending state blank a label the variant just coloured.
-  &[data-pending]
+  // lets the pending state blank a label the variant just coloured. A link
+  // has no spinner to show instead: it stays pressed until its page moves in.
+  &[data-pending]:not(a)
     color: transparent
     cursor: progress

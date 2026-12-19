@@ -307,6 +307,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A press no longer sits still before its page moves in.** A card,
+  a link or a link drawn as a button stays pressed down from its release
+  until the next page's transition starts, where it popped back up and left
+  the page frozen for 300 to 500 ms on a phone while the next page rendered;
+  a link no longer blanks its label while it waits.
 - `[Game]` **A tooltip stays open while the pointer crosses onto it**, as
   WCAG 1.4.13 asks: a press's name and a cut name used to vanish the moment
   the pointer left the press, the admin's figures likewise.

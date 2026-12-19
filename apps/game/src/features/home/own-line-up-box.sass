@@ -151,7 +151,7 @@
         .go > svg
           translate: var(--space-2xs) 0
 
-    &:has(.open[data-pressed])
+    &:has(.open:is([data-pressed], [data-pending]))
       box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
       transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
 

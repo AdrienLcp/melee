@@ -87,12 +87,12 @@
       -webkit-tap-highlight-color: transparent
 
       &:is(.shelf-row:not([data-disabled]) *)
-        &[data-pressed]:not(:has(.spine-rules[data-pressed])) .spine
+        &:is([data-pressed], [data-pending]):not(:has(.spine-rules[data-pressed])) .spine
           box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
           transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
 
         @media (hover: hover) and (pointer: fine)
-          &[data-hovered]:not([data-pressed], :has(.spine-rules[data-hovered])) .spine
+          &[data-hovered]:not([data-pressed], [data-pending], :has(.spine-rules[data-hovered])) .spine
             box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
             transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
 

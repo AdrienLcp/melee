@@ -37,14 +37,15 @@
   transition: transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out)
 
 /// The lift and the press, for a piece that is a control. Kept apart from the
-/// material because a printed card is a piece and is never pressed.
+/// material because a printed card is a piece and is never pressed. A link
+/// whose page is on its way stays down until that page moves in.
 @mixin pressable
-  &:not([data-disabled])[data-pressed]
+  &:not([data-disabled]):is([data-pressed], [data-pending])
     box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
     transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
 
   @media (hover: hover) and (pointer: fine)
-    &:not([data-disabled])[data-hovered]:not([data-pressed])
+    &:not([data-disabled])[data-hovered]:not([data-pressed], [data-pending])
       box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
       transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
 
