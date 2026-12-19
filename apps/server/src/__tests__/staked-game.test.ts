@@ -279,6 +279,7 @@ describe('a staked round', () => {
         points: awards[0]?.points
       }))
     ).toEqual(seen)
+    expect(seen.map(({ cases }) => cases)).toEqual([1, 2, 3])
     expect(pay?.seats.every(({ caseBefore }) => caseBefore === 0)).toBe(true)
   })
 

@@ -542,7 +542,9 @@ see one of them.
   whole round before the clock took its share (`isPerfectPay`, the same test
   that lets an answer race the clock) — and `onePointOneCase` walks it three;
   any other answer walks a case per whole `POINTS_PER_CASE` (30 printed
-  points), floored, two at most — and one at least once it earned anything,
+  points) it was worth before the clock took its tenth (`wasClocked`, so a
+  right square's 54 of a clocked 90 walks as its 60, two, and a duo's one),
+  floored, two at most — and one at least once it earned anything,
   the lone best of the round's imperfect answers a case more:
 
   | The answer                             | Cases         |

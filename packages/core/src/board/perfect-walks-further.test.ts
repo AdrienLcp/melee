@@ -6,6 +6,7 @@ import { MOST_A_ROUND_PAYS, POINT } from '@melee/protocol/scoring'
 import { pointsForClue, worthOfClue } from '../fiveclues/clue-pay'
 import { isPerfectPay } from '../scoring/perfect-pay'
 import { clockedPay } from '../scoring/speed-bonus'
+import { isPerfectStake, stakedPay } from '../scoring/stake-share'
 import { pointsFor } from '../scoring/verdict'
 import { advanceOnTrack, type PawnRoundResult } from './board-strategy'
 
@@ -27,7 +28,8 @@ const paid = ({
   scoredAfterMs: paysForSpeed && isPerfectPay(earned) ? elapsedMs : null,
   ...(paysForSpeed
     ? clockedPay({ earned, elapsedMs, roundDurationMs: ROUND_MS })
-    : { points: earned, speedBonus: 0 })
+    : { points: earned, speedBonus: 0 }),
+  wasClocked: paysForSpeed
 })
 
 const movesOf = ({
@@ -52,34 +54,37 @@ const movesOf = ({
   )
 
 describe('a perfect answer walks further than any other', () => {
-  it('[board] walks a right duo alone one case and a right square two, the help each bought never topped up', () => {
-    const staked = (share: number) => ({
-      isPerfect: false,
-      points: Math.round(MOST_A_ROUND_PAYS * share),
-      scoredAfterMs: null,
-      speedBonus: 0,
-      tookHelp: true
-    })
-    const wrong = {
-      isPerfect: false,
-      pawnId: 'wrong',
-      points: 0,
-      scoredAfterMs: null,
-      speedBonus: 0
-    }
+  it('[board] walks a right duo one case, a right square two and a right cash three, clocked or not', () => {
+    for (const paysForSpeed of [true, false]) {
+      const results = (['duo', 'square', 'cash'] as const).map((stake) => {
+        const { points, speedBonus } = stakedPay({
+          clocked: paysForSpeed
+            ? clockedPay({
+                earned: MOST_A_ROUND_PAYS,
+                elapsedMs: ROUND_MS / 3,
+                roundDurationMs: ROUND_MS
+              })
+            : { points: MOST_A_ROUND_PAYS, speedBonus: 0 },
+          stake
+        })
+        const isPerfect = isPerfectStake({ earned: MOST_A_ROUND_PAYS, stake })
 
-    expect(
-      movesOf({
-        results: [{ pawnId: 'duo', ...staked(0.4) }, wrong],
-        strategy: 'onePointOneCase'
+        return {
+          isPerfect,
+          pawnId: stake,
+          points,
+          scoredAfterMs: paysForSpeed && isPerfect ? ROUND_MS / 3 : null,
+          speedBonus,
+          tookHelp: stake !== 'cash',
+          wasClocked: paysForSpeed
+        }
       })
-    ).toEqual({ duo: 1, wrong: 0 })
-    expect(
-      movesOf({
-        results: [{ pawnId: 'square', ...staked(0.6) }, wrong],
-        strategy: 'onePointOneCase'
-      })
-    ).toEqual({ square: 2, wrong: 0 })
+
+      expect(
+        movesOf({ results, strategy: 'onePointOneCase' }),
+        `paysForSpeed ${paysForSpeed}`
+      ).toEqual({ cash: 3, duo: 1, square: 2 })
+    }
   })
 
   it('[board] walks the top step for a perfect answer and two at most for the nearest miss', () => {

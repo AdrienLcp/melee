@@ -307,6 +307,12 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **A right square walks two cases on the track, clocked or not.**
+  Where the room paid for speed, an answer short of perfect was measured
+  after the clock had taken its tenth, so a right square's 54 walked one case
+  like a duo's 36. The board now counts what an answer was worth before the
+  clock: a duo one, a square two, cash three.
+
 - `[Game]` **A press that waits on its page says so.** Past a quick beat, a
   bar sweeps along the top of the screen, the arrow on the card or button
   pressed turns into a spinner and the pointer turns to progress until the

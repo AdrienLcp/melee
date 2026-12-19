@@ -1,4 +1,9 @@
 import { POINTS_PER_CASE, TRACK_TIE_WINDOW_MS } from '@melee/protocol/board'
+import {
+  MOST_A_ROUND_PAYS,
+  MOST_THE_CLOCK_PAYS,
+  POINT
+} from '@melee/protocol/scoring'
 
 import { answerPointsOf } from './answer-points'
 import type { BoardStrategyRule, PawnRoundResult } from './board-strategy'
@@ -9,16 +14,28 @@ export const PERFECT_ANSWER_CASES = 3
 /** As far as an answer short of perfect walks, however near it came. */
 export const IMPERFECT_ANSWER_CASES = 2
 
-const casesEarned = (result: PawnRoundResult): number => {
+/**
+ * What the answer was worth before the clock took its tenth, to the whole
+ * printed point: a right square kept 54 of a clocked round's 90 and must walk
+ * the two cases its 60 walks where the clock pays nothing.
+ */
+const answerWorthOf = (result: PawnRoundResult): number => {
   const answer = answerPointsOf(result)
+  const worth =
+    result.wasClocked === true
+      ? (answer * MOST_A_ROUND_PAYS) / (MOST_A_ROUND_PAYS - MOST_THE_CLOCK_PAYS)
+      : answer
 
-  return answer > 0
+  return Math.round(worth / POINT) * POINT
+}
+
+const casesEarned = (result: PawnRoundResult): number =>
+  answerPointsOf(result) > 0
     ? Math.min(
         IMPERFECT_ANSWER_CASES,
-        Math.max(1, Math.floor(answer / POINTS_PER_CASE))
+        Math.max(1, Math.floor(answerWorthOf(result) / POINTS_PER_CASE))
       )
     : 0
-}
 
 /**
  * The one imperfect answer that beat every other imperfect one, or `null` when
@@ -68,8 +85,9 @@ const clearlyFirstPerfect = (
  * A perfect answer walks three cases, and the clearly quickest of two or more
  * a case further — the only case the clock ever walks, a third of what being
  * right is worth, and none in a room that does not pay for speed. Any other
- * answer walks a case for every whole `POINTS_PER_CASE` it earned, floored,
- * and two at most — so a colour
+ * answer walks a case for every whole `POINTS_PER_CASE` it was worth before
+ * the clock's tenth, floored, and two at most — a right duo one, a right
+ * square two — so a colour
  * a shade off, a pin just short or an order with one pair swapped never lands
  * level with the answer that was right.
  *

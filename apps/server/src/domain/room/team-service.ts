@@ -610,7 +610,8 @@ export const liveMoves = (room: Room): PawnMove[] => {
       points: pawn.points,
       scoredAfterMs: pawn.scoredAfterMs,
       speedBonus: pawn.speedBonus,
-      tookHelp: pawn.tookHelp
+      tookHelp: pawn.tookHelp,
+      wasClocked: room.round?.paysForSpeed === true
     })),
     strategy: board.strategy
   }).moves

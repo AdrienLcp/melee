@@ -31,6 +31,11 @@ export type PawnRoundResult = {
    * a duo or a square of a `staked` round. Absent where no help was offered.
    */
   tookHelp?: boolean
+  /**
+   * Whether the round paid for speed, so the answer kept nine tenths of what it
+   * earned and the clock held the last tenth. Absent where it did not.
+   */
+  wasClocked?: boolean
 }
 
 export type PawnMove = {
