@@ -136,6 +136,15 @@ export const inProcessReportStore = (): InProcessReportStore => {
 
       return lastId
     },
+    removeReport: async (id) => {
+      const index = kept.findIndex((report) => report.id === id)
+
+      if (index !== -1) {
+        kept.splice(index, 1)
+      }
+
+      return index !== -1
+    },
     report: async (id) => {
       const found = kept.find((report) => report.id === id)
 
