@@ -45,11 +45,11 @@ Every evening is in `packages/core/src/room/ready-made-line-ups.ts`
 - **Mêlée générale holds every game, not every theme.** No round of « the
   niche genres »: a round nobody at the table can find is a round lost, and
   _TOUT_ is the games. Its blind tests stay as they are.
-- **Mêlée générale opens on the track, to the finish, 40 cases** — like
-  _Best-of_. 100 cases is too long a default: Adrien's evening reached round
-  24 at case 32 (`9.jpg`), so a hundred is ~75 rounds; 40 is the ~30-round
-  evening the 20 meant. The host's own board still wins when they changed it.
-  Put the numbers in the reply to Adrien, since he asked to discuss it.
+- **Mêlée générale opens on the track, to the finish, 100 cases**
+  (`MAX_BOARD_LENGTH`), `roundCount: null`. Adrien, 20/12: their evening for
+  two on the 100-case track lasted about 45 minutes, which is the evening he
+  wants; the earlier « 40, like Best-of » proposal is dropped. **Best-of
+  stays at 40.** The caption « en vingt manches » goes with the 20.
 
 ## To do
 
@@ -71,6 +71,6 @@ Every evening is in `packages/core/src/room/ready-made-line-ups.ts`
    a game explains itself on its first round; raise it with him in one line,
    do not build it here.
 5. The reply to Adrien: the audit's findings and the line-up changes in a
-   short table, the 40-case default with its numbers, the proposed names.
+   short table, the 100-case default, the proposed names.
    Land the content changes on his yes, tests updated, CHANGELOG, the
    evenings' captions in all three dictionaries.
