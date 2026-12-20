@@ -147,6 +147,9 @@
     align-items: start
     gap: var(--space-s)
     padding: var(--space-s) var(--space-m) var(--space-m)
+    // Room under the box for the wall's code field to scroll to the middle of
+    // the screen when the box ends the page (`roomToCentre`).
+    margin-block-end: var(--centring-room, 0px)
 
     h3
       @include typography.heading

@@ -62,6 +62,45 @@ type RoomSceneProps = {
   view: HostRoomView
 }
 
+/** The box an element scrolls in: its nearest ancestor that scrolls, or the page. */
+const scrollerOf = (element: HTMLElement): HTMLElement => {
+  for (let at = element.parentElement; at !== null; at = at.parentElement) {
+    const { overflowY } = getComputedStyle(at)
+
+    if (
+      (overflowY === 'auto' || overflowY === 'scroll') &&
+      at.scrollHeight > at.clientHeight
+    ) {
+      return at
+    }
+  }
+
+  return document.scrollingElement instanceof HTMLElement
+    ? document.scrollingElement
+    : document.documentElement
+}
+
+/**
+ * How much further its box must be able to scroll for the field to stand in
+ * its middle: a field near the end of the page otherwise stops at the foot of
+ * the screen, since nothing below it lets it climb higher.
+ */
+const roomToCentre = (field: HTMLElement): number => {
+  const scroller = scrollerOf(field)
+  const isPage = scroller === document.scrollingElement
+  const view = isPage
+    ? { height: window.innerHeight, top: 0 }
+    : scroller.getBoundingClientRect()
+  const { height, top } = field.getBoundingClientRect()
+  const wanted =
+    scroller.scrollTop + top + height / 2 - (view.top + view.height / 2)
+
+  return Math.max(
+    0,
+    Math.ceil(wanted - (scroller.scrollHeight - scroller.clientHeight))
+  )
+}
+
 /**
  * The room drawn from above, as the one place the console says what each
  * screen is for: the room's own screen, the table with everyone else at it,
@@ -119,7 +158,11 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
     const glides = detail.current?.getAnimations() ?? []
 
     void Promise.allSettled(glides.map((glide) => glide.finished)).then(() => {
-      if (isCurrent) {
+      if (isCurrent && detail.current !== null) {
+        detail.current.style.setProperty(
+          '--centring-room',
+          `${roomToCentre(field)}px`
+        )
         field.scrollIntoView({
           behavior: prefersReducedMotion() ? 'auto' : 'smooth',
           block: 'center'
@@ -131,6 +174,12 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
       isCurrent = false
     }
   }, [wallPresses])
+
+  useEffect(() => {
+    if (pick !== 'wall') {
+      detail.current?.style.removeProperty('--centring-room')
+    }
+  }, [pick])
 
   return (
     <>
