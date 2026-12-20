@@ -3,7 +3,10 @@ import { useEffect, useRef, useState } from 'react'
 
 import type { AdminReportResponse } from '@melee/protocol/admin'
 
-import { deleteAdminReport, fetchAdminReport } from '@/infrastructure/api/melee-api'
+import {
+  deleteAdminReport,
+  fetchAdminReport
+} from '@/infrastructure/api/melee-api'
 import { Button } from '@/presentation/components/button'
 import { ArrowIcon } from '@/presentation/components/icons'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
