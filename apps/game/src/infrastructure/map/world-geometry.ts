@@ -390,7 +390,7 @@ const worldGeometry = (centralMeridian: number): MapGeometry => {
 /**
  * A country framed edge to edge: the frame is a rectangle of the projection
  * rather than the globe's rim, and only the countries reaching it are drawn
- * at all. The drawing runs half the rectangle past it on every side, uninked,
+ * at all. The drawing runs half the rectangle past it on every side, with no ink,
  * so a screen of another shape shows more of the neighbours where it would
  * have shown a rectangle's edge inside its own frame.
  */
