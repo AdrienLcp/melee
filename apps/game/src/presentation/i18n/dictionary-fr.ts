@@ -41,6 +41,8 @@ export const FR_DICTIONARY = defineDictionary({
     },
     detail: {
       close: 'Retour à la liste',
+      delete: 'Supprimer',
+      deleteFailed: 'La suppression n’est pas passée.',
       context: 'Contexte',
       failed: 'Impossible de charger ce rapport.',
       frames: 'Derniers messages',

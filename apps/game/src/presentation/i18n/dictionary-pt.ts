@@ -39,6 +39,8 @@ const PORTUGUESE = defineDictionary({
     },
     detail: {
       close: 'Voltar à lista',
+      delete: 'Apagar',
+      deleteFailed: 'O relatório não foi apagado.',
       context: 'Contexto',
       failed: 'Não foi possível carregar este relatório.',
       frames: 'Últimas mensagens',

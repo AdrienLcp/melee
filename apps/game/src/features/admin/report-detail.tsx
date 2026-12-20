@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import type { AdminReportResponse } from '@melee/protocol/admin'
 
-import { fetchAdminReport } from '@/infrastructure/api/melee-api'
+import { deleteAdminReport, fetchAdminReport } from '@/infrastructure/api/melee-api'
 import { Button } from '@/presentation/components/button'
 import { ArrowIcon } from '@/presentation/components/icons'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
@@ -63,10 +63,14 @@ export const ReportDetail: React.FC<{
   isLeaving: boolean
   onAnimationEnd: React.AnimationEventHandler | undefined
   onClose: () => void
-}> = ({ adminKey, id, isLeaving, onAnimationEnd, onClose }) => {
+  /** The report is erased on the server: the list lets its row go. */
+  onDeleted: (id: number) => void
+}> = ({ adminKey, id, isLeaving, onAnimationEnd, onClose, onDeleted }) => {
   const translate = useTranslate()
   const [report, setReport] = useState<AdminReportResponse | null>(null)
   const [failedId, setFailedId] = useState<number | null>(null)
+  const [isDeleting, setIsDeleting] = useState(false)
+  const [deleteFailedId, setDeleteFailedId] = useState<number | null>(null)
   const section = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -105,6 +109,15 @@ export const ReportDetail: React.FC<{
     : []
   const stack = report === null ? null : stackOf(report.context)
 
+  const erase = async () => {
+    setIsDeleting(true)
+    const erased = await deleteAdminReport({ adminKey, id })
+    setIsDeleting(false)
+
+    if (erased.status === 'success') onDeleted(id)
+    else setDeleteFailedId(id)
+  }
+
   return (
     <section
       aria-labelledby='report-detail-title'
@@ -113,9 +126,31 @@ export const ReportDetail: React.FC<{
       onAnimationEnd={onAnimationEnd}
       ref={section}
     >
-      <Button onPress={onClose} size='small' variant='underlined'>
-        {translate('admin.detail.close')}
-      </Button>
+      <div className='detail-actions'>
+        <Button onPress={onClose} size='small' variant='underlined'>
+          {translate('admin.detail.close')}
+        </Button>
+        <Button
+          isDisabled={report?.id !== id}
+          isPending={isDeleting}
+          onPress={erase}
+          size='small'
+          variant='outlined'
+        >
+          {translate('admin.detail.delete')}
+        </Button>
+      </div>
+      <div
+        className='fold'
+        data-open={deleteFailedId === id || undefined}
+        inert={deleteFailedId !== id}
+      >
+        <div>
+          <p className='admin-empty' role='alert'>
+            {translate('admin.detail.deleteFailed')}
+          </p>
+        </div>
+      </div>
       {failedId === id ? (
         <p className='admin-empty'>{translate('admin.detail.failed')}</p>
       ) : report === null || report.id !== id ? (

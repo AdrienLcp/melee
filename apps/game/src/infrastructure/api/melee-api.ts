@@ -250,6 +250,23 @@ export const fetchAdminReport = async ({
     asAdmin(admin)
   )
 
+/** Erases one report for good: a 404 means it was already gone, and reads as `rejected`. */
+export const deleteAdminReport = async ({
+  id,
+  ...admin
+}: AdminRequest & { id: number }): Promise<Result<void, ApiFailure>> => {
+  try {
+    const response = await fetch(
+      fillRoute(API_ROUTES.adminReport, { id: String(id) }),
+      { ...asAdmin(admin), method: 'DELETE' }
+    )
+
+    return response.ok ? Result.success() : Result.failure('rejected')
+  } catch {
+    return Result.failure(admin.signal?.aborted ? 'aborted' : 'unreachable')
+  }
+}
+
 export const roomExists = async ({
   code,
   signal

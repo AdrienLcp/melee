@@ -8,6 +8,10 @@ one part.
 
 ### Features
 
+- `[Server]` `[Game]` **A report is deleted from `/admin`.** The opened
+  report carries a _Delete_ press beside _Back to the list_, through
+  `DELETE /api/admin/reports/:id` behind the admin key; its row folds out of
+  the list once the server has erased it.
 - `[Game]` **Neo-brutalism.** The app is redrawn as a card table: a pale felt
   green by day and aubergine by evening, every piece inked round its edge with
   a hard shadow offset down and right, square corners, dense inks under dark

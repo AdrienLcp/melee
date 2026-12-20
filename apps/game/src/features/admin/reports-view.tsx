@@ -304,6 +304,18 @@ export const ReportsView: React.FC<{
           onClose={() => {
             setOpenedId(null)
           }}
+          onDeleted={(deletedId) => {
+            setOpenedId(null)
+            setListed(
+              (current) =>
+                current && {
+                  ...current,
+                  reports: current.reports.filter(
+                    (report) => report.id !== deletedId
+                  )
+                }
+            )
+          }}
         />
       )}
     </div>

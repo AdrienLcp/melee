@@ -153,6 +153,25 @@ describe('admin routes', () => {
     ).toBe(404)
   })
 
+  it('[admin] erases one report, and answers 404 once it is gone', async () => {
+    const { app } = await appHolding([REPORT, REPORT])
+    const first = fillRoute(API_ROUTES.adminReport, { id: '1' })
+    const erase = { ...asAdmin, method: 'DELETE' }
+
+    expect((await app.request(first, { method: 'DELETE' })).status).toBe(404)
+    expect((await app.request(first, erase)).status).toBe(204)
+    expect((await app.request(first, erase)).status).toBe(404)
+    expect((await app.request(first, asAdmin)).status).toBe(404)
+    expect(
+      (
+        await app.request(
+          fillRoute(API_ROUTES.adminReport, { id: '2' }),
+          asAdmin
+        )
+      ).status
+    ).toBe(200)
+  })
+
   it('[admin] lists open rooms and the ones closed a moment ago', async () => {
     const { app, reports } = createApp({ adminToken: ADMIN_TOKEN })
     const row = {

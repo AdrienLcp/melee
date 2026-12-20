@@ -46,6 +46,8 @@ export const EN_DICTIONARY = defineDictionary({
     },
     detail: {
       close: 'Back to the list',
+      delete: 'Delete',
+      deleteFailed: 'The report was not deleted.',
       context: 'Context',
       failed: 'This report could not be loaded.',
       frames: 'Last frames',

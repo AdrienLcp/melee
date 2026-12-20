@@ -230,8 +230,8 @@ value per environment, each an item of the owner's personal Bitwarden: which
 item, and how it reaches each Worker and `pnpm dev`, is
 [`operations/secrets.md`](operations/secrets.md).
 The page calls
-`GET /api/admin/rooms`, `/api/admin/reports` and `/api/admin/reports/:id`
-with `Authorization: Bearer <key>`; anything else — no key, a wrong one, a
+`GET /api/admin/rooms`, `/api/admin/reports` and `/api/admin/reports/:id`,
+and `DELETE /api/admin/reports/:id`, with `Authorization: Bearer <key>`; anything else — no key, a wrong one, a
 Worker with no secret — answers 404, so the routes cannot be told from absent
 ones. Cloudflare Access would have put an email login in front instead, but it
 is not enabled on the account, so the bearer key stands in.
@@ -244,7 +244,9 @@ is not enabled on the account, so the bearer key stands in.
 - **Reports** lists the reports kept, newest first, filtered by kind,
   browser, game, build, table code and window; a row opens beside the list on
   a wide screen, in its place on a narrow one, with every context field, the
-  frame trail and the stack.
+  frame trail and the stack, and a _Delete_ press that erases it
+  (`DELETE /api/admin/reports/:id`, the same key) — the way a fixed report
+  leaves the queue without `pnpm reports delete`.
 
 ## Reading them in SQL
 

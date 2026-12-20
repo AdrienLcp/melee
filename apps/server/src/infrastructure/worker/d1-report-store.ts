@@ -419,6 +419,14 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
       return null
     }
   },
+  removeReport: async (id) => {
+    const { meta } = await database
+      .prepare('DELETE FROM reports WHERE id = ?')
+      .bind(id)
+      .run()
+
+    return meta.changes > 0
+  },
   report: async (id) => {
     const row = await database
       .prepare(`SELECT ${SUMMARY_COLUMNS}, context FROM reports WHERE id = ?`)

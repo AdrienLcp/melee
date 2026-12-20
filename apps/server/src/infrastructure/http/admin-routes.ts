@@ -145,4 +145,11 @@ export const registerAdminRoutes = ({
       ? context.json(reportGone, 404)
       : context.json(report)
   })
+
+  app.delete(API_ROUTES.adminReport, async (context) => {
+    const id = reportIdSchema.safeParse(context.req.param('id'))
+    const removed = id.success && (await reports.removeReport(id.data))
+
+    return removed ? context.body(null, 204) : context.json(reportGone, 404)
+  })
 }

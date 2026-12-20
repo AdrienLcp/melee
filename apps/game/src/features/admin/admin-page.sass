@@ -254,6 +254,14 @@
       &[data-leaving]
         animation: page-leave var(--transition-fast, 0s) var(--ease-out) forwards
 
+      > .fold
+        @include fold.opens-in-column(var(--space-s))
+
+      .detail-actions
+        display: flex
+        gap: var(--space-s)
+        justify-content: space-between
+
       .detail-body
         animation: page-enter var(--transition-base, 0s) var(--ease-out) backwards
         display: grid

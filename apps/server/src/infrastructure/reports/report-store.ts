@@ -102,6 +102,8 @@ export type ReportStore = {
   }>
   /** The kept row's id, `null` when it could not be kept. */
   record: (report: StoredReport) => Promise<number | null>
+  /** Erases one report; `false` for an id never kept, or purged since. */
+  removeReport: (id: number) => Promise<boolean>
   /** `null` for an id never kept, or purged since. */
   report: (id: number) => Promise<AdminReportResponse | null>
   /** Newest first, narrowed by every filter the query names. */
