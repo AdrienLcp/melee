@@ -137,6 +137,16 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The final board holds a full table, either way up.** A race
+  ends on the same podium as points — the best three on their steps, the
+  case each reached under its name, the rest ruled beside them — where its
+  winner stood alone on a card over half a screen of felt. Past twelve seats
+  the rows rank in two columns on every screen, three on a television under
+  its bar; a team evening lays its trays abreast; the console's presses
+  stand in one row under the board. Twenty-four seats fit the wall and the
+  console without a scroll, lying down and upright; a phone too short for
+  them shows the race's track in their place.
+
 - `[Game]` **Lumières is a noughts-and-crosses grid.** The board is a grid
   printed in ink on plain felt, and the light is the one cut piece on it, a
   coral token carrying the seat's count, so the eye never leaves the target

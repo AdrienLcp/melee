@@ -8,7 +8,6 @@ import type { PublicPlayer } from '@melee/protocol/room'
 import type { Team, TeamId } from '@melee/protocol/team'
 
 import { trackPawnsOf } from '@melee/core/board/track-pawns'
-import { winnersOf } from '@melee/core/scoring/scoreboard'
 import { isEveryTeamItsOwnSeat } from '@melee/core/team/team-board'
 
 import { Scoreboard } from '@/presentation/components/scoreboard'
@@ -37,7 +36,7 @@ type StandingsProps = {
   rankedBefore?: StandingBefore | null
   /**
    * Leaves the seats the final board stands on its own cards out of the rows:
-   * its steps on points, its winners on a track.
+   * its podium's three places, on points or on a track.
    */
   skipsPodium?: boolean
   /** Ranked in the seats' place when the room plays in teams, the seats under them. */
@@ -99,8 +98,9 @@ export const Standings: React.FC<StandingsProps> = ({
     isFinal ? 'round.finalStandings' : 'round.overallStandings'
   )
   const teamName = useTeamName()
+  // The final board's rest are ruled rows under its podium, as on points.
   const seatPawns =
-    teams.length === 0 && board?.kind === 'track'
+    teams.length === 0 && board?.kind === 'track' && !isFinal
       ? trackPawnsOf({ players, teams })
       : []
 
@@ -140,11 +140,6 @@ export const Standings: React.FC<StandingsProps> = ({
           length={board.length}
           marksReady={marksReady}
           pawns={seatPawns}
-          skippedIds={
-            skipsPodium === true
-              ? winnersOf(players).map((winner) => winner.id)
-              : undefined
-          }
           youId={youId}
         />
       ) : (

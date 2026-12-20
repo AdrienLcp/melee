@@ -190,11 +190,12 @@
 
         // A row is 2.15 of its size, 0.6 of it padding: once the size is at
         // the text floor, the padding gives way before a row leaves the box.
-        // The rest is 1.6em, over the 1.555em a row's line and rule measure,
-        // so 24 rows and the last one's closing rule still fit.
+        // The rest is 1.7em, over the 1.555em a row's line and rule measure
+        // and the 1.6em a track's case and its rule take once rounded, so 24
+        // rows and the last one's closing rule still fit.
         li
           font-size: clamp(var(--text-xs), min(var(--row-width-cap, 5cqi), calc(100cqh / var(--rows-per-column, var(--standings-rows, 8)) / 2.15)), 2.5rem)
-          padding-block: clamp(0rem, calc((100cqh / var(--rows-per-column, var(--standings-rows, 8)) - 1.6em) / 2), 0.3em)
+          padding-block: clamp(0rem, calc((100cqh / var(--rows-per-column, var(--standings-rows, 8)) - 1.7em) / 2), 0.3em)
 
       // The heap divides what the steps leave rather than scrolling under
       // them: two columns filled top to bottom, each chip its share of the
@@ -377,6 +378,10 @@
           &:has(> .seat-podium)
             grid-template: 'podium standings' minmax(0, 1fr) 'seats standings' auto 'games standings' auto / minmax(0, 1fr) minmax(0, 1fr)
 
+          // The teams' trays abreast, as above the split.
+          &:has(> .standings > .team-roster)
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr)
+
           // As above the split: every seat on the podium and no row beside
           // it takes the whole width.
           &:not(:has(> .standings, > .seat-podium))
@@ -484,6 +489,14 @@
           justify-self: center
           width: min(100%, 48rem)
 
+        // A size container is 0px tall in an `auto` row, and its rows,
+        // centred on nothing, spilled up over the heading — five of them
+        // under a three-way tie on a 810×1440 wall. It claims the height its
+        // rows take at their cap, and the row hands it no more than the
+        // winner leaves.
+        .scoreboard
+          contain-intrinsic-block-size: calc(var(--rows-per-column, var(--standings-rows, 8)) * clamp(var(--text-xs), var(--row-width-cap, 5cqi), 2.5rem) * 2.15)
+
         // Past twelve seats the rows stand in two columns across the whole
         // width and divide what the winner and the games leave: in an `auto`
         // row the list's own height reads 0 to its rows, and twenty-four
@@ -499,17 +512,6 @@
             .scoreboard
               --row-width-cap: 3cqi
 
-          // A size container is 0px tall in an `auto` row, and its rows,
-          // centred on nothing, spilled up over the heading. It claims the
-          // height its rows take at their cap, and the row hands it no more
-          // than the winner leaves.
-          .scoreboard
-            contain-intrinsic-block-size: calc(var(--rows-per-column, var(--standings-rows, 8)) * clamp(var(--text-xs), var(--row-width-cap, 5cqi), 2.5rem) * 2.15)
-
-          // The race's heap is the same size container under its steps: at
-          // 0px every chip was set at the floor and hung under the box.
-          .track-podium .rest
-            contain-intrinsic-block-size: calc(var(--rest-rows) * clamp(var(--text-xs), 2.8cqi, 1.75rem) * 2.2)
 
         > .score-track
           display: none

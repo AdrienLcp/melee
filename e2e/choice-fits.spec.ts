@@ -2379,6 +2379,141 @@ const fullTable = Array.from({ length: 24 }, (_, seat) => ({
 }))
 
 /**
+ * A full table's final board on a track of 100 cases: the winner on the
+ * finish, every other seat three cases behind the one before — or, in teams,
+ * three trays of eight seats racing their teams' pawns.
+ */
+const finalRaceOfAFullTable = ({ inTeams }: { inTeams: boolean }) => {
+  const view = finishedView(LONG_NAME_WINNING)
+  const seats = fullTable.map((player, seat) => {
+    const onCase = seat === 0 ? 100 : 96 - seat * 3
+
+    return {
+      ...player,
+      board: { case: onCase, move: 0 },
+      isReady: false,
+      score: onCase * BOARD_POINT
+    }
+  })
+  const teams = inTeams
+    ? [100, 71, 52].map((onCase, team) => ({
+        board: { case: onCase, move: 0 },
+        colour: team + 1,
+        gain: 0,
+        id: `team-${team + 1}`,
+        name: null,
+        score: onCase,
+        seatIds: seats
+          .filter((_, seat) => seat % 3 === team)
+          .map((player) => player.id)
+      }))
+    : []
+
+  return {
+    ...view,
+    players: seats,
+    settings: {
+      ...view.settings,
+      board: {
+        catchUp: false,
+        kind: 'track',
+        length: 100,
+        strategy: 'onePointOneCase'
+      },
+      teams: inTeams ? { count: 3, kind: 'drawn' } : { kind: 'off' }
+    },
+    teams
+  }
+}
+
+/**
+ * Every piece of the final board drawn past the screen's edge, or past the
+ * box that holds it. The ring's list for a screen reader is clipped to a
+ * pixel, so its rows are not the board's.
+ */
+const finalBoardOutside = (): string[] =>
+  [
+    ...document.querySelectorAll<HTMLElement>(
+      '.final-board :is(.podium-cards > li, .standings li, .team-roster .team, .games-legend li), .host-console-page > footer > *'
+    )
+  ]
+    .filter((piece) => piece.checkVisibility({ visibilityProperty: true }))
+    .filter((piece) => {
+      const box = piece.getBoundingClientRect()
+      const holder = piece.parentElement?.getBoundingClientRect()
+
+      return (
+        box.bottom > innerHeight + 0.5 ||
+        box.right > innerWidth + 0.5 ||
+        box.left < -0.5 ||
+        (holder !== undefined &&
+          (box.bottom > holder.bottom + 0.5 || box.right > holder.right + 0.5))
+      )
+    })
+    .map((piece) => `${piece.className} ${piece.textContent?.slice(0, 24)}`)
+
+const FULL_RACES = [
+  { inTeams: false, name: 'seat by seat', ready: '.podium-cards > li' },
+  { inTeams: true, name: 'in teams', ready: '.team-roster .team' }
+]
+
+for (const race of FULL_RACES) {
+  for (const screen of [
+    { name: 'wall', path: 'wall', viewports: WALL_VIEWPORTS },
+    { name: 'room', path: 'host', viewports: ROOM_VIEWPORTS }
+  ]) {
+    test(`[layout] ${screen.name}, final board of a full race ${race.name}: nothing scrolls, either way up`, async ({
+      page
+    }) => {
+      const view = finalRaceOfAFullTable({ inTeams: race.inTeams })
+
+      await serveRoom({
+        page,
+        view:
+          screen.name === 'wall'
+            ? { ...view, isSpeaker: false, wallCount: 1, wallNumber: 1 }
+            : view
+      })
+      await page.addInitScript(() => {
+        localStorage.setItem('melee:locale', 'fr')
+        localStorage.setItem('melee:volume', '0')
+      })
+      await page.setViewportSize({ height: 1080, width: 1920 })
+      await page.goto(`/${screen.path}/${ROOM_CODE}`)
+      await expect(
+        page.locator(`.final-board ${race.ready}`).first()
+      ).toBeVisible()
+
+      if (!race.inTeams) {
+        // The podium stands the best three on a track too, the rest ruled.
+        await expect(
+          page.locator('.final-board .podium-cards > li')
+        ).toHaveCount(3)
+        await expect(page.locator('.final-board .standings li')).toHaveCount(21)
+      }
+
+      const faults: string[] = []
+
+      for (const [width, height] of screen.viewports) {
+        await resizeTo({ height, page, width })
+
+        const { page: scrolled } = await page.evaluate(measureReveal)
+        const scrolling = await page.evaluate(scrollingBoxes)
+        const outside = await page.evaluate(finalBoardOutside)
+
+        if (scrolled > 0 || scrolling.length > 0 || outside.length > 0) {
+          faults.push(
+            `${width}×${height} ${JSON.stringify({ outside, scrolled, scrolling })}`
+          )
+        }
+      }
+
+      expect(faults).toEqual([])
+    })
+  }
+}
+
+/**
  * The console the room reads, with no wall: the track rings it, so the stage
  * is what the ring leaves, and three trays of eight seats are taller than it.
  */

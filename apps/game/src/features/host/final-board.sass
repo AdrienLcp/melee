@@ -74,10 +74,10 @@
     @include beside
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr)
 
-  // A winner's card alone — on a track, or a team without its seats' podium —
-  // leaves the column under it free, and the track's standings need the
-  // whole height beside it: across the foot, the legend sat under the
-  // track's last rows.
+  // A winning team's card alone — a team evening on a track, or one without
+  // its seats' podium — leaves the column under it free, and the teams'
+  // trays need the whole height beside it: across the foot, the legend sat
+  // under the last tray.
   .final-board:not(:has(> .seat-podium, > .podium > .seat-podium))
     @include beside
       grid-template: 'podium standings' minmax(0, 1fr) 'games standings' auto / minmax(0, 1.35fr) minmax(0, 1fr)
@@ -109,6 +109,35 @@
 
   .final-board > .seat-podium
     grid-area: seats
+
+  // A tray per team abreast, as narrow as a name cut short allows, its seats
+  // packed: at a tray's usual width three teams of eight stood two trays
+  // high and ran the third under the stage of a 960×540 screen.
+  .final-board > .standings > .team-roster
+    gap: var(--space-xs)
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr))
+
+    .team
+      gap: var(--space-2xs)
+      padding-block-end: var(--space-xs)
+
+    .member
+      font-size: clamp(var(--text-xs), calc(var(--stage-unit) * 1.8), 1.25rem)
+      min-height: 0
+
+  // The console's card beside a wall names the teams and their cases alone:
+  // its trays of eight seats ran under the presses, and the wall beside it
+  // shows every seat in its tray.
+  @container finished (height < 25rem)
+    .final-board .team-roster:has(.members > :nth-child(4)) .members
+      display: none
+
+  // The teams' trays take two thirds of the width beside the winning team,
+  // so a tray per team stands abreast: at the even split three trays of
+  // eight seats stacked two high and the third ran under the stage.
+  .final-board:has(> .standings > .team-roster)
+    @include beside
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr)
 
   // A console's short box holds the winning team, not its best seats too,
   // which pushed the board over the replay press: the console's own roster
@@ -214,16 +243,23 @@
           max-block-size: 100%
 
 
-  // Upright on a stage wide enough for two names abreast, a table past twelve
-  // seats ranks in two columns: one column of twenty-one rows under the steps
-  // was set under the text floor, its last rows scrolled out of a 810×1440
-  // screen nobody scrolls.
-  @container finished (aspect-ratio < 1) and (width >= 40rem)
-    .final-board:has(> .standings > .scoreboard > li:nth-child(13)) .scoreboard
-      @include boxed-standings.two-ranked-columns
+  // A table past twelve seats ranks in two columns on every screen: one
+  // column of twenty-one rows was set under the text floor and scrolled, on a
+  // console lying down, on a 810×1440 screen nobody scrolls, and on a phone,
+  // where two columns of names cut short still beat rows out of sight.
+  .final-board:has(> .standings > .scoreboard > li:nth-child(13)) .scoreboard
+    @include boxed-standings.two-ranked-columns
 
-      li
-        font-size: clamp(var(--text-xs), min(var(--row-width-cap), calc(100cqh / var(--rows-per-column) / 2.3)), 1.75rem)
+    li
+      font-size: clamp(var(--text-xs), min(var(--row-width-cap), calc(100cqh / var(--rows-per-column) / 2.3)), 1.75rem)
+
+  // A television under its browser's bar leaves a box eleven rows at the
+  // floor do not fit, wherever they stand: three columns of seven do.
+  @container finished (height < 24rem) and (aspect-ratio >= 1)
+    .final-board:has(> .standings > .scoreboard > li:nth-child(13)) .scoreboard
+      --rows-per-column: round(up, var(--standings-rows, 8) / 3, 1)
+
+      columns: 3
 
   // Below the split the ruled board stands under the winner while the box has
   // the height for every row of it at the floor, and the score track takes
@@ -236,15 +272,45 @@
   // re-applies the false query for a frame on each restyle nearby, and a
   // display flip restarted the shown one's fade every 140ms. Visibility does not.
   @include layout.narrow
+    // A phone's column holds the podium, the games and eleven rows of a full
+    // table at the floor only with tighter gaps between them…
+    .final-board
+      gap: var(--space-s)
+
+    // and the steps a shade lower than their share of the column.
+    .final-board:has(> .standings > .scoreboard > li:nth-child(13)) .podium .podium-cards
+      font-size: clamp(var(--text-xs), min(6.5cqi, 2.5cqh), 3.25rem)
+
+    // A phone's trays name their teams and cases alone once they seat four
+    // or more: three trays of eight ran far under the presses, and the
+    // console's players tab lists every seat by team. A tablet keeps them.
+    @container finished (height < 45rem)
+      .final-board .team-roster:has(.members > :nth-child(4)) .members
+        display: none
+
     @container (height >= 26rem)
       .final-board .score-track
         visibility: hidden
 
+    // Its contents skipped as well as hidden: a hidden list still lays out,
+    // and its rows, run into columns past the side, widened the page.
     @container (height < 26rem)
       .final-board .standings
+        content-visibility: hidden
         visibility: hidden
 
       // Under its steps and the games, a seat-by-seat board has no height
       // left for every pawn: the console's own roster lists the rest.
       .final-board:has(> .podium > .seat-podium) > .score-track
         visibility: hidden
+
+    // Eleven rows a column need a taller stage than eight: on a 375×812
+    // phone the last of them ran into a third column off the side.
+    @container (26rem <= height < 33rem)
+      .final-board:has(> .standings > .scoreboard > li:nth-child(13))
+        > .standings
+          content-visibility: hidden
+          visibility: hidden
+
+        > .score-track
+          visibility: visible

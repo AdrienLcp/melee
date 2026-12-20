@@ -62,8 +62,9 @@ type FinalBoardProps = {
  * A game ends on a podium, not on a table: the best three seats, each pawn
  * standing on a card that carries its rank, name and score, the games it
  * played best named under it, and every other seat ranked under them for
- * each player to find themselves. A team evening ends on its winning team's
- * card instead, the best three seats under it.
+ * each player to find themselves — on points and on a track alike, the case
+ * a pawn reached standing in for its score. A team evening ends on its
+ * winning team's card instead, the best three seats under it on points.
  *
  * A seat whose titles outgrow its card keeps their marks alone, and so does a
  * row of the standings: the names of those marks, and only those, are read
@@ -126,18 +127,14 @@ export const FinalBoard: React.FC<FinalBoardProps> = ({
           titles: titles.get(winner.id) ?? []
         }))
   const named = winners.map((winner) => winner.name).join(' · ')
-  // A seat-by-seat evening on points stands its best three on the podium and
-  // ranks the rest under them; a track keeps its pawns on the track.
-  const isSeatPodium = teams.length === 0 && board.kind === 'points'
+  // A seat-by-seat evening stands its best three on the podium and ranks the
+  // rest under them, on points or on a track: a winner's card alone left the
+  // rest of its column empty.
+  const isSeatPodium = teams.length === 0
   const scoreboard = buildScoreboard(players)
-  // On a track the winners' card stands first place, so the race lists the
-  // rest rather than saying the winner twice.
-  const isSeatTrack = teams.length === 0 && board.kind === 'track'
   const podiumSeats = isSeatPodium
     ? scoreboard.filter(standsOnPodium).length
-    : isSeatTrack
-      ? winners.length
-      : 0
+    : 0
   const unnamedKinds = new Set([
     ...unnamedOnPodium,
     ...(isSeatPodium && !isRankedBeside
@@ -208,7 +205,7 @@ export const FinalBoard: React.FC<FinalBoardProps> = ({
           board={board}
           isFinal
           players={players}
-          skipsPodium={isSeatPodium || isSeatTrack}
+          skipsPodium={isSeatPodium}
           teams={teams}
           titles={titles}
           youId={youId}

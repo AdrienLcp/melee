@@ -687,6 +687,46 @@ shell calling `WebView.setWebContentsDebuggingEnabled(true)` builds from the
 SDK alone (`aapt2 link`, `javac`, `d8`, `zipalign`, `apksigner` with the debug
 keystore).
 
+## A screen with no server, from Vite alone
+
+A layout is checked without `wrangler`, a room or the shared dev ports
+(3100, 5273, which other sessions hold): Vite alone in the worktree, on a free
+port, pointed at a server that does not exist —
+
+```sh
+cd apps/game
+VITE_DEV_PORT=5391 VITE_SERVER_ORIGIN=http://localhost:3999 pnpm exec vp dev --port 5391 --strictPort
+```
+
+— and the room's socket answered in the page, as `serveRoom` does in
+`e2e/choice-fits.spec.ts`: `page.routeWebSocket(/\/ws\/rooms\//, …)` sends a
+`welcome` carrying the view to the `hello` and a `time.pong` to each
+`time.ping`, and a later `room.updated` carrying the next view plays the
+change between them (the reveal giving way to the final board, filmed as
+below). What made it work:
+
+- **Build the view from the spec's own fixtures.** A scratch spec made of
+  `choice-fits.spec.ts` with a test appended, run by a scratch config whose
+  `baseURL` is the Vite port and which starts no `webServer`, reuses
+  `finishedView`, `fullTable` and the measures as they are. Delete both files
+  before a push: the pre-push hook lints untracked files too.
+- **A view that does not parse is dropped**, and the screen sits on
+  _Chargement…_ with nothing in the console: a board of `{ kind: 'off' }` is
+  read as `points`, and a score past what the schema allows fails the whole
+  view. The wall's view needs `wallNumber: 1` and `isSpeaker: false` on top
+  of the host's, or it stays on _La table arrive…_.
+- **Blocking the API**, block `^http://localhost:<port>/api/` only:
+  `**/api/**` also matches `src/infrastructure/api/*.ts`, and the app never
+  loads.
+- **A board that does not fit runs sideways, not down.** The standings rank
+  in CSS columns, and a column too short for its rows opens another past the
+  box's side: the page grows wider while nothing is drawn under the fold.
+  `scrollWidth` is what tells, and a list hidden with `visibility` still
+  lays it out — `content-visibility: hidden` is what takes it away.
+- **The track's list for a screen reader** is clipped to one pixel and still
+  reported past the bottom by `checkVisibility()`: a measure of the board
+  reads the board's own pieces, not every element on the page.
+
 ## Filming a motion
 
 A screenshot cannot say whether something arrived or cut in, and neither can
