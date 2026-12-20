@@ -51,6 +51,18 @@ Every evening is in `packages/core/src/room/ready-made-line-ups.ts`
   wants; the earlier « 40, like Best-of » proposal is dropped. **Best-of
   stays at 40.** The caption « en vingt manches » goes with the 20.
 
+## State (20/12, branch `accessible-evenings`, worktree `C:/git/wt-accessible-evenings`)
+
+Committed, not pushed, waiting on Adrien's yes on the grand mix caption
+(« Un peu de tout, sans juge : le premier à la case 100 gagne. », en/pt
+alike): the 100-case grand mix; Best-of at `easy` everywhere, without
+video games, world capitals, black square at 9 and swatch at 3 s; Première
+partie spelled out at `easy`; tests and CHANGELOG. Culture générale stays
+at `mixed` (its promise is to shine), Partie éclair and Spéciale musique
+unchanged. No new evening. Open finding, not built: Deezer's world decade
+lists rank US-only hits (Chaka Khan, Anita Baker, Alan Jackson) between
+500k and 650k, inside the `easy` floor, for the 1970s–1990s.
+
 ## To do
 
 1. **Audit every evening's content for a newcomer**, game by game, with the
