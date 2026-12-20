@@ -105,9 +105,8 @@ only when Adrien asks (`docs/operations/`, `pnpm ship`), `pnpm test`
 covers protocol, core and server, `pnpm test:core:watch` is the red-green loop,
 and `pnpm test:e2e` runs three Playwright journeys on ports of their own.
 **Before a push: `pnpm validate`** — lint, spell, build, typecheck, tests with
-coverage — **plus only the e2e specs the change touches**
-(`pnpm test:e2e <spec>`, or `--grep`), and no e2e at all when nothing can show
-on a screen. **`/speed` is the exception Adrien calls for a hotfix**: no
+coverage — and **no e2e on this machine**, not even the specs the change
+touches: they are checked in CI, whose run is read after the push. **`/speed` is the exception Adrien calls for a hotfix**: no
 validate, no e2e. **Markdown alone is pushed as it is**: lint and spell are all a
 document can break, and the pre-push hook runs both. The whole e2e suite is CI's (`.github/workflows/ci.yaml`, seven
 shards gating staging): **nobody waits for it**. Push and move on; the next
