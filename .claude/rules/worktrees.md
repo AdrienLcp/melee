@@ -15,34 +15,25 @@ work in progress stop another's push.
 **Nothing pushes the main checkout forward**, since every landing goes from a
 worktree straight to `origin/main`. A session that reads it — a question, a
 mockup, a dev server, `DESIGN.md` — first fast-forwards it, the one move it
-takes:
-
-```sh
-git -C C:/git/melee fetch origin
-git -C C:/git/melee merge --ff-only origin/main
-```
+takes: `pnpm worktree sync`.
 
 Left behind, it serves the code of days ago as today's: mockups of the shelf
 were once built on the box of stage 29, 39 commits after the neo-brutalist
 redraw had landed.
 
-```sh
-git -C C:/git/melee fetch origin
-git -C C:/git/melee worktree add -b <branch> C:/git/wt-<branch> origin/main
-cd C:/git/wt-<branch> && pnpm install
-```
+`pnpm worktree new <branch>`, from the main checkout, cuts
+`C:/git/wt-<branch>` from `origin/main`, installs it, copies the git-ignored
+inputs (`apps/server/.dev.vars`, `.claude/skills/`,
+`.claude/settings.local.json`) and leaves the empty `apps/game/dist` that
+`wrangler dev` needs. What it encodes, for when it refuses:
 
 - **Under `C:/git/wt-<branch>`**, short: a worktree under a deep temp folder
   pushes pnpm's `node_modules` paths past Windows' limit.
-- **A worktree holds only what git tracks.** Copy the git-ignored inputs from
-  the main checkout: `apps/server/.dev.vars` (the admin token `pnpm dev`
-  needs), `.claude/skills/` (the vendored skills) and
-  `.claude/settings.local.json`.
-- **A fresh worktree's `wrangler dev` needs `apps/game/dist`**: the assets
-  binding names it, and wrangler exits on a folder that does not exist yet.
-  An empty `apps/game/dist` is enough for a dev stack, where Vite serves the
-  pages. Start each half with `pnpm exec`, not `npx`, which looks for the
-  binary in the wrong folder.
+- **A worktree holds only what git tracks**, hence the copied inputs: the
+  admin token `pnpm dev` needs, the vendored skills, the local settings.
+- **`wrangler dev` exits on an assets folder that does not exist**; an empty
+  one is enough for a dev stack, where Vite serves the pages. Start each half
+  with `pnpm exec`, not `npx`, which looks for the binary in the wrong folder.
 - **Its end-to-end servers take ports of their own.**
   `e2e/support/worktree-ports.ts` picks three ports from 20000–27799 by a
   hash of the checkout's path, so two worktrees run `pnpm test:e2e` or
@@ -56,10 +47,14 @@ cd C:/git/wt-<branch> && pnpm install
 The branch stays local: the work lands on `main` itself, with no pull
 request.
 
-1. `git fetch origin && git rebase origin/main`. A conflict in `CHANGELOG.md`
-   keeps both entries, the newest first.
-2. The targeted tests of what changed — never `pnpm validate` or e2e locally (`CLAUDE.md`, _Commands_).
-3. `git push origin HEAD:main`. Refused because `main` moved: back to 1.
+1. The targeted tests of what changed — never `pnpm validate` or e2e locally (`CLAUDE.md`, _Commands_).
+2. `pnpm worktree land`: fetch, rebase on `origin/main`, `git push origin
+   HEAD:main`, rebasing again when `main` moved under the push. It stops on
+   a rebase conflict: a conflict in `CHANGELOG.md` keeps both entries, the
+   newest first; `git rebase --continue`, then land again.
+3. `pnpm ci:watch` reads the commit's CI run — each job as it ends, then the
+   failing log up to its error. It lasts as long as the slowest e2e shard:
+   run it in the background. `--no-wait` says where it stands now.
 
 **The pre-push hook** (`.githooks/pre-push`) runs `lint:ci`, `spell` and
 `typecheck` over every file on disk, untracked ones included: a scratch file
@@ -82,18 +77,15 @@ resolves — step 2 is what catches it.
 
 Once the last push of the work is on `main` — in the same step that deletes
 its handoff in `C:/git/melee/.handoff/` — the session removes everything it
-made:
-
-1. Stop its servers by their process tree (below): `wrangler dev` keeps its
-   `.wrangler/` SQLite files locked.
-2. From the main checkout, remove the folder with PowerShell
-   `Remove-Item -LiteralPath "\\?\C:\git\wt-<branch>" -Recurse -Force` —
-   `git worktree remove` fails half-way on pnpm's `node_modules` — then
-   `git worktree prune`.
-3. `git branch -D <branch>` once `git log origin/main..<branch>` is empty:
-   a rebased branch is never seen as merged, so `-d` refuses it, and the
-   empty log is the check that nothing was left behind.
-4. `git worktree list` and `git branch` show only what other sessions hold.
+made with `pnpm worktree clean <branch>`, from the main checkout. It refuses a
+worktree with uncommitted changes or commits not on `origin/main` (a rebased
+branch is never seen as merged, so that log is the check, and `-D` the
+delete), and one a process still runs from: `wrangler dev` keeps its
+`.wrangler/` SQLite files locked. `--stop-servers` kills those by their
+process tree first — only processes whose command line names that worktree.
+It removes the folder through the `\\?\` long-path prefix (`git worktree
+remove` fails half-way on pnpm's `node_modules`), prunes, deletes the branch
+and lists the worktrees left: only what other sessions hold.
 
 ## Processes
 

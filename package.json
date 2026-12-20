@@ -7,6 +7,7 @@
   "type": "module",
   "scripts": {
     "build": "pnpm -r build",
+    "ci:watch": "node scripts/operations/ci-watch.ts",
     "deploy:production": "node scripts/operations/deploy-production.ts",
     "deps:upgrade": "corepack use pnpm@latest && pnpm -r up -L",
     "dev": "pnpm --parallel --filter @melee/server --filter @melee/game dev",
@@ -26,7 +27,8 @@
     "test:e2e": "tsc --noEmit -p e2e && playwright test -c e2e",
     "tiles:measure": "node --import tsx scripts/measure-tile-flags.ts",
     "typecheck": "pnpm -r --parallel exec tsc --noEmit && tsc --noEmit -p e2e && tsc --noEmit -p tsconfig.root.json",
-    "validate": "pnpm lint:ci && pnpm spell && pnpm build && pnpm typecheck && pnpm test:coverage"
+    "validate": "pnpm lint:ci && pnpm spell && pnpm build && pnpm typecheck && pnpm test:coverage",
+    "worktree": "node scripts/operations/worktree.ts"
   },
   "devDependencies": {
     "@adrienlcp/result": "^0.1.1",

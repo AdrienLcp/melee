@@ -5,17 +5,17 @@ their own table of errors; this one covers what lies between them.
 
 ## Read the failure
 
-A failed CI or production run:
+A commit's CI run, followed to its end — each job once as it ends, then each
+failed job's log up to its error:
 
 ```powershell
-gh run list --limit 5
+pnpm ci:watch <sha>
 ```
 
-```powershell
-gh run view <id> --log-failed
-```
-
-Expected: the log of the failing step only. Re-run it once the cause is fixed
+Without a sha it reads `HEAD`; `--no-wait` prints where the run stands and
+stops (exit 3 while it still runs). A production run:
+`gh run list --workflow deploy-production.yaml --limit 5`, then
+`gh run view <id> --log-failed`. Re-run it once the cause is fixed
 — or straight away for a network hiccup:
 
 ```powershell

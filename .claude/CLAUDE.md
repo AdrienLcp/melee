@@ -99,7 +99,7 @@ built back to back and emit a byte-identical payload. See
 ## Commands
 
 **A session that edits anything starts in a worktree of its own** and lands
-on `main` from it (`worktrees`). `pnpm dev` runs the Worker under `wrangler dev` (3100) and the app (5273) in
+on `main` from it (`worktrees`): `pnpm worktree new | land | clean`. `pnpm dev` runs the Worker under `wrangler dev` (3100) and the app (5273) in
 parallel, every push to `main` deploys **staging** once CI is green, production
 only when Adrien asks (`docs/operations/`, `pnpm ship`), `pnpm test`
 covers protocol, core and server, `pnpm test:core:watch` is the red-green loop,
@@ -109,7 +109,7 @@ e2e**, not even the specs a change touches — several sessions run side by
 side, and their validates together starve the machine until none passes.
 Run the targeted tests of what changed (`vitest run <file>`, `tsc` on the
 package), push (the pre-push hook runs lint, spell and typecheck), then read
-the CI run (`gh run view`): it runs `validate` and the whole e2e suite
+the CI run (`pnpm ci:watch`): it runs `validate` and the whole e2e suite
 (`.github/workflows/ci.yaml`, seven shards gating staging), and the work is
 done once it is green — a red job is fixed before anything else. **Markdown
 alone is pushed as it is**: lint and spell are all a document can break, and

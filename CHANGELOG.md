@@ -632,6 +632,14 @@ one part.
 
 ### Internal
 
+- **A worktree's life and a commit's CI run are commands.** `pnpm worktree
+  new | land | clean | sync` cuts a session's worktree with its ignored
+  inputs, lands it on `main` (rebasing again when `main` moved), and removes
+  it only once nothing is left unlanded and no process runs from it;
+  `pnpm ci:watch` follows a commit's run job by job and prints each failed
+  job's log up to its error. Every script is listed, with what it writes, in
+  `docs/operations/scripts.md`.
+
 - `[Server]` **Every round keeps how it paid.** The ledger writes each seat's
   stake, verdict measures, points, clock share, time and pawn walk — told
   apart by its pawn, never its name — beside the board, catch-up and clock

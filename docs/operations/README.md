@@ -13,7 +13,11 @@ met most often.
 | Set or renew the secrets        | `pnpm secrets:sync`      | [secrets.md](secrets.md)                             |
 | Triage a vulnerability          | `pnpm audit`             | [vulnerabilities.md](vulnerabilities.md)             |
 | Read the error reports          | `pnpm reports`           | [observability.md](../observability.md)              |
+| Work in a worktree, land it     | `pnpm worktree`          | [scripts.md](scripts.md)                             |
+| Read a commit's CI run          | `pnpm ci:watch`          | [troubleshooting.md](troubleshooting.md)             |
 | A step broke                    | —                        | [troubleshooting.md](troubleshooting.md)             |
+
+Every script, what it answers and whether it writes: [scripts.md](scripts.md).
 
 ## Where things live
 
