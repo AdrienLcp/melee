@@ -756,10 +756,15 @@ puzzle's board and move. Each puzzle sends its move in a frame of its own:
 a slide is `puzzles.slide`, a press on pipes `puzzles.turn`, a piece
 laid on tiling `puzzles.place`, a dot on one stroke `puzzles.draw`, a
 pair's path on links `puzzles.link` and a piece slid into the taquin's hole
-`puzzles.shift`, all six (`roundId`, `board`, `move`), checked against the seat's own board and
-applied. A move the board does not allow, the other puzzle's move, or a move
-naming a board the seat is not on is refused `illegal_move` and the room is
-published, so the screen goes back to the server's board. A move is stored
+`puzzles.shift`, all six (`roundId`, `board`, `move`, `step`), checked against the seat's own board and
+applied. `step` is how many moves the seat counts the server took on that
+board before this one, and `you.steps` the server's own count. A move the board
+does not allow, the other puzzle's move, a move naming a board the seat is not
+on, or one naming another step — a move lost on the way refuses every move
+behind it rather than letting the server play them on a board the seat no
+longer holds — is refused `illegal_move`, counted in `you.refused`, and the
+room is published: a count that moved is what sends the screen back to the
+server's board. A move is stored
 without a broadcast; a clear publishes. The round ends once every seat it waits for
 has cleared all three, or at `durationMs` plus a 500 ms grace for slides in
 flight.

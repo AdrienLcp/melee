@@ -42,23 +42,28 @@ export type PuzzleKit<TBoard, TMove> = {
  * Whether a seat drops the board in hand for the server's. The server sends a
  * seat's board only when it clears one or refuses a move, so the board in hand
  * is ahead of it most of the time, and that alone says nothing. It is taken
- * back when it is none this screen stood on — a move refused — and when the
- * board in hand is solved once its card is down: a solve the server never
- * counted, which no move leaves.
+ * back when the server refused a move of this seat since it was taken — every
+ * move behind a lost one is refused too, as it names the wrong step — when it
+ * is none this screen stood on, and when the board in hand is solved once its
+ * card is down: a solve the server never counted, which no move leaves.
  */
 export const takesServedBack = <TBoard, TMove>({
   boards,
   kit,
+  refused,
   served
 }: {
   /** Every board this screen stood on since it took this one. */
   boards: readonly TBoard[]
   kit: PuzzleKit<TBoard, TMove>
+  /** The server's count of this seat's refused moves when the board was taken, and now. */
+  refused: { seen: number; served: number }
   served: TBoard
 }): boolean => {
   const inHand = boards.at(-1)
 
   return (
+    refused.served !== refused.seen ||
     inHand === undefined ||
     kit.isSolved(inHand) ||
     !boards.some((board) => kit.isSame(board, served))

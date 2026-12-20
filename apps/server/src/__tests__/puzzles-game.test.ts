@@ -172,9 +172,9 @@ const slideAll = ({
   seat: Peer<PlayerServerMessage>
   way: readonly SlidingMove[]
 }) => {
-  for (const move of way) {
-    seat.send({ board, move, roundId, type: 'puzzles.slide' })
-  }
+  way.forEach((move, step) => {
+    seat.send({ board, move, roundId, step, type: 'puzzles.slide' })
+  })
 }
 
 const wayFrom = (board: SlidingBoard | null | undefined): SlidingMove[] => {
@@ -193,7 +193,9 @@ describe('three boards every seat solves on its own screen', () => {
 
     expect(puzzlesOf(playerView(seatAt(0)))?.you).toEqual({
       board: { blocks: PINNED.easy },
-      cleared: 0
+      cleared: 0,
+      refused: 0,
+      steps: 0
     })
     expect(puzzlesOf(playerView(seatAt(1)))?.you?.board).toEqual({
       blocks: PINNED.easy
@@ -242,6 +244,7 @@ describe('three boards every seat solves on its own screen', () => {
       board: 0,
       move: { block: 0, by: -1 },
       roundId,
+      step: 0,
       type: 'puzzles.slide'
     })
     // Nor can a seat slide a board it is not on.
@@ -249,6 +252,7 @@ describe('three boards every seat solves on its own screen', () => {
       board: 1,
       move: { block: 0, by: 4 },
       roundId,
+      step: 0,
       type: 'puzzles.slide'
     })
 
@@ -260,8 +264,49 @@ describe('three boards every seat solves on its own screen', () => {
     ])
     expect(puzzlesOf(playerView(alice))?.you).toEqual({
       board: { blocks: PINNED.easy },
-      cleared: 0
+      cleared: 0,
+      refused: 2,
+      steps: 0
     })
+  })
+
+  it('[puzzles] refuses every move behind a lost one rather than playing it on another board', async () => {
+    const { roundId, seatAt } = await openPuzzles(['Alice'])
+    const alice = seatAt(0)
+    const way = wayFrom(slidingOf(playerView(alice))?.you?.board)
+
+    const [first] = way
+
+    // The seat's first move never arrived; the one it sends next names step 1,
+    // and the board would allow it all the same.
+    if (first !== undefined) {
+      alice.send({
+        board: 0,
+        move: first,
+        roundId,
+        step: 1,
+        type: 'puzzles.slide'
+      })
+    }
+
+    await waitFor(
+      () => puzzlesOf(playerView(alice))?.you?.refused === 1,
+      'the refusal'
+    )
+
+    expect(puzzlesOf(playerView(alice))?.you).toEqual({
+      board: { blocks: PINNED.easy },
+      cleared: 0,
+      refused: 1,
+      steps: 0
+    })
+
+    slideAll({ board: 0, roundId, seat: alice, way })
+
+    await waitFor(
+      () => puzzlesOf(playerView(alice))?.you?.cleared === 1,
+      'the next board'
+    )
   })
 
   it('[puzzles] ends the round once every seat clears all three, paid the round and the clock', async () => {
@@ -367,8 +412,8 @@ describe('pipes, the second puzzle', () => {
     expect(board?.size).toBe(PIPES_SIZES.easy)
     expect(pipesOf(hostView(host))?.you).toBeNull()
 
-    for (const move of way ?? []) {
-      alice.send({ board: 0, move, roundId, type: 'puzzles.turn' })
+    for (const [step, move] of (way ?? []).entries()) {
+      alice.send({ board: 0, move, roundId, step, type: 'puzzles.turn' })
     }
 
     await waitFor(
@@ -390,12 +435,14 @@ describe('pipes, the second puzzle', () => {
       board: 0,
       move: { block: 0, by: 1 },
       roundId,
+      step: 0,
       type: 'puzzles.slide'
     })
     alice.send({
       board: 0,
       move: { tile: PIPES_SIZES.easy * PIPES_SIZES.easy },
       roundId,
+      step: 0,
       type: 'puzzles.turn'
     })
 
@@ -452,8 +499,8 @@ describe('tiling, the third puzzle', () => {
     expect(board?.pieces).toHaveLength(TILING_LAYOUTS.easy.pieces)
     expect(tilingOf(hostView(host))?.you).toBeNull()
 
-    for (const move of way ?? []) {
-      alice.send({ board: 0, move, roundId, type: 'puzzles.place' })
+    for (const [step, move] of (way ?? []).entries()) {
+      alice.send({ board: 0, move, roundId, step, type: 'puzzles.place' })
     }
 
     await waitFor(
@@ -471,11 +518,18 @@ describe('tiling, the third puzzle', () => {
     const alice = seatAt(0)
     const dealt = tilingOf(playerView(alice))?.you?.board
 
-    alice.send({ board: 0, move: { tile: 0 }, roundId, type: 'puzzles.turn' })
+    alice.send({
+      board: 0,
+      move: { tile: 0 },
+      roundId,
+      step: 0,
+      type: 'puzzles.turn'
+    })
     alice.send({
       board: 0,
       move: { at: { column: 6, row: 6, turns: 0 }, piece: 0 },
       roundId,
+      step: 0,
       type: 'puzzles.place'
     })
 
@@ -495,7 +549,13 @@ describe('tiling, the third puzzle', () => {
     const [first] = (board === null ? null : shortestTilingWay(board)) ?? []
 
     if (first !== undefined) {
-      alice.send({ board: 0, move: first, roundId, type: 'puzzles.place' })
+      alice.send({
+        board: 0,
+        move: first,
+        roundId,
+        step: 0,
+        type: 'puzzles.place'
+      })
     }
 
     await sleep(50)
@@ -538,8 +598,8 @@ describe('sliding tiles, the fourth puzzle', () => {
     expect(way?.length).toBeGreaterThanOrEqual(SLIDING_TILES_RANGES.easy.least)
     expect(tilesOf(hostView(host))?.you).toBeNull()
 
-    for (const move of way ?? []) {
-      alice.send({ board: 0, move, roundId, type: 'puzzles.shift' })
+    for (const [step, move] of (way ?? []).entries()) {
+      alice.send({ board: 0, move, roundId, step, type: 'puzzles.shift' })
     }
 
     await waitFor(
@@ -563,11 +623,18 @@ describe('sliding tiles, the fourth puzzle', () => {
           1
     )
 
-    alice.send({ board: 0, move: { tile: 0 }, roundId, type: 'puzzles.turn' })
+    alice.send({
+      board: 0,
+      move: { tile: 0 },
+      roundId,
+      step: 0,
+      type: 'puzzles.turn'
+    })
     alice.send({
       board: 0,
       move: { cell: far ?? 0 },
       roundId,
+      step: 0,
       type: 'puzzles.shift'
     })
 
@@ -587,9 +654,9 @@ describe('sliding tiles, the fourth puzzle', () => {
     const way = (board === null ? null : shortestSlidingTilesWay(board)) ?? []
     const [first, second] = way
 
-    for (const move of [first, second]) {
+    for (const [step, move] of [first, second].entries()) {
       if (move !== undefined) {
-        alice.send({ board: 0, move, roundId, type: 'puzzles.shift' })
+        alice.send({ board: 0, move, roundId, step, type: 'puzzles.shift' })
       }
     }
 

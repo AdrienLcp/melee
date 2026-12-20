@@ -855,7 +855,8 @@ const dispatch = ({
         engine,
         outbound,
         play: { move: message.move, puzzle: 'slidingBlocks' },
-        roundId: message.roundId
+        roundId: message.roundId,
+        step: message.step
       })
       break
     }
@@ -866,7 +867,8 @@ const dispatch = ({
         engine,
         outbound,
         play: { move: message.move, puzzle: 'pipes' },
-        roundId: message.roundId
+        roundId: message.roundId,
+        step: message.step
       })
       break
     }
@@ -877,7 +879,8 @@ const dispatch = ({
         engine,
         outbound,
         play: { move: message.move, puzzle: 'tiling' },
-        roundId: message.roundId
+        roundId: message.roundId,
+        step: message.step
       })
       break
     }
@@ -888,7 +891,8 @@ const dispatch = ({
         engine,
         outbound,
         play: { move: message.move, puzzle: 'slidingTiles' },
-        roundId: message.roundId
+        roundId: message.roundId,
+        step: message.step
       })
       break
     }
@@ -1972,7 +1976,8 @@ const movePuzzle = ({
   engine,
   outbound,
   play,
-  roundId
+  roundId,
+  step
 }: {
   active: Connection
   board: number
@@ -1980,6 +1985,7 @@ const movePuzzle = ({
   outbound: Outbound
   play: PuzzleMove
   roundId: RoundId
+  step: number
 }): void => {
   if (active.playerId === null) {
     sendError(outbound, {
@@ -2000,7 +2006,8 @@ const movePuzzle = ({
     play,
     playerId: active.playerId,
     room,
-    roundId
+    roundId,
+    step
   })
 
   if (slid.status === 'failure') {

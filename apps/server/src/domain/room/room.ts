@@ -455,6 +455,10 @@ export type PuzzleRace<TBoard> = {
   cleared: number
   /** How far into the round, on its own clock, the seat cleared its last board; `null` before its first. */
   lastClearedAfterMs: number | null
+  /** How many of the seat's moves were refused this round; absent on a room stored before it was counted. */
+  refused?: number
+  /** How many moves were taken on the board in hand; absent on a room stored before it was counted. */
+  steps?: number
 }
 
 /** A puzzles round on one puzzle's board and move. */

@@ -334,6 +334,12 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **A puzzle move lost on the way can no longer split a seat's
+  board from the server's.** Every move names how many the server took before
+  it, so the ones behind a lost move are refused instead of played on another
+  board, and a seat whose move was refused goes back to the server's board at
+  once. Protocol 104.
+
 - `[Game]` An Atlas on France or Portugal no longer shows its own
   rectangle, inked and shadowed, inside a frame of another shape: the
   neighbours run on to the frame's edge, and the frame's ink is drawn over

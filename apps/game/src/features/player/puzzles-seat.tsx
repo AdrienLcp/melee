@@ -50,7 +50,11 @@ type Play<TBoard, TMove> = {
   /** Every board this screen stood on since it took this one, the first being where it took it. */
   boards: readonly TBoard[]
   moves: readonly TMove[]
+  /** The server's count of refused moves when this screen took the board: one more says a move of its own was refused. */
+  refused: number
   roundId: string
+  /** The server's count of moves on the board once every move sent lands: what the next move names. */
+  sent: number
 }
 
 /** A puzzle's rule on the seat's card, and on the wall's. */
@@ -102,8 +106,14 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
         {...rest}
         content={content}
         kit={PIPES_KIT}
-        onMove={(board, move) =>
-          onPuzzleMove({ board, move, roundId: round.id, type: 'puzzles.turn' })
+        onMove={({ board, move, step }) =>
+          onPuzzleMove({
+            board,
+            move,
+            roundId: round.id,
+            step,
+            type: 'puzzles.turn'
+          })
         }
         renderBoard={({ board, isOut, label, onMove }) => (
           <PipesBoard
@@ -124,11 +134,12 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
         {...rest}
         content={content}
         kit={SLIDING_TILES_KIT}
-        onMove={(board, move) =>
+        onMove={({ board, move, step }) =>
           onPuzzleMove({
             board,
             move,
             roundId: round.id,
+            step,
             type: 'puzzles.shift'
           })
         }
@@ -151,11 +162,12 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
         {...rest}
         content={content}
         kit={TILING_KIT}
-        onMove={(board, move) =>
+        onMove={({ board, move, step }) =>
           onPuzzleMove({
             board,
             move,
             roundId: round.id,
+            step,
             type: 'puzzles.place'
           })
         }
@@ -177,8 +189,14 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
       {...rest}
       content={content}
       kit={SLIDING_KIT}
-      onMove={(board, move) =>
-        onPuzzleMove({ board, move, roundId: round.id, type: 'puzzles.slide' })
+      onMove={({ board, move, step }) =>
+        onPuzzleMove({
+          board,
+          move,
+          roundId: round.id,
+          step,
+          type: 'puzzles.slide'
+        })
       }
       renderBoard={({ board, isOut, label, onMove }) => (
         <SlidingBoard
@@ -195,11 +213,16 @@ export const PuzzlesSeat: React.FC<PuzzlesSeatProps> = ({
 
 type SeatPlayProps<TBoard, TMove> = Omit<PuzzlesSeatProps, 'onPuzzleMove'> & {
   content: Pick<PuzzlesRoundContent, 'puzzle' | 'seats'> & {
-    you: { board: TBoard | null; cleared: number } | null
+    you: {
+      board: TBoard | null
+      cleared: number
+      refused: number
+      steps: number
+    } | null
   }
   kit: PuzzleKit<TBoard, TMove>
-  /** Sends one move made on board `board`; `false` when it was never written. */
-  onMove: (board: number, move: TMove) => boolean
+  /** Sends one move made on board `board`, the server's `step`th; `false` when it was never written. */
+  onMove: (sent: { board: number; move: TMove; step: number }) => boolean
   renderBoard: (props: {
     board: TBoard
     isOut: boolean
@@ -234,13 +257,21 @@ const SeatPlay = <TBoard, TMove>({
   if (
     served !== null &&
     justCleared === null &&
-    (!isPlayOfServed || takesServedBack({ boards: play.boards, kit, served }))
+    (!isPlayOfServed ||
+      takesServedBack({
+        boards: play.boards,
+        kit,
+        refused: { seen: play.refused, served: you?.refused ?? 0 },
+        served
+      }))
   ) {
     setPlay({
       board: servedIndex,
       boards: [served],
       moves: [],
-      roundId: round.id
+      refused: you?.refused ?? 0,
+      roundId: round.id,
+      sent: you?.steps ?? 0
     })
   }
 
@@ -290,14 +321,18 @@ const SeatPlay = <TBoard, TMove>({
 
       const next = kit.moved({ board: last, move: each })
 
-      if (next === null || !onMove(shown.board, each)) {
+      if (
+        next === null ||
+        !onMove({ board: shown.board, move: each, step: moved.sent })
+      ) {
         break
       }
 
       moved = {
         ...moved,
         boards: [...moved.boards, next],
-        moves: [...moved.moves, each]
+        moves: [...moved.moves, each],
+        sent: moved.sent + 1
       }
     }
 
@@ -327,11 +362,17 @@ const SeatPlay = <TBoard, TMove>({
       return
     }
 
+    let sent = shown.sent
+
     for (const undo of kit.undoing({ moves: shown.moves, start })) {
-      onMove(shown.board, undo)
+      if (!onMove({ board: shown.board, move: undo, step: sent })) {
+        break
+      }
+
+      sent += 1
     }
 
-    setPlay({ ...shown, boards: [start], moves: [] })
+    setPlay({ ...shown, boards: [start], moves: [], sent })
   }
 
   return (

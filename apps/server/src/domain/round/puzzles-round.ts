@@ -206,7 +206,8 @@ export const registerPuzzleMove = ({
   play,
   playerId,
   room,
-  roundId
+  roundId,
+  step
 }: {
   board: number
   /** How far into the round the move landed, on the round's own clock. */
@@ -216,6 +217,8 @@ export const registerPuzzleMove = ({
   playerId: PlayerId
   room: Room
   roundId: RoundId
+  /** How many moves the seat believes the server took on this board before this one. */
+  step: number
 }): Result<{ cleared: boolean }, PuzzleSlideRejection> => {
   const round = room.round
 
@@ -245,7 +248,8 @@ export const registerPuzzleMove = ({
     content: round.content,
     elapsedMs,
     play,
-    playerId
+    playerId,
+    step
   })
 
   if (cleared === null) {
@@ -268,6 +272,7 @@ const appliedOfItsPuzzle = ({
   elapsedMs: number
   play: PuzzleMove
   playerId: PlayerId
+  step: number
 }): boolean | null => {
   if (content.puzzle === 'pipes' && play.puzzle === 'pipes') {
     return applied({ ...rest, content, move: play.move, rules: PIPES_RULES })
@@ -305,7 +310,8 @@ const applied = <TBoard, TMove>({
   elapsedMs,
   move,
   playerId,
-  rules
+  rules,
+  step
 }: {
   board: number
   content: AnyPuzzlesRound<TBoard, TMove>
@@ -313,15 +319,19 @@ const applied = <TBoard, TMove>({
   move: TMove
   playerId: PlayerId
   rules: PuzzleRules<TBoard, TMove>
+  step: number
 }): boolean | null => {
   const race = raceOf(content, playerId)
   const inHand = boardInHand(content, race)
+  const steps = race.steps ?? 0
   const next =
-    race.cleared === board && inHand !== null
+    race.cleared === board && inHand !== null && step === steps
       ? rules.moved({ board: inHand, move })
       : null
 
   if (next === null) {
+    content.seats.set(playerId, { ...race, refused: (race.refused ?? 0) + 1 })
+
     return null
   }
 
@@ -331,11 +341,13 @@ const applied = <TBoard, TMove>({
     playerId,
     cleared
       ? {
+          ...race,
           board: null,
           cleared: race.cleared + 1,
-          lastClearedAfterMs: elapsedMs
+          lastClearedAfterMs: elapsedMs,
+          steps: 0
         }
-      : { ...race, board: next }
+      : { ...race, board: next, steps: steps + 1 }
   )
 
   return cleared
@@ -571,7 +583,9 @@ const viewOf = <TBoard, TMove>({
         ? null
         : {
             board: boardInHand(content, yourRace),
-            cleared: yourRace.cleared
+            cleared: yourRace.cleared,
+            refused: yourRace.refused ?? 0,
+            steps: yourRace.steps ?? 0
           }
   }
 }

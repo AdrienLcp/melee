@@ -103,7 +103,7 @@ describe('puzzle kits', () => {
     expect(back).toEqual(start)
   })
 
-  it('[puzzles] keeps the board in hand ahead of the server, and drops a solve the server never counted', () => {
+  it('[puzzles] keeps the board in hand ahead of the server, and drops it on a refusal or a solve the server never counted', () => {
     const served: SlidingBoard = {
       blocks: [{ axis: 'row', column: 2, length: 2, row: 2 }]
     }
@@ -114,11 +114,22 @@ describe('puzzle kits', () => {
       blocks: [{ axis: 'row', column: 4, length: 2, row: 2 }]
     }
     const kit = SLIDING_KIT
+    const refused = { seen: 1, served: 1 }
 
-    expect(takesServedBack({ boards: [served, slid], kit, served })).toBe(false)
-    expect(takesServedBack({ boards: [slid], kit, served })).toBe(true)
     expect(
-      takesServedBack({ boards: [served, slid, solved], kit, served })
+      takesServedBack({ boards: [served, slid], kit, refused, served })
+    ).toBe(false)
+    expect(takesServedBack({ boards: [slid], kit, refused, served })).toBe(true)
+    expect(
+      takesServedBack({ boards: [served, slid, solved], kit, refused, served })
+    ).toBe(true)
+    expect(
+      takesServedBack({
+        boards: [served, slid],
+        kit,
+        refused: { seen: 1, served: 2 },
+        served
+      })
     ).toBe(true)
   })
 })

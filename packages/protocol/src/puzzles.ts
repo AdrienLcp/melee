@@ -66,6 +66,14 @@ export const puzzleBoardIndexSchema = z
   .min(0)
   .max(PUZZLE_BOARD_COUNT - 1)
 
+/**
+ * How many moves the server took on a seat's board in hand. A move names the
+ * count it was made after, and one that does not match is refused: a move lost
+ * on the way then refuses every move behind it, rather than the server playing
+ * them on a board the seat no longer holds.
+ */
+export const puzzleStepSchema = z.number().int().min(0)
+
 /** How many boards a seat has cleared, which is also the board it is on until it has cleared them all. */
 export const puzzleClearedSchema = z
   .number()
@@ -120,9 +128,17 @@ const puzzleRoundOf = <
      * the server took. `board` is `null` once all three are cleared, and while
      * the next one is still being dealt — the round opens on the easy board and
      * deals the two others behind its frame. `null` without a seat in the round.
+     * `steps` is how many moves it took on the board in hand, and `refused`
+     * how many of the seat's moves it refused this round: a count that moved
+     * says the seat's screen is no longer on the server's board.
      */
     you: z
-      .object({ board: board.nullable(), cleared: puzzleClearedSchema })
+      .object({
+        board: board.nullable(),
+        cleared: puzzleClearedSchema,
+        refused: z.number().int().min(0),
+        steps: puzzleStepSchema
+      })
       .nullable()
   })
 

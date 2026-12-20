@@ -28,7 +28,7 @@ import { wordGuessSchema } from './mystery-word'
 import { pairsCardIndexSchema } from './pairs-brawl'
 import { petitBacAnswerSchema, petitBacCategoryIndexSchema } from './petit-bac'
 import { pipesMoveSchema } from './pipes'
-import { puzzleBoardIndexSchema } from './puzzles'
+import { puzzleBoardIndexSchema, puzzleStepSchema } from './puzzles'
 import { MAX_PLAYERS_PER_ROOM, roomSettingsSchema, stakeSchema } from './room'
 import { sizeRatioSchema } from './scale'
 import {
@@ -516,6 +516,7 @@ export const slidePuzzleMessageSchema = z.object({
   board: puzzleBoardIndexSchema,
   move: slidingMoveSchema,
   roundId: roundIdSchema,
+  step: puzzleStepSchema,
   type: z.literal('puzzles.slide')
 })
 
@@ -528,6 +529,7 @@ export const turnPuzzleMessageSchema = z.object({
   board: puzzleBoardIndexSchema,
   move: pipesMoveSchema,
   roundId: roundIdSchema,
+  step: puzzleStepSchema,
   type: z.literal('puzzles.turn')
 })
 
@@ -540,6 +542,7 @@ export const placePuzzleMessageSchema = z.object({
   board: puzzleBoardIndexSchema,
   move: tilingMoveSchema,
   roundId: roundIdSchema,
+  step: puzzleStepSchema,
   type: z.literal('puzzles.place')
 })
 
@@ -552,6 +555,7 @@ export const shiftPuzzleMessageSchema = z.object({
   board: puzzleBoardIndexSchema,
   move: slidingTilesMoveSchema,
   roundId: roundIdSchema,
+  step: puzzleStepSchema,
   type: z.literal('puzzles.shift')
 })
 
