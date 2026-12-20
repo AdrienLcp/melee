@@ -12,9 +12,8 @@ The photos are git-excluded in the main checkout:
 `C:/git/melee/.handoff/table-2026-12-20/` — `2.jpg` to `6.jpg` the wall and
 the console, `7.jpg` to `9.jpg` a phone (`1.jpg` is unrelated).
 
-| #   | File                         | Subject                                                   | Ends on |
-| --- | ---------------------------- | --------------------------------------------------------- | ------- |
-| 3   | `03-neo-brutalist-polish.md` | Shadows on small pieces, buzzer hints, Atlas, tiles, Prêt | `main`  |
+| #   | File | Subject | Ends on |
+| --- | ---- | ------- | ------- |
 
 They touch disjoint files and may run side by side. **Nothing heavy runs
 locally — no `pnpm validate`, no e2e** (Adrien, 20/12: six sessions
