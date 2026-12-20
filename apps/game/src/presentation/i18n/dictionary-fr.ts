@@ -41,11 +41,18 @@ export const FR_DICTIONARY = defineDictionary({
     },
     detail: {
       close: 'Retour à la liste',
+      context: 'Contexte',
+      copyCommand: 'Copier la commande',
       delete: 'Supprimer',
       deleteFailed: 'La suppression n’est pas passée.',
-      context: 'Contexte',
       failed: 'Impossible de charger ce rapport.',
       frames: 'Derniers messages',
+      groups: {
+        device: 'Appareil',
+        other: 'Le reste',
+        versions: 'Versions',
+        where: 'Où'
+      },
       noFrames: 'Aucun message gardé',
       noStack: 'Aucune pile',
       received: 'Reçu',

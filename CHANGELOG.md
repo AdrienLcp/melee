@@ -8,6 +8,14 @@ one part.
 
 ### Features
 
+- `[Game]` **`/admin`'s reports read as two panes.** On a wide screen the
+  list and the opened report each scroll in a pane of their own and the page
+  holds still, where a panel scrolling inside a scrolling page left two bars.
+  The report opens on what broke or what the person wrote, its context in
+  groups (where, device, builds, the rest); J and K step through the queue,
+  Delete erases the one opened and opens the next, Escape closes it, and the
+  command that reads it in a terminal is one press away. The rail's count
+  falls with each report erased.
 - `[Server]` `[Game]` **A report is deleted from `/admin`.** The opened
   report carries a _Delete_ press beside _Back to the list_, through
   `DELETE /api/admin/reports/:id` behind the admin key; its row folds out of

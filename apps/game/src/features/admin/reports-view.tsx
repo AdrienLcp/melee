@@ -1,5 +1,5 @@
 import type React from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ToggleButton } from 'react-aria-components'
 
 import type {
@@ -68,18 +68,30 @@ const asKind = (value: string | undefined) =>
 const asBrowser = (value: string | undefined) =>
   reportBrowsers.find((browser) => browser === value)
 
+/** A key pressed while typing belongs to the field, never to the list. */
+const isTyping = (target: EventTarget | null): boolean =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable ||
+    ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName))
+
 const queryOf = ({ since, ...filters }: Filters, now: number) => ({
   ...filters,
   from: now - WINDOW_MS[since]
 })
 
-/** The reports kept, newest first, narrowed by its filters, one opened beside the list. */
+/**
+ * The reports kept, newest first, narrowed by its filters, one opened beside
+ * the list. A queue to empty: J and K step through it, Delete erases the one
+ * opened and opens the next, Escape closes it.
+ */
 export const ReportsView: React.FC<{
   /** The key the server accepted. */
   adminKey: string
+  /** A report erased on the server, for the rail's count. */
+  onDeleted: (id: number) => void
   /** Called once the server stops accepting it. */
   onRefused: () => void
-}> = ({ adminKey, onRefused }) => {
+}> = ({ adminKey, onDeleted, onRefused }) => {
   const translate = useTranslate()
   const [filters, setFilters] = useState<Filters>({ since: 'week' })
   const [listed, setListed] = useState<Listed | null>(null)
@@ -87,6 +99,7 @@ export const ReportsView: React.FC<{
   const [openedId, setOpenedId] = useState<number | null>(null)
   const [listedAt, setListedAt] = useState(0)
   const olderRequest = useRef<AbortController | null>(null)
+  const rowList = useRef<HTMLUListElement>(null)
   const opened = useLeavingValue(openedId)
 
   useEffect(() => {
@@ -149,6 +162,57 @@ export const ReportsView: React.FC<{
       })
     }
   }
+
+  const listedIds = listed?.reports.map((report) => report.id) ?? []
+
+  const step = (by: 1 | -1) => {
+    const at = openedId === null ? -1 : listedIds.indexOf(openedId)
+    const next = listedIds[openedId === null ? 0 : at + by]
+
+    if (next !== undefined) setOpenedId(next)
+  }
+
+  const letGo = (deletedId: number) => {
+    const at = listedIds.indexOf(deletedId)
+
+    setOpenedId(listedIds[at + 1] ?? listedIds[at - 1] ?? null)
+    setListed(
+      (current) =>
+        current && {
+          ...current,
+          reports: current.reports.filter((report) => report.id !== deletedId)
+        }
+    )
+    onDeleted(deletedId)
+  }
+
+  const onKey = useEffectEvent((event: KeyboardEvent) => {
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      isTyping(event.target)
+    )
+      return
+
+    if (event.key === 'j') step(1)
+    else if (event.key === 'k') step(-1)
+    else if (event.key === 'Escape' && openedId !== null) setOpenedId(null)
+  })
+
+  useEffect(() => {
+    rowList.current
+      ?.querySelector('[data-selected]')
+      ?.scrollIntoView({ block: 'nearest' })
+  }, [openedId])
+
+  useEffect(() => {
+    addEventListener('keydown', onKey)
+
+    return () => {
+      removeEventListener('keydown', onKey)
+    }
+  }, [])
 
   const drawn = useLeavingRows({
     exitAnimation: 'row-closes',
@@ -235,7 +299,7 @@ export const ReportsView: React.FC<{
                 />
               </div>
             </div>
-            <ul className='admin-rows'>
+            <ul className='admin-rows' ref={rowList}>
               {drawn.rows.map((report) => {
                 const ago = timeAgo({
                   at: report.receivedAt,
@@ -304,18 +368,7 @@ export const ReportsView: React.FC<{
           onClose={() => {
             setOpenedId(null)
           }}
-          onDeleted={(deletedId) => {
-            setOpenedId(null)
-            setListed(
-              (current) =>
-                current && {
-                  ...current,
-                  reports: current.reports.filter(
-                    (report) => report.id !== deletedId
-                  )
-                }
-            )
-          }}
+          onDeleted={letGo}
         />
       )}
     </div>

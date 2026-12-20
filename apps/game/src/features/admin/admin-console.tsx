@@ -71,7 +71,7 @@ export const AdminConsole: React.FC<{
   const [withOwn, setWithOwn] = useState(false)
   const stats = useAdminStats({ adminKey, onRefused, period, withOwn })
   const tables = useAdminTables({ adminKey, onRefused, period, withOwn })
-  const recent = useRecentReports({ adminKey })
+  const { forget: forgetReport, recent } = useRecentReports({ adminKey })
   const open = (next: Opened | null) => {
     replaceScreen(() => {
       flushSync(() => {
@@ -303,7 +303,11 @@ export const AdminConsole: React.FC<{
             )}
           </TabPanel>
           <TabPanel className='admin-panel' id='reports'>
-            <ReportsView adminKey={adminKey} onRefused={onRefused} />
+            <ReportsView
+              adminKey={adminKey}
+              onDeleted={forgetReport}
+              onRefused={onRefused}
+            />
           </TabPanel>
         </TabPanels>
       </div>

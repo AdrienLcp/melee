@@ -46,11 +46,18 @@ export const EN_DICTIONARY = defineDictionary({
     },
     detail: {
       close: 'Back to the list',
+      context: 'Context',
+      copyCommand: 'Copy the command',
       delete: 'Delete',
       deleteFailed: 'The report was not deleted.',
-      context: 'Context',
       failed: 'This report could not be loaded.',
       frames: 'Last frames',
+      groups: {
+        device: 'Device',
+        other: 'The rest',
+        versions: 'Builds',
+        where: 'Where'
+      },
       noFrames: 'No frame kept',
       noStack: 'No stack',
       received: 'Received',

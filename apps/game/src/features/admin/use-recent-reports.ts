@@ -10,12 +10,19 @@ import { nowMs } from '@/infrastructure/clock'
 
 import { DAY_MS } from './use-admin-stats'
 
-/** The reports of the last day, which the rail counts and the search reads; `null` until they land. */
+/**
+ * The reports of the last day, which the rail counts and the search reads;
+ * `null` until they land. `forget` drops one erased from the reports view, so
+ * the count falls with it.
+ */
 export const useRecentReports = ({
   adminKey
 }: {
   adminKey: string
-}): AdminReportsResponse | null => {
+}): {
+  forget: (id: number) => void
+  recent: AdminReportsResponse | null
+} => {
   const [recent, setRecent] = useState<AdminReportsResponse | null>(null)
 
   useEffect(() => {
@@ -36,5 +43,15 @@ export const useRecentReports = ({
     }
   }, [adminKey])
 
-  return recent
+  const forget = (id: number) => {
+    setRecent(
+      (current) =>
+        current && {
+          ...current,
+          reports: current.reports.filter((report) => report.id !== id)
+        }
+    )
+  }
+
+  return { forget, recent }
 }

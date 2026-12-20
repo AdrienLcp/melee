@@ -39,11 +39,18 @@ const PORTUGUESE = defineDictionary({
     },
     detail: {
       close: 'Voltar à lista',
+      context: 'Contexto',
+      copyCommand: 'Copiar o comando',
       delete: 'Apagar',
       deleteFailed: 'O relatório não foi apagado.',
-      context: 'Contexto',
       failed: 'Não foi possível carregar este relatório.',
       frames: 'Últimas mensagens',
+      groups: {
+        device: 'Aparelho',
+        other: 'O resto',
+        versions: 'Versões',
+        where: 'Onde'
+      },
       noFrames: 'Nenhuma mensagem guardada',
       noStack: 'Sem pilha',
       received: 'Recebida',

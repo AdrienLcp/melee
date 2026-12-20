@@ -161,6 +161,24 @@
         &[data-hovered]
           translate: 0 -0.125rem
 
+    // On the reports, the console is held to the screen's height so its two
+    // panes scroll and the page does not.
+    @media (min-width: 60rem)
+      .admin-console:has(.reports-view)
+        block-size: 100dvh
+
+        .admin-body
+          min-block-size: 0
+
+        .admin-panels
+          flex: 1
+          grid-template-rows: minmax(0, 1fr)
+          min-block-size: 0
+          padding-block-end: 0
+
+        .admin-panel
+          min-block-size: 0
+
     .reports-view
       display: grid
       gap: var(--space-l)
@@ -200,17 +218,35 @@
           .report-list
             animation: page-enter var(--transition-base, 0s) var(--ease-out) backwards
             grid-area: list
-            overflow: visible
+            overflow: hidden auto
             pointer-events: auto
             position: static
             transition: none
             visibility: visible
 
+        // Two panes the height of the screen, each with its own scroll, and
+        // the page under them holding still: a panel scrolling inside a page
+        // that scrolls too left the wheel guessing which one it pushed.
+        grid-template-rows: auto minmax(0, 1fr)
+        min-block-size: 0
+        flex: 1
+
+        .report-list,
         .report-detail
-          max-block-size: calc(100dvh - 2 * var(--space-m))
-          overflow-y: auto
-          position: sticky
-          top: var(--space-m)
+          align-self: stretch
+          overflow: hidden auto
+          overscroll-behavior: contain
+
+        // Room for the cards' shadow and the opened row's ring, which the
+        // pane's clip would otherwise shave off.
+        .report-list
+          align-items: stretch
+          padding: var(--space-2xs) var(--space-s) var(--space-l) var(--space-2xs)
+
+        .report-detail
+          border-end-end-radius: 0
+          border-end-start-radius: 0
+          padding-block-end: var(--space-xl)
 
     .report-filters
       align-items: end
@@ -258,9 +294,13 @@
         @include fold.opens-in-column(var(--space-s))
 
       .detail-actions
+        align-items: center
         display: flex
+        flex-wrap: wrap
         gap: var(--space-s)
-        justify-content: space-between
+
+        > :first-child
+          margin-inline-end: auto
 
       .detail-body
         animation: page-enter var(--transition-base, 0s) var(--ease-out) backwards
@@ -279,10 +319,29 @@
 
         padding-block-start: var(--space-s)
 
+    // What broke, or what the person wrote: the line the report is read for.
     .detail-message
-      @include typography.body
+      @include typography.strong
 
+      background: color-mix(in oklch, var(--primary) 18%, transparent)
+      border-radius: var(--radius-s)
       overflow-wrap: anywhere
+      padding: var(--space-xs) var(--space-s)
+
+    .detail-head
+      display: grid
+      gap: var(--space-2xs)
+
+    .detail-group h3
+      padding-block: 0 var(--space-2xs)
+
+    .detail-groups
+      display: grid
+      gap: var(--space-s) var(--space-l)
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr))
+
+      .detail-group:last-child:nth-child(odd)
+        grid-column: 1 / -1
 
     .detail-fields
       display: grid
@@ -322,13 +381,19 @@
       [data-direction='in'] svg
         rotate: 180deg
 
+      // Sent frames stand in from the received ones, so the exchange reads as one.
+      [data-direction='out']
+        padding-inline-start: var(--space-m)
+
+      [data-last]
+        @include typography.strong
+
     .detail-stack
       @include typography.code
 
       background: var(--field)
       border-radius: var(--radius-s)
-      max-height: 20rem
-      overflow: auto
+      overflow-x: auto
       padding: var(--space-s)
       white-space: pre-wrap
       word-break: break-word

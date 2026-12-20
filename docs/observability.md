@@ -243,8 +243,11 @@ is not enabled on the account, so the bearer key stands in.
   minutes (`LIVE_ROOM_TOUCH_MS`), through `waitUntil` so no frame waits on it.
 - **Reports** lists the reports kept, newest first, filtered by kind,
   browser, game, build, table code and window; a row opens beside the list on
-  a wide screen, in its place on a narrow one, with every context field, the
-  frame trail and the stack, and a _Delete_ press that erases it
+  a wide screen — two panes the screen's height, each scrolling on its own —
+  and in its place on a narrow one, with the error or note first, every
+  context field by group, the frame trail and the stack. J and K step through
+  the list, Escape closes the report, and a _Delete_ press (or the key) erases
+  it and opens the next
   (`DELETE /api/admin/reports/:id`, the same key) — the way a fixed report
   leaves the queue without `pnpm reports delete`.
 
