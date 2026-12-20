@@ -94,9 +94,10 @@ its stake's share — `STAKE_SHARES`, one constant in
   bands above do not overlap, so racing inside one inverts nothing.
 - **`isPerfect` is a right cash answer alone**: the board's top step is not
   for a pick between two.
-- A blind test cash line holding one half is `POINTS_PER_HALF`, 40 earned,
-  so 36 with the clock on and never a speed bonus — a right duo's pay, and
-  less than a right square's, which is the bet.
+- A blind test cash line holding one half is paid as a right square, 54 to
+  60 with the clock on (`stakePaidAs`). It was first 36, a duo's pay, until a
+  table pointed out that the artist alone often wins the square by crossing
+  out the other three: the same knowledge paid less for daring cash.
 - **The catalogue's ruling stands and needs a paragraph**
   ([`game-catalogue.md`](../game-catalogue.md), _Every round pays the same
   hundred_): typing stopped paying three picks because a room played one

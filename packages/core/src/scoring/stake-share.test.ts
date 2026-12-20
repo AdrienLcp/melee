@@ -8,7 +8,7 @@ import {
 } from '@melee/protocol/scoring'
 
 import { clockedPay } from './speed-bonus'
-import { isPerfectStake, stakedPay } from './stake-share'
+import { isPerfectStake, stakedPay, stakePaidAs } from './stake-share'
 
 const THIRTY_SECONDS = 30_000
 
@@ -50,10 +50,22 @@ describe('stakedPay', () => {
     expect(offTheClock('cash')).toBe(100 * POINT)
   })
 
-  it('[stakes] pays a cash line holding one half what a right duo pays at the bell, and no speed', () => {
-    expect(paid({ earned: POINTS_PER_HALF, elapsedMs: 0, stake: 'cash' })).toBe(
-      36 * POINT
-    )
+  it('[stakes] pays a cash line holding one half what a right square pays, speed included', () => {
+    const oneHalf = stakePaidAs({
+      earned: POINTS_PER_HALF,
+      stake: 'cash',
+      verdict: { artistCorrect: true, kind: 'halves', titleCorrect: false }
+    })
+
+    expect(paid({ ...oneHalf, elapsedMs: 0 })).toBe(60 * POINT)
+    expect(paid({ ...oneHalf, elapsedMs: THIRTY_SECONDS })).toBe(54 * POINT)
+    expect(
+      stakePaidAs({
+        earned: MOST_A_ROUND_PAYS,
+        stake: 'cash',
+        verdict: { artistCorrect: true, kind: 'halves', titleCorrect: true }
+      })
+    ).toEqual({ earned: MOST_A_ROUND_PAYS, stake: 'cash' })
   })
 
   it('[stakes] keeps every band apart, so the slowest of one beats the quickest below it', () => {

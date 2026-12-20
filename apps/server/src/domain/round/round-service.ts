@@ -62,7 +62,11 @@ import {
 } from '@melee/core/round/round-roster'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { clockedPay } from '@melee/core/scoring/speed-bonus'
-import { isPerfectStake, stakedPay } from '@melee/core/scoring/stake-share'
+import {
+  isPerfectStake,
+  stakedPay,
+  stakePaidAs
+} from '@melee/core/scoring/stake-share'
 import {
   isFinal,
   isMiss,
@@ -1485,6 +1489,10 @@ export const settleSimultaneousRound = ({
       round.mode.kind === 'staked'
         ? (round.stakes.get(attempts.playerId) ?? null)
         : null
+    const paidAs =
+      stake === null
+        ? { earned, stake }
+        : stakePaidAs({ earned, stake, verdict: attempts.verdict })
 
     // An unsent answer did not answer: it ran out, and the clock pays none.
     const clocked =
@@ -1492,14 +1500,16 @@ export const settleSimultaneousRound = ({
       isPaidForSpeed(attempts.verdict) &&
       roundDurationMs !== null
         ? clockedPay({
-            earned,
+            earned: paidAs.earned,
             elapsedMs: attempts.isUnsent ? null : attempts.scoredAfterMs,
             roundDurationMs
           })
-        : { points: earned, speedBonus: 0 }
+        : { points: paidAs.earned, speedBonus: 0 }
     // Cut to the stake after the clock, so a right square still races.
     const { points, speedBonus } =
-      stake === null ? clocked : stakedPay({ clocked, stake })
+      paidAs.stake === null
+        ? clocked
+        : stakedPay({ clocked, stake: paidAs.stake })
 
     const participant = room.players.get(attempts.playerId)
 

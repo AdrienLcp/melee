@@ -307,6 +307,9 @@ one part.
 
 ### Fixes
 
+- `[Shared]` A blind test answered cash with only the title or only the
+  artist is paid as a right square, 54 to 60, instead of 36: the same half is
+  often enough to win the square by elimination.
 - `[Shared]` A typed quiz answer naming a person family name first —
   _Goldman Jean-Jacques_ — counts like the name in its usual order.
 - `[Game]` A screen that wakes long after its table emptied and closed no

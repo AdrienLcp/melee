@@ -8,7 +8,7 @@ import {
   type RoomSettings,
   type Stake
 } from '@melee/protocol/room'
-import { POINT, POINTS_PER_HALF } from '@melee/protocol/scoring'
+import { POINT } from '@melee/protocol/scoring'
 import type { PlayerServerMessage } from '@melee/protocol/server-message'
 
 import { startRoomHarness } from './node-room-harness'
@@ -312,9 +312,10 @@ describe('a staked round', () => {
       ({ playerId }) => playerId === playerView(zoe)?.youId
     )
 
-    // A half is never perfect, so it keeps nine tenths and never races.
-    expect(award?.points).toBe(POINTS_PER_HALF * 0.9)
-    expect(award?.speedBonus).toBe(0)
+    // A half dared in cash is paid as a right square, and races like one.
+    expect(award?.points).toBeGreaterThanOrEqual(54 * POINT)
+    expect(award?.points).toBeLessThanOrEqual(60 * POINT)
+    expect(award?.isPerfect).toBe(false)
   })
 
   it('[staked] refuses a second stake, and an answer the stake does not allow', async () => {
