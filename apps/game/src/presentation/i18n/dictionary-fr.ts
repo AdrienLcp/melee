@@ -3212,7 +3212,7 @@ export const FR_DICTIONARY = defineDictionary({
         name: 'Culture générale'
       },
       grandMix: {
-        caption: 'Un peu de tout, sans juge, en vingt manches.',
+        caption: 'Un peu de tout, sans juge : le premier à la case 100 gagne.',
         name: 'Mêlée générale'
       },
       international: {

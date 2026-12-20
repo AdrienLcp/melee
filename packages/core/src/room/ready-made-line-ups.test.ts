@@ -252,8 +252,19 @@ describe.each(LOCALES)('the grand mix in %s', (locale) => {
     )
   })
 
-  it('[ready-made] ends the evening at twenty rounds, its order left to the dealer', () => {
-    expect(grandMix.roundCount).toBe(20)
+  it('[ready-made] ends the evening at the end of a hundred cases, its order left to the dealer', () => {
+    const settings = withReadyMadeRoom({
+      lineUp: grandMix,
+      settings: DEFAULT_ROOM_SETTINGS
+    })
+
+    expect(grandMix.roundCount).toBeNull()
+    expect(settings.board).toEqual({
+      catchUp: false,
+      kind: 'track',
+      length: 100,
+      strategy: 'onePointOneCase'
+    })
     expect(grandMix.runningOrder).toEqual([])
     expect(grandMix.lineUp.length).toBeLessThanOrEqual(LINE_UP_MAX_ENTRIES)
   })

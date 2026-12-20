@@ -1,5 +1,5 @@
 import type { AtlasCityPlaces } from '@melee/protocol/atlas'
-import { DEFAULT_TRACK_SETTINGS } from '@melee/protocol/board'
+import { DEFAULT_TRACK_SETTINGS, MAX_BOARD_LENGTH } from '@melee/protocol/board'
 import type { CountryCode } from '@melee/protocol/country-code'
 import type { Difficulty } from '@melee/protocol/difficulty'
 import { fiveCluesSubjects } from '@melee/protocol/five-clues'
@@ -352,6 +352,15 @@ const LEFT_OUT_OF_THE_BEST_OF = new Set<ShelvedGame>([
 ])
 
 /**
+ * The longest track, to the finish: an evening for two on it lasted
+ * about three quarters of an hour (20/12/2026), the evening the grand mix is.
+ */
+const GRAND_MIX_TRACK = {
+  ...DEFAULT_TRACK_SETTINGS,
+  length: MAX_BOARD_LENGTH
+} as const satisfies ReadyMadeRoom['board']
+
+/**
  * The grand mix short of the games that need showing, in an order dealt as the
  * grand mix's is — each game as far from its last round as the entries allow —
  * and the evening ended by the first pawn home rather than a round count.
@@ -511,10 +520,10 @@ const familyFor = (locale: Locale): SavedEntry[] => {
  * variant — a blind test on one source, a quiz on one subject — is spelled out.
  * Every game is answered the way it opens (`rememberedOnReadyMade`).
  * *First game* leaves out most likely: it falls flat with two players.
- * *Free-for-all* is a bit of every game nobody has to judge, *Best-of* the
- * same short of the games that need showing, and *Without
- * borders* the same with nothing from one country — twenty rounds each, like
- * the others: an evening with no last round was one nobody saw ending.
+ * *Free-for-all* is a bit of every game nobody has to judge, played to the
+ * end of the longest track, *Best-of* the same short of the games that need
+ * showing on a track of forty, and *Without borders* the grand mix with
+ * nothing from one country, in twenty rounds like the others.
  */
 export const readyMadeLineUpsFor = (
   locale: Locale
@@ -525,7 +534,8 @@ export const readyMadeLineUpsFor = (
     lineUp: grandMixFor(locale),
     lineUpDeals: [],
     modes: { quiz: DEFAULT_MODE_SETTINGS.staked },
-    roundCount: 20,
+    room: { board: GRAND_MIX_TRACK },
+    roundCount: null,
     runningOrder: []
   },
   {

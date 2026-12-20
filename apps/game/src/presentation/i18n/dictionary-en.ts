@@ -3344,7 +3344,7 @@ export const EN_DICTIONARY = defineDictionary({
         name: 'General knowledge'
       },
       grandMix: {
-        caption: 'A bit of everything, no judge, twenty rounds.',
+        caption: 'A bit of everything, no judge: first to square 100 wins.',
         name: 'Free-for-all'
       },
       international: {
