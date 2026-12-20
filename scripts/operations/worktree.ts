@@ -180,7 +180,7 @@ const processesRunningFrom = (path: string) => {
   if (process.platform !== 'win32') return []
   const pattern = resolve(path).replaceAll("'", "''")
   const { stdout } = readCommand(
-    `powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine.Replace('/', '\\').ToLower().Contains('${pattern.toLowerCase()}') -and $_.ProcessId -ne $PID } | ForEach-Object { $_.ProcessId }"`
+    `powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine.Replace('/', '\\').ToLower().Contains('${pattern.toLowerCase()}') -and -not $_.CommandLine.Contains('Get-CimInstance') } | ForEach-Object { $_.ProcessId }"`
   )
 
   return stdout.split(/\s+/).filter(Boolean)
