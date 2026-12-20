@@ -2,7 +2,7 @@
 @use '../styles/typography'
 
 // The most figures a plain case prints: a track is at most 100 cases long
-// (`MAX_BOARD_LENGTH`), and the 100th is the finish's flag.
+// (`MAX_BOARD_LENGTH`), and the 100th grows beside the finish's flag.
 $most-figures: 2
 $padding-inline: 0.3em
 
@@ -33,6 +33,11 @@ $padding-inline: 0.3em
 
     &[data-mark='start'], &[data-mark='finish']
       padding: 0.2em 0.2em 0.3em
+
+    &[data-mark='finish']
+      column-gap: 0.2em
+      grid-auto-flow: column
+      padding-inline: $padding-inline
 
     .number
       @include typography.numeric

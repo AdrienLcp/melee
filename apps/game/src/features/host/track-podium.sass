@@ -27,8 +27,10 @@
       &:not(:has(> [data-slot='3']))
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr)
 
+      // A lone step stands at a step's width, not as a band across the box.
       &:not(:has(> [data-slot='2']))
-        grid-template-columns: minmax(0, 1fr)
+        grid-template-columns: minmax(0, 18rem)
+        justify-content: center
 
         > [data-slot='1']
           grid-column: 1

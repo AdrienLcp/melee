@@ -41,7 +41,8 @@ type CaseMarkProps = {
 /**
  * The case a pawn stands on, drawn as the track draws it — a printed case with
  * its number in the middle, the start's house and the finish's flag at the
- * ends — so a list beside the names reads as squares, never as a score.
+ * ends — so a list beside the names reads as squares, never as a score. The
+ * finish keeps its number beside the flag: a winner reads where they stand.
  */
 export const CaseMark: React.FC<CaseMarkProps> = ({ at, length }) => {
   const translate = useTranslate()
@@ -52,7 +53,12 @@ export const CaseMark: React.FC<CaseMarkProps> = ({ at, length }) => {
       {mark === 'start' ? (
         <StartIcon className='glyph' />
       ) : mark === 'finish' ? (
-        <FinishIcon className='glyph' />
+        <>
+          <FinishIcon className='glyph' />
+          <span aria-hidden='true' className='number'>
+            {at}
+          </span>
+        </>
       ) : (
         <span aria-hidden='true' className='number'>
           {at}

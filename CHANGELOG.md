@@ -307,6 +307,17 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The wall's boards on a track.** The final board stands the
+  winner once: the race beside the winner's card lists the seats after it,
+  on cards as tall as they ask rather than cut under a scrollbar on the
+  console or spilling off the paper on the wall, and the winner's case reads
+  _100_ beside the finish's flag. One or two pawns on a case are drawn whole
+  at any size — a 100-case track on a television reporting 960×540 drew them
+  as a head alone — over the number's corner where the case is too small for
+  both. Single-line names and answers clip across only, so the foot of their
+  letters is no longer cut on the wall, and the round's first row keeps its
+  answer at the other rows' size instead of cutting it short.
+
 - `[Game]` **A brick solve the server never counted no longer locks the
   board**: once the cleared card is down, a seat still holding a solved board
   takes the server's back and plays on, and a move the socket could not send

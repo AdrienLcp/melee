@@ -39,6 +39,11 @@ type TrackPodiumProps = {
   marksReady?: boolean
   /** The track's pawns, in any order: the podium ranks them itself. */
   pawns: readonly TrackPawn[]
+  /**
+   * Pawns another card already stands, left out but still ranked: the final
+   * board's winners, so the next seat keeps its own place's step.
+   */
+  skippedIds?: readonly TrackPawn['id'][]
   /** The seated host's own pawn, in a keyline; `null` on a screen nobody sits at. */
   youId: PlayerId | null
 }
@@ -54,10 +59,13 @@ export const TrackPodium: React.FC<TrackPodiumProps> = ({
   length,
   marksReady,
   pawns,
+  skippedIds = [],
   youId
 }) => {
   const pawnName = useTrackPawnName()
-  const placed = placeTrackPawns(pawns)
+  const placed = placeTrackPawns(pawns).filter(
+    ({ pawn }) => !skippedIds.includes(pawn.id)
+  )
   const leaders = placed.slice(0, PODIUM_PLACES)
   const rest = placed.slice(PODIUM_PLACES).map(({ pawn }) => pawn)
 

@@ -117,7 +117,8 @@
 
       font-size: clamp(var(--text-m), min(44cqh, 52cqi), 4.25rem)
       max-inline-size: 100%
-      overflow: hidden
+      min-width: 0
+      overflow-x: clip
       text-overflow: ellipsis
       white-space: nowrap
 
@@ -139,7 +140,8 @@
 
       font-size: clamp(var(--text-3xs), min(13cqh, 11cqi), 1.125rem)
       max-inline-size: 100%
-      overflow: hidden
+      min-width: 0
+      overflow-x: clip
       text-overflow: ellipsis
       white-space: nowrap
 
@@ -279,7 +281,7 @@
         flex: 1 1 auto
         font-size: 1em
         min-width: 0
-        overflow: hidden
+        overflow-x: clip
         text-overflow: ellipsis
         white-space: nowrap
 
@@ -340,7 +342,8 @@
 
         font-size: calc(var(--token-size) * 0.5)
         max-inline-size: 100%
-        overflow: hidden
+        min-width: 0
+        overflow-x: clip
         text-overflow: ellipsis
         white-space: nowrap
 
@@ -462,7 +465,8 @@
 
         flex: none
         font-size: 1em
-        overflow: hidden
+        min-width: 0
+        overflow-x: clip
         text-overflow: ellipsis
         white-space: nowrap
 
@@ -493,7 +497,7 @@
 
         font-size: 1em
         min-width: 0
-        overflow: hidden
+        overflow-x: clip
         text-overflow: ellipsis
         white-space: nowrap
 

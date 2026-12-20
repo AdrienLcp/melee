@@ -49,6 +49,12 @@
         &:first-child
           font-size: clamp(var(--text-m), calc(var(--stage-unit) * 4.2), 2.5rem)
 
+          // The first seat's name is what grows, not what it said: its answer
+          // keeps the other rows' size, which the larger one cut short in a row
+          // as wide as theirs.
+          .words
+            font-size: calc(var(--text-em-s) * 0.7)
+
         // The seat's own row, pulled forward off the others.
         &.you
           box-shadow: calc(var(--edge) * 2) calc(var(--edge) * 2) 0 0 var(--chipboard)
@@ -80,7 +86,7 @@
 
         flex: 0 1 auto
         min-width: 0
-        overflow: hidden
+        overflow-x: clip
         text-overflow: ellipsis
         white-space: nowrap
 
@@ -92,7 +98,7 @@
         flex: 1 1 0
         font-size: var(--text-em-s)
         min-width: 0
-        overflow: hidden
+        overflow-x: clip
         text-align: end
         text-overflow: ellipsis
         white-space: nowrap

@@ -130,9 +130,14 @@ export const FinalBoard: React.FC<FinalBoardProps> = ({
   // ranks the rest under them; a track keeps its pawns on the track.
   const isSeatPodium = teams.length === 0 && board.kind === 'points'
   const scoreboard = buildScoreboard(players)
+  // On a track the winners' card stands first place, so the race lists the
+  // rest rather than saying the winner twice.
+  const isSeatTrack = teams.length === 0 && board.kind === 'track'
   const podiumSeats = isSeatPodium
     ? scoreboard.filter(standsOnPodium).length
-    : 0
+    : isSeatTrack
+      ? winners.length
+      : 0
   const unnamedKinds = new Set([
     ...unnamedOnPodium,
     ...(isSeatPodium && !isRankedBeside
@@ -203,7 +208,7 @@ export const FinalBoard: React.FC<FinalBoardProps> = ({
           board={board}
           isFinal
           players={players}
-          skipsPodium={isSeatPodium}
+          skipsPodium={isSeatPodium || isSeatTrack}
           teams={teams}
           titles={titles}
           youId={youId}

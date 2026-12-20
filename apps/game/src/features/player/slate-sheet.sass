@@ -435,7 +435,8 @@
         @include typography.numeric
 
         max-inline-size: var(--measure-slate-index)
-        overflow: hidden
+        min-width: 0
+        overflow-x: clip
         text-align: end
         text-overflow: ellipsis
         white-space: nowrap

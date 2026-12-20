@@ -15,7 +15,6 @@ the console, `7.jpg` to `9.jpg` a phone (`1.jpg` is unrelated).
 | #   | File                         | Subject                                                   | Ends on                    |
 | --- | ---------------------------- | --------------------------------------------------------- | -------------------------- |
 | 1   | `01-countdown-beeps.md`      | The 3-2-1 beeps, scheduled on the audio clock             | `main`                     |
-| 2   | `02-wall-boards.md`          | Final board, pawns on the track, clipped text on the wall | `main`                     |
 | 3   | `03-neo-brutalist-polish.md` | Shadows on small pieces, buzzer hints, Atlas, tiles, Prêt | `main`                     |
 | 4   | `04-lights-redesign.md`      | Lumières: mockups behind one index                        | Adrien's pick, then `main` |
 | 6   | `06-accessible-evenings.md`  | Ready-made evenings a new table understands               | Adrien's yes on the words  |

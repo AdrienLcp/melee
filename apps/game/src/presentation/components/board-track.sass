@@ -251,6 +251,13 @@ $huddle-step: 0.55
       inset-inline-end: 7cqi
       position: absolute
 
+      // One or two pawns never shrink past the size their body draws at
+      // (`.standing`'s query below), over the number's corner where the case
+      // is too small for both: held under the number, a 100-case track on a
+      // television drew them as a head alone.
+      &:not(:has(> .standing + .standing + .standing))
+        font-size: max(0.375rem, min(var(--wanted), var(--fits), max(var(--under-number), var(--beside-number), 0.8125rem)))
+
       &:is([data-mark='finish'] > *)
         --pawns-foot: 26cqb
 
