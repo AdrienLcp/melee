@@ -58,7 +58,7 @@ request.
 
 1. `git fetch origin && git rebase origin/main`. A conflict in `CHANGELOG.md`
    keeps both entries, the newest first.
-2. The checks `CLAUDE.md`, _Commands_, asks for before a push.
+2. The targeted tests of what changed — never `pnpm validate` or e2e locally (`CLAUDE.md`, _Commands_).
 3. `git push origin HEAD:main`. Refused because `main` moved: back to 1.
 
 **The pre-push hook** (`.githooks/pre-push`) runs `lint:ci`, `spell` and

@@ -17,11 +17,11 @@ the console, `7.jpg` to `9.jpg` a phone (`1.jpg` is unrelated).
 | 3   | `03-neo-brutalist-polish.md` | Shadows on small pieces, buzzer hints, Atlas, tiles, Prêt | `main`                     |
 | 4   | `04-lights-redesign.md`      | Lumières: mockups behind one index                        | Adrien's pick, then `main` |
 
-They touch disjoint files and may run side by side. Each one pushes on its
-own, checked by `pnpm validate` and the e2e specs it touches **in CI, never
-locally** (Adrien, 20/12: « Ne lance jamais les e2e en local, valide en CI et
-surveille la CI avant de merger »): push, then read the run (`gh run view`)
-and fix a red shard before calling the work done.
+They touch disjoint files and may run side by side. **Nothing heavy runs
+locally — no `pnpm validate`, no e2e** (Adrien, 20/12: six sessions
+validating at once bring his machine to its knees and none passes): run the
+targeted tests of what changed, push, then read the CI run (`gh run view`)
+and fix a red job before calling the work done.
 
 Every UI session follows the standing rules: `impeccable` first, every
 proposal behind one index page (a plain `<a href>` per mockup, served on

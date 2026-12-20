@@ -104,14 +104,16 @@ parallel, every push to `main` deploys **staging** once CI is green, production
 only when Adrien asks (`docs/operations/`, `pnpm ship`), `pnpm test`
 covers protocol, core and server, `pnpm test:core:watch` is the red-green loop,
 and `pnpm test:e2e` runs three Playwright journeys on ports of their own.
-**Before a push: `pnpm validate`** — lint, spell, build, typecheck, tests with
-coverage — and **no e2e on this machine**, not even the specs the change
-touches: they are checked in CI, whose run is read after the push. **`/speed` is the exception Adrien calls for a hotfix**: no
-validate, no e2e. **Markdown alone is pushed as it is**: lint and spell are all a
-document can break, and the pre-push hook runs both. The whole e2e suite is CI's (`.github/workflows/ci.yaml`, seven
-shards gating staging): **nobody waits for it**. Push and move on; the next
-session, or the next step, opens by reading that run (`gh run view`) and fixes
-a red shard before anything else. Ports are offset from 3000/5173 so this repo runs beside the
+**Nothing heavy runs on this machine before a push: no `pnpm validate`, no
+e2e**, not even the specs a change touches — several sessions run side by
+side, and their validates together starve the machine until none passes.
+Run the targeted tests of what changed (`vitest run <file>`, `tsc` on the
+package), push (the pre-push hook runs lint, spell and typecheck), then read
+the CI run (`gh run view`): it runs `validate` and the whole e2e suite
+(`.github/workflows/ci.yaml`, seven shards gating staging), and the work is
+done once it is green — a red job is fixed before anything else. **Markdown
+alone is pushed as it is**: lint and spell are all a document can break, and
+the hook runs both. Ports are offset from 3000/5173 so this repo runs beside the
 other dev servers on the machine.
 
 **Quality and the player's experience decide, never what a change costs.** A
