@@ -362,9 +362,7 @@ describe.each(LOCALES)('the best-of in %s', (locale) => {
 
     expect(new Set(bestOf.lineUp.map(gameOfEntry))).toEqual(
       new Set(
-        grandMix.lineUp
-          .map(gameOfEntry)
-          .filter((game) => !left.has(game))
+        grandMix.lineUp.map(gameOfEntry).filter((game) => !left.has(game))
       )
     )
     expect(bestOf.lineUp.some((entry) => left.has(gameOfEntry(entry)))).toBe(
@@ -376,7 +374,9 @@ describe.each(LOCALES)('the best-of in %s', (locale) => {
     const entries = bestOf.lineUp.filter((entry) => typeof entry !== 'string')
 
     expect(
-      entries.filter((entry) => 'difficulty' in entry && entry.difficulty !== 'easy')
+      entries.filter(
+        (entry) => 'difficulty' in entry && entry.difficulty !== 'easy'
+      )
     ).toEqual([])
     expect(
       entries.flatMap((entry) =>
@@ -392,7 +392,9 @@ describe.each(LOCALES)('the best-of in %s', (locale) => {
       )
     ).toEqual([3, 6])
     expect(
-      entries.flatMap((entry) => (entry.kind === 'swatch' ? [entry.showMs] : []))
+      entries.flatMap((entry) =>
+        entry.kind === 'swatch' ? [entry.showMs] : []
+      )
     ).toEqual([5_000, 8_000])
   })
 

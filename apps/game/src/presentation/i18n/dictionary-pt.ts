@@ -3549,7 +3549,8 @@ const PORTUGUESE = defineDictionary({
         name: 'Cultura geral'
       },
       grandMix: {
-        caption: 'Um pouco de tudo, sem juiz: ganha quem chegar primeiro à casa 100.',
+        caption:
+          'Um pouco de tudo, sem juiz: ganha quem chegar primeiro à casa 100.',
         name: 'Vale tudo'
       },
       international: {
