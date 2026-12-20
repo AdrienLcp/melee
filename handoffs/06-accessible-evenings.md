@@ -1,4 +1,4 @@
-<!-- cspell:words aimerais qu'on crée parties voire modifie existantes besoin nouveau public comprenne passe aie accessibles jeux simplistes genre exemple différents thème relou personne connait raggae Faire même filtrage autres pense mieux c'est faire surtout déjà présents sauf mêlée générale spécial doit TOUT contenir j'avoue manche bon limite chiants sais lance défaut demande c'est mis pense arrivée plateau serait sûr discuter ensemble Mêlée Première partie famille Spéciale musique Culture Partie éclair Sans frontières -->
+<!-- cspell:words aimerais qu'on crée parties voire modifie existantes besoin nouveau public comprenne passe aie accessibles jeux simplistes genre exemple différents thème relou personne connait raggae Faire même filtrage autres pense mieux c'est faire surtout déjà présents sauf mêlée générale spécial doit TOUT contenir j'avoue manche bon limite chiants sais lance défaut demande c'est mis pense arrivée plateau serait sûr discuter ensemble Mêlée Première partie famille Spéciale musique Culture Partie éclair Sans frontières Chaka -->
 
 # 06 — Ready-made evenings a new table understands
 
