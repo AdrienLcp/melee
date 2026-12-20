@@ -49,6 +49,23 @@ export const answerInEveryLanguage = (
   }
 }
 
+const WORD_GAP = /\s+/u
+const DIGIT = /\p{N}/u
+
+/**
+ * _Goldman Jean-Jacques_ for _Jean-Jacques Goldman_: a room names a person family name
+ * first as often as not. Never an answer holding a number, where `1916 1915`
+ * would be a different answer.
+ */
+const lastWordFirst = (answer: string): string[] => {
+  const words = answer.trim().split(WORD_GAP)
+  const last = words.pop()
+
+  return last === undefined || words.length === 0 || DIGIT.test(answer)
+    ? []
+    : [[last, ...words].join(' ')]
+}
+
 /**
  * One claim, measured against the whole of what was typed rather than looked
  * for inside it — the one place this game deliberately parts company with the
@@ -84,8 +101,8 @@ export const gradeQuizGuess = ({
       : question.decoys
   const isAnswer = (candidate: string, given: string): boolean =>
     matchesAnswer({ distinctFrom: decoys, expected: candidate, given })
-  // A remainder a decoy also reads as is no longer the answer alone.
-  const remainders = said.filter(
+  // A remainder or a swapped name a decoy also reads as is no longer the answer alone.
+  const remainders = [...said, ...expected.flatMap(lastWordFirst)].filter(
     (remainder) => !decoys.some((decoy) => isAnswer(remainder, decoy))
   )
 

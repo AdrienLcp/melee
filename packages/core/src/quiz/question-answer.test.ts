@@ -180,6 +180,20 @@ describe('gradeQuizGuess', () => {
     expect(isRight('acueil', question)).toBe(false)
   })
 
+  it('[quiz] takes a name typed family name first', () => {
+    expect(isRight('Winslet Kate')).toBe(true)
+    expect(
+      isRight('Goldman Jean-Jacques', {
+        ...QUESTION,
+        answer: 'Jean-Jacques Goldman'
+      })
+    ).toBe(true)
+    expect(isRight('Blanchett Cate')).toBe(false)
+    expect(
+      isRight('1916 1915', { accepted: [], answer: '1915 1916', decoys: [] })
+    ).toBe(false)
+  })
+
   it('[quiz] refuses an empty line rather than reading it as a match', () => {
     expect(isRight('')).toBe(false)
     expect(isRight('   ')).toBe(false)

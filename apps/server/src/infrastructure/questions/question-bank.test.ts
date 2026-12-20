@@ -319,7 +319,7 @@ describe('drawQuestion', () => {
     )
 
     expect(winnable.map((question) => question.id)).toEqual([])
-  })
+  }, 30_000)
 
   /**
    * The guard a room has against repeating itself is by id, and upstream

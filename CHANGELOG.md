@@ -307,6 +307,8 @@ one part.
 
 ### Fixes
 
+- `[Shared]` A typed quiz answer naming a person family name first —
+  _Goldman Jean-Jacques_ — counts like the name in its usual order.
 - `[Game]` A screen that wakes long after its table emptied and closed no
   longer files an error report: past `ABANDONED_SEAT_MS` without a snapshot,
   `room_not_found` is the room ending, not a fault.
