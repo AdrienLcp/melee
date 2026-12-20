@@ -5,10 +5,7 @@ import type { PlayerId } from '@melee/protocol/identifiers'
 import type { LightsSeatCount } from '@melee/protocol/lights'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 
-import {
-  LIGHTS_PUBLISH_TICK_MS,
-  TRAP_FREEZE_MS
-} from '@melee/core/lights/counted-tap'
+import { TRAP_FREEZE_MS } from '@melee/core/lights/counted-tap'
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { lightsContent } from '@/helpers/round-content'
@@ -22,13 +19,9 @@ import {
   useLightsWindow
 } from '@/presentation/theme/use-lights-window'
 
-import './lights-race.sass'
+import { TallyMarks } from './tally-marks'
 
-/**
- * The fewest hits a full bar stands for: the first hit of the round would
- * otherwise fill every lane that has one.
- */
-const LEAST_BAR_SCALE = 10
+import './lights-race.sass'
 
 /** Past this many lanes the race takes two columns, lying down. */
 export const MOST_LANES_IN_ONE_COLUMN = 12
@@ -101,10 +94,10 @@ type LightsRaceProps = {
 }
 
 /**
- * The room's race: one lane a seat, its bar climbing a hit at a time. The
- * lanes keep seat order while the window runs — a bar jumping rows four times
- * a second cannot be followed — and each bar eases over the quarter second
- * between two counts. A trap hatches its seat's bar and lays its pawn down
+ * The room's race: one lane a seat, its count kept in tally marks a hit at a
+ * time, the bundle still open in coral. The lanes keep seat order while the
+ * window runs — a lane jumping rows four times a second cannot be followed. A
+ * trap hatches its seat's marks and lays its pawn down
  * for the second that seat's board is dark. A duel is its two lanes alone,
  * across the whole stage.
  */
@@ -136,10 +129,6 @@ export const LightsRace: React.FC<LightsRaceProps> = ({
       ? []
       : [{ count, player, seat }]
   })
-  const scale = Math.max(
-    LEAST_BAR_SCALE,
-    ...lanes.map((lane) => lane.count.hits)
-  )
 
   return (
     <section
@@ -154,10 +143,7 @@ export const LightsRace: React.FC<LightsRaceProps> = ({
       <ol
         className='lanes'
         data-two-columns={lanes.length > MOST_LANES_IN_ONE_COLUMN || undefined}
-        style={{
-          '--lanes': lanes.length,
-          '--tick-duration': `${LIGHTS_PUBLISH_TICK_MS}ms`
-        }}
+        style={{ '--lanes': lanes.length }}
       >
         {lanes.map(({ count, player, seat }) => (
           <li
@@ -165,17 +151,13 @@ export const LightsRace: React.FC<LightsRaceProps> = ({
             data-trapped={trapped.has(player.id) || undefined}
             data-you={player.id === youId || undefined}
             key={player.id}
-            style={{
-              '--hits': count.hits,
-              '--share': (count.hits / scale).toFixed(3)
-            }}
           >
             <span className='lane-pawn'>
               <Pawn seat={seat} />
             </span>
             <span className='name'>{player.nickname}</span>
             <span className='track'>
-              <i aria-hidden='true' className='bar' />
+              <TallyMarks hits={count.hits} isRacing />
               <b className='count'>{count.hits}</b>
               <CrossIcon aria-hidden='true' className='trap-mark' />
             </span>

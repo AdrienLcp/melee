@@ -125,6 +125,15 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Lumières is a noughts-and-crosses grid.** The board is a grid
+  printed in ink on plain felt, and the light is the one cut piece on it, a
+  coral token carrying the seat's count, so the eye never leaves the target
+  to read the score. The trap is the grid's red cross; a hit leaves a nought
+  drawn in one stroke where the light was; a trap hatches the grid's lines
+  and shakes it for its second. On a keyboard each square prints its key in
+  its corner. The race on the wall and the ranking keep each count in tally
+  marks, five to a bundle, the bundle still open in coral.
+
 - `[Game]` **Lighter edges on small pieces.** A chip, a tile or a mark the
   size of a word takes a small hard shadow (`--edge-small`) rather than a
   card's — a colour's chip in Shades first — and the big buzzer's edge is

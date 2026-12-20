@@ -79,6 +79,12 @@ type Freeze = {
 
 type CellState = 'dark' | 'lit' | 'trap'
 
+type Hit = {
+  cell: LightsCell
+  /** When it landed, so two hits on one cell draw two marks. */
+  serial: number
+}
+
 type LightsBoardProps = {
   clock: ClockEstimate | null
   /** `false` from the socket means the frame was never written. */
@@ -88,13 +94,14 @@ type LightsBoardProps = {
 }
 
 /**
- * A seat's board: nine sockets in a chipboard tray of one size on every
- * screen, set at its foot where the thumb is, so a big phone does not make
- * the thumb travel further than a small one, under the line saying what to
- * press. The lit cell
- * is a coral token set in its socket on the frame it lights, with no
- * entrance — a reaction game measures that frame. A trap is a paper token
- * crossed and hatched, told apart by shape rather than colour.
+ * A seat's board: a noughts-and-crosses grid printed in ink on the felt, of
+ * one size on every screen, set at its foot where the thumb is, so a big
+ * phone does not make the thumb travel further than a small one, under the
+ * line saying what to press. The lit cell is the one cut piece on the
+ * screen, a coral token carrying the seat's count, in its square on the
+ * frame it lights, with no entrance — a reaction game measures that frame. A
+ * trap is the grid's cross, told apart by shape rather than colour, and a hit
+ * leaves a nought drawn in the square it left.
  *
  * The board lights and darkens on this device's estimate of the server
  * clock, so every seat plays a window of the same length whatever its Wi-Fi.
@@ -119,6 +126,7 @@ export const LightsBoard: React.FC<LightsBoardProps> = ({
     null
   )
   const [freeze, setFreeze] = useState<Freeze | null>(null)
+  const [lastHit, setLastHit] = useState<Hit | null>(null)
   const [keyLabels, setKeyLabels] = useState<ReadonlyMap<string, string>>(
     () => new Map()
   )
@@ -191,6 +199,7 @@ export const LightsBoard: React.FC<LightsBoardProps> = ({
     if (cell === light.target) {
       buzzFeedback('press')
       setAhead({ roundId: round.id, step: step + 1 })
+      setLastHit({ cell, serial: nowMs() })
       onTap({ cell, roundId: round.id, step })
 
       return
@@ -276,7 +285,16 @@ export const LightsBoard: React.FC<LightsBoardProps> = ({
                 key={cell}
                 onPressStart={() => press(cell)}
               >
-                <span className='face' />
+                <span className='face'>
+                  {state === 'lit' && <b className='in-light'>{step}</b>}
+                </span>
+                {lastHit?.cell === cell && (
+                  <i
+                    aria-hidden='true'
+                    className='hit-mark'
+                    key={lastHit.serial}
+                  />
+                )}
                 <kbd className='key-cap'>
                   {(
                     keyLabels.get(letter) ?? codeLetterOf(letter)

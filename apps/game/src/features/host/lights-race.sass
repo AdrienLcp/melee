@@ -1,13 +1,5 @@
 @use '../../presentation/styles/typography'
 
-// Registered so the bar's share eases on its own: easing the width it is laid
-// out at slid a bar out of its track for a quarter second whenever the screen
-// resized and the lanes moved to two columns.
-@property --bar-share
-  syntax: '<number>'
-  inherits: false
-  initial-value: 0
-
 @layer components
   // The wall never scrolls: the lanes share the height left, two columns of
   // twelve lying down past twelve seats, one column otherwise.
@@ -41,7 +33,7 @@
       padding: 0
 
       // Only lying well down: a squarer box — the upright reveal, the console
-      // beside a wall — halved into columns too narrow for a name and a bar.
+      // beside a wall — halved into columns too narrow for a name and its marks.
       &[data-two-columns]
         @container (aspect-ratio >= 1.6)
           --rows: round(up, calc(var(--lanes) / 2), 1)
@@ -83,19 +75,23 @@
       height: 70%
       min-width: 0
 
-    // Eased over the quarter second between two counts, linear because the
-    // bar keeps climbing through it.
-    .bar
-      --bar-share: var(--share, 0)
-      --notch: calc(100% / max(var(--hits), 1) * 5)
+    // Stretched to the track and shrunk as a whole by its own viewBox, so a
+    // long count draws smaller marks rather than spilling past the lane.
+    .tally-marks
+      fill: none
+      // An em, not the track's height: a percentage the lane's row could not
+      // resolve let the drawing grow to its width's aspect and spill down.
+      flex: 1 1 0
+      height: 1.15em
+      max-height: 100%
+      min-width: 0
+      stroke: var(--ink)
+      stroke-linecap: round
+      stroke-width: 2.6
 
-      background: repeating-linear-gradient(90deg, var(--phase-ink) 0 calc(var(--notch) - 2px), color-mix(in oklab, var(--phase-ink) 70%, var(--board)) calc(var(--notch) - 2px) var(--notch))
-      border-radius: var(--radius-xs)
-      box-shadow: 2px 2px 0 0 color-mix(in oklab, var(--phase-ink) 60%, black)
-      flex: none
-      height: 100%
-      inline-size: calc((100% - 4em) * var(--bar-share))
-      transition: --bar-share var(--tick-duration, 0s) linear, background-color var(--transition-fast, 0s)
+      [data-open]
+        stroke: var(--primary)
+        stroke-width: 3
 
     .count
       @include typography.numeric
@@ -113,9 +109,11 @@
       .lane-pawn
         rotate: -90deg
 
-      .bar
-        background: repeating-linear-gradient(-45deg, var(--board-ink) 0 4px, transparent 4px 8px)
-        box-shadow: none
+      .tally-marks [data-open]
+        stroke: var(--wrong-ink)
+
+      .track
+        background: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--wrong-ink) 45%, transparent) 0 3px, transparent 3px 8px)
 
       .trap-mark
         opacity: 1
@@ -153,9 +151,9 @@
     &[data-ranked]
       grid-template-rows: minmax(0, 1fr)
 
-      // Every lane lays out on the list's own columns, so each bar is drawn
+      // Every lane lays out on the list's own columns, so each lane's marks are drawn
       // on the same track: a lane of its own grid gave its trap stamp a column
-      // its neighbours did not have, and a longer count drew a shorter bar.
+      // its neighbours did not have, and a longer count drew smaller marks.
       .lanes
         --lane-columns: 1.6em 1.3em minmax(0, 9em) minmax(2.5em, 1fr) auto auto
 
@@ -174,9 +172,6 @@
         .lane
           grid-column: span 6
           grid-template-columns: subgrid
-
-      .bar
-        transition: none
 
       .place
         @include typography.numeric

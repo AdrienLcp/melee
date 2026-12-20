@@ -1,6 +1,12 @@
 @use '../../presentation/styles/fade'
 @use '../../presentation/styles/typography'
 
+// Registered so the nought's mask can sweep round as it is drawn.
+@property --nought-sweep
+  syntax: '<angle>'
+  inherits: false
+  initial-value: 0deg
+
 @layer components
   // The tray is one square of one size on every phone, at the foot of the
   // room the seat's screen leaves: filling it made a big phone's thumb travel
@@ -73,116 +79,102 @@
     @container (height < 13rem)
       display: none
 
+  // A noughts-and-crosses grid printed on plain felt: the ink shows through
+  // the gaps between nine felt squares, so the lines run edge to edge with no
+  // frame round them, and nothing on the board but the light is a piece.
   .lights-tray
-    --tray-gap: clamp(0.4rem, 2.4cqmin, 0.9rem)
+    --edge-lit: 0.375rem
+    --grid-line: clamp(0.3125rem, 1.8cqmin, 0.5rem)
 
     block-size: min(var(--tray-inline), 100cqb - var(--instruction-room))
     grid-area: tray
     inline-size: var(--tray-inline)
 
-    background: var(--chipboard)
-    border-radius: var(--radius-l)
-    box-shadow: inset 0 2px 0 color-mix(in oklab, white 22%, transparent), 4px 4px 0 0 var(--chipboard-dark), var(--shadow-card)
+    background: var(--ink)
     display: grid
-    gap: var(--tray-gap)
+    gap: var(--grid-line)
     grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr))
-    padding: var(--tray-gap)
     position: relative
 
-    // Hatched while the board is dark: a freeze, or the window not open.
+    // Frozen, the grid's lines are hatched over by the felt.
     &::after
-      background: repeating-linear-gradient(-45deg, transparent 0 14px, color-mix(in oklab, var(--chipboard-dark) 55%, transparent) 14px 18px)
-      border-radius: inherit
+      background: var(--field)
       content: ''
       inset: 0
+      mask: repeating-linear-gradient(-45deg, black 0 0.25rem, transparent 0.25rem 0.625rem)
       opacity: 0
       pointer-events: none
       position: absolute
       transition: opacity var(--transition-fast, 0s) var(--ease-in)
+      z-index: 2
 
-    &[data-frozen]::after
-      opacity: 1
+    &[data-frozen='trap']::after
+      opacity: 0.9
       transition-timing-function: var(--ease-out)
 
+    &[data-frozen='trap']
+      animation: lights-trap-shake var(--transition-base, 0s) var(--ease-out)
+
   // A light has no entrance and no exit: a reaction game measures the frame
-  // it lights, so the token is in its socket on that frame and gone on the
+  // it lights, so the token is in its square on that frame and gone on the
   // next.
   .lights-cell
-    background: var(--socket)
+    background: var(--field)
     border: 0
-    border-radius: var(--radius-m)
-    box-shadow: var(--shadow-recess)
+    border-radius: 0
     cursor: pointer
     min-height: 2.75rem
-    outline-offset: 2px
+    outline-offset: -4px
     padding: 0
     position: relative
     touch-action: none
     -webkit-tap-highlight-color: transparent
 
-    // The lit light takes the half of each gap around it: a thumb landing
-    // between it and a neighbour meant it. Never past a gap's middle, so it
-    // reaches no trap's own face.
+    // The lit light takes the half of each line around it: a thumb landing
+    // between it and a neighbour meant it.
     &[data-state='lit']::before
       content: ''
-      inset: calc(var(--tray-gap) / -2)
+      inset: calc(var(--grid-line) / -2)
       position: absolute
-
-    &::after
-      border: var(--stroke-thin) dashed var(--socket-line)
-      border-radius: var(--radius-s)
-      content: ''
-      inset: 0.375rem
-      opacity: 0.55
-      position: absolute
+      z-index: 1
 
     .face
-      border-radius: var(--radius-s)
-      inset: 0.3125rem
+      inset: 13%
       opacity: 0
       position: absolute
-      translate: 0 -0.1875rem
 
     &[data-state='lit'] .face
+      align-items: center
       background: var(--primary)
-      box-shadow: 5px 5px 0 0 var(--primary-edge), var(--shadow-piece)
+      border: var(--stroke-bold) solid var(--ink)
+      box-shadow: var(--edge-lit) var(--edge-lit) 0 0 var(--primary-edge)
+      display: grid
+      justify-items: center
       opacity: 1
+      translate: calc(var(--edge-lit) / -2) calc(var(--edge-lit) / -2)
 
-      &::before
-        aspect-ratio: 1
-        background: var(--on-primary)
-        border-radius: 50%
-        content: ''
-        left: 50%
-        position: absolute
-        top: 50%
-        translate: -50% -50%
-        width: min(28%, 3rem)
+    .in-light
+      @include typography.monument
+      @include typography.numeric
 
-      &::after
-        border: var(--stroke-thin) solid color-mix(in oklab, var(--on-primary) 55%, transparent)
-        border-radius: var(--radius-xs)
-        content: ''
-        inset: 0.4375rem
-        position: absolute
+      color: var(--on-primary)
+      font-size: clamp(var(--text-l), 11cqmin, 3.5rem)
 
-    // The trap reads by shape before colour: a paper token, hatched, with a
-    // bold printed cross.
+    // The trap is the grid's own cross, drawn in the wrong ink: shape first.
     &[data-state='trap'] .face
-      background: repeating-linear-gradient(-45deg, var(--card) 0 7px, color-mix(in oklab, var(--card-ink) 18%, var(--card)) 7px 10px)
-      box-shadow: 5px 5px 0 0 var(--chipboard-dark), var(--shadow-piece)
+      inset: 18%
       opacity: 1
 
       &::before,
       &::after
-        background: var(--card-ink)
-        border-radius: var(--radius-xs)
+        background: var(--wrong-ink)
+        border-radius: var(--radius-full)
         content: ''
-        height: min(13%, 1.1rem)
+        height: 15%
         left: 50%
         position: absolute
         top: 50%
-        width: min(64%, 6rem)
+        width: 120%
 
       &::before
         transform: translate(-50%, -50%) rotate(45deg)
@@ -190,32 +182,38 @@
       &::after
         transform: translate(-50%, -50%) rotate(-45deg)
 
-    &[data-pressed] .face
-      box-shadow: 1px 1px 0 0 var(--primary-edge)
-      translate: 0 0.125rem
+    &[data-pressed][data-state='lit'] .face
+      box-shadow: calc(var(--edge-lit) / 4) calc(var(--edge-lit) / 4) 0 0 var(--primary-edge)
+      translate: calc(var(--edge-lit) / 4) calc(var(--edge-lit) / 4)
 
-    &[data-pressed][data-state='dark']::after
-      border-color: var(--board-ink)
-      opacity: 1
+    &[data-pressed][data-state='dark']
+      background: var(--socket)
+
+  // A hit leaves a nought drawn in one stroke in the square it left, then
+  // fading, while the next light is already up elsewhere.
+  .lights-cell .hit-mark
+    animation: lights-nought var(--transition-slow, 0s) var(--ease-out) forwards
+    border: clamp(0.25rem, 1.6cqmin, 0.4375rem) solid var(--ink)
+    border-radius: 50%
+    inset: 22%
+    mask: conic-gradient(from -90deg, black var(--nought-sweep), transparent 0)
+    opacity: 0
+    pointer-events: none
+    position: absolute
 
   .lights-tray[data-frozen],
   .lights-tray[data-waiting]
     .lights-cell
       cursor: default
 
-  // On a device with keys, each cell carries its key on a paper cap.
+  // On a device with keys, each square prints its key in its corner, flat:
+  // a cap would be a second piece beside the light.
   .lights-cell .key-cap
-    background: var(--card)
-    border-radius: var(--radius-s)
-    box-shadow: 2px 2px 0 0 var(--chipboard-dark)
-    color: var(--card-ink)
+    color: var(--ink-muted)
     display: none
     font: 800 clamp(var(--text-xs), 3.2cqmin, 1.1rem) / 1 var(--font-display)
-    inset: 0.4rem auto auto 0.4rem
-    min-width: 1.6em
-    padding: 0.25em 0.35em
+    inset: 0.45rem auto auto 0.5rem
     position: absolute
-    text-align: center
     z-index: 1
 
     @media (hover: hover) and (pointer: fine)
@@ -260,6 +258,29 @@
       color: var(--board)
       grid-area: 1 / 1
       padding: 0.4rem 0.7rem
+
+  @keyframes lights-nought
+    from
+      --nought-sweep: 0deg
+      opacity: 1
+
+    45%
+      --nought-sweep: 360deg
+      opacity: 1
+
+    to
+      --nought-sweep: 360deg
+      opacity: 0
+
+  @keyframes lights-trap-shake
+    20%
+      translate: -0.375rem 0
+
+    45%
+      translate: 0.3125rem 0
+
+    70%
+      translate: -0.1875rem 0
 
   @keyframes lights-hit-bump
     from

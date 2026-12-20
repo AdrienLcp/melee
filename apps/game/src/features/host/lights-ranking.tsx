@@ -10,6 +10,7 @@ import { Pawn } from '@/presentation/components/pawn'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { MOST_LANES_IN_ONE_COLUMN } from './lights-race'
+import { TallyMarks } from './tally-marks'
 
 import './lights-race.sass'
 
@@ -48,7 +49,6 @@ export const LightsRanking: React.FC<LightsRankingProps> = ({
       return player === undefined ? [] : [{ count, player, seat }]
     })
     .toSorted((left, right) => right.count.hits - left.count.hits)
-  const best = Math.max(1, ...ranked.map((row) => row.count.hits))
 
   const placeOf = (hits: number): number =>
     ranked.findIndex((row) => row.count.hits === hits) + 1
@@ -71,10 +71,6 @@ export const LightsRanking: React.FC<LightsRankingProps> = ({
             className='lane'
             data-you={player.id === youId || undefined}
             key={player.id}
-            style={{
-              '--hits': count.hits,
-              '--share': (count.hits / best).toFixed(3)
-            }}
           >
             <span aria-hidden='true' className='place'>
               {placeOf(count.hits)}
@@ -84,7 +80,7 @@ export const LightsRanking: React.FC<LightsRankingProps> = ({
             </span>
             <span className='name'>{player.nickname}</span>
             <span className='track'>
-              <i aria-hidden='true' className='bar' />
+              <TallyMarks hits={count.hits} isRacing={false} />
               <b className='count'>{count.hits}</b>
             </span>
             <span className='traps'>
