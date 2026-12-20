@@ -9,7 +9,7 @@ import {
   type SlidingMove
 } from '@melee/protocol/sliding-blocks'
 
-import { slideRangeOf } from '@/helpers/sliding-play'
+import { pulledIntoDoor, slideRangeOf } from '@/helpers/sliding-play'
 import { ChevronRightIcon } from '@/presentation/components/icons'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -29,6 +29,8 @@ type Drag = {
   cell: number
   /** How far the block may go each way, in cells. */
   range: { least: number; most: number }
+  /** The marked brick with nothing between it and the door: dragged past the last cell, it goes on into the door. */
+  reachesDoor: boolean
   /** Where the pointer stood along the block's axis when it was pressed. */
   from: number
   /** How far the block is carried, in CSS pixels, held inside its range. */
@@ -51,7 +53,8 @@ type SlidingBoardProps = {
  * Bricks in a tray and a door cut into its right edge. A brick goes along its
  * length alone: dragged, it follows the finger as far as the next brick or the
  * edge allows and lands on the nearest cell; one slide of any length is one
- * move. Each brick is also a button of its own, walked with Tab and slid one
+ * move. The marked brick with a clear way to the door goes on past the last
+ * cell into it, and let go there it leaves. Each brick is also a button of its own, walked with Tab and slid one
  * cell at a time with the arrows along its length, so a keyboard plays it as
  * a finger does. The buttons sit over the drawing and let the pointer through
  * to it.
@@ -98,6 +101,9 @@ export const SlidingBoard: React.FC<SlidingBoardProps> = ({
       return
     }
 
+    const brick = board.blocks[block]
+    const range = slideRangeOf({ block, board })
+
     event.currentTarget.setPointerCapture(event.pointerId)
     setDrag({
       block,
@@ -105,7 +111,13 @@ export const SlidingBoard: React.FC<SlidingBoardProps> = ({
       from: alongOf(block, event),
       offset: 0,
       pointerId: event.pointerId,
-      range: slideRangeOf({ block, board })
+      range,
+      reachesDoor:
+        block === 0 &&
+        brick !== undefined &&
+        brick.axis === 'row' &&
+        brick.row === SLIDING_BLOCKS_DOOR_ROW &&
+        brick.column + brick.length + range.most === SLIDING_BLOCKS_SIZE
     })
   }
 
@@ -115,10 +127,11 @@ export const SlidingBoard: React.FC<SlidingBoardProps> = ({
     }
 
     const travelled = alongOf(drag.block, event) - drag.from
-    const offset = Math.min(
-      Math.max(travelled, drag.range.least * drag.cell),
-      drag.range.most * drag.cell
-    )
+    const edge = drag.range.most * drag.cell
+    const offset =
+      drag.reachesDoor && travelled > edge
+        ? edge + pulledIntoDoor({ cell: drag.cell, past: travelled - edge })
+        : Math.min(Math.max(travelled, drag.range.least * drag.cell), edge)
 
     setDrag({ ...drag, offset })
   }
@@ -130,7 +143,7 @@ export const SlidingBoard: React.FC<SlidingBoardProps> = ({
 
     setDrag(null)
 
-    const by = Math.round(drag.offset / drag.cell)
+    const by = Math.min(Math.round(drag.offset / drag.cell), drag.range.most)
 
     if (Math.abs(drag.offset) >= DRAG_THRESHOLD && by !== 0) {
       onSlide?.({ block: drag.block, by })

@@ -38,6 +38,33 @@ export type PuzzleKit<TBoard, TMove> = {
   undoing: (play: { moves: readonly TMove[]; start: TBoard }) => TMove[]
 }
 
+/**
+ * Whether a seat drops the board in hand for the server's. The server sends a
+ * seat's board only when it clears one or refuses a move, so the board in hand
+ * is ahead of it most of the time, and that alone says nothing. It is taken
+ * back when it is none this screen stood on — a move refused — and when the
+ * board in hand is solved once its card is down: a solve the server never
+ * counted, which no move leaves.
+ */
+export const takesServedBack = <TBoard, TMove>({
+  boards,
+  kit,
+  served
+}: {
+  /** Every board this screen stood on since it took this one. */
+  boards: readonly TBoard[]
+  kit: PuzzleKit<TBoard, TMove>
+  served: TBoard
+}): boolean => {
+  const inHand = boards.at(-1)
+
+  return (
+    inHand === undefined ||
+    kit.isSolved(inHand) ||
+    !boards.some((board) => kit.isSame(board, served))
+  )
+}
+
 export const SLIDING_KIT: PuzzleKit<SlidingBoard, SlidingMove> = {
   isSame: (one, other) => isSameBoard({ one, other }),
   isSolved,

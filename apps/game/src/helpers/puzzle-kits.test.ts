@@ -1,14 +1,17 @@
 import { describe, expect, it } from 'vite-plus/test'
 
 import type { PipesBoard } from '@melee/protocol/pipes'
+import type { SlidingBoard } from '@melee/protocol/sliding-blocks'
 import type { SlidingTilesBoard } from '@melee/protocol/sliding-tiles'
 import type { TilingBoard } from '@melee/protocol/tiling'
 
 import {
   boardsAlong,
   PIPES_KIT,
+  SLIDING_KIT,
   SLIDING_TILES_KIT,
-  TILING_KIT
+  TILING_KIT,
+  takesServedBack
 } from './puzzle-kits'
 
 const DEALT: PipesBoard = {
@@ -98,5 +101,24 @@ describe('puzzle kits', () => {
     expect(played?.tiles).toEqual([0, 1, 2, 8, 3, 5, 6, 4, 7])
     expect(undoing).toEqual([{ cell: 4 }, { cell: 7 }, { cell: 8 }])
     expect(back).toEqual(start)
+  })
+
+  it('[puzzles] keeps the board in hand ahead of the server, and drops a solve the server never counted', () => {
+    const served: SlidingBoard = {
+      blocks: [{ axis: 'row', column: 2, length: 2, row: 2 }]
+    }
+    const slid: SlidingBoard = {
+      blocks: [{ axis: 'row', column: 3, length: 2, row: 2 }]
+    }
+    const solved: SlidingBoard = {
+      blocks: [{ axis: 'row', column: 4, length: 2, row: 2 }]
+    }
+    const kit = SLIDING_KIT
+
+    expect(takesServedBack({ boards: [served, slid], kit, served })).toBe(false)
+    expect(takesServedBack({ boards: [slid], kit, served })).toBe(true)
+    expect(
+      takesServedBack({ boards: [served, slid, solved], kit, served })
+    ).toBe(true)
   })
 })

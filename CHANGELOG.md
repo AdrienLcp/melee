@@ -307,6 +307,12 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A brick solve the server never counted no longer locks the
+  board**: once the cleared card is down, a seat still holding a solved board
+  takes the server's back and plays on, and a move the socket could not send
+  is no longer drawn. The red brick with a clear way also goes on past the
+  last cell into the door under the finger, and let go there it leaves.
+
 - `[Shared]` A blind test answered cash with only the title or only the
   artist is paid as a right square, 54 to 60, instead of 36: the same half is
   often enough to win the square by elimination.

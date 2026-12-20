@@ -42,3 +42,19 @@ export const undoneMove = (move: SlidingMove): SlidingMove => ({
   block: move.block,
   by: -move.by
 })
+
+/** The furthest the marked brick is drawn into the door past the last cell, in cells. */
+const DOOR_PULL = 0.6
+
+/**
+ * How far a brick dragged `past` pixels beyond the last cell is drawn into the
+ * door: as far as the finger at first, giving less the further it goes, never
+ * more than `DOOR_PULL` of a cell.
+ */
+export const pulledIntoDoor = ({
+  cell,
+  past
+}: {
+  cell: number
+  past: number
+}): number => cell * DOOR_PULL * (1 - Math.exp(-past / (cell * DOOR_PULL)))

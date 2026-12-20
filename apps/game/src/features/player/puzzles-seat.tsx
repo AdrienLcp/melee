@@ -17,7 +17,8 @@ import {
   type PuzzleKit,
   SLIDING_KIT,
   SLIDING_TILES_KIT,
-  TILING_KIT
+  TILING_KIT,
+  takesServedBack
 } from '@/helpers/puzzle-kits'
 import { puzzlesContent } from '@/helpers/round-content'
 import { Button } from '@/presentation/components/button'
@@ -81,8 +82,9 @@ type PuzzlesSeatProps = {
  * A seat's screen through the three boards: the rule on its card, the three
  * boards as steps beside the clock, the board in hand, and at the foot how
  * many moves it took and a way back to the deal. A move — a slide, a press —
- * is drawn at once and sent; the server's board is taken back only when it is
- * none this screen stood on, which is a move it refused. A solved board — the
+ * is drawn at once and sent, and one the socket never wrote is not drawn at
+ * all; the server's board is taken back when `takesServedBack` says so. A
+ * solved board — the
  * marked brick out of the door, every pipe full — turns over to a card for a
  * breath, then the next board is dealt in its place; after the third, a card
  * saying so until the bell.
@@ -232,7 +234,7 @@ const SeatPlay = <TBoard, TMove>({
   if (
     served !== null &&
     justCleared === null &&
-    (!isPlayOfServed || !play.boards.some((board) => kit.isSame(board, served)))
+    (!isPlayOfServed || takesServedBack({ boards: play.boards, kit, served }))
   ) {
     setPlay({
       board: servedIndex,
@@ -288,7 +290,7 @@ const SeatPlay = <TBoard, TMove>({
 
       const next = kit.moved({ board: last, move: each })
 
-      if (next === null) {
+      if (next === null || !onMove(shown.board, each)) {
         break
       }
 
@@ -297,7 +299,6 @@ const SeatPlay = <TBoard, TMove>({
         boards: [...moved.boards, next],
         moves: [...moved.moves, each]
       }
-      onMove(shown.board, each)
     }
 
     if (moved === shown) {

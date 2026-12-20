@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vite-plus/test'
 
 import type { SlidingBoard } from '@melee/protocol/sliding-blocks'
 
-import { isSameBoard, slideRangeOf, undoneMove } from './sliding-play'
+import {
+  isSameBoard,
+  pulledIntoDoor,
+  slideRangeOf,
+  undoneMove
+} from './sliding-play'
 
 const board: SlidingBoard = {
   blocks: [
@@ -34,5 +39,12 @@ describe('sliding play', () => {
 
   it('[puzzles] undoes a move by sliding the block back as far', () => {
     expect(undoneMove({ block: 3, by: -2 })).toEqual({ block: 3, by: 2 })
+  })
+
+  it('[puzzles] draws a brick into the door as far as the finger at first, never a whole cell', () => {
+    expect(pulledIntoDoor({ cell: 50, past: 1 })).toBeCloseTo(1, 0)
+    expect(pulledIntoDoor({ cell: 50, past: 20 })).toBeLessThan(20)
+    expect(pulledIntoDoor({ cell: 50, past: 400 })).toBeLessThan(30)
+    expect(pulledIntoDoor({ cell: 50, past: 400 })).toBeGreaterThan(29)
   })
 })
