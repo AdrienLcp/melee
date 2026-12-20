@@ -114,6 +114,25 @@ const playedEntries = ({
 describe.each(LOCALES)('ready-made line-ups in %s', (locale) => {
   const lineUps = readyMadeLineUpsFor(locale)
 
+  it('[ready-made] spells out every game of the first evening at its easiest, whatever the host left it at', () => {
+    const firstGame = lineUps.find(({ id }) => id === 'firstGame')
+
+    expect(firstGame?.lineUp.map(gameOfEntry)).toEqual([
+      'blindtest',
+      'quiz',
+      'higherlower',
+      'reflex',
+      'atlas'
+    ])
+    expect(
+      firstGame?.lineUp.flatMap((entry) =>
+        typeof entry !== 'string' && 'difficulty' in entry
+          ? [entry.difficulty]
+          : []
+      )
+    ).toEqual(['easy', 'easy', 'easy', 'easy'])
+  })
+
   it('[ready-made] ships one of each id, in the order they are listed', () => {
     expect(lineUps.map(({ id }) => id)).toEqual(
       readyMadeLineUpIds.filter((id) => id !== 'trial' || trialGames.length > 0)
@@ -341,12 +360,40 @@ describe.each(LOCALES)('the best-of in %s', (locale) => {
       'rush'
     ])
 
-    expect(bestOf.lineUp).toEqual(
-      grandMix.lineUp.filter((entry) => !left.has(gameOfEntry(entry)))
+    expect(new Set(bestOf.lineUp.map(gameOfEntry))).toEqual(
+      new Set(
+        grandMix.lineUp
+          .map(gameOfEntry)
+          .filter((game) => !left.has(game))
+      )
     )
     expect(bestOf.lineUp.some((entry) => left.has(gameOfEntry(entry)))).toBe(
       false
     )
+  })
+
+  it('[ready-made] deals every game at its easiest, short of what a new table would not get', () => {
+    const entries = bestOf.lineUp.filter((entry) => typeof entry !== 'string')
+
+    expect(
+      entries.filter((entry) => 'difficulty' in entry && entry.difficulty !== 'easy')
+    ).toEqual([])
+    expect(
+      entries.flatMap((entry) =>
+        entry.kind === 'quiz' ? entry.categories : []
+      )
+    ).not.toContain('videogames')
+    expect(
+      entries.flatMap((entry) => (entry.kind === 'atlas' ? entry.places : []))
+    ).not.toContain('worldCapitals')
+    expect(
+      entries.flatMap((entry) =>
+        entry.kind === 'blacksquare' ? [entry.answerCount] : []
+      )
+    ).toEqual([3, 6])
+    expect(
+      entries.flatMap((entry) => (entry.kind === 'swatch' ? [entry.showMs] : []))
+    ).toEqual([5_000, 8_000])
   })
 
   it('[ready-made] spaces its games as the grand mix does, and ends when the first pawn reaches the end of forty cases', () => {

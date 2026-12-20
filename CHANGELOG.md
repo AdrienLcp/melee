@@ -125,6 +125,15 @@ one part.
 
 ### Improvements
 
+- `[Shared]` **Ready-made evenings a new table understands.** _Mêlée
+  générale_ opens on the 100-case track, played to the finish, rather than
+  twenty rounds on whatever board the host left. _Best-of_ deals every game
+  at its easiest and leaves out what a table that never played would not
+  get: the video games quiz, world capitals on the map, nine answers behind
+  the black square and a colour shown three seconds. _Première partie_
+  spells out each of its five games at its easiest, so a blind test or a
+  quiz the host left on a niche setting no longer reaches a first evening.
+
 - `[Game]` **The console's _Déroulé_ tab is _Salle_ again, and opens on the
   sound** (_Room_, _Sala_): the table's volume, its music and the sound check
   come first, over the drawing of the table that adds a big screen or takes a

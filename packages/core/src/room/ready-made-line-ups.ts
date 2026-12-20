@@ -361,14 +361,55 @@ const GRAND_MIX_TRACK = {
 } as const satisfies ReadyMadeRoom['board']
 
 /**
- * The grand mix short of the games that need showing, in an order dealt as the
- * grand mix's is — each game as far from its last round as the entries allow —
- * and the evening ended by the first pawn home rather than a round count.
+ * The grand mix's varieties a table that never played would not get: video
+ * games, a corner of the room like jazz is the blind test's; a capital placed
+ * on the world map, where nobody but a geographer lands near Ouagadougou; nine
+ * answers behind the black square, a grid that reads as noise the first time;
+ * a colour shown three seconds, gone before a newcomer knew to look.
+ */
+const isLostOnNewcomers = (entry: SavedEntry): boolean => {
+  if (typeof entry === 'string') {
+    return false
+  }
+
+  switch (entry.kind) {
+    case 'quiz':
+      return entry.categories.includes('videogames')
+    case 'atlas':
+      return entry.places.includes('worldCapitals')
+    case 'blacksquare':
+      return entry.answerCount === 9
+    case 'swatch':
+      return entry.showMs === Math.min(...SWATCH_SHOW_MS)
+    default:
+      return false
+  }
+}
+
+/**
+ * An entry at its easiest content. A thin easy deck is no reason to keep a
+ * game harder: every deal falls back to the next tier once a tier runs out
+ * (`difficulty-draw`), so an easy evening only ever starts on the easy rows.
+ */
+const atEasiest = (entry: SavedEntry): SavedEntry =>
+  typeof entry !== 'string' && 'difficulty' in entry
+    ? { ...entry, difficulty: 'easy' }
+    : entry
+
+/**
+ * The grand mix short of the games that need showing and the varieties lost
+ * on a new table, every game at its easiest, in an order dealt as the grand
+ * mix's is — each game as far from its last round as the entries allow — and
+ * the evening ended by the first pawn home rather than a round count.
  */
 const bestOfLineUp = (locale: Locale): ReadyMadeLineUp => {
-  const lineUp = grandMixFor(locale).filter(
-    (entry) => !LEFT_OUT_OF_THE_BEST_OF.has(gameOfEntry(entry))
-  )
+  const lineUp = grandMixFor(locale)
+    .filter(
+      (entry) =>
+        !LEFT_OUT_OF_THE_BEST_OF.has(gameOfEntry(entry)) &&
+        !isLostOnNewcomers(entry)
+    )
+    .map(atEasiest)
 
   return {
     id: 'bestOf',
@@ -514,6 +555,27 @@ const familyFor = (locale: Locale): SavedEntry[] => {
 }
 
 /**
+ * A table's first evening, every game spelled out at its easiest rather than
+ * named bare: a bare game takes what this host last left it at, and a blind
+ * test left on jazz or a quiz left on video games is not a first evening.
+ */
+const firstGameFor = (locale: Locale): SavedEntry[] => [
+  blindtestOn({ locale, source: DEFAULT_BLINDTEST_SETTINGS.source }),
+  quizOn({
+    categories: [...GENERAL_QUIZ_CATEGORIES],
+    difficulty: 'easy',
+    locale
+  }),
+  {
+    ...DEFAULT_HIGHER_LOWER_SETTINGS,
+    difficulty: 'easy',
+    homeCountry: homeCountryFor(locale)
+  },
+  'reflex',
+  { ...DEFAULT_ATLAS_SETTINGS, difficulty: 'easy', places: ['countries'] }
+]
+
+/**
  * The eight, in the order the home page and the lobby draw them, and the
  * trial line-up last while a game is on trial. A game named
  * bare takes what this host last left it at, or its opening settings; a
@@ -547,7 +609,7 @@ export const readyMadeLineUpsFor = (
   },
   {
     id: 'firstGame',
-    lineUp: ['blindtest', 'quiz', 'higherlower', 'reflex', 'atlas'],
+    lineUp: firstGameFor(locale),
     lineUpDeals: [],
     roundCount: 20,
     runningOrder: []
