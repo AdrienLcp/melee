@@ -136,7 +136,6 @@ export const RushSeat: React.FC<RushSeatProps> = ({
               <span className='not-yet'>{translate('rush.notYet')}</span>
             )}
           </ReactAriaButton>
-          <p className='hint'>{translate('rush.once')}</p>
         </div>
         <div
           className='panel kept'

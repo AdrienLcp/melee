@@ -31,32 +31,34 @@ export const Button: React.FC<ButtonProps> = ({
   size,
   variant,
   ...props
-}) => (
-  <LabelTip
-    isShown={isWordless(children) && icon === undefined}
-    label={props['aria-label']}
-  >
-    <ReactAriaButton
-      {...props}
-      className={controlClassName({
-        className,
-        rootClassName: 'button',
-        size,
-        variant
-      })}
-    >
-      {composeRenderProps(children, (resolved, { isPending }) => (
-        <>
-          {wrapLabelText(resolved)}
-          {icon === undefined ? (
-            isPending && <Spinner />
-          ) : (
-            <span className='control-icon'>
-              {isPending ? <Spinner /> : icon}
-            </span>
-          )}
-        </>
-      ))}
-    </ReactAriaButton>
-  </LabelTip>
-)
+}) => {
+  const isGlyph = isWordless(children) && icon === undefined
+
+  return (
+    <LabelTip isShown={isGlyph} label={props['aria-label']}>
+      <ReactAriaButton
+        {...props}
+        data-glyph={isGlyph || undefined}
+        className={controlClassName({
+          className,
+          rootClassName: 'button',
+          size,
+          variant
+        })}
+      >
+        {composeRenderProps(children, (resolved, { isPending }) => (
+          <>
+            {wrapLabelText(resolved)}
+            {icon === undefined ? (
+              isPending && <Spinner />
+            ) : (
+              <span className='control-icon'>
+                {isPending ? <Spinner /> : icon}
+              </span>
+            )}
+          </>
+        ))}
+      </ReactAriaButton>
+    </LabelTip>
+  )
+}

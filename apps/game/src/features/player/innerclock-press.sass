@@ -7,15 +7,25 @@
       grid-area: card
       justify-self: center
 
-    // The same step and the same reserved height before and after the press,
-    // so the line changing is the only thing that moves.
-    .hint
+    // Nothing is said under the piece until it is pressed: the line is laid
+    // over the foot of the box, so it fades in without moving the buzzer.
+    .press
+      position: relative
+
+    .pressed
       @include typography.caption
       @include typography.description
 
       color: var(--ink-muted)
+      inset-block-end: 0
+      inset-inline: 0
       margin-inline: auto
       max-width: var(--measure-hint)
-      min-height: 2.5em
+      opacity: 0
+      position: absolute
       text-align: center
       text-wrap: balance
+      transition: opacity var(--transition-base, 0s) var(--ease-out)
+
+      &[data-shown]
+        opacity: 1

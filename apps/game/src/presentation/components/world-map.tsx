@@ -710,6 +710,6 @@ const WorldShapes: React.FC<{ world: ProjectedWorld }> = ({ world }) => (
     {world.countries.map((country) => (
       <path className='country' d={country.path} key={country.code} />
     ))}
-    <path className='rim' d={world.outline} />
+    {world.rim !== null && <path className='rim' d={world.rim} />}
   </>
 )

@@ -18,7 +18,6 @@ import {
   ShuffleIcon,
   TrophyIcon
 } from '@/presentation/components/icons'
-import { isVowelTile } from '@/presentation/components/letter-tile'
 import { RefusalNote } from '@/presentation/components/refusal-note'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
@@ -255,12 +254,7 @@ export const LongestWordAnswer: React.FC<LongestWordAnswerProps> = ({
                 key={slot}
               />
             ) : (
-              <span
-                aria-hidden
-                className='letter-tile'
-                data-vowel={isVowelTile(letter) || undefined}
-                key={slot}
-              >
+              <span aria-hidden className='letter-tile' key={slot}>
                 {letter}
               </span>
             )
@@ -282,7 +276,6 @@ export const LongestWordAnswer: React.FC<LongestWordAnswerProps> = ({
               <Button
                 className='letter-tile'
                 data-used={isLaid || undefined}
-                data-vowel={isVowelTile(letter) || undefined}
                 isDisabled={isLaid}
                 key={at}
                 onPress={(event) => {

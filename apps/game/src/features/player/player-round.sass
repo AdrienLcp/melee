@@ -1171,7 +1171,7 @@
     .buzzer
 
       --buzzer-size: max(var(--target), min(92cqw, calc(100cqh - 5rem), 26rem))
-      --buzzer-edge: calc(var(--buzzer-size) * 0.045)
+      --buzzer-edge: calc(var(--buzzer-size) * 0.025)
 
       align-items: center
       aspect-ratio: 1
@@ -1278,8 +1278,15 @@
 
       color: var(--ink-muted)
       min-height: 2.5em
+      opacity: 0
       text-align: center
       text-wrap: balance
+      transition: opacity var(--transition-base, 0s) var(--ease-out)
+
+      // Silent while the buzzer is free: the line is reserved, and fades in
+      // with the first thing worth saying.
+      &[data-shown]
+        opacity: 1
 
       // The floor's own line rather than a reason the buzzer is dead: what the
       // phase is, at the size the console bills it. A nickname sets it, so it

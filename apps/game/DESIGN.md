@@ -971,7 +971,10 @@ the list. A real button that looks flat by mistake is a bug the other way.
 
 ### Shadow Vocabulary
 
-The shadow's offset is `--edge` (0.25rem on a piece, 0.375rem on a card), and
+The shadow's offset is `--edge` (0.25rem on a piece, 0.375rem on a card,
+`--edge-small`, 0.1875rem, on a piece the size of a chip or a tile —
+`piece.small-edge` — because a full edge under a small piece outweighs what
+it holds, and the big buzzer's is a fortieth of its diameter), and
 every move reads it twice — the shadow's offset and the travel — so the two
 stay in step at any root size: lifted, the shadow grows by three quarters of
 itself as the piece rises up and left as much; pressed, the piece sinks three

@@ -1071,7 +1071,6 @@ const PORTUGUESE = defineDictionary({
       you_already_missed: 'Estás fora desta ronda',
       your_answer_is_pending: 'Diz a tua resposta em voz alta'
     },
-    ready: 'Toca assim que souberes',
     sendFailed: 'O toque não chegou. Toca outra vez.',
     theyBuzzed: '<name>{nickname}</name> tocou',
     won: 'É a tua vez. Di-lo em voz alta'
@@ -2271,7 +2270,6 @@ const PORTUGUESE = defineDictionary({
       }
     }),
     go: 'Conta.',
-    hint: 'Carrega uma só vez, quando achares que lá estás. Nada se mexe até ao fim.',
     home: {
       description:
         'O ecrã grande dá um número de segundos e depois todos os ecrãs ficam parados: sem relógio, nada que se mexa. Conta de cabeça e carrega uma só vez quando achares que lá estás — quanto mais perto parares, mais pontos fazes. A mesa pode à vontade distrair-te em voz alta.',
@@ -3591,7 +3589,6 @@ const PORTUGUESE = defineDictionary({
       lights: 'Luzes',
       reflex: 'Sinal'
     },
-    hold: 'Carrega antes de mudar e ficas fora da ronda.',
     home: {
       description:
         'Nada para saber, nada para dizer. O ecrã fica parado, depois muda — e os três mais rápidos pontuam, o primeiro mais do que todos. Carrega antes de mudar e essa vês do banco. Ou nove luzes, só uma acesa de cada vez: vinte segundos para acertar em tantas quantas as tuas mãos conseguirem.',
@@ -3791,7 +3788,6 @@ const PORTUGUESE = defineDictionary({
     name: 'A corrida',
     nobodyYet: 'Ainda ninguém levou.',
     notYet: 'Vai começar a subir…',
-    once: 'Só uma vez: depois ficas a ver.',
     play: 'Jogar à Corrida',
     pot: 'Pote: {points:number} pontos',
     potBurst: 'Pote rebentado aos {points:number} pontos',

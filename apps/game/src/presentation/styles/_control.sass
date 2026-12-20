@@ -32,6 +32,13 @@ $large-height: 4.5rem
     min-height: $large-height
     padding: 0 calc(var(--space-l) - var(--stroke-bold))
 
+  // A press showing a glyph alone is square at every size: its height is the
+  // whole target, and no label pads its sides.
+  &[data-glyph]
+    aspect-ratio: 1
+    justify-content: center
+    padding-inline: 0
+
 /// What a control changes between two of its states — a variant traded, a
 /// piece sunk into its socket as it is disabled — on `--transition-base`, so a
 /// press that disables the control it took is seen settling into its socket.

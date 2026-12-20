@@ -106,6 +106,8 @@ export type ProjectedWorld = {
   height: number
   /** The globe's edge, which is also the sea. */
   outline: string
+  /** The globe's edge inked, or `null` on a framed map, whose edge is the frame's own. */
+  rim: string | null
   width: number
 }
 
@@ -197,7 +199,7 @@ const FRANCE_PARALLELS: [number, number] = [44, 49]
 const FRANCE_MERIDIAN = 3
 
 /** The countries worth drawing around France: any whose box reaches this one. */
-const FRANCE_SURROUNDINGS = { east: 16, north: 55, south: 38, west: -12 }
+const FRANCE_SURROUNDINGS = { east: 18, north: 57, south: 35, west: -14 }
 
 /**
  * Mainland Portugal with a margin of sea and Spain, widened to nearly square
@@ -219,7 +221,7 @@ const PORTUGAL_FRAME = {
 /** PT-TM06's central meridian, the one Portugal's own maps are drawn on. */
 const PORTUGAL_MERIDIAN = -8.1331
 
-const PORTUGAL_SURROUNDINGS = { east: 0, north: 46, south: 33, west: -15 }
+const PORTUGAL_SURROUNDINGS = { east: 1, north: 47, south: 32, west: -16 }
 
 type Surroundings = typeof FRANCE_SURROUNDINGS
 
@@ -244,7 +246,8 @@ const geometryOver = ({
   isOnTheMap,
   outline,
   outlines,
-  projection
+  projection,
+  rim
 }: {
   graticule: GeoJSON.MultiLineString
   height: number
@@ -254,6 +257,7 @@ const geometryOver = ({
   outline: string
   outlines: ReadonlyMap<CountryCode, Outline>
   projection: GeoProjection
+  rim: string | null
 }): MapGeometry => {
   const draw = geoPath(projection).digits(PATH_DIGITS)
   const measure = geoPath(projection)
@@ -329,6 +333,7 @@ const geometryOver = ({
       graticule: draw(graticule) ?? '',
       height: Math.ceil(height),
       outline,
+      rim,
       width: MAP_WIDTH
     },
     reachBetween: ({ from, to }) => {
@@ -377,14 +382,17 @@ const worldGeometry = (centralMeridian: number): MapGeometry => {
     isOnTheMap: () => true,
     outline: draw(SPHERE) ?? '',
     outlines: countryOutlines(),
-    projection
+    projection,
+    rim: draw(SPHERE) ?? ''
   })
 }
 
 /**
  * A country framed edge to edge: the frame is a rectangle of the projection
- * rather than the globe's rim, so every country is cut to it and only the
- * ones reaching it are drawn at all.
+ * rather than the globe's rim, and only the countries reaching it are drawn
+ * at all. The drawing runs half the rectangle past it on every side, uninked,
+ * so a screen of another shape shows more of the neighbours where it would
+ * have shown a rectangle's edge inside its own frame.
  */
 const framedGeometry = ({
   frame,
@@ -402,9 +410,11 @@ const framedGeometry = ({
   const [, [, frameBottom]] = geoPath(projection).bounds(frame)
   const height = Math.ceil(frameBottom)
 
+  const bleed = { x: MAP_WIDTH / 2, y: height / 2 }
+
   projection.clipExtent([
-    [0, 0],
-    [MAP_WIDTH, height]
+    [-bleed.x, -bleed.y],
+    [MAP_WIDTH + bleed.x, height + bleed.y]
   ])
 
   return geometryOver({
@@ -414,13 +424,14 @@ const framedGeometry = ({
     ])(),
     height,
     isOnTheMap: ([x, y]) => x >= 0 && x <= MAP_WIDTH && y >= 0 && y <= height,
-    outline: `M0,0H${MAP_WIDTH}V${height}H0Z`,
+    outline: `M${-bleed.x},${-bleed.y}H${MAP_WIDTH + bleed.x}V${height + bleed.y}H${-bleed.x}Z`,
     outlines: new Map(
       [...countryOutlines()].filter(([, countryOutline]) =>
         reaches(surroundings)(countryOutline)
       )
     ),
-    projection
+    projection,
+    rim: null
   })
 }
 

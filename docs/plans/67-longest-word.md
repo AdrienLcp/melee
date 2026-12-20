@@ -109,8 +109,8 @@ _Longest word_ in English.
    `shelvedGames`; `openedGameSettings` and Grand mix deal it in the locale's
    language (`questionLanguageFor`), one entry, and no other ready-made
    line-up takes it. Shared piece `presentation/components/letter-tile`:
-   `LetterTile`, `isVowelTile` (vowels on the warm `--tile-2` face,
-   `data-vowel`), `data-face` `faceDown` on the spine or `faceUp` turned over
+   `LetterTile` (every tile one colour: the vowels' warm face was dropped
+   on 20/12, it read first and found no word), `data-face` `faceDown` on the spine or `faceUp` turned over
    left to right by `--letter-index`. **The seat**
    `features/player/longest-word-answer.tsx`: the nine drawn tiles pressed
    into a row of nine slots, a laid tile sunk in its socket and disabled so no

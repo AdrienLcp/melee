@@ -1,6 +1,6 @@
 import { useMediaQuery } from '@adrienlcp/browser/react'
 import type React from 'react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ToggleButton, ToggleButtonGroup } from 'react-aria-components'
 
 import type { RoomCode } from '@melee/protocol/identifiers'
@@ -10,6 +10,7 @@ import type { Speaker, WallScreen } from '@melee/protocol/sound'
 import { launchesWithHostSeated } from '@melee/core/room/play-right-away'
 import { isRoundInPlay } from '@melee/core/room/room-phase'
 
+import { prefersReducedMotion } from '@/infrastructure/browser'
 import { inviteUrlFor, wallUrlFor } from '@/infrastructure/router/navigation'
 import { Button } from '@/presentation/components/button'
 import { HandOverDoor } from '@/presentation/components/hand-over-door'
@@ -92,6 +93,45 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
     shape: `${pick} ${seatedAs !== null} ${hasWall} ${isRoundInPlay(view.phase)}`
   })
 
+  // Every press of the big screen, the second one included, which the group
+  // keeps selected and so reports no change: once the detail has drawn its
+  // field, the caret goes into the code and the field is brought to the middle.
+  const [wallPresses, setWallPresses] = useState(0)
+
+  useEffect(() => {
+    if (wallPresses === 0) {
+      return
+    }
+
+    const field = detail.current?.querySelector<HTMLInputElement>(
+      'input[name="wallCode"]'
+    )
+
+    if (field == null) {
+      return
+    }
+
+    field.focus({ preventScroll: true })
+
+    // After the detail's height has glided to its own: scrolled from the
+    // height it is leaving, the page stops short of the field.
+    let isCurrent = true
+    const glides = detail.current?.getAnimations() ?? []
+
+    void Promise.allSettled(glides.map((glide) => glide.finished)).then(() => {
+      if (isCurrent) {
+        field.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'center'
+        })
+      }
+    })
+
+    return () => {
+      isCurrent = false
+    }
+  }, [wallPresses])
+
   return (
     <>
       <ToggleButtonGroup
@@ -113,6 +153,7 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
           className='spot wall'
           data-absent={!hasWall || undefined}
           id='wall'
+          onPress={() => setWallPresses((count) => count + 1)}
         >
           <span className='face'>
             {hasWall ? <ScreenIcon /> : <PlusIcon />}

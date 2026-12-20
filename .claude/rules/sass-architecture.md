@@ -170,7 +170,9 @@ shadow is diagonal, its x offset its y offset (`var(--edge) var(--edge) 0 0`),
 and a press, a lift or a pull reads its travel from `--edge` on both axes as
 well as its shadow's offset (`translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))`
 against `calc(var(--edge) * 0.25)`), since a rem travel against a px shadow
-stays in step at one root size only. A step the scale lacks joins it. A value that changes with the screen is a **role token** beside the
+stays in step at one root size only. A small piece — a chip, a tile, a mark
+the size of a word — takes `--edge-small` (`piece.small-edge`), and a chip
+that only informs takes no edge at all. A step the scale lacks joins it. A value that changes with the screen is a **role token** beside the
 scale — `--space-stage-split`, `--space-stage-rows`, `--space-framed` — rather
 than the same `clamp()` typed into each component.
 

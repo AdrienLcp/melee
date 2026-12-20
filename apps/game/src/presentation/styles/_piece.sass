@@ -49,6 +49,11 @@
       box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
       transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
 
+/// A piece the size of a word or a chip takes the small edge: a piece's or a
+/// card's own would outweigh what it holds.
+@mixin small-edge
+  --edge: var(--edge-small)
+
 /// A seat's chip that is a press, its own on a player's lobby: the full
 /// shadow of a piece where every other chip, being information, keeps a
 /// shallow one, so this one is the only seat that lifts.

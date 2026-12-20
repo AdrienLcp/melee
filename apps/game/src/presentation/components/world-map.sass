@@ -10,10 +10,6 @@
     border-radius: var(--radius-m)
     box-shadow: var(--shadow-recess)
     contain: strict
-    // Inked over the drawing, inside the frame, so the map keeps the box its
-    // pins are placed in.
-    outline: var(--stroke-bold) solid var(--ink)
-    outline-offset: calc(-1 * var(--stroke-bold))
     container: map / inline-size
     min-block-size: 0
     overflow: hidden
@@ -22,6 +18,17 @@
     .drawing
       animation: swap-in var(--transition-slow, 0s) var(--ease-out)
       inset: 0
+      position: absolute
+
+    // Inked over the drawing, inside the frame, so the map keeps the box its
+    // pins are placed in. A layer of its own: an outline is painted under a
+    // positioned child, and the sea covered it wherever it reached the edge.
+    &::after
+      border-radius: inherit
+      box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink)
+      content: ''
+      inset: 0
+      pointer-events: none
       position: absolute
 
     // The sea itself the skeleton, a sheen crossing it once the wait outlasts
@@ -145,10 +152,10 @@
       max-block-size: max(calc(100% - var(--space-xs) * 2), calc(var(--target) * 2 + var(--space-xs)))
       position: absolute
 
-      // A small press is 40px tall: the whole target both ways, for a thumb.
+      // A small press is 40px tall: the whole target, for a thumb, and the
+      // glyph's own rule keeps it square.
       .button
         min-block-size: var(--target)
-        min-inline-size: var(--target)
 
     // The pawn's own presses, on the rulebook's paper with a notch pointing
     // down at it — or up, flipped under its tip near the frame's top.

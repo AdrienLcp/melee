@@ -1428,6 +1428,7 @@ const Buzzer: React.FC<{
 
         <p
           className={classNames('blocker', line.isFloor && 'floor')}
+          data-shown={line.text === null ? undefined : true}
           role='status'
         >
           {line.text}
@@ -2044,9 +2045,6 @@ const statusLine = ({
 
   return {
     isFloor: false,
-    text:
-      blocker === null
-        ? translate('buzz.ready')
-        : translate(buzzBlockerKey(blocker))
+    text: blocker === null ? null : translate(buzzBlockerKey(blocker))
   }
 }

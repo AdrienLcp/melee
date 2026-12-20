@@ -61,8 +61,12 @@ export const InnerclockPress: React.FC<InnerclockPressProps> = ({
         >
           <span className='word'>{translate('innerclock.press')}</span>
         </ReactAriaButton>
-        <p className='hint' role='status'>
-          {translate(hasPressed ? 'innerclock.pressed' : 'innerclock.hint')}
+        <p
+          className='pressed'
+          data-shown={hasPressed || undefined}
+          role='status'
+        >
+          {hasPressed ? translate('innerclock.pressed') : null}
         </p>
       </div>
     </section>

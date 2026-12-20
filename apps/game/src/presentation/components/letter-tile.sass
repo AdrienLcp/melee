@@ -10,7 +10,7 @@
 
 @layer components
   .letter-tile
-    --tile-edge: 0.1875rem
+    --tile-edge: var(--edge-small)
     --spine-edge: var(--spine-edge-longestword)
 
     @include typography.billboard
@@ -29,10 +29,6 @@
     min-inline-size: 0
     padding: 0
     transition: background-color var(--transition-base, 0s) var(--ease-out), box-shadow var(--transition-base, 0s) var(--ease-out), color var(--transition-base, 0s) var(--ease-out), translate var(--transition-fast, 0s) var(--ease-out)
-
-    &[data-vowel]
-      background: var(--tile-2)
-      color: var(--tile-ink)
 
     &[data-face='faceDown']
       background: var(--spine)

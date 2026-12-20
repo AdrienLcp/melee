@@ -24,7 +24,9 @@
     inset-block-end: 0
     margin-inline: calc(var(--gutter-left) * -1) calc(var(--gutter-right) * -1)
     position: sticky
-    z-index: 1
+    // Over the own standings row, sticky in the same stacking context at 2,
+    // which would otherwise slide over the press as the list scrolls.
+    z-index: 3
 
     > div
       border-block-start: var(--stroke-thin) solid transparent

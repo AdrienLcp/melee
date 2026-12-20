@@ -130,13 +130,6 @@ export const ReflexBuzzer: React.FC<ReflexBuzzerProps> = ({
             <span className='not-yet'>{translate('reflex.notYet')}</span>
           )}
         </ReactAriaButton>
-        {/*
-          What going early costs, which the socket asking to wait cannot say on
-          its own: it is still live, so the trap is reachable by a player poised
-          over it. True on both sides of the flip, so it never changes under a
-          player waiting on it.
-        */}
-        <p className='hint'>{translate('reflex.hold')}</p>
       </div>
     </section>
   )

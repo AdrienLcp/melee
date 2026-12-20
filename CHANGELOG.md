@@ -125,6 +125,15 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Lighter edges on small pieces.** A chip, a tile or a mark the
+  size of a word takes a small hard shadow (`--edge-small`) rather than a
+  card's — a colour's chip in Shades first — and the big buzzer's edge is
+  about half as deep. The lines under the big buzzers that only told how to
+  press (_Appuie dès que tu sais_, the inner clock's, the reflex race's, the
+  rush's) are gone; a line saying what happened still fades in, without
+  moving the buzzer. Letter tiles are one colour, vowels included. A press
+  showing a glyph alone is square at every size, as the map's zoom buttons
+  were not on a television.
 - `[Shared]` **Ready-made evenings a new table understands.** _Mêlée
   générale_ opens on the 100-case track, played to the finish, rather than
   twenty rounds on whatever board the host left. _Best-of_ deals every game
@@ -316,6 +325,12 @@ one part.
 
 ### Fixes
 
+- `[Game]` An Atlas on France or Portugal no longer shows its own
+  rectangle, inked and shadowed, inside a frame of another shape: the
+  neighbours run on to the frame's edge, and the frame's ink is drawn over
+  the map rather than under it. The ready band stays over the player's own
+  standings row as the list scrolls. Pressing the big screen in the console's
+  _Salle_ tab puts the caret in its code field and scrolls it to the middle.
 - `[Shared]` **The 3, 2, 1 beeps are a whole second apart, every round.** The
   speaker lays the whole count on the audio clock as it begins, where a timer
   per second slipped behind a busy television and a snapshot landing late

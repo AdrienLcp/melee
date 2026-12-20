@@ -1001,7 +1001,6 @@ export const EN_DICTIONARY = defineDictionary({
       you_already_missed: 'You are out for this round',
       your_answer_is_pending: 'Say your answer out loud'
     },
-    ready: 'Hit it the moment you know',
     sendFailed: 'That buzz did not get through. Hit it again.',
     theyBuzzed: '<name>{nickname}</name> buzzed',
     won: 'You are in. Say it out loud'
@@ -2130,7 +2129,6 @@ export const EN_DICTIONARY = defineDictionary({
       }
     }),
     go: 'Count.',
-    hint: 'One press, when you think you are there. Nothing will move until the end.',
     home: {
       description:
         'The big screen gives a number of seconds, then every screen goes still: no clock, nothing that moves. Count in your head and press once when you think you are there — the closer you stop, the more you score. The table is welcome to put you off out loud.',
@@ -3382,7 +3380,6 @@ export const EN_DICTIONARY = defineDictionary({
       lights: 'Lights',
       reflex: 'Flip'
     },
-    hold: 'Press before it changes and you sit the round out.',
     home: {
       description:
         'Nothing to know and nothing to say. The screen holds still, then it changes — and the three quickest score, the first the most. Go before it changes and you watch that one from the bench. Or nine lights, one lit at a time: twenty seconds to hit as many as your hands can.',
@@ -3568,7 +3565,6 @@ export const EN_DICTIONARY = defineDictionary({
     name: 'The rush',
     nobodyYet: 'Nobody has taken yet.',
     notYet: 'About to climb…',
-    once: 'Only once: then you watch.',
     play: 'Play The rush',
     pot: 'Pot: {points:number} points',
     potBurst: 'Pot burst at {points:number} points',

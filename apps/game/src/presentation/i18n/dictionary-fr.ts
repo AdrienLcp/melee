@@ -970,7 +970,6 @@ export const FR_DICTIONARY = defineDictionary({
       you_already_missed: 'Tu es hors-jeu pour cette manche',
       your_answer_is_pending: 'Donne ta réponse à voix haute'
     },
-    ready: 'Appuie dès que tu sais',
     sendFailed: 'Ce buzz n’est pas parti. Réappuie.',
     theyBuzzed: '<name>{nickname}</name> a buzzé',
     won: 'C’est à toi. Annonce\u00a0!'
@@ -2049,7 +2048,6 @@ export const FR_DICTIONARY = defineDictionary({
       }
     }),
     go: 'Compte.',
-    hint: 'Une seule pression, quand tu penses y être. Rien ne bougera avant la fin.',
     home: {
       description:
         'Le grand écran annonce un nombre de secondes, puis tous les écrans se figent : pas d’horloge, rien qui bouge. Compte dans ta tête et appuie une seule fois quand tu penses y être — plus tu tombes près, plus tu marques. La table a le droit de te déconcentrer à voix haute.',
@@ -3251,7 +3249,6 @@ export const FR_DICTIONARY = defineDictionary({
       lights: 'Lumières',
       reflex: 'Top départ'
     },
-    hold: 'Appuie avant qu’il change et tu passes la manche.',
     home: {
       description:
         'Rien à savoir, rien à dire. L’écran reste immobile, puis il change — et les trois plus rapides marquent, le premier le plus. Pars avant qu’il change et celle-là, tu la regardes depuis le banc. Ou bien neuf lumières, une seule allumée à la fois : vingt secondes pour en toucher autant que tes mains le peuvent.',
@@ -3392,7 +3389,6 @@ export const FR_DICTIONARY = defineDictionary({
     name: 'La ruée',
     nobodyYet: 'Personne n’a encore pris.',
     notYet: 'Elle va monter…',
-    once: 'Une seule fois : ensuite tu regardes.',
     play: 'Jouer à la Ruée',
     pot: 'Cagnotte : {points:number} points',
     potBurst: 'Cagnotte éclatée à {points:number} points',

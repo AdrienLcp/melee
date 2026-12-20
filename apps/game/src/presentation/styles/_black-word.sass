@@ -6,7 +6,7 @@
 /// board: a trap, never the danger stamp. Its `.stamp` names it, `.why` says
 /// why it is wrong.
 @mixin piece
-  --edge: 0.1875rem
+  --edge: var(--edge-small)
 
   background: var(--black-word)
   border-radius: var(--radius-m)
