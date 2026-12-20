@@ -65,6 +65,20 @@ repository:
   `apps/server/src/worker.ts`) counting the last day's `server-error` rows
   and sending one mail when there are any.
 
+## A report is a fault waiting for its fix
+
+The `reports` table, `/admin` and `pnpm reports` are a queue, not an archive:
+a row stands for something still broken. The session that fixes one deletes
+it once the fix is on `main`, in the same step as the push —
+`pnpm reports delete <id>`, with `--env staging` when it came from there —
+and every other row of the same cause with it, found by its message or by
+`pnpm reports room <code>`. A report of the same cause that comes back later,
+from a build carrying the fix (`client_build`, `server_build`), says the fix
+was not the whole answer. A report the code cannot act on — a browser
+extension, a network that dropped — is deleted too, with a line in the
+commit or the reply saying why. What nobody reads goes on its own at
+`REPORT_RETENTION_MS`.
+
 ## Error reports
 
 A screen sends one with `navigator.sendBeacon` to `POST /api/reports`

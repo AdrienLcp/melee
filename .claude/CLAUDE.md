@@ -192,6 +192,8 @@ with the path that proves it: [`docs/saas-rules.md`](../docs/saas-rules.md).
 - A bracketed tag on every test — `it('[clock] …')`
 - Break a new test on purpose once, and watch it fail
 - Fix a reported bug on sight — where it came from is a clue, never a defence
+- Delete a report once its fix is on `main` — `pnpm reports delete <id>`, every
+  row of that cause, on the environment it came from (`docs/observability.md`)
 - Write a discovery into `.claude/` or `docs/` as you make it, not at the end
 
 ## Language
