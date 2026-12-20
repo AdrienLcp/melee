@@ -93,8 +93,7 @@ $-own-chip-trim: 7.5rem
     .name
       font-size: max(var(--text-xs), min(1em, calc((var(--seat-chip-width) - var(--seat-chip-trim)) / var(--name-length, 1) / #{$-name-advance})))
       margin-inline-end: var(--space-xs)
-      min-width: 0
-      overflow-x: clip
+      overflow: hidden
       text-overflow: ellipsis
       white-space: nowrap
 
