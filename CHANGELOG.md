@@ -334,6 +334,11 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **Inner clock pays a press shown as 0,0 s in full**: the reveal
+  prints the gap to the tenth, yet a press 40 ms out was paid 98 and never
+  counted perfect, so nobody walked the board's top step. Under 50 ms is now
+  dead on: the whole hundred, and the three cases of a perfect answer.
+
 - `[Shared]` **A puzzle move lost on the way can no longer split a seat's
   board from the server's.** Every move names how many the server took before
   it, so the ones behind a lost move are refused instead of played on another

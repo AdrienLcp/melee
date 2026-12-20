@@ -15,6 +15,18 @@ describe('what a count pays', () => {
     )
   })
 
+  it('[innerclock] pays the whole of it to a gap every screen prints as 0,0 s', () => {
+    expect(pointsForGap({ countedMs: 9_951, targetMs: 10_000 })).toBe(
+      MOST_A_COUNT_PAYS
+    )
+    expect(pointsForGap({ countedMs: 10_049, targetMs: 10_000 })).toBe(
+      MOST_A_COUNT_PAYS
+    )
+    expect(pointsForGap({ countedMs: 10_050, targetMs: 10_000 })).toBeLessThan(
+      MOST_A_COUNT_PAYS
+    )
+  })
+
   it('[innerclock] pays an early count and a late one alike', () => {
     const early = pointsForGap({ countedMs: 57_000, targetMs: 60_000 })
     const late = pointsForGap({ countedMs: 63_000, targetMs: 60_000 })

@@ -11,8 +11,14 @@ export const MOST_A_COUNT_PAYS = MOST_A_ROUND_PAYS
 export const ZERO_PAY_GAP_SHARE = 0.25
 
 /**
- * What a count pays, from the whole of `MOST_A_COUNT_PAYS` on the dot falling
- * linearly to nothing a quarter of the target away, early or late alike.
+ * The widest gap that still pays the whole round: every screen prints the gap
+ * to the tenth, and a press it shows as 0,0 s reads dead on to the table.
+ */
+export const DEAD_ON_GAP_MS = 50
+
+/**
+ * What a count pays: the whole of `MOST_A_COUNT_PAYS` under `DEAD_ON_GAP_MS`,
+ * then falling linearly to nothing a quarter of the target away, early or late alike.
  * Rounded once, on a board counted in `POINT`s, so two counts a tenth of a
  * second apart are two scores and the closer one is higher.
  */
@@ -23,8 +29,13 @@ export const pointsForGap = ({
   countedMs: number
   targetMs: number
 }): number => {
-  const zeroPayGapMs = targetMs * ZERO_PAY_GAP_SHARE
-  const left = 1 - Math.abs(countedMs - targetMs) / zeroPayGapMs
+  const gapMs = Math.abs(countedMs - targetMs)
+
+  if (gapMs < DEAD_ON_GAP_MS) {
+    return MOST_A_COUNT_PAYS
+  }
+
+  const left = 1 - gapMs / (targetMs * ZERO_PAY_GAP_SHARE)
 
   return Math.round(MOST_A_COUNT_PAYS * Math.max(left, 0))
 }
