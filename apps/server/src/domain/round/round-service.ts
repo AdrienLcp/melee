@@ -76,6 +76,7 @@ import {
   pointsForSimultaneousAnswer,
   verdictKindFor
 } from '@melee/core/scoring/verdict'
+import { countInMs as countInMsOf } from '@melee/core/time/count-in'
 
 import { playingSeatIds } from '@/domain/room/console-seat'
 import type {
@@ -280,12 +281,16 @@ const floorWindowMs = ({ room, round }: { room: Room; round: Round }) => {
   return mode.kind === 'buzzer' ? mode.answerWindowMs : null
 }
 
+/** How long the countdown phase lasts: the room's count, and its lead. */
+export const countInMs = (room: Room): number =>
+  countInMsOf(room.settings.countdownMs)
+
 export const openRound = ({
   content,
   id,
   now,
   room,
-  startsAt = now + room.settings.countdownMs
+  startsAt = now + countInMs(room)
 }: {
   content: Round['content']
   id: RoundId
@@ -2310,7 +2315,7 @@ export const resumeRoundClock = (room: Room, now: number): void => {
   round.heldSince = null
 
   if (room.phase === 'countdown') {
-    round.startsAt = now + room.settings.countdownMs
+    round.startsAt = now + countInMs(room)
     touch(room, now)
 
     return
@@ -2518,7 +2523,7 @@ export const tableStartDueAt = (room: Room): number | null =>
   room.readyStartsAt === null
     ? null
     : room.readyStartsAt -
-      room.settings.countdownMs -
+      countInMs(room) -
       (room.settings.game?.kind === 'blindtest' ? TRACK_DRAW_LEAD_MS : 0)
 
 /**
@@ -2753,7 +2758,7 @@ export const advanceDueAt = (room: Room): number | null => {
   const drawLeadMs =
     room.settings.game?.kind === 'blindtest' ? TRACK_DRAW_LEAD_MS : 0
 
-  return advancesAt - room.settings.countdownMs - drawLeadMs
+  return advancesAt - countInMs(room) - drawLeadMs
 }
 
 /** Final on `endsTheEvening`'s rule, which the console names its last press after. */

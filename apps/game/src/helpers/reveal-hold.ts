@@ -4,6 +4,8 @@ import {
   type RoundView
 } from '@melee/protocol/room'
 
+import { countInMs } from '@melee/core/time/count-in'
+
 /** A wait between a reveal and the next round, as the screens draw it. */
 export type RevealHoldSpan = {
   /** Server time the wait ends, the next round's countdown excluded. */
@@ -18,7 +20,7 @@ export type RevealHoldSpan = {
  * otherwise. `null` when nothing is counting.
  *
  * The server counts to the next round's first note, and the next round's
- * countdown takes the last `countdownMs` of that wait on every screen — so the
+ * countdown takes the last `countInMs` of that wait on every screen — so the
  * bar ends where the countdown starts, or two counts would overlap and the
  * bar would vanish mid-way. The final reveal has no countdown after it.
  */
@@ -35,7 +37,7 @@ export const revealHoldOf = ({
     return null
   }
 
-  const countdownMs = round.isFinal ? 0 : settings.countdownMs
+  const countdownMs = round.isFinal ? 0 : countInMs(settings.countdownMs)
   const holdMs = fullHoldMs - countdownMs
 
   return holdMs > 0
@@ -72,9 +74,10 @@ export const tableStartHoldOf = ({
   readyStartsAt: number | null
   settings: Pick<RoomSettings, 'countdownMs'>
 }): RevealHoldSpan | null => {
-  const holdMs = READY_HOLD_MS - settings.countdownMs
+  const countdownMs = countInMs(settings.countdownMs)
+  const holdMs = READY_HOLD_MS - countdownMs
 
   return readyStartsAt === null || holdMs <= 0
     ? null
-    : { advancesAt: readyStartsAt - settings.countdownMs, holdMs }
+    : { advancesAt: readyStartsAt - countdownMs, holdMs }
 }

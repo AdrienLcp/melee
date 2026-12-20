@@ -316,6 +316,14 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **The 3, 2, 1 beeps are a whole second apart, every round.** The
+  speaker lays the whole count on the audio clock as it begins, where a timer
+  per second slipped behind a busy television and a snapshot landing late
+  struck two beeps together or none; the server opens each count a silent
+  600 ms early so the "3" is never missed. A lower, longer tone sounds the
+  nought, the ticks are longer and louder, and the soundtrack plays calm under
+  the count.
+
 - `[Game]` **The wall's boards on a track.** The final board stands the
   winner once: the race beside the winner's card lists the seats after it,
   on cards as tall as they ask rather than cut under a scrollbar on the

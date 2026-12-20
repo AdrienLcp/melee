@@ -89,7 +89,7 @@ export const currentDeadline = ({
 
   if (view.phase === 'countdown' && round.startsAt !== null) {
     return {
-      id: `countdown:${round.id}`,
+      id: `countdown:${round.id}:${round.startsAt}`,
       kind: 'countdown',
       remainingMs: millisecondsUntil(clock, round.startsAt, nowMs())
     }
@@ -134,102 +134,70 @@ export const currentDeadline = ({
 const RAN_OUT_WITHIN_MS = 400
 
 /**
- * How late a second's tick may still sound. A snapshot landing mid-second, a
- * screen mounting mid-round or a throttled timer would otherwise tick a second
- * already half gone, and the ear hears it crowd the next one: past this, the
- * second goes by silent and the count picks up on the next whole one.
+ * The last whole seconds still ahead of a countdown `remainingMs` from its
+ * end, counted down from `fromSecond`: a second already begun is gone, since
+ * one struck late is heard crowding the next.
  */
-const LATEST_TICK_MS = 150
-
-/**
- * How late the first second of the count into a round may still sound. Its
- * snapshot lands a server timer and a network trip after the count began, past
- * `LATEST_TICK_MS` often enough that the room heard two beeps under a 3, 2, 1
- * on screen. This late, the next tick is still four hundred milliseconds off.
- */
-const LATEST_COUNT_IN_TICK_MS = 600
-
-export type SecondMark =
-  | { kind: 'end' }
-  | { kind: 'same' }
-  | { kind: 'silent' | 'tick'; second: number }
-
-/**
- * What `leftMs` says to do, given the last whole second already marked: the
- * countdown has ended, nothing new has begun, or a new second has — ticked
- * when it is one of the last `fromSecond` and began no more than
- * `LATEST_TICK_MS` ago, or `LATEST_COUNT_IN_TICK_MS` for the first second of
- * the count into a round.
- */
-export const markSecond = ({
+export const secondsAhead = ({
   fromSecond,
-  kind,
-  leftMs,
-  markedSecond
+  remainingMs
 }: {
   fromSecond: number
-  kind: DeadlineKind
-  leftMs: number
-  markedSecond: number
-}): SecondMark => {
-  const second = Math.ceil(leftMs / 1_000)
-
-  if (second <= 0) {
-    return { kind: 'end' }
-  }
-
-  if (second >= markedSecond) {
-    return { kind: 'same' }
-  }
-
-  const lateMs = second * 1_000 - leftMs
-  const latestTickMs =
-    kind === 'countdown' && markedSecond === Number.POSITIVE_INFINITY
-      ? LATEST_COUNT_IN_TICK_MS
-      : LATEST_TICK_MS
-
-  return {
-    kind: second <= fromSecond && lateMs <= latestTickMs ? 'tick' : 'silent',
-    second
-  }
-}
+  remainingMs: number
+}): number[] =>
+  Array.from({ length: fromSecond }, (_, index) => fromSecond - index).filter(
+    (second) => second * 1_000 <= remainingMs
+  )
 
 type Marks = {
   endsAt: number
   hasEnded: boolean
-  id: string
   kind: DeadlineKind
-  /** The last whole second marked, so a re-delivered snapshot never marks it twice. */
-  second: number
 }
 
 /**
- * Calls `onSecond` as each of the last `fromSecond` whole seconds begins, and
- * `onEnd` once when the countdown runs out — on this screen's count or on the
- * snapshot that closes it, whichever lands first.
+ * Lays out a countdown **once**, as it first appears: `onStart` with what is
+ * left — where the speaker schedules every tone on the audio clock — then
+ * `onSecond` as each of the last `fromSecond` whole seconds begins, and
+ * `onEnd` once when it runs out, on this screen's count or on the snapshot
+ * that closes it, whichever lands first. Keyed by the deadline's id alone: a
+ * render or a pong re-reading the same countdown moves nothing, and a
+ * countdown that goes — a pause, a buzz, the round dropped — cancels what is
+ * left of it.
  */
 export const useLastSeconds = ({
   deadline,
   fromSecond,
   onEnd,
-  onSecond
+  onSecond,
+  onStart
 }: {
   deadline: Deadline | null
   fromSecond: number
   onEnd: (kind: DeadlineKind) => void
-  onSecond: (second: number, kind: DeadlineKind) => void
+  onSecond?: (second: number, kind: DeadlineKind) => void
+  /** Returns what cancels whatever it scheduled. */
+  onStart?: (start: {
+    kind: DeadlineKind
+    remainingMs: number
+  }) => (() => void) | undefined
 }): void => {
   const marksRef = useRef<Marks | null>(null)
   const end = useEffectEvent(onEnd)
-  const mark = useEffectEvent(onSecond)
+  const mark = useEffectEvent((second: number, kind: DeadlineKind) => {
+    onSecond?.(second, kind)
+  })
+  const start = useEffectEvent((kind: DeadlineKind, remainingMs: number) =>
+    onStart?.({ kind, remainingMs })
+  )
+  const readRemainingMs = useEffectEvent(() => deadline?.remainingMs ?? 0)
   const id = deadline?.id ?? null
   const kind = deadline?.kind ?? null
-  const remainingMs = deadline?.remainingMs ?? null
 
   useEffect(() => {
     const previous = marksRef.current
 
-    if (id === null || kind === null || remainingMs === null) {
+    if (id === null || kind === null) {
       if (
         previous !== null &&
         !previous.hasEnded &&
@@ -243,55 +211,38 @@ export const useLastSeconds = ({
       return
     }
 
-    const marks: Marks =
-      previous?.id === id
-        ? previous
-        : {
-            endsAt: 0,
-            hasEnded: false,
-            id,
-            kind,
-            second: Number.POSITIVE_INFINITY
-          }
+    const remainingMs = readRemainingMs()
+    const marks: Marks = {
+      endsAt: nowMs() + remainingMs,
+      hasEnded: false,
+      kind
+    }
 
-    marks.endsAt = nowMs() + remainingMs
     marksRef.current = marks
 
-    let timer = 0
+    const cancel = start(kind, remainingMs)
+    const timers = secondsAhead({ fromSecond, remainingMs }).map((second) =>
+      window.setTimeout(
+        () => {
+          mark(second, kind)
+        },
+        remainingMs - second * 1_000
+      )
+    )
 
-    const check = (): void => {
-      const leftMs = marks.endsAt - nowMs()
-      const next = markSecond({
-        fromSecond,
-        kind,
-        leftMs,
-        markedSecond: marks.second
-      })
-
-      if (next.kind === 'end') {
-        if (!marks.hasEnded) {
-          marks.hasEnded = true
-          end(kind)
-        }
-
-        return
-      }
-
-      if (next.kind !== 'same') {
-        marks.second = next.second
-
-        if (next.kind === 'tick') {
-          mark(next.second, kind)
-        }
-      }
-
-      timer = window.setTimeout(check, (leftMs % 1_000) + 1)
-    }
-
-    check()
+    timers.push(
+      window.setTimeout(() => {
+        marks.hasEnded = true
+        end(kind)
+      }, remainingMs)
+    )
 
     return () => {
-      window.clearTimeout(timer)
+      for (const timer of timers) {
+        window.clearTimeout(timer)
+      }
+
+      cancel?.()
     }
-  }, [fromSecond, id, kind, remainingMs])
+  }, [fromSecond, id, kind])
 }

@@ -5,6 +5,7 @@ import { READY_HOLD_MS } from '@melee/protocol/room'
 
 import { drawPlayableNumbers } from '@melee/core/makenumber/playable-draw'
 import { generateHostToken } from '@melee/core/room/host-token'
+import { COUNT_IN_LEAD_MS } from '@melee/core/time/count-in'
 
 import { newRoom } from '@/domain/room/new-room'
 import type { Round } from '@/domain/room/room'
@@ -36,6 +37,8 @@ import { hidesAtOf } from './swatch-round'
 
 const OPENED_AT = 1_000_000
 const COUNTDOWN_MS = 3_000
+/** The countdown phase: the room's count and the silent beat before it. */
+const COUNT_IN_MS = COUNTDOWN_MS + COUNT_IN_LEAD_MS
 const HOLD_MS = 8_000
 const REVEALED_AT = OPENED_AT + 20_000
 
@@ -91,14 +94,14 @@ describe('advanceDueAt', () => {
     const room = revealedRoom({ game: 'blindtest', roundCount: 10 })
 
     expect(advanceDueAt(room)).toBe(
-      REVEALED_AT + HOLD_MS - COUNTDOWN_MS - TRACK_DRAW_LEAD_MS
+      REVEALED_AT + HOLD_MS - COUNT_IN_MS - TRACK_DRAW_LEAD_MS
     )
   })
 
   it('[hold] wakes a game with nothing to draw a countdown before its next start, and no earlier', () => {
     const room = revealedRoom({ game: 'buzzer', roundCount: 10 })
 
-    expect(advanceDueAt(room)).toBe(REVEALED_AT + HOLD_MS - COUNTDOWN_MS)
+    expect(advanceDueAt(room)).toBe(REVEALED_AT + HOLD_MS - COUNT_IN_MS)
   })
 
   it('[hold] ends the final round when the hold itself runs out', () => {
@@ -111,7 +114,7 @@ describe('advanceDueAt', () => {
     const room = revealedRoom({ game: 'blindtest', roundCount: null })
 
     expect(advanceDueAt(room)).toBe(
-      REVEALED_AT + HOLD_MS - COUNTDOWN_MS - TRACK_DRAW_LEAD_MS
+      REVEALED_AT + HOLD_MS - COUNT_IN_MS - TRACK_DRAW_LEAD_MS
     )
   })
 
@@ -267,8 +270,40 @@ describe('controlClip', () => {
   })
 })
 
+describe('openRound', () => {
+  const countingRoom = (countdownMs: number) => {
+    const room = newRoom({
+      code: 'ABCD',
+      games: ['buzzer'],
+      hostTokenDigest: generateHostToken(),
+      locale: 'fr',
+      now: OPENED_AT
+    })
+
+    room.settings.countdownMs = countdownMs
+    openRound({
+      content: { kind: 'buzzer' },
+      id: 'round-1',
+      now: OPENED_AT,
+      room
+    })
+
+    return room
+  }
+
+  it('[clock] opens a count a silent beat before its first second, so the speaker has it before the 3', () => {
+    expect(countingRoom(COUNTDOWN_MS).round?.startsAt).toBe(
+      OPENED_AT + COUNTDOWN_MS + COUNT_IN_LEAD_MS
+    )
+  })
+
+  it('[clock] gives a count under a second, which strikes no 3, 2, 1, no beat', () => {
+    expect(countingRoom(400).round?.startsAt).toBe(OPENED_AT + 400)
+  })
+})
+
 describe('resumeRoundClock', () => {
-  const PLAYING_AT = OPENED_AT + COUNTDOWN_MS
+  const PLAYING_AT = OPENED_AT + COUNT_IN_MS
   const RESTARTED_AFTER_MS = 22_000
 
   const playingRoom = () => {
@@ -305,7 +340,7 @@ describe('resumeRoundClock', () => {
 })
 
 describe('a round held while it plays', () => {
-  const PLAYING_AT = OPENED_AT + COUNTDOWN_MS
+  const PLAYING_AT = OPENED_AT + COUNT_IN_MS
   const HELD_AT = PLAYING_AT + 1_000
   const HELD_MS = 10_000
   const FLIP_DELAY_MS = 4_000
@@ -410,7 +445,7 @@ describe('a round held while it plays', () => {
 
 describe('the make-the-number close', () => {
   const ROUND_MS = 60_000
-  const RUNNING_FROM = OPENED_AT + COUNTDOWN_MS
+  const RUNNING_FROM = OPENED_AT + COUNT_IN_MS
 
   const runningRack = () => {
     const room = newRoom({

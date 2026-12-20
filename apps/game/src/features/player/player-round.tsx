@@ -281,7 +281,11 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
         <section className='player-round notice'>
           <CountingInGame view={view} />
           <CountPrompt isCompact targetSeconds={counting.targetSeconds} />
-          <Countdown clock={clock} target={round.startsAt} />
+          <Countdown
+            clock={clock}
+            countdownMs={view.settings.countdownMs}
+            target={round.startsAt}
+          />
         </section>
       )
     }
@@ -292,7 +296,11 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
         {round.content.kind === 'lights' && (
           <p className='round-instruction'>{translate('lights.instruction')}</p>
         )}
-        <Countdown clock={clock} target={round.startsAt} />
+        <Countdown
+          clock={clock}
+          countdownMs={view.settings.countdownMs}
+          target={round.startsAt}
+        />
       </section>
     )
   }

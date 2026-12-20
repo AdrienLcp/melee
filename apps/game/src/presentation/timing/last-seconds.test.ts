@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
 
-import { currentDeadline, markSecond, type TimedView } from './last-seconds'
+import { currentDeadline, secondsAhead, type TimedView } from './last-seconds'
 
 const ROUND_ID = 'round-1'
 
@@ -104,78 +104,24 @@ describe('currentDeadline', () => {
   })
 })
 
-describe('markSecond', () => {
-  it('[clock] ticks a second that has only just begun', () => {
-    expect(
-      markSecond({
-        fromSecond: 5,
-        kind: 'round',
-        leftMs: 2_990,
-        markedSecond: Number.POSITIVE_INFINITY
-      })
-    ).toEqual({ kind: 'tick', second: 3 })
+describe('secondsAhead', () => {
+  it('[clock] counts every last second still ahead, the furthest first', () => {
+    expect(secondsAhead({ fromSecond: 5, remainingMs: 3_600 })).toEqual([
+      3, 2, 1
+    ])
   })
 
-  it('[clock] lets a second already half gone go by silent, so it never crowds the next tick', () => {
-    expect(
-      markSecond({
-        fromSecond: 5,
-        kind: 'round',
-        leftMs: 2_600,
-        markedSecond: Number.POSITIVE_INFINITY
-      })
-    ).toEqual({ kind: 'silent', second: 3 })
-  })
-
-  it('[clock] still ticks the first second of a count into a round that landed late', () => {
-    expect(
-      markSecond({
-        fromSecond: 5,
-        kind: 'countdown',
-        leftMs: 2_500,
-        markedSecond: Number.POSITIVE_INFINITY
-      })
-    ).toEqual({ kind: 'tick', second: 3 })
-  })
-
-  it('[clock] keeps a later second of a count into a round to the usual lateness', () => {
-    expect(
-      markSecond({
-        fromSecond: 5,
-        kind: 'countdown',
-        leftMs: 1_600,
-        markedSecond: 3
-      })
-    ).toEqual({ kind: 'silent', second: 2 })
-  })
-
-  it('[clock] marks a second once, however many times it is read', () => {
-    expect(
-      markSecond({
-        fromSecond: 5,
-        kind: 'round',
-        leftMs: 2_400,
-        markedSecond: 3
-      })
-    ).toEqual({ kind: 'same' })
+  it('[clock] leaves a second already begun silent, so it never crowds the next', () => {
+    expect(secondsAhead({ fromSecond: 5, remainingMs: 2_990 })).toEqual([2, 1])
   })
 
   it('[clock] keeps a second before the last ones silent', () => {
-    expect(
-      markSecond({
-        fromSecond: 5,
-        kind: 'round',
-        leftMs: 6_000,
-        markedSecond: 7
-      })
-    ).toEqual({ kind: 'silent', second: 6 })
+    expect(secondsAhead({ fromSecond: 3, remainingMs: 8_000 })).toEqual([
+      3, 2, 1
+    ])
   })
 
-  it('[clock] ends at nought', () => {
-    expect(
-      markSecond({ fromSecond: 5, kind: 'round', leftMs: 0, markedSecond: 1 })
-    ).toEqual({
-      kind: 'end'
-    })
+  it('[clock] has nothing left at nought', () => {
+    expect(secondsAhead({ fromSecond: 5, remainingMs: 0 })).toEqual([])
   })
 })

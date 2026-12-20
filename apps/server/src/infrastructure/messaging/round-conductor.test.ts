@@ -8,6 +8,7 @@ import {
   ABANDONED_SEAT_MS,
   RECONNECT_GRACE_MS
 } from '@melee/core/room/seat-presence'
+import { COUNT_IN_LEAD_MS } from '@melee/core/time/count-in'
 
 import { newRoom } from '@/domain/room/new-room'
 import type { Room } from '@/domain/room/room'
@@ -45,11 +46,13 @@ vi.mock('@/domain/round/track-pool', async (importOriginal) => ({
 
 const OPENED_AT = 1_000_000
 const COUNTDOWN_MS = 3_000
+/** The countdown phase: the room's count and the silent beat before it. */
+const COUNT_IN_MS = COUNTDOWN_MS + COUNT_IN_LEAD_MS
 const HOLD_MS = 8_000
 const REVEALED_AT = OPENED_AT + 20_000
 const HELD_UNTIL = REVEALED_AT + HOLD_MS
-const DRAW_DUE_AT = HELD_UNTIL - COUNTDOWN_MS - TRACK_DRAW_LEAD_MS
-const OPENS_AT = HELD_UNTIL - COUNTDOWN_MS
+const DRAW_DUE_AT = HELD_UNTIL - COUNT_IN_MS - TRACK_DRAW_LEAD_MS
+const OPENS_AT = HELD_UNTIL - COUNT_IN_MS
 
 const FIRST_TRACK: HostTrack = {
   artist: 'Daft Punk',
@@ -243,7 +246,7 @@ describe('a held blind test drawing its next track', () => {
 
     const firing = held.fire()
 
-    await vi.advanceTimersByTimeAsync(COUNTDOWN_MS + TRACK_DRAW_LEAD_MS)
+    await vi.advanceTimersByTimeAsync(COUNT_IN_MS + TRACK_DRAW_LEAD_MS)
     await firing
 
     expect(held.engine.room.phase).toBe('countdown')

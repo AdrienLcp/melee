@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import { generateHostToken } from '@melee/core/room/host-token'
+import { COUNT_IN_LEAD_MS } from '@melee/core/time/count-in'
 
 import { newRoom } from '@/domain/room/new-room'
 import type { Room } from '@/domain/room/room'
@@ -28,6 +29,8 @@ import { wakeRoom } from './round-conductor'
 
 const OPENED_AT = 1_000_000
 const COUNTDOWN_MS = 3_000
+/** The countdown phase: the room's count and the silent beat before it. */
+const COUNT_IN_MS = COUNTDOWN_MS + COUNT_IN_LEAD_MS
 const ANSWER_WINDOW_MS = 10_000
 const HOLD_MS = 5_000
 
@@ -115,7 +118,7 @@ describe('a room restored from a snapshot', () => {
     const snapshot = buzzerRoomInCountdown()
     const restored = restore(snapshot, { at: OPENED_AT + 1_000 })
 
-    expect(restored.nextWake()).toBe(OPENED_AT + COUNTDOWN_MS)
+    expect(restored.nextWake()).toBe(OPENED_AT + COUNT_IN_MS)
 
     await restored.fire()
 
@@ -124,7 +127,7 @@ describe('a room restored from a snapshot', () => {
 
   it('[deadline] runs out the floor on the window the buzz was given', async () => {
     const snapshot = buzzerRoomInCountdown()
-    const startedAt = OPENED_AT + COUNTDOWN_MS
+    const startedAt = OPENED_AT + COUNT_IN_MS
     const buzzedAt = startedAt + 2_000
 
     startRoundClock({ now: startedAt, room: snapshot, roundId: 'round-1' })
@@ -149,10 +152,10 @@ describe('a room restored from a snapshot', () => {
 
   it('[deadline] opens the next round a countdown before its hold ends, and starts it when the hold does', async () => {
     const snapshot = buzzerRoomInCountdown()
-    const revealedAt = OPENED_AT + COUNTDOWN_MS + 1_000
+    const revealedAt = OPENED_AT + COUNT_IN_MS + 1_000
 
     startRoundClock({
-      now: OPENED_AT + COUNTDOWN_MS,
+      now: OPENED_AT + COUNT_IN_MS,
       room: snapshot,
       roundId: 'round-1'
     })
@@ -160,7 +163,7 @@ describe('a room restored from a snapshot', () => {
 
     const restored = restore(snapshot, { at: revealedAt + 1_000 })
 
-    expect(restored.nextWake()).toBe(revealedAt + HOLD_MS - COUNTDOWN_MS)
+    expect(restored.nextWake()).toBe(revealedAt + HOLD_MS - COUNT_IN_MS)
 
     await restored.fire()
 
@@ -171,11 +174,11 @@ describe('a room restored from a snapshot', () => {
 
   it('[deadline] counts the whole countdown in when the alarm opening it fires late', async () => {
     const snapshot = buzzerRoomInCountdown()
-    const revealedAt = OPENED_AT + COUNTDOWN_MS + 1_000
+    const revealedAt = OPENED_AT + COUNT_IN_MS + 1_000
     const lateMs = 700
 
     startRoundClock({
-      now: OPENED_AT + COUNTDOWN_MS,
+      now: OPENED_AT + COUNT_IN_MS,
       room: snapshot,
       roundId: 'round-1'
     })
@@ -188,7 +191,7 @@ describe('a room restored from a snapshot', () => {
     await wakeRoom(restored.engine)
 
     expect(restored.engine.room.phase).toBe('countdown')
-    expect(restored.engine.room.round?.startsAt).toBe(firesAt + COUNTDOWN_MS)
+    expect(restored.engine.room.round?.startsAt).toBe(firesAt + COUNT_IN_MS)
   })
 
   it('[deadline] asks for nothing while the round is frozen for an absent host', () => {

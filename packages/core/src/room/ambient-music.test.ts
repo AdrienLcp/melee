@@ -13,10 +13,11 @@ const PLAYING_QUIZ = {
 } as const
 
 describe('ambientMoodOf', () => {
-  it('[ambient-music] plays calm under a lobby and lively around a reveal', () => {
+  it('[ambient-music] plays calm under a lobby and a count, lively around a reveal', () => {
     expect(
       ambientMoodOf({ ...PLAYING_QUIZ, phase: 'lobby', roundKind: null })
     ).toBe('calm')
+    expect(ambientMoodOf({ ...PLAYING_QUIZ, phase: 'countdown' })).toBe('calm')
     expect(ambientMoodOf({ ...PLAYING_QUIZ, phase: 'revealed' })).toBe('lively')
     expect(ambientMoodOf({ ...PLAYING_QUIZ, phase: 'finished' })).toBe('final')
   })

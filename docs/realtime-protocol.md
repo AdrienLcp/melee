@@ -400,13 +400,22 @@ frame.
   screen — one alone included, a game chosen, `hostOpensNextRound` off — stamps
   `readyStartsAt` on the room view, `READY_HOLD_MS` out (`settleTableStart`,
   on every publish). It is the lobby's `advancesAt`: the room has no round to
-  carry it. The `start` deadline fires `countdownMs` before it (and a blind
+  carry it. The `start` deadline fires `countInMs` before it (and a blind
   test's draw lead before that), so the first round counts in where the bar
   ends; from the final board it replays the same evening first
   (`restartGame`), the table kept ready. A seat un-readying, leaving or going
   away clears it, a settings change in the lobby starts it over; `finishGame`, `restartGame` and
   `openRound` clear every seat's ready. The host's own start or replay still
   goes at once, and one crossing the deadline in `countdown` is dropped.
+- **A count opens a silent beat early.** The countdown phase lasts
+  `countInMs` (`@melee/core/time/count-in`): `countdownMs` plus
+  `COUNT_IN_LEAD_MS` for a count of a second or more, so the snapshot reaches
+  the speaker before its "3" whatever the alarm, the network and a busy wall
+  cost it. `startsAt` is still the count's nought — the clip, Reflex's
+  `flipsAt` and the round clock read it unchanged — and the token stays blank
+  until `countdownMs` is left. The speaker lays every tone of a count on the
+  audio clock as the deadline first appears (`useLastSeconds`, `timer-cue.ts`),
+  once per deadline id, and calls off the ones still ahead when it goes.
 - **Nothing counts down that will not be honoured.** The `start` and
   `advance` deadlines wait for the console, so neither ready hold is armed
   while it is away — `settleTableStart` and `settleReadyHold` read

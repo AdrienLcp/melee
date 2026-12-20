@@ -185,7 +185,11 @@ const PhaseStage: React.FC<RoomStageProps> = ({
   ) {
     return (
       <div className='stage counting-in'>
-        <Countdown clock={clock} target={round.startsAt} />
+        <Countdown
+          clock={clock}
+          countdownMs={view.settings.countdownMs}
+          target={round.startsAt}
+        />
         <CountPrompt targetSeconds={counting.targetSeconds} />
       </div>
     )
@@ -206,7 +210,11 @@ const PhaseStage: React.FC<RoomStageProps> = ({
     return (
       <div className={recap === null ? 'stage solo' : 'stage counting-in'}>
         {recap === null && <NextGameName settings={view.settings} />}
-        <Countdown clock={clock} target={round.startsAt} />
+        <Countdown
+          clock={clock}
+          countdownMs={view.settings.countdownMs}
+          target={round.startsAt}
+        />
         {recap !== null && (
           <RevealPanel
             isWallShowing={view.isWallConnected}

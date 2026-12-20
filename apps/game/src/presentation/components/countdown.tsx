@@ -15,6 +15,12 @@ type CountdownProps = {
   /** This device's estimate of the server clock; `null` before the first pong. */
   clock: ClockEstimate | null
   className?: string
+  /**
+   * The room's count. The server opens it a beat early so the speaker has it
+   * before its first tone: the token stays blank through that beat, and each
+   * figure is struck as its tone sounds.
+   */
+  countdownMs: number
   /** Server time the countdown lands on, not a duration. */
   target: number
 }
@@ -27,9 +33,10 @@ type CountdownProps = {
 export const Countdown: React.FC<CountdownProps> = ({
   clock,
   className,
+  countdownMs,
   target
 }) => {
-  const seconds = useSecondsLeft(clock, target)
+  const seconds = useSecondsLeft({ clock, countdownMs, target })
   const { leaving, onLeft } = useLeavingSecond(seconds)
 
   return (
@@ -45,9 +52,11 @@ export const Countdown: React.FC<CountdownProps> = ({
           {leaving}
         </span>
       )}
-      <span className='numeral' key={seconds}>
-        {seconds}
-      </span>
+      {seconds !== null && (
+        <span className='numeral' key={seconds}>
+          {seconds}
+        </span>
+      )}
     </p>
   )
 }
@@ -57,7 +66,7 @@ export const Countdown: React.FC<CountdownProps> = ({
  * next one is struck over it rather than onto an empty token.
  */
 const useLeavingSecond = (
-  seconds: number
+  seconds: number | null
 ): { leaving: number | null; onLeft: React.AnimationEventHandler } => {
   const [shown, setShown] = useState(seconds)
   const [leaving, setLeaving] = useState<number | null>(null)
@@ -78,27 +87,47 @@ const useLeavingSecond = (
 }
 
 /**
- * The second still to strike, held at 1 past zero: the token stays on until
- * the round's snapshot lands, and the screen's own exit carries it off over
- * the round (`useRoomView`). A token lifted before zero left that exit an
- * empty screen to carry, blank for as long as the snapshot took to arrive.
+ * The second still to strike, `null` before the count begins, and held at 1
+ * past zero: the token stays on until the round's snapshot lands, and the
+ * screen's own exit carries it off over the round (`useRoomView`). A token
+ * lifted before zero left that exit an empty screen to carry, blank for as
+ * long as the snapshot took to arrive.
  */
-const secondsAt = (remainingMs: number): number =>
-  Math.max(1, Math.ceil(remainingMs / 1000))
+const secondsAt = ({
+  countdownMs,
+  remainingMs
+}: {
+  countdownMs: number
+  remainingMs: number
+}): number | null =>
+  remainingMs > countdownMs ? null : Math.max(1, Math.ceil(remainingMs / 1000))
 
-const useSecondsLeft = (
-  clock: ClockEstimate | null,
+const useSecondsLeft = ({
+  clock,
+  countdownMs,
+  target
+}: {
+  clock: ClockEstimate | null
+  countdownMs: number
   target: number
-): number => {
+}): number | null => {
   const [seconds, setSeconds] = useState(() =>
-    secondsAt(millisecondsUntil(clock, target, nowMs()))
+    secondsAt({
+      countdownMs,
+      remainingMs: millisecondsUntil(clock, target, nowMs())
+    })
   )
 
   useEffect(() => {
     let frame = 0
 
     const tick = (): void => {
-      setSeconds(secondsAt(millisecondsUntil(clock, target, nowMs())))
+      setSeconds(
+        secondsAt({
+          countdownMs,
+          remainingMs: millisecondsUntil(clock, target, nowMs())
+        })
+      )
       frame = requestAnimationFrame(tick)
     }
 
@@ -107,7 +136,7 @@ const useSecondsLeft = (
     return () => {
       cancelAnimationFrame(frame)
     }
-  }, [clock, target])
+  }, [clock, countdownMs, target])
 
   return seconds
 }

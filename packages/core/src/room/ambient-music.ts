@@ -7,15 +7,15 @@ import {
 } from '@melee/protocol/room'
 
 /**
- * How much of the soundtrack plays: `calm` under a lobby filling up and a
- * round being thought about, `lively` around a reveal and the count into the
- * next round, `final` under the board that ends the game.
+ * How much of the soundtrack plays: `calm` under a lobby filling up, a round
+ * being thought about and the count into it, whose beeps must carry over the
+ * music, `lively` around a reveal, `final` under the board that ends the game.
  */
 export type AmbientMood = 'calm' | 'lively' | 'final'
 
 const MOOD_OF_PHASE: Readonly<Record<RoomPhase, AmbientMood>> = {
   buzzed: 'calm',
-  countdown: 'lively',
+  countdown: 'calm',
   finished: 'final',
   lobby: 'calm',
   playing: 'calm',
