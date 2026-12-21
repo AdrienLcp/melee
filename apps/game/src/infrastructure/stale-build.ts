@@ -14,6 +14,17 @@ export const STALE_BUILD_RELOAD_COOLDOWN_MS = 10_000
 
 const NEVER_SETTLES: Promise<never> = new Promise(() => undefined)
 
+const lastReloadAtBoot = readStaleBuildReloadAt()
+
+/**
+ * This page is the one a stale-build reload just fetched: the screen says it
+ * is updating, not connecting, until its socket first opens — the blink a
+ * deploy changing the protocol costs reads as what it is rather than a fault.
+ */
+export const isBootedOntoNewBuild =
+  lastReloadAtBoot !== null &&
+  nowMs() - lastReloadAtBoot < STALE_BUILD_RELOAD_COOLDOWN_MS
+
 let isReloadingOntoNewBuild = false
 
 /**

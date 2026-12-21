@@ -1218,7 +1218,8 @@ const PORTUGUESE = defineDictionary({
     connecting: 'A ligar…',
     latency: '· {milliseconds:number} ms',
     open: 'Ligado',
-    refused: 'Desligado'
+    refused: 'Desligado',
+    updating: 'A atualizar…'
   },
   /**
    * These three sentences are not blurb. CC BY-SA 4.0 §3(a)(1)(B) asks that a

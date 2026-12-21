@@ -1145,7 +1145,8 @@ export const EN_DICTIONARY = defineDictionary({
     connecting: 'Connecting',
     latency: '· {milliseconds:number} ms',
     open: 'Connected',
-    refused: 'Disconnected'
+    refused: 'Disconnected',
+    updating: 'Updating'
   },
   /**
    * These three sentences are not blurb. CC BY-SA 4.0 §3(a)(1)(B) asks that a

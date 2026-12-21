@@ -20,5 +20,10 @@
     position: fixed
     z-index: 2
 
+    // A page a deploy reloaded says so from its first frame: the delay above
+    // would open it just as the round comes back.
+    &[data-shown][data-at-once]
+      transition-delay: 0s
+
     &:not([data-shown]) .connection-dot
       animation-play-state: paused

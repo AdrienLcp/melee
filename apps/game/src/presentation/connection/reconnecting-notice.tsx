@@ -1,6 +1,7 @@
 import type React from 'react'
 
 import type { SocketStatus } from '@/infrastructure/messaging/use-room-socket'
+import { isBootedOntoNewBuild } from '@/infrastructure/stale-build'
 import {
   ConnectionDot,
   connectionStatusKey
@@ -25,19 +26,31 @@ const isShownStatus = (
  */
 export const ReconnectingNotice: React.FC = () => {
   const translate = useTranslate()
-  const status = useConnection()?.status
+  const connection = useConnection()
+  const status = connection?.status
+  const isUpdating =
+    isBootedOntoNewBuild &&
+    (connection?.openings ?? 0) === 0 &&
+    status !== 'open' &&
+    status !== 'refused'
 
-  const isShown = isShownStatus(status)
-  const said = useLastShown(isShown ? status : null) ?? 'connecting'
+  const isShown = isUpdating || isShownStatus(status)
+  const said =
+    useLastShown(
+      isUpdating ? 'updating' : isShownStatus(status) ? status : null
+    ) ?? 'connecting'
 
   return (
     <p
       className='reconnecting-notice'
+      data-at-once={isUpdating || undefined}
       data-shown={isShown || undefined}
       role='status'
     >
-      <ConnectionDot status={said} />
-      {translate(connectionStatusKey(said))}
+      <ConnectionDot status={said === 'updating' ? 'connecting' : said} />
+      {translate(
+        said === 'updating' ? 'connection.updating' : connectionStatusKey(said)
+      )}
     </p>
   )
 }

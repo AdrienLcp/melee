@@ -1111,7 +1111,8 @@ export const FR_DICTIONARY = defineDictionary({
     connecting: 'Connexion…',
     latency: '· {milliseconds:number} ms',
     open: 'Connecté',
-    refused: 'Déconnecté'
+    refused: 'Déconnecté',
+    updating: 'Mise à jour…'
   },
   credits: {
     enable:

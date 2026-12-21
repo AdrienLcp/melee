@@ -14,7 +14,8 @@ one part.
   scores went on, and the room took the new code within half a minute. A
   screen still on the previous page that cannot read the new views now
   reloads onto the new build, where it used to freeze on the last view it
-  read; a new page refused by a room still on the old code tries again
+  read, and says _Mise à jour…_ until it is back; a new page refused by a
+  room still on the old code tries again
   rather than showing a refusal. `pnpm deploy:production` reads the live
   tables only when the protocol changes, the one deploy a table can see.
 - `[Server]` **Every rollback production can take is drilled.**
