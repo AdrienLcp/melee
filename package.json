@@ -11,7 +11,7 @@
     "deploy:production": "node scripts/operations/deploy-production.ts",
     "deps:upgrade": "corepack use pnpm@latest && pnpm -r up -L",
     "dev": "pnpm --parallel --filter @melee/server --filter @melee/game dev",
-    "lighthouse": "pnpm build && node --import tsx scripts/lighthouse.ts",
+    "lighthouse": "node --import tsx scripts/lighthouse.ts",
     "lint": "vp check --fix",
     "lint:ci": "pnpm --filter @melee/server exec wrangler types && vp check",
     "prepare": "git config core.hooksPath .githooks",
@@ -28,6 +28,7 @@
     "tiles:measure": "node --import tsx scripts/measure-tile-flags.ts",
     "typecheck": "pnpm -r --parallel exec tsc --noEmit && tsc --noEmit -p e2e && tsc --noEmit -p tsconfig.root.json",
     "validate": "pnpm lint:ci && pnpm spell && pnpm build && pnpm typecheck && pnpm test:coverage",
+    "worker:secret": "node scripts/operations/worker-secret.ts",
     "worktree": "node scripts/operations/worktree.ts"
   },
   "devDependencies": {

@@ -14,13 +14,17 @@ pnpm ci:watch <sha>
 
 Without a sha it reads `HEAD`; `--no-wait` prints where the run stands and
 stops (exit 3 while it still runs). A production run:
-`gh run list --workflow deploy-production.yaml --limit 5`, then
-`gh run view <id> --log-failed`. Re-run it once the cause is fixed
-— or straight away for a network hiccup:
 
 ```powershell
-gh run rerun <id> --failed
+pnpm ci:watch <sha> --workflow deploy-production.yaml
 ```
+
+A production run is dispatched on `main`, so `<sha>` is `main`'s head when
+`deploy:production` started it, not the commit it deployed (they differ on a
+rollback or a `--commit` deploy).
+
+On a red run it ends with the command that re-runs the failed jobs, once the
+cause is fixed — or straight away for a network hiccup.
 
 A failed end-to-end shard uploads its traces (`playwright-traces-<shard>`),
 and a failed Lighthouse its reports (`lighthouse-reports`), as artifacts of

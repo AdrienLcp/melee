@@ -3,6 +3,18 @@ import { createRequire } from 'node:module'
 
 import { chromium } from '@playwright/test'
 
+import { exitOnHelp, exitWithError, runCommand } from './operations/shell.ts'
+
+exitOnHelp(`pnpm lighthouse — builds the app, then runs Lighthouse CI over it against
+the floors of lighthouserc. Run it before shipping a change a visitor sees.
+
+Usage: pnpm lighthouse [lhci autorun options] [-h, --help]
+
+Needs Chromium for Playwright. Writes its reports under .lighthouseci.
+Exits 0 when every score holds its floor, 1 otherwise.`)
+
+if (!runCommand('pnpm build')) exitWithError('lighthouse', 'the build failed')
+
 /**
  * Lighthouse CI over the built app, against a browser it did not launch.
  *

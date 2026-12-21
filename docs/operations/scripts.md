@@ -1,8 +1,9 @@
 # Scripts
 
 Every procedure that is the same each time is one command. A session runs it
-and reads its summary; anyone runs it the same way without one. Each prints
-its options with `--help`, where it takes options.
+and reads its summary; anyone runs it the same way without one. `--help` on any
+of them but `deps:upgrade` (a chain of pnpm commands, which runs anyway) prints
+its usage and runs nothing.
 
 | Command                                          | What it answers                                                                  | Writes?                                                       |
 | ------------------------------------------------ | -------------------------------------------------------------------------------- | ------------------------------------------------------------- |
@@ -10,15 +11,16 @@ its options with `--help`, where it takes options.
 | `pnpm worktree land`                             | The worktree's commits rebased and pushed to `main`, and the sha to watch        | Pushes `main` (deploys staging once CI is green); `--dry-run` |
 | `pnpm worktree clean <branch>`                   | A landed worktree and its branch gone, the worktrees left                        | Deletes; refuses anything not landed; `--dry-run`             |
 | `pnpm worktree sync`                             | The main checkout fast-forwarded to `origin/main`                                | The main checkout, fast-forward only                          |
-| `pnpm ci:watch [<sha>]`                          | A commit's CI run, job by job, and the failing log up to its error               | No                                                            |
+| `pnpm ci:watch [<sha>] [--workflow <file>]`      | A commit's CI run, job by job, and the failing log up to its error               | No                                                            |
 | `pnpm ship`                                      | `main` pushed from the main checkout, its run followed to the staging deploy     | Pushes `main`                                                 |
 | `pnpm deploy:production`                         | A commit of `main` in production, and the build production reports               | Production; `--dry-run`                                       |
 | `pnpm secrets:sync`                              | The deploy secrets of GitHub written from Bitwarden                              | GitHub secrets                                                |
+| `pnpm worker:secret <NAME> "<entry>" --env <e>`  | A secret one Worker reads, set from its Bitwarden entry                          | The Worker's secret; `--dry-run`                              |
 | `pnpm reports [<query>]`                         | The error reports of production (`--env staging`, `--local`)                     | Only `delete <id>`                                            |
 | `pnpm stats`                                     | The figures `/admin` draws, as text or JSON                                      | No                                                            |
 | `node scripts/operations/probe.ts <url> [<sha>]` | What a deployed Melee serves: build, shell, cache headers, a room lookup         | No                                                            |
 | `pnpm deps:upgrade`                              | pnpm and every dependency at its latest                                          | `package.json` files and the lockfile                         |
-| `pnpm lighthouse`                                | The Lighthouse scores of the built app                                           | Reports under `.lighthouseci`                                 |
+| `pnpm lighthouse`                                | The app built, then its Lighthouse scores                                        | `dist`, reports under `.lighthouseci`                         |
 | `pnpm scale:measure`                             | Where each _To scale_ figure stands in its grid                                  | `scale-figures.json`                                          |
 | `pnpm tiles:measure`                             | How much of each flag a sliding tile shows                                       | `tile-flags.ts` of the sliding-tiles puzzle                   |
 
@@ -43,8 +45,8 @@ under `apps/server/scripts/.cache/`) unless said otherwise.
 ## Prerequisites
 
 Node 26 and pnpm through corepack; `gh` logged in for anything that reads or
-starts a run; the Bitwarden CLI unlocked for `secrets:sync`, `stats` and the
-remote `reports` ([secrets.md](secrets.md)). `pnpm worktree` and `ci:watch`
+starts a run; the Bitwarden CLI unlocked for `secrets:sync`, `worker:secret`, `stats` and
+the remote `reports` ([secrets.md](secrets.md)). `pnpm worktree` and `ci:watch`
 need nothing else.
 
 ## Exit codes

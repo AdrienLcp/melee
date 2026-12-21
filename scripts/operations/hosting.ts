@@ -7,5 +7,7 @@ export const HOSTING = {
   /** Deployed by `deploy-production.yaml`, run by hand. */
   productionDomain: 'melee.adrienlcp.com',
   /** Deployed by every green push to `main`: what `pnpm ship` waits for. */
-  stagingDomain: 'staging.melee.adrienlcp.com'
+  stagingDomain: 'staging.melee.adrienlcp.com',
+  /** Where wrangler and wrangler.jsonc live: `.`, or the Worker's app in a monorepo (`apps/worker`). */
+  workerDirectory: 'apps/server'
 } as const

@@ -141,25 +141,31 @@ read without a code (a shared, public deck) would reopen this.
 ## Worker secrets
 
 The only value the Worker reads as a secret is `ADMIN_TOKEN`, one per
-environment ([secrets.md](secrets.md), _The entries_). Unlock first
-([secrets.md](secrets.md), _Unlocking_), then in that terminal:
+environment ([secrets.md](secrets.md), _The entries_). The value goes from
+Bitwarden to Wrangler without being printed, with the environment's deploy
+token; the script runs Wrangler in `apps/server` (`workerDirectory` in
+`scripts/operations/hosting.ts`):
+
+```powershell
+pnpm worker:secret ADMIN_TOKEN "melee ADMIN_TOKEN production" --env production
+```
+
+```powershell
+pnpm worker:secret ADMIN_TOKEN "melee ADMIN_TOKEN staging" --env staging
+```
+
+Expected: Wrangler's `Success! Uploaded secret ADMIN_TOKEN`, then
+`ADMIN_TOKEN set on <environment> from "…"`. `--dry-run` reads both secrets
+and sets nothing.
+
+The other commands of this page run in a terminal set up by hand: unlock
+([secrets.md](secrets.md), _Unlocking_), then
 
 ```powershell
 $env:CLOUDFLARE_ACCOUNT_ID = "431a529079f2d76802b95056e39950f0"; $env:CLOUDFLARE_API_TOKEN = bw get password "Cloudflare Pages token"
 ```
 
-From `apps/server`:
-
-```powershell
-bw get password "melee ADMIN_TOKEN production" | pnpm exec wrangler secret put ADMIN_TOKEN
-```
-
-```powershell
-bw get password "melee ADMIN_TOKEN staging" | pnpm exec wrangler secret put ADMIN_TOKEN --env staging
-```
-
-Expected: `Success! Uploaded secret ADMIN_TOKEN`. Close the terminal
-afterwards: it holds the token.
+and close the terminal afterwards: it holds the token.
 
 ## Deploy by hand
 

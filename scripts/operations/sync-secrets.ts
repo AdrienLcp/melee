@@ -1,12 +1,26 @@
 import { readSecret } from './bitwarden.ts'
 import { HOSTING } from './hosting.ts'
 import { SECRET_ENTRIES } from './secret-entries.ts'
-import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
+import {
+  exitOnHelp,
+  exitWithError,
+  printStep,
+  readCommand,
+  runCommand
+} from './shell.ts'
+
+exitOnHelp(`pnpm secrets:sync — writes the GitHub secrets the CI deploys read, from the
+personal Bitwarden account: CLOUDFLARE_ACCOUNT_ID for the repository, and
+CLOUDFLARE_API_TOKEN for each of the production and staging environments.
+Run it for a new repository, or after renewing a Cloudflare deploy token.
+
+Usage: pnpm secrets:sync [-h, --help]
+
+Needs the Bitwarden CLI set up and the entries listed in
+docs/operations/secrets.md. Writes the repository's and environments' secrets
+on GitHub. Exits 0 once all are set, 1 when a secret cannot be read or written.`)
 
 /**
- * `pnpm secrets:sync` — writes the secrets the CI deploys read, from the
- * personal Bitwarden account. Run it after renewing a token.
- *
  * Each deploy token is an *environment* secret: only a job that names that
  * environment, on a branch the environment accepts (`main`), can read it, so
  * the staging job never holds the token that replaces production.

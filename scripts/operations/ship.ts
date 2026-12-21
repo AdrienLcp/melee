@@ -1,13 +1,25 @@
 import { setTimeout as wait } from 'node:timers/promises'
 
 import { HOSTING } from './hosting.ts'
-import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
+import {
+  exitOnHelp,
+  exitWithError,
+  printStep,
+  readCommand,
+  runCommand
+} from './shell.ts'
 
-/**
- * `pnpm ship` — pushes `main`; the CI workflow validates it and deploys it
- * to staging. Nothing is built or deployed from this machine, and production
- * is `deploy-production.yaml`, run by hand once staging has been tried.
- */
+exitOnHelp(`pnpm ship — pushes main; the CI workflow validates it, deploys it to
+staging, and this command follows that run to its end. Nothing is built or
+deployed from this machine; production is pnpm deploy:production, once staging
+has been tried. Run it to deploy, once the work is committed on main.
+
+Usage: pnpm ship [-h, --help]
+
+Needs main checked out, everything committed, origin/main pulled; gh logged
+in to follow the run (without it, the push is done and the Actions page printed).
+Exits 0 once deployed to staging (or pushed without gh), 1 when a check refuses,
+the push fails or the CI run fails. docs/operations/deploying.md`)
 
 const SCOPE = 'ship'
 const CI_WORKFLOW = 'ci.yaml'

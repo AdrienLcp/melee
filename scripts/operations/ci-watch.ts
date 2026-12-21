@@ -4,33 +4,28 @@ import { parseArgs } from 'node:util'
 import { HOSTING } from './hosting.ts'
 import { exitWithError, printStep, readCommand } from './shell.ts'
 
-/**
- * `pnpm ci:watch` — the CI run of a commit of `main`, read the way a session
- * reads it after landing: each job once as it ends, then the failing steps'
- * log when one is red. Reads GitHub only; changes nothing.
- *
- *   pnpm ci:watch              the run of HEAD, followed to its end
- *   pnpm ci:watch abc1234      the run of that commit
- *   pnpm ci:watch --no-wait    where the run stands now, without waiting
- *
- * Needs `gh` logged in. Exits 0 on a green run, 1 on a red one or when no
- * run is found, 3 when --no-wait finds it still running, 2 on a bad option.
- * docs/operations/troubleshooting.md says what to do with a failure.
- */
-
 const SCOPE = 'ci:watch'
-const CI_WORKFLOW = 'ci.yaml'
 const RUN_LOOKUP_ATTEMPTS = 15
 const RUN_LOOKUP_INTERVAL_MS = 2000
 const POLL_INTERVAL_MS = 30_000
 const FAILED_LOG_LINES = 60
 const REPOSITORY = HOSTING.githubRepository
 
-const USAGE = `Usage: pnpm ci:watch [<sha>] [--no-wait]
+const USAGE = `pnpm ci:watch — the CI run of a pushed commit: each job once as it ends,
+then the failing steps' log when one is red. Run it after a push, or to read
+why a run failed. Reads GitHub only; changes nothing.
 
-  <sha>       commit whose ci.yaml run to read, full or short (default: HEAD)
-  --no-wait   print where the run stands and stop
-  -h, --help  this help`
+Usage: pnpm ci:watch [<sha>] [--workflow <file>] [--no-wait]
+
+  <sha>              commit whose run to read, full or short (default: HEAD)
+  --workflow <file>  the workflow file to read (default: ci.yaml)
+  --no-wait          print where the run stands and stop
+  -h, --help         this help
+
+Needs gh logged in (gh auth status).
+Exits 0 on a green run, 1 on a red one or when no run is found, 2 on a bad
+option, 3 when --no-wait finds it still running.
+docs/operations/troubleshooting.md says what to do with a failure.`
 
 type Job = { conclusion: string; name: string; status: string }
 type Run = { conclusion: string; jobs: Job[]; status: string; url: string }
@@ -44,7 +39,8 @@ const readOptions = () => {
       allowPositionals: true,
       options: {
         help: { short: 'h', type: 'boolean' },
-        'no-wait': { type: 'boolean' }
+        'no-wait': { type: 'boolean' },
+        workflow: { default: 'ci.yaml', type: 'string' }
       }
     })
   } catch (error) {
@@ -79,9 +75,22 @@ const parseRun = (json: string): Run | null => {
   }
 }
 
+const { positionals, values } = readOptions()
+if (values.help) {
+  process.stdout.write(`${USAGE}\n`)
+  process.exit(0)
+}
+const workflow = values.workflow
+if (!/^[\w.-]+\.ya?ml$/.test(workflow)) {
+  process.stderr.write(
+    `${SCOPE}: --workflow takes a file name such as ci.yaml\n${USAGE}\n`
+  )
+  process.exit(2)
+}
+
 const findRun = async (sha: string, attemptsLeft: number): Promise<string> => {
   const { stdout } = readCommand(
-    `gh run list -R ${REPOSITORY} --workflow ${CI_WORKFLOW} --commit ${sha} --json databaseId -q ".[0].databaseId"`
+    `gh run list -R ${REPOSITORY} --workflow ${workflow} --commit ${sha} --json databaseId -q ".[0].databaseId"`
   )
   if (stdout || attemptsLeft <= 1) return stdout
   await wait(RUN_LOOKUP_INTERVAL_MS)
@@ -95,12 +104,6 @@ const readRun = (runId: string) => {
   )
 
   return ok ? parseRun(stdout) : null
-}
-
-const { positionals, values } = readOptions()
-if (values.help) {
-  process.stdout.write(`${USAGE}\n`)
-  process.exit(0)
 }
 
 const given = positionals[0]?.trim()
@@ -117,7 +120,7 @@ const runId =
   (await findRun(sha, RUN_LOOKUP_ATTEMPTS)) ||
   exitWithError(
     SCOPE,
-    `no ${CI_WORKFLOW} run for ${sha.slice(0, 7)}: is it pushed, and gh logged in?`
+    `no ${workflow} run for ${sha.slice(0, 7)}: is it pushed, and gh logged in?`
   )
 
 const reported = new Set<string>()
@@ -142,7 +145,7 @@ const follow = async (): Promise<Run> => {
   return follow()
 }
 
-printStep(SCOPE, `run ${runId} for ${sha.slice(0, 7)}`)
+printStep(SCOPE, `${workflow} run ${runId} for ${sha.slice(0, 7)}`)
 const run = await follow()
 
 if (run.status !== 'completed') {
@@ -155,9 +158,13 @@ if (run.conclusion === 'success') {
   process.exit(0)
 }
 
-const log = readCommand(
+const failedLog = readCommand(
   `gh run view ${runId} -R ${REPOSITORY} --log-failed`
-).stdout
+)
+if (!failedLog.ok) {
+  exitWithError(SCOPE, `could not read the failed log: ${run.url}`)
+}
+const log = failedLog.stdout
 // each line is `job<TAB>step<TAB>timestamp text`; what matters ends at the job's first ##[error]
 const linesByJob = Map.groupBy(
   log.split('\n'),
@@ -173,5 +180,5 @@ for (const [job, lines] of linesByJob) {
 }
 exitWithError(
   SCOPE,
-  `${run.conclusion}: ${run.url} — see docs/operations/troubleshooting.md`
+  `${run.conclusion}: ${run.url} — rerun once fixed: gh run rerun ${runId} --failed`
 )
