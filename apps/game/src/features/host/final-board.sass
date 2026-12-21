@@ -126,8 +126,22 @@
       min-height: 0
 
   // The console's card beside a wall names the teams and their cases alone:
-  // its trays of eight seats ran under the presses, and the wall beside it
-  // shows every seat in its tray.
+  // its trays of eight seats scrolled inside the card at every height, the
+  // roster beside it ranks every seat and the wall shows them in their trays.
+  // Any other stage this short has no room for them either.
+  .podium-round .final-board .team-roster:has(.members > :nth-child(4))
+    gap: var(--space-2xs)
+    grid-template-columns: minmax(0, 1fr)
+
+    // A tray per line, its case beside its name.
+    .team
+      align-items: center
+      grid-template-columns: minmax(0, 1fr) auto
+      padding-block: 0.5rem 0
+
+    .members
+      display: none
+
   @container finished (height < 25rem)
     .final-board .team-roster:has(.members > :nth-child(4)) .members
       display: none

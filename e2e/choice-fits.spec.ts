@@ -2514,6 +2514,58 @@ for (const race of FULL_RACES) {
 }
 
 /**
+ * Beside a wall the console's card is the host's own, its page free to scroll
+ * on a phone: what it must not do is scroll the teams' trays inside the card.
+ */
+test('[layout] console beside a wall, final board of a full race in teams: every tray inside its card', async ({
+  page
+}) => {
+  await serveRoom({
+    page,
+    view: {
+      ...finalRaceOfAFullTable({ inTeams: true }),
+      isWallConnected: true,
+      wallCount: 1
+    }
+  })
+  await page.addInitScript(() => {
+    localStorage.setItem('melee:locale', 'fr')
+    localStorage.setItem('melee:volume', '0')
+  })
+  await page.setViewportSize({ height: 1080, width: 1920 })
+  await page.goto(`/host/${ROOM_CODE}`)
+  await expect(
+    page.locator('.final-board .team-roster .team').first()
+  ).toBeVisible()
+
+  const faults: string[] = []
+
+  for (const [width, height] of ROOM_VIEWPORTS) {
+    await resizeTo({ height, page, width })
+
+    const cut = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.final-board .team-roster')]
+        .filter((roster) => roster.checkVisibility())
+        .flatMap((roster) => {
+          const box = roster.getBoundingClientRect()
+
+          return [...roster.querySelectorAll<HTMLElement>(':scope > .team')]
+            .filter(
+              (team) => team.getBoundingClientRect().bottom > box.bottom + 0.5
+            )
+            .map((team) => team.textContent?.slice(0, 12) ?? '')
+        })
+    )
+
+    if (cut.length > 0) {
+      faults.push(`${width}×${height} ${JSON.stringify(cut)}`)
+    }
+  }
+
+  expect(faults).toEqual([])
+})
+
+/**
  * The console the room reads, with no wall: the track rings it, so the stage
  * is what the ring leaves, and three trays of eight seats are taller than it.
  */

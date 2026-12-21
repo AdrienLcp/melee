@@ -145,7 +145,9 @@ one part.
   its bar; a team evening lays its trays abreast; the console's presses
   stand in one row under the board. Twenty-four seats fit the wall and the
   console without a scroll, lying down and upright; a phone too short for
-  them shows the race's track in their place.
+  them shows the race's track in their place. Beside a wall, the console's
+  card lists each team on one line with its case, its seats left to the
+  roster beside it: its trays scrolled inside the card at every height.
 
 - `[Game]` **Lumières is a noughts-and-crosses grid.** The board is a grid
   printed in ink on plain felt, and the light is the one cut piece on it, a
