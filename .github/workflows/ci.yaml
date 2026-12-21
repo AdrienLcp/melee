@@ -139,15 +139,33 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  # The Worker of this commit and of the last two production releases,
+  # swapped under rooms in play in both directions: what a rollback of one
+  # or two versions, and the deploy itself, would hand a table
+  # (docs/operations/deploying.md, _Roll back_).
+  rollback-drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: ./.github/actions/setup-workspace
+
+      - name: Drill the rollbacks
+        run: node scripts/operations/rollback-drill.ts
+
   # One check standing for all of them, under the name
   # `deploy-production.yaml` looks a commit up by: a failed job above leaves
   # it skipped, never green.
   validate:
-    needs: [checks, e2e, lighthouse, gitleaks]
+    needs: [checks, e2e, lighthouse, gitleaks, rollback-drill]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - run: echo 'Checks, every end-to-end shard and Lighthouse passed.'
+      - run: echo 'Checks, every end-to-end shard, Lighthouse and the rollback drill passed.'
 
   # Every green push lands on staging, a Worker and a set of rooms of its own
   # at staging.melee.adrienlcp.com, so a fix is tried on a phone before a

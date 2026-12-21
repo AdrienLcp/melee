@@ -5,6 +5,7 @@ import { hostServerMessageSchema } from '@melee/protocol/server-message'
 
 import { consoleStageLanding } from '@/helpers/stage-replacement'
 import { noteFrame, noteRoomView } from '@/infrastructure/diagnostics'
+import { reloadOnUnreadableView } from '@/infrastructure/stale-build'
 
 import { useForgetErrorOnPhaseChange } from './use-forget-error-on-phase-change'
 import { type RoomSocket, useRoomSocket } from './use-room-socket'
@@ -47,6 +48,8 @@ export const useHostConnection = ({
     const decoded = decodeMessage(hostServerMessageSchema, raw)
 
     if (decoded.status === 'failure') {
+      reloadOnUnreadableView(raw)
+
       return
     }
 

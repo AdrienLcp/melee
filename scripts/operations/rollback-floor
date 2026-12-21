@@ -1,0 +1,3 @@
+# The oldest commit production may still be rolled back to, when a change was
+# made one-way on purpose: rollback-drill.ts skips every release older than
+# it. Empty: every release is a rollback target. See docs/operations/deploying.md.

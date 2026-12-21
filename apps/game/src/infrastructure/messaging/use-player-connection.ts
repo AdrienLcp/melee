@@ -5,6 +5,7 @@ import { playerServerMessageSchema } from '@melee/protocol/server-message'
 
 import { playerScreenLanding } from '@/helpers/player-screen-swap'
 import { noteFrame, noteRoomView } from '@/infrastructure/diagnostics'
+import { reloadOnUnreadableView } from '@/infrastructure/stale-build'
 
 import { useForgetErrorOnPhaseChange } from './use-forget-error-on-phase-change'
 import { type RoomSocket, useRoomSocket } from './use-room-socket'
@@ -43,6 +44,8 @@ export const usePlayerConnection = ({
     const decoded = decodeMessage(playerServerMessageSchema, raw)
 
     if (decoded.status === 'failure') {
+      reloadOnUnreadableView(raw)
+
       return
     }
 

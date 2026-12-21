@@ -20,9 +20,13 @@ import {
  *   pnpm deploy:production --dry-run           prints what it would run, runs nothing
  *   pnpm deploy:production --force             deploys even while a table plays
  *
- * A deploy cuts every socket, so it first reads `rooms_live`: a room with a
- * seat that moved in the last `PLAYING_WITHIN_MINUTES` is a table playing,
- * and the deploy is refused until it ends (or `--force`).
+ * A deploy cuts no socket: each room's Durable Object takes the new code
+ * between two frames and its screens stay where they are. What a table can
+ * see is a new PROTOCOL_VERSION: a screen whose page cannot read the new
+ * views reloads onto the new build, a second or two. So when the commit
+ * changes the protocol production speaks, it first reads `rooms_live`: a
+ * room with a seat that moved in the last `PLAYING_WITHIN_MINUTES` is a table
+ * playing, and the deploy is refused until it ends (or `--force`).
  *
  * Needs `gh` logged in and the wrangler login. Exits 0 once production
  * reports the commit, 1 when a table plays or the dispatch, the run or the
@@ -51,7 +55,9 @@ const describeError = (error: unknown) =>
   error instanceof Error ? error.message : String(error)
 
 /** The commit `/api/health` reports, or null when the Worker did not answer. */
-const readServedBuild = async (domain: string): Promise<string | null> => {
+type Health = { build: string; protocolVersion: number | null }
+
+const readHealth = async (domain: string): Promise<Health | null> => {
   try {
     const response = await fetch(`https://${domain}/api/health`)
     if (!response.ok) return null
@@ -61,11 +67,31 @@ const readServedBuild = async (domain: string): Promise<string | null> => {
       body !== null &&
       'build' in body &&
       typeof body.build === 'string'
-      ? body.build
+      ? {
+          build: body.build,
+          protocolVersion:
+            'protocolVersion' in body &&
+            typeof body.protocolVersion === 'number'
+              ? body.protocolVersion
+              : null
+        }
       : null
   } catch {
     return null
   }
+}
+
+const readServedBuild = async (domain: string): Promise<string | null> =>
+  (await readHealth(domain))?.build ?? null
+
+/** The protocol a commit speaks, read from its source; null when git does not have it. */
+const readProtocolVersionOf = (sha: string): number | null => {
+  const { ok, stdout } = readCommand(
+    `git show ${sha}:packages/protocol/src/version.ts`
+  )
+  const match = ok ? /PROTOCOL_VERSION = (\d+)/.exec(stdout) : null
+
+  return match === null ? null : Number(match[1])
 }
 
 const readOptions = () => {
@@ -146,42 +172,60 @@ if (commit !== undefined && !/^[0-9a-f]{7,40}$/i.test(commit)) {
   process.exit(2)
 }
 
-const tables = readPlayingTables()
-if (tables === null) {
-  if (!options.force) {
-    exitWithError(
-      SCOPE,
-      'could not read the live rooms (is wrangler logged in?): --force to deploy without looking'
-    )
-  }
-  printStep(SCOPE, '--force: deploying without reading the live rooms')
-} else if (tables.length > 0) {
-  const listed = tables
-    .map(
-      ({ code, game, idleMinutes, seats }) =>
-        `${code} (${game ?? 'no game'}, ${seats} seats, ${idleMinutes} min ago)`
-    )
-    .join(', ')
-  if (!options.force) {
-    exitWithError(
-      SCOPE,
-      `a table is playing: ${listed}. A deploy would cut it; wait for it to end, or --force`
-    )
-  }
-  printStep(SCOPE, `--force: deploying over ${listed}`)
-} else {
-  printStep(
-    SCOPE,
-    `no table played in the last ${PLAYING_WITHIN_MINUTES} minutes`
-  )
-}
-
 const expected =
   commit ?? (await readServedBuild(HOSTING.stagingDomain)) ?? undefined
 printStep(
   SCOPE,
   `deploying ${expected ?? 'the commit staging runs (staging did not answer)'}`
 )
+
+const production = await readHealth(HOSTING.productionDomain)
+const targetProtocol =
+  expected === undefined ? null : readProtocolVersionOf(expected)
+const keepsProtocol =
+  production?.protocolVersion != null &&
+  production.protocolVersion === targetProtocol
+
+if (keepsProtocol) {
+  printStep(
+    SCOPE,
+    `protocol ${targetProtocol}, as production speaks: no screen at a table sees this deploy`
+  )
+} else {
+  printStep(
+    SCOPE,
+    `protocol ${production?.protocolVersion ?? '?'} → ${targetProtocol ?? '?'}: a screen whose page cannot read the new views reloads onto the new build`
+  )
+  const tables = readPlayingTables()
+  if (tables === null) {
+    if (!options.force) {
+      exitWithError(
+        SCOPE,
+        'could not read the live rooms (is wrangler logged in?): --force to deploy without looking'
+      )
+    }
+    printStep(SCOPE, '--force: deploying without reading the live rooms')
+  } else if (tables.length > 0) {
+    const listed = tables
+      .map(
+        ({ code, game, idleMinutes, seats }) =>
+          `${code} (${game ?? 'no game'}, ${seats} seats, ${idleMinutes} min ago)`
+      )
+      .join(', ')
+    if (!options.force) {
+      exitWithError(
+        SCOPE,
+        `a table is playing: ${listed}. Its screens would reload mid-round; wait for it to end, or --force`
+      )
+    }
+    printStep(SCOPE, `--force: deploying over ${listed}`)
+  } else {
+    printStep(
+      SCOPE,
+      `no table played in the last ${PLAYING_WITHIN_MINUTES} minutes`
+    )
+  }
+}
 
 const dispatch = `gh workflow run ${WORKFLOW} -R ${HOSTING.githubRepository}${commit ? ` -f commit=${commit}` : ''}`
 

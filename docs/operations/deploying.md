@@ -63,16 +63,16 @@ Before:
    short sha as `build`.
 2. One round played on staging end to end, from a phone and a second screen:
    the code typed, a seat taken, an answer sent, the reveal and the board.
-3. A table opened on staging before the push reconnected on its own after
-   the deploy, its seats and scores kept.
+3. A table opened on staging before the push kept playing through the
+   deploy, its seats and scores kept (`pnpm deploy:table` films it).
 4. The migrations the range adds are additive:
    `git diff --stat <production build>..<commit> -- apps/server/migrations`
    shows only new files, and none drops or renames a column — a rollback
    leaves them applied.
 5. A `PROTOCOL_VERSION` bump in the range
    (`git diff <production build>..<commit> -- packages/protocol/src/version.ts`)
-   is one the range meant: every screen open in production reloads once
-   onto the new build.
+   is one the range meant: a screen open in production that cannot read
+   the new views reloads once onto the new build.
 
 After:
 
@@ -97,7 +97,9 @@ nothing. It runs `deploy-production.yaml` (the same as **Actions → Deploy
 production → Run workflow** on GitHub), follows the run, then reads
 `/api/health`.
 
-A deploy cuts every socket, so the command first reads `rooms_live` and
+A deploy that keeps production's `PROTOCOL_VERSION` goes at any hour: no
+table sees it (_What a deploy does to a table_ below). One that changes it
+may reload a screen mid-round, so the command then reads `rooms_live` and
 refuses while a table plays: a room holding a seat that moved in the last
 fifteen minutes. It names the tables; wait for them to end, or pass `--force`
 (also the way past a wrangler that cannot read D1).
@@ -117,8 +119,33 @@ Expected: the run's steps ticking green, then
 `deploy:production: production serves <commit>: https://melee.adrienlcp.com — finish the go-live checklist: docs/operations/deploying.md`,
 whose last step is the checklist's sixth line.
 
-A room in progress survives a deploy: its Durable Object keeps its state and
-the screens reconnect.
+### What a deploy does to a table
+
+Measured on staging on 2026-12-21 with `pnpm deploy:table`, a blind test
+playing on a console and two phones across three deploys — the previous
+production release, the one before it (protocol 104 → 103), and back to the
+head (103 → 104):
+
+- **No socket dropped**, in any of them, over six to eight minutes each: the
+  rounds, their clocks, the clip and the scores went on as if nothing
+  happened. Cloudflare defers a Durable Object's code update until it
+  hibernates between two frames (five minutes at most by default), and a
+  socket accepted through the hibernation API stays connected across it.
+- **The room takes the new code within half a minute**: a screen joining
+  thirty seconds after the deploy was welcomed by the new protocol.
+- **The screens already there keep their page**, so after a protocol change
+  they read views the new code writes. A view they cannot decode used to be
+  dropped in silence, a frozen screen; they now reload onto the new build
+  (`reloadOnUnreadableView`), the seat coming back with its session. That
+  reload is the one thing a table can see of a deploy, and only of one that
+  changes `PROTOCOL_VERSION`.
+- **A screen arriving inside that half-minute** loads the new page against
+  the old code and is refused `protocol_version_mismatch`; having just
+  reloaded, it now tries again on the reconnect backoff instead of showing a
+  refusal.
+
+A deploy therefore needs no wait for a quiet hour unless the protocol
+changes, which is what `pnpm deploy:production` checks.
 
 | Error                                | Fix                                                                                     |
 | ------------------------------------ | --------------------------------------------------------------------------------------- |
@@ -129,6 +156,24 @@ the screens reconnect.
 | `Authentication error [code: 10000]` | The Cloudflare token expired or lost a permission: renew it ([secrets.md](secrets.md)). |
 
 ## Roll back
+
+A rollback of one or two versions is safe by construction, and CI holds it
+so: `rollback-drill` (`pnpm rollback:drill`), a job `validate` waits for,
+runs this commit's Worker under `wrangler dev`, opens a table of every
+shelved game and plays each into the middle of a round (a buzz holding the
+floor, a pause, a reveal, every game's round in play), stops it, starts the
+last production release on the same Durable Object storage, and has every
+screen come back with its session: same phase, same round, same seats and
+scores, and a room that still answers its console. It does the same with the
+release before that, and the other way round (the release writing, this
+commit reading), which is the deploy itself. A commit that would break one of
+them never reaches staging, so never production.
+
+A change one-way on purpose — a stored field an older Worker misreads, as
+the room secrets kept as digests were — names its commit in
+`scripts/operations/rollback-floor`: the releases older than it are no
+rollback target, and the drill skips them. Say so here, as the digests do
+below.
 
 The same command, with the last good commit:
 
@@ -164,9 +209,10 @@ gh workflow run deploy-production.yaml -f environment=staging -f commit=<an olde
 Expected: the run green, its probe on the older commit, and
 `curl.exe -s https://staging.melee.adrienlcp.com/api/health` giving that
 commit as `build`. `gh workflow run ci.yaml --ref main` puts staging back on
-the head. No release is cut for staging. Not rehearsed yet: write the date
-here once it has been, with `wrangler rollback --env staging` tried in the
-same sitting.
+the head. No release is cut for staging. Rehearsed on 2026-12-21, one
+version back and two (`41273c3`, then `c78b42e`), each under a table in
+play: both green, and the table never noticed. `wrangler rollback --env
+staging` was not tried in that sitting.
 
 ## Nothing else is deployed from a laptop
 

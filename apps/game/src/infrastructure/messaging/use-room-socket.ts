@@ -293,11 +293,12 @@ export const useRoomSocket = ({
         // build loses nothing but a second by fetching the current one, and
         // the seat comes back with it. The screen stays as it is until the
         // reload lands.
-        if (
-          refusal.code === 'protocol_version_mismatch' &&
-          reloadOntoNewBuild()
-        ) {
-          giveUp = true
+        if (refusal.code === 'protocol_version_mismatch') {
+          // Refused again right after a reload: this page is the new build
+          // and the room's object still runs the old one, which it leaves
+          // within Cloudflare's code-update delay. The backoff tries again
+          // rather than ending the evening on a refusal.
+          giveUp = reloadOntoNewBuild()
           socket.close()
 
           return

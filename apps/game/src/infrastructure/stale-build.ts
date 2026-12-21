@@ -1,3 +1,7 @@
+import { z } from 'zod'
+
+import { decodeMessage } from '@melee/protocol/codec'
+
 import { reloadPage } from '@/infrastructure/browser'
 import { nowMs } from '@/infrastructure/clock'
 import {
@@ -34,6 +38,22 @@ export const reloadOntoNewBuild = (): boolean => {
   reloadPage()
 
   return true
+}
+
+const viewFrameSchema = z.object({ type: z.enum(['room.updated', 'welcome']) })
+
+/**
+ * A view this screen's schemas refuse came from a newer build: a deploy
+ * hands a live room to the new code without closing its sockets, so the
+ * `hello` that would have said `protocol_version_mismatch` is never sent
+ * again, and a screen dropping every view it cannot read sat frozen on the
+ * last one it could. Reloading fetches the build that reads it, and the seat
+ * comes back with the session.
+ */
+export const reloadOnUnreadableView = (raw: string): void => {
+  if (decodeMessage(viewFrameSchema, raw).status === 'success') {
+    reloadOntoNewBuild()
+  }
 }
 
 /**

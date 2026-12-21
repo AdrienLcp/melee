@@ -105,8 +105,9 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
-      # A room in progress survives the deploy: its Durable Object keeps its
-      # state, and the screens reconnect on their own.
+      # A room in progress does not notice: its Durable Object takes the new
+      # code between two frames and keeps its sockets
+      # (docs/operations/deploying.md, What a deploy does to a table).
       - name: Deploy
         run: |
           scope=(); [ "$TARGET" = staging ] && scope=(--env staging)

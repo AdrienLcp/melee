@@ -8,6 +8,22 @@ one part.
 
 ### Features
 
+- `[Server]` `[Game]` **A deploy reaches a table without stopping it.**
+  Measured on staging across three deploys, a rollback of one and of two
+  versions among them: no socket dropped, the round, its clock and the
+  scores went on, and the room took the new code within half a minute. A
+  screen still on the previous page that cannot read the new views now
+  reloads onto the new build, where it used to freeze on the last view it
+  read; a new page refused by a room still on the old code tries again
+  rather than showing a refusal. `pnpm deploy:production` reads the live
+  tables only when the protocol changes, the one deploy a table can see.
+- `[Server]` **Every rollback production can take is drilled.**
+  `pnpm rollback:drill`, run by CI before `validate`, plays a table of every
+  game into the middle of a round under this commit's Worker, swaps in the
+  last or the one-before-last production release on the same storage, and
+  back the other way: each screen must come back to its seat, its score and
+  its round. `pnpm deploy:table` films what a deploy does to a table in play.
+
 - `[Game]` **`/admin`'s reports read as two panes.** On a wide screen the
   list and the opened report each scroll in a pane of their own and the page
   holds still, where a panel scrolling inside a scrolling page left two bars.

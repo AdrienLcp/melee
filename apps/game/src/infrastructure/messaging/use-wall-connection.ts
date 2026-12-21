@@ -8,6 +8,7 @@ import {
 
 import { wallStageLanding } from '@/helpers/stage-replacement'
 import { noteFrame, noteRoomView } from '@/infrastructure/diagnostics'
+import { reloadOnUnreadableView } from '@/infrastructure/stale-build'
 
 import { type RoomSocket, useRoomSocket } from './use-room-socket'
 import { useRoomView } from './use-room-view'
@@ -50,6 +51,8 @@ export const useWallConnection = ({
     const decoded = decodeMessage(wallServerMessageSchema, raw)
 
     if (decoded.status === 'failure') {
+      reloadOnUnreadableView(raw)
+
       return
     }
 
