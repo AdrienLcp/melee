@@ -1,3 +1,4 @@
+// cspell:words catorze cinq cinquante cinquenta dois douze duas huit nove oito onze quarante quarenta quatro seis sessenta sete soixante treize trente treze trinta vingt vinte
 import type { LocalizedText } from '@melee/protocol/locale'
 import type { SingleVerdict } from '@melee/protocol/scoring'
 
