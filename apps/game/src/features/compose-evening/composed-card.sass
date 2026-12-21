@@ -167,7 +167,7 @@
         opacity: 0.4
 
     .card-body
-      @include fold.opens-in-column(0rem, $closed: '&[hidden]', $until-found: true)
+      @include fold.opens-in-column(0rem, $closed: '&:is(.card-fold:not([data-expanded]) > *)')
 
     .card-body-content
       display: flex
@@ -176,6 +176,11 @@
       min-height: 0
       overflow: hidden
       padding: var(--space-m) var(--space-m) var(--space-s)
+      transition: padding-block var(--transition-base, 0s) var(--ease-out)
+
+    .card-fold:not([data-expanded]) > .card-body > .card-body-content
+      padding-block: 0rem
+      transition: padding-block var(--transition-base, 0s) var(--ease-in) calc(var(--transition-fast, 0s) * 0.5)
 
     .card-settings
       display: flex

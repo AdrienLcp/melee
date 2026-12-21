@@ -60,8 +60,10 @@
       overflow-wrap: anywhere
       transition: color var(--transition-fast, 0s) var(--ease-out)
 
+    // Keyed on `data-expanded`, there from the first render: react-aria sets
+    // `hidden` in an effect, so a fold keyed on it was drawn open, then closed.
     .panel
-      @include fold.opens-in-column(0rem, $closed: '&[hidden]', $until-found: true)
+      @include fold.opens-in-column(0rem, $closed: '&:is(.disclosure:not([data-expanded]) > *)')
 
     .panel-content
       display: flex
@@ -72,3 +74,8 @@
       margin-inline: calc(-1 * focus.$ring-reach)
       padding-block-end: var(--space-m)
       padding-inline: focus.$ring-reach
+      transition: padding-block var(--transition-base, 0s) var(--ease-out)
+
+    &:not([data-expanded]) > .panel > .panel-content
+      padding-block: 0rem
+      transition: padding-block var(--transition-base, 0s) var(--ease-in) calc(var(--transition-fast, 0s) * 0.5)

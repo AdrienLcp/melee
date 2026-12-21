@@ -42,7 +42,8 @@ A motion seen twice is a mixin, never retyped:
 - `mark.pops-in-line` — a mark that grows into a line, its room opening first.
 - `fold.opens-in-column` — a block of a flex column, its row going `0fr → 1fr`;
   `$closed` where the state names the closed side, `$trades-places` for two
-  folds swapping places, `$until-found` for react-aria's `hidden="until-found"`.
+  folds swapping places. A react-aria `Disclosure` closes on its root's missing
+  `data-expanded`, never on the panel's `hidden`, which lands an effect late.
 - `fold.opens-in-line` — a word of a line, its column going `0fr → 1fr`;
   `$trades-places` for two pieces of a line swapping places.
 - `fold.opens-row` — one row of a grid among rows that stay.

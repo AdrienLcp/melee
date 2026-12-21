@@ -383,6 +383,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The menu opens at its own height.** _Report a problem_, _Project
+  with a code_ and every other fold were drawn open for a moment, then closed
+  under the hand, on every page and every screen size. They now start closed,
+  and closing one no longer drops its last few pixels at once.
+
 - `[Shared]` **A typed quiz answer takes a number in digits or in words.**
   `4`, `quatre` and `four` all answer _Quatre_, and `deux` answers _2_, in the
   three languages; a compound such as `dix-sept` is still only a word. A

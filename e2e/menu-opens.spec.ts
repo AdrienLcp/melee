@@ -97,6 +97,39 @@ test('[e2e] the menu opens on the frame after its first press, fetching nothing'
   expect(fetchedBeforeDrawn).toEqual([])
 })
 
+/** Longer than a fold takes to close, so one drawn open is caught on its way. */
+const FRAMES_OF_A_FOLD = 40
+
+test('[e2e] the menu opens with its folds already closed', async ({ page }) => {
+  const landed = menuChunkLanded(page)
+  await page.goto('/en')
+  await landed
+
+  const { folds, tallest } = await page.evaluate(async (frames) => {
+    document.querySelector<HTMLElement>('.app-menu .trigger')?.click()
+    let folds = 0
+    let tallest = 0
+
+    for (let frame = 0; frame < frames; frame += 1) {
+      await new Promise((resolve) => requestAnimationFrame(resolve))
+
+      const panels = document.querySelectorAll<HTMLElement>(
+        '.app-menu-leaflet .disclosure > .panel'
+      )
+      folds = Math.max(folds, panels.length)
+
+      for (const panel of panels) {
+        tallest = Math.max(tallest, panel.offsetHeight)
+      }
+    }
+
+    return { folds, tallest }
+  }, FRAMES_OF_A_FOLD)
+
+  expect(folds).toBeGreaterThan(0)
+  expect(tallest).toBe(0)
+})
+
 /** The seat's rows, its exits and its preferences, with the pawn picker still folded away undrawn. */
 const MOST_ELEMENTS_IN_A_SEATED_MENU = 200
 
