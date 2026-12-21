@@ -24,6 +24,11 @@ import {
 import type { WordBank } from '../src/infrastructure/questions/word-bank'
 import { hunspellEntriesOf, hunspellFormsOf } from './hunspell-forms'
 import { orStop, readJsonFile } from './json-file'
+import { exitOnHelp } from './usage'
+
+exitOnHelp(
+  "Usage: pnpm --filter @melee/server words:build [<download folder>] [fr|en|pt…]\n\nRebuilds the word games' dictionaries from word lists downloaded by hand\n(folder default scripts/.cache/words, every language by default).\nWrites apps/server/src/infrastructure/questions/word-bank-<language>.json."
+)
 
 /**
  * Builds `word-bank-fr.json`, `word-bank-en.json` and `word-bank-pt.json` from
@@ -32,7 +37,7 @@ import { orStop, readJsonFile } from './json-file'
  * (`scowl/scowl-2020.12.07/final/`), LibreOffice's European Portuguese
  * Hunspell dictionary (`pt/pt_PT.dic`, `pt/pt_PT.aff`) and FrequencyWords'
  * Portuguese subtitle counts (`pt/pt_full.txt`). Run it with
- * `pnpm --filter @melee/server words:build -- <download folder> [languages…]`;
+ * `pnpm --filter @melee/server words:build <download folder> [languages…]`;
  * the folder defaults to `scripts/.cache/words`, the languages to all three.
  */
 const HERE = dirname(fileURLToPath(import.meta.url))

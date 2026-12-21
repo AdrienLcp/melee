@@ -13,6 +13,7 @@ import { normalizeAnswer } from '@melee/core/round/answer-matching'
 import { celebrityPictureEntity } from '../src/infrastructure/questions/celebrity-photo-questions'
 import { orStop, parseJson, readJsonFile } from './json-file'
 import { cached, chunked } from './question-source'
+import { exitOnHelp } from './usage'
 import { wait } from './wait'
 import {
   bindingValue,
@@ -21,6 +22,10 @@ import {
   USER_AGENT,
   withRetries
 } from './wikimedia-client'
+
+exitOnHelp(
+  'Usage: pnpm --filter @melee/server pictures:build\n\nFetches and resizes the Commons photographs the estimate, five clues\nand celebrities rows show. Run it after adding pictured rows.\nWrites apps/server/src/infrastructure/questions/picture-bank.json, apps/game/public/pictures/ and picture-credits.json.'
+)
 
 /**
  * Writes the photographs an estimate question shows beside the thing it asks

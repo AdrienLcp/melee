@@ -22,6 +22,24 @@ its options with `--help`, where it takes options.
 | `pnpm scale:measure`                             | Where each _To scale_ figure stands in its grid                                  | `scale-figures.json`                                          |
 | `pnpm tiles:measure`                             | How much of each flag a sliding tile shows                                       | `tile-flags.ts` of the sliding-tiles puzzle                   |
 
+The banks the server deals are rebuilt by hand, never by the build, from
+`apps/server` (`pnpm --filter @melee/server <command>`). Each writes its JSON
+under `apps/server/src/infrastructure/questions/` and reads the network (cached
+under `apps/server/scripts/.cache/`) unless said otherwise.
+
+| Command                               | When to run it                                                      | Writes                                                  |
+| ------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- |
+| `questions:build`                     | An upstream pack changed, or a repair was added; cold, half an hour | `question-bank.json`                                    |
+| `flags:build`                         | After bumping `flag-icons`                                          | `flag-bank.json`, `apps/game/public/flags/`             |
+| `capitals:build`                      | After `flags:build`                                                 | `capital-bank.json`                                     |
+| `silhouettes:build`                   | After `flags:build` (no network)                                    | `silhouette-bank.json`, `apps/game/public/silhouettes/` |
+| `silhouettes:drawings`                | After drawing a silhouette (no network)                             | `apps/game/public/silhouettes/`                         |
+| `logic:figures`                       | After drawing a logic figure (no network)                           | `logic-bank.json`, `apps/game/public/figures/`          |
+| `quantities:build`                    | To refresh the estimate's quantities                                | `quantity-bank.json`                                    |
+| `pictures:build`                      | After adding pictured rows                                          | `picture-bank.json`, `apps/game/public/pictures/`       |
+| `blacksquare:build`                   | After changing a black square theme                                 | `black-square-bank.json`                                |
+| `words:build [<folder>] [languages…]` | After downloading new word lists by hand (no network)               | `word-bank-<language>.json`                             |
+
 ## Prerequisites
 
 Node 26 and pnpm through corepack; `gh` logged in for anything that reads or

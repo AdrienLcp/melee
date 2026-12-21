@@ -13,6 +13,11 @@ import { contentTiers } from '@melee/core/round/difficulty-draw'
 import { countryShapeOf } from '../src/infrastructure/map/world-atlas'
 import { bankedCapitals } from '../src/infrastructure/questions/capital-bank'
 import { countryTiers, easyDecoysOf } from './country-tiers'
+import { exitOnHelp } from './usage'
+
+exitOnHelp(
+  'Usage: pnpm --filter @melee/server flags:build\n\nRebuilds the flags from flag-icons. Run it after bumping flag-icons.\nWrites apps/server/src/infrastructure/questions/flag-bank.json and apps/game/public/flags/.'
+)
 
 /**
  * Writes the flags round's two halves from `flag-icons`: every flag as an SVG

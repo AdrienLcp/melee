@@ -4,6 +4,12 @@ import { fileURLToPath } from 'node:url'
 
 import { chromium } from '@playwright/test'
 
+import { exitOnHelp } from '../apps/server/scripts/usage'
+
+exitOnHelp(
+  "Usage: pnpm tiles:measure [--print]\n\n  --print  also print each flag's smallest gap\n\nKeeps the flags whose nine sliding-tile pieces all differ.\nRun it after the flag bank changes.\nWrites packages/core/src/puzzles/sliding-tiles/tile-flags.ts."
+)
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BANK_PATH = join(
   ROOT,

@@ -17,6 +17,7 @@ import {
 } from './frwiki-notability'
 import { orStop, parseJson } from './json-file'
 import { cached } from './question-source'
+import { exitOnHelp } from './usage'
 import { type Names, namesOf } from './wikidata-names'
 import {
   bindingValue,
@@ -25,6 +26,10 @@ import {
   USER_AGENT,
   withRetries
 } from './wikimedia-client'
+
+exitOnHelp(
+  'Usage: pnpm --filter @melee/server quantities:build\n\nRebuilds the estimate quantities from Wikidata, downloads cached\nunder scripts/.cache/.\nWrites apps/server/src/infrastructure/questions/quantity-bank.json.'
+)
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BANK_PATH = join(

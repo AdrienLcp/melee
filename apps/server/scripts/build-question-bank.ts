@@ -20,8 +20,13 @@ import { ingestPolyFact } from './polyfact-source'
 import { ingestPortuguese } from './portuguese-source'
 import type { BankedQuestion, IngestedQuestions } from './question-source'
 import { ingestQuotes } from './quotes-source'
+import { exitOnHelp } from './usage'
 import { ingestVideoGames } from './videogames-source'
 import { ingestVikidia } from './vikidia-source'
+
+exitOnHelp(
+  'Usage: pnpm --filter @melee/server questions:build\n\nRebuilds the question bank from every upstream source, downloads cached\nunder scripts/.cache/. Cold, it takes about half an hour.\nWrites apps/server/src/infrastructure/questions/question-bank.json.'
+)
 
 /**
  * Rebuilds the question bank from every source it is written in, each under the

@@ -36,6 +36,7 @@ import { frenchViewsOf } from './frwiki-notability'
 import { frenchYearlyViewsOf } from './frwiki-yearly-views'
 import { jsonOf, orStop, parseJson } from './json-file'
 import { cached } from './question-source'
+import { exitOnHelp } from './usage'
 import { aliasesOf } from './wikidata-aliases'
 import { type Names, namesOf as wikidataNamesOf } from './wikidata-names'
 import { type SeriesFacts, seriesFactsOf } from './wikidata-series'
@@ -46,6 +47,10 @@ import {
   USER_AGENT,
   withRetries
 } from './wikimedia-client'
+
+exitOnHelp(
+  'Usage: pnpm --filter @melee/server blacksquare:build\n\nRebuilds the black square themes from Wikidata and Wikipedia traffic,\ndownloads cached under scripts/.cache/. Run it after changing a theme.\nWrites apps/server/src/infrastructure/questions/black-square-bank.json.'
+)
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BANK_PATH = join(

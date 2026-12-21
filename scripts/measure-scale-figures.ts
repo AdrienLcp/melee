@@ -9,6 +9,11 @@ import {
   drawingNamesSchema,
   writeScaleReferences
 } from '../apps/server/scripts/scale-references'
+import { exitOnHelp } from '../apps/server/scripts/usage'
+
+exitOnHelp(
+  'Usage: pnpm scale:measure\n\nMeasures every To scale figure in a real browser. Run it after drawing\na figure, and after silhouettes:drawings.\nWrites apps/server/src/infrastructure/scale/scale-figures.json.'
+)
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SCRIPTS = join(ROOT, 'apps', 'server', 'scripts')

@@ -8,6 +8,11 @@ import { z } from 'zod'
 
 import { logicRowSchema } from '../src/infrastructure/questions/logic-questions'
 import { orStop, readJsonFile } from './json-file'
+import { exitOnHelp } from './usage'
+
+exitOnHelp(
+  "Usage: pnpm --filter @melee/server logic:figures\n\nCopies the hand-drawn logic figures under their content's name.\nRun it after drawing one in scripts/logic-figures/.\nWrites apps/server/src/infrastructure/questions/logic-bank.json and apps/game/public/figures/."
+)
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const FIGURES_SOURCE = join(HERE, 'logic-figures')

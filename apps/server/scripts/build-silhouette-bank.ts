@@ -22,6 +22,11 @@ import { contentTiers } from '@melee/core/round/difficulty-draw'
 import { countryGeometryOf } from '../src/infrastructure/map/world-atlas'
 import { orStop, readJsonFile } from './json-file'
 import { writeSilhouetteDrawings } from './silhouette-drawings'
+import { exitOnHelp } from './usage'
+
+exitOnHelp(
+  'Usage: pnpm --filter @melee/server silhouettes:build\n\nDraws every country of the flag bank alone from the atlas outlines.\nRun it after flags:build.\nWrites apps/server/src/infrastructure/questions/silhouette-bank.json and apps/game/public/silhouettes/.'
+)
 
 /**
  * Writes the silhouettes rubric's two halves from the atlas's 1:50m outlines:

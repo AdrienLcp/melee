@@ -20,6 +20,7 @@ import { NEIGHBOURS_OF_FRANCE, tiersInThirds } from './country-tiers'
 import { frenchViewsOf } from './frwiki-notability'
 import { orStop, parseJson, readJsonFile } from './json-file'
 import { cached } from './question-source'
+import { exitOnHelp } from './usage'
 import { aliasesOf } from './wikidata-aliases'
 import { type Names, namesOf } from './wikidata-names'
 import {
@@ -29,6 +30,10 @@ import {
   USER_AGENT,
   withRetries
 } from './wikimedia-client'
+
+exitOnHelp(
+  'Usage: pnpm --filter @melee/server capitals:build\n\nRebuilds the capitals from Wikidata, tiered by the flag bank.\nRun it after flags:build.\nWrites apps/server/src/infrastructure/questions/capital-bank.json.'
+)
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BANK_PATH = join(

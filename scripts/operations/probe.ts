@@ -36,9 +36,14 @@ const ASSET_CACHE = ['max-age=31536000', 'immutable']
 const SCRIPT_PATTERN = /\/assets\/[\w.-]+\.js/
 
 const [origin, commit] = process.argv.slice(2)
+const USAGE = 'usage: probe.ts <https://origin> [commit]'
 
+if (origin === '--help' || origin === '-h') {
+  console.info(USAGE)
+  process.exit(0)
+}
 if (origin === undefined || !origin.startsWith('https://')) {
-  exitWithError(SCOPE, 'usage: probe.ts <https://origin> [commit]')
+  exitWithError(SCOPE, USAGE)
 }
 
 const describeError = (error: unknown) =>
