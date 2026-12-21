@@ -74,6 +74,7 @@ export const usePlayerConnection = ({
     enabled: nickname !== null,
     nickname,
     onFrame,
+    phase: view?.phase ?? null,
     role: 'player',
     roomCode,
     takesBackAwaySeat

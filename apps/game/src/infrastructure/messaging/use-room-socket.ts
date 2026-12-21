@@ -8,6 +8,7 @@ import type {
 } from '@melee/protocol/client-message'
 import { decodeMessage, encodeMessage } from '@melee/protocol/codec'
 import type { RoomCode } from '@melee/protocol/identifiers'
+import type { RoomPhase } from '@melee/protocol/room'
 import { fillRoute, ROOM_SOCKET_ROUTE } from '@melee/protocol/routes'
 import {
   type ProtocolErrorMessage,
@@ -105,6 +106,18 @@ const SOCKET_CLOSE_REASON_KEPT = 120
 const OPENING_PING_COUNT = 3
 const OPENING_PING_SPACING_MS = 250
 const PING_INTERVAL_MS = 5_000
+/**
+ * Between rounds nothing is timed to the millisecond, and every ping is a
+ * request the Durable Object is billed for. Under Cloudflare's ~100 s idle
+ * cut of a silent WebSocket, with room to spare.
+ */
+const QUIET_PING_INTERVAL_MS = 30_000
+/** The phases a race is run in: the clock is refreshed every few seconds. */
+const TIMED_PHASES: ReadonlySet<RoomPhase> = new Set([
+  'countdown',
+  'playing',
+  'buzzed'
+])
 const RECONNECT_BASE_MS = 500
 const RECONNECT_CEILING_MS = 8_000
 /**
@@ -124,6 +137,7 @@ export const useRoomSocket = ({
   isLeaving = false,
   nickname,
   onFrame,
+  phase,
   role,
   roomCode,
   takesBackAwaySeat = false
@@ -138,6 +152,8 @@ export const useRoomSocket = ({
   isLeaving?: boolean
   nickname: string | null
   onFrame: (raw: string) => void
+  /** The room's phase on the last view, `null` before one: a timed phase pings often, any other seldom. */
+  phase: RoomPhase | null
   role: ConnectionRole
   roomCode: RoomCode
   /**
@@ -159,6 +175,10 @@ export const useRoomSocket = ({
   // would tear the socket down and rebuild it on every render too.
   const forwardFrame = useEffectEvent(onFrame)
   const isOnItsWayOut = useEffectEvent(() => isLeaving)
+  const isTimed = phase !== null && TIMED_PHASES.has(phase)
+  const pingIntervalMs = useEffectEvent(() =>
+    isTimed ? PING_INTERVAL_MS : QUIET_PING_INTERVAL_MS
+  )
 
   useEffect(() => {
     if (!enabled) {
@@ -243,9 +263,14 @@ export const useRoomSocket = ({
           )
         }
 
-        pingTimer = window.setInterval(() => {
-          ping(socket)
-        }, PING_INTERVAL_MS)
+        const pingLater = (): void => {
+          pingTimer = window.setTimeout(() => {
+            ping(socket)
+            pingLater()
+          }, pingIntervalMs())
+        }
+
+        pingLater()
       })
 
       socket.addEventListener('message', (event) => {
@@ -351,7 +376,7 @@ export const useRoomSocket = ({
           return
         }
 
-        window.clearInterval(pingTimer)
+        window.clearTimeout(pingTimer)
 
         if (giveUp) {
           return
@@ -384,7 +409,7 @@ export const useRoomSocket = ({
       const stale = socketRef.current
 
       window.clearTimeout(reconnectTimer)
-      window.clearInterval(pingTimer)
+      window.clearTimeout(pingTimer)
       socketRef.current = null
       stale?.close()
       connect()
@@ -434,7 +459,7 @@ export const useRoomSocket = ({
       stopWatchingForeground()
       window.clearTimeout(reconnectTimer)
       window.clearTimeout(probeTimer)
-      window.clearInterval(pingTimer)
+      window.clearTimeout(pingTimer)
 
       for (const timer of openingPingTimers) {
         window.clearTimeout(timer)
@@ -444,6 +469,16 @@ export const useRoomSocket = ({
       socketRef.current = null
     }
   }, [enabled, nickname, role, roomCode, takesBackAwaySeat])
+
+  // A race starting after a quiet stretch refreshes the clock at once rather
+  // than up to a quiet interval later, and the shorter rhythm takes over.
+  useEffect(() => {
+    const socket = socketRef.current
+
+    if (isTimed && socket?.readyState === WebSocket.OPEN) {
+      socket.send(encodeMessage({ clientSentAt: nowMs(), type: 'time.ping' }))
+    }
+  }, [isTimed])
 
   const { reveal, status } = useSettledStatus(socketStatus)
 

@@ -154,6 +154,10 @@ one part.
 
 ### Improvements
 
+- `[Game]` **A screen pings the room every 30 s between rounds**, and every
+  5 s only while a round is timed, with one ping as a race starts: the pings
+  were most of the Durable Object requests the Free plan counts. `pnpm usage`
+  prints each day against the plan's ceilings.
 - `[Game]` **The final board holds a full table, either way up.** A race
   ends on the same podium as points — the best three on their steps, the
   case each reached under its name, the rest ruled beside them — where its

@@ -96,6 +96,7 @@ export const useWallConnection = ({
     enabled: true,
     nickname: null,
     onFrame,
+    phase: view?.phase ?? null,
     role: 'wall',
     roomCode
   })

@@ -79,6 +79,7 @@ export const useHostConnection = ({
     isLeaving,
     nickname,
     onFrame,
+    phase: view?.phase ?? null,
     role: 'host',
     roomCode
   })

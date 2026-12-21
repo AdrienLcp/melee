@@ -103,6 +103,28 @@ Cloudflare, Inc. is a US company: its Data Processing Addendum, part of the
 self-serve terms, covers transfers out of the Union under the EU–US Data
 Privacy Framework, with the Standard Contractual Clauses as the fallback.
 
+## The Free plan's daily ceilings
+
+The account is on the Workers Free plan, whose ceilings are per day, shared
+by every project on the account, and reset at 00:00 UTC; past one, the
+Durable Objects fail, so a table playing at the time stops. `pnpm usage`
+prints each day against them. Measured over 2026-11-22 → 2026-12-21:
+
+| Ceiling (per day)                    | Busiest day                   |
+| ------------------------------------ | ----------------------------- |
+| Durable Object duration, 13 000 GB-s | 257 GB-s, 2 %                 |
+| Durable Object requests, 100 000     | 44 251 messages counted, 44 % |
+| Worker requests, 100 000             | 9 600, 10 %                   |
+
+Duration stays low because an object waiting on sockets it may sleep through is
+not billed. Requests are the ceiling to watch: the analytics count every
+WebSocket message, which Cloudflare bills at 1/20 of a request for an
+incoming one, so the billed share is far below the 44 %. Most of them were
+the screens' clock pings, every 5 s, until a screen pinged every 30 s outside
+a timed phase (`QUIET_PING_INTERVAL_MS`). If a month comes near a ceiling,
+Workers Paid ($5 a month) raises it to 1 million requests and 400 000 GB-s a
+month included.
+
 ## Retention on Cloudflare's side
 
 What the platform keeps beyond what this code deletes, read on 2026-12-03 on
