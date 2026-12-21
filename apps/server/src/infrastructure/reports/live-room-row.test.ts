@@ -24,6 +24,7 @@ const room = {
 }
 
 const FACTS: LiveRoomFacts = {
+  console: null,
   game: 'quiz',
   gameCount: 1,
   phase: 'lobby',

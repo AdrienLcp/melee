@@ -17,6 +17,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useAdminFormat } from './admin-format'
 import { AdminRowsSkeleton } from './admin-skeleton'
 import { timeAgo } from './admin-time'
+import { deviceWordsOf } from './sessions-view'
 import { Unreachable } from './unreachable'
 
 const REFRESH_MS = 10_000
@@ -25,9 +26,11 @@ const REFRESH_MS = 10_000
 export const LiveRoomsView: React.FC<{
   /** The key the server accepted. */
   adminKey: string
+  /** Each device's number in the period, from `consoleNumbersOf`. */
+  consoleNumbers: ReadonlyMap<string, number>
   /** Called once the server stops accepting it. */
   onRefused: () => void
-}> = ({ adminKey, onRefused }) => {
+}> = ({ adminKey, consoleNumbers, onRefused }) => {
   const translate = useTranslate()
   const format = useAdminFormat()
   const [listed, setListed] = useState<AdminLiveRoomsResponse | null>(null)
@@ -110,6 +113,20 @@ export const LiveRoomsView: React.FC<{
       : format.game(room.game)
   }
 
+  // A device that opened no table of the period yet has no number: its browser and system say enough.
+  const deviceOf = (room: AdminLiveRoom) => {
+    if (room.console === null) {
+      return translate('admin.sessions.unknown')
+    }
+
+    const number = consoleNumbers.get(room.console.id)
+    const words = deviceWordsOf({ device: room.console, translate })
+
+    return number === undefined
+      ? words
+      : `${translate('admin.sessions.number', { number })} · ${words}`
+  }
+
   const phaseOf = (phase: string) => {
     const known = roomPhases.find((each) => each === phase)
 
@@ -154,6 +171,7 @@ export const LiveRoomsView: React.FC<{
               </span>
               <span className='row-facts'>
                 {[
+                  deviceOf(room),
                   room.gameCount > 1 && room.game !== null
                     ? format.game(room.game)
                     : null,
@@ -170,7 +188,7 @@ export const LiveRoomsView: React.FC<{
                   translate('admin.rooms.opened', {
                     when: agoWords(room.openedAt)
                   }),
-                  translate('admin.rooms.moved', {
+                  translate('admin.rooms.active', {
                     when: agoWords(room.updatedAt)
                   })
                 ]

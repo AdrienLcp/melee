@@ -7,6 +7,7 @@ import { reportBrowsers, reportSystems } from '@melee/protocol/http'
 import { Button } from '@/presentation/components/button'
 import { SpineMark } from '@/presentation/components/spine-mark'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import type { Translate } from '@/presentation/i18n/translation'
 
 import { StatementCell } from './activity-view'
 import { type AdminFormat, useAdminFormat } from './admin-format'
@@ -127,6 +128,23 @@ export const GameMarks: React.FC<{
   )
 }
 
+/** A device's browser and system, as the page names them. */
+export const deviceWordsOf = ({
+  device,
+  translate
+}: {
+  device: NonNullable<AdminTable['console']>
+  translate: Translate
+}): string =>
+  translate('admin.sessions.device', {
+    browser: isBrowser(device.browser)
+      ? translate(`admin.sessions.browsers.${device.browser}`)
+      : device.browser,
+    system: isSystem(device.system)
+      ? translate(`admin.sessions.systems.${device.system}`)
+      : device.system
+  })
+
 const DeviceName: React.FC<{
   number: number | undefined
   session: AdminSession
@@ -141,16 +159,7 @@ const DeviceName: React.FC<{
   return (
     <>
       <ConsoleName console={device} number={number} />
-      <h3>
-        {translate('admin.sessions.device', {
-          browser: isBrowser(device.browser)
-            ? translate(`admin.sessions.browsers.${device.browser}`)
-            : device.browser,
-          system: isSystem(device.system)
-            ? translate(`admin.sessions.systems.${device.system}`)
-            : device.system
-        })}
-      </h3>
+      <h3>{deviceWordsOf({ device, translate })}</h3>
     </>
   )
 }

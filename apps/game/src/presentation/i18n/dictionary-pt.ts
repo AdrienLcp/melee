@@ -208,6 +208,7 @@ const PORTUGUESE = defineDictionary({
       }
     },
     rooms: {
+      active: 'ativa {when}',
       closed: 'Fechada',
       empty: 'Nenhuma mesa aberta',
       emptyDetail: 'Esta lista atualiza-se a cada dez segundos.',
@@ -220,7 +221,6 @@ const PORTUGUESE = defineDictionary({
           }
         }
       }),
-      moved: 'mexida {when}',
       noGame: 'Nenhum jogo escolhido',
       opened: 'aberta {when}',
       phases: {

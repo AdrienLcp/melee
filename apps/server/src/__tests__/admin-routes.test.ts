@@ -177,6 +177,7 @@ describe('admin routes', () => {
     const row = {
       closedAt: null,
       code: 'ABCD',
+      console: { browser: 'chrome', id: 'abcdefghijkl', system: 'macos' },
       game: 'quiz',
       gameCount: 1,
       openedAt: 1,
@@ -197,5 +198,6 @@ describe('admin routes', () => {
     )
 
     expect(listed.rooms.map((room) => room.code)).toEqual(['ABCD'])
+    expect(listed.rooms[0]?.console?.system).toBe('macos')
   })
 })

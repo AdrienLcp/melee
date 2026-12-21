@@ -34,7 +34,8 @@ const SUMMARY_COLUMNS = `id, received_at AS receivedAt, source, kind, code,
 const LIVE_ROOM_COLUMNS = `code, opened_at AS openedAt, updated_at AS updatedAt,
   game, game_count AS gameCount, phase, ready_made AS readyMade,
   round_count AS roundCount, round_index AS roundIndex, seat_count AS seatCount,
-  wall_count AS wallCount, closed_at AS closedAt`
+  wall_count AS wallCount, closed_at AS closedAt, console_id AS consoleId,
+  browser_name AS browserName, system`
 
 const ROUND_COLUMNS = `round_id AS roundId, table_id AS tableId,
   ended_at AS endedAt, game, rubric, mode, language, content_id AS contentId,
@@ -166,6 +167,23 @@ const storedTableRowSchema = z
           }).data ?? null)
   })) satisfies z.ZodType<TableRow, unknown>
 
+const storedLiveRoomRowSchema = adminLiveRoomSchema
+  .omit({ console: true })
+  .extend({
+    browserName: z.string().nullable(),
+    consoleId: z.string().nullable(),
+    system: z.string().nullable()
+  })
+  .transform(
+    ({ browserName, consoleId, system, ...row }): AdminLiveRoom => ({
+      ...row,
+      console:
+        consoleId === null || browserName === null || system === null
+          ? null
+          : { browser: browserName, id: consoleId, system }
+    })
+  )
+
 /** Runs one write, and logs rather than throws when the database refuses it. */
 const kept = async (failure: string, write: () => Promise<unknown>) => {
   try {
@@ -221,8 +239,9 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
         .prepare(
           `INSERT OR REPLACE INTO rooms_live (code, opened_at, updated_at, game,
             game_count, phase, ready_made, round_count, round_index,
-            seat_count, wall_count, closed_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            seat_count, wall_count, closed_at, console_id, browser_name,
+            system)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .bind(
           row.code,
@@ -236,7 +255,10 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           row.roundIndex,
           row.seatCount,
           row.wallCount,
-          row.closedAt
+          row.closedAt,
+          row.console?.id ?? null,
+          row.console?.browser ?? null,
+          row.console?.system ?? null
         )
         .run()
     } catch (error) {
@@ -354,7 +376,7 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
       .bind(closedSince, LIVE_ROOMS_LISTED_MAX)
       .all()
 
-    return results.map((row): AdminLiveRoom => adminLiveRoomSchema.parse(row))
+    return results.map((row) => storedLiveRoomRowSchema.parse(row))
   },
   purge: async ({ now }) => {
     const [reports, liveRooms, rounds, tables] = await database.batch([

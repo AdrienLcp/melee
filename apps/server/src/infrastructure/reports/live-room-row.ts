@@ -16,6 +16,7 @@ export const LIVE_ROOM_TOUCH_MS = 5 * 60_000
 /** What `/admin` shows of a room. A seat is counted, never named. */
 export type LiveRoomFacts = Pick<
   AdminLiveRoom,
+  | 'console'
   | 'game'
   | 'gameCount'
   | 'phase'
@@ -56,6 +57,7 @@ export const liveRoomFactsOf = ({
   room: Room
   wallCount: number
 }): LiveRoomFacts => ({
+  console: room.ledger.console,
   game: room.settings.game?.kind ?? null,
   gameCount: new Set(room.settings.lineUp.map((entry) => entry.kind)).size,
   phase: room.phase,

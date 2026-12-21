@@ -6,7 +6,7 @@ What the deployed game tells us about itself, and where to read it.
 | ----------------- | ---------------------------------------------------------------------------------- | ------- | ---------------------------------------------- |
 | Workers Logs      | every request, and every `logger` line                                             | 7 days  | Cloudflare dashboard → Workers → melee → Logs  |
 | `reports` (D1)    | each screen's errors, the server's own, reported clips, reports sent from the menu | 30 days | `wrangler d1 execute` (below)                  |
-| `rooms_live` (D1) | one row per open room: game, phase, seats, walls                                   | 1 day   | written by every room as it changes            |
+| `rooms_live` (D1) | one row per open room: game, phase, seats, walls, the device that opened it        | 1 day   | written by every room as it changes            |
 | `rounds` (D1)     | one row per round revealed or dropped: game, rubric, level, tallies, flags         | 13 mo.  | `pnpm stats`, `/admin`, `GET /api/admin/stats` |
 | `tables` (D1)     | one row per closed table: length, peak seats, wall, games, ending, door, markers   | 13 mo.  | the same                                       |
 
@@ -237,8 +237,10 @@ ones. Cloudflare Access would have put an email login in front instead, but it
 is not enabled on the account, so the bearer key stands in.
 
 - **Live tables** lists each `rooms_live` row, refreshed every ten seconds:
-  code, game, phase, round, seats, walls, when it opened and last moved, and a
-  closed room until the daily sweep takes it. A room writes its row on every
+  code, the device that opened it (numbered as in the sessions once it has
+  played a table of the period), game, phase, round, seats, walls, when it
+  opened and when it was last active, and a closed room until the daily sweep
+  takes it. A room writes its row on every
   change of game, phase, round, seats or walls, and at least every five
   minutes (`LIVE_ROOM_TOUCH_MS`), through `waitUntil` so no frame waits on it.
 - **Reports** lists the reports kept, newest first, filtered by kind,

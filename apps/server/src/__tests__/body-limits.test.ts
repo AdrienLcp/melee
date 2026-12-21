@@ -130,6 +130,7 @@ describe('body limits', () => {
       await store.keepLiveRoom({
         closedAt: null,
         code: `R${index}`,
+        console: null,
         game: null,
         gameCount: 0,
         openedAt: index,

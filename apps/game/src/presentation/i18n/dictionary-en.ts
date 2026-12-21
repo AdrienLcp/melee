@@ -198,6 +198,7 @@ export const EN_DICTIONARY = defineDictionary({
       }
     },
     rooms: {
+      active: 'active {when}',
       closed: 'Closed',
       empty: 'No table open',
       emptyDetail: 'This list asks again every ten seconds.',
@@ -206,7 +207,6 @@ export const EN_DICTIONARY = defineDictionary({
           count: { one: 'Line-up of {?} game', other: 'Line-up of {?} games' }
         }
       }),
-      moved: 'moved {when}',
       noGame: 'No game picked',
       opened: 'opened {when}',
       phases: {

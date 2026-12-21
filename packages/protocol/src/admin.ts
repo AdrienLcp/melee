@@ -18,10 +18,19 @@ import { pawnHeadSchema } from './team'
  * report is checked against, because a row written by an older build may name
  * a game or a phase this one no longer knows, and the page must still list it.
  */
+/** The device that opened a table, as stored: see `tableConsoleSchema`. */
+const adminConsoleSchema = z.object({
+  browser: z.string(),
+  id: z.string(),
+  system: z.string()
+})
+
 export const adminLiveRoomSchema = z.object({
   /** When the room said it closed, `null` while it is open. */
   closedAt: z.number().int().nullable(),
   code: z.string(),
+  /** The device that opened it; `null` when it refused audience measurement, or opened it before the column. */
+  console: adminConsoleSchema.nullable(),
   game: z.string().nullable(),
   /** How many different games the evening's line-up plays. */
   gameCount: z.number().int().nonnegative(),
@@ -287,9 +296,7 @@ export const adminTableRoundSchema = z.object({
 export const adminTableSchema = z.object({
   closedAt: z.number().int(),
   /** The device that opened it; `null` when it refused audience measurement, or opened it before the column. */
-  console: z
-    .object({ browser: z.string(), id: z.string(), system: z.string() })
-    .nullable(),
+  console: adminConsoleSchema.nullable(),
   door: z.string().nullable(),
   ending: z.string(),
   games: z.array(z.string()),

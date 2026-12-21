@@ -154,6 +154,10 @@ one part.
 
 ### Improvements
 
+- `[Server]` `[Game]` **`/admin`'s live tables name the device that opened
+  each one**, its number from the sessions beside its browser and system, and
+  say _active_ where they said _bougée_.
+
 - `[Game]` **A screen pings the room every 30 s between rounds**, and every
   5 s only while a round is timed, with one ping as a race starts: the pings
   were most of the Durable Object requests the Free plan counts. `pnpm usage`

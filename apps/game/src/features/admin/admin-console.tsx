@@ -71,6 +71,9 @@ export const AdminConsole: React.FC<{
   const [withOwn, setWithOwn] = useState(false)
   const stats = useAdminStats({ adminKey, onRefused, period, withOwn })
   const tables = useAdminTables({ adminKey, onRefused, period, withOwn })
+  const consoleNumbers = consoleNumbersOf(
+    (tables.tables?.tables ?? []).filter((table) => table.rounds.length > 0)
+  )
   const { forget: forgetReport, recent } = useRecentReports({ adminKey })
   const open = (next: Opened | null) => {
     replaceScreen(() => {
@@ -235,7 +238,11 @@ export const AdminConsole: React.FC<{
                   <header className='sheet-head'>
                     <h2>{translate('admin.live.title')}</h2>
                   </header>
-                  <LiveRoomsView adminKey={adminKey} onRefused={onRefused} />
+                  <LiveRoomsView
+                    adminKey={adminKey}
+                    consoleNumbers={consoleNumbers}
+                    onRefused={onRefused}
+                  />
                 </section>
                 {tables.tables === null ? (
                   tables.status === 'unreachable' ? (
@@ -259,11 +266,7 @@ export const AdminConsole: React.FC<{
                 consoleNumber={
                   openedTable.console === null
                     ? undefined
-                    : consoleNumbersOf(
-                        (tables.tables?.tables ?? []).filter(
-                          (table) => table.rounds.length > 0
-                        )
-                      ).get(openedTable.console.id)
+                    : consoleNumbers.get(openedTable.console.id)
                 }
                 onBack={() => {
                   open(null)
