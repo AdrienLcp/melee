@@ -1,4 +1,5 @@
 import type React from 'react'
+import { useState } from 'react'
 
 import type { SocketStatus } from '@/infrastructure/messaging/use-room-socket'
 import { isBootedOntoNewBuild } from '@/infrastructure/stale-build'
@@ -28,11 +29,16 @@ export const ReconnectingNotice: React.FC = () => {
   const translate = useTranslate()
   const connection = useConnection()
   const status = connection?.status
+  const [hasBeenOpen, setHasBeenOpen] = useState(false)
+
+  if (status === 'open' && !hasBeenOpen) {
+    setHasBeenOpen(true)
+  }
+
+  // Its socket opens before the room welcomes it: `openings` would end the
+  // line on a flash of "Connecting" just as the round came back.
   const isUpdating =
-    isBootedOntoNewBuild &&
-    (connection?.openings ?? 0) === 0 &&
-    status !== 'open' &&
-    status !== 'refused'
+    isBootedOntoNewBuild && !hasBeenOpen && status !== 'refused'
 
   const isShown = isUpdating || isShownStatus(status)
   const said =
