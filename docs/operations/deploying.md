@@ -97,6 +97,11 @@ nothing. It runs `deploy-production.yaml` (the same as **Actions → Deploy
 production → Run workflow** on GitHub), follows the run, then reads
 `/api/health`.
 
+A deploy cuts every socket, so the command first reads `rooms_live` and
+refuses while a table plays: a room holding a seat that moved in the last
+fifteen minutes. It names the tables; wait for them to end, or pass `--force`
+(also the way past a wrangler that cannot read D1).
+
 The workflow refuses a commit that is not on `main` or has no green `validate`
 run, then builds that commit, applies the D1 migrations, deploys it and
 probes it (`scripts/operations/probe.ts`: the build `/api/health` reports, the

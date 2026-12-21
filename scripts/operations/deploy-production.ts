@@ -2,7 +2,13 @@ import { setTimeout as wait } from 'node:timers/promises'
 import { parseArgs } from 'node:util'
 
 import { HOSTING } from './hosting.ts'
-import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
+import {
+  exitWithError,
+  printStep,
+  readCommand,
+  REPOSITORY_ROOT,
+  runCommand
+} from './shell.ts'
 
 /**
  * `pnpm deploy:production` — puts a commit of `main` in production through
@@ -12,9 +18,15 @@ import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
  *   pnpm deploy:production                     the commit staging runs
  *   pnpm deploy:production --commit abc1234    any commit of main (also the rollback)
  *   pnpm deploy:production --dry-run           prints what it would run, runs nothing
+ *   pnpm deploy:production --force             deploys even while a table plays
  *
- * Needs `gh` logged in. Exits 0 once production reports the commit, 1 when
- * the dispatch, the run or the check fails, 2 on a bad option.
+ * A deploy cuts every socket, so it first reads `rooms_live`: a room with a
+ * seat that moved in the last `PLAYING_WITHIN_MINUTES` is a table playing,
+ * and the deploy is refused until it ends (or `--force`).
+ *
+ * Needs `gh` logged in and the wrangler login. Exits 0 once production
+ * reports the commit, 1 when a table plays or the dispatch, the run or the
+ * check fails, 2 on a bad option.
  * docs/operations/deploying.md has the errors the workflow can answer.
  */
 
@@ -24,11 +36,15 @@ const RUN_LOOKUP_ATTEMPTS = 15
 const RUN_LOOKUP_INTERVAL_MS = 2000
 const ACTIONS_URL = `https://github.com/${HOSTING.githubRepository}/actions`
 const SHORT_SHA_LENGTH = 7
+/** A quiz reveal read aloud or a break between two games sits this long without a frame. */
+const PLAYING_WITHIN_MINUTES = 15
+const SERVER_DIRECTORY = `${REPOSITORY_ROOT}apps/server`
 
-const USAGE = `Usage: pnpm deploy:production [--commit <sha>] [--dry-run]
+const USAGE = `Usage: pnpm deploy:production [--commit <sha>] [--dry-run] [--force]
 
   --commit <sha>  commit of main to deploy, full or short (default: the one staging runs)
   --dry-run       print the commands, run nothing
+  --force         deploy even while a table plays
   -h, --help      this help`
 
 const describeError = (error: unknown) =>
@@ -58,12 +74,43 @@ const readOptions = () => {
       options: {
         commit: { type: 'string' },
         'dry-run': { type: 'boolean' },
+        force: { type: 'boolean' },
         help: { short: 'h', type: 'boolean' }
       }
     }).values
   } catch (error) {
     process.stderr.write(`${SCOPE}: ${describeError(error)}\n${USAGE}\n`)
     process.exit(2)
+  }
+}
+
+type LiveTable = {
+  code: string
+  game: string | null
+  idleMinutes: number
+  seats: number
+}
+
+/** The production rooms holding a seat that moved lately, or null when D1 did not answer. */
+const readPlayingTables = (): LiveTable[] | null => {
+  const sql = `SELECT code, game, seat_count AS seats, CAST((unixepoch() * 1000 - updated_at) / 60000 AS INTEGER) AS idleMinutes FROM rooms_live WHERE seat_count > 0 AND updated_at > (unixepoch() - ${PLAYING_WITHIN_MINUTES * 60}) * 1000 ORDER BY updated_at DESC`
+  const { ok, stdout } = readCommand(
+    `pnpm exec wrangler d1 execute OBSERVABILITY --remote --json --command "${sql}"`,
+    { cwd: SERVER_DIRECTORY }
+  )
+  if (!ok) return null
+  try {
+    const parsed: unknown = JSON.parse(stdout.slice(stdout.indexOf('[')))
+    const first: unknown = Array.isArray(parsed) ? parsed[0] : null
+
+    return typeof first === 'object' &&
+      first !== null &&
+      'results' in first &&
+      Array.isArray(first.results)
+      ? first.results
+      : null
+  } catch {
+    return null
   }
 }
 
@@ -97,6 +144,36 @@ const commit = options.commit?.trim()
 if (commit !== undefined && !/^[0-9a-f]{7,40}$/i.test(commit)) {
   process.stderr.write(`${SCOPE}: "${commit}" is not a commit sha\n${USAGE}\n`)
   process.exit(2)
+}
+
+const tables = readPlayingTables()
+if (tables === null) {
+  if (!options.force) {
+    exitWithError(
+      SCOPE,
+      'could not read the live rooms (is wrangler logged in?): --force to deploy without looking'
+    )
+  }
+  printStep(SCOPE, '--force: deploying without reading the live rooms')
+} else if (tables.length > 0) {
+  const listed = tables
+    .map(
+      ({ code, game, idleMinutes, seats }) =>
+        `${code} (${game ?? 'no game'}, ${seats} seats, ${idleMinutes} min ago)`
+    )
+    .join(', ')
+  if (!options.force) {
+    exitWithError(
+      SCOPE,
+      `a table is playing: ${listed}. A deploy would cut it; wait for it to end, or --force`
+    )
+  }
+  printStep(SCOPE, `--force: deploying over ${listed}`)
+} else {
+  printStep(
+    SCOPE,
+    `no table played in the last ${PLAYING_WITHIN_MINUTES} minutes`
+  )
 }
 
 const expected =

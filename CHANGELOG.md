@@ -658,6 +658,11 @@ one part.
 
 ### Internal
 
+- **`pnpm deploy:production` refuses while a table plays.** It reads
+  `rooms_live` first and names every room holding a seat that moved in the
+  last fifteen minutes, since a deploy cuts their sockets; `--force` deploys
+  anyway.
+
 - **A worktree's life and a commit's CI run are commands.** `pnpm worktree
   new | land | clean | sync` cuts a session's worktree with its ignored
   inputs, lands it on `main` (rebasing again when `main` moved), and removes
