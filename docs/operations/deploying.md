@@ -138,7 +138,9 @@ head (103 → 104):
   dropped in silence, a frozen screen; they now reload onto the new build
   (`reloadOnUnreadableView`), the seat coming back with its session. That
   reload is the one thing a table can see of a deploy, and only of one that
-  changes `PROTOCOL_VERSION`.
+  changes `PROTOCOL_VERSION`: filmed on a phone mid-round, about 0.9 s of the
+  page's skeleton (never a blank page), then the same question back, its
+  clock having run on.
 - **A screen arriving inside that half-minute** loads the new page against
   the old code and is refused `protocol_version_mismatch`; having just
   reloaded, it now tries again on the reconnect backoff instead of showing a
