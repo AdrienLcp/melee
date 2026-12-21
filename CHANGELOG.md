@@ -358,6 +358,12 @@ one part.
 
 ### Fixes
 
+- `[Shared]` **A typed quiz answer takes a number in digits or in words.**
+  `4`, `quatre` and `four` all answer _Quatre_, and `deux` answers _2_, in the
+  three languages; a compound such as `dix-sept` is still only a word. A
+  question about the word itself (_how do you say 7 in English?_) still wants
+  the word.
+
 - `[Shared]` **Inner clock pays a press shown as 0,0 s in full**: the reveal
   prints the gap to the tenth, yet a press 40 ms out was paid 98 and never
   counted perfect, so nobody walked the board's top step. Under 50 ms is now

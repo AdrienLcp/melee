@@ -57,6 +57,41 @@ describe('gradeQuizGuess', () => {
     expect(isRight('Assassin', question)).toBe(false)
   })
 
+  it('[quiz] takes a number in digits or in words', () => {
+    const inWords: QuestionAnswer = {
+      accepted: [],
+      answer: 'Quatre',
+      decoys: ['Deux', 'Trois', 'Cinq']
+    }
+    const inDigits: QuestionAnswer = {
+      accepted: [],
+      answer: '206 os',
+      decoys: ['186 os', '212 os', '230 os']
+    }
+
+    expect(isRight('4', inWords)).toBe(true)
+    expect(isRight('quatre', inWords)).toBe(true)
+    expect(isRight('four', inWords)).toBe(true)
+    expect(isRight('3', inWords)).toBe(false)
+    expect(isRight('deux heures', { ...inWords, answer: 'Deux heures' })).toBe(
+      true
+    )
+    expect(isRight('2 heures', { ...inWords, answer: 'Deux heures' })).toBe(
+      true
+    )
+    expect(isRight('206 os', inDigits)).toBe(true)
+    expect(isRight('papillon', { ...inWords, answer: 'Un papillon' })).toBe(
+      true
+    )
+    expect(
+      isRight('sete', {
+        accepted: [],
+        answer: 'seven',
+        decoys: ['sete', 'seventeen', 'four']
+      })
+    ).toBe(false)
+  })
+
   it('[quiz] keeps the words a decoy would answer with', () => {
     const question: QuestionAnswer = {
       accepted: [],

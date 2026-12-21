@@ -49,6 +49,93 @@ export const answerInEveryLanguage = (
   }
 }
 
+/**
+ * _Quatre_ typed `4`, and _4_ typed `quatre`: a number is one answer however it
+ * is written, in any of the three languages. The bare article-numbers — _un_,
+ * _one_, _um_ — are left alone, because _Un papillon_ is not one butterfly.
+ * shortcut: single words only, so `dix-sept` and `twenty-two` stay words; add
+ * compounds the day a bank answer needs one.
+ */
+const NUMBER_WORDS: Readonly<Record<string, number>> = {
+  catorze: 14,
+  cem: 100,
+  cent: 100,
+  cinco: 5,
+  cinq: 5,
+  cinquante: 50,
+  cinquenta: 50,
+  deux: 2,
+  dez: 10,
+  dix: 10,
+  dois: 2,
+  douze: 12,
+  doze: 12,
+  duas: 2,
+  eight: 8,
+  eighteen: 18,
+  eleven: 11,
+  fifteen: 15,
+  fifty: 50,
+  five: 5,
+  forty: 40,
+  four: 4,
+  fourteen: 14,
+  huit: 8,
+  hundred: 100,
+  mil: 1000,
+  mille: 1000,
+  nine: 9,
+  nineteen: 19,
+  nove: 9,
+  oito: 8,
+  onze: 11,
+  quarante: 40,
+  quarenta: 40,
+  quatorze: 14,
+  quatre: 4,
+  quatro: 4,
+  quinze: 15,
+  seis: 6,
+  seize: 16,
+  sept: 7,
+  sessenta: 60,
+  sete: 7,
+  seven: 7,
+  seventeen: 17,
+  six: 6,
+  sixteen: 16,
+  sixty: 60,
+  soixante: 60,
+  ten: 10,
+  thirteen: 13,
+  thirty: 30,
+  thousand: 1000,
+  three: 3,
+  treize: 13,
+  trente: 30,
+  tres: 3,
+  treze: 13,
+  trinta: 30,
+  trois: 3,
+  twelve: 12,
+  twenty: 20,
+  two: 2,
+  vingt: 20,
+  vinte: 20,
+  zero: 0
+}
+
+const WORD = /\p{L}+/gu
+const DIACRITIC = /\p{Diacritic}/gu
+
+const numbersAsDigits = (text: string): string =>
+  text.replace(WORD, (word) => {
+    const number =
+      NUMBER_WORDS[word.normalize('NFD').replace(DIACRITIC, '').toLowerCase()]
+
+    return number === undefined ? word : String(number)
+  })
+
 const WORD_GAP = /\s+/u
 const DIGIT = /\p{N}/u
 
@@ -83,12 +170,25 @@ const lastWordFirst = (answer: string): string[] => {
  * are the bank saying what it considers a different answer.
  */
 export const gradeQuizGuess = ({
-  guess,
-  question
+  guess: typed,
+  question: asked
 }: {
   guess: string
   question: QuestionAnswer
 }): SingleVerdict => {
+  const folded = numbersAsDigits(asked.answer)
+  // _Comment dit-on 7 en anglais ?_ offers `sete` beside `seven`: the words are the question.
+  const isAboutTheWord = asked.decoys.some(
+    (decoy) => numbersAsDigits(decoy) === folded
+  )
+  const fold = isAboutTheWord ? (text: string): string => text : numbersAsDigits
+  const guess = fold(typed)
+  const question: QuestionAnswer = {
+    accepted: asked.accepted.map(fold),
+    answer: fold(asked.answer),
+    decoys: asked.decoys.map(fold),
+    prompts: asked.prompts?.map(fold)
+  }
   const expected = [question.answer, ...question.accepted]
   const shortened = (answers: readonly string[]): string[] =>
     answers.flatMap((answer) =>
