@@ -265,6 +265,8 @@ type View = {
   round: { id: string; startsAt?: number } | null
 }
 
+const ROUND_PHASES = new Set(['countdown', 'playing', 'buzzed', 'revealed'])
+
 const isFrameLike = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null
 
@@ -492,11 +494,14 @@ const comeBack = async (
     }
     const after = viewOf(answer)
     if (before === undefined) continue
-    // A round whose clock ran out while no Worker was up is revealed on the
-    // way back: the server owns time, and that is the answer it owes.
-    const ranOut =
-      after.phase === 'revealed' && after.round?.id === before.round?.id
-    if (after.phase !== before.phase && !ranOut)
+    // A round's clocks run while no Worker is up — a countdown ends, a floor
+    // runs out, a round is revealed — because the server owns time: inside
+    // the same round, any of its phases is an answer it may owe.
+    const movedOn =
+      after.round?.id === before.round?.id &&
+      ROUND_PHASES.has(after.phase) &&
+      ROUND_PHASES.has(before.phase)
+    if (after.phase !== before.phase && !movedOn)
       problems.push(`${screen.label}: phase ${before.phase} → ${after.phase}`)
     // A round holds while its console is away, which it is for the swap: its
     // start moves on by that hold at most, and never back.
@@ -520,10 +525,9 @@ const comeBack = async (
         .join(',')
     if (seats(after) !== seats(before))
       problems.push(`${screen.label}: seats ${seats(before)} → ${seats(after)}`)
-    screen.frames.length = 0
-    screen.frames.push(...again.frames)
     Object.assign(screen, {
       close: again.close,
+      frames: again.frames,
       send: again.send,
       waitFor: again.waitFor
     })
@@ -538,11 +542,20 @@ const comeBack = async (
   ) {
     const roundId = view.round?.id
     if (view.phase === 'revealed' && table.state !== 'revealed') {
-      // Ran out on the way: the next round is what the room still owes.
+      // Ran out on the way. The next round may want what the drill has not
+      // got (a blind test's speaker): a refusal is the room answering too.
+      const sentAt = host.frames.length
       host.send({ type: 'host.nextRound' })
-      await nextView(host, (next) => next.round?.id !== roundId).catch(() =>
-        problems.push(`${host.label}: the room did not open the next round`)
-      )
+      await host
+        .waitFor(
+          (frame) =>
+            host.frames.indexOf(frame) >= sentAt &&
+            (frame.type === 'error' ||
+              (frame.view !== undefined && frame.view.round?.id !== roundId))
+        )
+        .catch(() =>
+          problems.push(`${host.label}: the room did not answer its console`)
+        )
     } else if (table.state === 'paused') {
       host.send({ isPaused: false, roundId, type: 'host.pause' })
       await nextView(host, (next) => !next.isPaused).catch(() =>
