@@ -174,15 +174,13 @@ const storedLiveRoomRowSchema = adminLiveRoomSchema
     consoleId: z.string().nullable(),
     system: z.string().nullable()
   })
-  .transform(
-    ({ browserName, consoleId, system, ...row }): AdminLiveRoom => ({
-      ...row,
-      console:
-        consoleId === null || browserName === null || system === null
-          ? null
-          : { browser: browserName, id: consoleId, system }
-    })
-  )
+  .transform(({ browserName, consoleId, system, ...row }): AdminLiveRoom => ({
+    ...row,
+    console:
+      consoleId === null || browserName === null || system === null
+        ? null
+        : { browser: browserName, id: consoleId, system }
+  }))
 
 /** Runs one write, and logs rather than throws when the database refuses it. */
 const kept = async (failure: string, write: () => Promise<unknown>) => {
