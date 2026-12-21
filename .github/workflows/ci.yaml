@@ -144,8 +144,14 @@ jobs:
   # or two versions, and the deploy itself, would hand a table
   # (docs/operations/deploying.md, _Roll back_).
   rollback-drill:
+    name: rollback-drill (${{ matrix.pair }})
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # HEAD → the last release, HEAD → the one before, the last → HEAD.
+        pair: [0, 1, 2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -155,7 +161,7 @@ jobs:
       - uses: ./.github/actions/setup-workspace
 
       - name: Drill the rollbacks
-        run: node scripts/operations/rollback-drill.ts
+        run: node scripts/operations/rollback-drill.ts --only ${{ matrix.pair }}
 
   # One check standing for all of them, under the name
   # `deploy-production.yaml` looks a commit up by: a failed job above leaves

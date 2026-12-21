@@ -36,6 +36,8 @@ Usage:
 
 Options:
   --pair a..b   A commit, tag or HEAD writing, another reading. Repeatable.
+  --only <n>    Drill only the n-th of the pairs above, from 0 (what CI
+                runs on each of its runners).
   --keep        Leave the checkouts of other commits in the temp folder.
   --help        This text; runs nothing.
 
@@ -140,6 +142,20 @@ if (pairs.length === 0) {
   pairs.push([head, last])
   if (beforeLast !== undefined) pairs.push([head, beforeLast])
   pairs.push([last, head])
+}
+
+// CI runs each default pair on a runner of its own: `--only 0`, `1`, `2`.
+const only = argv.includes('--only')
+  ? Number(argv[argv.indexOf('--only') + 1])
+  : null
+if (only !== null) {
+  const kept = pairs[only]
+  pairs.length = 0
+  if (kept === undefined) {
+    printStep(SCOPE, `no pair ${only}: fewer production releases to drill`)
+    process.exit(0)
+  }
+  pairs.push(kept)
 }
 
 const scratch = realpathSync.native(mkdtempSync(join(tmpdir(), 'melee-drill-')))
