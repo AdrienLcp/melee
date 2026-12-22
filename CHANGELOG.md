@@ -717,6 +717,11 @@ one part.
 
 ### Internal
 
+- **`pnpm worktree clean --stop-servers` no longer stops half-way.** A
+  server's child, already taken down with its parent's tree, was killed a
+  second time and the failure ended the clean-up with the worktree still
+  there; a process already gone is now skipped.
+
 - **The docs call the product by its one name.** The plans, `PRODUCT.md` and
   the rules audit no longer spell the former name or its old hosts; the code
   that clears the keys it left in players' browsers still does.

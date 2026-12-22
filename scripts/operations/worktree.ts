@@ -243,7 +243,12 @@ const clean = (branch: string) => {
       `processes still run from ${path} (PIDs ${running.join(', ')}): stop them, or pass --stop-servers`
     )
   }
-  for (const pid of running) step(`taskkill /T /F /PID ${pid}`, main)
+  for (const pid of running) {
+    // A tree-kill takes a listed child with its parent: one already gone
+    // is skipped, where killing it again failed the whole clean-up.
+    if (isDryRun || processesRunningFrom(path).includes(pid))
+      step(`taskkill /T /F /PID ${pid}`, main)
+  }
 
   if (existsSync(path)) removeFolder(path)
   step('git worktree prune', main)
