@@ -285,6 +285,17 @@ $circle-ease: cubic-bezier(0.55, 0, 0.35, 1)
   syntax: '*'
   inherits: false
 
+/// What the screen leaves on each side of a field held to `--stage-max-width`,
+/// written by the page that spends it: the front door's rows bleed across it,
+/// and the host's panel stands in it. Registered so it computes to pixels
+/// where it is written, against the page: a shelf, a lid row and a stage are
+/// containers too, and an unregistered `100cqi` read under them measured the
+/// content column, not the screen.
+@property --stage-overhang
+  syntax: '<length>'
+  inherits: true
+  initial-value: 0px
+
 /// Something arriving with a fade from a little way off, a little below unless
 /// `--travel-offset` says otherwise: a page, a card, a row added to a list.
 @keyframes page-enter

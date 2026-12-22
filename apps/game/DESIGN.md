@@ -513,7 +513,10 @@ forwarded by `_layout.sass` with `wide` and `narrow`). A second width,
   to 56.25rem past the split, gap `--space-l`. It widens because the type grows
   with `--stage-unit` and the measure has to grow with it.
 - **`stage`** — the console and the wall: the whole field to 112.5rem
-  (`--stage-max-width`), never centred in a column.
+  (`--stage-max-width`), never centred in a column. Past that the type has
+  stopped growing (the root follows the screen's height), so a wider screen
+  leaves a band on each side, `--stage-overhang`: the stage does not spread
+  into it, and the host's panel and its corner stand in it (_On a desk_).
 - **`framed.page`** — a screen held to `100dvh` with `overflow: hidden`: the
   player choosing, the seated host choosing, the player's buzzer. A grid of
   chrome / round, and a size container (`choosing`) the round's queries read.
@@ -827,6 +830,20 @@ the stage, so a folded panel or another tab never hides what the room waits on.
     it: the stage gives it its width and a gap, and it rests on
     `--shadow-card` down to the page's foot. The pin is offered from the
     first round on, and remembered on the machine (`melee:panel-folded`).
+
+  Past the stage's cap the panel and the corner over it stand in the band
+  the screen leaves beside the stage, out by the panel's width and its gap
+  at most (`--app-menu-outreach`, `--panel-outside`), and the stage gives
+  the panel only what that band cannot hold: at 3440×1440, 56px where it
+  gave 576px, and 372px for 432px at 1920×1080. A panel over the stage then
+  covers that much less of it, and the headers keep clear of only the part
+  of the corner still on the stage (`--menu-width`, `--menu-inset`). No
+  breakpoint: one length, so 1440px is as it was. Where the corner goes to
+  the start — a ballot of seats — the two stand in the other band, mirrored.
+  The seated host's tiles are no desk: their menu, alone, stays on the stage,
+  since a lone press left in the true corner of a 21:9 screen sits hundreds
+  of pixels clear of everything it is chrome for.
+
 - **Below it** the tabs are a bar along the foot, `--panel-bar-height`
   (3.625rem, the measured bar: a tab at the touch target, its glyph at
   `--text-s` over a `--text-3xs` label) on `--track-b`, with a fifth tab

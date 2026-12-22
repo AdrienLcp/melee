@@ -154,6 +154,12 @@ one part.
 
 ### Improvements
 
+- `[Game]` **On a screen wider than the stage, the host's panel stands
+  beside it.** Past the stage's widest, the settings panel and its two
+  presses stand in the band the screen leaves empty, and the stage gives
+  them only what that band cannot hold: on a 3440×1440 screen the lobby
+  moves 56px for the panel where it moved 576px, and in play the open panel
+  no longer covers the round. A 1440px screen is as it was.
 - `[Game]` **A count reads as a sentence and agrees with its word, on every
   screen.** On `/admin` the cells and tips that said _1 manches révélées_
   agree, a figure set against _la période d'avant_ names it — _les 7 jours

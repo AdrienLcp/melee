@@ -6,6 +6,12 @@
 @use '../styles/typography'
 @use '@adrienlcp/styles/accessibility'
 
+/// Where the corner stands on one side, `left` or `right`: at the gutter, and
+/// past `--stage-max-width` at the edge of the field it is chrome for, less
+/// what a page lets it stand out of that field (`--app-menu-outreach`).
+@function field-edge($side)
+  @return max(var(--gutter-#{$side}), calc(50% - var(--stage-max-width) / 2 + var(--gutter-#{$side}) - var(--app-menu-outreach, 0rem)))
+
 @layer components
   // **Where the corner is, the page says on the root.** Each page's condition
   // is a `:root:has()` that sets an `--app-menu-*` property, read below with
@@ -33,10 +39,16 @@
     --app-menu-position: absolute
 
   // The host's panel hangs under the corner on a desk (`host-panel`), so
-  // the corner's own place is written out there for the panel to read.
+  // the corner's own place is written out there for the panel to read. Past
+  // `--stage-max-width` the two stand in what the screen leaves beside the
+  // stage, by the panel's width and its gap at most: the stage keeps the
+  // room the panel took from it, and the corner stays over the panel. The
+  // seated host's tiles are no desk and offer no press to the panel: their
+  // menu, alone, stays on the field it is chrome for.
   @include layout.desk
     :root:has(.host-desk)
-      --app-menu-inset-inline-end: max(var(--gutter-right), calc(50% - var(--stage-max-width) / 2 + var(--gutter-right)))
+      --app-menu-outreach: calc(var(--host-panel-width) + var(--space-l))
+      --app-menu-inset-inline-end: #{field-edge(right)}
 
   // Off the desk it clears the panel's tab bar, down the side of a screen
   // lying down, and moves aside with it, at the bar's pace, rather than
@@ -56,7 +68,7 @@
   @media #{layout.$lying-down}
     :root:has(.player-page.framed, .host-console-page.framed, .player-page.playing > .player-round.most-likely-round, .host-console-page > .stage.playing[data-most-likely='voting'])
       --app-menu-align-items: flex-start
-      --app-menu-inset-inline-start: max(var(--gutter-left), calc(50% - var(--stage-max-width) / 2 + var(--gutter-left)))
+      --app-menu-inset-inline-start: #{field-edge(left)}
       --app-menu-inset-inline-end: auto
       // A corner is not a length a transition can travel between, so the
       // menu fades in at the one it lands in, and the rule it leaves for
@@ -70,7 +82,7 @@
     :root:has(.player-page.framed > .five-clues-seat, .player-page.framed > .buzzer-area > .five-clues-ladder)
       --app-menu-align-items: flex-end
       --app-menu-inset-inline-start: auto
-      --app-menu-inset-inline-end: max(var(--gutter-right), calc(50% - var(--stage-max-width) / 2 + var(--gutter-right)))
+      --app-menu-inset-inline-end: #{field-edge(right)}
       --app-menu-animation: page-enter var(--transition-base, 0s) var(--ease-out) backwards
 
   // A panel standing beside the stage keeps the corner over it, at the end,
@@ -80,7 +92,7 @@
     :root:has(.host-desk[data-panel='beside'] > .host-console-page > .stage)
       --app-menu-align-items: flex-end
       --app-menu-inset-inline-start: auto
-      --app-menu-inset-inline-end: max(var(--gutter-right), calc(50% - var(--stage-max-width) / 2 + var(--gutter-right)))
+      --app-menu-inset-inline-end: #{field-edge(right)}
       --app-menu-animation: page-enter var(--transition-base, 0s) var(--ease-out) backwards
 
   // A room's screen waits for the room's first view, and so does the menu:
@@ -122,8 +134,9 @@
     // Fixed to the viewport, but never further out than the field it belongs
     // to. Past `--stage-max-width` the host's surface stops widening, and a
     // menu left in the true corner of a 21:9 display sits hundreds of pixels
-    // clear of everything it is chrome for.
-    inset-inline-end: var(--app-menu-inset-inline-end, max(var(--gutter-right), calc(50% - var(--stage-max-width) / 2 + var(--gutter-right))))
+    // clear of everything it is chrome for. A desk's corner stands out of
+    // the field by its panel's width, and no further.
+    inset-inline-end: var(--app-menu-inset-inline-end, #{field-edge(right)})
     // Out by the gutter a page change keeps on a desk (`host-panel`), so the
     // corner stands where it will once the gutter goes.
     margin-inline-end: calc(var(--desk-reach, 0px) * -1)

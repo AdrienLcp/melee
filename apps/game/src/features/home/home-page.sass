@@ -14,18 +14,11 @@ $masthead-side-by-side: 60rem
 // app ran.
 $front-door-menu-width: 4rem
 
-// Registered so it computes to pixels on the page's children, against the
-// page: the shelf and the lid rows are containers too, and an unregistered
-// `100cqi` read under them measured the content column, not the screen.
-@property --stage-overhang
-  syntax: '<length>'
-  inherits: true
-  initial-value: 0px
-
 @layer components
   // The page takes the whole screen and its content keeps to the stage's width
   // through the gutters, so the shelf's foot and the lid rows, which bleed by
-  // a gutter, reach the screen's edges past `--stage-max-width`.
+  // a gutter, reach the screen's edges past `--stage-max-width`
+  // (`--stage-overhang`, registered in `globals.sass`).
   .home-page
     @include layout.screen
 

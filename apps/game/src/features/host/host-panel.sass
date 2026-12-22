@@ -110,6 +110,16 @@
         --desk-reach: var(--scrollbar-size)
 
     .host-desk
+      // What the screen leaves beside a stage at its cap, measured on the
+      // desk's own width, and how much of the panel and its gap stands in
+      // it (`--app-menu-outreach` moves the corner and the panel out by the
+      // same). The stage gives the panel only the rest.
+      --stage-overhang: max(0rem, (100cqi + var(--desk-reach, 0px) - var(--stage-max-width)) / 2)
+      --panel-outside: min(var(--stage-overhang), calc(var(--host-panel-width) + var(--space-l)))
+      // The corner as measured, under a name the page below can read while
+      // it writes `--menu-width`.
+      --corner-width: var(--menu-width, 7.25rem)
+
       display: grid
       grid-template-columns: minmax(0, 1fr)
       margin-inline-end: calc(var(--desk-reach, 0px) * -1)
@@ -120,6 +130,12 @@
         overflow: hidden auto
         overscroll-behavior: contain
         scrollbar-gutter: stable
+
+      // A corner standing out of the stage covers that much less of it, on
+      // either side, so every header keeps clear of what is left.
+      > .host-console-page
+        --menu-inset: max(0rem, calc(var(--layout-padding) + var(--corner-width) - var(--panel-outside)))
+        --menu-width: max(0rem, calc(var(--corner-width) - var(--panel-outside)))
 
       :root[data-layout-move] & > .host-console-page
         view-transition-name: host-stage
@@ -142,14 +158,15 @@
         transition-delay: 0s, var(--transition-base, 0s)
 
       // Before the game starts, or kept there at the host's word, the panel
-      // stands beside the stage, which gives it its width and a gap. The
-      // corner is then over the panel, so the header takes back the room it
-      // kept for it. Neither the corner nor a board's track moves.
+      // stands beside the stage, which gives it its width and a gap, less
+      // what stands past the stage's cap: nothing, on a screen wide enough.
+      // The corner is then over the panel, so the header takes back the
+      // room it kept for it. Neither the corner nor a board's track moves.
       &[data-panel='beside'] > .host-console-page
         --menu-inset: 0rem
         --menu-width: 0rem
 
-        padding-inline-end: calc(var(--gutter-right) + var(--host-panel-width) + var(--space-l))
+        padding-inline-end: calc(var(--gutter-right) + var(--host-panel-width) + var(--space-l) - var(--panel-outside))
 
     .host-panel
       @include box-lid.paper
