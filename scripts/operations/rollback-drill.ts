@@ -480,7 +480,7 @@ const playTable = async (
 const comeBack = async (
   table: Table,
   protocolVersion: number,
-  swapMs: number
+  screensLeftAt: number
 ): Promise<string[]> => {
   const problems: string[] = []
   const [host] = table.screens
@@ -509,6 +509,10 @@ const comeBack = async (
       continue
     }
     const after = viewOf(answer)
+    // Read once the screen is back: the hold runs from the console's socket
+    // closing to its hello, and a bound taken before the reconnect was
+    // shorter than a hold the writer had time to store.
+    const awayMs = nowMs() - screensLeftAt
     if (before === undefined) continue
     // A round's clocks run while no Worker is up — a countdown ends, a floor
     // runs out, a round is revealed — because the server owns time: inside
@@ -522,7 +526,7 @@ const comeBack = async (
     // A round holds while its console is away, which it is for the swap: its
     // start moves on by that hold at most, and never back.
     const heldMs = (after.round?.startsAt ?? 0) - (before.round?.startsAt ?? 0)
-    if (heldMs < 0 || heldMs > swapMs)
+    if (heldMs < 0 || heldMs > awayMs)
       problems.push(
         `${screen.label}: round started at ${before.round?.startsAt} → ${after.round?.startsAt}`
       )
@@ -654,16 +658,16 @@ try {
         tables.push(table)
       }
     }
+    const screensLeftAt = nowMs()
     for (const table of tables)
       for (const screen of table.screens) screen.close()
-    const stoppedAt = nowMs()
     stopTree(writing)
     await wait(1000)
     printStep(SCOPE, `${label}: ${tables.length} tables written, reading`)
     const reading = await startServer(readerTree, state)
     const readerVersion = protocolVersionOf(readerTree)
     for (const table of tables) {
-      const problems = await comeBack(table, readerVersion, nowMs() - stoppedAt)
+      const problems = await comeBack(table, readerVersion, screensLeftAt)
       if (problems.length > 0) {
         failed = true
         console.info(

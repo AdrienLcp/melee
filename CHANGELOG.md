@@ -749,6 +749,13 @@ one part.
 
 ### Internal
 
+- **The rollback drill no longer fails on a hold the writer had time to
+  store.** It allowed a round's start to move by the time between the Worker
+  stopping and the console's reconnect beginning, where a stored hold runs
+  from the console's socket closing to its hello: the first table read, on a
+  Worker still cold, came back 5.7 s on and was refused. The bound now runs
+  from the screens leaving to each one welcomed back.
+
 - **`pnpm worktree clean --stop-servers` no longer stops half-way.** A
   server's child, already taken down with its parent's tree, was killed a
   second time and the failure ended the clean-up with the worktree still
