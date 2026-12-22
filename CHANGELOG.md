@@ -154,6 +154,15 @@ one part.
 
 ### Improvements
 
+- `[Game]` **A count reads as a sentence and agrees with its word, on every
+  screen.** On `/admin` the cells and tips that said _1 manches révélées_
+  agree, a figure set against _la période d'avant_ names it — _les 7 jours
+  d'avant_ — a table that is over is _terminée_, _fermée_ being one of the
+  three ways it ends, and a round's stakes read _2 en cash · 1 avec 2
+  propositions_. In play the reveal says _1 sur 5 a trouvé_ where it said
+  _Trouvé : 1 sur 5_, and the counts of Casse-tête, À l'échelle, the slate,
+  Mot mystère, Cinq indices, la Ruée and the planned games agree with one as
+  with several, in the three languages.
 - `[Game]` **The tip of a day on `/admin` reads as a sentence**, _21 déc. ·
   346 manches · 3 tables · 12 manches le 14 déc._: each count agrees with its
   word, and the day it is set against is named, where it said _période

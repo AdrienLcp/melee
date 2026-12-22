@@ -52,7 +52,7 @@
         "handoffs/*.md",
         "apps/game/PRODUCT.md",
         "apps/game/src/presentation/head/document-head.ts",
-        "apps/game/src/presentation/i18n/admin-day-tip.test.ts",
+        "apps/game/src/presentation/i18n/count-agreement.test.ts",
         "apps/game/src/presentation/i18n/dictionary-fr.ts",
         "apps/game/src/presentation/i18n/language-names.ts",
         "apps/server/scripts/build-capital-bank.ts",

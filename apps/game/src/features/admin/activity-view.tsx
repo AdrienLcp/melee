@@ -48,12 +48,20 @@ const columnsOf = ({
   return columns
 }
 
-const Delta: React.FC<{ before: number; now: number }> = ({ before, now }) => {
+const Delta: React.FC<{
+  before: number
+  now: number
+  period: StatsPeriod
+}> = ({ before, now, period }) => {
   const translate = useTranslate()
   const delta = deltaOf(now, before)
 
   return delta === null ? null : (
-    <StatTip tip={translate('admin.statement.deltaTip')}>
+    <StatTip
+      tip={translate('admin.statement.deltaTip', {
+        period: translate(`admin.period.${period}`)
+      })}
+    >
       <span
         className='delta'
         data-trend={delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat'}
@@ -80,10 +88,11 @@ export const StatementCell: React.FC<{
   </div>
 )
 
-const Statement: React.FC<{ format: AdminFormat; reading: StatsReading }> = ({
-  format,
-  reading: { current, previous }
-}) => {
+const Statement: React.FC<{
+  format: AdminFormat
+  period: StatsPeriod
+  reading: StatsReading
+}> = ({ format, period, reading: { current, previous } }) => {
   const translate = useTranslate()
   const played = (stats: AdminStatsResponse) =>
     stats.totals.rounds + stats.totals.dropped
@@ -102,7 +111,11 @@ const Statement: React.FC<{ format: AdminFormat; reading: StatsReading }> = ({
         tip={translate('admin.statement.rounds.tip')}
       >
         <span className='figure'>{format.count(played(current))}</span>
-        <Delta before={played(previous)} now={played(current)} />
+        <Delta
+          before={played(previous)}
+          now={played(current)}
+          period={period}
+        />
         {before(format.count(played(previous)))}
       </StatementCell>
       <StatementCell
@@ -110,7 +123,11 @@ const Statement: React.FC<{ format: AdminFormat; reading: StatsReading }> = ({
         tip={translate('admin.statement.tables.tip')}
       >
         <span className='figure'>{format.count(current.tables.count)}</span>
-        <Delta before={previous.tables.count} now={current.tables.count} />
+        <Delta
+          before={previous.tables.count}
+          now={current.tables.count}
+          period={period}
+        />
         {before(format.count(previous.tables.count))}
       </StatementCell>
       <StatementCell
@@ -136,7 +153,7 @@ const Statement: React.FC<{ format: AdminFormat; reading: StatsReading }> = ({
         </span>
         {medianMinutes !== null && minutesBefore !== null && (
           <>
-            <Delta before={minutesBefore} now={medianMinutes} />
+            <Delta before={minutesBefore} now={medianMinutes} period={period} />
             {before(format.length(minutesBefore))}
           </>
         )}
@@ -168,6 +185,7 @@ const DaysChart: React.FC<{
   const now = columnsOf({ period, stats: reading.current })
   const before = columnsOf({ period, stats: reading.previous })
   const span = reading.current.to - reading.current.from
+  const periodName = translate(`admin.period.${period}`)
   const top = Math.max(
     1,
     ...now.map(({ rounds }) => rounds),
@@ -199,9 +217,11 @@ const DaysChart: React.FC<{
           )}
         </h2>
         <p className='legend'>
-          <span className='key'>{translate('admin.days.now')}</span>
+          <span className='key'>
+            {translate('admin.days.now', { period: periodName })}
+          </span>
           <span className='key' data-ghost>
-            {translate('admin.days.before')}
+            {translate('admin.days.before', { period: periodName })}
           </span>
         </p>
       </header>
@@ -284,11 +304,13 @@ const HeadTip: React.FC<{
 const droppedShare = (game: AdminStatsResponse['byGame'][number]) =>
   game.dropped / Math.max(1, game.rounds + game.dropped)
 
-const GamesSheet: React.FC<{ format: AdminFormat; reading: StatsReading }> = ({
-  format,
-  reading: { current, previous }
-}) => {
+const GamesSheet: React.FC<{
+  format: AdminFormat
+  period: StatsPeriod
+  reading: StatsReading
+}> = ({ format, period, reading: { current, previous } }) => {
   const translate = useTranslate()
+  const periodName = translate(`admin.period.${period}`)
   const [isAll, setIsAll] = useState(false)
   const roundsBefore = new Map(
     previous.byGame.map(({ game, rounds }) => [game, rounds])
@@ -314,7 +336,7 @@ const GamesSheet: React.FC<{ format: AdminFormat; reading: StatsReading }> = ({
             <HeadTip
               className='num'
               label={translate('admin.games.rounds')}
-              tip={translate('admin.games.roundsTip')}
+              tip={translate('admin.games.roundsTip', { period: periodName })}
             />
             <th aria-hidden className='meter-column' />
             <HeadTip
@@ -353,6 +375,7 @@ const GamesSheet: React.FC<{ format: AdminFormat; reading: StatsReading }> = ({
                     tip={translate('admin.games.roundsCell', {
                       before,
                       game: format.game(game.game),
+                      period: periodName,
                       rounds: game.rounds
                     })}
                   >
@@ -495,10 +518,10 @@ export const ActivityView: React.FC<{
 
   return (
     <div className='admin-stack'>
-      <Statement format={format} reading={reading} />
+      <Statement format={format} period={period} reading={reading} />
       <DaysChart format={format} period={period} reading={reading} />
       <div className='admin-pair'>
-        <GamesSheet format={format} reading={reading} />
+        <GamesSheet format={format} period={period} reading={reading} />
         <DroppedSheet format={format} stats={reading.current} />
       </div>
     </div>

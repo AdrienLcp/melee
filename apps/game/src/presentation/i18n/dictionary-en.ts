@@ -31,15 +31,27 @@ export const EN_DICTIONARY = defineDictionary({
       })
     },
     banks: {
-      left: '{left:number} left of {size:number}',
-      tip: '{rubric}: {served:number} questions served in the period, out of {size:number} in the bank.',
+      left: defineTranslation('{left:plural}', {
+        plural: { left: { other: '{?} left of {size:number}' } }
+      }),
+      tip: defineTranslation(
+        '{rubric}: {served:plural} in the period, out of {size:number} in the bank.',
+        {
+          plural: {
+            served: {
+              one: '{?} question served',
+              other: '{?} questions served'
+            }
+          }
+        }
+      ),
       title: 'Banks',
       titleTip:
         'Questions of each rubric served in the period, against what the bank holds.'
     },
     days: {
-      before: 'Period before',
-      now: 'This period',
+      before: 'The {period} before',
+      now: 'These {period}',
       tip: defineTranslation(
         '{day} · {rounds:plural} · {tables:plural} · {before:plural} on {beforeDay}',
         {
@@ -105,8 +117,15 @@ export const EN_DICTIONARY = defineDictionary({
     },
     games: {
       dropped: 'Dropped',
-      droppedCell:
-        '{dropped:number} rounds dropped out of {started:number} started',
+      droppedCell: defineTranslation(
+        '{dropped:plural} out of {started:plural}',
+        {
+          plural: {
+            dropped: { one: '{?} round dropped', other: '{?} rounds dropped' },
+            started: { other: '{?} started' }
+          }
+        }
+      ),
       droppedTip: 'Share of rounds started then dropped before their reveal.',
       fewer: 'Fewer games',
       game: 'Game',
@@ -116,12 +135,25 @@ export const EN_DICTIONARY = defineDictionary({
         }
       }),
       rounds: 'Rounds',
-      roundsCell:
-        '{game}: {rounds:number} rounds revealed, {before:number} the period before',
+      roundsCell: defineTranslation(
+        '{game}: {rounds:plural}, {before:number} the {period} before',
+        {
+          plural: {
+            rounds: { one: '{?} round revealed', other: '{?} rounds revealed' }
+          }
+        }
+      ),
       roundsTip:
-        'Rounds revealed in the period; the dashed outline, the period before.',
+        'Rounds revealed in the period; the dashed outline, the {period} before.',
       success: 'Success',
-      successCell: '{correct:number} right answers out of {answers:number}',
+      successCell: defineTranslation('{correct:plural}', {
+        plural: {
+          correct: {
+            one: '{?} right answer out of {answers:number}',
+            other: '{?} right answers out of {answers:number}'
+          }
+        }
+      }),
       successTip: 'Right answers out of every answer given.',
       tables: 'Tables',
       tablesCell: defineTranslation('{count:plural}', {
@@ -173,7 +205,7 @@ export const EN_DICTIONARY = defineDictionary({
       },
       games: 'Games',
       length: 'Length',
-      lengthTip: 'From the table opening to its closing.',
+      lengthTip: 'From the table opening to its end.',
       rounds: 'Rounds',
       seats: 'Seats',
       seatsTip: 'Seats taken at the table’s peak.',
@@ -299,7 +331,11 @@ export const EN_DICTIONARY = defineDictionary({
       players: 'Players',
       playersTip: 'Seats the round opened on.',
       position: 'Round {n:number} of {count:number}, {time}',
-      stake: '{stake}: {count:number}',
+      stakeCounts: {
+        cash: '{count:number} on cash',
+        duo: '{count:number} with 2 options',
+        square: '{count:number} with 4 options'
+      },
       stakeNames: {
         cash: 'Cash',
         duo: '2 options',
@@ -310,13 +346,24 @@ export const EN_DICTIONARY = defineDictionary({
       table: 'Table of {time}'
     },
     rubrics: {
-      cellTip:
-        '{rubric}, {tier}: {share} right answers ({answers:number} answers over {rounds:number} rounds).',
+      cellTip: defineTranslation(
+        '{rubric}, {tier}: {share} right answers ({answers:plural} over {rounds:plural}).',
+        {
+          plural: {
+            answers: { one: '{?} answer', other: '{?} answers' },
+            rounds: { one: '{?} round', other: '{?} rounds' }
+          }
+        }
+      ),
       empty: 'No round of this game in the period.',
       game: 'Game',
       rubric: 'Rubric',
-      thinTip:
-        '{rubric}, {tier}: only {count:number} rounds, {min:number} are needed for a rate worth reading.',
+      thinTip: defineTranslation(
+        '{rubric}, {tier}: {count:plural}, {min:number} are needed for a rate worth reading.',
+        {
+          plural: { count: { one: 'only {?} round', other: 'only {?} rounds' } }
+        }
+      ),
       title: 'Success by rubric'
     },
     search: {
@@ -400,7 +447,8 @@ export const EN_DICTIONARY = defineDictionary({
         seatsTip: 'The most seats one table held.',
         sessions: 'Sessions',
         sessionsTip: 'One device’s tables played less than an hour apart.',
-        tablesTip: 'Tables closed in the period with at least one round played.'
+        tablesTip:
+          'Tables that ended in the period with at least one round played.'
       },
       systems: {
         android: 'Android',
@@ -428,7 +476,7 @@ export const EN_DICTIONARY = defineDictionary({
     },
     statement: {
       before: '{value} before',
-      deltaTip: 'Gap to the previous period of the same length.',
+      deltaTip: 'Gap to the {period} before.',
       dropped: {
         label: 'Rounds dropped',
         of: '{part:number} of {whole:number}',
@@ -439,7 +487,7 @@ export const EN_DICTIONARY = defineDictionary({
         hoursFlat: '{h:number} h',
         label: 'Table length',
         minutes: '{n:number} min',
-        tip: 'Median time between a table opening and closing.'
+        tip: 'Median time between a table opening and ending.'
       },
       rounds: {
         label: 'Rounds',
@@ -452,7 +500,7 @@ export const EN_DICTIONARY = defineDictionary({
       },
       tables: {
         label: 'Tables',
-        tip: 'Tables closed in the period, however they ended.'
+        tip: 'Tables that ended in the period, whether closed, emptied or left idle.'
       }
     },
     table: {
@@ -462,7 +510,7 @@ export const EN_DICTIONARY = defineDictionary({
       answeredTip: 'Answers given against the seats each round opened on.',
       byGame: 'By game',
       clock: 'Minute by minute',
-      closedAt: 'closed at {time}',
+      closedAt: 'ended at {time}',
       content: 'Content',
       correct: 'Right',
       doors: {
@@ -535,7 +583,15 @@ export const EN_DICTIONARY = defineDictionary({
         }
       }),
       label: 'Without my tables',
-      tip: 'Tables opened from a device marked as yours, or driven by a program: {rounds:number} rounds and {tables:number} tables left out of every figure.'
+      tip: defineTranslation(
+        'Tables opened from a device marked as yours, or driven by a program: {rounds:plural} and {tables:plural} left out of every figure.',
+        {
+          plural: {
+            rounds: { one: '{?} round', other: '{?} rounds' },
+            tables: { one: '{?} table', other: '{?} tables' }
+          }
+        }
+      )
     }
   },
   assistant: {
@@ -1404,7 +1460,7 @@ export const EN_DICTIONARY = defineDictionary({
       landmark: 'A landmark',
       person: 'A person'
     },
-    climbing: 'Still climbing: {count:number}',
+    climbing: '{count:number} still climbing',
     clue: {
       area: 'land',
       capital: 'Capital',
@@ -1436,7 +1492,9 @@ export const EN_DICTIONARY = defineDictionary({
       text: 'Clue'
     },
     name: 'Five clues',
-    outCount: 'Out: {count:number}',
+    outCount: defineTranslation('{count:plural}', {
+      plural: { count: { other: '{?} out' } }
+    }),
     play: 'Play Five clues',
     rung: 'Clue {index:number}, worth {worth:number}',
     scoring:
@@ -1647,7 +1705,14 @@ export const EN_DICTIONARY = defineDictionary({
         }),
         drawn: '{count:number} by chance',
         endless: 'Then by chance',
-        over: 'too many for {total:number} rounds',
+        over: defineTranslation('{total:plural}', {
+          plural: {
+            total: {
+              one: 'too many for {?} round',
+              other: 'too many for {?} rounds'
+            }
+          }
+        }),
         overHint: 'Every planned game is played once, so it needs more rounds.',
         race: 'Then by chance, until someone gets home',
         raise: 'Make it {count:number}'
@@ -2788,10 +2853,12 @@ export const EN_DICTIONARY = defineDictionary({
       found: defineTranslation('{name}: found in {count:plural}', {
         plural: { count: { one: '{?} try', other: '{?} tries' } }
       }),
-      searching: defineTranslation(
-        '{name}: {placed:number} in place, {count:plural}',
-        { plural: { count: { one: '{?} try', other: '{?} tries' } } }
-      ),
+      searching: defineTranslation('{name}: {placed:plural}, {count:plural}', {
+        plural: {
+          count: { one: '{?} try', other: '{?} tries' },
+          placed: { other: '{?} in place' }
+        }
+      }),
       tries: '{used:number}/{count:number}'
     },
     typing: 'Your try: {word}',
@@ -3192,8 +3259,15 @@ export const EN_DICTIONARY = defineDictionary({
     columnBrick: 'Standing brick, row {row:number}, column {column:number}',
     duelBoard: '{name}’s board',
     duration: 'Time for the three boards',
-    finishedSeats:
-      '{count:number} of {total:number} have finished. The bell rings for the others.',
+    finishedSeats: defineTranslation('{count:plural}', {
+      plural: {
+        count: {
+          one: '{?} of {total:number} has finished. The bell rings for the others.',
+          other:
+            '{?} of {total:number} have finished. The bell rings for the others.'
+        }
+      }
+    }),
     home: {
       description:
         'Everyone gets the same three puzzles on their own screen, easy to hard: bricks to slide, pipes to turn, pieces to fit, a flag to put back in order. One minute to get as far as you can. The big screen shows where everyone stands, and the end replays the board the table got stuck on.',
@@ -3243,7 +3317,9 @@ export const EN_DICTIONARY = defineDictionary({
     },
     scoring:
       'Three boards, easy to hard: 20, 30 and 50 points. At the bell, the board in hand pays for the way covered.',
-    seatCleared: '{count:number} of {total:number} boards done',
+    seatCleared: defineTranslation('{count:plural}', {
+      plural: { count: { other: '{?} of {total:number} boards done' } }
+    }),
     step: {
       done: 'Board {number:number} done',
       later: 'Board {number:number} to come',
@@ -3514,7 +3590,9 @@ export const EN_DICTIONARY = defineDictionary({
     /** The ruled heading over the board that ends the game. */
     finalStandings: 'Final standings',
     /** The round's podium tally, under the three it paid the most: how many of those it was played on scored. */
-    found: 'Got it: {found:number} of {total:number}',
+    found: defineTranslation('{found:plural}', {
+      plural: { found: { other: '{?} of {total:number} got it' } }
+    }),
     index: 'Round {index:number} of {total:number}',
     indexOpen: 'Round {index:number}',
     /** The word printed before the round's figures, which alone read as a score. */
@@ -3595,7 +3673,9 @@ export const EN_DICTIONARY = defineDictionary({
     nobodyYet: 'Nobody has taken yet.',
     notYet: 'About to climb…',
     play: 'Play The rush',
-    pot: 'Pot: {points:number} points',
+    pot: defineTranslation('Pot: {points:plural}', {
+      plural: { points: { one: '{?} point', other: '{?} points' } }
+    }),
     potBurst: 'Pot burst at {points:number} points',
     rule: 'The pot is climbing: press to take it before it bursts.',
     safe: 'points banked · watch the others hold on',
@@ -3654,7 +3734,9 @@ export const EN_DICTIONARY = defineDictionary({
       'Everyone resizes at once. Spot on, within 3%, scores 100 points, then less and less down to nothing at twice or half the size.',
     send: 'That’s the right size',
     sent: 'Locked in',
-    sentCount: '{count:number} of {total:number} locked in',
+    sentCount: defineTranslation('{count:plural}', {
+      plural: { count: { other: '{?} of {total:number} locked in' } }
+    }),
     sentWait: 'Your size stays as it is. Waiting for the others.',
     sizeLabel: 'Size: {name}',
     spotOn: 'Within {percent:number}%',
@@ -3674,7 +3756,9 @@ export const EN_DICTIONARY = defineDictionary({
       state: {
         closed: 'To mark',
         marked: 'Marked',
-        open: '{filled:number}/{count:number} written'
+        open: defineTranslation('{filled:plural}', {
+          plural: { filled: { other: '{?}/{count:number} written' } }
+        })
       }
     },
     correct: {

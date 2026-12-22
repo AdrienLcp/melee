@@ -209,9 +209,8 @@ export const RoundSheet: React.FC<{
                   {round.stakeCounts === null
                     ? translate('admin.round.noStakes')
                     : STAKES.map((stake) =>
-                        translate('admin.round.stake', {
-                          count: round.stakeCounts?.[stake] ?? 0,
-                          stake: translate(`admin.round.stakeNames.${stake}`)
+                        translate(`admin.round.stakeCounts.${stake}`, {
+                          count: round.stakeCounts?.[stake] ?? 0
                         })
                       ).join(' · ')}
                 </dd>

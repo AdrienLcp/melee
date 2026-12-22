@@ -24,15 +24,34 @@ const PORTUGUESE = defineDictionary({
       })
     },
     banks: {
-      left: '{left:number} restantes de {size:number}',
-      tip: '{rubric}: {served:number} perguntas servidas no período, de {size:number} no banco.',
+      left: defineTranslation('{left:plural}', {
+        plural: {
+          left: {
+            one: '{?} restante de {size:number}',
+            other: '{?} restantes de {size:number}',
+            zero: '{?} restantes de {size:number}'
+          }
+        }
+      }),
+      tip: defineTranslation(
+        '{rubric}: {served:plural} no período, de {size:number} no banco.',
+        {
+          plural: {
+            served: {
+              one: '{?} pergunta servida',
+              other: '{?} perguntas servidas',
+              zero: '{?} perguntas servidas'
+            }
+          }
+        }
+      ),
       title: 'Bancos',
       titleTip:
         'Perguntas de cada rubrica servidas no período, face ao que o banco contém.'
     },
     days: {
-      before: 'Período anterior',
-      now: 'Este período',
+      before: 'Os {period} anteriores',
+      now: 'Estes {period}',
       tip: defineTranslation(
         '{day} · {rounds:plural} · {tables:plural} · {before:plural} a {beforeDay}',
         {
@@ -124,8 +143,20 @@ const PORTUGUESE = defineDictionary({
     },
     games: {
       dropped: 'Largadas',
-      droppedCell:
-        '{dropped:number} rondas largadas em {started:number} começadas',
+      droppedCell: defineTranslation('{dropped:plural} em {started:plural}', {
+        plural: {
+          dropped: {
+            one: '{?} ronda largada',
+            other: '{?} rondas largadas',
+            zero: '{?} rondas largadas'
+          },
+          started: {
+            one: '{?} começada',
+            other: '{?} começadas',
+            zero: '{?} começadas'
+          }
+        }
+      }),
       droppedTip:
         'Parte das rondas começadas e abandonadas antes da revelação.',
       fewer: 'Menos jogos',
@@ -140,12 +171,30 @@ const PORTUGUESE = defineDictionary({
         }
       }),
       rounds: 'Rondas',
-      roundsCell:
-        '{game}: {rounds:number} rondas reveladas, {before:number} no período anterior',
+      roundsCell: defineTranslation(
+        '{game}: {rounds:plural}, {before:number} nos {period} anteriores',
+        {
+          plural: {
+            rounds: {
+              one: '{?} ronda revelada',
+              other: '{?} rondas reveladas',
+              zero: '{?} rondas reveladas'
+            }
+          }
+        }
+      ),
       roundsTip:
-        'Rondas reveladas no período; o contorno tracejado, o período anterior.',
+        'Rondas reveladas no período; o contorno tracejado, os {period} anteriores.',
       success: 'Acerto',
-      successCell: '{correct:number} respostas certas em {answers:number}',
+      successCell: defineTranslation('{correct:plural}', {
+        plural: {
+          correct: {
+            one: '{?} resposta certa em {answers:number}',
+            other: '{?} respostas certas em {answers:number}',
+            zero: '{?} respostas certas em {answers:number}'
+          }
+        }
+      }),
       successTip: 'Respostas certas sobre todas as respostas dadas.',
       tables: 'Mesas',
       tablesCell: defineTranslation('{count:plural}', {
@@ -199,7 +248,7 @@ const PORTUGUESE = defineDictionary({
       },
       games: 'Jogos',
       length: 'Duração',
-      lengthTip: 'Da abertura da mesa ao seu fecho.',
+      lengthTip: 'Da abertura da mesa ao seu fim.',
       rounds: 'Rondas',
       seats: 'Lugares',
       seatsTip: 'Lugares ocupados no pico da mesa.',
@@ -343,7 +392,11 @@ const PORTUGUESE = defineDictionary({
       players: 'Jogadores',
       playersTip: 'Lugares com que a ronda abriu.',
       position: 'Ronda {n:number} de {count:number}, {time}',
-      stake: '{stake}: {count:number}',
+      stakeCounts: {
+        cash: '{count:number} em cash',
+        duo: '{count:number} com 2 opções',
+        square: '{count:number} com 4 opções'
+      },
       stakeNames: {
         cash: 'Cash',
         duo: '2 opções',
@@ -354,13 +407,38 @@ const PORTUGUESE = defineDictionary({
       table: 'Mesa das {time}'
     },
     rubrics: {
-      cellTip:
-        '{rubric}, {tier}: {share} de respostas certas ({answers:number} respostas em {rounds:number} rondas).',
+      cellTip: defineTranslation(
+        '{rubric}, {tier}: {share} de respostas certas ({answers:plural} em {rounds:plural}).',
+        {
+          plural: {
+            answers: {
+              one: '{?} resposta',
+              other: '{?} respostas',
+              zero: '{?} respostas'
+            },
+            rounds: {
+              one: '{?} ronda',
+              other: '{?} rondas',
+              zero: '{?} rondas'
+            }
+          }
+        }
+      ),
       empty: 'Nenhuma ronda deste jogo no período.',
       game: 'Jogo',
       rubric: 'Rubrica',
-      thinTip:
-        '{rubric}, {tier}: só {count:number} rondas, são precisas {min:number} para uma taxa fiável.',
+      thinTip: defineTranslation(
+        '{rubric}, {tier}: {count:plural}, são precisas {min:number} para uma taxa fiável.',
+        {
+          plural: {
+            count: {
+              one: 'só {?} ronda',
+              other: 'só {?} rondas',
+              zero: 'só {?} rondas'
+            }
+          }
+        }
+      ),
       title: 'Acerto por rubrica'
     },
     search: {
@@ -452,7 +530,8 @@ const PORTUGUESE = defineDictionary({
         sessions: 'Sessões',
         sessionsTip:
           'As mesas de um mesmo aparelho jogadas com menos de uma hora de intervalo.',
-        tablesTip: 'Mesas fechadas no período com pelo menos uma ronda jogada.'
+        tablesTip:
+          'Mesas terminadas no período com pelo menos uma ronda jogada.'
       },
       systems: {
         android: 'Android',
@@ -481,7 +560,7 @@ const PORTUGUESE = defineDictionary({
     },
     statement: {
       before: '{value} antes',
-      deltaTip: 'Diferença face ao período anterior, da mesma duração.',
+      deltaTip: 'Diferença face aos {period} anteriores.',
       dropped: {
         label: 'Rondas largadas',
         of: '{part:number} de {whole:number}',
@@ -492,7 +571,7 @@ const PORTUGUESE = defineDictionary({
         hoursFlat: '{h:number} h',
         label: 'Duração de uma mesa',
         minutes: '{n:number} min',
-        tip: 'Duração mediana entre a abertura e o fecho de uma mesa.'
+        tip: 'Duração mediana entre a abertura e o fim de uma mesa.'
       },
       rounds: {
         label: 'Rondas',
@@ -505,7 +584,7 @@ const PORTUGUESE = defineDictionary({
       },
       tables: {
         label: 'Mesas',
-        tip: 'Mesas fechadas no período, seja qual for a forma como acabaram.'
+        tip: 'Mesas terminadas no período, quer tenham sido fechadas, esvaziadas ou deixadas inativas.'
       }
     },
     table: {
@@ -515,7 +594,7 @@ const PORTUGUESE = defineDictionary({
       answeredTip: 'Respostas dadas sobre os lugares de cada ronda.',
       byGame: 'Por jogo',
       clock: 'Minuto a minuto',
-      closedAt: 'fechada às {time}',
+      closedAt: 'terminada às {time}',
       content: 'Conteúdo',
       correct: 'Certas',
       doors: {
@@ -594,7 +673,19 @@ const PORTUGUESE = defineDictionary({
         }
       }),
       label: 'Sem as minhas mesas',
-      tip: 'Mesas abertas num dispositivo marcado como teu, ou conduzidas por um programa: {rounds:number} rondas e {tables:number} mesas afastadas de todos os números.'
+      tip: defineTranslation(
+        'Mesas abertas num dispositivo marcado como teu, ou conduzidas por um programa: {rounds:plural} e {tables:plural} afastadas de todos os números.',
+        {
+          plural: {
+            rounds: {
+              one: '{?} ronda',
+              other: '{?} rondas',
+              zero: '{?} rondas'
+            },
+            tables: { one: '{?} mesa', other: '{?} mesas', zero: '{?} mesas' }
+          }
+        }
+      )
     }
   },
   assistant: {
@@ -1498,7 +1589,7 @@ const PORTUGUESE = defineDictionary({
       landmark: 'Um monumento',
       person: 'Uma personalidade'
     },
-    climbing: 'Ainda em jogo: {count:number}',
+    climbing: '{count:number} ainda em jogo',
     clue: {
       area: 'área',
       capital: 'Capital',
@@ -1529,7 +1620,15 @@ const PORTUGUESE = defineDictionary({
       text: 'Pista'
     },
     name: 'Cinco pistas',
-    outCount: 'Eliminados: {count:number}',
+    outCount: defineTranslation('{count:plural}', {
+      plural: {
+        count: {
+          one: '{?} eliminado',
+          other: '{?} eliminados',
+          zero: '{?} eliminados'
+        }
+      }
+    }),
     play: 'Jogar Cinco pistas',
     rung: 'Pista {index:number}, {worth:number} pontos',
     scoring:
@@ -1749,7 +1848,15 @@ const PORTUGUESE = defineDictionary({
         }),
         drawn: '{count:number} ao acaso',
         endless: 'Depois ao acaso',
-        over: 'a mais para {total:number} rondas',
+        over: defineTranslation('{total:plural}', {
+          plural: {
+            total: {
+              one: 'a mais para {?} ronda',
+              other: 'a mais para {?} rondas',
+              zero: 'a mais para {?} rondas'
+            }
+          }
+        }),
         overHint:
           'Cada jogo previsto joga-se uma vez: a partida precisa de mais rondas.',
         race: 'Depois ao acaso, até alguém chegar ao fim',
@@ -2972,18 +3079,16 @@ const PORTUGUESE = defineDictionary({
           }
         }
       }),
-      searching: defineTranslation(
-        '{name}: {placed:number} no sítio, {count:plural}',
-        {
-          plural: {
-            count: {
-              one: '{?} tentativa',
-              other: '{?} tentativas',
-              zero: '{?} tentativas'
-            }
-          }
+      searching: defineTranslation('{name}: {placed:plural}, {count:plural}', {
+        plural: {
+          count: {
+            one: '{?} tentativa',
+            other: '{?} tentativas',
+            zero: '{?} tentativas'
+          },
+          placed: { other: '{?} no sítio' }
         }
-      ),
+      }),
       tries: '{used:number}/{count:number}'
     },
     typing: 'A tua tentativa: {word}',
@@ -3411,8 +3516,15 @@ const PORTUGUESE = defineDictionary({
     columnBrick: 'Peça de pé, linha {row:number}, coluna {column:number}',
     duelBoard: 'O tabuleiro de {name}',
     duration: 'Tempo dos três tabuleiros',
-    finishedSeats:
-      '{count:number} de {total:number} já acabaram. O fim soa para os outros.',
+    finishedSeats: defineTranslation('{count:plural}', {
+      plural: {
+        count: {
+          one: '{?} de {total:number} já acabou. O fim soa para os outros.',
+          other: '{?} de {total:number} já acabaram. O fim soa para os outros.',
+          zero: '{?} de {total:number} já acabaram. O fim soa para os outros.'
+        }
+      }
+    }),
     home: {
       description:
         'Cada um recebe os mesmos três quebra-cabeças no seu ecrã, do mais fácil ao mais difícil: tijolos para deslizar, canos para rodar, peças para encaixar, uma bandeira para pôr em ordem. Um minuto para ir o mais longe possível. O ecrã grande mostra onde está cada um, e o fim repete a solução do tabuleiro onde a mesa encravou.',
@@ -3464,7 +3576,9 @@ const PORTUGUESE = defineDictionary({
     },
     scoring:
       'Três tabuleiros, do mais fácil ao mais difícil: 20, 30 e 50 pontos. No fim, o tabuleiro em curso paga o caminho percorrido.',
-    seatCleared: '{count:number} de {total:number} tabuleiros feitos',
+    seatCleared: defineTranslation('{count:plural}', {
+      plural: { count: { other: '{?} de {total:number} tabuleiros feitos' } }
+    }),
     step: {
       done: 'Tabuleiro {number:number} feito',
       later: 'Tabuleiro {number:number} por vir',
@@ -3747,7 +3861,15 @@ const PORTUGUESE = defineDictionary({
     /** The ruled heading over the board that ends the game. */
     finalStandings: 'Classificação final',
     /** The round's podium tally, under the three it paid the most: how many of those it was played on scored. */
-    found: 'Acertaram: {found:number} de {total:number}',
+    found: defineTranslation('{found:plural}', {
+      plural: {
+        found: {
+          one: '{?} de {total:number} acertou',
+          other: '{?} de {total:number} acertaram',
+          zero: '{?} de {total:number} acertaram'
+        }
+      }
+    }),
     index: 'Ronda {index:number} de {total:number}',
     indexOpen: 'Ronda {index:number}',
     /** The word printed before the round's figures, which alone read as a score. */
@@ -3834,7 +3956,11 @@ const PORTUGUESE = defineDictionary({
     nobodyYet: 'Ainda ninguém levou.',
     notYet: 'Vai começar a subir…',
     play: 'Jogar à Corrida',
-    pot: 'Pote: {points:number} pontos',
+    pot: defineTranslation('Pote: {points:plural}', {
+      plural: {
+        points: { one: '{?} ponto', other: '{?} pontos', zero: '{?} pontos' }
+      }
+    }),
     potBurst: 'Pote rebentado aos {points:number} pontos',
     rule: 'O pote está a subir: carrega para o levar antes que rebente.',
     safe: 'pontos guardados · vê os outros a aguentar',
@@ -3896,7 +4022,15 @@ const PORTUGUESE = defineDictionary({
       'Todos redimensionam ao mesmo tempo. No tamanho certo, a 3 % de margem, vale 100 pontos, depois cada vez menos até nada no dobro ou na metade.',
     send: 'É o tamanho certo',
     sent: 'Validado',
-    sentCount: '{count:number} de {total:number} validaram',
+    sentCount: defineTranslation('{count:plural}', {
+      plural: {
+        count: {
+          one: '{?} de {total:number} validou',
+          other: '{?} de {total:number} validaram',
+          zero: '{?} de {total:number} validaram'
+        }
+      }
+    }),
     sentWait: 'O teu tamanho fica assim. À espera dos outros.',
     sizeLabel: 'Tamanho: {name}',
     spotOn: 'A {percent:number} % de margem',
@@ -3917,7 +4051,15 @@ const PORTUGUESE = defineDictionary({
       state: {
         closed: 'Por corrigir',
         marked: 'Corrigido',
-        open: '{filled:number}/{count:number} escritas'
+        open: defineTranslation('{filled:plural}', {
+          plural: {
+            filled: {
+              one: '{?}/{count:number} escrita',
+              other: '{?}/{count:number} escritas',
+              zero: '{?}/{count:number} escritas'
+            }
+          }
+        })
       }
     },
     correct: {
