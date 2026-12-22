@@ -68,6 +68,21 @@ $broad-screen: 100rem
   @media (width >= $broad-screen)
     @content
 
+/// Where the band a screen leaves on each side of a stage at its cap holds
+/// the room's invitation: 18rem a side, the square at the 16rem the lobby
+/// gives it and its gap to the stage, past the 112.5rem of
+/// `--stage-max-width`. A media query's `rem` is the browser's own, while the
+/// root's grows with a screen past 1080px tall (`--root-size`, a 67.5th of
+/// its short side): there the same band is a shape, 148.5 to 67.5. And tall
+/// enough for the square over its code: under 30rem the column, whose square
+/// shrinks with the short side, stops fitting between the page's paddings.
+$banded-screen: 148.5rem
+
+/// Wide enough for the invitation beside the stage in play.
+@mixin banded
+  @media (width >= $banded-screen) and (aspect-ratio >= 11 / 5) and (height >= 30rem)
+    @content
+
 /// Under `$rem` of screen shown, which a keyboard coming up can take a screen
 /// to. A media query alone reads the layout viewport, which an engine laying
 /// its keyboard over the page leaves whole, so the shown height

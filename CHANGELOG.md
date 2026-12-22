@@ -154,6 +154,15 @@ one part.
 
 ### Improvements
 
+- `[Game]` **On a screen wider than the stage, the invitation stays up
+  beside it in play.** Once a round is on, a screen that leaves 18rem beside
+  the stage — 2376px wide at 1080 tall, that shape or wider above — stands the
+  QR code and the table's code in the band opposite the host's panel, at the
+  lobby's size: 348px across at 2560×1080 and 477px at 3440×1440, where the
+  header carried a 64px square. The console and the wall follow the same
+  rule, the seated host's tiles keep it from round to round, and it comes out
+  of the stage as the game starts and steps back as the lobby returns. A
+  1920×1080 screen keeps the header's square.
 - `[Game]` **On a screen wider than the stage, the host's panel stands
   beside it.** Past the stage's widest, the settings panel and its two
   presses stand in the band the screen leaves empty, and the stage gives

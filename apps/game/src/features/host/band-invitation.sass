@@ -1,0 +1,44 @@
+@use '../../presentation/styles/fade'
+@use '../../presentation/styles/layout'
+
+@layer components
+  .band-invitation
+    display: none
+
+    @include layout.banded
+      // What the screen leaves on each side of the stage. Read off the
+      // viewport, since it stands beside a desk, a seated host's tiles and a
+      // wall alike and only the first writes `--stage-overhang`, and off its
+      // whole width: the tiles bring back the scrollbar's gutter, and a band
+      // measured inside it resized the square by 7px at every round.
+      --band: calc(50vw - var(--stage-max-width) / 2)
+
+      // Back towards the stage it stepped out of, and gone before the lobby
+      // has laid its own down beside it.
+      @include fade.stepped-aside(var(--space-l) -50%, var(--transition-fast, 0s))
+
+      display: block
+      // Between the page's own paddings, which a board's top row deepens.
+      inset-block-start: calc(50% + (var(--layout-padding-block-start) - var(--layout-padding-block-end)) / 2)
+      // The host's panel mirrored: as wide, as far from the stage, and held
+      // to what the band has. The square keeps the lobby's bound on a window
+      // too short for it.
+      inset-inline-start: max(var(--gutter-left), calc(var(--band) + var(--gutter-left) - var(--host-panel-width) - var(--space-l)))
+      position: fixed
+      width: min(var(--host-panel-width), calc(var(--stage-unit) * 37), calc(var(--band) - var(--space-l)))
+
+      // Out of the stage once its swap has played, at the pace the panel
+      // slides beside a lobby.
+      &[data-shown]
+        opacity: 1
+        transition: opacity var(--transition-slow, 0s) var(--ease-out) var(--transition-base, 0s), translate var(--transition-slow, 0s) var(--ease-out) var(--transition-base, 0s), visibility 0s var(--transition-base, 0s)
+        translate: 0 -50%
+        visibility: visible
+
+      .room-invitation
+        --invitation-qr-max-width: 100%
+
+        // A column at any width, the words under the square.
+        .qr
+          grid-template-columns: minmax(0, 1fr)
+          text-align: center

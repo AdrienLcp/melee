@@ -8,6 +8,7 @@ import type { RoomCode } from '@melee/protocol/identifiers'
 import { trackPawnsOf } from '@melee/core/board/track-pawns'
 import { isEveningSilent } from '@melee/core/room/game-capabilities'
 
+import { BandInvitation } from '@/features/host/band-invitation'
 import { clipOfferOf, useClipNotice } from '@/features/host/clip-offer'
 import { ConsoleSkeleton } from '@/features/host/console-skeleton'
 import { JoinReminder } from '@/features/host/join-reminder'
@@ -257,6 +258,10 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   const isSoundOffered =
     !canPlay &&
     (view === null || (isSpeaker && !isEveningSilent(view.settings)))
+  const isWayInShown =
+    view !== null &&
+    view.phase !== 'lobby' &&
+    view.settings.teams.kind !== 'aloud'
 
   return (
     <PawnPiecesProvider view={view}>
@@ -340,15 +345,7 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
               </Button>
             )}
           </LeavesInPlace>
-          <LeavesInPlace
-            value={
-              view !== null &&
-              view.phase !== 'lobby' &&
-              view.settings.teams.kind !== 'aloud'
-                ? roomCode
-                : null
-            }
-          >
+          <LeavesInPlace value={isWayInShown ? roomCode : null}>
             {(code) => <JoinReminder roomCode={code} />}
           </LeavesInPlace>
         </header>
@@ -393,6 +390,7 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
       {view !== null && (
         <BoardTrack board={view.settings.board} pawns={trackPawnsOf(view)} />
       )}
+      <BandInvitation isShown={isWayInShown} roomCode={roomCode} />
     </PawnPiecesProvider>
   )
 }

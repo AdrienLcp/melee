@@ -8,6 +8,11 @@
     display: flex
     gap: var(--space-s)
 
+    // The band beside the stage holds the invitation whole there
+    // (`band-invitation`), on a console and a wall alike.
+    @include layout.banded
+      display: none
+
     // `flex: none` because the square was not merely small on a phone, it was
     // *not square*: a flex item shrinks by default, so 64px of declared width
     // was drawn at 35 against 64 of height, and a rectangle is scannable by

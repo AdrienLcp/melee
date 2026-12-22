@@ -117,6 +117,7 @@ import { currentDeadline } from '@/presentation/timing/last-seconds'
 import { useRoundDealt } from '@/presentation/use-round-dealt'
 
 import { ArrivalNotice, useArrival } from './arrival-notice'
+import { BandInvitation } from './band-invitation'
 import type { ChallengeLine } from './challenge-line'
 import { clipOfferOf, useClipNotice } from './clip-offer'
 import { ConsoleFooter } from './console-footer'
@@ -772,6 +773,22 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
       </>
     ) : null
 
+  // The lobby is the one phase that excludes it, because the invitation is
+  // already the stage's larger half there. `finished` used to be excluded
+  // too and that was backwards: the final board is precisely when somebody
+  // says *one more, I'll call Marc*, and the room still answers.
+  const isWayInShown =
+    view !== null &&
+    view.phase !== 'lobby' &&
+    !isLaidOutForWall &&
+    view.settings.teams.kind !== 'aloud'
+
+  // After the page in every return that draws a room, so it is one element
+  // from the first frame to the last, whatever the page turns into.
+  const bandInvitation = (
+    <BandInvitation isShown={isWayInShown} roomCode={roomCode} />
+  )
+
   if (view !== null && choosing !== null && !isLaidOutForWall) {
     return (
       <PawnPiecesProvider view={view}>
@@ -782,6 +799,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
           <RoomDocumentTitle settings={view.settings} />
           {seatedRound}
         </Main>
+        {bandInvitation}
       </PawnPiecesProvider>
     )
   }
@@ -898,23 +916,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
           )
         }
       </LeavesInPlace>
-      {/*
-          The lobby is the one phase that excludes it, because the invitation
-          is already the stage's larger half there. `finished` used to be
-          excluded too and that was backwards: the final board is precisely
-          when somebody says *one more, I'll call Marc*, and the room
-          still answers.
-        */}
-      <LeavesInPlace
-        value={
-          view !== null &&
-          view.phase !== 'lobby' &&
-          !isLaidOutForWall &&
-          view.settings.teams.kind !== 'aloud'
-            ? roomCode
-            : null
-        }
-      >
+      <LeavesInPlace value={isWayInShown ? roomCode : null}>
         {(code) => <JoinReminder roomCode={code} />}
       </LeavesInPlace>
     </header>
@@ -1012,6 +1014,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
           {page}
           {boardTrack}
         </HostPanel>
+        {bandInvitation}
       </PawnPiecesProvider>
     )
   }
@@ -1068,6 +1071,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
           setup={setup}
           view={view}
         />
+        {bandInvitation}
       </PawnPiecesProvider>
     )
   }
@@ -1096,6 +1100,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
         {page}
         {boardTrack}
       </HostPanel>
+      {bandInvitation}
     </PawnPiecesProvider>
   )
 }

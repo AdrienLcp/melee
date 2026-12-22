@@ -516,7 +516,8 @@ forwarded by `_layout.sass` with `wide` and `narrow`). A second width,
   (`--stage-max-width`), never centred in a column. Past that the type has
   stopped growing (the root follows the screen's height), so a wider screen
   leaves a band on each side, `--stage-overhang`: the stage does not spread
-  into it, and the host's panel and its corner stand in it (_On a desk_).
+  into it, and the host's panel and its corner stand in it (_On a desk_), the
+  room's invitation in the other one once a round is on (_Room invitation_).
 - **`framed.page`** — a screen held to `100dvh` with `overflow: hidden`: the
   player choosing, the seated host choosing, the player's buzzer. A grid of
   chrome / round, and a size container (`choosing`) the round's queries read.
@@ -839,7 +840,9 @@ the stage, so a folded panel or another tab never hides what the room waits on.
   covers that much less of it, and the headers keep clear of only the part
   of the corner still on the stage (`--menu-width`, `--menu-inset`). No
   breakpoint: one length, so 1440px is as it was. Where the corner goes to
-  the start — a ballot of seats — the two stand in the other band, mirrored.
+  the start — a ballot of seats — the two stand in the other band, mirrored:
+  the corner then sits over the invitation that band holds in play, and the
+  panel opened there covers it as it covers the stage.
   The seated host's tiles are no desk: their menu, alone, stays on the stage,
   since a lone press left in the true corner of a 21:9 screen sits hundreds
   of pixels clear of everything it is chrome for.
@@ -1396,6 +1399,29 @@ inside the code. On a screen somebody holds, the code carries _Copy the code_
 and the address _Copy the link_ and — only where the device has a share sheet
 (`canShareLinks`) — _Share_, small outlined pieces under the address. A wall
 or a poster carries none of them.
+
+**Once a round is on**, the way in stays on the console and the wall until the
+table closes, the final board included — that is when somebody says _one more,
+I'll call Marc_. It is one of two things, and the stylesheet trades them, so no
+screen draws both:
+
+- **In the header** (`JoinReminder`): a 64px square beside the code, read from
+  a chair. Every 16:9 screen, 1920×1080 among them.
+- **In the band beside the stage** (`BandInvitation`), where a stage at its cap
+  leaves 18rem a side — the square at the 16rem the lobby gives it, and its gap
+  (`layout.banded`). The root grows with a screen past 1080px tall while a media
+  query's `rem` does not, so the threshold is a width and a shape: 2376px at
+  1080 tall, 11:5 or wider above it. The invitation stands whole at the start,
+  the host's panel mirrored — as wide, as far from the stage, up to 25rem — the
+  words under the square, with no press on it: the copy and the share stay in
+  the menu. The seated host's tiles hide their _Invite_ piece for it, and it
+  holds its place from round to round under them. A board track's leg on that
+  side pushes it in, between the leg and the stage.
+
+  It is mounted beside the page from the room's first frame, so it has
+  somewhere to come from: out of the stage on `slow` once the lobby's swap has
+  played (`base`), and back towards it on `fast`, gone before the lobby lays
+  its own down.
 
 ### Pawns and seats
 

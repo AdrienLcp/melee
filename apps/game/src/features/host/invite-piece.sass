@@ -23,6 +23,11 @@
     padding: 0 var(--space-s)
     transition: transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out)
 
+    // The band beside the tiles holds the invitation whole there
+    // (`band-invitation`), and the menu its copy and share.
+    @include layout.banded
+      display: none
+
     &[data-pressed]
       box-shadow: 0 0 0 0 var(--chipboard)
       transform: translate(var(--edge), var(--edge))
