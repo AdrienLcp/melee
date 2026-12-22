@@ -2316,10 +2316,15 @@ verdict, the standings — may take its time.
   and its code to the band, and a table sent back to choose carries them home
   (`lobby-left` and `lobby-reached`, the `replaceScreen` types `useRoomView`
   gives a snapshot that crosses the lobby, in `band-invitation.sass`). Each
-  travels on `slow`, above the stage swapped under it. The band's picture
-  travels whole and the lobby's — the taller token, a press under its code —
-  fades over it in the first half, off on the way out and on on the way back:
-  cross-faded the whole way, the token thinned to let the field through. The
+  travels on `slow`, above the stage swapped under it. The band's pictures
+  travel whole and the lobby's fade over them in the first half, off on the
+  way out and on on the way back: cross-faded the whole way, the token thinned
+  to let the field through. The token is four pieces, because the lobby's is
+  taller by the press under its code: the letters and the caption each travel
+  as themselves, the box alone is stretched to the shape of the trip, and the
+  press shrinks into the room closing under the caption — the foot of the
+  band's token stands in for it — and grows out of it on the way back. As one
+  picture, the lobby's hung below the band's and wrote the caption twice. The
   words under the square wait until it is nearly over them. Only the real
   stage's invitation is named: a still copy of the stage holds a second one,
   and a name drawn twice skips the transition.

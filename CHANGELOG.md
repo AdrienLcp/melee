@@ -172,6 +172,8 @@ one part.
   starting carries the QR code and the table's code from the lobby to the
   band as one move, where the lobby's faded and the band's came in after it;
   a table sent back to choose its game carries them home the same way. The
+  code, its caption and the press under it each travel as themselves, so
+  nothing is drawn twice on the way and the press closes into its token. The
   code in the band is set as large as the lobby's, a quarter of its token's
   width. Under reduced motion both change at once, as before.
 - `[Shared]` **_Sans frontières_ is played to square 100, as _Mêlée générale_

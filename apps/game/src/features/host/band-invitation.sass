@@ -52,43 +52,71 @@
         transition: opacity var(--transition-fast, 0s) var(--ease-in)
 
   // A table leaving its lobby or back in it (`lobby-left`, `lobby-reached`):
-  // the square and the code are the same two objects on both sides, so each
+  // the square and the code are the same objects on both sides, so each
   // travels between the lobby and the band, above the stages changing under
   // them, rather than fading on one side and arriving on the other. The real
   // stage alone: a still copy of it holds a second invitation, and a name
   // drawn twice skips the whole transition.
   @include layout.banded
     html:active-view-transition-type(lobby-left, lobby-reached)
-      .host-console-page > .stage .room-invitation .qr-card,
-      .band-invitation[data-shown] .qr-card
-        view-transition-name: invitation-square
+      // The token's letters and its caption travel apart from its box, which
+      // is taller in the lobby by the press under them: as one picture, the
+      // lobby's hung below the band's and wrote the caption twice, a line
+      // apart.
+      @each $piece, $name in ('.qr-card': square, '.code': code, '.room-code': code-letters, '.code-caption': code-caption)
+        .host-console-page > .stage .room-invitation #{$piece},
+        .band-invitation[data-shown] #{$piece}
+          view-transition-class: invitation-piece
+          view-transition-name: invitation-#{$name}
 
-      .host-console-page > .stage .room-invitation .code,
-      .band-invitation[data-shown] .code
-        view-transition-name: invitation-code
+      // The lobby's press has nothing to answer it in the band, whose token
+      // closes where it stood. The foot of that token stands in for it, so the
+      // press shrinks into the room closing under the caption as it fades, and
+      // grows out of it on the way back: left in the token's picture it slid
+      // up under the caption, and left where it stood the token went from
+      // under it.
+      .host-console-page > .stage .room-invitation .code .copy-button,
+      .band-invitation[data-shown] .code::after
+        view-transition-class: invitation-piece
+        view-transition-name: invitation-code-copy
+
+      .band-invitation[data-shown] .code::after
+        block-size: var(--space-m)
+        content: ''
+        inset: auto 0 0
+        position: absolute
 
       // Where it stands as the new screen is captured: its own way in would
       // play again inside the picture travelling.
       .band-invitation
         transition: none
 
-      &::view-transition-group(invitation-square),
-      &::view-transition-group(invitation-code)
+      &::view-transition-group(.invitation-piece)
         animation-duration: var(--transition-slow, 0s)
         z-index: 2
 
-    // The band's picture travels whole, and the lobby's — the taller token,
-    // a press under its code — fades over it in the first half of the trip,
-    // off as the table leaves and on as it comes back. Cross-faded the whole
-    // way, the token thinned to let the field through, and the press rode
-    // along to the band.
+      // The box changes shape, so each of its pictures takes the shape of the
+      // trip rather than its own, and the press keeps its own in the room it
+      // is given.
+      &::view-transition-old(invitation-code),
+      &::view-transition-new(invitation-code),
+      &::view-transition-old(invitation-code-copy),
+      &::view-transition-new(invitation-code-copy)
+        block-size: 100%
+
+      &::view-transition-old(invitation-code-copy),
+      &::view-transition-new(invitation-code-copy)
+        object-fit: contain
+
+    // The band's pictures travel whole, and the lobby's fade over them in the
+    // first half of the trip, off as the table leaves and on as it comes
+    // back. Cross-faded the whole way, the token thinned to let the field
+    // through.
     html:active-view-transition-type(lobby-left)
-      &::view-transition-new(invitation-square),
-      &::view-transition-new(invitation-code)
+      &::view-transition-new(.invitation-piece)
         animation: none
 
-      &::view-transition-old(invitation-square),
-      &::view-transition-old(invitation-code)
+      &::view-transition-old(.invitation-piece)
         animation: page-leave calc(var(--transition-slow, 0s) * 0.5) var(--ease-out) both
         z-index: 1
 
@@ -99,12 +127,10 @@
         transition: opacity var(--transition-base, 0s) var(--ease-out) calc(var(--transition-slow, 0s) * 0.4)
 
     html:active-view-transition-type(lobby-reached)
-      &::view-transition-old(invitation-square),
-      &::view-transition-old(invitation-code)
+      &::view-transition-old(.invitation-piece)
         animation: none
 
-      &::view-transition-new(invitation-square),
-      &::view-transition-new(invitation-code)
+      &::view-transition-new(.invitation-piece)
         animation: swap-in calc(var(--transition-slow, 0s) * 0.5) var(--ease-out) both
 
       // The lobby's words wait for their square as the band's do. They are
@@ -115,10 +141,8 @@
     // With nowhere to travel — a table said aloud, a console beside a wall —
     // each goes and comes as the screen it belongs to does.
     html:active-view-transition-type(lobby-left, lobby-reached)
-      &::view-transition-old(invitation-square):only-child,
-      &::view-transition-old(invitation-code):only-child
+      &::view-transition-old(.invitation-piece):only-child
         animation: page-leave var(--transition-base, 0s) var(--ease-out) both
 
-      &::view-transition-new(invitation-square):only-child,
-      &::view-transition-new(invitation-code):only-child
+      &::view-transition-new(.invitation-piece):only-child
         animation: swap-in var(--transition-base, 0s) var(--ease-out) both
