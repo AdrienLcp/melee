@@ -61,7 +61,7 @@ Verified locally by running the server with `SERVE_GAME_FROM` set: index served,
 `/host/YDEQ` resolving on a cold load, the API answering, the socket connecting
 on the same port, and the QR code encoding that origin.
 
-- **It was live at `taverla.onrender.com`** until stage 28 moved it, redeployed from `main` by Render
+- **It was live on Render** until stage 28 moved it, redeployed from `main` by Render
   itself. `/api/health` answers `{"build":…,"protocolVersion":…,"status":"ok"}`
   on a warm instance in well under a second.
 

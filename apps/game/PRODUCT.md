@@ -136,7 +136,7 @@ on the shelf inherits it.
 - **Each game keeps its own name** — Blind test, Quiz, Buzzer, Reflex, Slate —
   across every answer mode it offers.
 - **The product that hosts the games is called `Melee`** — _Mêlée_ on screen,
-  `melee` in code, URLs and storage. Renamed from _Taverla_ on 2026-10-17, when
+  `melee` in code, URLs and storage. Renamed on 2026-10-17, when
   the shelf became a team evening: a _mêlée_ is the crowd scrum both languages
   already own, rugby's and a brawl's, which is what a room of teams racing for
   the floor looks like. It is an existing word, against the constraint below
@@ -173,7 +173,7 @@ on the shelf inherits it.
   on the domain rule: _Verko_, _Rondi_, _Kelvo_, _Odalo_, _Ferio_ — all five
   clear the name search, none has a free `.com`.
 
-  Rejected before Taverla as an unprotectable common noun: _La Taverne_ — hundreds of French
+  Rejected earlier as an unprotectable common noun: _La Taverne_ — hundreds of French
   bars carry it, its `.com` and `.fr` are both taken, and a descriptive phrase
   is close to impossible to defend or to rank for.
 

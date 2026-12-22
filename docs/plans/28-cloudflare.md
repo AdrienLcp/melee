@@ -187,7 +187,7 @@ Nothing is deployed differently at the end of it.
   `pnpm --filter @melee/server start`, on its own port; the Deezer stub
   stays.
 - Measure the question bank, and settle it — see _The question bank stays bundled_.
-- Deploy to `taverla.<account>.workers.dev` by hand, play a room from two
+- Deploy to its `workers.dev` address by hand, play a room from two
   screens, muted.
 
 **Progress so far:**
@@ -202,7 +202,7 @@ Nothing is deployed differently at the end of it.
 - e2e run on `wrangler dev`, each run with a state directory of its own: 4/4.
 - **The question bank stays bundled**: the deployed Worker reports a 71 ms
   startup with it, against a 1 s limit (Node: ~35 ms JSON, ~50 ms Zod cold).
-- Deployed by hand to `taverla.adrienlcp.workers.dev`; a two-screen buzzer game
+- Deployed by hand to its `workers.dev` address; a two-screen buzzer game
   played there muted, reload of the console included.
 - **The socket suites stay on Node.** `@cloudflare/vitest-pool-workers` 0.22
   peers on vitest 4 and this repo is on 5. They exercise the engine, which is
@@ -252,4 +252,4 @@ Nothing is deployed differently at the end of it.
 - `pnpm dev` is `wrangler dev` on 3100; a room survives a reload of it.
   Lighthouse runs against it too.
 - The canonical origin (`index.html`, `llms.txt`) moved to
-  `taverla.adrienlcp.workers.dev`.
+  the Worker's `workers.dev` address.

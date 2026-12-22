@@ -688,6 +688,10 @@ one part.
 
 ### Internal
 
+- **The docs call the product by its one name.** The plans, `PRODUCT.md` and
+  the rules audit no longer spell the former name or its old hosts; the code
+  that clears the keys it left in players' browsers still does.
+
 - **`pnpm deploy:production` refuses while a table plays.** It reads
   `rooms_live` first and names every room holding a seat that moved in the
   last fifteen minutes, since a deploy cuts their sockets; `--force` deploys
