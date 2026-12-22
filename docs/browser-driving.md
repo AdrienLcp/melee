@@ -724,6 +724,15 @@ below). What made it work:
   from its `from` and `to` (the page reads two windows, the period and the
   one before). `{}` for the other routes leaves their views unreachable and
   keeps the key, which only a refusal drops.
+- **`/admin` lays out on its panel's width, never the window's.** The rail
+  takes 13.75rem of a window from 900px, so a 900px window leaves the panel
+  616px and a 768px one leaves it 736px. Under `$roomy-panel` a table drops
+  its optional columns, a pair of sheets stacks and the statement folds to
+  two columns. A sheet scrolls sideways before the page does, so compare
+  `scrollWidth` with `clientWidth` on every `.admin-sheet`, from 390 to
+  1920, with five-digit counts and the longest game names: the 12 months
+  show both. What the corner buttons cover in the top bar is asked of
+  `elementFromPoint` at each part's right end.
 - **A board that does not fit runs sideways, not down.** The standings rank
   in CSS columns, and a column too short for its rows opens another past the
   box's side: the page grows wider while nothing is drawn under the fold.

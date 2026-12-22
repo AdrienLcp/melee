@@ -3,6 +3,19 @@
 @use '../../presentation/styles/leaflet'
 @use '../../presentation/styles/typography'
 
+/// Where a table shows its optional columns and two sheets stand side by side.
+/// Read off the panel, never the viewport: beside the rail, the panel of a
+/// 900px window is narrower than the one of a 768px window that has no rail.
+$roomy-panel: 52rem
+
+@mixin roomy
+  @container admin-panel (width >= #{$roomy-panel})
+    @content
+
+@mixin tight
+  @container admin-panel (width < #{$roomy-panel})
+    @content
+
 @layer components
   .admin-console
     color: var(--board-ink)
@@ -116,7 +129,8 @@
     min-inline-size: 0
 
   // The search, the period and the filter over every view. It leaves the top
-  // corner to the app menu's button.
+  // corner to what the app menu measured there, its button and the way home,
+  // and only as far as it reaches them: past its widest, the bar stands clear.
   .admin-bar
     align-items: center
     display: flex
@@ -124,7 +138,7 @@
     gap: var(--space-s) var(--space-m)
     margin-inline: auto
     max-inline-size: 77.5rem
-    padding: var(--space-m) calc(var(--space-l) + 5.5rem) var(--space-2xs) var(--space-l)
+    padding: var(--space-m) max(var(--space-l), calc(var(--space-l) + var(--menu-width, 7.25rem) + var(--space-m) - max(0rem, (100vw - 13.75rem - 77.5rem) / 2))) var(--space-2xs) var(--space-l)
     inline-size: 100%
 
     // The period's buttons name themselves; its label stays for a screen reader.
@@ -256,6 +270,7 @@
   // The view leaving and the view arriving share one cell, so the arriving
   // one never lands under the other while it fades.
   .admin-panels
+    container: admin-panel / inline-size
     display: grid
     margin-inline: auto
     max-inline-size: 77.5rem
@@ -289,10 +304,10 @@
     align-items: start
     display: grid
     gap: var(--space-m)
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr)
+    grid-template-columns: minmax(0, 1fr)
 
-    @include layout.narrow
-      grid-template-columns: minmax(0, 1fr)
+    @include roomy
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr)
 
   .admin-sheet
     background: var(--admin-sheet)
@@ -410,7 +425,7 @@
       + div
         border-inline-start: 1px solid var(--rule)
 
-    @include layout.narrow
+    @include tight
       grid-template-columns: repeat(2, minmax(0, 1fr))
 
       > div:nth-child(odd)
@@ -457,7 +472,8 @@
     gap: 0.1875rem
     grid-auto-columns: minmax(0, 1fr)
     grid-auto-flow: column
-    margin-block-end: 1.6rem
+    // A day's label hangs under its column, and the tallest one's count over it.
+    margin-block: 1.1rem 1.6rem
 
     &[data-period='week']
       gap: var(--space-s)
@@ -501,7 +517,7 @@
       white-space: nowrap
 
       .wide-only
-        @include layout.narrow
+        @include tight
           display: none
 
   @keyframes column-grows
@@ -519,6 +535,9 @@
       padding: var(--space-2xs) var(--space-xs)
       text-align: start
       vertical-align: middle
+
+      @include layout.narrow
+        padding-inline: var(--space-2xs)
 
     thead th
       border-block-end-color: var(--rule-strong)
@@ -541,13 +560,13 @@
       white-space: nowrap
 
     .wide-only
-      @include layout.narrow
+      @include tight
         display: none
 
     .meter-column
       inline-size: 30%
 
-      @include layout.narrow
+      @include tight
         display: none
 
   .game-name
@@ -555,6 +574,10 @@
     display: inline-flex
     white-space: nowrap
     gap: var(--space-xs)
+
+    // Squeezed, a name takes a second line before its table takes a scrollbar.
+    @include tight
+      white-space: normal
 
   .meter
     block-size: 0.9rem
@@ -885,9 +908,10 @@
     tr[data-dropped]
       color: var(--board-muted)
 
+    // The one column that takes what the others leave, and gives it back first.
     .round-label
-      max-inline-size: 22rem
-      min-width: 0
+      inline-size: 100%
+      max-inline-size: 0
       overflow-x: clip
       text-overflow: ellipsis
       white-space: nowrap
@@ -938,11 +962,21 @@
     gap: var(--space-s)
     justify-content: space-between
 
+    // A step names its round, and a question can run past the panel.
+    > *
+      max-inline-size: 100%
+      min-inline-size: 0
+
+    .control-label
+      min-inline-size: 0
+      overflow-x: clip
+      text-overflow: ellipsis
+
   // One set of columns for every session, so the tables stand under each other.
   .session-tables
     table-layout: fixed
 
-    @include layout.wide
+    @include roomy
       th:nth-child(-n + 4)
         inline-size: 6rem
 
@@ -957,6 +991,9 @@
 
   .admin-table .nowrap
     white-space: nowrap
+
+    @include tight
+      white-space: normal
 
   // Every setting a table closed on; what its host changed after loading a
   // ready-made line-up is inked, and what that replaced struck beside it.

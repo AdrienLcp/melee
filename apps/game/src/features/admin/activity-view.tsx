@@ -478,7 +478,7 @@ const DroppedSheet: React.FC<{
       {dropped.length === 0 ? (
         <p className='admin-empty'>{translate('admin.dropped.empty')}</p>
       ) : (
-        <table className='admin-table'>
+        <table className='admin-table table-games'>
           <tbody>
             {dropped.map((game) => (
               <tr key={game.game}>
@@ -520,10 +520,8 @@ export const ActivityView: React.FC<{
     <div className='admin-stack'>
       <Statement format={format} period={period} reading={reading} />
       <DaysChart format={format} period={period} reading={reading} />
-      <div className='admin-pair'>
-        <GamesSheet format={format} period={period} reading={reading} />
-        <DroppedSheet format={format} stats={reading.current} />
-      </div>
+      <GamesSheet format={format} period={period} reading={reading} />
+      <DroppedSheet format={format} stats={reading.current} />
     </div>
   )
 }

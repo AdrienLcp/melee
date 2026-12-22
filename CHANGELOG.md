@@ -397,6 +397,15 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Nothing on `/admin` scrolls sideways or sits under the corner
+  buttons.** Six sheets ran wider than their box under a 1440px window —
+  _Jeux les plus joués_ was cut at _Réussite_ — and the dates of the period
+  slid under the way home. A table's optional columns, two sheets side by
+  side and the statement line now follow the room the panel has, never the
+  window's width; _Jeux les plus joués_ takes the whole panel, _Les plus
+  lâchés_ under it; a round's content gives way before any figure does, and
+  a squeezed game name takes a second line.
+
 - `[Game]` **The menu opens at its own height.** _Report a problem_, _Project
   with a code_ and every other fold were drawn open for a moment, then closed
   under the hand, on every page and every screen size. They now start closed,
