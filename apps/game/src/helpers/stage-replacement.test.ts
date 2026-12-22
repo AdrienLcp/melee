@@ -6,6 +6,7 @@ import type { RoomPhase } from '@melee/protocol/room'
 import {
   type ConsoleStageOnScreen,
   consoleStageLanding,
+  lobbyCrossing,
   replacesTheStage,
   type StageOnScreen,
   wallStageLanding
@@ -206,5 +207,26 @@ describe('wallStageLanding', () => {
         to: petitBac({ sheetsClosed: true })
       })
     ).toBe('swapped')
+  })
+})
+
+describe('lobbyCrossing', () => {
+  it('[stage] says which way a table goes through the door of its lobby', () => {
+    expect(
+      lobbyCrossing({ from: onStage('lobby'), to: onStage('countdown') })
+    ).toBe('lobby-left')
+    expect(
+      lobbyCrossing({ from: onStage('finished'), to: onStage('lobby') })
+    ).toBe('lobby-reached')
+  })
+
+  it('[stage] says nothing of a round going on, a lobby that stays or a first view', () => {
+    expect(
+      lobbyCrossing({ from: onStage('playing'), to: onStage('revealed') })
+    ).toBeUndefined()
+    expect(
+      lobbyCrossing({ from: onStage('lobby'), to: onStage('lobby') })
+    ).toBeUndefined()
+    expect(lobbyCrossing({ from: null, to: onStage('lobby') })).toBeUndefined()
   })
 })

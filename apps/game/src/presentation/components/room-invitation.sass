@@ -13,6 +13,11 @@
   .room-invitation
     --invitation-code-size: min(clamp(2.75rem, calc(var(--stage-unit) * 14), 9rem), 20cqi)
     --invitation-qr-max-width: 16rem
+    // The code of a token no wider than the square under it, for the stages
+    // that stack the two. Four `W`, the widest glyph the code alphabet holds,
+    // set in `monument` come to 2.98 times their own size, so at 25cqi the
+    // code spans three quarters of the token.
+    --invitation-code-size-over-square: min(clamp(4rem, calc(var(--stage-unit) * 21), 16rem), 25cqi)
 
     align-items: stretch
     container-type: inline-size

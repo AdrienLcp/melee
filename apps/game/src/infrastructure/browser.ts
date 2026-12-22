@@ -485,9 +485,11 @@ const SCREEN_SWAP_TYPE = 'screen-swap'
 /**
  * What a stylesheet must tell apart from any other swap: `seat-asked`, a name
  * typed into the seat form, carries the name and the table's code to where
- * the seat's chrome writes them.
+ * the seat's chrome writes them; `lobby-left` and `lobby-reached`, a table
+ * leaving its lobby and back in it, carry the invitation's square and code
+ * between the stage and the band a wide screen leaves beside it.
  */
-export type ScreenSwapType = 'seat-asked'
+export type ScreenSwapType = 'lobby-left' | 'lobby-reached' | 'seat-asked'
 
 /**
  * Plays one screen replaced by another inside a page the way a page change

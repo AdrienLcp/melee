@@ -1,7 +1,11 @@
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
-import type { StageOnScreen, ViewLanding } from '@/helpers/stage-replacement'
+import {
+  lobbyCrossing,
+  type StageOnScreen,
+  type ViewLanding
+} from '@/helpers/stage-replacement'
 import { replaceScreen } from '@/infrastructure/browser'
 
 /**
@@ -37,7 +41,7 @@ export const useRoomView = <View extends NonNullable<StageOnScreen>>({
       case 'swapped':
         replaceScreen(() => {
           flushSync(show)
-        })
+        }, lobbyCrossing(change))
 
         return
       case 'faded-over':

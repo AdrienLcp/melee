@@ -69,6 +69,32 @@ export const replacesTheStage = ({
     from.isPaused !== to.isPaused ||
     closesTheSheets({ from, to }))
 
+/**
+ * Which way a snapshot takes a table through its lobby's door, if it does:
+ * out as the game starts, back in as it is sent to choose again. It is when
+ * the invitation travels between the stage and the band a wide screen leaves
+ * beside it, and the way says which of its two pictures gives way.
+ */
+export const lobbyCrossing = ({
+  from,
+  to
+}: {
+  from: StageOnScreen
+  to: StageOnScreen
+}): 'lobby-left' | 'lobby-reached' | undefined => {
+  if (from === null || to === null) {
+    return undefined
+  }
+
+  if (from.phase === 'lobby' && to.phase !== 'lobby') {
+    return 'lobby-left'
+  }
+
+  return from.phase !== 'lobby' && to.phase === 'lobby'
+    ? 'lobby-reached'
+    : undefined
+}
+
 const opensTheRace = (change: StageChange): boolean =>
   change.to.phase === 'playing' &&
   !change.to.isPaused &&

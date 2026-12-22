@@ -1435,10 +1435,14 @@ screen draws both:
   holds its place from round to round under them. A board track's leg on that
   side pushes it in, between the leg and the stage.
 
-  It is mounted beside the page from the room's first frame, so it has
-  somewhere to come from: out of the stage on `slow` once the lobby's swap has
-  played (`base`), and back towards it on `fast`, gone before the lobby lays
-  its own down.
+  Its code is the lobby's — 25cqi of a token no wider than the square
+  (`--invitation-code-size-over-square`) — so the token and the square are the
+  same two objects at the band's width, which is what lets the game starting
+  carry them there (_Motion_, _The invitation crosses to the band_). It is
+  mounted beside the page from the room's first frame, so a screen that plays
+  no view transition still has somewhere to bring it from: out of the stage
+  on `slow` once the lobby's swap has played (`base`), and back towards it on
+  `fast`, gone before the lobby lays its own down.
 
 ### Pawns and seats
 
@@ -2307,6 +2311,18 @@ verdict, the standings — may take its time.
   asked for, and the room's first view waits for the flight to land
   (`useFirstViewAfterMove`): a carried piece taken out of the page mid-flight
   makes the browser drop the whole transition.
+- **The invitation crosses to the band** — on a screen with a band beside
+  the stage (_Room invitation_), the game starting carries the lobby's square
+  and its code to the band, and a table sent back to choose carries them home
+  (`lobby-left` and `lobby-reached`, the `replaceScreen` types `useRoomView`
+  gives a snapshot that crosses the lobby, in `band-invitation.sass`). Each
+  travels on `slow`, above the stage swapped under it. The band's picture
+  travels whole and the lobby's — the taller token, a press under its code —
+  fades over it in the first half, off on the way out and on on the way back:
+  cross-faded the whole way, the token thinned to let the field through. The
+  words under the square wait until it is nearly over them. Only the real
+  stage's invitation is named: a still copy of the stage holds a second one,
+  and a name drawn twice skips the transition.
 - **The theme turns over from the segment picked** — `turnFromPress`
   (`infrastructure/browser.ts`): the new scheme opens as a circle from the
   segment's middle over the old one, which holds still, eased in and out on
