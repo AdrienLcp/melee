@@ -862,19 +862,36 @@ the stage, so a folded panel or another tab never hides what the room waits on.
   scroll; the unseated console's four tiles, lying down, drop the side bar
   until the round ends (`data-stage-full`), because the column it takes is
   the one the longest choice wraps into — 568×320 ran 14px off the screen.
-- **The board** is one strip on the Table tab, _Board_: _None · 10 · 40 ·
-  100_, the unit (_squares_) a `mark` under each number, the hint under the
-  strip saying who walks a pawn. By points a round's leader walks some four
-  squares, so the three are a quick game of about three rounds, the evening
-  of about ten the room opens on (`DEFAULT_BOARD_LENGTH`) and a marathon of
-  about twenty-five; a long track closes into the loop round the whole stage
+- **The board** is one strip on the Table tab, _Board_: _Points · 10 · 40 ·
+  70 · 100_, the unit (_squares_) a `mark` under each number, the hint under
+  the strip saying who walks a pawn. Measured over 2 000 simulated evenings a
+  length, seats right seven times in ten, catch-up off, at 2 to 24 seats: a
+  track of 10
+  ends in 3 or 4 rounds, 40 in 15 or 16, 70 in 27 or 28, 100 in 39 to 41 — a
+  quick game, the evening the room opens on (`DEFAULT_BOARD_LENGTH`), a long
+  one and a marathon; 70 sits midway where 60 sat a third of the way. **The
+  strip stays live once the game is under way**: a stamp is struck out
+  (`data-disabled`) while what it asks is closed — every length a pawn
+  already stands on or past, and the other way to play while a round is in
+  play — and the final board says in one line what the game was played for.
+  No sentence says why: the
+  panel's line _changes apply to the next round_ is already there, and a
+  struck length is under the leader's case on every screen. A track laid or
+  taken up at a reveal comes in from the stage's edges as it does in the
+  lobby, the standings come up anew (`swap-in`, keyed on the board's kind)
+  and a phone's own standings cross-fade to the race's strip
+  (`useCrossFadeOnReshape`). A long track closes into the loop round the
+  whole stage
   on its own. With the unit beside each number four stamps ran 26.65rem in
-  English, past the panel's 22.5rem; marked, the four run 18.6rem in one row
-  in English (15.1rem in French), so they tile two by two below 18.75rem
-  rather than leaving _100_ alone on a second row. _None_ stands as tall as a
+  English, past the panel's 22.5rem; marked, the five run 23.5rem in one row
+  in English, the widest (21.5rem in French, 22rem in Portuguese), so below
+  24rem _Points_ takes a row of its own over the four lengths — two by two
+  under 18.75rem, where four abreast ran _100 squares_ past a 320px phone's
+  panel — rather than leaving _100_ alone on a second row: the two
+  ways to play, then how far. _None_ stands as tall as a
   marked stamp, its word centred in it (`align-content: center` on every
   segment). A track laid at another length (a stored 20 or 60) joins the
-  strip in its order rather than falling off it, and that strip of five,
+  strip in its order rather than falling off it, and that strip of six,
   which tiles no way, wraps. Once a track is laid, its rules — how the pawns move, the
   help for whoever is last — open in a `--well` recess under the strip. A
   switch with the length behind it hid the one setting a host looks for.

@@ -1,6 +1,11 @@
 import { Result } from '@adrienlcp/result'
 
-import type { BoardPosition } from '@melee/protocol/board'
+import {
+  type BoardPosition,
+  DEFAULT_TRACK_SETTINGS,
+  POINTS_PER_CASE,
+  type TrackSettings
+} from '@melee/protocol/board'
 import type { ScoreChange } from '@melee/protocol/client-message'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { Stake } from '@melee/protocol/room'
@@ -268,10 +273,12 @@ export const renameTeam = ({
 
 /**
  * A correction by hand, in what the room plays for: points on points, cases on
- * a track — a change of the other kind is refused, because it would move a
- * figure no screen shows. A team's correction is banked straight away, and
- * either stops at zero: a negative standing is one nobody can read across a
- * room.
+ * a track — a change of the other kind is refused, because the console sends
+ * the one its screen shows. The standing no screen shows follows at
+ * `POINTS_PER_CASE`, so a host who changes what the room plays for mid-game
+ * finds the correction there too. A team's correction is banked straight away,
+ * and either stops at zero: a negative standing is one nobody can read across
+ * a room.
  */
 export const adjustScore = ({
   change,
@@ -301,8 +308,24 @@ export const adjustScore = ({
 
     if (change.kind === 'points') {
       participant.score = Math.max(0, participant.score + change.points)
+
+      if (room.teams.length === 0) {
+        participant.bankedCase = Math.max(
+          0,
+          participant.bankedCase + casesWorth(change.points)
+        )
+      }
     } else if (room.teams.length === 0) {
-      adjustCase({ cases: change.cases, holder: participant, room })
+      const walked = adjustCase({
+        cases: change.cases,
+        holder: participant,
+        room
+      })
+
+      participant.score = Math.max(
+        0,
+        participant.score + walked * POINTS_PER_CASE
+      )
     } else {
       return Result.failure('invalid_message')
     }
@@ -318,13 +341,19 @@ export const adjustScore = ({
     return Result.failure('teams_locked')
   }
 
+  const points =
+    change.kind === 'points'
+      ? change.points
+      : adjustCase({ cases: change.cases, holder: team, room }) *
+        POINTS_PER_CASE
+
+  team.bankedScore = Math.max(
+    -liveRoundResult(room, team.id),
+    team.bankedScore + points
+  )
+
   if (change.kind === 'points') {
-    team.bankedScore = Math.max(
-      -liveRoundResult(room, team.id),
-      team.bankedScore + change.points
-    )
-  } else {
-    adjustCase({ cases: change.cases, holder: team, room })
+    team.bankedCase = Math.max(0, team.bankedCase + casesWorth(change.points))
   }
 
   touch(room, now)
@@ -586,16 +615,30 @@ const trackPawnsOf = (room: Room): TrackPawn[] => {
 }
 
 /**
+ * The track a room on points walks its pawns on, drawn by no screen: no end
+ * to stop at and no catch-up, which is a setting of the track the host lays.
+ */
+const UNSEEN_TRACK: TrackSettings = {
+  ...DEFAULT_TRACK_SETTINGS,
+  length: Number.POSITIVE_INFINITY
+}
+
+/** What a correction in points walks the pawn no screen shows. */
+const casesWorth = (points: number): number =>
+  Math.round(points / POINTS_PER_CASE)
+
+/**
  * What the round on screen walks each pawn, from the cases they stood on
- * before it. Empty on a room that plays for points.
+ * before it. A room on points walks them too, unseen, so a track laid mid-game
+ * finds every pawn where the rounds already played put it.
  */
 export const liveMoves = (room: Room): PawnMove[] => {
-  const { board } = room.settings
-
-  if (board.kind === 'points' || room.round === null) {
+  if (room.round === null) {
     return []
   }
 
+  const board =
+    room.settings.board.kind === 'track' ? room.settings.board : UNSEEN_TRACK
   const pawns = trackPawnsOf(room)
 
   return advanceOnTrack({
@@ -642,7 +685,7 @@ export const bankRound = (room: Room): void => {
 
 /**
  * A host's correction walks the pawn, never behind the start nor past the end
- * once the round's own move is counted.
+ * once the round's own move is counted, and answers how far it went.
  */
 const adjustCase = ({
   cases,
@@ -652,18 +695,37 @@ const adjustCase = ({
   cases: number
   holder: Participant | RoomTeam
   room: Room
-}): void => {
+}): number => {
   const { board } = room.settings
 
   if (board.kind === 'points') {
-    return
+    return 0
   }
 
   const move = moveOf(liveMoves(room), holder.id)
+  const from = holder.bankedCase
 
   holder.bankedCase = Math.min(
     board.length - move,
-    Math.max(-move, holder.bankedCase + cases)
+    Math.max(-move, from + cases)
+  )
+
+  return holder.bankedCase - from
+}
+
+/**
+ * The case the leading pawn stands on as a screen draws it — the round's move
+ * from its reveal and not before — walked unseen on points too. A track laid
+ * or shortened mid-game must reach past it.
+ */
+export const furthestCase = (room: Room): number => {
+  const moves = room.phase === 'revealed' ? liveMoves(room) : []
+  const holders =
+    room.teams.length > 0 ? room.teams : [...room.players.values()]
+
+  return Math.max(
+    0,
+    ...holders.map((holder) => holder.bankedCase + moveOf(moves, holder.id))
   )
 }
 

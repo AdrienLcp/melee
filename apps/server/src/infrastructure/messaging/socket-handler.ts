@@ -71,6 +71,7 @@ import {
   chooseTeam,
   drawTeams,
   fitTeamsToSettings,
+  furthestCase,
   moveSeat,
   placeArrivingSeat,
   recolourTeam,
@@ -3162,7 +3163,8 @@ const reconfigure = (
     sendError(outbound, {
       code: 'wrong_phase',
       fatal: false,
-      message: 'The round under way is that game; switch between two rounds'
+      message:
+        'The round under way is that game on that board; switch between two rounds'
     })
 
     return
@@ -3193,13 +3195,31 @@ const reconfigure = (
   }
 
   if (
-    room.phase !== 'lobby' &&
+    room.phase === 'finished' &&
     JSON.stringify(settings.board) !== JSON.stringify(room.settings.board)
   ) {
     sendError(outbound, {
       code: 'wrong_phase',
       fatal: false,
-      message: 'The track is laid once the game is under way'
+      message: 'The final board stands on what the game was played for'
+    })
+
+    return
+  }
+
+  // A greyed-out length is a courtesy, like the game picker's: a track that
+  // stops short of a pawn would draw it off the board, and one that stops on
+  // it would end a race nobody ran.
+  if (
+    settings.board.kind === 'track' &&
+    (room.settings.board.kind !== 'track' ||
+      settings.board.length !== room.settings.board.length) &&
+    settings.board.length <= furthestCase(room)
+  ) {
+    sendError(outbound, {
+      code: 'invalid_message',
+      fatal: false,
+      message: 'A pawn already stands on that finish, or past it'
     })
 
     return

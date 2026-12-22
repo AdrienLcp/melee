@@ -75,7 +75,7 @@ import type {
   Round
 } from './room'
 import { silentClipOf } from './room-walls'
-import { toSeatBoards, toTeamViews } from './team-service'
+import { furthestCase, toSeatBoards, toTeamViews } from './team-service'
 
 /**
  * The single seam between the server's model and the wire. Everything secret —
@@ -116,6 +116,7 @@ export const toHostView = ({
         ? null
         : toHostContent({ room, round: room.round, seatId: playingSeatId }),
     deckSummaries: deckSummariesOf(room),
+    furthestCase: furthestCase(room),
     lineUpPlayed: playedPerEntry({
       lineUp: room.settings.lineUp,
       opened: room.openedEntries

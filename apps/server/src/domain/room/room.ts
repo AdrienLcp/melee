@@ -327,8 +327,8 @@ export type DealtChallengeLine = {
 
 export type Participant = {
   /**
-   * The seat's pawn before the round on screen, in a room on a track that
-   * plays without teams; nought everywhere else. See `RoomTeam.bankedCase`.
+   * The seat's pawn before the round on screen, in a room that plays without
+   * teams; nought everywhere else. See `RoomTeam.bankedCase`.
    */
   bankedCase: number
   /** The seat's own pawn colour, 1-based; a team's colour covers it. */
@@ -376,6 +376,7 @@ export type RoomTeam = {
   /**
    * The pawn's case before the round on screen, adjustments included; the
    * round's move is added on the way out, for the reason the score's is.
+   * Walked on points too, where no screen draws it (`liveMoves`).
    */
   bankedCase: number
 }

@@ -37,6 +37,11 @@ export const RoundPaySheet: React.FC<{
   const translate = useTranslate()
   const format = useAdminFormat()
   const onTrack = pay.board === 'track'
+  // A round on points walks its pawns too, unseen, since a track may be laid
+  // mid-game; a row kept before that carries no walk to print.
+  const showsWalk = [...pay.seats, ...pay.teams].some(
+    (pawn) => pawn.cases !== null
+  )
 
   return (
     <section className='admin-sheet round-pay'>
@@ -45,9 +50,11 @@ export const RoundPaySheet: React.FC<{
       </header>
       <p className='aside'>
         {[
-          translate(
-            onTrack ? 'admin.round.pay.track' : 'admin.round.pay.points'
-          ),
+          pay.length === null
+            ? translate(
+                onTrack ? 'admin.round.pay.track' : 'admin.round.pay.points'
+              )
+            : translate('board.summary', { length: pay.length }),
           translate(
             pay.paysForSpeed
               ? 'admin.round.pay.clockOn'
@@ -69,7 +76,7 @@ export const RoundPaySheet: React.FC<{
             <th className='num' scope='col'>
               {translate('admin.round.pay.after')}
             </th>
-            {onTrack && (
+            {showsWalk && (
               <th className='num' scope='col'>
                 {translate('admin.round.pay.cases')}
               </th>
@@ -110,7 +117,7 @@ export const RoundPaySheet: React.FC<{
               <td className='num'>
                 {format.duration(seat.awards[0]?.scoredAfterMs ?? null)}
               </td>
-              {onTrack && <td className='num'>{walkOf(seat)}</td>}
+              {showsWalk && <td className='num'>{walkOf(seat)}</td>}
             </tr>
           ))}
           {pay.teams.map((team) => (
@@ -121,7 +128,7 @@ export const RoundPaySheet: React.FC<{
               <td colSpan={2}>{translate('admin.round.pay.team')}</td>
               <td className='num'>{format.count(team.points / POINT)}</td>
               <td />
-              {onTrack && <td className='num'>{walkOf(team)}</td>}
+              {showsWalk && <td className='num'>{walkOf(team)}</td>}
             </tr>
           ))}
         </tbody>

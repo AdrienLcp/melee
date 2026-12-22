@@ -51,10 +51,20 @@ const ON_A_TRACK = {
 /** A right answer judged on the buzzer pays the whole round, which walks this many cases. */
 const A_RIGHT_ANSWER_WALKS = Math.floor(MOST_A_ROUND_PAYS / POINTS_PER_CASE)
 
-/** What the host adds by hand to put a pawn this many cases up the track. */
-
 const idOf = (player: Peer<PlayerServerMessage>): string =>
   playerView(player)?.youId ?? ''
+
+/** The room's settings as they stand, on another board: what the console's strip sends. */
+const layBoard = (host: Peer<HostServerMessage>, board: BoardSettings) => {
+  const settings = hostView(host)?.settings
+
+  if (settings !== undefined) {
+    host.send({ settings: { ...settings, board }, type: 'host.updateSettings' })
+  }
+}
+
+const isRefused = (host: Peer<HostServerMessage>, code: string): boolean =>
+  errorsIn(host).some((error) => error.code === code)
 
 describe('a room racing on a track', () => {
   let harness: RoomHarness
@@ -338,18 +348,86 @@ describe('a room racing on a track', () => {
     expect(hostView(room.host)?.phase).not.toBe('finished')
   })
 
-  it('[board] refuses a new track once the game is under way', async () => {
+  it('[board] moves the finish under a round in play, the pawns where they stand', async () => {
+    const room = await openTwoTeams()
+
+    room.host.send({ type: 'host.startRound' })
+    await revealAnnaRight(room)
+    room.host.send({ type: 'host.nextRound' })
+    await waitFor(() => hostView(room.host)?.round?.index === 2, 'round two')
+    await awaitClip(room.host)
+    layBoard(room.host, { ...TRACK, length: 20 })
+    await waitFor(
+      () => hostView(room.host)?.settings.board.kind === 'track',
+      'the settings'
+    )
+    await waitFor(
+      () => JSON.stringify(hostView(room.host)?.settings.board).includes('20'),
+      'the longer track'
+    )
+
+    expect(hostView(room.host)?.teams[0]?.board).toEqual({
+      case: A_RIGHT_ANSWER_WALKS,
+      move: 0
+    })
+  })
+
+  it('[board] refuses a finish a pawn already stands on', async () => {
+    const room = await openTwoTeams({ board: { ...TRACK, length: 40 } })
+
+    room.host.send({
+      change: { cases: TRACK.length, kind: 'cases' },
+      target: { kind: 'team', teamId: 'team-1' },
+      type: 'host.adjustScore'
+    })
+    room.host.send({ type: 'host.startRound' })
+    await awaitClip(room.host)
+
+    expect(hostView(room.host)?.furthestCase).toBe(TRACK.length)
+
+    layBoard(room.host, TRACK)
+    await waitFor(() => isRefused(room.host, 'invalid_message'), 'the refusal')
+
+    expect(hostView(room.host)?.settings.board).toMatchObject({ length: 40 })
+  })
+
+  it('[board] keeps the track under a round in play, and takes it up at the reveal', async () => {
     const room = await openTwoTeams()
 
     room.host.send({ type: 'host.startRound' })
     await awaitClip(room.host)
-    room.host.send({
-      settings: { ...ON_A_TRACK, board: { ...TRACK, length: 20 } },
-      type: 'host.updateSettings'
-    })
-    await waitFor(() => errorsIn(room.host).length > 0, 'the refusal')
+    layBoard(room.host, { kind: 'points' })
+    await waitFor(() => isRefused(room.host, 'wrong_phase'), 'the refusal')
+    await revealAnnaRight(room)
+    layBoard(room.host, { kind: 'points' })
+    await waitFor(
+      () => hostView(room.host)?.settings.board.kind === 'points',
+      'the points'
+    )
 
-    expect(errorsIn(room.host)[0]?.code).toBe('wrong_phase')
+    expect(hostView(room.host)?.teams.map((team) => team.board)).toEqual([
+      null,
+      null
+    ])
+    expect(hostView(room.host)?.teams[0]?.score).toBe(MOST_A_ROUND_PAYS)
+  })
+
+  it('[board] refuses a new board on the final board', async () => {
+    const room = await openTwoTeams()
+
+    room.host.send({ type: 'host.startRound' })
+    await awaitClip(room.host)
+    room.host.send({ type: 'host.endGame' })
+    await waitFor(
+      () => hostView(room.host)?.phase === 'finished',
+      'the final board'
+    )
+    layBoard(room.host, { ...TRACK, length: 20 })
+    await waitFor(() => isRefused(room.host, 'wrong_phase'), 'the refusal')
+
+    expect(hostView(room.host)?.settings.board).toMatchObject({
+      length: TRACK.length
+    })
   })
 })
 
@@ -506,6 +584,72 @@ describe('a room racing every seat on a track', () => {
     await waitFor(() => hostView(host)?.phase === 'lobby', 'the lobby')
 
     expect(boardsOf(host).Anna).toEqual({ case: 0, move: 0 })
+  })
+
+  const openTwoSeatsOnPoints = async () => {
+    const { code, host } = await harness.openRoom({
+      ...FAST_GAME,
+      board: { kind: 'points' },
+      roundCount: null
+    })
+    const anna = await harness.seat({ code, nickname: 'Anna' })
+    const ben = await harness.seat({ code, nickname: 'Ben' })
+
+    return { anna, ben, host }
+  }
+
+  it('[board] lays a track mid-game on the cases the points already walked', async () => {
+    const { anna, host } = await openTwoSeatsOnPoints()
+
+    host.send({ type: 'host.startRound' })
+    await revealRight({ host, player: anna })
+
+    expect(boardsOf(host)).toEqual({ Anna: null, Ben: null })
+    expect(hostView(host)?.furthestCase).toBe(A_RIGHT_ANSWER_WALKS)
+
+    layBoard(host, TRACK)
+    await waitFor(() => boardsOf(host).Anna?.case !== undefined, 'the track')
+
+    expect(boardsOf(host)).toEqual({
+      Anna: { case: A_RIGHT_ANSWER_WALKS, move: A_RIGHT_ANSWER_WALKS },
+      Ben: { case: 0, move: 0 }
+    })
+
+    host.send({ type: 'host.nextRound' })
+    await waitFor(() => hostView(host)?.round?.index === 2, 'round two')
+
+    expect(boardsOf(host).Anna).toEqual({ case: A_RIGHT_ANSWER_WALKS, move: 0 })
+  })
+
+  it('[board] carries a correction in points onto the track laid after it, and one in cases back', async () => {
+    const { anna, ben, host } = await openTwoSeatsOnPoints()
+
+    host.send({
+      change: { kind: 'points', points: MOST_A_ROUND_PAYS },
+      target: { kind: 'seat', playerId: idOf(anna) },
+      type: 'host.adjustScore'
+    })
+    await waitFor(
+      () => hostView(host)?.furthestCase === A_RIGHT_ANSWER_WALKS,
+      'the correction'
+    )
+    layBoard(host, TRACK)
+    await waitFor(() => boardsOf(host).Anna?.case !== undefined, 'the track')
+
+    expect(boardsOf(host).Anna).toEqual({ case: A_RIGHT_ANSWER_WALKS, move: 0 })
+
+    host.send({
+      change: { cases: 2, kind: 'cases' },
+      target: { kind: 'seat', playerId: idOf(ben) },
+      type: 'host.adjustScore'
+    })
+    await waitFor(() => boardsOf(host).Ben?.case === 2, 'the walk')
+    layBoard(host, { kind: 'points' })
+    await waitFor(() => boardsOf(host).Ben === null, 'the points')
+
+    expect(
+      hostView(host)?.players.find((player) => player.id === idOf(ben))?.score
+    ).toBe(2 * POINTS_PER_CASE)
   })
 
   it('[board] ends the game on the reveal a seat reaches the last case', async () => {

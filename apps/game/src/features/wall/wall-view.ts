@@ -23,6 +23,7 @@ export const asRoomScreenView = ({
   currentContent:
     view.currentContent === null ? null : withheld(view.currentContent),
   deckSummaries: [],
+  furthestCase: 0,
   lineUpPlayed: [],
   playedContentIds: [],
   remainingPoolSize: 0,

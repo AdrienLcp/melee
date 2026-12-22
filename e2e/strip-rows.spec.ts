@@ -181,23 +181,33 @@ const sweepShapes = ({
       styled.style.width = `${width}px`
 
       const rows = new Map<number, number>()
+      // A segment laid across every column is a row by design and as wide as
+      // the rows under it — the board's _Points_ over its four lengths — so
+      // it is drawn in the shape and left out of what makes one ragged.
+      const acrossTheGrid = new Set<number>()
 
       for (const segment of strip.querySelectorAll('.segment')) {
         const top = Math.round(segment.getBoundingClientRect().top)
 
         rows.set(top, (rows.get(top) ?? 0) + 1)
+
+        if (getComputedStyle(segment).gridColumnEnd === '-1') {
+          acrossTheGrid.add(top)
+        }
       }
 
-      const counts = [...rows.entries()]
-        .sort(([a], [b]) => a - b)
+      const laid = [...rows.entries()].sort(([a], [b]) => a - b)
+      const counts = laid.map(([, held]) => held)
+      const tiled = laid
+        .filter(([top]) => !acrossTheGrid.has(top))
         .map(([, held]) => held)
       // A grid's last row may run short, since its cells still stand in the
       // columns above: eleven subjects divide by nothing. A wrap's may not.
       const isGrid =
         getComputedStyle(strip.querySelector('.segments') ?? strip).display ===
         'grid'
-      const fullRows = isGrid ? counts.slice(0, -1) : counts
-      const lastRow = counts.at(-1) ?? 0
+      const fullRows = isGrid ? tiled.slice(0, -1) : tiled
+      const lastRow = tiled.at(-1) ?? 0
       const isRagged =
         new Set(fullRows).size > 1 ||
         (isGrid && fullRows.length > 0 && lastRow > (fullRows[0] ?? 0))

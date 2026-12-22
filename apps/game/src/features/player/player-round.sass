@@ -5,6 +5,7 @@
 @use '../../presentation/styles/mark'
 @use '../../presentation/styles/piece'
 @use '../../presentation/styles/question-card'
+@use '../../presentation/styles/reshape'
 @use '../../presentation/styles/seat-grid'
 @use '../../presentation/styles/typography'
 @use '../../presentation/styles/text-box'
@@ -634,6 +635,21 @@
     // than cutting in beside a card still striking.
     > :is(.hold, .back-at-the-table, .round-podium, .table-colours, .overall)
       animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-slow, 0s) * 0.6) backwards
+
+    // A board laid or taken up mid-game: the race's strip comes in over the
+    // list, or goes, under a copy of what stood there.
+    .overall
+      @include reshape.cross-fades-on-reshape
+
+      // Its layers are its own: lifted in the page's, the copy drew over the
+      // corner Menu.
+      isolation: isolate
+
+      // The copy is the block itself, laid at its top: without the margin the
+      // block stands off by, and over its own row, held above the list.
+      > .reshape-copy
+        margin: 0
+        z-index: 3
 
     :is(.overall, .table-colours)
       display: flex

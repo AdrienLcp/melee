@@ -1531,6 +1531,13 @@ export const hostRoomViewSchema = baseRoomViewSchema.extend({
    */
   deckSummaries: z.array(deckSummarySchema.nullable()).max(LINE_UP_MAX_ENTRIES),
   /**
+   * The case the leading pawn stands on, walked unseen while the room plays
+   * for points: a track laid or shortened mid-game must reach past it, so the
+   * console offers no length at or under it. A room still on the release
+   * before this field reads as nobody having moved.
+   */
+  furthestCase: z.number().int().nonnegative().default(0),
+  /**
    * How many rounds of this game each line-up entry has opened, by index —
    * what the console's draw deals the evening from. The host's alone: it says
    * which games are still owed, which is the next round's surprise.

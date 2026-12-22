@@ -1,6 +1,6 @@
 import { classNames } from '@adrienlcp/react'
 import type React from 'react'
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { Button as ReactAriaButton } from 'react-aria-components'
 
 import type { BlackSquareLabels } from '@melee/protocol/black-square'
@@ -52,6 +52,7 @@ import { PairsTable } from '@/features/host/pairs-table'
 import { PuzzlesTable } from '@/features/host/puzzles-table'
 import { RushTable } from '@/features/host/rush-table'
 import { ScaleTable } from '@/features/host/scale-table'
+import { useCrossFadeOnReshape } from '@/features/host/use-cross-fade-on-reshape'
 import { type PlayerAnswer, TypedAnswer } from '@/features/player/answer-forms'
 import { BackAtTheTable } from '@/features/player/back-at-the-table'
 import { BlackSquareAnswer } from '@/features/player/black-square-answer'
@@ -221,9 +222,15 @@ const OverallStandings: React.FC<{
     ? teamStandingOf({ playerId: view.youId, teams: view.teams })
     : standingOf({ players: view.players, youId: view.youId })
   const title = translate('round.overallStandings')
+  const section = useRef<HTMLElement>(null)
+
+  // A board laid or taken up mid-game brings the race's strip in over the
+  // list, or takes it away: the block fades from one to the other and eases
+  // to its new height rather than jump.
+  useCrossFadeOnReshape({ box: section, shape: board.kind })
 
   return (
-    <section aria-labelledby={titleId} className='overall'>
+    <section aria-labelledby={titleId} className='overall' ref={section}>
       <SectionHeading
         aside={
           standing === null

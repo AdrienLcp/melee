@@ -415,7 +415,9 @@ export const fittedToTeams = ({
  * and have it land on the next round.
  *
  * The game cannot wait: a new `game.kind` leaves the screens rendering one game's
- * round under another game's settings, and moves the answer mode with it.
+ * round under another game's settings, and moves the answer mode with it. Nor
+ * can what the table plays for: points turned into pawns redraw every screen
+ * under an answer being given. A track's length and its catch-up may move.
  */
 export const reshapesRound = ({
   from,
@@ -423,4 +425,5 @@ export const reshapesRound = ({
 }: {
   from: RoomSettings
   to: RoomSettings
-}): boolean => from.game?.kind !== to.game?.kind
+}): boolean =>
+  from.game?.kind !== to.game?.kind || from.board.kind !== to.board.kind

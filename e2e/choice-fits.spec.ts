@@ -270,6 +270,7 @@ const seatedHostView = (question: Question) => ({
   challengeHand: [],
   currentContent: { kind: 'quiz', question: null },
   deckSummaries: [],
+  furthestCase: 0,
   isSpeaker: true,
   isWallConnected: false,
   lineUpPlayed: [],

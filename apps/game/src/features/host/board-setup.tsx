@@ -23,14 +23,18 @@ import './board-setup.sass'
 /** The strip's first segment: no track, the room plays for points. */
 const ON_POINTS = NO_LIMIT
 
+const LONG_BOARD_LENGTH = 70
+
 /**
- * A quick game, the usual evening and a marathon: by points, a round's leader
- * walks some four cases, so about three rounds, ten and twenty-five.
+ * A quick game, the usual one, a long one and a marathon: about four rounds,
+ * fifteen, twenty-seven and forty to the finish, at any number of seats
+ * (`docs/realtime-protocol.md`, measured).
  */
 const BOARD_LENGTHS = [
   ON_POINTS,
   MIN_BOARD_LENGTH,
   DEFAULT_BOARD_LENGTH,
+  LONG_BOARD_LENGTH,
   MAX_BOARD_LENGTH
 ] as const
 
@@ -41,8 +45,15 @@ const boardLengthsWith = (board: BoardSettings): number[] =>
     : [...BOARD_LENGTHS]
 
 type BoardSetupProps = {
-  /** The socket is closed, or the game runs and the server refuses a new track. */
+  /**
+   * The case the leading pawn stands on, nought before a game: a length at or
+   * under it is closed, because the server refuses a finish a pawn has reached.
+   */
+  furthestCase: number
+  /** The socket is closed. */
   isDisabled: boolean
+  /** A round is being played: points and a track are swapped between two rounds, a length at any time. */
+  isRoundInPlay: boolean
   onChange: (settings: RoomSettings) => void
   settings: RoomSettings
 }
@@ -52,10 +63,13 @@ type BoardSetupProps = {
  * how long the track is, the one rule they walk by and the catch-up switch:
  * one strip from *Points* to the
  * longest track, whatever the teams — without them every seat walks a pawn. A
- * new length keeps the track's rules.
+ * new length keeps the track's rules, and mid-game every pawn its case: the
+ * server walks them on points too.
  */
 export const BoardSetup: React.FC<BoardSetupProps> = ({
+  furthestCase,
   isDisabled,
+  isRoundInPlay,
   onChange,
   settings
 }) => {
@@ -64,6 +78,12 @@ export const BoardSetup: React.FC<BoardSetupProps> = ({
   const lengths = boardLengthsWith(board)
   const pawns = settings.teams.kind === 'off' ? 'seats' : 'teams'
   const isOnTrack = board.kind === 'track'
+  const chosen = isOnTrack ? board.length : ON_POINTS
+
+  const isClosed = (length: number): boolean =>
+    length !== chosen &&
+    ((isRoundInPlay && (length === ON_POINTS) === isOnTrack) ||
+      (length !== ON_POINTS && length <= furthestCase))
 
   const track = useLastShown(isOnTrack ? board : null) ?? DEFAULT_TRACK_SETTINGS
 
@@ -83,6 +103,7 @@ export const BoardSetup: React.FC<BoardSetupProps> = ({
           `board.setting.hint.${board.kind === 'track' ? pawns : 'points'}`
         )}
         isDisabled={isDisabled}
+        isOptionDisabled={isClosed}
         label={translate('board.setting.label')}
         onChange={(length) => {
           if (length === ON_POINTS) {
@@ -107,7 +128,7 @@ export const BoardSetup: React.FC<BoardSetupProps> = ({
           length === ON_POINTS ? undefined : translate('board.setting.unit')
         }
         options={lengths}
-        value={board.kind === 'track' ? board.length : ON_POINTS}
+        value={chosen}
       />
       <div
         className='track-rules'

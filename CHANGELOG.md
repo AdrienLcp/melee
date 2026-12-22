@@ -8,6 +8,19 @@ one part.
 
 ### Features
 
+- `[Server]` `[Game]` **The board changes mid-game.** A table that laid 40
+  squares and wants 100 moves the finish from the console's rules at any
+  moment, a round in play included; a length a pawn already stands on, or
+  past, is struck out and refused. Points turn into a track, and back,
+  between two rounds: both are kept from the first round — the pawns walk
+  unseen while the room plays for points — so a board laid at round twelve
+  finds every pawn where twelve rounds of it would have put it, and a
+  correction made by hand follows at 30 points the square. The strip offers
+  _70_ between _40_ and _100_ (27 rounds measured, midway between their 15
+  and 40), and stands _Points_ over the four lengths where it is too narrow
+  for five. `/admin` shows the walk of every round, on points too, and the
+  track's length.
+
 - `[Server]` `[Game]` **A deploy reaches a table without stopping it.**
   Measured on staging across three deploys, a rollback of one and of two
   versions among them: no socket dropped, the round, its clock and the
@@ -411,6 +424,11 @@ one part.
   form steps back while a code is sent.
 
 ### Fixes
+
+- `[Game]` **A ranking reordered during a reveal no longer flies in from the
+  top of the page.** Its rows remembered where they stood while the reveal
+  was still arriving, a page away from where the next change found them; a
+  score corrected by hand mid-reveal showed it on every phone.
 
 - `[Game]` **Nothing on `/admin` scrolls sideways or sits under the corner
   buttons.** Six sheets ran wider than their box under a 1440px window —

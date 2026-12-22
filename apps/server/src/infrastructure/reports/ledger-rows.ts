@@ -212,8 +212,8 @@ const stakeCountsOf = (round: Round): StakeCounts | null => {
  */
 const roundPayOf = (room: Room, round: Round): RoundPay => {
   const { board } = room.settings
-  const isOnTrack = board.kind === 'track' && room.round === round
-  const moves = isOnTrack ? liveMoves(room) : []
+  const isWalked = room.round === round
+  const moves = isWalked ? liveMoves(room) : []
   const casesOf = (id: string): number =>
     moves.find((move) => move.pawnId === id)?.cases ?? 0
   const playedBy = new Set([
@@ -226,6 +226,7 @@ const roundPayOf = (room: Room, round: Round): RoundPay => {
     board: board.kind,
     catchUp: board.kind === 'track' && board.catchUp,
     durationMs: round.durationMs,
+    length: board.kind === 'track' ? board.length : null,
     paysForSpeed: round.paysForSpeed,
     seats: [...room.players.values()]
       .filter((seat) => playedBy.has(seat.id))
@@ -233,8 +234,8 @@ const roundPayOf = (room: Room, round: Round): RoundPay => {
         awards: round.awards
           .filter((award) => award.playerId === seat.id)
           .map(({ playerId: _playerId, ...award }) => award),
-        caseBefore: isOnTrack && !hasTeams ? seat.bankedCase : null,
-        cases: isOnTrack && !hasTeams ? casesOf(seat.id) : null,
+        caseBefore: isWalked && !hasTeams ? seat.bankedCase : null,
+        cases: isWalked && !hasTeams ? casesOf(seat.id) : null,
         pawn: { colour: seat.colour, head: seat.head },
         stake: round.stakes.get(seat.id) ?? null,
         team: hasTeams
@@ -242,8 +243,8 @@ const roundPayOf = (room: Room, round: Round): RoundPay => {
           : null
       })),
     teams: room.teams.map((team) => ({
-      caseBefore: isOnTrack ? team.bankedCase : null,
-      cases: isOnTrack ? casesOf(team.id) : null,
+      caseBefore: isWalked ? team.bankedCase : null,
+      cases: isWalked ? casesOf(team.id) : null,
       colour: team.colour,
       points: room.round === round ? liveRoundResult(room, team.id) : 0
     }))

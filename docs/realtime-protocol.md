@@ -521,15 +521,37 @@ seats, so the roster rule already refuses everybody else with
   spectators of a room that came to play.
 
 **A room plays on points or on the board, never both.** `settings.board` is
-`{ kind: 'points' }` or `{ kind: 'track', length, strategy, catchUp }`, laid in
-the lobby only — a frame that moves it past the lobby is `wrong_phase`. A
-snapshot or a stored setup from before it said `points` called it `off`, and
-the schema reads that as `points`. On a track each pawn — a team's, or a
+`{ kind: 'points' }` or `{ kind: 'track', length, strategy, catchUp }`, and
+**the table may change its mind mid-game**: a track's length and its catch-up
+move in any phase, and points turn into a track, or back, between two rounds
+— the kind is what a round is paid in, so it waits out a round in play
+(`reshapesRound`, the window the game waits in, `wrong_phase`). The final
+board alone stands on what the game was played for (`wrong_phase`). One guard
+holds in every phase: **a track is never laid or shortened onto a pawn** — a
+length at or under `furthestCase` is `invalid_message`, since the finish it
+would draw is already passed. The host's view carries `furthestCase`, the
+lead pawn's case as the screens draw it (the round's move counted from the
+reveal on), so the console strikes those lengths out before the server has
+to. A snapshot or a stored setup from before it said `points` called it
+`off`, and the schema reads that as `points`. On a track each pawn — a team's, or a
 seat's in a room without teams — carries `board: { case, move }`, `null` on
 points. The score still travels, because the strategies are fed what a round
 paid, but **no screen prints a figure on a track and no screen draws a pawn on
 points**: two numbers ranking the same people disagreed, and a table could
 see one of them.
+
+- **Both are kept from the first round, whichever is on show.** The score
+  adds up on a track as it always did, and on points the server walks every
+  pawn on a track nobody sees (`UNSEEN_TRACK`: the same strategy, no finish,
+  no catch-up, which is a laid track's own switch), so a board laid at round
+  twelve finds each pawn where twelve rounds of it would have put it, and a
+  table going back to points finds its totals. Walked rather than converted
+  from the total (`POINTS_PER_CASE`, 30 to the case): the board pays the
+  first perfect answer a case the points never see and no speed otherwise, so
+  a total divided by thirty is a board no table would have played. The order
+  may shift by a place at the switch for that reason, which is the two ways
+  to play disagreeing, not an error. The ledger records the walk on every
+  round, and the track's length where one is laid.
 
 - **On a track the case alone ranks.** `buildScoreboard` and `buildTeamBoard`
   rank a pawn on its case, two pawns on one case sharing the place — the
@@ -624,7 +646,9 @@ see one of them.
   carries `change: { kind: 'points', points }` on points and
   `{ kind: 'cases', cases }` on a track, walking the pawn between the start
   and the finish; the other kind is refused `invalid_message`, as is a
-  `cases` change on a seat whose team holds the pawn.
+  `cases` change on a seat whose team holds the pawn. Either is carried to
+  the unit off show at 30 points the case (`casesWorth`), so a correction
+  made before a switch is still there after it.
 - **A pawn home ends the evening only when it is raced to the finish.** The
   three ends are exclusive (`endsAtFinish`, `racesToTheFinish`): a track with
   no round count and `endsAtFinish` ends on the reveal a pawn reaches the last

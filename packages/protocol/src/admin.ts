@@ -240,14 +240,16 @@ export const roundPaySchema = z.object({
   board: z.enum(['points', 'track']),
   catchUp: z.boolean(),
   durationMs: z.number().int().nonnegative().nullable(),
+  /** The track's length as the round was revealed, which a host may move mid-game; `null` on points, and on a row kept before it was. */
+  length: count.nullable().default(null),
   paysForSpeed: z.boolean(),
   seats: z.array(
     z.object({
       /** Every award the round gave the seat, as paid; empty for a seat that answered nothing. */
       awards: z.array(awardSchema.omit({ playerId: true })),
-      /** The seat's pawn before the round, on a track played without teams; `null` otherwise. */
+      /** The seat's pawn before the round, in a room without teams — walked unseen on points; `null` otherwise. */
       caseBefore: count.nullable(),
-      /** How far the round walked the seat's pawn, on a track played without teams; `null` otherwise. */
+      /** How far the round walked the seat's pawn, in a room without teams — unseen on points; `null` otherwise. */
       cases: count.nullable(),
       pawn: z.object({ colour: count, head: pawnHeadSchema }),
       /** The help taken in a `staked` round; `null` for none, and in every other mode. */

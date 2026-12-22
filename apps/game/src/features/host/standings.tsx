@@ -105,7 +105,14 @@ export const Standings: React.FC<StandingsProps> = ({
       : []
 
   return (
-    <section aria-labelledby={titleId} className='standings'>
+    // Keyed by what the room plays for: a board laid or taken up mid-game
+    // swaps the list for the podium, and the block comes up anew rather than
+    // cut from one to the other.
+    <section
+      aria-labelledby={titleId}
+      className='standings'
+      key={board?.kind ?? 'points'}
+    >
       <SectionHeading id={titleId}>{title}</SectionHeading>
       {teams.length > 0 ? (
         <TeamRoster

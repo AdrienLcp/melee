@@ -420,8 +420,11 @@ const HeldNote: React.FC<{ view: HostRoomView }> = ({ view }) => {
 /**
  * The evening's shape: the teams, the board, the judge and the length, then
  * how a round is led in and let go, which no game answers. The server refuses
- * a new deal or a new board once the game runs, so past the lobby the two are
- * one line saying what they were settled on rather than controls drawn dead.
+ * a new deal once the game runs, so past the lobby the teams are one line
+ * saying what they were settled on rather than controls drawn dead — and so
+ * is the board on the final board, which stands on what the game was played
+ * for. Until then the board stays live: a track grows, shrinks or is taken up
+ * mid-game.
  */
 export const TableTab: React.FC<SetupTabsProps> = ({
   isLive,
@@ -434,6 +437,7 @@ export const TableTab: React.FC<SetupTabsProps> = ({
   const summary = useTableSummary(settings)
   const { seconds } = useDurationLabels()
   const isInLobby = view.phase === 'lobby'
+  const isOver = view.phase === 'finished'
   const teams = settings.teams
   const offersSpeedBonus = isEveningPaidForSpeed(settings)
   /*
@@ -449,7 +453,7 @@ export const TableTab: React.FC<SetupTabsProps> = ({
 
   useCrossFadeOnReshape({
     box: shape,
-    shape: isInLobby ? 'open' : 'settled'
+    shape: isInLobby ? 'open' : isOver ? 'settled' : 'playing'
   })
   useCrossFadeOnReshape({
     box: end,
@@ -476,11 +480,6 @@ export const TableTab: React.FC<SetupTabsProps> = ({
                 seatCount={view.players.length}
                 settings={settings}
               />
-              <BoardSetup
-                isDisabled={!isLive}
-                onChange={onSettingsChange}
-                settings={settings}
-              />
             </>
           ) : (
             <p className='settled'>
@@ -491,15 +490,28 @@ export const TableTab: React.FC<SetupTabsProps> = ({
                     : translate(`team.summary.${teams.kind}`, {
                         count: teams.count
                       }),
-                  settings.board.kind === 'track'
-                    ? translate('board.summary', {
-                        length: settings.board.length
-                      })
-                    : translate('board.points')
+                  ...(isOver
+                    ? [
+                        settings.board.kind === 'track'
+                          ? translate('board.summary', {
+                              length: settings.board.length
+                            })
+                          : translate('board.points')
+                      ]
+                    : [])
                 ].join(' · ')}
               </strong>
               <span>{translate('host.panel.settled')}</span>
             </p>
+          )}
+          {!isOver && (
+            <BoardSetup
+              furthestCase={view.furthestCase}
+              isDisabled={!isLive}
+              isRoundInPlay={isRoundInPlay(view.phase)}
+              onChange={onSettingsChange}
+              settings={settings}
+            />
           )}
         </div>
       </div>

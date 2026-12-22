@@ -106,7 +106,9 @@ rounded point (`shownPoints`).
 - Blind test: title or artist alone 40, both 100.
 
 **A room plays on points or on a track, never both** (`settings.board`, set
-in the lobby). On points the biggest total wins. On a track every pawn walks
+in the lobby and changed mid-game: a longer or shorter track at any moment,
+points for a track or back between two rounds, both kept since the first
+round). On points the biggest total wins. On a track every pawn walks
 squares at each reveal and its standing is its square: _Case 44_ is a pawn on
 square 44, and _gagne case 100_ is the final board naming the winner's square.
 How far a round walks a pawn is one rule for every game and every table

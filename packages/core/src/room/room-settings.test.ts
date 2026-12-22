@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
 
+import { DEFAULT_TRACK_SETTINGS } from '@melee/protocol/board'
 import {
   DEFAULT_ATLAS_SETTINGS,
   DEFAULT_BLINDTEST_SETTINGS,
@@ -490,6 +491,24 @@ describe('reshapesRound', () => {
 
   it('[room-settings] stops the game the content is an arm of', () => {
     expect(reshapesRound({ from: blindtest, to: buzzer })).toBe(true)
+  })
+
+  it('[room-settings] stops points turned into a track, and lets a track grow', () => {
+    const onTrack: RoomSettings = {
+      ...blindtest,
+      board: DEFAULT_TRACK_SETTINGS
+    }
+
+    expect(reshapesRound({ from: blindtest, to: onTrack })).toBe(true)
+    expect(
+      reshapesRound({
+        from: onTrack,
+        to: {
+          ...onTrack,
+          board: { ...DEFAULT_TRACK_SETTINGS, catchUp: true, length: 100 }
+        }
+      })
+    ).toBe(false)
   })
 
   it('[room-settings] lets the round clock through to the next round', () => {

@@ -17,6 +17,8 @@ type NumberChoiceProps = {
   /** Said under the strip, read with it: what the chosen option does. */
   description?: string
   isDisabled: boolean
+  /** Which options are closed for now on a strip that stays live; none when left out. */
+  isOptionDisabled?: (value: number) => boolean
   label: string
   onChange: (value: number) => void
   /** How each option reads. `NO_LIMIT` arrives here like any other number. */
@@ -35,6 +37,7 @@ export const NumberChoice: React.FC<NumberChoiceProps> = ({
   className,
   description,
   isDisabled,
+  isOptionDisabled,
   label,
   onChange,
   optionLabel,
@@ -55,6 +58,7 @@ export const NumberChoice: React.FC<NumberChoiceProps> = ({
       }
     }}
     options={options.map((option) => ({
+      isDisabled: isOptionDisabled?.(option),
       label: optionLabel(option),
       mark: optionMark?.(option),
       value: String(option)

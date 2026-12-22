@@ -17,6 +17,8 @@ import './segmented-control.sass'
 type SegmentedControlOption = {
   /** A drawing before the label, hidden from a reader: the label already says it. */
   glyph?: React.ReactNode
+  /** Closed for now while the rest of the strip stays live: struck out, and skipped by the arrows. */
+  isDisabled?: boolean
   label: string
   /** A word printed under the label, read with it: what choosing this one commits the room to. */
   mark?: string
@@ -66,6 +68,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
         {options.map((option) => (
           <RadioField
             className='segment-field'
+            isDisabled={option.isDisabled}
             key={option.value}
             value={option.value}
           >

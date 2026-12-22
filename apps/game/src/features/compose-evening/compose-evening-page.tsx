@@ -399,7 +399,9 @@ export const ComposeEveningPage: React.FC = () => {
         settings={settings}
       />
       <BoardSetup
+        furthestCase={0}
         isDisabled={false}
+        isRoundInPlay={false}
         onChange={composition.setTable}
         settings={settings}
       />

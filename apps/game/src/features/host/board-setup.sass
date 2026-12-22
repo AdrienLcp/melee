@@ -27,14 +27,22 @@
         padding-block: 0rem
         transition: padding-block var(--transition-base, 0s) var(--ease-in) calc(var(--transition-fast, 0s) * 0.5)
 
-    // Four stamps tile two by two rather than leave the longest track alone on
-    // a second row. A track laid at a length the strip no longer offers makes
-    // five, which tile no way, and wraps instead.
+    // Points over the four lengths rather than the longest track alone on a
+    // second row: the two ways to play, then how far. The five hold one row
+    // down to 23.5rem in English, the widest (21.5rem in French, 22rem in
+    // Portuguese). A track laid at a length the strip no longer offers makes
+    // six, which tile no way, and wraps instead.
     .board-length
       container-type: inline-size
 
       &:not(.off-list)
-        @include strip.tiles-below(19.5rem, 2)
+        @include strip.tiles-below(24rem, 4)
+        // Four abreast, _100 squares_ ran past a 320px phone's panel.
+        @include strip.tiles-below(18.75rem, 2)
+
+        @container (width < 24rem)
+          .segment-field:first-child .segment
+            grid-column: 1 / -1
 
     // The one rule the pawns walk by, read before the switch that bends it.
     .track-rule

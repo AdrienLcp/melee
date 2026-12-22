@@ -114,21 +114,31 @@ const measure = ({
 }
 
 /**
- * Where each row is laid out, before any transform: a draw is measured long
- * before the next, often while the stage around the list is still scaling in.
+ * Where each row is laid out inside the list's frame, before any transform: a
+ * draw is measured long before the next, often while the stage around the list
+ * is still scaling in — and a block animating in is its rows' `offsetParent`
+ * only until it lands, so an offset read as it is put the rows a page away
+ * from where the next draw found them.
  */
-const measureLaidOut = (list: HTMLElement): Map<string, Box> =>
-  new Map(
-    keyedRowsOf(list).map((row) => [
-      row.dataset.key ?? '',
-      {
-        height: row.offsetHeight,
-        width: row.offsetWidth,
-        x: row.offsetLeft,
-        y: row.offsetTop
-      }
-    ])
+const measureLaidOut = (list: HTMLElement): Map<string, Box> => {
+  const frame = frameOf(list)
+
+  return new Map(
+    keyedRowsOf(list).map((row) => {
+      const isMeasuredFromFrame = row.offsetParent === frame
+
+      return [
+        row.dataset.key ?? '',
+        {
+          height: row.offsetHeight,
+          width: row.offsetWidth,
+          x: row.offsetLeft - (isMeasuredFromFrame ? 0 : frame.offsetLeft),
+          y: row.offsetTop - (isMeasuredFromFrame ? 0 : frame.offsetTop)
+        }
+      ]
+    })
   )
+}
 
 const slotsOf = ({
   from,
