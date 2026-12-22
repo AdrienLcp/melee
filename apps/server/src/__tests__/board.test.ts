@@ -372,6 +372,34 @@ describe('a room racing on a track', () => {
     })
   })
 
+  it('[board] lays a track mid-game on the cases a team already walked on points', async () => {
+    const room = await openTwoTeams({ board: { kind: 'points' } })
+
+    room.host.send({ type: 'host.startRound' })
+    await revealAnnaRight(room)
+    room.host.send({ type: 'host.nextRound' })
+    await waitFor(() => hostView(room.host)?.round?.index === 2, 'round two')
+    await revealAnnaRight(room)
+
+    expect(hostView(room.host)?.teams.map((team) => team.board)).toEqual([
+      null,
+      null
+    ])
+
+    layBoard(room.host, TRACK)
+    await waitFor(
+      () => hostView(room.host)?.teams[0]?.board !== null,
+      'the track'
+    )
+
+    // The first round's walk was banked unseen, the second is the one on
+    // screen.
+    expect(hostView(room.host)?.teams.map((team) => team.board)).toEqual([
+      { case: 2 * A_RIGHT_ANSWER_WALKS, move: A_RIGHT_ANSWER_WALKS },
+      { case: 0, move: 0 }
+    ])
+  })
+
   it('[board] refuses a finish a pawn already stands on', async () => {
     const room = await openTwoTeams({ board: { ...TRACK, length: 40 } })
 
