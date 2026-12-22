@@ -540,6 +540,21 @@ describe.each(LOCALES)('the borderless evening in %s', (locale) => {
     expect(international.lineUp.length).toBeLessThanOrEqual(LINE_UP_MAX_ENTRIES)
   })
 
+  it('[ready-made] ends the evening at the end of a hundred cases, as the grand mix does', () => {
+    const settings = withReadyMadeRoom({
+      lineUp: international,
+      settings: DEFAULT_ROOM_SETTINGS
+    })
+
+    expect(international.roundCount).toBeNull()
+    expect(settings.board).toEqual({
+      catchUp: false,
+      kind: 'track',
+      length: 100,
+      strategy: 'onePointOneCase'
+    })
+  })
+
   it('[ready-made] deals no table’s own content, whatever the host’s language', () => {
     const homeCountries = spelled.flatMap((entry) =>
       'homeCountry' in entry ? [entry.homeCountry] : []

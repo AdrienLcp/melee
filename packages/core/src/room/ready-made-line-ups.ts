@@ -585,7 +585,7 @@ const firstGameFor = (locale: Locale): SavedEntry[] => [
  * *Free-for-all* is a bit of every game nobody has to judge, played to the
  * end of the longest track, *Best-of* the same short of the games that need
  * showing on a track of forty, and *Without borders* the grand mix with
- * nothing from one country, in twenty rounds like the others.
+ * nothing from one country, on the grand mix's track.
  */
 export const readyMadeLineUpsFor = (
   locale: Locale
@@ -604,7 +604,8 @@ export const readyMadeLineUpsFor = (
     id: 'international',
     lineUp: internationalFor(locale),
     lineUpDeals: [],
-    roundCount: 20,
+    room: { board: GRAND_MIX_TRACK },
+    roundCount: null,
     runningOrder: []
   },
   {

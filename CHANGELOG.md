@@ -167,6 +167,11 @@ one part.
 
 ### Improvements
 
+- `[Shared]` **_Sans frontières_ is played to square 100, as _Mêlée générale_
+  is.** It opened on twenty rounds over whatever board the host left, so a
+  new host played it for points and met twenty of its forty-six varieties;
+  the tables that play it most asked for the 100-case track.
+
 - `[Game]` **On a screen wider than the stage, the invitation stays up
   beside it in play.** Once a round is on, a screen that leaves 18rem beside
   the stage — 2376px wide at 1080 tall, that shape or wider above — stands the
