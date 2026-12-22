@@ -35,7 +35,26 @@ export const FR_DICTIONARY = defineDictionary({
     days: {
       before: 'Période d’avant',
       now: 'Cette période',
-      tip: '{day} · manches : {rounds:number} · tables fermées : {tables:number} · période d’avant : {before:number} manches',
+      tip: defineTranslation(
+        '{day} · {rounds:plural} · {tables:plural} · {before:plural} le {beforeDay}',
+        {
+          plural: {
+            before: { one: '{?} manche', other: '{?} manches' },
+            rounds: { one: '{?} manche', other: '{?} manches' },
+            tables: { one: '{?} table', other: '{?} tables' }
+          }
+        }
+      ),
+      tipByMonth: defineTranslation(
+        '{month} · {rounds:plural} · {tables:plural} · {before:plural} un an plus tôt',
+        {
+          plural: {
+            before: { one: '{?} manche', other: '{?} manches' },
+            rounds: { one: '{?} manche', other: '{?} manches' },
+            tables: { one: '{?} table', other: '{?} tables' }
+          }
+        }
+      ),
       title: 'Manches par jour',
       titleByMonth: 'Manches par mois'
     },

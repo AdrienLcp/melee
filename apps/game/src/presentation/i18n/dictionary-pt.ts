@@ -33,7 +33,42 @@ const PORTUGUESE = defineDictionary({
     days: {
       before: 'Período anterior',
       now: 'Este período',
-      tip: '{day} · rondas: {rounds:number} · mesas fechadas: {tables:number} · período anterior: {before:number} rondas',
+      tip: defineTranslation(
+        '{day} · {rounds:plural} · {tables:plural} · {before:plural} a {beforeDay}',
+        {
+          plural: {
+            before: {
+              one: '{?} ronda',
+              other: '{?} rondas',
+              zero: '{?} rondas'
+            },
+            rounds: {
+              one: '{?} ronda',
+              other: '{?} rondas',
+              zero: '{?} rondas'
+            },
+            tables: { one: '{?} mesa', other: '{?} mesas', zero: '{?} mesas' }
+          }
+        }
+      ),
+      tipByMonth: defineTranslation(
+        '{month} · {rounds:plural} · {tables:plural} · {before:plural} um ano antes',
+        {
+          plural: {
+            before: {
+              one: '{?} ronda',
+              other: '{?} rondas',
+              zero: '{?} rondas'
+            },
+            rounds: {
+              one: '{?} ronda',
+              other: '{?} rondas',
+              zero: '{?} rondas'
+            },
+            tables: { one: '{?} mesa', other: '{?} mesas', zero: '{?} mesas' }
+          }
+        }
+      ),
       title: 'Rondas por dia',
       titleByMonth: 'Rondas por mês'
     },

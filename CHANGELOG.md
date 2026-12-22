@@ -154,6 +154,11 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The tip of a day on `/admin` reads as a sentence**, _21 déc. ·
+  346 manches · 3 tables · 12 manches le 14 déc._: each count agrees with its
+  word, and the day it is set against is named, where it said _période
+  d'avant_.
+
 - `[Server]` `[Game]` **`/admin`'s live tables name the device that opened
   each one**, its number from the sessions beside its browser and system, and
   say _active_ where they said _bougée_.

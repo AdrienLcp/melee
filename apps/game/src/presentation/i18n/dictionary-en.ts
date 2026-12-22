@@ -40,7 +40,26 @@ export const EN_DICTIONARY = defineDictionary({
     days: {
       before: 'Period before',
       now: 'This period',
-      tip: '{day} · rounds: {rounds:number} · tables closed: {tables:number} · period before: {before:number} rounds',
+      tip: defineTranslation(
+        '{day} · {rounds:plural} · {tables:plural} · {before:plural} on {beforeDay}',
+        {
+          plural: {
+            before: { one: '{?} round', other: '{?} rounds' },
+            rounds: { one: '{?} round', other: '{?} rounds' },
+            tables: { one: '{?} table', other: '{?} tables' }
+          }
+        }
+      ),
+      tipByMonth: defineTranslation(
+        '{month} · {rounds:plural} · {tables:plural} · {before:plural} a year earlier',
+        {
+          plural: {
+            before: { one: '{?} round', other: '{?} rounds' },
+            rounds: { one: '{?} round', other: '{?} rounds' },
+            tables: { one: '{?} table', other: '{?} tables' }
+          }
+        }
+      ),
       title: 'Rounds by day',
       titleByMonth: 'Rounds by month'
     },

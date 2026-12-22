@@ -167,6 +167,7 @@ const DaysChart: React.FC<{
   const translate = useTranslate()
   const now = columnsOf({ period, stats: reading.current })
   const before = columnsOf({ period, stats: reading.previous })
+  const span = reading.current.to - reading.current.from
   const top = Math.max(
     1,
     ...now.map(({ rounds }) => rounds),
@@ -207,20 +208,28 @@ const DaysChart: React.FC<{
       <div className='days' data-period={period}>
         {now.map((column, index) => {
           const ghost = before[index]?.rounds ?? 0
+          const counts = {
+            before: ghost,
+            rounds: column.rounds,
+            tables: column.tables
+          }
 
           return (
             <StatTip
               className='day'
               key={column.at}
-              tip={translate('admin.days.tip', {
-                before: ghost,
-                day:
-                  period === 'year'
-                    ? format.month(column.at + 15 * DAY_MS)
-                    : format.day(column.at),
-                rounds: column.rounds,
-                tables: column.tables
-              })}
+              tip={
+                period === 'year'
+                  ? translate('admin.days.tipByMonth', {
+                      ...counts,
+                      month: format.month(column.at + 15 * DAY_MS)
+                    })
+                  : translate('admin.days.tip', {
+                      ...counts,
+                      beforeDay: format.day(column.at - span),
+                      day: format.day(column.at)
+                    })
+              }
             >
               <span
                 className='ghost'
