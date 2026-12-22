@@ -59,6 +59,17 @@ a run failed on a page still saying _Loading…_ and passed on every later
 visit. `support/warm-app.ts`, the `globalSetup`, requests every `.ts`, `.tsx`
 and non-partial `.sass` under `apps/game/src` once the servers answer.
 
+**A spec reads the app's modules the way a page imports them.** Both projects
+load their pages from the one Vite process, and a console's scene is some 800
+modules asked for one at a time after `load`, inside the ten seconds a
+`choice-fits` test gives its first draw. A query of its own (`?direct`,
+`?inline`, `?raw`) is a module of its own to Vite, which the warm-up never
+compiled: `menu-opens` fetched the 303 stylesheets as `?direct` at once, five
+seconds of Sass during which a compiled module came back in up to 600ms
+instead of 3. The layout test beside it ran 11 to 15 seconds instead of 6 on
+every run, until one console said hello 9.7 seconds in and drew its tiles
+after the tenth.
+
 **One journey per way in**, which is how the room-first flow got covered
 without a fourth: the buzzer game presses the home page's **"Open a table"**
 and picks its game on the console, the simultaneous one follows the blind

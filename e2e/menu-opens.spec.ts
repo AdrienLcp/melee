@@ -172,27 +172,19 @@ const STYLESHEETS = globSync('src/**/*.{sass,css}', {
   .map((path) => path.split(sep).join('/'))
 
 test('[e2e] no rule keyed on the root reaches past it through :has()', async ({
-  page,
-  request
+  page
 }) => {
   await page.goto('/en')
-
-  // Compiled by the dev server exactly as a page would get it.
-  const sheets = await Promise.all(
-    STYLESHEETS.map(async (path) => {
-      const served = await request.get(`/${path}?direct`)
-
-      expect(served.ok(), path).toBe(true)
-
-      return { css: await served.text(), path }
-    })
-  )
 
   // Chromium answers a `:root:has(…) .descendant` rule by restyling the whole
   // document on every change anywhere in it: the menu's corner was written so
   // and every open of it restyled a console five times over. Sass writes a
   // list of them as `:is(:root:has(…), :root:has(…))`, so that is read too.
-  const offenders = await page.evaluate((stylesheets) => {
+  const { offenders, sheetCount } = await page.evaluate(async (paths) => {
+    // Imported as a page imports them: the modules the warm-up compiled.
+    // `?direct` is another module to the dev server, compiled on the spot.
+    await Promise.all(paths.map((path) => import(`/${path}`)))
+
     const ROOT_HAS = /^\s*(?:(?::is|:where)\(\s*)?(?::root|html):has\(/
 
     const afterRootHas = (selector: string): string | null => {
@@ -264,20 +256,25 @@ test('[e2e] no rule keyed on the root reaches past it through :has()', async ({
       }
     }
 
-    for (const { css, path } of stylesheets) {
-      const sheet = new CSSStyleSheet()
+    const sheets = [...document.styleSheets].map((sheet) => ({
+      path:
+        sheet.ownerNode instanceof HTMLElement
+          ? sheet.ownerNode.dataset.viteDevId
+          : undefined,
+      rules: sheet.cssRules
+    }))
 
-      sheet.replaceSync(css)
-      visit(path, sheet.cssRules)
+    for (const { path, rules } of sheets) {
+      visit(path ?? 'the front door', rules)
     }
 
-    for (const sheet of document.styleSheets) {
-      visit('the front door', sheet.cssRules)
+    return {
+      offenders: found,
+      sheetCount: sheets.filter(({ path }) => path !== undefined).length
     }
+  }, STYLESHEETS)
 
-    return found
-  }, sheets)
-
-  expect(sheets.length).toBeGreaterThan(100)
+  expect(STYLESHEETS.length).toBeGreaterThan(100)
+  expect(sheetCount).toBeGreaterThanOrEqual(STYLESHEETS.length)
   expect(offenders).toEqual([])
 })

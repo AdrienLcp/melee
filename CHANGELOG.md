@@ -758,6 +758,14 @@ one part.
 
 ### Internal
 
+- **A layout test no longer loses its ten seconds to the test beside it.**
+  `menu-opens` read every stylesheet as `?direct`, which the dev server
+  compiles apart from the module a page imports: 303 sheets of Sass at once,
+  five seconds during which the console of the `choice-fits` test on the
+  other worker waited up to 600ms a module, and once said hello 9.7 seconds
+  into the ten its tiles are given. It now imports the sheets in the page,
+  from the modules the warm-up compiled.
+
 - **The rollback drill no longer fails on a hold the writer had time to
   store.** It allowed a round's start to move by the time between the Worker
   stopping and the console's reconnect beginning, where a stored hold runs

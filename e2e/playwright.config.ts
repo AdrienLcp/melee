@@ -68,7 +68,8 @@ export default defineConfig({
     },
     {
       // Answers its socket in the page and never opens a room on the server,
-      // so its tests share nothing and take every worker the machine has.
+      // so its tests share nothing but the dev server their pages load from,
+      // and take every worker the machine has.
       name: 'layouts',
       testMatch: LAYOUT_SPECS,
       use: CHROMIUM
