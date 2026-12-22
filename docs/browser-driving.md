@@ -718,6 +718,12 @@ below). What made it work:
 - **Blocking the API**, block `^http://localhost:<port>/api/` only:
   `**/api/**` also matches `src/infrastructure/api/*.ts`, and the app never
   loads.
+- **`/admin` opens with no key and no ledger.** Write any text under
+  `melee:admin-key` in the init script and the console draws without asking
+  the server; route `/\/api\/admin\//` and answer `/stats` with a body built
+  from its `from` and `to` (the page reads two windows, the period and the
+  one before). `{}` for the other routes leaves their views unreachable and
+  keeps the key, which only a refusal drops.
 - **A board that does not fit runs sideways, not down.** The standings rank
   in CSS columns, and a column too short for its rows opens another past the
   box's side: the page grows wider while nothing is drawn under the fold.
