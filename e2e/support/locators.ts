@@ -29,8 +29,10 @@ export const hostConsole = (page: Page) => ({
    */
   buzzerMode: page.getByText(/^First to buzz/),
   /** What the QR code encodes. Following it is what scanning it does. */
-  // The console's skeleton draws a `.join-url` too, holding no link.
-  joinUrl: page.locator('.join-url').filter({ hasText: '/play/' }),
+  // The console's skeleton draws a `.join-url` too, holding no link, and the
+  // invitation kept beside the page for a wide screen's band holds the link
+  // again, undrawn at these sizes.
+  joinUrl: page.locator('#main .join-url').filter({ hasText: '/play/' }),
   /** The reveal's press that counts the next round in. */
   nextRound: page.getByRole('button', { exact: true, name: 'Next round' }),
   /**
