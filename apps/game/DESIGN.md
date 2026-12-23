@@ -655,7 +655,11 @@ Bac, whose low lines are panned to furthest. So the viewport is
 read again a little after each of its events (WebKit reads its pan as 0 inside
 the event, and every engine pans again once the page moves under the field),
 and a page the band cannot hold keeps its whole height, where the browser's own
-scroll keeps the field. A field's round is a size container
+scroll keeps the field. That scroll moves nothing stuck to the foot of the
+screen, which is where the keys are: the shell publishes what they hide there
+as `--keyboard-cover`, and the lobby's ready band — the one stuck piece
+holding a field, a guest's name — takes it as its `inset-block-end`, so it
+stands on the keys wherever the band is panned. A field's round is a size container
 and its form another, so what gives way is decided by the box the question
 leaves the form, never by the device: the hint and the count, then the press's
 height, then the press beside the field, then the label into the field. A

@@ -42,7 +42,9 @@ $-name-beside-press: 40rem
 
     align-self: stretch
     container-type: scroll-state
-    inset-block-end: 0
+    // Over a keyboard laid on the page, which the foot of the screen is
+    // under: the name's field is typed in from here.
+    inset-block-end: var(--keyboard-cover, 0rem)
     margin-inline: calc(var(--gutter-left) * -1) calc(var(--gutter-right) * -1)
     position: sticky
     // Over the own standings row, sticky in the same stacking context at 2,

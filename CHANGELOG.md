@@ -28,7 +28,8 @@ one part.
   about to be played.** A screen holding no name is seated on arrival as the
   table's next guest — _Invité 3_, _Guest 3_, _Convidado 3_, each screen
   writing it in its own language — where it met a form first. Its lobby
-  keeps a name field over the press, which works without it, and a name
+  keeps a name field over the press, which works without it and stands
+  above a keyboard laid over the page, and a name
   typed there renames the seat; the number is the table's and never dealt
   twice, a guest's name is never kept as the device's, and a guest whose
   screen leaves the lobby frees its seat at once. The console sits the same

@@ -34,7 +34,11 @@ const isPageHeld = (offsetTopPx: number): boolean =>
  * - `data-shown-height-below`, every step of `SHOWN_HEIGHT_STEPS_REM` the
  *   shown height is under, for the rules a keyboard opens which a media
  *   query, reading the layout viewport, misses where the keyboard is laid
- *   over the page.
+ *   over the page;
+ * - `--keyboard-cover`, what a keyboard laid over the page hides at the foot
+ *   of the layout viewport, for a piece held to the foot of a page that
+ *   scrolls: the browser scrolls a field into view, and one that is stuck
+ *   there does not move with the page.
  *
  * A page taller than the screen is scrolled to the field by the browser
  * itself, and never moved — nor shrunk: a page held to the band's height
@@ -46,7 +50,15 @@ export const usePublishShownViewport = (): void => {
   useEffect(() => {
     const root = document.documentElement
     const stopListening = onShownViewportChange(({ heightPx, offsetTopPx }) => {
+      const coveredPx = innerHeight - offsetTopPx - heightPx
+
       root.style.setProperty('--visual-viewport-height', `${heightPx}px`)
+
+      if (coveredPx > 0.5) {
+        root.style.setProperty('--keyboard-cover', `${coveredPx}px`)
+      } else {
+        root.style.removeProperty('--keyboard-cover')
+      }
       root.setAttribute(
         'data-shown-height-below',
         SHOWN_HEIGHT_STEPS_REM.filter(
@@ -68,6 +80,7 @@ export const usePublishShownViewport = (): void => {
       stopListening()
       root.style.removeProperty('--visual-viewport-height')
       root.style.removeProperty('--visual-viewport-pan')
+      root.style.removeProperty('--keyboard-cover')
       root.removeAttribute('data-shown-height-below')
     }
   }, [])

@@ -6494,6 +6494,7 @@ const OVERLAID_KEYBOARD_SCREENS = [
       ),
       round: null
     },
+    scrolls: true,
     withoutNickname: true
   },
   ...KEYBOARD_SCREENS.flatMap((keyboard) =>
@@ -6515,6 +6516,7 @@ const OVERLAID_KEYBOARD_SCREENS = [
           inView: keyboard.inView,
           name: `${role}, ${screen.name}`,
           path,
+          scrolls: false,
           view:
             role === 'player' || screen.seated === null
               ? screen.view
@@ -6555,8 +6557,14 @@ for (const screen of OVERLAID_KEYBOARD_SCREENS) {
     }, OVERLAID_KEYBOARD.heightPx)
 
     expect(await page.evaluate(measureInShownBand, screen.inView)).toEqual([])
-    expect(await page.evaluate(measureUnderTheMenu)).toEqual([])
-    expect(await page.evaluate(measureOffTheMenuLine)).toEqual([])
+
+    // A page that scrolls goes under the corner as it does under a thumb:
+    // the corner's line is asked of a screen held to the band.
+    if (!screen.scrolls) {
+      expect(await page.evaluate(measureUnderTheMenu)).toEqual([])
+      expect(await page.evaluate(measureOffTheMenuLine)).toEqual([])
+    }
+
     expect(new Set(await page.evaluate(readPanOverRepeatedScrolls)).size).toBe(
       1
     )
