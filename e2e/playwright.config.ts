@@ -114,7 +114,8 @@ export default defineConfig({
   ],
   reporter: 'list',
   testDir: '.',
-  timeout: 60_000,
+  // WebKit draws a journey's four pages several times slower on a CI runner.
+  timeout: browserName === 'webkit' ? 120_000 : 60_000,
   use: { baseURL: APP_URL, trace: 'retain-on-failure' },
   webServer: [
     {

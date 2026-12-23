@@ -81,6 +81,17 @@ export const hostConsole = (page: Page) => ({
     }
   },
   /**
+   * The reveal stays up until the host goes on. A blind test's lasts eight
+   * seconds, and a slow engine reads its screens one by one for longer.
+   */
+  holdReveals: async (): Promise<void> => {
+    await page.getByRole('tab', { name: 'Rules' }).click()
+    await page
+      .getByRole('radiogroup', { name: 'Time before the next round' })
+      .getByText('You decide')
+      .click()
+  },
+  /**
    * The blind test in the games tab's pick list, shown while the room has no
    * game. A press plans it and opens its page. Its name runs on into the
    * tagline.

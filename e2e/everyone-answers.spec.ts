@@ -49,6 +49,7 @@ test('[e2e] two players type over the same clip, and the reveal says what they s
   await host.openGamesTab.click()
   await host.openBlindTestRound.click()
   await host.typedMode.click()
+  await host.holdReveals()
 
   // The room's own screen, opened the way the console's link opens it: a tab
   // beside the console, which is what holds the host token it gets in with.
@@ -136,6 +137,7 @@ test('[e2e] two players stake differently on the same clip, and each answers in 
   await host.openGamesTab.click()
   await host.openBlindTestRound.click()
   await host.stakedMode.click()
+  await host.holdReveals()
 
   const roomCode = new URL(bigScreen.url()).pathname.split('/').at(-1)
   const wall = await consoleMachine.newPage()

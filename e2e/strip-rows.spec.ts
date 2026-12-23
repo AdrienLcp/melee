@@ -68,9 +68,12 @@ const STRIPS_EXPECTED = 34
  * Settled again after every viewport change, not once per page: a failing
  * run's trace shows the face re-requested around each resize, which re-sizes
  * the `vmin` labels, and a sweep taken before it settles reads the fallback.
+ *
+ * Settled, not all loaded: a metric fallback is a `local()` face, and WebKit
+ * rejects one whose system font the runner does not have.
  */
 const loadEveryFace = () =>
-  Promise.all([...document.fonts].map((face) => face.load()))
+  Promise.allSettled([...document.fonts].map((face) => face.load()))
     .then(() => document.fonts.ready)
     .then(() => {})
 

@@ -65,6 +65,11 @@
         // console's chrome: the figure is the one to give way below an outline.
         min-height: var(--space-xl)
 
+      // Safari spends a line more to keep a last one from standing alone, and
+      // beside a figure on a phone lying down the card has none to give.
+      &:has(.figure-picture) .prompt
+        text-wrap: wrap
+
     // Its candidates are a letter or a number: two by two even standing up,
     // so the height four rows would take goes to the figure.
     &:has(.figure-picture):not([data-long-choices]) :is(.answer-form.choices ul, .printed-choices)
@@ -107,6 +112,9 @@
 
     :is(.answer-form.choices, .printed-choices) .answer-tile
       font-size: clamp(var(--text-xs), calc(var(--choice-k) / sqrt(var(--choice-length, 20))), var(--choice-cap))
+      // Four rows at the tile's own floor under the longest question ran off a
+      // 320px screen in Firefox and Safari: the floor is a share of the box too.
+      min-height: max(var(--target), min(4.2em, 13cqh))
 
     // A blind test asks no question: its four candidates take the whole box,
     // as a quiz's take what the question leaves, but two abreast a tile is

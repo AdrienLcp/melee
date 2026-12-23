@@ -42,14 +42,14 @@ import './petit-bac-sheet.sass'
 /**
  * The list scrolls inside its card, and a keyboard coming up shrinks that box
  * under the line being typed: the line, its category with it, is brought back
- * into it each time.
+ * into it each time. On the focus too, which Safari leaves on a field half cut.
  */
 const keepFocusedLineInView = (list: HTMLOListElement | null) => {
   if (list === null) {
     return
   }
 
-  const observer = new ResizeObserver(() => {
+  const showFocusedLine = () => {
     const typed = document.activeElement
 
     if (typed instanceof HTMLElement && list.contains(typed)) {
@@ -57,11 +57,16 @@ const keepFocusedLineInView = (list: HTMLOListElement | null) => {
 
       line.scrollIntoView({ block: 'nearest' })
     }
-  })
+  }
+  const observer = new ResizeObserver(showFocusedLine)
 
   observer.observe(list)
+  list.addEventListener('focusin', showFocusedLine)
 
-  return () => observer.disconnect()
+  return () => {
+    observer.disconnect()
+    list.removeEventListener('focusin', showFocusedLine)
+  }
 }
 
 const focusLineAfter = (target: EventTarget) => {

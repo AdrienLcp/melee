@@ -489,6 +489,12 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Four screens that ran over in Safari and Firefox.** On a 320px
+  phone the fourth answer went off the screen under the longest question, and
+  a silhouette's question passed the edge of its card; in Safari the final
+  board of a full table scrolled on a track, a riddle's question took a line
+  more than its card held on a phone lying down, and a Petit Bac line focused
+  with the keyboard up stayed half cut.
 - `[Game]` **A visitor who has done nothing is still new the second time.**
   The home wrote an empty list of recent tables on every device it opened
   on, and that key is what marks a device that came before and one that ran
@@ -910,6 +916,9 @@ one part.
 
 ### Internal
 
+- **The end-to-end suite runs in Firefox and WebKit too.** CI plays every
+  journey and measures every layout in the three engines, seven shards each;
+  `MELEE_E2E_BROWSER` picks one for a run by hand.
 - `[Game]` **Staging no longer asks for the audience tracker.** The collector
   counts the published site alone and refused each staging page, which wrote
   the refusal in its console. `index.html` now loads the tracker on

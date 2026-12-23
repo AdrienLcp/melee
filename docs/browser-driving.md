@@ -696,7 +696,18 @@ container whose content is wider than its content box and still inside its
 padding reads wider there, Firefox counting the end padding after the
 content where Chromium does not: the home's _Rejoindre_ at twice the text
 size was reported cut with its word 42px from either edge. Compare the
-children's boxes with the container's own instead.
+children's boxes with the container's own instead: `contentsPast` in
+`choice-fits.spec.ts` does, WebKit counting that padding too.
+
+**`text-wrap: pretty` costs Safari a line.** It rewraps a whole paragraph to
+fill the last one, and a question of five lines took six; Chromium only moves
+a word or two and Firefox ignores it. In a box with no line to give, write
+`text-wrap: wrap`.
+
+**A hidden name with no positioned ancestor scrolls Safari's page.**
+`VisuallyHidden` is `position: absolute`, laid from the page when nothing
+above it is positioned, and WebKit counts it in the page's height although it
+is clipped to nothing. The piece that holds one takes `position: relative`.
 
 **Open the same room in each engine, not a room each**: the question drawn
 changes the height of everything under it. The host token opens one console

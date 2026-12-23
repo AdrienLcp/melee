@@ -542,11 +542,17 @@ const measure = (): Overflow => {
       0
     ),
     spills: pieces
-      .filter(
-        (piece) =>
-          piece.scrollHeight > piece.clientHeight + slackFor(piece) ||
-          piece.scrollWidth > piece.clientWidth + slackFor(piece)
-      )
+      .filter((piece) => {
+        const slack = slackFor(piece)
+        const { down, right } = window.contentsPast(piece)
+
+        // Half a pixel over: `scrollHeight` is rounded and this is not.
+        return (
+          (piece.scrollHeight > piece.clientHeight + slack &&
+            down > slack + 0.5) ||
+          (piece.scrollWidth > piece.clientWidth + slack && right > slack + 0.5)
+        )
+      })
       .map((piece) => piece.textContent?.slice(0, 24) ?? ''),
     strays: pieces
       .filter((piece) => {
@@ -563,11 +569,48 @@ const measure = (): Overflow => {
   }
 }
 
-test.beforeEach(async ({ context }) => {
+declare global {
+  interface Window {
+    /** How far a box's contents, drawn, pass its inner edges, in CSS pixels. */
+    contentsPast: (box: Element) => { down: number; right: number }
+  }
+}
+
+test.beforeEach(async ({ browserName, context }) => {
   await context.addInitScript(() => {
     localStorage.setItem('melee:volume', '0')
     localStorage.setItem('melee:nickname', 'Wolfgangamadeusmozar')
+
+    // Read beside `scrollHeight`, never without it: Firefox and WebKit count a
+    // box's end padding after contents that only reach into it, and report a
+    // card whose words are all inside.
+    window.contentsPast = (box) => {
+      const range = document.createRange()
+      const edge = box.getBoundingClientRect()
+      const { borderBottomWidth, borderRightWidth } = getComputedStyle(box)
+
+      range.selectNodeContents(box)
+
+      const contents = range.getBoundingClientRect()
+
+      return {
+        down:
+          contents.bottom - edge.bottom + Number.parseFloat(borderBottomWidth),
+        right: contents.right - edge.right + Number.parseFloat(borderRightWidth)
+      }
+    }
   })
+
+  // Chromium and Firefox run headless without scrollbars, as a phone draws
+  // them; WebKit lays the page's own out, 8px off every scroller.
+  if (browserName === 'webkit') {
+    await context.addInitScript(() => {
+      const sheet = new CSSStyleSheet()
+
+      sheet.replaceSync('::-webkit-scrollbar { display: none }')
+      document.adoptedStyleSheets = [sheet]
+    })
+  }
 })
 
 for (const seat of SEATS) {
@@ -2014,6 +2057,8 @@ const measurePage = (): { page: number; spills: string[] } => {
   return {
     page: root.scrollWidth - innerWidth,
     spills: pieces
+      // A closed fold's rows keep the layout they were last drawn with.
+      .filter((piece) => piece.checkVisibility())
       .filter((piece) => {
         const box = piece.getBoundingClientRect()
 
@@ -5089,6 +5134,7 @@ const measureAnswering = ({
         style.backgroundImage !== 'none' ||
         style.backgroundColor !== 'rgba(0, 0, 0, 0)'
       const slack = Math.max(4, 0.25 * Number.parseFloat(style.fontSize))
+      const { down, right } = window.contentsPast(element)
 
       // The lit light's hit area is a `::before` over the half of each gap
       // around it: it reaches past the cell by design and paints nothing.
@@ -5098,8 +5144,9 @@ const measureAnswering = ({
         !isScrolling(element) &&
         element.getBoundingClientRect().height < innerHeight &&
         (element.textContent ?? '').trim() !== '' &&
-        (element.scrollHeight > element.clientHeight + slack ||
-          element.scrollWidth > element.clientWidth + slack)
+        ((element.scrollHeight > element.clientHeight + slack &&
+          down > slack) ||
+          (element.scrollWidth > element.clientWidth + slack && right > slack))
       )
     })
     .map(
