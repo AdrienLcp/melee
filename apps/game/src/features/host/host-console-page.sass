@@ -77,6 +77,15 @@
     &:has(> .stage > .countdown) > header .leaves-in-place > *
       --piece-height-closed: auto
 
+    // The lobby's game name is the one piece that leaves as a countdown
+    // lands, and the lobby fading off already shows it leaving where it
+    // stood. The live one, kept in the line, was drawn again at the header's
+    // new start, and its own line hangs lower than the round's number:
+    // closing it slid the token 1.27px.
+    &:has(> .stage > .countdown) > header .leaves-in-place[data-leaving] > .stage-game
+      position: absolute
+      visibility: hidden
+
     .stage
       display: flex
       flex: 1

@@ -9,8 +9,10 @@ import { hostConsole } from './support/locators'
  * back the height the reveal's footer had left it, dropped the token 13px in
  * its first 350ms after *Next round*; the round's index and the way in opening
  * in the header the lobby left empty dropped the first countdown 9px on a
- * console and 13 to 15px on a wall and the console beside it. A claim about
- * the painted frames, which no socket test can make.
+ * console and 13 to 15px on a wall and the console beside it; the lobby's game
+ * name closing in that header, its line hanging lower than the index's, took
+ * 1.27px off a desk console's. A claim about the painted frames, which no
+ * socket test can make.
  */
 
 /** A sub-pixel step is the layout rounding, not a move anyone sees. */
