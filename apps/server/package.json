@@ -28,7 +28,7 @@
     "@melee/core": "workspace:*",
     "@melee/protocol": "workspace:*",
     "d3-geo": "^3.1.2",
-    "hono": "^4.13.23",
+    "hono": "^4.13.26",
     "nanoid": "^6.0.2",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2",
