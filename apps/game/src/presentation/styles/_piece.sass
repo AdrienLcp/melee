@@ -2,12 +2,14 @@
 
 /// Plain felt under what is printed straight on it: the doodles step aside
 /// for a standing or a count the room reads from across it, and no contour
-/// says so, because the felt is still the surface. A ring of the felt bleeds
-/// past the box so the first and last letters do not sit on a drawing either.
+/// says so, because the felt is still the surface. The felt bleeds past both
+/// sides of the box, so the first and last letters do not sit on a drawing
+/// either, and never past its top: a heading held close above is painted
+/// first, and lost the foot of its letters under it in Firefox and Safari.
 /// On paper `--field` is the paper, and nothing shows.
 @mixin quiet-felt
   background: var(--field)
-  box-shadow: 0 0 0 var(--space-xs) var(--field)
+  box-shadow: calc(var(--space-xs) * -1) 0 var(--field), var(--space-xs) 0 var(--field)
 
 /// A piece cut out of the table's card: a flat printed face, square corners,
 /// a contour in the ink of whatever it is laid on, and a hard shadow of that

@@ -487,6 +487,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The reveal's _Cette manche_ is whole in Firefox and Safari.** The
+  plain felt laid under the round's podium also covered eight pixels above it,
+  where the title stands, and cut the foot of its letters. It now reaches past
+  the podium's sides alone, as it does under the standings and the answers
+  nobody was paid for.
 - `[Game]` **The home's first screen, pressed early and read large.** A host
   who had already run a table and pressed _Ouvrir une table_ before the app
   had loaded was sent to _Première partie_: the served page now holds both
