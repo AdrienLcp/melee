@@ -15,16 +15,19 @@ const USAGE = `pnpm ci:watch — the CI run of a pushed commit: each job once as
 then the failing steps' log when one is red. Run it after a push, or to read
 why a run failed. Reads GitHub only; changes nothing.
 
-Usage: pnpm ci:watch [<sha>] [--workflow <file>] [--no-wait]
+Usage: pnpm ci:watch [<sha>] [--workflow <file>] [--branch <name>] [--no-wait | --fail-fast]
 
   <sha>              commit whose run to read, full or short (default: HEAD)
   --workflow <file>  the workflow file to read (default: ci.yaml)
+  --branch <name>    the run of that branch: a landed commit has one on land/*
+                     and one on main (default: the newest)
   --no-wait          print where the run stands and stop
+  --fail-fast        stop at the first red job, while the others still run
   -h, --help         this help
 
 Needs gh logged in (gh auth status).
-Exits 0 on a green run, 1 on a red one or when no run is found, 2 on a bad
-option, 3 when --no-wait finds it still running.
+Exits 0 on a green run, 1 on a red one (even still running) or when no run is
+found, 2 on a bad option, 3 when --no-wait finds it still running.
 docs/operations/troubleshooting.md says what to do with a failure.`
 
 type Job = { conclusion: string; name: string; status: string }
@@ -38,6 +41,8 @@ const readOptions = () => {
     return parseArgs({
       allowPositionals: true,
       options: {
+        branch: { type: 'string' },
+        'fail-fast': { type: 'boolean' },
         help: { short: 'h', type: 'boolean' },
         'no-wait': { type: 'boolean' },
         workflow: { default: 'ci.yaml', type: 'string' }
@@ -87,10 +92,15 @@ if (!/^[\w.-]+\.ya?ml$/.test(workflow)) {
   )
   process.exit(2)
 }
+const branch = values.branch
+if (branch !== undefined && !/^[\w./-]+$/.test(branch)) {
+  process.stderr.write(`${SCOPE}: --branch takes a branch name\n${USAGE}\n`)
+  process.exit(2)
+}
 
 const findRun = async (sha: string, attemptsLeft: number): Promise<string> => {
   const { stdout } = readCommand(
-    `gh run list -R ${REPOSITORY} --workflow ${workflow} --commit ${sha} --json databaseId -q ".[0].databaseId"`
+    `gh run list -R ${REPOSITORY} --workflow ${workflow} --commit ${sha}${branch === undefined ? '' : ` --branch ${branch}`} --json databaseId -q ".[0].databaseId"`
   )
   if (stdout || attemptsLeft <= 1) return stdout
   await wait(RUN_LOOKUP_INTERVAL_MS)
@@ -123,6 +133,9 @@ const runId =
     `no ${workflow} run for ${sha.slice(0, 7)}: is it pushed, and gh logged in?`
   )
 
+const isRed = ({ conclusion, status }: Job) =>
+  status === 'completed' && conclusion !== 'success' && conclusion !== 'skipped'
+
 const reported = new Set<string>()
 const reportEndedJobs = (run: Run) => {
   for (const job of run.jobs) {
@@ -130,7 +143,7 @@ const reportEndedJobs = (run: Run) => {
     reported.add(job.name)
     printStep(
       SCOPE,
-      `${job.conclusion === 'success' || job.conclusion === 'skipped' ? 'ok  ' : 'FAIL'} ${job.name} (${job.conclusion})`
+      `${isRed(job) ? 'FAIL' : 'ok  '} ${job.name} (${job.conclusion})`
     )
   }
 }
@@ -140,6 +153,7 @@ const follow = async (): Promise<Run> => {
     readRun(runId) ?? exitWithError(SCOPE, `could not read run ${runId}`)
   reportEndedJobs(run)
   if (run.status === 'completed' || values['no-wait']) return run
+  if (values['fail-fast'] && run.jobs.some(isRed)) return run
   await wait(POLL_INTERVAL_MS)
 
   return follow()
@@ -151,6 +165,9 @@ const run = await follow()
 if (run.status !== 'completed') {
   const running = run.jobs.filter((job) => job.status !== 'completed').length
   printStep(SCOPE, `still running (${running} jobs left): ${run.url}`)
+  if (run.jobs.some(isRed)) {
+    exitWithError(SCOPE, `already red: its log is pnpm ci:watch ${sha}`)
+  }
   process.exit(3)
 }
 if (run.conclusion === 'success') {

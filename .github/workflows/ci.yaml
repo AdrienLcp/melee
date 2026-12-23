@@ -2,7 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # `land/*` is where `pnpm worktree land` tries a change before `main` has it
+    # (.claude/rules/worktrees.md, _Landing on `main`_).
+    branches: [main, 'land/**']
   pull_request:
   workflow_dispatch:
 
@@ -15,14 +17,51 @@ concurrency:
   # Each push runs in a group of its own: GitHub cancels a run left waiting
   # behind another of its group, and mails every cancelled run. The event is
   # part of the key, or a deploy dispatched on the commit just pushed queues
-  # behind that push's whole run before starting its own.
-  group: ci-${{ github.event_name == 'pull_request' && github.ref || format('{0}-{1}', github.event_name, github.sha) }}
+  # behind that push's whole run before starting its own; the ref is too, for a
+  # commit pushed to `main` after its `land/*` run.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || format('{0}-{1}-{2}', github.event_name, github.ref, github.sha) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # A commit reaches `main` with its `land/*` run green: `main` deploys it
+  # without playing the suite a second time. Markdown pushed on top of a green
+  # commit counts as that commit, since the hook's lint and spell are all a
+  # document can break.
+  already-green:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      checks: read
+      contents: read
+    outputs:
+      validated: ${{ steps.look.outputs.validated }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 20
+
+      - name: Look for a green run of this code
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          validated=false
+          for sha in $(git rev-list --first-parent -n 15 HEAD); do
+            git diff --quiet "$sha" HEAD -- . ':(exclude)*.md' || break
+            green=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${sha}/check-runs?check_name=validate&filter=all" -q '[.check_runs[] | select(.conclusion == "success")] | length')
+            if [ "$green" -gt 0 ]; then
+              validated=true
+              echo "Already green as ${sha}" >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+          done
+          echo "validated=$validated" >> "$GITHUB_OUTPUT"
+
   # The checks no browser runs. Every job below starts at once: the run lasts
   # as long as the slowest of them, which is one e2e shard.
   checks:
+    needs: already-green
+    if: needs.already-green.outputs.validated != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -78,6 +117,8 @@ jobs:
   # (`CHROMIUM_ONLY_SPECS`).
   e2e:
     name: e2e (${{ matrix.browser }}, ${{ matrix.suite.specs }} ${{ matrix.suite.shard }})
+    needs: already-green
+    if: needs.already-green.outputs.validated != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -128,6 +169,8 @@ jobs:
   # A job of its own: Lantern reads the trace's CPU times, so a heavy step
   # running beside it on the same runner would move the scores.
   lighthouse:
+    needs: already-green
+    if: needs.already-green.outputs.validated != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -155,6 +198,8 @@ jobs:
   # (docs/operations/deploying.md, _Roll back_).
   rollback-drill:
     name: rollback-drill (${{ matrix.pair }})
+    needs: already-green
+    if: needs.already-green.outputs.validated != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -175,15 +220,20 @@ jobs:
 
   # One check standing for all of them, under the name
   # `deploy-production.yaml` looks a commit up by: a failed job above leaves
-  # it skipped, never green.
+  # it skipped, never green. Jobs skipped because the code is already green
+  # are the one exception, and the secret scan runs even then.
   validate:
-    needs: [checks, e2e, lighthouse, gitleaks, rollback-drill]
+    needs: [already-green, checks, e2e, lighthouse, gitleaks, rollback-drill]
+    if: >-
+      !cancelled() && needs.gitleaks.result == 'success' &&
+      (needs.already-green.outputs.validated == 'true' ||
+      !(contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')))
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - run: echo 'Checks, every end-to-end shard, Lighthouse and the rollback drill passed.'
+      - run: echo 'Checks, every end-to-end shard, Lighthouse and the rollback drill passed, here or on the green run already-green names.'
 
-  # Every green push lands on staging, a Worker and a set of rooms of its own
+  # Every green commit of `main` lands on staging, a Worker and a set of rooms of its own
   # at staging.melee.adrienlcp.com, so a fix is tried on a phone before a
   # table sees it. Production is `deploy-production.yaml`, run by hand.
   #
@@ -191,8 +241,13 @@ jobs:
   # own secret first, and the environment admits `main` alone
   # (docs/operations/secrets.md).
   deploy-staging:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # `!cancelled()`: without it GitHub skips this job whenever one behind
+    # `validate` was skipped.
+    if: "!cancelled() && needs.validate.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'"
     needs: validate
+    permissions:
+      checks: read
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -207,24 +262,35 @@ jobs:
         run: pnpm build
 
       # Deploys are not queued in a concurrency group: GitHub cancels, and mails,
-      # a run left waiting there. An older commit skips its deploy instead.
-      - name: Check this commit is still the head of main
-        id: head
+      # a run left waiting there. A commit leaves staging to a newer one once
+      # that one is green, never before: a red or running `main` holds nobody.
+      - name: Check no newer commit of main is green
+        id: newest
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          head=$(git ls-remote origin refs/heads/main | cut -f1)
-          echo "is-head=$([ "$head" = "$GITHUB_SHA" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          deploys=true
+          for sha in $(gh api "repos/${GITHUB_REPOSITORY}/compare/${GITHUB_SHA}...main" -q '.commits[].sha'); do
+            green=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${sha}/check-runs?check_name=validate&filter=all" -q '[.check_runs[] | select(.conclusion == "success")] | length')
+            if [ "$green" -gt 0 ]; then
+              deploys=false
+              echo "Left to ${sha}, newer and green" >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+          done
+          echo "deploys=$deploys" >> "$GITHUB_OUTPUT"
 
       # Before the Worker, so the code that writes a new column never meets a
       # database without it. A migration is additive for the same reason.
       - name: Migrate the observability database
-        if: steps.head.outputs.is-head == 'true'
+        if: steps.newest.outputs.deploys == 'true'
         run: pnpm --filter @melee/server exec wrangler d1 migrations apply OBSERVABILITY --remote --env staging
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
       - name: Deploy
-        if: steps.head.outputs.is-head == 'true'
+        if: steps.newest.outputs.deploys == 'true'
         run: pnpm --filter @melee/server exec wrangler deploy --env staging --var "GIT_COMMIT:${GITHUB_SHA}" --var "GIT_COMMIT_EPOCH:$(git log -1 --format=%ct)"
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -233,7 +299,7 @@ jobs:
       # A green deploy that serves a broken shell, wrong cache headers or no
       # rooms turns the run red here, before anybody opens it on a phone.
       - name: Probe the deployed Worker
-        if: steps.head.outputs.is-head == 'true'
+        if: steps.newest.outputs.deploys == 'true'
         run: node scripts/operations/probe.ts https://staging.melee.adrienlcp.com "$GITHUB_SHA"
 
   # Workflows break at run time: a typo in an expression or a context passes

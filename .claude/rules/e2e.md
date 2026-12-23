@@ -28,8 +28,8 @@ bug shows only in the bundle.
 
 Before a push a session runs the specs its change can move — `pnpm test:e2e
 <spec>`, or `--grep '<title>'` — and none when nothing shows on a screen. The
-whole suite runs in CI only, all of it gating staging, and the session reads
-that run after the push. **Layouts run in Chromium, Firefox and WebKit; what
+whole suite runs in CI only, on `land/<branch>` before the change reaches
+`main` (`worktrees.md`, _Landing on `main`_). **Layouts run in Chromium, Firefox and WebKit; what
 the app does runs in Chromium alone** (`CHROMIUM_ONLY_SPECS` in
 `playwright.config.ts`): a new spec joins that list unless an engine can
 change its answer. `full-game` stays in all three, one whole room in each.

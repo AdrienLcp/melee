@@ -970,6 +970,13 @@ one part.
 
 ### Internal
 
+- **A change meets the three browsers before `main` does.**
+  `pnpm worktree land` plays the whole CI on `land/<branch>`, puts the commit
+  on `main` once green and waits for staging; landings from one machine take
+  turns. `main` no longer plays again a commit already green, Markdown on top
+  of one included, and staging takes the newest green commit instead of the
+  head alone, so neither a red `main` nor a push that follows holds it back.
+  `land --now` is the hotfix's way past the suite.
 - **Every dependency at its latest, Hono 5 included.** TypeScript 7.1,
   Vite+ 1.11, plugin-react 6.4 with `oxc-transform-react` 0.164, Playwright
   1.66, Lighthouse CI 0.18, Wrangler 4.177 and pnpm 12.30, with the Worker's

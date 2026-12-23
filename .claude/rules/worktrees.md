@@ -48,20 +48,41 @@ The branch stays local: the work lands on `main` itself, with no pull
 request.
 
 1. The targeted tests of what changed — never `pnpm validate` or e2e locally (`CLAUDE.md`, _Commands_).
-2. `pnpm worktree land`: fetch, rebase on `origin/main`, `git push origin
-   HEAD:main`, rebasing again when `main` moved under the push. It stops on
-   a rebase conflict: a conflict in `CHANGELOG.md` keeps both entries, the
-   newest first; `git rebase --continue`, then land again.
-3. `pnpm ci:watch` reads the commit's CI run — each job as it ends, then the
-   failing log up to its error. It lasts as long as the slowest e2e shard:
-   run it in the background. `--no-wait` says where it stands now.
+2. `pnpm worktree land`, **in the background**: it lasts as long as a CI run,
+   the slowest e2e shard. It rebases on `origin/main`, pushes to
+   `land/<branch>`, waits for that run in the three engines, and only then
+   puts the commit on `main` and waits for staging. It ends on
+   _green_ — the work is done — or stops at the first red job with `main`
+   untouched.
+3. On a red run, `pnpm ci:watch <sha>` prints the failing log. Fix, commit,
+   `land` again; for a network hiccup, `gh run rerun <id> --failed`, then
+   `land` again, which picks the same run up.
+4. On a rebase conflict it stops: a conflict in `CHANGELOG.md` keeps both
+   entries, the newest first; `git rebase --continue`, then land again.
+
+**Landings of this machine take turns**: a run fills GitHub's twenty runners,
+so two at once both last twice as long and the second plays again on a `main`
+the first moved. _waiting for the landing of …_ is that queue, not a hang: a
+turn is given back on the push to `main` or at the first red job. The lock is
+`.git/melee-land.lock`, and one whose process is gone is taken over. When
+`main` moves during a run all the same, `land` rebases and plays it again
+unless only Markdown moved.
+
+**Two pushes skip the suite**: Markdown alone, which `land` sees by itself
+and sends straight to `main`, and `land --now`, `/speed`'s hotfix. Whoever
+uses `--now` reads the run and fixes or reverts a red one at once: every
+landing after it is rebased on that commit and fails with it.
+
+`main` does not play again what is already green (`already-green` in
+`ci.yaml`), and staging takes the newest green commit, whatever was pushed
+after it.
 
 **The pre-push hook** (`.githooks/pre-push`) runs `lint:ci`, `spell` and
 `typecheck` over every file on disk, untracked ones included: a scratch file
 left in the worktree stops the push like a committed one. It runs no test —
 four minutes on a busy machine was too long for a hotfix — so the tests before
-`main` are step 2's, and `/speed` skips them. Never `--no-verify`. CI reads a
-commit once it has landed, and only the deploys refuse a red one —
+`main` are step 2's, and `/speed` skips them. Never `--no-verify`. GitHub
+itself refuses no direct push to `main`; the deploys refuse a red commit —
 `deploy-staging` needs `validate`, `deploy-production.yaml` checks its run.
 
 **A file rewritten from Python on Windows** (`open(path, 'w')`) comes back

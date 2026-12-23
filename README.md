@@ -91,7 +91,7 @@ removed.
 ## CI
 
 [`.github/workflows/ci.yaml`](.github/workflows/ci.yaml) lints, builds and tests
-on every push to `main` and every pull request.
+every change on a `land/*` branch before `main` takes it, and every pull request.
 
 ## Deploying
 

@@ -1,5 +1,13 @@
-import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs'
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync
+} from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
+import { setTimeout as wait } from 'node:timers/promises'
 import { parseArgs } from 'node:util'
 
 import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
@@ -9,21 +17,26 @@ import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
  * `.claude/rules/worktrees.md` lays it out: cut, land on `main`, clean up.
  *
  *   pnpm worktree new <branch>     cut C:/git/wt-<branch> from origin/main, install, copy the ignored inputs
- *   pnpm worktree land             from inside a worktree: rebase on origin/main, push HEAD:main
+ *   pnpm worktree land             from inside a worktree: rebase on origin/main, play CI on land/<branch>, push to main once green
  *   pnpm worktree clean <branch>   from the main checkout: remove a landed worktree and its branch
  *   pnpm worktree sync             fast-forward the main checkout to origin/main
+ *
+ * `land` lasts as long as a CI run, so run it in the background. Landings of
+ * this machine take turns. Markdown alone goes straight to main, and so does
+ * --now, the hotfix's way past the suite.
  *
  * Every command takes --dry-run (prints what it would do, does nothing).
  * `clean` refuses a worktree with uncommitted changes, commits not on
  * origin/main, or a process still running from it; --stop-servers kills
  * those processes by their tree first.
  *
- * Needs git, and pnpm for `new`. Exits 0 when done, 1 when a step fails or
+ * Needs git, pnpm for `new`, gh logged in for `land`. Exits 0 when done, 1 when a step fails or
  * the state is refused, 2 on a bad command or option.
  */
 
 const SCOPE = 'worktree'
 const LAND_ATTEMPTS = 3
+const TURN_POLL_MS = 10_000
 
 /** Git-ignored files a dev stack or a session needs, copied from the main checkout. */
 const IGNORED_INPUTS = [
@@ -32,13 +45,15 @@ const IGNORED_INPUTS = [
   '.claude/settings.local.json'
 ]
 
-const USAGE = `Usage: pnpm worktree <new <branch> | land | clean <branch> | sync> [--dry-run] [--stop-servers]
+const USAGE = `Usage: pnpm worktree <new <branch> | land | clean <branch> | sync> [--dry-run] [--now] [--stop-servers]
 
   new <branch>    cut C:/git/wt-<branch> from origin/main, pnpm install, copy the ignored inputs
-  land            rebase the current worktree on origin/main and push HEAD:main
+  land            rebase the current worktree on origin/main, play CI on land/<branch>,
+                  push to main once green, wait for staging (Markdown alone: straight to main)
   clean <branch>  remove a landed worktree, prune, delete its branch (run from the main checkout)
   sync            fast-forward the main checkout to origin/main
   --dry-run       print what it would do, do nothing
+  --now           with land: straight to main, the suite read after (a hotfix)
   --stop-servers  with clean: kill the processes running from the worktree first
   -h, --help      this help`
 
@@ -52,6 +67,7 @@ const readOptions = () => {
       options: {
         'dry-run': { type: 'boolean' },
         help: { short: 'h', type: 'boolean' },
+        now: { type: 'boolean' },
         'stop-servers': { type: 'boolean' }
       }
     })
@@ -132,47 +148,160 @@ const cut = (branch: string) => {
   printStep(SCOPE, `${isDryRun ? 'dry run: would be ready' : 'ready'}: ${path}`)
 }
 
-const land = () => {
+const isRunning = (pid: number) => {
+  try {
+    process.kill(pid, 0)
+
+    return true
+  } catch {
+    return false
+  }
+}
+
+const lockHolder = (path: string) => {
+  try {
+    return readFileSync(path, 'utf8')
+  } catch {
+    return ''
+  }
+}
+
+/**
+ * One landing at a time on this machine: a run fills GitHub's twenty runners,
+ * so two side by side both take twice as long, and the second to end plays
+ * again on a `main` the first moved. Returns what gives the turn back.
+ */
+const takeTurn = async (branch: string) => {
+  // shortcut: whoever looks first takes a freed turn, not the longest waiting; a queue the day one starves
+  const path = join(mainCheckout(), '.git', 'melee-land.lock')
+  let waitedFor = ''
+  while (true) {
+    try {
+      writeFileSync(path, `${process.pid} ${branch}`, { flag: 'wx' })
+      break
+    } catch {
+      const holder = lockHolder(path)
+      if (holder && !isRunning(Number.parseInt(holder, 10))) {
+        rmSync(path, { force: true })
+        continue
+      }
+      if (holder !== waitedFor) {
+        printStep(SCOPE, `waiting for the landing of ${holder} (pid, branch)`)
+        waitedFor = holder
+      }
+      await wait(TURN_POLL_MS)
+    }
+  }
+  const release = () => {
+    if (lockHolder(path) === `${process.pid} ${branch}`) rmSync(path)
+  }
+  process.on('exit', release)
+
+  return release
+}
+
+/** The same code, Markdown aside: what is green for one is green for the other. */
+const isSameCode = (from: string, to: string, cwd: string) =>
+  readCommand(`git diff --quiet ${from} ${to} -- . ":(exclude)*.md"`, { cwd })
+    .ok
+
+const land = async () => {
   const here = read('git rev-parse --show-toplevel')
   if (samePath(here, mainCheckout())) {
     exitWithError(SCOPE, 'this is the main checkout: land from a worktree')
   }
-  if (read('git status --porcelain')) {
+  if (read('git status --porcelain', here)) {
     exitWithError(SCOPE, 'uncommitted changes: commit them first')
   }
+  const branch = checkBranchName(read('git branch --show-current', here))
+  const trial = `land/${branch}`
 
-  const attempt = (left: number): void => {
+  if (isDryRun) {
     step('git fetch --quiet origin', here)
-    if (!isDryRun && read('git rev-list --count origin/main..HEAD') === '0') {
+    step('git rebase origin/main', here)
+    const goesStraight =
+      values.now === true || isSameCode('origin/main', 'HEAD', here)
+    if (!goesStraight) {
+      step(`git push origin +HEAD:refs/heads/${trial}`, here)
+      printStep(SCOPE, `would wait for the CI run of ${trial} to be green`)
+    }
+    step('git push origin HEAD:main', here)
+    printStep(SCOPE, 'dry run: nothing pushed')
+
+    return
+  }
+
+  const rebase = () => {
+    step('git fetch --quiet origin', here)
+    if (read('git rev-list --count origin/main..HEAD', here) === '0') {
       exitWithError(SCOPE, 'nothing to land: origin/main has every commit')
     }
-    if (!isDryRun && !runCommand('git rebase origin/main', { cwd: here })) {
+    if (!runCommand('git rebase origin/main', { cwd: here })) {
       exitWithError(
         SCOPE,
         'the rebase stopped on a conflict: resolve it (CHANGELOG.md keeps both entries, newest first), `git rebase --continue`, then land again'
       )
     }
-    if (isDryRun) {
-      printStep(SCOPE, 'would run: git rebase origin/main')
-      printStep(SCOPE, 'would run: git push origin HEAD:main')
+  }
 
-      return
+  rebase()
+  const goesStraight =
+    values.now === true || isSameCode('origin/main', 'HEAD', here)
+  const giveTurnBack = goesStraight ? () => {} : await takeTurn(branch)
+
+  let green = ''
+  let refusals = 0
+  while (true) {
+    rebase()
+    const sha = read('git rev-parse HEAD', here)
+    if (!goesStraight && !(green && isSameCode(green, sha, here))) {
+      step(`git push origin +HEAD:refs/heads/${trial}`, here)
+      if (
+        !runCommand(
+          `node scripts/operations/ci-watch.ts ${sha} --branch ${trial} --fail-fast`,
+          { cwd: here }
+        )
+      ) {
+        exitWithError(
+          SCOPE,
+          `${trial} is not green, main is untouched. Fix, commit, land again; for a hiccup, gh run rerun <id> --failed, then land again`
+        )
+      }
+      green = sha
+      // main may have moved during the run: only what was tried goes on it
+      continue
     }
-    if (runCommand('git push origin HEAD:main', { cwd: here })) return
-    if (left <= 1)
+
+    const hasTrial = read(`git ls-remote origin refs/heads/${trial}`, here)
+    if (
+      runCommand(
+        `git push --atomic origin HEAD:main${hasTrial ? ` :refs/heads/${trial}` : ''}`,
+        { cwd: here }
+      )
+    )
+      break
+    refusals += 1
+    if (refusals >= LAND_ATTEMPTS)
       exitWithError(SCOPE, 'the push was refused again: read the message above')
     printStep(SCOPE, 'push refused, main may have moved: rebasing again')
-    attempt(left - 1)
   }
-  attempt(LAND_ATTEMPTS)
+  giveTurnBack()
 
-  const sha = read('git rev-parse --short HEAD')
-  printStep(
-    SCOPE,
-    isDryRun
-      ? 'dry run: nothing pushed'
-      : `landed ${sha} on main; CI: pnpm ci:watch ${sha}`
-  )
+  const sha = read('git rev-parse --short HEAD', here)
+  if (goesStraight) {
+    printStep(SCOPE, `landed ${sha} on main; CI: pnpm ci:watch ${sha}`)
+
+    return
+  }
+  printStep(SCOPE, `landed ${sha} on main; waiting for staging`)
+  if (
+    !runCommand(
+      `node scripts/operations/ci-watch.ts ${sha} --branch main --fail-fast`,
+      { cwd: here }
+    )
+  ) {
+    exitWithError(SCOPE, `${sha} is on main, but its run there is red`)
+  }
 }
 
 /** Processes started from inside `path`, found by their command line: never by image name. */
@@ -285,7 +414,7 @@ switch (command) {
     cut(checkBranchName(argument))
     break
   case 'land':
-    land()
+    await land()
     break
   case 'clean':
     clean(checkBranchName(argument))

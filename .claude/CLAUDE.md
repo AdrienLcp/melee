@@ -100,7 +100,7 @@ built back to back and emit a byte-identical payload. See
 
 **A session that edits anything starts in a worktree of its own** and lands
 on `main` from it (`worktrees`): `pnpm worktree new | land | clean`. `pnpm dev` runs the Worker under `wrangler dev` (3100) and the app (5273) in
-parallel, every push to `main` deploys **staging** once CI is green, production
+parallel, every landing on `main` deploys **staging**, production
 only when Adrien asks (`docs/operations/`, `pnpm ship`), `pnpm test`
 covers protocol, core and server, `pnpm test:core:watch` is the red-green loop,
 and `pnpm test:e2e` runs three Playwright journeys on ports of their own.
@@ -108,11 +108,13 @@ and `pnpm test:e2e` runs three Playwright journeys on ports of their own.
 e2e**, not even the specs a change touches — several sessions run side by
 side, and their validates together starve the machine until none passes.
 Run the targeted tests of what changed (`vitest run <file>`, `tsc` on the
-package), push (the pre-push hook runs lint, spell and typecheck), then read
-the CI run (`pnpm ci:watch`): it runs `validate` and the whole e2e suite
-(`.github/workflows/ci.yaml`, in Chromium, Firefox and WebKit), and the work is done once it is green — a red job is fixed before anything else. **Markdown
-alone is pushed as it is**: lint and spell are all a document can break, and
-the hook runs both. Ports are offset from 3000/5173 so this repo runs beside the
+package), then `pnpm worktree land` in the background: it plays the whole
+suite (`.github/workflows/ci.yaml`, in Chromium, Firefox and WebKit) on a
+branch of its own, puts the commit on `main` once green and ends when staging
+has it — the work is done then, and a red run is fixed and landed again.
+**Never `git push origin HEAD:main` by hand.** Markdown alone goes straight
+to `main`: lint and spell are all a document can break, and the pre-push hook
+runs both. Ports are offset from 3000/5173 so this repo runs beside the
 other dev servers on the machine.
 
 **Quality and the player's experience decide, never what a change costs.** A

@@ -3,10 +3,10 @@
 Two Workers on Cloudflare, built from the same commit by the same config
 (`apps/server/wrangler.jsonc`):
 
-| Environment | Address                               | Worker          | Deployed by                                         |
-| ----------- | ------------------------------------- | --------------- | --------------------------------------------------- |
-| staging     | `https://staging.melee.adrienlcp.com` | `melee-staging` | every push to `main`, once CI is green: `pnpm ship` |
-| production  | `https://melee.adrienlcp.com`         | `melee`         | `deploy-production.yaml`, run by hand, and only     |
+| Environment | Address                               | Worker          | Deployed by                                                       |
+| ----------- | ------------------------------------- | --------------- | ----------------------------------------------------------------- |
+| staging     | `https://staging.melee.adrienlcp.com` | `melee-staging` | every green commit of `main`: `pnpm worktree land` or `pnpm ship` |
+| production  | `https://melee.adrienlcp.com`         | `melee`         | `deploy-production.yaml`, run by hand, and only                   |
 
 Each has its own Durable Objects and its own D1 database: a room opened on
 staging does not exist in production, and a test evening never reaches a real
@@ -47,7 +47,7 @@ curl.exe -s https://staging.melee.adrienlcp.com/api/health
 | `the CI run failed`                                  | Open the run link it prints; see [troubleshooting.md](troubleshooting.md).                                              |
 | `pushed; follow the deploy on …/actions`             | `gh` is missing or logged out; the push is done, watch the page. `gh auth login` fixes it for next time.                |
 | The push stops on `lint:ci`, `spell` or `typecheck`  | The pre-push hook checks every file on disk, untracked ones included: fix it, or wait for the session whose file it is. |
-| Green run, `deploy-staging` skipped its deploy steps | A newer commit reached `main` during the run: only the head of `main` deploys, and its own run does it.                 |
+| Green run, `deploy-staging` skipped its deploy steps | A newer commit of `main` went green during the run: staging takes the newest green one, and its own run deploys it.     |
 
 ## Put a commit in production
 
