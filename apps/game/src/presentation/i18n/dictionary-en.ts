@@ -1674,13 +1674,13 @@ export const EN_DICTIONARY = defineDictionary({
     autoAdvance: 'Time before the next round',
     backToRoom: 'Back to the table',
     changeGame: {
-      confirm: 'Yes, change',
+      confirm: 'Change',
       label: 'Change game',
       warning:
         'Everyone keeps their seat, and the scores start again from zero.'
     },
     closeRoom: {
-      confirm: 'Yes, close it',
+      confirm: 'Close',
       label: 'Close the table',
       warning: 'Everyone is sent out, and the code stops working.'
     },
@@ -1693,9 +1693,9 @@ export const EN_DICTIONARY = defineDictionary({
       mixed: 'Mixed'
     },
     endGame: {
-      confirm: 'Yes, end it',
+      confirm: 'End',
       label: 'End the game',
-      warning: 'The game stops here, and the final standings go up.'
+      warning: 'Straight to the final standings.'
     },
     evening: {
       actions: 'Options for {name}',

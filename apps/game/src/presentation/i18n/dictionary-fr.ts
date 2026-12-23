@@ -1627,12 +1627,12 @@ export const FR_DICTIONARY = defineDictionary({
     autoAdvance: 'Temps avant la manche suivante',
     backToRoom: 'Retour à la table',
     changeGame: {
-      confirm: 'Oui, on change',
+      confirm: 'Changer',
       label: 'Changer de jeu',
       warning: 'Tout le monde garde sa place, et les scores repartent de zéro.'
     },
     closeRoom: {
-      confirm: 'Oui, on ferme',
+      confirm: 'Fermer',
       label: 'Fermer la table',
       warning: 'Tout le monde sort, et le code cesse de fonctionner.'
     },
@@ -1645,9 +1645,9 @@ export const FR_DICTIONARY = defineDictionary({
       mixed: 'Mélangé'
     },
     endGame: {
-      confirm: 'Oui, on termine',
+      confirm: 'Terminer',
       label: 'Terminer la partie',
-      warning: 'La partie s’arrête là, et le classement final s’affiche.'
+      warning: 'On passe au classement final.'
     },
     evening: {
       actions: 'Options de {name}',

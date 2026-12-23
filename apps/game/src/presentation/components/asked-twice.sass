@@ -14,6 +14,11 @@
     .presses
       @include swap.swaps-in-one-cell('.ask', '.confirm', '&:is(.asked-twice[data-confirming] *)')
 
+      // With no warning beside it, the ink alone says the word is waiting: in
+      // the ask's muted ink it read as the same press, shortened.
+      .confirm.underlined:not([data-disabled])
+        --on-control: var(--ink)
+
     .warning
       @include typography.caption
 

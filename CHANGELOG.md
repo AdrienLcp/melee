@@ -176,7 +176,8 @@ one part.
   evening, in the menu and under every reveal, a thumb away from the next
   round. It now asks the way _Change game_ and _Close the table_ do; under a
   reveal the press only changes its words, and pressing the next round
-  instead forgets the question.
+  instead forgets the question. The three confirm with one verb, _Terminer_,
+  _Changer_, _Fermer_, where they answered _Oui, on ferme_.
 
 - `[Game]` **The invitation glides from the lobby to the band, and back.**
   On a screen that keeps the invitation beside the stage in play, the game

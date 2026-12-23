@@ -1816,12 +1816,12 @@ const PORTUGUESE = defineDictionary({
     autoAdvance: 'Tempo até à ronda seguinte',
     backToRoom: 'Voltar à mesa',
     changeGame: {
-      confirm: 'Sim, mudar',
+      confirm: 'Mudar',
       label: 'Mudar de jogo',
       warning: 'Todos ficam no seu lugar, e as pontuações recomeçam do zero.'
     },
     closeRoom: {
-      confirm: 'Sim, fechar',
+      confirm: 'Fechar',
       label: 'Fechar a mesa',
       warning: 'Toda a gente sai, e o código deixa de funcionar.'
     },
@@ -1834,9 +1834,9 @@ const PORTUGUESE = defineDictionary({
       mixed: 'Misto'
     },
     endGame: {
-      confirm: 'Sim, terminar',
+      confirm: 'Terminar',
       label: 'Terminar a partida',
-      warning: 'A partida acaba aqui, e aparece a classificação final.'
+      warning: 'Passamos à classificação final.'
     },
     evening: {
       actions: 'Opções de {name}',
