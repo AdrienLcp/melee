@@ -1042,8 +1042,24 @@
             > .this-round-head
               display: none
 
+            .reaction-board
+              justify-content: center
+
           > :last-child
             grid-row: 2
+
+          // A count's rows take what its target leaves, and the whole of a
+          // short box: each row already says how far off it fell. Without a
+          // height the rows were drawn over the target.
+          .counted-board
+            min-height: 0
+
+            .reaction-board
+              flex: 1 1 0
+
+            @container outcome (height < 22rem)
+              &:has(> .reaction-board) > :not(.reaction-board)
+                display: none
 
           // Its own size container: the panel's height counts the round's
           // heading over it, which the rows would otherwise divide too.
@@ -1051,7 +1067,6 @@
             --board-rows: var(--outcome-rows, 5)
 
             container-type: size
-            justify-content: center
             min-height: 0
 
             li

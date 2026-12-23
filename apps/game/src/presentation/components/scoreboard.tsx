@@ -194,6 +194,9 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
         .join(' ')}
       ref={list}
       style={{
+        // The rows drawn, one leaving included: counted without it, a list in
+        // two columns had no room left for it and drew it past the screen.
+        '--standings-rows': rows.length,
         ...style,
         ...(isResult === true
           ? {

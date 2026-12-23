@@ -62,6 +62,12 @@ named after the entry it was played on once the line-up holds two
 and the wall, whose header already names the game (`RoundGame`): both
 named it, and the wall read the game twice.
 
+A heading stands on its rows, whatever room is left: a block shorter than its
+column is centred as one piece on the wall, never its rows alone — two rows
+stood 330px under their title on a 1080p one. Somebody sitting down during the
+reveal opens that block round its middle, so its height is held and let go
+(`--height-held`), and the title glides with its rows.
+
 ## When the wall runs out of room
 
 The wall fits by giving things up, in this order, before it ever scrolls:

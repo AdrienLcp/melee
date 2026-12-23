@@ -5,6 +5,13 @@
 @use '../../presentation/styles/typography'
 @use '../host/boxed-standings'
 
+// Registered so it can be transitioned: the height the standings keep room
+// for, on its way to the one their rows take.
+@property --height-held
+  syntax: '<length>'
+  inherits: false
+  initial-value: 0px
+
 @layer components
   // Nobody scrolls the room's screen, and the gutter `html` keeps for a
   // scrollbar that never comes is a stripe down its right edge.
@@ -304,50 +311,106 @@
         align-content: center
         grid-template-rows: auto auto auto minmax(0, auto)
 
+    // A round without a question is its heading over who took it: the two
+    // stand together in the middle as well, the finishing order as tall as
+    // its rows at their cap and no taller than the panel leaves it.
+    &.host-console-page:has(> .stage.revealed) > .stage.revealed > .reveal-panel.bare:has(> :is(.round-podium, .round-nobody, .nobody, .reaction-board, .counted-board))
+      align-content: center
+      grid-template-rows: auto minmax(0, auto)
+
+      .reaction-board
+        --row-cap: 1.75rem
+
+        @include layout.narrow
+          --row-cap: var(--text-m)
+
+        block-size: calc(var(--outcome-rows, 5) * (1.8 * var(--row-cap) + var(--space-2xs)))
+        flex: 0 1 auto
+        justify-content: start
+        max-block-size: 100%
+
     // The race is drawn as large as the width it stands in — a column beside
     // the answer lying down, the whole field standing up — and a ruled row no
     // taller than its share of the screen's height, so a full table still fits.
     &.host-console-page:has(> .stage:is(.revealed, .finished)) > .stage:is(.revealed, .finished) .standings:not(:has(> .team-roster))
+      align-content: safe center
       container: standings / inline-size
+      grid-template-rows: auto minmax(0, auto)
       max-height: 100%
 
+      // Under 36rem the console's heading takes the menu's line. The wall's
+      // stands in the middle with its rows, and its menu goes once idle: kept,
+      // that line set the title 25px over them. `auto` and not 0, which lets
+      // Safari crush the title's own row to nothing.
+      > .section-heading
+        min-block-size: auto
+        padding-inline-end: 0
+
       // The rows divide the box they are given rather than a guess at the
-      // screen's height, centred in it so a table of eight does not hang from
-      // the top of an empty column.
+      // screen's height. A size container is 0px tall on its own, so the list
+      // is as tall as its rows at their cap, and no taller than the column
+      // leaves it: the title and its rows then stand together in the middle.
+      // Centred alone in the whole column, two rows stood 330px under their
+      // own title on a 1080p wall. A height and not
+      // `contain-intrinsic-block-size`, which laid the list out as well and
+      // left `cqh` at 0 in Chromium for a list in two columns.
+      //
+      // Somebody taking a seat meanwhile adds a row, and the block opens round
+      // its middle: the margin holds the height it had and lets go, so the title
+      // glides up rather than jumping. The room it takes back is not the
+      // list's to lose: eight rows held to the height of seven sent the
+      // eighth into a third column.
       .scoreboard
+        --rows-high: var(--rows-per-column, var(--standings-rows, 8))
+        --height-wanted: calc(var(--rows-high) * clamp(var(--text-xs), var(--row-width-cap, 5cqi), 2.5rem) * 2.15)
+        --height-held: var(--height-wanted)
+
+        block-size: var(--height-wanted)
         container-type: size
-        justify-content: center
+        margin-block-end: calc(var(--height-held) - var(--height-wanted))
+        max-block-size: calc(100% + max(0rem, var(--height-wanted) - var(--height-held)))
         overflow: visible
+        transition: --height-held var(--transition-slow, 0s) var(--ease-glide)
 
         // A row is 2.15 of its size, 0.6 of it padding: once the size is at
         // the text floor, the padding gives way before a row leaves the box.
         // The rest is 1.7em, over the 1.555em a row's line and rule measure
         // and the 1.6em a track's case and its rule take once rounded, so 24
-        // rows and the last one's closing rule still fit.
+        // rows and the last one's closing rule still fit. Each row then fills
+        // its share, rounded down so a column never sheds its last row: the
+        // headroom of every row, left under the last, put the block off centre.
         li
-          font-size: clamp(var(--text-xs), min(var(--row-width-cap, 5cqi), calc(100cqh / var(--rows-per-column, var(--standings-rows, 8)) / 2.15)), 2.5rem)
-          padding-block: clamp(0rem, calc((100cqh / var(--rows-per-column, var(--standings-rows, 8)) - 1.7em) / 2), 0.3em)
+          align-content: center
+          font-size: clamp(var(--text-xs), min(var(--row-width-cap, 5cqi), calc(100cqh / var(--rows-high) / 2.15)), 2.5rem)
+          min-block-size: round(down, calc(100cqh / var(--rows-high)), 0.0625rem)
+          padding-block: clamp(0rem, calc((100cqh / var(--rows-high) - 1.7em) / 2), 0.3em)
 
       // The heap divides what the steps leave rather than scrolling under
       // them: two columns filled top to bottom, each chip its share of the
-      // height down to the text floor.
+      // height down to the text floor. It claims the height its chips take at
+      // their cap, so it stands under the steps, and the title over them.
       .track-podium
-        grid-template-rows: auto minmax(0, 1fr)
-        height: 100%
+        grid-template-rows: auto minmax(0, auto)
         justify-items: center
         overflow: visible
 
         .rest
           --rest-rows: round(up, var(--rest-count, 8) / 2, 1)
+          --height-wanted: calc(var(--rest-rows) * clamp(var(--text-xs), 2.8cqi, 1.75rem) * 2.2)
+          --height-held: var(--height-wanted)
 
           align-content: safe center
+          block-size: var(--height-wanted)
           container: rest / size
           display: grid
           grid-auto-columns: minmax(0, max-content)
           grid-auto-flow: column
           grid-template-rows: repeat(var(--rest-rows), auto)
           justify-content: center
+          margin-block-end: calc(var(--height-held) - var(--height-wanted))
+          max-block-size: calc(100% + max(0rem, var(--height-wanted) - var(--height-held)))
           row-gap: 0rem
+          transition: --height-held var(--transition-slow, 0s) var(--ease-glide)
           width: 100%
 
         // At the text floor the chip's padding gives way before a row
@@ -385,6 +448,13 @@
           .at
             font-size: clamp(var(--text-xs), 2.6cqi, 1.5rem)
 
+    // The final board is as tall as what it prints rather than its column:
+    // its paper ends under the last row. A flexible row is the one that gives
+    // way once the paper has met the column's height.
+    &.host-console-page:has(> .stage.finished) > .stage.finished > .final-board > .standings:not(:has(> .team-roster))
+      align-self: center
+      block-size: auto
+      grid-template-rows: auto minmax(0, 1fr)
 
     // A tray's seats stand two abreast at the text floor under its head:
     // a chip a line put the third of three trays of eight under a 1280×800
@@ -499,7 +569,7 @@
             display: grid
             gap: var(--space-xs)
             grid-area: standings
-            grid-template-rows: auto minmax(0, 1fr)
+            grid-template-rows: auto minmax(0, auto)
             min-height: 0
 
         &.host-console-page > .stage.finished > .final-board
@@ -523,7 +593,10 @@
           &:not(:has(> .seat-podium, > .podium > .seat-podium))
             grid-template: 'podium standings' minmax(0, 1fr) 'games standings' auto / minmax(0, 1fr) minmax(0, 1fr)
 
+          // The console drops this list under 26rem for its score track,
+          // which the wall does not draw.
           > .standings
+            content-visibility: visible
             visibility: visible
 
           > .score-track
@@ -572,22 +645,18 @@
             &.holding
               grid-template: 'panel' minmax(min-content, 1fr) 'standings' minmax(min-content, 1fr) 'hold' auto / minmax(0, 1fr)
 
-            // The heap stands under the steps rather than in the middle of
-            // what they leave, the two centred together: a tall wall left a
-            // band of nothing between them. It claims the height its chips
-            // take at their cap, as on the final board.
+            // Rows that divide the box they are handed ask the grid for no
+            // height of their own: at their cap, twenty-four of them pushed
+            // the standings under the screen's edge.
+            > :is(.standings:not(:has(> .team-roster)), .reveal-panel.bare:has(.reaction-board))
+              block-size: 0
+              min-block-size: 100%
+
             // Past twelve seats the rows stand in two columns, as on a
             // narrow wall: one of twenty-four in half the height was drawn
             // at the text floor.
             &:has(> .standings > .scoreboard > li:nth-child(13)) .scoreboard
               @include boxed-standings.two-ranked-columns
-
-            > .standings > .track-podium
-              align-content: center
-              grid-template-rows: auto minmax(0, auto)
-
-              .rest
-                contain-intrinsic-block-size: calc(var(--rest-rows) * clamp(var(--text-xs), 2.8cqi, 1.75rem) * 2.2)
 
       > .stage.finished > .final-board
         align-content: center
@@ -620,28 +689,14 @@
           justify-self: center
           width: min(100%, 48rem)
 
-        // A size container is 0px tall in an `auto` row, and its rows,
-        // centred on nothing, spilled up over the heading — five of them
-        // under a three-way tie on a 810×1440 wall. It claims the height its
-        // rows take at their cap, and the row hands it no more than the
-        // winner leaves.
-        .scoreboard
-          contain-intrinsic-block-size: calc(var(--rows-per-column, var(--standings-rows, 8)) * clamp(var(--text-xs), var(--row-width-cap, 5cqi), 2.5rem) * 2.15)
-
         // Past twelve seats the rows stand in two columns across the whole
-        // width and divide what the winner and the games leave: in an `auto`
-        // row the list's own height reads 0 to its rows, and twenty-four
-        // names were set at the floor over half a screen of nothing.
-        &:has(> .standings > .scoreboard > li:nth-child(13))
-          grid-template: 'podium' auto 'games' auto 'standings' minmax(0, 1fr) / minmax(0, 1fr)
+        // width, wider than the two columns' own cap: the height they are
+        // handed sets their size and not a band left under them.
+        &:has(> .standings > .scoreboard > li:nth-child(13)) > .standings
+          width: 100%
 
-          // Its rows wider than the two columns' own cap, so the height
-          // they are handed sets their size and not a band left under them.
-          > .standings
-            width: 100%
-
-            .scoreboard
-              --row-width-cap: 3cqi
+          .scoreboard
+            --row-width-cap: 3cqi
 
 
         > .score-track
@@ -701,7 +756,7 @@
 
             > .standings
               flex: 3 1 0
-              grid-template-rows: auto minmax(0, 1fr)
+              grid-template-rows: auto minmax(0, auto)
 
             // The guesses divide what the colour leaves, so they are handed
             // as much of the height as the standings rather than two fifths.

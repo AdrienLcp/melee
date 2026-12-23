@@ -489,6 +489,14 @@ one part.
 
 ### Fixes
 
+- `[Game]` **On the room's screen, a title stays on its list.** With two
+  players on a 1080p screen, _Classement général_ stood at the top of its
+  column and its two rows 330px under it. The title and the rows now stand
+  together in the middle, at the reveal and on the final board, on points and
+  round a track, and the round's own block does the same for a game without a
+  question. A phone lying down as the room's screen shows the final standings
+  it left out. On a host's phone, the times of a reflex race stand under their
+  title, and those of an inner clock no longer cover the target.
 - `[Game]` **A code nobody answers leaves a new visitor new.** A stale
   invitation, the square of a closed table, a code typed wrong: the page
   that looked it up left an empty list of seats behind, and the home read

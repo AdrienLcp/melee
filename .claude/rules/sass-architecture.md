@@ -355,10 +355,15 @@ fits, or lists the ones it does not. Inside a box of fixed height — the
 podium's round card — a floor written against the viewport (`38dvh`, a
 `--stage-unit` multiple) is not the box's floor: it pushes what follows out of
 the card. Where the row has to stay `auto` — a block centred with what stands
-over it — the container claims a height with `contain-intrinsic-block-size`,
-written from what its rows take at their cap, and a `minmax(0, auto)` row hands
-it no more than is left: the upright wall's final board, whose rows spilled up
-over their heading from a 0px box.
+over it — the container takes a real `block-size`, written from what its rows
+take at their cap, with `max-block-size: 100%`, and a `minmax(0, auto)` row
+hands it no more than is left: the wall's standings. Not
+`contain-intrinsic-block-size`, which lays the box out as well and leaves
+`cqh` at 0 in Chromium for a list in two columns, its rows at the text floor.
+Two parents misread that height. A `minmax(min-content, 1fr)` row counts it
+whole, and pushes the next block off the screen: the item takes
+`block-size: 0` and `min-block-size: 100%`. A grid held by `max-height` alone
+does not shrink a `minmax(0, auto)` row: it needs `minmax(0, 1fr)`.
 
 **A grid item that is a grid itself names its columns.** With no template its
 one implicit column is `auto`, sized to its widest word or multi-column list,
