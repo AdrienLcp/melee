@@ -1413,7 +1413,11 @@ under every answer mode a verdict is owed in.
   first visit again; a name typed, a table opened or a line-up kept each
   outlast the evening. The mark follows storage both ways: the home reads it
   again as it mounts and takes it off a root marked before the seat was
-  given back.
+  given back. A seat's id is minted as its socket opens, before the table
+  answers (`ensureSessionId`, so a reconnect reclaims the seat): a page left
+  in the second or two a code takes to be refused keeps that seat, and the
+  device reads as returning. A census of what a page leaves waits for _No
+  table under this code_, never a fixed delay.
   - **A first visit** reads one line under the wordmark, `door-statement`
     (the read face at 700, 1.15) at `clamp(--text-m, 3.4vmin, --text-2xl)` —
     _Games to play together, everyone on their own screen._ — and a muted
