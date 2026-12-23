@@ -529,7 +529,9 @@ one part.
   is seated two to four abreast, where one column drew 24 seats as 24 rules.
   Round a track, a wide code no longer takes the words' column on a screen
   stood up: the square gives way before the words do, and the code is held
-  to what its card can spare.
+  to what its card can spare. In Firefox the address under the square broke
+  at its slashes, a line more than a phone-sized wall has: the seats under
+  it were cut through their names.
 - `[Game]` **Typing a name no longer moves the lobby behind it.** The guest's
   name field was counted as hidden under the band it sits on, so its focus
   scrolled the page to its foot.

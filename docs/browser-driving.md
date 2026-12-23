@@ -735,6 +735,11 @@ setup — `http://mele.localhost:5273` is production's length,
 `http://staging.mele.localhost:5273` staging's. Its storage is that origin's
 own: set the volume there too.
 
+**Firefox breaks an address at its slashes**, where Chromium and WebKit fill
+the line: the same address is a line taller there, and on a screen that
+shares its height out the line comes off whatever stands under it. A count
+of lines taken in one engine is checked in Firefox.
+
 **A container with no box answers no query.** The invitation is a container
 (`container-type: inline-size`), and where a stage lays its pieces on a grid
 of its own (`display: contents`), a `@container` rule written for one of

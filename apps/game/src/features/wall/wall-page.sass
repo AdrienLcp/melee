@@ -114,6 +114,11 @@
           .code .code-caption
             display: none
 
+          // Firefox breaks an address at its slashes, a line more than the
+          // seats under it can give: it breaks where its line ends.
+          .join-url
+            word-break: break-all
+
       // Otherwise it stands beside the table, the code over its square, at
       // any width: beside its square in a third of a phone's length, the
       // code broke in two.
