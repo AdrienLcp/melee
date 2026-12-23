@@ -46,6 +46,11 @@
         > :nth-last-child(1 of :not(:first-child, .compose, .trial)):nth-child(odd of :not(:first-child, .compose, .trial))
           grid-column: 1 / -1
 
+      // One to a row where half a row no longer holds a name: a phone with
+      // its text set large.
+      @container ready-made (width < 16rem)
+        grid-template-columns: minmax(0, 1fr)
+
       @container ready-made (width >= 31.25rem)
         gap: var(--space-m)
 

@@ -136,6 +136,12 @@
       .name
         font-size: var(--text-l)
 
+        // Held to the lid's own room: the longest word a name holds —
+        // `knowledge`, 4.3 times its size — still fits a narrow phone at
+        // twice the text size.
+        @supports (width: 1cqi)
+          font-size: min(var(--text-l), calc((100cqi - 2 * var(--space-s)) / 4.4))
+
       .caption
         font-size: var(--text-xs)
 
@@ -176,9 +182,11 @@
         font-size: var(--text-3xl)
 
         // Behind the query: a browser that knows no `cqi` keeps a size
-        // holding a `var()` and computes it to the caption's.
+        // holding a `var()` and computes it to the caption's. Held to the
+        // lid's own room: its longest word — `Première`, 2.9 times its size
+        // — still fits a narrow phone at twice the text size.
         @supports (width: 1cqi)
-          font-size: clamp(var(--text-3xl), 9cqi, 6.5rem)
+          font-size: min(clamp(var(--text-3xl), 9cqi, 6.5rem), calc((100cqi - 2 * var(--space-l)) / 3.4))
 
       .caption
         font-size: var(--text-s)

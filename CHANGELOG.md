@@ -495,7 +495,12 @@ one part.
   longer carries the name of the door above it, which leads elsewhere. At
   twice the text size on a phone, _Mêlée_ no longer runs under the menu, nor
   the sentence after it, the code and _Rejoindre_ stay inside their door,
-  and the door's picture gives way to its arrow.
+  and the door's picture gives way to its arrow; the ready-made line-ups go
+  one to a row with their names whole — _Première_, _générale_ were cut —
+  and _Composer_ goes under _Ta partie_ instead of over it, as it did on a
+  320px phone at any size. On a browser that knows no container queries the
+  page drew its headings at the caption's size and its code field 10px
+  tall: it now draws the plain ones.
 - `[Game]` **The invitation and the game pages read right on a television of 2020.** On a browser with no container units, the code to type was drawn at
   the size of body text, and so were a game's name and its headline. The code
   is now sized off the square beside it, and a game's texts keep their

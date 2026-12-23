@@ -1458,7 +1458,11 @@ under every answer mode a verdict is owed in.
     19cqi in a box under 6.5rem), the press's word does in a box under
     10rem (11cqi), the press stays under the code in a door under 14.5rem
     however low the screen, and a door under 12rem drops its picture, which
-    ran under the arrow.
+    ran under the arrow. Under the first screen the ready-made lids go one
+    to a row in a rack under 16rem, a name is held to its lid's own room
+    over its longest word (2.9 of its em on the featured lid, 4.3 on the
+    others), and the compose band lets its press — then the press's arrow —
+    go under the name rather than squeeze it.
   - Under the wordmark while the last table this device opened is still
     open, _Back to table K7PX_ — an underlined link a `--target` tall, the
     code in the title face, its line held from the first paint wherever a

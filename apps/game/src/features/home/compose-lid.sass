@@ -89,11 +89,14 @@
       padding: var(--space-2xs) var(--space-s)
 
     // A low band under the lids on a phone: plus, name and press on one line,
-    // the sockets left to a box with the room to show them.
+    // the sockets left to a box with the room to show them. The name is never
+    // squeezed under its longest word: where the three no longer fit — a
+    // narrow phone, text set large — the press goes under them.
     @container ready-made (width < 31.25rem)
       align-items: center
+      display: flex
+      flex-wrap: wrap
       gap: var(--space-s)
-      grid-template-columns: auto minmax(0, 1fr) auto
       min-height: 0rem
       padding: var(--space-s) var(--space-m)
 
@@ -101,12 +104,17 @@
         display: none
 
       .plus
+        flex: none
         height: 2.5rem
         width: 2.5rem
 
       .name
+        flex: 1 1 0rem
         font-size: var(--text-l)
+        min-width: min-content
 
+      // Its arrow goes under its word before either leaves the lid.
       .go
-        grid-column: auto
-        justify-self: end
+        flex-wrap: wrap
+        margin-inline-start: auto
+        max-width: 100%
