@@ -144,8 +144,8 @@ on the shelf inherits it.
   product now. Served from `melee.adrienlcp.com`; the old host redirects.
 
   The product name lives where the shelf is addressed rather than where a game
-  is played: the wordmark on the home page, the document title, and what a
-  shared link unfurls into. No game screen carries it, and none should — a game
+  is played: the wordmark on the home page and, as the way back to it, on each
+  game's own page, the document title, and what a shared link unfurls into. No game screen carries it, and none should — a game
   screen names the game.
 
   Still owed before committing commercially: INPI and EUIPO. Everything below

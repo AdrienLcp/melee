@@ -218,12 +218,18 @@ More that cost time to learn:
   it took: `performance.getEntriesByType('paint')` reporting a first paint under
   100 ms means the conditions were not applied, or the assets came from cache.
 
-- **A background tab is not a hidden document.** Selecting another tab with
+- **A background tab is not a hidden document, under Playwright**, which
+  emulates focus on every page it opens. Selecting another tab with
   `browser_tabs` leaves the first page reporting `visibilityState: 'visible'`,
   so nothing that depends on the document going away can be driven that way —
   a wake lock the browser would have released stays held, and the return path
   never runs. Reach that branch by hand instead: drop whatever the user agent
   would have dropped, then `document.dispatchEvent(new Event('visibilitychange'))`.
+  What the browser itself does to a hidden page — skipping a view transition —
+  no event stands in for: start Playwright's Chromium with `--headless=new
+  --remote-debugging-port`, speak CDP to it over a bare `WebSocket`, open two
+  tabs with `Target.createTarget` and `Target.activateTarget` the other one.
+  Its `visibilityState` is then `hidden` for real.
 
 - **The test browser lets a page play unasked**, so the wall arms its sound on
   arrival and _Mettre le son_ never shows. To see the offer, refuse the gesture

@@ -436,6 +436,11 @@ grow, which is the one thing a 4K wall draws thinner.
   _Classement général_, _Classement final_.
 - **`body`** (400, line-height 1.45): the default on `<body>`.
 - **`caption`** (500, line-height 1.35): reasons, details, strip segments.
+- **`description`** (line-height 1.25, a quarter em above): the line or two
+  under a title, tighter than a paragraph on purpose, so the gap to the title
+  stays wider than the gap between its own lines. A paragraph standing on its
+  own keeps a paragraph's leading: a game page's pitch, set apart from its
+  headline by the lid's gap, stays at 1.4.
 - **`label`** (700, tracked 0.005em, sentence case): form labels, menu items.
   Never tracked capitals — at 12px they are the hardest line on any screen.
 - **`numeric`** (Bricolage 800, tabular figures): every score and count, so a
@@ -1356,6 +1361,14 @@ under every answer mode a verdict is owed in.
   column. Printed on the board, not on a paper lid: it is the leaflet inside
   the box, read once by a visitor from a search, and a second lid would
   compete with the one that opens a table.
+- **A game page's masthead** (`features/shelf`): the home's, at the size of a
+  way back, because a search or a shared link lands there first. The wordmark
+  at `--text-3xl` is the link home, underlined under the pointer; the code box
+  is the home's `JoinWithCode` on its lid, cut to one line — label, field,
+  _Join_ — beside the wordmark from 46rem and under it below. Its heading is
+  kept for a screen reader alone, the field's label saying the same thing a
+  line lower. Its type is flat (`--text-l`), since the box stops growing at
+  30rem while `WWWW` would go on.
 - **The masthead** (`features/home`): the wordmark and, under it while the
   last table this device opened is still open, _Back to table K7PX_ — an
   underlined link a `--target` tall, the code in the title face, its line
@@ -1411,7 +1424,8 @@ console lobby caps both at 37 `stage-unit` (400px at 1920) — and in a row too
 narrow for that the square takes the larger share (55% on a held console, 1.4
 parts of 2.4 on a narrow wall, 11 parts of 20 on a narrow table lid). The invite and
 wall-pairing posters set the token to the square's width with the words under
-the square. The address breaks between host and path (`<wbr>`), never
+the square. The invite is its screen's height and never scrolls: two halves on
+a screen lying down, a stack on one standing up, the square giving way first. The address breaks between host and path (`<wbr>`), never
 inside the code. On a screen somebody holds, the code carries _Copy the code_
 and the address _Copy the link_ and — only where the device has a share sheet
 (`canShareLinks`) — _Share_, small outlined pieces under the address. A wall
@@ -2398,9 +2412,12 @@ verdict, the standings — may take its time.
   Off the desk the tab bar steps aside — for four tiles lying down, for a
   keyboard standing up — by sliding back off its edge (`stepped-aside`,
   `ease-in`) and docks again by the same transition, and the menu beside it
-  moves at its pace. _Close the table_ opens its warning in place: the
-  warning's row unfolds and the press fades into the one that closes,
-  so the menu grows rather than jumping.
+  moves at its pace. _End the game_, _Change game_ and _Close the table_ ask
+  once before they act (`AskedTwice`), in place: the press fades into the one
+  that confirms and the warning's row unfolds under it, so the menu grows
+  rather than jumping. _End the game_ under a reveal trades its words alone,
+  with no warning: the stage above it is fitted to its last pixel, and a row
+  opening there would refit the standings.
 - **A block arriving later** — on a screen already laid down. New content
   rises with `page-enter` on `base`: the player's hold, _Ready_ press and
   standings a beat after the card (`slow` × 0.6, with the payout), the game a

@@ -224,7 +224,9 @@ short text, read as one paragraph cut under the wrong line — Adrien raised it
 about ten times. A class named `.description`, `.hint`, `.blurb`, `.tagline`,
 `.pitch` or `.caption` (or `-hint`, `-description`…) is held to it by
 `stylesheets.test.ts`; a class with that suffix that is not a description —
-an icon — takes another name (`sliding-board`'s `.exit-arrow`).
+an icon — takes another name (`sliding-board`'s `.exit-arrow`), and a
+paragraph standing on its own includes its own register after it (the game
+page's `.pitch`).
 
 ## Colours come in two palettes
 

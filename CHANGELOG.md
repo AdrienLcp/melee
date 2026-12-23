@@ -167,6 +167,17 @@ one part.
 
 ### Improvements
 
+- `[Game]` **A game's own page says whose it is, and takes a table's code.**
+  Whoever lands on _/blindtest_ from a search or a shared link now finds the
+  wordmark at the top, which leads home, and the box to type a table's code
+  in, beside it or under it on a phone. The game's pitch is spaced like the
+  paragraph it is.
+- `[Game]` **_End the game_ asks once before it acts.** One press ended the
+  evening, in the menu and under every reveal, a thumb away from the next
+  round. It now asks the way _Change game_ and _Close the table_ do; under a
+  reveal the press only changes its words, and pressing the next round
+  instead forgets the question.
+
 - `[Game]` **The invitation glides from the lobby to the band, and back.**
   On a screen that keeps the invitation beside the stage in play, the game
   starting carries the QR code and the table's code from the lobby to the
@@ -438,6 +449,15 @@ one part.
   form steps back while a code is sent.
 
 ### Fixes
+
+- `[Game]` **The invitation page fits its screen.** At 1024×768 and on a
+  television's browser it ran 200px past the bottom, the QR code cut. It is
+  now two halves on a screen lying down and a stack on one standing up, and
+  the square gives way before anything is cut.
+- `[Game]` **A page changing in a tab nobody is looking at no longer raises an
+  error.** The browser skips the animation there, and words it in a way React
+  stopped recognising; the page always changed, but each one was reported as a
+  fault.
 
 - `[Game]` **A ranking reordered during a reveal no longer flies in from the
   top of the page.** Its rows remembered where they stood while the reveal
