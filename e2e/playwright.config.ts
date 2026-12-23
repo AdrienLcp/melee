@@ -30,12 +30,49 @@ const WORKER_STATE = realpathSync.native(
 
 const LAYOUT_SPECS = 'choice-fits.spec.ts'
 
-const CHROMIUM = {
-  ...devices['Desktop Chrome'],
-  // The room plays a clip at a stored volume defaulting to 80%, and a run
-  // started headed would play it out loud. Muted at the process rather than
-  // through the store, so no journey can forget.
-  launchOptions: { args: ['--mute-audio'] },
+// The room plays a clip at a stored volume defaulting to 80%, and a run
+// started headed would play it out loud. Muted at the process rather than
+// through the store, so no journey can forget — WebKit alone has no such
+// switch, and is handed the stored volume instead.
+const BROWSERS = {
+  chromium: {
+    ...devices['Desktop Chrome'],
+    launchOptions: { args: ['--mute-audio'] }
+  },
+  firefox: {
+    ...devices['Desktop Firefox'],
+    launchOptions: { firefoxUserPrefs: { 'media.volume_scale': '0.0' } }
+  },
+  webkit: {
+    ...devices['Desktop Safari'],
+    // Two on a Mac's screen, one on the runner's: the same page as the others.
+    deviceScaleFactor: 1,
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          localStorage: [{ name: 'melee:volume', value: '0' }],
+          origin: APP_URL
+        }
+      ]
+    }
+  }
+}
+
+const isBrowserName = (name: string): name is keyof typeof BROWSERS =>
+  Object.hasOwn(BROWSERS, name)
+
+/** One engine a run: CI gives each a set of shards of its own. */
+const browserName = process.env.MELEE_E2E_BROWSER ?? 'chromium'
+
+if (!isBrowserName(browserName)) {
+  throw new Error(
+    `MELEE_E2E_BROWSER is "${browserName}": chromium, firefox or webkit`
+  )
+}
+
+const BROWSER = {
+  ...BROWSERS[browserName],
   // Pinned: the locators read accessible names, and those are translated.
   locale: 'en-US'
 }
@@ -59,7 +96,7 @@ export default defineConfig({
     {
       name: 'journeys',
       testIgnore: LAYOUT_SPECS,
-      use: CHROMIUM,
+      use: BROWSER,
       // One server process holds every room, and one journey asserts that a
       // given code is held by nobody. Two of them at once could invent exactly
       // that code. CI runs them in parallel by `--shard` instead, each shard
@@ -72,7 +109,7 @@ export default defineConfig({
       // and take every worker the machine has.
       name: 'layouts',
       testMatch: LAYOUT_SPECS,
-      use: CHROMIUM
+      use: BROWSER
     }
   ],
   reporter: 'list',

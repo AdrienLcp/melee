@@ -1,14 +1,15 @@
-name: Install Chromium
-description: Playwright's Chromium and the system packages it needs, past the runner's flaky apt sources.
+name: Install a browser
+description: One of Playwright's browsers and the system packages it needs, past the runner's flaky apt sources.
+inputs:
+  browser:
+    description: chromium, firefox or webkit
+    default: chromium
 runs:
   using: composite
   steps:
-    # Only Chromium: the journeys assert behaviour, not rendering, and a
-    # second engine would double the slowest jobs to re-check the same thing.
-    #
     # `--with-deps` runs `apt-get update` over every source the runner image
     # carries, and one of them is Google's own Chrome repository — which
-    # nothing here installs from, Playwright shipping the Chromium it drives.
+    # nothing here installs from, Playwright shipping the browsers it drives.
     # Google publishes that index a piece at a time, so an update landing
     # between the pieces fails on a hash mismatch and takes the whole job with
     # it, for minutes or for hours. Dropping the source leaves the step
@@ -22,17 +23,19 @@ runs:
     # apt installs a package it finds in its own archive without fetching it.
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: ~/.cache/chromium-debs
-        key: chromium-debs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
-        restore-keys: chromium-debs-${{ runner.os }}-${{ runner.arch }}-
+        path: ~/.cache/browser-debs
+        key: browser-debs-${{ inputs.browser }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: browser-debs-${{ inputs.browser }}-${{ runner.os }}-${{ runner.arch }}-
 
     - run: |
         sudo rm -f /etc/apt/sources.list.d/*google*
         echo 'Acquire::http::Timeout "15"; Acquire::https::Timeout "15"; Acquire::Retries "3";' | sudo tee /etc/apt/apt.conf.d/99-stalled-mirror
         echo 'APT::Keep-Downloaded-Packages "true"; Binary::apt::APT::Keep-Downloaded-Packages "true";' | sudo tee /etc/apt/apt.conf.d/99-keep-debs
         sudo rm -f /etc/apt/apt.conf.d/docker-clean
-        mkdir -p ~/.cache/chromium-debs
-        sudo cp ~/.cache/chromium-debs/*.deb /var/cache/apt/archives/ 2>/dev/null || true
-        pnpm exec playwright install --with-deps chromium
-        cp /var/cache/apt/archives/*.deb ~/.cache/chromium-debs/ 2>/dev/null || true
+        mkdir -p ~/.cache/browser-debs
+        sudo cp ~/.cache/browser-debs/*.deb /var/cache/apt/archives/ 2>/dev/null || true
+        pnpm exec playwright install --with-deps "$BROWSER"
+        cp /var/cache/apt/archives/*.deb ~/.cache/browser-debs/ 2>/dev/null || true
       shell: bash
+      env:
+        BROWSER: ${{ inputs.browser }}

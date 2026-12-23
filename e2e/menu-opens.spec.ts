@@ -172,8 +172,13 @@ const STYLESHEETS = globSync('src/**/*.{sass,css}', {
   .map((path) => path.split(sep).join('/'))
 
 test('[e2e] no rule keyed on the root reaches past it through :has()', async ({
+  browserName,
   page
 }) => {
+  test.skip(
+    browserName !== 'chromium',
+    'It reads the stylesheets, the same in every browser.'
+  )
   await page.goto('/en')
 
   // Chromium answers a `:root:has(…) .descendant` rule by restyling the whole

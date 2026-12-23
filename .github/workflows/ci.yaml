@@ -74,13 +74,15 @@ jobs:
   # a half minutes, which a shard by test count would pile onto one runner,
   # so it shards on its own.
   e2e:
-    name: e2e (${{ matrix.specs }} ${{ matrix.shard }})
+    name: e2e (${{ matrix.browser }}, ${{ matrix.suite.specs }} ${{ matrix.suite.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    continue-on-error: ${{ matrix.browser != 'chromium' }}
     strategy:
       fail-fast: false
       matrix:
-        include:
+        browser: [chromium, firefox, webkit]
+        suite:
           - { specs: journeys-and-layouts, shard: 1/4 }
           - { specs: journeys-and-layouts, shard: 2/4 }
           - { specs: journeys-and-layouts, shard: 3/4 }
@@ -96,12 +98,15 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - uses: ./.github/actions/install-chromium
+      - uses: ./.github/actions/install-browser
+        with:
+          browser: ${{ matrix.browser }}
 
       - name: Test end to end
         env:
-          SPECS: ${{ matrix.specs == 'strip-rows' && 'strip-rows' || 'choice-fits countdown-stays dead-socket everyone-answers full-game menu-opens' }}
-          SHARD: ${{ matrix.shard }}
+          MELEE_E2E_BROWSER: ${{ matrix.browser }}
+          SPECS: ${{ matrix.suite.specs == 'strip-rows' && 'strip-rows' || 'choice-fits countdown-stays dead-socket everyone-answers full-game menu-opens' }}
+          SHARD: ${{ matrix.suite.shard }}
         run: |
           read -ra specs <<< "$SPECS"
           pnpm test:e2e "${specs[@]}" --shard="$SHARD"
@@ -125,7 +130,7 @@ jobs:
 
       - uses: ./.github/actions/setup-workspace
 
-      - uses: ./.github/actions/install-chromium
+      - uses: ./.github/actions/install-browser
 
       - name: Lighthouse
         run: pnpm lighthouse
