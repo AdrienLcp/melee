@@ -6597,13 +6597,14 @@ for (const screen of OVERLAID_KEYBOARD_SCREENS) {
     await page.setViewportSize(OVERLAID_KEYBOARD.page)
     await page.goto(screen.path)
     await page.locator(screen.field).first().focus()
-    await page.evaluate(async (keyboardPx) => {
+    await page.evaluate((keyboardPx) => {
       Reflect.get(window, 'raiseOverlaidKeyboard')(keyboardPx)
-      await new Promise((resolve) => requestAnimationFrame(resolve))
-      await new Promise((resolve) => requestAnimationFrame(resolve))
     }, OVERLAID_KEYBOARD.heightPx)
 
-    expect(await page.evaluate(measureInShownBand, screen.inView)).toEqual([])
+    // Polled: two frames after the event WebKit had not drawn the shorter page.
+    await expect
+      .poll(() => page.evaluate(measureInShownBand, screen.inView))
+      .toEqual([])
 
     // A page that scrolls goes under the corner as it does under a thumb:
     // the corner's line is asked of a screen held to the band.
