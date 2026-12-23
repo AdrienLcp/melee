@@ -691,6 +691,13 @@ scrollbars take 15px of a phone's width: hide `::-webkit-scrollbar` before
 measuring. To compare a layout with text in it, abort `**/fonts/**` and set
 one system font in both engines.
 
+**`scrollWidth` past `clientWidth` is not a spill in Firefox.** A flex
+container whose content is wider than its content box and still inside its
+padding reads wider there, Firefox counting the end padding after the
+content where Chromium does not: the home's _Rejoindre_ at twice the text
+size was reported cut with its word 42px from either edge. Compare the
+children's boxes with the container's own instead.
+
 **Open the same room in each engine, not a room each**: the question drawn
 changes the height of everything under it. The host token opens one console
 after another on one reveal, which is how a title cut in Firefox and Safari
