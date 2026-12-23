@@ -29,7 +29,7 @@ bug shows only in the bundle.
 Before a push a session runs the specs its change can move — `pnpm test:e2e
 <spec>`, or `--grep '<title>'` — and none when nothing shows on a screen. The
 whole suite runs in CI only, in Chromium, Firefox and WebKit, seven shards
-each, and the session reads that run after the push. `MELEE_E2E_BROWSER`
+each, all gating staging, and the session reads that run after the push. `MELEE_E2E_BROWSER`
 (`firefox`, `webkit`) picks another engine than Chromium for a run. A full local run takes about half an
 hour on the two workers the config allows outside CI: four starved the local
 servers into failures no code had caused.

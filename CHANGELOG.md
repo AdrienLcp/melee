@@ -919,7 +919,7 @@ one part.
 ### Internal
 
 - **The end-to-end suite runs in Firefox and WebKit too.** CI plays every
-  journey and measures every layout in the three engines, seven shards each;
+  journey and measures every layout in the three engines, seven shards each, and staging waits for all of them;
   `MELEE_E2E_BROWSER` picks one for a run by hand.
 - `[Game]` **Staging no longer asks for the audience tracker.** The collector
   counts the published site alone and refused each staging page, which wrote

@@ -77,7 +77,6 @@ jobs:
     name: e2e (${{ matrix.browser }}, ${{ matrix.suite.specs }} ${{ matrix.suite.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    continue-on-error: ${{ matrix.browser != 'chromium' }}
     strategy:
       fail-fast: false
       matrix:

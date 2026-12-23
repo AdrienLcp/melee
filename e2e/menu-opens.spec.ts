@@ -20,6 +20,12 @@ const GAME_ROOT = fileURLToPath(new URL('../apps/game', import.meta.url))
 /** The press lands in a click handler, and its render commits before the next frame paints. */
 const MOST_FRAMES_TO_DRAW = 2
 
+/**
+ * Firefox and WebKit may paint a frame or two before React's commit gets its
+ * turn; a suspended menu takes some eighteen, and is still caught.
+ */
+const MOST_FRAMES_ELSEWHERE = 4
+
 /** Playwright's own `networkidle` window. */
 const QUIET_MS = 500
 
@@ -59,8 +65,11 @@ const menuChunkLanded = (page: Page): Promise<void> =>
   })
 
 test('[e2e] the menu opens on the frame after its first press, fetching nothing', async ({
+  browserName,
   page
 }) => {
+  const mostFramesToDraw =
+    browserName === 'chromium' ? MOST_FRAMES_TO_DRAW : MOST_FRAMES_ELSEWHERE
   const landed = menuChunkLanded(page)
   await page.goto('/en')
   await landed
@@ -87,13 +96,13 @@ test('[e2e] the menu opens on the frame after its first press, fetching nothing'
     }
 
     return Number.POSITIVE_INFINITY
-  }, MOST_FRAMES_TO_DRAW)
+  }, mostFramesToDraw)
   // The open menu fetches the wall's page a moment later, on purpose: only
   // what left before it drew counts.
   const fetchedBeforeDrawn = [...fetchedOnOpen]
 
   await expect(page.getByRole('dialog')).toBeVisible()
-  expect(framesToDraw).toBeLessThanOrEqual(MOST_FRAMES_TO_DRAW)
+  expect(framesToDraw).toBeLessThanOrEqual(mostFramesToDraw)
   expect(fetchedBeforeDrawn).toEqual([])
 })
 
