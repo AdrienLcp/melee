@@ -489,6 +489,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Shades keeps its press whole in Safari.** On a tall phone the
+  colour's card took the room of a card twice its size, and _J’envoie ma
+  couleur_ was crushed beside it until its words ran out of the button.
 - `[Game]` **On the room's screen, a title stays on its list.** With two
   players on a 1080p screen, _Classement général_ stood at the top of its
   column and its two rows 330px under it. The title and the rows now stand

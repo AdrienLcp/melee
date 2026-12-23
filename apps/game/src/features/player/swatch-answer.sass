@@ -82,6 +82,9 @@
 
     .preview
       block-size: clamp(var(--control-height), 100%, calc(var(--control-height) * 3.5))
+      // WebKit sizes the column off the 100% before the clamp, and the press
+      // beside it is crushed: the chip's 4:5 width at its tallest caps it.
+      max-inline-size: calc(var(--control-height) * 3.5 * 4 / 5)
 
     .yours
       block-size: 100%
