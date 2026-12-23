@@ -487,6 +487,12 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A closed table remembers it was closed from the first
+  instant.** The room wrote it once its storage had finished emptying, so a
+  phone coming back in that gap was told the code never held a table, and a
+  table opened on the same code could have its one-hour deadline replaced by
+  a day's. The two are now written together.
+
 - `[Game]` **The home's code box takes a code and nothing else.** The field
   held six characters for a code of four: it now keeps four, drops the space
   or the dash a code read aloud is written with, and shows them in capitals

@@ -512,14 +512,17 @@ export class RoomObject extends DurableObject<Env> {
         this.connections.clear()
         this.engine = null
         void this.ctx.storage.deleteAlarm()
-        void this.ctx.storage.deleteAll().then(async () => {
-          if (ending === 'closed') {
-            const closedAt = nowMs()
+        void this.ctx.storage.deleteAll()
 
-            this.ctx.storage.kv.put(CLOSED_BY_HOST_KEY, closedAt)
-            await this.ctx.storage.setAlarm(closedAt + CLOSED_BY_HOST_KEPT_MS)
-          }
-        })
+        // In the same turn as the deletion, never once it resolves: the host
+        // has already heard the close, and a restart in between lost the
+        // trace, or the code's next room had its alarm taken by this one.
+        if (ending === 'closed') {
+          const closedAt = nowMs()
+
+          this.ctx.storage.kv.put(CLOSED_BY_HOST_KEY, closedAt)
+          void this.ctx.storage.setAlarm(closedAt + CLOSED_BY_HOST_KEPT_MS)
+        }
       },
       now: nowMs,
       persist: (current) => {
