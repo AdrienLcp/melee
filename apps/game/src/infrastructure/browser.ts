@@ -363,13 +363,26 @@ export const afterViewTransitions = (listener: () => void): (() => void) => {
 }
 
 /**
- * Wraps every view transition the page starts, the router's included, for two
- * jobs. Chromium rejects a transition's `ready` when the viewport changes
- * before the new screen is captured — an address bar retracting as a page is
- * left — and, against the spec, leaves the rejection unhandled: the transition
- * is skipped and the page lands either way, so the line is taken out of the
- * console. And it counts the transitions still playing, which `replaceScreen`
- * reads so as not to skip one.
+ * React lets a transition the browser skipped go by when its message is this
+ * one whole. Chromium now writes the reason after it — `. Document hidden` —
+ * and React reports each as a fault the page never had.
+ */
+const SKIPPED_TRANSITION_MESSAGE =
+  'Transition was aborted because of invalid state'
+
+const inReactsWords = (reason: unknown): unknown =>
+  reason instanceof DOMException && reason.name === 'InvalidStateError'
+    ? new DOMException(SKIPPED_TRANSITION_MESSAGE, reason.name)
+    : reason
+
+/**
+ * Wraps every view transition the page starts, React's included, for two
+ * jobs. The browser skips a transition — and rejects its `ready` — when the
+ * tab is hidden, or when the viewport changes before the new screen is
+ * captured, an address bar retracting as a page is left: the page lands either
+ * way, so the rejection is said as the skip it is and never left unhandled.
+ * And it counts the transitions still playing, which `replaceScreen` reads so
+ * as not to skip one.
  */
 export const watchViewTransitions = (): void => {
   if (typeof document.startViewTransition !== 'function') {
@@ -380,8 +393,12 @@ export const watchViewTransitions = (): void => {
 
   document.startViewTransition = (update) => {
     const transition = start(update)
+    const ready = transition.ready.catch((reason: unknown) => {
+      throw inReactsWords(reason)
+    })
+    ready.catch(() => undefined)
+    Object.defineProperty(transition, 'ready', { value: ready })
     viewTransitionsRunning += 1
-    transition.ready.catch(() => undefined)
     transition.finished.then(markViewTransitionEnded, markViewTransitionEnded)
 
     return transition
