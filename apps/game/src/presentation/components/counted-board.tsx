@@ -64,7 +64,10 @@ export const CountedBoard: React.FC<CountedBoardProps> = ({
       ) : (
         <ol
           className='reaction-board'
-          style={{ '--outcome-rows': rows.length }}
+          style={{
+            '--outcome-rows': rows.length,
+            '--outcome-rows-in-two': Math.ceil(rows.length / 2)
+          }}
         >
           {rows.map((row, place) => (
             <li

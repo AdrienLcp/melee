@@ -706,10 +706,30 @@
           align-self: stretch
           container-type: size
 
+          --board-rows: var(--outcome-rows, 5)
+
           // A chip is its place token's 1.28em and 0.44em of padding, with
           // the gap between rows on top — and the cap the reveal's chips share.
           li
-            font-size: clamp(var(--text-xs), calc((100cqh - (var(--outcome-rows, 5) - 1) * var(--space-2xs)) / var(--outcome-rows, 5) / 1.8), 1.75rem)
+            font-size: clamp(var(--text-xs), calc((100cqh - (var(--board-rows) - 1) * var(--space-2xs)) / var(--board-rows) / 1.8), 1.75rem)
+
+        // Past twelve seats the order stands in two columns read down, as on
+        // the wall: one of twenty-four was cut at the panel's foot.
+        .reaction-board:not(.wall-page *):has(> li:nth-child(13))
+          --board-rows: var(--outcome-rows-in-two, 12)
+
+          align-content: start
+          column-gap: var(--space-s)
+          display: grid
+          grid-auto-flow: column
+          grid-template: repeat(var(--outcome-rows-in-two, 12), auto) / repeat(2, minmax(0, 1fr))
+
+  // At the text floor a full table's order can still outgrow a console's box:
+  // it scrolls there, as the standings do, its chips' edge kept clear of the
+  // clip.
+  .stage.revealed > .reveal-panel.bare .reaction-board:not(.wall-page *)
+    overflow-y: auto
+    padding: 0rem 3px 3px 0rem
 
   // The console's map keeps a floor its box cannot squeeze: a shrinking map
   // was drawn over the podium on a phone and cut to a strip beside the

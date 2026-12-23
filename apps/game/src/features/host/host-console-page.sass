@@ -1072,6 +1072,17 @@
             li
               font-size: clamp(var(--text-xs), calc((100cqh - (var(--board-rows) - 1) * var(--space-2xs)) / var(--board-rows) / 1.8), var(--text-m))
 
+          // A tablet stood up holds a full table's in two, as a wide screen.
+          @container outcome (width >= 36rem)
+            .reaction-board:not(.wall-page *):has(> li:nth-child(13))
+              --board-rows: var(--outcome-rows-in-two, 12)
+
+              align-content: start
+              column-gap: var(--space-s)
+              display: grid
+              grid-auto-flow: column
+              grid-template: repeat(var(--outcome-rows-in-two, 12), auto) / repeat(2, minmax(0, 1fr))
+
           // A box lying down deals the order into two columns, read down.
           @container outcome (aspect-ratio > 2)
             .reaction-board

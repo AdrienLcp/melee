@@ -48,7 +48,13 @@ export const ReactionBoard: React.FC<ReactionBoardProps> = ({
   return (
     // Ordered rather than a bare list, and for once the numbering is the
     // content: the room is reading a finishing order, not a set of names.
-    <ol className='reaction-board' style={{ '--outcome-rows': rows.length }}>
+    <ol
+      className='reaction-board'
+      style={{
+        '--outcome-rows': rows.length,
+        '--outcome-rows-in-two': Math.ceil(rows.length / 2)
+      }}
+    >
       {rows.map((row, place) => (
         <li
           className={

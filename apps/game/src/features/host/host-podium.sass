@@ -137,6 +137,31 @@
         &:has(> .stage.revealed > .reveal-panel:is([data-game='thinkalike'], [data-game='fiveclues']))
           height: max(var(--podium-round-height), 46rem)
 
+        // A finishing order asks for its rows at the text floor, twelve in
+        // the card of a laptop or a full table in one column where half of it
+        // leaves a name no room, and a count for its target over them: the
+        // card grows past the fold and the column scrolls.
+        &:has(> .stage.revealed .reaction-board > li:nth-child(10))
+          --order-height: 32rem
+
+          height: max(var(--podium-round-height), var(--order-height))
+
+          &:has(> .stage.revealed .counted-board)
+            --order-height: 41rem
+
+        @media (width < 80rem)
+          &:has(> .stage.revealed .reaction-board > li:nth-child(13))
+            --order-height: 60rem
+
+            &:has(> .stage.revealed .counted-board)
+              --order-height: 69rem
+
+            .stage.revealed > .reveal-panel.bare .reaction-board
+              --board-rows: var(--outcome-rows, 5)
+
+              grid-auto-flow: row
+              grid-template: none / minmax(0, 1fr)
+
         // Every seat's pin on the ruler, at a size one reader can still tell
         // apart: the card grows past the fold and the column scrolls.
         &:has(> .stage.playing[data-make-number='watching'])

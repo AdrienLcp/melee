@@ -489,6 +489,17 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Every row glides when a player comes or goes during a reveal.**
+  The rows that had just changed rank jumped to their place, and a player
+  leaving mid-climb jumped before fading.
+- `[Game]` **The host's console shows every time of Reflex and Inner clock.**
+  Past twelve players the finishing order stands in two columns, as on the
+  room's screen, where a table of twenty-four was cut after fifteen; where a
+  column leaves the names no room it stays in one and the page grows.
+- `[Game]` **A phone as the room's screen holds a full table.** Around the
+  track, the lobby's card ran under the cases and left the players out; it now
+  gives up its rules and its extra words first. Reflex's last six times are
+  back at 320×568.
 - `[Game]` **A name kept for guests says so.** Typing _Guest 2_ as a nickname
   was answered _someone already took that nickname_, though nobody had.
 - `[Game]` **A code left before it is answered leaves a new visitor new.** A

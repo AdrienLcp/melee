@@ -108,6 +108,10 @@ three abreast at any width, four past nine and six past sixteen. A phone
 stood up seats its table two abreast, three past sixteen seats, and four on
 the shortest.
 
+A lobby set round the track on a phone gives up the rules and the words over
+the address, then the next game's spine; the code, the square, the address
+and the head of the seats stay (`table-lobby.sass`).
+
 **An address is one piece, and the published site's is longer than
 `localhost`'s.** The code and the line under it are sized off the card they
 stand on — its padding and stroke taken out, never a share of the invitation

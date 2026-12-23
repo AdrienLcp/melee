@@ -2744,6 +2744,164 @@ for (const lobby of SCORED_LOBBIES) {
   })
 }
 
+/** A phone standing in for the room's screen, at its smallest. */
+const PHONE_WALLS = [
+  [320, 568],
+  [360, 640],
+  [390, 844],
+  [568, 320],
+  [667, 375]
+] as const
+
+const fullTableRace = () => {
+  const view = reflexView('revealed', SERVER_TIME - 5_000)
+
+  return {
+    ...view,
+    players: fullTable,
+    round: {
+      ...view.round,
+      content: {
+        ...view.round.content,
+        presses: fullTable.map((player, order) => ({
+          atServerTime: SERVER_TIME - 4_788 + order * 37,
+          playerId: player.id
+        }))
+      },
+      lockedOutPlayerIds: []
+    }
+  }
+}
+
+/**
+ * The rows of a finishing order drawn past the panel that clips them, or past
+ * the foot of a screen that never scrolls.
+ */
+const cutTimes = (neverScrolls: boolean): string[] => {
+  const board = document.querySelector<HTMLElement>('.reaction-board')
+  const panel = board?.closest('.reveal-panel')
+
+  if (board === null || panel == null) {
+    return ['no finishing order']
+  }
+
+  const foot = Math.min(
+    board.getBoundingClientRect().bottom,
+    panel.getBoundingClientRect().bottom,
+    neverScrolls ? innerHeight : Number.POSITIVE_INFINITY
+  )
+
+  return [...board.children]
+    .filter((row) => {
+      const { bottom, right } = row.getBoundingClientRect()
+
+      return bottom > foot + 1 || right > innerWidth + 0.5
+    })
+    .map((row) => row.textContent ?? '')
+}
+
+for (const screen of [
+  {
+    name: 'wall',
+    neverScrolls: true,
+    path: 'wall',
+    view: { ...fullTableRace(), isSpeaker: false, wallCount: 1, wallNumber: 1 },
+    viewports: [...PHONE_WALLS, ...WALL_VIEWPORTS]
+  },
+  {
+    name: 'console beside a wall',
+    neverScrolls: false,
+    path: 'host',
+    view: { ...fullTableRace(), isWallConnected: true, wallCount: 1 },
+    viewports: ROOM_VIEWPORTS
+  }
+]) {
+  test(`[layout] ${screen.name}, the finishing order of a full reflex race: every time inside its box`, async ({
+    page
+  }) => {
+    await serveRoom({ page, view: screen.view })
+    await page.addInitScript(() => {
+      localStorage.setItem('melee:locale', 'fr')
+      localStorage.setItem('melee:volume', '0')
+    })
+    await page.setViewportSize({ height: 1080, width: 1920 })
+    await page.goto(`/${screen.path}/${ROOM_CODE}`)
+    await expect(page.locator('.reaction-board > li')).toHaveCount(24)
+
+    const faults: string[] = []
+
+    for (const [width, height] of screen.viewports) {
+      await resizeTo({ height, page, width })
+
+      const cut = await page.evaluate(cutTimes, screen.neverScrolls)
+
+      if (cut.length > 0) {
+        faults.push(`${width}×${height} ${cut.length} cut: ${cut[0]}`)
+      }
+    }
+
+    expect(faults).toEqual([])
+  })
+}
+
+test('[layout] wall, the lobby of a full table on a track, on a phone: the card and the seats inside the track', async ({
+  page
+}) => {
+  await serveRoom({
+    page,
+    view: {
+      ...scoredLobbyOnATrack({
+        view: consoleView(LONGEST_PROMPT),
+        youId: null
+      }),
+      isSpeaker: false,
+      wallCount: 1,
+      wallNumber: 1
+    }
+  })
+  await page.addInitScript(() => {
+    localStorage.setItem('melee:locale', 'fr')
+    localStorage.setItem('melee:volume', '0')
+  })
+  await page.setViewportSize({ height: 844, width: 390 })
+  await page.goto(`/wall/${ROOM_CODE}`)
+  await expect(page.locator('.stage.table-lobby')).toBeVisible()
+
+  const faults: string[] = []
+
+  for (const [width, height] of PHONE_WALLS) {
+    await resizeTo({ height, page, width })
+
+    // The page's padding is the track's band.
+    const outside = await page.evaluate(() => {
+      const main = document.querySelector<HTMLElement>('.host-console-page')
+
+      if (main === null) {
+        return ['no page']
+      }
+
+      const band = Number.parseFloat(getComputedStyle(main).paddingBlockEnd)
+
+      return ['.table-card', '.arrivals', '.seat-count'].filter((piece) => {
+        const box = document.querySelector(piece)?.getBoundingClientRect()
+
+        return (
+          box === undefined ||
+          box.height === 0 ||
+          box.top < 0 ||
+          box.bottom > innerHeight - band + 12
+        )
+      })
+    })
+
+    if (outside.length > 0) {
+      faults.push(`${width}×${height} ${outside.join(', ')}`)
+    }
+  }
+
+  expect(faults).toEqual([])
+})
+
 /** Whatever is drawn past the stage, outside a box made to scroll. */
 const strayFromTheStage = (): string[] => {
   const stage = document.querySelector<HTMLElement>(

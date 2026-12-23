@@ -1,5 +1,5 @@
 import type React from 'react'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 
 import type { GameKind } from '@melee/protocol/game'
 import type { PlayerId } from '@melee/protocol/identifiers'
@@ -31,6 +31,10 @@ import './scoreboard.sass'
 const PLAYERS_PER_COLUMN = 8
 
 const ROW_EXIT_ANIMATION = 'page-leave'
+
+/** The reveal moving a row to its new place, in `scoreboard.sass`. */
+const CLIMB_ANIMATION = 'standing-moves'
+const NO_CLIMBS: ReadonlyMap<PlayerId, number> = new Map()
 
 type ScoreboardProps = {
   /** For a caller that lays the rows out differently — the final board does. */
@@ -161,21 +165,33 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
         seat: players.findIndex((seated) => seated.id === row.player.id)
       }))
   })
-  const climbs = rows.map(({ isLeaving, player }, at) =>
-    isLeaving ? 0 : placesClimbedBy({ at, player, rankedBefore })
+  // The reveal's own move, read once as the board comes up: a seat coming or
+  // going shifts every place under it, and is no climb. Dropped once played,
+  // since a row moved in the DOM would start it over.
+  const [climbs, setClimbs] = useState<ReadonlyMap<PlayerId, number>>(
+    () =>
+      new Map(
+        rows.map(({ player }, at) => [
+          player.id,
+          placesClimbedBy({ at, player, rankedBefore })
+        ])
+      )
   )
   const list = useRef<HTMLOListElement>(null)
 
-  // A row that climbed or fell plays its own move, once the reveal's card has
-  // struck: only the rows that kept their places make room and close up.
+  // Makes room and closes up on `transform`, where the reveal's move runs on
+  // `translate`: a row still climbing plays both.
   useRowsTravel({
     list,
-    order: rows
-      .filter((_, at) => climbs[at] === 0)
-      .map(({ player }) => player.id)
-      .join(' '),
+    order: rows.map(({ player }) => player.id).join(' '),
     pace: 'gather'
   })
+
+  const endClimbs = (event: React.AnimationEvent) => {
+    if (event.animationName === CLIMB_ANIMATION) {
+      setClimbs(NO_CLIMBS)
+    }
+  }
 
   // A seat walking a pawn prints its case and nothing else: the room plays for
   // the track or for points, never both.
@@ -192,6 +208,7 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
       ]
         .filter(Boolean)
         .join(' ')}
+      onAnimationEnd={endClimbs}
       ref={list}
       style={{
         // The rows drawn, one leaving included: counted without it, a list in
@@ -203,8 +220,8 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
         ...(isResult === true ? { '--scoreboard-count': rows.length } : {})
       }}
     >
-      {rows.map(({ isLeaving, player, rank, seat }, at) => {
-        const placesClimbed = climbs[at] ?? 0
+      {rows.map(({ isLeaving, player, rank, seat }) => {
+        const placesClimbed = climbs.get(player.id) ?? 0
         const isYou = player.id === youId
         const nickname = (
           <>
@@ -242,7 +259,7 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
               (seatedBefore !== undefined && !seatedBefore.has(player.id)) ||
               undefined
             }
-            data-key={placesClimbed === 0 ? player.id : undefined}
+            data-key={player.id}
             data-leaving={isLeaving || undefined}
             data-moved={
               placesClimbed === 0

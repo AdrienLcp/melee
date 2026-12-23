@@ -32,8 +32,9 @@
     // passes over the rows it overtakes.
     li[data-moved]
       --moved-travel: var(--moved-from)
+      --climb: standing-moves calc(var(--transition-slow, 0s) * 1.5) var(--ease-glide) calc(var(--transition-slow, 0s) * 3) backwards
 
-      animation: standing-moves calc(var(--transition-slow, 0s) * 1.5) var(--ease-glide) calc(var(--transition-slow, 0s) * 3) backwards
+      animation: var(--climb)
       position: relative
 
     li[data-moved='up']
@@ -51,7 +52,13 @@
       --travel-offset: 0 -40%
       --travel-scale: 1.08
 
-      animation: page-leave var(--transition-slow, 0s) var(--ease-in) forwards
+      --exit: page-leave var(--transition-slow, 0s) var(--ease-in) forwards
+
+      animation: var(--exit)
+
+    // Leaving mid-climb, it sets off from where the climb holds it.
+    li[data-moved][data-leaving]
+      animation: var(--climb), var(--exit)
 
     &.ranked li
       grid-template-columns: auto 1fr auto

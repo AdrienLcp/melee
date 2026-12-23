@@ -782,11 +782,14 @@
               max-height: 52dvh
 
             // Twelve chips a column need half the height of a phone standing up,
-            // and the standings' twelve rules fit the other half.
-            @media (height >= 40rem)
-              > .reveal-panel.bare:has(.reaction-board > li:nth-child(13))
-                flex-grow: 3
-                max-height: 52dvh
+            // and the standings' twelve rules fit the other half. A short one
+            // drops the round's heading, and the gap under it goes too.
+            > .reveal-panel.bare:has(.reaction-board > li:nth-child(13))
+              flex-grow: 3
+              max-height: 52dvh
+
+              @media (height < 45rem)
+                row-gap: 0rem
 
             // Five rungs under the summit need more than half a tablet hung
             // upright, and the standings divide whatever they are handed.

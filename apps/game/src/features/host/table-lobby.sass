@@ -87,6 +87,18 @@
         min-height: 0
         padding: 0
 
+      // The offer to sound stands in the menu's corner, over the band the
+      // seats leave it: in the flow it pushed the card under the track.
+      > header:has(.sound-offer)
+        align-self: flex-end
+        justify-self: end
+        min-height: 0
+        position: absolute
+        z-index: 1
+
+        > :not(.leaves-in-place:has(.sound-offer))
+          display: none
+
       > .stage.table-lobby
         align-content: stretch
         align-items: center
@@ -490,3 +502,21 @@
     .table-lobby :is(.seat-chip, .seat-count)
       font-size: var(--text-xs)
       min-height: 0
+
+  // A phone as the room's screen: the card ran under the track with every
+  // seat out of sight. The rules go first, then the words over the address,
+  // then the next game's spine and the air between the lines; the code, the
+  // square and the seats stay.
+  @media (width < 30rem) and (height < 45rem), #{layout.$lying-down} and (height < 24rem)
+    .table-lobby .table-card :is(.table-rules, .invite)
+      display: none
+
+  @media (width < 30rem) and (height < 37rem), #{layout.$lying-down} and (height < 22rem)
+    .table-lobby .table-card
+      row-gap: var(--space-2xs)
+
+      .next-spine
+        display: none
+
+      .room-invitation :is(.code, .qr-words)
+        margin-block-start: 0
