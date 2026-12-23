@@ -516,6 +516,14 @@ one part.
   browser (960×540, 960×480) cut the address and the last seats, a
   television hung upright stood its code halfway down an empty column, and
   a phone lying down broke the code in two.
+- `[Game]` **A phone lying down as the room's screen shows a square a camera
+  reads.** Under the code's card and over its own words the square was 51px
+  at 667×375 and some thirty at 568×320. Under 30rem tall the words go and
+  the square takes their height — 100px at 667×375, 113 at 844×390 — and
+  under 21rem, where no height is left for one, it goes and the card says
+  the code and where to type it. Under its browser's own bars such a screen
+  seats its table three to six abreast, where a table narrower than 18rem
+  stood one seat a row.
 - `[Game]` **The address under the code stays in its card on the room's
   screen.** _À taper sur_ and the site's address are one piece, and the
   published site's is longer than a development machine's: on a television's

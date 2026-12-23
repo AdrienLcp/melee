@@ -93,9 +93,13 @@ taller, a television hung that way included — the code beside its square
 over the table; any other shape, the invitation beside the table, the code
 over its square, the square held to the height the words leave it. Under
 36rem tall the address under the square goes — the code's own line says it —
-under 30rem the seats stand three abreast, and under 23rem the square goes
-too, smaller than a camera reads. A phone stood up seats its table two
-abreast, three past sixteen seats, and four on the shortest.
+under 30rem the seats stand three abreast and the words under the square go,
+their height the square's, and under 21rem the square goes too, smaller
+than a camera reads: a square is never drawn under 2.5px a module. Under
+19.5rem — a phone lying down under its browser's bars — the seats stand
+three abreast at any width, four past nine and six past sixteen. A phone
+stood up seats its table two abreast, three past sixteen seats, and four on
+the shortest.
 
 **An address is one piece, and the published site's is longer than
 `localhost`'s.** The code and the line under it are sized off the card they

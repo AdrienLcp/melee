@@ -153,9 +153,23 @@
           .join-url
             display: none
 
+        // A phone lying down has the height for the code's card and a square
+        // a camera reads, or for the words under it, not both: the square
+        // was 51px at 667×375. Its words go, the gap over it closes, and it
+        // takes what the header and the card leave — 12.25rem and 15% of the
+        // screen.
+        @media (height < 30rem)
+          row-gap: var(--space-s)
+
+          .qr-words
+            display: none
+
+          .qr-card
+            inline-size: min(100%, calc(var(--shown-height) * 0.85 - 12.25rem))
+
         // Shorter still, the height left is a square no camera reads: it
-        // goes with its words, and the card says the code and where it goes.
-        @media (height < 23rem)
+        // goes, and the card says the code and where it goes.
+        @media (height < 21rem)
           .qr
             display: none
 
@@ -224,6 +238,20 @@
         @media (aspect-ratio > 3 / 4) and (height < 22rem)
           &:has(.scoreboard li:nth-child(17))
             --seat-columns: 4
+
+        // Under 19.5rem tall — a phone lying down under its browser's own
+        // bars — the table has four rows' height, and it can be narrower
+        // than 18rem: left to the grid's own columns it stood one seat a
+        // row, 16 seats as 16 rules. Three abreast at any width, four past
+        // nine seats, six past sixteen.
+        @media (aspect-ratio > 3 / 4) and (height < 19.5rem)
+          --seat-columns: 3
+
+          &:has(.scoreboard li:nth-child(10))
+            --seat-columns: 4
+
+          &:has(.scoreboard li:nth-child(17))
+            --seat-columns: 6
 
         // A phone stood up is narrower than the grid's own two columns, and
         // under its invitation it has the height for eight rows: one column
