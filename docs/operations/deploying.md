@@ -18,6 +18,11 @@ Nothing is built or deployed from this machine.
 
 ## Ship to staging — `pnpm ship`
 
+From a worktree, `pnpm worktree land` does this and plays the suite before
+`main` has the commit ([scripts.md](scripts.md)). `pnpm ship` is for work
+committed in the main checkout: it pushes `main` first and reads the suite
+after, so a red run is on `main` until it is fixed.
+
 Prerequisites: on `main`, everything committed, `origin/main` pulled, `gh`
 logged in ([README.md](README.md)).
 
