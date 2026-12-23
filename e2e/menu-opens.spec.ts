@@ -74,36 +74,46 @@ test('[e2e] the menu opens on the frame after its first press, fetching nothing'
   await page.goto('/en')
   await landed
 
-  const fetchedOnOpen: string[] = []
-  page.on('request', (request) => {
-    if (['script', 'stylesheet'].includes(request.resourceType())) {
-      fetchedOnOpen.push(request.url())
-    }
-  })
-
-  const framesToDraw = await page.evaluate(async (mostFrames) => {
+  // Read off the page's own clock: Firefox tells Playwright of a request late
+  // on a busy runner, and modules in hand before the press came after it.
+  const { fetched, framesToDraw } = await page.evaluate(async (mostFrames) => {
     const nextFrame = () =>
       new Promise((resolve) => requestAnimationFrame(resolve))
 
+    // The buffer stops at 250 entries, which a dev page fills on its own.
+    performance.clearResourceTimings()
+    const pressedAt = performance.now()
     document.querySelector<HTMLElement>('.app-menu .trigger')?.click()
+
+    // The open menu fetches the wall's page a moment later, on purpose: only
+    // what was fetched before it drew counts.
+    const modulesSincePress = () =>
+      performance
+        .getEntriesByType('resource')
+        .filter(
+          ({ name, startTime }) =>
+            startTime >= pressedAt &&
+            /\.(?:css|js|sass|tsx?)(?:\?|$)/.test(name)
+        )
+        .map(({ name }) => name)
 
     for (let frame = 1; frame <= mostFrames * 10; frame += 1) {
       await nextFrame()
 
       if (document.querySelector('.app-menu-leaflet') !== null) {
-        return frame
+        return { fetched: modulesSincePress(), framesToDraw: frame }
       }
     }
 
-    return Number.POSITIVE_INFINITY
+    return {
+      fetched: modulesSincePress(),
+      framesToDraw: Number.POSITIVE_INFINITY
+    }
   }, mostFramesToDraw)
-  // The open menu fetches the wall's page a moment later, on purpose: only
-  // what left before it drew counts.
-  const fetchedBeforeDrawn = [...fetchedOnOpen]
 
   await expect(page.getByRole('dialog')).toBeVisible()
   expect(framesToDraw).toBeLessThanOrEqual(mostFramesToDraw)
-  expect(fetchedBeforeDrawn).toEqual([])
+  expect(fetched).toEqual([])
 })
 
 /** Longer than a fold takes to close, so one drawn open is caught on its way. */

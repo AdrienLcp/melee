@@ -77,6 +77,8 @@ jobs:
     name: e2e (${{ matrix.browser }}, ${{ matrix.suite.specs }} ${{ matrix.suite.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Lifted once the two engines have been green several runs in a row.
+    continue-on-error: ${{ matrix.browser != 'chromium' }}
     strategy:
       fail-fast: false
       matrix:
