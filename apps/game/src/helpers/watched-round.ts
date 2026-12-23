@@ -10,7 +10,6 @@ export type SeatInRound = Pick<
   round: {
     /** `wave` is the pairs board's alone. */
     content: { kind: string; wave?: { count: number } }
-    duel: unknown
     joinedAfterStart: boolean
   } | null
   settings: Pick<PlayerRoomView['settings'], 'teams'>
@@ -26,15 +25,14 @@ export const isPickingTeam = ({
   teamOfSeat({ playerId: youId, teams }) === null
 
 /**
- * Whether the seat arrived while the round was in play, and looks on as the
- * room's own screen does: the server refuses everything it could send. The
- * room around a duel, or waiting its wave at a pairs board, is out of the round
- * too, and those games have a screen of their own for it.
+ * Whether the seat looks on at the round as the room's own screen does: it
+ * arrived while the round was in play, or two others are duelling. The server
+ * refuses everything it could send. A seat waiting its wave at a pairs board is
+ * out of the round too, and that board has a screen of its own for it.
  */
 export const watchesTheRound = (view: SeatInRound): boolean =>
   view.isHostConnected &&
   (view.phase === 'playing' || view.phase === 'buzzed') &&
   view.round?.joinedAfterStart === true &&
-  view.round.duel === null &&
   (view.round.content.wave?.count ?? 1) === 1 &&
   !isPickingTeam(view)

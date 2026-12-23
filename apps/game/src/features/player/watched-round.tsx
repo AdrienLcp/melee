@@ -12,6 +12,7 @@ import { useSlateWall } from '@/features/host/use-slate-wall'
 import { asRoomScreenView } from '@/features/wall/wall-view'
 import { slateLabelsOf } from '@/helpers/slate-labels'
 import { BoardTrack } from '@/presentation/components/board-track'
+import { DuelBadge } from '@/presentation/components/duel-badge'
 import { Main } from '@/presentation/components/main'
 import { RoundChrome } from '@/presentation/components/round-chrome'
 
@@ -28,8 +29,9 @@ export type WatchedRoundProps = {
 }
 
 /**
- * The round in play on the screen of a seat that arrived after it started: the
- * stage the wall draws, with nothing on it to press, beside who is at the
+ * The round in play on the screen of a seat that is not in it — it arrived
+ * after the start, or two others are duelling, which the badge says: the stage
+ * the wall draws, with nothing on it to press, beside who is at the
  * table and what they hold. The room may have no wall, or be somewhere else.
  */
 export const WatchedRound: React.FC<WatchedRoundProps> = ({
@@ -46,12 +48,12 @@ export const WatchedRound: React.FC<WatchedRoundProps> = ({
     wallNumber: 1
   })
   const slateWall = useSlateWall(roomView)
+  const duel = view.round?.duel ?? null
 
   return (
     <>
       <Main className='host-console-page watched-round'>
         <RoundChrome
-          duel={view.round?.duel ?? null}
           lineUp={view.settings.lineUp}
           players={view.players}
           round={view.round}
@@ -60,7 +62,16 @@ export const WatchedRound: React.FC<WatchedRoundProps> = ({
           teams={view.teams}
           youId={view.youId}
         />
-        <MidRoundNotice />
+        {duel === null ? (
+          <MidRoundNotice />
+        ) : (
+          <DuelBadge
+            duel={duel}
+            players={view.players}
+            seatId={view.youId}
+            teams={view.teams}
+          />
+        )}
         {/* The pile of papers being marked is sent to the wall alone, so a
             slate is the item on it, as every seat's own screen says it. */}
         {view.round?.content.kind === 'slate' && !view.isPaused ? (

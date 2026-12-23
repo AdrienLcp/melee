@@ -31,7 +31,6 @@ const at = (
       ? null
       : {
           content: { kind: 'petitbac', sheetsClosed },
-          duel: null,
           joinedAfterStart: isLate
         },
   settings: {
@@ -185,9 +184,9 @@ describe('playerScreenLanding', () => {
     expect(playerScreenLanding({ from: null, to: watching })).toBe('drawn')
   })
 
-  it('[latecomer] leaves a duel and a pairs wave to the screens those rounds have', () => {
+  it('[latecomer] leaves a pairs wave to its own board', () => {
     const late = at('playing', { isLate: true })
-    const round = { duel: null, joinedAfterStart: true }
+    const round = { joinedAfterStart: true }
     const waves = (count: number) => ({ kind: 'pairsbrawl', wave: { count } })
 
     expect(watchesTheRound(late)).toBe(true)
@@ -196,12 +195,6 @@ describe('playerScreenLanding', () => {
     ).toBe(true)
     expect(
       watchesTheRound({ ...late, round: { ...round, content: waves(3) } })
-    ).toBe(false)
-    expect(
-      watchesTheRound({
-        ...late,
-        round: { ...round, content: { kind: 'quiz' }, duel: { seatIds: [] } }
-      })
     ).toBe(false)
   })
 })

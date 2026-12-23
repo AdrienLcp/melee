@@ -38,20 +38,14 @@ import {
   standingOf,
   standsOnPodium
 } from '@melee/core/scoring/scoreboard'
-import { playsThisRound } from '@melee/core/team/duel'
 import { teamOfSeat, teamStandingOf } from '@melee/core/team/team-board'
 import {
   type ClockEstimate,
   millisecondsUntil
 } from '@melee/core/time/clock-sync'
 
-import { LightsRace } from '@/features/host/lights-race'
 import { LightsRanking } from '@/features/host/lights-ranking'
 import { PairsReveal } from '@/features/host/pairs-reveal'
-import { PairsTable } from '@/features/host/pairs-table'
-import { PuzzlesTable } from '@/features/host/puzzles-table'
-import { RushTable } from '@/features/host/rush-table'
-import { ScaleTable } from '@/features/host/scale-table'
 import { useCrossFadeOnReshape } from '@/features/host/use-cross-fade-on-reshape'
 import { type PlayerAnswer, TypedAnswer } from '@/features/player/answer-forms'
 import { BackAtTheTable } from '@/features/player/back-at-the-table'
@@ -497,18 +491,6 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
         )}
       </section>
     )
-  }
-
-  // A duel between two other seats: this one is in the game and owes nothing,
-  // so it reads the round over a duellist's shoulder — the room may have no
-  // wall to watch it on.
-  if (
-    view.phase === 'playing' &&
-    round != null &&
-    round.duel !== null &&
-    !playsThisRound({ duel: round.duel, seatId: view.youId })
-  ) {
-    return <WatchedDuel clock={clock} round={round} view={view} />
   }
 
   // Nothing to press in any phase: the table plays it, the host calls who
@@ -1006,128 +988,6 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
   }
 
   return <Buzzer clock={clock} onBuzz={onBuzz} view={view} />
-}
-
-/**
- * The round two other seats are duelling, as they are shown it and with
- * nothing on it to press: the question on its card, the four tiles printed,
- * the cards dealt face up. The server would refuse anything this seat sent.
- */
-const WatchedDuel: React.FC<{
-  clock: ClockEstimate | null
-  round: RoundView
-  view: PlayerRoomView
-}> = ({ clock, round, view }) => {
-  const translate = useTranslate()
-  const atlas = atlasContent(round)
-  const timeline = timelineContent(round)
-  const blackSquare = blackSquareContent(round)
-
-  if (scaleContent(round) !== null) {
-    return (
-      <ScaleTable
-        players={view.players}
-        round={round}
-        roundClock={null}
-        youId={view.youId}
-      />
-    )
-  }
-
-  if (pairsBrawlContent(round) !== null) {
-    return (
-      <PairsTable
-        clock={clock}
-        players={view.players}
-        round={round}
-        youId={view.youId}
-      />
-    )
-  }
-
-  if (puzzlesContent(round) !== null) {
-    return (
-      <PuzzlesTable
-        players={view.players}
-        round={round}
-        roundClock={null}
-        youId={view.youId}
-      />
-    )
-  }
-
-  if (rushContent(round) !== null) {
-    return (
-      <RushTable
-        clock={clock}
-        players={view.players}
-        round={round}
-        youId={view.youId}
-      />
-    )
-  }
-
-  if (lightsContent(round) !== null) {
-    return (
-      <LightsRace
-        clock={clock}
-        players={view.players}
-        round={round}
-        youId={view.youId}
-      />
-    )
-  }
-
-  // A staked duel prints the question alone: the room's screen holds no
-  // candidate a duellist on cash could read.
-  if (round.answerMode === 'choice' || round.answerMode === 'staked') {
-    return <ChoosingRound onAnswer={null} round={round} youId={view.youId} />
-  }
-
-  if (blackSquare !== null) {
-    return (
-      <section className='player-round black-square-round'>
-        <BlackSquareThemeCard
-          clock={clock}
-          theme={blackSquare.theme}
-          view={view}
-        />
-      </section>
-    )
-  }
-
-  if (timeline !== null) {
-    return (
-      <section className='player-round timeline-round'>
-        <RoundClock clock={clock} view={view} />
-        <TimelineStrip
-          aria-label={translate('timeline.dealt')}
-          events={timeline.events}
-          layout='dealt'
-        />
-      </section>
-    )
-  }
-
-  if (atlas?.target != null) {
-    return (
-      <section className='player-round map-round'>
-        <div className='round-card'>
-          <MapPrompt target={atlas.target} />
-          <RoundClock clock={clock} view={view} />
-        </div>
-      </section>
-    )
-  }
-
-  return (
-    <section className='player-round typed-round'>
-      <div className='round-card'>
-        <RoundQuestion round={round} />
-        <RoundClock clock={clock} view={view} />
-      </div>
-    </section>
-  )
 }
 
 /** The theme on its paper card, the round's clock along the top. */

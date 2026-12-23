@@ -1,12 +1,13 @@
 import { useScreenAwake } from '@adrienlcp/browser/react'
 import type React from 'react'
-import { Suspense, use } from 'react'
+import { Suspense, use, useEffect } from 'react'
 
 import type { RoomCode } from '@melee/protocol/identifiers'
 import type { PlayerRoomView } from '@melee/protocol/room'
 
 import { slateContent } from '@/helpers/round-content'
 import { watchesTheRound } from '@/helpers/watched-round'
+import { onceIdle } from '@/infrastructure/browser'
 import { lazyModule } from '@/infrastructure/lazy-module'
 import type { PlayerConnection } from '@/infrastructure/messaging/use-player-connection'
 import { ConnectionRefused } from '@/presentation/components/connection-refused'
@@ -36,6 +37,19 @@ const LoadedWatchedRound: React.FC<WatchedRoundProps> = (props) => {
   const { WatchedRound } = use(watchedRoundModule.load())
 
   return <WatchedRound {...props} />
+}
+
+/**
+ * Fetches the watched round before it is drawn, where a duel can come or a team
+ * is still to be picked: left to the round, a skeleton crosses the screen
+ * between the countdown and the question.
+ */
+const useWatchedRoundAhead = (isAhead: boolean): void => {
+  useEffect(
+    () =>
+      isAhead ? onceIdle(() => void watchedRoundModule.load()) : undefined,
+    [isAhead]
+  )
 }
 
 export type SeatedScreenProps = {
@@ -70,6 +84,10 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
     view?.phase === 'playing' &&
       slate?.currentItemIndex != null &&
       !slate.itemStates.includes('open')
+  )
+  useWatchedRoundAhead(
+    view !== null &&
+      (view.teams.length > 0 || view.round?.joinedAfterStart === true)
   )
   useScreenAwake(status !== 'refused' && view?.phase !== 'finished')
   useTimeOutNudge({

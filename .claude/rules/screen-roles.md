@@ -20,7 +20,8 @@ device: a phone may be the host, a laptop a player.
 | **Console, beside a wall** | the host's control panel: every figure and every setting, read by one person | pointer or touch | allowed                 |
 | **Player**                 | one person's screen, read at 40 cm in glances                                | touch            | allowed                 |
 
-A seat that arrived mid-round watches it (`watched-round.tsx`): the stage the
+A seat that arrived mid-round, or that two others are duelling in front of,
+watches (`watched-round.tsx`): the stage the
 wall draws, its clock in the first viewport, the standings under it on a phone
 and beside it on a wide screen. A stage drawn there divides a height of its
 own, set in `watched-round.sass`; a new game's is checked there too.

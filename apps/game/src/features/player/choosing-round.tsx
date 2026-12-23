@@ -9,7 +9,6 @@ import {
   longestChoiceLength,
   type PlayerAnswer
 } from '@/features/player/answer-forms'
-import { PrintedChoices } from '@/features/player/printed-choices'
 import { RoundQuestion } from '@/features/player/round-question'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 
@@ -23,8 +22,8 @@ import './choosing-round.sass'
 const LONG_CHOICE_LENGTH = 60
 
 type ChoosingRoundProps = {
-  /** Sends the pick, and says whether the socket took it; `null` for a seat watching a duel, which is shown the tiles printed. */
-  onAnswer: ((answer: PlayerAnswer) => boolean) | null
+  /** Sends the pick, and says whether the socket took it. */
+  onAnswer: (answer: PlayerAnswer) => boolean
   round: RoundView
   /** The seat answering: a player's, or the console's once its host sat down. */
   youId: PlayerId | null
@@ -50,16 +49,12 @@ export const ChoosingRound: React.FC<ChoosingRoundProps> = ({
       style={{ '--choice-length': choiceLength }}
     >
       <RoundQuestion round={round} />
-      {onAnswer === null ? (
-        <PrintedChoices round={round} />
-      ) : (
-        <ChoiceAnswer
-          key={round.id}
-          onAnswer={onAnswer}
-          round={round}
-          youId={youId}
-        />
-      )}
+      <ChoiceAnswer
+        key={round.id}
+        onAnswer={onAnswer}
+        round={round}
+        youId={youId}
+      />
     </section>
   )
 }

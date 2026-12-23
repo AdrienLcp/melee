@@ -7,6 +7,23 @@
   //
   // `:has(> .stage)` outweighs the rows the console lays for its own phases.
   .host-console-page.watched-round.watched-round:has(> .stage)
+    // On a line of its own, the badge has room for both names whole.
+    > .duel-badge
+      align-self: center
+      flex: none
+      justify-self: center
+      max-width: 100%
+
+      > .plays
+        text-align: center
+        text-wrap: balance
+        white-space: normal
+
+    // A full table still writing: twelve rows of names in the stage's height.
+    .think-alike-table .name-chip
+      font-size: var(--text-s)
+      padding-block: 0.1em
+
     @include layout.narrow
       display: flex
       gap: var(--space-m)
@@ -27,10 +44,10 @@
         &:is([class*='-stage'], [data-five-clues], [data-timeline])
           --least-block-size: 30rem
 
-        // Five cards over three rows, on a phone held upright.
+        // Five cards, one a row beside the board's frame, on a phone held upright.
         @media #{layout.$upright}
           &[data-timeline]
-            --least-block-size: 42rem
+            --least-block-size: 54.5rem
 
           // A picture or an emoji over four tiles.
           &[data-choices]
@@ -43,9 +60,31 @@
           > .think-alike-table
             grid-template: 'cloth' minmax(8rem, 1fr) 'writing' auto / minmax(0, 1fr)
 
-            .name-chip
-              font-size: var(--text-s)
-              padding-block: 0.2em
+        // The board's frame leaves a phone's card narrower than the smallest
+        // row the room's screen draws.
+        .longest-word-draw > .tiles
+          --tile-size: min(1.75rem, calc((100cqi - 3.5rem) / 9))
+
+        .make-number-draw
+          --tile-font-size: min(1.25rem, calc((100cqi - 3rem) / 12.6))
+
+          flex-wrap: wrap
+          row-gap: var(--space-xs)
+
+        // Two duellists' steps side by side in a phone's width.
+        .duellist .puzzle-steps
+          gap: var(--space-2xs)
+
+          > .step
+            block-size: 1.75rem
+            inline-size: 1.75rem
+
+          .number
+            font-size: var(--text-m)
+
+          .check
+            block-size: 1rem
+            inline-size: 1rem
 
         .five-clues-climb
           --crowd-pawn: 0.9rem
@@ -63,11 +102,13 @@
       row-gap: var(--space-m)
 
       > .round-chrome,
-      > .mid-round-notice
+      > .mid-round-notice,
+      > .duel-badge
         grid-column: 1 / -1
 
       > .stage
         grid-column: 1
+        grid-row: 3
         min-block-size: 0
 
       > .standings

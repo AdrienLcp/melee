@@ -13,8 +13,9 @@ one part.
   what the room's own screen shows — the question, the clock, the board and
   everybody's name — with nothing to press, under _Manche en cours. Tu joues à
   la prochaine._ On a phone the standings sit under the round, on a wider
-  screen beside it. A seat waiting its wave in Pairs sees the board being
-  played, where it read the same card.
+  screen beside it. The room around a duel watches on the same screen, which
+  gives it the clock and the standings it lacked. A seat waiting its wave in
+  Pairs sees the board being played, where it read the same card.
 - `[Game]` **The home opens on two doors.** A first visit reads one line
   under the wordmark — _Des jeux à jouer ensemble, chacun sur son écran._,
   then _Gratuit · Sans compte · Rien à installer_ — and finds the fork as two

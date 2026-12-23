@@ -90,9 +90,9 @@ established: the answer to "what is this round to **you**".
   on the argument that the big screen in the same room already showed both; a
   table playing at a distance has no such screen. The reveal and the final
   board stay the seat's own, as for everyone.
-- **A duel and a pairs wave keep their own screens.** The room around either is
-  out of the round by the same stamp without having arrived late
-  (`watchesTheRound`).
+- **The room around a duel watches on the same screen**, without the line: it
+  is out of the round by the same stamp, and the badge says who plays. A pairs
+  wave waiting its turn keeps the board of its own (`watchesTheRound`).
 - **The host's roster does not mark them.** A 0-score latecomer ranks equal-last
   with somebody who played five rounds and scored nothing; the browser pass gave
   no reason to change that.
