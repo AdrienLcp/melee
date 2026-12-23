@@ -487,6 +487,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The invitation and the game pages read right on a television of 2020.** On a browser with no container units, the code to type was drawn at
+  the size of body text, and so were a game's name and its headline. The code
+  is now sized off the square beside it, and a game's texts keep their
+  smallest size. Nothing changes on a current browser.
 - `[Game]` **A browser with no Web Audio runs a room.** An iPhone in Lockdown
   Mode has none, and the console showed the error screen at the first press.
   It now plays with no cue and no soundtrack.

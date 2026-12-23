@@ -50,20 +50,31 @@
     //
     // The square's `55dvh` keeps it as wide as the token over it on a screen
     // near square, where the stack's height is what holds it.
+    //
+    // A television's own browser may know neither unit: it sizes the square off
+    // the screen and the code off the square, which its token is as wide as.
+    // Left to the lines below, it drew the code at the size of body text.
     .room-invitation
-      --invitation-code-size: min(calc(var(--stage-unit) * 30), 20cqi)
-      --invitation-qr-max-width: min(100cqi, calc(var(--stage-unit) * 75), 55dvh)
+      --invitation-code-size: calc(var(--invitation-qr-max-width) * 0.17)
+      --invitation-qr-max-width: min(calc(var(--stage-unit) * 75), 55vh)
 
       flex: 0 1 auto
       gap: var(--space-stage-split)
       max-width: var(--stage-max-width)
       min-height: 0
 
+      @supports (width: 1cqi) and (height: 1dvh)
+        --invitation-code-size: min(calc(var(--stage-unit) * 30), 20cqi)
+        --invitation-qr-max-width: min(100cqi, calc(var(--stage-unit) * 75), 55dvh)
+
       @media #{layout.$lying-down}
-        --invitation-qr-max-width: min(calc((100cqi - var(--space-stage-split)) / 2), calc(var(--stage-unit) * 60))
+        --invitation-qr-max-width: min(calc(var(--stage-unit) * 60), 42vw)
 
         display: grid
         grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr)
+
+        @supports (width: 1cqi) and (height: 1dvh)
+          --invitation-qr-max-width: min(calc((100cqi - var(--space-stage-split)) / 2), calc(var(--stage-unit) * 60))
 
       // The square is the largest object: it is what a camera across the room
       // resolves, while the code is only read aloud. The token is never wider

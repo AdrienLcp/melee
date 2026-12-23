@@ -102,6 +102,10 @@ $front-door-menu-width: 4rem
       overflow: clip
       padding: calc(clamp(var(--space-l), 7vw, 3.25rem) + var(--space-s)) clamp(var(--space-l), 7vw, 3.5rem) clamp(var(--space-l), 7vw, 3.25rem)
 
+    // The lid's three texts are sized by the lid. A browser that cannot measure
+    // it keeps the smallest of each: a `cqi` beside a `var()` is invalid only
+    // once computed, and would draw all three at the size of body text.
+
     // The game's colour printed across the top of its lid, above the keyline.
     .band
       background: var(--spine)
@@ -112,14 +116,20 @@ $front-door-menu-width: 4rem
     .wordmark
       @include typography.game-wordmark
 
-      font-size: clamp(var(--text-3xl), 17cqi, 7rem)
+      font-size: var(--text-3xl)
+
+      @supports (width: 1cqi)
+        font-size: clamp(var(--text-3xl), 17cqi, 7rem)
 
     h1
       @include typography.game-door-headline
 
-      font-size: clamp(var(--text-l), 6cqi, 2.5rem)
+      font-size: var(--text-l)
       max-width: var(--measure-game-headline)
       text-wrap: balance
+
+      @supports (width: 1cqi)
+        font-size: clamp(var(--text-l), 6cqi, 2.5rem)
 
     // A paragraph of its own rather than the line under a title: the lid's gap
     // already sets it apart from the headline, so it keeps a paragraph's
@@ -129,9 +139,12 @@ $front-door-menu-width: 4rem
       @include typography.game-pitch
 
       color: var(--ink-muted)
-      font-size: clamp(var(--text-s), 3.4cqi, var(--text-m))
+      font-size: var(--text-s)
       max-width: var(--measure-game-pitch)
       text-wrap: pretty
+
+      @supports (width: 1cqi)
+        font-size: clamp(var(--text-s), 3.4cqi, var(--text-m))
 
     .game-doors
       padding-block-start: var(--space-s)
