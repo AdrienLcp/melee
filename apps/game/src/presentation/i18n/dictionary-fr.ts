@@ -1644,7 +1644,11 @@ export const FR_DICTIONARY = defineDictionary({
       label: 'Niveau',
       mixed: 'Mélangé'
     },
-    endGame: 'Terminer la partie',
+    endGame: {
+      confirm: 'Oui, on termine',
+      label: 'Terminer la partie',
+      warning: 'La partie s’arrête là, et le classement final s’affiche.'
+    },
     evening: {
       actions: 'Options de {name}',
       add: 'Ajouter un jeu',

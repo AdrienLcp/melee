@@ -1,0 +1,21 @@
+@use '../styles/fold'
+@use '../styles/swap'
+@use '../styles/typography'
+
+@layer components
+  // Asking twice opens in place: the press turns into the one that acts, and
+  // the warning's row unfolds under it, so what holds it grows rather than
+  // jumping to its new height and the pointer never has to follow the confirm.
+  .asked-twice
+    // Only where there is one: a row with nothing in it still opened its gap.
+    &:has(> .warning)
+      @include fold.opens-row('.warning', $rows-before: auto, $gap: var(--space-s), $open: '&[data-confirming]')
+
+    .presses
+      @include swap.swaps-in-one-cell('.ask', '.confirm', '&:is(.asked-twice[data-confirming] *)')
+
+    .warning
+      @include typography.caption
+
+      color: var(--ink-muted)
+      text-wrap: balance

@@ -7,6 +7,7 @@ import { rememberedSetupFor } from '@melee/core/room/host-preferences'
 import { offersSkip, withEntrySkipped } from '@melee/core/room/skipped-entry'
 import { canPlayDuel } from '@melee/core/team/duel'
 
+import { AskedTwice } from '@/presentation/components/asked-twice'
 import { Button } from '@/presentation/components/button'
 import { ReviewFlag } from '@/presentation/components/review-flag'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
@@ -200,15 +201,14 @@ export const RevealActions: React.FC<HostActionsProps> = ({
             {translate('host.holdReveal')}
           </Button>
         )}
-        <Button
-          isDisabled={!isLive}
-          onPress={() => {
+        <AskedTwice
+          exit='endGame'
+          isLive={isLive}
+          isQuiet
+          onConfirm={() => {
             send({ type: 'host.endGame' })
           }}
-          variant='underlined'
-        >
-          {translate('host.endGame')}
-        </Button>
+        />
       </div>
       <BoardMoves isLive={isLive} send={send} view={view} />
     </div>

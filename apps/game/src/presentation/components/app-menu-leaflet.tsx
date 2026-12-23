@@ -5,7 +5,7 @@ import {
 } from '@adrienlcp/theme-preference'
 import { useThemePreference } from '@adrienlcp/theme-preference/react'
 import type React from 'react'
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import type { PressEvent } from 'react-aria-components'
 import { flushSync } from 'react-dom'
 
@@ -41,6 +41,7 @@ import {
 } from '@/presentation/room-actions/room-actions-provider'
 import { themeStore } from '@/presentation/theme/theme-store'
 
+import { AskedTwice } from './asked-twice'
 import { Button } from './button'
 import { ConnectionStatus } from './connection-status'
 import {
@@ -118,8 +119,6 @@ const BecomeWallLink: React.FC<{ onPress: () => void }> = ({ onPress }) => {
 const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const { locale } = useI18n()
   const { changeGame, closeRoom, endGame, leaveSeat } = useRoomActions()
-  const [isConfirmingClose, setIsConfirmingClose] = useState(false)
-  const [isConfirmingChange, setIsConfirmingChange] = useState(false)
   const connection = useConnection()
   const translate = useTranslate()
   const isOnHome = useIsCurrentPath(homePathFor(locale))
@@ -132,12 +131,6 @@ const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   // rung that does nothing when it is pressed.
   if (isOnHome) {
     return null
-  }
-
-  // A game that ends under an open menu folds the press away, and it must come
-  // back asking rather than already confirming.
-  if (changeGame === null && isConfirmingChange) {
-    setIsConfirmingChange(false)
   }
 
   // Leaving the room is what pressing this *means* on a screen that holds a
@@ -187,84 +180,43 @@ const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         </Button>
       </HeldPress>
 
+      {/*
+        The three that cost the table its game are asked twice: a press that
+        aimed at the one above must not end everybody's evening.
+      */}
       <HeldPress isOpen={endGame !== null}>
-        <Button
-          isDisabled={!isLive}
-          onPress={() => {
+        <AskedTwice
+          exit='endGame'
+          isLive={isLive}
+          isOffered={endGame !== null}
+          onConfirm={() => {
             endGame?.()
             onDone()
           }}
-          variant='outlined'
-        >
-          {translate('host.endGame')}
-        </Button>
+        />
       </HeldPress>
 
-      {/*
-        Beside ending the game, and asked twice like closing the room: it
-        wipes the scores mid-round, and a press meant for the one above must
-        not cost the table its evening.
-      */}
       <HeldPress isOpen={changeGame !== null}>
-        <div
-          className='asked-twice'
-          data-confirming={isConfirmingChange || undefined}
-        >
-          <div className='presses'>
-            <Button
-              className='ask'
-              isDisabled={!isLive || isConfirmingChange}
-              onPress={() => {
-                setIsConfirmingChange(true)
-              }}
-              variant='outlined'
-            >
-              {translate('host.changeGame.label')}
-            </Button>
-            <Button
-              className='confirm'
-              isDisabled={!isLive || !isConfirmingChange}
-              onPress={() => {
-                changeGame?.()
-                setIsConfirmingChange(false)
-                onDone()
-              }}
-            >
-              {translate('host.changeGame.confirm')}
-            </Button>
-          </div>
-          <p className='warning'>{translate('host.changeGame.warning')}</p>
-        </div>
+        <AskedTwice
+          exit='changeGame'
+          isLive={isLive}
+          isOffered={changeGame !== null}
+          onConfirm={() => {
+            changeGame?.()
+            onDone()
+          }}
+        />
       </HeldPress>
 
-      <div
-        className='asked-twice'
-        data-confirming={isConfirmingClose || undefined}
-      >
-        <div className='presses'>
-          <Button
-            className='ask'
-            isDisabled={!isLive || isConfirmingClose}
-            onPress={() => {
-              setIsConfirmingClose(true)
-            }}
-            variant='outlined'
-          >
-            {translate('host.closeRoom.label')}
-          </Button>
-          <Link
-            className='confirm'
-            href={homePathFor(locale)}
-            onPress={() => {
-              closeRoom()
-              onDone()
-            }}
-          >
-            {translate('host.closeRoom.confirm')}
-          </Link>
-        </div>
-        <p className='warning'>{translate('host.closeRoom.warning')}</p>
-      </div>
+      <AskedTwice
+        exit='closeRoom'
+        href={homePathFor(locale)}
+        isLive={isLive}
+        onConfirm={() => {
+          closeRoom()
+          onDone()
+        }}
+      />
     </div>
   )
 }

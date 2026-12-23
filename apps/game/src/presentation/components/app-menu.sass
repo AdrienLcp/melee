@@ -2,7 +2,6 @@
 @use '../styles/fold'
 @use '../styles/invitation'
 @use '../styles/layout'
-@use '../styles/swap'
 @use '../styles/typography'
 @use '@adrienlcp/styles/accessibility'
 
@@ -422,23 +421,6 @@
       display: flex
       flex-direction: column
       gap: var(--space-s)
-
-    .warning
-      @include typography.caption
-
-      color: var(--ink-muted)
-      text-wrap: balance
-
-    // Asking twice opens in place: the warning's row unfolds over the press,
-    // and the press turns into the one that closes, so the sheet grows rather
-    // than jumping to its new height.
-    // The warning opens under the presses, so the confirm lands where the
-    // press asking for it was and the pointer never has to follow it.
-    .asked-twice
-      @include fold.opens-row('.warning', $rows-before: auto, $gap: var(--space-s), $open: '&[data-confirming]')
-
-      .presses
-        @include swap.swaps-in-one-cell('.ask', '.confirm', '&:is(.asked-twice[data-confirming] *)')
 
     .build-fold
       @include fold.opens-in-column(var(--space-m))

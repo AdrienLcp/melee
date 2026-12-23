@@ -1692,7 +1692,11 @@ export const EN_DICTIONARY = defineDictionary({
       label: 'Level',
       mixed: 'Mixed'
     },
-    endGame: 'End the game',
+    endGame: {
+      confirm: 'Yes, end it',
+      label: 'End the game',
+      warning: 'The game stops here, and the final standings go up.'
+    },
     evening: {
       actions: 'Options for {name}',
       add: 'Add a game',

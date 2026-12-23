@@ -1833,7 +1833,11 @@ const PORTUGUESE = defineDictionary({
       label: 'Nível',
       mixed: 'Misto'
     },
-    endGame: 'Terminar a partida',
+    endGame: {
+      confirm: 'Sim, terminar',
+      label: 'Terminar a partida',
+      warning: 'A partida acaba aqui, e aparece a classificação final.'
+    },
     evening: {
       actions: 'Opções de {name}',
       add: 'Adicionar um jogo',
