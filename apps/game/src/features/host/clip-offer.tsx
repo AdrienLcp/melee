@@ -3,10 +3,7 @@ import { useEffect, useRef } from 'react'
 import type { HostRoomView } from '@melee/protocol/room'
 import type { ClipFault, SilentClip } from '@melee/protocol/sound'
 
-import {
-  type ClipRefusal,
-  isClipUnheard
-} from '@melee/core/blindtest/clip-audio'
+import type { ClipRefusal } from '@melee/core/blindtest/clip-audio'
 
 import { blindtestHostContent } from '@/helpers/round-content'
 import {
@@ -28,8 +25,6 @@ export type ClipOfferState =
   | { kind: 'silent' }
 
 type ClipOfferOf = {
-  /** Whether a press has blessed an audio element on this screen. */
-  canPlay: boolean
   /** Why the round's clip is not sounding here, while this screen is the speaker. */
   fault: ClipFault | null
   /** This screen plays the clip, which is the only one that owes the offer. */
@@ -46,7 +41,6 @@ type ClipOfferOf = {
  * there is none.
  */
 export const clipOfferOf = ({
-  canPlay,
   fault,
   isSpeaker,
   view
@@ -71,13 +65,11 @@ export const clipOfferOf = ({
       : null
   }
 
-  if (isClipUnheard({ canPlay, hasClip, phase: view.phase })) {
+  if (fault === 'blocked') {
     return { kind: 'silent' }
   }
 
-  return isClipOnScreen && fault !== null && fault !== 'blocked'
-    ? { fault, kind: 'fault' }
-    : null
+  return isClipOnScreen && fault !== null ? { fault, kind: 'fault' } : null
 }
 
 type ClipNoticeOf = {

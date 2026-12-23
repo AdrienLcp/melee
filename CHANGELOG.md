@@ -500,6 +500,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The sound no longer says it is missing while it is starting.** On
+  an iPhone the browser takes up to two seconds to let a page play, longer than
+  a round takes to open: the first blind test of a table said its sound did not
+  come out, then played. The screen now waits for the answer before it says so,
+  and a press made while it waits counts, where it was ignored.
 - `[Game]` **A connection that hangs is dropped and tried again.** On a network
   whose IPv6 fails now and then, Firefox left a screen waiting up to twenty
   seconds as it opened or reloaded. After two and a half seconds the screen now

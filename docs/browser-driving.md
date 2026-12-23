@@ -438,7 +438,9 @@ watching it — the browser is muted.
 
 What answers it is the console saying so itself: `isClipUnheard` puts _Le son ne
 sort pas d'ici._ and a press on screen whenever no gesture has blessed an audio
-element on this screen. **Reload the console mid-round and look for that block**;
+element on this screen, once the browser has answered: a try still waiting
+(up to two seconds on an iPhone) says nothing. **Reload the console mid-round
+and look for that block**;
 its absence during a round the console opened is the other half of the check.
 
 ## A cue that cannot be heard can still be counted

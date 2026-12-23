@@ -122,11 +122,20 @@ describe('hasPlayedClipWindow', () => {
 })
 
 describe('isClipUnheard', () => {
-  const RUNNING = { canPlay: false, hasClip: true, phase: 'playing' } as const
+  const RUNNING = {
+    canPlay: false,
+    hasClip: true,
+    isArming: false,
+    phase: 'playing'
+  } as const
 
   it('[clip] says so when a screen with no element is on a running clip', () => {
     expect(isClipUnheard(RUNNING)).toBe(true)
     expect(isClipUnheard({ ...RUNNING, phase: 'countdown' })).toBe(true)
+  })
+
+  it('[clip] says nothing while the browser still owes its answer', () => {
+    expect(isClipUnheard({ ...RUNNING, isArming: true })).toBe(false)
   })
 
   it('[clip] says nothing once a press has blessed an element', () => {

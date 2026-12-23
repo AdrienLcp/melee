@@ -186,6 +186,14 @@ const STALL_CHECK_MS = 1_000
  */
 type Decks = readonly [HTMLAudioElement, HTMLAudioElement]
 
+/** A try the browser has not answered yet. */
+type Arming = {
+  /** `press` as soon as one lands, whoever began the try. */
+  asked: ArmingAsked
+  /** The decks while they are blessed together, `null` once one goes after the other. */
+  together: Decks | null
+}
+
 /** A round's clip, on the deck it was loaded into. */
 type LoadedClip = { deck: HTMLAudioElement; roundId: string; url: string }
 
@@ -304,9 +312,10 @@ export type RoundAudio = {
   canPlay: boolean
   /**
    * Why the round on screen's clip is not sounding here, and `null` while it
-   * plays or this screen is not the one meant to sound it. `blocked` is a
-   * screen nobody armed — or whose arming was refused — through a round with a
-   * clip; the other two are a clip an armed screen could not play.
+   * plays, while the browser still owes its answer to a try, or when this
+   * screen is not the one meant to sound it. `blocked` is a screen nobody
+   * armed — or whose arming was refused — through a round with a clip; the
+   * other two are a clip an armed screen could not play.
    */
   fault: ClipFault | null
   /**
@@ -382,12 +391,13 @@ export const useRoundAudio = ({
    */
   const heldRef = useRef(false)
   /**
-   * Whether a press is still being answered. A television takes seconds to
-   * bless its decks one after the other, and a second press meanwhile would
-   * bless a second pair: the clip then plays on from the first, which no
-   * later round reaches to stop.
+   * The try still being answered, `null` when there is none. A television
+   * takes seconds to bless its decks one after the other, and a second press
+   * meanwhile would bless a second pair: the clip then plays on from the
+   * first, which no later round reaches to stop.
    */
-  const isArmingRef = useRef(false)
+  const armingRef = useRef<Arming | null>(null)
+  const [isArming, setIsArming] = useState(false)
   const [decks, setDecks] = useState<Decks | null>(null)
   const [refusal, setRefusal] = useState<ClipRefusal | null>(null)
   const [clipFault, setClipFault] = useState<{
@@ -965,6 +975,7 @@ export const useRoundAudio = ({
   const isUnarmed = isClipUnheard({
     canPlay: decks !== null,
     hasClip: previewUrl !== null,
+    isArming,
     phase
   })
 
@@ -977,11 +988,25 @@ export const useRoundAudio = ({
         : null,
     refusal,
     unlock: (asked) => {
-      if (decks !== null || isArmingRef.current) {
+      if (decks !== null) {
         return
       }
 
-      isArmingRef.current = true
+      const running = armingRef.current
+
+      if (running !== null) {
+        // A press landing on a try nobody asked for is the gesture Safari was
+        // holding that try for: it takes the try over, on the same decks.
+        if (asked === 'press' && running.asked === 'unasked') {
+          running.asked = 'press'
+
+          for (const deck of running.together ?? []) {
+            void deck.play().catch(() => null)
+          }
+        }
+
+        return
+      }
 
       const blessed: Decks = [new Audio(SILENCE), new Audio(SILENCE)]
 
@@ -990,17 +1015,24 @@ export const useRoundAudio = ({
         deck.volume = volume
       }
 
+      const arming: Arming = { asked, together: blessed }
+
+      armingRef.current = arming
+      setIsArming(true)
+
       // Both are played inside the press: iOS blesses an element only from
       // the gesture itself, and a deck tried after an `await` stays mute there.
       // Kept only once the browser has actually let them play — storing them
       // either way made a refused first press permanent.
       void Promise.all(blessed.map(blessingOf))
         .then(async (blessings) => {
+          arming.together = null
+
           for (const deck of blessed) {
             deck.pause()
           }
 
-          const arming = armingOutcomeOf(blessings)
+          const outcome = armingOutcomeOf(blessings)
           // Outside a press, a play left unanswered may be one Safari holds
           // until somebody touches the page: only a press makes it a yes.
           const isAnsweredByNobody = blessings.every(
@@ -1008,29 +1040,29 @@ export const useRoundAudio = ({
           )
 
           if (
-            asked === 'unasked' &&
-            (arming.kind === 'refused' || isAnsweredByNobody)
+            arming.asked === 'unasked' &&
+            (outcome.kind === 'refused' || isAnsweredByNobody)
           ) {
             return
           }
 
           noteArmingRefusal(blessings)
 
-          switch (arming.kind) {
+          switch (outcome.kind) {
             case 'armed':
               setDecks(blessed)
               setRefusal(null)
 
               return
             case 'refused':
-              setRefusal(arming.refusal)
+              setRefusal(outcome.refusal)
 
               return
             case 'oneAfterTheOther': {
               const decksOneByOne = await blessOneAfterTheOther(blessed)
 
               if (decksOneByOne.kind === 'refused') {
-                if (asked === 'press') {
+                if (arming.asked === 'press') {
                   setRefusal(decksOneByOne.refusal)
                 }
               } else {
@@ -1041,11 +1073,12 @@ export const useRoundAudio = ({
               return
             }
             default:
-              return arming satisfies never
+              return outcome satisfies never
           }
         })
         .finally(() => {
-          isArmingRef.current = false
+          armingRef.current = null
+          setIsArming(false)
         })
     }
   }

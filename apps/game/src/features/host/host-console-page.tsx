@@ -677,7 +677,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
 
   useClipNotice({
     canPlay,
-    offer: clipOfferOf({ canPlay, fault, isSpeaker, view }),
+    offer: clipOfferOf({ fault, isSpeaker, view }),
     onUnlockAudio: () => {
       armAudio('press')
     },

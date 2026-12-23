@@ -100,15 +100,24 @@ export const seekTargetMs = ({
 export const isClipUnheard = ({
   canPlay,
   hasClip,
+  isArming,
   phase
 }: {
   /** Whether a press has blessed an audio element on this screen. */
   canPlay: boolean
   /** Whether the round this screen is on serves audio at all. */
   hasClip: boolean
+  /**
+   * Whether the browser still owes its answer to a try. Safari takes two
+   * seconds over it, longer than a round takes to open under the press.
+   */
+  isArming: boolean
   phase: RoomPhase | null
 }): boolean =>
-  !canPlay && hasClip && (phase === 'countdown' || phase === 'playing')
+  !canPlay &&
+  !isArming &&
+  hasClip &&
+  (phase === 'countdown' || phase === 'playing')
 
 /**
  * Why a screen could not play, in the three answers the room needs rather than
