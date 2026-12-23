@@ -489,6 +489,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A connection that hangs is dropped and tried again.** On a network
+  whose IPv6 fails now and then, Firefox left a screen waiting up to twenty
+  seconds as it opened or reloaded. After two and a half seconds the screen now
+  opens another connection, which takes the working road at once.
 - `[Game]` **Every row glides when a player comes or goes during a reveal.**
   The rows that had just changed rank jumped to their place, and a player
   leaving mid-climb jumped before fading.

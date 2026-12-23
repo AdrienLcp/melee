@@ -33,3 +33,40 @@ test('[e2e] a host pointed at a room that is gone is told, and given a way out',
   // room is a link like any other, and every link names its language.
   await expect(page).toHaveURL('/pt')
 })
+
+/**
+ * What Firefox does on a network whose IPv6 drops connections: the socket
+ * neither opens nor fails for seventeen seconds.
+ */
+test('[e2e] a socket that never opens gives way to another', async ({
+  page
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('melee:volume', '0')
+
+    const RealWebSocket = window.WebSocket
+    let isFirstRoomSocket = true
+
+    window.WebSocket = new Proxy(RealWebSocket, {
+      construct: (target, args: ConstructorParameters<typeof WebSocket>) => {
+        if (!String(args[0]).includes('/ws/rooms/') || !isFirstRoomSocket) {
+          // Vite's own socket names a protocol, and hangs without it.
+          return new target(...args)
+        }
+
+        isFirstRoomSocket = false
+
+        return Object.assign(new EventTarget(), {
+          close: () => {},
+          readyState: RealWebSocket.CONNECTING
+        })
+      }
+    })
+  })
+
+  await page.goto(`/host/${NOBODY_HOME}`)
+
+  await expect(
+    page.getByRole('link', { name: 'Back to the games' })
+  ).toBeVisible()
+})

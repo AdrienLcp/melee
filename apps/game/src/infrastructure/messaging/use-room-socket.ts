@@ -122,6 +122,14 @@ const TIMED_PHASES: ReadonlySet<RoomPhase> = new Set([
 const RECONNECT_BASE_MS = 500
 const RECONNECT_CEILING_MS = 8_000
 /**
+ * How long a socket has to open before another takes its place. On a network
+ * whose IPv6 drops connections, Firefox waits seventeen seconds or more before
+ * it tries IPv4, and a socket opened afresh gets there at once. Doubled at each
+ * attempt, so a network that is only slow is never cut off for ever.
+ */
+const OPENING_DEADLINE_MS = 2_500
+const OPENING_DEADLINE_CEILING_MS = 20_000
+/**
  * How long a socket that still says it is open has to answer a ping once the
  * page is back in front. A phone resuming a suspended page can hand back a
  * socket whose connection died while it slept, and the browser only notices
@@ -201,6 +209,7 @@ export const useRoomSocket = ({
     let reconnectTimer: number | undefined
     let pingTimer: number | undefined
     let probeTimer: number | undefined
+    let openingTimer: number | undefined
     let lastHeardAt = 0
     const openingPingTimers: number[] = []
 
@@ -228,7 +237,20 @@ export const useRoomSocket = ({
       socketRef.current = socket
       setSocketStatus('connecting')
 
+      window.clearTimeout(openingTimer)
+      openingTimer = window.setTimeout(
+        () => {
+          attempt += 1
+          replaceSocket()
+        },
+        Math.min(
+          OPENING_DEADLINE_CEILING_MS,
+          OPENING_DEADLINE_MS * 2 ** attempt
+        )
+      )
+
       socket.addEventListener('open', () => {
+        window.clearTimeout(openingTimer)
         noteSocketEvent('socket-open', { attempt })
         attempt = 0
         lastHeardAt = nowMs()
@@ -398,6 +420,7 @@ export const useRoomSocket = ({
           return
         }
 
+        window.clearTimeout(openingTimer)
         window.clearTimeout(pingTimer)
 
         if (giveUp) {
@@ -481,6 +504,7 @@ export const useRoomSocket = ({
       stopWatchingForeground()
       window.clearTimeout(reconnectTimer)
       window.clearTimeout(probeTimer)
+      window.clearTimeout(openingTimer)
       window.clearTimeout(pingTimer)
 
       for (const timer of openingPingTimers) {
