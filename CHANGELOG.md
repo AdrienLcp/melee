@@ -489,6 +489,8 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A name kept for guests says so.** Typing _Guest 2_ as a nickname
+  was answered _someone already took that nickname_, though nobody had.
 - `[Game]` **A code left before it is answered leaves a new visitor new.** A
   seat is kept once the table answers, not as the page opens: leaving within
   the second or two a wrong code takes no longer costs the home its opening

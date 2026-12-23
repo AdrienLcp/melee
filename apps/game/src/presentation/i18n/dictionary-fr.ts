@@ -1269,6 +1269,7 @@ export const FR_DICTIONARY = defineDictionary({
       'Ce mot prend une lettre absente du tirage, ou plus de fois qu’elle n’y est.',
     music_source_unavailable:
       'Deezer, d’où vient la musique, ne répond plus. Ce ne sont pas tes enceintes : réessaie dans un instant.',
+    nickname_kept_for_guests: 'Ce pseudo est réservé aux invités.',
     nickname_of_away_seat:
       'Une place à ce nom attend son joueur, son écran s’est éteint.',
     nickname_taken: 'Ce pseudo est déjà pris.',

@@ -9,6 +9,7 @@ import type { PawnHead } from '@melee/protocol/team'
 
 import type { ClipRefusal } from '@melee/core/blindtest/clip-audio'
 import type { TrackAnswers } from '@melee/core/blindtest/track-answers'
+import { guestNumberRead } from '@melee/core/room/guest-name'
 import type { ShelfCard } from '@melee/core/room/shelf-cards'
 import type { BuzzBlocker } from '@melee/core/round/buzz-eligibility'
 
@@ -41,6 +42,24 @@ type BuiltKey<Key extends PlainTranslationKey> = Key
 export const protocolErrorKey = (
   code: ProtocolErrorCode
 ): BuiltKey<`error.${ProtocolErrorCode}`> => `error.${code}`
+
+/**
+ * What a refused name is told. A guest's wording is refused as taken whether
+ * or not anybody sits under it, and *taken* would then be false.
+ */
+export const nicknameRefusalKey = ({
+  code,
+  nickname
+}: {
+  code: ProtocolErrorCode
+  /** The name the refusal answers, or `null` where none was sent. */
+  nickname: string | null
+}): BuiltKey<`error.${ProtocolErrorCode}` | 'error.nickname_kept_for_guests'> =>
+  code === 'nickname_taken' &&
+  nickname !== null &&
+  guestNumberRead(nickname) !== null
+    ? 'error.nickname_kept_for_guests'
+    : protocolErrorKey(code)
 
 export const apiErrorKey = (
   error: ApiError

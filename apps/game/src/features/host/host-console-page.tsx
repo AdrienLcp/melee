@@ -104,7 +104,7 @@ import {
 import { useTimeOutNudge } from '@/presentation/haptics/time-out-nudge'
 import { RoomDocumentTitle } from '@/presentation/head/room-document-title'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
-import { protocolErrorKey } from '@/presentation/i18n/translation'
+import { nicknameRefusalKey } from '@/presentation/i18n/translation'
 import { useGuestsNamed } from '@/presentation/i18n/use-guests-named'
 import {
   NOBODY,
@@ -665,7 +665,14 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     shape: pressesShapeOf({ isSlateOnWall: slateWall.isOnWall, view })
   })
   const shownRefusal =
-    shownError === null ? null : translate(protocolErrorKey(shownError.code))
+    shownError === null
+      ? null
+      : translate(
+          nicknameRefusalKey({
+            code: shownError.code,
+            nickname: requestedNickname
+          })
+        )
   const isNoticeOpen = shownRefusal !== null
 
   useClipNotice({

@@ -43,7 +43,8 @@ any of the three languages a screen writes it in — _Invité 2_, `guest 2`,
 `CONVIDADO2`, case, accents and spaces aside (`guestNumberRead`): a name is
 printed as typed and a guest as its number, so the two would read the same
 on one screen and not on the next. A `hello` or a `player.rename` carrying
-one is refused `nickname_taken`, whether or not that guest sits there — or
+one is refused `nickname_taken`, whether or not that guest sits there (the
+screen then says the name is kept for guests, `nicknameRefusalKey`) — or
 `nickname_of_away_seat` when that guest's screen is away, which is the offer
 to take its seat back. A guest sending its own number is left the guest it
 is.

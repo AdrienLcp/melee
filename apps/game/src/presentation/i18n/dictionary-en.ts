@@ -1300,6 +1300,7 @@ export const EN_DICTIONARY = defineDictionary({
       'That word takes a letter the draw does not hold, or one more often than it was drawn.',
     music_source_unavailable:
       'Deezer, where the music comes from, is not answering. It is not your speakers: try again in a moment.',
+    nickname_kept_for_guests: 'That nickname is kept for guests.',
     nickname_of_away_seat:
       'A seat under this name is waiting for its player, whose screen went away.',
     nickname_taken: 'Someone already took that nickname.',

@@ -29,7 +29,7 @@ import { Main } from '@/presentation/components/main'
 import { TextField } from '@/presentation/components/text-field'
 import { RoomDocumentTitle } from '@/presentation/head/room-document-title'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
-import { protocolErrorKey } from '@/presentation/i18n/translation'
+import { nicknameRefusalKey } from '@/presentation/i18n/translation'
 import { useGuestsNamed } from '@/presentation/i18n/use-guests-named'
 import {
   NOBODY,
@@ -276,7 +276,14 @@ const NicknameForm: React.FC<{
               // Another name is the one thing left to do on this screen.
               autoFocus
               errorMessage={
-                isRefused ? translate(protocolErrorKey(rejection)) : undefined
+                isRefused
+                  ? translate(
+                      nicknameRefusalKey({
+                        code: rejection,
+                        nickname: refusedNickname
+                      })
+                    )
+                  : undefined
               }
               isInvalid={isRefused}
               label={translate('player.nickname.label')}

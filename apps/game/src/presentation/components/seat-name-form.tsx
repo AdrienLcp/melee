@@ -5,7 +5,7 @@ import { Form } from 'react-aria-components'
 import { NICKNAME_MAX_LENGTH } from '@melee/protocol/identifiers'
 
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
-import { protocolErrorKey } from '@/presentation/i18n/translation'
+import { nicknameRefusalKey } from '@/presentation/i18n/translation'
 import { useRoomActions } from '@/presentation/room-actions/room-actions-provider'
 
 import { Button } from './button'
@@ -69,7 +69,11 @@ export const SeatNameForm: React.FC<SeatNameFormProps> = ({
         autoComplete='nickname'
         enterKeyHint='done'
         errorMessage={
-          isRefused ? translate(protocolErrorKey('nickname_taken')) : undefined
+          isRefused
+            ? translate(
+                nicknameRefusalKey({ code: 'nickname_taken', nickname: next })
+              )
+            : undefined
         }
         isInvalid={isRefused}
         label={translate(

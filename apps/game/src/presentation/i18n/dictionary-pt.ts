@@ -1425,6 +1425,7 @@ const PORTUGUESE = defineDictionary({
       'Essa palavra leva uma letra que não saiu, ou mais vezes do que saiu.',
     music_source_unavailable:
       'O Deezer, de onde vem a música, não responde. Não são as tuas colunas: tenta daqui a pouco.',
+    nickname_kept_for_guests: 'Esse nome está reservado aos convidados.',
     nickname_of_away_seat:
       'Um lugar com este nome espera o seu jogador, cujo ecrã se desligou.',
     nickname_taken: 'Esse nome já está ocupado.',
