@@ -20,12 +20,6 @@ const GAME_ROOT = fileURLToPath(new URL('../apps/game', import.meta.url))
 /** The press lands in a click handler, and its render commits before the next frame paints. */
 const MOST_FRAMES_TO_DRAW = 2
 
-/**
- * Firefox and WebKit may paint a frame or two before React's commit gets its
- * turn; a suspended menu takes some eighteen, and is still caught.
- */
-const MOST_FRAMES_ELSEWHERE = 4
-
 /** Playwright's own `networkidle` window. */
 const QUIET_MS = 500
 
@@ -65,55 +59,42 @@ const menuChunkLanded = (page: Page): Promise<void> =>
   })
 
 test('[e2e] the menu opens on the frame after its first press, fetching nothing', async ({
-  browserName,
   page
 }) => {
-  const mostFramesToDraw =
-    browserName === 'chromium' ? MOST_FRAMES_TO_DRAW : MOST_FRAMES_ELSEWHERE
   const landed = menuChunkLanded(page)
   await page.goto('/en')
   await landed
 
-  // Read off the page's own clock: Firefox tells Playwright of a request late
-  // on a busy runner, and modules in hand before the press came after it.
-  const { fetched, framesToDraw } = await page.evaluate(async (mostFrames) => {
+  const fetchedOnOpen: string[] = []
+  page.on('request', (request) => {
+    if (['script', 'stylesheet'].includes(request.resourceType())) {
+      fetchedOnOpen.push(request.url())
+    }
+  })
+
+  const framesToDraw = await page.evaluate(async (mostFrames) => {
     const nextFrame = () =>
       new Promise((resolve) => requestAnimationFrame(resolve))
 
-    // The buffer stops at 250 entries, which a dev page fills on its own.
-    performance.clearResourceTimings()
-    const pressedAt = performance.now()
     document.querySelector<HTMLElement>('.app-menu .trigger')?.click()
-
-    // The open menu fetches the wall's page a moment later, on purpose: only
-    // what was fetched before it drew counts.
-    const modulesSincePress = () =>
-      performance
-        .getEntriesByType('resource')
-        .filter(
-          ({ name, startTime }) =>
-            startTime >= pressedAt &&
-            /\.(?:css|js|sass|tsx?)(?:\?|$)/.test(name)
-        )
-        .map(({ name }) => name)
 
     for (let frame = 1; frame <= mostFrames * 10; frame += 1) {
       await nextFrame()
 
       if (document.querySelector('.app-menu-leaflet') !== null) {
-        return { fetched: modulesSincePress(), framesToDraw: frame }
+        return frame
       }
     }
 
-    return {
-      fetched: modulesSincePress(),
-      framesToDraw: Number.POSITIVE_INFINITY
-    }
-  }, mostFramesToDraw)
+    return Number.POSITIVE_INFINITY
+  }, MOST_FRAMES_TO_DRAW)
+  // The open menu fetches the wall's page a moment later, on purpose: only
+  // what left before it drew counts.
+  const fetchedBeforeDrawn = [...fetchedOnOpen]
 
   await expect(page.getByRole('dialog')).toBeVisible()
-  expect(framesToDraw).toBeLessThanOrEqual(mostFramesToDraw)
-  expect(fetched).toEqual([])
+  expect(framesToDraw).toBeLessThanOrEqual(MOST_FRAMES_TO_DRAW)
+  expect(fetchedBeforeDrawn).toEqual([])
 })
 
 /** Longer than a fold takes to close, so one drawn open is caught on its way. */
@@ -191,13 +172,8 @@ const STYLESHEETS = globSync('src/**/*.{sass,css}', {
   .map((path) => path.split(sep).join('/'))
 
 test('[e2e] no rule keyed on the root reaches past it through :has()', async ({
-  browserName,
   page
 }) => {
-  test.skip(
-    browserName !== 'chromium',
-    'It reads the stylesheets, the same in every browser.'
-  )
   await page.goto('/en')
 
   // Chromium answers a `:root:has(…) .descendant` rule by restyling the whole

@@ -62,6 +62,17 @@ const BROWSERS = {
 const isBrowserName = (name: string): name is keyof typeof BROWSERS =>
   Object.hasOwn(BROWSERS, name)
 
+/**
+ * What the app does, whichever engine draws it, and what Chromium's own
+ * scheduling costs: played once. The other engines are for what they lay out
+ * and draw, with `full-game` to play one whole room in each.
+ */
+const CHROMIUM_ONLY_SPECS = [
+  'dead-socket.spec.ts',
+  'everyone-answers.spec.ts',
+  'menu-opens.spec.ts'
+]
+
 /** One engine a run: CI gives each a set of shards of its own. */
 const browserName = process.env.MELEE_E2E_BROWSER ?? 'chromium'
 
@@ -95,7 +106,10 @@ export default defineConfig({
   projects: [
     {
       name: 'journeys',
-      testIgnore: LAYOUT_SPECS,
+      testIgnore: [
+        LAYOUT_SPECS,
+        ...(browserName === 'chromium' ? [] : CHROMIUM_ONLY_SPECS)
+      ],
       use: BROWSER,
       // One server process holds every room, and one journey asserts that a
       // given code is held by nobody. Two of them at once could invent exactly
@@ -114,8 +128,7 @@ export default defineConfig({
   ],
   reporter: 'list',
   testDir: '.',
-  // WebKit draws a journey's four pages several times slower on a CI runner.
-  timeout: browserName === 'webkit' ? 120_000 : 60_000,
+  timeout: 60_000,
   use: { baseURL: APP_URL, trace: 'retain-on-failure' },
   webServer: [
     {

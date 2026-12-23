@@ -28,9 +28,13 @@ bug shows only in the bundle.
 
 Before a push a session runs the specs its change can move — `pnpm test:e2e
 <spec>`, or `--grep '<title>'` — and none when nothing shows on a screen. The
-whole suite runs in CI only, in Chromium, Firefox and WebKit, seven shards
-each, all gating staging, and the session reads that run after the push. `MELEE_E2E_BROWSER`
-(`firefox`, `webkit`) picks another engine than Chromium for a run. A full local run takes about half an
+whole suite runs in CI only, all of it gating staging, and the session reads
+that run after the push. **Layouts run in Chromium, Firefox and WebKit; what
+the app does runs in Chromium alone** (`CHROMIUM_ONLY_SPECS` in
+`playwright.config.ts`): a new spec joins that list unless an engine can
+change its answer. `full-game` stays in all three, one whole room in each.
+`MELEE_E2E_BROWSER` (`firefox`, `webkit`) picks another engine for a run. A
+full local run takes about half an
 hour on the two workers the config allows outside CI: four starved the local
 servers into failures no code had caused.
 Each run gets a fresh `--persist-to` directory, so no room from a previous run
@@ -136,7 +140,7 @@ stacking widths in `_strip.sass`'s call sites are **measured numbers**, a
 dictionary edit moves them, and geometry is the one thing no socket test has an
 opinion about. It cost 1.8 minutes inside a full local run on 2026-10-28, and
 five on a CI runner by November, which is why it is split by locale: CI shards
-it on runners of its own, beside the four that share every other spec.
+it on runners of its own, beside the journeys' and the four that share `choice-fits`.
 
 It sweeps the **strip's own box**, not the viewport — one `page.evaluate` per
 game instead of eighty resizes — and starts each strip at the width the layout

@@ -110,8 +110,7 @@ side, and their validates together starve the machine until none passes.
 Run the targeted tests of what changed (`vitest run <file>`, `tsc` on the
 package), push (the pre-push hook runs lint, spell and typecheck), then read
 the CI run (`pnpm ci:watch`): it runs `validate` and the whole e2e suite
-(`.github/workflows/ci.yaml`, in Chromium, Firefox and WebKit, seven shards
-each), and the work is done once it is green — a red job is fixed before anything else. **Markdown
+(`.github/workflows/ci.yaml`, in Chromium, Firefox and WebKit), and the work is done once it is green — a red job is fixed before anything else. **Markdown
 alone is pushed as it is**: lint and spell are all a document can break, and
 the hook runs both. Ports are offset from 3000/5173 so this repo runs beside the
 other dev servers on the machine.

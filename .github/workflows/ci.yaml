@@ -72,22 +72,24 @@ jobs:
   # Each shard builds and starts a server of its own, so no room is shared
   # between two of them. `strip-rows` is one test per locale of about two and
   # a half minutes, which a shard by test count would pile onto one runner,
-  # so it shards on its own.
+  # so it shards on its own. The journeys share one server and run one at a
+  # time, so they take a runner of their own rather than slow a layout shard;
+  # Firefox and WebKit play only those the engine can change
+  # (`CHROMIUM_ONLY_SPECS`).
   e2e:
     name: e2e (${{ matrix.browser }}, ${{ matrix.suite.specs }} ${{ matrix.suite.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Lifted once the two engines have been green several runs in a row.
-    continue-on-error: ${{ matrix.browser != 'chromium' }}
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
         suite:
-          - { specs: journeys-and-layouts, shard: 1/4 }
-          - { specs: journeys-and-layouts, shard: 2/4 }
-          - { specs: journeys-and-layouts, shard: 3/4 }
-          - { specs: journeys-and-layouts, shard: 4/4 }
+          - { specs: journeys, shard: 1/1 }
+          - { specs: layouts, shard: 1/4 }
+          - { specs: layouts, shard: 2/4 }
+          - { specs: layouts, shard: 3/4 }
+          - { specs: layouts, shard: 4/4 }
           - { specs: strip-rows, shard: 1/3 }
           - { specs: strip-rows, shard: 2/3 }
           - { specs: strip-rows, shard: 3/3 }
@@ -106,7 +108,7 @@ jobs:
       - name: Test end to end
         env:
           MELEE_E2E_BROWSER: ${{ matrix.browser }}
-          SPECS: ${{ matrix.suite.specs == 'strip-rows' && 'strip-rows' || 'choice-fits countdown-stays dead-socket everyone-answers full-game menu-opens' }}
+          SPECS: ${{ matrix.suite.specs == 'strip-rows' && 'strip-rows' || matrix.suite.specs == 'layouts' && 'choice-fits' || 'countdown-stays dead-socket everyone-answers full-game menu-opens' }}
           SHARD: ${{ matrix.suite.shard }}
         run: |
           read -ra specs <<< "$SPECS"
