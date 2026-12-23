@@ -510,6 +510,20 @@ one part.
   browser (960×540, 960×480) cut the address and the last seats, a
   television hung upright stood its code halfway down an empty column, and
   a phone lying down broke the code in two.
+- `[Game]` **The address under the code stays in its card on the room's
+  screen.** _À taper sur_ and the site's address are one piece, and the
+  published site's is longer than a development machine's: on a television's
+  own browser it ran out of both sides of the card, and on a tablet stood up
+  round a track it took the words' column, _Scanne pour jouer_ running one
+  letter a line down a card twice the screen's height. The card is as wide as
+  the address needs on a short screen, the address gives up its size before
+  it leaves the card, and where the square already prints it whole — a phone
+  as the room's screen — the code stands alone. The widest code dealt, four
+  `W`, no longer breaks in two there, and a full table on a phone stood up
+  is seated two to four abreast, where one column drew 24 seats as 24 rules.
+  Round a track, a wide code no longer takes the words' column on a screen
+  stood up: the square gives way before the words do, and the code is held
+  to what its card can spare.
 - `[Game]` **Typing a name no longer moves the lobby behind it.** The guest's
   name field was counted as hidden under the band it sits on, so its focus
   scrolled the page to its foot.

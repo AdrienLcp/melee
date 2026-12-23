@@ -69,9 +69,15 @@ export const RoomInvitation: React.FC<RoomInvitationProps> = ({
   )
 }
 
-/** The address of the page, in one piece: a line too short for the sentence breaks before it. */
+/**
+ * The address of the page, in one piece: a line too short for the sentence
+ * breaks before it, and a card narrower than the address sizes it by its
+ * length.
+ */
 const joinAddress = (host: string): React.ReactNode => (
-  <span className='address'>{host}</span>
+  <span className='address' style={{ '--address-length': host.length }}>
+    {host}
+  </span>
 )
 
 /**

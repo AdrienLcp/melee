@@ -81,12 +81,22 @@
     // larger share as on the console — at any width, a television hung
     // upright included: side by side, its code stood halfway down an empty
     // column. Upright is three to four or taller: on a squarer screen the
-    // square's row left the seats a sliver. The code is held to its column,
-    // 11.4cqi being four `W` at 2.98 times their size plus the card's
-    // padding inside one part of 2.4.
+    // square's row left the seats a sliver.
+    //
+    // The code and the address are sized off the line their card leaves
+    // them, its padding and its stroke taken out: four `W`, the widest code
+    // dealt, are 2.98 times their size, and a share of the invitation alone
+    // broke them in two on a card whose padding was a third of it. An
+    // address is one piece and a deployment's may be twice another's: it
+    // gives up its size before it runs out of both sides of the card, an
+    // address's letters being half their size wide on average.
     &.host-console-page > .stage.lobby .room-invitation
+      .code-caption .address
+        font-size: min(1em, calc(var(--invitation-code-line) / var(--address-length) / 0.52))
+
       @media (aspect-ratio <= 3 / 4)
-        --invitation-code-size: min(calc(var(--stage-unit) * 15), 11.4cqi)
+        --invitation-code-line: calc((100cqi - var(--space-l)) / 2.4 - 2 * (var(--space-m) + var(--stroke-bold)))
+        --invitation-code-size: min(calc(var(--stage-unit) * 15), calc(var(--invitation-code-line) / 3))
         --invitation-qr-max-width: 100%
 
         align-items: center
@@ -98,14 +108,27 @@
           grid-template-columns: minmax(0, 1fr)
           text-align: center
 
+        // A phone stood up leaves the card a line no address is read on, and
+        // the square already has it whole underneath.
+        @media (width < 30rem)
+          .code .code-caption
+            display: none
+
       // Otherwise it stands beside the table, the code over its square, at
       // any width: beside its square in a third of a phone's length, the
       // code broke in two.
+      //
+      // On a short screen the card is wider than the square: 13rem holds an
+      // address of twenty letters at the caption's size, which is the only
+      // place a television's own browser prints it. The code keeps the size
+      // it has on a card as wide as the square, so the card grows no taller.
       @media (aspect-ratio > 3 / 4)
+        --invitation-code-line: calc(100cqi - 2 * (var(--space-m) + var(--stroke-bold)))
+        --invitation-code-size: min(var(--invitation-code-size-over-square), calc(var(--stage-unit) * 9.25), calc(var(--invitation-code-line) / 3))
         --invitation-qr-max-width: 100%
 
         justify-self: center
-        width: min(100%, calc(var(--stage-unit) * 37))
+        width: min(100%, max(calc(var(--stage-unit) * 37), 13rem))
 
         .qr
           grid-template-columns: minmax(0, 1fr)
@@ -123,6 +146,12 @@
         // The address is on the code's own line, and nobody presses a wall.
         @media (height < 36rem)
           .join-url
+            display: none
+
+        // Shorter still, the height left is a square no camera reads: it
+        // goes with its words, and the card says the code and where it goes.
+        @media (height < 23rem)
+          .qr
             display: none
 
     // The lobby is held to the screen like every other phase: 24 seats on a
@@ -180,11 +209,36 @@
         row-gap: var(--space-2xs)
 
         // A short screen has the height for eight rows and not twelve: three
-        // chips abreast from 24rem, their names ended sooner, rather than
+        // chips abreast from 18rem, their names ended sooner, rather than
         // twelve rows cut under their own text.
         @media (height < 30rem)
-          @container (width >= 24rem)
+          @container (width >= 18rem)
             --seat-columns: 3
+
+        // The shortest has six rows' height: four abreast past sixteen seats.
+        @media (aspect-ratio > 3 / 4) and (height < 22rem)
+          &:has(.scoreboard li:nth-child(17))
+            --seat-columns: 4
+
+        // A phone stood up is narrower than the grid's own two columns, and
+        // under its invitation it has the height for eight rows: one column
+        // drew 24 seats as 24 rules. Two abreast at any width, then three
+        // past sixteen seats — on the shortest, three past eight and four
+        // past sixteen.
+        @media (aspect-ratio <= 3 / 4)
+          @media (width < 24rem)
+            --seat-columns: 2
+
+          @media (height < 48rem)
+            &:has(.scoreboard li:nth-child(17))
+              --seat-columns: 3
+
+          @media (height < 37rem)
+            &:has(.scoreboard li:nth-child(9))
+              --seat-columns: 3
+
+            &:has(.scoreboard li:nth-child(17))
+              --seat-columns: 4
 
         .scoreboard li,
         .socket

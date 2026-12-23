@@ -8,9 +8,14 @@
 /// the code and the words stacked beside it. The code follows its column down
 /// rather than break: four of its widest letters stand 2.98 times their size,
 /// beside the token's padding. A square held under its share (`$qr-width`)
-/// leaves the code's column the rest.
+/// leaves the code's column the rest. The token is the code alone: where it
+/// is typed is one piece, wider than that column, and the words under it
+/// already print it whole. A property says so, because the caption answers
+/// the invitation's own container, which has no box here, and no query of
+/// the card's reaches it.
 @mixin square-beside-code($qr-width: 100%, $qr-column: minmax(0, 11fr))
-  --table-code-size: min(2rem, calc((45cqi - var(--space-s) - var(--table-code-padding) * 2) / 3))
+  --table-code-caption: none
+  --table-code-size: min(max(2rem, calc(var(--stage-unit) * 6)), calc((45cqi - var(--space-s) - var(--table-code-padding) * 2) / 3))
   --table-code-padding: var(--space-xs)
   --table-qr-width: #{$qr-width}
   --table-words-align: start
@@ -123,20 +128,26 @@
     // The card answers its parent's width and the invitation's pieces would
     // answer the card's narrower content box: sized through these, both sides
     // of the query are read off the same box.
-    --table-code-size: clamp(2.5rem, calc(var(--stage-unit) * 9.5), 7rem)
+    //
+    // The code is read across the room, so it takes the stage's share — up to
+    // what the card can spare: four of its widest letters stand 2.98 times
+    // their size, and on a screen stood up they left the words no column.
+    --table-column-gap: clamp(var(--space-s), calc(var(--stage-unit) * 2.4), var(--space-xl))
+    --table-code-size: clamp(2.5rem, min(calc(var(--stage-unit) * 9.5), calc((100cqi - 16rem - 2 * (var(--table-column-gap) + var(--table-code-padding) + var(--stroke-bold))) / 2.98)), 7rem)
     --table-code-padding: var(--space-m)
     // The square is what a camera across the room has to resolve, so it takes
     // the stage's share up to a TV's, and never more than the card can spare
-    // the words beside it.
-    --table-qr-width: clamp(9rem, min(calc(var(--stage-unit) * 42), 45cqi), 32rem)
+    // the words beside it: its column gives way before theirs does.
+    --table-qr-share: calc(var(--stage-unit) * 42)
+    --table-qr-width: 100%
     --table-words-align: end
 
     align-items: center
-    column-gap: clamp(var(--space-s), calc(var(--stage-unit) * 2.4), var(--space-xl))
+    column-gap: var(--table-column-gap)
     container-type: inline-size
     display: grid
     grid-template-areas: 'title title qr' 'rules rules qr' 'spines spines qr' 'code words qr'
-    grid-template-columns: auto minmax(0, 1fr) auto
+    grid-template-columns: auto minmax(7rem, 1fr) minmax(9rem, min(45%, var(--table-qr-share), 32rem))
     padding: clamp(var(--space-m), calc(var(--stage-unit) * 2.8), var(--space-xl))
     row-gap: var(--space-xs)
 
@@ -158,8 +169,19 @@
       margin-block-start: var(--space-s)
       padding: var(--space-xs) var(--table-code-padding)
 
+    // The caption is held to the code's own line and never widens the
+    // token: where the code is typed is one piece, and left to its length it
+    // took the words' column — on a tablet stood up, the words beside the
+    // square ran one letter a line. Four of the narrowest letters dealt are
+    // twice their size wide, an address's letters half theirs on average.
     .room-invitation .code-caption
+      display: var(--table-code-caption, block)
       font-size: clamp(var(--text-xs), calc(var(--stage-unit) * 1.6), var(--text-m))
+      inline-size: 0
+      min-inline-size: 100%
+
+      .address
+        font-size: min(1em, calc(var(--table-code-size) * 2 / var(--address-length) / 0.52))
 
     .room-invitation .qr-card
       align-self: center
@@ -178,9 +200,11 @@
     // Below the width that hides the header, its band comes back out of the
     // stage's height, and the square is what gives it up.
     @media (width < 85rem)
-      --table-qr-width: clamp(9rem, min(calc(var(--stage-unit) * 36), 45cqi), 32rem)
+      --table-qr-share: calc(var(--stage-unit) * 36)
 
-    @container (width < 34rem)
+    // Three abreast need 16rem beside the code at its smallest: under that,
+    // the square stands beside the code and the words.
+    @container (width < 42rem)
       @include square-beside-code
 
     .room-invitation .room-code

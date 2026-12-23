@@ -93,7 +93,23 @@ taller, a television hung that way included — the code beside its square
 over the table; any other shape, the invitation beside the table, the code
 over its square, the square held to the height the words leave it. Under
 36rem tall the address under the square goes — the code's own line says it —
-and under 30rem the seats stand three abreast.
+under 30rem the seats stand three abreast, and under 23rem the square goes
+too, smaller than a camera reads. A phone stood up seats its table two
+abreast, three past sixteen seats, and four on the shortest.
+
+**An address is one piece, and the published site's is longer than
+`localhost`'s.** The code and the line under it are sized off the card they
+stand on — its padding and stroke taken out, never a share of the invitation
+— the address gives up its size before it leaves the card
+(`--address-length`), and where the square prints the address whole beside
+it, the code stands alone. A screen that prints the address is checked under
+a host as long as staging's (`docs/browser-driving.md`, _A host as long as
+the published one_).
+
+**A code is checked at its widest.** Four `W` stand 2.98 times their size
+and a dealt code is often a third narrower, so a card that holds today's
+code says nothing of tomorrow's. Beside a code, the words keep a column of
+their own (7rem round a track) and the square gives way first.
 
 ## When an answering screen runs out of room
 

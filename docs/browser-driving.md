@@ -713,6 +713,25 @@ with `locator.tap()` scrolls its target into view first**, which a finger
 never does: where the scroll is what is measured, send
 `page.touchscreen.tap(x, y)`.
 
+## A host as long as the published one
+
+`localhost:5273` is fourteen letters, `melee.adrienlcp.com` nineteen and
+staging's twenty-seven, and the address is printed in one piece on every
+invitation: a card measured on a development machine says nothing of the
+published one. Chromium resolves any `*.localhost` name to the machine and
+Vite serves it, so the same dev stack answers under a longer name with no
+setup — `http://mele.localhost:5273` is production's length,
+`http://staging.mele.localhost:5273` staging's. Its storage is that origin's
+own: set the volume there too.
+
+**A container with no box answers no query.** The invitation is a container
+(`container-type: inline-size`), and where a stage lays its pieces on a grid
+of its own (`display: contents`), a `@container` rule written for one of
+those pieces finds that container first, which has no box, and never applies — while a
+`cqi` inside the same piece skips it and reads the card's. A layout that
+must switch such a piece sets a custom property on the card and the piece
+reads it (`--table-code-caption`).
+
 ## A keyboard, which no desktop browser has
 
 Chromium, DevTools' device mode and Playwright's emulation have no on-screen
