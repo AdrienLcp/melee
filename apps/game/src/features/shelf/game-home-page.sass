@@ -1,6 +1,17 @@
+@use '@adrienlcp/styles/accessibility'
 @use '../../presentation/styles/box-lid'
 @use '../../presentation/styles/layout'
 @use '../../presentation/styles/typography'
+
+// Where the code box moves beside the wordmark rather than under it.
+$masthead-side-by-side: 46rem
+
+// Where the column stands clear of the menu in the screen's corner.
+$clear-of-the-menu: 60rem
+
+// The trigger before `use-menu-width` measures it, as on the home page: the
+// word alone, with no connection dot.
+$front-door-menu-width: 4rem
 
 @layer components
   .game-home-page
@@ -8,7 +19,106 @@
 
     gap: var(--space-xl)
     max-width: 44rem
-    padding-block-start: var(--menu-block-inset)
+
+    // The home page's masthead at the size of a way back, since the title here
+    // is the game's: the wordmark on the menu's line, and the code box beside
+    // it or right under it, closer to the lid than the page's own sections so
+    // the lid's press stays on a short screen.
+    .masthead
+      align-items: center
+      display: grid
+      gap: var(--space-m) var(--space-l)
+      grid-template-columns: minmax(0, 1fr)
+      margin-block-end: calc(var(--space-l) - var(--space-xl))
+
+      @media (width >= $masthead-side-by-side)
+        grid-template-columns: auto minmax(0, 30rem)
+        justify-content: space-between
+
+        @media (width < $clear-of-the-menu)
+          padding-inline-end: calc(var(--layout-padding) + var(--menu-width, $front-door-menu-width))
+
+    .home-mark
+      @include typography.wordmark
+
+      align-items: center
+      display: inline-flex
+      font-size: var(--text-3xl)
+      justify-self: start
+      min-block-size: var(--control-height)
+      text-decoration-color: transparent
+      transition: text-decoration-color var(--transition-fast, 0s) var(--ease-out)
+
+      &[data-hovered],
+      &[data-pressed]
+        text-decoration-color: currentColor
+
+      .dot
+        color: var(--primary)
+
+    .join-box
+      @include box-lid.box-lid
+
+      container-type: inline-size
+      padding: var(--space-s) var(--space-m)
+
+    // The code and its button on one line, the label over the code and the
+    // refusal under both; the label on their line too where the box has room
+    // for four of the widest glyphs beside it.
+    .join-with-code
+      // The field's own label already says it, one line under.
+      h2
+        @include accessibility.visually-hidden
+
+      .react-aria-Form
+        display: grid
+        gap: var(--space-2xs) var(--space-s)
+        grid-template-columns: minmax(0, 1fr) auto
+
+        // The lid's own press is the page's large one. Both take a flat size:
+        // the box is the same width on every wide screen, and type growing
+        // with the screen cut `WWWW` in it.
+        > .button
+          font-size: var(--text-l)
+          grid-area: 2 / 2
+          min-block-size: var(--control-height)
+          padding-inline: calc(var(--space-m) - var(--stroke-bold))
+
+      .text-field
+        display: contents
+
+        > *
+          grid-column: 1 / -1
+
+        > .react-aria-Input
+          font-size: var(--text-l)
+          grid-area: 2 / 1
+          min-width: 0
+          padding-inline: var(--space-xs)
+
+      // Too narrow for four characters beside the button, which goes under.
+      @container (width < 17rem)
+        .react-aria-Form
+          grid-template-columns: minmax(0, 1fr)
+
+          > .button
+            grid-area: 3 / 1
+            margin-block-start: var(--space-2xs)
+
+      @container (width >= 24rem)
+        .react-aria-Form
+          align-items: center
+          grid-template-columns: auto minmax(0, 1fr) auto
+
+          > .button
+            grid-area: 1 / 3
+
+        .text-field
+          > .react-aria-Label
+            grid-area: 1 / 1
+
+          > .react-aria-Input
+            grid-area: 1 / 2
 
     .lid
       @include box-lid.box-lid
@@ -40,9 +150,12 @@
       max-width: var(--measure-game-headline)
       text-wrap: balance
 
+    // A paragraph of its own rather than the line under a title: the lid's gap
+    // already sets it apart from the headline, so it keeps a paragraph's
+    // leading over the description's.
     .pitch
-      @include typography.game-pitch
       @include typography.description
+      @include typography.game-pitch
 
       color: var(--ink-muted)
       font-size: clamp(var(--text-s), 3.4cqi, var(--text-m))
