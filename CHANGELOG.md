@@ -489,6 +489,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A press on the home before the app has loaded goes through in
+  Firefox.** Leaving the page cuts what it was still loading, which Firefox
+  reports as a missing file: the page took it for an old version and reloaded
+  itself over the table being opened.
 - `[Game]` **Shades keeps its press whole in Safari.** On a tall phone the
   colour's card took the room of a card twice its size, and _J’envoie ma
   couleur_ was crushed beside it until its words ran out of the button.
