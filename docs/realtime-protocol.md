@@ -1036,16 +1036,17 @@ it stands then. A phase, a round or a pause turning over (`milestoneOf`) never
 waits: held, a countdown shorter than the window would never reach a screen
 and a reveal would land late. A refusal to a socket sends any held views first
 (`flushHeldBroadcast`), so it never reaches a screen ahead of the state it was
-read against. Measured on the Node harness at 24 seats, one quiz question
-(`broadcast-cost.test.ts`):
+read against. Measured at 24 seats, one quiz question. `broadcast-cost.test.ts`
+holds these bounds on a clock it drives, with no socket between the screens
+and the room, so a loaded machine reads the same numbers as an idle one:
 
 | Seats answering | Per screen, before | After  | Burst to reveal |
 | --------------- | ------------------ | ------ | --------------- |
 | all at once     | 163 KB             | 23 KB  | 102 → 20 ms     |
-| one every 40 ms | 163 KB             | 126 KB | —               |
+| one every 40 ms | 163 KB             | 118 KB | —               |
 
 A table answering one seat at a time still pays a view per answer: that is
-what its "N answers out of 24" strip is, and at 126 KB a question it stays
+what its "N answers out of 24" strip is, and at 118 KB a question it stays
 well inside the 250 KB a screen is held to. A player's view trimmed to its
 own seat mid-round was weighed and left: the reveal has to carry every answer
 anyway, and the bursts it would have shrunk are now two or three sends.

@@ -379,7 +379,7 @@ export const leanAndWait = async ({
   )
 }
 
-export const hostView = (host: Peer<HostServerMessage>) => {
+export const hostView = (host: Pick<Peer<HostServerMessage>, 'frames'>) => {
   for (const { message } of host.frames.toReversed()) {
     if (message.type === 'room.updated' || message.type === 'welcome') {
       return message.view
@@ -405,7 +405,9 @@ export const sessionIdOf = (
   throw new Error('That peer was never welcomed')
 }
 
-export const playerView = (player: Peer<PlayerServerMessage>) => {
+export const playerView = (
+  player: Pick<Peer<PlayerServerMessage>, 'frames'>
+) => {
   for (const { message } of player.frames.toReversed()) {
     if (message.type === 'room.updated' || message.type === 'welcome') {
       return message.view

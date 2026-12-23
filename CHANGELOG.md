@@ -839,6 +839,12 @@ one part.
 
 ### Internal
 
+- `[Server]` **Two server tests hold on a loaded machine.**
+  `worker-object.test.ts` starts its runtime again when `workerd` dies as it
+  boots, three times at most, and reports the last failure. The bounds of
+  `broadcast-cost.test.ts` are read on a clock the test drives, with no socket
+  between the screens and the room, and its cost in processor time rather than
+  in elapsed time: it no longer skips itself on a busy machine.
 - **A layout test no longer loses its ten seconds to the test beside it.**
   `menu-opens` read every stylesheet as `?direct`, which the dev server
   compiles apart from the module a page imports: 303 sheets of Sass at once,

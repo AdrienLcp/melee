@@ -767,7 +767,7 @@ describe('the wall', () => {
     expect(errorsIn(silent)).toEqual([])
   })
 
-  const countingDown = async (host: Parameters<typeof hostView>[0]) => {
+  const countingDown = async (host: Parameters<typeof hostContent>[0]) => {
     await waitFor(
       () => hostView(host)?.phase === 'countdown',
       'the countdown to start'

@@ -1,30 +1,47 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
+import type { z } from 'zod'
 
+import type { ClientMessage } from '@melee/protocol/client-message'
 import {
   DEFAULT_QUIZ_SETTINGS,
   DEFAULT_REFLEX_SETTINGS
 } from '@melee/protocol/game'
+import type { HostToken } from '@melee/protocol/identifiers'
 import {
   DEFAULT_MODE_SETTINGS,
   DEFAULT_ROOM_SETTINGS,
   MAX_PLAYERS_PER_ROOM,
   type RoomSettings
 } from '@melee/protocol/room'
-import type { PlayerServerMessage } from '@melee/protocol/server-message'
+import {
+  type HostServerMessage,
+  hostServerMessageSchema,
+  type PlayerServerMessage,
+  playerServerMessageSchema
+} from '@melee/protocol/server-message'
+import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
 import { FALSE_START_FLOOR_MS } from '@melee/core/reflex/reaction'
 
 import { nowMs } from '@/infrastructure/clock'
+import {
+  BROADCAST_WINDOW_MS,
+  publishRoom,
+  type RoomEngine
+} from '@/infrastructure/messaging/room-engine'
+import {
+  type JoinedSocket,
+  receiveFrame
+} from '@/infrastructure/messaging/socket-handler'
+import { newSocketMeter } from '@/infrastructure/messaging/socket-limits'
+import { openRoomInProcess } from '@/infrastructure/node/in-process-rooms'
 
-import { startRoomHarness } from './node-room-harness'
 import {
   hostView,
   type Peer,
   playerView,
-  type RoomHarness,
   reflexRound,
-  sleep,
-  waitFor
+  ticked
 } from './room-harness'
 
 vi.mock('@/infrastructure/questions/question-bank', async () => {
@@ -68,191 +85,246 @@ const FULL_REFLEX: RoomSettings = {
 const MOST_A_SCREEN_RECEIVES_A_QUESTION = 250 * 1024
 
 /**
- * Two bounds below rest on timing measured in one process, where 24 harness
- * sockets parse every view on the server's own event loop: a burst landing
- * inside one send window, and a press stamped as it arrives. On a workstation
- * busy with other sessions a burst spread past the window (166 KB a screen)
- * and a press drifted up to 2.9 s; both pass on CI. The pre-push hook sets
- * this so a busy machine is not refused a push, and CI still holds both.
+ * What one send to a full table may take of a processor: a press landing
+ * behind it waits that long for its turn.
  */
-const onAQuietMachine = process.env.MELEE_BUSY_MACHINE !== '1'
+const MOST_A_BROADCAST_COSTS_MS = 25
+
+/** Enough of them that Windows, which counts a processor in 16 ms steps, reads one. */
+const BROADCASTS_TIMED = 40
+
+type Screen<TMessage> = Pick<Peer<TMessage>, 'frames' | 'send'>
+
+/**
+ * A screen on the room's own process with no socket between them, and the
+ * clock in the test's hands: what a table costs is then the same on a machine
+ * running ten other things as on an idle one.
+ */
+const screenOn = <TMessage>({
+  engine,
+  hello,
+  schema
+}: {
+  engine: RoomEngine
+  hello: Extract<ClientMessage, { type: 'hello' }>
+  schema: z.ZodType<TMessage>
+}): Screen<TMessage> => {
+  const frames: Screen<TMessage>['frames'] = []
+  const meter = newSocketMeter(nowMs())
+  let joined: JoinedSocket | null = null
+
+  const send = (message: ClientMessage) => {
+    joined = receiveFrame({
+      findEngine: () => engine,
+      joined,
+      meter,
+      raw: JSON.stringify(message),
+      socket: {
+        close: () => {},
+        send: (raw) => {
+          frames.push({
+            // Parsed when a test reads it, never on the server's time.
+            get message() {
+              return schema.parse(JSON.parse(raw))
+            },
+            raw,
+            receivedAt: nowMs()
+          })
+        }
+      },
+      wasClosedByHost: () => false
+    })
+  }
+
+  send(hello)
+
+  return { frames, send }
+}
 
 const bytesOf = (frames: readonly { raw: string }[]): number =>
   frames.reduce((total, { raw }) => total + raw.length, 0)
 
 describe('what a full table costs', () => {
-  let harness: RoomHarness
-
-  beforeEach(async () => {
-    harness = await startRoomHarness()
+  beforeEach(() => {
+    vi.useFakeTimers()
   })
 
-  afterEach(async () => {
-    await harness.stop()
+  afterEach(() => {
+    vi.useRealTimers()
   })
 
   /** Every seat taken, under a name as long as a table writes. */
   const fullTable = async (settings: RoomSettings) => {
-    const { code, host } = await harness.openRoom(settings)
-    const seats: Peer<PlayerServerMessage>[] = []
+    const opened = openRoomInProcess({ games: [], locale: 'fr' })
 
-    for (let index = 0; index < MAX_PLAYERS_PER_ROOM; index++) {
-      seats.push(
-        await harness.seat({
-          code,
-          nickname: `Long seated name ${String(index).padStart(2, '0')}`
-        })
-      )
+    if (opened === null) {
+      throw new Error('No room was opened')
     }
 
-    await waitFor(
-      () => hostView(host)?.players.length === MAX_PLAYERS_PER_ROOM,
-      'every seat on the console'
+    const { engine, hostToken } = opened
+    const host = hostOn({ engine, hostToken })
+
+    host.send({ settings: ticked(settings), type: 'host.updateSettings' })
+
+    const seats = Array.from({ length: MAX_PLAYERS_PER_ROOM }, (_, index) =>
+      screenOn<PlayerServerMessage>({
+        engine,
+        hello: {
+          nickname: `Long seated name ${String(index).padStart(2, '0')}`,
+          protocolVersion: PROTOCOL_VERSION,
+          role: 'player',
+          type: 'hello'
+        },
+        schema: playerServerMessageSchema
+      })
     )
 
-    return { host, seats }
+    await vi.advanceTimersByTimeAsync(BROADCAST_WINDOW_MS)
+    expect(hostView(host)?.players).toHaveLength(MAX_PLAYERS_PER_ROOM)
+
+    return { engine, host, seats }
   }
 
-  const openQuestion = async (settings: RoomSettings) => {
-    const { host, seats } = await fullTable(settings)
+  const hostOn = ({
+    engine,
+    hostToken
+  }: {
+    engine: RoomEngine
+    hostToken: HostToken
+  }) =>
+    screenOn<HostServerMessage>({
+      engine,
+      hello: {
+        hostToken,
+        protocolVersion: PROTOCOL_VERSION,
+        role: 'host',
+        type: 'hello'
+      },
+      schema: hostServerMessageSchema
+    })
+
+  /** Moves the clock on until every seat is shown `phase`. */
+  const untilEverySeatIs = async ({
+    phase,
+    seats
+  }: {
+    phase: 'playing' | 'revealed'
+    seats: Screen<PlayerServerMessage>[]
+  }) => {
+    for (let waited = 0; waited < 10_000; waited += 10) {
+      if (seats.every((seat) => playerView(seat)?.phase === phase)) {
+        return
+      }
+
+      await vi.advanceTimersByTimeAsync(10)
+    }
+
+    throw new Error(`The table never reached ${phase}`)
+  }
+
+  const openQuestion = async () => {
+    const { host, seats } = await fullTable(FULL_CHOICE_QUIZ)
     const framesBefore = seats.map(({ frames }) => frames.length)
 
     host.send({ type: 'host.startRound' })
-    await waitFor(
-      () => seats.every((seat) => playerView(seat)?.phase === 'playing'),
-      'the question to open on every seat',
-      5_000
-    )
+    await untilEverySeatIs({ phase: 'playing', seats })
 
-    const roundId = seats
-      .map((seat) => playerView(seat)?.round?.id)
-      .find((id) => id !== undefined)
-
-    return { framesBefore, host, roundId: roundId ?? '', seats }
+    return {
+      framesBefore,
+      roundId: hostView(host)?.round?.id ?? '',
+      seats
+    }
   }
 
-  const answer = ({
-    roundId,
-    seat
-  }: {
-    roundId: string
-    seat: Peer<PlayerServerMessage>
-  }) => {
-    seat.send({
-      answer: { choiceIndex: 0, kind: 'choice' },
-      roundId,
-      type: 'player.answer'
-    })
-  }
+  /** Every seat answers, `everyMs` apart, and the table goes to its reveal. */
+  const mostReceivedAnswering = async ({ everyMs }: { everyMs: number }) => {
+    const { framesBefore, roundId, seats } = await openQuestion()
 
-  const untilEverySeatSeesTheReveal = (seats: Peer<PlayerServerMessage>[]) =>
-    waitFor(
-      () => seats.every((seat) => playerView(seat)?.phase === 'revealed'),
-      'the reveal on every seat',
-      10_000
-    )
+    for (const seat of seats) {
+      seat.send({
+        answer: { choiceIndex: 0, kind: 'choice' },
+        roundId,
+        type: 'player.answer'
+      })
+      await vi.advanceTimersByTimeAsync(everyMs)
+    }
 
-  const mostReceived = ({
-    framesBefore,
-    seats
-  }: {
-    framesBefore: number[]
-    seats: Peer<PlayerServerMessage>[]
-  }) =>
-    Math.max(
+    await untilEverySeatIs({ phase: 'revealed', seats })
+
+    return Math.max(
       ...seats.map((seat, index) =>
         bytesOf(seat.frames.slice(framesBefore[index]))
       )
     )
+  }
 
-  it.runIf(onAQuietMachine)(
-    '[broadcast] reveals a burst of every seat answering at once within a window, at a few views a screen',
-    async () => {
-      const { framesBefore, roundId, seats } =
-        await openQuestion(FULL_CHOICE_QUIZ)
-      const burstAt = nowMs()
+  it('[broadcast] reveals a burst of every seat answering at once at a few views a screen', async () => {
+    const received = await mostReceivedAnswering({ everyMs: 1 })
 
-      for (const seat of seats) {
-        answer({ roundId, seat })
-      }
-
-      await untilEverySeatSeesTheReveal(seats)
-
-      const revealMs = nowMs() - burstAt
-      const received = mostReceived({ framesBefore, seats })
-
-      console.info('[broadcast] burst', {
-        mostReceivedKb: Math.round(received / 1024),
-        revealMs
-      })
-      expect(received).toBeLessThan(MOST_A_SCREEN_RECEIVES_A_QUESTION / 4)
-    },
-    30_000
-  )
+    expect(received).toBeLessThan(MOST_A_SCREEN_RECEIVES_A_QUESTION / 4)
+  })
 
   it('[broadcast] keeps a table answering one seat after another under a quarter megabyte a screen', async () => {
-    const { framesBefore, roundId, seats } =
-      await openQuestion(FULL_CHOICE_QUIZ)
+    const received = await mostReceivedAnswering({ everyMs: 40 })
+
+    expect(received).toBeLessThan(MOST_A_SCREEN_RECEIVES_A_QUESTION)
+  })
+
+  it('[broadcast] stamps every press of a full heat as it arrives, and sends the table once a window', async () => {
+    const { host, seats } = await fullTable(FULL_REFLEX)
+
+    host.send({ type: 'host.startRound' })
+    await untilEverySeatIs({ phase: 'playing', seats })
+
+    const round = hostView(host)?.round
+    const flipsAt = reflexRound(hostView(host))?.flipsAt ?? 0
+
+    await vi.advanceTimersByTimeAsync(
+      Math.max(0, flipsAt + FALSE_START_FLOOR_MS + 20 - nowMs())
+    )
+
+    const framesBefore = host.frames.length
+    const firstPressAt = nowMs()
+    const sentAt = new Map<string, number>()
 
     for (const seat of seats) {
-      answer({ roundId, seat })
-      await sleep(40)
+      sentAt.set(playerView(seat)?.youId ?? '', nowMs())
+      seat.send({ roundId: round?.id ?? '', type: 'player.buzz' })
+      await vi.advanceTimersByTimeAsync(6)
     }
 
-    await untilEverySeatSeesTheReveal(seats)
+    const heatMs = nowMs() - firstPressAt
 
-    const received = mostReceived({ framesBefore, seats })
+    await vi.advanceTimersByTimeAsync(BROADCAST_WINDOW_MS)
 
-    console.info('[broadcast] spread', {
-      mostReceivedKb: Math.round(received / 1024)
-    })
-    expect(received).toBeLessThan(MOST_A_SCREEN_RECEIVES_A_QUESTION)
-  }, 30_000)
+    const presses = reflexRound(hostView(host))?.presses ?? []
 
-  it.runIf(onAQuietMachine)(
-    '[broadcast] stamps every press of a full heat as it arrives',
-    async () => {
-      const { host, seats } = await fullTable(FULL_REFLEX)
-
-      host.send({ type: 'host.startRound' })
-      await waitFor(
-        () => seats.every((seat) => playerView(seat)?.phase === 'playing'),
-        'the heat to open on every seat',
-        5_000
+    expect(
+      new Map(
+        presses.map(({ atServerTime, playerId }) => [playerId, atServerTime])
       )
+    ).toEqual(sentAt)
+    // One as the heat opens, one a window, and the reveal's own.
+    expect(host.frames.length - framesBefore).toBeLessThanOrEqual(
+      Math.ceil(heatMs / BROADCAST_WINDOW_MS) + 2
+    )
+  })
 
-      const flipsAt = reflexRound(hostView(host))?.flipsAt ?? 0
+  it('[broadcast] sends a full table its views in under 25 ms of a processor', async () => {
+    const { engine } = await fullTable(FULL_REFLEX)
+    const before = process.cpuUsage()
 
-      await sleep(Math.max(0, flipsAt + FALSE_START_FLOOR_MS + 20 - nowMs()))
+    for (let index = 0; index < BROADCASTS_TIMED; index++) {
+      await vi.advanceTimersByTimeAsync(BROADCAST_WINDOW_MS)
+      publishRoom(engine)
+    }
 
-      const roundId = hostView(host)?.round?.id ?? ''
-      const sentAt = new Map<string, number>()
+    const { system, user } = process.cpuUsage(before)
 
-      await Promise.all(
-        seats.map(async (seat, index) => {
-          await sleep(index * 6)
-          sentAt.set(playerView(seat)?.youId ?? '', nowMs())
-          seat.send({ roundId, type: 'player.buzz' })
-        })
-      )
-
-      await waitFor(
-        () => reflexRound(hostView(host))?.presses.length === seats.length,
-        'every press on the console',
-        5_000
-      )
-
-      const drifts = (reflexRound(hostView(host))?.presses ?? []).map(
-        ({ atServerTime, playerId }) =>
-          atServerTime - (sentAt.get(playerId) ?? 0)
-      )
-      const worstDriftMs = Math.max(...drifts)
-
-      console.info('[broadcast] reflex', { worstDriftMs })
-      // Same process: the drift also carries the harness parsing every view
-      // it receives, so this bounds the server from above.
-      expect(worstDriftMs).toBeLessThan(25)
-    },
-    30_000
-  )
+    // Time on the processor, not time on the wall: a machine busy elsewhere
+    // makes the second longer and leaves the first alone.
+    expect((system + user) / 1_000 / BROADCASTS_TIMED).toBeLessThan(
+      MOST_A_BROADCAST_COSTS_MS
+    )
+  })
 })

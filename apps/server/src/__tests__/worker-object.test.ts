@@ -167,7 +167,7 @@ const bundleWorker = (directory: string): string => {
 const stateDirectory = mkdtempSync(join(tmpdir(), 'melee-worker-'))
 const configPath = bundleWorker(stateDirectory)
 
-const startRuntime = async () => {
+const bootRuntime = async (): Promise<RoomHarness> => {
   const worker = await unstable_startWorker({
     config: configPath,
     dev: {
@@ -176,12 +176,47 @@ const startRuntime = async () => {
       server: { hostname: '127.0.0.1', port: 0 }
     }
   })
-  const url = await worker.url
-
-  return harnessAt({
-    origin: url.host,
-    shutDown: () => worker.dispose()
+  const died = new Promise<never>((_resolve, reject) => {
+    worker.raw.on('error', reject)
   })
+
+  try {
+    const url = await Promise.race([worker.url, died])
+
+    // The address answers before the worker behind it has started.
+    await Promise.race([fetch(new URL(API_ROUTES.health, url)), died])
+
+    return harnessAt({
+      origin: url.host,
+      shutDown: () => worker.dispose()
+    })
+  } catch (error) {
+    // `dispose` waits for an address a dead boot never gives, and tearing the
+    // rest down rejects with the failure already in hand.
+    await worker.raw.teardown().catch(() => {})
+    throw error
+  }
+}
+
+const MOST_BOOTS = 3
+
+/**
+ * Wrangler starts two `workerd` processes for one worker, and a machine busy
+ * with other sessions now and then loses one as it starts. That boot is thrown
+ * away and another started: left alone, its address never answered and every
+ * test after it failed. A worker that cannot start fails them all, and the
+ * last failure is the one reported.
+ */
+const startRuntime = async (): Promise<RoomHarness> => {
+  for (let boot = 1; ; boot++) {
+    try {
+      return await bootRuntime()
+    } catch (error) {
+      if (boot === MOST_BOOTS) {
+        throw error
+      }
+    }
+  }
 }
 
 let runtime: RoomHarness
