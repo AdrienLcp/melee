@@ -2,7 +2,7 @@ import type { RoomSettings } from '@melee/protocol/room'
 
 import { readyMadeOfSettings } from '@melee/core/room/ready-made-line-ups'
 
-import type { Translate } from '@/presentation/i18n/translation'
+import type { Translate } from './translation'
 
 /**
  * What a line-up of several games is called: the name its host kept it under,

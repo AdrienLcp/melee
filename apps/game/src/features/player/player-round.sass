@@ -193,13 +193,28 @@
 
   .player-round.lobby
     // The pitch and the host-away card trade places as the console comes
-    // back, both rows on one curve so the seats under them slide one way;
-    // with no pitch — a line-up of several — the first holds nothing.
+    // back, both rows on one curve so the seats under them slide one way.
     > .fold
       @include fold.opens-in-column(var(--space-m), $trades-places: true)
 
-      &:has(> div:empty)
-        display: none
+    // The card is replaced whole when the table names another game, or an
+    // evening of several: a copy of the one leaving fades off over the one
+    // arriving while the row eases to its height.
+    .up-next-box
+      @include reshape.cross-fades-on-reshape
+
+      // The card's shadow falls inside the box, under the copy that covers
+      // it: left outside, the shadow of the card arriving was drawn at once
+      // beside the card still fading.
+      margin-block-end: calc(-1 * var(--space-xs))
+      margin-inline-end: calc(-1 * var(--space-xs))
+      padding-block-end: var(--space-xs)
+      padding-inline-end: var(--space-xs)
+
+      // The copy is the box itself, laid over it: without the margin the box
+      // gives its room back by.
+      > .reshape-copy
+        margin: 0
 
     // The console going swaps the whole screen (`swapsThePlayerScreen`),
     // which is the motion: a fold run inside the swap plays twice.

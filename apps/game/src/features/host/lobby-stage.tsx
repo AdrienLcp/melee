@@ -1,7 +1,8 @@
 import type React from 'react'
+import { useRef } from 'react'
 
 import type { PlayerId, RoomCode } from '@melee/protocol/identifiers'
-import type { HostRoomView } from '@melee/protocol/room'
+import type { HostRoomView, RoomSettings } from '@melee/protocol/room'
 import { MIN_TEAMS } from '@melee/protocol/team'
 
 import { TEAM_PAWN_HEAD } from '@melee/core/board/pawn-piece'
@@ -15,7 +16,6 @@ import {
   EmptySockets,
   PAWNS_IN_THE_BOX
 } from '@/presentation/components/empty-sockets'
-import { LeavesInPlace } from '@/presentation/components/leaves-in-place'
 import { PawnPiecePress } from '@/presentation/components/pawn-piece-press'
 import { RoomInvitation } from '@/presentation/components/room-invitation'
 import { Scoreboard } from '@/presentation/components/scoreboard'
@@ -23,18 +23,22 @@ import { ScoringRule } from '@/presentation/components/scoring-rule'
 import { TeamRoster } from '@/presentation/components/team-roster'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useEntryName } from '@/presentation/i18n/line-up-entry-names'
-import { gameDescriptionKey } from '@/presentation/i18n/translation'
+import { partieNameOf } from '@/presentation/i18n/partie-name'
+import {
+  gameDescriptionKey,
+  type Translate
+} from '@/presentation/i18n/translation'
 import { useTeamName } from '@/presentation/i18n/use-team-name'
 
 import { BoardPreview } from './board-preview'
 import { MoveSeat } from './move-seat'
-import { partieNameOf } from './partie-name'
 import { RenameTeam } from './rename-team'
 import type { StageControls } from './room-stage'
 import { SlatePreparation } from './slate-preparation'
 import { TableStartHold } from './table-start-hold'
 import { TeamCountField } from './team-count-field'
 import { mostTeamsOffered } from './teams-setup'
+import { useCrossFadeOnReshape } from './use-cross-fade-on-reshape'
 import { useTeamCountFollowingHeadcount, useTeamDeal } from './use-team-deal'
 
 /** As many pawns as a box holds: the roster shows an empty socket for each one still in it. */
@@ -74,6 +78,19 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
   useTeamCountFollowingHeadcount({ controls, view })
   const entryName = useEntryName(view.settings)
   const isRosterBeside = controls?.isRosterBeside === true
+  const partie = partieHeadingOf({ settings: view.settings, translate })
+  const gameChoice = useRef<HTMLElement>(null)
+
+  // The wall's lines are replaced whole as the table changes its mind — one
+  // game for another, or for an evening of several: what stood there fades
+  // off over what arrives rather than being cut.
+  useCrossFadeOnReshape({
+    box: gameChoice,
+    shape:
+      partie === null
+        ? `${view.settings.game?.kind} ${entryName}`
+        : `${partie.name} ${partie.caption}`
+  })
 
   return (
     <div className='stage lobby' data-aloud={playsAloud || undefined}>
@@ -84,14 +101,18 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
 
       <div className='host-side'>
         {controls === null && (
-          <section className='game-choice'>
-            <PartieHeading view={view} />
-            {view.settings.lineUp.length < 2 && (
+          <section className='game-choice' ref={gameChoice}>
+            {partie === null ? (
               <>
                 {entryName !== null && (
                   <h2 className='game-name'>{entryName}</h2>
                 )}
                 <GamePitch view={view} />
+              </>
+            ) : (
+              <>
+                <h2 className='game-name'>{partie.name}</h2>
+                <p className='pitch'>{partie.caption}</p>
               </>
             )}
           </section>
@@ -281,51 +302,38 @@ const LobbyTeams: React.FC<{
 }
 
 /**
- * On the wall, what a line-up of several games is called: the name its host
- * kept it under, else the ready-made partie the room still plays, read off its
- * settings as the console does, with its caption beneath, else a plain custom
- * one. A name without a caption of its own says the line-up's length. Never
- * the first game, which the countdown names as the round opens.
+ * On the wall, what a line-up of several games is called and the line under
+ * it: the name its host kept it under, else the ready-made partie the room
+ * still plays, read off its settings as the console does, with its caption,
+ * else a plain custom one. A name without a caption of its own says the
+ * line-up's length. `null` for a table of one game, and never the first game,
+ * which the countdown names as the round opens.
  */
-const PartieHeading: React.FC<{ view: HostRoomView }> = ({ view }) => {
-  const translate = useTranslate()
-  const { lineUp, lineUpName, roundCount } = view.settings
-  const readyMade =
-    lineUp.length > 1 && lineUpName === null
-      ? readyMadeOfSettings(view.settings)
-      : null
-  const length =
-    roundCount === null
-      ? translate('host.saved.endless')
-      : translate('readyMade.rounds', { count: roundCount })
-  // Kept mounted below two games, so the title plays its exit rather than
-  // being cut when the table goes back to one.
-  const name = partieNameOf({ settings: view.settings, translate })
-  const caption =
-    lineUp.length < 2
-      ? null
-      : readyMade === null
-        ? length
-        : translate(`readyMade.lineUps.${readyMade}.caption`)
+const partieHeadingOf = ({
+  settings,
+  translate
+}: {
+  settings: RoomSettings
+  translate: Translate
+}): { caption: string; name: string } | null => {
+  const name = partieNameOf({ settings, translate })
 
-  return (
-    <>
-      <LeavesInPlace value={name}>
-        {(shown) => (
-          <h2 className='game-name' key={shown}>
-            {shown}
-          </h2>
-        )}
-      </LeavesInPlace>
-      <LeavesInPlace value={caption}>
-        {(shown) => (
-          <p className='pitch' key={shown}>
-            {shown}
-          </p>
-        )}
-      </LeavesInPlace>
-    </>
-  )
+  if (name === null) {
+    return null
+  }
+
+  const readyMade =
+    settings.lineUpName === null ? readyMadeOfSettings(settings) : null
+
+  return {
+    caption:
+      readyMade !== null
+        ? translate(`readyMade.lineUps.${readyMade}.caption`)
+        : settings.roundCount === null
+          ? translate('host.saved.endless')
+          : translate('readyMade.rounds', { count: settings.roundCount }),
+    name
+  }
 }
 
 /**

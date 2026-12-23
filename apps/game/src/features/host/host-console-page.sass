@@ -215,6 +215,8 @@
     // On the wall, what the table is about to play: the console chooses it in
     // its panel.
     .game-choice
+      @include reshape.cross-fades-on-reshape
+
       display: flex
       flex-direction: column
       gap: var(--space-s)

@@ -410,7 +410,8 @@ are the reasons.
   screen's own language — _Invité 3_ here, _Guest 3_ on the phone beside it
   (`useGuestsNamed`) — and never stored as the device's name. Its lobby keeps
   a name field over the press, which works without it; a name typed there is
-  a `player.rename`. A guest whose screen leaves the lobby frees its seat at
+  a `player.rename`, and no name may read as a guest's in any of the three
+  languages (`guestNumberRead`). A guest whose screen leaves the lobby frees its seat at
   once, and the console sits the same way (`takesGuestSeat`)
 - **Host token** — minted with the room and returned by `POST /api/rooms` to the
   screen that opened it. The code says _which_ room, this says _who may host it_,

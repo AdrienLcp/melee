@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Suspense, use, useEffect } from 'react'
+import { Suspense, use, useEffect, useRef } from 'react'
 import { Disclosure, DisclosurePanel } from 'react-aria-components'
 
 import type { BlackSquareCell } from '@melee/protocol/black-square'
@@ -12,10 +12,12 @@ import type { LightsCell } from '@melee/protocol/lights'
 import type { PlayerRoomView, RoomPhase, Stake } from '@melee/protocol/room'
 import type { ProtocolErrorMessage } from '@melee/protocol/server-message'
 
+import { readyMadeOfSettings } from '@melee/core/room/ready-made-line-ups'
 import { isShelvedGame } from '@melee/core/room/shelved-game'
 import { teamOfSeat } from '@melee/core/team/team-board'
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
+import { useCrossFadeOnReshape } from '@/features/host/use-cross-fade-on-reshape'
 import type { PlayerAnswer } from '@/features/player/answer-forms'
 import { BackAtTheTable } from '@/features/player/back-at-the-table'
 import {
@@ -46,6 +48,7 @@ import {
 } from '@/presentation/haptics/buzz-outcome'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useEntryName } from '@/presentation/i18n/line-up-entry-names'
+import { partieNameOf } from '@/presentation/i18n/partie-name'
 import { gameTaglineKey } from '@/presentation/i18n/translation'
 
 import './player-round.sass'
@@ -313,49 +316,87 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
  * what it is in the line its box carries — the same pitch the shelf shows, on
  * the screen the player is holding. What a round pays is a press away, folded
  * under *rules*: a paragraph of points was the first thing a newcomer read
- * about a game nobody had named to them. A line-up shows nothing here: each of
- * its games is announced by its own countdown, so what the host planned stays
- * a surprise.
+ * about a game nobody had named to them. A line-up of several is named as the
+ * console names it, over the caption of a ready-made one, and lists nothing:
+ * each of its games is announced by its own countdown, so what the host
+ * planned stays a surprise. The card is replaced whole as the table changes
+ * its mind, the one leaving fading off over the one arriving.
  */
 const UpNext: React.FC<{ view: PlayerRoomView }> = ({ view }) => {
   const translate = useTranslate()
   const game = view.settings.game
   const entryName = useEntryName(view.settings)
+  const partie = partieNameOf({ settings: view.settings, translate })
+  const named =
+    partie === null &&
+    game !== null &&
+    entryName !== null &&
+    isShelvedGame(game.kind)
+      ? { entryName, game }
+      : null
+  const box = useRef<HTMLDivElement>(null)
 
-  if (view.settings.lineUp.length > 1) {
-    return null
+  useCrossFadeOnReshape({
+    box,
+    shape: partie ?? (named === null ? '' : `${named.game.kind} ${entryName}`)
+  })
+
+  if (partie !== null) {
+    const readyMade =
+      view.settings.lineUpName === null
+        ? readyMadeOfSettings(view.settings)
+        : null
+
+    return (
+      <div className='up-next-box' ref={box}>
+        <div className='up-next'>
+          <p className='game-name'>{partie}</p>
+          {readyMade !== null && (
+            <p className='game-line'>
+              {translate(`readyMade.lineUps.${readyMade}.caption`)}
+            </p>
+          )}
+        </div>
+      </div>
+    )
   }
 
-  if (game === null || entryName === null || !isShelvedGame(game.kind)) {
+  if (named === null) {
     return (
-      <div className='up-next undecided'>
-        <p className='game-name'>{translate('player.choosingGame')}</p>
+      <div className='up-next-box' ref={box}>
+        <div className='up-next undecided'>
+          <p className='game-name'>{translate('player.choosingGame')}</p>
+        </div>
       </div>
     )
   }
 
   return (
-    <div className='up-next' data-game={game.kind}>
-      <p className='game-name'>
-        <VisuallyHidden elementType='span'>
-          {`${translate('player.upNext')} `}
-        </VisuallyHidden>
-        {entryName}
-      </p>
-      <p className='game-line'>{translate(gameTaglineKey(game.kind))}</p>
-      <Disclosure className='rules'>
-        <Button size='small' slot='trigger' variant='underlined'>
-          <RulesIcon />
-          {translate('player.rules')}
-        </Button>
-        <DisclosurePanel className='panel'>
-          <ScoringRule
-            className='how-it-scores'
-            game={game}
-            settings={view.settings}
-          />
-        </DisclosurePanel>
-      </Disclosure>
+    <div className='up-next-box' ref={box}>
+      <div className='up-next' data-game={named.game.kind}>
+        <p className='game-name'>
+          <VisuallyHidden elementType='span'>
+            {`${translate('player.upNext')} `}
+          </VisuallyHidden>
+          {named.entryName}
+        </p>
+        <p className='game-line'>
+          {translate(gameTaglineKey(named.game.kind))}
+        </p>
+        <Disclosure className='rules'>
+          <Button size='small' slot='trigger' variant='underlined'>
+            <RulesIcon />
+            {translate('player.rules')}
+          </Button>
+          <DisclosurePanel className='panel'>
+            <ScoringRule
+              className='how-it-scores'
+              game={named.game}
+              settings={view.settings}
+            />
+          </DisclosurePanel>
+        </Disclosure>
+      </div>
     </div>
   )
 }

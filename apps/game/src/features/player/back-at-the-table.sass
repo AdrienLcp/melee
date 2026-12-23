@@ -16,6 +16,11 @@ $-name-beside-press: 40rem
 
     scroll-padding-block-end: var(--ready-band)
 
+  // A field typed in on the band is never under it. Counted as covered, its
+  // focus scrolled the page to its foot to bring up a field that never moves.
+  :root:has(.player-round > .back-at-the-table:focus-within)
+    scroll-padding-block-end: 0
+
   :root:has(.player-round > .back-at-the-table[data-asked])
     --ready-press: #{control.$large-height}
 

@@ -9,10 +9,16 @@
     display: flex
     min-width: 0
 
-    > span
-      align-items: center
-      animation: swap-in var(--transition-base, 0s) var(--ease-out)
-      display: flex
-      gap: 0.4em
+    > .rolling-label
+      justify-items: start
       min-width: 0
-      overflow-wrap: anywhere
+
+      > span
+        align-items: center
+        display: flex
+        gap: 0.4em
+        // A mark's height, held without one: a line-up's name, which wears
+        // none, stood a few pixels shorter and moved the stage under it.
+        min-block-size: 1.4em
+        min-width: 0
+        overflow-wrap: anywhere

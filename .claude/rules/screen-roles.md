@@ -87,8 +87,13 @@ to stay legible.
 
 The lobby gives way the same way: past eight seats on a short screen the
 game's rules go, then the seats share the height left (`--seats` over
-`--seat-columns`) down to the `--text-xs` floor, one name a line; lying down,
-the invitation and the table stand side by side at any width.
+`--seat-columns`) down to the `--text-xs` floor, one name a line. A wall's
+lobby is laid out by its shape, never its width: upright — three to four or
+taller, a television hung that way included — the code beside its square
+over the table; any other shape, the invitation beside the table, the code
+over its square, the square held to the height the words leave it. Under
+36rem tall the address under the square goes — the code's own line says it —
+and under 30rem the seats stand three abreast.
 
 ## When an answering screen runs out of room
 

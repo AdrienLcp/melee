@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
-import { hostServerMessageSchema } from '@melee/protocol/server-message'
+import {
+  hostServerMessageSchema,
+  playerServerMessageSchema
+} from '@melee/protocol/server-message'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
 import { startRoomHarness } from './node-room-harness'
@@ -95,6 +98,35 @@ describe('a seat that is asked no name', () => {
 
     expect(seatsOn(hostView(host))).toEqual(['Mamie Jo'])
     expect(playerView(guest)?.youId).toBe(seatId)
+  })
+
+  // What a table reads is each screen's own wording of a guest's number: a
+  // seat named *Invité 2* beside the second guest is two seats reading alike
+  // on every French screen.
+  it('[guest] refuses a name that reads as a guest’s seat, typed on arrival or as a rename', async () => {
+    const { code, host } = await harness.openRoom(SEATED_CONSOLE_GAME)
+    const guest = await harness.seat({ code })
+    const typed = await harness.connect(code, playerServerMessageSchema)
+
+    typed.send({
+      nickname: 'invité 1',
+      protocolVersion: PROTOCOL_VERSION,
+      role: 'player',
+      type: 'hello'
+    })
+    guest.send({ nickname: 'CONVIDADO  2', type: 'player.rename' })
+    await waitFor(
+      () => errorsIn(guest).length === 1 && errorsIn(typed).length === 1,
+      'both names to be refused'
+    )
+
+    expect(errorsIn(typed).map(({ code: refusal }) => refusal)).toEqual([
+      'nickname_taken'
+    ])
+    expect(errorsIn(guest).map(({ code: refusal }) => refusal)).toEqual([
+      'nickname_taken'
+    ])
+    expect(seatsOn(hostView(host))).toEqual([1])
   })
 
   it('[guest] frees a guest seat whose screen goes in the lobby, and keeps a named one', async () => {

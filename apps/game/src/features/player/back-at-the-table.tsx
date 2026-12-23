@@ -105,7 +105,7 @@ export const BackAtTheTable: React.FC<BackAtTheTableProps> = ({
                 <span aria-hidden className='ready-mark'>
                   <CheckIcon />
                 </span>
-                <RollingLabel>{label}</RollingLabel>
+                <RollingLabel face={label}>{label}</RollingLabel>
                 <ReadyHoldFill clock={clock} hold={hold} label={label} />
               </ToggleButton>
             </div>

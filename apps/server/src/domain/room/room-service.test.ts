@@ -11,6 +11,7 @@ import {
   HOST_RECLAIM_GRACE_MS,
   joinAsPlayer,
   markHostAway,
+  markPlayerDisconnected,
   noticeUnseenHostExit,
   removePlayer,
   renameSeat
@@ -118,19 +119,56 @@ describe('joinAsPlayer', () => {
     expect(admitted.status === 'success' && admitted.data.guestNumber).toBe(2)
   })
 
-  // Every seat's `nickname` stays distinct, the server's wording of a guest
-  // included: it is what a rename is checked against.
-  it('[guest] passes over a number whose wording a seat typed as its name', () => {
-    join('guest 1', 'session-typed')
+  // A guest's seat is written from its number in each screen's own language,
+  // so the three wordings of a number are one name: typed, they name that
+  // seat, or nobody's yet.
+  it.each(['Invité 1', 'guest1', 'CONVIDADO  1'])(
+    '[guest] refuses %s to a screen while the guest it names is at the table',
+    (typed) => {
+      join(null, 'session-guest')
 
+      const clash = join(typed, 'session-typed')
+
+      expect(clash.status === 'failure' && clash.error).toBe('nickname_taken')
+      expect(room.players.size).toBe(1)
+    }
+  )
+
+  it('[guest] refuses a guest’s wording no seat holds, which a later guest would', () => {
+    const typed = join('Invité 4', 'session-typed')
+
+    expect(typed.status === 'failure' && typed.error).toBe('nickname_taken')
+    expect(room.players.size).toBe(0)
+  })
+
+  it('[guest] hands an away guest’s seat to the screen that types its number, in any language', () => {
     const guest = join(null, 'session-guest')
 
-    expect(guest.status === 'success' && guest.data.guestNumber).toBe(2)
-    expect(
-      new Set(
-        [...room.players.values()].map((seat) => seat.nickname.toLowerCase())
-      ).size
-    ).toBe(2)
+    if (guest.status !== 'success') {
+      throw new Error('the guest should have been seated')
+    }
+
+    guest.data.score = 7
+    markPlayerDisconnected(room, guest.data.id, NOW)
+
+    const asked = join('Convidado 1', 'session-other')
+    const back = joinAsPlayer({
+      askedPiece: null,
+      newPlayerId: 'player-session-other',
+      nickname: 'Convidado 1',
+      now: NOW,
+      room,
+      sessionId: 'session-other',
+      takesBackAwaySeat: true
+    })
+
+    expect(asked.status === 'failure' && asked.error).toBe(
+      'nickname_of_away_seat'
+    )
+    expect(back.status === 'success' && back.data.id).toBe(guest.data.id)
+    expect(back.status === 'success' && back.data.score).toBe(7)
+    expect(back.status === 'success' && back.data.guestNumber).toBe(1)
+    expect(room.players.size).toBe(1)
   })
 
   it('[guest] gives a returning guest its own seat and number back', () => {
@@ -183,6 +221,37 @@ describe('renameSeat', () => {
     expect(clash.status === 'failure' && clash.error).toBe('nickname_taken')
     expect(room.players.get(alice.id)?.nickname).toBe('Alice')
   })
+
+  it.each(['Invité 2', 'guest 9', 'convidado1'])(
+    '[guest] refuses a rename to %s, which reads as a guest’s seat',
+    (typed) => {
+      const alice = seatOf('Alice', 'session-alice')
+
+      join(null, 'session-guest')
+
+      const clash = rename(alice, typed)
+
+      expect(clash.status === 'failure' && clash.error).toBe('nickname_taken')
+      expect(room.players.get(alice.id)?.nickname).toBe('Alice')
+    }
+  )
+
+  // Its own name typed back is nothing to refuse, in whichever language the
+  // screen beside it reads the seat.
+  it.each(['Invité 1', 'guest 1'])(
+    '[guest] leaves a guest typing its own seat as %s the guest it is',
+    (typed) => {
+      const guest = join(null, 'session-guest')
+
+      if (guest.status !== 'success') {
+        throw new Error('the guest was not seated')
+      }
+
+      expect(rename(guest.data, typed).status).toBe('success')
+      expect(guest.data.guestNumber).toBe(1)
+      expect(guest.data.nickname).toBe('Guest 1')
+    }
+  )
 
   // A room full of seats is nothing a rename can make worse, and refusing one
   // there would strand the last player to arrive under a name they mistyped.

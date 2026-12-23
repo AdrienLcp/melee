@@ -38,8 +38,15 @@ is not playing — and a session already holding a seat keeps it whatever the
 nothing stored. A guest seat whose screen leaves **in the lobby**, with
 nothing scored, is freed at once rather than kept away: nothing of it is
 worth coming back to, and a lobby would fill with the seats of screens that
-only opened the link. Nothing stops a seat typing the wording of a guest as
-its name; it then reads the same on every screen, which a guest's does not.
+only opened the link. **No seat may take a guest's wording as its name**, in
+any of the three languages a screen writes it in — _Invité 2_, `guest 2`,
+`CONVIDADO2`, case, accents and spaces aside (`guestNumberRead`): a name is
+printed as typed and a guest as its number, so the two would read the same
+on one screen and not on the next. A `hello` or a `player.rename` carrying
+one is refused `nickname_taken`, whether or not that guest sits there — or
+`nickname_of_away_seat` when that guest's screen is away, which is the offer
+to take its seat back. A guest sending its own number is left the guest it
+is.
 
 `sessionId` is minted by the client and stored per room and role. Replaying it
 reclaims the same seat and score — after a reload, a screen lock, or a lost

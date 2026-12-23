@@ -42,7 +42,9 @@ one part.
   scoring folded behind _Règles_; the press under it reads _Lancer_ for a
   seat alone and _Prêt_ from the second, the word rolling over; and the
   first countdown names the game above the count on every screen, as does
-  every round of an evening of several games.
+  every round of an evening of several games. A table playing several games
+  is named on that card as on the console — _Première partie_ and its line,
+  _Partie sur mesure_ — where it named nothing.
 
 - `[Server]` `[Game]` **The board changes mid-game.** A table that laid 40
   squares and wants 100 moves the finish from the console's rules at any
@@ -487,6 +489,25 @@ one part.
 
 ### Fixes
 
+- `[Server]` **Two seats never read the same.** A seat could type a guest's
+  wording as its name — _Invité 2_ beside the table's own second guest — and
+  the two read alike on one screen and apart on the next. A name that reads
+  as a guest's in French, English or Portuguese, case, accents and spaces
+  aside, is refused with the line a taken name gets, on arrival and on a
+  rename; typed for a guest whose screen is away, it is the offer to take
+  that seat back.
+- `[Game]` **A lobby changing its game no longer cuts.** The player's card,
+  the console's heading and the wall's cross-fade from one game to the next
+  while the seats glide to their new place, and the name in the console's
+  header rolls over.
+- `[Game]` **The wall's lobby holds on every shape of screen.** It is laid
+  out by the way the screen stands, never by its width: a television's own
+  browser (960×540, 960×480) cut the address and the last seats, a
+  television hung upright stood its code halfway down an empty column, and
+  a phone lying down broke the code in two.
+- `[Game]` **Typing a name no longer moves the lobby behind it.** The guest's
+  name field was counted as hidden under the band it sits on, so its focus
+  scrolled the page to its foot.
 - `[Game]` **The reveal's _Cette manche_ is whole in Firefox and Safari.** The
   plain felt laid under the round's podium also covered eight pixels above it,
   where the title stands, and cut the foot of its letters. It now reaches past

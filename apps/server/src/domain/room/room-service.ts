@@ -10,6 +10,7 @@ import {
 } from '@melee/core/board/pawn-piece'
 import { randomUnit } from '@melee/core/helpers/random'
 import { decksFollowingLineUp } from '@melee/core/room/evening-decks'
+import { guestNumberRead } from '@melee/core/room/guest-name'
 import { dealsOf, orderDealsOf } from '@melee/core/room/line-up-deals'
 import { playedPerEntry } from '@melee/core/room/next-game'
 import { isRoundInPlay } from '@melee/core/room/room-phase'
@@ -111,6 +112,12 @@ export const joinAsPlayer = ({
     return Result.success(namesake)
   }
 
+  // A guest's wording no seat holds is still the table's: the guest dealt
+  // that number later would read as this seat.
+  if (nickname !== null && guestNumberRead(nickname) !== null) {
+    return Result.failure('nickname_taken')
+  }
+
   if (room.players.size >= MAX_PLAYERS_PER_ROOM) {
     return Result.failure('room_full')
   }
@@ -143,27 +150,19 @@ export const joinAsPlayer = ({
  * What a guest's seat is held under: a number of the table's own, counted on
  * from the last one dealt so a guest that goes never hands its number on, and
  * the server's wording of it. No screen prints that wording — each writes the
- * number in its own language — but it keeps every seat's `nickname` distinct,
- * so a number whose wording a seat already typed as its name is passed over.
+ * number in its own language — and no seat can type any of them as its name
+ * (`guestNumberRead`), so a number is never another seat's.
  */
 const dealGuestSeat = (
   room: Room
 ): Required<Pick<Participant, 'guestNumber' | 'nickname'>> => {
-  const held = new Set(
-    [...room.players.values()].map((seat) => seat.nickname.toLowerCase())
-  )
-
-  do {
-    room.guestsDealt += 1
-  } while (held.has(guestWordingOf(room.guestsDealt).toLowerCase()))
+  room.guestsDealt += 1
 
   return {
     guestNumber: room.guestsDealt,
-    nickname: guestWordingOf(room.guestsDealt)
+    nickname: `Guest ${room.guestsDealt}`
   }
 }
-
-const guestWordingOf = (guestNumber: number): Nickname => `Guest ${guestNumber}`
 
 /**
  * Whether a seat is only a place taken on arrival, which its screen leaving
@@ -187,7 +186,8 @@ export const isSeatOnlyAnArrival = ({
  * A seat renaming itself, which is not a join: nothing is created and a full
  * room has no bearing on it. Only the clash still applies, and it excludes this
  * seat's own session the same way a returning player's does. A guest that
- * names itself is a guest no longer.
+ * names itself is a guest no longer — and no name reads as a guest's seat,
+ * save a guest's own, which leaves it the guest it is.
  */
 export const renameSeat = ({
   nickname,
@@ -201,6 +201,14 @@ export const renameSeat = ({
   room: Room
 }): Result<Participant, 'nickname_taken'> => {
   touch(room, now)
+
+  const guestNumber = guestNumberRead(nickname)
+
+  if (guestNumber !== null) {
+    return guestNumber === participant.guestNumber
+      ? Result.success(participant)
+      : Result.failure('nickname_taken')
+  }
 
   if (isNicknameTaken({ nickname, room, sessionId: participant.sessionId })) {
     return Result.failure('nickname_taken')
@@ -567,7 +575,10 @@ export const updateSettings = (
   touch(room, now)
 }
 
-/** The other seat already held under `nickname`, whatever its case. */
+/**
+ * The other seat already held under `nickname`, whatever its case — a guest's
+ * by its number, in whichever language the name words it.
+ */
 const seatNamed = ({
   nickname,
   room,
@@ -576,12 +587,17 @@ const seatNamed = ({
   nickname: Nickname
   room: Room
   sessionId: SessionId
-}): Participant | undefined =>
-  [...room.players.values()].find(
+}): Participant | undefined => {
+  const guestNumber = guestNumberRead(nickname)
+
+  return [...room.players.values()].find(
     (participant) =>
       participant.sessionId !== sessionId &&
-      participant.nickname.toLowerCase() === nickname.toLowerCase()
+      (participant.guestNumber === undefined
+        ? participant.nickname.toLowerCase() === nickname.toLowerCase()
+        : participant.guestNumber === guestNumber)
   )
+}
 
 const isNicknameTaken = (options: {
   nickname: Nickname

@@ -696,6 +696,16 @@ changes the height of everything under it. The host token opens one console
 after another on one reveal, which is how a title cut in Firefox and Safari
 alone was told from a longer question.
 
+**A wall in another engine is paired through the console's storage**: hand
+its context `storageState: await consoleContext.storageState()` and open
+`/wall/<code>`. **A motion is slowed there through the tokens**, CDP's
+playback rate being Chromium's alone: `--transition-fast`, `-base` and
+`-slow` set ten times longer on the root element are read by every
+transition and by the hooks that animate from script. And **a press sent
+with `locator.tap()` scrolls its target into view first**, which a finger
+never does: where the scroll is what is measured, send
+`page.touchscreen.tap(x, y)`.
+
 ## A keyboard, which no desktop browser has
 
 Chromium, DevTools' device mode and Playwright's emulation have no on-screen

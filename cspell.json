@@ -46,6 +46,10 @@
   "language": "en,en-GB",
   "overrides": [
     {
+      "filename": ["apps/server/src/domain/room/room-service.test.ts"],
+      "words": ["Convidado", "Invité"]
+    },
+    {
       "filename": [
         "CHANGELOG.md",
         "apps/game/DESIGN.md",
@@ -150,6 +154,7 @@
       ],
       "language": "en,en-GB,fr",
       "words": [
+        "LOCALAPPDATA",
         "aequo",
         "Amália",
         "Cantigas",
@@ -316,10 +321,15 @@
         "apps/server/src/infrastructure/questions/word-bank.test.ts",
         "packages/core/src/helpers/collation.test.ts",
         "packages/core/src/round/answer-matching.test.ts",
+        "apps/server/src/__tests__/guest-seat.test.ts",
+        "docs/realtime-protocol.md",
+        "packages/core/src/room/guest-name.test.ts",
+        "packages/core/src/room/guest-name.ts",
         "cspell.json"
       ],
       "language": "en,en-GB,fr,pt-PT",
       "words": [
+        "Ｇｕｅｓｔ",
         "ACAO",
         "Chéquia",
         "CLDR",

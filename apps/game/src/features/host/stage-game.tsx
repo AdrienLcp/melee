@@ -3,12 +3,12 @@ import type React from 'react'
 import type { HostRoomView } from '@melee/protocol/room'
 
 import { LeavesInPlace } from '@/presentation/components/leaves-in-place'
+import { RollingLabel } from '@/presentation/components/rolling-label'
 import { SpineMark } from '@/presentation/components/spine-mark'
 import { useLastShown } from '@/presentation/components/use-last-shown'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useEntryName } from '@/presentation/i18n/line-up-entry-names'
-
-import { partieNameOf } from './partie-name'
+import { partieNameOf } from '@/presentation/i18n/partie-name'
 
 import './stage-game.sass'
 
@@ -21,7 +21,8 @@ const NO_MARK = 'none'
  * or what a line-up of several is called. A host who opened a table from a
  * game's front door read that name once, on the page before; here it stays
  * under their eyes while the room fills, where it was otherwise three presses
- * into the settings. Nothing before a game is chosen.
+ * into the settings. Nothing before a game is chosen, and a table changing its
+ * mind rolls one name out as the next rolls in.
  */
 export const StageGame: React.FC<{ view: HostRoomView }> = ({ view }) => {
   const translate = useTranslate()
@@ -40,10 +41,10 @@ export const StageGame: React.FC<{ view: HostRoomView }> = ({ view }) => {
     <LeavesInPlace value={name}>
       {(shown) => (
         <h2 className='stage-game'>
-          <span key={`${mark} ${shown}`}>
+          <RollingLabel face={`${mark} ${shown}`}>
             {mark !== null && mark !== NO_MARK && <SpineMark game={mark} />}
             {shown}
-          </span>
+          </RollingLabel>
         </h2>
       )}
     </LeavesInPlace>
