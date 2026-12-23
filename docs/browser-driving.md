@@ -655,6 +655,36 @@ under `wrangler dev`. Two traps:
   (route) => route.abort())` on the old browser shows the screen's own
   unstyled fallback.
 
+## A page without container queries, on today's browser
+
+No snapshot is needed to see what a browser older than container queries
+draws: serve it sheets in which the feature is unknown. A `context.route` on
+every document and stylesheet renames `container-type`, `container-name` and
+`@container` (an `x-` prefix) and the `cq*` units (`17cqi` to `17xqi`), in
+the linked sheets and inside each `<style>` of the document — the prerendered
+page carries its own sheets inline, so a route on `.css` alone changes
+nothing, and the Vite dev server ships its sheets inside modules, so this
+runs against the built app. The engine then does what an old one does: it
+skips the at-rule, fails the `@supports`, and computes a `var()` beside an
+unknown unit to the inherited value (`docs/browser-support.md`). Check
+`getComputedStyle(element).containerType` reads `normal` before believing a
+screenshot.
+
+## WebKit and Firefox, from the builds already on the machine
+
+`pnpm exec playwright install` is not needed for a look: the repository's
+Playwright launches the WebKit build in the user profile's `ms-playwright` folder
+when handed its path (`webkit.launch({ executablePath:
+'…/webkit-<build>/Playwright.exe' })`), with `devices['iPhone 14']` for a
+phone, and `firefox.launch()` its own. WebKit logs _Viewport argument key
+"interactive-widget" not recognized_ on every page: the key is Chromium's,
+and ignored there. **That WebKit is the Windows port, and it inks the
+display face wrong**: it spaces a condensed word as the others do (the same
+advance width, to the pixel) and draws each glyph at its full width, so the
+letters of every title run into one another — on a bare span as on any
+screen. Its boxes are worth comparing with Chromium's, box by box; its
+letters are not Safari's.
+
 ## A keyboard, which no desktop browser has
 
 Chromium, DevTools' device mode and Playwright's emulation have no on-screen

@@ -2,8 +2,8 @@
 @use '../../presentation/styles/typography'
 
 @layer components
-  // The door's name over one row, the code beside its press: the field is
-  // four characters, never a full-width input.
+  // The door's name over the code and its press: the field is four
+  // characters, on one row with the press where the box is known to hold both.
   .join-with-code
     display: flex
     flex-direction: column
@@ -18,24 +18,33 @@
     .react-aria-Label
       @include accessibility.visually-hidden
 
+    // The press under the code, as wide as it: what never cuts the code, so
+    // what a browser with no container to measure draws, and a box too narrow
+    // for the code beside the press. The box is whichever ancestor is a size
+    // container.
     .react-aria-Form
       column-gap: var(--space-s)
       display: grid
-      // `auto`, not zero: the code keeps its floor whatever stands beside it.
-      grid-template-columns: minmax(auto, 1fr) auto
+      grid-template-columns: minmax(0, 1fr)
 
       > .button
-        grid-area: 1 / 2
+        grid-area: 3 / 1
+        margin-block-start: var(--space-xs)
 
-      // A box too narrow for that floor beside the press puts the press under
-      // the code instead of cutting the code. The box is whichever ancestor
-      // is a size container; with none, the row holds.
-      @container (width < 20rem)
-        grid-template-columns: minmax(0, 1fr)
+      // `auto`, not zero: the code keeps its floor whatever stands beside it.
+      @container (width >= 20rem)
+        grid-template-columns: minmax(auto, 1fr) auto
 
         > .button
-          grid-area: 3 / 1
-          margin-block-start: var(--space-xs)
+          grid-area: 1 / 2
+          margin-block-start: 0rem
+
+      // A box narrower than the press's word at its own size, which only a
+      // phone at twice the text size is: the word follows the box down
+      // instead of running out of its piece.
+      @container (width < 10rem)
+        > .button
+          font-size: min(var(--text-l), 11cqi)
 
     // The field's parts are laid on the form's own grid: the code on the
     // first row, what the room answered under it, across the press too.
@@ -48,6 +57,11 @@
         grid-area: 1 / 1
         min-width: var(--code-floor, 4.75em)
         text-transform: uppercase
+
+        // And a box narrower than that floor at the field's own size: the
+        // letters follow the box down, all four still in it.
+        @container (width < 6.5rem)
+          font-size: min(var(--text-l), 19cqi)
 
       // A grid row keeps the gap a flex column hands back with a closed fold,
       // so the fold carries its own, open.

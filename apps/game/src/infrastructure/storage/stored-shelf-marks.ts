@@ -33,18 +33,25 @@ type VisitTraces = {
  * kept. The key being there is the test, an emptied list included: each of
  * these stores is written back when it is pruned and never removed, so a seat
  * that aged out still says the device sat down once.
+ *
+ * One of them says more: the recent tables are written when a table this
+ * device hosts reaches its first reveal, so that key alone says the device
+ * has run a table, which is what the home's door opens the best-of on.
  */
-const VISIT_TRACES: VisitTraces = {
-  attribute: 'data-returning',
-  keys: [
-    SEATS_KEY,
-    NICKNAME_KEY,
-    HOST_TOKENS_KEY,
-    HOST_SETUP_KEY,
-    RECENT_TABLES_KEY,
-    SAVED_EVENINGS_KEY
-  ]
-}
+const VISIT_TRACES: readonly VisitTraces[] = [
+  {
+    attribute: 'data-returning',
+    keys: [
+      SEATS_KEY,
+      NICKNAME_KEY,
+      HOST_TOKENS_KEY,
+      HOST_SETUP_KEY,
+      RECENT_TABLES_KEY,
+      SAVED_EVENINGS_KEY
+    ]
+  },
+  { attribute: 'data-ran-table', keys: [RECENT_TABLES_KEY] }
+]
 
 type StoredHeight = {
   key: string
@@ -77,10 +84,12 @@ const markStoredShelves = (shelves: readonly StoredShelf[]): void => {
   }
 }
 
-const markVisitTraces = ({ attribute, keys }: VisitTraces): void => {
+const markVisitTraces = (traces: readonly VisitTraces[]): void => {
   try {
-    if (keys.some((key) => localStorage.getItem(key) !== null)) {
-      document.documentElement.setAttribute(attribute, '')
+    for (const { attribute, keys } of traces) {
+      if (keys.some((key) => localStorage.getItem(key) !== null)) {
+        document.documentElement.setAttribute(attribute, '')
+      }
     }
   } catch {
     // Storage refused: the page is a first visit's.
@@ -89,9 +98,10 @@ const markVisitTraces = ({ attribute, keys }: VisitTraces): void => {
 
 /**
  * Marks the root of a device that has been at a table, so the home page drops
- * what it says to a first visit. The served page runs it ahead of its first
- * paint; the home page runs it again as it mounts, for a device that sat down
- * since the document loaded.
+ * what it says to a first visit, and of one that has run a table, so its door
+ * opens the best-of. The served page runs it ahead of its first paint; the
+ * home page runs it again as it mounts, for a device that sat down or ran a
+ * table since the document loaded.
  */
 export const markReturningVisit = (): void => {
   markVisitTraces(VISIT_TRACES)

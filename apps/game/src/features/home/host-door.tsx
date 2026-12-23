@@ -18,7 +18,8 @@ type HostDoorProps = {
 /**
  * The host's door, as the shelf's foot: a table on the games ticked above it,
  * counted on the press, or an empty lobby that chooses while the others join
- * when none is. It sits under the shelf it acts on and is held to the bottom
+ * when none is — which the press says too, so it never reads as the first
+ * screen's door, whose table is ready to play. It sits under the shelf it acts on and is held to the bottom
  * of the screen while the shelf is on it, so the count it prints is never out
  * of sight of the ticks that make it.
  *
@@ -39,9 +40,7 @@ export const HostDoor: React.FC<HostDoorProps> = ({ ticked }) => {
               onPressStart={onPressStart}
               size='large'
             >
-              {ticked.length > 0
-                ? translate('home.openWith', { count: ticked.length })
-                : translate('join.host.action')}
+              {translate('home.openWith', { count: ticked.length })}
             </Link>
           )}
         </TableOpener>

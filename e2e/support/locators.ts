@@ -11,15 +11,16 @@ export const homePage = (page: Page) => ({
   blindTest: page.getByRole('row', { name: /^Blind test/ }),
   /**
    * The host's door at the shelf's foot: a room on the ticked games, or with
-   * nothing chosen when none is. Scoped to the shelf, because the first
-   * screen's door reads the same once nothing is ticked.
+   * nothing chosen when none is. Scoped to the shelf it stands under, and
+   * matched on its first words: the count after them follows the ticks.
    */
   createRoom: page
     .getByRole('region', { name: 'Or your own games' })
     .getByRole('link', { name: /^Open a table/ }),
   /**
    * The first screen's door, which opens a table on a line-up already set.
-   * The first of that name: the shelf's door reads the same with no tick.
+   * The one of that exact name on screen: the page holds a door for the
+   * first game and one for the best-of, and shows one.
    */
   openReadyTable: page
     .getByRole('link', { exact: true, name: 'Open a table' })

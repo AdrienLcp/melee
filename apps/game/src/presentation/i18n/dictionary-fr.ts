@@ -1552,7 +1552,9 @@ export const FR_DICTIONARY = defineDictionary({
     hostTools: 'Tu apportes les questions',
     opening: 'Ouverture de la table…',
     openWith: defineTranslation('Ouvrir une table · {count:plural}', {
-      plural: { count: { one: '{?} jeu', other: '{?} jeux' } }
+      plural: {
+        count: { one: '{?} jeu', other: '{?} jeux', zero: 'aucun jeu' }
+      }
     }),
     played: {
       days: defineTranslation('Jouée {when:relative}', {

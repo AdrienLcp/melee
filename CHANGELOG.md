@@ -487,6 +487,15 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The home's first screen, pressed early and read large.** A host
+  who had already run a table and pressed _Ouvrir une table_ before the app
+  had loaded was sent to _Première partie_: the served page now holds both
+  doors and shows the right one from its first paint. With nothing ticked,
+  the door under the shelf reads _Ouvrir une table · aucun jeu_, so it no
+  longer carries the name of the door above it, which leads elsewhere. At
+  twice the text size on a phone, _Mêlée_ no longer runs under the menu, nor
+  the sentence after it, the code and _Rejoindre_ stay inside their door,
+  and the door's picture gives way to its arrow.
 - `[Game]` **The invitation and the game pages read right on a television of 2020.** On a browser with no container units, the code to type was drawn at
   the size of body text, and so were a game's name and its headline. The code
   is now sized off the square beside it, and a game's texts keep their

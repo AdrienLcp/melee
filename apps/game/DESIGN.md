@@ -1432,9 +1432,12 @@ under every answer mode a verdict is owed in.
     the other two before the code is cut — with the lids right under them.
   - **Where the host's door leads**: a table ready to play, never an empty
     lobby and never the whole shelf — the ready-made _First game_ until this
-    device has run a table to its first reveal (`hasRunTable`: the
-    `melee:recent-tables` key is there, emptied by hand or not), the best-of
-    from then on.
+    device has run a table to its first reveal (the `melee:recent-tables`
+    key is there, emptied by hand or not), the best-of from then on. Both
+    doors are in the page and the stylesheet shows one, on `data-ran-table`,
+    set on the root ahead of the first paint beside `data-returning`: the
+    served page is written before any device is known, and a host pressing
+    before the app had loaded was sent to the first game.
   - **The code box** keeps four characters, drops the space or the dash a
     code read aloud is written with, and its press waits for a first
     character; a short code is still sent, to be told its length. Its label
@@ -1444,7 +1447,18 @@ under every answer mode a verdict is owed in.
     where the letters are spaced), measured with `WWWW` in the three
     languages: in a box under 20rem the press goes under the code, as wide
     as it — every phone upright — and on a first visit too low for that the
-    two share a row, the press cut to its arrow in a door under 28rem.
+    two share a row, the press cut to its arrow in a door under 28rem. The
+    press under the code is the rule and the row the exception, written
+    inside the container query: a browser with no container queries then
+    draws the one that cuts nothing, and every size read off a door stands
+    behind `@supports (width: 1cqi)` after a plain one
+    (`docs/browser-support.md`).
+  - **At twice the text size on a phone** nothing leaves its piece: the
+    code's letters follow their door down (18cqi at most on a first visit,
+    19cqi in a box under 6.5rem), the press's word does in a box under
+    10rem (11cqi), the press stays under the code in a door under 14.5rem
+    however low the screen, and a door under 12rem drops its picture, which
+    ran under the arrow.
   - Under the wordmark while the last table this device opened is still
     open, _Back to table K7PX_ — an underlined link a `--target` tall, the
     code in the title face, its line held from the first paint wherever a
@@ -1455,10 +1469,16 @@ under every answer mode a verdict is owed in.
   - The wordmark's line clears the menu at every width: the menu is anchored
     to the column, so no margin ever clears it. Unmeasured, that inset reads
     a 4rem trigger — the front door's word alone, 60 to 64px at every width —
-    where the shell's 7.25rem fallback is a room's. The menu scrolls away
+    where the shell's 7.25rem fallback is a room's. The word is never drawn
+    wider than that line leaves it (2.1 of its own em, dot included) and its
+    line is never lower than the menu (`--control-height`): at twice the
+    text size on a phone the word ran under the menu, and the sentence after
+    it. The menu scrolls away
     with the first screen here instead of floating over the shelf.
 - **The host's door** (`HostDoor`): _Open a table · 5 games_ (the count of
-  ticked spines, the bare _Open a table_ when none is) as the coral piece at
+  ticked spines, _Open a table · no game_ when none is: the bare _Open a
+  table_ is the first screen's door, whose table is ready to play, and two
+  links of one name led to two places) as the coral piece at
   the **shelf's foot**, on a band of `--board` held to the bottom of the
   screen while the shelf is on it (`position: sticky`). The band is ruled in
   `--rule` and lifted by `--shadow-sheet` only while it floats over the

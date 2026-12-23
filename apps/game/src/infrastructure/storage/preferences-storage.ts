@@ -612,17 +612,6 @@ export const readStoredRecentTables = (): Result<
     : stored
 }
 
-/**
- * Whether this device ever ran a table to its first reveal. The key is the
- * test, not the list: recent tables forgotten by hand leave it empty, and the
- * host who forgot them has run a table all the same.
- */
-export const hasRunTable = (): boolean => {
-  const stored = readStoredText(RECENT_TABLES_KEY)
-
-  return stored.status === 'success' && stored.data !== null
-}
-
 export const writeStoredRecentTables = (
   recents: readonly RecentTable[]
 ): Result<void, StorageWriteError> =>

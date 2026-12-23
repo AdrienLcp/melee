@@ -1729,7 +1729,7 @@ const PORTUGUESE = defineDictionary({
     opening: 'A abrir a mesa…',
     openWith: defineTranslation('Abrir uma mesa · {count:plural}', {
       plural: {
-        count: { one: '{?} jogo', other: '{?} jogos', zero: '{?} jogos' }
+        count: { one: '{?} jogo', other: '{?} jogos', zero: 'nenhum jogo' }
       }
     }),
     /** When the last table on a line-up was played, on its ticket. */

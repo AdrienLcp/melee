@@ -70,12 +70,25 @@ $front-door-menu-width: 4rem
       @include typography.wordmark
 
       font-size: clamp(var(--text-4xl), calc(var(--stage-unit) * 16), 9.25rem)
+      // Its line is the menu's too, and as tall: what stands under the word
+      // starts under the menu, however small the word was drawn.
+      min-height: var(--control-height)
       padding-inline-end: calc(var(--layout-padding) + var(--menu-width, $front-door-menu-width))
+      white-space: nowrap
 
       .dot
         animation: tick-stamp var(--transition-slow, 0s) var(--ease-out) calc(var(--transition-base, 0s) * 1.4) both
         color: var(--primary)
         display: inline-block
+
+      // Never wider than its line leaves beside the menu: at twice the text
+      // size on a phone the word ran under it. The word and its dot are 2.1
+      // of their own em, and the line is the page less its gutters. Behind
+      // the query, as every size read off a container here: a declaration
+      // holding a `var()` is kept by a browser that knows no `cqi`, and
+      // computes to the inherited size instead of the line above it.
+      @supports (width: 1cqi)
+        font-size: min(clamp(var(--text-4xl), calc(var(--stage-unit) * 16), 9.25rem), calc((100cqi - var(--gutter-left) - var(--gutter-right) - var(--layout-padding) - var(--menu-width, $front-door-menu-width)) / 2.1))
 
     // What a first visit is told, once: what this is, then what it costs.
     .first-words
@@ -171,9 +184,11 @@ $front-door-menu-width: 4rem
 
           color: inherit
           font-size: var(--text-3xl)
-          font-size: clamp(var(--text-2xl), 17cqi, 5.5rem)
           text-box: trim-both cap alphabetic
           text-wrap: balance
+
+          @supports (width: 1cqi)
+            font-size: clamp(var(--text-2xl), 17cqi, 5.5rem)
 
         // Four letters across the door, typed as large as they are read off
         // the table's screen.
@@ -184,12 +199,16 @@ $front-door-menu-width: 4rem
           --code-floor: 5.4em
 
           font-size: var(--text-3xl)
-          font-size: clamp(var(--text-2xl), 14cqi, 5rem)
           min-height: 1.5em
           // The spacing after the last letter would pull four centred
           // letters to the left.
           padding-inline: 0.48em 0.3em
           text-align: center
+
+          // Never past the door's own width: four of the widest letters at
+          // twice the text size would leave it.
+          @supports (width: 1cqi)
+            font-size: min(clamp(var(--text-2xl), 14cqi, 5rem), 18cqi)
 
         // The press under the code, as wide as it, wherever the screen is
         // tall enough to hold the two.
@@ -215,20 +234,26 @@ $front-door-menu-width: 4rem
           .react-aria-Input
             font-size: var(--text-2xl)
 
+            @supports (width: 1cqi)
+              font-size: min(var(--text-2xl), 18cqi)
+
           .react-aria-Form > .button
             margin-block-start: var(--space-xs)
 
           // Too low for the press under the code: the two share a row, and
           // in a door too narrow for the press's word it is its arrow alone.
+          // A door too narrow for the code beside even the arrow, a phone's
+          // at twice the text size, keeps the press under the code.
           @media (height < $code-on-a-row)
-            .react-aria-Form
-              grid-template-columns: minmax(auto, 1fr) auto
+            @container (width >= 14.5rem)
+              .react-aria-Form
+                grid-template-columns: minmax(auto, 1fr) auto
 
-              > .button
-                grid-area: 1 / 2
-                margin-block-start: 0rem
+                > .button
+                  grid-area: 1 / 2
+                  margin-block-start: 0rem
 
-            @container (width < 28rem)
+            @container (width >= 14.5rem) and (width < 28rem)
               .react-aria-Form > .button
                 inline-size: var(--target)
                 padding-inline: 0rem

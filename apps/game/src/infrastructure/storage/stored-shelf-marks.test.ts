@@ -51,18 +51,19 @@ describe('STORED_SHELVES_SCRIPT', () => {
     expect(attributesMarkedOn({})).toEqual([])
   })
 
-  it.each([
-    SEATS_KEY,
-    NICKNAME_KEY,
-    HOST_TOKENS_KEY,
-    HOST_SETUP_KEY,
-    RECENT_TABLES_KEY
-  ])(
-    '[first-visit] marks a device holding %s as returning, emptied or not',
+  it.each([SEATS_KEY, NICKNAME_KEY, HOST_TOKENS_KEY, HOST_SETUP_KEY])(
+    '[first-visit] marks a device holding %s as returning, emptied or not, and not as one that ran a table',
     (key) => {
       expect(attributesMarkedOn({ [key]: '[]' })).toEqual(['data-returning'])
     }
   )
+
+  it('[first-visit] marks a device that ran a table, its recent tables forgotten by hand or not', () => {
+    expect(attributesMarkedOn({ [RECENT_TABLES_KEY]: '[]' })).toEqual([
+      'data-returning',
+      'data-ran-table'
+    ])
+  })
 
   it('[first-visit] takes a volume or a language for no visit to a table', () => {
     expect(

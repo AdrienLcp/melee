@@ -12,6 +12,13 @@
       // Wraps before it runs out of its piece, at twice the text size.
       white-space: normal
 
+    // Two doors in the page and one on screen: the best-of's once this
+    // device has run a table, the first game's until then. `data-ran-table`
+    // is set by `stored-shelf-marks.ts` ahead of the first paint.
+    :root:not([data-ran-table]) &.best-of,
+    :root[data-ran-table] &:not(.best-of)
+      display: none
+
     // A returning device's door is the plain press, and so is the door of a
     // browser with no container to size the picture in.
     .door-picture
@@ -84,6 +91,11 @@
           // The doors of a short screen are low: see `home-page.sass`.
           @media (height < 46rem)
             width: min(60cqi, 60vh)
+
+          // A door too narrow for a picture beside its arrow, a phone's at
+          // twice the text size: the name and the arrow are the door.
+          @container (width < 12rem)
+            display: none
 
         .code-token
           @include piece.piece(var(--radius-l))

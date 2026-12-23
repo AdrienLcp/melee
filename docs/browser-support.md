@@ -39,3 +39,14 @@ container queries, `dvh`, `subgrid`, `text-box` and view transitions. The
 console's layout leans on `:has()` most, so a TV running it lays out plainer
 than a laptop does. The error screen carries its own unlayered rules for a
 browser that read no stylesheet at all, and prints the error and the build.
+
+**A size read off a container does not degrade to the line above it.** A
+declaration holding a `var()` is kept at parse time whatever else it holds, so
+a browser that knows no `cqi` keeps `clamp(var(--text-2xl), 17cqi, 5.5rem)`,
+finds it invalid once computed, and draws the inherited size: the home's
+headings came out at the caption's size and its code field 10px tall. Such a
+size is written inside `@supports (width: 1cqi)`, after a plain one. A whole
+`@container` block is dropped, so the rule outside the block is the one that
+must hold alone: the code box puts its press under the code and takes the row
+only inside the query. `docs/browser-driving.md` says how to look at a page
+that way.

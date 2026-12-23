@@ -173,7 +173,12 @@
       .name
         @include typography.party-feature-name
 
-        font-size: clamp(var(--text-3xl), 9cqi, 6.5rem)
+        font-size: var(--text-3xl)
+
+        // Behind the query: a browser that knows no `cqi` keeps a size
+        // holding a `var()` and computes it to the caption's.
+        @supports (width: 1cqi)
+          font-size: clamp(var(--text-3xl), 9cqi, 6.5rem)
 
       .caption
         font-size: var(--text-s)

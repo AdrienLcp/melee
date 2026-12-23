@@ -1591,7 +1591,9 @@ export const EN_DICTIONARY = defineDictionary({
     hostTools: 'You bring the questions',
     opening: 'Opening the table…',
     openWith: defineTranslation('Open a table · {count:plural}', {
-      plural: { count: { one: '{?} game', other: '{?} games' } }
+      plural: {
+        count: { one: '{?} game', other: '{?} games', zero: 'no game' }
+      }
     }),
     /** When the last table on a line-up was played, on its ticket. */
     played: {
