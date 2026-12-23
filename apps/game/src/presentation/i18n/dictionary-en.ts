@@ -3186,10 +3186,8 @@ export const EN_DICTIONARY = defineDictionary({
       ready: 'Ready',
       start: 'Start'
     },
-    midRound: {
-      detail: 'Your seat is safe — this\u00a0round started without you.',
-      title: 'Next round'
-    },
+    midRound:
+      'Round\u00a0in\u00a0progress. You\u00a0play\u00a0the\u00a0next\u00a0one.',
     nickname: {
       action: 'Join',
       label: 'Nickname',

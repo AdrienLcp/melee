@@ -511,21 +511,6 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
     return <WatchedDuel clock={clock} round={round} view={view} />
   }
 
-  // Below the reveal and the final board on purpose: those are what the round
-  // turned out to be, and a player who walked in on it is in the room for them.
-  // What it must not be shown is the form, because the server refuses every
-  // frame it could send — a field that cannot be submitted is worse than a wait.
-  if (round?.joinedAfterStart === true) {
-    return (
-      <section className='player-round notice'>
-        <NoticeCard
-          detail={translate('player.midRound.detail')}
-          title={translate('player.midRound.title')}
-        />
-      </section>
-    )
-  }
-
   // Nothing to press in any phase: the table plays it, the host calls who
   // won, and the server refuses a buzz.
   if (

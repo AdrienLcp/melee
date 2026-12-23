@@ -2,14 +2,14 @@ import type { PlayerRoomView } from '@melee/protocol/room'
 
 import {
   closesTheSheets,
+  replacesTheStage,
   type SheetsOnScreen,
   type ViewLanding
 } from '@/helpers/stage-replacement'
+import { type SeatInRound, watchesTheRound } from '@/helpers/watched-round'
 
-type PlayerScreen = Pick<
-  PlayerRoomView,
-  'isHostConnected' | 'isPaused' | 'phase'
-> &
+type PlayerScreen = Pick<PlayerRoomView, 'isPaused'> &
+  SeatInRound &
   SheetsOnScreen
 
 const LEFT_AS_A_WHOLE: ReadonlySet<PlayerRoomView['phase']> = new Set([
@@ -68,6 +68,22 @@ const countsTheRoundIn = ({
 }): boolean => from?.phase === 'countdown' && to.phase === 'playing'
 
 /**
+ * A round looked on at swaps wherever the wall's stage does, and as it takes
+ * the place of a card — the host come back, a team picked: nothing on it is
+ * pressed, so there is no press to hold.
+ */
+const swapsTheWatchedRound = ({
+  from,
+  to
+}: {
+  from: PlayerScreen | null
+  to: PlayerScreen
+}): boolean =>
+  from !== null &&
+  watchesTheRound(to) &&
+  (!watchesTheRound(from) || replacesTheStage({ from, to }))
+
+/**
  * How a snapshot lands on a player's screen: swapped where
  * `swapsThePlayerScreen` says, faded over where the countdown gives way to the
  * round it counted in — whose first press a swap would hold — and drawn as it
@@ -77,7 +93,7 @@ export const playerScreenLanding = (change: {
   from: PlayerScreen | null
   to: PlayerScreen
 }): ViewLanding => {
-  if (swapsThePlayerScreen(change)) {
+  if (swapsThePlayerScreen(change) || swapsTheWatchedRound(change)) {
     return 'swapped'
   }
 

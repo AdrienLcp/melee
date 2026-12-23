@@ -3432,10 +3432,7 @@ const PORTUGUESE = defineDictionary({
       ready: 'Cá estou',
       start: 'Começar'
     },
-    midRound: {
-      detail: 'O teu lugar está guardado — esta ronda começou sem ti.',
-      title: 'Próxima ronda'
-    },
+    midRound: 'Ronda\u00a0em\u00a0curso. Jogas\u00a0na\u00a0próxima.',
     nickname: {
       action: 'Entrar',
       label: 'Nome',

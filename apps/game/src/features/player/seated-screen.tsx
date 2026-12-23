@@ -1,10 +1,13 @@
 import { useScreenAwake } from '@adrienlcp/browser/react'
 import type React from 'react'
+import { Suspense, use } from 'react'
 
 import type { RoomCode } from '@melee/protocol/identifiers'
 import type { PlayerRoomView } from '@melee/protocol/room'
 
 import { slateContent } from '@/helpers/round-content'
+import { watchesTheRound } from '@/helpers/watched-round'
+import { lazyModule } from '@/infrastructure/lazy-module'
 import type { PlayerConnection } from '@/infrastructure/messaging/use-player-connection'
 import { ConnectionRefused } from '@/presentation/components/connection-refused'
 import { useWorldMapAhead } from '@/presentation/components/lazy-world-map'
@@ -25,6 +28,15 @@ import { PlayerRound, showsTheHostAwayCard } from './player-round'
 import { RoundClock } from './round-clock'
 import { SeatSkeleton } from './seat-skeleton'
 import { useFirstViewAfterMove } from './use-first-view-after-move'
+import type { WatchedRoundProps } from './watched-round'
+
+const watchedRoundModule = lazyModule(() => import('./watched-round'))
+
+const LoadedWatchedRound: React.FC<WatchedRoundProps> = (props) => {
+  const { WatchedRound } = use(watchedRoundModule.load())
+
+  return <WatchedRound {...props} />
+}
 
 export type SeatedScreenProps = {
   /** The room socket the page opened, so the hello went out before this module landed. */
@@ -60,7 +72,10 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
       !slate.itemStates.includes('open')
   )
   useScreenAwake(status !== 'refused' && view?.phase !== 'finished')
-  useTimeOutNudge({ clock, view })
+  useTimeOutNudge({
+    clock,
+    view: view?.round?.joinedAfterStart === true ? null : view
+  })
   const roundOnScreen =
     view === null || view.phase === 'lobby' || view.phase === 'finished'
       ? null
@@ -87,6 +102,26 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
       <NoticeCard title={translate('buzz.blocked.host_away')} />
     </LiftedNotice>
   )
+
+  if (view !== null && watchesTheRound(view)) {
+    return (
+      <PawnPiecesProvider view={view}>
+        <Suspense
+          fallback={
+            <Main className='player-page playing'>
+              <SeatSkeleton
+                isPageReplaced
+                nickname={nickname}
+                roomCode={roomCode}
+              />
+            </Main>
+          }
+        >
+          <LoadedWatchedRound clock={clock} roomCode={roomCode} view={view} />
+        </Suspense>
+      </PawnPiecesProvider>
+    )
+  }
 
   if (view !== null && isFramed(view)) {
     return (

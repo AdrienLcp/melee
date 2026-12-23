@@ -14,12 +14,12 @@ import type { ProtocolErrorMessage } from '@melee/protocol/server-message'
 
 import { readyMadeOfSettings } from '@melee/core/room/ready-made-line-ups'
 import { isShelvedGame } from '@melee/core/room/shelved-game'
-import { teamOfSeat } from '@melee/core/team/team-board'
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { useCrossFadeOnReshape } from '@/features/host/use-cross-fade-on-reshape'
 import type { PlayerAnswer } from '@/features/player/answer-forms'
 import { BackAtTheTable } from '@/features/player/back-at-the-table'
+import { MidRoundNotice } from '@/features/player/mid-round-notice'
 import {
   LobbyTeams,
   type TeamSeatMessage
@@ -28,6 +28,7 @@ import type { PuzzleMoveFrame } from '@/features/player/puzzles-seat'
 import { YourTrackStrip } from '@/features/player/your-track-strip'
 import { tableStartHoldOf } from '@/helpers/reveal-hold'
 import { innerclockContent } from '@/helpers/round-content'
+import { isPickingTeam } from '@/helpers/watched-round'
 import { lazyModule } from '@/infrastructure/lazy-module'
 import { BoardKindProvider } from '@/presentation/components/board-kind'
 import { Button } from '@/presentation/components/button'
@@ -153,9 +154,7 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
   const { clock, onReady, onTeam, view } = props
   const translate = useTranslate()
   const round = view.round
-  const isPickingTeam =
-    view.settings.teams.kind === 'chosen' &&
-    teamOfSeat({ playerId: view.youId, teams: view.teams }) === null
+  const picksATeam = isPickingTeam(view)
 
   useBuzzOutcome(reflexOutcome({ round, youId: view.youId }))
 
@@ -181,15 +180,10 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
   // A seat that arrived once the game was under way still owes the room a
   // team, and the server still takes its pick until the next round places it.
   // A round it was not stamped on has nothing else for it to do.
-  if (isPickingTeam && view.phase !== 'lobby' && view.phase !== 'finished') {
+  if (picksATeam && view.phase !== 'lobby' && view.phase !== 'finished') {
     return (
       <section className='player-round lobby' data-picking-team>
-        {round?.joinedAfterStart === true && (
-          <NoticeCard
-            detail={translate('player.midRound.detail')}
-            title={translate('player.midRound.title')}
-          />
-        )}
+        {round?.joinedAfterStart === true && <MidRoundNotice />}
         <div className='table'>
           <div className='seats'>
             <LobbyTeams onTeam={onTeam} view={view} />
@@ -204,7 +198,7 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
       <section
         className='player-round lobby'
         data-host-away={!view.isHostConnected || undefined}
-        data-picking-team={isPickingTeam || undefined}
+        data-picking-team={picksATeam || undefined}
       >
         <div
           className='fold'

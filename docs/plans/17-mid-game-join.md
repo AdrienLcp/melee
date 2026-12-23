@@ -83,21 +83,16 @@ established: the answer to "what is this round to **you**".
 
 ## Decisions the session settled
 
-- **The screen carries one idea: _when_.** `Au prochain tour` in `billboard`,
-  and one line under it saying the seat is safe. It sits below the reveal and
-  the final board in `PlayerRound`, so a latecomer still sees what the round
-  turned out to be — it is in the room for that.
-- **No scoreboard on it**, against what this plan first asked for. Two things
-  the plan did not know: `Scoreline` and `RoundClock` are rendered by
-  `player-page.tsx` _above_ `PlayerRound`, so the room's size and the round's
-  own draining bar are already on the screen — the wait was legible for free.
-  What is left is a ranking the big screen in the same room is already showing,
-  and repeating it here asks the one player who has not seen the game yet to
-  look down at their phone instead of up at the table. That is the product's
-  first principle, in the one place it would have been easy to lose.
-- **The two strings carry a non-breaking space** between the article and its
-  noun (`ce tour`, `this round`). Without it both locales broke the
-  line after the article at every width from 320px up.
+- **The screen shows the round.** A seat that arrives mid-round sees what the
+  room's own screen draws — the question, the clock, the board, everybody's
+  name — with nothing to press, under one line: _Manche en cours. Tu joues à la
+  prochaine._ (`watched-round.tsx`). It first carried a card and no scoreboard,
+  on the argument that the big screen in the same room already showed both; a
+  table playing at a distance has no such screen. The reveal and the final
+  board stay the seat's own, as for everyone.
+- **A duel and a pairs wave keep their own screens.** The room around either is
+  out of the round by the same stamp without having arrived late
+  (`watchesTheRound`).
 - **The host's roster does not mark them.** A 0-score latecomer ranks equal-last
   with somebody who played five rounds and scored nothing; the browser pass gave
   no reason to change that.

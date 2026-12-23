@@ -73,11 +73,15 @@ const PetitBacWriting: React.FC<PetitBacStageProps> = ({ round, view }) => {
   }
 
   const { categories, letter, stopClosesAtElapsedMs, stoppedBy } = content
+  // Sent to the room's own screens alone: a seat looking on has no count of
+  // the sheets, and none is drawn rather than every seat at nought.
   const progress =
-    view.currentContent?.kind === 'petitbac' ? view.currentContent.progress : []
+    view.currentContent?.kind === 'petitbac'
+      ? view.currentContent.progress
+      : null
   const sheetProgressOf = (player: PublicPlayer): SeatProgress => {
     const filled =
-      progress.find((seat) => seat.playerId === player.id)?.filled ?? 0
+      progress?.find((seat) => seat.playerId === player.id)?.filled ?? 0
 
     return {
       figure: translate('petitbac.wall.progress', {
@@ -95,11 +99,13 @@ const PetitBacWriting: React.FC<PetitBacStageProps> = ({ round, view }) => {
 
   return (
     <>
-      <ScoreTrack
-        players={view.players}
-        progressOf={sheetProgressOf}
-        youId={null}
-      />
+      {progress !== null && (
+        <ScoreTrack
+          players={view.players}
+          progressOf={sheetProgressOf}
+          youId={null}
+        />
+      )}
       <div
         className='stage petit-bac-stage'
         data-step='writing'
@@ -162,19 +168,24 @@ const PetitBacWriting: React.FC<PetitBacStageProps> = ({ round, view }) => {
           </div>
         </div>
 
-        <ol aria-label={translate('petitbac.wall.sheets')} className='progress'>
-          {sheets.map(({ figure, filled, player, seat }) => (
-            <li
-              data-stopper={player.id === stoppedBy || undefined}
-              key={player.id}
-              style={{ '--filled': filled }}
-            >
-              <Pawn seat={seat} />
-              <span className='nickname'>{player.nickname}</span>
-              <span className='tally'>{figure}</span>
-            </li>
-          ))}
-        </ol>
+        {progress !== null && (
+          <ol
+            aria-label={translate('petitbac.wall.sheets')}
+            className='progress'
+          >
+            {sheets.map(({ figure, filled, player, seat }) => (
+              <li
+                data-stopper={player.id === stoppedBy || undefined}
+                key={player.id}
+                style={{ '--filled': filled }}
+              >
+                <Pawn seat={seat} />
+                <span className='nickname'>{player.nickname}</span>
+                <span className='tally'>{figure}</span>
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
     </>
   )

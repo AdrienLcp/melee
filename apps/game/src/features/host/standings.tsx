@@ -28,6 +28,8 @@ type StandingsProps = {
   board?: BoardSettings
   /** Heads the board as the game's result rather than the game so far: the final board. */
   isFinal?: boolean
+  /** Ranks the seats in ruled rows on a track too, beside a round that leaves no room for a podium. */
+  isRuled?: boolean
   /** Checks each seat back at the table, between two rounds of a line-up. */
   marksReady?: boolean
   /** Walks a team's pawn a case either way; absent on a screen that moves nothing. */
@@ -84,6 +86,7 @@ export const standingsRowsOf = ({
 export const Standings: React.FC<StandingsProps> = ({
   board,
   isFinal = false,
+  isRuled = false,
   marksReady,
   onAdjust,
   players,
@@ -101,7 +104,7 @@ export const Standings: React.FC<StandingsProps> = ({
   const teamName = useTeamName()
   // The final board's rest are ruled rows under its podium, as on points.
   const seatPawns =
-    teams.length === 0 && board?.kind === 'track' && !isFinal
+    teams.length === 0 && board?.kind === 'track' && !isFinal && !isRuled
       ? trackPawnsOf({ players, teams })
       : []
 

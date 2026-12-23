@@ -1,16 +1,25 @@
 import { describe, expect, it } from 'vite-plus/test'
 
+import { playerIdSchema } from '@melee/protocol/identifiers'
+
 import { playerScreenLanding, swapsThePlayerScreen } from './player-screen-swap'
+import { watchesTheRound } from './watched-round'
+
+const SEAT = playerIdSchema.parse('seat-1')
 
 const at = (
   phase: 'buzzed' | 'countdown' | 'finished' | 'lobby' | 'playing' | 'revealed',
   {
     isHostConnected = true,
+    isLate = false,
     isPaused = false,
+    hasNoTeam = false,
     sheetsClosed
   }: {
     isHostConnected?: boolean
+    isLate?: boolean
     isPaused?: boolean
+    hasNoTeam?: boolean
     sheetsClosed?: boolean
   } = {}
 ) => ({
@@ -18,9 +27,20 @@ const at = (
   isPaused,
   phase,
   round:
-    sheetsClosed === undefined
+    sheetsClosed === undefined && !isLate
       ? null
-      : { content: { kind: 'petitbac', sheetsClosed } }
+      : {
+          content: { kind: 'petitbac', sheetsClosed },
+          duel: null,
+          joinedAfterStart: isLate
+        },
+  settings: {
+    teams: hasNoTeam
+      ? ({ count: 2, kind: 'chosen' } as const)
+      : ({ kind: 'off' } as const)
+  },
+  teams: [],
+  youId: SEAT
 })
 
 describe('swapsThePlayerScreen', () => {
@@ -133,5 +153,55 @@ describe('playerScreenLanding', () => {
     expect(
       playerScreenLanding({ from: at('playing'), to: at('revealed') })
     ).toBe('swapped')
+  })
+
+  it('[latecomer] swaps every stage a seat looks on at, since it presses nothing', () => {
+    const changes = [
+      [at('playing', { isLate: true }), at('buzzed', { isLate: true })],
+      [at('buzzed', { isLate: true }), at('playing', { isLate: true })],
+      [
+        at('playing', { isLate: true, isPaused: true }),
+        at('playing', { isLate: true })
+      ],
+      [
+        at('playing', { isHostConnected: false, isLate: true }),
+        at('playing', { isLate: true })
+      ],
+      [
+        at('playing', { isLate: true, hasNoTeam: true }),
+        at('playing', { isLate: true })
+      ]
+    ] as const
+
+    for (const [from, to] of changes) {
+      expect(playerScreenLanding({ from, to })).toBe('swapped')
+    }
+  })
+
+  it('[latecomer] draws a snapshot that keeps the stage, and the first one, as they come', () => {
+    const watching = at('playing', { isLate: true })
+
+    expect(playerScreenLanding({ from: watching, to: watching })).toBe('drawn')
+    expect(playerScreenLanding({ from: null, to: watching })).toBe('drawn')
+  })
+
+  it('[latecomer] leaves a duel and a pairs wave to the screens those rounds have', () => {
+    const late = at('playing', { isLate: true })
+    const round = { duel: null, joinedAfterStart: true }
+    const waves = (count: number) => ({ kind: 'pairsbrawl', wave: { count } })
+
+    expect(watchesTheRound(late)).toBe(true)
+    expect(
+      watchesTheRound({ ...late, round: { ...round, content: waves(1) } })
+    ).toBe(true)
+    expect(
+      watchesTheRound({ ...late, round: { ...round, content: waves(3) } })
+    ).toBe(false)
+    expect(
+      watchesTheRound({
+        ...late,
+        round: { ...round, content: { kind: 'quiz' }, duel: { seatIds: [] } }
+      })
+    ).toBe(false)
   })
 })

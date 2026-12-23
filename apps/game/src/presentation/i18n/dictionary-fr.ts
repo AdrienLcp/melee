@@ -3066,10 +3066,8 @@ export const FR_DICTIONARY = defineDictionary({
       ready: 'Prêt',
       start: 'Lancer'
     },
-    midRound: {
-      detail: 'Ta place est gardée — cette\u00a0manche a commencé sans toi.',
-      title: 'À la prochaine manche'
-    },
+    midRound:
+      'Manche\u00a0en\u00a0cours. Tu\u00a0joues\u00a0à\u00a0la\u00a0prochaine.',
     nickname: {
       action: 'Rejoindre',
       label: 'Pseudo',

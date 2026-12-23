@@ -1,0 +1,88 @@
+@use '../../presentation/styles/layout'
+@use '../../presentation/styles/scrollbar'
+
+@layer components
+  // The stage first and the table under it, a scroll away on a phone: nothing
+  // here is pressed against the clock, so this screen may scroll.
+  //
+  // `:has(> .stage)` outweighs the rows the console lays for its own phases.
+  .host-console-page.watched-round.watched-round:has(> .stage)
+    @include layout.narrow
+      display: flex
+      gap: var(--space-m)
+      height: auto
+
+      > .stage,
+      > .standings
+        flex: none
+
+      // A height of its own, which the stages divide, and short of the fold,
+      // so the table's heading says there is more under it.
+      > .stage
+        --least-block-size: 0rem
+
+        block-size: max(calc(var(--shown-height) * 0.66), var(--least-block-size))
+
+        // Lying down, a phone's share is too short to divide.
+        &:is([class*='-stage'], [data-five-clues], [data-timeline])
+          --least-block-size: 30rem
+
+        // Five cards over three rows, on a phone held upright.
+        @media #{layout.$upright}
+          &[data-timeline]
+            --least-block-size: 42rem
+
+          // A picture or an emoji over four tiles.
+          &[data-choices]
+            --least-block-size: 46rem
+
+        // The cloth takes what a full table still writing leaves it.
+        &[data-think-alike]
+          --least-block-size: 46rem
+
+          > .think-alike-table
+            grid-template: 'cloth' minmax(8rem, 1fr) 'writing' auto / minmax(0, 1fr)
+
+            .name-chip
+              font-size: var(--text-s)
+              padding-block: 0.2em
+
+        .five-clues-climb
+          --crowd-pawn: 0.9rem
+
+          > .foot > .printed-choices
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+
+    @include layout.wide
+      column-gap: var(--space-xl)
+      display: grid
+      flex: none
+      grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.32fr)
+      grid-template-rows: auto auto minmax(0, 1fr)
+      height: var(--shown-height)
+      row-gap: var(--space-m)
+
+      > .round-chrome,
+      > .mid-round-notice
+        grid-column: 1 / -1
+
+      > .stage
+        grid-column: 1
+        min-block-size: 0
+
+      > .standings
+        grid-column: 2
+        grid-row: 3
+        min-block-size: 0
+        overflow: hidden auto
+        overscroll-behavior: contain
+
+        @include scrollbar.bar($size: thin)
+
+        // Past twelve seats the rows close up: a full table reads whole on a
+        // desk's screen, and scrolls in its column on a shorter one.
+        .scoreboard:has(> li:nth-child(13)) > li
+          padding-block: var(--space-2xs)
+
+          .nickname
+            font-size: var(--text-s)

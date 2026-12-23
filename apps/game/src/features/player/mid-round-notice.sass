@@ -1,0 +1,15 @@
+@use '../../presentation/styles/piece'
+@use '../../presentation/styles/typography'
+
+@layer components
+  .mid-round-notice
+    @include piece.card
+    @include typography.strong
+
+    align-self: center
+    flex: none
+    justify-self: center
+    max-width: 100%
+    padding: var(--space-xs) var(--space-s)
+    text-align: center
+    text-wrap: balance
