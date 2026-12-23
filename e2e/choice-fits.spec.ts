@@ -3014,7 +3014,11 @@ const collisionsOnTheConsole = (): string[] => {
     ...shown('.score-track'),
     ...panelPieces,
     ...shown('.stage.revealed > :not(.reveal-panel)'),
-    ...shown('main > footer :is(button, a)')
+    // A press asked twice shares its place with the one that confirms it, and
+    // only one of the two is ever drawn.
+    ...shown('main > footer :is(button, a)').filter((press) =>
+      press.checkVisibility({ visibilityProperty: true })
+    )
   ]
   const crossings = pieces.flatMap((piece, at) =>
     pieces.slice(at + 1).flatMap((other) => {
