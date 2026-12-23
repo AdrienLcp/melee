@@ -1,4 +1,3 @@
-@use '@adrienlcp/styles/accessibility'
 @use '../../presentation/styles/box-lid'
 @use '../../presentation/styles/layout'
 @use '../../presentation/styles/typography'
@@ -62,63 +61,35 @@ $front-door-menu-width: 4rem
       container-type: inline-size
       padding: var(--space-s) var(--space-m)
 
-    // The code and its button on one line, the label over the code and the
-    // refusal under both; the label on their line too where the box has room
-    // for four of the widest glyphs beside it.
+    // The home's code box at a flat size: this box is the same width on every
+    // wide screen, and type growing with the screen cut `WWWW` in it. Its
+    // name stands on the code's row where the box has room for both.
     .join-with-code
-      // The field's own label already says it, one line under.
       h2
-        @include accessibility.visually-hidden
+        font-size: var(--text-s)
 
-      .react-aria-Form
-        display: grid
-        gap: var(--space-2xs) var(--space-s)
-        grid-template-columns: minmax(0, 1fr) auto
+      .react-aria-Form > .button
+        font-size: var(--text-l)
+        min-block-size: var(--control-height)
+        padding-inline: calc(var(--space-m) - var(--stroke-bold))
 
-        // The lid's own press is the page's large one. Both take a flat size:
-        // the box is the same width on every wide screen, and type growing
-        // with the screen cut `WWWW` in it.
-        > .button
-          font-size: var(--text-l)
-          grid-area: 2 / 2
-          min-block-size: var(--control-height)
-          padding-inline: calc(var(--space-m) - var(--stroke-bold))
+      .text-field > .react-aria-Input
+        font-size: var(--text-l)
+        padding-inline: var(--space-xs)
 
-      .text-field
-        display: contents
-
-        > *
-          grid-column: 1 / -1
-
-        > .react-aria-Input
-          font-size: var(--text-l)
-          grid-area: 2 / 1
-          min-width: 0
-          padding-inline: var(--space-xs)
-
-      // Too narrow for four characters beside the button, which goes under.
-      @container (width < 17rem)
-        .react-aria-Form
-          grid-template-columns: minmax(0, 1fr)
-
-          > .button
-            grid-area: 3 / 1
-            margin-block-start: var(--space-2xs)
-
+      // One line while the code keeps room for four of the widest letters
+      // beside its name and its press; the name goes over them before the
+      // code is cut.
       @container (width >= 24rem)
+        align-items: center
+        flex-flow: row wrap
+        gap: var(--space-2xs) var(--space-s)
+
+        h2
+          white-space: nowrap
+
         .react-aria-Form
-          align-items: center
-          grid-template-columns: auto minmax(0, 1fr) auto
-
-          > .button
-            grid-area: 1 / 3
-
-        .text-field
-          > .react-aria-Label
-            grid-area: 1 / 1
-
-          > .react-aria-Input
-            grid-area: 1 / 2
+          flex: 1
 
     .lid
       @include box-lid.box-lid

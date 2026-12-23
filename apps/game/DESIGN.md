@@ -1379,10 +1379,10 @@ under every answer mode a verdict is owed in.
 - **A game page's masthead** (`features/shelf`): the home's, at the size of a
   way back, because a search or a shared link lands there first. The wordmark
   at `--text-3xl` is the link home, underlined under the pointer; the code box
-  is the home's `JoinWithCode` on its lid, cut to one line — label, field,
-  _Join_ — beside the wordmark from 46rem and under it below. Its heading is
-  kept for a screen reader alone, the field's label saying the same thing a
-  line lower. Its type is flat (`--text-l`), since the box stops growing at
+  is the home's `JoinWithCode` on its lid — its name, _I have a code_ at
+  `--text-s`, the field and _Join_ on one line where the box has 24rem and
+  the code keeps its floor, the name over the other two otherwise — beside the wordmark from 46rem and under it
+  below. Its type is flat (`--text-l`), since the box stops growing at
   30rem while `WWWW` would go on.
 - **The first screen** (`features/home`, `.first-screen`): the wordmark,
   then **two doors** — the host's, `OpenTableDoor`, and the player's, the
@@ -1424,8 +1424,8 @@ under every answer mode a verdict is owed in.
   - **A device that has been at a table** sees neither the line nor the
     panels: the plain coral press and the ordinary code box, one over the
     other, and on one row from 60rem — the heading, the field and the press
-    on a single line of a box 34rem wide at most — with the lids right
-    under them.
+    on a single line of a box 38rem wide at most, the name going back over
+    the other two before the code is cut — with the lids right under them.
   - **Where the host's door leads**: a table ready to play, never an empty
     lobby and never the whole shelf — the ready-made _First game_ until this
     device has run a table to its first reveal (`hasRunTable`: the
@@ -1435,7 +1435,12 @@ under every answer mode a verdict is owed in.
     code read aloud is written with, and its press waits for a first
     character; a short code is still sent, to be told its length. Its label
     is visually hidden: the heading names the field. The error folds open
-    under the field, over the press.
+    under the field, over the press. The field is never narrower than four
+    of the widest letters (`--code-floor`: 4.75em of its own type, 5.4em
+    where the letters are spaced), measured with `WWWW` in the three
+    languages: in a box under 20rem the press goes under the code, as wide
+    as it — every phone upright — and on a first visit too low for that the
+    two share a row, the press cut to its arrow in a door under 28rem.
   - Under the wordmark while the last table this device opened is still
     open, _Back to table K7PX_ — an underlined link a `--target` tall, the
     code in the title face, its line held from the first paint wherever a

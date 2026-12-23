@@ -490,7 +490,10 @@ one part.
   held six characters for a code of four: it now keeps four, drops the space
   or the dash a code read aloud is written with, and shows them in capitals
   as they are typed. _Rejoindre_ waits for a first character instead of
-  answering an empty field.
+  answering an empty field. The field never gets narrower than four of the
+  widest letters, on the home and on a game's page: _WWWW_ was cut beside
+  its press on a 360px phone and, in French and Portuguese, on a desktop.
+  The press goes under the code on a phone instead.
 - `[Game]` **The shelf's _Tout_ presses are 44px tall on a phone**, where
   they were 40, and the ready-made row is walked by Tab in the order it is
   read: _Ta partie_ used to be drawn first on a phone and reached second.

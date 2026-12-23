@@ -121,13 +121,16 @@ $front-door-menu-width: 4rem
       @media (width >= $returning-doors-on-a-row)
         .doors
           gap: var(--space-m)
-          grid-template-columns: auto minmax(0, 34rem)
+          grid-template-columns: auto minmax(0, 38rem)
           justify-content: start
 
+        // One line while the code keeps room for four of the widest letters
+        // beside its name and its press; the name goes over them before the
+        // code is cut.
         .join-with-code
           align-items: center
-          flex-direction: row
-          gap: var(--space-m)
+          flex-flow: row wrap
+          gap: var(--space-xs) var(--space-m)
 
           h2
             white-space: nowrap
@@ -177,6 +180,9 @@ $front-door-menu-width: 4rem
         .react-aria-Input
           @include typography.door-code
 
+          // Its letters are spaced: four of the widest need more of it.
+          --code-floor: 5.4em
+
           font-size: var(--text-3xl)
           font-size: clamp(var(--text-2xl), 14cqi, 5rem)
           min-height: 1.5em
@@ -211,6 +217,24 @@ $front-door-menu-width: 4rem
 
           .react-aria-Form > .button
             margin-block-start: var(--space-xs)
+
+          // Too low for the press under the code: the two share a row, and
+          // in a door too narrow for the press's word it is its arrow alone.
+          @media (height < $code-on-a-row)
+            .react-aria-Form
+              grid-template-columns: minmax(auto, 1fr) auto
+
+              > .button
+                grid-area: 1 / 2
+                margin-block-start: 0rem
+
+            @container (width < 28rem)
+              .react-aria-Form > .button
+                inline-size: var(--target)
+                padding-inline: 0rem
+
+                > .control-label
+                  @include accessibility.visually-hidden
 
       @media #{$first-doors-side-by-side}
         .first-screen

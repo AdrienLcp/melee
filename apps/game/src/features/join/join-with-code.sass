@@ -21,15 +21,16 @@
     .react-aria-Form
       column-gap: var(--space-s)
       display: grid
-      grid-template-columns: minmax(0, 1fr) auto
+      // `auto`, not zero: the code keeps its floor whatever stands beside it.
+      grid-template-columns: minmax(auto, 1fr) auto
 
       > .button
         grid-area: 1 / 2
 
-      // A box too narrow for four characters beside the press puts the press
-      // under the code instead of squeezing the code to nothing. The box is
-      // whichever ancestor is a size container; with none, the row holds.
-      @container (width < 17rem)
+      // A box too narrow for that floor beside the press puts the press under
+      // the code instead of cutting the code. The box is whichever ancestor
+      // is a size container; with none, the row holds.
+      @container (width < 20rem)
         grid-template-columns: minmax(0, 1fr)
 
         > .button
@@ -41,9 +42,11 @@
     .text-field
       display: contents
 
+      // Never narrower than four of the widest letters: a code is read back
+      // before it is sent.
       > .react-aria-Input
         grid-area: 1 / 1
-        min-width: 0
+        min-width: var(--code-floor, 4.75em)
         text-transform: uppercase
 
       // A grid row keeps the gap a flex column hands back with a closed fold,
