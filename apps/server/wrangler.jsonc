@@ -31,7 +31,7 @@
       "/wall/*"
     ]
   },
-  "compatibility_date": "2026-12-08",
+  "compatibility_date": "2026-12-17",
   // `process.env` is how `env.ts` reads its variables on both runtimes. The
   // module registry every date from 2026-11-17 defaults to takes this bundle's
   // startup from ~100 ms to ~480 ms of the second Cloudflare allows

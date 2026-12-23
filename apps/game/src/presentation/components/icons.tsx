@@ -7,7 +7,7 @@ import {
   BookOpen,
   Brain,
   Bug,
-  Building2,
+  BuildingComplex,
   Calculator,
   CaseSensitive,
   ChartColumn,
@@ -45,7 +45,7 @@ import {
   Maximize,
   Megaphone,
   Merge,
-  MessageSquareWarning,
+  MessageSquareExclamationPoint,
   Minimize,
   Minus,
   MonitorPlay,
@@ -78,7 +78,7 @@ import {
   SquareStack,
   Star,
   Telescope,
-  TriangleAlert,
+  TriangleExclamationPoint,
   Trophy,
   Tv,
   Undo2,
@@ -107,10 +107,10 @@ export const ChevronUpIcon = inFamily(ChevronUp)
 export const ControlsIcon = inFamily(SlidersHorizontal)
 export const CopyIcon = inFamily(Copy)
 export const CrossIcon = inFamily(X)
-export const FaultIcon = inFamily(TriangleAlert)
+export const FaultIcon = inFamily(TriangleExclamationPoint)
 export const CrownIcon = inFamily(Crown, { fill: 'currentColor' })
 export const LockIcon = inFamily(Lock)
-export const CitiesIcon = inFamily(Building2)
+export const CitiesIcon = inFamily(BuildingComplex)
 export const FlagIcon = inFamily(Flag)
 export const OutlineIcon = inFamily(MapGlyph)
 export const PictureIcon = inFamily(ImageGlyph)
@@ -137,7 +137,7 @@ export const MoreIcon = inFamily(Ellipsis)
 export const MoveIcon = inFamily(ArrowRightLeft)
 export const RulesIcon = inFamily(BookOpen)
 export const ReloadIcon = inFamily(RotateCw)
-export const ReviewIcon = inFamily(MessageSquareWarning)
+export const ReviewIcon = inFamily(MessageSquareExclamationPoint)
 export const SearchIcon = inFamily(Search)
 export const StatsIcon = inFamily(ChartColumn)
 export const OfflineIcon = inFamily(WifiOff)

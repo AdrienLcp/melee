@@ -3,16 +3,19 @@ import { Result } from '@adrienlcp/result'
 import type { ProtocolErrorCode } from '@melee/protocol/error-code'
 import type { PuzzlesSettings } from '@melee/protocol/game'
 import type { PlayerId, RoundId } from '@melee/protocol/identifiers'
-import type { PipesMove } from '@melee/protocol/pipes'
+import type { PipesBoard, PipesMove } from '@melee/protocol/pipes'
 import {
   PUZZLE_BOARD_COUNT,
   type PuzzleKind,
   type PuzzlesRoundContent
 } from '@melee/protocol/puzzles'
 import type { BoardsVerdict } from '@melee/protocol/scoring'
-import type { SlidingMove } from '@melee/protocol/sliding-blocks'
-import type { SlidingTilesMove } from '@melee/protocol/sliding-tiles'
-import type { TilingMove } from '@melee/protocol/tiling'
+import type { SlidingBoard, SlidingMove } from '@melee/protocol/sliding-blocks'
+import type {
+  SlidingTilesBoard,
+  SlidingTilesMove
+} from '@melee/protocol/sliding-tiles'
+import type { TilingBoard, TilingMove } from '@melee/protocol/tiling'
 
 import { replayedBoardOf } from '@melee/core/puzzles/boards-pay'
 import {
@@ -531,13 +534,25 @@ export const puzzlesContentView = ({
 
   switch (content.puzzle) {
     case 'pipes':
-      return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
+      return {
+        ...viewOf<PipesBoard, PipesMove>({ ...seen, content }),
+        puzzle: content.puzzle
+      }
     case 'tiling':
-      return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
+      return {
+        ...viewOf<TilingBoard, TilingMove>({ ...seen, content }),
+        puzzle: content.puzzle
+      }
     case 'slidingTiles':
-      return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
+      return {
+        ...viewOf<SlidingTilesBoard, SlidingTilesMove>({ ...seen, content }),
+        puzzle: content.puzzle
+      }
     case 'slidingBlocks':
-      return { ...viewOf({ ...seen, content }), puzzle: content.puzzle }
+      return {
+        ...viewOf<SlidingBoard, SlidingMove>({ ...seen, content }),
+        puzzle: content.puzzle
+      }
   }
 }
 

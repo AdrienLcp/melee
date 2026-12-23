@@ -1,5 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "ignoreRegExpList": ["GHSA(-[a-z0-9]{4}){3}"],
   "ignorePaths": [
     "node_modules",
     "pnpm-lock.yaml",
@@ -362,6 +363,7 @@
   ],
   "version": "0.2",
   "words": [
+    "domutils",
     "HSTS",
     "RGAA",
     "nosniff",

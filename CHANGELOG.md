@@ -960,6 +960,13 @@ one part.
 
 ### Internal
 
+- **Every dependency at its latest, Hono 5 included.** TypeScript 7.1,
+  Vite+ 1.11, plugin-react 6.4 with `oxc-transform-react` 0.164, Playwright
+  1.66, Lighthouse CI 0.18, Wrangler 4.177 and pnpm 12.30, with the Worker's
+  `compatibility_date` moved to 2026-12-17. Sass stays on 1.x: the Vite that
+  Vite+ ships declares `sass ^1.70`. The `ws` override and
+  `peerDependencyRules` are gone from `pnpm-workspace.yaml`, the first fixed
+  upstream, the second no longer needed.
 - **The end-to-end suite runs in Firefox and WebKit too.** CI
   measures every layout and plays one whole game in the three engines, and
   staging waits for all of them; the other journeys, about what the app does,
