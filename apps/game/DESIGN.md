@@ -597,7 +597,9 @@ lies (_Strips_, below), so nothing travels where nothing left.
 before any candidate: _Deux propositions_, _Quatre propositions_, _On tape_,
 least help first — the names of the modes they play, so _Au choix_ reads as
 picking one — each a piece carrying its mark, its name and its worth in figures — cash on
-the saffron tile, the one who dared. The press taken, the three shrink where
+the saffron tile, the one who dared. Three rows at every shape, and the duo's
+two tiles two rows: abreast on a desktop, each was a tall column of paper
+around two words. The press taken, the three shrink where
 they stand and the two tiles, the four or the one-try field rise into the
 same cell half a beat later, so nothing beside them moves. A stake is drawn
 everywhere else as **its mark**, never a word: two shapes for the duo, the

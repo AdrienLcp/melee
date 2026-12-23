@@ -205,6 +205,9 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The three presses of _Au choix_ are three rows on a wide screen
+  too**, their words growing with it, and the duo's two candidates two rows:
+  abreast on a desktop, each was a tall column around two words.
 - `[Game]` **A game's own page says whose it is, and takes a table's code.**
   Whoever lands on _/blindtest_ from a search or a shared link now finds the
   wordmark at the top, which leads home, and the box to type a table's code

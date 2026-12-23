@@ -122,30 +122,21 @@
         grid-area: worth
         white-space: nowrap
 
-    // The duo's two tiles take the box as the four do, two rows standing up
-    // and two abreast wherever the four go two by two.
+    // The duo's two tiles are two rows at every shape: abreast in a box as tall
+    // as a desktop's, each was a column of paper around one name.
     &[data-staked='duo'] .staked-answer .answer-form.choices ul
       grid-template-columns: minmax(0, 1fr)
       grid-template-rows: repeat(2, minmax(min-content, 1fr))
 
-    @container framed-box (width >= 35rem) and (aspect-ratio <= 13 / 10)
-      &[data-staked='duo'] .staked-answer .answer-form.choices ul
-        grid-template-columns: 1fr 1fr
-        grid-template-rows: minmax(min-content, 1fr)
-
-    // Lying down, the three presses stand abreast beside the question.
+    // Lying down, the box is wider than it is tall: a row's words grow with it.
     @include framed.lying-down
-      .stake-presses ul
-        grid-template-columns: repeat(3, minmax(0, 1fr))
-        grid-template-rows: minmax(min-content, 1fr)
-
       .stake-press
-        font-size: clamp(var(--text-s), min(2.6cqi, 5.4cqh), var(--text-xl))
-        grid-template: 'mark' auto 'name' auto 'worth' 1fr / minmax(0, 1fr)
-        justify-items: center
-        row-gap: 0.25em
-        text-align: center
+        font-size: clamp(var(--text-s), min(3.2cqi, 6cqh), var(--text-3xl))
+        padding-inline: 1.1em
 
-      &[data-staked='duo'] .staked-answer .answer-form.choices ul
-        grid-template-columns: 1fr 1fr
-        grid-template-rows: minmax(min-content, 1fr)
+    // A blind test sets no question beside the presses: they keep the wide
+    // column, as its candidates do.
+    &:not(:has(.asked-question)) .stake-presses
+      justify-self: center
+      max-inline-size: var(--column-wide-max-width)
+      width: 100%
