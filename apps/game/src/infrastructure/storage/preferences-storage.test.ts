@@ -17,6 +17,7 @@ import {
 import type { RecentTable } from '@melee/core/room/recent-tables'
 
 import {
+  emptyStoredLineUps,
   HOST_SETUP_KEY,
   RECENT_TABLES_KEY,
   readStoredHostPreferences,
@@ -476,6 +477,17 @@ describe('readStoredRecentTables', () => {
 
   it('[recent-tables] keeps none before any table was played', () => {
     expect(readStoredRecentTables()).toEqual({ data: [], status: 'success' })
+  })
+
+  it('[first-visit] empties the line-ups a device holds, and writes none on a device that holds none', () => {
+    emptyStoredLineUps()
+
+    expect([...store.keys()]).toEqual([])
+
+    store.set(RECENT_TABLES_KEY, '[{"unreadable":true}]')
+    emptyStoredLineUps()
+
+    expect([...store.entries()]).toEqual([[RECENT_TABLES_KEY, '[]']])
   })
 
   it('[recent-tables] reads back the tables it wrote, in their order', () => {

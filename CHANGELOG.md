@@ -489,6 +489,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A visitor who has done nothing is still new the second time.**
+  The home wrote an empty list of recent tables on every device it opened
+  on, and that key is what marks a device that came before and one that ran
+  a table: a reload showed the returning home, and its door led to the
+  best-of. It now empties only a list the device holds.
 - `[Server]` **Two seats never read the same.** A seat could type a guest's
   wording as its name — _Invité 2_ beside the table's own second guest — and
   the two read alike on one screen and apart on the next. A name that reads

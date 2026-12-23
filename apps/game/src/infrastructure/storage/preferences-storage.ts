@@ -618,6 +618,23 @@ export const writeStoredRecentTables = (
   writeStoredJson({ key: RECENT_TABLES_KEY, value: recents })
 
 /**
+ * Empties the recent tables and the kept evenings this device holds, once
+ * none of them can be read. A key the device never held stays unwritten: its
+ * presence is what marks a device that came before, and one that ran a table
+ * (`stored-shelf-marks.ts`) — written on every first visit, it sent a new
+ * visitor to the best-of.
+ */
+export const emptyStoredLineUps = (): void => {
+  for (const key of [RECENT_TABLES_KEY, SAVED_EVENINGS_KEY]) {
+    const stored = readStoredText(key)
+
+    if (stored.status === 'success' && stored.data !== null) {
+      writeStoredJson({ key, value: [] })
+    }
+  }
+}
+
+/**
  * How the host's own line-ups were drawn, folded, on a viewport this wide:
  * what the served page holds open for them on the next visit, before the app
  * has read a single one. `stored-shelf-marks.ts` reads it back.

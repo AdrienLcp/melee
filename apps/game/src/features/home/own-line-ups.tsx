@@ -24,10 +24,10 @@ import { useSavedEvenings } from '@/features/host/use-saved-evenings'
 import { viewportWidth } from '@/infrastructure/browser'
 import { calendarDaysBetween, nowMs } from '@/infrastructure/clock'
 import {
+  emptyStoredLineUps,
   readStoredRecentTables,
   writeStoredOwnLineUpsHeight,
-  writeStoredRecentTables,
-  writeStoredSavedEvenings
+  writeStoredRecentTables
 } from '@/infrastructure/storage/preferences-storage'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useIsPrerendering } from '@/presentation/use-is-prerendering'
@@ -201,8 +201,7 @@ const OwnShelves: React.FC = () => {
 
   useEffect(() => {
     if (isEmpty) {
-      writeStoredRecentTables([])
-      writeStoredSavedEvenings([])
+      emptyStoredLineUps()
     }
   }, [isEmpty])
 
