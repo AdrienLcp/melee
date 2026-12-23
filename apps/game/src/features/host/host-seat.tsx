@@ -22,7 +22,7 @@ import './host-seat.sass'
 type HostSeatProps = {
   /** Gives the seat this console holds back to the room. */
   onLeaveSeat: () => void
-  /** Reopens the socket with a name on it, which is what takes the seat. */
+  /** Reopens the socket asking a seat, under the name given or a guest's when it is empty. */
   onTakeSeat: (nickname: string) => void
   view: HostRoomView
 }
@@ -111,11 +111,7 @@ export const HostSeat: React.FC<HostSeatProps> = ({
           onChange={setNickname}
           value={nickname}
         />
-        <Button
-          isDisabled={nickname.trim() === ''}
-          type='submit'
-          variant='outlined'
-        >
+        <Button type='submit' variant='outlined'>
           {translate('host.seat.action')}
         </Button>
       </Form>

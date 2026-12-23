@@ -89,10 +89,18 @@
         column-gap: var(--space-l)
         flex-flow: row wrap
 
-    // The game the count opens and the target it sets come up with its first
-    // tick rather than cut in under it.
-    > :is(.up-next, .count-prompt, .round-instruction)
+    // The target a count sets and what to press come up with its first tick
+    // rather than cut in under it; the game it opens brings its own entrance.
+    > :is(.count-prompt, .round-instruction)
       animation: page-enter var(--transition-base, 0s) var(--ease-out)
+
+    // The game standing on its count: three rows with the count in the
+    // middle one, so it stays where a lone count is centred.
+    &:has(> .count-game + .countdown)
+      display: grid
+      grid-template-columns: minmax(0, 1fr)
+      grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr)
+      justify-items: center
 
   // What to press, said over the count into a game nobody has to be told the
   // rules of aloud: the same line stands over the board once it opens.
@@ -126,6 +134,43 @@
 
       font-size: clamp(2.5rem, calc(var(--stage-unit) * 12), 5rem)
       overflow-wrap: anywhere
+
+    // What the game is, in the line its box carries.
+    .game-line
+      @include typography.tagline
+
+      font-size: clamp(1rem, calc(var(--stage-unit) * 2), 1.125rem)
+      text-wrap: balance
+
+    // What a round pays, folded under its press: the row closes to nothing
+    // and takes the card's gap with it.
+    .rules
+      display: flex
+      flex-direction: column
+      gap: var(--space-s)
+
+      // A full target round a line of text: the margin gives the card back
+      // the room the eye does not see.
+      > .button
+        align-self: flex-start
+        margin-block: calc(-1 * var(--space-xs))
+        min-block-size: var(--target)
+
+        > svg
+          flex: none
+          transition: rotate var(--transition-fast, 0s) var(--ease-out), translate var(--transition-fast, 0s) var(--ease-out)
+
+        // The book lifts as the shelf's does, and stays lifted while the
+        // rules are out.
+        &:is([data-hovered], [aria-expanded='true']) > svg
+          rotate: -6deg
+          translate: 0 -0.125rem
+
+      // Keyed on `data-expanded`, there from the first render: react-aria
+      // sets `hidden` in an effect, so a fold keyed on it was drawn open,
+      // then closed.
+      > .panel
+        @include fold.opens-in-column($closed: '&:is(.rules:not([data-expanded]) > *)')
 
     .how-it-scores
       @include typography.body

@@ -16,9 +16,9 @@ export type PlayerConnection = RoomSocket & {
 }
 
 /**
- * Stays disconnected until the player has named themselves — the server rejects
- * a nameless `hello`, so opening the socket earlier would only produce an error
- * frame the join form would have to hide.
+ * Opens on arrival, named or not: a `hello` under no name is seated as the
+ * table's next guest, so a code that resolves nowhere is answered before
+ * anything is asked of the screen.
  */
 export const usePlayerConnection = ({
   fadeOffTheCountdown,
@@ -28,6 +28,7 @@ export const usePlayerConnection = ({
 }: {
   /** Lays a still copy of the countdown as drawn over the round it counts in, whose first press a swap would hold. */
   fadeOffTheCountdown: () => void
+  /** The name the hello asks a seat under, `null` for a guest's. */
   nickname: string | null
   roomCode: RoomCode
   /** The player said the away seat holding `nickname` is theirs. */
@@ -71,7 +72,7 @@ export const usePlayerConnection = ({
   }
 
   const socket = useRoomSocket({
-    enabled: nickname !== null,
+    enabled: true,
     nickname,
     onFrame,
     phase: view?.phase ?? null,

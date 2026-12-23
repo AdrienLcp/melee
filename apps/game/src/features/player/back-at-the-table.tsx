@@ -12,6 +12,8 @@ import type { RevealHoldSpan } from '@/helpers/reveal-hold'
 import { nowMs } from '@/infrastructure/clock'
 import { CheckIcon } from '@/presentation/components/icons'
 import { OpeningRefusalNotice } from '@/presentation/components/opening-refusal-notice'
+import { RollingLabel } from '@/presentation/components/rolling-label'
+import { SeatNameForm } from '@/presentation/components/seat-name-form'
 import { ToggleButton } from '@/presentation/components/toggle-button'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -34,6 +36,14 @@ type BackAtTheTableProps = {
  * keeps every press folds it away, as does a lobby with no game chosen: a
  * press there would arm nothing. Above it, why nothing opened when the table
  * was ready.
+ *
+ * A seat alone in the lobby is the whole table, so its press starts the game
+ * and says so; the word rolls to *ready* as a second seat sits down, and back
+ * when it leaves.
+ *
+ * Over the press in the lobby, on the same band, the field that names a
+ * guest's seat: the one thing arriving asked of nobody, kept in reach until
+ * it is answered and folded away once it is. The press never waits for it.
  */
 export const BackAtTheTable: React.FC<BackAtTheTableProps> = ({
   clock,
@@ -48,33 +58,58 @@ export const BackAtTheTable: React.FC<BackAtTheTableProps> = ({
     return null
   }
 
-  const label = translate('player.lineUp.ready')
+  const isLobby = view.phase === 'lobby'
+  const label = translate(
+    isLobby && view.players.length === 1
+      ? 'player.lineUp.start'
+      : 'player.lineUp.ready'
+  )
   const isAsked =
     !view.settings.hostOpensNextRound &&
-    (view.phase !== 'lobby' || view.settings.game !== null)
+    (!isLobby || view.settings.game !== null)
+  const isNaming = isLobby && you.guestNumber !== undefined
 
   return (
     <>
       <OpeningRefusalNotice refusal={view.openingRefusedFor} />
       <div
         className='back-at-the-table'
-        data-open={isAsked || undefined}
-        inert={!isAsked}
+        data-asked={isAsked || undefined}
+        data-naming={isNaming || undefined}
+        data-open={isAsked || isNaming || undefined}
+        inert={!isAsked && !isNaming}
       >
         <div>
-          <ToggleButton
-            isSelected={you.isReady}
-            onChange={(isReady) => {
-              onReady(isReady)
-            }}
-            size='large'
+          <div
+            className='guest-name'
+            data-open={isNaming || undefined}
+            inert={!isNaming}
           >
-            <span aria-hidden className='ready-mark'>
-              <CheckIcon />
-            </span>
-            {label}
-            <ReadyHoldFill clock={clock} hold={hold} label={label} />
-          </ToggleButton>
+            <div>
+              <SeatNameForm asksFirstName />
+            </div>
+          </div>
+          <div
+            className='ready'
+            data-open={isAsked || undefined}
+            inert={!isAsked}
+          >
+            <div>
+              <ToggleButton
+                isSelected={you.isReady}
+                onChange={(isReady) => {
+                  onReady(isReady)
+                }}
+                size='large'
+              >
+                <span aria-hidden className='ready-mark'>
+                  <CheckIcon />
+                </span>
+                <RollingLabel>{label}</RollingLabel>
+                <ReadyHoldFill clock={clock} hold={hold} label={label} />
+              </ToggleButton>
+            </div>
+          </div>
         </div>
       </div>
     </>

@@ -2198,7 +2198,7 @@ export const FR_DICTIONARY = defineDictionary({
     share: 'Partager',
     shareTitle: 'Rejoins la table {code} sur Mêlée',
     title: 'Scanne pour jouer',
-    typeIt: 'Tape-le pour rejoindre',
+    typeIt: 'À taper sur <address>{host}</address>',
     unknown: {
       description:
         'Ce code n’ouvre aucune table. Elle a peut-être été fermée, ou le code mal lu.',
@@ -3053,8 +3053,13 @@ export const FR_DICTIONARY = defineDictionary({
       detail: 'En attente des résultats',
       title: 'Fin de la partie'
     },
+    guest: {
+      name: 'Invité {number:number}',
+      rename: 'OK'
+    },
     lineUp: {
-      ready: 'Prêt'
+      ready: 'Prêt',
+      start: 'Lancer'
     },
     midRound: {
       detail: 'Ta place est gardée — cette\u00a0manche a commencé sans toi.',
@@ -3074,6 +3079,7 @@ export const FR_DICTIONARY = defineDictionary({
     }),
     room: 'Table {code}',
     roomSize: '{count:number} à table',
+    rules: 'Règles',
     score: '{points:number}',
     seating: 'On te trouve une place…',
     standing: {

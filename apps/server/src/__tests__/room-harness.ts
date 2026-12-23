@@ -308,7 +308,8 @@ export type RoomHarness = {
   origin: string
   seat: (options: {
     code: string
-    nickname: string
+    /** Left out by a screen that holds no name: the room seats it as a guest. */
+    nickname?: string
     /** The colour the screen asks for, as a device that played before does. */
     pawnColour?: number
     /** The head asked for with `pawnColour`. */
@@ -688,7 +689,7 @@ export const harnessAt = ({
     sessionId
   }: {
     code: string
-    nickname: string
+    nickname?: string
     pawnColour?: number
     pawnHead?: PawnHead
     sessionId?: string
@@ -704,7 +705,10 @@ export const harnessAt = ({
       sessionId,
       type: 'hello'
     })
-    await waitFor(() => playerView(player) !== null, `${nickname} to be seated`)
+    await waitFor(
+      () => playerView(player) !== null,
+      `${nickname ?? 'a guest'} to be seated`
+    )
 
     return player
   }

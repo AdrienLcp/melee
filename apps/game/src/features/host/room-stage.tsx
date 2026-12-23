@@ -33,6 +33,7 @@ import {
   matchsticksContent
 } from '@/helpers/round-content'
 import { BoardKindProvider } from '@/presentation/components/board-kind'
+import { CountGame } from '@/presentation/components/count-game'
 import { CountPrompt } from '@/presentation/components/count-prompt'
 import { Countdown } from '@/presentation/components/countdown'
 import { MatchsticksPrompt } from '@/presentation/components/matchsticks-prompt'
@@ -209,7 +210,20 @@ const PhaseStage: React.FC<RoomStageProps> = ({
 
     return (
       <div className={recap === null ? 'stage solo' : 'stage counting-in'}>
-        {recap === null && <NextGameName settings={view.settings} />}
+        {/* By the game alone: which of its entries this is belongs to the
+            host's running order, and an ordinal on the wall reads as the
+            round count. */}
+        {recap === null && (
+          <CountGame
+            name={
+              view.settings.game === null
+                ? null
+                : translate(gameNameKey(view.settings.game.kind))
+            }
+            round={round}
+            settings={view.settings}
+          />
+        )}
         <Countdown
           clock={clock}
           countdownMs={view.settings.countdownMs}
@@ -736,23 +750,6 @@ const PhaseStage: React.FC<RoomStageProps> = ({
       view={view}
       youId={youId}
     />
-  )
-}
-
-/**
- * The game about to open, named only on an evening of several, and by the
- * game alone: which of its entries it is belongs to the host's running order,
- * and an ordinal on the wall reads as the round count.
- */
-const NextGameName: React.FC<{ settings: RoomSettings }> = ({ settings }) => {
-  const translate = useTranslate()
-
-  if (settings.lineUp.length < 2 || settings.game === null) {
-    return null
-  }
-
-  return (
-    <h2 className='next-game'>{translate(gameNameKey(settings.game.kind))}</h2>
   )
 }
 

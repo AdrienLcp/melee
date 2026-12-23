@@ -6477,15 +6477,23 @@ const OVERLAID_KEYBOARD = {
 
 const OVERLAID_KEYBOARD_SCREENS = [
   {
-    field: '.nickname-form input',
+    field: '.back-at-the-table .guest-name input',
     inView: [
-      '.nickname-form h1',
-      '.nickname-form input',
-      '.nickname-form button[type=submit]'
+      '.back-at-the-table .guest-name input',
+      '.back-at-the-table .guest-name button[type=submit]'
     ],
-    name: 'the nickname form',
+    name: "a guest's name on the lobby",
     path: `/play/${ROOM_CODE}`,
-    view: { ...typedChoosing, phase: 'lobby', round: null },
+    view: {
+      ...typedChoosing,
+      phase: 'lobby',
+      players: typedChoosing.players.map((player) =>
+        player.id === typedChoosing.youId
+          ? { ...player, guestNumber: 1 }
+          : player
+      ),
+      round: null
+    },
     withoutNickname: true
   },
   ...KEYBOARD_SCREENS.flatMap((keyboard) =>

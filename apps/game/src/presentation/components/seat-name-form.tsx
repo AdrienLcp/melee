@@ -14,6 +14,11 @@ import { TextField } from './text-field'
 import './seat-name-form.sass'
 
 type SeatNameFormProps = {
+  /**
+   * The seat has no name of its own yet: the field asks what to call it
+   * rather than for a new name. `false` by default.
+   */
+  asksFirstName?: boolean
   /** Called once the room has taken the name sent, never on a refusal. */
   onRenamed?: () => void
 }
@@ -24,7 +29,10 @@ type SeatNameFormProps = {
  * field printed it twice, and editing two characters of your own name is not
  * what changing it means. `null` where no seat is held.
  */
-export const SeatNameForm: React.FC<SeatNameFormProps> = ({ onRenamed }) => {
+export const SeatNameForm: React.FC<SeatNameFormProps> = ({
+  asksFirstName = false,
+  onRenamed
+}) => {
   const { refusedNickname, rename, seatNickname } = useRoomActions()
   const translate = useTranslate()
   const [draft, setDraft] = useState<string | null>(null)
@@ -64,7 +72,9 @@ export const SeatNameForm: React.FC<SeatNameFormProps> = ({ onRenamed }) => {
           isRefused ? translate(protocolErrorKey('nickname_taken')) : undefined
         }
         isInvalid={isRefused}
-        label={translate('menu.nickname.field')}
+        label={translate(
+          asksFirstName ? 'join.rightAway.name' : 'menu.nickname.field'
+        )}
         maxLength={NICKNAME_MAX_LENGTH}
         name='nickname'
         onChange={setDraft}
@@ -81,7 +91,9 @@ export const SeatNameForm: React.FC<SeatNameFormProps> = ({ onRenamed }) => {
         type='submit'
         variant='outlined'
       >
-        {translate('menu.nickname.action')}
+        {translate(
+          asksFirstName ? 'player.guest.rename' : 'menu.nickname.action'
+        )}
       </Button>
     </Form>
   )

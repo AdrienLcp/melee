@@ -47,6 +47,7 @@ import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useReportConnection } from '@/presentation/connection/connection-provider'
 import { RoomDocumentTitle } from '@/presentation/head/room-document-title'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { useGuestsNamed } from '@/presentation/i18n/use-guests-named'
 import {
   NOBODY,
   useReportRoomActions
@@ -115,7 +116,7 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     openings,
     send,
     status,
-    view: wallView
+    view: roomView
   } = useWallConnection({
     fadeOffTheSkeleton,
     onIdentify: () => {
@@ -126,6 +127,7 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     },
     roomCode
   })
+  const wallView = useGuestsNamed(roomView)
   const view = wallView === null ? null : asRoomScreenView(wallView)
   useWallShape({ openings, send })
   useWorldMapAhead(view?.settings.lineUp ?? [])

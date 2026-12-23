@@ -126,6 +126,16 @@ $-own-chip-trim: 7.5rem
         margin-inline-start: var(--space-xs)
         grid-row: 1
 
+    // A chip of these grids has no room for a chevron beside a name of a
+    // dozen letters and its check: the piece alone says it is a press there,
+    // and the reader's own name is cut no sooner than anybody else's.
+    @container (22rem <= width < 40.5rem)
+      &:has(> .own-seat-press)
+        --seat-chip-trim: #{$-chip-trim}
+
+      > .own-seat-press > .chevron
+        display: none
+
   // A chip already has its own box, so the ruled board's bleed comes off it.
   // Flat, like every chip that only informs, ringed inside so the reader
   // finds it; the one that opens the seat's sheet is the one piece.

@@ -21,7 +21,25 @@ server ──▶  { "type": "welcome", "protocolVersion": 1, "sessionId": "3f2a�
 ```
 
 `time.ping` is answered **before** `hello`, so a client can start estimating the
-clock while the player is still typing their nickname.
+clock before its seat is asked for.
+
+**A `hello` may say no name.** A player's `hello` carrying no `nickname` is
+seated as the table's next **guest**: the seat's public view carries
+`guestNumber`, and its `nickname` is the server's own wording of it
+(`Guest 3`), which no screen prints — each one writes the guest in its own
+language from the number (`useGuestsNamed`), so one seat reads _Guest 3_ on
+an English screen and its French on the phone beside it. The number is the
+table's: dealt from the room's `guestsDealt`, never handed out twice, a freed
+seat's included. `player.rename` gives the seat a name of its own and drops
+the number for good. A host's `hello` takes a guest seat only when it says
+`takesGuestSeat: true` — a console with no name is the ordinary console that
+is not playing — and a session already holding a seat keeps it whatever the
+`hello` carries, so a console seated as a guest comes back to its seat with
+nothing stored. A guest seat whose screen leaves **in the lobby**, with
+nothing scored, is freed at once rather than kept away: nothing of it is
+worth coming back to, and a lobby would fill with the seats of screens that
+only opened the link. Nothing stops a seat typing the wording of a guest as
+its name; it then reads the same on every screen, which a guest's does not.
 
 `sessionId` is minted by the client and stored per room and role. Replaying it
 reclaims the same seat and score — after a reload, a screen lock, or a lost
@@ -171,7 +189,7 @@ a day at most.
 
 | Type                       | Sent by          | Payload                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | -------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `hello`                    | both             | `protocolVersion`, `role`, `sessionId?`, `nickname?`, `pawnColour?`, `pawnHead?`, `hostToken?`, `takesBackAwaySeat?` — the piece is asked for a new seat only, its head round when `pawnHead` is absent; the last takes the away seat holding `nickname`                                                                                                                                                                                                                                                                             |
+| `hello`                    | both             | `protocolVersion`, `role`, `sessionId?`, `nickname?`, `takesGuestSeat?`, `pawnColour?`, `pawnHead?`, `hostToken?`, `takesBackAwaySeat?` — a player saying no `nickname` is seated as a guest, a host only with `takesGuestSeat`; the piece is asked for a new seat only, its head round when `pawnHead` is absent; the last takes the away seat holding `nickname`                                                                                                                                                                   |
 | `time.ping`                | both             | `clientSentAt`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `player.leave`             | any seat         | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `player.rename`            | any seat         | `nickname`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -1253,7 +1271,8 @@ the first and gets `null` for the second: that screen still has to play the
 clip, and must not be handed the answer.
 
 That is the whole of the seated host. One screen is the speaker and a player at
-once — the seat is taken by putting a nickname on the host's `hello` — and the
+once — the seat is taken by putting a nickname on the host's `hello`, or
+`takesGuestSeat` for a seat with no name — and the
 moment it is taken, `toHostView` nulls the answer inside `currentContent`,
 because a payload that screen could read in a console is not a guarantee. The
 judge's copy and the speaker's copy were one field once, and conflating them is

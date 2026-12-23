@@ -609,6 +609,13 @@ export const publicPlayerSchema = z.object({
    * seat. A seat in a team wears the round head of the team's pawn instead.
    */
   head: pawnHeadSchema,
+  /**
+   * The number the table dealt a seat that was asked no name, never dealt
+   * twice at one table, and absent once the seat is named. Each screen writes
+   * the guest's name from it in its own language (`useGuestsNamed`); `nickname`
+   * then holds the server's own wording, which no screen prints.
+   */
+  guestNumber: z.number().int().positive().optional(),
   id: playerIdSchema,
   /**
    * `false` once the seat's screen has been gone `RECONNECT_GRACE_MS`, never

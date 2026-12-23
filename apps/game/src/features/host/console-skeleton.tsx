@@ -6,6 +6,7 @@ import {
   EmptySockets,
   PAWNS_IN_THE_BOX
 } from '@/presentation/components/empty-sockets'
+import { TypeItCaption } from '@/presentation/components/room-invitation'
 import { ShareButton } from '@/presentation/components/share-button'
 import { TableTicket } from '@/presentation/components/table-ticket'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -41,7 +42,9 @@ export const ConsoleSkeleton: React.FC<{
             <p className='room-code'>
               <span className='bone' />
             </p>
-            <p className='code-caption'>{translate('invite.typeIt')}</p>
+            <p className='code-caption'>
+              <TypeItCaption />
+            </p>
             {!isUnattended && (
               <PressSocket>
                 <CopyButton isDisabled label='invite.copyCode' value='' />

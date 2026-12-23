@@ -30,6 +30,7 @@ import { TextField } from '@/presentation/components/text-field'
 import { RoomDocumentTitle } from '@/presentation/head/room-document-title'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { protocolErrorKey } from '@/presentation/i18n/translation'
+import { useGuestsNamed } from '@/presentation/i18n/use-guests-named'
 import {
   NOBODY,
   useReportRoomActions
@@ -51,10 +52,10 @@ const LoadedSeatedScreen: React.FC<SeatedScreenProps> = (props) => {
 }
 
 /** What the seated screen shows until its view arrives, drawn while its module is still on the way. */
-const SeatingWait: React.FC<{ nickname: string; roomCode: RoomCode }> = ({
-  nickname,
-  roomCode
-}) => (
+const SeatingWait: React.FC<{
+  nickname: string | null
+  roomCode: RoomCode
+}> = ({ nickname, roomCode }) => (
   <Main className='player-page playing'>
     <SeatSkeleton isPageReplaced nickname={nickname} roomCode={roomCode} />
   </Main>
@@ -71,9 +72,10 @@ export const PlayerPage: React.FC = () => {
 }
 
 const PlayerScreen: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
-  // A device that has played before has already answered this, so it goes
-  // straight to the table. The form is what remains for a screen with nothing
-  // stored, and for the one case a stored name cannot settle: a refusal.
+  // Nobody is asked a name to sit down: a device that holds one goes to the
+  // table under it, and one that holds none is seated as the table's next
+  // guest. The form is what remains for the one case neither settles: a
+  // refusal.
   const [nickname, setNickname] = useState<string | null>(() => {
     const stored = readStoredNickname()
 
@@ -85,13 +87,15 @@ const PlayerScreen: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   // Said on the form once the room answered that the name is an away seat's:
   // the next hello asks for that seat, and any other name asks for a new one.
   const [takesBackAwaySeat, setTakesBackAwaySeat] = useState(false)
-  const connection = usePlayerConnection({
+  const socket = usePlayerConnection({
     fadeOffTheCountdown,
     nickname,
     roomCode,
     takesBackAwaySeat
   })
-  const { clearError, send, view } = connection
+  const view = useGuestsNamed(socket.view)
+  const connection = { ...socket, view }
+  const { clearError, send } = connection
 
   // Offered to the menu above, which owns the only way off this screen. The
   // frame goes first: navigating away closes the socket, and a seat given up
@@ -113,17 +117,19 @@ const PlayerScreen: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     [clearError, send]
   )
 
-  const seatNickname =
-    view?.players.find((player) => player.id === view.youId)?.nickname ?? null
+  const you = view?.players.find((player) => player.id === view.youId)
+  const seatNickname = you?.nickname ?? null
+  const ownName = you?.guestNumber === undefined ? seatNickname : null
 
   // The device remembers the name the room *accepted*, never the one that was
   // typed. Storing it on submit is what filled the next room's form in with a
-  // name that had just been refused.
+  // name that had just been refused. A guest's is the table's wording for a
+  // seat nobody named, and never the device's.
   useEffect(() => {
-    if (seatNickname !== null) {
-      writeStoredNickname(seatNickname)
+    if (ownName !== null) {
+      writeStoredNickname(ownName)
     }
-  }, [seatNickname])
+  }, [ownName])
 
   const pawn = useSeatPawn({
     clearError,
@@ -140,13 +146,12 @@ const PlayerScreen: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     endGame: null,
     handOver: null,
     invitation:
-      nickname === null ||
       view === null ||
       view.phase === 'lobby' ||
       view.settings.teams.kind === 'aloud'
         ? null
         : roomCode,
-    leaveSeat: nickname === null ? null : leave,
+    leaveSeat: leave,
     pauseRound: null,
     ...pawn,
     isTestingSound: false,
@@ -183,7 +188,7 @@ const PlayerScreen: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   return (
     <>
       <RoomDocumentTitle settings={view?.settings ?? null} />
-      {nickname === null || rejection !== null ? (
+      {rejection !== null ? (
         <NicknameForm
           onSubmit={(submitted) => {
             replaceScreen(() => {
@@ -223,29 +228,20 @@ const NicknameForm: React.FC<{
   onSubmit: (nickname: string) => void
   /** Takes the away seat the refused name holds, its score with it. */
   onTakeBack: () => void
-  /** The name the refusal was given for, or `null` where none was tried yet. */
+  /** The name the refusal was given for, or `null` where a guest's seat was asked. */
   refusedNickname: string | null
-  rejection: ProtocolErrorCode | null
+  rejection: ProtocolErrorCode
   roomCode: RoomCode
 }> = ({ onSubmit, onTakeBack, refusedNickname, rejection, roomCode }) => {
   const translate = useTranslate()
-  // A second refusal mounts the form again: read from storage alone, the
-  // field came back with the last accepted name and the refusal unsaid.
-  const [draft, setDraft] = useState(() => {
-    if (refusedNickname !== null) {
-      return refusedNickname
-    }
-
-    const stored = readStoredNickname()
-
-    return stored.status === 'success' ? (stored.data ?? '') : ''
-  })
+  // The name the room refused, or none for a guest it had no seat left for.
+  const [draft, setDraft] = useState(refusedNickname ?? '')
   // The refusal belongs to the name it was given for, and holding `isInvalid`
   // past that is not a cosmetic slip: the field's native validity stays false,
   // so the form refuses to submit, the button looks alive and nothing is
   // logged. A stored name refused on arrival made that the first thing a
   // returning screen met.
-  const isRefused = rejection !== null && draft.trim() === refusedNickname
+  const isRefused = draft.trim() === (refusedNickname ?? '')
   // Only the name the room said is an away seat's can take that seat back.
   const isAwaySeat = isRefused && rejection === 'nickname_of_away_seat'
 
@@ -274,10 +270,10 @@ const NicknameForm: React.FC<{
           <Form onSubmit={submit}>
             <TextField
               autoComplete='nickname'
+              // Another name is the one thing left to do on this screen.
+              autoFocus
               errorMessage={
-                isRefused && rejection !== null
-                  ? translate(protocolErrorKey(rejection))
-                  : undefined
+                isRefused ? translate(protocolErrorKey(rejection)) : undefined
               }
               isInvalid={isRefused}
               label={translate('player.nickname.label')}

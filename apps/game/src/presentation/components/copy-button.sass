@@ -10,7 +10,10 @@
   // the cell's width and wraps, so the press stays as tall as its longest word
   // across a copy instead of cutting it.
   .copy-button
+    // Centred, so a word of one line stands in the middle of a cell another
+    // word holds two lines tall.
     .copy-words
+      align-items: center
       display: grid
       interpolate-size: allow-keywords
 

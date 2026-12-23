@@ -21,7 +21,7 @@ const NOW = 1_786_215_000_000
 
 let room: Room
 
-const join = (nickname: string, sessionId: string, at = NOW) =>
+const join = (nickname: string | null, sessionId: string, at = NOW) =>
   joinAsPlayer({
     askedPiece: null,
     newPlayerId: `player-${sessionId}`,
@@ -96,6 +96,53 @@ describe('joinAsPlayer', () => {
     const overflow = join('Latecomer', 'session-late')
 
     expect(overflow.status === 'failure' && overflow.error).toBe('room_full')
+  })
+
+  // A number is the table's and counts seats that were dealt one: a guest
+  // turned away at a full table must not leave a gap the next guest reads.
+  it('[guest] deals no number to a guest a full room refuses', () => {
+    for (let index = 1; index < MAX_PLAYERS_PER_ROOM; index++) {
+      join(`Player ${index}`, `session-${index}`)
+    }
+
+    join(null, 'session-first-guest')
+
+    const overflow = join(null, 'session-late')
+
+    expect(overflow.status === 'failure' && overflow.error).toBe('room_full')
+
+    removePlayer(room, 'player-session-1', NOW)
+
+    const admitted = join(null, 'session-late')
+
+    expect(admitted.status === 'success' && admitted.data.guestNumber).toBe(2)
+  })
+
+  // Every seat's `nickname` stays distinct, the server's wording of a guest
+  // included: it is what a rename is checked against.
+  it('[guest] passes over a number whose wording a seat typed as its name', () => {
+    join('guest 1', 'session-typed')
+
+    const guest = join(null, 'session-guest')
+
+    expect(guest.status === 'success' && guest.data.guestNumber).toBe(2)
+    expect(
+      new Set(
+        [...room.players.values()].map((seat) => seat.nickname.toLowerCase())
+      ).size
+    ).toBe(2)
+  })
+
+  it('[guest] gives a returning guest its own seat and number back', () => {
+    const first = join(null, 'session-guest')
+
+    join(null, 'session-other')
+
+    const back = join(null, 'session-guest')
+
+    expect(first.status === 'success' && first.data.guestNumber).toBe(1)
+    expect(back.status === 'success' && back.data.guestNumber).toBe(1)
+    expect(room.players.size).toBe(2)
   })
 })
 

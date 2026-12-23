@@ -121,7 +121,10 @@ export default defineConfig({
         'property="og:locale"': OPEN_GRAPH_LOCALES[DEFAULT_LOCALE],
         'property="og:title"': HOME_HEAD.title
       },
-      title: HOME_HEAD.title
+      // The product's name alone, in no language: the shell is what a room's
+      // address is served, and a tab reading the English home's sentence
+      // until the room drew its own was that screen's first word.
+      title: EN_DICTIONARY.room.documentTitleLobby
     }),
     themePreferencePlugin(themeStore),
     routeFallbackShell()

@@ -1,0 +1,20 @@
+@layer components
+  // Both words hold one cell, so the press keeps the wider one's room while
+  // they cross.
+  .rolling-label
+    display: grid
+    justify-items: center
+
+    > .control-label
+      grid-area: 1 / 1
+
+      &[data-rolled-in]
+        --travel-offset: 0 0.55em
+
+        animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-fast, 0s) * 0.4) backwards
+
+      &[data-leaving]
+        --travel-offset: 0 -0.55em
+
+        animation: page-leave var(--transition-fast, 0s) var(--ease-in) forwards
+        pointer-events: none

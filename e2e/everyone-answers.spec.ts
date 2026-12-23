@@ -41,7 +41,7 @@ test('[e2e] two players type over the same clip, and the reveal says what they s
 
     await screen.goto(joinUrl)
     await player.nickname.fill(nickname)
-    await player.join.click()
+    await player.sayName.click()
     await expect(host.rowFor(nickname)).toBeVisible()
   }
 
@@ -129,7 +129,7 @@ test('[e2e] two players stake differently on the same clip, and each answers in 
 
     await screen.goto(joinUrl)
     await player.nickname.fill(nickname)
-    await player.join.click()
+    await player.sayName.click()
     await expect(host.rowFor(nickname)).toBeVisible()
   }
 

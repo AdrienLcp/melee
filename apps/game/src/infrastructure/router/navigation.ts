@@ -211,6 +211,18 @@ export const eveningUrlFor = async ({
 }): Promise<string> =>
   `${location.origin}${pathFor(paths.evening, { locale })}#${await eveningFragmentOf(evening)}`
 
+/**
+ * The host a room's code is typed on, as an invitation prints it: the page's
+ * own, so staging names staging. A prerendered document is written with no
+ * `location` and carries the canonical one.
+ */
+export const useJoinHost = (): string =>
+  useSyncExternalStore(
+    originNeverChanges,
+    () => location.host,
+    () => new URL(CANONICAL_ORIGIN).host
+  )
+
 const CRASH_REHEARSAL_PARAM = 'crash'
 
 /**

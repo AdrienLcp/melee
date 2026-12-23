@@ -59,41 +59,33 @@ export const LobbyActions: React.FC<HostActionsProps> = ({
           seats: view.players.length
         })
       : null
-  const reason = hasNoGame
-    ? translate('host.needsGame')
-    : isRoomEmpty
-      ? translate('host.needsPlayer')
-      : view.settings.lineUp.length > 1 && judgedGames.length > 0
-        ? translate('host.judgesGames', {
-            games: new Intl.ListFormat(locale, {
-              style: 'long',
-              type: 'conjunction'
-            }).format(judgedGames.map((kind) => translate(gameNameKey(kind))))
-          })
-        : capWarning
-  const shownReason = useLastShown(reason)
-
-  // An empty table's launch seats its host and starts, which is the one press
-  // somebody playing alone needs — the seat form and a greyed *gather round*
-  // The moment a player arrives it is the group's launch again.
-  if (
+  // An empty table's own launch seats its host and starts, which is the one
+  // press somebody playing alone needs. It stands under the group's, there
+  // from the first second and put out until a seat is taken: the moment a
+  // player arrives the host's eyes are already on the press that starts them.
+  const launchesAlone =
     !playsAloud &&
     launchesWithHostSeated({
       seated: view.players.length,
       settings: view.settings
     })
-  ) {
-    return (
-      <PlayRightAway
-        className='launch'
-        isDisabled={!isLive}
-        onPlay={(nickname) => {
-          onOpenRound()
-          onPlayRightAway(nickname)
-        }}
-      />
-    )
-  }
+  // Nothing is said of the seat the group's press waits for while the press
+  // under it is the answer.
+  const reason = hasNoGame
+    ? translate('host.needsGame')
+    : launchesAlone
+      ? null
+      : isRoomEmpty
+        ? translate('host.needsPlayer')
+        : view.settings.lineUp.length > 1 && judgedGames.length > 0
+          ? translate('host.judgesGames', {
+              games: new Intl.ListFormat(locale, {
+                style: 'long',
+                type: 'conjunction'
+              }).format(judgedGames.map((kind) => translate(gameNameKey(kind))))
+            })
+          : capWarning
+  const shownReason = useLastShown(reason)
 
   const fields = (
     <>
@@ -112,7 +104,7 @@ export const LobbyActions: React.FC<HostActionsProps> = ({
 
   return (
     <div className='launch'>
-      {fields}
+      {!launchesAlone && fields}
       <div className='console-ready-group'>
         <ConsoleReady isDisabled={!isLive} send={send} view={view} />
         <Button
@@ -131,14 +123,24 @@ export const LobbyActions: React.FC<HostActionsProps> = ({
           {translate('host.startGame')}
         </Button>
       </div>
-      <SeatOffer
-        game={view.settings.game?.kind ?? null}
-        isDisabled={!isLive}
-        isOpen={
-          view.youId === null && view.players.length < MAX_PLAYERS_PER_ROOM
-        }
-        onTakeSeat={onTakeSeat}
-      />
+      {launchesAlone ? (
+        <PlayRightAway
+          isDisabled={!isLive}
+          onPlay={(nickname) => {
+            onOpenRound()
+            onPlayRightAway(nickname)
+          }}
+        />
+      ) : (
+        <SeatOffer
+          game={view.settings.game?.kind ?? null}
+          isDisabled={!isLive}
+          isOpen={
+            view.youId === null && view.players.length < MAX_PLAYERS_PER_ROOM
+          }
+          onTakeSeat={onTakeSeat}
+        />
+      )}
       <div
         className='reason-fold'
         data-open={reason !== null || undefined}

@@ -1048,6 +1048,11 @@ quarters of the way into it and a quarter stays showing.
   inset socket-coloured offset, with `inset 0 0 0 2px var(--socket-line)` or a
   2px dashed outline in it): a socket, a disabled control, a dead buzzer; a
   paper text field takes the `--shadow-field` well.
+- **Put out** (`control.put-out`: the piece's own edge, solid in
+  `--rule-strong`, on a `--well` fill, no shadow): a press that is there
+  before it can act, on a screen that draws empty seats — the lobby's
+  _À table !_, _Jouer tout de suite_ and _Prendre place_, a guest's _OK_.
+  Dashes there would read as one more seat nobody has taken.
 - **Overlay** and **Sheet**: the menu's popover and the same leaflet below the
   split are cards like any other, over `--scrim` for the sheet.
 - **Keyline** (`inset 0 0 0 3px var(--ink)`): _this one is yours_ where a piece

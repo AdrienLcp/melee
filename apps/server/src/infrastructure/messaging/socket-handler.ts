@@ -50,6 +50,7 @@ import {
   claimHost,
   type HostClaimError,
   type JoinError,
+  isSeatOnlyAnArrival,
   joinAsPlayer,
   markHostAway,
   markPlayerDisconnected,
@@ -557,6 +558,11 @@ const seatWall = ({
  * the middle of a table is both the speaker and a player, and doing it on one
  * socket is what lets the server know — which is what makes withholding the
  * answer from them enforceable rather than a promise.
+ *
+ * So does one asking a guest's seat, and one whose session already holds a
+ * seat keeps it whatever the hello says: a guest's seat has no name for a
+ * reloaded console to replay, and the player taking the room over from their
+ * own seat keeps that seat.
  */
 const seatHost = ({
   engine,
@@ -591,13 +597,17 @@ const seatHost = ({
 
   displaceOtherConsoles(engine, sessionId)
 
+  const asksSeat =
+    message.nickname !== undefined ||
+    message.takesGuestSeat === true ||
+    [...room.players.values()].some((held) => held.sessionId === sessionId)
   const seat =
-    message.nickname === undefined || hostMustJudge(room)
+    !asksSeat || hostMustJudge(room)
       ? null
       : joinAsPlayer({
           askedPiece: askedPieceOf(message),
           newPlayerId: newPlayerId(),
-          nickname: message.nickname,
+          nickname: message.nickname ?? null,
           now: engine.now(),
           room,
           sessionId
@@ -655,20 +665,10 @@ const seatPlayer = ({
   sessionId: string
   ws: Socket
 }): Connection | null => {
-  if (message.nickname === undefined) {
-    sendError(outbound, {
-      code: 'invalid_message',
-      fatal: false,
-      message: 'Choose a nickname to join'
-    })
-
-    return null
-  }
-
   const joined = joinAsPlayer({
     askedPiece: askedPieceOf(message),
     newPlayerId: newPlayerId(),
-    nickname: message.nickname,
+    nickname: message.nickname ?? null,
     now: engine.now(),
     room: engine.room,
     sessionId,
@@ -3274,6 +3274,20 @@ const leave = (engine: RoomEngine, connection: Connection): void => {
   // Marking the seat away on the dead one greys the name for the rest of the
   // game — and stamps `disconnectedAt` on a player who would then be dropped
   // ten minutes later, mid-game, score and all.
+  const participant = playerId === null ? undefined : room.players.get(playerId)
+
+  if (
+    participant !== undefined &&
+    connection.role === 'player' &&
+    !isSeatConnected(engine, participant.id) &&
+    isSeatOnlyAnArrival({ participant, room })
+  ) {
+    // Not the console's own: it sat down by a press, and reloads in a lobby.
+    unseat(participant.id, engine)
+
+    return
+  }
+
   if (playerId !== null && !isSeatConnected(engine, playerId)) {
     markPlayerDisconnected(room, playerId, now)
 

@@ -20,7 +20,7 @@ type PlayRightAwayProps = Omit<FormProps, 'children' | 'onSubmit'> & {
   isDisabled?: boolean
   /** The press is on its way: the room is opening, or the seat being taken. */
   isPending?: boolean
-  /** Called with the name to play under, already trimmed. */
+  /** Called with the name to play under, already trimmed; empty to play as the table's next guest. */
   onPlay: (nickname: string) => void
 }
 
@@ -34,8 +34,8 @@ const storedNicknameOrNone = (): string => {
  * One press from here to a round on screen, under the name this device already
  * answers to — written under the button with a way to change it, so whoever
  * presses knows what the table will call them. A device that has never been
- * given one asks for it here and only here: the press waits for it, and Enter
- * in the field is the press.
+ * given one offers the field and waits for nothing: left empty, the press
+ * seats a guest, and Enter in the field is the press.
  */
 export const PlayRightAway: React.FC<PlayRightAwayProps> = ({
   className,
@@ -57,7 +57,7 @@ export const PlayRightAway: React.FC<PlayRightAwayProps> = ({
       onSubmit={(event) => {
         event.preventDefault()
 
-        if (nickname !== '' && !isDisabled && !isPending) {
+        if (!isDisabled && !isPending) {
           onPlay(nickname)
         }
       }}
@@ -76,7 +76,7 @@ export const PlayRightAway: React.FC<PlayRightAwayProps> = ({
         )}
       </div>
       <Button
-        isDisabled={isDisabled || nickname === ''}
+        isDisabled={isDisabled}
         isPending={isPending}
         size='large'
         type='submit'

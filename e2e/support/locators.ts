@@ -106,8 +106,10 @@ export const playerScreen = (page: Page) => ({
   /** One field for either half — the server decides which one a guess was. */
   answerGuess: page.getByRole('textbox', { name: 'Your answer' }),
   buzz: page.getByRole('button', { name: 'Buzz' }),
-  join: page.getByRole('button', { exact: true, name: 'Join' }),
-  nickname: page.getByRole('textbox', { name: 'Nickname' }),
+  /** The lobby's own field, on a seat that arrived with no name. */
+  nickname: page.getByRole('textbox', { name: 'What should we call you?' }),
+  /** Sends the name the lobby's field holds. */
+  sayName: page.getByRole('button', { exact: true, name: 'OK' }),
   /** The payout struck for this seat, apart from the same figure on the round's podium. */
   scored: (points: number) =>
     page.getByRole('paragraph').filter({ hasText: `+${points}` }),

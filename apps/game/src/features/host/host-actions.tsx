@@ -29,11 +29,11 @@ export type HostActionsProps = {
   isNextRoundNamedAbove?: boolean
   /** Blesses the audio element and clears what the round about to open uses up — every control that opens a round calls it first. */
   onOpenRound: () => void
-  /** Seats this console under the name and starts the first round once the seat is granted — the empty lobby's launch. */
+  /** Seats this console under the name, or as a guest when it is empty, and starts the first round once the seat is granted — the empty lobby's launch. */
   onPlayRightAway: (nickname: string) => void
   /** The console's one way of changing a setting, which also remembers it. */
   onSettingsChange: (settings: RoomSettings) => void
-  /** Seats this console under the name, beside a table that already has players. */
+  /** Seats this console under the name, or as a guest when it is empty, beside a table that already has players. */
   onTakeSeat: (nickname: string) => void
   /** What this host last left each game set to, so a game drawn or picked opens as they like it. */
   preferences: HostPreferences | null

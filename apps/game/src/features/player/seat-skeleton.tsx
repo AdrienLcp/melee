@@ -17,8 +17,8 @@ import './seat-skeleton.sass'
 type SeatSkeletonProps = {
   /** Drawn by a page the seated screen replaces whole, rather than inside it. */
   isPageReplaced?: boolean
-  /** Asked for by this screen, so written before the room answers. */
-  nickname: string
+  /** Asked for by this screen, so written before the room answers; `null` for a guest, whose name the room deals. */
+  nickname: string | null
   roomCode: RoomCode
 }
 
@@ -26,8 +26,9 @@ type SeatSkeletonProps = {
  * A seat's lobby before the room's first view: the chrome with its pawn, the
  * name asked for and the table's code, the lid of what comes next and the
  * seats, built from the lobby's own classes so the two cannot drift apart. The
- * game and the seats the room has not sent yet are sockets a sheen crosses;
- * the name and the code are this screen's own, so they are written.
+ * game and the seats the room has not sent yet are sockets a sheen crosses,
+ * as is the name of a guest, which the room deals; a name asked for and the
+ * code are this screen's own, so they are written.
  *
  * Drawn while the seated screen's chunk loads and while it waits for its
  * first snapshot, and faded off a still copy over what that snapshot draws.
@@ -48,7 +49,9 @@ export const SeatSkeleton: React.FC<SeatSkeletonProps> = ({
         <header className='round-chrome'>
           <p className='you'>
             <Pawn seat={0} />
-            <span className='name'>{nickname}</span>
+            <span className='name'>
+              {nickname ?? <span className='bone' />}
+            </span>
           </p>
           <p className='room'>{translate('player.room', { code: roomCode })}</p>
         </header>

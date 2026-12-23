@@ -49,6 +49,10 @@ export const touch = (room: Room, now: number): void => {
  * than a namesake. The join is refused with `nickname_of_away_seat`, and the
  * same name sent again with `takesBackAwaySeat` takes the seat over, score and
  * all. Never a connected seat, and never the console's own.
+ *
+ * **A screen that says no name is seated all the same**, as the table's next
+ * guest (`dealGuestSeat`): no name is asked before a seat is taken, and the
+ * seat is named from its own lobby or the menu once it is held.
  */
 export const joinAsPlayer = ({
   askedPiece,
@@ -62,7 +66,8 @@ export const joinAsPlayer = ({
   /** The piece this device last played as, and `null` from one that never picked. */
   askedPiece: PawnPiece | null
   newPlayerId: PlayerId
-  nickname: Nickname
+  /** `null` from a screen that holds no name: a new seat is the table's next guest. */
+  nickname: Nickname | null
   now: number
   room: Room
   sessionId: SessionId
@@ -86,7 +91,8 @@ export const joinAsPlayer = ({
     return Result.failure('room_plays_aloud')
   }
 
-  const namesake = seatNamed({ nickname, room, sessionId })
+  const namesake =
+    nickname === null ? undefined : seatNamed({ nickname, room, sessionId })
 
   if (namesake !== undefined) {
     if (namesake.isConnected || namesake.sessionId === room.hostSessionId) {
@@ -121,7 +127,7 @@ export const joinAsPlayer = ({
     id: newPlayerId,
     isConnected: true,
     isReady: false,
-    nickname,
+    ...(nickname === null ? dealGuestSeat(room) : { nickname }),
     score: 0,
     seatedAt: now,
     sessionId,
@@ -134,9 +140,54 @@ export const joinAsPlayer = ({
 }
 
 /**
+ * What a guest's seat is held under: a number of the table's own, counted on
+ * from the last one dealt so a guest that goes never hands its number on, and
+ * the server's wording of it. No screen prints that wording — each writes the
+ * number in its own language — but it keeps every seat's `nickname` distinct,
+ * so a number whose wording a seat already typed as its name is passed over.
+ */
+const dealGuestSeat = (
+  room: Room
+): Required<Pick<Participant, 'guestNumber' | 'nickname'>> => {
+  const held = new Set(
+    [...room.players.values()].map((seat) => seat.nickname.toLowerCase())
+  )
+
+  do {
+    room.guestsDealt += 1
+  } while (held.has(guestWordingOf(room.guestsDealt).toLowerCase()))
+
+  return {
+    guestNumber: room.guestsDealt,
+    nickname: guestWordingOf(room.guestsDealt)
+  }
+}
+
+const guestWordingOf = (guestNumber: number): Nickname => `Guest ${guestNumber}`
+
+/**
+ * Whether a seat is only a place taken on arrival, which its screen leaving
+ * gives back at once: a guest in a lobby with nothing to its name. A screen
+ * that opens the link and goes would otherwise leave an away seat the table's
+ * start waits on and the room's size counts.
+ */
+export const isSeatOnlyAnArrival = ({
+  participant,
+  room
+}: {
+  participant: Participant
+  room: Room
+}): boolean =>
+  room.phase === 'lobby' &&
+  participant.guestNumber !== undefined &&
+  participant.score === 0 &&
+  participant.bankedCase === 0
+
+/**
  * A seat renaming itself, which is not a join: nothing is created and a full
  * room has no bearing on it. Only the clash still applies, and it excludes this
- * seat's own session the same way a returning player's does.
+ * seat's own session the same way a returning player's does. A guest that
+ * names itself is a guest no longer.
  */
 export const renameSeat = ({
   nickname,
@@ -156,6 +207,7 @@ export const renameSeat = ({
   }
 
   participant.nickname = nickname
+  participant.guestNumber = undefined
 
   return Result.success(participant)
 }

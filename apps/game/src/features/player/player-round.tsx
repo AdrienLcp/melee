@@ -1,5 +1,6 @@
 import type React from 'react'
 import { Suspense, use, useEffect } from 'react'
+import { Disclosure, DisclosurePanel } from 'react-aria-components'
 
 import type { BlackSquareCell } from '@melee/protocol/black-square'
 import type {
@@ -27,9 +28,12 @@ import { tableStartHoldOf } from '@/helpers/reveal-hold'
 import { innerclockContent } from '@/helpers/round-content'
 import { lazyModule } from '@/infrastructure/lazy-module'
 import { BoardKindProvider } from '@/presentation/components/board-kind'
+import { Button } from '@/presentation/components/button'
+import { CountGame } from '@/presentation/components/count-game'
 import { CountPrompt } from '@/presentation/components/count-prompt'
 import { Countdown } from '@/presentation/components/countdown'
 import { EmptySockets } from '@/presentation/components/empty-sockets'
+import { RulesIcon } from '@/presentation/components/icons'
 import { NoticeCard } from '@/presentation/components/notice-card'
 import { OwnSeatPress } from '@/presentation/components/own-seat-press'
 import { RoomInvitation } from '@/presentation/components/room-invitation'
@@ -42,6 +46,7 @@ import {
 } from '@/presentation/haptics/buzz-outcome'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useEntryName } from '@/presentation/i18n/line-up-entry-names'
+import { gameTaglineKey } from '@/presentation/i18n/translation'
 
 import './player-round.sass'
 
@@ -120,23 +125,12 @@ const LoadedRoundStage: React.FC<PlayerRoundProps> = (props) => {
   return <PlayerRoundStage {...props} />
 }
 
-/**
- * The game a line-up's next round is on, on its lid, over the count into it:
- * the round about to start may be another game than the one just revealed.
- * A room of one game has nothing to announce.
- */
+/** The game the count opens, under the name this screen's lobby gave it. */
 const CountingInGame: React.FC<{ view: PlayerRoomView }> = ({ view }) => {
   const entryName = useEntryName(view.settings)
-  const game = view.settings.game
 
-  if (view.settings.lineUp.length < 2 || game === null || entryName === null) {
-    return null
-  }
-
-  return (
-    <div className='up-next' data-game={game.kind}>
-      <p className='game-name'>{entryName}</p>
-    </div>
+  return view.round === null ? null : (
+    <CountGame name={entryName} round={view.round} settings={view.settings} />
   )
 }
 
@@ -315,10 +309,13 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
 /**
  * What this player's screen is about to play, which is the honest answer to a
  * lobby: the room is opened before the table decides, so "the host is choosing"
- * is a state and not a gap. Once they have, the game names itself and says what
- * it pays — the same pitch the shelf shows, on the screen the player is
- * holding. A line-up shows nothing here: each of its games is announced by its
- * own countdown, so what the host planned stays a surprise.
+ * is a state and not a gap. Once they have, the game names itself and says
+ * what it is in the line its box carries — the same pitch the shelf shows, on
+ * the screen the player is holding. What a round pays is a press away, folded
+ * under *rules*: a paragraph of points was the first thing a newcomer read
+ * about a game nobody had named to them. A line-up shows nothing here: each of
+ * its games is announced by its own countdown, so what the host planned stays
+ * a surprise.
  */
 const UpNext: React.FC<{ view: PlayerRoomView }> = ({ view }) => {
   const translate = useTranslate()
@@ -345,11 +342,20 @@ const UpNext: React.FC<{ view: PlayerRoomView }> = ({ view }) => {
         </VisuallyHidden>
         {entryName}
       </p>
-      <ScoringRule
-        className='how-it-scores'
-        game={game}
-        settings={view.settings}
-      />
+      <p className='game-line'>{translate(gameTaglineKey(game.kind))}</p>
+      <Disclosure className='rules'>
+        <Button size='small' slot='trigger' variant='underlined'>
+          <RulesIcon />
+          {translate('player.rules')}
+        </Button>
+        <DisclosurePanel className='panel'>
+          <ScoringRule
+            className='how-it-scores'
+            game={game}
+            settings={view.settings}
+          />
+        </DisclosurePanel>
+      </Disclosure>
     </div>
   )
 }

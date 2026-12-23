@@ -1,5 +1,6 @@
 @use '@adrienlcp/styles/accessibility'
 @use '../../presentation/styles/box-lid'
+@use '../../presentation/styles/control'
 @use '../../presentation/styles/fold'
 @use '../../presentation/styles/framed'
 @use '../../presentation/styles/seat-grid'
@@ -123,7 +124,6 @@
 
       // Beside the count, the game it opens and the target it sets come up
       // with its first tick rather than cut in under it.
-      &.solo > .next-game,
       &.counting-in > .count-prompt
         animation: page-enter var(--transition-base, 0s) var(--ease-out)
 
@@ -323,6 +323,17 @@
         padding-block: var(--space-s)
         position: sticky
         z-index: 1
+
+        // The solo launch under the group's press keeps the block's
+        // alignment and its gap.
+        > .play-right-away
+          align-items: inherit
+          align-self: stretch
+          gap: inherit
+
+        // Dashes stay what they are on this screen, a seat nobody has taken.
+        :is(.button, .toggle-button):is(.filled, .outlined)[data-disabled]
+          @include control.put-out
 
         .reason-fold
           @include fold.opens-in-column(var(--space-2xs))
@@ -633,16 +644,27 @@
       .countdown
         --token-size: clamp(4rem, min(calc(var(--stage-unit) * 56), 100cqh - 5rem), 30rem)
 
-      .next-game
-        @include typography.billboard-wrapping
+      // The game standing on its count: three rows with the count in the
+      // middle one, so it stays where a lone count is centred, and a token
+      // that leaves the row above it the name and its line.
+      &:has(> .count-game)
+        --count-game-room: 7rem
 
-        max-width: 100%
-        overflow-wrap: anywhere
-        text-align: center
-        text-wrap: balance
+        display: grid
+        grid-template-columns: minmax(0, 1fr)
+        grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr)
+        justify-items: center
+        row-gap: var(--space-m)
 
-        + .countdown
-          --token-size: clamp(4rem, min(calc(var(--stage-unit) * 44), 100cqh - 12rem), 24rem)
+        .countdown
+          --token-size: clamp(4rem, min(calc(var(--stage-unit) * 56), 100cqh - 2 * var(--count-game-room)), 30rem)
+
+  // Read from across the room: the wall keeps the billboard's own size.
+  .wall-page > .stage.solo:has(> .count-game)
+    --count-game-room: 9rem
+
+    .count-game .name
+      font-size: clamp(1.75rem, calc(var(--stage-unit) * 6), 4.5rem)
 
   // The reflex race the same way: its card, its signal and the pawns landing
   // under it are sized against the box the header and the footer leave. So
@@ -1217,6 +1239,15 @@
       > header
         display: none
 
+      // The name of what the table plays takes the one row the grid holds
+      // for the corner's presses, at the head of the table's column: nothing
+      // under it moves, at any height.
+      > header:has(.stage-game)
+        display: flex
+        grid-area: corner
+        justify-self: start
+        padding-inline-end: 0
+
       // A table answering aloud has no invitation to give the left: the
       // table and the launch take the middle, at the shelf's reading width.
       &:has(> .stage.lobby[data-aloud])
@@ -1235,6 +1266,13 @@
           min-height: calc(100dvh - var(--layout-padding-block-start) - var(--layout-padding-block-end))
           position: sticky
           top: var(--layout-padding-block-start)
+
+          // The sentence that says where to type the code is a few pixels
+          // longer than the card's line: it borrows them from the card's own
+          // padding rather than widening the card, which would part the code
+          // from the square.
+          .code .code-caption
+            margin-inline: calc(-1 * var(--space-s))
 
         // A full table is taller than a laptop's side, and scrolls inside it:
         // the launch under it is pinned to the page, never to the side, and a
@@ -1311,9 +1349,11 @@
 
         // A third of a phone's row is narrower than "Copy the code": the
         // token spends its padding on the press, and the press wraps its words
-        // rather than cut them.
+        // rather than cut them. It is as wide as the address under the code,
+        // held whole on one line, and the square takes the rest.
         .code
-          flex: 1 1 auto
+          flex: 0 0 auto
+          inline-size: min-content
           justify-content: center
           padding-inline: var(--space-xs)
 
@@ -1325,9 +1365,15 @@
 
         .qr
           align-content: start
-          flex: none
+          flex: 1 1 0
           grid-template-columns: minmax(0, 1fr)
-          width: var(--invitation-qr-max-width)
+          min-inline-size: 0
+
+          .copy-button
+            --copy-words-folded: auto
+            --copy-words-wrap: wrap
+
+            max-inline-size: 100%
 
         .join-url
           display: none

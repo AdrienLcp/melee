@@ -1,0 +1,18 @@
+@use '../../presentation/styles/typography'
+
+@layer components
+  // The printed face the round's index takes on a podium card, beside the
+  // game's mark.
+  .stage-game
+    @include typography.title
+
+    display: flex
+    min-width: 0
+
+    > span
+      align-items: center
+      animation: swap-in var(--transition-base, 0s) var(--ease-out)
+      display: flex
+      gap: 0.4em
+      min-width: 0
+      overflow-wrap: anywhere

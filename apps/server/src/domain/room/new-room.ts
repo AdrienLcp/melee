@@ -67,6 +67,7 @@ export const newRoom = ({
     decks: [],
     duelsBySeat: new Map(),
     guessesByTeam: new Map(),
+    guestsDealt: 0,
     hostLeftAt: null,
     hostSessionId: null,
     hostTokenDigest,

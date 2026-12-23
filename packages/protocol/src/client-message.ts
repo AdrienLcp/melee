@@ -79,7 +79,9 @@ export const connectionRoleSchema = z.enum(connectionRoles)
 /**
  * The first frame on every socket. `sessionId` is replayed from storage so a
  * reconnect reclaims the same seat and score; its absence means a new arrival.
- * A player must name themselves, a host must not.
+ * A `nickname` asks a seat under that name. A player saying none is seated as
+ * the table's next guest; a host saying none takes no seat, unless it asks a
+ * guest's with `takesGuestSeat` or its session already holds one.
  *
  * `hostToken` is the room's own secret, replayed the same way and read by the
  * server on a host claim — it is what takes the room back from a screen that
@@ -108,6 +110,11 @@ export const helloMessageSchema = z.object({
    * this way, so the name alone is identity enough at one table.
    */
   takesBackAwaySeat: z.literal(true).optional(),
+  /**
+   * A host's, taking a seat with no name of its own: the room seats it as its
+   * next guest, as it does a player who says no `nickname`.
+   */
+  takesGuestSeat: z.literal(true).optional(),
   type: z.literal('hello'),
   /** Handed to this screen when the host's device paired it — see `wallKeySchema`. */
   wallKey: wallKeySchema.optional()

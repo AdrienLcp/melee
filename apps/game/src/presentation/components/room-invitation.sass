@@ -63,6 +63,12 @@
 
       font-size: clamp(0.9375rem, calc(var(--stage-unit) * 2.2), 1.25rem)
 
+      // Where to type it is one piece: a line too short for the sentence
+      // breaks before the address, never inside it.
+      .address
+        display: inline-block
+        white-space: nowrap
+
     // The square on a white card in both palettes: a scanner reads dark
     // modules on light paper, and the inverse fails on half the cameras in a
     // room.

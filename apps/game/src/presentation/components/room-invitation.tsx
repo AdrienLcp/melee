@@ -3,8 +3,13 @@ import type React from 'react'
 
 import type { RoomCode } from '@melee/protocol/identifiers'
 
-import { playUrlFor, scannedUrlOf } from '@/infrastructure/router/navigation'
+import {
+  playUrlFor,
+  scannedUrlOf,
+  useJoinHost
+} from '@/infrastructure/router/navigation'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { RichText } from '@/presentation/i18n/rich-text'
 
 import { CopyButton } from './copy-button'
 import { ShareButton } from './share-button'
@@ -56,10 +61,30 @@ export const RoomInvitation: React.FC<RoomInvitationProps> = ({
     <CodeAndSquare
       caption={translate('invite.title')}
       code={roomCode}
-      codeCaption={translate('invite.typeIt')}
+      codeCaption={<TypeItCaption />}
       isUnattended={isUnattended}
       shareTitle={translate('invite.shareTitle', { code: roomCode })}
       url={playUrlFor(roomCode)}
+    />
+  )
+}
+
+/** The address of the page, in one piece: a line too short for the sentence breaks before it. */
+const joinAddress = (host: string): React.ReactNode => (
+  <span className='address'>{host}</span>
+)
+
+/**
+ * Where a room's code is typed: the host the page is served from, which opens
+ * on the box that takes a code.
+ */
+export const TypeItCaption: React.FC = () => {
+  const translate = useTranslate()
+  const host = useJoinHost()
+
+  return (
+    <RichText
+      parts={translate.rich('invite.typeIt', { address: joinAddress, host })}
     />
   )
 }
@@ -70,7 +95,7 @@ type CodeAndSquareProps = {
   /** Read aloud and typed — the short form of what the square encodes. */
   code: string
   /** What to do with the code, under it. Omitted where the code is not typed by anyone. */
-  codeCaption?: string
+  codeCaption?: React.ReactNode
   /** As on `RoomInvitation`: no copy control on a screen nobody is at. */
   isUnattended?: boolean
   /** What the share sheet sends with the link; without it there is no share. */

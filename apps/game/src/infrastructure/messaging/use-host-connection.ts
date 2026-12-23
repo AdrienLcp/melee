@@ -16,16 +16,18 @@ export type HostConnection = RoomSocket & {
 }
 
 /**
- * A nickname takes a seat as well as the room: the same socket carries both,
- * which is what lets the server withhold the answer from a host who is playing.
- * It is part of the connection rather than a later message because the seat has
- * to survive a reconnect the same way a player's does.
+ * A nickname takes a seat as well as the room, and so does asking a guest's:
+ * the same socket carries both, which is what lets the server withhold the
+ * answer from a host who is playing. It is part of the connection rather than
+ * a later message because the seat has to survive a reconnect the same way a
+ * player's does.
  */
 export const useHostConnection = ({
   fadeOffTheStage,
   isLeaving,
   nickname,
-  roomCode
+  roomCode,
+  takesGuestSeat
 }: {
   /** Lays a still copy of the stage as drawn over the one a snapshot brings, where swapping it would hold a seat's press. */
   fadeOffTheStage: (change: {
@@ -36,6 +38,8 @@ export const useHostConnection = ({
   isLeaving: boolean
   nickname: string | null
   roomCode: RoomCode
+  /** The console asked a seat under no name. */
+  takesGuestSeat: boolean
 }): HostConnection => {
   const [view, receiveView] = useRoomView<HostRoomView>({
     fadeOffWhatIsDrawn: fadeOffTheStage,
@@ -81,7 +85,8 @@ export const useHostConnection = ({
     onFrame,
     phase: view?.phase ?? null,
     role: 'host',
-    roomCode
+    roomCode,
+    takesGuestSeat
   })
 
   useForgetErrorOnPhaseChange({ clearError: socket.clearError, view })

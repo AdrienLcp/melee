@@ -2,13 +2,34 @@
 @use '../../presentation/styles/fold'
 @use '../../presentation/styles/mark'
 
+/// From here a band lays the name beside the press: a laptop and a phone
+/// lying down have the width to spare and none of the height.
+$-name-beside-press: 40rem
+
 @layer components
   // The band the press is held on at the foot of the screen: a row scrolled
   // to stops above it, as does the own standings row (`player-round.sass`).
   :root:has(.player-round > .back-at-the-table[data-open])
-    --ready-band: calc(var(--stroke-thin) + var(--space-s) + #{control.$large-height} + max(var(--space-s), var(--safe-area-bottom)))
+    --ready-press: 0rem
+    --ready-name: 0rem
+    --ready-band: calc(var(--stroke-thin) + var(--space-s) + var(--ready-name) + var(--ready-press) + max(var(--space-s), var(--safe-area-bottom)))
 
     scroll-padding-block-end: var(--ready-band)
+
+  :root:has(.player-round > .back-at-the-table[data-asked])
+    --ready-press: #{control.$large-height}
+
+  // A guest's name field over the press: its label, its input and the gap
+  // that parts it from the press.
+  :root:has(.player-round > .back-at-the-table[data-naming])
+    --ready-name: calc(var(--control-height) + 1.5rem)
+
+  :root:has(.player-round > .back-at-the-table[data-asked][data-naming])
+    --ready-name: calc(var(--control-height) + 1.5rem + var(--space-s))
+
+    // Beside the press, the name costs the band what its label stands taller.
+    @media (width >= $-name-beside-press)
+      --ready-name: calc(var(--control-height) + 1.5rem - #{control.$large-height})
 
   // Where the table's next press lands — under the lobby's game, the round, or
   // the final placing: the word to the wall that this seat is back.
@@ -32,8 +53,56 @@
       border-block-start: var(--stroke-thin) solid transparent
       display: flex
       flex-direction: column
+      gap: var(--space-s)
       padding: var(--space-s) var(--gutter-right) max(var(--space-s), var(--safe-area-bottom)) var(--gutter-left)
       transition: background-color var(--transition-base, 0s) var(--ease-out), box-shadow var(--transition-base, 0s) var(--ease-out), border-color var(--transition-base, 0s) var(--ease-out)
+
+    // The band's two pieces, each folding on its own: the name once it is
+    // given, the press where nothing is there to arm.
+    .guest-name
+      @include fold.opens-in-column($side: end)
+
+      // Dashes on this screen are the seats nobody has taken, just above.
+      .seat-name-form .button[data-disabled]
+        @include control.put-out
+
+    .ready
+      @include fold.opens-in-column
+
+      > div
+        display: flex
+        flex-direction: column
+
+    // A piece that closes hands the other its half of the row and the gap
+    // between them. Two properties past the fold's own three, so each takes
+    // the clock of the one it follows: the width goes as the height does.
+    @media (width >= $-name-beside-press)
+      > div
+        align-items: end
+        flex-direction: row
+
+      .guest-name,
+      .ready
+        flex: 1 1 0
+        grid-template-columns: minmax(0, 1fr)
+        min-inline-size: 0
+
+        &:not([data-open])
+          flex-grow: 0
+
+      .guest-name,
+      .guest-name[data-open]
+        transition-property: grid-template-rows, margin-block-end, opacity, flex-grow, margin-inline-end
+
+      .guest-name:not([data-open])
+        margin-inline-end: calc(-1 * var(--space-s))
+
+      .ready,
+      .ready[data-open]
+        transition-property: grid-template-rows, margin-block-start, opacity, flex-grow, margin-inline-start
+
+      .ready:not([data-open])
+        margin-inline-start: calc(-1 * var(--space-s))
 
     // Ruled off and lifted only while it floats over the rows; at rest it is
     // a line of the page, printed on the page.

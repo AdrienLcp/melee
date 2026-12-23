@@ -28,6 +28,7 @@ import { useTeamName } from '@/presentation/i18n/use-team-name'
 
 import { BoardPreview } from './board-preview'
 import { MoveSeat } from './move-seat'
+import { partieNameOf } from './partie-name'
 import { RenameTeam } from './rename-team'
 import type { StageControls } from './room-stage'
 import { SlatePreparation } from './slate-preparation'
@@ -299,12 +300,7 @@ const PartieHeading: React.FC<{ view: HostRoomView }> = ({ view }) => {
       : translate('readyMade.rounds', { count: roundCount })
   // Kept mounted below two games, so the title plays its exit rather than
   // being cut when the table goes back to one.
-  const name =
-    lineUp.length < 2
-      ? null
-      : readyMade !== null
-        ? translate(`readyMade.lineUps.${readyMade}.name`)
-        : (lineUpName ?? translate('readyMade.custom'))
+  const name = partieNameOf({ settings: view.settings, translate })
   const caption =
     lineUp.length < 2
       ? null

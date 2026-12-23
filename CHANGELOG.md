@@ -8,6 +8,25 @@ one part.
 
 ### Features
 
+- `[Server]` `[Game]` **A seat is asked no name, and the lobby says what is
+  about to be played.** A screen holding no name is seated on arrival as the
+  table's next guest — _Invité 3_, _Guest 3_, _Convidado 3_, each screen
+  writing it in its own language — where it met a form first. Its lobby
+  keeps a name field over the press, which works without it, and a name
+  typed there renames the seat; the number is the table's and never dealt
+  twice, a guest's name is never kept as the device's, and a guest whose
+  screen leaves the lobby frees its seat at once. The console sits the same
+  way: _Jouer tout de suite_ and _Prendre place_ no longer wait for a name.
+  The host's stage names the game, or the evening; the code card says where
+  the code is typed (_À taper sur melee.adrienlcp.com_), the address whole
+  on one line down to a phone; and _À table !_ is there from the first
+  second, put out — solid and muted, never dashed like an empty seat —
+  until it can act. The player's card names the game and its tagline, the
+  scoring folded behind _Règles_; the press under it reads _Lancer_ for a
+  seat alone and _Prêt_ from the second, the word rolling over; and the
+  first countdown names the game above the count on every screen, as does
+  every round of an evening of several games.
+
 - `[Server]` `[Game]` **The board changes mid-game.** A table that laid 40
   squares and wants 100 moves the finish from the console's rules at any
   moment, a round in play included; a length a pawn already stands on, or
@@ -451,6 +470,13 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A first visit's rough edges.** A room's tab read the English
+  home page's title until the room drew: the shell now says _Mêlée_ alone.
+  An address no table answers says so at once, with no name asked first.
+  A seat's own name is cut no sooner than its neighbours' on a phone — the
+  chevron of its press gives way where the chip is narrow, so _Mamie
+  Jeanne_ stands whole on her own seat. The field of a refused name takes
+  the focus, and a copy press whose word wraps stands centred in it.
 - `[Game]` **The invitation page fits its screen.** At 1024×768 and on a
   television's browser it ran 200px past the bottom, the QR code cut. It is
   now two halves on a screen lying down and a stack on one standing up, and

@@ -2272,7 +2272,7 @@ export const EN_DICTIONARY = defineDictionary({
     share: 'Share',
     shareTitle: 'Join table {code} on Mêlée',
     title: 'Scan to play',
-    typeIt: 'Type it to join',
+    typeIt: 'Type it at <address>{host}</address>',
     unknown: {
       description:
         'That code opens no table. It may have been closed, or read wrong.',
@@ -3165,8 +3165,18 @@ export const EN_DICTIONARY = defineDictionary({
       detail: 'Waiting for the results',
       title: 'Game over'
     },
+    /**
+     * A seat that gave no name, numbered by its table: `name` is what every
+     * screen calls it, `rename` the press beside the field that gives it one.
+     */
+    guest: {
+      name: 'Guest {number:number}',
+      rename: 'OK'
+    },
+    /** `start` is the same press on the screen of a seat alone at its table. */
     lineUp: {
-      ready: 'Ready'
+      ready: 'Ready',
+      start: 'Start'
     },
     midRound: {
       detail: 'Your seat is safe — this\u00a0round started without you.',
@@ -3186,6 +3196,8 @@ export const EN_DICTIONARY = defineDictionary({
     }),
     room: 'Table {code}',
     roomSize: '{count:number} at the table',
+    /** The press that unfolds what the game pays, under its name in a seat's lobby. */
+    rules: 'Rules',
     score: '{points:number}',
     seating: 'Taking your seat…',
     standing: {

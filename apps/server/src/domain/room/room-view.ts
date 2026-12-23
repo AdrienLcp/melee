@@ -528,6 +528,7 @@ const toPublicPlayers = ({
     board: seatBoards.get(participant.id) ?? null,
     colour: participant.colour,
     head: participant.head,
+    guestNumber: participant.guestNumber,
     id: participant.id,
     isConnected: isStillExpected(participant, now),
     isReady: participant.isReady,

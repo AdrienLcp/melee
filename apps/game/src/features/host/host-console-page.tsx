@@ -105,6 +105,7 @@ import { useTimeOutNudge } from '@/presentation/haptics/time-out-nudge'
 import { RoomDocumentTitle } from '@/presentation/head/room-document-title'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 import { protocolErrorKey } from '@/presentation/i18n/translation'
+import { useGuestsNamed } from '@/presentation/i18n/use-guests-named'
 import {
   NOBODY,
   useReportRoomActions
@@ -145,6 +146,7 @@ import {
 import { useSilentClipReport } from './silent-clip-report'
 import { SlateEditors } from './slate-stages'
 import { useSoundCheck } from './sound-check'
+import { StageGame } from './stage-game'
 import { fadeOffTheStage } from './stage-leaving-copy'
 import { useCrossFadeOnReshape } from './use-cross-fade-on-reshape'
 import { useLaidOutWall } from './use-laid-out-wall'
@@ -195,14 +197,27 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   useHandedHostToken((hostToken) => {
     writeHostToken({ hostToken, roomCode })
   })
+  // A seat asked under no name, which nothing on this device remembers: the
+  // room keeps a seat for the session that holds it, so a reload finds it.
+  const [takesGuestSeat, setTakesGuestSeat] = useState(false)
   const [hasClosedRoom, setHasClosedRoom] = useState(false)
-  const { clearError, clock, error, openings, retry, send, status, view } =
-    useHostConnection({
-      fadeOffTheStage,
-      isLeaving: hasClosedRoom,
-      nickname: seatNickname,
-      roomCode
-    })
+  const {
+    clearError,
+    clock,
+    error,
+    openings,
+    retry,
+    send,
+    status,
+    view: roomView
+  } = useHostConnection({
+    fadeOffTheStage,
+    isLeaving: hasClosedRoom,
+    nickname: seatNickname,
+    roomCode,
+    takesGuestSeat
+  })
+  const view = useGuestsNamed(roomView)
 
   useWorldMapAhead(view?.settings.lineUp ?? [])
 
@@ -441,11 +456,19 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     send({ type: 'player.leave' })
     forgetSeatNickname({ role: 'host', roomCode })
     setSeatNickname(null)
+    setTakesGuestSeat(false)
   }, [roomCode, send])
 
   // Kept before the socket carries it, for the same reason the token is: the
-  // reopen this triggers builds its `hello` out of storage.
+  // reopen this triggers builds its `hello` out of storage. No name asks a
+  // guest's seat, and keeps nothing: a guest's name is never the device's.
   const takeSeat = (nickname: string) => {
+    if (nickname === '') {
+      setTakesGuestSeat(true)
+
+      return
+    }
+
     writeStoredNickname(nickname)
     writeSeatNickname({ nickname, role: 'host', roomCode })
     setSeatNickname(nickname)
@@ -879,6 +902,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   const header = (
     <header>
       <ArrivalNotice arrival={arrival} />
+      {view !== null && <StageGame view={view} />}
       <RoundGame
         lineUp={view?.settings.lineUp ?? []}
         round={isRoundOnScreen ? view.round : null}

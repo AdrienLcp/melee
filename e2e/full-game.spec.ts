@@ -37,7 +37,7 @@ test('[e2e] a room, a scan, a buzz, a verdict and a point', async ({
   await host.buzzerMode.click()
   await screen.goto(await host.joinUrl.innerText())
   await player.nickname.fill(NICKNAME)
-  await player.join.click()
+  await player.sayName.click()
 
   await expect(host.rowFor(NICKNAME)).toBeVisible()
   await host.startGame.click()

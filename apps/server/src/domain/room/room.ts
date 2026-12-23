@@ -185,6 +185,8 @@ export type Room = {
   duelsBySeat: Map<PlayerId, number>
   /** Spoken black-square rounds each team has guessed this evening — see `drawSpokenTurn`. */
   guessesByTeam: Map<TeamId, number>
+  /** The last guest number this table dealt: a seat that goes takes its number with it. */
+  guestsDealt: number
   /**
    * When the last console's socket went, and `null` while one is attached. The
    * grace window a second screen has to wait out is measured from here.
@@ -341,6 +343,11 @@ export type Participant = {
    * `@melee/core/room/seat-presence` for the two windows it feeds.
    */
   disconnectedAt: number | null
+  /**
+   * What the table dealt this seat in place of a name, and absent on a seat
+   * that gave one — on arrival, or since (`renameSeat`).
+   */
+  guestNumber?: number
   id: PlayerId
   isConnected: boolean
   /** Said by the seat between two rounds, and cleared as the next one opens. */

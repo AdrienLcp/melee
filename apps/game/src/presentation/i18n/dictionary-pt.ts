@@ -2471,7 +2471,7 @@ const PORTUGUESE = defineDictionary({
     share: 'Partilhar',
     shareTitle: 'Entra na mesa {code} no Mêlée',
     title: 'Lê o código para jogar',
-    typeIt: 'Escreve-o para entrar',
+    typeIt: 'Escreve-o em <address>{host}</address>',
     unknown: {
       description:
         'Este código não abre nenhuma mesa. Pode ter sido fechada, ou o código mal lido.',
@@ -3418,8 +3418,13 @@ const PORTUGUESE = defineDictionary({
       detail: 'À espera dos resultados',
       title: 'Fim do jogo'
     },
+    guest: {
+      name: 'Convidado {number:number}',
+      rename: 'OK'
+    },
     lineUp: {
-      ready: 'Cá estou'
+      ready: 'Cá estou',
+      start: 'Começar'
     },
     midRound: {
       detail: 'O teu lugar está guardado — esta ronda começou sem ti.',
@@ -3439,6 +3444,7 @@ const PORTUGUESE = defineDictionary({
     }),
     room: 'Mesa {code}',
     roomSize: '{count:number} à mesa',
+    rules: 'Regras',
     score: '{points:number}',
     seating: 'A arranjar-te um lugar…',
     standing: {

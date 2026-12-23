@@ -275,7 +275,8 @@ are the reasons.
   included, and on the final board — checked on its row of the standings and
   cleared as a round opens or a game ends; every seat ready and on screen
   starts what comes next `READY_HOLD_MS` out, counted down on every screen:
-  the game from the lobby (a game chosen, one seat enough), the next
+  the game from the lobby (a game chosen, one seat enough — a seat alone
+  at the table reads the same press as _Lancer_, _Prêt_ from the second), the next
   round, the final board, the replay — a seated console's ready among them,
   whose own press still goes on at once. A seat taking its ready back calls it
   off, and an away seat holds it until the host goes on — a room whose host
@@ -401,9 +402,16 @@ are the reasons.
   thing that changes one, and reading the hello there would let a Wi-Fi blink
   undo a rename. `melee:nickname` is the device-global name beside it, written
   from the name the room **accepted** rather than the one that was typed: a
-  screen holding one joins on arrival with no form at all, the console's seat
-  form fills itself in from it, and the menu is where it is read back and
-  changed — because a screen that never met the form never saw it
+  screen holding one joins under it on arrival, the console's seat form fills
+  itself in from it, and the menu is where it is read back and changed —
+  because a screen that never met a form never saw it. **No screen is asked a
+  name to sit**: one holding none is seated as the table's next **guest**
+  (`guestNumber`, dealt once per table and never twice), written in each
+  screen's own language — _Invité 3_ here, _Guest 3_ on the phone beside it
+  (`useGuestsNamed`) — and never stored as the device's name. Its lobby keeps
+  a name field over the press, which works without it; a name typed there is
+  a `player.rename`. A guest whose screen leaves the lobby frees its seat at
+  once, and the console sits the same way (`takesGuestSeat`)
 - **Host token** — minted with the room and returned by `POST /api/rooms` to the
   screen that opened it. The code says _which_ room, this says _who may host it_,
   and it always wins a claim — which is what makes a takeover undoable. Without

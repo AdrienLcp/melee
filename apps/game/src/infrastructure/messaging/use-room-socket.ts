@@ -140,7 +140,8 @@ export const useRoomSocket = ({
   phase,
   role,
   roomCode,
-  takesBackAwaySeat = false
+  takesBackAwaySeat = false,
+  takesGuestSeat = false
 }: {
   enabled: boolean
   /**
@@ -161,6 +162,12 @@ export const useRoomSocket = ({
    * room answered `nickname_of_away_seat`. `false` by default.
    */
   takesBackAwaySeat?: boolean
+  /**
+   * A console asking a seat under no name, which the room deals a guest's. A
+   * player needs no such word: its hello with no name asks exactly that.
+   * `false` by default.
+   */
+  takesGuestSeat?: boolean
 }): RoomSocket => {
   const [socketStatus, setSocketStatus] = useState<SocketStatus>('connecting')
   const [error, setError] = useState<ProtocolErrorMessage | null>(null)
@@ -227,7 +234,9 @@ export const useRoomSocket = ({
         // Everything the hello carries is read here rather than when the effect
         // ran: a refusal can have voided the seat since, and a screen handed the
         // room's token holds it only from the press that reopens this socket.
-        const askedPiece = nickname === null ? null : storedPawnPiece()
+        const asksSeat =
+          role === 'player' || nickname !== null || takesGuestSeat
+        const askedPiece = asksSeat ? storedPawnPiece() : null
 
         noteFrame({ direction: 'out', type: 'hello' })
 
@@ -249,6 +258,7 @@ export const useRoomSocket = ({
                 ? ensureWallSessionId(roomCode)
                 : ensureSessionId({ role, roomCode }),
             takesBackAwaySeat: takesBackAwaySeat || undefined,
+            takesGuestSeat: takesGuestSeat || undefined,
             type: 'hello',
             wallKey:
               role === 'wall' ? (readWallKey(roomCode) ?? undefined) : undefined
@@ -468,7 +478,7 @@ export const useRoomSocket = ({
       socketRef.current?.close()
       socketRef.current = null
     }
-  }, [enabled, nickname, role, roomCode, takesBackAwaySeat])
+  }, [enabled, nickname, role, roomCode, takesBackAwaySeat, takesGuestSeat])
 
   // A race starting after a quiet stretch refreshes the clock at once rather
   // than up to a quiet interval later, and the shorter rhythm takes over.

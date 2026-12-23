@@ -29,16 +29,15 @@ import { useFirstViewAfterMove } from './use-first-view-after-move'
 export type SeatedScreenProps = {
   /** The room socket the page opened, so the hello went out before this module landed. */
   connection: PlayerConnection
-  /** The name the hello asked a seat under, which the skeleton writes in. */
-  nickname: string
+  /** The name the hello asked a seat under, which the skeleton writes in; `null` for a guest's. */
+  nickname: string | null
   roomCode: RoomCode
 }
 
 /**
- * A player's screen once it holds a name: the wait for a seat, the lobby,
- * every round and the final board. Split from the page so a player arriving
- * loads the name form alone; the page fetches it once a name is typed or
- * stored.
+ * A player's screen from its arrival on: the wait for a seat, the lobby,
+ * every round and the final board. Split from the page so the form a refusal
+ * brings back, and the skeleton drawn while this loads, wait on nothing.
  */
 export const SeatedScreen: React.FC<SeatedScreenProps> = ({
   connection,

@@ -26,7 +26,7 @@ type SeatOfferProps = {
    * leaving the tree, so it leaves the way it arrived and comes back the same.
    */
   isOpen: boolean
-  /** Called with the name to play under, already trimmed. */
+  /** Called with the name to play under, already trimmed; empty to sit as the table's next guest. */
   onTakeSeat: (nickname: string) => void
 }
 
@@ -42,7 +42,8 @@ const storedNicknameOrNone = (): string => {
  * is always looked for in one spot and never moves the seats above it.
  *
  * Under the name this device already answers to, with a way to change it; a
- * device that has none asks for it here.
+ * device that has none offers the field, and sits as a guest when it is left
+ * empty.
  */
 export const SeatOffer: React.FC<SeatOfferProps> = ({
   game,
@@ -61,7 +62,7 @@ export const SeatOffer: React.FC<SeatOfferProps> = ({
 
   const takeSeat = (
     <Button
-      isDisabled={isDisabled || nickname === ''}
+      isDisabled={isDisabled}
       size={isNaming ? 'medium' : 'small'}
       type='submit'
       variant='outlined'
@@ -81,7 +82,7 @@ export const SeatOffer: React.FC<SeatOfferProps> = ({
         onSubmit={(event) => {
           event.preventDefault()
 
-          if (nickname !== '' && !isDisabled) {
+          if (!isDisabled) {
             onTakeSeat(nickname)
           }
         }}
