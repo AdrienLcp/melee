@@ -9,8 +9,21 @@ import type { Page } from '@playwright/test'
 export const homePage = (page: Page) => ({
   /** The blind test's row on the shelf: a press ticks it for the host's door. */
   blindTest: page.getByRole('row', { name: /^Blind test/ }),
-  /** The host's door: a room on the ticked games, or with nothing chosen when none is. */
-  createRoom: page.getByRole('link', { name: /^Open a table/ }),
+  /**
+   * The host's door at the shelf's foot: a room on the ticked games, or with
+   * nothing chosen when none is. Scoped to the shelf, because the first
+   * screen's door reads the same once nothing is ticked.
+   */
+  createRoom: page
+    .getByRole('region', { name: 'Or your own games' })
+    .getByRole('link', { name: /^Open a table/ }),
+  /**
+   * The first screen's door, which opens a table on a line-up already set.
+   * The first of that name: the shelf's door reads the same with no tick.
+   */
+  openReadyTable: page
+    .getByRole('link', { exact: true, name: 'Open a table' })
+    .first(),
   /** Clears the shelf's ticks, which a fresh device opens on five of. */
   untickAll: page.getByRole('button', { name: 'Untick all' })
 })

@@ -5,13 +5,24 @@
 @use '../../presentation/styles/layout'
 @use '../../presentation/styles/typography'
 
-// Where the code box moves beside the wordmark rather than under it.
-$masthead-side-by-side: 60rem
+// Where a returning device's two doors share a row, the code box on one line.
+$returning-doors-on-a-row: 60rem
+
+// Where a first visit's two doors stand side by side: a wide screen, and a
+// narrower one too short to stack them — a phone held sideways, a low window.
+$first-doors-side-by-side: '(width >= 60rem), (width >= 40rem) and (height < 40rem)'
+
+// A phone with its browser's bars showing, a laptop's low window: the doors
+// tighten so both still end above the fold.
+$short-screen: 46rem
+
+// Too short for the code and its press one over the other, even tightened.
+$code-on-a-row: 37.5rem
 
 // The front door's menu trigger before `use-menu-width` measures it: the word
 // alone, with no connection dot, 60 to 64px at every width. The shell's
-// fallback is a room's, and held the code box 52px short of the menu until the
-// app ran.
+// fallback is a room's, and held the wordmark's line 52px short of the menu
+// until the app ran.
 $front-door-menu-width: 4rem
 
 @layer components
@@ -34,49 +45,201 @@ $front-door-menu-width: 4rem
 
       margin-inline: var(--gutter-left) var(--gutter-right)
 
-    // The wordmark and the player's door on one row, their tops on the menu's
-    // line, so the resume link arriving under the wordmark moves neither. On a
-    // narrow screen the code comes right under the wordmark, because whoever
-    // is told four characters is most of the room.
-    .masthead
+    // The fork: the wordmark, then the host's door and the player's. A row
+    // of its own in both states, so what a first visit adds — a line under
+    // the wordmark, the doors grown into panels — is this block's alone.
+    .first-screen
       display: grid
       gap: var(--space-l)
-      grid-template-areas: 'title' 'join'
       grid-template-columns: minmax(0, 1fr)
 
-      // A fixed track rather than `auto`: the code box is a size container,
-      // and an `auto` track sized by its content collapses it to nothing.
-      @media (width >= $masthead-side-by-side)
-        align-items: start
-        column-gap: var(--space-xl)
-        grid-template-areas: 'title join'
-        grid-template-columns: minmax(0, 1fr) minmax(0, 26rem)
-        // The menu is anchored to the column's edge at every width, never to
-        // the screen's, so no margin ever clears it. `--menu-inset` read
-        // with this page's own fallback, for the served page's first paint.
-        padding-inline-end: calc(var(--layout-padding) + var(--menu-width, $front-door-menu-width))
-
-    .title-block
+    .masthead
       display: grid
+      // The wordmark cannot wrap: at twice the text size it must not widen the
+      // column its neighbours wrap in.
+      grid-template-columns: minmax(0, 1fr)
       gap: var(--space-s)
-      grid-area: title
       justify-items: start
 
     // On the menu's line, beside it: a band the menu's height above the
-    // wordmark read as an empty top on a phone. Wider, the masthead clears
-    // the menu for the code box beside it.
+    // wordmark read as an empty top on a phone. The menu is anchored to the
+    // column's edge at every width, never to the screen's, so the wordmark's
+    // line clears it. `--menu-width` read with this page's own fallback, for
+    // the served page's first paint.
     .wordmark
       @include typography.wordmark
 
-      @media (width < $masthead-side-by-side)
-        padding-inline-end: calc(var(--layout-padding) + var(--menu-width, $front-door-menu-width))
-
       font-size: clamp(var(--text-4xl), calc(var(--stage-unit) * 16), 9.25rem)
+      padding-inline-end: calc(var(--layout-padding) + var(--menu-width, $front-door-menu-width))
 
       .dot
         animation: tick-stamp var(--transition-slow, 0s) var(--ease-out) calc(var(--transition-base, 0s) * 1.4) both
         color: var(--primary)
         display: inline-block
+
+    // What a first visit is told, once: what this is, then what it costs.
+    .first-words
+      display: grid
+      gap: var(--space-xs)
+
+    .statement
+      @include typography.door-statement
+
+      font-size: clamp(var(--text-m), calc(var(--stage-unit) * 3.4), var(--text-2xl))
+      text-wrap: balance
+
+    .promise
+      @include typography.caption
+
+      color: var(--ink-muted)
+
+    // The two doors, one over the other until a row holds them both.
+    .doors
+      --door-pad: var(--space-m)
+
+      display: grid
+      gap: var(--space-s)
+      grid-template-columns: minmax(0, 1fr)
+
+    // The player's door: the code box, on the paper every lid is printed on.
+    .join-box
+      @include box-lid.box-lid
+
+      container-type: inline-size
+      display: flex
+      flex-direction: column
+      padding: var(--space-m)
+
+    // A device that has been at a table: an ordinary press and the ordinary
+    // code box, under a wordmark that no longer needs its line.
+    // `data-returning` is set by `stored-shelf-marks.ts` ahead of the first
+    // paint, so the line is never painted and then dropped.
+    :root[data-returning] &
+      .first-words
+        display: none
+
+      @media (width >= $returning-doors-on-a-row)
+        .doors
+          gap: var(--space-m)
+          grid-template-columns: auto minmax(0, 34rem)
+          justify-content: start
+
+        .join-with-code
+          align-items: center
+          flex-direction: row
+          gap: var(--space-m)
+
+          h2
+            white-space: nowrap
+
+          .react-aria-Form
+            flex: 1
+
+    // A first visit: the doors are the whole first screen. The pair fills
+    // what the wordmark leaves of it, so the fork is read before anything
+    // under it.
+    :root:not([data-returning]) &
+      .first-screen
+        gap: var(--space-m)
+        grid-template-rows: auto 1fr
+        min-height: calc(100vh - var(--layout-padding-block-start) - var(--layout-padding-block-end))
+        min-height: calc(100svh - var(--layout-padding-block-start) - var(--layout-padding-block-end))
+
+      // Each door as tall as its share of the screen, and never shorter than
+      // what it holds: a screen too short for both scrolls to the second.
+      .doors
+        --door-floor: 14.5rem
+
+        grid-auto-rows: minmax(min-content, 1fr)
+
+        > *
+          min-height: var(--door-floor)
+
+      .join-box
+        padding: var(--door-pad)
+
+      .join-with-code
+        flex: 1
+        gap: var(--space-m)
+        justify-content: space-between
+
+        h2
+          @include typography.door-name
+
+          color: inherit
+          font-size: var(--text-3xl)
+          font-size: clamp(var(--text-2xl), 17cqi, 5.5rem)
+          text-box: trim-both cap alphabetic
+          text-wrap: balance
+
+        // Four letters across the door, typed as large as they are read off
+        // the table's screen.
+        .react-aria-Input
+          @include typography.door-code
+
+          font-size: var(--text-3xl)
+          font-size: clamp(var(--text-2xl), 14cqi, 5rem)
+          min-height: 1.5em
+          // The spacing after the last letter would pull four centred
+          // letters to the left.
+          padding-inline: 0.48em 0.3em
+          text-align: center
+
+        // The press under the code, as wide as it, wherever the screen is
+        // tall enough to hold the two.
+        @media (height >= $code-on-a-row)
+          .react-aria-Form
+            grid-template-columns: minmax(0, 1fr)
+
+            > .button
+              grid-area: 3 / 1
+              margin-block-start: var(--space-s)
+
+      @media (height < $short-screen)
+        .first-screen
+          gap: var(--space-s)
+
+        .doors
+          --door-floor: 10.5rem
+          --door-pad: calc(var(--space-s) + var(--space-2xs))
+
+        .join-with-code
+          gap: var(--space-s)
+
+          .react-aria-Input
+            font-size: var(--text-2xl)
+
+          .react-aria-Form > .button
+            margin-block-start: var(--space-xs)
+
+      @media #{$first-doors-side-by-side}
+        .first-screen
+          gap: var(--space-l)
+
+        // Half the screen at most: the doors grow with it and never fill a
+        // tall one.
+        .doors
+          --door-pad: var(--space-l)
+
+          align-self: center
+          gap: var(--space-l)
+          grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr))
+          height: clamp(22.5rem, 100%, min(50vh, 34rem))
+          height: clamp(22.5rem, 100%, min(50svh, 34rem))
+
+          > *
+            min-height: 0rem
+
+        // A low screen: the pair takes what the wordmark leaves, whole.
+        @media (height < $short-screen)
+          .first-screen
+            gap: var(--space-s)
+
+          .doors
+            --door-pad: calc(var(--space-s) + var(--space-2xs))
+
+            gap: var(--space-s)
+            height: clamp(11.5rem, 100%, 22.5rem)
 
     .line-up-rows
       display: flex
@@ -91,57 +254,3 @@ $front-door-menu-width: 4rem
 
     .shelf-title
       @include typography.title
-
-    .shelf-hint
-      @include typography.caption
-      @include typography.description
-
-      color: var(--ink-muted)
-
-    .join-box
-      @include box-lid.box-lid
-
-      container-type: inline-size
-      display: flex
-      grid-area: join
-      flex-direction: column
-      gap: var(--space-s)
-      padding: var(--space-m) var(--space-m)
-
-    // The code and its button on one line, the label over the code and the
-    // note under it: the field is four characters, never a full-width input.
-    .join-with-code
-      gap: var(--space-xs)
-
-      // The field's own label already says it, one line under.
-      h2
-        @include accessibility.visually-hidden
-
-      .react-aria-Form
-        display: grid
-        gap: var(--space-xs) var(--space-s)
-        grid-template-columns: minmax(0, 1fr) auto
-
-        > .button
-          grid-column: 2
-          grid-row: 2
-
-        // A box too narrow for four characters beside the button puts the
-        // button under the code instead of squeezing the code to nothing.
-        @container (width < 17rem)
-          grid-template-columns: minmax(0, 1fr)
-
-          > .button
-            grid-column: 1
-            grid-row: 3
-
-      .text-field
-        display: contents
-
-        > *
-          grid-column: 1 / -1
-
-        > .react-aria-Input
-          grid-column: 1
-          grid-row: 2
-          min-width: 0

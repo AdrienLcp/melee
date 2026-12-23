@@ -1744,6 +1744,8 @@ const PORTUGUESE = defineDictionary({
         relative: { when: { numeric: 'auto', unit: 'week' } }
       })
     },
+    /** Under the statement, on a first visit: what it costs to try, in three answers. */
+    promise: 'Grátis · Sem conta · Nada para instalar',
     resume: 'Voltar à mesa',
     /** The press that asks again for a table the room service refused. */
     retryOpening: 'Tentar outra vez',
@@ -1752,6 +1754,8 @@ const PORTUGUESE = defineDictionary({
     /** A ticket's star, pressed when the line-up is saved, which leads the row. */
     saveLineUp: 'Guardar «{name}»',
     shelf: 'Ou os teus próprios jogos',
+    /** Under the wordmark, on a first visit only: what the product is, in one sentence. */
+    statement: 'Jogos para jogar juntos, cada um no seu ecrã.',
     tickAll: 'Marcar todos',
     /** What a family’s press is heard as. */
     tickFamily: 'Marcar tudo: {family}',
@@ -2484,7 +2488,8 @@ const PORTUGUESE = defineDictionary({
     },
     player: {
       action: 'Entrar',
-      title: 'Entrar numa mesa'
+      /** The player's door on the home page, named as the person arriving would say it. */
+      title: 'Tenho um código'
     },
     /**
      * The door beside *open a table*: the table opens with whoever pressed it
@@ -3697,7 +3702,6 @@ const PORTUGUESE = defineDictionary({
     change: 'Mudar',
     custom: 'Partida à medida',
     heading: 'Partidas já prontas',
-    hint: 'Um toque abre uma mesa já preparada, com os jogos de seguida.',
     lineUps: {
       bestOf: {
         caption: 'Quase todos os jogos: ganha quem chegar primeiro à casa 40.',

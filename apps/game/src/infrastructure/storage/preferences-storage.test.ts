@@ -18,6 +18,7 @@ import type { RecentTable } from '@melee/core/room/recent-tables'
 
 import {
   HOST_SETUP_KEY,
+  hasRunTable,
   RECENT_TABLES_KEY,
   readStoredHostPreferences,
   readStoredPanelFolded,
@@ -476,6 +477,16 @@ describe('readStoredRecentTables', () => {
 
   it('[recent-tables] keeps none before any table was played', () => {
     expect(readStoredRecentTables()).toEqual({ data: [], status: 'success' })
+  })
+
+  it('[recent-tables] says a device ran a table once one was written, forgotten by hand or not', () => {
+    expect(hasRunTable()).toBe(false)
+
+    writeStoredRecentTables([fridayTable])
+    expect(hasRunTable()).toBe(true)
+
+    writeStoredRecentTables([])
+    expect(hasRunTable()).toBe(true)
   })
 
   it('[recent-tables] reads back the tables it wrote, in their order', () => {

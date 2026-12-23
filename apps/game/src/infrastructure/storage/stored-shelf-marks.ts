@@ -1,9 +1,11 @@
 import {
+  HOST_SETUP_KEY,
+  NICKNAME_KEY,
   OWN_LINE_UPS_HEIGHT_KEY,
   RECENT_TABLES_KEY,
   SAVED_EVENINGS_KEY
 } from './preferences-storage'
-import { HOST_TOKENS_KEY } from './session-storage'
+import { HOST_TOKENS_KEY, SEATS_KEY } from './session-storage'
 
 type StoredShelf = {
   /** Set on the root element when any of `keys` holds a non-empty list. */
@@ -18,6 +20,31 @@ const STORED_SHELVES: readonly StoredShelf[] = [
   },
   { attribute: 'data-holds-table', keys: [HOST_TOKENS_KEY] }
 ]
+
+type VisitTraces = {
+  /** Set on the root element when any of `keys` is on the device. */
+  attribute: string
+  keys: readonly string[]
+}
+
+/**
+ * What a device that has been at a table carries: a seat, named or not, a name
+ * a room accepted, a table it opened, a console setting, a line-up it ran or
+ * kept. The key being there is the test, an emptied list included: each of
+ * these stores is written back when it is pruned and never removed, so a seat
+ * that aged out still says the device sat down once.
+ */
+const VISIT_TRACES: VisitTraces = {
+  attribute: 'data-returning',
+  keys: [
+    SEATS_KEY,
+    NICKNAME_KEY,
+    HOST_TOKENS_KEY,
+    HOST_SETUP_KEY,
+    RECENT_TABLES_KEY,
+    SAVED_EVENINGS_KEY
+  ]
+}
 
 type StoredHeight = {
   key: string
@@ -48,6 +75,26 @@ const markStoredShelves = (shelves: readonly StoredShelf[]): void => {
     // Storage refused or a blob unreadable: the page holds no room, as for a
     // first visit.
   }
+}
+
+const markVisitTraces = ({ attribute, keys }: VisitTraces): void => {
+  try {
+    if (keys.some((key) => localStorage.getItem(key) !== null)) {
+      document.documentElement.setAttribute(attribute, '')
+    }
+  } catch {
+    // Storage refused: the page is a first visit's.
+  }
+}
+
+/**
+ * Marks the root of a device that has been at a table, so the home page drops
+ * what it says to a first visit. The served page runs it ahead of its first
+ * paint; the home page runs it again as it mounts, for a device that sat down
+ * since the document loaded.
+ */
+export const markReturningVisit = (): void => {
+  markVisitTraces(VISIT_TRACES)
 }
 
 // A height drawn at another width says nothing about this one, where the
@@ -94,9 +141,10 @@ const holdStoredHeight = ({ key, property }: StoredHeight): void => {
  * Run inline in the head of every prerendered document, before anything is
  * painted, so the page holds room for what this device stored — its own
  * line-ups, as tall as they were last drawn at this width, a table it may
- * resume — instead of the app pushing them in a second later. Presence and a
+ * resume — instead of the app pushing them in a second later, and a device
+ * that has been at a table never paints a first visit's words. Presence and a
  * height only: the app still reads each list through its schema. Written from
  * the functions' own source, which is why they close over nothing and are
  * handed their keys.
  */
-export const STORED_SHELVES_SCRIPT = `(${markStoredShelves.toString()})(${JSON.stringify(STORED_SHELVES)});(${holdStoredHeight.toString()})(${JSON.stringify(STORED_HEIGHT)})`
+export const STORED_SHELVES_SCRIPT = `(${markStoredShelves.toString()})(${JSON.stringify(STORED_SHELVES)});(${holdStoredHeight.toString()})(${JSON.stringify(STORED_HEIGHT)});(${markVisitTraces.toString()})(${JSON.stringify(VISIT_TRACES)})`

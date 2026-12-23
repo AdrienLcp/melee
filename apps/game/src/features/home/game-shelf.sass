@@ -53,8 +53,11 @@
         min-width: var(--space-m)
         order: 1
 
-      > .row-all
+      > .row-all.toggle-button
         flex: none
+        // A small press is 40px tall, and this one is aimed at with a thumb.
+        min-height: var(--target)
+        min-width: var(--target)
         order: 2
 
     .row-title

@@ -79,16 +79,16 @@
       @include typography.caption-strong
 
       align-items: center
-      background: var(--primary)
-      border: var(--stroke-thin) solid var(--primary-edge)
-      color: var(--on-primary)
+      // Outlined in the lid's own ink: the coral is the press that opens a
+      // table, and this one opens a page.
+      border: var(--stroke-thin) solid currentColor
       display: inline-flex
       gap: var(--space-2xs)
       grid-column: 1 / -1
       justify-self: start
       padding: var(--space-2xs) var(--space-s)
 
-    // A low band above the lids on a phone: plus, name and press on one line,
+    // A low band under the lids on a phone: plus, name and press on one line,
     // the sockets left to a box with the room to show them.
     @container ready-made (width < 31.25rem)
       align-items: center

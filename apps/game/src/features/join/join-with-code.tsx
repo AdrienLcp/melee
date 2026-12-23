@@ -23,10 +23,24 @@ import { apiErrorKey } from '@/presentation/i18n/translation'
 
 import './join-with-code.sass'
 
+const NOT_OF_A_CODE = /[\s-]/g
+
+/**
+ * What the field keeps of what was typed or pasted: a code read aloud is
+ * written down with a space or a dash in its middle, which
+ * `parseRoomCodeInput` drops as well, and nothing past the length of a code.
+ */
+const heldCodeInput = (typed: string): string =>
+  typed.replace(NOT_OF_A_CODE, '').slice(0, ROOM_CODE_LENGTH)
+
 /**
  * The half of joining that is not a QR code, and shell rather than blind test:
  * a code is a room, and the room knows which game it is running. Someone told
  * four characters across the room types them here whatever is being played.
+ *
+ * Its heading is the door's name, so the field's own label is for assistive
+ * technology alone. The press waits for a first character: an empty field has
+ * nothing to look up, and a short code is still sent, to be told its length.
  */
 export const JoinWithCode: React.FC = () => {
   const navigate = usePageNavigation()
@@ -93,13 +107,13 @@ export const JoinWithCode: React.FC = () => {
         <TextField
           autoCapitalize='characters'
           autoComplete='off'
+          enterKeyHint='go'
           errorMessage={fieldErrorMessage({ error: codeError, translate })}
           isInvalid={codeError !== null}
           label={translate('join.roomCode.label')}
-          maxLength={ROOM_CODE_LENGTH + 2}
           name='roomCode'
           onChange={(next) => {
-            setCode(next)
+            setCode(heldCodeInput(next))
             setCodeError(null)
           }}
           // Derived rather than written, so it cannot drift from the length the
@@ -109,6 +123,7 @@ export const JoinWithCode: React.FC = () => {
         />
         <Button
           icon={<ArrowIcon />}
+          isDisabled={code === ''}
           isPending={isJoining}
           size='large'
           type='submit'

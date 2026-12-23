@@ -12,9 +12,9 @@
 
     // A bento: the first lid a square two wide and two tall, the second a
     // band two wide beside it, the rest one cell each under them, the trial
-    // lid a band of its own. A phone lays the rest two to a row under the
-    // first, the compose box a low band above them all, so the whole shelf
-    // is read in a glance or two rather than five screens of one lid each.
+    // lid and the compose box a band each at its foot. A phone lays the rest
+    // two to a row under the first, so the whole shelf is read in a glance or
+    // two rather than five screens of one lid each.
     .rack
       display: grid
       gap: var(--space-s)
@@ -42,9 +42,6 @@
         grid-column: 1 / -1
 
       @container ready-made (width < 31.25rem)
-        > .compose
-          order: -1
-
         // An odd lid out at the foot takes the whole row rather than half of it.
         > :nth-last-child(1 of :not(:first-child, .compose, .trial)):nth-child(odd of :not(:first-child, .compose, .trial))
           grid-column: 1 / -1

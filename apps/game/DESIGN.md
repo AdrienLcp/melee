@@ -437,10 +437,13 @@ grow, which is the one thing a 4K wall draws thinner.
 - **`body`** (400, line-height 1.45): the default on `<body>`.
 - **`caption`** (500, line-height 1.35): reasons, details, strip segments.
 - **`description`** (line-height 1.25, a quarter em above): the line or two
-  under a title, tighter than a paragraph on purpose, so the gap to the title
-  stays wider than the gap between its own lines. A paragraph standing on its
-  own keeps a paragraph's leading: a game page's pitch, set apart from its
-  headline by the lid's gap, stays at 1.4.
+  under a title — a lid's caption, a spine's tagline, a setting's reason, a
+  field's hint — tighter than a paragraph on purpose, so the gap to the title
+  stays wider than the gap between its own lines. `stylesheets.test.ts` holds
+  every `.caption`, `.tagline`, `.hint`, `.pitch`, `.description` and `.blurb`
+  class to it, so a detector flagging 1.25 as tight leading is reading a rule,
+  not a slip. A paragraph standing on its own keeps a paragraph's leading: a
+  game page's pitch, set apart from its headline by the lid's gap, stays at 1.4.
 - **`label`** (700, tracked 0.005em, sentence case): form labels, menu items.
   Never tracked capitals — at 12px they are the hardest line on any screen.
 - **`numeric`** (Bricolage 800, tabular figures): every score and count, so a
@@ -1294,13 +1297,19 @@ under every answer mode a verdict is owed in.
     the lid's foot; the opening lid fades the pill's arrow into the spinner,
     and the others sit back as tickets do. They are laid as a **bento**, so
     no one evening stands alone over the rest: from a 47.5rem row four
-    columns, the first lid — the best-of — a square two wide and two tall,
+    columns, the first lid — the first game, the one nobody has to explain
+    (`firstGameFirst`; the best-of takes its place among the others) — a
+    square two wide and two tall,
     the second — the grand mix — a band two wide beside it, the others one
     cell each under them and the trial lid a band of its own; two columns
-    from 31.25rem with the first two across both, one under that. The first
+    from 31.25rem with the first two across both, one under that. The
+    **compose box** (`ComposeLid`, _Your line-up · Compose_) closes the rack
+    as a band at every width, last in the order it is read and walked by Tab,
+    its press outlined in its own ink: the coral is the press that opens a
+    table, and this one opens a page. The first
     is **featured**: its name in `party-feature-name` at
     `clamp(--text-3xl, 9cqi, 6.5rem)` of its own width, over its caption and
-    pill, its motif grown to 62% of the lid in its corner — a star. The grand
+    pill, its motif grown to 62% of the lid in its corner — a die. The grand
     mix carries a **crowd of pawns** in the corner a motif takes, under the
     words, at most 55% of the lid — thirteen of the product's
     own pawns (`PawnShape`) in the lid's ink at the motifs' 16%, never in the
@@ -1310,8 +1319,8 @@ under every answer mode a verdict is owed in.
     the one behind without cutting its own head from its body. A few hop
     0.375 to 0.625rem when the lid is hovered. The others are each 12rem tall
     (9rem under 30rem), with a large tone-on-tone
-    **motif** (`PartyMotif`) cropped by its corner at 16% of the ink — a die
-    for a first game, a record for music, a question mark for general
+    **motif** (`PartyMotif`) cropped by its corner at 16% of the ink — a star
+    for the best-of, a record for music, a question mark for general
     knowledge, a bolt for the quick one — which tilts a little on hover.
 - **`GameShelf`** (`features/home`): the games as spines, each a toggle
   ticking it for the host's door — its spine colour, its name in the display
@@ -1323,7 +1332,8 @@ under every answer mode a verdict is owed in.
   brings the questions to — on a row of their own under _You bring the
   questions_. Each row's heading is the reveal's block-heading step in full
   ink, ruled off by a hairline to a small design-system `ToggleButton`,
-  _All_, that ticks the family whole and unticks it once it is; the tools'
+  _All_, raised to `--target` because a thumb aims at it, that ticks the
+  family whole and unticks it once it is; the tools'
   row has none. A row's spines fill `auto-fill` columns of 16rem at least:
   one on a phone, two from about 40rem; from a 64rem container the families
   stand two across, `--space-xl` apart, each with its own two columns. Rows
@@ -1374,23 +1384,70 @@ under every answer mode a verdict is owed in.
   kept for a screen reader alone, the field's label saying the same thing a
   line lower. Its type is flat (`--text-l`), since the box stops growing at
   30rem while `WWWW` would go on.
-- **The masthead** (`features/home`): the wordmark and, under it while the
-  last table this device opened is still open, _Back to table K7PX_ — an
-  underlined link a `--target` tall, the code in the title face, its line
-  held from the first paint wherever a host token is stored — by the served
-  page on the same pre-paint mark, by the app while the server is asked — and
-  kept for the page's life when every table turns out closed, the answer
-  pruning the store so the next visit holds none. Across from it from 60rem,
-  their tops on the menu's line, the player's door: the code box on its lid;
-  under it below 60rem. Tops, not bottoms: aligned at the foot, the code box
-  dropped below the menu whenever the resume link was there. From 60rem the
-  masthead shares the menu's row instead of starting under it, and the code
-  box stops a `--menu-inset` short of the column's edge: the menu is anchored
-  to the column at every width, so no margin ever clears it. Unmeasured, that
-  inset reads a 4rem trigger — the front door's word alone, 60 to 64px at
-  every width — where the shell's 7.25rem fallback is a room's and held the
-  served page's code box 52px short of the menu until the app ran. The menu scrolls away with the masthead here instead of floating
-  over the shelf.
+- **The first screen** (`features/home`, `.first-screen`): the wordmark,
+  then **two doors** — the host's, `OpenTableDoor`, and the player's, the
+  code box (`JoinWithCode`) on its lid. It has two states, told apart by
+  `data-returning` on the root, which `stored-shelf-marks.ts` sets ahead of
+  the first paint when the device carries any trace of a table — a seat, a
+  name a room accepted, a host token, a console setting, a line-up played or
+  kept — and the home sets again as it mounts, for a device that sat down
+  since the document loaded. CSS alone reads it: both states are in the
+  served page, so a returning device never paints a first visit's words.
+  - **A first visit** reads one line under the wordmark, `door-statement`
+    (the read face at 700, 1.15) at `clamp(--text-m, 3.4vmin, --text-2xl)` —
+    _Games to play together, everyone on their own screen._ — and a muted
+    `caption` under it, _Free · No account · Nothing to install_. The doors
+    are **panels** filling what the wordmark leaves of the screen
+    (`100svh` less the page's padding): one over the other, each 14.5rem at
+    least, and side by side from 60rem, half the screen tall at most
+    (`clamp(22.5rem, 100%, min(50svh, 34rem))`). The host's is the coral
+    piece grown into a panel: its name in `door-name` (`party-feature-name`)
+    at `clamp(--text-2xl, 17cqi, 5.5rem)` of its own width, a 3.5rem ink
+    square holding the arrow at its foot, and in its corner **what the
+    press gives** — a saffron code token and a QR card, the product's own
+    pieces, tilted and cut by the door's edge as a lid's motif is, straightening
+    a little under a pointer. The code is a constant of the right shape and
+    the square encodes the site's own address; both are `aria-hidden`. The
+    picture is sized from the door's width and held by the screen's height
+    (`min(72cqi, 58vh)`), or a low, wide door let it climb over the name;
+    a browser without container queries draws the panel without it. The
+    player's is the paper lid with its heading printed in the same face —
+    _I have a code_ — over a field in `door-code` (800, tracked 0.18em,
+    centred, capitals) and the press under it, as wide as it.
+  - **Short screens.** Under 46rem tall the doors tighten (padding,
+    10.5rem floor, the code at `--text-2xl`, the picture at 60cqi) so a
+    phone with its browser's bars showing still ends the second door above
+    the fold. Under 40rem tall the doors stand side by side from 40rem wide
+    — a phone held sideways — and under 37.5rem the code and its press
+    share one row. A screen too short even so scrolls to the second door:
+    a door is never shorter than what it holds.
+  - **A device that has been at a table** sees neither the line nor the
+    panels: the plain coral press and the ordinary code box, one over the
+    other, and on one row from 60rem — the heading, the field and the press
+    on a single line of a box 34rem wide at most — with the lids right
+    under them.
+  - **Where the host's door leads**: a table ready to play, never an empty
+    lobby and never the whole shelf — the ready-made _First game_ until this
+    device has run a table to its first reveal (`hasRunTable`: the
+    `melee:recent-tables` key is there, emptied by hand or not), the best-of
+    from then on.
+  - **The code box** keeps four characters, drops the space or the dash a
+    code read aloud is written with, and its press waits for a first
+    character; a short code is still sent, to be told its length. Its label
+    is visually hidden: the heading names the field. The error folds open
+    under the field, over the press.
+  - Under the wordmark while the last table this device opened is still
+    open, _Back to table K7PX_ — an underlined link a `--target` tall, the
+    code in the title face, its line held from the first paint wherever a
+    host token is stored — by the served page on the same pre-paint mark, by
+    the app while the server is asked — and kept for the page's life when
+    every table turns out closed, the answer pruning the store so the next
+    visit holds none.
+  - The wordmark's line clears the menu at every width: the menu is anchored
+    to the column, so no margin ever clears it. Unmeasured, that inset reads
+    a 4rem trigger — the front door's word alone, 60 to 64px at every width —
+    where the shell's 7.25rem fallback is a room's. The menu scrolls away
+    with the first screen here instead of floating over the shelf.
 - **The host's door** (`HostDoor`): _Open a table · 5 games_ (the count of
   ticked spines, the bare _Open a table_ when none is) as the coral piece at
   the **shelf's foot**, on a band of `--board` held to the bottom of the
@@ -1404,12 +1461,14 @@ under every answer mode a verdict is owed in.
   screen's edges. Full width on a
   phone, at least 18rem on the shelf's start edge from 60rem. It moved down
   from the masthead because a press at the top acting on ticks a screen and a
-  half lower read as its own launch beside the lids' presses. The press keeps
+  half lower read as its own launch beside the lids' presses. The door of the
+  first screen opens a line-up already set, which is what a press at the top
+  can say it opens. The press keeps
   its label while pending, the spinner in its end padding. A refusal shows
   beside the press that met it: under the door, or under the rows.
 - **The headings** — _Your line-ups_ and _Ready-made line-ups_ over the
-  rows, each with a hint saying what a press does, and _Or your own games_
-  over the shelf with none: its ticks and its door say it. While a table opens the
+  rows and _Or your own games_ over the shelf, none with a hint under it:
+  a lid says _Open_, and the shelf's ticks and its door say the rest. While a table opens the
   rows are `aria-busy`, the spines and both presets are disabled, and a
   visually hidden status says _Opening the table…_.
 

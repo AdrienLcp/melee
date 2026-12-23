@@ -8,6 +8,22 @@ one part.
 
 ### Features
 
+- `[Game]` **The home opens on two doors.** A first visit reads one line
+  under the wordmark — _Des jeux à jouer ensemble, chacun sur son écran._,
+  then _Gratuit · Sans compte · Rien à installer_ — and finds the fork as two
+  panels filling the screen: _Ouvrir une table_, coral, showing what the
+  press gives, a code and a square to scan, and _J’ai un code_, the code
+  box with its name printed across it. _Ouvrir une table_ now opens a table
+  ready to play, never an empty lobby: _Première partie_ until this device
+  has run a table to its first reveal, the best-of from then on. A device
+  that has been at a table — a seat, a name, a table opened — keeps the two
+  doors as plain presses and is shown neither the line nor the panels,
+  decided before the first paint. _Première partie_ takes the large lid of
+  the ready-made row and the best-of its place among the others; _Ta partie ·
+  Composer_ closes the row and gives up the coral; the sentence under _Des
+  parties toutes prêtes_ is gone. The door under the shelf still opens the
+  games ticked above it. On a short screen the panels tighten, stand side by
+  side from 640px wide, and put the code and its press on one row.
 - `[Server]` `[Game]` **A seat is asked no name, and the lobby says what is
   about to be played.** A screen holding no name is seated on arrival as the
   table's next guest — _Invité 3_, _Guest 3_, _Convidado 3_, each screen
@@ -470,6 +486,14 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The home's code box takes a code and nothing else.** The field
+  held six characters for a code of four: it now keeps four, drops the space
+  or the dash a code read aloud is written with, and shows them in capitals
+  as they are typed. _Rejoindre_ waits for a first character instead of
+  answering an empty field.
+- `[Game]` **The shelf's _Tout_ presses are 44px tall on a phone**, where
+  they were 40, and the ready-made row is walked by Tab in the order it is
+  read: _Ta partie_ used to be drawn first on a phone and reached second.
 - `[Game]` **A first visit's rough edges.** A room's tab read the English
   home page's title until the room drew: the shell now says _Mêlée_ alone.
   An address no table answers says so at once, with no name asked first.

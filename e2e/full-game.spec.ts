@@ -26,6 +26,12 @@ test('[e2e] a room, a scan, a buzz, a verdict and a point', async ({
   // The one journey that arrives at the front door, so the negotiation that
   // sends it to a language is covered where a room actually starts.
   await expect(bigScreen).toHaveURL('/en')
+  // A device that never ran a table is offered the line-up nobody has to
+  // explain, by the one door named so while the shelf's still counts its ticks.
+  await expect(homePage(bigScreen).openReadyTable).toHaveAttribute(
+    'href',
+    '/host/new?readyMade=firstGame'
+  )
   await homePage(bigScreen).untickAll.click()
   await homePage(bigScreen).createRoom.click()
   await expect(bigScreen).toHaveURL(/\/host\/[A-Z0-9]{4}$/)

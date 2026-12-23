@@ -17,13 +17,33 @@ const pictureOf = (lineUp: ReadyMadeLineUp): React.ReactNode =>
   lineUp.id === 'grandMix' ? <PawnCrowd /> : <PartyMotif id={lineUp.id} />
 
 /**
+ * The rack's order: the line-up nobody has to explain takes the large lid, the
+ * one a first visit reads first, and the best-of its place among the others.
+ */
+const firstGameFirst = (
+  lineUps: readonly ReadyMadeLineUp[]
+): readonly ReadyMadeLineUp[] => {
+  const [lead, ...rest] = lineUps
+  const firstGame = rest.find(({ id }) => id === 'firstGame')
+
+  return lead === undefined || firstGame === undefined
+    ? lineUps
+    : [
+        firstGame,
+        ...rest.map((lineUp) => (lineUp === firstGame ? lead : lineUp))
+      ]
+}
+
+/**
  * The line-ups the app ships, each a lid in its own colour, laid as a bento:
  * the first a large square, the second a wide band beside it, the others small
  * under them. One press opens a table that plays them in a row, already set.
+ * The empty box a host composes their own in closes the rack, at every width
+ * and in the order it is read: it is the path of someone who knows the shelf.
  */
 export const ReadyMadeRow: React.FC = () => {
   const translate = useTranslate()
-  const [featured, ...others] = useOfferedReadyMadeLineUps()
+  const [featured, ...others] = firstGameFirst(useOfferedReadyMadeLineUps())
 
   const lidOf = (lineUp: ReadyMadeLineUp, isFeatured: boolean) => (
     <PartyLid
@@ -37,24 +57,12 @@ export const ReadyMadeRow: React.FC = () => {
   )
 
   return (
-    <section
-      aria-describedby='ready-made-hint'
-      aria-labelledby='ready-made-title'
-      className='ready-made-row'
-    >
-      <div className='shelf-heading'>
-        <h2 className='shelf-title' id='ready-made-title'>
-          {translate('readyMade.heading')}
-        </h2>
-        <p className='shelf-hint' id='ready-made-hint'>
-          {translate('readyMade.hint')}
-        </p>
-      </div>
+    <section aria-labelledby='ready-made-title' className='ready-made-row'>
+      <h2 className='shelf-title' id='ready-made-title'>
+        {translate('readyMade.heading')}
+      </h2>
       <ul aria-labelledby='ready-made-title' className='rack'>
         {featured !== undefined && <li>{lidOf(featured, true)}</li>}
-        <li className='compose'>
-          <ComposeLid />
-        </li>
         {others.map((lineUp) => (
           <li
             className={lineUp.id === 'trial' ? 'trial' : undefined}
@@ -63,6 +71,9 @@ export const ReadyMadeRow: React.FC = () => {
             {lidOf(lineUp, false)}
           </li>
         ))}
+        <li className='compose'>
+          <ComposeLid />
+        </li>
       </ul>
     </section>
   )

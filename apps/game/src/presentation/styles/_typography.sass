@@ -286,6 +286,26 @@
   letter-spacing: -0.015em
   line-height: 1.02
 
+/// What the product is, in one sentence under the wordmark of a first visit:
+/// the read face, bold, so it is a sentence and not a second title.
+@mixin door-statement
+  font-weight: 700
+  line-height: 1.15
+
+/// What a door of the home's first screen does, printed across it.
+@mixin door-name
+  @include party-feature-name
+
+/// The four characters typed on the door that takes a code, spaced to be
+/// read back against the ones on the table's screen.
+@mixin door-code
+  font-family: var(--font-display)
+  font-stretch: 80%
+  font-variation-settings: 'opsz' 96
+  font-weight: 800
+  letter-spacing: 0.18em
+  line-height: 1
+
 /// The promise under a game's own wordmark.
 @mixin game-door-headline
   @include door-headline

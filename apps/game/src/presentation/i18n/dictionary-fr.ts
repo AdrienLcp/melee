@@ -1565,6 +1565,7 @@ export const FR_DICTIONARY = defineDictionary({
         relative: { when: { numeric: 'auto', unit: 'week' } }
       })
     },
+    promise: 'Gratuit · Sans compte · Rien à installer',
     resume: 'Reprendre la table',
     /** The press that asks again for a table the room service refused. */
     retryOpening: 'Réessayer',
@@ -1572,6 +1573,7 @@ export const FR_DICTIONARY = defineDictionary({
     rulesOf: 'Règles du jeu {game}',
     saveLineUp: 'Enregistrer « {name} »',
     shelf: 'Ou tes jeux à toi',
+    statement: 'Des jeux à jouer ensemble, chacun sur son écran.',
     tickAll: 'Tout cocher',
     tickFamily: 'Tout cocher : {family}',
     title: 'Mêlée',
@@ -2211,7 +2213,7 @@ export const FR_DICTIONARY = defineDictionary({
     },
     player: {
       action: 'Rejoindre',
-      title: 'Rejoindre une table'
+      title: 'J’ai un code'
     },
     rightAway: {
       action: 'Jouer tout de suite',
@@ -3317,7 +3319,6 @@ export const FR_DICTIONARY = defineDictionary({
     change: 'Changer',
     custom: 'Partie sur mesure',
     heading: 'Des parties toutes prêtes',
-    hint: 'Un appui ouvre une table qui les enchaîne, déjà réglée.',
     lineUps: {
       bestOf: {
         caption: 'Presque tous les jeux : le premier à la case 40 gagne.',

@@ -1605,6 +1605,8 @@ export const EN_DICTIONARY = defineDictionary({
         relative: { when: { numeric: 'auto', unit: 'week' } }
       })
     },
+    /** Under the statement, on a first visit: what it costs to try, in three answers. */
+    promise: 'Free · No account · Nothing to install',
     resume: 'Back to table',
     /** The press that asks again for a table the room service refused. */
     retryOpening: 'Try again',
@@ -1615,6 +1617,8 @@ export const EN_DICTIONARY = defineDictionary({
     /** A ticket's star, pressed when the line-up is saved, which leads the row. */
     saveLineUp: 'Save “{name}”',
     shelf: 'Or your own games',
+    /** Under the wordmark, on a first visit only: what the product is, in one sentence. */
+    statement: 'Games to play together, everyone on their own screen.',
     tickAll: 'Tick all',
     /** What a family’s press is heard as. */
     tickFamily: 'Tick all of {family}',
@@ -2285,7 +2289,8 @@ export const EN_DICTIONARY = defineDictionary({
     },
     player: {
       action: 'Join',
-      title: 'Join a table'
+      /** The player's door on the home page, named as the person arriving would say it. */
+      title: 'I have a code'
     },
     /**
      * The door beside *open a table*: the table opens with whoever pressed it
@@ -3444,7 +3449,6 @@ export const EN_DICTIONARY = defineDictionary({
     change: 'Change',
     custom: 'Custom line-up',
     heading: 'Ready-made line-ups',
-    hint: 'One press opens a table that plays them in a row, already set.',
     lineUps: {
       bestOf: {
         caption: 'Nearly every game: first to square 40 wins.',
