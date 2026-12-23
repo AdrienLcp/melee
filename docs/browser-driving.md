@@ -723,6 +723,15 @@ with `locator.tap()` scrolls its target into view first**, which a finger
 never does: where the scroll is what is measured, send
 `page.touchscreen.tap(x, y)`.
 
+## A socket slow in Firefox alone may be the network's IPv6
+
+A reload that waits some twenty seconds in Firefox, now and then, while
+Chromium is instant: Firefox waited out an IPv6 connection that never answered
+before it tried IPv4. The Wi-Fi this was measured on drops IPv6 for seconds at a
+time, to Google as to staging. Before reading any code, run it again with the
+preference `network.dns.disableIPv6` set to `true` in `firefoxUserPrefs`: if the
+wait is gone, it was never the app.
+
 ## A host as long as the published one
 
 `localhost:5273` is fourteen letters, `melee.adrienlcp.com` nineteen and

@@ -489,10 +489,6 @@ one part.
 
 ### Fixes
 
-- `[Server]` **A screen reloaded in Firefox is back at once.** The room never
-  answered the close a page sends as it leaves, and Firefox held its next
-  socket for twenty seconds waiting for it: a wall or a console reloaded
-  stayed on its skeleton all that time.
 - `[Game]` **Every row glides when a player comes or goes during a reveal.**
   The rows that had just changed rank jumped to their place, and a player
   leaving mid-climb jumped before fading.
@@ -1000,6 +996,8 @@ one part.
 
 ### Internal
 
+- `[Server]` **A room answers the close a page sends as it leaves.** It never
+  did, and Firefox held the socket of a page already left for twenty seconds.
 - **A change meets the three browsers before `main` does.**
   `pnpm worktree land` plays the whole CI on `land/<branch>`, puts the commit
   on `main` once green and waits for staging; landings from one machine take

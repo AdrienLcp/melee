@@ -310,7 +310,7 @@ const upgradeFrom = ({
 
 describe('the room object', () => {
   it(
-    '[close] answers the close a page sends as it leaves, which Firefox holds its next socket for',
+    '[close] answers the close a page sends as it leaves',
     async () => {
       const { code } = await runtime.openRoom(BUZZER_GAME)
       const leaving = await runtime.connect(code, hostServerMessageSchema)
