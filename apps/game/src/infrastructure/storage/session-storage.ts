@@ -68,31 +68,56 @@ const rememberedHostTokensSchema = z.array(
  * *reclaim* of the same seat instead of a stranger fighting for it — the same
  * path a player takes when they reconnect after a screen lock.
  *
- * Every claim is re-stamped on the way through, minted or not, because this runs
- * when a socket opens: that is the only moment the device can say which of the
- * seats it remembers is still worth keeping.
+ * Nothing is stored until the room answers (`keepSession`): a page left before
+ * its code is refused would otherwise keep a seat nobody granted, and the home
+ * reads a stored seat as a device that has sat at a table. Until then the id is
+ * held in memory, where a second socket finds it.
+ */
+export const sessionIdFor = (scope: SeatScope): SessionId => {
+  const remembered = claimedSeatFor({ ...scope, seats: readSeats() })
+
+  if (remembered !== null) {
+    return remembered.sessionId
+  }
+
+  const key = seatKey(scope)
+  const sessionId = mintedIds.get(key) ?? newSessionId()
+
+  mintedIds.set(key, sessionId)
+
+  return sessionId
+}
+
+/**
+ * Stores the claim the room has just answered with a view, stamped now: that is
+ * the moment the device can say which of the seats it remembers is worth
+ * keeping.
  *
  * Every access is guarded: `localStorage` throws outright in a Safari private
  * window. The degradation is losing the ability to reclaim a seat, which beats
  * a blank page.
  */
-export const ensureSessionId = (scope: SeatScope): SessionId => {
+export const keepSession = ({
+  sessionId,
+  ...scope
+}: SeatScope & { sessionId: SessionId }): void => {
   const seats = readSeats()
-  const remembered = claimedSeatFor({ ...scope, seats })
-  const sessionId = remembered?.sessionId ?? newSessionId()
 
   writeSeats(
     rememberSeat({
       ...scope,
       at: nowMs(),
-      nickname: remembered?.nickname ?? null,
+      nickname: claimedSeatFor({ ...scope, seats })?.nickname ?? null,
       seats,
       sessionId
     })
   )
-
-  return sessionId
 }
+
+/** The ids this page has said hello under, answered or not. */
+const mintedIds = new Map<string, SessionId>()
+
+const seatKey = ({ role, roomCode }: SeatScope): string => `${role}:${roomCode}`
 
 /**
  * The name this screen holds a seat under in this room, and `null` when it holds
@@ -161,7 +186,7 @@ const keepSeatNickname = (
       nickname,
       seats,
       sessionId:
-        rememberedSeatFor({ ...scope, seats })?.sessionId ?? newSessionId()
+        rememberedSeatFor({ ...scope, seats })?.sessionId ?? sessionIdFor(scope)
     })
   )
 }
@@ -224,6 +249,7 @@ export const forgetRoom = (roomCode: RoomCode): void => {
  * otherwise carry until it aged out.
  */
 export const forgetSessionId = (scope: SeatScope): void => {
+  mintedIds.delete(seatKey(scope))
   writeSeats(forgetSeat({ ...scope, seats: readSeats() }))
 }
 

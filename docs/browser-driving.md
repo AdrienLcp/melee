@@ -177,9 +177,8 @@ More that cost time to learn:
   arrival** — there is no form to fill. The console's _Take a seat_ does the
   same: it seats that screen under the stored name and draws no form at all, so
   a console that looks like it was never asked is already playing. Clear the key
-  to reach either form, and expect a session id in `melee:seats` either way:
-  the socket now opens before the join is answered, so a refused arrival leaves
-  one behind too.
+  to reach either form. `melee:seats` holds the seat only once the room has
+  answered with a view: a refused arrival leaves none behind.
 - `melee:theme` and `melee:locale` hold **plain strings**, not JSON. Writing
   `'"light"'` stores a quoted string the reader rejects, and the page comes back
   on the system theme with nothing to say it refused.

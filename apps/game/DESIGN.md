@@ -1413,11 +1413,9 @@ under every answer mode a verdict is owed in.
   first visit again; a name typed, a table opened or a line-up kept each
   outlast the evening. The mark follows storage both ways: the home reads it
   again as it mounts and takes it off a root marked before the seat was
-  given back. A seat's id is minted as its socket opens, before the table
-  answers (`ensureSessionId`, so a reconnect reclaims the seat): a page left
-  in the second or two a code takes to be refused keeps that seat, and the
-  device reads as returning. A census of what a page leaves waits for _No
-  table under this code_, never a fixed delay.
+  given back. A seat is stored once the table answers with a view
+  (`keepSession`), never as its socket opens: a page left before its code is
+  refused leaves nothing, and the device still reads as a first visit.
   - **A first visit** reads one line under the wordmark, `door-statement`
     (the read face at 700, 1.15) at `clamp(--text-m, 3.4vmin, --text-2xl)` —
     _Games to play together, everyone on their own screen._ — and a muted
@@ -1773,7 +1771,8 @@ the reader has a figure of their own (the player's _7e sur 24_, the seated
 host's round). Standings divide their own box under it
 (`_boxed-standings.sass`, shared by the reveal, the final board and the
 marking); a team's tray on a track prints the cases walked (`TeamMove`) and no
-`+N`. The wall's list past twelve seats takes two
+`+N`. The wall's list past twelve seats, and Reflex's and Inner clock's
+finishing order beside it, take two
 columns lying down, and so does the final board's on any stage standing up
 40rem wide or more. On a track with seats and no teams the standings are the
 `TrackPodium`: three steps and a heap of chips, in one column that scrolls.

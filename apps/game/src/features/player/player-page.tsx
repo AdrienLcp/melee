@@ -87,8 +87,10 @@ const PlayerScreen: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   // Said on the form once the room answered that the name is an away seat's:
   // the next hello asks for that seat, and any other name asks for a new one.
   const [takesBackAwaySeat, setTakesBackAwaySeat] = useState(false)
+  const [hasLeft, setHasLeft] = useState(false)
   const socket = usePlayerConnection({
     fadeOffTheCountdown,
+    isLeaving: hasLeft,
     nickname,
     roomCode,
     takesBackAwaySeat
@@ -101,6 +103,7 @@ const PlayerScreen: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   // frame goes first: navigating away closes the socket, and a seat given up
   // after that is a seat nobody was told about.
   const leave = useCallback(() => {
+    setHasLeft(true)
     send({ type: 'player.leave' })
     forgetSessionId({ role: 'player', roomCode })
   }, [roomCode, send])

@@ -271,9 +271,9 @@
   // floor do not fit, wherever they stand: three columns of seven do.
   @container finished (height < 24rem) and (aspect-ratio >= 1)
     .final-board:has(> .standings > .scoreboard > li:nth-child(13)) .scoreboard
-      --rows-per-column: round(up, var(--standings-rows, 8) / 3, 1)
+      --rows-per-column: var(--scoreboard-rows-in-three, 3)
 
-      columns: 3
+      grid-template-columns: repeat(3, minmax(0, 1fr))
 
   // Below the split the ruled board stands under the winner while the box has
   // the height for every row of it at the floor, and the score track takes

@@ -632,6 +632,82 @@ export const glidesWhenTheGridResizes = (
   }
 }
 
+/** Where an element is laid out inside its parent, before any transform. */
+const topWithinParent = (element: HTMLElement): number => {
+  const parent = element.parentElement
+
+  return parent === null || element.offsetParent === parent
+    ? element.offsetTop
+    : element.offsetTop - parent.offsetTop
+}
+
+/**
+ * A ref callback for a titled list centred in its column: a row more or fewer
+ * moves the title and every row at once, so the block glides as one from where
+ * it stood. A column laid out at another size moves it nowhere.
+ */
+export const glidesWhenRecentred = (
+  block: HTMLElement | null
+): (() => void) | undefined => {
+  const heading = block?.firstElementChild
+  const list = block?.lastElementChild
+
+  if (
+    block == null ||
+    list == null ||
+    !(heading instanceof HTMLElement) ||
+    block.parentElement === null
+  ) {
+    return undefined
+  }
+
+  const column = block.parentElement
+  let previous: { height: number; top: number; width: number } | null = null
+  let glide: Animation | null = null
+
+  const observer = new ResizeObserver(() => {
+    const drawn = previous
+    const now = {
+      height: column.clientHeight,
+      top: topWithinParent(block) + topWithinParent(heading),
+      width: column.clientWidth
+    }
+
+    previous = now
+
+    if (
+      drawn === null ||
+      drawn.height !== now.height ||
+      drawn.width !== now.width
+    ) {
+      return
+    }
+
+    const isGliding = glide?.playState === 'running'
+    const shift = isGliding
+      ? new DOMMatrixReadOnly(getComputedStyle(block).transform).m42
+      : 0
+    const from = drawn.top - now.top + shift
+    const timing = timingOf({ list: block, pace: 'gather' })
+
+    if (drawn.top === now.top || timing.duration === 0) {
+      return
+    }
+
+    glide?.cancel()
+    glide = block.animate(
+      [{ transform: `translateY(${from}px)` }, { transform: 'none' }],
+      timing
+    )
+  })
+
+  observer.observe(list)
+
+  return () => {
+    observer.disconnect()
+  }
+}
+
 /**
  * Rows that changed places slide from where they stood rather than land there:
  * measured after the commit that reordered them, each starts at the box it held

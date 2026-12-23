@@ -14,6 +14,7 @@ import { Scoreboard } from '@/presentation/components/scoreboard'
 import { SectionHeading } from '@/presentation/components/section-heading'
 import { TeamMove } from '@/presentation/components/team-move'
 import { TeamRoster } from '@/presentation/components/team-roster'
+import { glidesWhenRecentred } from '@/presentation/components/use-rows-travel'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useTeamName } from '@/presentation/i18n/use-team-name'
 
@@ -112,6 +113,7 @@ export const Standings: React.FC<StandingsProps> = ({
       aria-labelledby={titleId}
       className='standings'
       key={board?.kind ?? 'points'}
+      ref={glidesWhenRecentred}
     >
       <SectionHeading id={titleId}>{title}</SectionHeading>
       {teams.length > 0 ? (

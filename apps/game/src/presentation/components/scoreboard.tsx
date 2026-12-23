@@ -196,14 +196,11 @@ export const Scoreboard: React.FC<ScoreboardProps> = ({
       style={{
         // The rows drawn, one leaving included: counted without it, a list in
         // two columns had no room left for it and drew it past the screen.
+        '--scoreboard-rows': Math.ceil(rows.length / 2),
+        '--scoreboard-rows-in-three': Math.ceil(rows.length / 3),
         '--standings-rows': rows.length,
         ...style,
-        ...(isResult === true
-          ? {
-              '--scoreboard-count': rows.length,
-              '--scoreboard-rows': Math.ceil(rows.length / 2)
-            }
-          : {})
+        ...(isResult === true ? { '--scoreboard-count': rows.length } : {})
       }}
     >
       {rows.map(({ isLeaving, player, rank, seat }, at) => {

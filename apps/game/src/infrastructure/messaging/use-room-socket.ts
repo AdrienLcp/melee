@@ -7,7 +7,7 @@ import type {
   ConnectionRole
 } from '@melee/protocol/client-message'
 import { decodeMessage, encodeMessage } from '@melee/protocol/codec'
-import type { RoomCode } from '@melee/protocol/identifiers'
+import type { RoomCode, SessionId } from '@melee/protocol/identifiers'
 import type { RoomPhase } from '@melee/protocol/room'
 import { fillRoute, ROOM_SOCKET_ROUTE } from '@melee/protocol/routes'
 import {
@@ -42,9 +42,10 @@ import {
 import { reloadOntoNewBuild } from '@/infrastructure/stale-build'
 import { readStoredPawnPiece } from '@/infrastructure/storage/preferences-storage'
 import {
-  ensureSessionId,
   forgetSessionId,
-  readHostToken
+  keepSession,
+  readHostToken,
+  sessionIdFor
 } from '@/infrastructure/storage/session-storage'
 import { readWallKey } from '@/infrastructure/storage/wall-key-storage'
 import { ensureWallSessionId } from '@/infrastructure/storage/wall-session-storage'
@@ -217,6 +218,9 @@ export const useRoomSocket = ({
     }
 
     const connect = (): void => {
+      // The id this socket said hello under, until the room answers it.
+      let unanswered: SessionId | null = null
+
       const socket = new WebSocket(
         `${socketOrigin()}${fillRoute(ROOM_SOCKET_ROUTE, { code: roomCode })}`
       )
@@ -237,6 +241,12 @@ export const useRoomSocket = ({
         const asksSeat =
           role === 'player' || nickname !== null || takesGuestSeat
         const askedPiece = asksSeat ? storedPawnPiece() : null
+        const sessionId =
+          role === 'wall'
+            ? ensureWallSessionId(roomCode)
+            : sessionIdFor({ role, roomCode })
+
+        unanswered = sessionId
 
         noteFrame({ direction: 'out', type: 'hello' })
 
@@ -253,10 +263,7 @@ export const useRoomSocket = ({
             pawnHead: askedPiece?.head,
             protocolVersion: PROTOCOL_VERSION,
             role,
-            sessionId:
-              role === 'wall'
-                ? ensureWallSessionId(roomCode)
-                : ensureSessionId({ role, roomCode }),
+            sessionId,
             takesBackAwaySeat: takesBackAwaySeat || undefined,
             takesGuestSeat: takesGuestSeat || undefined,
             type: 'hello',
@@ -293,6 +300,11 @@ export const useRoomSocket = ({
         const control = decodeMessage(controlFrameSchema, event.data)
 
         if (control.status === 'failure') {
+          if (unanswered !== null && role !== 'wall') {
+            keepSession({ role, roomCode, sessionId: unanswered })
+            unanswered = null
+          }
+
           forwardFrame(event.data)
 
           return

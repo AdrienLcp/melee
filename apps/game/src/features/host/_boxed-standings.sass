@@ -59,19 +59,23 @@
 /// row dividing the box by half the table. A row no longer travels: its old
 /// place may be in the other column. Its move is stilled rather than taken
 /// off: added back as the wall turns upright, it starts over, and sent the
-/// rows back to where they stood before the round.
+/// rows back to where they stood before the round. A grid rather than
+/// `columns`: Safari draws a row gliding past the foot of a column split over
+/// the two.
 @mixin two-ranked-columns
   --row-width-cap: 2.6cqi
-  --rows-per-column: round(up, var(--standings-rows, 8) / 2, 1)
+  --rows-per-column: var(--scoreboard-rows, 4)
 
+  align-content: start
   column-gap: var(--space-l)
-  columns: 2
-  display: block
+  display: grid
+  grid-auto-flow: column
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  grid-template-rows: repeat(var(--rows-per-column), auto)
 
   li
     border-bottom: var(--hairline)
     border-top: none
-    break-inside: avoid
 
     &[data-moved]
       --moved-travel: 0%

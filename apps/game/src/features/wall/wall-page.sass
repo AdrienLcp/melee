@@ -5,13 +5,6 @@
 @use '../../presentation/styles/typography'
 @use '../host/boxed-standings'
 
-// Registered so it can be transitioned: the height the standings keep room
-// for, on its way to the one their rows take.
-@property --height-held
-  syntax: '<length>'
-  inherits: false
-  initial-value: 0px
-
 @layer components
   // Nobody scrolls the room's screen, and the gutter `html` keeps for a
   // scrollbar that never comes is a stripe down its right edge.
@@ -329,6 +322,40 @@
         justify-content: start
         max-block-size: 100%
 
+      // Past twelve seats the order stands in two columns read down, as the
+      // standings beside it do: one of twenty-four ran under the screen's edge
+      // on a 720p wall, and over the standings on one standing up. A chip
+      // divides its share of the box; at the text floor the gap and the
+      // padding give way before a row does, and on a screen shorter still the
+      // last places go, whole, rather than being drawn over what is under them.
+      .reaction-board:has(> li:nth-child(13))
+        --rows-high: round(up, var(--outcome-rows, 5) / 2, 1)
+        --row-share: calc(100cqh / var(--rows-high))
+
+        block-size: calc(var(--rows-high) * (1.8 * clamp(var(--text-xs), 2.8cqi, var(--row-cap)) + var(--space-2xs)))
+        column-fill: auto
+        column-gap: var(--space-s)
+        columns: 2
+        container-type: size
+        display: block
+        overflow: clip
+        padding-inline-end: 0.1875rem
+
+        li
+          --row-gap: clamp(0.125rem, calc(var(--row-share) - 1.9em), var(--space-2xs))
+
+          block-size: max(1.25em, calc(round(down, var(--row-share), 0.0625rem) - var(--row-gap)))
+          break-inside: avoid
+          font-size: clamp(var(--text-xs), min(2.8cqi, calc(var(--row-share) / 2.05)), var(--row-cap))
+          margin-block-end: var(--row-gap)
+          padding-block: 0
+
+        // Half a column has no room for three figures and a name: the target
+        // over the list says how far off each time fell.
+        @container (width < 48rem)
+          .gap
+            display: none
+
     // The race is drawn as large as the width it stands in — a column beside
     // the answer lying down, the whole field standing up — and a ruled row no
     // taller than its share of the screen's height, so a full table still fits.
@@ -356,21 +383,15 @@
       // left `cqh` at 0 in Chromium for a list in two columns.
       //
       // Somebody taking a seat meanwhile adds a row, and the block opens round
-      // its middle: the margin holds the height it had and lets go, so the title
-      // glides up rather than jumping. The room it takes back is not the
-      // list's to lose: eight rows held to the height of seven sent the
-      // eighth into a third column.
+      // its middle: `glidesWhenRecentred` slides it there. Eased through the
+      // list's own height, each frame laid the whole stage out again.
       .scoreboard
         --rows-high: var(--rows-per-column, var(--standings-rows, 8))
-        --height-wanted: calc(var(--rows-high) * clamp(var(--text-xs), var(--row-width-cap, 5cqi), 2.5rem) * 2.15)
-        --height-held: var(--height-wanted)
 
-        block-size: var(--height-wanted)
+        block-size: calc(var(--rows-high) * clamp(var(--text-xs), var(--row-width-cap, 5cqi), 2.5rem) * 2.15)
         container-type: size
-        margin-block-end: calc(var(--height-held) - var(--height-wanted))
-        max-block-size: calc(100% + max(0rem, var(--height-wanted) - var(--height-held)))
+        max-block-size: 100%
         overflow: visible
-        transition: --height-held var(--transition-slow, 0s) var(--ease-glide)
 
         // A row is 2.15 of its size, 0.6 of it padding: once the size is at
         // the text floor, the padding gives way before a row leaves the box.
@@ -396,21 +417,17 @@
 
         .rest
           --rest-rows: round(up, var(--rest-count, 8) / 2, 1)
-          --height-wanted: calc(var(--rest-rows) * clamp(var(--text-xs), 2.8cqi, 1.75rem) * 2.2)
-          --height-held: var(--height-wanted)
 
           align-content: safe center
-          block-size: var(--height-wanted)
+          block-size: calc(var(--rest-rows) * clamp(var(--text-xs), 2.8cqi, 1.75rem) * 2.2)
           container: rest / size
           display: grid
           grid-auto-columns: minmax(0, max-content)
           grid-auto-flow: column
           grid-template-rows: repeat(var(--rest-rows), auto)
           justify-content: center
-          margin-block-end: calc(var(--height-held) - var(--height-wanted))
-          max-block-size: calc(100% + max(0rem, var(--height-wanted) - var(--height-held)))
+          max-block-size: 100%
           row-gap: 0rem
-          transition: --height-held var(--transition-slow, 0s) var(--ease-glide)
           width: 100%
 
         // At the text floor the chip's padding gives way before a row
@@ -763,6 +780,13 @@
             > .reveal-panel:is([data-game='swatch'], [data-game='makenumber'], [data-game='thinkalike'], [data-game='fiveclues'])
               flex-grow: 3
               max-height: 52dvh
+
+            // Twelve chips a column need half the height of a phone standing up,
+            // and the standings' twelve rules fit the other half.
+            @media (height >= 40rem)
+              > .reveal-panel.bare:has(.reaction-board > li:nth-child(13))
+                flex-grow: 3
+                max-height: 52dvh
 
             // Five rungs under the summit need more than half a tablet hung
             // upright, and the standings divide whatever they are handed.

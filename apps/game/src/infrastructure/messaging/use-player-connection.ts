@@ -22,12 +22,18 @@ export type PlayerConnection = RoomSocket & {
  */
 export const usePlayerConnection = ({
   fadeOffTheCountdown,
+  isLeaving,
   nickname,
   roomCode,
   takesBackAwaySeat
 }: {
   /** Lays a still copy of the countdown as drawn over the round it counts in, whose first press a swap would hold. */
   fadeOffTheCountdown: () => void
+  /**
+   * The seat was just given up and the page is on its way home: the room's
+   * answer, a table without that seat, is not drawn under the page leaving.
+   */
+  isLeaving: boolean
   /** The name the hello asks a seat under, `null` for a guest's. */
   nickname: string | null
   roomCode: RoomCode
@@ -42,6 +48,10 @@ export const usePlayerConnection = ({
   // No `useCallback`: `useRoomSocket` holds this in an Effect Event, so its
   // identity is nothing the socket reads.
   const onFrame = (raw: string): void => {
+    if (isLeaving) {
+      return
+    }
+
     const decoded = decodeMessage(playerServerMessageSchema, raw)
 
     if (decoded.status === 'failure') {
@@ -73,6 +83,7 @@ export const usePlayerConnection = ({
 
   const socket = useRoomSocket({
     enabled: true,
+    isLeaving,
     nickname,
     onFrame,
     phase: view?.phase ?? null,

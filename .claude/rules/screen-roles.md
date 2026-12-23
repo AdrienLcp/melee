@@ -65,8 +65,9 @@ named it, and the wall read the game twice.
 A heading stands on its rows, whatever room is left: a block shorter than its
 column is centred as one piece on the wall, never its rows alone — two rows
 stood 330px under their title on a 1080p one. Somebody sitting down during the
-reveal opens that block round its middle, so its height is held and let go
-(`--height-held`), and the title glides with its rows.
+reveal opens that block round its middle, and the title glides with its rows
+(`glidesWhenRecentred`) — a translation, since easing the list's height laid
+the stage out again on every frame.
 
 ## When the wall runs out of room
 

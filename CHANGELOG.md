@@ -489,6 +489,19 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A code left before it is answered leaves a new visitor new.** A
+  seat is kept once the table answers, not as the page opens: leaving within
+  the second or two a wrong code takes no longer costs the home its opening
+  line.
+- `[Game]` **A guest leaving the table keeps their name to the end.** The
+  lobby was redrawn without them for half a second before the home arrived.
+- `[Game]` **Every time of Reflex and Inner clock fits on the room's screen.**
+  Past twelve players the finishing order stands in two columns, where the
+  last places ran under the edge of a 720p screen and over the standings on
+  one standing up.
+- `[Game]` **The room's screen no longer freezes as a player sits down during a
+  reveal**, and in Safari a row of the standings no longer splits over the two
+  columns when one leaves.
 - `[Game]` **The countdown stays whole on a small phone in Firefox.** On a
   host's screen opened as a round counts in, the hidden header could keep its
   row and push the number under the tabs.
