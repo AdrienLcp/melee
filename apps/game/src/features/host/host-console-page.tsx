@@ -900,7 +900,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
           })
 
   const header = (
-    <header>
+    <header data-phase={view?.phase}>
       <ArrivalNotice arrival={arrival} />
       {view !== null && <StageGame view={view} />}
       <RoundGame

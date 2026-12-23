@@ -1179,7 +1179,12 @@
       @media (height < 36rem)
         grid-template-rows: minmax(0, 1fr) auto
 
-        > header:not(.round-chrome)
+        // Every phase matches, and naming them is what counts: Firefox may
+        // keep the header as it was drawn when only the stage beside it
+        // changes, and an attribute landing or changing on the header itself
+        // has it read again. Left in the token's row, it pushed the countdown
+        // off a small phone.
+        > header:not(.round-chrome):is([data-phase='countdown'], [data-phase])
           +hidden-header
 
         .verdict-panel .holder

@@ -489,6 +489,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The countdown stays whole on a small phone in Firefox.** On a
+  host's screen opened as a round counts in, the hidden header could keep its
+  row and push the number under the tabs.
 - `[Game]` **A press on the home before the app has loaded goes through in
   Firefox.** Leaving the page cuts what it was still loading, which Firefox
   reports as a missing file: the page took it for an old version and reloaded
