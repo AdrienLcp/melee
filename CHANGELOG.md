@@ -498,6 +498,23 @@ one part.
   is meant: a guest who gives their seat back, or whose table closes, holds
   nothing the home could resume and is greeted as a first visit again, and a
   host who forgets every table they ran is back on _Première partie_.
+- `[Game]` **No game's name is cut inside a word on the shelf.** At twice
+  the text size on a phone _Quiz_ read _Qui / z_ and _Blind test_ took four
+  lines; at the ordinary size a 320px phone, a phone lying down and several
+  window widths already wrote _chrono-logique_ and _Hor-loge_. A spine is
+  now dealt 17.5rem at least, where the longest word holds beside the tick
+  and the rules token, and a shelf narrower than that stacks each spine: the
+  tick and the rules token on a row, the name the whole width under them.
+  Names are no longer hyphenated. On a 320px phone at twice the text size a
+  family's row ran past the screen's edge, its spines with it: the heading
+  now folds, _Tout_ under the family's name, and _Tout décocher_ takes two
+  lines where it needs them.
+- `[Game]` **The door under the shelf grows with its words.** At twice the
+  text size _Ouvrir une table · 21 jeux_ ran to four lines in a press three
+  lines tall, touching its top and leaving by the bottom. The press keeps
+  its label off its edges at any size, and on a screen too short for it — a
+  small phone at twice the text size — the band is no longer held to the
+  bottom, where it covered half the shelf.
 - `[Game]` **Four screens that ran over in Safari and Firefox.** On a 320px
   phone the fourth answer went off the screen under the longest question, and
   a silhouette's question passed the edge of its card; in Safari the final

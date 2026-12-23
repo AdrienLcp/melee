@@ -9,7 +9,12 @@ $door-at-start: 60rem
   // spines scrolling under it.
   .host-door
     container-type: scroll-state
-    inset-block-end: 0
+    // Held to the bottom of a screen 21rem tall and more. A shorter one — a
+    // small phone at twice the text size, where the press runs to five lines
+    // and the band would cover half of it — puts the inset out of reach, and
+    // the door stays at the shelf's end. A length rather than a media query,
+    // which reads the browser's own text size and misses a root set larger.
+    inset-block-end: min(0px, (100vh - 21rem) * 999)
     margin-inline: calc(var(--gutter-left) * -1) calc(var(--gutter-right) * -1)
     position: sticky
     z-index: 1
@@ -43,7 +48,12 @@ $door-at-start: 60rem
 
     // Printed on the board, no lid under it: a door is the piece itself.
     // A label that cannot fit on one line at 200 % text wraps rather than
-    // running out of the piece.
+    // running out of the piece, which grows with its lines and keeps them
+    // off its edge; spanning the band, it gives the label its sides too.
     .door-band > .link
+      padding-block: var(--space-s)
       text-wrap: balance
       white-space: normal
+
+      @media (width < $door-at-start)
+        padding-inline: var(--space-s)

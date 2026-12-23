@@ -4,6 +4,14 @@
 @use '../../presentation/styles/piece'
 @use '../../presentation/styles/typography'
 
+// The narrowest a spine is drawn with its tick, its name and its rules token
+// on one row: the longest word of any game's name, the timeline's in French,
+// still holds between them. A shelf narrower than that stacks each spine.
+$spine-drawn: 17.5rem
+
+// That word is 5.83 of the name's own em wide.
+$longest-word-ems: 5.9
+
 @layer components
   .game-shelf
     container-type: inline-size
@@ -17,8 +25,12 @@
       flex-wrap: wrap
       gap: var(--space-2xs) var(--space-l)
 
+      // Two words that pass a small phone's width at twice the text size
+      // take two lines.
       > .button
         min-height: var(--target)
+        text-align: start
+        white-space: normal
 
     .families
       display: grid
@@ -29,10 +41,13 @@
         column-gap: var(--space-xl)
         grid-template-columns: repeat(2, minmax(0, 1fr))
 
+    // One column no wider than the shelf: left to its content, the heading
+    // that could not fold set the width of every spine under it.
     .shelf-row
       align-content: start
       display: grid
       gap: var(--space-s)
+      grid-template-columns: minmax(0, 1fr)
 
     // The section's own gap already stands between them.
     .families + .shelf-row
@@ -41,9 +56,12 @@
     // The board between two rows: the row's name ruled off towards the
     // press that ticks it whole, in the reveal's block-heading step so it
     // divides rather than leads.
+    // Where the name and the press do not hold on one line, the press goes
+    // under the name, still at the row's end.
     .row-heading
       align-items: center
       display: flex
+      flex-wrap: wrap
       gap: var(--space-xs)
 
       &::after
@@ -55,6 +73,7 @@
 
       > .row-all.toggle-button
         flex: none
+        margin-inline-start: auto
         // A small press is 40px tall, and this one is aimed at with a thumb.
         min-height: var(--target)
         min-width: var(--target)
@@ -70,7 +89,7 @@
     .stack
       display: grid
       gap: var(--space-s)
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr))
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, #{$spine-drawn}), 1fr))
       list-style: none
       margin: 0
       padding: 0
@@ -145,8 +164,9 @@
         font-size: var(--text-l)
         gap: var(--space-xs)
         grid-column: 2
-        hyphens: auto
         min-width: 0
+        // No word of a name is cut while it holds on a line, which the spine's
+        // width sees to; this is for a longer name than the shelf has met.
         overflow-wrap: anywhere
         text-wrap: balance
 
@@ -217,3 +237,39 @@
         &[data-hovered] > svg
           rotate: -6deg
           translate: 0 -0.125rem
+
+    // A phone at twice the text size, where the shelf is narrower than a
+    // spine is drawn: the tick and the rules token take a row of their own
+    // and the name the whole width under them, its glyph on its first line,
+    // at a size its longest word holds on one line at.
+    @container (width < #{$spine-drawn})
+      .spine
+        grid-template-columns: minmax(0, 1fr)
+
+        &:is(.spine-slot[data-has-rules] *)
+          padding-inline-end: var(--space-s)
+
+        .tick
+          grid-row: auto
+          margin-block-end: var(--space-2xs)
+
+        .name
+          display: block
+          font-size: min(var(--text-l), calc((100cqi - 2 * var(--space-s) - 2 * var(--stroke-bold)) / #{$longest-word-ems}))
+          grid-column: 1
+          // The glyph weighs on the first line, which balancing leaves a
+          // lone article on.
+          text-wrap: wrap
+
+        .game-icon
+          display: inline-block
+          margin-inline-end: var(--space-xs)
+          vertical-align: -0.06em
+
+        .tagline
+          grid-column: 1
+
+      // Centred on the tick's row.
+      .spine-rules
+        inset-block: calc(var(--space-xs) + (1.75rem - var(--target)) / 2) auto
+        margin-block: 0

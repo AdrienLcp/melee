@@ -1338,10 +1338,19 @@ under every answer mode a verdict is owed in.
   ink, ruled off by a hairline to a small design-system `ToggleButton`,
   _All_, raised to `--target` because a thumb aims at it, that ticks the
   family whole and unticks it once it is; the tools'
-  row has none. A row's spines fill `auto-fill` columns of 16rem at least:
+  row has none. A row is never wider than the shelf: where its name and the
+  press do not hold on one line — a small phone at twice the text size — the
+  press goes under the name, still at the row's end. A row's spines fill `auto-fill` columns of 17.5rem at least:
   one on a phone, two from about 40rem; from a 64rem container the families
   stand two across, `--space-xl` apart, each with its own two columns. Rows
-  are `--space-l` apart. A flat run of seventeen spines was too long to
+  are `--space-l` apart. **No name is cut inside a word**: 17.5rem is the
+  narrowest spine whose name column holds _chronologique_ between the tick
+  and the rules token (at 16rem it was hyphenated on a 320px phone and on
+  every window that dealt columns that narrow). A shelf narrower than that —
+  a 320px phone, any phone at twice the text size — **stacks** each spine:
+  the tick and the rules token on a first row, the name the whole width
+  under them with its glyph on its first line, at a size its longest word
+  holds on one line at, the line under it. Names are never hyphenated. A flat run of seventeen spines was too long to
   scan; five families of two to eight are read at a glance. _Letters and
   numbers_ once held the sliding blocks and pipes of _Casse-tête_, which hold
   neither: a row is named for what its games ask, not for the nearest one. Nothing re-sorts
@@ -1496,7 +1505,11 @@ under every answer mode a verdict is owed in.
   screen while the shelf is on it (`position: sticky`). The band is ruled in
   `--rule` and lifted by `--shadow-sheet` only while it floats over the
   spines — a `scroll-state(stuck: bottom)` query, the rule always drawn where
-  that is unsupported — and pads its bottom by the safe area. Band and lid
+  that is unsupported — and pads its bottom by the safe area. The press
+  grows with its label, which wraps at large text and keeps `--space-s` off
+  its edges; on a screen under 21rem tall, where five lines of it would
+  cover half the shelf, the band is not held and the door waits at the
+  shelf's end. Band and lid
   rows bleed to the screen's edges at every width: the front page spans the
   screen and holds its content to `--stage-max-width` by widening its
   gutters, because a page capped there cut the band 190px short of a 2560px
