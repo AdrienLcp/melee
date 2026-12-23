@@ -685,6 +685,17 @@ letters of every title run into one another — on a bare span as on any
 screen. Its boxes are worth comparing with Chromium's, box by box; its
 letters are not Safari's.
 
+Two more things are the port's own. It has no `AudioContext`, as an iPhone in
+Lockdown Mode has none: a good check that a room runs without sound. And its
+scrollbars take 15px of a phone's width: hide `::-webkit-scrollbar` before
+measuring. To compare a layout with text in it, abort `**/fonts/**` and set
+one system font in both engines.
+
+**Open the same room in each engine, not a room each**: the question drawn
+changes the height of everything under it. The host token opens one console
+after another on one reveal, which is how a title cut in Firefox and Safari
+alone was told from a longer question.
+
 ## A keyboard, which no desktop browser has
 
 Chromium, DevTools' device mode and Playwright's emulation have no on-screen
@@ -908,22 +919,3 @@ for it (a `MutationObserver` storing `performance.now()` on `window`), then set
 before it. Where two things must move together, sample both boxes on every
 `requestAnimationFrame` instead: a filmstrip's first frame can predate the
 change by more than its caption says.
-
-## WebKit on Windows
-
-Playwright's WebKit runs here when launched by its path
-(`webkit.launch({ executablePath: '…/ms-playwright/webkit-2336/Playwright.exe' })`).
-It is Safari's engine without Apple's platform, so three things it shows are
-its own:
-
-- **Variable fonts are drawn on their default axes** while the text is spaced
-  for the axes asked: letters overlap wherever `font-stretch` or a weight is
-  set. To compare a layout, abort `**/fonts/**` and set one system font in
-  both engines.
-- **There is no `AudioContext`**, as on an iPhone in Lockdown Mode: a good
-  check that a room runs without sound, and none of the sound itself.
-- **Scrollbars take 15px**, which an iPhone's never do: hide
-  `::-webkit-scrollbar` before measuring a phone.
-
-`text-wrap: pretty` breaks lines its own way there, as in Safari: a paragraph
-one line longer than in Chromium is not a defect.
