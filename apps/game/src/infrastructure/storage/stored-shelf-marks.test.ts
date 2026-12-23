@@ -7,6 +7,7 @@ import {
   LOCALE_KEY,
   NICKNAME_KEY,
   RECENT_TABLES_KEY,
+  SAVED_EVENINGS_KEY,
   VOLUME_KEY
 } from './preferences-storage'
 import { HOST_TOKENS_KEY, SEATS_KEY } from './session-storage'
@@ -18,17 +19,25 @@ import { STORED_SHELVES_SCRIPT } from './stored-shelf-marks'
  * module around it.
  */
 const attributesMarkedOn = (
-  stored: Record<string, string> | 'refused'
+  stored: Record<string, string> | 'refused',
+  markedBefore: readonly string[] = []
 ): string[] => {
-  const attributes: string[] = []
+  const attributes = new Set(markedBefore)
 
   runInNewContext(STORED_SHELVES_SCRIPT, {
     document: {
       documentElement: {
         setAttribute: (name: string) => {
-          attributes.push(name)
+          attributes.add(name)
         },
-        style: { setProperty: () => undefined }
+        style: { setProperty: () => undefined },
+        toggleAttribute: (name: string, isSet: boolean) => {
+          if (isSet) {
+            attributes.add(name)
+          } else {
+            attributes.delete(name)
+          }
+        }
       }
     },
     localStorage: {
@@ -43,7 +52,7 @@ const attributesMarkedOn = (
     window: { innerWidth: 390 }
   })
 
-  return attributes
+  return [...attributes]
 }
 
 describe('STORED_SHELVES_SCRIPT', () => {
@@ -51,18 +60,44 @@ describe('STORED_SHELVES_SCRIPT', () => {
     expect(attributesMarkedOn({})).toEqual([])
   })
 
-  it.each([SEATS_KEY, NICKNAME_KEY, HOST_TOKENS_KEY, HOST_SETUP_KEY])(
-    '[first-visit] marks a device holding %s as returning, emptied or not, and not as one that ran a table',
+  it.each([SEATS_KEY, HOST_TOKENS_KEY, SAVED_EVENINGS_KEY])(
+    '[first-visit] marks a device holding an entry under %s as returning, and not as one that ran a table',
+    (key) => {
+      const marked = attributesMarkedOn({ [key]: '[{}]' })
+
+      expect(marked).toContain('data-returning')
+      expect(marked).not.toContain('data-ran-table')
+    }
+  )
+
+  it.each([NICKNAME_KEY, HOST_SETUP_KEY])(
+    '[first-visit] marks a device holding %s as returning, whatever it reads',
     (key) => {
       expect(attributesMarkedOn({ [key]: '[]' })).toEqual(['data-returning'])
     }
   )
 
-  it('[first-visit] marks a device that ran a table, its recent tables forgotten by hand or not', () => {
-    expect(attributesMarkedOn({ [RECENT_TABLES_KEY]: '[]' })).toEqual([
-      'data-returning',
-      'data-ran-table'
-    ])
+  it('[first-visit] marks a device holding a recent table as one that ran a table', () => {
+    expect(attributesMarkedOn({ [RECENT_TABLES_KEY]: '[{}]' })).toEqual(
+      expect.arrayContaining(['data-returning', 'data-ran-table'])
+    )
+  })
+
+  it('[first-visit] takes every list emptied for no visit: a seat given back, a stale invitation looked up', () => {
+    expect(
+      attributesMarkedOn({
+        [HOST_TOKENS_KEY]: '[]',
+        [RECENT_TABLES_KEY]: '[]',
+        [SAVED_EVENINGS_KEY]: '[]',
+        [SEATS_KEY]: '[]'
+      })
+    ).toEqual([])
+  })
+
+  it('[first-visit] unmarks a root whose device gave its seat back since it was marked', () => {
+    expect(
+      attributesMarkedOn({ [SEATS_KEY]: '[]' }, ['data-returning'])
+    ).toEqual([])
   })
 
   it('[first-visit] takes a volume or a language for no visit to a table', () => {

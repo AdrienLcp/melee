@@ -619,10 +619,8 @@ export const writeStoredRecentTables = (
 
 /**
  * Empties the recent tables and the kept evenings this device holds, once
- * none of them can be read. A key the device never held stays unwritten: its
- * presence is what marks a device that came before, and one that ran a table
- * (`stored-shelf-marks.ts`) — written on every first visit, it sent a new
- * visitor to the best-of.
+ * none of them can be read. A key the device never held stays unwritten: a
+ * first visit to the home leaves nothing in storage.
  */
 export const emptyStoredLineUps = (): void => {
   for (const key of [RECENT_TABLES_KEY, SAVED_EVENINGS_KEY]) {

@@ -489,6 +489,15 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A code nobody answers leaves a new visitor new.** A stale
+  invitation, the square of a closed table, a code typed wrong: the page
+  that looked it up left an empty list of seats behind, and the home read
+  that list being there as a device that had sat down — the line under the
+  wordmark and the pictured door were gone on the way back. A list left
+  empty is no longer a trace, whichever page wrote it. The other way round
+  is meant: a guest who gives their seat back, or whose table closes, holds
+  nothing the home could resume and is greeted as a first visit again, and a
+  host who forgets every table they ran is back on _Première partie_.
 - `[Game]` **Four screens that ran over in Safari and Firefox.** On a 320px
   phone the fourth answer went off the screen under the longest question, and
   a silhouette's question passed the edge of its card; in Safari the final

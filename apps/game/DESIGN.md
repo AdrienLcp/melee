@@ -1397,6 +1397,14 @@ under every answer mode a verdict is owed in.
   kept — and the home sets again as it mounts, for a device that sat down
   since the document loaded. CSS alone reads it: both states are in the
   served page, so a returning device never paints a first visit's words.
+  **What the device holds now is the test, never that it once held
+  something**: a list left empty is no trace, since a stale invitation
+  mints a seat and forgets it without anybody sitting down. A guest who
+  gives their seat back, or whose table closes, is therefore greeted as a
+  first visit again; a name typed, a table opened or a line-up kept each
+  outlast the evening. The mark follows storage both ways: the home reads it
+  again as it mounts and takes it off a root marked before the seat was
+  given back.
   - **A first visit** reads one line under the wordmark, `door-statement`
     (the read face at 700, 1.15) at `clamp(--text-m, 3.4vmin, --text-2xl)` —
     _Games to play together, everyone on their own screen._ — and a muted
@@ -1432,8 +1440,9 @@ under every answer mode a verdict is owed in.
     the other two before the code is cut — with the lids right under them.
   - **Where the host's door leads**: a table ready to play, never an empty
     lobby and never the whole shelf — the ready-made _First game_ until this
-    device has run a table to its first reveal (the `melee:recent-tables`
-    key is there, emptied by hand or not), the best-of from then on. Both
+    device has run a table to its first reveal (`melee:recent-tables` holds
+    one; a host who forgets them all by hand is back on the first game), the
+    best-of from then on. Both
     doors are in the page and the stylesheet shows one, on `data-ran-table`,
     set on the root ahead of the first paint beside `data-returning`: the
     served page is written before any device is known, and a host pressing

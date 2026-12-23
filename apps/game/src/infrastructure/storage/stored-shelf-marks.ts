@@ -22,35 +22,38 @@ const STORED_SHELVES: readonly StoredShelf[] = [
 ]
 
 type VisitTraces = {
-  /** Set on the root element when any of `keys` is on the device. */
+  /** Set on the root element when the device holds any of the two below. */
   attribute: string
-  keys: readonly string[]
+  /** Lists, each a trace while it holds an entry. */
+  lists: readonly string[]
+  /** Values with no empty form, each a trace while it is stored. */
+  values: readonly string[]
 }
 
 /**
  * What a device that has been at a table carries: a seat, named or not, a name
  * a room accepted, a table it opened, a console setting, a line-up it ran or
- * kept. The key being there is the test, an emptied list included: each of
- * these stores is written back when it is pruned and never removed, so a seat
- * that aged out still says the device sat down once.
+ * kept. What it holds now is the test, never that it once held something: a
+ * list is written back empty when its last entry goes, and a page that only
+ * looked a code up empties one too — a stale invitation mints a seat and
+ * forgets it — so an empty list says nothing of a visit.
+ *
+ * The other way round is meant: a guest who gives their seat back, or whose
+ * table closes, holds nothing the home could resume or fill in, and is
+ * greeted as a first visit again. A name typed, a table opened or a line-up
+ * kept each outlast the evening.
  *
  * One of them says more: the recent tables are written when a table this
- * device hosts reaches its first reveal, so that key alone says the device
- * has run a table, which is what the home's door opens the best-of on.
+ * device hosts reaches its first reveal, so holding one says the device has
+ * run a table, which is what the home's door opens the best-of on.
  */
 const VISIT_TRACES: readonly VisitTraces[] = [
   {
     attribute: 'data-returning',
-    keys: [
-      SEATS_KEY,
-      NICKNAME_KEY,
-      HOST_TOKENS_KEY,
-      HOST_SETUP_KEY,
-      RECENT_TABLES_KEY,
-      SAVED_EVENINGS_KEY
-    ]
+    lists: [SEATS_KEY, HOST_TOKENS_KEY, RECENT_TABLES_KEY, SAVED_EVENINGS_KEY],
+    values: [NICKNAME_KEY, HOST_SETUP_KEY]
   },
-  { attribute: 'data-ran-table', keys: [RECENT_TABLES_KEY] }
+  { attribute: 'data-ran-table', lists: [RECENT_TABLES_KEY], values: [] }
 ]
 
 type StoredHeight = {
@@ -86,10 +89,12 @@ const markStoredShelves = (shelves: readonly StoredShelf[]): void => {
 
 const markVisitTraces = (traces: readonly VisitTraces[]): void => {
   try {
-    for (const { attribute, keys } of traces) {
-      if (keys.some((key) => localStorage.getItem(key) !== null)) {
-        document.documentElement.setAttribute(attribute, '')
-      }
+    for (const { attribute, lists, values } of traces) {
+      document.documentElement.toggleAttribute(
+        attribute,
+        lists.some((key) => (localStorage.getItem(key) ?? '[]') !== '[]') ||
+          values.some((key) => localStorage.getItem(key) !== null)
+      )
     }
   } catch {
     // Storage refused: the page is a first visit's.
@@ -100,8 +105,8 @@ const markVisitTraces = (traces: readonly VisitTraces[]): void => {
  * Marks the root of a device that has been at a table, so the home page drops
  * what it says to a first visit, and of one that has run a table, so its door
  * opens the best-of. The served page runs it ahead of its first paint; the
- * home page runs it again as it mounts, for a device that sat down or ran a
- * table since the document loaded.
+ * home page runs it again as it mounts, for a device that sat down, ran a
+ * table or gave its seat back since the document loaded.
  */
 export const markReturningVisit = (): void => {
   markVisitTraces(VISIT_TRACES)
