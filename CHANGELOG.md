@@ -487,6 +487,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A browser with no Web Audio runs a room.** An iPhone in Lockdown
+  Mode has none, and the console showed the error screen at the first press.
+  It now plays with no cue and no soundtrack.
 - `[Game]` **The menu's exits say what they cost to whoever hears the
   screen.** _Terminer_, _Changer_ and _Fermer_ take the focus as they replace
   the press that asked for them, with their warning read out, where the focus

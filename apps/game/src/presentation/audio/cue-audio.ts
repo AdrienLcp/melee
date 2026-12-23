@@ -12,9 +12,14 @@ const runningListeners = new Set<(running: AudioContext) => void>()
 /**
  * MUST be called synchronously inside a user gesture, beside the press that
  * arms the clip. Called from anywhere else the context never starts and no cue
- * ever sounds.
+ * ever sounds. A browser with no Web Audio, as an iPhone in Lockdown Mode is,
+ * plays its rounds with no cue and no soundtrack.
  */
 export const unlockCues = (): void => {
+  if (!('AudioContext' in globalThis)) {
+    return
+  }
+
   if (context === null) {
     const created = new AudioContext()
 
