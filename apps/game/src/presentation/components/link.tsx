@@ -15,6 +15,8 @@ type LinkProps = ReactAriaLinkProps &
   ControlAppearance & {
     /** A glyph after the label, in the box a button holds its own in, traded for a spinner while the link waits on its page. */
     icon?: React.ReactNode
+    /** The rendered `<a>`, for a caller that moves the focus to it. */
+    ref?: React.Ref<HTMLAnchorElement>
   }
 
 /**

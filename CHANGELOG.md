@@ -487,6 +487,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The menu's exits say what they cost to whoever hears the
+  screen.** _Terminer_, _Changer_ and _Fermer_ take the focus as they replace
+  the press that asked for them, with their warning read out, where the focus
+  fell back to the top of the page. The warning is no longer read before the
+  exit is asked for.
 - `[Server]` **A closed table remembers it was closed from the first
   instant.** The room wrote it once its storage had finished emptying, so a
   phone coming back in that gap was told the code never held a table, and a

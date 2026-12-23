@@ -1,5 +1,6 @@
 import type React from 'react'
-import { useState } from 'react'
+import { useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -26,8 +27,9 @@ type AskedTwiceProps = {
 
 /**
  * A press that costs the table its game, so the first one asks and only the
- * second acts. The confirm lands where the press asking for it was, and the
- * warning unfolds under both.
+ * second acts. The confirm lands where the press asking for it was and takes
+ * its focus, saying what it costs to whoever hears the screen, and the warning
+ * unfolds under both.
  */
 export const AskedTwice: React.FC<AskedTwiceProps> = ({
   exit,
@@ -38,6 +40,8 @@ export const AskedTwice: React.FC<AskedTwiceProps> = ({
   onConfirm
 }) => {
   const [isConfirming, setIsConfirming] = useState(false)
+  const confirm = useRef<HTMLElement>(null)
+  const warningId = useId()
   const translate = useTranslate()
 
   // A game that ends under an open menu folds the press away, and it must come
@@ -53,7 +57,10 @@ export const AskedTwice: React.FC<AskedTwiceProps> = ({
           className='ask'
           isDisabled={!isLive || isConfirming}
           onPress={() => {
-            setIsConfirming(true)
+            flushSync(() => {
+              setIsConfirming(true)
+            })
+            confirm.current?.focus()
           }}
           variant={isQuiet ? 'underlined' : 'outlined'}
         >
@@ -61,21 +68,35 @@ export const AskedTwice: React.FC<AskedTwiceProps> = ({
         </Button>
         {href === undefined ? (
           <Button
+            aria-describedby={isQuiet ? undefined : warningId}
             className='confirm'
             isDisabled={!isLive || !isConfirming}
             onPress={onConfirm}
+            ref={(element) => {
+              confirm.current = element
+            }}
             variant={isQuiet ? 'underlined' : undefined}
           >
             {translate(`host.${exit}.confirm`)}
           </Button>
         ) : (
-          <Link className='confirm' href={href} onPress={onConfirm}>
+          <Link
+            aria-describedby={isQuiet ? undefined : warningId}
+            className='confirm'
+            href={href}
+            onPress={onConfirm}
+            ref={(element) => {
+              confirm.current = element
+            }}
+          >
             {translate(`host.${exit}.confirm`)}
           </Link>
         )}
       </div>
       {!isQuiet && (
-        <p className='warning'>{translate(`host.${exit}.warning`)}</p>
+        <p className='warning' id={warningId} inert={!isConfirming}>
+          {translate(`host.${exit}.warning`)}
+        </p>
       )}
     </div>
   )
