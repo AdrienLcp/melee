@@ -156,6 +156,35 @@ describe('a world map round through the seam', () => {
     return { host, max, roundId: playerView(zoe)?.round?.id ?? '', zoe }
   }
 
+  it('[atlas] pays the pawn of a seat that arrives mid-round', async () => {
+    const { code, host } = await harness.openRoom({
+      ...ATLAS,
+      game: { ...DEFAULT_ATLAS_SETTINGS, roundDurationMs: 20_000 }
+    })
+    const zoe = await harness.seat({ code, nickname: 'Zoe' })
+
+    host.send({ type: 'host.startRound' })
+    await waitFor(() => playerView(zoe)?.phase === 'playing', 'the map to open')
+
+    const nina = await harness.seat({ code, nickname: 'Nina' })
+    const roundId = playerView(zoe)?.round?.id ?? ''
+    const answer = { kind: 'point' as const, point: PARIS }
+
+    nina.send({ answer, roundId, type: 'player.answer' })
+    await waitFor(
+      () => playerView(zoe)?.round?.answers.length === 1,
+      'the late pawn to land'
+    )
+    zoe.send({ answer, roundId, type: 'player.answer' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const award = hostView(host)?.round?.awards.find(
+      ({ playerId }) => playerId === playerView(nina)?.youId
+    )
+
+    expect(award?.points).toBeGreaterThanOrEqual(WHOLE_MARKER)
+  })
+
   it('[atlas] names the country to every screen from the first frame', async () => {
     const { zoe } = await roundInPlay()
 

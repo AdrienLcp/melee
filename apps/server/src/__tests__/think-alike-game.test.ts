@@ -327,7 +327,7 @@ describe('a think-alike round through the seam', () => {
     ])
   })
 
-  it('[thinkalike] refuses a second answer and a latecomer’s', async () => {
+  it('[thinkalike] refuses a second answer, and takes a latecomer’s', async () => {
     const { code, roundId, zoe } = await roundInPlay()
     const late = await harness.seat({ code, nickname: 'Ana' })
 
@@ -339,10 +339,13 @@ describe('a think-alike round through the seam', () => {
     write({ answer: 'Fraise', roundId, seat: zoe })
     await waitFor(() => errorsIn(zoe).length === 1, 'the second answer refused')
     write({ answer: 'Fraise', roundId, seat: late })
-    await waitFor(() => errorsIn(late).length === 1, 'the late answer refused')
+    await waitFor(
+      () => thinkAlikeRound(playerView(late))?.yourAnswer === 'Fraise',
+      'the late answer to land'
+    )
 
     expect(errorsIn(zoe).map(({ code }) => code)).toEqual(['already_buzzed'])
-    expect(errorsIn(late).map(({ code }) => code)).toEqual(['joined_mid_round'])
+    expect(errorsIn(late)).toHaveLength(0)
     expect(thinkAlikeRound(playerView(zoe))?.yourAnswer).toBe('Cerise')
   })
 

@@ -162,6 +162,13 @@ export type GameCapabilities = {
    * and only the others fill the rounds left over.
    */
   servesItsOwnContent: boolean
+  /**
+   * Whether a seat that arrives while a round of it plays may still answer it:
+   * the question is whole on its screen, and whoever was there first has seen
+   * nothing it has not. Not a race, a count or a board worked at from the
+   * start, nor a colour or a ladder that has already been shown.
+   */
+  takesLateAnswers: boolean
 }
 
 /**
@@ -178,7 +185,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: true,
         playsAloud: true,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: true
       }
     case 'buzzer':
     case 'challenge':
@@ -188,7 +196,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: false,
         playsAloud: true,
         playsDuels: false,
-        servesItsOwnContent: false
+        servesItsOwnContent: false,
+        takesLateAnswers: false
       }
     case 'matchsticks':
       return {
@@ -197,7 +206,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: true,
         playsAloud: true,
         playsDuels: false,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     case 'blacksquare':
       return {
@@ -206,7 +216,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: false,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     case 'innerclock':
     case 'reflex':
@@ -216,7 +227,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: false,
         playsAloud: false,
         playsDuels: false,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     // A sheet paid by what nobody else wrote needs the whole room writing it,
     // so it never plays as a duel.
@@ -227,7 +239,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: false,
         playsAloud: false,
         playsDuels: false,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     case 'slate':
       return {
@@ -236,7 +249,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: false,
         playsAloud: false,
         playsDuels: false,
-        servesItsOwnContent: false
+        servesItsOwnContent: false,
+        takesLateAnswers: false
       }
     case 'timeline':
       return {
@@ -245,7 +259,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: true,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: true
       }
     case 'atlas':
       return {
@@ -254,7 +269,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: true,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: true
       }
     case 'swatch':
       return {
@@ -263,7 +279,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: false,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     // Two seats voting for one of themselves is not a round.
     case 'mostlikely':
@@ -273,7 +290,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: false,
         playsAloud: false,
         playsDuels: false,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: true
       }
     case 'estimate':
       return {
@@ -282,7 +300,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: false,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: true
       }
     case 'higherlower':
       return {
@@ -291,7 +310,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: true,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: true
       }
     // Two seats on one word is the cleanest race on the shelf.
     case 'mysteryword':
@@ -301,7 +321,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: true,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     // Two seats on one draw is the race the game is on television.
     case 'longestword':
@@ -311,7 +332,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: true,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     // The longest word's twin: two seats on one draw, as on television.
     case 'makenumber':
@@ -321,7 +343,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: true,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     // Two seats thinking alike is a coin with one side: both paid in full or
     // neither. The crowd's answer is no quicker than a lone one, so the clock
@@ -333,7 +356,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: false,
         playsAloud: false,
         playsDuels: false,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: true
       }
     // A country named on four candidates, typed or said aloud on the buzzer,
     // as the quiz asks one. The clock orders the seats who found on one clue,
@@ -346,7 +370,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: true,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     // A take is one press stamped on arrival and paid what the pot held, so
     // nobody judges it and the pot is the clock; two seats is the game at its
@@ -358,7 +383,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: false,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     // Hits are a count, not a race to one moment, so the clock settles no tie;
     // a duel is two bars climbing side by side, the game at its best.
@@ -369,7 +395,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: false,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     // Every seat solves the same boards on its own screen, checked slide by
     // slide; the clock settles two seats clearing all three, and a duel puts
@@ -381,7 +408,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: true,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     // Every seat resizes the same figure on its own screen; the clock settles
     // two seats within a few per cent of the truth, and a duel puts both
@@ -393,7 +421,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: true,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
     // Every seat turns cards on one board at once; a pair is the count, so the
     // clock pays nothing more, and a duel is two seats on the board.
@@ -404,7 +433,8 @@ export const capabilitiesOf = (game: GameKind): GameCapabilities => {
         paysTheClock: false,
         playsAloud: false,
         playsDuels: true,
-        servesItsOwnContent: true
+        servesItsOwnContent: true,
+        takesLateAnswers: false
       }
   }
 }

@@ -1,12 +1,12 @@
 import { useScreenAwake } from '@adrienlcp/browser/react'
 import type React from 'react'
-import { Suspense, use, useEffect } from 'react'
+import { Suspense, use, useEffect, useState } from 'react'
 
-import type { RoomCode } from '@melee/protocol/identifiers'
+import type { RoomCode, RoundId } from '@melee/protocol/identifiers'
 import type { PlayerRoomView } from '@melee/protocol/room'
 
 import { slateContent } from '@/helpers/round-content'
-import { watchesTheRound } from '@/helpers/watched-round'
+import { isPickingTeam, watchesTheRound } from '@/helpers/watched-round'
 import { onceIdle } from '@/infrastructure/browser'
 import { lazyModule } from '@/infrastructure/lazy-module'
 import type { PlayerConnection } from '@/infrastructure/messaging/use-player-connection'
@@ -25,7 +25,11 @@ import { useRoundDealt } from '@/presentation/use-round-dealt'
 
 import { LiftedNotice } from './lifted-notice'
 import { PauseHold } from './pause-hold'
-import { PlayerRound, showsTheHostAwayCard } from './player-round'
+import {
+  PlayerRound,
+  roundStageModule,
+  showsTheHostAwayCard
+} from './player-round'
 import { RoundClock } from './round-clock'
 import { SeatSkeleton } from './seat-skeleton'
 import { useFirstViewAfterMove } from './use-first-view-after-move'
@@ -50,6 +54,30 @@ const useWatchedRoundAhead = (isAhead: boolean): void => {
       isAhead ? onceIdle(() => void watchedRoundModule.load()) : undefined,
     [isAhead]
   )
+}
+
+/**
+ * True through a round this screen walked in on before the stage's chunk
+ * landed: the stage is then laid down as it mounts, where it would come up at
+ * once on an empty page. Asks for the chunk as the screen mounts, ahead of the
+ * first view.
+ */
+const useStageLandsLate = (view: PlayerRoomView | null): boolean => {
+  const [lateRoundId, setLateRoundId] = useState<RoundId | null>(null)
+  const [hasSeenView, setHasSeenView] = useState(false)
+
+  useEffect(() => {
+    void roundStageModule.load()
+  }, [])
+
+  if (view !== null && !hasSeenView) {
+    setHasSeenView(true)
+    setLateRoundId(
+      roundStageModule.loaded() === null ? (view.round?.id ?? null) : null
+    )
+  }
+
+  return view?.phase === 'playing' && view.round?.id === lateRoundId
 }
 
 export type SeatedScreenProps = {
@@ -79,6 +107,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
   useReportConnection({ clock, openings, status })
   usePhaseField(view?.phase ?? null)
   const isRoundDealt = useRoundDealt(view)
+  const isStageLate = useStageLandsLate(view)
   const slate = slateContent(view?.round)
   useMarkingField(
     view?.phase === 'playing' &&
@@ -146,7 +175,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
       <PawnPiecesProvider view={view}>
         <Main
           className='player-page playing framed'
-          data-round-dealt={isRoundDealt || undefined}
+          data-round-dealt={isRoundDealt || isStageLate || undefined}
         >
           {hostReturns}
           <RoundChrome
@@ -199,7 +228,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
     <PawnPiecesProvider view={view}>
       <Main
         className='player-page playing'
-        data-round-dealt={isRoundDealt || undefined}
+        data-round-dealt={isRoundDealt || isStageLate || undefined}
       >
         {hostReturns}
         {view === null ? (
@@ -262,6 +291,7 @@ const isFramed = (view: PlayerRoomView): boolean =>
   view.isHostConnected &&
   view.round !== null &&
   !view.round.joinedAfterStart &&
+  !isPickingTeam(view) &&
   ((view.phase === 'playing' &&
     (view.round.answerMode === 'choice' ||
       view.round.answerMode === 'staked' ||

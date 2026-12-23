@@ -54,6 +54,14 @@ export const withReviewFlags = <T extends object>(
   reviewFlags: round.reviewFlags ?? new Set()
 })
 
+/** A round stored before a late seat could answer, which none may. */
+export const withLateSeats = <T extends object>(
+  round: T & Partial<Pick<Round, 'lateSeatIds'>>
+): T & Pick<Round, 'lateSeatIds'> => ({
+  ...round,
+  lateSeatIds: round.lateSeatIds ?? new Set()
+})
+
 /** A round stored before its dealt ids were kept, which the ledger then counts under none. */
 export const withDealtIds = <T extends object>(
   round: T & Partial<Pick<Round, 'dealtIds'>>

@@ -23,6 +23,7 @@ import {
   withHoldRecord,
   withLocalizedFiveClues,
   withLocalizedQuiz,
+  withLateSeats,
   withReviewFlags,
   withStakes
 } from '@/domain/room/stored-round'
@@ -281,7 +282,11 @@ export class RoomObject extends DurableObject<Env> {
                   withClipFields(
                     withHoldRecord(
                       withHoldFields(
-                        withReviewFlags(withStakes(withDealtIds(stored.round)))
+                        withLateSeats(
+                          withReviewFlags(
+                            withStakes(withDealtIds(stored.round))
+                          )
+                        )
                       )
                     )
                   )

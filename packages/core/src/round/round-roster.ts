@@ -18,8 +18,8 @@ export type RoundRoster = ReadonlySet<PlayerId> | null
 
 /**
  * Whether this client arrived after the round was under way. It keeps its seat
- * and plays from the next round; what it must not do is act in this one, or be
- * waited for by it.
+ * and is never waited for by this round; whether it may still answer it is the
+ * game's to say (`takesLateAnswers`).
  */
 export const hasJoinedAfterStart = ({
   openedWithPlayerIds,

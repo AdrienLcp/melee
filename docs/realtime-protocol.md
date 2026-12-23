@@ -1340,9 +1340,14 @@ until the reveal, like `revealedAnswers`.
 "what is this one to **you**". A round stamps who it opened on when its clip
 starts — the countdown is still _get ready_, so a player who lands inside it is
 in the round — and waits for those players and nobody else before closing a
-phase. A latecomer keeps its seat and plays from the next round; everything it
+phase. A latecomer keeps its seat. In a game that `takesLateAnswers`, with five
+seconds or more on the clock, it may answer the round it walked in on: the flag
+is `false` for it, the round still closes without waiting for it, and it joins
+`openedWithPlayerIds` as the round closes if it answered (`admitLateSeat`).
+Anywhere else — a race, a board worked at from the start, a duel, a buzzer, a
+flash — the flag is `true`, it plays from the next round, and everything it
 could send in this one is refused with `joined_mid_round`, which is the backstop
-behind the screen rather than the mechanism. One stamp covers the whole round.
+behind the screen rather than the mechanism.
 
 `HostTrack` reaches the wire in exactly two places: the host view, and
 `round.content.revealedTrack` once the round is over — and the reveal carries no

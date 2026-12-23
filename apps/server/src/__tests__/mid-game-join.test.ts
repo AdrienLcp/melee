@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
-import { DEFAULT_BUZZER_SETTINGS } from '@melee/protocol/game'
+import {
+  DEFAULT_BLINDTEST_SETTINGS,
+  DEFAULT_BUZZER_SETTINGS
+} from '@melee/protocol/game'
 import {
   DEFAULT_MODE_SETTINGS,
   DEFAULT_ROOM_SETTINGS,
@@ -23,9 +26,31 @@ vi.mock('@/infrastructure/music/deezer-client', async () => {
   return deezerClientStub()
 })
 
+/** Five seconds a round, so whoever walks in on one is always too late for it. */
 const CHOICE_GAME: RoomSettings = {
   ...FAST_GAME,
   mode: DEFAULT_MODE_SETTINGS.choice
+}
+
+const LONG_BLINDTEST = {
+  ...DEFAULT_BLINDTEST_SETTINGS,
+  roundDurationMs: 20_000
+}
+
+/** Time left to answer for whoever walks in. */
+const LONG_CHOICE_GAME: RoomSettings = {
+  ...FAST_GAME,
+  game: LONG_BLINDTEST,
+  lineUp: [LONG_BLINDTEST],
+  mode: DEFAULT_MODE_SETTINGS.choice
+}
+
+const FLASH = { ...LONG_BLINDTEST, clipWindowMs: 1_000 }
+
+const FLASH_GAME: RoomSettings = {
+  ...LONG_CHOICE_GAME,
+  game: FLASH,
+  lineUp: [FLASH]
 }
 
 const BUZZER_GAME: RoomSettings = {
@@ -96,7 +121,67 @@ describe('a player who arrives mid-game', () => {
     )
   })
 
-  it('[latecomer] refuses an answer to the round it walked in on', async () => {
+  it('[latecomer] pays an answer sent in the time left, and never waits for it', async () => {
+    const { max, nina, zoe } = await roundUnderWay(LONG_CHOICE_GAME)
+    const roundId = playerView(zoe)?.round?.id ?? ''
+    const ninaId = playerView(nina)?.youId ?? ''
+    const pick = {
+      answer: { choiceIndex: 0, kind: 'choice' as const },
+      roundId,
+      type: 'player.answer' as const
+    }
+
+    expect(playerView(nina)?.round?.joinedAfterStart).toBe(false)
+
+    nina.send(pick)
+    await waitFor(
+      () => playerView(zoe)?.round?.answers.length === 1,
+      'the room to see Nina answer'
+    )
+    expect(playerView(zoe)?.phase).toBe('playing')
+
+    zoe.send(pick)
+    max.send(pick)
+    await waitFor(
+      () => playerView(zoe)?.phase === 'revealed',
+      'the round to close on the two who were in it'
+    )
+
+    expect(errorsIn(nina)).toHaveLength(0)
+    expect(playerView(nina)?.round?.openedWithPlayerIds).toContain(ninaId)
+    expect(
+      playerView(nina)?.round?.awards.map(({ playerId }) => playerId)
+    ).toContain(ninaId)
+  })
+
+  it('[latecomer] closes on the others and leaves a silent seat out of the reveal', async () => {
+    const { max, nina, zoe } = await roundUnderWay(LONG_CHOICE_GAME)
+    const roundId = playerView(zoe)?.round?.id ?? ''
+
+    for (const seat of [zoe, max]) {
+      seat.send({
+        answer: { choiceIndex: 0, kind: 'choice' },
+        roundId,
+        type: 'player.answer'
+      })
+    }
+
+    await waitFor(
+      () => playerView(nina)?.phase === 'revealed',
+      'the round to close without Nina'
+    )
+    expect(playerView(nina)?.round?.openedWithPlayerIds).not.toContain(
+      playerView(nina)?.youId
+    )
+  })
+
+  it('[latecomer] only watches a flash, whose sound is over', async () => {
+    const { nina } = await roundUnderWay(FLASH_GAME)
+
+    expect(playerView(nina)?.round?.joinedAfterStart).toBe(true)
+  })
+
+  it('[latecomer] refuses an answer with a few seconds left', async () => {
     const { nina, zoe } = await roundUnderWay(CHOICE_GAME)
 
     nina.send({

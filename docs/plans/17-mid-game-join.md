@@ -83,13 +83,23 @@ established: the answer to "what is this round to **you**".
 
 ## Decisions the session settled
 
-- **The screen shows the round.** A seat that arrives mid-round sees what the
+- **The screen shows the round.** A seat that arrives too late to play sees what the
   room's own screen draws — the question, the clock, the board, everybody's
   name — with nothing to press, under one line: _Manche en cours. Tu joues à la
   prochaine._ (`watched-round.tsx`). It first carried a card and no scoreboard,
   on the argument that the big screen in the same room already showed both; a
   table playing at a distance has no such screen. The reveal and the final
   board stay the seat's own, as for everyone.
+- **A question still open is answered.** A seat arriving on a quiz, a blind
+  test, an atlas, an estimate, a higher or lower, a timeline, a think-alike or
+  a most-likely round plays it with the time left (`takesLateAnswers`,
+  `admitLateSeat`), at the same pay. The round never waits for it, so nobody at
+  the table loses a second to it; a seat that stays silent is left out of the
+  reveal and costs its team nothing. Under five seconds it watches: a form that
+  leaves while the question is being read is worse than none. No line says so
+  on its screen, since the question and the clock do. A race, a count, a board
+  worked at from the start, a colour already hidden, a flash and a duel stay
+  watched, and the refusal below stands for them.
 - **The room around a duel watches on the same screen**, without the line: it
   is out of the round by the same stamp, and the badge says who plays. A pairs
   wave waiting its turn keeps the board of its own (`watchesTheRound`).

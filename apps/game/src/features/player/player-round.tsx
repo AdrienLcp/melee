@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Suspense, use, useEffect, useRef } from 'react'
+import { Suspense, use, useRef } from 'react'
 import { Disclosure, DisclosurePanel } from 'react-aria-components'
 
 import type { BlackSquareCell } from '@melee/protocol/black-square'
@@ -25,6 +25,7 @@ import {
   type TeamSeatMessage
 } from '@/features/player/player-teams'
 import type { PuzzleMoveFrame } from '@/features/player/puzzles-seat'
+import { RoundClock } from '@/features/player/round-clock'
 import { YourTrackStrip } from '@/features/player/your-track-strip'
 import { tableStartHoldOf } from '@/helpers/reveal-hold'
 import { innerclockContent } from '@/helpers/round-content'
@@ -121,7 +122,7 @@ export type PlayerRoundProps = {
   view: PlayerRoomView
 }
 
-const roundStageModule = lazyModule(() => import('./player-round-stage'))
+export const roundStageModule = lazyModule(() => import('./player-round-stage'))
 
 const LoadedRoundStage: React.FC<PlayerRoundProps> = (props) => {
   const { PlayerRoundStage } = use(roundStageModule.load())
@@ -139,10 +140,6 @@ const CountingInGame: React.FC<{ view: PlayerRoomView }> = ({ view }) => {
 }
 
 export const PlayerRound: React.FC<PlayerRoundProps> = (props) => {
-  useEffect(() => {
-    void roundStageModule.load()
-  }, [])
-
   return (
     <BoardKindProvider board={props.view.settings.board}>
       <PlayerRoundPhase {...props} />
@@ -183,7 +180,11 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
   if (picksATeam && view.phase !== 'lobby' && view.phase !== 'finished') {
     return (
       <section className='player-round lobby' data-picking-team>
-        {round?.joinedAfterStart === true && <MidRoundNotice />}
+        {round?.joinedAfterStart === true ? (
+          <MidRoundNotice />
+        ) : (
+          <RoundClock clock={clock} view={view} />
+        )}
         <div className='table'>
           <div className='seats'>
             <LobbyTeams onTeam={onTeam} view={view} />

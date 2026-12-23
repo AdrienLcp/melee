@@ -49,6 +49,7 @@ import {
 } from '@melee/core/reflex/flip-schedule'
 import { REFLEX_PODIUM_SIZE } from '@melee/core/reflex/place-pay'
 import { isFalseStart } from '@melee/core/reflex/reaction'
+import { capabilitiesOf } from '@melee/core/room/game-capabilities'
 import { endsTheEvening, playedPerEntry } from '@melee/core/room/next-game'
 import { rewoundToFirstRow } from '@melee/core/room/running-order'
 import {
@@ -340,6 +341,7 @@ export const openRound = ({
     isPaused: false,
     isReadyHold: false,
     isRevealLogged: false,
+    lateSeatIds: new Set(),
     leans: new Map(),
     lineUpAt: room.settings.lineUpAt,
     lockedOutPlayerIds: new Set(),
@@ -391,6 +393,70 @@ export const startRoundClock = ({
   touch(room, now)
 
   return true
+}
+
+/**
+ * Below this a seat that arrives only watches: an answer form that leaves
+ * while its question is being read is worse than none.
+ */
+const LATE_ANSWER_MIN_LEFT_MS = 5_000
+
+/**
+ * Lets a seat that arrived while the round plays answer it with the time left.
+ * Never in a duel, on a round held by a buzzer, nor on a flash, whose one
+ * second of sound is over. A seat let in stays in: its screen reloading in the
+ * last seconds does not cost it the answer it sent.
+ */
+export const admitLateSeat = ({
+  now,
+  playerId,
+  room
+}: {
+  now: number
+  playerId: PlayerId
+  room: Room
+}): void => {
+  const round = room.round
+
+  if (round === null || room.phase !== 'playing') {
+    return
+  }
+
+  const { content, duel, lateSeatIds, mode, openedWithPlayerIds } = round
+  const remaining = remainingRoundMs(room, now)
+  const isLate = hasJoinedAfterStart({ openedWithPlayerIds, playerId })
+  const isFlash = content.kind === 'blindtest' && content.clip.windowMs !== null
+
+  if (
+    isLate &&
+    duel === null &&
+    mode.kind !== 'buzzer' &&
+    mode.kind !== 'spoken' &&
+    !isFlash &&
+    capabilitiesOf(content.kind).takesLateAnswers &&
+    (remaining === null || remaining >= LATE_ANSWER_MIN_LEFT_MS)
+  ) {
+    lateSeatIds.add(playerId)
+  }
+}
+
+/**
+ * Counts a late seat that answered, or left a draft the close takes, among the
+ * round's own: paid, ranked and drawn on the reveal. One that did neither is
+ * nobody the round missed an answer from, and costs its team nothing.
+ */
+const stampLateAnswers = (room: Room, round: Round): void => {
+  const { attempts, lateSeatIds, leans, openedWithPlayerIds } = round
+  const answered = [...lateSeatIds].filter(
+    (seatId) =>
+      room.players.has(seatId) &&
+      (leans.has(seatId) ||
+        attempts.some(({ playerId }) => playerId === seatId))
+  )
+
+  if (openedWithPlayerIds !== null && answered.length > 0) {
+    round.openedWithPlayerIds = new Set([...openedWithPlayerIds, ...answered])
+  }
 }
 
 /** A duel is played by its two seats still in the room; the others watch it. */
@@ -649,8 +715,8 @@ export type AnswerRejection = Extract<
 >
 
 /**
- * Why this seat may not answer, and `null` when it may: it sat down after the
- * round opened, or the round is a duel it was not drawn for.
+ * Why this seat may not answer, and `null` when it may: it sat down too late
+ * for the round, or the round is a duel it was not drawn for.
  */
 const answerRefusal = ({
   playerId,
@@ -660,6 +726,7 @@ const answerRefusal = ({
   round: Round
 }): AnswerRejection | null => {
   if (
+    round.lateSeatIds.has(playerId) ||
     !hasJoinedAfterStart({
       openedWithPlayerIds: round.openedWithPlayerIds,
       playerId
@@ -2573,6 +2640,8 @@ export const closeRound = (room: Room, now: number): void => {
   if (round === null) {
     return
   }
+
+  stampLateAnswers(room, round)
 
   if (round.content.kind === 'reflex') {
     settleReflexRound(room, now)

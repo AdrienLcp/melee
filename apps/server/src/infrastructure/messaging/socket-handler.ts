@@ -111,6 +111,7 @@ import {
 } from '@/domain/round/puzzles-round'
 import { countRefusal } from '@/domain/round/round-refusals'
 import {
+  admitLateSeat,
   applyVerdict,
   clearLockouts,
   closeRound,
@@ -615,6 +616,7 @@ const seatHost = ({
 
   if (seat?.status === 'success') {
     placeArrivingSeat(room, seat.data)
+    admitLateSeat({ now: engine.now(), playerId: seat.data.id, room })
   }
 
   // The console's seat form offers no seat to take back: a name held by an
@@ -686,6 +688,11 @@ const seatPlayer = ({
   }
 
   placeArrivingSeat(engine.room, joined.data)
+  admitLateSeat({
+    now: engine.now(),
+    playerId: joined.data.id,
+    room: engine.room
+  })
 
   return {
     close: ws.close,
@@ -1697,16 +1704,24 @@ const pickTeam = (
     return
   }
 
-  answerTeamFrame({
-    engine,
-    outbound,
-    result: chooseTeam({
-      now: engine.now(),
-      participant,
-      room: engine.room,
-      teamId
-    })
+  const picked = chooseTeam({
+    now: engine.now(),
+    participant,
+    room: engine.room,
+    teamId
   })
+
+  // The round waited for no team: what is left of it is measured again.
+  if (picked.status === 'success') {
+    engine.room.round?.lateSeatIds.delete(participant.id)
+    admitLateSeat({
+      now: engine.now(),
+      playerId: participant.id,
+      room: engine.room
+    })
+  }
+
+  answerTeamFrame({ engine, outbound, result: picked })
 }
 
 /**

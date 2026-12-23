@@ -583,6 +583,7 @@ const toRoundView = ({
   isReadyHold: round.isReadyHold,
   joinedAfterStart:
     youId !== null &&
+    !round.lateSeatIds.has(youId) &&
     hasJoinedAfterStart({
       openedWithPlayerIds: round.openedWithPlayerIds,
       playerId: youId

@@ -129,7 +129,7 @@ describe('a most-likely round through the seam', () => {
     expect(hostView(host)?.currentContent).toEqual({ kind: 'mostlikely' })
   })
 
-  it('[mostlikely] refuses a ballot for a seat the round did not open on, a second ballot and a latecomer’s', async () => {
+  it('[mostlikely] refuses a ballot for a seat the round did not open on, a second ballot', async () => {
     const { code, max, vote, zoe } = await roundInPlay()
     const late = await harness.seat({ code, nickname: 'Lou' })
 
@@ -144,15 +144,36 @@ describe('a most-likely round through the seam', () => {
     )
     vote(zoe, zoe)
     await waitFor(() => errorsIn(zoe).length === 3, 'the second ballot refused')
-    vote(late, max)
-    await waitFor(() => errorsIn(late).length === 1, 'the late ballot refused')
 
     expect(errorsIn(zoe).map(({ code }) => code)).toEqual([
       'invalid_message',
       'invalid_message',
       'already_buzzed'
     ])
-    expect(errorsIn(late).map(({ code }) => code)).toEqual(['joined_mid_round'])
+  })
+
+  it('[mostlikely] counts a latecomer’s ballot, and puts it on nobody’s before the reveal', async () => {
+    const { ann, code, max, vote, zoe } = await roundInPlay()
+    const late = await harness.seat({ code, nickname: 'Lou' })
+
+    vote(late, max)
+    await waitFor(
+      () => mostLikelyRound(playerView(late))?.yourBallot === idOf(max),
+      'the late ballot to land'
+    )
+    expect(playerView(zoe)?.round?.openedWithPlayerIds).not.toContain(
+      idOf(late)
+    )
+
+    for (const seat of [ann, max, zoe]) {
+      vote(seat, max)
+    }
+
+    await waitFor(() => playerView(late)?.phase === 'revealed', 'the reveal')
+    expect(playerView(zoe)?.round?.openedWithPlayerIds).toContain(idOf(late))
+    expect(
+      playerView(late)?.players.find(({ id }) => id === idOf(late))?.score
+    ).toBeGreaterThan(0)
   })
 
   it('[mostlikely] sends no ballot but the reader’s own on any frame before the reveal', async () => {

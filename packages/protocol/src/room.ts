@@ -1178,9 +1178,10 @@ export const roundViewSchema = z.object({
    */
   isReadyHold: z.boolean(),
   /**
-   * Whether the reader took their seat after this round was under way. They are
-   * in from the next one, and until then the screen owes them a wait rather
-   * than an answer form: the server refuses everything they could send.
+   * Whether the reader took their seat too late for this round. They are in
+   * from the next one, and until then the screen owes them the round to watch
+   * rather than an answer form: the server refuses everything they could send.
+   * `false` for a late seat the round still takes an answer from.
    *
    * Scoped to the reader, the way `yourVerdict` is — `false` for a host holding
    * no seat, because a console is never a latecomer to its own room.

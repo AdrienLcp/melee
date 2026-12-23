@@ -867,6 +867,12 @@ export type Round = {
    * it, so an object woken after the reveal does not write a second.
    */
   isRevealLogged: boolean
+  /**
+   * The seats that arrived while the round played and may still answer it —
+   * see `admitLateSeat`. The round never waits for one, and one that answered
+   * is stamped into `openedWithPlayerIds` as the round closes.
+   */
+  lateSeatIds: Set<PlayerId>
   /** The line-up entry the round was opened from — see `RoundView['lineUpAt']`. */
   lineUpAt: number | null
   lockedOutPlayerIds: Set<PlayerId>

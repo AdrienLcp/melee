@@ -291,8 +291,10 @@ are the reasons.
   reflex race is the only one that never passes through `buzzed` at all.
   A round **stamps who it opened on** when its clip starts, and waits for those
   players and nobody else — one stamp for the whole round. The slate stamps at **collection** instead: a sheet has no clock and
-  no race, so a latecomer is owed one. A screen that arrives after keeps its seat, is refused everything it
-  could send with `joined_mid_round`, and plays from the next round
+  no race, so a latecomer is owed one. A screen that arrives after keeps its
+  seat and may answer with the time left in a game that `takesLateAnswers`,
+  never waited for; elsewhere, or under five seconds, it is refused everything
+  with `joined_mid_round`, watches, and plays from the next round
 - **Duel** — one round two seats of two teams play head to head while the
   room watches: `isDuel` on the host's _next round_, `round.duel` on the view,
   an ordinary round stamped on those two seats, drawn so every seat duels

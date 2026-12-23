@@ -8,6 +8,11 @@ one part.
 
 ### Features
 
+- `[Game]` **A seat that arrives mid-round answers the question on screen.** On
+  the quiz, the blind test, the atlas, _Le juste chiffre_, _Plus ou moins_, the
+  timeline, _Pense comme la table_ and _Most likely_, it plays with the time
+  left and is paid like anybody else. The table never waits for it. With under
+  five seconds left, or in a game everyone starts at once, it watches.
 - `[Game]` **A seat that arrives mid-round watches the round.** It read _À la
   prochaine manche_ on an empty card until the next one opened; it now sees
   what the room's own screen shows — the question, the clock, the board and

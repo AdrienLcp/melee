@@ -93,7 +93,7 @@ describe('a duel', () => {
       'the deal'
     )
 
-    return { anna, ben, carl, dora, host }
+    return { anna, ben, carl, code, dora, host }
   }
 
   const roundOpens = async (host: Peer<HostServerMessage>, index: number) => {
@@ -172,6 +172,32 @@ describe('a duel', () => {
     await roundOpens(host, 3)
 
     expect(hostView(host)?.round?.duel).toBeNull()
+  })
+
+  it('[duels] leaves a seat that arrives in the middle of one watching', async () => {
+    const { code, host } = await openTeams({
+      ...QUIZ_IN_TWO_TEAMS,
+      game: { ...DEFAULT_QUIZ_SETTINGS, roundDurationMs: 20_000 }
+    })
+
+    host.send({ type: 'host.startRound' })
+
+    const opening = await roundOpens(host, 1)
+
+    await reveal(host, opening.roundId)
+    host.send({ isDuel: true, type: 'host.nextRound' })
+
+    const duel = await roundOpens(host, 2)
+    const nina = await harness.seat({ code, nickname: 'Nina' })
+
+    expect(playerView(nina)?.round?.joinedAfterStart).toBe(true)
+
+    nina.send({
+      answer: { guess: duel.answer, kind: 'typed' },
+      roundId: duel.roundId,
+      type: 'player.answer'
+    })
+    await waitFor(() => errorsIn(nina).length > 0, 'Nina to be refused')
   })
 
   it('[duels] refuses a duel in a race, where the floor is decided between players', async () => {
