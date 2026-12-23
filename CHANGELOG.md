@@ -839,6 +839,10 @@ one part.
 
 ### Internal
 
+- `[Game]` **Staging no longer asks for the audience tracker.** The collector
+  counts the published site alone and refused each staging page, which wrote
+  the refusal in its console. `index.html` now loads the tracker on
+  `https://melee.adrienlcp.com` and nowhere else.
 - `[Server]` **Two server tests hold on a loaded machine.**
   `worker-object.test.ts` starts its runtime again when `workerd` dies as it
   boots, three times at most, and reports the last failure. The bounds of

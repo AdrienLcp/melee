@@ -126,7 +126,23 @@
         }).observe(document.documentElement, { childList: true, subtree: true })
       })()
     </script>
-    <script data-site="melee" defer src="https://analytics.adrienlcp.com/tracker.js"></script>
+    <!--
+      Audience is measured on the published site alone. The collector refuses
+      every other origin, so on staging each page wrote its refusal in the
+      console. Added once the document is parsed, as `defer` had it: it reads
+      the theme, which a script written further down the head stamps, and its
+      site's name off the element that loaded it.
+    -->
+    <script>
+      if (location.origin === 'https://melee.adrienlcp.com') {
+        document.addEventListener('DOMContentLoaded', () => {
+          const tracker = document.createElement('script')
+          tracker.setAttribute('data-site', 'melee')
+          tracker.src = 'https://analytics.adrienlcp.com/tracker.js'
+          document.head.append(tracker)
+        })
+      }
+    </script>
   </head>
   <body>
     <!--

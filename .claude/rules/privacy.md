@@ -32,8 +32,9 @@ of [`docs/personal-data.md`](../../docs/personal-data.md).
   that constant, with what it remembers and, where it ends, when: a new key is
   a new row in `LOCAL_KEYS` or `SESSION_KEYS` and a sentence in all three
   dictionaries.
-- **Audience is measured only by the cookieless tracker** loaded in
-  `index.html` (`analytics.adrienlcp.com`, source in `C:/git/analytics`). The
+- **Audience is measured only by the cookieless tracker** `index.html` loads
+  on the published origin and nowhere else, staging included
+  (`analytics.adrienlcp.com`, source in `C:/git/analytics`). The
   legal page tells visitors, and its switch writes `analytics:ignore` =
   `'true'` to `localStorage` and removes it to resume
   (`infrastructure/storage/analytics-opt-out-storage.ts`). Global Privacy

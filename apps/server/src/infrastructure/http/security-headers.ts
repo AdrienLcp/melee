@@ -4,19 +4,21 @@ import { API_ROUTES } from '@melee/protocol/routes'
 
 /**
  * The inline scripts the build writes, named by the hash of their exact text:
- * the legacy-stylesheet switch and the theme in the shell's head, then the
- * landing sequence, the install prompt catcher and the stored-shelves marks
- * on every prerendered page, and the root's language redirect. Whatever
- * changes from one build to the next rides on an attribute, so these move only
- * when a script's source does. `apps/game/scripts/inline-script-hashes.ts`
- * fails the build when they and the built pages disagree, and prints the list
- * to paste here and in `_headers`.
+ * the legacy-stylesheet switch, the audience tracker's loader and the theme in
+ * the shell's head, then the landing sequence, the install prompt catcher and
+ * the stored-shelves marks on every prerendered page, and the root's language
+ * redirect. Whatever changes from one build to the next rides on an attribute,
+ * so these move only when a script's source does.
+ * `apps/game/scripts/inline-script-hashes.ts` fails the build when they and
+ * the built pages disagree, and prints the list to paste here and in
+ * `_headers`.
  */
 const INLINE_SCRIPT_HASHES = [
   "'sha256-x2DXse43nNpKV5rTNU6sOqCRcY14wsWc5sSsKlZONt8='",
   "'sha256-2BMqqcnolbVI9sApUryZ2gE6aSErSEQUUF2gLoaS2kU='",
   "'sha256-4SmG2DuU1q8FkuEWCnUo6bQIVWFbDfM1o63uXDjjPkg='",
   "'sha256-AZg4p4UEgRmOBlseDd3JpdL9J/dxxR3dn5GZRyT5Kx8='",
+  "'sha256-YVG1Nfj+kDpeNjICZ/aCUmMn2JgLRuYxmdCBdLE+9N8='",
   "'sha256-cw+qZq+1ECErC7ynNzH2su0bsPueKmmzpc6/9B4NUqE='",
   "'sha256-ki0XA8fKF++tXfzhdzh9i5uNcmBQfpNMjjoSlAYs/Vg='"
 ] as const

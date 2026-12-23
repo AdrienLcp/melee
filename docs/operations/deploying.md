@@ -11,8 +11,8 @@ Two Workers on Cloudflare, built from the same commit by the same config
 Each has its own Durable Objects and its own D1 database: a room opened on
 staging does not exist in production, and a test evening never reaches a real
 table. Staging answers `Disallow: /` in `robots.txt` (`INDEXABLE=false`), and
-the analytics server refuses its origin, so it is neither listed nor counted. It
-alone plays the games on trial (`TRIAL_GAMES=true`, `trialGames`), which
+its pages load no audience tracker (`apps/game/index.html`), whose collector
+would refuse its origin: it is neither listed nor counted. It alone plays the games on trial (`TRIAL_GAMES=true`, `trialGames`), which
 production refuses.
 Nothing is built or deployed from this machine.
 
