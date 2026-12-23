@@ -58,6 +58,7 @@ test('[e2e] two players type over the same clip, and the reveal says what they s
   const wall = await consoleMachine.newPage()
 
   await wall.goto(`/wall/${roomCode}`)
+  await expect(host.wallConnected).toBeVisible()
   await expect(host.startGame).toBeEnabled()
   await host.startGame.click()
 
@@ -143,6 +144,7 @@ test('[e2e] two players stake differently on the same clip, and each answers in 
   const wall = await consoleMachine.newPage()
 
   await wall.goto(`/wall/${roomCode}`)
+  await expect(host.wallConnected).toBeVisible()
   await expect(host.startGame).toBeEnabled()
   await host.startGame.click()
 

@@ -151,6 +151,7 @@ test('[e2e] the first countdown lands where it stays on a wall and the console b
   // A tab beside the console, which holds the token the wall gets in with.
   const wall = await bigScreen.context().newPage()
   await wall.goto(`/wall/${roomCode}`)
+  await expect(host.wallConnected).toBeVisible()
   await expect(host.startGame).toBeEnabled()
   // The skeleton fading off is a copy of the lobby's stage, still in the page.
   await expect(

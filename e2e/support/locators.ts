@@ -120,6 +120,12 @@ export const hostConsole = (page: Page) => ({
   /** The board under the reveal — beside a wall, the players' column ranks them instead. */
   standings: page.getByRole('region', { name: 'Standings' }),
   startGame: page.getByRole('button', { name: 'Gather round' }),
+  /**
+   * The bar of the console laid out flat, once the wall is connected. Waited
+   * for before a press: the page changes shape as the wall arrives, and moved
+   * the start from under one already aimed.
+   */
+  wallConnected: page.locator('.podium-wall-on'),
   theyBuzzed: (nickname: string) =>
     page.getByRole('heading', { name: `${nickname} buzzed` }),
   /** The typed journey's pick, found the same way as `buzzerMode`. */

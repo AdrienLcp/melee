@@ -6578,6 +6578,19 @@ const OVERLAID_KEYBOARD_SCREENS = [
   )
 ]
 
+/** A page is drawn `inert` for its first instant, and WebKit focuses nothing in it. */
+const focusOnceLive = async ({
+  field,
+  page
+}: {
+  field: string
+  page: Page
+}) => {
+  await expect(page.locator(field).first()).toBeVisible()
+  await expect(page.locator('main[inert]')).toHaveCount(0)
+  await page.locator(field).first().focus()
+}
+
 for (const screen of OVERLAID_KEYBOARD_SCREENS) {
   test(`[layout] ${screen.name}: with a keyboard laid over the page, the field and its press stay in the band it shows`, async ({
     page
@@ -6596,7 +6609,7 @@ for (const screen of OVERLAID_KEYBOARD_SCREENS) {
     await page.addInitScript(mockOverlaidKeyboard)
     await page.setViewportSize(OVERLAID_KEYBOARD.page)
     await page.goto(screen.path)
-    await page.locator(screen.field).first().focus()
+    await focusOnceLive({ field: screen.field, page })
     await page.evaluate((keyboardPx) => {
       Reflect.get(window, 'raiseOverlaidKeyboard')(keyboardPx)
     }, OVERLAID_KEYBOARD.heightPx)
@@ -6635,7 +6648,7 @@ for (const screen of OVERLAID_KEYBOARD_SCREENS) {
     await page.addInitScript(mockOverlaidKeyboard)
     await page.setViewportSize(OVERLAID_KEYBOARD.page)
     await page.goto(screen.path)
-    await page.locator(screen.field).first().focus()
+    await focusOnceLive({ field: screen.field, page })
     // Measured once the pan reads true: inside the stale window the band
     // itself reads at the top, where the page wrongly is.
     await page.evaluate(async ({ heightPx, staleForMs }) => {
