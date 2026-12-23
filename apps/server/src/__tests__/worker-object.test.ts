@@ -310,6 +310,20 @@ const upgradeFrom = ({
 
 describe('the room object', () => {
   it(
+    '[close] answers the close a page sends as it leaves, which Firefox holds its next socket for',
+    async () => {
+      const { code } = await runtime.openRoom(BUZZER_GAME)
+      const leaving = await runtime.connect(code, hostServerMessageSchema)
+
+      leaving.close()
+
+      // 1006 is a client that gave up waiting for the answer.
+      expect(await closedWithin(leaving)).toBe(1005)
+    },
+    RUNTIME_BOOT_MS
+  )
+
+  it(
     '[origin] refuses a socket upgrade from a foreign page on the Worker, and opens its own page’s or one with no Origin',
     async () => {
       const { code } = await runtime.openRoom(BUZZER_GAME)

@@ -394,7 +394,14 @@ export class RoomObject extends DurableObject<Env> {
     }
   }
 
+  /**
+   * The close is answered by hand: the runtime documents answering it itself
+   * from compatibility date 2026-04-07, and a socket that may hibernate gets none.
+   * Firefox waits twenty seconds for that answer, and opens no other socket to
+   * the room meanwhile, so a reloaded screen sat on its skeleton.
+   */
   override webSocketClose(socket: WebSocket): void {
+    socket.close()
     closeSocket(this.joinedOf(socket))
     this.connections.delete(socket)
     this.meters.delete(socket)

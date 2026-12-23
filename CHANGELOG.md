@@ -489,6 +489,10 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A screen reloaded in Firefox is back at once.** The room never
+  answered the close a page sends as it leaves, and Firefox held its next
+  socket for twenty seconds waiting for it: a wall or a console reloaded
+  stayed on its skeleton all that time.
 - `[Game]` **Every row glides when a player comes or goes during a reveal.**
   The rows that had just changed rank jumped to their place, and a player
   leaving mid-climb jumped before fading.
