@@ -1,7 +1,10 @@
 import { decodeMessage } from '@melee/protocol/codec'
 import type { RoomCode } from '@melee/protocol/identifiers'
 import type { PlayerRoomView } from '@melee/protocol/room'
-import { playerServerMessageSchema } from '@melee/protocol/server-message'
+import {
+  playerServerMessageSchema,
+  type RoomChatMessage
+} from '@melee/protocol/server-message'
 
 import { playerScreenLanding } from '@/helpers/player-screen-swap'
 import { noteFrame, noteRoomView } from '@/infrastructure/diagnostics'
@@ -24,6 +27,7 @@ export const usePlayerConnection = ({
   fadeOffTheCountdown,
   isLeaving,
   nickname,
+  onChat,
   roomCode,
   takesBackAwaySeat
 }: {
@@ -36,6 +40,8 @@ export const usePlayerConnection = ({
   isLeaving: boolean
   /** The name the hello asks a seat under, `null` for a guest's. */
   nickname: string | null
+  /** A seat saying something to the table, this screen's own included. */
+  onChat: (message: RoomChatMessage) => void
   roomCode: RoomCode
   /** The player said the away seat holding `nickname` is theirs. */
   takesBackAwaySeat: boolean
@@ -61,6 +67,12 @@ export const usePlayerConnection = ({
     }
 
     noteFrame({ direction: 'in', type: decoded.message.type })
+
+    if (decoded.message.type === 'room.chat') {
+      onChat(decoded.message)
+
+      return
+    }
 
     if ('view' in decoded.message) {
       const { view } = decoded.message

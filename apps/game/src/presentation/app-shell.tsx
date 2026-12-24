@@ -9,6 +9,8 @@ import {
   usePageKey
 } from '@/infrastructure/router/navigation'
 import { OwnSoundProvider } from '@/presentation/audio/own-sound'
+import { LazyChatBubbles } from '@/presentation/chat/lazy-chat-bubbles'
+import { TableChatProvider } from '@/presentation/chat/table-chat'
 import { AppMenu } from '@/presentation/components/app-menu'
 import { LazyNoticeRegion } from '@/presentation/components/lazy-notice-region'
 import {
@@ -67,30 +69,33 @@ export const AppShell: React.FC = () => {
     <AriaRouterProvider>
       <ConnectionProvider>
         <OwnSoundProvider>
-          <RoomActionsProvider>
-            <div className='app-shell'>
-              <CrashRehearsal />
-              <SkipLink />
-              <AppMenu />
-              <span aria-hidden='true' className='navigation-progress' />
-              <ViewTransition
-                default='none'
-                enter={isOffTheMenu ? 'open-from-press' : 'page-arriving'}
-                exit={isOffTheMenu ? 'close-to-press' : 'page-leaving'}
-                key={pageKey}
-              >
-                {isOffTheMenu ? (
-                  <PageOffTheMenu>
+          <TableChatProvider>
+            <RoomActionsProvider>
+              <div className='app-shell'>
+                <CrashRehearsal />
+                <SkipLink />
+                <AppMenu />
+                <span aria-hidden='true' className='navigation-progress' />
+                <ViewTransition
+                  default='none'
+                  enter={isOffTheMenu ? 'open-from-press' : 'page-arriving'}
+                  exit={isOffTheMenu ? 'close-to-press' : 'page-leaving'}
+                  key={pageKey}
+                >
+                  {isOffTheMenu ? (
+                    <PageOffTheMenu>
+                      <Outlet />
+                    </PageOffTheMenu>
+                  ) : (
                     <Outlet />
-                  </PageOffTheMenu>
-                ) : (
-                  <Outlet />
-                )}
-              </ViewTransition>
-              <ReconnectingNotice />
-              <LazyNoticeRegion />
-            </div>
-          </RoomActionsProvider>
+                  )}
+                </ViewTransition>
+                <ReconnectingNotice />
+                <LazyChatBubbles />
+                <LazyNoticeRegion />
+              </div>
+            </RoomActionsProvider>
+          </TableChatProvider>
         </OwnSoundProvider>
       </ConnectionProvider>
     </AriaRouterProvider>

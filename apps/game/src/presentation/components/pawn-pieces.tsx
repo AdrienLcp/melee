@@ -1,13 +1,16 @@
 import type React from 'react'
 import { createContext, useContext } from 'react'
 
+import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PublicPlayer } from '@melee/protocol/room'
 import type { PawnPiece, Team } from '@melee/protocol/team'
 
 import { pawnPieceOf } from '@melee/core/board/pawn-piece'
 
-/** Seat index to the piece it stands as. */
-const PawnPiecesContext = createContext<ReadonlyMap<number, PawnPiece>>(
+type SeatedPiece = { id: PlayerId; piece: PawnPiece }
+
+/** Seat index to who holds it and the piece it stands as. */
+const PawnPiecesContext = createContext<ReadonlyMap<number, SeatedPiece>>(
   new Map()
 )
 
@@ -36,7 +39,13 @@ export const PawnPiecesProvider: React.FC<PawnPiecesProviderProps> = ({
   const pieces = new Map(
     (view?.players ?? []).map(
       (player, seat) =>
-        [seat, pawnPieceOf({ player, teams: view?.teams ?? [] })] as const
+        [
+          seat,
+          {
+            id: player.id,
+            piece: pawnPieceOf({ player, teams: view?.teams ?? [] })
+          }
+        ] as const
     )
   )
 
@@ -49,11 +58,15 @@ export const PawnPiecesProvider: React.FC<PawnPiecesProviderProps> = ({
 
 /** The piece the seat at this place in the roster stands as. */
 export const useSeatPawnPiece = (seat: number): PawnPiece =>
-  useContext(PawnPiecesContext).get(seat) ?? UNKNOWN_SEAT_PIECE
+  useContext(PawnPiecesContext).get(seat)?.piece ?? UNKNOWN_SEAT_PIECE
+
+/** Who holds the seat at this place in the roster, `null` where nobody does. */
+export const useSeatId = (seat: number): PlayerId | null =>
+  useContext(PawnPiecesContext).get(seat)?.id ?? null
 
 /** Every seat's piece at once, for a drawing that tints several seats together. */
 export const useSeatPawnPieces = (): ((seat: number) => PawnPiece) => {
   const pieces = useContext(PawnPiecesContext)
 
-  return (seat) => pieces.get(seat) ?? UNKNOWN_SEAT_PIECE
+  return (seat) => pieces.get(seat)?.piece ?? UNKNOWN_SEAT_PIECE
 }

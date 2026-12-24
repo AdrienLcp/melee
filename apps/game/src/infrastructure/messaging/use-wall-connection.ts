@@ -2,6 +2,7 @@ import { decodeMessage } from '@melee/protocol/codec'
 import type { RoomCode } from '@melee/protocol/identifiers'
 import type { WallRoomView } from '@melee/protocol/room'
 import {
+  type RoomChatMessage,
   type WallServerMessage,
   wallServerMessageSchema
 } from '@melee/protocol/server-message'
@@ -30,12 +31,15 @@ export type WallSoundTest = Extract<
  */
 export const useWallConnection = ({
   fadeOffTheSkeleton,
+  onChat,
   onIdentify,
   onSoundTest,
   roomCode
 }: {
   /** Lays a still copy of the skeleton over the stage the first snapshot brings. */
   fadeOffTheSkeleton: () => void
+  /** A seat saying something to the table, this screen's own included. */
+  onChat: (message: RoomChatMessage) => void
   /** The console asking which screen this is, as the frame lands. */
   onIdentify: () => void
   /** Called as the frame lands, which is no press: see `armSoundCheck`. */
@@ -69,6 +73,12 @@ export const useWallConnection = ({
 
     if (decoded.message.type === 'wall.identify') {
       onIdentify()
+
+      return
+    }
+
+    if (decoded.message.type === 'room.chat') {
+      onChat(decoded.message)
 
       return
     }

@@ -23,6 +23,7 @@ import {
   writeStoredNickname
 } from '@/infrastructure/storage/preferences-storage'
 import { forgetSessionId } from '@/infrastructure/storage/session-storage'
+import { useChatVoice, useOfferChat } from '@/presentation/chat/table-chat'
 import { Button } from '@/presentation/components/button'
 import { JoinCard } from '@/presentation/components/join-card'
 import { Main } from '@/presentation/components/main'
@@ -88,14 +89,17 @@ const PlayerScreen: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   // the next hello asks for that seat, and any other name asks for a new one.
   const [takesBackAwaySeat, setTakesBackAwaySeat] = useState(false)
   const [hasLeft, setHasLeft] = useState(false)
+  const { say } = useChatVoice()
   const socket = usePlayerConnection({
     fadeOffTheCountdown,
     isLeaving: hasLeft,
     nickname,
+    onChat: say,
     roomCode,
     takesBackAwaySeat
   })
   const view = useGuestsNamed(socket.view)
+  useOfferChat({ connection: socket, view, youId: view?.youId ?? null })
   const connection = { ...socket, view }
   const { clearError, send } = connection
 

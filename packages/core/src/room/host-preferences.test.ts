@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test'
 
 import { DEFAULT_TRACK_SETTINGS } from '@melee/protocol/board'
+import { DEFAULT_CHAT_SETTINGS } from '@melee/protocol/chat'
 import {
   DEFAULT_BLINDTEST_SETTINGS,
   DEFAULT_BUZZER_SETTINGS
@@ -50,6 +51,7 @@ describe('rememberSettings', () => {
 
     expect(remembered.room).toEqual({
       board: { kind: 'points' },
+      chat: DEFAULT_CHAT_SETTINGS,
       countdownMs: 10_000,
       drawsEveryRound: false,
       endsAtFinish: true,
@@ -246,6 +248,7 @@ describe('rememberedSetupFor', () => {
       },
       room: {
         board: { kind: 'points' },
+        chat: DEFAULT_CHAT_SETTINGS,
         countdownMs: 3_000,
         drawsEveryRound: false,
         endsAtFinish: true,

@@ -137,7 +137,7 @@ export const TeamRoster: React.FC<TeamRosterProps> = ({
               {showsRank && rank !== null && (
                 <span className='rank'>{rank}</span>
               )}
-              <Pawn colour={team.colour} />
+              <Pawn colour={team.colour} seatIds={team.seatIds} />
               <h3 className='team-name'>
                 {teamName(team)}
                 {isYours && (

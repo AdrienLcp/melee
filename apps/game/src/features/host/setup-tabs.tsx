@@ -38,6 +38,7 @@ import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { AutoAdvanceChoice } from './auto-advance-choice'
 import { BoardSetup } from './board-setup'
+import { ChatSetup } from './chat-setup'
 import { EveningAddPage, usePlanGame } from './evening-add-page'
 import { EveningDrawPage } from './evening-draw-page'
 import { EveningEndChoice } from './evening-end-choice'
@@ -602,7 +603,7 @@ export const TableTab: React.FC<SetupTabsProps> = ({
 /**
  * What the room hears, first because it is what a host comes back for in the
  * middle of a game, then the room from above: which screen does what, the
- * seat and this screen.
+ * seat and this screen, then what the seats may say to each other.
  */
 export const RoomTab: React.FC<SetupTabsProps> = ({
   isLive,
@@ -610,6 +611,7 @@ export const RoomTab: React.FC<SetupTabsProps> = ({
   onDismissWall,
   onIdentifyWalls,
   onLeaveSeat,
+  onSettingsChange,
   onTakeSeat,
   view
 }) => (
@@ -623,6 +625,13 @@ export const RoomTab: React.FC<SetupTabsProps> = ({
       onLeaveSeat={onLeaveSeat}
       onTakeSeat={onTakeSeat}
       view={view}
+    />
+    <ChatSetup
+      isDisabled={!isLive}
+      onChange={(chat) => {
+        onSettingsChange({ ...view.settings, chat })
+      }}
+      settings={view.settings.chat}
     />
   </>
 )

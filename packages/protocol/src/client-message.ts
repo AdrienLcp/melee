@@ -8,6 +8,7 @@ import {
   challengeHandSlotSchema,
   challengeTextSchema
 } from './challenge'
+import { chatContentSchema } from './chat'
 import { decksSchema, ownLinesSchema } from './deck'
 import { estimateGuessSchema } from './estimate'
 import { higherLowerPicksSchema } from './higher-lower'
@@ -413,6 +414,16 @@ export const recolourOwnSeatMessageSchema = z.object({
 export const readyMessageSchema = z.object({
   isReady: z.boolean(),
   type: z.literal('player.ready')
+})
+
+/**
+ * A seat saying something to the table, drawn for a few seconds over its pawn
+ * on every screen and kept nowhere. The host's settings and the phase decide
+ * whether it goes through (`isChatAccepted`).
+ */
+export const chatMessageSchema = z.object({
+  content: chatContentSchema,
+  type: z.literal('player.chat')
 })
 
 /**
@@ -1128,6 +1139,7 @@ export const playerClientMessageSchema = z.discriminatedUnion('type', [
   recolourOwnTeamMessageSchema,
   recolourOwnSeatMessageSchema,
   readyMessageSchema,
+  chatMessageSchema,
   buzzMessageSchema,
   answerMessageSchema,
   stakeMessageSchema,
@@ -1170,6 +1182,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   recolourOwnTeamMessageSchema,
   recolourOwnSeatMessageSchema,
   readyMessageSchema,
+  chatMessageSchema,
   buzzMessageSchema,
   answerMessageSchema,
   stakeMessageSchema,

@@ -88,6 +88,7 @@ import { useOfferOwnSound } from '@/presentation/audio/own-sound'
 import { useOwnSoundChoice } from '@/presentation/audio/own-sound-choice'
 import { useTimerCue } from '@/presentation/audio/timer-cue'
 import { useVolume } from '@/presentation/audio/volume-provider'
+import { useChatVoice, useOfferChat } from '@/presentation/chat/table-chat'
 import { BlackSquareTurn } from '@/presentation/components/black-square-turn'
 import { BoardTrack } from '@/presentation/components/board-track'
 import { DuelBadge } from '@/presentation/components/duel-badge'
@@ -204,10 +205,12 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   // room keeps a seat for the session that holds it, so a reload finds it.
   const [takesGuestSeat, setTakesGuestSeat] = useState(false)
   const [hasClosedRoom, setHasClosedRoom] = useState(false)
+  const { say } = useChatVoice()
   const {
     clearError,
     clock,
     error,
+    isChattingTooFast,
     openings,
     retry,
     send,
@@ -217,10 +220,16 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     fadeOffTheStage,
     isLeaving: hasClosedRoom,
     nickname: seatNickname,
+    onChat: say,
     roomCode,
     takesGuestSeat
   })
   const view = useGuestsNamed(roomView)
+  useOfferChat({
+    connection: { clearError, isChattingTooFast, send },
+    view,
+    youId: view?.youId ?? null
+  })
 
   useWorldMapAhead(view?.settings.lineUp ?? [])
 

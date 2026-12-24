@@ -51,6 +51,12 @@
       user-select: text
       white-space: nowrap
 
+      // Beside the menu and the chat's press, it left the seat's name one
+      // letter a line. The menu holds the code too. On the screen's width, so
+      // the press coming and going never flicks it in and out.
+      @media (width < 22.5rem)
+        display: none
+
     .name,
     .team
       overflow: hidden

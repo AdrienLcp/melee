@@ -1,7 +1,10 @@
 import { decodeMessage } from '@melee/protocol/codec'
 import type { RoomCode } from '@melee/protocol/identifiers'
 import type { HostRoomView } from '@melee/protocol/room'
-import { hostServerMessageSchema } from '@melee/protocol/server-message'
+import {
+  hostServerMessageSchema,
+  type RoomChatMessage
+} from '@melee/protocol/server-message'
 
 import { consoleStageLanding } from '@/helpers/stage-replacement'
 import { noteFrame, noteRoomView } from '@/infrastructure/diagnostics'
@@ -26,6 +29,7 @@ export const useHostConnection = ({
   fadeOffTheStage,
   isLeaving,
   nickname,
+  onChat,
   roomCode,
   takesGuestSeat
 }: {
@@ -37,6 +41,8 @@ export const useHostConnection = ({
   /** The console is on its way home after closing its room. */
   isLeaving: boolean
   nickname: string | null
+  /** A seat saying something to the table, this screen's own included. */
+  onChat: (message: RoomChatMessage) => void
   roomCode: RoomCode
   /** The console asked a seat under no name. */
   takesGuestSeat: boolean
@@ -58,6 +64,12 @@ export const useHostConnection = ({
     }
 
     noteFrame({ direction: 'in', type: decoded.message.type })
+
+    if (decoded.message.type === 'room.chat') {
+      onChat(decoded.message)
+
+      return
+    }
 
     if ('view' in decoded.message) {
       const { view } = decoded.message

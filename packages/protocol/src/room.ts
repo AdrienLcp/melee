@@ -25,6 +25,7 @@ import {
   DEFAULT_BOARD_SETTINGS
 } from './board'
 import { CHALLENGE_HAND_SIZE, challengeLabelsSchema } from './challenge'
+import { chatSettingsSchema, DEFAULT_CHAT_SETTINGS } from './chat'
 import {
   estimateGuessSchema,
   estimateQuestionSchema,
@@ -339,6 +340,12 @@ export const roomSettingsSchema = z.object({
    * `board.ts`.
    */
   board: boardSettingsSchema,
+  /**
+   * What the seats may say to the table in bubbles over their pawns, and
+   * when. Defaulted, so a stored setup from before it opens on the chat every
+   * room opens on.
+   */
+  chat: chatSettingsSchema.default(DEFAULT_CHAT_SETTINGS),
   /** Milliseconds between "start" and the first note, so every device lands together. */
   countdownMs: z.number().int().min(0).max(10_000),
   /**
@@ -566,6 +573,7 @@ export const DEFAULT_MODE_SETTINGS: Record<AnswerMode, ModeSettings> = {
 export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   autoAdvanceMs: null,
   board: DEFAULT_BOARD_SETTINGS,
+  chat: DEFAULT_CHAT_SETTINGS,
   countdownMs: 3_000,
   endsAtFinish: true,
   /** A freshly opened room is a code on a screen; the game is the table's first decision. */

@@ -1,0 +1,130 @@
+@use '../styles/piece'
+@use '../styles/typography'
+
+@layer components
+  .chat-bubbles
+    inset: 0
+    overflow: clip
+    pointer-events: none
+    position: fixed
+    // Above the bar a page keeps at its foot, which hid the end of a bubble.
+    z-index: 3
+
+    // Laid at the corner of the screen and moved from there by its flight,
+    // drawn once it has a place.
+    .chat-bubble
+      inline-size: max-content
+      inset-block-start: 0
+      inset-inline-start: 0
+      max-inline-size: min(16rem, 60vw)
+      position: absolute
+
+      &:not([data-state])
+        visibility: hidden
+
+    .chat-bubble-card
+      @include piece.card(var(--radius-m))
+      @include piece.small-edge
+
+      --bubble-from: 50% 50%
+
+      display: flex
+      flex-direction: column
+      gap: var(--space-2xs)
+      padding: var(--space-xs) var(--space-s)
+      transform-origin: var(--bubble-from)
+
+    .chat-bubble[data-state='shown'] .chat-bubble-card
+      animation: bubble-pops var(--transition-base, 0s) var(--ease-out) backwards
+
+    .chat-bubble[data-state='leaving'] .chat-bubble-card
+      animation: bubble-goes var(--transition-base, 0s) var(--ease-in) both
+
+    .chat-bubble[data-side='above'] .chat-bubble-card
+      --bubble-from: var(--tail-at) 100%
+
+    .chat-bubble[data-side='below'] .chat-bubble-card
+      --bubble-from: var(--tail-at) 0%
+
+    .chat-bubble[data-side='left'] .chat-bubble-card
+      --bubble-from: 100% var(--tail-at)
+
+    .chat-bubble[data-side='right'] .chat-bubble-card
+      --bubble-from: 0% var(--tail-at)
+
+    // The tail: a corner of the card's own paper, its two outer sides inked.
+    .chat-bubble[data-side] .chat-bubble-card::after
+      --tail: 0.625rem
+
+      background: var(--card)
+      block-size: var(--tail)
+      border: 0 solid var(--card-ink)
+      content: ''
+      inline-size: var(--tail)
+      position: absolute
+      rotate: 45deg
+
+    .chat-bubble:is([data-side='above'], [data-side='below']) .chat-bubble-card::after
+      inset-inline-start: calc(var(--tail-at) - var(--stroke-bold) - var(--tail) / 2)
+
+    .chat-bubble:is([data-side='left'], [data-side='right']) .chat-bubble-card::after
+      inset-block-start: calc(var(--tail-at) - var(--stroke-bold) - var(--tail) / 2)
+
+    .chat-bubble[data-side='above'] .chat-bubble-card::after
+      border-width: 0 var(--stroke-bold) var(--stroke-bold) 0
+      inset-block-end: calc(var(--tail) / -2 - var(--stroke-bold) / 2)
+
+    .chat-bubble[data-side='below'] .chat-bubble-card::after
+      border-width: var(--stroke-bold) 0 0 var(--stroke-bold)
+      inset-block-start: calc(var(--tail) / -2 - var(--stroke-bold) / 2)
+
+    .chat-bubble[data-side='left'] .chat-bubble-card::after
+      border-width: var(--stroke-bold) var(--stroke-bold) 0 0
+      inset-inline-end: calc(var(--tail) / -2 - var(--stroke-bold) / 2)
+
+    .chat-bubble[data-side='right'] .chat-bubble-card::after
+      border-width: 0 0 var(--stroke-bold) var(--stroke-bold)
+      inset-inline-start: calc(var(--tail) / -2 - var(--stroke-bold) / 2)
+
+    .who
+      @include typography.caption-strong
+
+      align-items: center
+      color: var(--card-muted)
+      display: flex
+      gap: var(--space-2xs)
+      min-inline-size: 0
+
+      .pawn
+        block-size: 1.2em
+        flex: none
+        inline-size: auto
+
+      .name
+        overflow: hidden
+        text-overflow: ellipsis
+        white-space: nowrap
+
+    .words
+      @include typography.body
+      @include typography.typed
+      @include typography.heading
+
+      overflow-wrap: anywhere
+
+    .emote
+      @include typography.solid
+
+      font-family: var(--font-emoji)
+      font-size: clamp(var(--text-xl), calc(var(--stage-unit) * 4.5), 3rem)
+      text-align: center
+
+  @keyframes bubble-pops
+    from
+      opacity: 0
+      scale: 0.5
+
+  @keyframes bubble-goes
+    to
+      opacity: 0
+      scale: 0.8

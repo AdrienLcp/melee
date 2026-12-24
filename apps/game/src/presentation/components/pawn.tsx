@@ -1,10 +1,11 @@
 import type React from 'react'
 
+import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PawnHead, PawnPiece } from '@melee/protocol/team'
 
 import { TEAM_PAWN_HEAD } from '@melee/core/board/pawn-piece'
 
-import { useSeatPawnPiece } from './pawn-pieces'
+import { useSeatId, useSeatPawnPiece } from './pawn-pieces'
 
 import './pawn.sass'
 
@@ -22,6 +23,8 @@ export type PawnProps =
       colour: number
       /** The head it wears; round, a team's, when omitted. */
       head?: PawnHead
+      /** The seats it stands for — a team's, or its own — whose chat bubbles hang on it. */
+      seatIds?: readonly PlayerId[]
     }
 
 /** Which piece a pawn stands as: its seat's, or the colour and head it was handed. */
@@ -119,14 +122,26 @@ export const PawnShape: React.FC<{ head: PawnHead }> = ({ head }) => (
   </>
 )
 
+/**
+ * The seats something on screen stands for, as `data-seats` carries them:
+ * where a chat bubble finds the seat that spoke (`seat-anchor.ts`).
+ */
+export const seatsAttribute = (
+  seatIds: readonly PlayerId[] | undefined
+): string | undefined => seatIds?.join(' ')
+
 /** A player's piece: the same colour and head on every screen that names them. */
 export const Pawn: React.FC<PawnProps> = (props) => {
   const piece = usePawnPiece(props)
+  const seatId = useSeatId('seat' in props ? props.seat : -1)
 
   return (
     <svg
       aria-hidden='true'
       className='pawn'
+      data-seats={
+        'seat' in props ? (seatId ?? undefined) : seatsAttribute(props.seatIds)
+      }
       focusable='false'
       style={{ '--pawn': `var(--pawn-${piece.colour})` }}
       viewBox={`0 0 ${PAWN_BOX.width} ${PAWN_BOX.height}`}

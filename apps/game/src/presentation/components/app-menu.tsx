@@ -14,6 +14,7 @@ import {
   usePathname
 } from '@/infrastructure/router/navigation'
 import { useOwnSound } from '@/presentation/audio/own-sound'
+import { ChatDoor } from '@/presentation/chat/chat-door'
 import { useConnection } from '@/presentation/connection/connection-provider'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 import {
@@ -194,6 +195,8 @@ export const AppMenu: React.FC = () => {
             </LabelTip>
           )}
         </LeavesInPlace>
+
+        <ChatDoor />
 
         <DialogTrigger
           isOpen={openOn === pathname}

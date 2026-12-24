@@ -1304,6 +1304,33 @@ const PORTUGUESE = defineDictionary({
     tagline: 'Joga-se à mesa, conta para a classificação.',
     untitled: 'Um desafio à mesa'
   },
+  chat: {
+    allows: {
+      emotes: 'Emojis',
+      everything: 'Texto e emojis',
+      label: 'Chat',
+      nothing: 'Desligado'
+    },
+    emote: {
+      clap: 'Boa',
+      cool: 'Que estilo',
+      cry: 'A chorar',
+      fire: 'Em chamas',
+      heart: 'Coração',
+      laugh: 'A rir',
+      scream: 'Assustado',
+      think: 'A pensar'
+    },
+    field: 'A tua mensagem',
+    label: 'Chat',
+    opens: {
+      always: 'Sempre',
+      alwaysHint: 'Alguém pode soprar a resposta durante uma ronda.',
+      betweenRounds: 'Entre as rondas',
+      label: 'Quando'
+    },
+    send: 'Enviar'
+  },
   compose: {
     addGame: 'Adicionar um jogo',
     count: defineTranslation('{games:plural} · {rounds:plural}', {
@@ -1405,6 +1432,7 @@ const PORTUGUESE = defineDictionary({
         'Não soubemos o que fazer com isso. Tenta outra vez.',
       unreachable: 'Não conseguimos chegar ao Mêlée. Tenta daqui a pouco.'
     },
+    chat_too_fast: 'Espera um instante antes de enviares outra.',
     colour_still_shown: 'Espera que a cor desapareça antes de enviares a tua.',
     colour_taken: 'Alguém acabou de ficar com essa peça — escolhe outra.',
     false_start: 'Cedo demais. Espera que mude.',
@@ -2578,6 +2606,7 @@ const PORTUGUESE = defineDictionary({
         'As frases de desafio que o anfitrião escreveu antecipadamente, e quais delas já foram jogadas.',
       consoleId:
         'Um identificador que este aparelho sorteia da primeira vez que abre uma mesa e envia com cada mesa que abre, salvo se recusaste a medição de audiência: o editor lê as mesas de um mesmo aparelho como uma só sessão. Nunca enviado para outro lado, e sorteado de novo ao fim de 13 meses.',
+      chat: 'Uma mensagem do chat passa pelo servidor para aparecer nos ecrãs da mesa. Não é guardada.',
       device:
         'O Mêlée não usa cookies. O que memoriza fica no teu navegador, só para este site, até o apagares:',
       errorReports:

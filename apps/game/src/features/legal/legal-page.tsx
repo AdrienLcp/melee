@@ -176,6 +176,7 @@ export const LegalPage: React.FC = () => {
         <p>{translate('legal.storage.session')}</p>
         <StoredKeys keys={SESSION_KEYS} />
         <p>{translate('legal.storage.server')}</p>
+        <p>{translate('legal.storage.chat')}</p>
         <p>{translate('legal.storage.logs')}</p>
         <p>{translate('legal.storage.errorReports')}</p>
         <p>{translate('legal.storage.bugReports')}</p>

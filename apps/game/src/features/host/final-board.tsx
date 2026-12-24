@@ -109,7 +109,7 @@ export const FinalBoard: React.FC<FinalBoardProps> = ({
           id: team.id,
           isYou: team.seatIds.some((seatId) => seatId === youId),
           name: teamName(team),
-          pawn: <Pawn colour={team.colour} />,
+          pawn: <Pawn colour={team.colour} seatIds={team.seatIds} />,
           rank: 1,
           score: scoreOf({ case: team.board?.case ?? null, score: team.score }),
           titles: []

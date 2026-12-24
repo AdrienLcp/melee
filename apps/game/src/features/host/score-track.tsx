@@ -196,7 +196,7 @@ const TeamTrack: React.FC<{
           key={team.id}
         >
           <span className='reading'>
-            <Pawn colour={team.colour} />
+            <Pawn colour={team.colour} seatIds={team.seatIds} />
             {isRanked && (
               <StandingFigure standing={team} trackLength={trackLength} />
             )}

@@ -3,6 +3,7 @@ import {
   type LucideIcon,
   type LucideProps,
   Menu,
+  MessageCircle,
   Settings,
   Volume2,
   VolumeX
@@ -63,6 +64,9 @@ const IN_THE_CORNER = {
 /** The sound of the round, not playing on this screen. */
 export const SoundOffIcon = inFamily(VolumeX, IN_THE_CORNER)
 export const SoundOnIcon = inFamily(Volume2, IN_THE_CORNER)
+
+/** The corner's press to the table's chat. */
+export const ChatIcon = inFamily(MessageCircle, IN_THE_CORNER)
 
 /** The corner's way back to the games, on a page away from any room. */
 export const HomeIcon = inFamily(House)

@@ -1,4 +1,4 @@
-import type { RoundId, SessionId } from '@melee/protocol/identifiers'
+import type { PlayerId, RoundId, SessionId } from '@melee/protocol/identifiers'
 
 import type { Room, Round } from '@/domain/room/room'
 import {
@@ -72,6 +72,11 @@ export type RoomEngine = RoomPorts & {
    */
   heldBroadcast: ReturnType<typeof setTimeout> | null
   /**
+   * When each seat last said something. Not persisted: a woken object forgets
+   * a wait of two seconds.
+   */
+  chattedAt: Map<PlayerId, number>
+  /**
    * When the last window ends: a change before then joins the held send
    * rather than paying a view per socket of its own.
    */
@@ -118,6 +123,7 @@ export const createRoomEngine = (room: Room, ports: RoomPorts): RoomEngine => ({
   ...ports,
   broadcastMilestone: null,
   broadcastWindowEndsAt: 0,
+  chattedAt: new Map(),
   clipReplacedOn: null,
   clipReportsKept: null,
   frameArrivedAt: null,

@@ -8,7 +8,12 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { Button } from './button'
 import { caseMarkOf } from './case-mark'
-import { TrackPawnPiece, trackPawnPieceOf } from './track-pawn'
+import { seatsAttribute } from './pawn'
+import {
+  TrackPawnPiece,
+  trackPawnPieceOf,
+  trackPawnSeatsOf
+} from './track-pawn'
 
 import './track-strip.sass'
 
@@ -100,7 +105,14 @@ export const TrackStrip: React.FC<TrackStripProps> = ({
                 ))}
                 {others.length > OTHERS_SHOWN &&
                   PAWNS_BESIDE_COUNT.map((beside) => (
-                    <span className='more' data-beside={beside} key={beside}>
+                    <span
+                      className='more'
+                      data-beside={beside}
+                      data-seats={seatsAttribute(
+                        trackPawnSeatsOf(others.slice(beside))
+                      )}
+                      key={beside}
+                    >
                       {translate('board.more', {
                         count: others.length - beside
                       })}

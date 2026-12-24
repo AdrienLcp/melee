@@ -8,6 +8,12 @@ one part.
 
 ### Features
 
+- `[Game]` `[Server]` **The table talks, in bubbles over the pawns.** _Tchat_,
+  beside the menu, sends a line of sixty characters or one of eight emojis; it
+  shows for five seconds over the seat's pawn on every screen, then goes, and
+  nothing is kept. The host decides on the _Salle_ tab what may be said —
+  _Textes et emojis_, _Emojis_ or _Coupé_ — and when: _Entre les manches_, or
+  _Tout le temps_. No bubble covers another, however many talk at once.
 - `[Game]` `[Server]` **Every screen may turn the sound on for itself.** Whoever
   plays away from the table heard nothing: a small crossed-out speaker now
   stands beside the menu during a blind test round, and one press plays the

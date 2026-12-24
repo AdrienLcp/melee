@@ -1,6 +1,7 @@
 import type { Result } from '@adrienlcp/result'
 import type { WSEvents } from 'hono/ws'
 
+import { CHAT_COOLDOWN_MS, type ChatContent } from '@melee/protocol/chat'
 import {
   type ClientMessage,
   type ClientMessageType,
@@ -24,6 +25,7 @@ import type { PawnPiece } from '@melee/protocol/team'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
 import { racesToTheFinish } from '@melee/core/board/track-finish'
+import { isChatAccepted } from '@melee/core/room/chat'
 import { deckProblems } from '@melee/core/room/evening-decks'
 import {
   hasAQuestionToReview,
@@ -177,7 +179,13 @@ import {
   unseat,
   unseatConsolesThatMustJudge
 } from './host-judging'
-import { sendError, sendPong, sendToWall, sendWelcome } from './outbound'
+import {
+  broadcastChat,
+  sendError,
+  sendPong,
+  sendToWall,
+  sendWelcome
+} from './outbound'
 import { isHostConnected, isSeatConnected, wallsOf } from './room-connections'
 import {
   arrivalOf,
@@ -235,6 +243,7 @@ const UNPAUSED_MESSAGE_TYPES = new Set<ClientMessageType>([
   'player.recolourTeam',
   'player.recolourSeat',
   'player.ready',
+  'player.chat',
   'round.flag',
   'host.pause',
   'host.holdReveal',
@@ -838,6 +847,10 @@ const dispatch = ({
     }
     case 'player.ready': {
       sayReady(message.isReady, active, outbound, engine)
+      break
+    }
+    case 'player.chat': {
+      sayToTable(message.content, active, engine)
       break
     }
     case 'round.flag': {
@@ -1768,6 +1781,56 @@ const flagForReview = (
     keepRoundFlags({ flags: round.reviewFlags.size, roundId: round.id })
   )
   publishRoom(engine)
+}
+
+/**
+ * Refusals go to the connection rather than to the frame's outbound, whose
+ * refusals are counted on the round in play: a chat is none of its business.
+ */
+const sayToTable = (
+  content: ChatContent,
+  active: Connection,
+  engine: RoomEngine
+): void => {
+  const { playerId } = active
+
+  if (playerId === null) {
+    sendError(active, {
+      code: 'invalid_message',
+      fatal: false,
+      message: 'Only a seated player talks to the table'
+    })
+
+    return
+  }
+
+  const { phase, settings } = engine.room
+
+  if (!isChatAccepted({ chat: settings.chat, content, phase })) {
+    sendError(active, {
+      code: 'wrong_phase',
+      fatal: false,
+      message: 'The host does not let that be said now'
+    })
+
+    return
+  }
+
+  const now = engine.now()
+  const lastAt = engine.chattedAt.get(playerId)
+
+  if (lastAt !== undefined && now - lastAt < CHAT_COOLDOWN_MS) {
+    sendError(active, {
+      code: 'chat_too_fast',
+      fatal: false,
+      message: 'Wait a moment between two messages'
+    })
+
+    return
+  }
+
+  engine.chattedAt.set(playerId, now)
+  broadcastChat(engine, { content, playerId })
 }
 
 const sayReady = (

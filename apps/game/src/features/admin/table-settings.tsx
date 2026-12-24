@@ -112,6 +112,18 @@ const tableSettingRows = ({
       value: yesOrNo({ isOn: settings.hostOpensNextRound, translate })
     },
     {
+      label: translate('chat.allows.label'),
+      value: translate(`chat.allows.${settings.chat.allows}`)
+    },
+    ...(settings.chat.allows === 'nothing'
+      ? []
+      : [
+          {
+            label: `${translate('chat.allows.label')} · ${translate('chat.opens.label')}`,
+            value: translate(`chat.opens.${settings.chat.opens}`)
+          }
+        ]),
+    {
       label: translate('host.countdown'),
       value: durationFigure({ milliseconds: settings.countdownMs, translate })
     },

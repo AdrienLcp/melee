@@ -182,6 +182,8 @@ export const protocolErrorCodes = [
    * board.
    */
   'illegal_move',
+  /** A chat message sent inside `CHAT_COOLDOWN_MS` of the seat's last one. */
+  'chat_too_fast',
   'no_content_available',
   'music_source_unavailable',
   'rate_limited',

@@ -8,7 +8,9 @@ web
 
 ## Users
 
-People in the same room, at the same time, each on a screen of their own. Two
+People at the same table, at the same time, each on a screen of their own —
+nearly always in one room, now and then with somebody who joined from another
+city and has the chat to be heard. Two
 audiences that must both be served, confirmed as equally important:
 
 - **Adult friends at an evening party** — noise, drinks, half-attention, people

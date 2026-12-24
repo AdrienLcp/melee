@@ -77,6 +77,12 @@ export type RoomSocket = {
   clearError: () => void
   clock: ClockEstimate | null
   error: ProtocolErrorMessage | null
+  /**
+   * This seat's last chat message came too soon after the one before. Apart
+   * from `error`, which the round and its presses read: a chat is none of
+   * their business.
+   */
+  isChattingTooFast: boolean
   /** How many times the socket has opened, a reconnection inside a blink included, which `status` hides. */
   openings: number
   /**
@@ -180,6 +186,7 @@ export const useRoomSocket = ({
 }): RoomSocket => {
   const [socketStatus, setSocketStatus] = useState<SocketStatus>('connecting')
   const [error, setError] = useState<ProtocolErrorMessage | null>(null)
+  const [isChattingTooFast, setIsChattingTooFast] = useState(false)
   const [clock, setClock] = useState<ClockEstimate | null>(null)
   const [openings, setOpenings] = useState(0)
 
@@ -351,6 +358,12 @@ export const useRoomSocket = ({
         }
 
         const refusal = control.message
+
+        if (refusal.code === 'chat_too_fast') {
+          setIsChattingTooFast(true)
+
+          return
+        }
 
         if (!refusal.fatal) {
           setError(refusal)
@@ -549,11 +562,21 @@ export const useRoomSocket = ({
 
   const clearError = useCallback(() => {
     setError(null)
+    setIsChattingTooFast(false)
   }, [])
 
   const retry = useCallback(() => {
     reconnectRef.current?.()
   }, [])
 
-  return { clearError, clock, error, openings, retry, send, status }
+  return {
+    clearError,
+    clock,
+    error,
+    isChattingTooFast,
+    openings,
+    retry,
+    send,
+    status
+  }
 }

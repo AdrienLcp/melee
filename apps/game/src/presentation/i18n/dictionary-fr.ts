@@ -1152,6 +1152,33 @@ export const FR_DICTIONARY = defineDictionary({
     tagline: 'Joué à table, compté au classement.',
     untitled: 'Défi à table'
   },
+  chat: {
+    allows: {
+      emotes: 'Emojis',
+      everything: 'Textes et emojis',
+      label: 'Tchat',
+      nothing: 'Coupé'
+    },
+    emote: {
+      clap: 'Bravo',
+      cool: 'Trop classe',
+      cry: 'En larmes',
+      fire: 'En feu',
+      heart: 'Cœur',
+      laugh: 'Mort de rire',
+      scream: 'Effrayé',
+      think: 'Je réfléchis'
+    },
+    field: 'Ton message',
+    label: 'Tchat',
+    opens: {
+      always: 'Tout le temps',
+      alwaysHint: 'Quelqu’un peut souffler la réponse pendant une manche.',
+      betweenRounds: 'Entre les manches',
+      label: 'Quand'
+    },
+    send: 'Envoyer'
+  },
   compose: {
     addGame: 'Ajouter un jeu',
     count: defineTranslation('{games:plural} · {rounds:plural}', {
@@ -1247,6 +1274,7 @@ export const FR_DICTIONARY = defineDictionary({
       unexpected_response: 'On n’a pas su quoi en faire. Réessaie.',
       unreachable: 'On n’arrive pas à joindre Mêlée. Réessaie dans un instant.'
     },
+    chat_too_fast: 'Attends un instant avant d’en envoyer un autre.',
     colour_still_shown:
       'Attends que la couleur disparaisse avant d’envoyer la tienne.',
     colour_taken:
@@ -2297,6 +2325,7 @@ export const FR_DICTIONARY = defineDictionary({
         'Les défis que l’hôte a écrits à l’avance, et lesquels ont déjà été joués.',
       consoleId:
         'Un identifiant que cet appareil tire la première fois qu’il ouvre une table et envoie avec chaque table qu’il ouvre, sauf si tu as refusé la mesure d’audience : l’éditeur lit les tables d’un même appareil comme une seule session. Envoyé nulle part ailleurs, et tiré à nouveau au bout de 13 mois.',
+      chat: 'Un message du tchat passe par le serveur pour s’afficher sur les écrans de la table. Il n’est pas gardé.',
       device:
         'Mêlée ne dépose aucun cookie. Ce qu’elle retient reste dans ton navigateur, pour ce site seulement, jusqu’à ce que tu l’effaces :',
       errorReports:

@@ -1,9 +1,11 @@
+import type { ChatContent } from '@melee/protocol/chat'
 import { encodeChecked } from '@melee/protocol/codec'
 import type { ProtocolErrorCode } from '@melee/protocol/error-code'
-import type { SessionId } from '@melee/protocol/identifiers'
+import type { PlayerId, SessionId } from '@melee/protocol/identifiers'
 import {
   hostServerMessageSchema,
   playerServerMessageSchema,
+  roomChatMessageSchema,
   protocolErrorMessageSchema,
   timePongMessageSchema,
   type WallServerMessage,
@@ -47,6 +49,22 @@ export const sendToWall = (
   >
 ): void => {
   outbound.send(encodeChecked(wallServerMessageSchema, frame))
+}
+
+/** What a seat said, to every screen at once, the seat's own included. */
+export const broadcastChat = (
+  engine: RoomEngine,
+  { content, playerId }: { content: ChatContent; playerId: PlayerId }
+): void => {
+  for (const connection of engine.connections.all()) {
+    connection.send(
+      encodeChecked(roomChatMessageSchema, {
+        content,
+        playerId,
+        type: 'room.chat'
+      })
+    )
+  }
 }
 
 export const sendPong = (

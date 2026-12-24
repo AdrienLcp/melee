@@ -205,6 +205,7 @@ a day at most.
 | `player.recolourTeam`      | a seat in a team | `colour` — repaints the seat's own team                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `player.recolourSeat`      | any seat         | `colour`, `head` — changes the seat's own piece; `head` reads as `round` when absent, as a tab on the build before heads sends it                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `player.ready`             | any seat         | `isReady` — between two rounds; dropped in a countdown or under `hostOpensNextRound`, refused `wrong_phase` once the round plays                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `player.chat`              | any seat         | `content` — `{kind:'text', text}`, 60 characters at most, or `{kind:'emote', emote}` from the fixed list; refused `wrong_phase` when `settings.chat` does not let it be said now, `chat_too_fast` within `CHAT_COOLDOWN_MS` of the seat's last                                                                                                                                                                                                                                                                                       |
 | `round.flag`               | any seat, host   | `isFlagged`, `roundId` — the revealed question of a game serving its own content, to look at again; one per seat and one for the console, counted on its row in `rounds`, refused `invalid_message` elsewhere                                                                                                                                                                                                                                                                                                                        |
 | `player.buzz`              | player           | `roundId`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `player.answer`            | player           | `roundId`, `answer` — `{kind:'choice', choiceIndex}`, `{kind:'typed', guess}` or `{kind:'point', point}` — a marker on the world map, `{ latitude, longitude }` in degrees                                                                                                                                                                                                                                                                                                                                                           |
@@ -1019,17 +1020,18 @@ over the clocked pay, and only a right cash answer is perfect.
 
 Four types, and two of them are role-scoped.
 
-| Type                 | Payload                                                                                                                            |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `welcome`            | `protocolVersion`, `sessionId`, `serverTime`, `view`                                                                               |
-| `room.updated`       | `view`                                                                                                                             |
-| `time.pong`          | `clientSentAt`, `serverTime`                                                                                                       |
-| `error`              | `code`, `message`, `fatal`                                                                                                         |
-| `wall.testSound`     | `checkId`, `url` — to the speaking wall alone: play the sample now. An event, not state: a wall reloading later must not replay it |
-| `wall.stopSoundTest` | — to the speaking wall alone                                                                                                       |
-| `wall.identify`      | — to every wall: show its own number now. An event, not state                                                                      |
+| Type                 | Payload                                                                                                                                       |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `welcome`            | `protocolVersion`, `sessionId`, `serverTime`, `view`                                                                                          |
+| `room.updated`       | `view`                                                                                                                                        |
+| `time.pong`          | `clientSentAt`, `serverTime`                                                                                                                  |
+| `error`              | `code`, `message`, `fatal`                                                                                                                    |
+| `wall.testSound`     | `checkId`, `url` — to the speaking wall alone: play the sample now. An event, not state: a wall reloading later must not replay it            |
+| `wall.stopSoundTest` | — to the speaking wall alone                                                                                                                  |
+| `wall.identify`      | — to every wall: show its own number now. An event, not state                                                                                 |
+| `room.chat`          | `playerId`, `content` — to every screen: a seat said something. An event, not state: kept nowhere, never replayed to a screen that reconnects |
 
-`room.updated` is the only broadcast: after any state change, every socket
+`room.updated` is the only broadcast of state: after any change, every socket
 receives its whole view. No deltas — a room is at most 24 players changing at
 human speed, and a whole view removes every way for a client to hold a
 partially-applied update.
@@ -1584,7 +1586,7 @@ act on is non-fatal, so the socket stays open and the form retries on it:
 `nickname_taken`, `nickname_of_away_seat`, `room_full`, `room_plays_aloud`, `host_only_action`,
 `invalid_message`, `sheet_not_full`, `colour_still_shown`, `room_paused`, a
 mystery word's four refused tries, a longest word's three refused words and
-`invalid_calculation`, and `rate_limited`.
+`invalid_calculation`, `chat_too_fast`, and `rate_limited`.
 
 Fatal, followed by close code 1008: `room_not_found`,
 `protocol_version_mismatch`, `host_already_connected`, `host_reconnecting`,

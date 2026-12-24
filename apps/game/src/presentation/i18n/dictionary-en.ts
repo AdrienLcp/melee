@@ -1180,6 +1180,33 @@ export const EN_DICTIONARY = defineDictionary({
     tagline: 'Played at the table, counted in the standings.',
     untitled: 'A challenge at the table'
   },
+  chat: {
+    allows: {
+      emotes: 'Emojis',
+      everything: 'Text and emojis',
+      label: 'Chat',
+      nothing: 'Off'
+    },
+    emote: {
+      clap: 'Well done',
+      cool: 'Cool',
+      cry: 'In tears',
+      fire: 'On fire',
+      heart: 'Heart',
+      laugh: 'Laughing',
+      scream: 'Scared',
+      think: 'Thinking'
+    },
+    field: 'Your message',
+    label: 'Chat',
+    opens: {
+      always: 'All the time',
+      alwaysHint: 'Somebody can give the answer away during a round.',
+      betweenRounds: 'Between rounds',
+      label: 'When'
+    },
+    send: 'Send'
+  },
   compose: {
     addGame: 'Add a game',
     count: defineTranslation('{games:plural} · {rounds:plural}', {
@@ -1280,6 +1307,7 @@ export const EN_DICTIONARY = defineDictionary({
       unexpected_response: 'We did not know what to make of that. Try again.',
       unreachable: 'We cannot reach Mêlée. Try again in a moment.'
     },
+    chat_too_fast: 'Wait a moment before sending another.',
     colour_still_shown: 'Wait for the colour to hide before sending yours.',
     colour_taken: 'Somebody just took that piece — pick another.',
     false_start: 'Too soon. Wait for the change.',
@@ -2378,6 +2406,7 @@ export const EN_DICTIONARY = defineDictionary({
         'The challenge lines the host wrote in advance, and which of them have been played.',
       consoleId:
         'An id this device draws the first time it opens a table and sends with each table it opens, unless you refused audience measurement: the publisher reads one device’s tables as one session. Never sent anywhere else, and drawn again after 13 months.',
+      chat: 'A chat message goes through the server to show on the table’s screens. It is not kept.',
       device:
         'Mêlée sets no cookies. What it remembers stays in your browser, for this site only, until you clear it:',
       errorReports:

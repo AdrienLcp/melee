@@ -107,7 +107,7 @@ export const TeamFinish: React.FC<{
     <>
       {placing !== undefined && hasAnyTeamScored(view.teams) && (
         <div className='your-placing'>
-          <Pawn colour={placing.team.colour} />
+          <Pawn colour={placing.team.colour} seatIds={placing.team.seatIds} />
           <p className='your-rank'>
             <VisuallyHidden elementType='span'>
               {`${teamName(placing.team)} `}

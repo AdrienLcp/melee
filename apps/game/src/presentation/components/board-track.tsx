@@ -22,8 +22,10 @@ import {
 import { moveLayout, onLayoutMoved } from '@/infrastructure/browser'
 import { caseMarkOf } from '@/presentation/components/case-mark'
 import { FinishIcon, StartIcon } from '@/presentation/components/icons'
+import { seatsAttribute } from '@/presentation/components/pawn'
 import {
   TrackPawnPiece,
+  trackPawnSeatsOf,
   useTrackPawnName
 } from '@/presentation/components/track-pawn'
 import { useLastShown } from '@/presentation/components/use-last-shown'
@@ -166,7 +168,7 @@ export const BoardTrack: React.FC<BoardTrackProps> = ({ board, pawns }) => {
                       <TrackPawnPiece pawn={pawn} />
                     </span>
                   ))}
-                  <CrowdCount count={standing.length - drawn.length} />
+                  <CrowdCount undrawn={standing.slice(drawn.length)} />
                 </span>
               </div>
             )
@@ -459,12 +461,20 @@ const TrackEnd: React.FC<{ end: TrackEndKind }> = ({ end }) => {
  * The crowd past three on one case, kept mounted on every case so it opens
  * over the pawns and closes on the last figure it said.
  */
-const CrowdCount: React.FC<{ count: number }> = ({ count }) => {
+const CrowdCount: React.FC<{
+  /** The pawns on the case that it stands for. */
+  undrawn: readonly TrackPawn[]
+}> = ({ undrawn }) => {
   const translate = useTranslate()
+  const count = undrawn.length
   const shownCount = useLastShown(count > 0 ? count : null)
 
   return (
-    <span className='crowd' data-open={count > 0 || undefined}>
+    <span
+      className='crowd'
+      data-open={count > 0 || undefined}
+      data-seats={seatsAttribute(trackPawnSeatsOf(undrawn))}
+    >
       <span className='more'>
         {shownCount !== null && translate('board.more', { count: shownCount })}
       </span>

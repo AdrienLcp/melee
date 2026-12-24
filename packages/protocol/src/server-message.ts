@@ -1,7 +1,12 @@
 import { z } from 'zod'
 
+import { chatContentSchema } from './chat'
 import { protocolErrorCodeSchema } from './error-code'
-import { serverTimeSchema, sessionIdSchema } from './identifiers'
+import {
+  playerIdSchema,
+  serverTimeSchema,
+  sessionIdSchema
+} from './identifiers'
 import {
   hostRoomViewSchema,
   playerRoomViewSchema,
@@ -105,6 +110,17 @@ export const wallIdentifyMessageSchema = z.object({
 })
 
 /**
+ * What a seat just said, to every screen in the room. An event and not a
+ * field of the view: a bubble lasts seconds, and a screen arriving after it
+ * has missed it.
+ */
+export const roomChatMessageSchema = z.object({
+  content: chatContentSchema,
+  playerId: playerIdSchema,
+  type: z.literal('room.chat')
+})
+
+/**
  * Split by role so that handing a player the answer is a compile error rather
  * than a review comment: only the host variants reference `hostRoomViewSchema`,
  * the one place `HostTrack` — title, artist, audio — reaches the wire before a
@@ -113,6 +129,7 @@ export const wallIdentifyMessageSchema = z.object({
 export const hostServerMessageSchema = z.discriminatedUnion('type', [
   hostWelcomeMessageSchema,
   hostRoomUpdatedMessageSchema,
+  roomChatMessageSchema,
   timePongMessageSchema,
   protocolErrorMessageSchema
 ])
@@ -120,6 +137,7 @@ export const hostServerMessageSchema = z.discriminatedUnion('type', [
 export const playerServerMessageSchema = z.discriminatedUnion('type', [
   playerWelcomeMessageSchema,
   playerRoomUpdatedMessageSchema,
+  roomChatMessageSchema,
   timePongMessageSchema,
   protocolErrorMessageSchema
 ])
@@ -127,6 +145,7 @@ export const playerServerMessageSchema = z.discriminatedUnion('type', [
 export const wallServerMessageSchema = z.discriminatedUnion('type', [
   wallWelcomeMessageSchema,
   wallRoomUpdatedMessageSchema,
+  roomChatMessageSchema,
   wallTestSoundMessageSchema,
   wallStopSoundTestMessageSchema,
   wallIdentifyMessageSchema,
@@ -135,6 +154,7 @@ export const wallServerMessageSchema = z.discriminatedUnion('type', [
 ])
 
 export type ProtocolErrorMessage = z.infer<typeof protocolErrorMessageSchema>
+export type RoomChatMessage = z.infer<typeof roomChatMessageSchema>
 export type HostServerMessage = z.infer<typeof hostServerMessageSchema>
 export type PlayerServerMessage = z.infer<typeof playerServerMessageSchema>
 export type WallServerMessage = z.infer<typeof wallServerMessageSchema>

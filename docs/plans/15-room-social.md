@@ -1,63 +1,32 @@
 # Stage 15 — A chat in the room, and public rooms
 
-**Both evaluated, both declined.** Neither was built; this file is why, so the
-next person who has the idea reads the reasoning instead of rediscovering it.
-Each ends with the smaller thing that _is_ worth building, because in both cases
-there is one.
+**A chat is built, since 24 December 2026; public rooms are declined.** The
+chat was refused here in August on the ground that everyone sits in one room.
+A player who joined a table from another city is what reopened it.
 
-## A chat in the room — no
+## A chat in the room — built, as bubbles the host governs
 
-The idea: a message field on the player's screen, so the table can talk inside
-the game.
+A table talks in bubbles over its pawns: sixty characters, or one of eight
+emotes sent by name. Two settings on the console's room tab decide it
+(`settings.chat`), remembered from one evening to the next: **what** — texts
+and emotes, emotes alone, or nothing — and **when** — between rounds, or all
+the time. The server applies both to every frame (`isChatAccepted`); a screen
+only hides what would be refused.
 
-**Everyone is already in the same room, and they already have a chat.** It is
-called talking, and it is faster, funnier and needs no protocol.
-[`PRODUCT.md`](../../apps/game/PRODUCT.md) does not describe an app people use
-together from elsewhere: "People in the same room, at the same time, each on a
-screen of their own."
+What the refusal got right is what shaped it:
 
-Four things followed. **The first was narrowed on 19 August 2026**, and most of
-the weight moved onto the other three:
+- **It never competes with a round unless the host says so.** Between rounds is
+  the default: closed from the countdown to the end of the round.
+- **Free text among children is the host's call**, taken back at once from any
+  phase. Emotes alone leave nothing to moderate.
+- **It is not a log.** A message is an event, `room.chat`, beside the snapshot
+  and never in it: shown for five seconds, kept nowhere, not replayed to a
+  screen that reconnects.
 
-1. **It contradicts the product's first principle** — which used to read "the
-   phone is a buzzer, not a screen", and no longer does.
-   [`PRODUCT.md`](../../apps/game/PRODUCT.md) now says a player's screen carries
-   what a player needs to follow the game and stays quiet doing it, so a player
-   reading their own screen is the intended case rather than the failure. A chat
-   is still refused by that principle, but as a question of what earns its place
-   on a screen read in glances rather than as a flat contradiction — a weaker
-   ground than the one written here first. Nothing below depended on it.
-2. **It competes with the game for the one thing the game needs.** During a round
-   a player is racing a clock; between rounds the room is looking at the reveal
-   on the big screen. There is no moment in the loop where a chat is what the
-   player should be doing.
-3. **Free text, no accounts, children in the room.** Anyone who can scan the QR
-   code can type, there is no identity, no report, no block, and no moderation of
-   any kind. Against a stated commitment that the tone "must work with a
-   grandparent and a drunk friend in the same room". A nickname is one field
-   entered once and visible to a host; a chat is an open channel. Those are not
-   the same exposure.
-4. **It is the one shape that breaks the snapshot rule.** State travels as a
-   whole snapshot precisely because a room is small and changes at human speed. A
-   chat is a _log_: it grows without bound, it needs ordering and history, and a
-   client that reconnects needs what it missed. So it is not a field on the room
-   view — it is a second transport discipline beside the one the protocol has.
-
-**Where it would genuinely pay is remote play**, where there is no shared voice
-channel — and remote play is out. Stage 10 was dropped, audio is host-screen only
-and permanently so. Even then, a table playing remotely is already on a video
-call, which carries the voice better than a text field would.
-
-### What is worth building instead, if the itch returns
-
-**Emoji reactions from the phone to the big screen.** One tap, nothing to read,
-a fixed vocabulary so there is nothing to moderate, and it lands where the room
-is already looking rather than on twelve private screens. It gives back the
-banter a chat was wanted for and costs the game nothing.
-
-It is not a new idea here: stage 03 already listed "emoji reactions" beside chat
-as out of scope. The difference is that reactions are compatible with the first
-principle and a chat is not.
+Twenty-four seats talking together stay legible because no bubble ever covers
+another (`bubble-placement.ts`): one with no room near its seat waits, ten
+seconds at most, then is dropped. A seat the screen draws nowhere speaks beside
+the corner menu, one at a time on a phone, since the question is under it.
 
 ## Public rooms, and a list of them — no
 

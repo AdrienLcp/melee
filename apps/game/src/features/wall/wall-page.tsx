@@ -36,6 +36,7 @@ import { useOfferOwnSound } from '@/presentation/audio/own-sound'
 import { useOwnSoundChoice } from '@/presentation/audio/own-sound-choice'
 import { useTimerCue } from '@/presentation/audio/timer-cue'
 import { useVolume } from '@/presentation/audio/volume-provider'
+import { useChatVoice, useOfferChat } from '@/presentation/chat/table-chat'
 import { BlackSquareTurn } from '@/presentation/components/black-square-turn'
 import { BoardTrack } from '@/presentation/components/board-track'
 import { Button } from '@/presentation/components/button'
@@ -115,6 +116,7 @@ export const WallPage: React.FC = () => {
 const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   const translate = useTranslate()
   const [identifyAsks, setIdentifyAsks] = useState(0)
+  const { say } = useChatVoice()
   const {
     clock,
     error,
@@ -124,6 +126,7 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     view: roomView
   } = useWallConnection({
     fadeOffTheSkeleton,
+    onChat: say,
     onIdentify: () => {
       setIdentifyAsks((previous) => previous + 1)
     },
@@ -134,6 +137,7 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   })
   const wallView = useGuestsNamed(roomView)
   const view = wallView === null ? null : asRoomScreenView(wallView)
+  useOfferChat({ connection: null, view, youId: null })
   useWallShape({ openings, send })
   useWorldMapAhead(view?.settings.lineUp ?? [])
   const isSpeaker = wallView?.isSpeaker === true
