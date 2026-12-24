@@ -2234,6 +2234,10 @@
     "note": null,
     "why": "the note carries a scraped encyclopedia title, « Le Opera (gateau) »"
   },
+  "oqdb-212-4": {
+    "drop": true,
+    "why": "A question about a real person's body or sex life, dropped out of respect for their private life."
+  },
   "oqdb-218-3": {
     "drop": true,
     "why": "the first clue does not name its own answer — a balai is not a loup, and the three clues cut away are the ones whose words fit, so the row was only ever a question as a chain"
@@ -2483,12 +2487,12 @@
     "why": "a misspelt decoy"
   },
   "oqdb-432-2": {
-    "prompt": "Quel tatouage sur la fesse droite de Jenna Jameson est devenu sa marque de fabrique ?",
-    "why": "dangling « sa », the owner of the tattoo is never named"
+    "drop": true,
+    "why": "A question about a real person's body or sex life, dropped out of respect for their private life."
   },
   "oqdb-432-3": {
-    "prompt": "Combien d'implants mammaires Jenna Jameson a-t-elle reçus entre 1994 et 2004 ?",
-    "why": "dangling « elle », the subject is never named"
+    "drop": true,
+    "why": "A question about a real person's body or sex life, dropped out of respect for their private life."
   },
   "oqdb-436-1": {
     "prompt": "Comment appelle-t-on la « boîte » recherchée en geocaching ?",
@@ -2499,8 +2503,8 @@
     "why": "The prompt uses a civil name only the theme connects to anyone a player would know."
   },
   "oqdb-441-2": {
-    "prompt": "Qui fut le partenaire de Clara Morgane, en privé et à l'écran, de 1997 à 2002 ?",
-    "why": "dangling « son », the subject named only by the pack"
+    "drop": true,
+    "why": "A question about a real person's body or sex life, dropped out of respect for their private life."
   },
   "oqdb-448-3": {
     "decoys": ["Neptune", "Nereus", "Poseidon"],

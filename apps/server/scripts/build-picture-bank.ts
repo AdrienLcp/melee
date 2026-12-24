@@ -234,6 +234,7 @@ const imageInfoSchema = z.object({
               z.object({
                 extmetadata: z.object({
                   Artist: metadataValue,
+                  Attribution: metadataValue,
                   Credit: metadataValue,
                   License: metadataValue,
                   LicenseShortName: metadataValue,
@@ -279,6 +280,7 @@ const HTML_ENTITIES: Record<string, string> = {
 /** Commons' `Artist` and `Credit` are HTML — a link to a user page, a creator template. */
 const plainTextOf = (html: string): string =>
   html
+    .replace(/<span style="display: none;">[^<]*<\/span>/g, '')
     .replace(/<[^>]*>/g, ' ')
     .replace(/&#(\d+);/g, (_, code: string) =>
       String.fromCodePoint(Number(code))
@@ -298,6 +300,9 @@ const plainTextOf = (html: string): string =>
  */
 const ASSUMED_AUTHOR =
   /^No machine-readable author provided\. (.+) assumed \(based on copyright claims\)\.$/
+
+/** What Commons prints for a file whose page says nobody knows who made it. */
+const UNKNOWN_AUTHOR = 'Unknown author'
 
 const authorOf = (text: string): string => text.replace(ASSUMED_AUTHOR, '$1')
 
@@ -479,8 +484,13 @@ const commonsFileOf = ({
     return `licence ${licenceCode || extmetadata.LicenseShortName?.value || 'none'}`
   }
 
+  const artist = plainTextOf(extmetadata.Artist?.value ?? '')
   const author = authorOf(
-    plainTextOf(extmetadata.Artist?.value ?? '') ||
+    // Whom the licensor asks to be credited, where nobody knows the author.
+    (artist === UNKNOWN_AUTHOR
+      ? plainTextOf(extmetadata.Attribution?.value ?? '')
+      : '') ||
+      artist ||
       plainTextOf(extmetadata.Credit?.value ?? '') ||
       info.user
   )
@@ -522,7 +532,8 @@ const commonsFilesOf = async (
       action: 'query',
       format: 'json',
       formatversion: '2',
-      iiextmetadatafilter: 'Artist|Credit|License|LicenseShortName|LicenseUrl',
+      iiextmetadatafilter:
+        'Artist|Attribution|Credit|License|LicenseShortName|LicenseUrl',
       iiprop: 'extmetadata|mime|size|url|user',
       iiurlwidth: String(DOWNLOADED_WIDTH),
       prop: 'imageinfo',

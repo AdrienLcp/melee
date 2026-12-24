@@ -2,7 +2,7 @@
   "licence": "CC BY-SA 4.0",
   "attributions": [
     {
-      "author": "Philippe Bresoux",
+      "author": "Philippe Bresoux, François Vandergucht and Catherine De Smeytere",
       "language": "fr",
       "licence": "CC BY-SA 4.0",
       "source": "OpenQuizzDB",
@@ -51,7 +51,7 @@
       "url": "https://github.com/amazon-science/mintaka"
     },
     {
-      "author": "Philippe Bresoux, translated into European Portuguese by Melee",
+      "author": "Philippe Bresoux, François Vandergucht and Catherine De Smeytere, translated into European Portuguese by Melee",
       "language": "pt",
       "licence": "CC BY-SA 4.0",
       "source": "OpenQuizzDB",
@@ -95,25 +95,6 @@
       "language": "fr",
       "note": "Clara Morgane a quitté Marseille pour Paris en 2000 et se lança dans l'industrie du film pour adulte afin de « se trouver ».",
       "prompt": "Dans quelle ville Clara Morgane est-elle née en 1981 ?",
-      "theme": "Clara Morgane",
-      "isWellKnown": true,
-      "homeCountry": "FRA"
-    },
-    {
-      "accepted": [],
-      "answer": "Greg Centauro",
-      "category": "arts",
-      "choiceOnly": false,
-      "decoys": [
-        "Fred Coppula",
-        "Christophe Clark",
-        "Claude Mulot"
-      ],
-      "id": "oqdb-441-2",
-      "isAdult": true,
-      "language": "fr",
-      "note": "Ils ont notamment tourné ensemble « La Cambrioleuse » et « La Candidate », parmi les plus connus.",
-      "prompt": "Qui fut le partenaire de Clara Morgane, en privé et à l'écran, de 1997 à 2002 ?",
       "theme": "Clara Morgane",
       "isWellKnown": true,
       "homeCountry": "FRA"
@@ -171,44 +152,6 @@
       "language": "fr",
       "note": "Il s'agissait à l'origine d'un site web personnel, qui aboutit à la création de sites similaires avec d'autres actrices.",
       "prompt": "Quelle société de divertissement porno Jenna Jameson a-t-elle fondé ?",
-      "theme": "Jenna Jameson",
-      "isWellKnown": true,
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Double coeur",
-      "category": "arts",
-      "choiceOnly": false,
-      "decoys": [
-        "Ange",
-        "Fleurs",
-        "Dragon"
-      ],
-      "id": "oqdb-432-2",
-      "isAdult": true,
-      "language": "fr",
-      "note": "Son corps présente d'autres tatouages : un dragon sur la nuque, des fleurs sur la cheville droite, une fille en monokini sur le mollet droit.",
-      "prompt": "Quel tatouage sur la fesse droite de Jenna Jameson est devenu sa marque de fabrique ?",
-      "theme": "Jenna Jameson",
-      "isWellKnown": true,
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Quatre",
-      "category": "arts",
-      "choiceOnly": false,
-      "decoys": [
-        "Douze",
-        "Huit",
-        "Seize"
-      ],
-      "id": "oqdb-432-3",
-      "isAdult": true,
-      "language": "fr",
-      "note": "Elle se fit poser ses premiers implants mammaires pour donner un nouveau souffle à ses carrières de strip-teaseuse et d'actrice porno.",
-      "prompt": "Combien d'implants mammaires Jenna Jameson a-t-elle reçus entre 1994 et 2004 ?",
       "theme": "Jenna Jameson",
       "isWellKnown": true,
       "homeCountry": null
@@ -1579,25 +1522,6 @@
       "prompt": "Quel médecin est spécialisé dans l'appareil génital masculin ?",
       "theme": "Love Academy #18",
       "isWellKnown": false,
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Julio Iglesias",
-      "category": "arts",
-      "choiceOnly": false,
-      "decoys": [
-        "Ricky Martin",
-        "David Bisbal",
-        "Enrique Iglesias"
-      ],
-      "id": "oqdb-212-4",
-      "isAdult": true,
-      "language": "fr",
-      "note": "Julio Iglesias est aussi l'un des artistes les plus vendus de l'histoire de la musique latine, avec des chansons romantiques traduites dans de nombreuses langues, ce qui a renforcé son image de “chanteur de l'amour”.",
-      "prompt": "Quel chanteur hispanique aurait fait l'amour à 3 000 femmes ?",
-      "theme": "Love Academy #18",
-      "isWellKnown": true,
       "homeCountry": null
     },
     {

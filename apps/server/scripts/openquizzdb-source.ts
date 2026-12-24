@@ -15,9 +15,13 @@ import {
 const LISTING_URL = 'https://www.openquizzdb.org/listing'
 const DOWNLOAD_URL = 'https://www.openquizzdb.org/download.php'
 
-/** Everything upstream publishes is written in French rather than translated into it. */
+/**
+ * Everything upstream publishes is written in French rather than translated
+ * into it. Each pack names its own `rédacteur`: 129 is François Vandergucht's,
+ * 207 Catherine De Smeytere's, every other one Philippe Bresoux's.
+ */
 const ATTRIBUTION: Attribution = {
-  author: 'Philippe Bresoux',
+  author: 'Philippe Bresoux, François Vandergucht and Catherine De Smeytere',
   language: 'fr',
   licence: 'CC BY-SA 4.0',
   source: 'OpenQuizzDB',
