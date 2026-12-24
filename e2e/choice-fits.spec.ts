@@ -6440,30 +6440,32 @@ const measureUnderTheMenu = (): string[] => {
     return ['no menu trigger']
   }
 
-  const visibleBoxOf = (box: DOMRect, from: Element) => {
+  // `clip` is the nearest box that may cut the piece: its parent, or for a
+  // word the element holding it, whose ellipsis hides the end of a long name.
+  const visibleBoxOf = (box: DOMRect, clip: Element | null) => {
     let { bottom, left, right, top } = box
 
     for (
-      let ancestor = from.parentElement;
+      let ancestor = clip;
       ancestor !== null;
       ancestor = ancestor.parentElement
     ) {
       const { overflowX, overflowY } = getComputedStyle(ancestor)
 
       if (overflowX !== 'visible' || overflowY !== 'visible') {
-        const clip = ancestor.getBoundingClientRect()
+        const edges = ancestor.getBoundingClientRect()
 
-        top = Math.max(top, clip.top)
-        left = Math.max(left, clip.left)
-        bottom = Math.min(bottom, clip.bottom)
-        right = Math.min(right, clip.right)
+        top = Math.max(top, edges.top)
+        left = Math.max(left, edges.left)
+        bottom = Math.min(bottom, edges.bottom)
+        right = Math.min(right, edges.right)
       }
     }
 
     return { bottom, left, right, top }
   }
-  const isUnderTheMenu = (box: DOMRect, from: Element): boolean => {
-    const { bottom, left, right, top } = visibleBoxOf(box, from)
+  const isUnderTheMenu = (box: DOMRect, clip: Element | null): boolean => {
+    const { bottom, left, right, top } = visibleBoxOf(box, clip)
 
     return (
       right - left > 1 &&
@@ -6503,7 +6505,8 @@ const measureUnderTheMenu = (): string[] => {
     )
   ].filter(
     (piece) =>
-      !isOffstage(piece) && isUnderTheMenu(piece.getBoundingClientRect(), piece)
+      !isOffstage(piece) &&
+      isUnderTheMenu(piece.getBoundingClientRect(), piece.parentElement)
   )
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
   const words: Element[] = []
