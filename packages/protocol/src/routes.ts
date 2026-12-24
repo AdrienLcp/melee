@@ -39,6 +39,14 @@ export const MCP_ROUTE = '/mcp'
  */
 export const EVENING_PAGE_ROUTE = '/:locale/evening'
 
+/** The back office, and the parameter that opens it on one report. */
+export const ADMIN_PAGE_ROUTE = '/admin'
+export const ADMIN_REPORT_PARAM = 'report'
+
+/** The address a sent report's mail carries. */
+export const adminReportPathFor = (id: number): string =>
+  `${ADMIN_PAGE_ROUTE}?${ADMIN_REPORT_PARAM}=${id}`
+
 /**
  * The first segment of every page whose address names no language: a room's
  * screens, the two ends of pairing a wall, the back office. The app routes

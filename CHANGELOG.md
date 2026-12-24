@@ -245,8 +245,11 @@ one part.
   the page, hold the texts for the libraries and for the bundled flags,
   questions and words; Lucide's icons, two OpenQuizzDB authors and one
   photograph are now credited.
-- `[Game]` **The legal page names Google**, which receives the mail a sent
-  report makes, and the rights to restrict and to take back one's data.
+- `[Game]` `[Server]` **A sent report no longer leaves its content in a
+  mailbox.** The mail that announces it holds its number and a link that opens
+  it on `/admin`, where it held the note, the browser and the table's code.
+- `[Game]` **The legal page names Google**, whose Gmail receives that mail, and
+  the rights to restrict and to take back one's data.
 - `[Game]` **A player's reveal fills a wide screen.** On a laptop, a monitor or
   a tablet on its side, the answer, the round and the standings stand side by
   side. The page no longer scrolls: _Prêt_ is always in view and each list

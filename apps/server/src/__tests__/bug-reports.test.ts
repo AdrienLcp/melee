@@ -224,7 +224,7 @@ describe('bug reports', () => {
     expect(bug.status).toBe(204)
   })
 
-  it('[bug-reports] mails the owner the kept row, with the command that reads it back', async () => {
+  it('[bug-reports] mails the owner a link to the kept row, and nothing of the report', async () => {
     const sent: Parameters<MailSender['send']>[0][] = []
     const { app, reports } = createApp({
       mailBugReport: mailBugReportsWith({
@@ -247,8 +247,9 @@ describe('bug reports', () => {
     expect(response.status).toBe(204)
     expect(sent).toHaveLength(1)
     expect(sent[0]?.to).toBe('owner@example.com')
-    expect(sent[0]?.text).toContain(
-      `pnpm reports show ${reports.kept[0]?.id} --env staging`
+    expect(sent[0]?.subject).toBe(`[staging] Bug report ${reports.kept[0]?.id}`)
+    expect(sent[0]?.text).toBe(
+      `https://staging.melee.adrienlcp.com/admin?report=${reports.kept[0]?.id}\n`
     )
   })
 
@@ -277,41 +278,16 @@ describe('bug reports', () => {
 })
 
 describe('bug report mail', () => {
-  it('[bug-reports] carries what sorts a report, and never a nickname or the view', () => {
-    const { subject, text } = bugReportMail({
-      deployment: 'production',
-      id: 42,
-      report: REPORT
+  it('[bug-reports] links to the back office of the site it was sent from', () => {
+    expect(bugReportMail({ deployment: 'production', id: 42 })).toEqual({
+      subject: 'Bug report 42',
+      text: 'https://melee.adrienlcp.com/admin?report=42\n'
     })
-
-    for (const expected of [
-      REPORT.note,
-      'player',
-      'petitbac',
-      'playing',
-      'safari 18.2 on ios',
-      'instagram',
-      'ABCD',
-      '42',
-      'pnpm reports show 42'
-    ]) {
-      expect(`${subject}
-${text}`).toContain(expected)
-    }
-    expect(text).not.toContain('--env staging')
-    expect(`${subject}
-${text}`).not.toContain('Marie')
-    expect(text).not.toContain('seats')
   })
 
-  it('[bug-reports] says a row the database refused has no command to read it', () => {
-    const { text } = bugReportMail({
-      deployment: 'production',
-      id: null,
-      report: { ...REPORT, note: '', roomCode: null }
-    })
+  it('[bug-reports] gives no link to a row the database refused', () => {
+    const { text } = bugReportMail({ deployment: 'production', id: null })
 
-    expect(text).toContain('(no note)')
-    expect(text).not.toContain('pnpm reports show')
+    expect(text).not.toContain('https://')
   })
 })

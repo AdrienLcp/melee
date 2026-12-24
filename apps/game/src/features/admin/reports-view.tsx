@@ -87,16 +87,18 @@ const queryOf = ({ since, ...filters }: Filters, now: number) => ({
 export const ReportsView: React.FC<{
   /** The key the server accepted. */
   adminKey: string
+  /** The report a mail's link opened the console on, opened at once. */
+  linkedReportId: number | null
   /** A report erased on the server, for the rail's count. */
   onDeleted: (id: number) => void
   /** Called once the server stops accepting it. */
   onRefused: () => void
-}> = ({ adminKey, onDeleted, onRefused }) => {
+}> = ({ adminKey, linkedReportId, onDeleted, onRefused }) => {
   const translate = useTranslate()
   const [filters, setFilters] = useState<Filters>({ since: 'week' })
   const [listed, setListed] = useState<Listed | null>(null)
   const [isUnreachable, setIsUnreachable] = useState(false)
-  const [openedId, setOpenedId] = useState<number | null>(null)
+  const [openedId, setOpenedId] = useState(linkedReportId)
   const [listedAt, setListedAt] = useState(0)
   const olderRequest = useRef<AbortController | null>(null)
   const rowList = useRef<HTMLUListElement>(null)

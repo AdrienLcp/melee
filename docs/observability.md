@@ -37,10 +37,9 @@ run, to the owner:
 `adrienlcp.com` — its MX, SPF and DKIM records were added by Cloudflare, and
 the domain had no mail before — and the binding sends from
 `melee@adrienlcp.com` to the account's verified address alone. The mail
-holds the note, role, game, phase, browser, in-app browser, room code,
-build, the report's id and `pnpm reports show <id>` (with `--env staging`
-from staging, the Worker's `DEPLOYMENT` var); never a nickname, the `view`,
-the settings or the trail. It is sent after the answer, through
+holds the report's id and a link that opens it on `/admin`
+(`/admin?report=<id>`, on staging's own site from staging, by the Worker's
+`DEPLOYMENT` var), and nothing of the report: the inbox is Google's. It is sent after the answer, through
 `waitUntil`, and a refused send is a `Could not mail a bug report` log line:
 the report stands either way. Error reports send none.
 

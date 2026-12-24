@@ -2404,7 +2404,7 @@ export const EN_DICTIONARY = defineDictionary({
       analyticsOptOut:
         'Your refusal of audience measurement, if you turn it off below.',
       bugReports:
-        'If you press “Report a problem” in the menu, that screen sends Mêlée what you typed there, if anything, with what it knows at that moment: the browser’s full identification string, the app it was opened in, the screen’s size, zoom and safe margins, your theme and language, the page’s address, the table’s code, game, phase and round, the table as that screen shows it — the nicknames at it included —, the state of its connection, and what the screen went through in the last two minutes: resizes, rotations, the keyboard opening, which kind of field had the focus — never what was typed in it — and its errors. The publisher is told by an email, received in their Gmail inbox (Google), that repeats your note, the screen’s role, the game, the phase, the browser and the table’s code — never a nickname, nor the table as that screen shows it. Nothing leaves before you press Send, no IP address is kept with it, and it is all deleted after 30 days, the email included.',
+        'If you press “Report a problem” in the menu, that screen sends Mêlée what you typed there, if anything, with what it knows at that moment: the browser’s full identification string, the app it was opened in, the screen’s size, zoom and safe margins, your theme and language, the page’s address, the table’s code, game, phase and round, the table as that screen shows it — the nicknames at it included —, the state of its connection, and what the screen went through in the last two minutes: resizes, rotations, the keyboard opening, which kind of field had the focus — never what was typed in it — and its errors. The publisher is told by an email, received in their Gmail inbox (Google), that holds only the report’s number and a link to it: neither your note nor anything the screen sent. Nothing leaves before you press Send, no IP address is kept with it, and the report is deleted after 30 days.',
       challengeLines:
         'The challenge lines the host wrote in advance, and which of them have been played.',
       consoleId:
@@ -2473,7 +2473,7 @@ export const EN_DICTIONARY = defineDictionary({
       deezer:
         'The blind test takes its music from Deezer. What the host searches for, or the playlist they name, is sent to Deezer by Mêlée’s server, with nothing about you. The album covers come through Mêlée’s server too, and so do the 30-second clips when you turn the sound on on your player’s screen: Deezer receives nothing about you. The screen that plays the table’s sound loads them straight from Deezer’s servers, and so does the host’s screen or a big screen with its sound turned on as well, and Deezer therefore receives the IP address and browser name of those screens. <policy>Deezer’s privacy policy</policy> applies to them.',
       google:
-        'Every report sent from the menu also reaches me by email, on Gmail: Google receives that email, your note included, and may store it outside the European Union, the United States among other places. <policy>Google’s page on data transfers</policy> says what covers them.',
+        'When somebody sends a report from the menu, an email tells me so on Gmail. All Google sees in it is the report’s number and a link only I can open.',
       heading: 'Who else receives your data',
       nobodyElse:
         'No other service is called. The typefaces are served by Mêlée itself, and the QR code is drawn in your browser.'

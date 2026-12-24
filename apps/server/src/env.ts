@@ -25,7 +25,7 @@ const envSchema = z.object({
       message: 'Each entry must be an origin exactly as a browser sends it'
     }),
   DEEZER_API_URL: z.url().default('https://api.deezer.com'),
-  /** `staging` on staging: which database the command a bug report's mail prints reads. */
+  /** `staging` on staging: which back office a bug report's mail links to. */
   DEPLOYMENT: z.enum(['production', 'staging']).default('production'),
   /**
    * Where every room and wall pairing is created. Absent means `eu`, so a

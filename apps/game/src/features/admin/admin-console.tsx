@@ -4,6 +4,7 @@ import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'react-aria-components'
 import { flushSync } from 'react-dom'
 
 import { replaceScreen } from '@/infrastructure/browser'
+import { useLinkedReportId } from '@/infrastructure/router/navigation'
 import {
   FaultIcon,
   ReviewIcon,
@@ -66,7 +67,11 @@ export const AdminConsole: React.FC<{
 }> = ({ adminKey, onRefused }) => {
   const translate = useTranslate()
   const format = useAdminFormat()
-  const [view, setView] = useState<AdminView>('sessions')
+  const linkedInAddress = useLinkedReportId()
+  const [linkedReportId, setLinkedReportId] = useState(linkedInAddress)
+  const [view, setView] = useState<AdminView>(
+    linkedInAddress === null ? 'sessions' : 'reports'
+  )
   const [opened, setOpened] = useState<Opened | null>(null)
   const [period, setPeriod] = useState<StatsPeriod>('week')
   const [withOwn, setWithOwn] = useState(false)
@@ -142,6 +147,7 @@ export const AdminConsole: React.FC<{
       onSelectionChange={(key) => {
         if (isAdminView(key)) {
           setView(key)
+          setLinkedReportId(null)
         }
       }}
       orientation='vertical'
@@ -319,6 +325,7 @@ export const AdminConsole: React.FC<{
           <TabPanel className='admin-panel' id='reports'>
             <ReportsView
               adminKey={adminKey}
+              linkedReportId={linkedReportId}
               onDeleted={forgetReport}
               onRefused={onRefused}
             />

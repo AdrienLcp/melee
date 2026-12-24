@@ -334,7 +334,7 @@ export const registerHttpRoutes = ({
         })
       )
 
-      await afterAnswering(context, mailBugReport({ id, report: report.data }))
+      await afterAnswering(context, mailBugReport({ id }))
 
       logger.info('A screen sent a bug report', {
         browser: `${report.data.browser.name} ${report.data.browser.version}`,

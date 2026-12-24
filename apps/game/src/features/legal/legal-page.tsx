@@ -42,7 +42,6 @@ import { THEME_STORAGE_KEY } from '@/presentation/theme/theme-store'
 import {
   CNIL_COMPLAINT_HREF,
   DEEZER_PRIVACY_HREF,
-  GOOGLE_TRANSFERS_HREF,
   HOST,
   MEASUREMENT_RETENTION_MONTHS,
   PUBLISHER
@@ -195,13 +194,7 @@ export const LegalPage: React.FC = () => {
             })}
           />
         </p>
-        <p>
-          <RichText
-            parts={translate.rich('legal.thirdParties.google', {
-              policy: linkTo(GOOGLE_TRANSFERS_HREF)
-            })}
-          />
-        </p>
+        <p>{translate('legal.thirdParties.google')}</p>
         <p>{translate('legal.thirdParties.nobodyElse')}</p>
       </LegalSection>
 

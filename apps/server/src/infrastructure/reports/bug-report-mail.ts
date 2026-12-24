@@ -1,15 +1,14 @@
-import type { BugReport } from '@melee/protocol/http'
+import { adminReportPathFor } from '@melee/protocol/routes'
 
 import { logger } from '@/infrastructure/logging/logger'
 
-/** Which database `pnpm reports` reads the report back from: production unless told otherwise. */
+/** Which site the report was sent from, so which back office its link opens. */
 export type Deployment = 'production' | 'staging'
 
 /** Tells the owner a report was sent from the menu. Never throws: a mail that fails is logged, and the report still stands. */
 export type BugReportMailer = (input: {
   /** The row the store kept, `null` when it could not keep one. */
   id: number | null
-  report: BugReport
 }) => Promise<void>
 
 /** What the Worker's `send_email` binding takes, narrowed to what this mail uses. */
@@ -22,48 +21,29 @@ export type MailSender = {
   }) => Promise<unknown>
 }
 
-const NONE = '—'
+const SITE_ORIGINS: Record<Deployment, string> = {
+  production: 'https://melee.adrienlcp.com',
+  staging: 'https://staging.melee.adrienlcp.com'
+}
 
 /**
- * The mail's subject and body: enough to sort a report without opening the
- * database, and nothing the legal page does not promise. The note is what the
- * person chose to send; the `view`, the settings, the event trail and every
- * nickname they hold stay in the database, read with the command it prints.
+ * The mail's subject and body: the report's number and where to read it. The
+ * inbox belongs to a third party, so nothing of the report itself goes there,
+ * which the legal page promises.
  */
 export const bugReportMail = ({
   deployment,
-  id,
-  report
+  id
 }: {
   deployment: Deployment
   id: number | null
-  report: BugReport
-}): { subject: string; text: string } => {
-  const where = report.roomCode === null ? 'no room' : report.roomCode
-  const command =
+}): { subject: string; text: string } => ({
+  subject: `${deployment === 'staging' ? '[staging] ' : ''}Bug report${id === null ? '' : ` ${id}`}`,
+  text:
     id === null
-      ? 'not kept: the database refused the row, see Workers Logs'
-      : `pnpm reports show ${id}${deployment === 'staging' ? ' --env staging' : ''}`
-  const browser = `${report.browser.name} ${report.browser.version} on ${report.browser.system}`
-
-  return {
-    subject: `${deployment === 'staging' ? '[staging] ' : ''}Bug report: ${report.role}, ${report.game ?? 'no game'}, ${where}`,
-    text: [
-      report.note === '' ? '(no note)' : report.note,
-      '',
-      `Role:     ${report.role}`,
-      `Game:     ${report.game ?? NONE}`,
-      `Phase:    ${report.phase ?? NONE}`,
-      `Browser:  ${browser}${report.inAppBrowser === null ? '' : ` (inside ${report.inAppBrowser})`}`,
-      `Room:     ${report.roomCode ?? NONE}`,
-      `Report:   ${id ?? NONE}`,
-      `Build:    ${report.build}`,
-      '',
-      command,
-      ''
-    ].join('\n')
-  }
-}
+      ? 'Not kept: the database refused the row, see Workers Logs.\n'
+      : `${SITE_ORIGINS[deployment]}${adminReportPathFor(id)}\n`
+})
 
 export const mailBugReportsWith =
   ({
@@ -79,12 +59,12 @@ export const mailBugReportsWith =
     /** The verified destination the binding is restricted to. */
     to: string
   }): BugReportMailer =>
-  async ({ id, report }) => {
+  async ({ id }) => {
     try {
       await sender.send({
         from: { email: from, name: 'Melee' },
         to,
-        ...bugReportMail({ deployment, id, report })
+        ...bugReportMail({ deployment, id })
       })
     } catch (error) {
       logger.error('Could not mail a bug report', {

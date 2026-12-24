@@ -29,7 +29,12 @@ import {
   type RoomCode
 } from '@melee/protocol/identifiers'
 import { isLocale, type Locale } from '@melee/protocol/locale'
-import { EVENING_PAGE_ROUTE, MCP_ROUTE } from '@melee/protocol/routes'
+import {
+  ADMIN_PAGE_ROUTE,
+  ADMIN_REPORT_PARAM,
+  EVENING_PAGE_ROUTE,
+  MCP_ROUTE
+} from '@melee/protocol/routes'
 
 import { eveningFragmentOf } from '@melee/core/room/evening-link'
 import {
@@ -122,7 +127,7 @@ export const pairingPaths = {
 
 /** The back office, read by its owner alone, never indexed and never translated into a path. */
 export const adminPaths = {
-  admin: '/admin',
+  admin: ADMIN_PAGE_ROUTE,
   timerScenes: '/admin/scenes'
 } as const
 
@@ -402,6 +407,13 @@ export const useNewPageOpensAtTop = (): void => {
       window.scrollTo({ behavior: 'instant', top: 0 })
     }
   }, [navigationType, pageKey])
+}
+
+/** The report the back office was opened on, by a sent report's mail, or `null`. */
+export const useLinkedReportId = (): number | null => {
+  const id = Number(useSearchParams()[0].get(ADMIN_REPORT_PARAM))
+
+  return Number.isSafeInteger(id) && id > 0 ? id : null
 }
 
 export const useCameFromWall = (): boolean => {
