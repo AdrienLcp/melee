@@ -29,4 +29,7 @@ export const MEASUREMENT_RETENTION_MONTHS = 25
 
 export const CNIL_COMPLAINT_HREF = 'https://www.cnil.fr/fr/plaintes'
 
+export const GOOGLE_TRANSFERS_HREF =
+  'https://policies.google.com/privacy/frameworks'
+
 export const DEEZER_PRIVACY_HREF = 'https://www.deezer.com/legal/personal-datas'

@@ -68,6 +68,8 @@ screen's IP. A player who turns the sound on gets the clip through
 screen loads a cover through `GET /api/covers`, which the Worker fetches, so no
 other address reaches Deezer — a new image or sound from Deezer goes the same
 way, never straight to a player (`docs/deezer-terms.md`).
+**Google** receives the mail each sent report makes, in the owner's Gmail
+(`legal.thirdParties.google`).
 When the user types something that leaves the site, the field says where it
 goes, naming the service — `blindtest.source.queryHint` under the search,
 `playlistIdHint` under the playlist id.
