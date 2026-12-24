@@ -43,5 +43,9 @@ screen is at hand. What holds it today:
   (`reduced-motion.css`, `.claude/rules/sass-architecture.md`), and nothing
   user-facing assumes the device (`.claude/CLAUDE.md`).
 
+One known gap: the scenes under a running clock (`TimerShow`) move for the
+whole round with no control to stop them, which 2.2.2 (_Pause, Stop, Hide_)
+asks for past five seconds. A reduced-motion preference stills them.
+
 No audit against the full WCAG list has been run. A gap a player reports is a
 bug and fixed as one.

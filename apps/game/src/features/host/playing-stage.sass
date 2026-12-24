@@ -18,10 +18,12 @@
     --choice-k: min(34cqi, 15cqh)
     --choice-cap: min(5.6cqi, 3.8cqh)
 
+    --stage-gap: clamp(var(--space-xs), 2.2cqmin, var(--space-m))
+
     container: playing / size
     display: flex
     flex-direction: column
-    gap: clamp(var(--space-xs), 2.2cqmin, var(--space-m))
+    gap: var(--stage-gap)
     min-height: 0
 
     // With nothing but the card, it takes the room the tiles would have had.
@@ -34,6 +36,36 @@
         flex: 0 1 auto
         margin-block: auto
         width: min(100%, 72rem)
+
+    // The scene takes the rows over the card and an empty box the same under
+    // it, so the card stays where its own margins centred it. Neither box
+    // costs the column a gap.
+    &[data-show='on-card']
+      &::after
+        content: ''
+        flex: 1 1 0
+        margin-block-start: calc(-1 * var(--stage-gap))
+        order: 1
+
+      > .timer-show
+        flex: 1 1 0
+        margin-block-end: calc(-1 * var(--stage-gap))
+        order: -1
+
+      > .round-card
+        margin-block: 0
+
+      > :not(.round-card, .timer-show)
+        order: 2
+
+    // The same under the question's words, in the paper they leave.
+    &[data-show='in-card'] > .round-card
+      &::before
+        content: ''
+        flex: 1 1 0
+
+      > .timer-show
+        flex: 1 1 0
 
     &:has(> .challenge-placing) > .round-card
       flex: none

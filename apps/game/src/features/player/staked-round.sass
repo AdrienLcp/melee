@@ -26,6 +26,13 @@
       display: grid
       grid-template: minmax(0, 1fr) / minmax(0, 1fr)
 
+      > *
+        grid-area: 1 / 1
+
+      // Under the field's last line, where nothing is asked above it.
+      .timer-show
+        margin-block-start: 18rem
+
       // The four tiles' own form takes the cell, whatever the framed page's
       // grid would have done with it lying down.
       .answer-form.choices

@@ -1,0 +1,565 @@
+// One beat for every scene, 120 to the minute: a clip's own tempo reaches no
+// screen. A figure's `--lag` counts in these.
+$beat: 0.5s
+
+// One unit of a scene's own 300 × 100 drawing, which the box scales whole.
+$unit: 1px
+
+@mixin swings($name, $beats: 1, $easing: ease-in-out)
+  animation: $name ($beat * $beats) $easing calc(var(--lag, 0) * -1 * #{$beat}) infinite alternate
+
+@mixin loops($name, $beats, $easing: linear)
+  animation: $name ($beat * $beats) $easing calc(var(--lag, 0) * -1 * #{$beat}) infinite
+
+@layer components
+  // Sized by the room the round leaves it, never by the drawing.
+  .timer-show
+    container-type: size
+    min-height: 0
+    min-width: 0
+    overflow: clip
+    pointer-events: none
+
+    // Comes up from behind the edge it stands on.
+    > .timer-scene
+      animation: timer-show-rises var(--transition-slow, 0s) var(--ease-out) backwards
+      transition: opacity var(--transition-base, 0s) var(--ease-out)
+
+      // Under this a figure is a smudge from across the room.
+      @container (height < 4rem) or (width < 6rem)
+        opacity: 0
+        visibility: hidden
+
+  .timer-scene
+    block-size: 100%
+    display: block
+    inline-size: 100%
+    overflow: visible
+
+    .contour
+      stroke: var(--ink)
+      stroke-width: 2.4
+
+    .dancer
+      fill: var(--pawn)
+
+    .limb,
+    .string,
+    .note,
+    .skipping-rope
+      fill: none
+      stroke: var(--ink)
+      stroke-linecap: round
+      stroke-linejoin: round
+      stroke-width: 3.4
+
+    .string
+      stroke-width: 1.2
+
+    .note
+      stroke-width: 2.2
+
+    .skipping-rope
+      stroke-width: 2.4
+
+    .eyes,
+    .smile
+      fill: none
+      stroke: var(--tile-ink)
+      stroke-linecap: round
+      stroke-width: 2
+
+    .smile
+      stroke-width: 1.4
+
+    .mouth
+      fill: var(--tile-ink)
+
+    .printed
+      fill: var(--print)
+      stroke: var(--ink)
+      stroke-linejoin: round
+      stroke-width: 2
+
+    .paper
+      fill: var(--card)
+
+    // On the shapes, scaled up with them.
+    .singer,
+    .hopper
+      .printed
+        stroke-width: 1.1
+
+      .eyes
+        stroke-width: 1.2
+
+    .vinyl
+      fill: var(--tile-ink)
+      stroke: var(--ink)
+      stroke-width: 2
+
+    .groove-line
+      fill: none
+      stroke: var(--card)
+      stroke-width: 1.4
+
+    // The joints, in a figure's own 40 × 62 box.
+    .torso
+      transform-origin: 20px 44px
+
+    .arm.left
+      transform-origin: 14px 25px
+
+    .arm.right
+      transform-origin: 26px 25px
+
+    .left > .forearm
+      transform-origin: 5px 31px
+
+    .right > .forearm
+      transform-origin: 35px 31px
+
+    .leg
+      transform-origin: 20px 60px
+
+    [data-dance='bounce']
+      .torso
+        @include swings(timer-dips)
+
+      .leg
+        @include swings(timer-knees-bend)
+
+      .arm.left
+        @include swings(timer-left-arm-up)
+
+      .arm.right
+        @include swings(timer-right-arm-up)
+
+    [data-dance='sway']
+      .torso
+        @include swings(timer-leans, 2)
+
+      .arm.left
+        @include swings(timer-arm-waves, 2)
+
+      .arm.right
+        @include swings(timer-arm-waves, 2)
+
+    [data-dance='disco']
+      .torso
+        @include swings(timer-hips, 1)
+
+      .arm.right
+        @include swings(timer-points, 2, cubic-bezier(0.7, 0, 0.3, 1))
+
+      .right > .forearm
+        transform: rotate(68deg)
+
+      .leg.left
+        @include swings(timer-knees-bend)
+
+    [data-dance='floss']
+      .torso
+        @include swings(timer-hips, 1)
+
+      .arm.left
+        @include swings(timer-left-arm-flosses)
+
+      .arm.right
+        @include swings(timer-right-arm-flosses)
+
+      .left > .forearm
+        transform: rotate(-80deg)
+
+      .right > .forearm
+        transform: rotate(80deg)
+
+    [data-dance='jack']
+      @include swings(timer-jumps, 1, cubic-bezier(0.2, 0.7, 0.4, 1))
+
+      .leg
+        transform-origin: 20px 42px
+
+      .leg.left
+        @include swings(timer-left-leg-out)
+
+      .leg.right
+        @include swings(timer-right-leg-out)
+
+      .arm.left
+        @include swings(timer-left-arm-up)
+
+      .arm.right
+        @include swings(timer-right-arm-up)
+
+    [data-dance='kick']
+      .torso
+        @include swings(timer-leans, 2)
+
+      .leg
+        transform-origin: 20px 42px
+
+      .leg.left
+        @include loops(timer-left-leg-kicks, 4, ease-in-out)
+
+      .leg.right
+        @include loops(timer-right-leg-kicks, 4, ease-in-out)
+
+      .arm.left
+        @include swings(timer-left-arm-up, 2)
+
+      .arm.right
+        @include swings(timer-arm-waves, 2)
+
+    [data-dance='march']
+      .torso
+        @include swings(timer-leans, 1)
+
+      .leg.left
+        @include swings(timer-left-foot-lifts)
+
+      .leg.right
+        @include swings(timer-right-foot-lifts)
+
+      .arm.left
+        @include swings(timer-left-arm-up)
+
+      .arm.right
+        @include swings(timer-arm-waves)
+
+    [data-dance='juggle']
+      .torso
+        @include swings(timer-hips, 2)
+
+      .arm.left
+        @include swings(timer-arm-waves, 1)
+
+      .arm.right
+        @include swings(timer-arm-waves, 1)
+
+    [data-dance='ride']
+      .torso
+        @include swings(timer-dips, 2)
+
+      .leg
+        @include swings(timer-knees-bend, 2)
+
+      .arm.left
+        @include swings(timer-left-arm-up, 2)
+
+      .arm.right
+        @include swings(timer-right-arm-up, 2)
+
+    [data-dance='scratch']
+      .torso
+        @include swings(timer-dips)
+
+      .arm.left
+        @include swings(timer-left-arm-scratches, 0.5)
+
+      .arm.right
+        @include swings(timer-right-arm-up, 2)
+
+      .left > .forearm
+        transform: rotate(-90deg)
+
+    [data-dance='jump']
+      @include swings(timer-jumps-the-rope, 1, cubic-bezier(0.5, 0, 0.9, 0.6))
+
+      .arm.left
+        @include swings(timer-left-arm-up)
+
+      .arm.right
+        @include swings(timer-right-arm-up)
+
+    [data-dance='turn']
+      .torso
+        @include swings(timer-dips)
+
+      .arm
+        @include swings(timer-arm-waves)
+
+    .skipping-rope
+      @include swings(timer-rope-turns)
+
+      transform-origin: 150px 66px
+
+    .level
+      @include swings(timer-level-rises, 1.4)
+
+      transform-box: fill-box
+      transform-origin: bottom
+
+    .record
+      @include loops(timer-spins, 4)
+
+    .speaker
+      @include swings(timer-speaker-pumps, 0.5)
+
+    .note
+      @include loops(timer-note-floats, 4, ease-out)
+
+    .parade
+      --lag: 6
+
+      @include loops(timer-parades, 18)
+
+    .singer
+      @include loops(timer-sings, 4, ease-in-out)
+
+      transform-origin: 0 9px
+
+    .mouth
+      animation: inherit
+      animation-name: timer-mouth-opens
+      transform-box: fill-box
+      transform-origin: center
+
+    .hopper
+      @include loops(timer-hops, 4, ease-in-out)
+
+    .quarter-turns
+      animation: inherit
+      animation-name: timer-quarter-turns
+
+    // Four shapes, one beat apart, over the two hands.
+    .throw-across
+      @include swings(timer-throws-across, 2, linear)
+
+    .throw-up
+      animation: timer-throws-up $beat cubic-bezier(0.2, 0.6, 0.4, 1) calc(var(--lag, 0) * -1 * #{$beat}) infinite alternate
+
+    .plank
+      @include swings(timer-plank-tips, 2)
+
+      transform-origin: 150px 76px
+
+    .roll-across
+      @include swings(timer-rolls-across, 6)
+
+    .rolling
+      @include swings(timer-ball-turns, 6)
+
+    .pendulum
+      transform-origin: center 8px
+
+      &[data-end='first']
+        @include loops(timer-first-ball-swings, 3)
+
+        transform-origin: 112px 8px
+
+      &[data-end='last']
+        @include loops(timer-last-ball-swings, 3)
+
+        transform-origin: 188px 8px
+
+    // Someone who asked for no motion gets the drawing, standing still.
+    @media (prefers-reduced-motion: reduce)
+      &,
+      *
+        animation: none
+
+      // Fanned over the hands, where a stopped throw would pile on the face.
+      .throw-across
+        transform: translateX(calc((var(--lag) - 1.5) * 16 * $unit))
+
+      .throw-up
+        transform: translateY(-26 * $unit)
+
+  @keyframes timer-show-rises
+    from
+      transform: translateY(100%)
+
+  @keyframes timer-dips
+    to
+      transform: translateY(5 * $unit)
+
+  @keyframes timer-knees-bend
+    to
+      transform: scaleY(0.72)
+
+  @keyframes timer-leans
+    from
+      transform: rotate(-9deg)
+    to
+      transform: rotate(9deg)
+
+  @keyframes timer-hips
+    from
+      transform: translateX(-2.5 * $unit) rotate(-4deg)
+    to
+      transform: translateX(2.5 * $unit) rotate(4deg)
+
+  @keyframes timer-left-arm-up
+    to
+      transform: rotate(95deg)
+
+  @keyframes timer-right-arm-up
+    to
+      transform: rotate(-95deg)
+
+  @keyframes timer-arm-waves
+    from
+      transform: rotate(-24deg)
+    to
+      transform: rotate(24deg)
+
+  @keyframes timer-points
+    from
+      transform: rotate(-95deg)
+    to
+      transform: rotate(75deg)
+
+  @keyframes timer-left-arm-flosses
+    from
+      transform: rotate(35deg)
+    to
+      transform: rotate(-70deg)
+
+  @keyframes timer-right-arm-flosses
+    from
+      transform: rotate(70deg)
+    to
+      transform: rotate(-35deg)
+
+  @keyframes timer-left-arm-scratches
+    from
+      transform: rotate(-12deg)
+    to
+      transform: rotate(-34deg)
+
+  @keyframes timer-jumps
+    to
+      transform: translateY(-8 * $unit)
+
+  // Up while the rope passes under, which is where the rope starts.
+  @keyframes timer-jumps-the-rope
+    from
+      transform: translateY(-14 * $unit)
+
+  @keyframes timer-left-leg-out
+    to
+      transform: rotate(18deg)
+
+  @keyframes timer-right-leg-out
+    to
+      transform: rotate(-18deg)
+
+  @keyframes timer-left-leg-kicks
+    0%, 50%, 100%
+      transform: rotate(0deg)
+    25%
+      transform: rotate(46deg)
+
+  @keyframes timer-right-leg-kicks
+    0%, 50%, 100%
+      transform: rotate(0deg)
+    75%
+      transform: rotate(-46deg)
+
+  @keyframes timer-left-foot-lifts
+    from
+      transform: translateY(-5 * $unit)
+
+  @keyframes timer-right-foot-lifts
+    to
+      transform: translateY(-5 * $unit)
+
+  @keyframes timer-rope-turns
+    to
+      transform: scaleY(-1.5)
+
+  @keyframes timer-level-rises
+    from
+      transform: scaleY(0.15)
+
+  @keyframes timer-spins
+    to
+      transform: rotate(1turn)
+
+  @keyframes timer-speaker-pumps
+    to
+      transform: scale(1.35)
+
+  @keyframes timer-note-floats
+    from
+      opacity: 0
+      transform: translateY(10 * $unit) rotate(-12deg)
+    30%
+      opacity: 1
+    to
+      opacity: 0
+      transform: translateY(-20 * $unit) rotate(14deg)
+
+  @keyframes timer-parades
+    from
+      transform: translateX(-310 * $unit)
+    to
+      transform: translateX(310 * $unit)
+
+  @keyframes timer-sings
+    0%, 50%, 100%
+      transform: scale(1, 1)
+    25%
+      transform: scale(0.92, 1.14)
+
+  @keyframes timer-mouth-opens
+    0%, 50%, 100%
+      transform: scale(1, 0.25)
+    25%
+      transform: scale(1.1, 1.3)
+
+  @keyframes timer-hops
+    0%, 50%, 100%
+      transform: translateY(0)
+    25%
+      transform: translateY(-24 * $unit)
+
+  @keyframes timer-quarter-turns
+    0%
+      transform: rotate(0deg)
+    50%, 100%
+      transform: rotate(1turn)
+
+  @keyframes timer-throws-across
+    from
+      transform: translateX(-22 * $unit)
+    to
+      transform: translateX(22 * $unit)
+
+  @keyframes timer-throws-up
+    to
+      transform: translateY(-34 * $unit)
+
+  @keyframes timer-plank-tips
+    from
+      transform: rotate(-9deg)
+    to
+      transform: rotate(9deg)
+
+  @keyframes timer-rolls-across
+    from
+      transform: translateX(-90 * $unit)
+    to
+      transform: translateX(90 * $unit)
+
+  // As far round as the ground it covers: 180 units on a radius of 18.
+  @keyframes timer-ball-turns
+    to
+      transform: rotate(573deg)
+
+  @keyframes timer-first-ball-swings
+    0%, 50%, 100%
+      animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1)
+      transform: rotate(0deg)
+    25%
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4)
+      transform: rotate(42deg)
+
+  @keyframes timer-last-ball-swings
+    0%, 50%, 100%
+      animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1)
+      transform: rotate(0deg)
+    75%
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4)
+      transform: rotate(-42deg)

@@ -8,6 +8,13 @@ one part.
 
 ### Features
 
+- `[Game]` **The table's pawns dance while the clock runs.** Under a blind
+  test, on the wall and the host's screen, they dance, mix records, lead a
+  conga or bring out a boombox; under a question they juggle, skip rope, ride
+  a seesaw or walk on a ball. Eleven scenes come round one a round, played by
+  the pieces of whoever is at the table. On a player's screen, their own pawn
+  dances under the answer they type. A device set to reduce motion shows them
+  still.
 - `[Game]` `[Server]` **The table talks, in bubbles over the pawns.** _Tchat_,
   beside the menu, sends a line of sixty characters or one of eight emojis; it
   shows for five seconds over the seat's pawn on every screen, then goes, and

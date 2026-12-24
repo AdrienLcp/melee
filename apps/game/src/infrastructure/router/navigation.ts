@@ -120,9 +120,10 @@ export const pairingPaths = {
   wallPairing: '/wall'
 } as const
 
-/** The back office: one page, read by its owner alone, never indexed and never translated into a path. */
+/** The back office, read by its owner alone, never indexed and never translated into a path. */
 export const adminPaths = {
-  admin: '/admin'
+  admin: '/admin',
+  timerScenes: '/admin/scenes'
 } as const
 
 /**

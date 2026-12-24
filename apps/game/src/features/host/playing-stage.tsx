@@ -57,6 +57,7 @@ import { NumberTile } from '@/presentation/components/number-tile'
 import { RoundProgress } from '@/presentation/components/round-progress'
 import { ThinkAlikeTable } from '@/presentation/components/think-alike-table'
 import { TimelineStrip } from '@/presentation/components/timeline-strip'
+import { TimerShow } from '@/presentation/components/timer-show'
 import { usePairAsks } from '@/presentation/components/use-pair-asks'
 import { useShownColour } from '@/presentation/components/use-shown-colour'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
@@ -74,6 +75,15 @@ import './playing-stage.sass'
 
 /** Past this a candidate is a sentence, and four of them read as four rows. */
 const LONG_CHOICE_LENGTH = 60
+
+/** The rounds whose stage is the card alone, where a scene stands on it. */
+const CARD_ALONE_CONTENTS: readonly RoundView['content']['kind'][] = [
+  'atlas',
+  'blindtest',
+  'estimate',
+  'mostlikely',
+  'quiz'
+]
 
 type PlayingStageProps = {
   /**
@@ -137,6 +147,25 @@ export const PlayingStage: React.FC<PlayingStageProps> = ({
   const shownColour = useShownColour({ clock, round })
   const closesInMs = currentDeadline({ clock, view })?.remainingMs ?? null
   const isMoving = matchsticks !== null && mode === 'move' && onAnswer !== null
+  // Beside tiles or a field the card fills its column and the scene plays at
+  // its foot; alone in the stage, the card is what the scene stands on.
+  const showPlace =
+    roundDurationMs === null ||
+    atlas?.shown != null ||
+    !CARD_ALONE_CONTENTS.includes(round.content.kind)
+      ? null
+      : mode === 'choice' || isTyping
+        ? 'in-card'
+        : onAnswer === null || mode === 'buzzer'
+          ? 'on-card'
+          : null
+  const show = (
+    <TimerShow
+      playerCount={view.players.length}
+      roomCode={view.code}
+      round={round}
+    />
+  )
 
   // The climb takes the whole stage: the ladder is the question, the clock
   // and the field, so none of the shared card, tiles or pawns is drawn.
@@ -299,6 +328,7 @@ export const PlayingStage: React.FC<PlayingStageProps> = ({
           )}
         </p>
       )}
+      {showPlace === 'in-card' && show}
     </section>
   )
 
@@ -360,6 +390,7 @@ export const PlayingStage: React.FC<PlayingStageProps> = ({
             ? 'watching'
             : 'answering'
       }
+      data-show={showPlace ?? undefined}
       data-swatch={
         swatch === null
           ? undefined
@@ -403,6 +434,7 @@ export const PlayingStage: React.FC<PlayingStageProps> = ({
       ) : (
         roundCard(null)
       )}
+      {showPlace === 'on-card' && show}
       {higherLower !== null && onAnswer === null && (
         <HigherLowerPairs
           pairs={higherLower.pairs}

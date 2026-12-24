@@ -53,6 +53,13 @@ const pageFor = {
     }),
     module: 'src/features/admin/admin-page.tsx'
   },
+  [paths.timerScenes]: {
+    lazy: async () => ({
+      Component: (await import('@/features/admin/timer-scenes-page'))
+        .TimerScenesPage
+    }),
+    module: 'src/features/admin/timer-scenes-page.tsx'
+  },
   [paths.assistant]: {
     lazy: async () => ({
       Component: (await import('@/features/assistant/assistant-page'))

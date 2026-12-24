@@ -2703,8 +2703,19 @@ verdict, the standings — may take its time.
   than motion.
 - **The flip** — instant: the reflex stimulus is a colour change and nothing
   else.
-- **Continuous motion** — only `Spinner` and the reconnecting dot of
-  `ConnectionStatus`.
+- **Continuous motion** — `Spinner`, the reconnecting dot of
+  `ConnectionStatus`, and the scenes under a running clock (`TimerShow`).
+- **The scenes under the clock** — while a round's clock runs, the table's own
+  pawns grow arms, legs and a face: they dance under a blind test and pass the
+  time under a question (`timer-scene.ts` holds the list, one a round, in
+  turn; `/admin/scenes` shows them all). On the wall and the console they
+  stand on the question card where it is alone, and play at its foot beside
+  the tiles or a field; on a player's screen the seat's own pawn dances under
+  a typed answer. A scene is given the rows the round leaves and never one of
+  its own, so nothing moves for it, and under 4rem it is not drawn. Never in
+  Reflex, Inner clock, Shades or a game with a stage of its own: there a thing
+  that moves is the game, or breaks it. No clip's tempo reaches a screen, so
+  every dance keeps 120 beats a minute. Reduced motion draws the scene still.
 
 ## Sound and touch
 

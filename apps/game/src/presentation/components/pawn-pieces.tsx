@@ -64,6 +64,11 @@ export const useSeatPawnPiece = (seat: number): PawnPiece =>
 export const useSeatId = (seat: number): PlayerId | null =>
   useContext(PawnPiecesContext).get(seat)?.id ?? null
 
+/** The piece this player stands as, wherever it sits in the roster. */
+export const usePlayerPawnPiece = (playerId: PlayerId | null): PawnPiece =>
+  [...useContext(PawnPiecesContext).values()].find(({ id }) => id === playerId)
+    ?.piece ?? UNKNOWN_SEAT_PIECE
+
 /** Every seat's piece at once, for a drawing that tints several seats together. */
 export const useSeatPawnPieces = (): ((seat: number) => PawnPiece) => {
   const pieces = useContext(PawnPiecesContext)

@@ -19,6 +19,7 @@ import {
 } from '@/features/player/answer-forms'
 import { RoundQuestion } from '@/features/player/round-question'
 import { StakeMark } from '@/presentation/components/stake-mark'
+import { TimerSolo } from '@/presentation/components/timer-show'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 
 import './choosing-round.sass'
@@ -102,7 +103,12 @@ export const StakedRound: React.FC<StakedRoundProps> = ({
             }
           }}
         />
-        {answer !== null && <div className='staked-answer'>{answer}</div>}
+        {answer !== null && (
+          <div className='staked-answer'>
+            {answer}
+            {held === 'cash' && <TimerSolo round={round} youId={youId} />}
+          </div>
+        )}
       </div>
     </section>
   )

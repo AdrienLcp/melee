@@ -168,6 +168,7 @@ import { TeamMove } from '@/presentation/components/team-move'
 import { TeamRoster } from '@/presentation/components/team-roster'
 import { ThisRoundHeading } from '@/presentation/components/this-round-heading'
 import { TimelineStrip } from '@/presentation/components/timeline-strip'
+import { TimerSolo } from '@/presentation/components/timer-show'
 import { typedName } from '@/presentation/components/typed-name'
 import {
   useMoveWords,
@@ -978,6 +979,7 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
             round={round}
             verdict={view.yourVerdict}
           />
+          <TimerSolo round={round} youId={view.youId} />
         </section>
       )
     }
