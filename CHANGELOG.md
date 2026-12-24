@@ -238,6 +238,15 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The blind test says where its music comes from.** _Musique :
+  Deezer_ stands on every reveal and under the choice of source, and the
+  credits link to Deezer.
+- `[Game]` **The credits carry every licence in full.** Two files, linked from
+  the page, hold the texts for the libraries and for the bundled flags,
+  questions and words; Lucide's icons, two OpenQuizzDB authors and one
+  photograph are now credited.
+- `[Game]` **The legal page names Google**, which receives the mail a sent
+  report makes, and the rights to restrict and to take back one's data.
 - `[Game]` **A player's reveal fills a wide screen.** On a laptop, a monitor or
   a tablet on its side, the answer, the round and the standings stand side by
   side. The page no longer scrolls: _Prêt_ is always in view and each list
@@ -544,6 +553,8 @@ one part.
   Firefox had just dropped, thirty-two reports in one evening. Nor is a view
   transition skipped on a hidden page, nor a console taken over from another
   screen.
+- `[Server]` **Four adult questions about real people's bodies and sex lives
+  are gone** from the quiz.
 - `[Game]` **`/admin` holds still when _Sans mes tables_ is ticked.** The count
   of rounds left out took its place in the bar, which wrapped the switch onto a
   second line and pushed the page down. It now fades in under the switch.
