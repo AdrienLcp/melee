@@ -4,7 +4,11 @@ import { ABANDONED_SEAT_MS } from '@melee/core/room/seat-presence'
 
 import { sendErrorReport } from '@/infrastructure/api/melee-api'
 
-import { noteRoomView, reportFatalRefusal } from './diagnostics'
+import {
+  noteRoomView,
+  reportFatalRefusal,
+  watchUnhandledFaults
+} from './diagnostics'
 
 vi.mock('@/infrastructure/api/melee-api', () => ({ sendErrorReport: vi.fn() }))
 vi.mock('@/infrastructure/browser', async (importOriginal) => ({
@@ -67,5 +71,38 @@ describe('reportFatalRefusal', () => {
     reportFatalRefusal(roomNotFound)
 
     expect(sendErrorReport).not.toHaveBeenCalled()
+  })
+  it('[diagnostics] stays quiet for a console taken over from another screen', () => {
+    seeRoom(3)
+
+    reportFatalRefusal({ ...roomNotFound, code: 'host_already_connected' })
+
+    expect(sendErrorReport).not.toHaveBeenCalled()
+  })
+})
+
+describe('watchUnhandledFaults', () => {
+  it('[diagnostics] reports a rejection, never a view transition the browser skipped', () => {
+    const page = new EventTarget()
+    const reject = (reason: unknown): void => {
+      page.dispatchEvent(
+        Object.assign(new Event('unhandledrejection'), { reason })
+      )
+    }
+    vi.stubGlobal('window', page)
+    vi.mocked(sendErrorReport).mockClear()
+    watchUnhandledFaults()
+
+    reject(
+      new DOMException(
+        'Transition was aborted because of invalid state. Document hidden',
+        'InvalidStateError'
+      )
+    )
+    expect(sendErrorReport).not.toHaveBeenCalled()
+
+    reject(new TypeError('n is undefined'))
+    expect(sendErrorReport).toHaveBeenCalledOnce()
+    vi.unstubAllGlobals()
   })
 })

@@ -2652,7 +2652,7 @@ const PORTUGUESE = defineDictionary({
       slateKeys:
         'As respostas de uma ardósia que o anfitrião escreveu antecipadamente, antes de a mesa abrir.',
       staleBuild:
-        'Quando este separador se recarregou sozinho numa versão mais recente do site, para que nunca se recarregue duas vezes seguidas.',
+        'Quando este separador se recarregou sozinho numa versão mais recente do site, para que não se recarregue sem parar.',
       theme: 'O tema que escolheste: claro, escuro ou o do teu sistema.',
       thinkalikeLines:
         'As propostas de «Pensa como a mesa» que o anfitrião escreveu antecipadamente, e quais delas já foram jogadas.',

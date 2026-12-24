@@ -4,6 +4,8 @@ import type { HostRoomView } from '@melee/protocol/room'
 
 import { ambientMoodOf } from '@melee/core/room/ambient-music'
 
+import { holdWhileReloading } from '@/infrastructure/stale-build'
+
 import type { SoundtrackPlayer } from './ambient/soundtrack'
 import { onCuesRunning, unlockCues } from './cue-audio'
 
@@ -15,6 +17,10 @@ export const MUSIC_SHARE = 0.35
 
 /** Long enough for the bus to fade out before the player is let go. */
 const LET_GO_AFTER_MS = 2_500
+
+const importSoundtrack = holdWhileReloading(
+  () => import('./ambient/soundtrack')
+)
 
 /**
  * The room's soundtrack, on the screen the room listens to — `view` is `null`
@@ -76,7 +82,7 @@ export const useAmbientMusic = ({
       }
 
       isLoading = true
-      void import('./ambient/soundtrack').then(({ startSoundtrack }) => {
+      void importSoundtrack().then(({ startSoundtrack }) => {
         if (!isCancelled) {
           started = startSoundtrack({
             context,

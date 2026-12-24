@@ -2451,7 +2451,7 @@ export const EN_DICTIONARY = defineDictionary({
       slateKeys:
         'The answers to a slate the host typed in advance, before the table opens.',
       staleBuild:
-        'When this tab last reloaded itself onto a newer version of the site, so it never reloads twice in a row.',
+        'When this tab last reloaded itself onto a newer version of the site, so it never reloads in a loop.',
       theme: 'The theme you picked: light, dark or your system’s.',
       thinkalikeLines:
         'The “great minds” prompts the host wrote in advance, and which of them have been played.',

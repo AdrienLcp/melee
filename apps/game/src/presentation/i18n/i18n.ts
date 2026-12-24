@@ -2,6 +2,8 @@ import { createI18n } from '@adrienlcp/i18n'
 
 import { DEFAULT_LOCALE, type Locale } from '@melee/protocol/locale'
 
+import { holdWhileReloading } from '@/infrastructure/stale-build'
+
 import { EN_DICTIONARY } from './dictionary-en'
 
 /**
@@ -22,13 +24,15 @@ export const i18n = createI18n({
   defaultLocale: DEFAULT_LOCALE,
   dictionaries: {
     en: EN_DICTIONARY,
-    fr: () =>
+    fr: holdWhileReloading(() =>
       import('./dictionary-fr').then(({ FR_DICTIONARY }) => ({
         default: FR_DICTIONARY
-      })),
-    pt: () =>
+      }))
+    ),
+    pt: holdWhileReloading(() =>
       import('./dictionary-pt').then(({ PT_DICTIONARY }) => ({
         default: PT_DICTIONARY
       }))
+    )
   } satisfies Record<Locale, unknown>
 })

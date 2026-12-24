@@ -535,6 +535,15 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A screen opened during a deploy no longer lands on the error
+  page.** For under a minute after one, a page can come from the new version
+  while its files still answer 404. The tab reloaded once, met the same 404
+  and gave up; it now tries three more times, five to twenty seconds apart.
+- `[Game]` **Firefox leaving a page that is still loading is not a fault.** The
+  soundtrack, the motion engine, the map and the dictionaries read a module
+  Firefox had just dropped, thirty-two reports in one evening. Nor is a view
+  transition skipped on a hidden page, nor a console taken over from another
+  screen.
 - `[Game]` **`/admin` holds still when _Sans mes tables_ is ticked.** The count
   of rounds left out took its place in the bar, which wrapped the switch onto a
   second line and pushed the page down. It now fades in under the switch.

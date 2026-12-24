@@ -5,16 +5,31 @@ import { decodeMessage } from '@melee/protocol/codec'
 import { reloadPage } from '@/infrastructure/browser'
 import { nowMs } from '@/infrastructure/clock'
 import {
-  readStaleBuildReloadAt,
-  writeStaleBuildReloadAt
+  readStaleBuildReload,
+  writeStaleBuildReload
 } from '@/infrastructure/storage/stale-build-storage'
 
-/** Long enough to cover a reload, short enough that a later deploy still heals. */
-export const STALE_BUILD_RELOAD_COOLDOWN_MS = 10_000
+/** Long enough to cover a reload and the first try of its socket. */
+const JUST_RELOADED_MS = 10_000
+
+/**
+ * How long each reload in a row waits after a lost module. For the first
+ * minute of a deploy the page can come from the new build and its chunks still
+ * answer 404: reports on 23 December, forty seconds after one. A reload at
+ * once meets the same 404, and past the last wait the failure is left to
+ * surface.
+ */
+const LOST_MODULE_WAITS_MS: readonly number[] = [0, 5_000, 10_000, 20_000]
+
+/** What is refused again after a reload is not healed by another one. */
+const ONE_RELOAD_MS: readonly number[] = [0]
+
+/** A reload older than this, wait included, is another deploy's. */
+const RELOADS_IN_A_ROW_MS = 60_000
 
 const NEVER_SETTLES: Promise<never> = new Promise(() => undefined)
 
-const lastReloadAtBoot = readStaleBuildReloadAt()
+const lastReloadAtBoot = readStaleBuildReload()
 
 /**
  * This page is the one a stale-build reload just fetched: the screen says it
@@ -22,8 +37,7 @@ const lastReloadAtBoot = readStaleBuildReloadAt()
  * deploy changing the protocol costs reads as what it is rather than a fault.
  */
 export const isBootedOntoNewBuild =
-  lastReloadAtBoot !== null &&
-  nowMs() - lastReloadAtBoot < STALE_BUILD_RELOAD_COOLDOWN_MS
+  lastReloadAtBoot !== null && nowMs() - lastReloadAtBoot.at < JUST_RELOADED_MS
 
 let isReloadingOntoNewBuild = false
 
@@ -37,26 +51,39 @@ let hasLostAModuleLeaving = false
 const isLeaving = (): boolean =>
   leftAt !== null && nowMs() - leftAt < LEAVING_WINDOW_MS
 
-/**
- * Reloads onto the deployed build, unless this tab already did inside the
- * cooldown: that is what stops a build genuinely broken from reloading
- * forever, and the second failure inside it is left to surface. Returns
- * whether the reload is on its way.
- */
-export const reloadOntoNewBuild = (): boolean => {
-  const now = nowMs()
-  const lastReloadAt = readStaleBuildReloadAt()
+const isGoingAway = (): boolean => isReloadingOntoNewBuild || isLeaving()
 
-  if (
-    lastReloadAt !== null &&
-    now - lastReloadAt < STALE_BUILD_RELOAD_COOLDOWN_MS
-  ) {
+/**
+ * Reloads onto the deployed build, the nth reload in a row after the nth of
+ * `waitsMs`, until they run out: that is what stops a build genuinely broken
+ * from reloading forever. Returns whether a reload is on its way.
+ */
+export const reloadOntoNewBuild = (waitsMs = ONE_RELOAD_MS): boolean => {
+  if (isReloadingOntoNewBuild) {
+    return true
+  }
+
+  const last = readStaleBuildReload()
+  const reloadsInARow =
+    last !== null && nowMs() - last.at < RELOADS_IN_A_ROW_MS ? last.count : 0
+  const wait = waitsMs[reloadsInARow]
+
+  if (wait === undefined) {
     return false
   }
 
+  const reload = (): void => {
+    writeStaleBuildReload({ at: nowMs(), count: reloadsInARow + 1 })
+    reloadPage()
+  }
+
   isReloadingOntoNewBuild = true
-  writeStaleBuildReloadAt(now)
-  reloadPage()
+
+  if (wait === 0) {
+    reload()
+  } else {
+    setTimeout(reload, wait)
+  }
 
   return true
 }
@@ -103,7 +130,7 @@ export const reloadOnStaleBuild = (): void => {
     if (isLeaving()) {
       hasLostAModuleLeaving = true
       event.preventDefault()
-    } else if (reloadOntoNewBuild()) {
+    } else if (reloadOntoNewBuild(LOST_MODULE_WAITS_MS)) {
       event.preventDefault()
     }
   })
@@ -111,21 +138,28 @@ export const reloadOnStaleBuild = (): void => {
 
 /**
  * Wraps a lazy import so a stale build, or a page being left, leaves the
- * screen as it is until the next one lands. A prevented `vite:preloadError` resolves the import to
- * `undefined`, and reading the export off it would throw into the error screen,
- * shown for the instant before the reload — a flash of "something went wrong"
- * over a page that was about to heal.
+ * screen as it is until the next one lands. A prevented `vite:preloadError`
+ * resolves the import to `undefined`, and reading the export off it would throw
+ * into the error screen, shown for the instant before the reload — a flash of
+ * "something went wrong" over a page that was about to heal — or, outside a
+ * render, into an unhandled rejection. **Every `import()` in the app goes
+ * through here**, or through `lazyModule`: a bare one is that rejection each
+ * time Firefox leaves a page that was still loading.
  */
 export const holdWhileReloading =
   <Loaded>(load: () => Promise<Loaded>) =>
   async (): Promise<Loaded> => {
     try {
-      return await load()
-    } catch (error) {
-      if (isReloadingOntoNewBuild || isLeaving()) {
-        return await NEVER_SETTLES
-      }
+      const loaded = await load()
 
-      throw error
+      if (loaded !== undefined || !isGoingAway()) {
+        return loaded
+      }
+    } catch (error) {
+      if (!isGoingAway()) {
+        throw error
+      }
     }
+
+    return await NEVER_SETTLES
   }

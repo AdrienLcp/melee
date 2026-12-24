@@ -2371,7 +2371,7 @@ export const FR_DICTIONARY = defineDictionary({
       slateKeys:
         'Les réponses d’une ardoise que l’hôte a tapées à l’avance, avant d’ouvrir la table.',
       staleBuild:
-        'Quand cet onglet s’est rechargé de lui-même sur une version plus récente du site, pour qu’il ne se recharge jamais deux fois de suite.',
+        'Quand cet onglet s’est rechargé de lui-même sur une version plus récente du site, pour qu’il ne se recharge pas en boucle.',
       theme:
         'Le thème que tu as choisi : clair, sombre ou celui de ton système.',
       thinkalikeLines:

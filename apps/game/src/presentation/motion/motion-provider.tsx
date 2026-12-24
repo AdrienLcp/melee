@@ -1,8 +1,11 @@
 import { LazyMotion, MotionConfig } from 'motion/react'
 import type React from 'react'
 
-const loadFeatures = () =>
+import { holdWhileReloading } from '@/infrastructure/stale-build'
+
+const loadFeatures = holdWhileReloading(() =>
   import('./motion-features').then((features) => features.default)
+)
 
 type MotionProviderProps = {
   children: React.ReactNode

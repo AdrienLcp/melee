@@ -1,21 +1,47 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import { reloadPage } from '@/infrastructure/browser'
-
-import { reloadOnStaleBuild, reloadOnUnreadableView } from './stale-build'
+import { nowMs } from '@/infrastructure/clock'
+import type { StaleBuildReload } from '@/infrastructure/storage/stale-build-storage'
 
 vi.mock('@/infrastructure/browser', () => ({ reloadPage: vi.fn() }))
 vi.mock('@/infrastructure/storage/stale-build-storage', () => ({
-  readStaleBuildReloadAt: () => null,
-  writeStaleBuildReloadAt: () => undefined
+  readStaleBuildReload: () => tab.lastReload,
+  writeStaleBuildReload: (reload: StaleBuildReload) => {
+    tab.lastReload = reload
+  }
 }))
 
-describe('reloadOnUnreadableView', () => {
-  beforeEach(() => {
-    vi.mocked(reloadPage).mockClear()
-  })
+const tab = vi.hoisted((): { lastReload: StaleBuildReload | null } => ({
+  lastReload: null
+}))
 
-  it('[stale-build] reloads onto the new build on a view this build cannot read', () => {
+const page = new EventTarget()
+
+const loseAModule = (): Event => {
+  const lost = new Event('vite:preloadError', { cancelable: true })
+
+  page.dispatchEvent(lost)
+
+  return lost
+}
+
+/** The app as a page load finds it: what a reload forgets, and what the tab keeps. */
+const loadPage = async () => {
+  vi.resetModules()
+
+  return await import('./stale-build')
+}
+
+beforeEach(() => {
+  tab.lastReload = null
+  vi.mocked(reloadPage).mockClear()
+})
+
+describe('reloadOnUnreadableView', () => {
+  it('[stale-build] reloads onto the new build on a view this build cannot read', async () => {
+    const { reloadOnUnreadableView } = await loadPage()
+
     reloadOnUnreadableView(
       JSON.stringify({ type: 'room.updated', view: { shape: 'newer' } })
     )
@@ -23,7 +49,9 @@ describe('reloadOnUnreadableView', () => {
     expect(reloadPage).toHaveBeenCalledOnce()
   })
 
-  it('[stale-build] leaves the page alone on any other frame it cannot read', () => {
+  it('[stale-build] leaves the page alone on any other frame it cannot read', async () => {
+    const { reloadOnUnreadableView } = await loadPage()
+
     reloadOnUnreadableView(JSON.stringify({ type: 'wall.testSound' }))
     reloadOnUnreadableView('not json')
 
@@ -32,15 +60,9 @@ describe('reloadOnUnreadableView', () => {
 })
 
 describe('reloadOnStaleBuild', () => {
-  const page = new EventTarget()
-  const loseAModule = (): void => {
-    page.dispatchEvent(new Event('vite:preloadError', { cancelable: true }))
-  }
-
   beforeEach(() => {
     vi.useFakeTimers()
     vi.stubGlobal('window', page)
-    vi.mocked(reloadPage).mockClear()
   })
 
   afterEach(() => {
@@ -48,7 +70,9 @@ describe('reloadOnStaleBuild', () => {
     vi.unstubAllGlobals()
   })
 
-  it('[stale-build] reloads on a lost module, unless the page is being left', () => {
+  it('[stale-build] reloads on a lost module, unless the page is being left', async () => {
+    const { reloadOnStaleBuild } = await loadPage()
+
     reloadOnStaleBuild()
 
     page.dispatchEvent(new Event('beforeunload'))
@@ -59,5 +83,39 @@ describe('reloadOnStaleBuild', () => {
     vi.advanceTimersByTime(60_000)
     loseAModule()
     expect(reloadPage).toHaveBeenCalledOnce()
+  })
+  it('[stale-build] waits longer before each reload in a row, then lets the failure show', async () => {
+    const reloads: number[] = []
+
+    for (let load = 0; load < 5; load += 1) {
+      const lastPage = new EventTarget()
+      vi.stubGlobal('window', lastPage)
+      const { reloadOnStaleBuild } = await loadPage()
+      reloadOnStaleBuild()
+
+      const lost = new Event('vite:preloadError', { cancelable: true })
+      const lostAt = nowMs()
+      vi.mocked(reloadPage).mockImplementationOnce(() => {
+        reloads.push(nowMs() - lostAt)
+      })
+      lastPage.dispatchEvent(lost)
+      vi.advanceTimersByTime(20_000)
+
+      expect(lost.defaultPrevented).toBe(load < 4)
+    }
+
+    expect(reloads).toEqual([0, 5_000, 10_000, 20_000])
+  })
+
+  it('[stale-build] holds an import a page being left resolved to nothing', async () => {
+    const { holdWhileReloading, reloadOnStaleBuild } = await loadPage()
+    reloadOnStaleBuild()
+    const settled = vi.fn()
+
+    page.dispatchEvent(new Event('beforeunload'))
+    void holdWhileReloading(async () => undefined)().then(settled, settled)
+    await vi.advanceTimersByTimeAsync(0)
+
+    expect(settled).not.toHaveBeenCalled()
   })
 })

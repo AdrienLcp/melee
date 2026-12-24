@@ -264,6 +264,11 @@ export const watchUnhandledFaults = (): void => {
       const fault = faultOf(reason)
 
       noteFaultEvent({ fault, type: 'unhandled-rejection' })
+
+      if (isBrowserNotice(reason)) {
+        return
+      }
+
       reportFault({ error: fault, kind: 'unhandled-rejection' })
     }
   })
@@ -291,8 +296,9 @@ export const reportRefusedFrame = (error: ProtocolErrorMessage): void => {
   })
 }
 
-/** The exits somebody chose: none of them is a fault. */
+/** The exits somebody chose, a console taken over from another screen among them: none is a fault. */
 const CHOSEN_EXITS: ReadonlySet<ProtocolErrorMessage['code']> = new Set([
+  'host_already_connected',
   'room_closed',
   'removed_by_host',
   'wall_dismissed'
