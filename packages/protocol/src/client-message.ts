@@ -994,7 +994,7 @@ export const dismissWallMessageSchema = z.object({
 })
 
 /**
- * The screen the clip and the cues play on. A wall that is not there when this
+ * Where the clip and the cues play. A wall that is not there when this
  * lands, or that leaves later, hands the sound to another wall or back to the
  * console, and takes it again when it comes back.
  */

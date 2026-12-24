@@ -9,20 +9,28 @@ import {
 } from '@/infrastructure/storage/own-sound-storage'
 
 /**
- * Whether the person at this screen asked it for the sound, off until they do
- * and kept for this table: the next one is likely played around a speaker.
+ * Whether this screen sounds beside the room's speaker: what the host set for
+ * every screen, until the person here says otherwise. Kept for this table
+ * alone, and choosing what the room already does goes back to following it.
  */
-export const useOwnSoundChoice = (table: {
+export const useOwnSoundChoice = ({
+  soundsEverywhere,
+  ...table
+}: {
   role: ConnectionRole
   roomCode: RoomCode
+  /** The room's own setting, `false` until its first view lands. */
+  soundsEverywhere: boolean
 }): { choose: (isOn: boolean) => void; isOn: boolean } => {
-  const [isOn, setIsOn] = useState(() => readOwnSound(table))
+  const [chosen, setChosen] = useState(() => readOwnSound(table))
 
   return {
     choose: (next) => {
-      setIsOn(next)
-      writeOwnSound({ ...table, isOn: next })
+      const isOn = next === soundsEverywhere ? null : next
+
+      setChosen(isOn)
+      writeOwnSound({ ...table, isOn })
     },
-    isOn
+    isOn: chosen ?? soundsEverywhere
   }
 }

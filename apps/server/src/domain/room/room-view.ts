@@ -479,6 +479,7 @@ const toBaseView = ({
         }),
   roundElapsedMs: room.round === null ? 0 : elapsedRoundMs(room.round, now),
   settings: room.settings,
+  soundsEverywhere: room.sound.speaker?.kind === 'everywhere',
   teams: toTeamViews(room),
   yourVerdict:
     youId === null || room.round === null

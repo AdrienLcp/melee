@@ -22,20 +22,27 @@ describe('the sound asked for on this screen', () => {
     vi.unstubAllGlobals()
   })
 
-  it('[own-sound] stays on for the table it was asked for, and off at the next', () => {
-    expect(readOwnSound(HERE)).toBe(false)
+  it('[own-sound] stays on for the table it was asked for, and unset at the next', () => {
+    expect(readOwnSound(HERE)).toBeNull()
 
     writeOwnSound({ ...HERE, isOn: true })
 
     expect(readOwnSound(HERE)).toBe(true)
-    expect(readOwnSound(ELSEWHERE)).toBe(false)
-    expect(readOwnSound({ ...HERE, role: 'host' })).toBe(false)
+    expect(readOwnSound(ELSEWHERE)).toBeNull()
+    expect(readOwnSound({ ...HERE, role: 'host' })).toBeNull()
   })
 
-  it('[own-sound] is forgotten once turned off', () => {
-    writeOwnSound({ ...HERE, isOn: true })
+  it('[own-sound] stays off for the table it was turned off at, and unset at the next', () => {
     writeOwnSound({ ...HERE, isOn: false })
 
     expect(readOwnSound(HERE)).toBe(false)
+    expect(readOwnSound(ELSEWHERE)).toBeNull()
+  })
+
+  it('[own-sound] is forgotten once the screen follows the room again', () => {
+    writeOwnSound({ ...HERE, isOn: false })
+    writeOwnSound({ ...HERE, isOn: null })
+
+    expect(readOwnSound(HERE)).toBeNull()
   })
 })

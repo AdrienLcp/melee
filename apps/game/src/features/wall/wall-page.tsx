@@ -141,8 +141,12 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   useWallShape({ openings, send })
   useWorldMapAhead(view?.settings.lineUp ?? [])
   const isSpeaker = wallView?.isSpeaker === true
-  const ownSound = useOwnSoundChoice({ role: 'wall', roomCode })
-  // The room's speaker, or a wall beside it somebody asked for the sound.
+  const ownSound = useOwnSoundChoice({
+    role: 'wall',
+    roomCode,
+    soundsEverywhere: wallView?.soundsEverywhere === true
+  })
+  // The room's speaker, or a wall sounding beside it.
   const soundingView = isSpeaker || ownSound.isOn ? view : null
   const { volume: ownVolume } = useVolume()
   const volume = audibleVolume(wallView?.volume ?? ownVolume)

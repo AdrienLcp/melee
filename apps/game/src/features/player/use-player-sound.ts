@@ -21,7 +21,7 @@ import { useVolume } from '@/presentation/audio/volume-provider'
 
 /**
  * Everything the room's speaker plays, on a player's own screen once they ask
- * for it. The clip comes from the room's route rather than from Deezer, whose
+ * for it, or from the start when the host has every screen sound. The clip comes from the room's route rather than from Deezer, whose
  * address names the track, and nothing is asked for while the sound is off.
  * This screen speaks for nobody: a clip that ends or fails here is not told
  * to the room.
@@ -35,7 +35,11 @@ export const usePlayerSound = ({
   roomCode: RoomCode
   view: PlayerRoomView | null
 }): void => {
-  const { choose, isOn } = useOwnSoundChoice({ role: 'player', roomCode })
+  const { choose, isOn } = useOwnSoundChoice({
+    role: 'player',
+    roomCode,
+    soundsEverywhere: view?.soundsEverywhere === true
+  })
   const volume = audibleVolume(useVolume().volume)
   const heard = isOn ? view : null
   const clipId = blindtestContent(heard?.round)?.clipId ?? null

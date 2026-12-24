@@ -8,6 +8,11 @@ one part.
 
 ### Features
 
+- `[Game]` `[Server]` **The host sets where the sound plays by default.** On
+  the _Salle_ tab, _Joué sur_ is always there and gains _Tous les écrans_,
+  for a table playing from several places: every screen then plays the clip,
+  the cues and the music. Each player still decides for their own screen:
+  they mute it there, or turn it on when the host kept the sound on one.
 - `[Game]` **The table's pawns dance while the clock runs.** Under a blind
   test, on the wall and the host's screen, they dance, mix records, lead a
   conga or bring out a boombox; under a question they juggle, skip rope, ride

@@ -2209,6 +2209,7 @@ const PORTUGUESE = defineDictionary({
         here: 'Aqui',
         identify: 'Mostrar qual ecrã é qual',
         playsOn: 'Toca em',
+        everywhere: 'Todos os ecrãs',
         title: 'O som',
         wall: 'O ecrã grande',
         wallNumbered: 'Ecrã {number:number}'
@@ -2228,7 +2229,7 @@ const PORTUGUESE = defineDictionary({
       },
       wall: {
         anotherLines:
-          'Também mostra o jogo, sem o som: só um ecrã o toca. Abre o Mêlée nele, escolhe «Tornar-se o ecrã grande» e escreve aqui o código que ele mostra.',
+          'Também mostra o jogo. Abre o Mêlée nele, escolhe «Tornar-se o ecrã grande» e escreve aqui o código que ele mostra.',
         anotherTitle: 'Mais um ecrã',
         dismiss: defineTranslation('{count:plural}', {
           plural: {
@@ -2244,10 +2245,9 @@ const PORTUGUESE = defineDictionary({
         linesOn: defineTranslation('{count:plural}', {
           plural: {
             count: {
-              one: 'Mostra o jogo e toca o som, a não ser que mantenhas o som aqui. Este ecrã fica com os comandos.',
-              other:
-                'Mostram o jogo; o som toca no que escolheres, ou aqui. Este ecrã fica com os comandos.',
-              zero: 'Mostram o jogo; o som toca no que escolheres, ou aqui. Este ecrã fica com os comandos.'
+              one: 'Mostra o jogo. Este ecrã fica com os comandos.',
+              other: 'Mostram o jogo. Este ecrã fica com os comandos.',
+              zero: 'Mostram o jogo. Este ecrã fica com os comandos.'
             }
           }
         }),
@@ -2632,7 +2632,7 @@ const PORTUGUESE = defineDictionary({
       ownLineUpsHeight:
         'A altura com que as tuas partidas foram desenhadas na página inicial, e a que largura de janela, para que a próxima visita lhes guarde o espaço antes de carregarem.',
       ownSound:
-        'A mesa em que ligaste o som neste ecrã, para que ele volte se a página recarregar.',
+        'A mesa em que ligaste ou desligaste o som neste ecrã, para manter a tua escolha se a página recarregar.',
       panelFolded:
         'Se recolheste, da última vez, o painel ao lado da mesa que conduzes.',
       pawn: 'O peão que escolheste da última vez — a sua cor e a sua cabeça —, que a próxima mesa te dá se ainda ninguém lá o tiver.',

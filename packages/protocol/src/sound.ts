@@ -12,11 +12,14 @@ import { deezerCdnUrlSchema } from './track'
 export const wallIdSchema = z.string().min(1).max(64)
 
 /**
- * The screen that plays the clip and the cues — the console itself, or one of
- * the walls. Only one ever sounds: two speakers a few metres apart are an echo.
+ * Where the room hears the clip and the cues unless a screen's owner says
+ * otherwise there: the console, one of the walls, or `everywhere`, for a table
+ * whose players are not in one room. One screen is the usual pick, since two
+ * speakers a few metres apart are an echo.
  */
 export const speakerSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('console') }),
+  z.object({ kind: z.literal('everywhere') }),
   z.object({ kind: z.literal('wall'), wallId: wallIdSchema })
 ])
 

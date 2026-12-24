@@ -42,6 +42,7 @@ const playerView: PlayerRoomView = {
   isHostConnected: true,
   isPaused: false,
   isWallConnected: false,
+  soundsEverywhere: false,
   openingRefusedFor: null,
   phase: 'playing',
   playedGames: [],

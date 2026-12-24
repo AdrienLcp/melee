@@ -446,6 +446,30 @@ describe('the wall', () => {
     expect(wallView(second)?.isSpeaker).toBe(false)
   })
 
+  it('[wall] tells every screen when the host has them all sound', async () => {
+    const { code, host, hostToken } = await harness.openRoom()
+    const wall = await pairedWall({ code, hostToken })
+    const zoe = await harness.seat({ code, nickname: 'Zoe' })
+
+    await waitFor(() => wallView(wall) !== null, 'the wall to be welcomed')
+    expect(playerView(zoe)?.soundsEverywhere).toBe(false)
+
+    host.send({ speaker: { kind: 'everywhere' }, type: 'host.chooseSpeaker' })
+    await waitFor(
+      () => playerView(zoe)?.soundsEverywhere === true,
+      'the player to be told every screen sounds'
+    )
+    expect(hostView(host)?.soundsEverywhere).toBe(true)
+    expect(wallView(wall)?.soundsEverywhere).toBe(true)
+    expect(wallView(wall)?.isSpeaker).toBe(true)
+
+    host.send({ speaker: { kind: 'console' }, type: 'host.chooseSpeaker' })
+    await waitFor(
+      () => playerView(zoe)?.soundsEverywhere === false,
+      'the player to be told one screen sounds'
+    )
+  })
+
   it('[wall] hands a picked wall that leaves on to the next, never to silence', async () => {
     const { code, host, hostToken } = await harness.openRoom()
     const first = await pairedWall({ code, hostToken })

@@ -267,8 +267,12 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   // measured — so the console falls silent while a wall is the speaker, and
   // picks the clip up again where the room's clock says it is.
   const isSpeaker = view?.walls.some((wall) => wall.isSpeaker) !== true
-  const ownSound = useOwnSoundChoice({ role: 'host', roomCode })
-  // The room's speaker, or this console beside it for a host who asked.
+  const ownSound = useOwnSoundChoice({
+    role: 'host',
+    roomCode,
+    soundsEverywhere: view?.soundsEverywhere === true
+  })
+  // The room's speaker, or this console sounding beside it.
   const soundingView = isSpeaker || ownSound.isOn ? view : null
   const roomVolume = useRoomVolume({
     keep: keepVolume,

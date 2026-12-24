@@ -127,11 +127,12 @@ on the shelf inherits it.
 - Phases every role walks through: lobby, countdown, playing, buzzed, revealed,
   finished — plus connecting, reconnecting, host away, joined mid-round, removed
   by host, room closed.
-- Audio plays on the screen that is the room's speaker, the host's or the
-  wall's, and on no other until its owner turns the sound on there: twelve
-  phones playing the same clip milliseconds apart is a mess, and somebody away
-  from the table hears nothing without it. Off by default, one muted glyph
-  beside the menu.
+- The host sets where the sound plays by default: on one screen, the host's or
+  a wall's, or on every screen. One screen is what a room opens on, because
+  twelve phones playing the same clip milliseconds apart is a mess; every
+  screen is for a table playing from several places. Either way each screen's
+  owner turns the sound on or off there, from the glyph beside the menu or the
+  menu itself.
 - Two locales, English and French (French runs longer), and two themes, dark and
   light.
 

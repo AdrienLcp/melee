@@ -1283,6 +1283,11 @@ const baseRoomViewSchema = z.object({
    */
   isWallConnected: z.boolean(),
   /**
+   * Whether the host has every screen play the sound: what a screen does until
+   * its owner turns the sound on or off there, which the server is never told.
+   */
+  soundsEverywhere: z.boolean(),
+  /**
    * Why the round the room was about to open did not: nothing new left to deal
    * on these settings, a spoken round short of a second team — every ready let
    * go with either — or a music catalogue that did not answer, tried again

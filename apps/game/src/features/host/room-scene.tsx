@@ -366,28 +366,30 @@ const TabWay: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
 }
 
 const CONSOLE_SPEAKER = 'console'
+const EVERY_SCREEN = 'everywhere'
 
 const speakerOf = (value: string): Speaker =>
-  value === CONSOLE_SPEAKER
-    ? { kind: 'console' }
+  value === CONSOLE_SPEAKER || value === EVERY_SCREEN
+    ? { kind: value }
     : { kind: 'wall', wallId: value }
 
 /**
- * Where the room hears the game: one screen sounds at a time, because two a
- * few metres apart are an echo. Asked only once a wall can take over; how loud
- * is the slider's over the drawing, which reaches whichever screen is sounding.
+ * Where the room hears the game: one screen, because two a few metres apart
+ * are an echo, or all of them for a table that is not in one room. Only the
+ * default: each screen's own menu turns its sound on or off after that. How
+ * loud is the slider's over the drawing, which reaches every screen but a
+ * player's.
  */
 const SoundWay: React.FC<{
   onChooseSpeaker: (speaker: Speaker) => void
   onIdentifyWalls: () => void
+  soundsEverywhere: boolean
   walls: readonly WallScreen[]
-}> = ({ onChooseSpeaker, onIdentifyWalls, walls }) => {
+}> = ({ onChooseSpeaker, onIdentifyWalls, soundsEverywhere, walls }) => {
   const translate = useTranslate()
-  const speaking = walls.find((wall) => wall.isSpeaker)?.id ?? CONSOLE_SPEAKER
-
-  if (walls.length === 0) {
-    return null
-  }
+  const speaking = soundsEverywhere
+    ? EVERY_SCREEN
+    : (walls.find((wall) => wall.isSpeaker)?.id ?? CONSOLE_SPEAKER)
 
   return (
     <div className='way sound'>
@@ -430,7 +432,11 @@ const SoundWay: React.FC<{
                     number: wall.number
                   }),
             value: wall.id
-          }))
+          })),
+          {
+            label: translate('host.roomScene.sound.everywhere'),
+            value: EVERY_SCREEN
+          }
         ]}
         value={speaking}
       />
@@ -474,6 +480,7 @@ const WallDetail: React.FC<{
         <SoundWay
           onChooseSpeaker={onChooseSpeaker}
           onIdentifyWalls={onIdentifyWalls}
+          soundsEverywhere={view.soundsEverywhere}
           walls={view.walls}
         />
         <div className='way'>
@@ -576,6 +583,7 @@ const HereDetail: React.FC<{
       <SoundWay
         onChooseSpeaker={onChooseSpeaker}
         onIdentifyWalls={onIdentifyWalls}
+        soundsEverywhere={view.soundsEverywhere}
         walls={view.walls}
       />
       <RoomRecovery roomCode={view.code} />

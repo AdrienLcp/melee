@@ -54,6 +54,7 @@ const viewFor = (
   isHostConnected: true,
   isPaused: false,
   isWallConnected: false,
+  soundsEverywhere: false,
   openingRefusedFor: null,
   phase,
   playedGames: [],

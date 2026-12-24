@@ -52,6 +52,12 @@ describe('the speaking wall', () => {
     ).toBeNull()
   })
 
+  it('[speaker] keeps one wall answering for the clip when every screen sounds', () => {
+    expect(
+      speakingWallOf({ choice: { kind: 'everywhere' }, walls: [one, two] })
+    ).toBe(two)
+  })
+
   it('[speaker] is no wall when there is none', () => {
     expect(speakingWallOf({ choice: null, walls: [] })).toBeNull()
   })

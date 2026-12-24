@@ -2049,6 +2049,7 @@ export const EN_DICTIONARY = defineDictionary({
         here: 'Here',
         identify: 'Show which screen is which',
         playsOn: 'Played on',
+        everywhere: 'Every screen',
         title: 'The sound',
         wall: 'The big screen',
         wallNumbered: 'Screen {number:number}'
@@ -2067,7 +2068,7 @@ export const EN_DICTIONARY = defineDictionary({
       },
       wall: {
         anotherLines:
-          'It shows the game too, without the sound: one screen plays it. Open Mêlée on it, choose “Become the big screen”, then type the code it shows here.',
+          'It shows the game too. Open Mêlée on it, choose “Become the big screen”, then type the code it shows here.',
         anotherTitle: 'One more screen',
         dismiss: defineTranslation('{count:plural}', {
           plural: {
@@ -2082,9 +2083,8 @@ export const EN_DICTIONARY = defineDictionary({
         linesOn: defineTranslation('{count:plural}', {
           plural: {
             count: {
-              one: 'It shows the game and plays the sound, unless you keep the sound here. This screen keeps the controls.',
-              other:
-                'They show the game; the sound plays on the one you pick, or here. This screen keeps the controls.'
+              one: 'It shows the game. This screen keeps the controls.',
+              other: 'They show the game. This screen keeps the controls.'
             }
           }
         }),
@@ -2432,7 +2432,7 @@ export const EN_DICTIONARY = defineDictionary({
       ownLineUpsHeight:
         'How tall your line-ups were drawn on the front door, and at what window width, so the next visit keeps their room before they load.',
       ownSound:
-        'The table you turned the sound on for on this screen, so it comes back if the page reloads.',
+        'The table where you turned the sound on or off on this screen, so your choice holds if the page reloads.',
       panelFolded:
         'Whether you last folded the panel beside the table you run.',
       pawn: 'The pawn you last picked — its colour and its head — which the next table gives you if nobody there holds it yet.',

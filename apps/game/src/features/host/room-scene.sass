@@ -189,10 +189,13 @@
       gap: var(--space-xs)
       justify-content: space-between
 
-    // Ici and a screen or two, each with its shape drawn: in one row or in a
-    // column, never two and one.
+    // Here, every screen, and each wall between them with its shape drawn: in
+    // one row or in a column, never two and one.
     .sound .segmented-control
       @include strip.stacks-below(17rem)
+
+      &:has(.segment-field:nth-child(3))
+        @include strip.stacks-below(36rem)
 
     // A wall drawn as the rectangle it is: the longer side one `em`, the
     // shorter in proportion, so a television beside a phone held upright

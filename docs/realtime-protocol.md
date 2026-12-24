@@ -133,16 +133,23 @@ The wall **sends nothing but its hello**, and nothing it receives names an
 answer before the reveal.
 
 A room takes **any number of walls**, and one screen is the **speaker** — the
-console or one wall: only that one plays the clip and the cues, because two
-speakers a few metres apart are an echo, never in time. The host picks it with
-`host.chooseSpeaker` (`{ kind: 'console' }` or `{ kind: 'wall', wallId }`),
-kept on the room as `sound.speaker`. Each broadcast names it afresh
+console or one wall: by default only that one plays the clip and the cues,
+because two speakers a few metres apart are an echo, never in time. The host
+picks it with `host.chooseSpeaker` (`{ kind: 'console' }`, `{ kind: 'wall',
+wallId }` or `{ kind: 'everywhere' }`), kept on the room as `sound.speaker`. Each broadcast names it afresh
 (`electSpeakerWall`, over `speakingWallOf`): the picked wall while it is there;
 otherwise the wall already sounding keeps it — held on its connection and its
 hibernation attachment, never read off the order of the sockets — so a pick
 that left does not shuffle the sound among the rest; otherwise the first wall.
 A pick of the console silences every wall, and with no wall the console sounds.
 Every wall arms its sound on arrival, so the heir plays at once.
+
+`everywhere` is for a table that is not in one room: `soundsEverywhere` on
+every view turns the sound on on each screen, a player's included, and one
+speaker is still elected as above to answer for the clip's end and its faults.
+Either way it is a default. A screen's owner turns its sound on or off there
+(`useOwnSoundChoice`), and that choice holds through a change of the host's
+until they go back to what the room does.
 
 Each wall gets a **number** as it arrives, the lowest no other wall holds
 (`freeWallNumber`), and shows it once there is a second to tell it from
@@ -255,7 +262,7 @@ a day at most.
 | `host.removePlayer`        | host             | `playerId`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `host.closeRoom`           | host             | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `host.dismissWall`         | host             | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `host.chooseSpeaker`       | host             | `speaker` — `{ kind: 'console' }` or `{ kind: 'wall', wallId }`, see _The wall_                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `host.chooseSpeaker`       | host             | `speaker` — `{ kind: 'console' }`, `{ kind: 'wall', wallId }` or `{ kind: 'everywhere' }`, see _The wall_                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `host.setVolume`           | host             | `volume` — 0 to 1, the room's, played by the speaker                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `speaker.reportClip`       | host, wall       | `roundId`, `fault` — the speaker's clip silent (`blocked`, `unreachable`, `stalled`) or `null` again; dropped from any other screen                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `speaker.clipEnded`        | host, wall       | `roundId` — the revealed clip played out; dropped from any other screen                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
@@ -1281,7 +1288,7 @@ A player's view never holds `audioUrl`: a Deezer address carries the track id,
 which Deezer resolves into the answer. It holds `round.content.clipId`, minted
 as the round opens and again when its clip is replaced, and a player's screen
 with its sound on loads `GET /api/rooms/:code/clips/:clipId`, which the Worker
-streams. Whether a screen sounds is its own business, stored on the device
+streams. What a screen's owner chose against the room's default is stored on the device
 (`melee:own-sound`): the server is never told.
 
 `audioUrl` and `track` are separate because a host who has taken a seat keeps

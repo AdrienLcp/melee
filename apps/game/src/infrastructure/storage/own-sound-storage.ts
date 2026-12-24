@@ -13,20 +13,36 @@ type Table = { role: ConnectionRole; roomCode: RoomCode }
 
 const nameOf = ({ role, roomCode }: Table): string => `${role}:${roomCode}`
 
-/** One table alone is remembered: a device is at one at a time. */
-export const readOwnSound = (table: Table): boolean => {
+const mutedNameOf = (table: Table): string => `${nameOf(table)}:off`
+
+/**
+ * What this screen's owner chose at this table, `null` while it follows the
+ * room. One table alone is remembered: a device is at one at a time.
+ */
+export const readOwnSound = (table: Table): boolean | null => {
   const stored = readStoredText(OWN_SOUND_KEY)
 
-  return stored.status === 'success' && stored.data === nameOf(table)
+  if (stored.status !== 'success') {
+    return null
+  }
+
+  if (stored.data === nameOf(table)) {
+    return true
+  }
+
+  return stored.data === mutedNameOf(table) ? false : null
 }
 
 export const writeOwnSound = ({
   isOn,
   ...table
-}: Table & { isOn: boolean }): void => {
-  if (isOn) {
-    writeStoredText({ key: OWN_SOUND_KEY, text: nameOf(table) })
-  } else {
+}: Table & { isOn: boolean | null }): void => {
+  if (isOn === null) {
     removeStored(OWN_SOUND_KEY)
+  } else {
+    writeStoredText({
+      key: OWN_SOUND_KEY,
+      text: isOn ? nameOf(table) : mutedNameOf(table)
+    })
   }
 }

@@ -222,8 +222,9 @@ are the reasons.
   that screen is the room's speaker, seated or not, until a **wall** is there to
   be it instead — or whichever of the two the host picks, at the **room volume**
   the console sets for whichever screen sounds. Any other screen stays silent
-  until its owner turns the sound on there (`useOwnSoundChoice`), at a volume
-  of its own on a player's. The speaker also plays the
+  until its owner turns the sound on there, or sounds until they turn it off
+  when the host picks _Tous les écrans_ (`useOwnSoundChoice`), at a volume of
+  its own on a player's. The speaker also plays the
   room's **soundtrack** — music generated live, `settings.soundtrack`, a
   random mix by default — from the lobby to the final board, fading under
   every clip, a sound check, a pause and Inner clock's count

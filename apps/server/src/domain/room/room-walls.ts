@@ -44,6 +44,8 @@ type Wall = { isSpeaker: boolean; number: number; sessionId: SessionId }
  * while that wall is there; otherwise the wall already sounding keeps it, so a
  * pick that left does not shuffle the sound between the others, and the first
  * wall takes it when none holds it. A pick of the console silences them all.
+ * With the sound everywhere this is still the one screen that answers for the
+ * clip — its end, its faults — while the others play beside it.
  */
 export const speakingWallOf = <W extends Wall>({
   choice,
@@ -57,9 +59,9 @@ export const speakingWallOf = <W extends Wall>({
   }
 
   const chosen =
-    choice === null
-      ? undefined
-      : walls.find((wall) => wall.sessionId === choice.wallId)
+    choice?.kind === 'wall'
+      ? walls.find((wall) => wall.sessionId === choice.wallId)
+      : undefined
 
   return chosen ?? walls.find((wall) => wall.isSpeaker) ?? walls[0] ?? null
 }

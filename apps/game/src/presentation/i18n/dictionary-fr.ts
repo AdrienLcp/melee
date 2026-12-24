@@ -1981,6 +1981,7 @@ export const FR_DICTIONARY = defineDictionary({
         titleTaken: 'Ta place à table'
       },
       sound: {
+        everywhere: 'Tous les écrans',
         here: 'Ici',
         identify: 'Montrer quel écran est lequel',
         playsOn: 'Joué sur',
@@ -2002,7 +2003,7 @@ export const FR_DICTIONARY = defineDictionary({
       },
       wall: {
         anotherLines:
-          'Il montre la partie aussi, sans le son : un seul écran le joue. Ouvre Mêlée dessus, choisis « Devenir le grand écran », puis tape ici le code qu’il affiche.',
+          'Il montre la partie aussi. Ouvre Mêlée dessus, choisis « Devenir le grand écran », puis tape ici le code qu’il affiche.',
         anotherTitle: 'Un écran de plus',
         dismiss: defineTranslation('{count:plural}', {
           plural: {
@@ -2017,9 +2018,8 @@ export const FR_DICTIONARY = defineDictionary({
         linesOn: defineTranslation('{count:plural}', {
           plural: {
             count: {
-              one: 'Il montre la partie et joue le son, sauf si tu gardes le son ici. Cet écran-ci garde les commandes.',
-              other:
-                'Ils montrent la partie ; le son se joue sur celui que tu choisis, ou ici. Cet écran-ci garde les commandes.'
+              one: 'Il montre la partie. Cet écran-ci garde les commandes.',
+              other: 'Ils montrent la partie. Cet écran-ci garde les commandes.'
             }
           }
         }),
@@ -2351,7 +2351,7 @@ export const FR_DICTIONARY = defineDictionary({
       ownLineUpsHeight:
         'La hauteur de tes parties sur la page d’accueil, et la largeur de fenêtre où elle a été mesurée, pour que la visite suivante leur garde la place avant qu’elles ne s’affichent.',
       ownSound:
-        'La table où tu as mis le son sur cet écran, pour qu’il revienne si la page se recharge.',
+        'La table où tu as mis ou coupé le son sur cet écran, pour garder ton choix si la page se recharge.',
       panelFolded:
         'Si tu as replié le panneau à côté de la table que tu animes.',
       pawn: 'Le pion que tu as choisi la dernière fois — sa couleur et sa tête —, que la table suivante te donne si personne ne l’a déjà.',
