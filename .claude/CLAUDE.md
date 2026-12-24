@@ -114,7 +114,10 @@ branch of its own, puts the commit on `main` once green and ends when staging
 has it — the work is done then, and a red run is fixed and landed again.
 **Never `git push origin HEAD:main` by hand.** Markdown alone goes straight
 to `main`: lint and spell are all a document can break, and the pre-push hook
-runs both. Ports are offset from 3000/5173 so this repo runs beside the
+runs both. **Browser checks run on a local copy, staging gets one last pass**: staging
+spends the daily quota production plays on. With several sessions running or
+the machine struggling, check on staging instead, in as few page loads as it
+takes (`docs/browser-driving.md`, _Local first_). Ports are offset from 3000/5173 so this repo runs beside the
 other dev servers on the machine.
 
 **Quality and the player's experience decide, never what a change costs.** A

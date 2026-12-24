@@ -21,6 +21,32 @@ Raise it to 5% at most, and only when the audio itself is what is being tested â
 the countdown landing on the first note, a buzz pausing the clip, a reload
 seeking back into a round. Say so in the reply when you do.
 
+## Local first, staging last
+
+Production and staging share one Cloudflare account, and its 100 000 Worker
+requests a day: past them the game stops for real tables until 00:00 UTC. A
+fresh browser context spends about fifty on a page load, since nothing is
+cached. On 23 December 2026 staging spent 68 474 requests and production
+3 881.
+
+- **Drive a local copy** from the worktree, both halves on ports of their own,
+  never 3100 and 5273, which other sessions use:
+
+  ```bash
+  # in apps/server
+  pnpm exec wrangler d1 migrations apply OBSERVABILITY --local
+  pnpm exec wrangler dev --port 3217 --var DURABLE_OBJECT_JURISDICTION:none \
+    --var TRIAL_GAMES:true --var ALLOWED_ORIGINS:http://localhost:5397
+  # in apps/game
+  VITE_DEV_PORT=5397 VITE_SERVER_ORIGIN=http://localhost:3217 \
+    pnpm exec vp dev --port 5397 --strictPort
+  ```
+
+- **Staging gets one pass** once the work has landed.
+- **When several sessions run or the machine is struggling**, check on staging
+  instead: one browser context reused across the pages, and no loop.
+- `pnpm usage --days 2` says how much of the day is spent.
+
 ## `addInitScript` is reachable, through one door
 
 `browser_run_code_unsafe` is handed the `page` itself, so the whole Playwright
