@@ -522,6 +522,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **`/admin` holds still when _Sans mes tables_ is ticked.** The count
+  of rounds left out took its place in the bar, which wrapped the switch onto a
+  second line and pushed the page down. It now fades in under the switch.
 - `[Game]` **`/admin`'s side panel stays put past the end of a scroll.** The
   bounce at the top and bottom of the page carried it along.
 - `[Game]` **The sound no longer says it is missing while it is starting.** On

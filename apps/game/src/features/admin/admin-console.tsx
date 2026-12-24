@@ -12,6 +12,7 @@ import {
 } from '@/presentation/components/icons'
 import { SegmentedControl } from '@/presentation/components/segmented-control'
 import { Switch } from '@/presentation/components/switch'
+import { useLastShown } from '@/presentation/components/use-last-shown'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -87,6 +88,13 @@ export const AdminConsole: React.FC<{
       ? undefined
       : tables.tables?.tables.find(({ tableId }) => tableId === opened.tableId)
   const current = stats.reading?.current ?? null
+  const hidden =
+    current !== null &&
+    !withOwn &&
+    current.hidden.rounds + current.hidden.tables > 0
+      ? current.hidden
+      : null
+  const shownHidden = useLastShown(hidden)
   const reportCount = recent?.reports.length ?? 0
 
   const entries: SearchEntry[] = [
@@ -211,21 +219,24 @@ export const AdminConsole: React.FC<{
                     setWithOwn(!isWithout)
                   }}
                 />
-                {current !== null &&
-                  !withOwn &&
-                  current.hidden.rounds + current.hidden.tables > 0 && (
+                {shownHidden !== null && (
+                  <span
+                    className='hidden-count'
+                    data-open={hidden !== null || undefined}
+                    inert={hidden === null}
+                  >
                     <StatTip
-                      className='hidden-count'
                       tip={translate('admin.withoutOwn.tip', {
-                        rounds: current.hidden.rounds,
-                        tables: current.hidden.tables
+                        rounds: shownHidden.rounds,
+                        tables: shownHidden.tables
                       })}
                     >
                       {translate('admin.withoutOwn.hidden', {
-                        count: current.hidden.rounds
+                        count: shownHidden.rounds
                       })}
                     </StatTip>
-                  )}
+                  </span>
+                )}
               </span>
             </>
           )}
