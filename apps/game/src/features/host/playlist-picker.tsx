@@ -17,6 +17,7 @@ import { tickedShown, tickedStored } from '@/helpers/none-means-every'
 import { Button } from '@/presentation/components/button'
 import { SegmentedControl } from '@/presentation/components/segmented-control'
 import { TextField } from '@/presentation/components/text-field'
+import { TextLink } from '@/presentation/components/text-link'
 import { ToggleGroup } from '@/presentation/components/toggle-group'
 import { useLastShown } from '@/presentation/components/use-last-shown'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -33,6 +34,7 @@ import type {
   PlainTranslationKey,
   Translate
 } from '@/presentation/i18n/translation'
+import { DEEZER_HREF } from '@/presentation/site-credits'
 
 import { useCrossFadeOnReshape } from './use-cross-fade-on-reshape'
 import { usePlaylistPreview } from './use-playlist-preview'
@@ -586,6 +588,12 @@ export const PlaylistPicker: React.FC<PlaylistPickerProps> = ({
           {translate('blindtest.source.ready', { count: lastCount })}
         </p>
       </div>
+
+      <p className='music-credit'>
+        <TextLink href={DEEZER_HREF} target='_blank'>
+          {translate('blindtest.deezerCredit')}
+        </TextLink>
+      </p>
     </section>
   )
 }

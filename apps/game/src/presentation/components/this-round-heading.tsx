@@ -33,7 +33,8 @@ type ThisRoundHeadingProps = {
  * line-up, where the next round may be another game, its glyph on the game's
  * spine and the entry's name — *Blind test · 70s* — and *This round* in a room
  * of one entry, which knows what it is playing, or on a screen whose header
- * already names it.
+ * already names it. A blind test's credits Deezer at the rule's end, as its
+ * terms ask of every screen showing what it serves (`docs/deezer-terms.md`).
  */
 export const ThisRoundHeading: React.FC<ThisRoundHeadingProps> = ({
   aside,
@@ -49,7 +50,18 @@ export const ThisRoundHeading: React.FC<ThisRoundHeadingProps> = ({
 
   return (
     <SectionHeading
-      aside={aside}
+      aside={
+        kind === 'blindtest' ? (
+          <>
+            <span className='music-credit'>
+              {translate('blindtest.deezerCredit')}
+            </span>
+            {aside}
+          </>
+        ) : (
+          aside
+        )
+      }
       className={classNames('this-round-heading', className)}
     >
       {name === null ? (

@@ -1,3 +1,5 @@
+@use '../styles/typography'
+
 @layer components
   .this-round-heading > h2
     align-items: center
@@ -8,3 +10,14 @@
   // owes its first screen the round, the hold and the Ready press.
   .this-round-heading .spine-mark-square
     margin-block: -0.3em
+
+  .this-round-heading > .aside:has(.music-credit)
+    align-items: center
+    display: flex
+    gap: var(--space-2xs) var(--space-s)
+
+  .this-round-heading .music-credit
+    @include typography.solid
+
+    // Read from across the room on a wall, where the caption step is too small.
+    font-size: max(var(--text-xs), calc(var(--stage-unit) * 1.8))
