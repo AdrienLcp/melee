@@ -81,6 +81,13 @@
           { "class_name": "WallPairingObject", "name": "WALL_PAIRINGS" }
         ]
       },
+      // No line per request here: test browsers load the whole game each time,
+      // and on 23 December they alone wrote most of the 0.5 GB of logs a day
+      // the Free plan gives the account, production included.
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true, "invocation_logs": false }
+      },
       "ratelimits": [
         {
           "name": "ROOM_CREATION_LIMITER",

@@ -16,7 +16,16 @@ Workers Logs answers the Cloudflare API as well as the dashboard:
 One room's whole evening is the filter `$workers.durableObjectId` — read the
 id off any line carrying the room's `code` (a `needle`) — and it holds what no
 `logger` line does: each socket's close with its code, every alarm, and the
-arrival time of every frame (never its payload).
+arrival time of every frame (never its payload). That is production alone:
+staging sets `invocation_logs: false` and keeps only its `logger` lines.
+
+The Free plan takes in 0.5 GB of logs a day for the whole account, reset at
+00:00 UTC, and past it Cloudflare drops new lines until the reset; the game is
+not affected. On 23 December 2026 the account reached 75 % of it, on some
+72 000 Worker requests that were nearly all test browsers opening staging: a
+fresh browser asks the Worker for every file of `/assets/*`. The same day used
+75 % of the 100 000 Worker requests a day, and that ceiling is the one that
+stops the game (`pnpm usage` shows it).
 
 ## Alerts
 
@@ -294,7 +303,7 @@ answer depends on where the person's data could be:
   left: there is nothing to erase by hand, only to say so.
 - **The browser's own storage** is the person's: _clear this site's data_ in
   the browser removes every `melee:*` key `/legal` lists.
-- **Workers Logs** keep request lines (address, user agent, URL) for three
+- **Workers Logs** keep request lines (address, user agent, URL) for seven
   days and cannot be searched by person: they are gone before an answer is
   owed.
 - **Audience measurement** ties no row to a person, so there is nothing to

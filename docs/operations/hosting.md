@@ -116,6 +116,10 @@ prints each day against them. Measured over 2026-11-22 → 2026-12-21:
 | Durable Object requests, 100 000     | 44 251 messages counted, 44 % |
 | Worker requests, 100 000             | 9 600, 10 %                   |
 
+Then 75 272 Worker requests on 2026-12-23, 75 %, nearly all of them test
+browsers opening staging (`docs/observability.md`): a day of tests can near the
+ceiling production shares.
+
 Duration stays low because an object waiting on sockets it may sleep through is
 not billed. Requests are the ceiling to watch: the analytics count every
 WebSocket message, which Cloudflare bills at 1/20 of a request for an
