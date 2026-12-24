@@ -5,8 +5,12 @@ import { TextLink } from '@/presentation/components/text-link'
 import { PAGE_HEADS } from '@/presentation/head/document-head'
 import { DocumentTitle } from '@/presentation/head/document-title'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
+import { RichText } from '@/presentation/i18n/rich-text'
 import type { PlainTranslationKey } from '@/presentation/i18n/translation'
-import { SOURCE_REPOSITORY_HREF } from '@/presentation/site-credits'
+import {
+  DEEZER_HREF,
+  SOURCE_REPOSITORY_HREF
+} from '@/presentation/site-credits'
 
 import pictureCredits from './picture-credits.json' with { type: 'json' }
 
@@ -99,7 +103,7 @@ type QuestionCredit = {
  */
 const QUESTION_CREDITS: QuestionCredit[] = [
   {
-    author: 'Philippe Bresoux',
+    author: 'Philippe Bresoux, François Vandergucht and Catherine De Smeytere',
     changes: 'credits.openquizzdb',
     licence: LICENCES.ccBySa4,
     source: 'OpenQuizzDB',
@@ -189,9 +193,9 @@ type OtherCredit = Omit<QuestionCredit, 'changes'>
 
 /**
  * What ships beside the banks and asks for no more than its name: the two
- * typefaces under `public/fonts/`, each with its OFL text there, and the map's
- * outlines, which Natural Earth gives to the public domain and world-atlas
- * cuts into the shapes both apps bundle.
+ * typefaces under `public/fonts/`, each with its OFL text there, the icons,
+ * and the map's outlines, which Natural Earth gives to the public domain and
+ * world-atlas cuts into the shapes both apps bundle.
  */
 const OTHER_CREDITS: OtherCredit[] = [
   {
@@ -205,6 +209,13 @@ const OTHER_CREDITS: OtherCredit[] = [
     licence: LICENCES.ofl,
     source: 'Bricolage Grotesque',
     sourceUrl: 'https://github.com/ateliertriay/bricolage'
+  },
+  {
+    author:
+      'Lucide Contributors, some icons derived from Feather by Cole Bemis',
+    licence: LICENCES.isc,
+    source: 'Lucide',
+    sourceUrl: 'https://lucide.dev'
   },
   {
     author: 'Nathaniel Vaughn Kelso, Tom Patterson and contributors',
@@ -222,6 +233,20 @@ const OTHER_CREDITS: OtherCredit[] = [
 
 /** Commons' own name for a file with no licence, which the reader's language says its own way. */
 const COMMONS_PUBLIC_DOMAIN = 'Public domain'
+
+/** Written into `dist/` by `build.license` in `vite.config.ts`: every bundled package, with its licence. */
+const LIBRARY_LICENCES_HREF = '/licences.txt'
+
+/** Written by hand in `public/`: the licences of the bundled data npm knows nothing of. */
+const DATA_NOTICES_HREF = '/notices.txt'
+
+const linkTo =
+  (href: string) =>
+  (children: string): React.ReactNode => (
+    <TextLink href={href} target='_blank'>
+      {children}
+    </TextLink>
+  )
 
 export const CreditsPage: React.FC = () => {
   const { locale } = useI18n()
@@ -297,8 +322,22 @@ export const CreditsPage: React.FC = () => {
           ))}
         </ul>
 
-        <p className='changes'>{translate('credits.others.deezer')}</p>
+        <p className='changes'>
+          <RichText
+            parts={translate.rich('credits.others.deezer', {
+              deezer: linkTo(DEEZER_HREF)
+            })}
+          />
+        </p>
         <p className='changes'>{translate('credits.others.ai')}</p>
+        <p className='changes'>
+          <RichText
+            parts={translate.rich('credits.others.notices', {
+              data: linkTo(DATA_NOTICES_HREF),
+              libraries: linkTo(LIBRARY_LICENCES_HREF)
+            })}
+          />
+        </p>
       </section>
 
       <p className='share-alike'>

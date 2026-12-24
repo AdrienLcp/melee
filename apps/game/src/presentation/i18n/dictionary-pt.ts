@@ -934,6 +934,7 @@ const PORTUGUESE = defineDictionary({
     yours: 'Encontraste-a'
   },
   blindtest: {
+    deezerCredit: 'Música do Deezer',
     answer: {
       anyOrder:
         'O título, o artista, ou os dois — quantas tentativas quiseres.',
@@ -1406,8 +1407,10 @@ const PORTUGUESE = defineDictionary({
     others: {
       ai: 'Boa parte do que o Mêlée escreve ele próprio — as perguntas e os enigmas que nenhuma fonte acima assina, os temas, as frases e as pistas dos seus jogos, e toda a tradução para português europeu — foi escrita com um modelo de IA, o Claude, criado pela Anthropic. Tudo foi verificado antes de ser publicado; o português apenas pelo modelo, já que o editor do Mêlée não lê português.',
       deezer:
-        'Os excertos, as capas e os títulos do blind test vêm do Deezer, tocados e mostrados tal como o Deezer os serve.',
-      heading: 'Tipos de letra, mapa, música e escrita'
+        'Os excertos, as capas e os títulos do blind test vêm do <deezer>Deezer</deezer>, tocados e mostrados tal como o Deezer os serve.',
+      heading: 'Tipos de letra, ícones, mapa, música e escrita',
+      notices:
+        'Os textos completos das licenças estão em dois ficheiros: <libraries>as bibliotecas de código aberto</libraries> com que o Mêlée é construído e <data>as bandeiras, as perguntas e as palavras</data> que inclui.'
     },
     photographs: 'Fotografias',
     photographsChanges:
@@ -2588,7 +2591,7 @@ const PORTUGUESE = defineDictionary({
     rights: {
       bases:
         'Guardar a mesa a que te juntas e lembrar as tuas escolhas no teu navegador é o que pediste ao Mêlée (RGPD, artigo 6.º, n.º 1, alínea b)). Proteger o site de abusos, os relatórios de erro, os relatórios que envias e a medição de audiência assentam no seu interesse legítimo num site que funcione e não seja inundado (alínea f)), a que te podes opor.',
-      body: 'Ao abrigo do RGPD, podes aceder ao que te diz respeito, corrigi-lo ou apagá-lo, ou opor-te ao seu uso. Quase tudo vive no teu navegador, e apagar os dados deste site apaga-o. Para o resto, pede através da <contact>página de contacto</contact>; respondo no prazo de um mês.',
+      body: 'Ao abrigo do RGPD, podes aceder ao que te diz respeito, corrigi-lo, apagá-lo, pedir que o seu uso seja limitado, recebê-lo num formato que possas usar noutro lado ou opor-te ao seu uso. Quase tudo vive no teu navegador, e apagar os dados deste site apaga-o. Para o resto, pede através da <contact>página de contacto</contact>; respondo no prazo de um mês.',
       complaint:
         'Se consideras que os teus direitos não são respeitados, podes apresentar uma reclamação à <authority>CNIL</authority>.',
       content:
@@ -2670,6 +2673,8 @@ const PORTUGUESE = defineDictionary({
         'A Cloudflare, o fornecedor de alojamento, recebe o teu endereço IP em cada pedido, para entregar a página e proteger o site de abusos. A maioria dos pedidos — abrir ou entrar numa mesa, emparelhar um ecrã grande, uma pesquisa, uma capa, um excerto, um teste de som, um relatório — fica contada no teu endereço IP durante um minuto, para que ninguém possa inundar o site; o endereço em si nunca é guardado.',
       deezer:
         'O jogo Adivinha a música vai buscar as músicas ao Deezer. O que o anfitrião procura, ou a playlist que indica, é enviado ao Deezer pelo servidor do Mêlée, sem nada sobre ti. As capas dos álbuns também passam pelo servidor do Mêlée, tal como os excertos de 30 segundos quando ligas o som no teu ecrã de jogador: o Deezer não recebe nada sobre ti. Já o ecrã que dá o som à mesa carrega-os diretamente dos servidores do Deezer, tal como o ecrã do anfitrião ou um ecrã grande em que também se ligue o som, e o Deezer recebe por isso o endereço IP e o nome do navegador desses ecrãs. A <policy>política de privacidade do Deezer</policy> aplica-se a eles.',
+      google:
+        'Cada relatório enviado a partir do menu chega-me também por e-mail, no Gmail: a Google recebe esse e-mail, incluindo a tua nota, e pode guardá-lo fora da União Europeia, nomeadamente nos Estados Unidos. <policy>A página da Google sobre transferências de dados</policy> diz o que as enquadra.',
       heading: 'Quem mais recebe os teus dados',
       nobodyElse:
         'Nenhum outro serviço é chamado. Os tipos de letra são servidos pelo próprio Mêlée, e o código QR é desenhado no teu navegador.'

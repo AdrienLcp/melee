@@ -88,6 +88,8 @@ export default defineConfig({
     // stylesheet byte for byte what it was: an older browser is served the
     // copies `scripts/legacy-stylesheets.ts` writes instead.
     cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    // The licence of every bundled package, which the credits page links to.
+    license: { fileName: 'licences.txt' },
     // Read by `scripts/prerender.ts`, which needs to know the stylesheet each
     // page's chunk carries before it can inline it.
     manifest: true,

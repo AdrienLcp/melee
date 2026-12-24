@@ -827,6 +827,7 @@ export const EN_DICTIONARY = defineDictionary({
     yours: 'You found it'
   },
   blindtest: {
+    deezerCredit: 'Music from Deezer',
     answer: {
       anyOrder: 'The title, the artist, or both — as many goes as you like.',
       anyOrderFilm:
@@ -1282,8 +1283,10 @@ export const EN_DICTIONARY = defineDictionary({
     others: {
       ai: 'Much of what Mêlée writes itself — the questions and puzzles no source above is credited for, the themes, lines and clues of its games, and every European Portuguese translation — was written with an AI model, Claude, made by Anthropic. It was checked before it shipped; the Portuguese by the model alone, since Mêlée’s publisher does not read Portuguese.',
       deezer:
-        'The blind test’s clips, covers and track names come from Deezer, played and shown as Deezer serves them.',
-      heading: 'Typefaces, map, music and writing'
+        'The blind test’s clips, covers and track names come from <deezer>Deezer</deezer>, played and shown as Deezer serves them.',
+      heading: 'Typefaces, icons, map, music and writing',
+      notices:
+        'The full licence texts are kept in two files: <libraries>the open-source libraries</libraries> Mêlée is built with, and <data>the flags, questions and words</data> it ships.'
     },
     photographs: 'Photographs',
     photographsChanges:
@@ -2388,7 +2391,7 @@ export const EN_DICTIONARY = defineDictionary({
     rights: {
       bases:
         'Holding the table you join and remembering your choices in your browser are what you asked Mêlée for (GDPR, article 6(1)(b)). Protecting the site from abuse, the error reports, the reports you send and audience measurement rest on its legitimate interest in a site that works and is not flooded (article 6(1)(f)), which you may object to.',
-      body: 'Under the GDPR, you may access, correct or erase what concerns you, or object to its use. Most of it lives in your browser, and clearing this site’s data erases it. For the rest, ask through <contact>the contact page</contact>; I answer within a month.',
+      body: 'Under the GDPR, you may access, correct or erase what concerns you, have its use restricted, get it back in a format you can take elsewhere, or object to its use. Most of it lives in your browser, and clearing this site’s data erases it. For the rest, ask through <contact>the contact page</contact>; I answer within a month.',
       complaint:
         'If you believe your rights are not respected, you may lodge a complaint with the <authority>CNIL</authority>.',
       content:
@@ -2469,6 +2472,8 @@ export const EN_DICTIONARY = defineDictionary({
         'Cloudflare, the host, receives your IP address with every request, to deliver the page and protect the site from abuse. Most requests — opening or joining a table, pairing a big screen, a search, a cover, a clip, a sound check, a report — count against your IP address for one minute, so that nobody can flood the site; the address itself is never kept.',
       deezer:
         'The blind test takes its music from Deezer. What the host searches for, or the playlist they name, is sent to Deezer by Mêlée’s server, with nothing about you. The album covers come through Mêlée’s server too, and so do the 30-second clips when you turn the sound on on your player’s screen: Deezer receives nothing about you. The screen that plays the table’s sound loads them straight from Deezer’s servers, and so does the host’s screen or a big screen with its sound turned on as well, and Deezer therefore receives the IP address and browser name of those screens. <policy>Deezer’s privacy policy</policy> applies to them.',
+      google:
+        'Every report sent from the menu also reaches me by email, on Gmail: Google receives that email, your note included, and may store it outside the European Union, the United States among other places. <policy>Google’s page on data transfers</policy> says what covers them.',
       heading: 'Who else receives your data',
       nobodyElse:
         'No other service is called. The typefaces are served by Mêlée itself, and the QR code is drawn in your browser.'

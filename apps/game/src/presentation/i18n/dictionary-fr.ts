@@ -831,6 +831,7 @@ export const FR_DICTIONARY = defineDictionary({
     yours: 'Trouvée par toi'
   },
   blindtest: {
+    deezerCredit: 'Musique : Deezer',
     answer: {
       anyOrder:
         'Le titre, l’artiste, ou les deux — autant d’essais que tu veux.',
@@ -1248,8 +1249,10 @@ export const FR_DICTIONARY = defineDictionary({
     others: {
       ai: 'Une bonne part de ce que Mêlée écrit lui-même — les questions et les énigmes qu’aucune source ci-dessus ne signe, les thèmes, les phrases et les indices de ses jeux, et toute la traduction en portugais européen — a été écrite avec un modèle d’IA, Claude, conçu par Anthropic. Tout a été vérifié avant d’être publié ; le portugais par le modèle seul, l’éditeur de Mêlée ne lisant pas le portugais.',
       deezer:
-        'Les extraits, les pochettes et les titres du blind test viennent de Deezer, joués et montrés tels que Deezer les sert.',
-      heading: 'Polices, carte, musique et écriture'
+        'Les extraits, les pochettes et les titres du blind test viennent de <deezer>Deezer</deezer>, joués et montrés tels que Deezer les sert.',
+      heading: 'Polices, icônes, carte, musique et écriture',
+      notices:
+        'Le texte complet des licences tient dans deux fichiers : <libraries>les bibliothèques libres</libraries> avec lesquelles Mêlée est construite, et <data>les drapeaux, les questions et les mots</data> qu’elle embarque.'
     },
     photographs: 'Photographies',
     photographsChanges:
@@ -2307,7 +2310,7 @@ export const FR_DICTIONARY = defineDictionary({
     rights: {
       bases:
         'Tenir la table que tu rejoins et retenir tes choix dans ton navigateur, c’est ce que tu as demandé à Mêlée (RGPD, article 6, paragraphe 1, b). Protéger le site des abus, les rapports d’erreur, les rapports que tu envoies et la mesure d’audience reposent sur son intérêt légitime à un site qui marche et qu’on n’inonde pas (article 6, paragraphe 1, f), auquel tu peux t’opposer.',
-      body: 'Le RGPD te permet d’accéder à ce qui te concerne, de le rectifier, de l’effacer ou de t’opposer à son usage. L’essentiel vit dans ton navigateur, et effacer les données de ce site l’efface. Pour le reste, demande-le depuis <contact>la page de contact</contact> ; je réponds sous un mois.',
+      body: 'Le RGPD te permet d’accéder à ce qui te concerne, de le rectifier, de l’effacer, d’en faire limiter l’usage, de le récupérer dans un format réutilisable ailleurs ou de t’opposer à son usage. L’essentiel vit dans ton navigateur, et effacer les données de ce site l’efface. Pour le reste, demande-le depuis <contact>la page de contact</contact> ; je réponds sous un mois.',
       complaint:
         'Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la <authority>CNIL</authority>.',
       content:
@@ -2390,6 +2393,8 @@ export const FR_DICTIONARY = defineDictionary({
         'Cloudflare, l’hébergeur, reçoit ton adresse IP à chaque requête, pour livrer la page et protéger le site des abus. La plupart des requêtes — ouvrir ou rejoindre une table, appairer un grand écran, une recherche, une pochette, un extrait, un test du son, un rapport — sont comptées sur ton adresse IP pendant une minute, pour que personne ne puisse inonder le site ; l’adresse elle-même n’est jamais gardée.',
       deezer:
         'Le blind test prend sa musique chez Deezer. Ce que l’hôte recherche, ou la playlist qu’il donne, est envoyé à Deezer par le serveur de Mêlée, sans rien sur toi. Les pochettes d’album passent elles aussi par le serveur de Mêlée, comme les extraits de 30 secondes quand tu mets le son sur ton écran de joueur : Deezer ne reçoit rien de toi. L’écran qui porte le son de la table, lui, les charge directement depuis les serveurs de Deezer, comme l’écran de l’hôte ou un grand écran où l’on met aussi le son : Deezer reçoit donc l’adresse IP et le nom du navigateur de ces écrans-là. <policy>La politique de confidentialité de Deezer</policy> s’y applique.',
+      google:
+        'Chaque rapport envoyé depuis le menu m’arrive aussi par mail, sur Gmail : Google reçoit ce mail, ta note comprise, et peut le stocker hors de l’Union européenne, notamment aux États-Unis. <policy>La page de Google sur les transferts de données</policy> dit ce qui les encadre.',
       heading: 'Qui d’autre reçoit tes données',
       nobodyElse:
         'Aucun autre service n’est appelé. Les polices sont servies par Mêlée elle-même, et le QR code est dessiné dans ton navigateur.'
