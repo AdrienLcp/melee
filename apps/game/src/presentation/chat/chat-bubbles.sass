@@ -28,7 +28,10 @@
 
       --bubble-from: 50% 50%
 
+      // The shadow of the card and its tail as one shape.
+      box-shadow: none
       display: flex
+      filter: drop-shadow(var(--edge) var(--edge) 0 var(--table-ink))
       flex-direction: column
       gap: var(--space-2xs)
       padding: var(--space-xs) var(--space-s)
@@ -52,9 +55,10 @@
     .chat-bubble[data-side='right'] .chat-bubble-card
       --bubble-from: 0% var(--tail-at)
 
-    // The tail: a corner of the card's own paper, its two outer sides inked.
+    // The tail: a square of the card's own paper on its corner, halved along the
+    // card's inner edge so the paper runs into it, its two outer sides inked.
     .chat-bubble[data-side] .chat-bubble-card::after
-      --tail: 0.625rem
+      --tail: 1rem
 
       background: var(--card)
       block-size: var(--tail)
@@ -72,19 +76,23 @@
 
     .chat-bubble[data-side='above'] .chat-bubble-card::after
       border-width: 0 var(--stroke-bold) var(--stroke-bold) 0
-      inset-block-end: calc(var(--tail) / -2 - var(--stroke-bold) / 2)
+      clip-path: polygon(100% 0, 100% 100%, 0 100%)
+      inset-block-end: calc(var(--tail) / -2)
 
     .chat-bubble[data-side='below'] .chat-bubble-card::after
       border-width: var(--stroke-bold) 0 0 var(--stroke-bold)
-      inset-block-start: calc(var(--tail) / -2 - var(--stroke-bold) / 2)
+      clip-path: polygon(0 0, 100% 0, 0 100%)
+      inset-block-start: calc(var(--tail) / -2)
 
     .chat-bubble[data-side='left'] .chat-bubble-card::after
       border-width: var(--stroke-bold) var(--stroke-bold) 0 0
-      inset-inline-end: calc(var(--tail) / -2 - var(--stroke-bold) / 2)
+      clip-path: polygon(0 0, 100% 0, 100% 100%)
+      inset-inline-end: calc(var(--tail) / -2)
 
     .chat-bubble[data-side='right'] .chat-bubble-card::after
       border-width: 0 0 var(--stroke-bold) var(--stroke-bold)
-      inset-inline-start: calc(var(--tail) / -2 - var(--stroke-bold) / 2)
+      clip-path: polygon(0 0, 100% 100%, 0 100%)
+      inset-inline-start: calc(var(--tail) / -2)
 
     .who
       @include typography.caption-strong

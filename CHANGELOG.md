@@ -547,6 +547,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A chat bubble's tail points at whoever spoke.** It was a square
+  barely wider than the card's edge, and read as a white diamond laid on it. It
+  now opens out of the bubble, on all four sides, under the same shadow.
 - `[Game]` **A screen opened during a deploy no longer lands on the error
   page.** For under a minute after one, a page can come from the new version
   while its files still answer 404. The tab reloaded once, met the same 404

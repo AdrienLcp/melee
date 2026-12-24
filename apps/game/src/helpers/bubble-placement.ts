@@ -82,8 +82,8 @@ const placesTouching = ({
     to: bottom
   })
   const isLevel =
-    centre.y >= down + TAIL_MARGIN / 2 &&
-    centre.y <= down + size.height - TAIL_MARGIN / 2
+    centre.y >= down + TAIL_MARGIN &&
+    centre.y <= down + size.height - TAIL_MARGIN
 
   return [
     ...across.map((left) => ({
