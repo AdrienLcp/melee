@@ -9,6 +9,9 @@ export const PRERENDER_MANIFEST = 'prerendered.json'
  */
 export const ROOT_DOCUMENT = '/root'
 
+/** The app's shell, `index.html`, under the address the asset server gives it. */
+export const SHELL_DOCUMENT = '/'
+
 export const prerenderManifestSchema = z.array(
   z.object({ file: z.string(), url: z.string() })
 )

@@ -65,6 +65,13 @@ export const shellLocaleFor = ({
     : null
 }
 
+/** What lives under these is a file or an endpoint: missing, it is a 404. */
+const NON_PAGE_SEGMENTS: readonly string[] = ['api', 'assets', 'mcp', 'ws']
+
+/** Whether an address nothing else answers is the app's to draw, its not-found page included. */
+export const isAppPage = (pathname: string): boolean =>
+  !NON_PAGE_SEGMENTS.includes(pathname.split('/')[1] ?? '')
+
 const ROOT_LANGUAGE = /(<html\b[^>]*?\slang=")[^"]*"/i
 
 /** The shell with `locale` as its root's `lang`, and nothing else moved. */

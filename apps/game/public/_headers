@@ -8,6 +8,9 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
+# A hashed file never changes under its name, so a browser keeps it for good.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
 # Read by Cloudflare's asset server, which matches the request rather than the
 # file served. The Worker answers a room's address itself and sets this header
 # on what it serves (shell-document.ts in apps/server): these rules are the

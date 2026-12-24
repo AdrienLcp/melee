@@ -67,7 +67,7 @@ const CONTENT_SECURITY_POLICY = [
 ].join('; ')
 
 /**
- * Sent on every answer the Worker gives: API, shell and hashed assets alike,
+ * Sent on every answer the Worker gives: API and shell alike,
  * and held equal to the `/*` block of `apps/game/public/_headers`, which the
  * asset server sends. The content policy only reports for now: it is enforced
  * once a release has run clean against it.

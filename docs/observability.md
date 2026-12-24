@@ -23,7 +23,9 @@ The Free plan takes in 0.5 GB of logs a day for the whole account, reset at
 00:00 UTC, and past it Cloudflare drops new lines until the reset; the game is
 not affected. On 23 December 2026 the account reached 75 % of it, on some
 72 000 Worker requests that were nearly all test browsers opening staging: a
-fresh browser asks the Worker for every file of `/assets/*`. The same day used
+fresh browser then asked the Worker for every file of `/assets/*`. Those files
+have since gone out without it, free and uncounted (`wrangler.jsonc`,
+`assets`), and only a lost one still reaches it. The same day used
 75 % of the 100 000 Worker requests a day, and that ceiling is the one that
 stops the game (`pnpm usage` shows it). Production was 3 881 of those
 requests, one of them a report: what a report carries is not what costs.

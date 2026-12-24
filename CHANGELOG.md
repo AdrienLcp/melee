@@ -1032,8 +1032,8 @@ one part.
 - `[Server]` **A page no longer reloads then crashes when Cloudflare
   stumbles on one of its files**: the asset server answered a chunk 500 for
   half a minute after a deploy, and the page reloaded, then showed the error
-  screen. The Worker now asks again for a hashed file that answers 5xx, for up
-  to eight seconds, and logs each time it had to.
+  screen. The page now reloads up to four times in a row, waiting longer each
+  time.
 
 - `[Game]` **The composer loses its stripe and shows its scrollbars**: the
   gutter kept for a page that never scrolls drew a dark band down its right
@@ -1087,6 +1087,11 @@ one part.
 
 ### Internal
 
+- `[Server]` **The build's own files no longer count against Cloudflare's
+  daily requests.** Every file of `/assets/*` went through the Worker, some
+  fifty a fresh browser, and a day of tests reached 75 % of the ceiling that
+  stops the game. The asset server now answers them for free; the Worker sees
+  the lost ones alone, which stay a 404, and the deploy probe checks it.
 - `[Server]` **A room answers the close a page sends as it leaves.** It never
   did, and Firefox held the socket of a page already left for twenty seconds.
 - **A change meets the three browsers before `main` does.**

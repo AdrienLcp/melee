@@ -5,11 +5,6 @@ import { ROOM_SOCKET_ROUTE } from '@melee/protocol/routes'
 import { normalizeRoomCode } from '@melee/core/room/room-code'
 
 import { env as serverEnv } from '@/env'
-import {
-  fetchHashedAsset,
-  HASHED_ASSET_ROUTE,
-  servedHashedAsset
-} from '@/infrastructure/http/hashed-asset'
 import { createHttpApp } from '@/infrastructure/http/http-app'
 import { refuseForeignOrigins } from '@/infrastructure/http/origin-guard'
 import {
@@ -18,6 +13,7 @@ import {
 } from '@/infrastructure/http/rate-limit'
 import { registerHttpRoutes } from '@/infrastructure/http/routes'
 import {
+  isAppPage,
   shellLocaleFor,
   shellServedIn
 } from '@/infrastructure/http/shell-document'
@@ -25,6 +21,7 @@ import {
   PRERENDER_MANIFEST,
   prerenderManifestSchema,
   ROOT_DOCUMENT,
+  SHELL_DOCUMENT,
   robotsTxt,
   sitemapXml
 } from '@/infrastructure/http/site-index'
@@ -108,23 +105,6 @@ const readAsset = async (url: URL, path: string): Promise<string | null> => {
   return response.ok ? response.text() : null
 }
 
-app.get(HASHED_ASSET_ROUTE, async (context) => {
-  const { asks, response } = await fetchHashedAsset({
-    fetchAsset: () => env.ASSETS.fetch(context.req.raw),
-    wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-  })
-
-  if (asks > 1) {
-    logger.warn('A hashed asset answered 5xx and was asked again', {
-      asks,
-      path: new URL(context.req.url).pathname,
-      status: response.status
-    })
-  }
-
-  return servedHashedAsset(response)
-})
-
 /**
  * The root is the language chooser the build writes apart from the shell, which
  * the asset server would answer `/` with: the shell is `noindex`, and the root
@@ -163,23 +143,23 @@ app.get('/robots.txt', async (context) => {
  * table's browser is told the page is English until the app's script says
  * otherwise. Asked from the asset server by its address alone, so no
  * condition of the request's turns the answer into a 304 with nothing to
- * write the language into.
+ * write the language into. Any other page the build holds no document for is
+ * the shell as built, where the app says nothing is there.
  */
 app.get('*', async (context, next) => {
   const url = new URL(context.req.url)
+
+  if (!isAppPage(url.pathname)) {
+    return next()
+  }
+
+  const shell = await env.ASSETS.fetch(new URL(SHELL_DOCUMENT, url))
   const locale = shellLocaleFor({
     acceptLanguage: context.req.header('Accept-Language') ?? null,
     pathname: url.pathname
   })
 
-  if (locale === null) {
-    return next()
-  }
-
-  return shellServedIn({
-    locale,
-    shell: await env.ASSETS.fetch(new URL(url.pathname, url))
-  })
+  return locale === null ? shell : shellServedIn({ locale, shell })
 })
 
 /**

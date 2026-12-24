@@ -25,9 +25,9 @@ seeking back into a round. Say so in the reply when you do.
 
 Production and staging share one Cloudflare account, and its 100 000 Worker
 requests a day: past them the game stops for real tables until 00:00 UTC. A
-fresh browser context spends about fifty on a page load, since nothing is
-cached. On 23 December 2026 staging spent 68 474 requests and production
-3 881.
+room's page, each API call and each socket spends one; the build's own files
+are free. They were not on 23 December 2026, when a fresh context spent about
+fifty a load: staging took 68 474 requests and production 3 881.
 
 - **Drive a local copy** from the worktree, both halves on ports of their own,
   never 3100 and 5273, which other sessions use:

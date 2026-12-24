@@ -6,7 +6,12 @@ import { describe, expect, it } from 'vite-plus/test'
 import { LOCALES } from '@melee/protocol/locale'
 import { LOCALE_FREE_PAGES } from '@melee/protocol/routes'
 
-import { shellLocaleFor, shellServedIn, shellWrittenIn } from './shell-document'
+import {
+  isAppPage,
+  shellLocaleFor,
+  shellServedIn,
+  shellWrittenIn
+} from './shell-document'
 
 const SERVER_ROOT = resolve(import.meta.dirname, '../../..')
 
@@ -91,6 +96,20 @@ describe('shellLocaleFor', () => {
   })
 })
 
+describe('isAppPage', () => {
+  it('[assets] leaves a lost file and an unknown endpoint to the 404, never the shell', () => {
+    const paths = ['/assets/gone.js', '/api/nothing', '/ws/nothing', '/mcp']
+
+    expect(paths.filter(isAppPage)).toEqual([])
+  })
+
+  it('[assets] gives the app every other address', () => {
+    const paths = ['/play/ABCD', '/PLAY/ABCD', '/fr/nothing', '/nothing']
+
+    expect(paths.filter(isAppPage)).toEqual(paths)
+  })
+})
+
 describe('the paths handed to the Worker first', () => {
   it('[shell-locale] hold every page that names no language, bare and with what follows', () => {
     const patterns = workerFirstPatterns()
@@ -108,6 +127,12 @@ describe('the paths handed to the Worker first', () => {
       workerFirstPatterns().filter((pattern) =>
         LOCALES.some((locale) => pattern.startsWith(`/${locale}`))
       )
+    ).toEqual([])
+  })
+
+  it('[assets] hold no hashed file, which the asset server answers for free', () => {
+    expect(
+      workerFirstPatterns().filter((pattern) => pattern.startsWith('/assets'))
     ).toEqual([])
   })
 })

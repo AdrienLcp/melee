@@ -3,14 +3,19 @@
   "assets": {
     "binding": "ASSETS",
     "directory": "../game/dist",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "none",
     // The last block is every page that names no language (`LOCALE_FREE_PAGES`),
     // which the Worker serves with the `lang` the request asks for. The match
     // is case-sensitive, and a QR code encodes its link in upper case.
+    // `/assets/*` stays out: a file the asset server holds is free, and one
+    // through the Worker counts against the 100 000 requests a day the account
+    // has. `none` above hands whatever the asset server does not hold to the
+    // Worker, which answers a lost file 404 and any other address the shell:
+    // `single-page-application` answered both with the shell, a lost file's
+    // kept a year by `_headers` (`probe.ts` checks it).
     "run_worker_first": [
       "/",
       "/api/*",
-      "/assets/*",
       "/mcp",
       "/ws/*",
       "/robots.txt",
