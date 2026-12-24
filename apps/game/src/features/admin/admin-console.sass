@@ -17,6 +17,11 @@ $roomy-panel: 52rem
     @content
 
 @layer components
+  // The rail is sticky inside the page, and the bounce past either end of a
+  // scroll carries the whole page, rail included.
+  html:has(.admin-console)
+    overscroll-behavior-y: none
+
   .admin-console
     color: var(--board-ink)
     display: grid

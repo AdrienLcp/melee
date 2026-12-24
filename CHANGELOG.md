@@ -514,6 +514,8 @@ one part.
 
 ### Fixes
 
+- `[Game]` **`/admin`'s side panel stays put past the end of a scroll.** The
+  bounce at the top and bottom of the page carried it along.
 - `[Game]` **The sound no longer says it is missing while it is starting.** On
   an iPhone the browser takes up to two seconds to let a page play, longer than
   a round takes to open: the first blind test of a table said its sound did not
