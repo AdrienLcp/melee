@@ -405,7 +405,10 @@ build. Nothing in either names a person: counts, ids, timings.
   here**: a round kept without it cannot be checked later.
 - **Flags** are the screens that tapped _Question à revoir_ on the reveal of
   a game serving its own content (`round.flag`): rewritten whole on the row
-  with each tap, one per seat and one for the console.
+  with each tap, one per seat and one for the console. Once a flagged content
+  is reviewed, repaired or kept, its flags go and its rounds stay, since the
+  statistics read them: `UPDATE rounds SET flags = 0 WHERE round_id IN (…)`
+  through `wrangler d1 execute`. One nobody reviewed keeps adding up.
 - **Markers**: a table opened from a device marked on `/admin`
   (`melee:own-device`) is `is_own`, one opened by a driven browser
   (`navigator.webdriver`) `is_driven`. Kept and marked; every view leaves them

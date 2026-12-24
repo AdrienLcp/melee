@@ -25782,7 +25782,7 @@
       "isAdult": false,
       "language": "fr",
       "note": "Cet instrument a révolutionné la musique moderne en permettant aux bassistes de jouer plus facilement qu'avec la contrebasse.",
-      "prompt": "Combien de cordes au minimum dénombre-t-on sur une guitare basse ?",
+      "prompt": "Combien de cordes a une guitare basse classique ?",
       "theme": "Six cordes en question",
       "isWellKnown": true,
       "homeCountry": null
@@ -122607,25 +122607,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quand les Girondins de Bordeaux ont-ils remporté pour la première fois la Division 1 ?",
-      "theme": "Girondins de Bordeaux",
-      "isWellKnown": true,
-      "homeCountry": "FRA"
-    },
-    {
-      "accepted": [],
-      "answer": "Jamais",
-      "category": "sport",
-      "choiceOnly": false,
-      "decoys": [
-        "1 fois",
-        "2 fois",
-        "4 fois"
-      ],
-      "id": "vikidia-girondins-de-bordeaux-6",
-      "isAdult": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Combien de fois les Girondins ont-ils gagné la Ligue Europa ?",
       "theme": "Girondins de Bordeaux",
       "isWellKnown": true,
       "homeCountry": "FRA"

@@ -6394,5 +6394,13 @@
   "vikidia-diode-electroluminescente-4": {
     "drop": true,
     "why": "The answer, 'dans le sens passant', restates the question."
+  },
+  "oqdb-315-3": {
+    "prompt": "Combien de cordes a une guitare basse classique ?",
+    "why": "'Au minimum' made the answer false: basses with three strings and fewer exist."
+  },
+  "vikidia-girondins-de-bordeaux-6": {
+    "drop": true,
+    "why": "A trick question: 'Combien de fois' answers 'Jamais'. Flagged at a table."
   }
 }

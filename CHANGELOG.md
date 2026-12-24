@@ -379,7 +379,9 @@ one part.
   questions say what they ask — _Le lion est :_ becomes _À quelle famille
   d'animaux appartient le lion ?_, the blob is named once for what it is —
   and three whose answer restates the question or reads like a textbook are
-  gone.
+  gone. Two flagged at a table follow: the bass guitar question no longer
+  asks for a minimum its answer got wrong, and the Girondins' _Combien de
+  fois_ answered by _Jamais_ is gone.
 
 - `[Game]` **The Ready press stays in reach**: on a player's lobby, reveal
   and final board it is laid after the last row and held to the foot of the
