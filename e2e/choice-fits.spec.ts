@@ -3722,6 +3722,117 @@ for (const reveal of PLAYER_REVEALS) {
   }
 }
 
+/** Lying down with the height for it, from a tablet on its side to an ultrawide. */
+const SPREAD_VIEWPORTS = [
+  [960, 540],
+  [1024, 768],
+  [1280, 720],
+  [1440, 900],
+  [1920, 1080],
+  [2560, 1080]
+] as const
+
+const SPREAD_SCREENS = [
+  ...PLAYER_REVEALS.map((reveal) => ({
+    name: `the reveal, ${reveal.name}`,
+    rows: ['.round-podium li', '.overall li'],
+    view: playerRevealOfAFullTable(reveal)
+  })),
+  {
+    name: 'the lobby',
+    rows: ['.table .scoreboard li'],
+    view: {
+      ...choosingView(LONGEST_PROMPT),
+      phase: 'lobby',
+      players: fullTable,
+      round: null,
+      youId: 'p1'
+    }
+  },
+  {
+    name: 'the final board',
+    rows: ['.final-rows li', '.per-game-list li'],
+    view: {
+      ...finishedView(LONG_NAME_WINNING, EVERY_GAME_PLAYED),
+      players: fullTable,
+      youId: 'p1'
+    }
+  }
+]
+
+/**
+ * What a held page gets wrong: a page that moves, a Ready press off the
+ * screen, a row its own list cannot bring whole on screen.
+ */
+const findSpreadFaults = (rowSelectors: string[]): string[] => {
+  const root = document.scrollingElement ?? document.documentElement
+  const ready = document
+    .querySelector('.back-at-the-table .toggle-button')
+    ?.getBoundingClientRect()
+  const faults: string[] = []
+
+  if (root.scrollHeight > innerHeight || root.scrollWidth > innerWidth) {
+    faults.push('the page scrolls')
+  }
+
+  if (ready === undefined || ready.top < 0 || ready.bottom > innerHeight) {
+    faults.push('Ready is off the screen')
+  }
+
+  for (const selector of rowSelectors) {
+    const last = [...document.querySelectorAll<HTMLElement>(selector)].at(-1)
+
+    if (last === undefined) {
+      faults.push(`no ${selector}`)
+      continue
+    }
+
+    last.scrollIntoView({ block: 'end' })
+
+    const box = last.getBoundingClientRect()
+    const hit = document.elementFromPoint(
+      box.left + box.width / 2,
+      box.top + box.height / 2
+    )
+
+    if (hit === null || !last.contains(hit) || box.bottom > innerHeight) {
+      faults.push(`the last ${selector} is out of reach`)
+    }
+  }
+
+  return root.scrollTop > 0 ? [...faults, 'the page moved'] : faults
+}
+
+for (const screen of SPREAD_SCREENS) {
+  test(`[layout] player on a wide screen, ${screen.name} of a full table: the page holds, Ready stays, every list scrolls to its last row`, async ({
+    page
+  }) => {
+    await serveRoom({ page, view: screen.view })
+    await page.addInitScript(() => {
+      localStorage.setItem('melee:volume', '0')
+    })
+    await page.setViewportSize({ height: 900, width: 1440 })
+    await page.goto(`/play/${ROOM_CODE}`)
+    await expect(page.locator(screen.rows[0] ?? '').first()).toBeVisible()
+    await expect(
+      page.locator('.back-at-the-table .toggle-button')
+    ).toBeVisible()
+
+    const faults: string[] = []
+
+    for (const [width, height] of SPREAD_VIEWPORTS) {
+      await resizeTo({ height, page, width })
+      faults.push(
+        ...(await page.evaluate(findSpreadFaults, screen.rows)).map(
+          (fault) => `${width}×${height} ${fault}`
+        )
+      )
+    }
+
+    expect(faults).toEqual([])
+  })
+}
+
 /**
  * Every answering screen on the shelf, held to a phone: a full table of long
  * names, in French, at the seven shapes a phone is held in.

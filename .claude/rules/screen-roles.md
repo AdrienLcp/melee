@@ -39,7 +39,14 @@ Two floors hold on every role:
   the next-round press — sits in the first viewport. Below 45rem tall, a table
   past eight seats keeps the score track to one line that swipes sideways.
 
-A player's reveal scrolls, and its first viewport owes the answer, the
+**Lying down with 60rem of width and 33rem of height** (`layout.$seat-spread`),
+a player's reveal, lobby and final board hold the screen: the page never
+scrolls, the Ready press is always at its foot, and each list scrolls in its
+own box. The reveal is three columns — the answer, the seat's own result and
+the press; the round's list; the standings. A list added there goes in one of
+those boxes, never in the page's flow.
+
+On every other shape a player's reveal scrolls, and its first viewport owes the answer, the
 round's block's head (_This round_ and the seat's own result), the hold and
 the Ready press. The first three are in the flow; the press is laid **last**
 and held to the foot of the screen (`position: sticky`, on a band ruled only
@@ -52,7 +59,7 @@ the round opened on — the paid ones first, then the rest at nought — and is
 never cut for height. The overall standings come after it, at a fixed legible
 size, their own row held at the foot above the press's band
 (`--ranked-you-inset-end`); nothing divides the screen by the room's size.
-Lying down, the standings take a column beside the round instead, and the
+On a phone lying down, the standings take a column beside the round instead, and the
 press keeps to the round's column, in the flow: a grid area bounds a sticky.
 
 ## Two blocks on every reveal

@@ -25,6 +25,18 @@
   .player-page[data-round-dealt] > :is(.player-round:not(.paused), .choosing-round)
     @include layout.arriving
 
+  // Lying down with the height for it, the reveal, the lobby and the final
+  // board are one screen: the lists scroll in their own boxes, and the Ready
+  // press never leaves (`player-round.sass`, _spread_).
+  .player-page.playing:has(> .player-round:is(.lobby, .revealed, .finished) > .back-at-the-table)
+    @media #{layout.$seat-spread}
+      display: grid
+      flex: none
+      grid-template-columns: minmax(0, 1fr)
+      grid-template-rows: auto minmax(0, 1fr)
+      height: var(--shown-height)
+      max-width: var(--seat-spread-max-width)
+
   // A sheet is held to the screen at every width: the grid divides what the
   // card and the field leave, which is what a keyboard coming up takes back.
   // So is every round with a field or a pair to press: nothing pressed against

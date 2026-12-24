@@ -44,7 +44,6 @@ import {
   millisecondsUntil
 } from '@melee/core/time/clock-sync'
 
-import { LightsRanking } from '@/features/host/lights-ranking'
 import { PairsReveal } from '@/features/host/pairs-reveal'
 import { useCrossFadeOnReshape } from '@/features/host/use-cross-fade-on-reshape'
 import { type PlayerAnswer, TypedAnswer } from '@/features/player/answer-forms'
@@ -93,6 +92,7 @@ import { ThinkAlikeAnswer } from '@/features/player/think-alike-answer'
 import { ThinkAlikeRevealed } from '@/features/player/think-alike-revealed'
 import { TimelineAnswer } from '@/features/player/timeline-answer'
 import { TimelineThreads } from '@/features/player/timeline-threads'
+import { useRacePlays } from '@/features/player/use-race-plays'
 import { YourTrackStrip } from '@/features/player/your-track-strip'
 import { answerFitting } from '@/helpers/answer-fitting'
 import {
@@ -138,7 +138,7 @@ import { nowMs } from '@/infrastructure/clock'
 import { AskedQuestion } from '@/presentation/components/asked-question'
 import { BlackSquareReveal } from '@/presentation/components/black-square-reveal'
 import { BlackSquareSpoken } from '@/presentation/components/black-square-spoken'
-import { CountedBoard } from '@/presentation/components/counted-board'
+import { CountPrompt } from '@/presentation/components/count-prompt'
 import { CountrySilhouette } from '@/presentation/components/country-silhouette'
 import { EstimateLine } from '@/presentation/components/estimate-line'
 import { EstimatePhoto } from '@/presentation/components/estimate-photo'
@@ -156,7 +156,6 @@ import { MostLikelyTally } from '@/presentation/components/most-likely-tally'
 import { NoticeCard } from '@/presentation/components/notice-card'
 import { Pawn } from '@/presentation/components/pawn'
 import { PerGameList } from '@/presentation/components/per-game-list'
-import { ReactionBoard } from '@/presentation/components/reaction-board'
 import { RebusLine } from '@/presentation/components/rebus-line'
 import { ReviewFlag } from '@/presentation/components/review-flag'
 import { RoundPodium, useWordsOf } from '@/presentation/components/round-podium'
@@ -336,6 +335,7 @@ const RevealedRound: React.FC<RevealedRoundProps> = ({
 }) => {
   const translate = useTranslate()
   const wordsOf = useWordsOf(round)
+  const racePlays = useRacePlays(round)
   const readyHold = isHoldInReadyPress({ round, settings: view.settings })
     ? revealHoldOf({ round, settings: view.settings })
     : null
@@ -346,15 +346,17 @@ const RevealedRound: React.FC<RevealedRoundProps> = ({
         screen lays the round beside the standings and a grid item spanning
         rows it never declared silently resolves back to the first one. */}
       <div className='outcome'>
-        <HostAwayFold isHostConnected={view.isHostConnected} />
-        <Revealed round={round} view={view} />
-        {/* On the answer it questions, rather than among the presses. */}
-        <ReviewFlag
-          phase={view.phase}
-          round={round}
-          send={onReviewFlag}
-          unfolds='down'
-        />
+        <div className='answer'>
+          <HostAwayFold isHostConnected={view.isHostConnected} />
+          <Revealed round={round} view={view} />
+          {/* On the answer it questions, rather than among the presses. */}
+          <ReviewFlag
+            phase={view.phase}
+            round={round}
+            send={onReviewFlag}
+            unfolds='down'
+          />
+        </div>
         <ThisRoundHeading lineUp={view.settings.lineUp} round={round} />
         <YourRound round={round} view={view} />
       </div>
@@ -386,15 +388,19 @@ const RevealedRound: React.FC<RevealedRoundProps> = ({
       </div>
       {/* Every seat the round opened on. Twenty-four rows push the press a
         screen down, so it is laid last and held to the foot of the screen
-        until the page scrolls to where it rests. */}
-      <RoundPodium
-        isEverySeat
-        players={view.players}
-        round={round}
-        wordsOf={wordsOf}
-        youId={view.youId}
-      />
-      <TableColours round={round} view={view} />
+        until the page scrolls to where it rests; on a wide screen the list
+        scrolls instead. */}
+      <div className='round-lists'>
+        <RoundPodium
+          isEverySeat
+          players={view.players}
+          plays={racePlays}
+          round={round}
+          wordsOf={wordsOf}
+          youId={view.youId}
+        />
+        <TableColours round={round} view={view} />
+      </div>
       <OverallStandings view={view} />
       <BackAtTheTable
         clock={clock}
@@ -1129,7 +1135,8 @@ const PerGame: React.FC<{
 /**
  * Every seat the final board's steps do not stand, ranked from the fourth
  * place — every seat when nobody scored — under a heading that says where
- * this one finished. The page scrolls to it: no height decides what is shown.
+ * this one finished. It scrolls, in the page or in its own box: no height decides
+ * what is shown.
  */
 const FinalRows: React.FC<{
   titles: ReadonlyMap<PlayerId, readonly GameKind[]>
@@ -1315,23 +1322,16 @@ const Revealed: React.FC<{
   const silhouette = quizContent(round)?.prompt.silhouette ?? null
   const photo = quizContent(round)?.prompt.photo ?? null
   const rebus = quizContent(round)?.prompt.rebus ?? null
-  // The times, which a player reads for the same reason the room does: this is
-  // the one game whose reveal is not an answer, so the finishing order is what
-  // there is to know — and everyone's own number is on it.
-  if (reflexContent(round) !== null) {
-    return <ReactionBoard players={view.players} round={round} />
+  // A race has no answer to turn over: what each seat did stands on its own
+  // row of the round's podium, beside what it was paid.
+  if (reflexContent(round) !== null || lightsContent(round) !== null) {
+    return null
   }
 
-  if (innerclockContent(round) !== null) {
-    return <CountedBoard players={view.players} round={round} />
-  }
+  const counted = innerclockContent(round)
 
-  // The race has no answer to print: every seat's count is what there is to
-  // read, as the room's screen ranks it.
-  if (lightsContent(round) !== null) {
-    return (
-      <LightsRanking players={view.players} round={round} youId={view.youId} />
-    )
+  if (counted !== null) {
+    return <CountPrompt isCompact targetSeconds={counted.targetSeconds} />
   }
 
   if (pairsBrawlContent(round) !== null) {

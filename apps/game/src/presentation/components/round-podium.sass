@@ -244,6 +244,23 @@
         > .took
           margin-inline-start: auto
 
+      // A count and how far off it stopped, or the lights hit in marks.
+      .counted,
+      .lights-hit
+        align-items: center
+        display: flex
+        gap: 0 0.6em
+
+      .counted > .gap
+        @include typography.numeric
+
+      .tally-marks
+        fill: none
+        height: 1.1em
+        max-inline-size: 9em
+        stroke: currentColor
+        stroke-linecap: round
+        stroke-width: 2.6
 
     .found
       @include typography.caption-strong

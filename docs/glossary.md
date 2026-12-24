@@ -67,7 +67,8 @@ Three roles, and the role decides, never the device
 - An **answering screen never scrolls**, on a player and on a seated console
   alike, from countdown to buzzed: it gives things up instead.
 - A console with no wall keeps what the room reads in its first viewport; a
-  player's reveal scrolls.
+  player's reveal scrolls on a phone, and on a wide screen lying down only its
+  lists do.
 - Any screen may scroll inside a box made to scroll: the menu, the setup's
   side panel, a popover sheet, Petit Bac's sheet, the slate's strip.
 

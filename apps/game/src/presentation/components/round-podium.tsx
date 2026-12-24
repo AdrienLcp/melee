@@ -34,6 +34,13 @@ import { useWalkedLabel } from './walked-label'
 
 import './round-podium.sass'
 
+/** What a seat did in a race, which takes no answer to print. */
+export type RacePlay = {
+  playerId: PlayerId
+  /** `null` where the time beside it already says it all. */
+  words: React.ReactNode
+}
+
 type RoundPodiumProps = {
   /**
    * Lists every seat the round opened on rather than the best few — the ones
@@ -45,6 +52,8 @@ type RoundPodiumProps = {
   isEverySeat?: boolean
   /** Needed to turn the awards' player ids into names and pawns. */
   players: readonly PublicPlayer[]
+  /** Every seat that played a race, best first; omitted in a game that takes answers. */
+  plays?: readonly RacePlay[]
   round: RoundView
   /** Draws a seat's own answer beside its name; omitted where nobody's words were the answer. */
   wordsOf?: (playerId: string, said: string) => React.ReactNode
@@ -94,6 +103,7 @@ export const useWordsOf = (
 export const RoundPodium: React.FC<RoundPodiumProps> = ({
   isEverySeat = false,
   players,
+  plays = [],
   round,
   wordsOf,
   youId
@@ -122,12 +132,16 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
   }
   const stamped =
     round.openedWithPlayerIds ?? players.map((player) => player.id)
-  // Who answered before who said nothing, the race's in the order they pressed.
+  const playOf = (playerId: string): RacePlay | undefined =>
+    plays.find((play) => play.playerId === playerId)
+  const hasPlayed = (playerId: string): boolean =>
+    playOf(playerId) !== undefined ||
+    answers.some((said) => said.playerId === playerId)
+  // Who answered before who said nothing, a race's in the order it was won.
   const unpaidRank = (playerId: string): number =>
-    reactionOf(playerId) ??
-    (answers.some((said) => said.playerId === playerId)
-      ? 0
-      : Number.MAX_SAFE_INTEGER)
+    hasPlayed(playerId)
+      ? plays.findIndex((play) => play.playerId === playerId)
+      : Number.MAX_SAFE_INTEGER
   const unpaid = isEverySeat
     ? stamped
         .filter((id) => !scorers.some((award) => award.playerId === id))
@@ -161,6 +175,12 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
   }
 
   const wordsCell = (playerId: string): React.ReactNode => {
+    const play = playOf(playerId)
+
+    if (play !== undefined) {
+      return play.words !== null && <span className='words'>{play.words}</span>
+    }
+
     const answer = answers.find((said) => said.playerId === playerId)
     const words = answer === undefined ? null : answerWords(answer)
 
@@ -241,10 +261,6 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
         ))}
         {unpaid.map((playerId) => {
           const award = round.awards.find((paid) => paid.playerId === playerId)
-          const reaction = reactionOf(playerId)
-          const hasAnswered =
-            reaction !== null ||
-            answers.some((said) => said.playerId === playerId)
           const board = boardOf(playerId)
 
           return (
@@ -258,14 +274,14 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
               <span className='nickname'>{nameOf(playerId)}</span>
               {youCell(playerId)}
               {saidLine(
-                hasAnswered ? (
+                hasPlayed(playerId) ? (
                   wordsCell(playerId)
                 ) : (
                   <span className='words' data-silent>
                     {translate('round.silent')}
                   </span>
                 ),
-                tookCell(reaction)
+                tookCell(reactionOf(playerId))
               )}
               {stakeCell(playerId)}
               {award === undefined ? (

@@ -24,11 +24,11 @@
     // stay packed at the top whatever the standings' height.
     grid-template-rows: auto auto auto 1fr
 
-    &:has(> .table-colours)
+    &:has(> .round-lists > .table-colours)
       grid-template-areas: 'outcome overall' 'hold overall' 'ready overall' 'podium overall' 'colours overall'
       grid-template-rows: auto auto auto auto 1fr
 
-    > .round-podium
+    .round-podium
       align-self: start
       grid-area: podium
 
@@ -57,6 +57,19 @@
 
       .scoreboard
         --ranked-you-inset-end: var(--space-2xs)
+
+/// A list that scrolls in its own box. The box clips both axes, so it widens
+/// by the bleed of the own row's keyline and of a piece's shadow, and pads it
+/// back.
+@mixin scrolls-in-its-box
+  margin-inline: calc(var(--space-xs) * -1)
+  min-height: 0
+  overflow-y: auto
+  overscroll-behavior: contain
+  padding: var(--space-2xs) var(--space-xs) var(--space-xs)
+  // Holds the visually hidden text of its rows, which is laid out absolutely
+  // and would lengthen the page past the box otherwise.
+  position: relative
 
 @layer components
   // A still copy (`form-leaving-copy.ts`, `countdown-leaving-copy.ts`): a
@@ -653,15 +666,25 @@
       > .section-heading
         margin-block-start: var(--space-xs)
 
+      > .answer
+        display: contents
+
       // First in the round's block, so it is the top of the first screen on a
       // phone and of the round's column beside the standings.
-      > .host-away
+      .host-away
         @include fold.opens-in-column(var(--space-s), $side: end)
 
       // Quiet at the answer's trailing edge: a question of the round, not a
       // press of the table, so it takes the control's smaller size.
-      > .review-flag
+      .review-flag
         align-self: flex-end
+
+    .round-lists
+      display: contents
+
+    // Small type under the game's band: the card pays for the band's height.
+    .count-prompt
+      padding-block: calc(0.5em + 0.875rem) 0.75em
 
     // Read at forty centimetres, never across a room: the console's sizes
     // would spend the screen the hold and the press are owed.
@@ -693,7 +716,8 @@
 
     // What surrounds the payout settles once the card has struck, rather
     // than cutting in beside a card still striking.
-    > :is(.hold, .back-at-the-table, .round-podium, .table-colours, .overall)
+    > :is(.hold, .back-at-the-table, .overall),
+    > .round-lists > :is(.round-podium, .table-colours)
       animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-slow, 0s) * 0.6) backwards
 
     // A board laid or taken up mid-game: the race's strip comes in over the
@@ -812,6 +836,219 @@
 
       .answer-card .rebus-line
         --rebus-size: clamp(1.75rem, 6dvh, 3rem)
+
+  // Spread: the answer, this seat's result and the press down one side, the
+  // round's list in the middle, the game so far on the other. The page holds
+  // still and each list scrolls in its own box.
+  .player-round.revealed:has(> .back-at-the-table)
+    @media #{layout.$seat-spread}
+      align-items: stretch
+      column-gap: clamp(var(--space-m), 2.4vw, var(--space-xl))
+      display: grid
+      grid-template: 'answer heading' auto 'answer lists' minmax(0, max-content) 'yours lists' auto '. lists' minmax(0, 1fr) 'hold lists' auto 'ready lists' auto / minmax(0, 1fr) minmax(0, 1.5fr)
+      min-height: 0
+      row-gap: 0
+
+      &:has(> .overall)
+        grid-template: 'answer heading overall' auto 'answer lists overall' minmax(0, max-content) 'yours lists overall' auto '. lists overall' minmax(0, 1fr) 'hold lists overall' auto 'ready lists overall' auto / minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr)
+
+      > .outcome
+        display: contents
+
+        > .answer
+          @include scrolls-in-its-box
+
+          display: flex
+          flex-direction: column
+          gap: var(--space-s)
+          grid-area: answer
+
+          > *
+            flex: none
+
+          // The column holds the whole question where the screen is tall.
+          @media (height >= 50rem)
+            .answer-card :is(.asked, .note)
+              -webkit-line-clamp: 8
+              line-clamp: 8
+
+        > .section-heading
+          grid-area: heading
+          margin-block: 0 var(--space-xs)
+
+        > .your-round
+          grid-area: yours
+          margin-block-start: var(--space-s)
+
+      > .round-lists
+        @include scrolls-in-its-box
+
+        display: flex
+        flex-direction: column
+        gap: var(--space-m)
+        grid-area: lists
+
+        > *
+          flex: none
+
+      > .hold
+        grid-area: hold
+        margin-block: 0
+
+      > .back-at-the-table
+        align-self: end
+        grid-area: ready
+        margin-inline: 0
+        position: static
+
+        > div
+          padding-block-end: var(--space-2xs)
+          padding-inline: 0
+
+      > .overall
+        grid-area: overall
+        margin-block-start: 0
+        min-height: 0
+
+        > :is(.scoreboard, .team-roster)
+          @include scrolls-in-its-box
+
+          --ranked-you-inset-end: 0rem
+          --ranked-you-inset-start: 0rem
+
+          // The own row is held at the box's very foot: a padding under it showed
+          // a sliver of the row it covers.
+          padding-block: 0rem
+
+  // The lobby spread: the game and the invitation beside the table.
+  .player-round.lobby:has(> .back-at-the-table)
+    @media #{layout.$seat-spread}
+      column-gap: clamp(var(--space-m), 2.4vw, var(--space-xl))
+      display: grid
+      grid-template: 'game table' auto 'away table' auto 'strip table' auto 'invitation table' minmax(0, 1fr) 'refusal refusal' auto 'ready ready' auto / minmax(0, 1fr) minmax(0, 1.25fr)
+      min-height: 0
+      row-gap: 0
+
+      > .fold:nth-child(1)
+        grid-area: game
+
+      > .fold:nth-child(2)
+        grid-area: away
+
+      > .track-strip
+        grid-area: strip
+        margin-block-start: var(--space-s)
+
+      > .table
+        @include scrolls-in-its-box
+
+        grid-area: table
+
+        // The table has the height to spend: two columns keep a long name
+        // whole where three cut it.
+        @container (width >= 30rem)
+          .seats
+            --seat-columns: 2
+
+      > .room-invitation
+        @include scrolls-in-its-box
+
+        justify-content: flex-start
+        grid-area: invitation
+        margin-block-start: var(--space-s)
+
+        // Too short for the code over its square: side by side, both whole.
+        @media (height < 50rem)
+          --invitation-qr-max-width: 8rem
+
+          flex-direction: row
+
+          > :is(.code, .qr)
+            align-self: start
+            flex: 1 1 0
+
+          > .qr
+            grid-template-columns: minmax(0, 1fr)
+            justify-items: center
+            text-align: center
+
+          .qr-card
+            width: min(100%, var(--invitation-qr-max-width))
+
+          .link-actions
+            justify-content: center
+
+      > .opening-refusal
+        grid-area: refusal
+
+      > .back-at-the-table
+        grid-area: ready
+        position: static
+
+  // The final board spread: the steps and the games beside the ranking.
+  .player-round.finished:has(> .back-at-the-table)
+    @media #{layout.$seat-spread}
+      column-gap: clamp(var(--space-m), 2.4vw, var(--space-xl))
+      display: grid
+      grid-template: 'away away' auto 'placing rows' auto 'steps rows' auto 'games rows' minmax(0, 1fr) 'refusal refusal' auto 'ready ready' auto / minmax(0, 1fr) minmax(0, 1fr)
+      min-height: 0
+      row-gap: 0
+
+      // A team's place takes the height its games would list in: the steps go
+      // to a column of their own.
+      &:has(> .your-placing):has(> .seat-podium)
+        grid-template: 'away away away' auto 'placing steps rows' auto 'games steps rows' minmax(0, 1fr) 'refusal refusal refusal' auto 'ready ready ready' auto / minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr)
+
+        > .seat-podium
+          align-self: start
+
+      > .host-away
+        grid-area: away
+
+      > .your-placing
+        grid-area: placing
+
+      > :is(.seat-podium, .final-nobody)
+        grid-area: steps
+
+      > .per-game
+        grid-area: games
+        grid-template-rows: auto minmax(0, 1fr)
+        margin-block-start: var(--space-m)
+        min-height: 0
+
+        > .per-game-list
+          @include scrolls-in-its-box
+
+      > :is(.final-rows, .final-teams)
+        align-content: start
+        display: grid
+        gap: var(--space-xs)
+        grid-area: rows
+        grid-template-rows: auto minmax(0, 1fr)
+        min-height: 0
+
+        > :is(.scoreboard, .team-roster)
+          @include scrolls-in-its-box
+
+          --ranked-you-inset-end: 0rem
+          --ranked-you-inset-start: 0rem
+
+          // The own row is held at the box's very foot: a padding under it showed
+          // a sliver of the row it covers.
+          padding-block: 0rem
+
+        // One column, whatever the count: it scrolls, and a name keeps its
+        // whole width.
+        > .scoreboard
+          display: flex
+
+      > .opening-refusal
+        grid-area: refusal
+
+      > .back-at-the-table
+        grid-area: ready
+        position: static
 
   // The card the round was played on, turned over: the answer on its back,
   // and a track's cover mounted on it beside the words.
@@ -1150,6 +1387,9 @@
       padding-block: var(--space-m)
       text-align: center
       text-wrap: balance
+
+    .final-teams
+      display: contents
 
     .final-rows,
     .per-game

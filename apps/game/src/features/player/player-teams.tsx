@@ -142,25 +142,27 @@ export const TeamFinish: React.FC<{
           youId={view.youId}
         />
       )}
-      <SectionHeading>{translate('round.finalStandings')}</SectionHeading>
-      <TeamRoster
-        isRanked
-        label={translate('round.finalStandings')}
-        players={view.players}
-        teamDetail={
-          board.kind === 'track'
-            ? (team) => (
-                <TeamMove
-                  length={board.length}
-                  name={teamName(team)}
-                  position={team.board}
-                />
-              )
-            : undefined
-        }
-        teams={view.teams}
-        youId={view.youId}
-      />
+      <div className='final-teams'>
+        <SectionHeading>{translate('round.finalStandings')}</SectionHeading>
+        <TeamRoster
+          isRanked
+          label={translate('round.finalStandings')}
+          players={view.players}
+          teamDetail={
+            board.kind === 'track'
+              ? (team) => (
+                  <TeamMove
+                    length={board.length}
+                    name={teamName(team)}
+                    position={team.board}
+                  />
+                )
+              : undefined
+          }
+          teams={view.teams}
+          youId={view.youId}
+        />
+      </div>
     </>
   )
 }

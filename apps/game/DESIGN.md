@@ -1740,7 +1740,9 @@ its place in the round (ties share one), what it said and its `+N` with the
 speed half, then _Found: N of M_, falling back on the stage's height to the
 first alone (_+ N others_) and then the count alone; the seat a screen holds
 takes the _yours_ keyline. A seat's own screen lists every seat the round
-opened on instead (`isEverySeat`) and never folds by height: the page scrolls,
+opened on instead (`isEverySeat`) and never folds by height: the page scrolls
+— its own column on a wide screen — and a race's time, count or lights stand on
+the row beside the gain (`useRacePlays`), never in a list of their own,
 so each row runs on two lines there — the name over as many lines as it takes,
 the round's figure beside its first, and what the seat said and how long it
 took on a line of their own under it (`.said`). A second line always shown
@@ -2734,7 +2736,9 @@ iOS Safari, so every pattern says something the screen says too.
   said what is the player's own screen's, and the points are the track's.
 - A player's reveal is not held to the screen: the answer, the round's block,
   the hold and Ready fill the first viewport, and the standings scroll under
-  them at a fixed size, a column of their own lying down and on a laptop. On a
+  them at a fixed size. A wide screen lying down (`layout.$seat-spread`) is the
+  exception: reveal, lobby and final board hold the screen there in columns,
+  Ready always at the foot, and only the lists scroll, each in its box. On a
   short screen the podium keeps its first alone (under 40rem of height upright,
   50rem on a laptop), and on a track the pawn's strip heads the standings.
 - The wait a table all ready arms fills the Ready press itself

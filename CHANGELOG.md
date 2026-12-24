@@ -225,6 +225,14 @@ one part.
 
 ### Improvements
 
+- `[Game]` **A player's reveal fills a wide screen.** On a laptop, a monitor or
+  a tablet on its side, the answer, the round and the standings stand side by
+  side. The page no longer scrolls: _Prêt_ is always in view and each list
+  scrolls in its own box. The lobby and the final board follow. Phones keep
+  their layout.
+- `[Game]` **One list for a race's reveal on a player's screen.** Reflex, Inner
+  clock and Lights listed every seat twice, once for the time and once for the
+  gain; one row now says both.
 - `[Game]` **The three presses of _Au choix_ are three rows on a wide screen
   too**, their words growing with it, and the duo's two candidates two rows:
   abreast on a desktop, each was a tall column around two words.
