@@ -34,10 +34,10 @@ Then:
 
    Expected: lint, spelling, build, typecheck and tests with coverage all
    pass. A dependency reaches every screen, so the end-to-end journeys run in
-   CI after the push: read that run before trying staging.
+   CI after the push: read that run before going further.
 
-3. Commit, then `pnpm ship` ([deploying.md](deploying.md)), and try staging
-   before production.
+3. Commit, then `pnpm ship` ([deploying.md](deploying.md)); before production,
+   its go-live checklist.
 
 The CI actions (the `uses:` lines under `.github/`) are not touched by this
 command. Each is pinned to a full commit SHA with its `# vX.Y.Z` beside it,

@@ -4,6 +4,7 @@ import { setTimeout as wait } from 'node:timers/promises'
 
 import { type Browser, type Page, chromium } from '@playwright/test'
 
+import { hostConsole, playerScreen } from '../../e2e/support/locators.ts'
 import { exitWithError, printStep } from './shell.ts'
 
 const HELP = `table-across-deploy — what a deploy does to a table in play.
@@ -29,7 +30,9 @@ Options:
   --help          This text; runs nothing.
 
 Prerequisites: pnpm install (Playwright's Chromium: pnpm exec playwright install chromium).
-Writes nothing to the origin but the room it plays. Exit 0 when it recorded,
+Writes nothing to the origin but the room it plays. On staging it spends some
+hundreds of the Worker requests production plays on: run it there only when
+Adrien asks (docs/browser-driving.md, "Local, never staging"). Exit 0 when it recorded,
 1 when the table could not be opened.
 
 Example — a staging deploy measured:
@@ -206,28 +209,20 @@ const players = [
 let joinUrl = ''
 
 try {
-  await host.page.goto(`${origin}/en`)
-  await host.page.getByRole('button', { name: 'Untick all' }).click()
-  await host.page.getByRole('row', { name: /^Blind test/ }).click()
-  await host.page.getByRole('link', { name: /^Open a table/ }).click()
+  await host.page.goto(`${origin}/host/new?games=blindtest`)
   await host.page.waitForURL(/\/host\/[A-Z0-9]{4}$/)
 
-  joinUrl = await host.page
-    .locator('.join-url')
-    .filter({ hasText: '/play/' })
-    .innerText()
+  joinUrl = await hostConsole(host.page).joinUrl.innerText()
 
   for (const [index, player] of players.entries()) {
     await player.page.goto(
       joinUrl.startsWith('http') ? joinUrl : `https://${joinUrl}`
     )
-    await player.page
-      .getByRole('textbox', { name: 'Nickname' })
-      .fill(`Probe ${index + 1}`)
-    await player.page.getByRole('button', { exact: true, name: 'Join' }).click()
+    await playerScreen(player.page).nickname.fill(`Probe ${index + 1}`)
+    await playerScreen(player.page).sayName.click()
   }
 
-  await host.page.getByRole('button', { name: 'Gather round' }).click()
+  await hostConsole(host.page).startGame.click()
   printStep(SCOPE, `table ${joinUrl} playing; deploy ${origin} now`)
 } catch (error) {
   await browser.close()
@@ -266,18 +261,25 @@ const builds: { at: number; build: string | null }[] = [
   { at: nowMs(), build: firstBuild }
 ]
 
+/** Each read is one of the account's daily Worker requests. */
+const HEALTH_EVERY_MS = 5000
+let healthReadAt = nowMs()
+
 const endAt = nowMs() + minutes * 60_000
 
 while (nowMs() < endAt) {
   await pressIfThere(host.page, /^(Next round|Play again)$/)
   for (const player of players) {
+    await pressIfThere(player.page, /^Four choices /)
     const tile = player.page.locator('.answer-tile:enabled').first()
     if (await tile.isVisible({ timeout: 200 }).catch(() => false)) {
       await tile.click({ timeout: 1000 }).catch(() => undefined)
     }
     await pressIfThere(player.page, /^(I’m ready|Ready)$/)
   }
-  const build = await buildOf()
+  const isHealthDue = nowMs() - healthReadAt >= HEALTH_EVERY_MS
+  if (isHealthDue) healthReadAt = nowMs()
+  const build = isHealthDue ? await buildOf() : (builds.at(-1)?.build ?? null)
   if (build !== builds.at(-1)?.build) {
     builds.push({ at: nowMs(), build })
     printStep(SCOPE, `the origin now serves ${build}`)
@@ -287,7 +289,7 @@ while (nowMs() < endAt) {
   }
   // Screens arriving after the deploy load the new page against the room as
   // it may still run: what a late guest scanning the code meets, inside the
-  // objects' code-update delay and past it.
+  // objects' code-update delay and past it. Seated as a guest, no name asked.
   const lateDue = LATE_ARRIVALS_MS.filter(
     (delay) => deployedAt !== null && nowMs() - deployedAt >= delay
   ).length
@@ -298,14 +300,6 @@ while (nowMs() < endAt) {
     players.push(late)
     await late.page
       .goto(joinUrl.startsWith('http') ? joinUrl : `https://${joinUrl}`)
-      .catch(() => undefined)
-    await late.page
-      .getByRole('textbox', { name: 'Nickname' })
-      .fill(`Late ${lateArrivals}`)
-      .catch(() => undefined)
-    await late.page
-      .getByRole('button', { exact: true, name: 'Join' })
-      .click({ timeout: 5000 })
       .catch(() => undefined)
   }
   if (deployedAt !== null && nowMs() - deployedAt > afterMs) {

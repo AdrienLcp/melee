@@ -21,7 +21,7 @@ Raise it to 5% at most, and only when the audio itself is what is being tested �
 the countdown landing on the first note, a buzz pausing the clip, a reload
 seeking back into a round. Say so in the reply when you do.
 
-## Local first, staging last
+## Local, never staging
 
 Production and staging share one Cloudflare account, and its 100 000 Worker
 requests a day: past them the game stops for real tables until 00:00 UTC. A
@@ -42,9 +42,19 @@ cached. On 23 December 2026 staging spent 68 474 requests and production
     pnpm exec vp dev --port 5397 --strictPort
   ```
 
-- **Staging gets one pass** once the work has landed.
-- **When several sessions run or the machine is struggling**, check on staging
-  instead: one browser context reused across the pages, and no loop.
+- **Staging is opened only when Adrien asks for it in the session**: no last
+  pass once the work has landed, no script that plays a table there, no
+  `curl` in a loop. The landing already probes the deploy
+  (`scripts/operations/probe.ts`), and that is the check. On 24 December 2026
+  a session's checks were still going there with 20 % of the day's requests
+  left to play on.
+- **When several sessions run or the machine is struggling**, open fewer
+  pages locally, one context reused across them, or wait: staging is not the
+  spare machine.
+- **What only a deployed Worker shows** is asked for, in one line with what
+  it would tell and about how many page loads it takes.
+- **After a production deploy**, one browser context opens the home and one
+  lazy page, once.
 - `pnpm usage --days 2` says how much of the day is spent.
 
 ## `addInitScript` is reachable, through one door
@@ -970,7 +980,7 @@ What this found, each invisible in any still:
   prerendered page, and a local build starts the app while the page is still
   arriving. Film a cold load of the built page (`wrangler dev` on a port of
   your own, after the build) under CDP throttling — `Network.emulateNetworkConditions`
-  and `Emulation.setCPUThrottlingRate` at 4 — and on staging. That is what
+  and `Emulation.setCPUThrottlingRate` at 4. That, and a film on staging,
   showed the page blanking and arriving again when the app took over after the
   arrival had ended, the face landing after the page and re-laying it, and the
   entry's evaluation freezing `page-lay` so the page appeared three quarters
