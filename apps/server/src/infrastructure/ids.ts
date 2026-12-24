@@ -17,6 +17,7 @@ import { generateCode, secureRandomIndex } from '@melee/core/room/random-code'
 
 const PLAYER_ID_LENGTH = 12
 const ROUND_ID_LENGTH = 10
+const CLIP_ID_LENGTH = 21
 const DECK_ID_LENGTH = 8
 /** 43 of nanoid's 64 symbols: 258 random bits, for a secret nobody types. */
 const WALL_SECRET_LENGTH = 43
@@ -26,6 +27,9 @@ const ERROR_ID_LENGTH = 16
 export const newPlayerId = (): PlayerId => nanoid(PLAYER_ID_LENGTH)
 
 export const newRoundId = (): RoundId => nanoid(ROUND_ID_LENGTH)
+
+/** What a player's screen asks a clip by, in place of an address that names the track. */
+export const newClipId = (): string => nanoid(CLIP_ID_LENGTH)
 
 export const newDeckId = (): string => nanoid(DECK_ID_LENGTH)
 

@@ -56,6 +56,7 @@ import {
 import { logger } from '@/infrastructure/logging/logger'
 import { answerMcp } from '@/infrastructure/mcp/mcp-endpoint'
 import {
+  fetchClip,
   fetchCover,
   fetchHostTrack,
   fetchTracksFor
@@ -590,6 +591,35 @@ export const registerHttpRoutes = ({
       })
     }
   )
+
+  // The clip on screen, for a player who switched the sound on: Deezer's own
+  // address names the track, so the room is asked for it by an id that does
+  // not. Streamed and never kept, Deezer's terms forbidding a copy (III.4).
+  app.get(API_ROUTES.roomClip, limits.clipReads, async (context) => {
+    const code = normalizeRoomCode(context.req.param('code'))
+    const url =
+      code === null
+        ? null
+        : await rooms.clipUrl({ clipId: context.req.param('clipId'), code })
+
+    if (url === null) {
+      return context.body(null, 404)
+    }
+
+    const clip = await fetchClip({
+      range: context.req.header('range') ?? null,
+      signal: context.req.raw.signal,
+      url
+    })
+
+    return clip.status === 'failure'
+      ? context.body(null, 502)
+      : context.body(clip.data.body, clip.data.status, {
+          ...clip.data.headers,
+          'cache-control': 'no-store',
+          'cross-origin-resource-policy': 'same-origin'
+        })
+  })
 
   // A playlist id is copied out of a Deezer URL, so the host has no way of
   // knowing they pasted the wrong one until the first round comes up empty.

@@ -2399,6 +2399,8 @@ export const EN_DICTIONARY = defineDictionary({
         'That this device is the publisher’s, if they said so on their admin page: the tables it opens are left out of the statistics.',
       ownLineUpsHeight:
         'How tall your line-ups were drawn on the front door, and at what window width, so the next visit keeps their room before they load.',
+      ownSound:
+        'The table you turned the sound on for on this screen, so it comes back if the page reloads.',
       panelFolded:
         'Whether you last folded the panel beside the table you run.',
       pawn: 'The pawn you last picked — its colour and its head — which the next table gives you if nobody there holds it yet.',
@@ -2425,7 +2427,7 @@ export const EN_DICTIONARY = defineDictionary({
       thinkalikeLines:
         'The “great minds” prompts the host wrote in advance, and which of them have been played.',
       volume:
-        'The table volume last set from this screen, which the next table it opens starts at.',
+        'The volume last set from this screen: the one it plays at for you, and the one the next table it opens starts at.',
       wallKeys:
         'The key each big screen was paired to a table with, which lets it back in after a restart and opens nothing else. Forgotten after a day.',
       wallSessions:
@@ -2435,9 +2437,9 @@ export const EN_DICTIONARY = defineDictionary({
       assistant:
         'If you plan with an assistant, its provider sends Mêlée what it put together — the line-up, and any questions it wrote for you, such as a quiz about your family — and gets a link back. Mêlée keeps none of it on the way: the questions travel in the link alone, and in a table opened from it they last as long as that table. What you tell the assistant falls under its provider’s own terms.',
       cloudflare:
-        'Cloudflare, the host, receives your IP address with every request, to deliver the page and protect the site from abuse. Most requests — opening or joining a table, pairing a big screen, a search, a cover, a sound check, a report — count against your IP address for one minute, so that nobody can flood the site; the address itself is never kept.',
+        'Cloudflare, the host, receives your IP address with every request, to deliver the page and protect the site from abuse. Most requests — opening or joining a table, pairing a big screen, a search, a cover, a clip, a sound check, a report — count against your IP address for one minute, so that nobody can flood the site; the address itself is never kept.',
       deezer:
-        'The blind test takes its music from Deezer. What the host searches for, or the playlist they name, is sent to Deezer by Mêlée’s server, with nothing about you. The album covers come through Mêlée’s server too. The 30-second clips, though, are loaded straight from Deezer’s servers by the one screen that plays the table’s sound, and Deezer therefore receives that screen’s IP address and browser name. <policy>Deezer’s privacy policy</policy> applies to them.',
+        'The blind test takes its music from Deezer. What the host searches for, or the playlist they name, is sent to Deezer by Mêlée’s server, with nothing about you. The album covers come through Mêlée’s server too, and so do the 30-second clips when you turn the sound on on your player’s screen: Deezer receives nothing about you. The screen that plays the table’s sound loads them straight from Deezer’s servers, and so does the host’s screen or a big screen with its sound turned on as well, and Deezer therefore receives the IP address and browser name of those screens. <policy>Deezer’s privacy policy</policy> applies to them.',
       heading: 'Who else receives your data',
       nobodyElse:
         'No other service is called. The typefaces are served by Mêlée itself, and the QR code is drawn in your browser.'
@@ -2727,6 +2729,11 @@ export const EN_DICTIONARY = defineDictionary({
       tooSoon: 'One already went a moment ago. Try again in a minute.'
     },
     /** Said by the host, about the machine rather than the table: it outlives the room. */
+    sound: {
+      off: 'Turn the sound off',
+      on: 'Turn the sound on',
+      volume: 'Volume'
+    },
     thisDevice: {
       qrCode: {
         action: 'Show it',

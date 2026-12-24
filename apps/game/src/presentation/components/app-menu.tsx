@@ -13,6 +13,7 @@ import {
   usePageKey,
   usePathname
 } from '@/infrastructure/router/navigation'
+import { useOwnSound } from '@/presentation/audio/own-sound'
 import { useConnection } from '@/presentation/connection/connection-provider'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 import {
@@ -24,7 +25,7 @@ import type { AppMenuLeaflet } from './app-menu-leaflet'
 import { ConnectionDot, connectionStatusKey } from './connection-status'
 import { LabelTip } from './label-tip'
 import { LeavesInPlace } from './leaves-in-place'
-import { HomeIcon, MenuIcon, SettingsIcon } from './shell-icons'
+import { HomeIcon, MenuIcon, SettingsIcon, SoundOffIcon } from './shell-icons'
 import { Spinner } from './spinner'
 import { useDeployedBuild } from './use-deployed-build'
 import { useMenuWidth } from './use-menu-width'
@@ -112,6 +113,7 @@ export const AppMenu: React.FC = () => {
   const corner = useRef<HTMLDivElement>(null)
   const { invitation, pawnRoom, rename } = useRoomActions()
   const panelDoor = usePanelDoor()
+  const ownSound = useOwnSound()
   const hasSeatRows =
     invitation !== null || pawnRoom !== null || rename !== null
   // Open on one page only: a console handed over becomes the wall under a menu
@@ -172,6 +174,24 @@ export const AppMenu: React.FC = () => {
               <SettingsIcon />
               <span>{translate('host.panel.label')}</span>
             </ReactAriaButton>
+          )}
+        </LeavesInPlace>
+
+        {/* A glyph and no press drawn around it: most tables sit in one room
+            and hear its speaker, so it asks for nothing. */}
+        <LeavesInPlace value={ownSound?.isMissed === true ? ownSound : null}>
+          {({ play }) => (
+            <LabelTip isShown label={translate('menu.sound.on')}>
+              <ReactAriaButton
+                aria-label={translate('menu.sound.on')}
+                className='sound-door'
+                onPress={() => {
+                  play(true)
+                }}
+              >
+                <SoundOffIcon />
+              </ReactAriaButton>
+            </LabelTip>
           )}
         </LeavesInPlace>
 

@@ -2318,6 +2318,8 @@ export const FR_DICTIONARY = defineDictionary({
         'Que cet appareil est celui de l’éditeur, s’il l’a indiqué sur sa page d’administration : les tables qu’il ouvre sont écartées des statistiques.',
       ownLineUpsHeight:
         'La hauteur de tes parties sur la page d’accueil, et la largeur de fenêtre où elle a été mesurée, pour que la visite suivante leur garde la place avant qu’elles ne s’affichent.',
+      ownSound:
+        'La table où tu as mis le son sur cet écran, pour qu’il revienne si la page se recharge.',
       panelFolded:
         'Si tu as replié le panneau à côté de la table que tu animes.',
       pawn: 'Le pion que tu as choisi la dernière fois — sa couleur et sa tête —, que la table suivante te donne si personne ne l’a déjà.',
@@ -2346,7 +2348,7 @@ export const FR_DICTIONARY = defineDictionary({
       thinkalikeLines:
         'Les consignes de « Pense comme la table » que l’hôte a écrites à l’avance, et celles déjà jouées.',
       volume:
-        'Le dernier volume de table réglé depuis cet écran, celui où démarre la prochaine table qu’il ouvre.',
+        'Le dernier volume réglé depuis cet écran : celui du son qu’il joue pour toi, et celui où démarre la prochaine table qu’il ouvre.',
       wallKeys:
         'La clé avec laquelle chaque grand écran a été associé à une table, qui le laisse revenir après un redémarrage et n’ouvre rien d’autre. Oubliée au bout d’un jour.',
       wallSessions:
@@ -2356,9 +2358,9 @@ export const FR_DICTIONARY = defineDictionary({
       assistant:
         'Si tu prépares la partie avec un assistant, son éditeur envoie à Mêlée ce qu’il a composé — la partie, et les questions qu’il a écrites pour toi, comme un quiz sur ta famille — et reçoit un lien en retour. Mêlée n’en garde rien au passage : les questions ne voyagent que dans le lien, et dans une table ouverte depuis lui elles durent autant que cette table. Ce que tu dis à l’assistant relève des conditions de son propre éditeur.',
       cloudflare:
-        'Cloudflare, l’hébergeur, reçoit ton adresse IP à chaque requête, pour livrer la page et protéger le site des abus. La plupart des requêtes — ouvrir ou rejoindre une table, appairer un grand écran, une recherche, une pochette, un test du son, un rapport — sont comptées sur ton adresse IP pendant une minute, pour que personne ne puisse inonder le site ; l’adresse elle-même n’est jamais gardée.',
+        'Cloudflare, l’hébergeur, reçoit ton adresse IP à chaque requête, pour livrer la page et protéger le site des abus. La plupart des requêtes — ouvrir ou rejoindre une table, appairer un grand écran, une recherche, une pochette, un extrait, un test du son, un rapport — sont comptées sur ton adresse IP pendant une minute, pour que personne ne puisse inonder le site ; l’adresse elle-même n’est jamais gardée.',
       deezer:
-        'Le blind test prend sa musique chez Deezer. Ce que l’hôte recherche, ou la playlist qu’il donne, est envoyé à Deezer par le serveur de Mêlée, sans rien sur toi. Les pochettes d’album passent elles aussi par le serveur de Mêlée. Les extraits de 30 secondes, eux, sont chargés directement depuis les serveurs de Deezer par le seul écran qui porte le son de la table : Deezer reçoit donc l’adresse IP et le nom du navigateur de cet écran. <policy>La politique de confidentialité de Deezer</policy> s’y applique.',
+        'Le blind test prend sa musique chez Deezer. Ce que l’hôte recherche, ou la playlist qu’il donne, est envoyé à Deezer par le serveur de Mêlée, sans rien sur toi. Les pochettes d’album passent elles aussi par le serveur de Mêlée, comme les extraits de 30 secondes quand tu mets le son sur ton écran de joueur : Deezer ne reçoit rien de toi. L’écran qui porte le son de la table, lui, les charge directement depuis les serveurs de Deezer, comme l’écran de l’hôte ou un grand écran où l’on met aussi le son : Deezer reçoit donc l’adresse IP et le nom du navigateur de ces écrans-là. <policy>La politique de confidentialité de Deezer</policy> s’y applique.',
       heading: 'Qui d’autre reçoit tes données',
       nobodyElse:
         'Aucun autre service n’est appelé. Les polices sont servies par Mêlée elle-même, et le QR code est dessiné dans ton navigateur.'
@@ -2627,6 +2629,11 @@ export const FR_DICTIONARY = defineDictionary({
       send: 'Envoyer',
       sent: 'Merci, c’est envoyé.',
       tooSoon: 'Un rapport vient de partir. Réessaie dans une minute.'
+    },
+    sound: {
+      off: 'Couper le son',
+      on: 'Mettre le son',
+      volume: 'Volume'
     },
     thisDevice: {
       qrCode: {

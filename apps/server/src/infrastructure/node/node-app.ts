@@ -51,6 +51,7 @@ export const REQUESTS_BEFORE_RATE_LIMIT = {
   adminRequests: 60,
   bugReports: BUG_REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT,
   catalogueReads: 30,
+  clipReads: 600,
   coverReads: 300,
   cspReports: 120,
   errorReports: REPORTS_PER_ADDRESS_BEFORE_RATE_LIMIT,
@@ -111,6 +112,7 @@ export const createApp = ({
       catalogueReads: inProcessRateLimiter(
         REQUESTS_BEFORE_RATE_LIMIT.catalogueReads
       ),
+      clipReads: inProcessRateLimiter(REQUESTS_BEFORE_RATE_LIMIT.clipReads),
       coverReads: inProcessRateLimiter(REQUESTS_BEFORE_RATE_LIMIT.coverReads),
       cspReports: inProcessRateLimiter(REQUESTS_BEFORE_RATE_LIMIT.cspReports),
       errorReports: inProcessRateLimiter(

@@ -7,6 +7,7 @@ import { ANALYTICS_OPT_OUT_KEY } from '@/infrastructure/storage/analytics-opt-ou
 import { CONSOLE_ID_KEY } from '@/infrastructure/storage/console-id-storage'
 import { OWN_DEVICE_KEY } from '@/infrastructure/storage/own-device-storage'
 import { OWN_LINES_KEYS } from '@/infrastructure/storage/own-lines-storage'
+import { OWN_SOUND_KEY } from '@/infrastructure/storage/own-sound-storage'
 import {
   HOST_SETUP_KEY,
   LOCALE_KEY,
@@ -73,6 +74,7 @@ const LOCAL_KEYS: StoredKey[] = [
   { key: OWN_LINES_KEYS.challenge, what: 'legal.storage.challengeLines' },
   { key: OWN_LINES_KEYS.mostlikely, what: 'legal.storage.mostlikelyLines' },
   { key: OWN_LINES_KEYS.thinkalike, what: 'legal.storage.thinkalikeLines' },
+  { key: OWN_SOUND_KEY, what: 'legal.storage.ownSound' },
   { key: VOLUME_KEY, what: 'legal.storage.volume' },
   { key: PANEL_FOLDED_KEY, what: 'legal.storage.panelFolded' },
   { key: ANALYTICS_OPT_OUT_KEY, what: 'legal.storage.analyticsOptOut' },

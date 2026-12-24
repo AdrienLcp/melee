@@ -17,7 +17,10 @@ import { type ArmingAsked, useRoundAudio } from '@/features/host/round-audio'
 import { useSilentClipReport } from '@/features/host/silent-clip-report'
 import { useSlateWall } from '@/features/host/use-slate-wall'
 import { NotFoundPage } from '@/features/not-found/not-found-page'
-import { blackSquareContent } from '@/helpers/round-content'
+import {
+  blackSquareContent,
+  blindtestHostContent
+} from '@/helpers/round-content'
 import { useWallConnection } from '@/infrastructure/messaging/use-wall-connection'
 import {
   hostFromWallPathFor,
@@ -29,6 +32,8 @@ import { useAmbientMusic } from '@/presentation/audio/ambient-music'
 import { audibleVolume } from '@/presentation/audio/audible-volume'
 import { useBuzzCue } from '@/presentation/audio/buzz-cue'
 import { unlockCues } from '@/presentation/audio/cue-audio'
+import { useOfferOwnSound } from '@/presentation/audio/own-sound'
+import { useOwnSoundChoice } from '@/presentation/audio/own-sound-choice'
 import { useTimerCue } from '@/presentation/audio/timer-cue'
 import { useVolume } from '@/presentation/audio/volume-provider'
 import { BlackSquareTurn } from '@/presentation/components/black-square-turn'
@@ -132,7 +137,9 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   useWallShape({ openings, send })
   useWorldMapAhead(view?.settings.lineUp ?? [])
   const isSpeaker = wallView?.isSpeaker === true
-  const speakingView = isSpeaker ? view : null
+  const ownSound = useOwnSoundChoice({ role: 'wall', roomCode })
+  // The room's speaker, or a wall beside it somebody asked for the sound.
+  const soundingView = isSpeaker || ownSound.isOn ? view : null
   const { volume: ownVolume } = useVolume()
   const volume = audibleVolume(wallView?.volume ?? ownVolume)
   const { isTesting: isTestingSound, onSoundTest } = useWallSoundCheck({
@@ -156,24 +163,28 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   useIdleChrome(!isRefused)
 
   const { canPlay, fault, refusal, unlock } = useRoundAudio({
+    audioUrl: blindtestHostContent(soundingView)?.audioUrl ?? null,
     clock,
-    onClipEnded: (roundId) => send({ roundId, type: 'speaker.clipEnded' }),
-    view: speakingView,
+    isSounding: isSpeaker || ownSound.isOn,
+    joinsReveal: !isSpeaker,
+    onClipEnded: (roundId) =>
+      !isSpeaker || send({ roundId, type: 'speaker.clipEnded' }),
+    view,
     volume
   })
 
   useSilentClipReport({
     fault,
-    roundId: speakingView?.round?.id ?? null,
+    roundId: isSpeaker ? (view?.round?.id ?? null) : null,
     send
   })
 
   useBuzzCue({
-    buzzedAt: speakingView?.round?.activeBuzz?.atServerTime ?? null,
+    buzzedAt: soundingView?.round?.activeBuzz?.atServerTime ?? null,
     volume
   })
-  useTimerCue({ clock, view: speakingView, volume })
-  useAmbientMusic({ isTestingSound, view: speakingView, volume })
+  useTimerCue({ clock, view: soundingView, volume })
+  useAmbientMusic({ isTestingSound, view: soundingView, volume })
   useReportRoomActions({
     adjustScore: null,
     changeGame: null,
@@ -205,6 +216,20 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     unlock(asked)
     unlockCues()
   }
+
+  useOfferOwnSound(
+    view === null || isSpeaker
+      ? null
+      : {
+          hasVolume: false,
+          isMissed: false,
+          isPlaying: ownSound.isOn && canPlay,
+          play: (isPlaying) => {
+            ownSound.choose(isPlaying)
+            armAudio('press')
+          }
+        }
+  )
 
   // Tried once without a press, because a screen reached by a click inside
   // this tab already carries the browser's permission to play. When it does

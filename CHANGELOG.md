@@ -8,6 +8,13 @@ one part.
 
 ### Features
 
+- `[Game]` `[Server]` **Every screen may turn the sound on for itself.** Whoever
+  plays away from the table heard nothing: a small crossed-out speaker now
+  stands beside the menu during a blind test round, and one press plays the
+  clip there, in step with the room, reveal and soundtrack included. It goes
+  once pressed; the menu keeps _Couper le son_ and a volume of the screen's
+  own. Off by default, remembered for the table. A player's clip comes through
+  the server under an id that names no track.
 - `[Game]` **A seat that arrives mid-round answers the question on screen.** On
   the quiz, the blind test, the atlas, _Le juste chiffre_, _Plus ou moins_, the
   timeline, _Pense comme la table_ and _Most likely_, it plays with the time

@@ -339,9 +339,9 @@ whose question the room owns has no such clock.
 
 `host.controlClip` steers the clip under a blind test's reveal, and nowhere
 else: before it the clip is the round's clock. It lands as
-`currentContent.playback` on the host's and the wall's views — `isPaused`, and
-`restarts`, a count the speaker plays the clip from the top on each time it
-moves — so it reaches whichever screen is the speaker. Replaying the clip
+`round.content.playback` on every view — `isPaused`, and `restarts`, a count a
+sounding screen plays the clip from the top on each time it moves — so it
+reaches the speaker and every screen whose sound its owner turned on. Replaying the clip
 cancels the reveal's hold: the next round waits for the host's press. A pause
 or a resume leaves it running, so a table ready over a paused clip still opens
 the next round — quieting the room is not taking the hand.
@@ -1274,6 +1274,13 @@ drawn twice as close, full within 12 km and nothing from 75 — the clock cuttin
 tenth as everywhere else, so a marker 400 km off placed at once no longer
 beats one inside the country placed late. It is answered in a mode of its own, `point`: one
 shot a seat, like a pick, and offered by no other game.
+
+A player's view never holds `audioUrl`: a Deezer address carries the track id,
+which Deezer resolves into the answer. It holds `round.content.clipId`, minted
+as the round opens and again when its clip is replaced, and a player's screen
+with its sound on loads `GET /api/rooms/:code/clips/:clipId`, which the Worker
+streams. Whether a screen sounds is its own business, stored on the device
+(`melee:own-sound`): the server is never told.
 
 `audioUrl` and `track` are separate because a host who has taken a seat keeps
 the first and gets `null` for the second: that screen still has to play the

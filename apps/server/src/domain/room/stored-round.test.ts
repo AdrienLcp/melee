@@ -90,6 +90,7 @@ describe('a blind test round stored before a flash existed', () => {
     expect(withClipFields(stored).content).toEqual({
       ...stored.content,
       clip: { startMs: 0, windowMs: null },
+      clipId: '',
       playback: { hasEnded: false, isPaused: false, restarts: 0 }
     })
   })
@@ -99,6 +100,7 @@ describe('a blind test round stored before a flash existed', () => {
       content: {
         ...stored.content,
         clip: { startMs: 10_000, windowMs: 1_000 },
+        clipId: 'clip-1',
         playback: { hasEnded: true, isPaused: false, restarts: 1 }
       }
     }

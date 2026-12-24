@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 
-import type { ClipPlayback, HostRoomView } from '@melee/protocol/room'
+import type { ClipPlayback, RoomPhase, RoundView } from '@melee/protocol/room'
 import type { ClipFault, SoundCheckOutcome } from '@melee/protocol/sound'
 
 import {
@@ -20,7 +20,7 @@ import {
   millisecondsUntil
 } from '@melee/core/time/clock-sync'
 
-import { blindtestHostContent } from '@/helpers/round-content'
+import { blindtestContent } from '@/helpers/round-content'
 import { nowMs } from '@/infrastructure/clock'
 import { noteArmingRefusal, noteMediaError } from '@/infrastructure/diagnostics'
 import { MUSIC_SHARE } from '@/presentation/audio/ambient-music'
@@ -340,22 +340,47 @@ export type RoundAudio = {
  */
 export type ArmingAsked = 'press' | 'unasked'
 
+/** What the clip follows of a room's view, whoever's it is. */
+type SoundedView = {
+  isPaused: boolean
+  phase: RoomPhase
+  round: RoundView | null
+  roundElapsedMs: number
+}
+
 export const useRoundAudio = ({
+  audioUrl: previewUrl,
   clock,
+  isSounding,
+  joinsReveal,
   onClipEnded,
-  view,
+  view: roomView,
   volume
 }: {
+  /** Where the round's clip is loaded from, and `null` on a round without one. */
+  audioUrl: string | null
   clock: ClockEstimate | null
+  /** Whether this screen plays the clip: the speaker, or one whose sound somebody turned on. */
+  isSounding: boolean
+  /**
+   * Whether a screen turned on under a reveal plays the revealed clip, which
+   * the press asked to hear. The speaker does not: the room heard it already.
+   */
+  joinsReveal: boolean
   /**
    * Told once a revealed clip has played out, and once more after each replay
    * does; `false` when the frame could not go, so the next render says it again.
    */
   onClipEnded: (roundId: string) => boolean
-  view: HostRoomView | null
+  /**
+   * The room's view, sounding or not: a screen turned on mid-round has to
+   * know when it last heard how far in the round was.
+   */
+  view: SoundedView | null
   /** 0 to 1. */
   volume: number
 }): RoundAudio => {
+  const view = isSounding ? roomView : null
   /**
    * Which deck holds which round's clip. Two decks so the last clip can go on
    * under its reveal and the countdown after it while the next one loads on
@@ -433,16 +458,15 @@ export const useRoundAudio = ({
 
   const phase = view?.phase ?? null
   const round = view?.round ?? null
-  const blindtest = blindtestHostContent(view)
-  const previewUrl = blindtest?.audioUrl ?? null
+  const blindtest = blindtestContent(view?.round)
   const isPaused = blindtest?.playback.isPaused ?? false
   const restarts = blindtest?.playback.restarts ?? 0
+  const hasEnded = blindtest?.playback.hasEnded ?? false
   const startsAt = round?.startsAt ?? null
   const roundId = round?.id ?? null
   const elapsedMs = view?.roundElapsedMs ?? 0
   const isRoomPaused = view?.isPaused ?? false
-  const clip =
-    round?.content.kind === 'blindtest' ? round.content.clip : WHOLE_CLIP
+  const clip = blindtest?.clip ?? WHOLE_CLIP
   const clipStartMs = clip.startMs
   const clipWindowMs = clip.windowMs
   const currentClip =
@@ -696,9 +720,18 @@ export const useRoundAudio = ({
     }
   }, [currentClip, decks, isRoomPaused, phase])
 
+  const heardElapsedMs = roomView?.roundElapsedMs ?? 0
+  const heardPhase = roomView?.phase ?? null
+  const heardRoundId = roomView?.round?.id ?? null
+  const isHeardPaused = roomView?.isPaused ?? false
+
+  // Stamped as the room says it, never as the clip is acted on: a sound turned
+  // on ten seconds into a round started its clip from the top.
   useEffect(() => {
     elapsedSeenAtRef.current = nowMs()
+  }, [heardElapsedMs, heardPhase, heardRoundId, isHeardPaused])
 
+  useEffect(() => {
     if (decks === null) {
       return
     }
@@ -750,6 +783,25 @@ export const useRoundAudio = ({
       const playback = { isPaused, restarts }
 
       steeredRef.current = roundId === null ? null : { playback, roundId }
+
+      if (
+        joinsReveal &&
+        loaded === null &&
+        previewUrl !== null &&
+        roundId !== null
+      ) {
+        const [deck] = decks
+
+        loadedRef.current = { deck, roundId, url: previewUrl }
+        loadClip(deck, previewUrl)
+        moveTo(deck, clipStartMs)
+
+        if (!isPaused && !hasEnded) {
+          play(deck, refuse)
+        }
+
+        return
+      }
 
       if (loaded === null || loaded.roundId !== roundId) {
         return
@@ -804,6 +856,12 @@ export const useRoundAudio = ({
       }
     }
 
+    // Turned off mid-round: the deck was emptied above, and the same round
+    // turned on again has to load it afresh.
+    if (roundId === null) {
+      loadedRef.current = null
+    }
+
     if (phase === 'buzzed') {
       loadedRef.current?.deck.pause()
 
@@ -831,6 +889,8 @@ export const useRoundAudio = ({
     const other = decks.find((each) => each !== deck) ?? null
 
     if (phase === 'playing') {
+      const elapsedNowMs = elapsedMs + nowMs() - elapsedSeenAtRef.current
+
       other?.pause()
 
       // One hearing: a reload, a resumed pause or a wrong buzz past the
@@ -839,7 +899,7 @@ export const useRoundAudio = ({
       if (
         clipWindowMs !== null &&
         !isClipWindowOpen({
-          elapsedMs,
+          elapsedMs: elapsedNowMs,
           span: { startMs: clipStartMs, windowMs: clipWindowMs }
         })
       ) {
@@ -857,7 +917,7 @@ export const useRoundAudio = ({
       // Either the clip was paused by a buzz, or this host just reloaded into a
       // round already running — `roundElapsedMs` is what tells the two apart.
       const seekTo = seekTargetMs({
-        elapsedMs,
+        elapsedMs: elapsedNowMs,
         playedMs: deck.currentTime * 1_000,
         startMs: clipStartMs
       })
@@ -908,8 +968,10 @@ export const useRoundAudio = ({
     decks,
     disarm,
     elapsedMs,
+    hasEnded,
     isPaused,
     isRoomPaused,
+    joinsReveal,
     phase,
     previewUrl,
     restarts,

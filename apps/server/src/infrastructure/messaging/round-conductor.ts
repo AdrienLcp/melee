@@ -100,7 +100,7 @@ import {
   drawPlayableTrack,
   replacementTrackFor
 } from '@/domain/round/track-pool'
-import { newRoundId } from '@/infrastructure/ids'
+import { newClipId, newRoundId } from '@/infrastructure/ids'
 import { logger } from '@/infrastructure/logging/logger'
 import {
   dealtLogFields,
@@ -1250,7 +1250,11 @@ const dealAndOpenRound = async (
   }
 
   openRound({
-    content: blindtestContent({ room, track: drawn.data.track }),
+    content: blindtestContent({
+      clipId: newClipId(),
+      room,
+      track: drawn.data.track
+    }),
     id: newRoundId(),
     now: engine.now(),
     room,
@@ -1331,7 +1335,11 @@ export const replaceUnplayableClip = async (
   } else {
     const now = engine.now()
 
-    room.round.content = blindtestContent({ room, track: replaced.data.track })
+    room.round.content = blindtestContent({
+      clipId: newClipId(),
+      room,
+      track: replaced.data.track
+    })
 
     if (room.round.startsAt !== null) {
       room.round.startsAt = Math.max(

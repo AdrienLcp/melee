@@ -63,6 +63,7 @@ registerHttpRoutes({
     adminRequests: env.ADMIN_LIMITER,
     bugReports: env.BUG_REPORT_ADDRESS_LIMITER,
     catalogueReads: env.CATALOGUE_LIMITER,
+    clipReads: env.CLIP_LIMITER,
     coverReads: env.COVER_LIMITER,
     cspReports: env.CSP_REPORT_LIMITER,
     errorReports: env.REPORT_ADDRESS_LIMITER,

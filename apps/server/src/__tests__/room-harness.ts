@@ -200,6 +200,7 @@ export const seatPresenceWithoutGrace = async () => {
  * the stub is built here and imported from inside the factory.
  */
 export const deezerClientStub = () => ({
+  fetchClip: async () => ({ error: 'unavailable', status: 'failure' }),
   fetchCover: async () => ({ error: 'unavailable', status: 'failure' }),
   fetchHostTrack: vi.fn(async (trackId: string) => {
     const found = CATALOGUE.find((track) => track.id === trackId)

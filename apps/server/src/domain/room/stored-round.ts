@@ -92,8 +92,10 @@ type StoredPlayback = Omit<BlindtestContent['playback'], 'hasEnded'> &
  */
 type StoredContent =
   | Exclude<Round['content'], BlindtestContent>
-  | (Omit<BlindtestContent, 'clip' | 'playback'> &
-      Partial<Pick<BlindtestContent, 'clip'>> & { playback: StoredPlayback })
+  | (Omit<BlindtestContent, 'clip' | 'clipId' | 'playback'> &
+      Partial<Pick<BlindtestContent, 'clip' | 'clipId'>> & {
+        playback: StoredPlayback
+      })
 
 /**
  * A blind test round stored before a flash existed, which played its whole
@@ -115,6 +117,8 @@ export const withClipFields = <T extends { content: StoredContent }>(
     content: {
       ...content,
       clip: content.clip ?? clipSpanFor(null),
+      // Matches no request: that round's clip stays on the speaker.
+      clipId: content.clipId ?? '',
       playback: {
         ...content.playback,
         hasEnded: content.playback.hasEnded ?? false

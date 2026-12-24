@@ -32,6 +32,8 @@ import {
   useNavigateToLocale
 } from '@/infrastructure/router/navigation'
 import { preloadPage } from '@/infrastructure/router/routes'
+import { useOwnSound } from '@/presentation/audio/own-sound'
+import { useVolume } from '@/presentation/audio/volume-provider'
 import { useConnection } from '@/presentation/connection/connection-provider'
 import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import type { PlainTranslationKey } from '@/presentation/i18n/translation'
@@ -59,6 +61,7 @@ import { opensFromPress } from './page-off-the-menu'
 import { ProjectWithCode } from './project-with-code'
 import { ReportProblem } from './report-problem'
 import { SegmentedControl } from './segmented-control'
+import { SoundOffIcon, SoundOnIcon } from './shell-icons'
 import { Slider } from './slider'
 import { TextLink } from './text-link'
 import type { DeployedBuild } from './use-deployed-build'
@@ -328,6 +331,49 @@ const Fullscreen: React.FC = () => {
 }
 
 /**
+ * The sound on this screen, for whoever cannot hear the room's: away from the
+ * table, or the screen the speaker is not.
+ */
+const OwnSoundRow: React.FC = () => {
+  const translate = useTranslate()
+  const sound = useOwnSound()
+  const { setVolume, volume } = useVolume()
+
+  const isPlaying = sound?.isPlaying === true
+
+  return (
+    <>
+      <HeldPress isOpen={sound !== null}>
+        <Button
+          className='own-sound'
+          onPress={() => {
+            sound?.play(!isPlaying)
+          }}
+          variant='outlined'
+        >
+          {isPlaying ? <SoundOnIcon /> : <SoundOffIcon />}
+          <span className='name' key={String(isPlaying)}>
+            {translate(isPlaying ? 'menu.sound.off' : 'menu.sound.on')}
+          </span>
+        </Button>
+      </HeldPress>
+
+      <HeldPress isOpen={isPlaying && sound?.hasVolume === true}>
+        <Slider
+          formatOptions={{ style: 'percent' }}
+          label={translate('menu.sound.volume')}
+          maxValue={1}
+          minValue={0}
+          onChange={setVolume}
+          step={0.01}
+          value={volume}
+        />
+      </HeldPress>
+    </>
+  )
+}
+
+/**
  * An installed app and a fullscreen tab show none of the browser's bars, and
  * the pull-down no longer reloads, so this row is the one way left to fetch
  * the page again. A tab with its bars has the browser's own.
@@ -464,6 +510,8 @@ const AppMenuItems: React.FC<AppMenuItemsProps> = ({
                   menu mid-round for, and above everything that scrolls: a
                   screen across the room is put full screen first. */}
       <Fullscreen />
+
+      <OwnSoundRow />
 
       {/* The room's volume, on the console alone: it reaches whichever
           screen is sounding, so a wall carries no slider of its own. Here as

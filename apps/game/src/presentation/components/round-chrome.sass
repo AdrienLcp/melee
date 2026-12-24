@@ -118,9 +118,21 @@
       @include typography.label
 
       color: var(--ink-muted)
+      flex: none
+      interpolate-size: allow-keywords
+      min-inline-size: 0
+      overflow: clip
+      transition: inline-size var(--transition-base, 0s) var(--ease-out), margin-inline-end var(--transition-base, 0s) var(--ease-out), opacity var(--transition-base, 0s) var(--ease-out)
+      // The reset lets a paragraph's words wrap: at no width the letters stood
+      // one a line and doubled the header.
+      white-space: nowrap
 
+      // Folded rather than gone: the sound's press leaving the corner gives
+      // the line its width back mid-round, and the word came back at once.
       @container (width < 15rem)
-        display: none
+        inline-size: 0
+        margin-inline-end: calc(-1 * var(--space-xs))
+        opacity: 0
 
     .you .pawn
       flex: none

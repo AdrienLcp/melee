@@ -47,6 +47,7 @@ const wallPairingObjectFor = (pairingCode: string) => {
 }
 
 export const durableRoomDoor: RoomDoor = {
+  clipUrl: ({ clipId, code }) => roomObjectFor(code).clipUrl(clipId),
   issueWallKey: ({ code, hostToken }) =>
     roomObjectFor(code).issueWallKey(hostToken),
   openRoom: async ({ games, locale, marks }) => {

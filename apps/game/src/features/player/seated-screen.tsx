@@ -33,6 +33,7 @@ import {
 import { RoundClock } from './round-clock'
 import { SeatSkeleton } from './seat-skeleton'
 import { useFirstViewAfterMove } from './use-first-view-after-move'
+import { usePlayerSound } from './use-player-sound'
 import type { WatchedRoundProps } from './watched-round'
 
 const watchedRoundModule = lazyModule(() => import('./watched-round'))
@@ -114,6 +115,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
       slate?.currentItemIndex != null &&
       !slate.itemStates.includes('open')
   )
+  usePlayerSound({ clock, roomCode, view })
   useWatchedRoundAhead(
     view !== null &&
       (view.teams.length > 0 || view.round?.joinedAfterStart === true)

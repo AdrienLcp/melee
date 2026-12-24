@@ -8,6 +8,7 @@ import {
   useNewPageOpensAtTop,
   usePageKey
 } from '@/infrastructure/router/navigation'
+import { OwnSoundProvider } from '@/presentation/audio/own-sound'
 import { AppMenu } from '@/presentation/components/app-menu'
 import { LazyNoticeRegion } from '@/presentation/components/lazy-notice-region'
 import {
@@ -65,30 +66,32 @@ export const AppShell: React.FC = () => {
   return (
     <AriaRouterProvider>
       <ConnectionProvider>
-        <RoomActionsProvider>
-          <div className='app-shell'>
-            <CrashRehearsal />
-            <SkipLink />
-            <AppMenu />
-            <span aria-hidden='true' className='navigation-progress' />
-            <ViewTransition
-              default='none'
-              enter={isOffTheMenu ? 'open-from-press' : 'page-arriving'}
-              exit={isOffTheMenu ? 'close-to-press' : 'page-leaving'}
-              key={pageKey}
-            >
-              {isOffTheMenu ? (
-                <PageOffTheMenu>
+        <OwnSoundProvider>
+          <RoomActionsProvider>
+            <div className='app-shell'>
+              <CrashRehearsal />
+              <SkipLink />
+              <AppMenu />
+              <span aria-hidden='true' className='navigation-progress' />
+              <ViewTransition
+                default='none'
+                enter={isOffTheMenu ? 'open-from-press' : 'page-arriving'}
+                exit={isOffTheMenu ? 'close-to-press' : 'page-leaving'}
+                key={pageKey}
+              >
+                {isOffTheMenu ? (
+                  <PageOffTheMenu>
+                    <Outlet />
+                  </PageOffTheMenu>
+                ) : (
                   <Outlet />
-                </PageOffTheMenu>
-              ) : (
-                <Outlet />
-              )}
-            </ViewTransition>
-            <ReconnectingNotice />
-            <LazyNoticeRegion />
-          </div>
-        </RoomActionsProvider>
+                )}
+              </ViewTransition>
+              <ReconnectingNotice />
+              <LazyNoticeRegion />
+            </div>
+          </RoomActionsProvider>
+        </OwnSoundProvider>
       </ConnectionProvider>
     </AriaRouterProvider>
   )

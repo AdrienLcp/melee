@@ -28,7 +28,7 @@ export const useAmbientMusic = ({
   volume
 }: {
   isTestingSound: boolean
-  view: HostRoomView | null
+  view: Pick<HostRoomView, 'isPaused' | 'phase' | 'round' | 'settings'> | null
   /** The level the room's speaker plays at. */
   volume: number
 }): void => {

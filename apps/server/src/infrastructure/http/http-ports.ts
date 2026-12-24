@@ -18,6 +18,11 @@ import type { TableMarks } from '@/domain/room/new-room'
  */
 export type RoomDoor = {
   /**
+   * The address of the clip the room is playing under this id, and `null` when
+   * it plays another, or none. It names the track: no screen is handed it.
+   */
+  clipUrl: (input: { clipId: string; code: RoomCode }) => Promise<string | null>
+  /**
    * A new wall key for the room, kept there as its digest; `null` when the
    * token is not the room's, or no such room is open.
    */

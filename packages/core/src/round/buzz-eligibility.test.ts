@@ -25,7 +25,9 @@ const runningRound: RoundView = {
     asksForAFilm: false,
     choices: [],
     clip: { startMs: 0, windowMs: null },
+    clipId: 'clip-1',
     kind: 'blindtest',
+    playback: { hasEnded: false, isPaused: false, restarts: 0 },
     revealedTrack: null
   },
   duel: null,

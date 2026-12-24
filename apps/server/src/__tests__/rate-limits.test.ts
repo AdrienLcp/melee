@@ -151,6 +151,22 @@ describe('rate limits per address', () => {
     )
   })
 
+  it('[rate-limit] leaves a full table its clips and stops a flood of them', async () => {
+    await expectRateLimited(
+      await spendThenRefuse({
+        allowance: REQUESTS_BEFORE_RATE_LIMIT.clipReads,
+        requests: [
+          {
+            path: fillRoute(API_ROUTES.roomClip, {
+              clipId: 'nothing',
+              code: 'ABCD'
+            })
+          }
+        ]
+      })
+    )
+  })
+
   it('[rate-limit] counts content policy reports before reading one', async () => {
     const spent = await spendThenRefuse({
       allowance: REQUESTS_BEFORE_RATE_LIMIT.cspReports,

@@ -30,6 +30,7 @@ import {
 import { withSeatPieces } from '@/domain/room/stored-seats'
 import { withDigestedSecrets } from '@/domain/room/stored-secrets'
 import { parseStoredGames } from '@/domain/room/stored-settings'
+import { clipUrlOf } from '@/domain/round/clip-url'
 import { nowMs } from '@/infrastructure/clock'
 import { newHostToken } from '@/infrastructure/ids'
 import { logger } from '@/infrastructure/logging/logger'
@@ -335,6 +336,10 @@ export class RoomObject extends DurableObject<Env> {
     commitRoom(engine)
 
     return { code, hostToken }
+  }
+
+  clipUrl(clipId: string): string | null {
+    return clipUrlOf({ clipId, room: this.engine?.room ?? null })
   }
 
   exists(): boolean {

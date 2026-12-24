@@ -2599,6 +2599,8 @@ const PORTUGUESE = defineDictionary({
         'Que este aparelho é o do editor, se ele o indicou na sua página de administração: as mesas que abre ficam fora das estatísticas.',
       ownLineUpsHeight:
         'A altura com que as tuas partidas foram desenhadas na página inicial, e a que largura de janela, para que a próxima visita lhes guarde o espaço antes de carregarem.',
+      ownSound:
+        'A mesa em que ligaste o som neste ecrã, para que ele volte se a página recarregar.',
       panelFolded:
         'Se recolheste, da última vez, o painel ao lado da mesa que conduzes.',
       pawn: 'O peão que escolheste da última vez — a sua cor e a sua cabeça —, que a próxima mesa te dá se ainda ninguém lá o tiver.',
@@ -2626,7 +2628,7 @@ const PORTUGUESE = defineDictionary({
       thinkalikeLines:
         'As propostas de «Pensa como a mesa» que o anfitrião escreveu antecipadamente, e quais delas já foram jogadas.',
       volume:
-        'O último volume da mesa definido a partir deste ecrã, com o qual começa a próxima mesa que ele abrir.',
+        'O último volume definido a partir deste ecrã: o do som que ele toca para ti, e o volume com que começa a próxima mesa que ele abrir.',
       wallKeys:
         'A chave com que cada ecrã grande foi emparelhado a uma mesa, que o deixa voltar depois de reiniciar e não abre mais nada. Esquecida ao fim de um dia.',
       wallSessions:
@@ -2636,9 +2638,9 @@ const PORTUGUESE = defineDictionary({
       assistant:
         'Se preparares a partida com um assistente, o seu fornecedor envia ao Mêlée o que ele compôs — a partida e as perguntas que tenha escrito para ti, como um quiz sobre a tua família — e recebe uma ligação de volta. O Mêlée não guarda nada disso pelo caminho: as perguntas viajam apenas na ligação e, numa mesa aberta a partir dela, duram tanto como essa mesa. O que dizes ao assistente rege-se pelos termos do próprio fornecedor.',
       cloudflare:
-        'A Cloudflare, o fornecedor de alojamento, recebe o teu endereço IP em cada pedido, para entregar a página e proteger o site de abusos. A maioria dos pedidos — abrir ou entrar numa mesa, emparelhar um ecrã grande, uma pesquisa, uma capa, um teste de som, um relatório — fica contada no teu endereço IP durante um minuto, para que ninguém possa inundar o site; o endereço em si nunca é guardado.',
+        'A Cloudflare, o fornecedor de alojamento, recebe o teu endereço IP em cada pedido, para entregar a página e proteger o site de abusos. A maioria dos pedidos — abrir ou entrar numa mesa, emparelhar um ecrã grande, uma pesquisa, uma capa, um excerto, um teste de som, um relatório — fica contada no teu endereço IP durante um minuto, para que ninguém possa inundar o site; o endereço em si nunca é guardado.',
       deezer:
-        'O jogo Adivinha a música vai buscar as músicas ao Deezer. O que o anfitrião procura, ou a playlist que indica, é enviado ao Deezer pelo servidor do Mêlée, sem nada sobre ti. As capas dos álbuns também passam pelo servidor do Mêlée. Já os excertos de 30 segundos são carregados diretamente dos servidores do Deezer pelo único ecrã que dá o som à mesa, e o Deezer recebe por isso o endereço IP e o nome do navegador desse ecrã. A <policy>política de privacidade do Deezer</policy> aplica-se a eles.',
+        'O jogo Adivinha a música vai buscar as músicas ao Deezer. O que o anfitrião procura, ou a playlist que indica, é enviado ao Deezer pelo servidor do Mêlée, sem nada sobre ti. As capas dos álbuns também passam pelo servidor do Mêlée, tal como os excertos de 30 segundos quando ligas o som no teu ecrã de jogador: o Deezer não recebe nada sobre ti. Já o ecrã que dá o som à mesa carrega-os diretamente dos servidores do Deezer, tal como o ecrã do anfitrião ou um ecrã grande em que também se ligue o som, e o Deezer recebe por isso o endereço IP e o nome do navegador desses ecrãs. A <policy>política de privacidade do Deezer</policy> aplica-se a eles.',
       heading: 'Quem mais recebe os teus dados',
       nobodyElse:
         'Nenhum outro serviço é chamado. Os tipos de letra são servidos pelo próprio Mêlée, e o código QR é desenhado no teu navegador.'
@@ -2935,6 +2937,11 @@ const PORTUGUESE = defineDictionary({
       tooSoon: 'Já foi um há instantes. Tenta outra vez daqui a um minuto.'
     },
     /** Said by the host, about the machine rather than the table: it outlives the room. */
+    sound: {
+      off: 'Desligar o som',
+      on: 'Ligar o som',
+      volume: 'Volume'
+    },
     thisDevice: {
       qrCode: {
         action: 'Mostrar',

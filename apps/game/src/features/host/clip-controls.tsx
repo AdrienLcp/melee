@@ -2,7 +2,7 @@ import type React from 'react'
 
 import type { ClipAction } from '@melee/protocol/client-message'
 
-import { blindtestHostContent } from '@/helpers/round-content'
+import { blindtestContent, blindtestHostContent } from '@/helpers/round-content'
 import { Button } from '@/presentation/components/button'
 import {
   PauseIcon,
@@ -28,10 +28,14 @@ export const ClipControls: React.FC<ClipControlsProps> = ({
   view
 }) => {
   const translate = useTranslate()
-  const blindtest = blindtestHostContent(view)
+  const blindtest = blindtestContent(view.round)
   const roundId = view.round?.id ?? null
 
-  if (blindtest?.audioUrl == null || roundId === null) {
+  if (
+    blindtest === null ||
+    blindtestHostContent(view)?.audioUrl == null ||
+    roundId === null
+  ) {
     return null
   }
 

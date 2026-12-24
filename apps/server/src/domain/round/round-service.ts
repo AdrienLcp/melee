@@ -177,9 +177,11 @@ export type VerdictOutcome = 'revealed' | 'resumed'
  * known and choice mode needs three neighbours of exactly it.
  */
 export const blindtestContent = ({
+  clipId,
   room,
   track
 }: {
+  clipId: string
   room: Room
   track: HostTrack
 }): Round['content'] => {
@@ -194,6 +196,7 @@ export const blindtestContent = ({
         ? room.settings.game.clipWindowMs
         : null
     ),
+    clipId,
     correctChoiceIndex: drawn?.correctIndex ?? null,
     kind: 'blindtest',
     playback: { hasEnded: false, isPaused: false, restarts: 0 },

@@ -148,6 +148,11 @@
           "simple": { "limit": 300, "period": 60 }
         },
         {
+          "name": "CLIP_LIMITER",
+          "namespace_id": "1032",
+          "simple": { "limit": 600, "period": 60 }
+        },
+        {
           "name": "ADMIN_LIMITER",
           "namespace_id": "1026",
           "simple": { "limit": 60, "period": 60 }
@@ -271,6 +276,13 @@
       "name": "COVER_LIMITER",
       "namespace_id": "1027",
       "simple": { "limit": 300, "period": 60 }
+    },
+    // Six hundred clips a minute: a browser asks for one file in several
+    // ranges, and a full table with its sound on shares one network.
+    {
+      "name": "CLIP_LIMITER",
+      "namespace_id": "1031",
+      "simple": { "limit": 600, "period": 60 }
     },
     // Sixty admin requests a minute, counted before the key is checked: /admin
     // refreshes its live rooms every ten seconds.

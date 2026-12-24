@@ -1123,7 +1123,9 @@ const REVEALS = [
       asksForAFilm: false,
       choices: [],
       clip: { startMs: 0, windowMs: null },
+      clipId: 'clip-1',
       kind: 'blindtest',
+      playback: { hasEnded: false, isPaused: false, restarts: 0 },
       revealedTrack: {
         artist: 'Jean-Jacques Goldman',
         coverUrl: null,
@@ -1246,7 +1248,6 @@ const blindTestRound = (phase: 'buzzed' | 'countdown') => {
     currentContent: {
       audioUrl: null,
       kind: 'blindtest',
-      playback: { hasEnded: false, isPaused: false, restarts: 0 },
       track
     },
     phase,
@@ -1264,7 +1265,9 @@ const blindTestRound = (phase: 'buzzed' | 'countdown') => {
         asksForAFilm: false,
         choices: [],
         clip: { startMs: 0, windowMs: null },
+        clipId: 'clip-1',
         kind: 'blindtest',
+        playback: { hasEnded: false, isPaused: false, restarts: 0 },
         revealedTrack: null
       },
       startsAt:
@@ -3802,7 +3805,6 @@ const BLINDTEST_GAME = {
 const SEATED_BLINDTEST = {
   audioUrl: null,
   kind: 'blindtest',
-  playback: { hasEnded: false, isPaused: false, restarts: 0 },
   track: null
 }
 
@@ -3833,7 +3835,9 @@ const blindTestScreen = ({
       asksForAFilm: false,
       choices,
       clip: { startMs: 0, windowMs: null },
+      clipId: 'clip-1',
       kind: 'blindtest',
+      playback: { hasEnded: false, isPaused: false, restarts: 0 },
       revealedTrack: null
     },
     game: BLINDTEST_GAME,
@@ -6962,7 +6966,9 @@ const TV_REVEALS = [
       asksForAFilm: false,
       choices: [],
       clip: { startMs: 0, windowMs: null },
+      clipId: 'clip-1',
       kind: 'blindtest',
+      playback: { hasEnded: false, isPaused: false, restarts: 0 },
       revealedTrack: {
         artist: 'Véronique Sanson',
         coverUrl: null,

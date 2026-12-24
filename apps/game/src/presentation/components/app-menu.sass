@@ -69,6 +69,8 @@
       --app-menu-align-items: flex-start
       --app-menu-inset-inline-start: #{field-edge(left)}
       --app-menu-inset-inline-end: auto
+      // After the menu there, which keeps its place as the glyph comes and goes.
+      --app-menu-sound-order: 1
       // A corner is not a length a transition can travel between, so the
       // menu fades in at the one it lands in, and the rule it leaves for
       // plays `page-enter` again on the way back.
@@ -158,6 +160,36 @@
     :root[data-idle] &:not(:focus-within):not(:has(.trigger[aria-expanded='true']))
       opacity: 0
       pointer-events: none
+
+    // Nothing but the glyph, muted: it stands through a round for whoever is
+    // away from the speaker, and must not weigh on the rest of the table.
+    .sound-door
+      align-items: center
+      background: none
+      border: 0
+      border-radius: var(--radius-m)
+      color: var(--ink-muted)
+      cursor: pointer
+      display: flex
+      font-size: clamp(var(--text-xs), calc(var(--stage-unit) * 1.7), 1rem)
+      justify-content: center
+      min-height: var(--control-height)
+      order: var(--app-menu-sound-order, 0)
+      padding: 0
+      transition: color var(--transition-fast, 0s) var(--ease-out), scale var(--transition-fast, 0s) var(--ease-out)
+
+      &[data-hovered],
+      &[data-pressed]
+        color: var(--ink)
+
+      &[data-pressed]
+        scale: 0.9
+
+      // The glyph carries the press's width: a minimum width or a padding of
+      // the button's own would hold it open as it folds away.
+      > svg
+        flex: none
+        margin-inline: calc((2.75rem - 1.25em) / 2)
 
     // The menu's trigger, and before it the press to the host's panel on a
     // desk: two presses of one family, each opening its own thing under it.
@@ -359,13 +391,15 @@
         flex-direction: column
         overflow-clip-margin: focus.$ring-reach
 
-    // Entering fullscreen renames the press where it stands.
-    .fullscreen .name
+    // Entering fullscreen, or turning the sound on, renames the press where it stands.
+    .fullscreen .name,
+    .own-sound .name
       animation: swap-in var(--transition-base, 0s) var(--ease-out)
 
     .become-wall,
     .fullscreen,
     .install-app,
+    .own-sound,
     .reload-app
       gap: var(--space-s)
       justify-content: start

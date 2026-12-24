@@ -1,8 +1,11 @@
 # Stage 10 — Everyone hears it on their own device
 
-> **Dropped, deliberately.** Audio stays on the host screen. Everything below is
-> kept because the reasoning is still the reasoning — but it is a record, not a
-> plan, and nothing here is scheduled.
+> **Dropped, then built another way on 24 December 2026.** Every screen may turn
+> the sound on for itself, off by default (`own-sound-choice.ts`), for whoever
+> plays away from the table or on headphones. It is no host switch, and the
+> cost named below is not paid: a player gets an id minted per round and the
+> Worker streams the clip, so no Deezer track id reaches them. The rest is the
+> record of why the first version was dropped.
 >
 > **Why.** In one room the physics is against it. Six phones a few tens of
 > milliseconds apart do not make the clip louder, they make it flange — which is

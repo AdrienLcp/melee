@@ -194,8 +194,7 @@ const toWallContent = (content: HostRoundContent): WallRoundContent => {
     case 'blindtest': {
       return {
         audioUrl: content.audioUrl,
-        kind: 'blindtest',
-        playback: content.playback
+        kind: 'blindtest'
       }
     }
 
@@ -360,7 +359,6 @@ const toHostContent = ({
   return {
     audioUrl: content.track.previewUrl,
     kind: 'blindtest',
-    playback: content.playback,
     track: seatId === null ? content.track : null
   }
 }
@@ -992,7 +990,9 @@ const toContentView = ({
       youId
     }),
     clip: content.clip,
+    clipId: content.clipId,
     kind: 'blindtest',
+    playback: content.playback,
     revealedTrack: round.revealed ? toTrackIdentity(content.track) : null
   }
 }

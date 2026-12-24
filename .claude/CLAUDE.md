@@ -221,7 +221,9 @@ are the reasons.
   withholds the track's **title and artist** while still sending it the clip;
   that screen is the room's speaker, seated or not, until a **wall** is there to
   be it instead — or whichever of the two the host picks, at the **room volume**
-  the console sets for whichever screen sounds. The speaker also plays the
+  the console sets for whichever screen sounds. Any other screen stays silent
+  until its owner turns the sound on there (`useOwnSoundChoice`), at a volume
+  of its own on a player's. The speaker also plays the
   room's **soundtrack** — music generated live, `settings.soundtrack`, a
   random mix by default — from the lobby to the final board, fading under
   every clip, a sound check, a pause and Inner clock's count

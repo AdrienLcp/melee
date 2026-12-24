@@ -47,6 +47,7 @@ import {
   longestWordContent,
   makeNumberContent,
   mysteryWordContent,
+  blindtestHostContent,
   petitBacContent
 } from '@/helpers/round-content'
 import {
@@ -83,6 +84,8 @@ import { useAmbientMusic } from '@/presentation/audio/ambient-music'
 import { audibleVolume } from '@/presentation/audio/audible-volume'
 import { useBuzzCue } from '@/presentation/audio/buzz-cue'
 import { unlockCues } from '@/presentation/audio/cue-audio'
+import { useOfferOwnSound } from '@/presentation/audio/own-sound'
+import { useOwnSoundChoice } from '@/presentation/audio/own-sound-choice'
 import { useTimerCue } from '@/presentation/audio/timer-cue'
 import { useVolume } from '@/presentation/audio/volume-provider'
 import { BlackSquareTurn } from '@/presentation/components/black-square-turn'
@@ -255,6 +258,9 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   // measured — so the console falls silent while a wall is the speaker, and
   // picks the clip up again where the room's clock says it is.
   const isSpeaker = view?.walls.some((wall) => wall.isSpeaker) !== true
+  const ownSound = useOwnSoundChoice({ role: 'host', roomCode })
+  // The room's speaker, or this console beside it for a host who asked.
+  const soundingView = isSpeaker || ownSound.isOn ? view : null
   const roomVolume = useRoomVolume({
     keep: keepVolume,
     roomVolume: view?.volume ?? ownVolume,
@@ -266,9 +272,13 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   const isLaidOutForWall = useLaidOutWall(view?.isWallConnected ?? null)
   const isDesk = useMediaQuery(DESK_SCREEN_QUERY)
   const { canPlay, fault, refusal, unlock } = useRoundAudio({
+    audioUrl: blindtestHostContent(soundingView)?.audioUrl ?? null,
     clock,
-    onClipEnded: (roundId) => send({ roundId, type: 'speaker.clipEnded' }),
-    view: isSpeaker ? view : null,
+    isSounding: isSpeaker || ownSound.isOn,
+    joinsReveal: !isSpeaker,
+    onClipEnded: (roundId) =>
+      !isSpeaker || send({ roundId, type: 'speaker.clipEnded' }),
+    view,
     volume: playedVolume
   })
 
@@ -279,12 +289,10 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   })
 
   useBuzzCue({
-    buzzedAt: isSpeaker
-      ? (view?.round?.activeBuzz?.atServerTime ?? null)
-      : null,
+    buzzedAt: soundingView?.round?.activeBuzz?.atServerTime ?? null,
     volume: playedVolume
   })
-  useTimerCue({ clock, view: isSpeaker ? view : null, volume: playedVolume })
+  useTimerCue({ clock, view: soundingView, volume: playedVolume })
   useTimeOutNudge({ clock, view: view?.youId == null ? null : view })
   useBuzzOutcome(
     reflexOutcome({ round: view?.round ?? null, youId: view?.youId ?? null })
@@ -297,6 +305,20 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
     unlock(asked)
     unlockCues()
   }
+
+  useOfferOwnSound(
+    view === null || isSpeaker
+      ? null
+      : {
+          hasVolume: false,
+          isMissed: false,
+          isPlaying: ownSound.isOn && canPlay,
+          play: (isPlaying) => {
+            ownSound.choose(isPlaying)
+            armAudio('press')
+          }
+        }
+  )
 
   // A round started by the seats' ready finds no press of the console's own
   // behind it, so the sound is armed on arrival when an earlier page was
@@ -566,7 +588,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
 
   useAmbientMusic({
     isTestingSound: soundCheck.isTesting,
-    view: isSpeaker ? view : null,
+    view: soundingView,
     volume: playedVolume
   })
 

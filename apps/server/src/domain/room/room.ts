@@ -550,6 +550,8 @@ export type Round = {
         choices: TrackIdentity[]
         /** Stamped from the room's window as the round opens — see `ClipSpan`. */
         clip: ClipSpan
+        /** What the clip route answers to: minted with the track, and naming nothing of it. */
+        clipId: string
         correctChoiceIndex: number | null
         kind: 'blindtest'
         /** Moved by the host under the reveal alone — see `ClipPlayback`. */

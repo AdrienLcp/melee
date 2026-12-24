@@ -428,6 +428,80 @@ export const fetchCover = async (
   }
 }
 
+export type Clip = {
+  body: ReadableStream<Uint8Array>
+  /** Only what a player needs to seek: an `etag` or an `x-` header could name the file. */
+  headers: Record<string, string>
+  status: 200 | 206
+}
+
+const CLIP_HEADERS = [
+  'accept-ranges',
+  'content-length',
+  'content-range',
+  'content-type'
+] as const
+
+const BYTE_RANGE = /^bytes=\d*-\d*$/
+
+/**
+ * Streams one clip from Deezer's CDN to a screen that must not learn its
+ * address. The clock runs until the CDN answers and no longer: the body goes
+ * out at the pace of the phone reading it. Safari plays nothing from a server
+ * that ignores its `Range`, so that one header goes through.
+ */
+export const fetchClip = async ({
+  range,
+  signal,
+  url
+}: {
+  range: string | null
+  signal: AbortSignal
+  url: string
+}): Promise<Result<Clip, 'unavailable'>> => {
+  const slow = new AbortController()
+  const timer = setTimeout(() => slow.abort(), REQUEST_TIMEOUT_MS)
+
+  try {
+    const response = await fetch(url, {
+      cache: 'no-store',
+      headers:
+        range !== null && BYTE_RANGE.test(range)
+          ? { accept: 'audio/mpeg', range }
+          : { accept: 'audio/mpeg' },
+      redirect: 'manual',
+      signal: AbortSignal.any([signal, slow.signal])
+    })
+    const { body, status } = response
+
+    if (
+      body === null ||
+      (status !== 200 && status !== 206) ||
+      !response.headers.get('content-type')?.startsWith('audio/')
+    ) {
+      await body?.cancel()
+
+      return Result.failure('unavailable')
+    }
+
+    const headers: Record<string, string> = {}
+
+    for (const name of CLIP_HEADERS) {
+      const value = response.headers.get(name)
+
+      if (value !== null) {
+        headers[name] = value
+      }
+    }
+
+    return Result.success({ body, headers, status })
+  } catch {
+    return Result.failure('unavailable')
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 /**
  * What a strand lets into a pool, which every strand but one answers with the
  * room's difficulty and nothing else.

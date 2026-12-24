@@ -19,6 +19,7 @@ export const API_ROUTES = {
   playlistTracks: `${API_PREFIX}/playlists/:playlistId/tracks`,
   reports: `${API_PREFIX}/reports`,
   room: `${API_PREFIX}/rooms/:code`,
+  roomClip: `${API_PREFIX}/rooms/:code/clips/:clipId`,
   rooms: `${API_PREFIX}/rooms`,
   soundCheck: `${API_PREFIX}/sound-check`,
   trackSearch: `${API_PREFIX}/tracks/search`,

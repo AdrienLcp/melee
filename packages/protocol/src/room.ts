@@ -670,6 +670,22 @@ export const revealedAnswerSchema = roundAnswerSchema.extend({
 })
 
 /**
+ * The clip under a blind test's reveal, as the host last left it. A pause or a
+ * replay has to reach whichever screen is the speaker — the wall when there is
+ * one — so it travels as state: `restarts` counts the replays, and a speaker
+ * seeing it move plays the clip again from the top.
+ */
+export const clipPlaybackSchema = z.object({
+  /**
+   * The speaker played the clip to its end under the reveal: there is nothing
+   * left to pause or resume, only to replay. Cleared by a replay.
+   */
+  hasEnded: z.boolean(),
+  isPaused: z.boolean(),
+  restarts: z.number().int().nonnegative()
+})
+
+/**
  * What the round is asking, in the vocabulary of the game asking it. Everything
  * around it — who buzzed, who is locked out, what was awarded — is the shell's
  * and is the same in every game.
@@ -698,7 +714,15 @@ export const roundContentSchema = z.discriminatedUnion('kind', [
      * rather than its answer: a player's screen says a flash is one hearing.
      */
     clip: clipSpanSchema,
+    /**
+     * Names the clip to the room's own clip route, for a screen its player
+     * switched the sound on for. Drawn at random and never the catalogue's
+     * address, which carries the track's id. A clip replaced before its round
+     * starts takes a new one, so no screen keeps the file it replaced.
+     */
+    clipId: z.string(),
     kind: z.literal('blindtest'),
+    playback: clipPlaybackSchema,
     revealedTrack: trackIdentitySchema.nullable()
   }),
   /**
@@ -1309,22 +1333,6 @@ const baseRoomViewSchema = z.object({
 })
 
 /**
- * The clip under a blind test's reveal, as the host last left it. A pause or a
- * replay has to reach whichever screen is the speaker — the wall when there is
- * one — so it travels as state: `restarts` counts the replays, and a speaker
- * seeing it move plays the clip again from the top.
- */
-export const clipPlaybackSchema = z.object({
-  /**
-   * The speaker played the clip to its end under the reveal: there is nothing
-   * left to pause or resume, only to replay. Cleared by a replay.
-   */
-  hasEnded: z.boolean(),
-  isPaused: z.boolean(),
-  restarts: z.number().int().nonnegative()
-})
-
-/**
  * The round as the one screen judging it sees it — the half no player may hold.
  * The answer goes `null` while the host holds a seat: that screen is a player's
  * then, and a payload it could read in a console is not a guarantee.
@@ -1345,7 +1353,6 @@ export const hostRoundContentSchema = z.discriminatedUnion('kind', [
      */
     audioUrl: previewUrlSchema.nullable(),
     kind: z.literal('blindtest'),
-    playback: clipPlaybackSchema,
     track: hostTrackSchema.nullable()
   }),
   z.object({ kind: z.literal('buzzer') }),
@@ -1607,8 +1614,7 @@ export const playerRoomViewSchema = baseRoomViewSchema.extend({
 export const wallRoundContentSchema = z.discriminatedUnion('kind', [
   z.object({
     audioUrl: previewUrlSchema.nullable(),
-    kind: z.literal('blindtest'),
-    playback: clipPlaybackSchema
+    kind: z.literal('blindtest')
   }),
   z.object({ kind: z.literal('buzzer') }),
   z.object({ kind: z.literal('challenge') }),

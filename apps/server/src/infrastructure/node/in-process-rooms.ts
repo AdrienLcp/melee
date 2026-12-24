@@ -6,6 +6,7 @@ import { generateRoomCode } from '@melee/core/room/room-code'
 
 import { newRoom, type TableMarks } from '@/domain/room/new-room'
 import type { Room } from '@/domain/room/room'
+import { clipUrlOf } from '@/domain/round/clip-url'
 import { nowMs } from '@/infrastructure/clock'
 import type { RoomDoor } from '@/infrastructure/http/http-ports'
 import { newHostToken } from '@/infrastructure/ids'
@@ -152,6 +153,8 @@ const drawUnusedCode = (): RoomCode | null => {
 }
 
 export const inProcessRoomDoor: RoomDoor = {
+  clipUrl: async ({ clipId, code }) =>
+    clipUrlOf({ clipId, room: findRoomEngine(code)?.room ?? null }),
   issueWallKey: async ({ code, hostToken }) =>
     issueWallKey({ engine: findRoomEngine(code), hostToken }),
   openRoom: async (input) => {
