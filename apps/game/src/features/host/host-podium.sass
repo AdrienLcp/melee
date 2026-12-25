@@ -85,9 +85,10 @@
           // rows ending on `minmax(0, 1fr)`: under this one each, a size
           // container, was handed `auto`, which is nothing — five rungs
           // folded into one line under the summit.
+          // Most likely keeps its own rows too, its ballots giving way whole.
           // The answer's card never shrinks under its own lines: the list
           // under the round's heading and podium gives way first, scrolling.
-          > .reveal-panel:not(.bare, [data-game='atlas'], [data-game='blacksquare'], [data-game='fiveclues'], [data-game='petitbac'], [data-game='scale'], [data-game='swatch'], [data-game='thinkalike'])
+          > .reveal-panel:not(.bare, [data-game='atlas'], [data-game='blacksquare'], [data-game='fiveclues'], [data-game='mostlikely'], [data-game='petitbac'], [data-game='scale'], [data-game='swatch'], [data-game='thinkalike'])
             grid-template-rows: minmax(min-content, 1fr) auto auto
 
             &:has(> .tally)

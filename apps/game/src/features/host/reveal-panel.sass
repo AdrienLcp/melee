@@ -2,6 +2,44 @@
 @use '../../presentation/styles/piece'
 @use '../../presentation/styles/typography'
 
+/// Most likely's reveal where its box is short: each seat's row on one line,
+/// in as many columns as fit, the room's choice across all of them, the ballots
+/// beside the count.
+@mixin one-line-ballots
+  .most-likely-line
+    font-size: clamp(var(--text-s), 5.6cqh, 2.6rem)
+    padding-block: var(--space-2xs)
+
+  .most-likely-tally
+    gap: var(--space-2xs)
+
+    ol
+      gap: var(--space-2xs) var(--space-xs)
+      grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr))
+
+    .verdict
+      font-size: clamp(var(--text-xs), 4cqh, var(--text-l))
+
+    ol > li,
+    ol > li[data-yours]
+      font-size: clamp(var(--text-xs), 4cqh, var(--text-m))
+      grid-template-areas: 'pawn name voters count'
+      grid-template-columns: auto minmax(0, 1fr) auto auto
+      padding-block: var(--space-2xs)
+
+    ol > li[data-chosen]
+      grid-column: 1 / -1
+
+    .voters
+      flex-wrap: nowrap
+      overflow: hidden
+
+    .your-vote
+      display: none
+
+    .count
+      min-inline-size: 0
+
 @layer components
   .reveal-panel
     --panel-gap: var(--space-m)
@@ -605,39 +643,7 @@
       // open panel at 1280×720 the stage is no `reveal` container.
       @media (height < 50rem)
         &[data-game='mostlikely']
-          .most-likely-line
-            font-size: clamp(var(--text-s), 5.6cqh, 2.6rem)
-            padding-block: var(--space-2xs)
-
-          .most-likely-tally
-            gap: var(--space-2xs)
-
-            ol
-              gap: var(--space-2xs) var(--space-xs)
-              grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr))
-
-            .verdict
-              font-size: clamp(var(--text-xs), 4cqh, var(--text-l))
-
-            ol > li,
-            ol > li[data-yours]
-              font-size: clamp(var(--text-xs), 4cqh, var(--text-m))
-              grid-template-areas: 'pawn name voters count'
-              grid-template-columns: auto minmax(0, 1fr) auto auto
-              padding-block: var(--space-2xs)
-
-            ol > li[data-chosen]
-              grid-column: 1 / -1
-
-            .voters
-              flex-wrap: nowrap
-              overflow: hidden
-
-            .your-vote
-              display: none
-
-            .count
-              min-inline-size: 0
+          @include one-line-ballots
 
       @container reveal (height < 30rem)
         // Five dated cards at the height of what the stage holds: sized on the
@@ -774,3 +780,10 @@
 
         .round-podium .found .others
           display: inline
+
+  // The console's card beside a wall is as short as a television, whatever
+  // the screen around it: the ballots on two lines each ran the podium under
+  // the hold bar.
+  .podium-round > .stage.revealed > .reveal-panel[data-game='mostlikely']
+    @include layout.wide
+      @include one-line-ballots

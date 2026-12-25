@@ -3177,6 +3177,82 @@ for (const role of ['host', 'wall'] as const) {
   })
 }
 
+test('[layout] console beside a wall, the most likely reveal: the ballots give way whole, nothing scrolls', async ({
+  page
+}) => {
+  const view = revealEverySeatFound()
+  const game = { kind: 'mostlikely', roundDurationMs: 30_000 }
+
+  await serveRoom({
+    page,
+    view: {
+      ...view,
+      isWallConnected: true,
+      round: {
+        ...view.round,
+        content: {
+          kind: 'mostlikely',
+          labels: {
+            en: 'Who would forget their own birthday before anybody else?',
+            fr: 'Qui oublierait son propre anniversaire avant tout le monde ?',
+            pt: 'Quem se esqueceria do próprio aniversário antes de todos?'
+          },
+          tally: view.players.map(({ id }, seat) => ({
+            playerId: id,
+            voterIds: [view.players[(seat + 1) % view.players.length]?.id]
+          })),
+          yourBallot: null
+        }
+      },
+      settings: { ...view.settings, game, lineUp: [game] }
+    }
+  })
+  await page.addInitScript(() => {
+    localStorage.setItem('melee:locale', 'fr')
+    localStorage.setItem('melee:volume', '0')
+  })
+  await page.setViewportSize({ height: 1080, width: 1920 })
+  await page.goto(`/host/${ROOM_CODE}`)
+  await expect(
+    page.locator('.podium-round .most-likely-tally > ol > li').first()
+  ).toBeVisible()
+
+  const faults: string[] = []
+
+  for (const [width, height] of [
+    [1920, 1080],
+    [1280, 720],
+    [960, 540],
+    [1080, 1920]
+  ] as const) {
+    await resizeTo({ height, page, width })
+
+    const measured = await page.evaluate(() => {
+      const panel = document.querySelector('.reveal-panel')
+      const foot = panel?.getBoundingClientRect().bottom ?? 0
+      const rows = [
+        ...document.querySelectorAll(
+          '.reveal-panel :is(.podium, .most-likely-tally > ol) > li'
+        )
+      ].filter((row) => row.checkVisibility())
+
+      return {
+        cut: rows.filter(
+          (row) => row.getBoundingClientRect().bottom > foot + 0.5
+        ).length,
+        overflow:
+          panel === null ? null : panel.scrollHeight - panel.clientHeight
+      }
+    })
+
+    if (measured.cut > 0 || measured.overflow !== 0) {
+      faults.push(`${width}×${height} ${JSON.stringify(measured)}`)
+    }
+  }
+
+  expect(faults).toEqual([])
+})
+
 test('[layout] wall, the reveal of a full table: nothing scrolls, from 720p to 4K', async ({
   page
 }) => {

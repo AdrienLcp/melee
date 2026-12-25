@@ -249,6 +249,9 @@ one part.
 - `[Game]` **The round's ranking uses the room there is.** On the host's screen
   and the wall it stopped at three rows over half an empty panel; it now shows
   as many whole rows as fit, up to every player who scored.
+- `[Game]` **_Most likely_'s results fit the host's card beside a wall.** The
+  votes took two lines each and ran the round's ranking under the timer; they
+  now take one, side by side, and none is ever cut.
 - `[Game]` **_Cash_ shows the answer sent.** Its one try gone, the field folds
   away and the line sent takes its place, on a tile like a pick, over _Les
   autres répondent encore._ It says neither right nor wrong before the reveal;
