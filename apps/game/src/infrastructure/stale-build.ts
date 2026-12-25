@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 import { decodeMessage } from '@melee/protocol/codec'
 
-import { reloadPage } from '@/infrastructure/browser'
+import { refetchAskedModules, reloadPage } from '@/infrastructure/browser'
 import { nowMs } from '@/infrastructure/clock'
 import {
   readStaleBuildReload,
@@ -17,7 +17,9 @@ const JUST_RELOADED_MS = 10_000
  * minute of a deploy the page can come from the new build and its chunks still
  * answer 404: reports on 23 December, forty seconds after one. A reload at
  * once meets the same 404, and past the last wait the failure is left to
- * surface.
+ * surface. A module lost again after the first reload is fetched anew during
+ * the wait, past the browser's cache: on 25 December one phone of twelve lost
+ * the map at every reload for forty minutes, from a build a day old.
  */
 const LOST_MODULE_WAITS_MS: readonly number[] = [0, 5_000, 10_000, 20_000]
 
@@ -82,6 +84,7 @@ export const reloadOntoNewBuild = (waitsMs = ONE_RELOAD_MS): boolean => {
   if (wait === 0) {
     reload()
   } else {
+    refetchAskedModules()
     setTimeout(reload, wait)
   }
 

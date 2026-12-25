@@ -1,10 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
-import { reloadPage } from '@/infrastructure/browser'
+import { refetchAskedModules, reloadPage } from '@/infrastructure/browser'
 import { nowMs } from '@/infrastructure/clock'
 import type { StaleBuildReload } from '@/infrastructure/storage/stale-build-storage'
 
-vi.mock('@/infrastructure/browser', () => ({ reloadPage: vi.fn() }))
+vi.mock('@/infrastructure/browser', () => ({
+  refetchAskedModules: vi.fn(),
+  reloadPage: vi.fn()
+}))
 vi.mock('@/infrastructure/storage/stale-build-storage', () => ({
   readStaleBuildReload: () => tab.lastReload,
   writeStaleBuildReload: (reload: StaleBuildReload) => {
@@ -35,6 +38,7 @@ const loadPage = async () => {
 
 beforeEach(() => {
   tab.lastReload = null
+  vi.mocked(refetchAskedModules).mockClear()
   vi.mocked(reloadPage).mockClear()
 })
 
@@ -102,6 +106,8 @@ describe('reloadOnStaleBuild', () => {
       vi.advanceTimersByTime(20_000)
 
       expect(lost.defaultPrevented).toBe(load < 4)
+      // Every wait but the first reload's, and none once they have run out.
+      expect(refetchAskedModules).toHaveBeenCalledTimes(Math.min(load, 3))
     }
 
     expect(reloads).toEqual([0, 5_000, 10_000, 20_000])

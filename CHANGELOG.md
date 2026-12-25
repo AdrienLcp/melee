@@ -552,6 +552,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A map a phone cannot load no longer takes its screen down.** On
+  25 December one phone of twelve met the error screen at every _Atlas_ round,
+  reload after reload. The round now stays up over a bare sea, with _Recharger
+  la page_ while it is still being answered, and a file lost twice in a row is
+  fetched again past the browser's own cache.
 - `[Game]` **A chat bubble's tail points at whoever spoke.** It was a square
   barely wider than the card's edge, and read as a white diamond laid on it. It
   now opens out of the bubble, on all four sides, under the same shadow.

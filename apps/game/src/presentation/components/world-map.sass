@@ -50,6 +50,14 @@
       &[data-leaving]
         animation: page-leave var(--transition-base, 0s) var(--ease-in) both
 
+    .lost
+      align-items: center
+      animation: swap-in var(--transition-slow, 0s) var(--ease-out)
+      display: flex
+      inset: 0
+      justify-content: center
+      position: absolute
+
     .surface
       cursor: grab
       display: block

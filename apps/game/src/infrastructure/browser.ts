@@ -38,6 +38,19 @@ export const setPageTranslatable = (isTranslatable: boolean): void => {
 
 export { canShareLinks, reloadPage, shareLink } from '@adrienlcp/browser'
 
+/**
+ * Fetches again, past the browser's own cache, every module this page asked
+ * for ahead: a damaged copy cached for good is what each reload would read
+ * again.
+ */
+export const refetchAskedModules = (): void => {
+  for (const link of document.querySelectorAll<HTMLLinkElement>(
+    'link[rel="modulepreload"]'
+  )) {
+    fetch(link.href, { cache: 'reload' }).catch(() => undefined)
+  }
+}
+
 /** What an error report says about the screen it happened on; the agent is the caller's to boil down. */
 export const describeScreen = (): {
   devicePixelRatio: number
