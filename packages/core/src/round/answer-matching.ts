@@ -1,3 +1,5 @@
+// cspell:words chien chiens Guinée maïs Pise Puit Puits quelle sxzo trouve
+
 /**
  * Bracketed segments and a trailing dashed suffix are how **a music catalogue**
  * carries everything that is not the title: `(feat. …)`, `(Radio Edit)`,
@@ -81,10 +83,10 @@ const isConjunctionAt = (words: readonly string[], at: number): boolean => {
 const MOST_NORMALIZED_KEPT = 10_000
 
 /** A fold remembered per text, emptied whole once it holds `MOST_NORMALIZED_KEPT`. */
-const remembered = (
-  fold: (text: string) => string
-): ((text: string) => string) => {
-  const folds = new Map<string, string>()
+const remembered = <TFold>(
+  fold: (text: string) => TFold
+): ((text: string) => TFold) => {
+  const folds = new Map<string, TFold>()
 
   return (text) => {
     const known = folds.get(text)
@@ -132,6 +134,136 @@ const foldCaseAndAccents = (answer: string): string =>
     .toLowerCase()
     .replace(LIGATURE, (ligature) => LIGATURES[ligature] ?? ligature)
     .replace(LEADING_NON_LETTERS, '')
+
+/**
+ * A symbol an artist writes for a letter: _P!nk_, _Ke$ha_, _A$AP Rocky_. Only
+ * between two letters, so `$5` stays money and _Panic!_ a shout.
+ */
+const LETTER_SYMBOLS: Readonly<Record<string, string>> = {
+  '!': 'i',
+  $: 's',
+  '@': 'a'
+}
+
+const LETTER_SYMBOL = /(?<=\p{L})[!$@](?=\p{L})/gu
+
+/** A text as written, and as said when a symbol in it stands for a letter: `pnk` keeps counting beside `pink`. */
+const readingsOf = (text: string): string[] => [
+  ...new Set([
+    text,
+    text.replace(LETTER_SYMBOL, (symbol) => LETTER_SYMBOLS[symbol] ?? symbol)
+  ])
+]
+
+/**
+ * How a plural ends in the three languages the bank is written in, beside its
+ * singular. The irregular ones keep three letters before them, so _maïs_ is
+ * never read as the plural of _mal_.
+ */
+const PLURAL_ENDINGS: readonly (readonly [ending: RegExp, singular: string])[] =
+  [
+    [/(?<=..)s$|(?<=.[aeo]u)x$/u, ''],
+    [/(?<=...)(?<=[sxzo]|[cs]h)es$/u, ''],
+    [/(?<=...)ies$/u, 'y'],
+    [/(?<=...)oes$/u, 'ao'],
+    [/(?<=...)a(?:is|ux)$/u, 'al']
+  ]
+
+/** An answer with every word put in the singular, once per way a plural is written. */
+const singularsOf = remembered((answer): readonly string[] => {
+  const words = wordsOf(foldCaseAndAccents(answer).replace(LEADING_ARTICLE, ''))
+
+  return PLURAL_ENDINGS.map(([ending, singular]) =>
+    words.map((word) => word.replace(ending, singular)).join('')
+  )
+})
+
+const openingOf = (answer: string): string =>
+  normalizeAnswer(answer).slice(0, 2)
+
+/**
+ * Whether two answers are one word in the singular and the plural: _chien_ for
+ * _Des chiens_, _dog_ for _Dogs_. Exact otherwise, and never where a rival is
+ * another number of the same word, because _Puit_ beside _Puits_ says the
+ * ending is the question.
+ */
+export const differsByPluralAlone = ({
+  distinctFrom,
+  expected,
+  given
+}: {
+  distinctFrom: readonly string[]
+  /** What the bank holds, unnormalised. */
+  expected: string
+  /** What the player typed, unnormalised. */
+  given: string
+}): boolean => {
+  // No plural touches the two letters a word opens on, and most lines differ there.
+  if (openingOf(given) !== openingOf(expected)) {
+    return false
+  }
+
+  const targets = singularsOf(expected)
+  const isSameWordAs = (other: string): boolean =>
+    singularsOf(other).some(
+      (singular, at) => singular.length > 0 && singular === targets[at]
+    )
+
+  return isSameWordAs(given) && !distinctFrom.some(isSameWordAs)
+}
+
+const HOLDS_A_DIGIT = /\p{N}/u
+
+/**
+ * Words that carry an answer without being one: _à_ Pise, _la tour de_ Pise.
+ * Folded, in the three languages.
+ */
+const LINK_WORDS: ReadonlySet<string> = new Set(
+  'a an as at au aux d da das de del des di do dos du em en from ici in it its l la le les na nas no nos o of os the um uma un une'.split(
+    ' '
+  )
+)
+
+/**
+ * What is left of a typed line once the leading words are dropped that the
+ * question already says, or that only link: _La tour de Pise_ typed to _Dans
+ * quelle ville se trouve la tour de Pise ?_ says _Pise_. Each remainder comes
+ * with what was dropped, because a dropped word that names another answer is a
+ * hedge. A word holding a digit is never dropped: `1914 1915` is two answers.
+ */
+export const remaindersAfterLeadIn = ({
+  given,
+  said
+}: {
+  /** What the player typed, unnormalised. */
+  given: string
+  /** The question as asked, unnormalised, in every language it is read in. */
+  said: readonly string[]
+}): { dropped: string; remainder: string }[] => {
+  const words = spacedWordsOf(given)
+  const isLeadIn = (word: string): boolean =>
+    LINK_WORDS.has(word) ||
+    said.some((prompt) => spacedWordsOf(prompt).includes(word))
+  const firstKept = words.findIndex(
+    (word) => HOLDS_A_DIGIT.test(word) || !isLeadIn(word)
+  )
+  const most = firstKept === -1 ? words.length - 1 : firstKept
+
+  return Array.from({ length: Math.max(most, 0) }, (_, at) => ({
+    dropped: words.slice(0, at + 1).join(' '),
+    remainder: words.slice(at + 1).join(' ')
+  }))
+}
+
+const WORD_BREAK = /[\s']+/u
+
+/** A line's words, a hyphenated name being one: _Guinée-Bissau_ never opens on _Guinée_. */
+const spacedWordsOf = remembered((line): readonly string[] =>
+  foldCaseAndAccents(line)
+    .split(WORD_BREAK)
+    .map((word) => word.replace(NOT_A_LETTER_OR_DIGIT, ''))
+    .filter((word) => word.length > 0)
+)
 
 /** An answer that is nothing but a conjunction keeps it: *Et* is still an answer. */
 const wordsOf = (folded: string): string[] => {
@@ -254,13 +386,24 @@ export const answerMatcherFor = ({
   distinctFrom = [],
   expected
 }: Omit<AnswerComparison, 'given'>): ((given: string) => boolean) => {
-  const target = normalizeAnswer(expected)
-  const allowed = forgivenessBetween(target, distinctFrom)
-  const whole = normalizeKeepingArticle(expected)
+  const targets = readingsOf(expected).map((reading) => {
+    const target = normalizeAnswer(reading)
 
-  return (given) =>
-    matchesNormalized(target, normalizeAnswer(given), allowed) ||
-    isElidedArticleTypedWhole({ given, whole })
+    return {
+      allowed: forgivenessBetween(target, distinctFrom),
+      target,
+      whole: normalizeKeepingArticle(reading)
+    }
+  })
+
+  return (typed) =>
+    readingsOf(typed).some((given) =>
+      targets.some(
+        ({ allowed, target, whole }) =>
+          matchesNormalized(target, normalizeAnswer(given), allowed) ||
+          isElidedArticleTypedWhole({ given, whole })
+      )
+    )
 }
 
 /**
@@ -344,12 +487,17 @@ export const answerAppearsIn = ({
   expected,
   given
 }: AnswerComparison): boolean => {
-  const bare = withoutCatalogueNoise(expected)
-  const spoken = wordsOf(foldCaseAndAccents(withoutCatalogueNoise(given)))
-
-  return [normalizeAnswer(bare), normalizeKeepingArticle(bare)].some(
-    (target) => target.length > 0 && isSaidWithin({ spoken, target })
+  const targets = readingsOf(withoutCatalogueNoise(expected)).flatMap(
+    (reading) => [normalizeAnswer(reading), normalizeKeepingArticle(reading)]
   )
+
+  return readingsOf(withoutCatalogueNoise(given)).some((reading) => {
+    const spoken = wordsOf(foldCaseAndAccents(reading))
+
+    return targets.some(
+      (target) => target.length > 0 && isSaidWithin({ spoken, target })
+    )
+  })
 }
 
 const isSaidWithin = ({

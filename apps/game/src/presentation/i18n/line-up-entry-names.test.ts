@@ -109,6 +109,18 @@ describe('lineUpEntryNames', () => {
     ).toEqual(['Blind test · Rock · 80s', 'Blind test · Rap and hip hop · 90s'])
   })
 
+  it('[line-up] names a genre on every decade by the genre alone', () => {
+    expect(
+      lineUpEntryNames({
+        lineUp: [
+          blindtest(catalogueOf({ decades: [], genres: [52] })),
+          blindtest(catalogueOf({ hasFilmScores: true }))
+        ],
+        translate
+      })
+    ).toEqual(['Blind test · French songs', 'Blind test · Film scores'])
+  })
+
   it('[line-up] names a mixed variant as it always was, the genres the charts’ own', () => {
     expect(
       lineUpEntryNames({

@@ -936,7 +936,12 @@ export const registerLean = ({
   }
 
   if (attempt === null) {
-    round.leans.delete(playerId)
+    // A mystery word's row erased keeps the last word it spelled: only a try
+    // sent takes it back.
+    if (round.content.kind !== 'mysteryword') {
+      round.leans.delete(playerId)
+    }
+
     touch(room, now)
 
     return Result.success()
@@ -945,9 +950,8 @@ export const registerLean = ({
   const accepted = acceptedTry({ attempt, isWord, round })
 
   // A full row that is not a word of the dictionary is a draft, never sent:
-  // it drops the lean and is refused nothing.
+  // the last word the row spelled stands, and it is refused nothing.
   if (accepted.status === 'failure') {
-    round.leans.delete(playerId)
     touch(room, now)
 
     return Result.success()
@@ -969,9 +973,12 @@ const isLeanAnswer = (attempt: Attempt): attempt is LeanAnswer =>
   attempt.kind !== 'choice' && attempt.kind !== 'seat'
 
 /**
- * A longest word's draft, kept while it is a word of the draw and the seat
- * may still be paid more. The row is spelled through non-words on the way to
- * a word, so a draft that is not one only drops the lean, refused nothing.
+ * The longest word a longest-word row has spelled since the seat last sent
+ * one. A tile laid after it, a shorter word on the way back or the row erased
+ * leaves it standing: the player found it, and the clock ran out before the
+ * press. A draft that is not a word is read for the word it was laid from,
+ * because a screen writes its row on a throttle and the word itself may never
+ * have been sent.
  */
 const leanWord = ({
   attempt,
@@ -995,21 +1002,20 @@ const leanWord = ({
   }
 
   const held = round.attempts.find((entry) => entry.playerId === playerId)
-  const checked =
+  const word =
     attempt === null || (held !== undefined && isDone(held))
       ? null
-      : checkLongestWord({ content, isWord, typed: attempt.guess })
+      : longestWordLaidIn({ content, isWord, typed: attempt.guess })
+  const kept = round.leans.get(playerId)?.graded.said ?? ''
 
-  if (checked?.status === 'accepted') {
+  if (word !== null && word.length >= kept.length) {
     round.leans.set(playerId, {
-      attempt: { guess: checked.word, kind: 'letters' },
+      attempt: { guess: word, kind: 'letters' },
       graded: {
-        said: checked.word,
-        verdict: gradeLongestWord({ content, held: null, word: checked.word })
+        said: word,
+        verdict: gradeLongestWord({ content, held: null, word })
       }
     })
-  } else {
-    round.leans.delete(playerId)
   }
 
   touch(room, now)
@@ -1017,10 +1023,36 @@ const leanWord = ({
   return Result.success()
 }
 
+/** The row itself when it is a word, or the longest word its tiles were laid through. */
+const longestWordLaidIn = ({
+  content,
+  isWord,
+  typed
+}: {
+  content: Extract<Round['content'], { kind: 'longestword' }>
+  isWord: IsWord
+  typed: string
+}): string | null => {
+  for (let length = typed.length; length > 0; length--) {
+    const checked = checkLongestWord({
+      content,
+      isWord,
+      typed: typed.slice(0, length)
+    })
+
+    if (checked.status === 'accepted') {
+      return checked.word
+    }
+  }
+
+  return null
+}
+
 /**
  * The calculation of a make-the-number rack's made tile nearest the target,
- * kept while the seat holds no exact hit. A screen cannot build an invalid
- * step, so one that arrives is a forged frame, refused and its lean dropped.
+ * kept while the seat holds no exact hit. The nearest the rack made stands
+ * once undone or merged away, until the seat sends one. A screen cannot build
+ * an invalid step, so one that arrives is a forged frame and refused.
  */
 const leanCalculation = ({
   attempt,
@@ -1043,7 +1075,6 @@ const leanCalculation = ({
 
   const held = round.attempts.find((entry) => entry.playerId === playerId)
 
-  round.leans.delete(playerId)
   touch(room, now)
 
   if (attempt === null || (held !== undefined && isDone(held))) {
@@ -1056,13 +1087,21 @@ const leanCalculation = ({
     return Result.failure('invalid_calculation')
   }
 
-  round.leans.set(playerId, {
-    attempt,
-    graded: {
-      said: writtenCalculation({ steps: attempt.steps, tiles: content.tiles }),
-      verdict: gradeCalculation({ content, held: null, value })
-    }
-  })
+  const verdict = gradeCalculation({ content, held: null, value })
+  const kept = round.leans.get(playerId)?.graded.verdict ?? null
+
+  if (raisesVerdict({ after: verdict, before: kept })) {
+    round.leans.set(playerId, {
+      attempt,
+      graded: {
+        said: writtenCalculation({
+          steps: attempt.steps,
+          tiles: content.tiles
+        }),
+        verdict
+      }
+    })
+  }
 
   return Result.success()
 }

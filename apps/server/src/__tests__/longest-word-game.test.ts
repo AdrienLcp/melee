@@ -1,3 +1,5 @@
+// cspell:words PATRONE SAPINR
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import {
@@ -421,6 +423,29 @@ describe('a longest-word round through the seam', () => {
         ({ playerId }) => playerId === idOf(max)
       )
     ).toBe(false)
+  })
+
+  it('[longestword] pays the longest word a row spelled once a tile is laid after it or it is erased', async () => {
+    const { host, lou, max, roundId, zoe } = await roundInPlay()
+
+    leanWord({ guess: 'PATRON', roundId, seat: zoe })
+    leanWord({ guess: 'PATRONE', roundId, seat: zoe })
+    // The throttle swallowed the word itself: only the row past it arrived.
+    leanWord({ guess: 'SAPINR', roundId, seat: max })
+    leanWord({ guess: 'PATRON', roundId, seat: lou })
+    leanWord({ guess: 'RAT', roundId, seat: lou })
+    lou.send({ answer: null, roundId, type: 'player.lean' })
+    await leansRead([zoe, max, lou])
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => playerView(zoe)?.phase === 'revealed', 'the reveal')
+
+    expect(draw(playerView(zoe))?.revealedWords).toEqual(
+      expect.arrayContaining([
+        { playerId: idOf(zoe), word: 'PATRON' },
+        { playerId: idOf(max), word: 'SAPIN' },
+        { playerId: idOf(lou), word: 'PATRON' }
+      ])
+    )
   })
 
   it('[longestword] leaves a sent word standing over a shorter one left on the row', async () => {

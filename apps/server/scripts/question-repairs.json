@@ -6406,5 +6406,49 @@
   "vikidia-girondins-de-bordeaux-6": {
     "drop": true,
     "why": "A trick question: 'Combien de fois' answers 'Jamais'. Flagged at a table."
+  },
+  "mmmlu-miscellaneous-500": {
+    "accepted": ["euclidien"],
+    "why": "The adjective in its other gender."
+  },
+  "oqdb-234-3": {
+    "accepted": ["Influenceuse"],
+    "why": "The job in its other gender."
+  },
+  "oqdb-337-2": {
+    "accepted": ["Sucrée"],
+    "why": "The date is feminine, its taste masculine."
+  },
+  "oqdb-377-4": {
+    "accepted": ["Animalier"],
+    "why": "The adjective in its other gender."
+  },
+  "oqdb-4-3": {
+    "accepted": ["Britannique", "Royaume-Uni"],
+    "why": "An English band is British too."
+  },
+  "oqdb-483-3": {
+    "accepted": ["Anglaise", "Anglais", "Angleterre"],
+    "why": "Huxley was English."
+  },
+  "oqdb-503-4": {
+    "accepted": ["Alternative"],
+    "why": "The adjective in its other gender."
+  },
+  "oqdb-513-2": {
+    "accepted": ["Amazonie", "Amazonien"],
+    "why": "The forest is named by its noun as often as its adjective."
+  },
+  "oqdb-97-1": {
+    "accepted": ["Ferrugineux"],
+    "why": "The adjective in its other gender."
+  },
+  "vikidia-atome-2": {
+    "accepted": ["positive"],
+    "why": "The adjective in its other gender."
+  },
+  "vikidia-atome-3": {
+    "accepted": ["négative"],
+    "why": "The adjective in its other gender."
   }
 }

@@ -342,6 +342,24 @@ it.each(['quiz', 'mysteryword', 'longestword', 'thinkalike'] as const)(
   }
 )
 
+it('[ready-made] deals French song from its decades, never from a chart another country may answer', () => {
+  const chanson = LOCALES.flatMap((locale) => readyMadeLineUpsFor(locale))
+    .flatMap(({ lineUp }) => lineUp)
+    .flatMap((entry) =>
+      typeof entry !== 'string' &&
+      entry.kind === 'blindtest' &&
+      entry.source.kind === 'catalogue' &&
+      entry.source.genres.includes(52)
+        ? [entry.source]
+        : []
+    )
+
+  expect(chanson.length).toBeGreaterThan(0)
+  expect(
+    chanson.every(({ decades, hasCharts }) => decades !== null && !hasCharts)
+  ).toBe(true)
+})
+
 describe.each(LOCALES)('the best-of in %s', (locale) => {
   const lineUps = readyMadeLineUpsFor(locale)
   const bestOf = lineUps.find(({ id }) => id === 'bestOf')

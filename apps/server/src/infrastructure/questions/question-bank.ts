@@ -39,6 +39,7 @@ import {
   bankedSilhouetteDrawingQuestions,
   bankedSilhouetteQuestions
 } from './silhouette-questions'
+import { wordFormsOf } from './word-forms'
 
 /**
  * The one module that knows where the questions came from. Everything above it
@@ -129,6 +130,7 @@ export type BankedQuestion = HostQuestion &
 const bankedFromWritten = (row: WrittenRow): BankedQuestion => ({
   ...row,
   ...writtenInOneLanguage(row),
+  accepted: [...new Set([...row.accepted, ...wordFormsOf(row)])],
   easyDecoys: null,
   figure: null,
   flag: null,

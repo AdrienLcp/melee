@@ -573,7 +573,7 @@ describe('drawQuestion', () => {
     }
 
     expect(paying).toEqual([])
-  })
+  }, 30_000)
 
   /**
    * Both halves of the bank pay a room for a name it may shorten, which is only

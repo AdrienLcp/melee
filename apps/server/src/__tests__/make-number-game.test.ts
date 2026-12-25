@@ -463,6 +463,25 @@ describe('a make-the-number round through the seam', () => {
     )
   })
 
+  it('[makenumber] pays the nearest calculation a rack made once it is merged away or undone', async () => {
+    const { host, max, roundId, zoe } = await roundInPlay()
+
+    leanCalculation({ roundId, seat: zoe, steps: SEVEN_HUNDRED })
+    leanCalculation({ roundId, seat: zoe, steps: SEVEN_FIFTY })
+    leanCalculation({ roundId, seat: max, steps: SEVEN_HUNDRED })
+    max.send({ answer: null, roundId, type: 'player.lean' })
+    await leansRead([zoe, max])
+    host.send({ roundId, type: 'host.reveal' })
+    await waitFor(() => playerView(zoe)?.phase === 'revealed', 'the reveal')
+
+    expect(draw(playerView(zoe))?.revealedCalculations).toEqual(
+      expect.arrayContaining([
+        { playerId: idOf(zoe), steps: SEVEN_HUNDRED },
+        { playerId: idOf(max), steps: SEVEN_HUNDRED }
+      ])
+    )
+  })
+
   it('[makenumber] banks a rack through a dropped socket: the lean sent before the drop, and the one sent again once it reopens', async () => {
     const { code, host, max, roundId, zoe } = await roundInPlay()
 

@@ -308,8 +308,12 @@ games a seat tries as often as it likes too. A typed line still in its field
 — quiz, blind test, black square — and a full-length mystery-word row are
 graded at the close as **one last try**, after every try the seat sent: a
 lean is accepted between two tries, graded against what the seat already
-holds, and deleted by the next try it sends. A row that is not a word holds
-no lean and is refused nothing, since nothing was sent. Five clues takes the
+holds, and deleted by the next try it sends. In the three games a row is
+built on, a lean gives way only to a better one: a longest-word seat keeps the
+longest word its row has spelled, a tile laid after it or the row erased, a
+make-the-number seat the nearest number it has made, a merge undone or not,
+and a mystery-word seat the last full word it wrote. A row that is not a word
+is refused nothing, since nothing was sent. Five clues takes the
 line at the end of each clue's window, guessed on that clue
 (`takeUnsentFiveCluesLines`); a seat held until the next clue leans nothing
 until it opens. A blank field is no answer. A choice, a vote and a
@@ -323,7 +327,8 @@ on the rack is the one the close pays, so a seat's `values` entry is the nearer
 of its sent calculations and its lean (`heldValueOf`) — the value, never the
 steps — and a lean that moves it is broadcast, at most once a merge. It is not a floor frame, for the
 slate's reason. A pawn lifted off the map sends `null`, which takes the lean
-back: what the screen no longer holds is no guess. The order as dealt is never
+back: what the screen no longer holds is no guess — save in those three
+games, where a word spelled or a number made stays the seat's. The order as dealt is never
 sent either — only an order the seat has moved.
 
 `player.buzz` carries **no timestamp**, and must never gain one. Ordering is

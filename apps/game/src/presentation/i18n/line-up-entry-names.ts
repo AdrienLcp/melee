@@ -211,7 +211,12 @@ const sourcePickOf = ({
 
   const genre = onePick({ everything: '', picks: genres })
 
-  return genre === null ? null : `${genre}${NAME_SEPARATOR}${pick}`
+  // On every decade the genre is the whole pick, as it is on the charts.
+  if (genre === null || source.decades?.length === 0) {
+    return genre
+  }
+
+  return `${genre}${NAME_SEPARATOR}${pick}`
 }
 
 /** Everything a blind test is drawn from, strand by strand. */

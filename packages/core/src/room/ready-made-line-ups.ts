@@ -90,6 +90,16 @@ export type ReadyMadeLineUp = Omit<SavedEvening, 'decks' | 'flow' | 'name'> & {
 }
 
 const FRENCH_CHANSON_GENRE_ID: GenreId = 52
+
+/**
+ * French song from its six decades, the lists Deezer's French editors keep,
+ * and never the genre's chart: a chart is the country's that asks for it, and
+ * the server asks from wherever it runs.
+ */
+const FRENCH_CHANSON = catalogueOf({
+  decades: [],
+  genres: [FRENCH_CHANSON_GENRE_ID]
+})
 const RAP_GENRE_ID: GenreId = 116
 
 const quizOn = ({
@@ -146,18 +156,18 @@ const CITIES_OF_LOCALE = {
 } as const satisfies Record<Locale, AtlasCityPlaces>
 
 /**
- * The music special's three blind tests. A French table opens on its chanson
- * chart; Deezer has no Portuguese one, so a Portuguese table hears its own
+ * The music special's three blind tests. A French table opens on French
+ * song; Deezer has no Portuguese one, so a Portuguese table hears its own
  * eighties and nineties, which its decades deal beside the world's.
  */
 const MUSIC_SPECIAL_OF_LOCALE = {
   en: [
-    catalogueOf({ genres: [FRENCH_CHANSON_GENRE_ID], hasCharts: true }),
+    FRENCH_CHANSON,
     catalogueOf({ decades: ['1980s'] }),
     catalogueOf({ hasFilmScores: true })
   ],
   fr: [
-    catalogueOf({ genres: [FRENCH_CHANSON_GENRE_ID], hasCharts: true }),
+    FRENCH_CHANSON,
     catalogueOf({ decades: ['1980s'] }),
     catalogueOf({ hasFilmScores: true })
   ],
@@ -224,19 +234,21 @@ const isForEveryTable = (category: QuestionCategory): boolean =>
   category !== 'kids'
 
 /**
- * The charts the grand mix plays beside its decades: the ones a table names
+ * The genres the grand mix plays beside its decades: the ones a table names
  * that the decades do not already deal. Pop and dance are what every decade's
  * chart is made of, and metal, reggae or jazz are one corner of the room.
  * Rock gave its entry to the flash: the seventies to the nineties deal it
  * already, and an eleventh blind test left the dealer no order spacing it
- * its share of the evening. Deezer's chanson chart is France's, which a
+ * its share of the evening. French song is France's, which a
  * Portuguese table leaves out.
  */
-const GRAND_MIX_CHARTS_OF_LOCALE = {
-  en: [RAP_GENRE_ID, FRENCH_CHANSON_GENRE_ID],
-  fr: [RAP_GENRE_ID, FRENCH_CHANSON_GENRE_ID],
-  pt: [RAP_GENRE_ID]
-} as const satisfies Record<Locale, readonly GenreId[]>
+const RAP_CHART = catalogueOf({ genres: [RAP_GENRE_ID], hasCharts: true })
+
+const GRAND_MIX_GENRES_OF_LOCALE = {
+  en: [RAP_CHART, FRENCH_CHANSON],
+  fr: [RAP_CHART, FRENCH_CHANSON],
+  pt: [RAP_CHART]
+} as const satisfies Record<Locale, readonly BlindtestSettings['source'][]>
 
 /**
  * A short word and a long one, rather than every length: the word sheets are
@@ -271,11 +283,8 @@ const grandMixVarietiesOf = (
       blindtestOn({ locale, source: catalogueOf({ decades: [decade] }) })
     ),
     blindtestOn({ locale, source: catalogueOf({ hasFilmScores: true }) }),
-    ...GRAND_MIX_CHARTS_OF_LOCALE[locale].map((genre) =>
-      blindtestOn({
-        locale,
-        source: catalogueOf({ genres: [genre], hasCharts: true })
-      })
+    ...GRAND_MIX_GENRES_OF_LOCALE[locale].map((source) =>
+      blindtestOn({ locale, source })
     ),
     flashOn(homeCountryFor(locale))
   ],

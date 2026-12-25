@@ -552,6 +552,27 @@ one part.
 
 ### Fixes
 
+- `[Shared]` `[Server]` **The quiz takes the right answers it refused.** A line
+  that says the answer twice is right, _Pise la tour de Pise_, as is one led
+  in by the question's own words, _La tour de Pise_ for _Pise_; _trois ou
+  quatre_ is still refused. A question asking a nationality or an origin takes
+  the country and its adjective in either gender and in three languages,
+  _Italie_, _italien_ and _italienne_: 283 rows. The rest of the bank was read
+  for the same fault, by family: a singular typed for a plural was refused on
+  156 French answers, 91 English and 74 Portuguese, and a plural typed for a
+  singular on 2,064, 1,305 and 878. Both are now taken, unless a decoy is the
+  other number of the word. A colour is taken in either gender, 34 rows, and
+  eleven more answers, jobs and people among them, were given their other
+  gender by hand.
+- `[Shared]` **A symbol in an artist's name is read as its letter.** _Pink_ is
+  right for P!nk, _Kesha_ for Ke$ha; `$5` stays money.
+- `[Shared]` **The ready-made evenings deal French song from the lists Deezer's
+  French editors keep**, one a decade, and no longer from a chart that depends
+  on the country asking. The entry reads _Chanson française_.
+- `[Server]` **The last word found counts, even with a tile laid after it.** On
+  _Mot le plus long_, the longest word a row has spelled is the one paid when
+  the clock runs out, erased or not. _Le compte est bon_ keeps the nearest
+  number made the same way, and _Mot mystère_ the last full word written.
 - `[Game]` **A map a phone cannot load no longer takes its screen down.** On
   25 December one phone of twelve met the error screen at every _Atlas_ round,
   reload after reload. The round now stays up over a bare sea, with _Recharger

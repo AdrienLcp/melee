@@ -340,11 +340,12 @@ export const stakeMessageSchema = z.object({
  * try the seat sent, and so is a full-length row of a mystery word: a blank
  * field is no answer. A longest word's row of tiles is built up too: the
  * word left on it is judged like a sent one, and paid only if it beats what
- * the seat already sent. A row that is not a word yet — every word is
- * spelled through some — holds no lean, and is refused nothing, since
- * nothing was sent. So is a make-the-number rack: the calculation of its
- * made tile nearest the target counts at the close like a sent one, and
- * replaces what the seat sent only when nearer. A five-clues line still in
+ * the seat already sent. The longest word the row has spelled is the one
+ * kept, whatever is laid after it or erased, and a row that is not a word is
+ * refused nothing, since nothing was sent. So is a make-the-number rack: the
+ * nearest number it has made counts at the close like a sent one, undone or
+ * not, and replaces what the seat sent only when nearer. A mystery-word row
+ * keeps the last full word written on it. A five-clues line still in
  * its field is one last guess on the clue whose window runs out.
  */
 export const leanAnswerSchema = z.discriminatedUnion('kind', [
@@ -362,7 +363,10 @@ export const leanAnswerSchema = z.discriminatedUnion('kind', [
 ])
 
 export const leanMessageSchema = z.object({
-  /** `null` takes the lean back: a pawn lifted off the map is no longer a guess. */
+  /**
+   * `null` takes the lean back: a pawn lifted off the map is no longer a guess.
+   * A word spelled or a number made is kept through it.
+   */
   answer: leanAnswerSchema.nullable(),
   roundId: roundIdSchema,
   type: z.literal('player.lean')

@@ -1,3 +1,5 @@
+// cspell:words eiffel puit
+
 import { describe, expect, it } from 'vite-plus/test'
 
 import {
@@ -147,6 +149,67 @@ describe('gradeQuizGuess', () => {
     expect(isRight('quatre', question)).toBe(true)
     expect(isRight('trois ou quatre', question)).toBe(false)
     expect(isRight('deux trois quatre cinq', question)).toBe(false)
+  })
+
+  it('[quiz] takes a line that says the answer twice, every word used up', () => {
+    const tower: QuestionAnswer = {
+      accepted: ['Pise', 'Tour penchée'],
+      answer: 'Tour de Pise',
+      decoys: ['Tour Eiffel', 'Big Ben', 'Colisée']
+    }
+
+    expect(isRight('pise la tour de pise', tower)).toBe(true)
+    expect(isRight('Pise, tour penchée', tower)).toBe(true)
+    expect(isRight('pise ou big ben', tower)).toBe(false)
+    expect(isRight('big ben pise', tower)).toBe(false)
+    expect(isRight('pise tour eiffel', tower)).toBe(false)
+  })
+
+  it('[quiz] takes an answer led in by the words of its question', () => {
+    const city: QuestionAnswer = {
+      accepted: [],
+      answer: 'Pise',
+      decoys: ['La Valette', 'Melbourne', 'Damas'],
+      prompts: ['Dans quelle ville se trouve la Tour de Pise ?']
+    }
+    const winner: QuestionAnswer = {
+      accepted: [],
+      answer: 'Federer',
+      decoys: ['Nadal'],
+      prompts: ['Qui a gagné en 2017, Nadal ou Federer ?']
+    }
+
+    expect(isRight('la tour de Pise', city)).toBe(true)
+    expect(isRight('à Pise', city)).toBe(true)
+    expect(isRight('la tour', city)).toBe(false)
+    expect(isRight('la statue de Pise', city)).toBe(false)
+    expect(isRight('Nadal Federer', winner)).toBe(false)
+    expect(
+      isRight('1914 1915', {
+        accepted: [],
+        answer: '1915',
+        decoys: ['1916'],
+        prompts: ['Quelle année suit 1914 ?']
+      })
+    ).toBe(false)
+  })
+
+  it('[quiz] takes the singular for the plural and back, unless the ending is the question', () => {
+    const plural = (answer: string, decoys: string[] = []): QuestionAnswer => ({
+      accepted: [],
+      answer,
+      decoys
+    })
+
+    expect(isRight('chien', plural('Des chiens'))).toBe(true)
+    expect(isRight('dogs', plural('Dog', ['Cat']))).toBe(true)
+    expect(isRight('gant blanc', plural('Gants blancs'))).toBe(true)
+    expect(isRight('fox', plural('Foxes'))).toBe(true)
+    expect(isRight('cherry', plural('Cherries'))).toBe(true)
+    expect(isRight('tufão', plural('Tufões'))).toBe(true)
+    expect(isRight('abdominal', plural('Abdominaux'))).toBe(true)
+    expect(isRight('mal', plural('Maïs'))).toBe(false)
+    expect(isRight('puit', plural('Puits', ['Puit', 'Puis']))).toBe(false)
   })
 
   it('[quiz] refuses the decoy written as a number beside an accepted spelling', () => {

@@ -2000,7 +2000,10 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "Britannique",
+        "Royaume-Uni"
+      ],
       "answer": "Anglaise",
       "category": "everyday",
       "choiceOnly": false,
@@ -5173,7 +5176,10 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "Amazonie",
+        "Amazonien"
+      ],
       "answer": "Amazonienne",
       "category": "history",
       "choiceOnly": false,
@@ -5819,7 +5825,9 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "Animalier"
+      ],
       "answer": "Animalière",
       "category": "arts",
       "choiceOnly": false,
@@ -14996,7 +15004,9 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "Ferrugineux"
+      ],
       "answer": "Ferrugineuse",
       "category": "everyday",
       "choiceOnly": false,
@@ -16212,7 +16222,9 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "Sucrée"
+      ],
       "answer": "Sucré",
       "category": "everyday",
       "choiceOnly": false,
@@ -19822,7 +19834,11 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "Anglaise",
+        "Anglais",
+        "Angleterre"
+      ],
       "answer": "Britannique",
       "category": "arts",
       "choiceOnly": false,
@@ -29626,7 +29642,9 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "Influenceuse"
+      ],
       "answer": "Influenceur",
       "category": "everyday",
       "choiceOnly": false,
@@ -34395,7 +34413,9 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "Alternative"
+      ],
       "answer": "Alternatif",
       "category": "science",
       "choiceOnly": false,
@@ -118907,7 +118927,9 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "positive"
+      ],
       "answer": "positif",
       "category": "science",
       "choiceOnly": false,
@@ -118926,7 +118948,9 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "négative"
+      ],
       "answer": "négatif",
       "category": "science",
       "choiceOnly": false,
@@ -136444,7 +136468,9 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "euclidien"
+      ],
       "answer": "euclidienne",
       "category": "science",
       "choiceOnly": false,

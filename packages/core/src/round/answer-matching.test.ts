@@ -1,3 +1,5 @@
+// cspell:words kesha
+
 import { describe, expect, it } from 'vite-plus/test'
 
 import {
@@ -40,7 +42,12 @@ const ACCEPTED: [expected: string, given: string, why: string][] = [
   ['O', 'o', 'an answer that is nothing but an article'],
   ['Xutos & Pontapés', 'xutos e pontapes', 'an ampersand said in Portuguese'],
   ['R.E.M.', 'rem', 'initials holding an E'],
-  ['É.-U. A.', 'eua', 'initials starting on an E']
+  ['É.-U. A.', 'eua', 'initials starting on an E'],
+  ['P!nk', 'pink', 'a symbol read as the letter it stands for'],
+  ['P!nk', 'pnk', 'the same symbol left out'],
+  ['Pink', 'p!nk', 'a symbol typed for a letter'],
+  ['Ke$ha', 'kesha', 'a dollar for an S'],
+  ['A$AP Rocky', 'asap rocky', 'a dollar in an acronym']
 ]
 
 /**
@@ -53,6 +60,12 @@ const CATALOGUE_NOISE: [expected: string, given: string, why: string][] = [
   ['Get Lucky (feat. Pharrell Williams)', 'get lucky', 'a featuring credit'],
   ['Wake Me Up - Radio Edit', 'wake me up', 'a dashed suffix']
 ]
+
+it('[matching] finds an artist written with a symbol inside a line', () => {
+  expect(
+    answerAppearsIn({ expected: 'P!nk', given: 'what about us pink' })
+  ).toBe(true)
+})
 
 const REFUSED: [expected: string, given: string, why: string][] = [
   ['Love', 'live', 'one correction on four characters'],
@@ -68,7 +81,8 @@ const REFUSED: [expected: string, given: string, why: string][] = [
   ],
   ['Sexy Boy', '', 'nothing at all'],
   ['Sexy Boy', '   ', 'whitespace pretending to be an answer'],
-  ['O', 'a', 'one article for another, alone']
+  ['O', 'a', 'one article for another, alone'],
+  ['$5', 's5', 'a dollar that is money']
 ]
 
 describe('normalizeAnswer', () => {

@@ -350,6 +350,13 @@ describe('a mystery-word round through the seam', () => {
       roundId,
       seat: zoe
     })
+    // A letter erased and a row that is no word leave the last word standing.
+    await leanAndWait({ answer: null, roundId, seat: zoe })
+    await leanAndWait({
+      answer: { guess: 'B'.padEnd(6, 'Q'), kind: 'word' },
+      roundId,
+      seat: zoe
+    })
     await sendTry({ guess: 'BELLES', roundId, seat: max })
     await leanAndWait({
       answer: { guess: 'BOUCLE', kind: 'word' },

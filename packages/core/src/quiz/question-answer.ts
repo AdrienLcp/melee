@@ -1,9 +1,13 @@
+// cspell:words Pise
 // cspell:words catorze cinq cinquante cinquenta dois douze duas huit nove oito onze quarante quarenta quatro seis sessenta sete soixante treize trente treze trinta vingt vinte
 import type { LocalizedText } from '@melee/protocol/locale'
 import type { SingleVerdict } from '@melee/protocol/scoring'
 
 import {
+  answerAppearsIn,
+  differsByPluralAlone,
   matchesAnswer,
+  remaindersAfterLeadIn,
   remaindersAfterWordsSaidIn
 } from '../round/answer-matching'
 
@@ -169,6 +173,11 @@ const lastWordFirst = (answer: string): string[] => {
  * compared, and a slipped finger is forgiven in proportion to the length of the
  * answer — but never far enough to reach a decoy, because the row's own three
  * are the bank saying what it considers a different answer.
+ *
+ * Two lines say no more than the answer and count as it: one that opens on
+ * words the question already says, _la tour de Pise_ for _Pise_, and one that
+ * is nothing but accepted spellings in a row, _Pise la tour de Pise_. Every
+ * word has to be used up, so a hedge is still refused.
  */
 export const gradeQuizGuess = ({
   guess: typed,
@@ -207,10 +216,61 @@ export const gradeQuizGuess = ({
     (remainder) => !decoys.some((decoy) => isAnswer(remainder, decoy))
   )
 
+  const candidates = [...expected, ...remainders]
+  const isSaidBy = (line: string): boolean =>
+    candidates.some(
+      (candidate) =>
+        isAnswer(candidate, line) ||
+        differsByPluralAlone({
+          distinctFrom: decoys,
+          expected: candidate,
+          given: line
+        })
+    )
+  const namesADecoy = (line: string): boolean =>
+    decoys.some((decoy) => isAnswer(decoy, line))
+  const isSaidAfterALeadIn = (line: string): boolean =>
+    remaindersAfterLeadIn({ given: line, said: question.prompts ?? [] }).some(
+      ({ dropped, remainder }) =>
+        isSaidBy(remainder) &&
+        !decoys.some((decoy) =>
+          answerAppearsIn({ expected: decoy, given: dropped })
+        )
+    )
+  const isRight = (line: string): boolean =>
+    isSaidBy(line) || isSaidAfterALeadIn(line)
+
   return {
-    isCorrect: [...expected, ...remainders].some((candidate) =>
-      isAnswer(candidate, guess)
-    ),
+    isCorrect:
+      isSaidBy(guess) ||
+      ((isSaidAfterALeadIn(guess) || isARowOf({ isRight, line: guess })) &&
+        !namesADecoy(guess)),
     kind: 'single'
   }
+}
+
+/** Whether a line splits into runs of whole words that are each right, with none left over. */
+const isARowOf = ({
+  isRight,
+  line
+}: {
+  isRight: (run: string) => boolean
+  line: string
+}): boolean => {
+  const words = line.trim().split(WORD_GAP)
+  const reached = new Set([0])
+
+  for (let from = 0; from < words.length; from++) {
+    if (!reached.has(from)) {
+      continue
+    }
+
+    for (let to = from + 1; to <= words.length; to++) {
+      if (!reached.has(to) && isRight(words.slice(from, to).join(' '))) {
+        reached.add(to)
+      }
+    }
+  }
+
+  return reached.has(words.length)
 }
