@@ -15,6 +15,8 @@ import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import {
   ChoiceAnswer,
+  candidatesIn,
+  longestChoiceLength,
   type PlayerAnswer,
   typedLeanOf
 } from '@/features/player/answer-forms'
@@ -27,7 +29,7 @@ import { CheckIcon } from '@/presentation/components/icons'
 import { Pawn } from '@/presentation/components/pawn'
 import { TextField } from '@/presentation/components/text-field'
 import { useLastShown } from '@/presentation/components/use-last-shown'
-import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { useI18n } from '@/presentation/i18n/i18n-provider'
 import type { Translate } from '@/presentation/i18n/translation'
 
 import './five-clues-seat.sass'
@@ -35,6 +37,9 @@ import './five-clues-seat.sass'
 type FiveCluesContent = Extract<RoundContent, { kind: 'fiveclues' }>
 
 const LAST_CLUE_INDEX = FIVE_CLUES_CLUE_COUNT - 1
+
+/** Past this many letters a name two abreast on a phone runs to five lines and more. */
+const LONG_NAME_LENGTH = 30
 
 type FiveCluesSeatLadderProps = {
   clock: ClockEstimate | null
@@ -158,8 +163,9 @@ export const FiveCluesSeat: React.FC<FiveCluesSeatProps> = ({
   round,
   youId
 }) => {
-  const translate = useTranslate()
+  const { locale, translate } = useI18n()
   const content = fiveCluesContent(round)
+  const nameLength = longestChoiceLength(candidatesIn({ locale, round }))
   const line = content === null ? null : standingLine({ content, translate })
   const shownLine = useLastShown(line)
 
@@ -180,7 +186,9 @@ export const FiveCluesSeat: React.FC<FiveCluesSeatProps> = ({
   return (
     <section
       className='player-round five-clues-seat'
+      data-long-names={nameLength > LONG_NAME_LENGTH || undefined}
       data-mode={round.answerMode}
+      style={{ '--choice-length': nameLength }}
     >
       <FiveCluesSeatLadder
         clock={clock}
@@ -238,7 +246,7 @@ const FiveCluesGuess: React.FC<{
   onAnswer: (answer: PlayerAnswer) => boolean
   onLean: ((answer: LeanAnswer | null) => boolean) | null
 }> = ({ closesInMs, content, onAnswer, onLean }) => {
-  const translate = useTranslate()
+  const { translate } = useI18n()
   const leaning = useLean({ closesInMs, onLean })
   const leaned = useRef<string | null>(null)
   const [guess, setGuess] = useState('')

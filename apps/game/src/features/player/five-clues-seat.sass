@@ -5,6 +5,16 @@
 @use '../../presentation/styles/text-box'
 @use '../../presentation/styles/typography'
 
+@mixin one-name-a-row
+  ul
+    gap: calc(var(--edge-small) + var(--space-2xs))
+    grid-auto-rows: minmax(var(--target), auto)
+    grid-template-columns: minmax(0, 1fr)
+    grid-template-rows: none
+
+  .answer-tile
+    min-block-size: var(--target)
+
 @layer components
   .player-round.five-clues-seat
     display: grid
@@ -62,8 +72,10 @@
     // The open rung grows into whatever height it is handed and leaves the
     // rest blank, so the four names take a share of it, never less than
     // their own height: on a short screen that share is all they need.
+    // `min-content`, because the ground's own floor is nothing: read off it,
+    // `auto` let two long film titles run under the screen.
     &[data-mode='choice']
-      grid-template-rows: minmax(0, 1fr) minmax(auto, 0.32fr)
+      grid-template-rows: minmax(0, 1fr) minmax(min-content, 0.32fr)
 
       > .ground > .answer-form.choices
         flex: 1 1 auto
@@ -87,9 +99,71 @@
       li
         min-block-size: 0
 
+      // The four share the size the longest name leaves them, and a word is
+      // cut only once it is too long for its line.
       .answer-tile
-        font-size: clamp(var(--text-xs), calc(var(--stage-unit) * 4.4), var(--text-l))
+        font-size: clamp(var(--text-xs), calc(var(--stage-unit) * 4.4 * min(1, 5 / sqrt(var(--choice-length)))), var(--text-l))
+        hyphenate-limit-chars: 12 4 4
         min-block-size: max(var(--target), 3.25rem)
+
+    // One name a row on a phone lying down, and on one held upright once they
+    // are long: two abreast, a film's title ran to six lines, half its words
+    // cut in two.
+    &[data-mode='choice'] .answer-form.choices
+      @media (height < 30rem)
+        @include one-name-a-row
+
+    &[data-long-names] .answer-form.choices
+      @media (width < 35rem)
+        @include one-name-a-row
+
+    // A ladder short of height gives way in the order every answering screen
+    // does: the pawn's lane, which is decoration and hands the clues its
+    // width, then the end of the clues already climbed past, never the open
+    // one.
+    &[data-mode='choice'] > .five-clues-ladder
+      @container (height < 18.5rem) or ((height < 26rem) and (width < 21rem))
+        &::before
+          inset-inline-start: calc(var(--rung-pad-start) + var(--worth-size) / 2)
+
+        > .rung
+          --rung-columns: var(--worth-size) minmax(0, 1fr)
+
+        .lane
+          display: none
+
+      @container (height < 18.5rem) or ((height < 20.5rem) and (width < 19rem))
+        > .rung[data-state='past'] .five-clues-clue[data-kind='text']
+          -webkit-box-orient: vertical
+          -webkit-line-clamp: 2
+          display: -webkit-box
+          overflow: hidden
+
+      // One line a climbed clue, whatever its kind, and a worth as low.
+      @container (height < 15.5rem)
+        > .rung
+          --worth-size: 1.75rem
+
+        > .rung[data-state='past']
+          min-block-size: 1.5rem
+          padding-block: 0rem
+
+          .worth
+            aspect-ratio: auto
+            block-size: 1.5rem
+
+          .five-clues-clue[data-kind='text']
+            -webkit-line-clamp: 1
+
+          .five-clues-clue:is([data-kind='cities'], [data-kind='comparison'])
+            display: block
+            overflow: hidden
+            text-overflow: ellipsis
+            white-space: nowrap
+
+            :is(li, p, .figure)
+              display: inline
+              margin-inline-end: 0.5em
 
     // Positioned so its fold clips the hidden label too: absolute, it
     // hung under the page once the field had folded away.

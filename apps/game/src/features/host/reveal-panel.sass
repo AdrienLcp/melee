@@ -277,6 +277,12 @@
       .round-podium .podium li:nth-child(n + 4)
         display: none
 
+    // A phone's stage is no `reveal` container: under 28rem the five rows ran
+    // over the presses.
+    @container (height < 28rem)
+      .round-podium .podium li:nth-child(n + 4)
+        display: none
+
     @container (height < 20rem)
       .round-podium .podium li:not(:first-child)
         display: none

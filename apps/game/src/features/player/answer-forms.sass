@@ -1,4 +1,6 @@
 @use '@adrienlcp/styles/accessibility'
+@use '../../presentation/styles/fold'
+@use '../../presentation/styles/piece'
 @use '../../presentation/styles/typography'
 @use '../../presentation/styles/text-box'
 
@@ -23,6 +25,43 @@
       display: flex
       flex-direction: column
       gap: var(--space-m)
+
+    // One line and no more: once it is sent the field folds away and the line
+    // takes its place, inked and ringed as the pick is on its tile.
+    &.one-try
+      gap: 0rem
+
+      > .fold
+        @include fold.opens-in-column(0rem, $trades-places: true)
+
+        flex: none
+
+      .trying,
+      .sent
+        display: flex
+        flex-direction: column
+        gap: var(--space-m)
+
+      // The margin holds the ring and the hard edge inside the fold's clip.
+      .sent-line
+        @include piece.piece
+        @include typography.answer
+
+        background: var(--tile-2)
+        box-shadow: 0 0 0 3px var(--board-ink), 0 3px 0 3px var(--chipboard)
+        color: var(--tile-ink)
+        font-size: clamp(var(--text-s), calc(min(80cqi, 100cqh) / sqrt(var(--sent-length))), var(--text-xl))
+        margin: calc(var(--space-2xs) + 0.1875rem) 0.1875rem 0.375rem
+        overflow-wrap: anywhere
+        padding: 0.7em 0.8em
+        text-align: center
+        text-wrap: balance
+
+      .others
+        @include typography.caption
+
+        color: var(--ink-muted)
+        text-align: center
 
     .text-field .react-aria-Input::placeholder
       color: transparent

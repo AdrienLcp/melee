@@ -847,8 +847,8 @@ const PORTUGUESE = defineDictionary({
     },
     blackWord: {
       ends: 'A tua ronda acaba aqui. Não vale nada.',
-      fell: '<name>{nickname}</name> caiu nela e perdeu a ronda',
-      nobodyFell: 'Ninguém caiu nela',
+      givenBy: 'Dada por',
+      nobodyGave: 'Ninguém a deu',
       stamp: 'Palavra negra'
     },
     deck: {
@@ -1839,7 +1839,7 @@ const PORTUGUESE = defineDictionary({
       solve: 'Resolver os quebra-cabeças',
       spoken: 'Equipa a equipa',
       staked: 'À escolha',
-      tap: 'Tocar nas luzes',
+      tap: 'Tocar nos quadrados',
       typed: 'Escrever',
       vote: 'Votar em alguém',
       word: 'Encontrar a palavra'
@@ -2682,24 +2682,27 @@ const PORTUGUESE = defineDictionary({
     title: 'Aviso legal e privacidade'
   },
   lights: {
-    board: 'As luzes',
+    board: 'A grelha',
     cell: {
-      dark: 'Apagada',
-      lit: 'Acesa',
-      trap: 'Armadilha'
+      dark: 'Vazia',
+      lit: 'Quadrado',
+      trap: 'Cruz'
     },
     hasTraps: 'Armadilhas',
     home: {
       description:
-        'Nove luzes no ecrã de cada um, só uma acesa de cada vez: toca-lhe e a seguinte acende-se noutro sítio. Vinte segundos para acertar em tantas quantas as tuas mãos conseguirem, e de vez em quando acende-se uma armadilha ao lado da certa — toca-lhe e a tua grelha apaga-se por um segundo. O ecrã grande mostra a corrida, uma barra por jogador, a subir a cada acerto.'
+        'Uma grelha de nove casas no ecrã de cada um, um só quadrado de cada vez: toca-lhe e o seguinte aparece noutro sítio. Vinte segundos para acertar em tantos quantos as tuas mãos conseguirem, e de vez em quando aparece uma cruz ao mesmo tempo: toca-lhe e a tua grelha bloqueia por um segundo. O ecrã grande mostra a corrida, uma barra por jogador, a subir a cada acerto.'
     },
-    instruction: 'Toca na luz acesa',
+    instruction: {
+      plain: 'Toca no quadrado.',
+      trapped: 'Toca no quadrado, evita a cruz.'
+    },
     name: 'Luzes',
     play: 'Jogar Luzes',
     race: 'A corrida',
     scoring:
-      'Cada luz acertada conta: quem acertar mais na ronda marca 100 pontos, metade disso marca 50.',
-    tagline: 'Acerta na luz. Depois na seguinte.',
+      'Cada quadrado acertado conta: quem acertar mais na ronda marca 100 pontos, metade disso marca 50.',
+    tagline: 'Toca no quadrado. Depois no seguinte.',
     trapped: 'Armadilha · 1 s',
     traps: defineTranslation('{count:plural}', {
       plural: {
@@ -3803,12 +3806,12 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'Nada para saber, nada para dizer. O ecrã fica parado, depois muda — e os três mais rápidos pontuam, o primeiro mais do que todos. Carrega antes de mudar e essa vês do banco. Ou nove luzes, só uma acesa de cada vez: vinte segundos para acertar em tantas quantas as tuas mãos conseguirem.',
+        'Nada para saber, nada para dizer. O ecrã fica parado, depois muda — e os três mais rápidos pontuam, o primeiro mais do que todos. Carrega antes de mudar e essa vês do banco. Ou uma grelha de nove casas, um só quadrado de cada vez: vinte segundos para acertar em tantos quantos as tuas mãos conseguirem.',
       rules: {
         first:
           'Cada ecrã mostra uma cor e fica parado. Nada para saber, nada para responder: é só esperar.',
         points:
-          'Os três mais rápidos pontuam: 100 pontos para o primeiro, depois 60 e 30. Luzes joga-se a partir da mesma caixa: nove luzes, uma acesa de cada vez, vinte segundos para acertar no maior número possível, e uma armadilha que congela a tua grelha durante um segundo. Quem acertar mais leva os 100 pontos.',
+          'Os três mais rápidos pontuam: 100 pontos para o primeiro, depois 60 e 30. Luzes joga-se a partir da mesma caixa: uma grelha de nove casas, um só quadrado de cada vez, vinte segundos para acertar no maior número possível, e uma cruz que bloqueia a tua grelha durante um segundo. Quem acertar mais leva os 100 pontos.',
         second: 'Depois o ecrã muda de cor. Carrega o mais depressa possível.',
         third:
           'Carrega antes de mudar e é uma falsa partida: ficas a ver o resto da ronda do banco.'
@@ -3968,6 +3971,8 @@ const PORTUGUESE = defineDictionary({
       duo: 'Duas opções',
       label: 'Quanta ajuda?',
       oneTry: 'Uma só tentativa: põe na linha tudo o que sabes.',
+      othersAnswering: 'Os outros ainda estão a responder.',
+      sent: 'Resposta enviada',
       square: 'Quatro opções',
       worth: '{points:number} pts'
     },

@@ -13,11 +13,7 @@ The screenshots are git-excluded in the main checkout:
 
 | #   | File            | Subject                                                        | Needs Adrien              |
 | --- | --------------- | -------------------------------------------------------------- | ------------------------- |
-| 3   | `03-screens.md` | Cash's field, Lumières' count, Cinq indices' tiles, two texts  | no                        |
 | 4   | `04-reveals.md` | Nuancier's rows on a phone, the console's ranking cut at three | to pick a Nuancier mockup |
-
-They may run side by side; 3 and 4 both add strings or styles near the
-reveal, so the second to land rebases.
 
 "Cause" below was read in the code on 25/12 at `df78629f` and nothing was
 reproduced in a browser; "lead" was not proven.

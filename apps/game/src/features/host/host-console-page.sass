@@ -592,6 +592,24 @@
             .five-clues-guess .button.large
               min-block-size: var(--control-height)
 
+        // Four names need every row under the menu, so the press giving the
+        // answer away stands on the menu's own line, wrapped in what the
+        // menu leaves of it.
+        &:has(> .stage.playing > .five-clues-seat[data-mode='choice'])
+          grid-template: 'ladder footer' var(--control-height) 'ladder ground' minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr)
+
+          > footer
+            align-items: center
+            padding-block: 0
+            padding-inline-end: calc(var(--menu-width, 7.25rem) + var(--space-xs))
+
+            .button
+              margin: 0
+              white-space: normal
+
+          > .stage.playing > .five-clues-seat > .ground
+            padding-block-start: 0
+
     // A keyboard up under the seat's own field, on a console standing
     // upright: the press that gives the answer away waits with the tab bar
     // (`host-panel.sass`), and both come back with the keyboard going down.
@@ -666,6 +684,9 @@
         grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr)
         justify-items: center
         row-gap: var(--space-m)
+
+        > .count-game
+          align-self: end
 
         .countdown
           --token-size: clamp(4rem, min(calc(var(--stage-unit) * 56), 100cqh - 2 * var(--count-game-room)), 30rem)

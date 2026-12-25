@@ -105,7 +105,7 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     lights: {
       description:
-        'A reflex game: nine lights on your screen, one lit at a time. Hit as many as you can in twenty seconds and mind the trap. No install, no account.',
+        'A reflex game: a nine-cell grid, one square at a time. Tap as many as you can in twenty seconds and mind the cross. No install, no account.',
       title: 'Lights — Mêlée'
     },
     longestword: {
@@ -257,7 +257,7 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     lights: {
       description:
-        'Un jeu de réflexes : neuf lumières sur votre écran, une seule allumée à la fois. Touchez-en le plus possible en vingt secondes, gare au piège. Sans compte.',
+        'Un jeu de réflexes : une grille de neuf cases, un seul carré à la fois. Touchez-en le plus possible en vingt secondes, gare à la croix. Sans compte.',
       title: 'Lumières — Mêlée'
     },
     longestword: {
@@ -409,7 +409,7 @@ export const PAGE_HEADS: Record<Locale, Record<IndexedPage, PageHead>> = {
     },
     lights: {
       description:
-        'Um jogo de reflexos: nove luzes no teu ecrã, só uma acesa de cada vez. Toca em quantas conseguires em vinte segundos e foge da armadilha. Sem conta.',
+        'Um jogo de reflexos: uma grelha de nove casas, um só quadrado de cada vez. Toca em quantos conseguires em vinte segundos e foge da cruz. Sem conta.',
       title: 'Luzes — Mêlée'
     },
     longestword: {

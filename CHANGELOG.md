@@ -243,6 +243,18 @@ one part.
 
 ### Improvements
 
+- `[Game]` **_Cash_ shows the answer sent.** Its one try gone, the field folds
+  away and the line sent takes its place, on a tile like a pick, over _Les
+  autres répondent encore._ It says neither right nor wrong before the reveal;
+  the field used to stay there, empty and dead.
+- `[Game]` **The report button says what it is**: _Question à revoir_ stands
+  beside its icon, which nobody at the table recognised.
+- `[Game]` `[Server]` **Lumières' texts speak of the square and the cross** its
+  grid draws, in the three languages: _Touche le carré, évite la croix._, the
+  cross left out of a round without traps.
+- `[Game]` **Case noire names who gave the black word once**: _Donné par_, then
+  the pawns, or _Personne ne l'a donné_, where a sentence was repeated for
+  every seat.
 - `[Game]` **The blind test says where its music comes from.** _Musique :
   Deezer_ stands on every reveal and under the choice of source, and the
   credits link to Deezer.
@@ -552,6 +564,17 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Cinq indices never cuts its four names.** With long film titles a
+  phone lost two answers off the bottom of the screen. The names now size on the
+  longest, stand one a row when they need to, and the clues already read give
+  way on a short screen.
+- `[Game]` **Lumières' count stands in the middle of the screen**, as every
+  game's does; it sat on the right.
+- `[Game]` **A full table's podium no longer runs under _Manche suivante_** on
+  a phone's console, which keeps the best three when five do not fit.
+- `[Game]` **The console's _Jogadores_ tab is whole on a 320px screen.**
+- `[Game]` **`/admin`'s five figures close their box on a phone**, the last one
+  across both columns.
 - `[Server]` **A guest who comes back is the same guest.** A phone that left
   its browser in the lobby lost its seat and came back as the next number:
   _Invité 3_, then _Invité 4_, then _Invité 5_. The table now remembers the

@@ -102,9 +102,9 @@
         column-gap: var(--space-l)
         flex-flow: row wrap
 
-    // The target a count sets and what to press come up with its first tick
-    // rather than cut in under it; the game it opens brings its own entrance.
-    > :is(.count-prompt, .round-instruction)
+    // The target a count sets comes up with its first tick rather than cut in
+    // under it; the game it opens brings its own entrance.
+    > .count-prompt
       animation: page-enter var(--transition-base, 0s) var(--ease-out)
 
     // The game standing on its count: three rows with the count in the
@@ -115,14 +115,8 @@
       grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr)
       justify-items: center
 
-  // What to press, said over the count into a game nobody has to be told the
-  // rules of aloud: the same line stands over the board once it opens.
-  .round-instruction
-    @include typography.title
-
-    max-inline-size: var(--measure-hint)
-    text-align: center
-    text-wrap: balance
+      > .count-game
+        align-self: end
 
   // What this player is about to play, on the game's own lid: the spine's
   // colour banded across the top, its name under it, and what a round of it

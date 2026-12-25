@@ -11,7 +11,6 @@ import {
 import { scaleForLength } from '@/helpers/length-scale'
 import { typedName } from '@/presentation/components/typed-name'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
-import { RichText } from '@/presentation/i18n/rich-text'
 
 import { BlackSquarePips, MOST_PIPS } from './black-square-pips'
 import { Pawn } from './pawn'
@@ -52,7 +51,7 @@ export const BlackSquareReveal: React.FC<BlackSquareRevealProps> = ({
     players.findIndex((player) => player.id === playerId)
   const nameOf = (playerId: PlayerId): string =>
     players.find((player) => player.id === playerId)?.nickname ?? '—'
-  const fell = revealed.blackWord.hitBy
+  const givers = revealed.blackWord.hitBy
   const cellTiers = revealed.answers.map(({ tier }) => tier)
 
   return (
@@ -120,23 +119,21 @@ export const BlackSquareReveal: React.FC<BlackSquareRevealProps> = ({
           </span>
           <span className='word'>{revealed.blackWord.labels[locale]}</span>
           <span className='why'>{revealed.blackWord.why[locale]}</span>
-          {fell.length === 0 ? (
-            <span className='fell'>
-              {translate('blacksquare.blackWord.nobodyFell')}
+          <div className='givers'>
+            <span className='given'>
+              {translate(
+                givers.length === 0
+                  ? 'blacksquare.blackWord.nobodyGave'
+                  : 'blacksquare.blackWord.givenBy'
+              )}
             </span>
-          ) : (
-            fell.map((playerId) => (
-              <span className='fell' key={playerId}>
+            {givers.map((playerId) => (
+              <span className='giver' key={playerId}>
                 <Pawn seat={seatOf(playerId)} />
-                <RichText
-                  parts={translate.rich('blacksquare.blackWord.fell', {
-                    name: typedName,
-                    nickname: nameOf(playerId)
-                  })}
-                />
+                {typedName(nameOf(playerId))}
               </span>
-            ))
-          )}
+            ))}
+          </div>
         </aside>
       </div>
     </div>

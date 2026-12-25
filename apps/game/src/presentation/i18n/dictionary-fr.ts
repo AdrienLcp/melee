@@ -750,8 +750,8 @@ export const FR_DICTIONARY = defineDictionary({
     },
     blackWord: {
       ends: 'Ta manche s’arrête là. Elle ne rapporte rien.',
-      fell: '<name>{nickname}</name> y a laissé sa manche',
-      nobodyFell: 'Personne n’est tombé dedans',
+      givenBy: 'Donné par',
+      nobodyGave: 'Personne ne l’a donné',
       stamp: 'Mot noir'
     },
     deck: {
@@ -1651,7 +1651,7 @@ export const FR_DICTIONARY = defineDictionary({
       solve: 'On résout les casse-tête',
       spoken: 'Équipe par équipe',
       staked: 'Au choix',
-      tap: 'Toucher les lumières',
+      tap: 'Toucher les carrés',
       typed: 'On tape',
       vote: 'On vote pour quelqu’un',
       word: 'On trouve le mot'
@@ -2402,24 +2402,27 @@ export const FR_DICTIONARY = defineDictionary({
     title: 'Mentions légales et confidentialité'
   },
   lights: {
-    board: 'Les lumières',
+    board: 'La grille',
     cell: {
-      dark: 'Éteinte',
-      lit: 'Allumée',
-      trap: 'Piège'
+      dark: 'Vide',
+      lit: 'Carré',
+      trap: 'Croix'
     },
     hasTraps: 'Pièges',
     home: {
       description:
-        'Neuf lumières sur l’écran de chacun, une seule allumée à la fois : touche-la et la suivante s’allume ailleurs. Vingt secondes pour en toucher autant que tes mains le peuvent, et de temps en temps un piège s’allume à côté de la bonne — touche-le et ta grille s’éteint une seconde. Le grand écran montre la course, une barre par joueur, qui monte à chaque touche.'
+        'Une grille de neuf cases sur l’écran de chacun, un seul carré à la fois : touche-le et le suivant apparaît ailleurs. Vingt secondes pour en toucher autant que tes mains le peuvent, et de temps en temps une croix apparaît en même temps : touche-la et ta grille se bloque une seconde. Le grand écran montre la course, une barre par joueur, qui monte à chaque touche.'
     },
-    instruction: 'Touche la lumière allumée',
+    instruction: {
+      plain: 'Touche le carré.',
+      trapped: 'Touche le carré, évite la croix.'
+    },
     name: 'Lumières',
     play: 'Jouer à Lumières',
     race: 'La course',
     scoring:
-      'Chaque lumière touchée compte : le plus de touches de la manche marque 100 points, moitié moins en marque 50.',
-    tagline: 'Touche la lumière. Puis la suivante.',
+      'Chaque carré touché compte : le plus de touches de la manche marque 100 points, moitié moins en marque 50.',
+    tagline: 'Touche le carré. Puis le suivant.',
     trapped: 'Piège · 1 s',
     traps: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} piège', other: '{?} pièges' } }
@@ -3420,12 +3423,12 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Rien à savoir, rien à dire. L’écran reste immobile, puis il change — et les trois plus rapides marquent, le premier le plus. Pars avant qu’il change et celle-là, tu la regardes depuis le banc. Ou bien neuf lumières, une seule allumée à la fois : vingt secondes pour en toucher autant que tes mains le peuvent.',
+        'Rien à savoir, rien à dire. L’écran reste immobile, puis il change — et les trois plus rapides marquent, le premier le plus. Pars avant qu’il change et celle-là, tu la regardes depuis le banc. Ou bien une grille de neuf cases, un seul carré à la fois : vingt secondes pour en toucher autant que tes mains le peuvent.',
       rules: {
         first:
           'Chaque écran affiche une couleur et ne bouge plus. Rien à savoir, rien à répondre\u00a0: il faut attendre.',
         points:
-          'Les trois plus rapides marquent\u00a0: 100 points pour le premier, puis 60 et 30. Lumières se joue depuis la même boîte\u00a0: neuf lumières, une seule allumée à la fois, vingt secondes pour en toucher le plus possible, et un piège qui gèle ta grille une seconde. Le plus de touches prend les 100 points.',
+          'Les trois plus rapides marquent\u00a0: 100 points pour le premier, puis 60 et 30. Lumières se joue depuis la même boîte\u00a0: une grille de neuf cases, un seul carré à la fois, vingt secondes pour en toucher le plus possible, et une croix qui bloque ta grille une seconde. Le plus de touches prend les 100 points.',
         second: 'Puis l’écran change de couleur. Appuie le plus vite possible.',
         third:
           'Appuie avant qu’il change et c’est un faux départ\u00a0: tu regardes la fin de la manche depuis le banc.'
@@ -3530,6 +3533,8 @@ export const FR_DICTIONARY = defineDictionary({
       duo: 'Deux propositions',
       label: 'Combien d’aide ?',
       oneTry: 'Un seul essai : mets tout ce que tu sais dans la ligne.',
+      othersAnswering: 'Les autres répondent encore.',
+      sent: 'Réponse envoyée',
       square: 'Quatre propositions',
       worth: '{points:number} pts'
     },

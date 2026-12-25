@@ -267,7 +267,13 @@ export const LightsBoard: React.FC<LightsBoardProps> = ({
         )}
       </header>
       <div className='lights-tray-wrap'>
-        <p className='lights-instruction'>{translate('lights.instruction')}</p>
+        <p className='lights-instruction'>
+          {translate(
+            content?.hasTraps === true
+              ? 'lights.instruction.trapped'
+              : 'lights.instruction.plain'
+          )}
+        </p>
         <div
           className='lights-tray'
           data-frozen={freeze?.kind}

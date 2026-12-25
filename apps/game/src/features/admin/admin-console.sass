@@ -452,6 +452,10 @@ $roomy-panel: 52rem
       > div:nth-child(n + 3)
         border-block-start: 1px solid var(--rule)
 
+      // Alone on its row, it closes the sheet under both columns.
+      > div:last-child:nth-child(odd)
+        grid-column: 1 / -1
+
     dt
       color: var(--board-muted)
       font-size: var(--text-xs)

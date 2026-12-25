@@ -39,6 +39,8 @@ Screenshot `3.jpg`: three rows, and half the panel empty under them.
 - **Cause**: `reveal-panel.sass`, 276: under a 50rem stage the fourth row on is
   hidden whatever is free, and `PODIUM_MOST_ROWS`
   (`helpers/round-scorers.ts`) stops at five on any screen.
+  A second rule beside it, under 28rem of panel, does the same on a phone's
+  console, where five rows ran under the presses: both go together.
 - **Proposed**: as many whole rows as the space left under the answer holds, up
   to every seat the round opened on. The answer chips (`.tally`) keep the
   priority the comment above that rule gives them, and _7 sur 7 ont trouvé_

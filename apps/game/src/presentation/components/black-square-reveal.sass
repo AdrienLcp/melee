@@ -122,13 +122,26 @@
         font-size: clamp(var(--text-l), 6cqmin, 5rem)
         overflow-wrap: anywhere
 
-      .fell
+      .givers
         @include typography.title
 
         align-items: center
         display: flex
+        flex-wrap: wrap
         font-size: clamp(var(--text-s), 2.4cqmin, var(--text-xl))
-        gap: var(--space-xs)
+        gap: var(--space-2xs) var(--space-m)
+
+      .given
+        @include typography.caption
+
+        color: var(--black-word-muted)
+        font-size: inherit
+
+      .giver
+        align-items: center
+        display: flex
+        gap: var(--space-2xs)
+        min-width: 0
 
         .pawn
           block-size: 1.5em
@@ -139,7 +152,7 @@
     .black-square-reveal > .board
       grid-template: minmax(0, 1fr) / minmax(0, 2.2fr) minmax(14rem, 1fr)
 
-  // A narrow box keeps the word, its why and who fell on one short strip.
+  // A narrow box keeps the word, its why and who gave it on one short strip.
   @container black-square-reveal (aspect-ratio < 3 / 2) or (width < 40rem)
     .black-square-reveal .black-word-piece
       align-items: baseline

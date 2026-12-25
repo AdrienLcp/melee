@@ -748,8 +748,8 @@ export const EN_DICTIONARY = defineDictionary({
     },
     blackWord: {
       ends: 'Your round stops here. It is worth nothing.',
-      fell: '<name>{nickname}</name> lost the round on it',
-      nobodyFell: 'Nobody fell for it',
+      givenBy: 'Given by',
+      nobodyGave: 'Nobody gave it',
       stamp: 'Black word'
     },
     deck: {
@@ -1699,7 +1699,7 @@ export const EN_DICTIONARY = defineDictionary({
       solve: 'Solve the puzzles',
       spoken: 'Team by team',
       staked: 'Your call',
-      tap: 'Hit the lights',
+      tap: 'Tap the squares',
       typed: 'Type it',
       vote: 'Vote for someone',
       word: 'Find the word'
@@ -2481,24 +2481,27 @@ export const EN_DICTIONARY = defineDictionary({
     title: 'Legal notice and privacy'
   },
   lights: {
-    board: 'The lights',
+    board: 'The grid',
     cell: {
-      dark: 'Dark',
-      lit: 'Lit',
-      trap: 'Trap'
+      dark: 'Empty',
+      lit: 'Square',
+      trap: 'Cross'
     },
     hasTraps: 'Traps',
     home: {
       description:
-        'Nine lights on everyone’s screen, one lit at a time: hit it and the next one lights somewhere else. Twenty seconds to hit as many as your hands can, and now and then a trap lights beside the right one — hit it and your grid goes dark for a second. The big screen shows the race, one bar a player, climbing with every hit.'
+        'A nine-cell grid on everyone’s screen, one square at a time: tap it and the next one comes up somewhere else. Twenty seconds to tap as many as your hands can, and now and then a cross comes up with it: tap that and your grid locks for a second. The big screen shows the race, one bar a player, climbing with every hit.'
     },
-    instruction: 'Tap the light that is on',
+    instruction: {
+      plain: 'Tap the square.',
+      trapped: 'Tap the square, avoid the cross.'
+    },
     name: 'Lights',
     play: 'Play Lights',
     race: 'The race',
     scoring:
-      'Every light you hit counts: the most hits of the round score 100 points, half as many score 50.',
-    tagline: 'Hit the light. Then the next one.',
+      'Every square you hit counts: the most hits of the round score 100 points, half as many score 50.',
+    tagline: 'Tap the square. Then the next one.',
     trapped: 'Trap · 1 s',
     traps: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} trap', other: '{?} traps' } }
@@ -3549,13 +3552,13 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Nothing to know and nothing to say. The screen holds still, then it changes — and the three quickest score, the first the most. Go before it changes and you watch that one from the bench. Or nine lights, one lit at a time: twenty seconds to hit as many as your hands can.',
+        'Nothing to know and nothing to say. The screen holds still, then it changes — and the three quickest score, the first the most. Go before it changes and you watch that one from the bench. Or a nine-cell grid, one square at a time: twenty seconds to hit as many as your hands can.',
       /** A round of it in three steps and what it pays, on the game’s own page. */
       rules: {
         first:
           'Every screen shows one colour and holds still. Nothing to know and nothing to answer: you wait.',
         points:
-          'The three quickest score: 100 points for the fastest, then 60 and 30. Lights is played from the same box: nine lights, one lit at a time, twenty seconds to hit as many as you can, and a trap that freezes your grid for a second. The most hits takes the full 100.',
+          'The three quickest score: 100 points for the fastest, then 60 and 30. Lights is played from the same box: a nine-cell grid, one square at a time, twenty seconds to hit as many as you can, and a cross that locks your grid for a second. The most hits takes the full 100.',
         second: 'Then the screen changes colour. Press as fast as you can.',
         third:
           'Press before it changes and it is a false start: you watch the rest of the round from the bench.'
@@ -3694,6 +3697,9 @@ export const EN_DICTIONARY = defineDictionary({
       duo: 'Two choices',
       label: 'How much help?',
       oneTry: 'One go: put everything you know in the line.',
+      othersAnswering: 'The others are still answering.',
+      /** Stands for the line itself on a screen that reloaded and no longer holds it. */
+      sent: 'Answer sent',
       square: 'Four choices',
       worth: '{points:number} pts'
     },

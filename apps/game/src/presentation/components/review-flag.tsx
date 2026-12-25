@@ -49,7 +49,6 @@ export const ReviewFlag: React.FC<ReviewFlagProps> = ({
     >
       <div>
         <ToggleButton
-          aria-label={translate('round.reviewFlag.label')}
           isDisabled={isDisabled}
           isSelected={round?.isFlaggedForReview ?? false}
           onChange={(isFlagged) => {
@@ -60,6 +59,7 @@ export const ReviewFlag: React.FC<ReviewFlagProps> = ({
           size='small'
         >
           <ReviewIcon />
+          {translate('round.reviewFlag.label')}
         </ToggleButton>
       </div>
     </div>

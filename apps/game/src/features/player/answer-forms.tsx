@@ -218,7 +218,7 @@ type TypedAnswerProps = AnswerFormProps & {
   asksForAFilm: boolean
   /** What is left of the round's clock on the last snapshot, `null` while nothing counts down. */
   closesInMs: number | null
-  /** Whether one line is all the seat gets — a cash stake — so the field closes once it is sent. */
+  /** Whether one line is all the seat gets — a cash stake — so the field folds away for the line once it is sent. */
   isOneTry?: boolean
   /** Holds the line still in the field, graded as one last guess if the clock runs out first. */
   onLean: ((answer: LeanAnswer | null) => boolean) | null
@@ -248,6 +248,7 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
   const translate = useTranslate()
   const leaning = useLean({ closesInMs, onLean })
   const [guess, setGuess] = useState('')
+  const [sentLine, setSentLine] = useState<string | null>(null)
   const field = useRef<HTMLElement>(null)
 
   if (round === null) {
@@ -255,14 +256,32 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
   }
 
   const judgedInHalves = verdictKindFor(round.content.kind) === 'halves'
-  const isDone = verdict !== null && (isOneTry || isFullyBanked(verdict))
+  // The local line closes the one try at once; the server's verdict is what
+  // keeps it closed after a reload, which no longer holds the line.
+  const isSent = isOneTry && (sentLine !== null || verdict !== null)
+  const isDone = isSent || (verdict !== null && isFullyBanked(verdict))
   const isEmpty = guess.trim() === ''
 
-  return (
-    <section className='answer-form typed'>
+  const form = (
+    <>
       <Form
         onSubmit={(event) => {
           event.preventDefault()
+
+          if (isOneTry) {
+            if (
+              !(isEmpty || isDone) &&
+              onAnswer({ guess: guess.trim(), kind: 'typed' })
+            ) {
+              leaning.cancel()
+              // Lets the keyboard go: nothing is left to type this round.
+              field.current?.blur()
+              setSentLine(guess.trim())
+            }
+
+            return
+          }
+
           field.current?.focus()
 
           // Cleared on send rather than on the snapshot coming back: the round
@@ -275,7 +294,9 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
         }}
       >
         {/* Above the field, because it is the context for the next guess. */}
-        <GuessFeedback asksForAFilm={asksForAFilm} verdict={verdict} />
+        {!isOneTry && (
+          <GuessFeedback asksForAFilm={asksForAFilm} verdict={verdict} />
+        )}
         <TextField
           autoComplete='off'
           // The form only ever mounts on `playing`, so this opens the keyboard
@@ -310,11 +331,40 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
         doneKey={
           judgedInHalves ? 'blindtest.answer.bothFound' : 'round.answer.correct'
         }
-        // A one-try line sent short of the whole answer closes the field and
-        // has nothing to celebrate: its miss or its half says so above it.
-        hasAnswered={verdict !== null && isFullyBanked(verdict)}
+        hasAnswered={!isOneTry && isDone}
         round={round}
       />
+    </>
+  )
+
+  if (!isOneTry) {
+    return <section className='answer-form typed'>{form}</section>
+  }
+
+  return (
+    <section className='answer-form typed one-try'>
+      <div className='fold' data-open={!isSent || undefined} inert={isSent}>
+        <div className='trying'>{form}</div>
+      </div>
+      {/* Neither right nor wrong: the tiles beside a cash line say nothing
+          before the reveal either. */}
+      <div className='fold' data-open={isSent || undefined} role='status'>
+        <div className='sent'>
+          {isSent && (
+            <>
+              <p
+                className='sent-line'
+                style={{ '--sent-length': sentLine?.length ?? 1 }}
+              >
+                {sentLine ?? translate('round.stake.sent')}
+              </p>
+              <p className='others'>
+                {translate('round.stake.othersAnswering')}
+              </p>
+            </>
+          )}
+        </div>
+      </div>
     </section>
   )
 }

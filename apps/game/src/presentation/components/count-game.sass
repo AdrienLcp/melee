@@ -2,9 +2,9 @@
 
 @layer components
   // Laid in the row above the count by the screen that draws both, so the
-  // count stays where a lone one is centred.
+  // count stays where a lone one is centred. That screen's grid also sets it
+  // at the row's foot: said here, a column put it against its right edge.
   .count-game
-    align-self: end
     display: grid
     gap: var(--space-xs)
     justify-items: center

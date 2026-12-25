@@ -4619,6 +4619,61 @@ const FIVE_CLUES_LADDER = [
   }
 ]
 
+// cspell:words Hagrid Nárnia
+/** The film bank's longest four names, in all three languages, under the clues dealt with them. */
+const LONGEST_FILM_SET = {
+  choices: [
+    {
+      en: "Harry Potter and the Philosopher's Stone",
+      fr: 'Harry Potter à l’école des sorciers',
+      pt: 'Harry Potter e a Pedra Filosofal'
+    },
+    {
+      en: 'The NeverEnding Story',
+      fr: 'L’Histoire sans fin',
+      pt: 'A História Interminável'
+    },
+    {
+      en: 'The Lord of the Rings: The Fellowship of the Ring',
+      fr: 'Le Seigneur des anneaux : La Communauté de l’anneau',
+      pt: 'O Senhor dos Anéis: A Irmandade do Anel'
+    },
+    {
+      en: 'The Chronicles of Narnia: The Lion, the Witch and the Wardrobe',
+      fr: 'Le Monde de Narnia : Le Lion, la Sorcière blanche et l’Armoire magique',
+      pt: 'As Crónicas de Nárnia: O Leão, a Feiticeira e o Guarda-Roupa'
+    }
+  ],
+  clues: [
+    {
+      en: 'Chris Columbus directs; the novelist insisted on an all-British cast.',
+      fr: 'Chris Columbus le réalise ; la romancière a exigé une distribution entièrement britannique.',
+      pt: 'Chris Columbus realiza; a autora exigiu um elenco todo britânico.'
+    },
+    {
+      en: 'Richard Harris plays the headmaster, a role he held for two films before dying.',
+      fr: 'Richard Harris y joue Dumbledore, un rôle qu’il tient deux films avant sa mort.',
+      pt: 'Richard Harris faz de diretor da escola, papel que teve em dois filmes antes de morrer.'
+    },
+    {
+      en: 'Adapted from the first of J. K. Rowling’s seven novels.',
+      fr: 'Adapté du premier tome d’une saga de sept romans de J. K. Rowling.',
+      pt: 'Adaptado do primeiro dos sete romances de J. K. Rowling.'
+    },
+    {
+      en: 'An orphan learns at eleven that he is a wizard and leaves for Hogwarts.',
+      fr: 'Un orphelin apprend à onze ans qu’il est sorcier et part pour Poudlard.',
+      pt: 'Um órfão descobre aos onze anos que é feiticeiro e parte para Hogwarts.'
+    },
+    {
+      en: 'Platform 9 ¾, Hagrid and a lightning-bolt scar.',
+      fr: 'Le quai 9 ¾, Hagrid et une cicatrice en forme d’éclair.',
+      pt: 'A plataforma 9 ¾, o Hagrid e uma cicatriz em forma de raio.'
+    }
+  ].map((text) => ({ kind: 'text', text })),
+  subject: 'film'
+}
+
 const FIVE_CLUES_ANSWER = {
   name: inEveryLocale('République dominicaine', 'Dominican Republic'),
   subject: 'country'
@@ -4666,16 +4721,22 @@ const fiveCluesContent = ({
 })
 
 const fiveCluesScreen = ({
+  dealt,
   mode,
   yourStanding
 }: {
+  dealt?: object
   mode: 'choice' | 'typed'
   yourStanding?: object
 }) => {
   const content = fiveCluesContent({ mode, players: fullSeats })
 
   return answeringView({
-    content: { ...content, yourStanding: yourStanding ?? content.yourStanding },
+    content: {
+      ...content,
+      ...dealt,
+      yourStanding: yourStanding ?? content.yourStanding
+    },
     game: FIVE_CLUES_GAME,
     mode: { kind: mode }
   })
@@ -4777,6 +4838,8 @@ const lightsRoomView = (phase: 'playing' | 'revealed') => {
 const SEATED_FIVE_CLUES = { answer: null, kind: 'fiveclues' }
 
 type AnsweringScreen = {
+  /** The language the screen reads, French when left out. */
+  locale?: 'en' | 'fr' | 'pt'
   /** `<game> <mode>`, then the moment when the game draws more than one. */
   name: string
   /** What the seat's screen draws once the snapshot has landed. */
@@ -4787,6 +4850,17 @@ type AnsweringScreen = {
    */
   seated: { currentContent: object; ready: string } | null
   view: object
+}
+
+/** A cash line sent, on a screen reloaded since: the field gone, right or wrong unsaid. */
+const cashSentScreen = () => {
+  const view = quizScreen({ content: quizRound, mode: { kind: 'staked' } })
+
+  return {
+    ...view,
+    round: { ...view.round, stakes: [{ playerId: 'p1', stake: 'cash' }] },
+    yourVerdict: { isCorrect: false, kind: 'single' }
+  }
 }
 
 const ANSWERING_SCREENS: AnsweringScreen[] = [
@@ -4958,6 +5032,15 @@ const ANSWERING_SCREENS: AnsweringScreen[] = [
       }
     }
   }),
+  {
+    name: 'quiz staked cash, the line sent',
+    ready: '.staked-answer .sent-line',
+    seated: {
+      currentContent: SEATED_QUIZ,
+      ready: '.staked-answer .sent-line'
+    },
+    view: cashSentScreen()
+  },
   {
     name: 'reflex buzzer, the wait',
     ready: '.buzzer.armed',
@@ -5173,6 +5256,13 @@ const ANSWERING_SCREENS: AnsweringScreen[] = [
     seated: { currentContent: SEATED_FIVE_CLUES, ready: '.answer-tile' },
     view: fiveCluesScreen({ mode: 'choice' })
   },
+  ...(['fr', 'en', 'pt'] as const).map((locale) => ({
+    locale,
+    name: `five clues choice, the longest names in ${locale}`,
+    ready: '.five-clues-seat .answer-tile',
+    seated: { currentContent: SEATED_FIVE_CLUES, ready: '.answer-tile' },
+    view: fiveCluesScreen({ dealt: LONGEST_FILM_SET, mode: 'choice' })
+  })),
   {
     name: 'five clues typed, the last clue',
     ready: '.five-clues-guess',
@@ -5544,6 +5634,14 @@ const measureAnswering = ({
           return false
         }
 
+        // A clue already read gives way to the answers on a short phone.
+        if (
+          element.matches(".rung[data-state='past'] .five-clues-clue") &&
+          style.webkitLineClamp !== 'none'
+        ) {
+          return false
+        }
+
         const slack = Math.max(1, 0.05 * Number.parseFloat(style.fontSize))
         // Clipped across only, ink past the line box is drawn, never cut.
         const isCutDown = style.overflowY !== 'visible'
@@ -5595,10 +5693,10 @@ for (const screen of ANSWERING_SCREENS) {
                 view: screen.view
               })
       })
-      await page.addInitScript(() => {
-        localStorage.setItem('melee:locale', 'fr')
+      await page.addInitScript((locale) => {
+        localStorage.setItem('melee:locale', locale)
         localStorage.setItem('melee:volume', '0')
-      })
+      }, screen.locale ?? 'fr')
       await page.setViewportSize({ height: 844, width: 390 })
       await page.goto(path)
       await expect(
