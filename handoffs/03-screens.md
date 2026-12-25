@@ -3,8 +3,8 @@
 # 3 — Cash's field, Lumières' count, Cinq indices' tiles, two texts
 
 `impeccable` first; every new string through `humanizer`, in the three
-languages. **The three texts marked _to agree_ are shown to Adrien before any
-code**, in one message.
+languages. The three French texts marked _agreed_ were approved by Adrien on
+25/12: ship them as written, and write their English and Portuguese to match.
 
 ## _On tape_: the field stays after the one try
 
@@ -37,8 +37,8 @@ Screenshot `6.jpg`.
   the same thing, and the board repeats it once open. The grid then matches
   again. The rule stays fragile: check every game's count, the inner clock's
   prompt included, on a table of several games.
-- **_To agree_**: the board is now a grid whose lit cell is a coloured square and whose
-  trap is a cross: no lamp is drawn. Suggested: `lights.instruction` « Touche le carré,
+- **_Agreed_**: the board is now a grid whose lit cell is a coloured square and whose
+  trap is a cross: no lamp is drawn. The texts: `lights.instruction` « Touche le carré,
   évite la croix. », without its second half when `hasTraps` is off;
   `lights.tagline` « Touche le carré. Puis le suivant. ». Sweep `lights.home`,
   `lights.scoring` and `lights.cell` for the same word, in the three languages.
@@ -49,7 +49,7 @@ Screenshot `8.jpg`: five rows repeating the phrase.
 
 - `blacksquare.blackWord.fell`, drawn once per seat in
   `presentation/components/black-square-reveal.tsx`.
-- **_To agree_**: say it once, over the pawns and names: « Donné par », then
+- **_Agreed_**: say it once, over the pawns and names: « Donné par », then
   the seats. No gender to agree and no line repeated five times.
   `nobodyFell` becomes « Personne ne l'a donné ».
 
@@ -72,8 +72,7 @@ Screenshot `8.jpg`: five rows repeating the phrase.
 
 - `ReviewFlag`: _Question à revoir_, one tap to send the question to
   `/admin`'s _Contenus_. Only a screen reader is told so.
-- **_To agree_**: if its owner does not recognise it, no player will. Suggested:
-  print a word beside the icon, « Question à revoir ».
+- **_Agreed_**: if its owner does not recognise it, no player will. Print a word beside the icon, « Question à revoir ».
 
 ## /admin on a phone: the figures' box is open
 
