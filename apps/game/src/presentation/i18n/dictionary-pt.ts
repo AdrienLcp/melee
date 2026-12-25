@@ -2719,8 +2719,10 @@ const PORTUGUESE = defineDictionary({
       lateFrames: 'Imagens atrasadas',
       longestFrameMs: 'Imagem mais longa (ms)',
       lostPresses: 'Toques perdidos',
+      none: 'Sem',
       ring: 'Círculo',
       stamped: 'Novo',
+      still: 'Fixo',
       start: 'Começar',
       swept: 'Antigo'
     }

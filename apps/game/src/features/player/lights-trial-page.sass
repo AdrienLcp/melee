@@ -31,15 +31,24 @@
     th,
     td
       padding-block: var(--space-xs)
+      padding-inline-start: var(--space-2xs)
       text-align: end
 
     tbody th
       @include typography.caption-strong
 
+      padding-inline-start: 0
       text-align: start
 
     tbody td
       @include typography.numeric
+
+    &[data-ring='none'] .lights-cell .hit-mark
+      display: none
+
+    &[data-ring='still'] .lights-cell .hit-mark
+      animation: none
+      opacity: 1
 
     &[data-ring='swept'] .lights-cell .hit-mark
       animation-name: lights-nought-swept

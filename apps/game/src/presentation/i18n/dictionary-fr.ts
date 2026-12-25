@@ -2433,8 +2433,10 @@ export const FR_DICTIONARY = defineDictionary({
       lateFrames: 'Images en retard',
       longestFrameMs: 'Image la plus longue (ms)',
       lostPresses: 'Appuis perdus',
+      none: 'Sans',
       ring: 'Rond',
       stamped: 'Nouveau',
+      still: 'Fixe',
       start: 'Lancer',
       swept: 'Ancien'
     }

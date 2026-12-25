@@ -2512,8 +2512,10 @@ export const EN_DICTIONARY = defineDictionary({
       lateFrames: 'Late frames',
       longestFrameMs: 'Longest frame (ms)',
       lostPresses: 'Presses lost',
+      none: 'None',
       ring: 'Ring',
       stamped: 'New',
+      still: 'Still',
       start: 'Start',
       swept: 'Old'
     }

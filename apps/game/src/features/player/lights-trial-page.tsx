@@ -34,9 +34,15 @@ const LATE_FRAME_MS = 34
 
 const OWN_CLOCK: ClockEstimate = { offsetMs: 0, roundTripMs: 0 }
 
-const RINGS = ['stamped', 'swept'] as const
+const RINGS = ['stamped', 'swept', 'still', 'none'] as const
 
-/** The ring a hit leaves: the one players get, or the masked one it replaced. */
+/**
+ * The ring a hit leaves:
+ * - `stamped` — the one players get;
+ * - `swept` — the masked one it replaced;
+ * - `still` — drawn with no animation, until the next hit;
+ * - `none` — no ring at all.
+ */
 type Ring = (typeof RINGS)[number]
 
 type Tally = {
@@ -186,9 +192,9 @@ const TrialRound: React.FC<TrialRoundProps> = ({ onDone, round }) => {
 }
 
 /**
- * Lumières played alone, with no table, to compare on a real phone the ring
- * players get with the masked one it replaced, and read what each cost. It
- * holds nothing private and asks no key.
+ * Lumières played alone, with no table, to compare on a real phone the rings a
+ * hit may leave, and read what each cost: Safari on an iPhone shows a square
+ * again for an instant after it went. It holds nothing private and asks no key.
  */
 export const LightsTrialPage: React.FC = () => {
   const translate = useTranslate()
@@ -197,7 +203,9 @@ export const LightsTrialPage: React.FC = () => {
   const [tallies, setTallies] = useState<Partial<Record<Ring, Tally>>>({})
 
   const ringNames: Record<Ring, string> = {
+    none: translate('lights.trial.none'),
     stamped: translate('lights.trial.stamped'),
+    still: translate('lights.trial.still'),
     swept: translate('lights.trial.swept')
   }
 
@@ -212,7 +220,7 @@ export const LightsTrialPage: React.FC = () => {
           <SegmentedControl
             label={translate('lights.trial.ring')}
             onChange={(value) =>
-              setRing(value === 'swept' ? 'swept' : 'stamped')
+              setRing(RINGS.find((known) => known === value) ?? 'stamped')
             }
             options={RINGS.map((value) => ({ label: ringNames[value], value }))}
             value={ring}
