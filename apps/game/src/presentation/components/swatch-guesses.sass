@@ -53,84 +53,55 @@
     // (`useFittedGrid`), the name and the points under each. Capped so no
     // guess is drawn larger than the colour it is held against, and floored
     // where a box may scroll: a console's card dealt 24 of them at 26px.
-    &[data-layout='grid']
-      --cell-side: clamp(4.75rem, var(--fitted-side, 6rem), 9rem)
+    --cell-side: clamp(4.75rem, var(--fitted-side, 6rem), 9rem)
 
-      align-content: safe center
+    align-content: safe center
+    display: grid
+    gap: var(--space-xs)
+    grid-auto-rows: calc(var(--cell-side) * 1.7)
+    grid-template-columns: repeat(auto-fit, var(--cell-side))
+    justify-content: center
+    overflow-x: clip
+    overflow-y: auto
+
+    // Nobody scrolls the wall, so there the cells take what the box deals,
+    // in the columns it dealt them: a box a pixel short of eleven fitted
+    // ten and pushed a third row out of it.
+    &:is(.wall-page *)
+      --cell-side: min(var(--fitted-side, 6rem), 9rem)
+
+      grid-template-columns: repeat(var(--fitted-columns, 6), var(--cell-side))
+      overflow-y: clip
+
+    li
+      border-radius: var(--radius-s)
       display: grid
-      gap: var(--space-xs)
-      grid-auto-rows: calc(var(--cell-side) * 1.7)
-      grid-template-columns: repeat(auto-fit, var(--cell-side))
+      font-size: clamp(var(--text-xs), calc(var(--cell-side) * 0.14), var(--text-l))
+      // The figure's line is held even when a seat whose team walks prints
+      // none, so no chip in the grid sits lower than its neighbours.
+      grid-template-rows: minmax(0, 1fr) auto minmax(1lh, auto)
+      justify-items: center
+      row-gap: 0.15em
+
+      &.you
+        box-shadow: 0 0 0 var(--stroke-bold) var(--ink)
+
+    // The chip takes what the two lines under it leave, at a fan deck's
+    // proportions, whichever of the slot's sides runs out first.
+    // The chip's chipboard edge is a shadow drawn under its box, so the
+    // slot keeps it clear before the name's gap begins.
+    .slot
+      align-self: stretch
+      container-type: size
+      display: grid
+      inline-size: 100%
+      padding-block-end: calc(var(--edge, 0.1875rem) + var(--space-2xs))
+      place-items: end center
+
+    .swatch-chip
+      block-size: min(100cqh, 125cqi)
+
+    .seat
+      font-size: 1em
       justify-content: center
-      overflow-x: clip
-      overflow-y: auto
-
-      // Nobody scrolls the wall, so there the cells take what the box deals,
-      // in the columns it dealt them: a box a pixel short of eleven fitted
-      // ten and pushed a third row out of it.
-      &:is(.wall-page *)
-        --cell-side: min(var(--fitted-side, 6rem), 9rem)
-
-        grid-template-columns: repeat(var(--fitted-columns, 6), var(--cell-side))
-        overflow-y: clip
-
-      li
-        border-radius: var(--radius-s)
-        display: grid
-        font-size: clamp(var(--text-xs), calc(var(--cell-side) * 0.14), var(--text-l))
-        // The figure's line is held even when a seat whose team walks prints
-        // none, so no chip in the grid sits lower than its neighbours.
-        grid-template-rows: minmax(0, 1fr) auto minmax(1lh, auto)
-        justify-items: center
-        row-gap: 0.15em
-
-        &.you
-          box-shadow: 0 0 0 var(--stroke-bold) var(--ink)
-
-      // The chip takes what the two lines under it leave, at a fan deck's
-      // proportions, whichever of the slot's sides runs out first.
-      // The chip's chipboard edge is a shadow drawn under its box, so the
-      // slot keeps it clear before the name's gap begins.
-      .slot
-        align-self: stretch
-        container-type: size
-        display: grid
-        inline-size: 100%
-        padding-block-end: calc(var(--edge, 0.1875rem) + var(--space-2xs))
-        place-items: end center
-
-      .swatch-chip
-        block-size: min(100cqh, 125cqi)
-
-      .seat
-        font-size: 1em
-        justify-content: center
-        max-inline-size: 100%
-
-    // One seat a line down a page that scrolls, the reader's own in the
-    // keyline every list of seats draws round it.
-    &[data-layout='rows']
-      display: flex
-      flex-direction: column
-      gap: var(--space-2xs)
-
-      li
-        align-items: center
-        border-radius: var(--radius-s)
-        display: grid
-        font-size: var(--text-m)
-        gap: var(--space-s)
-        grid-template-columns: auto minmax(0, 1fr) auto
-        padding: var(--space-2xs) var(--space-xs)
-
-        &.you
-          box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink)
-
-      .slot
-        display: flex
-
-      .swatch-chip
-        inline-size: 2.75rem
-
-      .seat
-        font-size: 1em
+      max-inline-size: 100%

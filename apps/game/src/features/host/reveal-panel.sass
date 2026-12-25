@@ -87,7 +87,7 @@
       // Short, the outline goes first, then the question's sentence — the
       // unit is printed after the figure — and the card tightens round the
       // figure and the ruler, so the round's podium stays on the first screen.
-      @media (height < 45rem)
+      @media (height <= 45rem)
         :is(.country-silhouette, .estimate-photo)
           display: none
 
@@ -270,19 +270,8 @@
         -webkit-line-clamp: 1
         line-clamp: 1
 
-    // The fourth and fifth places give way before an answer chip does: past
-    // the best three, the room learns more from what the others said. A
-    // 1080p wall holds all five beside the chips, a 900p one three.
-    @container reveal (height < 50rem)
-      .round-podium .podium li:nth-child(n + 4)
-        display: none
-
-    // A phone's stage is no `reveal` container: under 28rem the five rows ran
-    // over the presses.
-    @container (height < 28rem)
-      .round-podium .podium li:nth-child(n + 4)
-        display: none
-
+    // How many rows stand is measured (`usePodiumRows`); under these the first
+    // alone is the choice, whatever would fit.
     @container (height < 20rem)
       .round-podium .podium li:not(:first-child)
         display: none
@@ -528,11 +517,17 @@
       grid-template-rows: auto auto auto minmax(0, 1fr)
       min-height: 0
 
+      // A row with nothing in it still costs its gap, which the podium above
+      // it needs. No weight of its own, so a game's rows below still win.
+      &:where(:not(:has(> :nth-child(4))))
+        align-content: start
+        grid-template-rows: auto auto auto
+
       .cover
         --cover-size: min(15.625rem, 34cqh, 22cqi)
 
       :is(.flag-picture, .country-silhouette, .figure-picture, .estimate-photo)
-        --prompt-picture-height: min(10rem, 20cqh)
+        --prompt-picture-height: min(10rem, 16cqh)
 
       .figure-picture
         --figure-width: min(100%, 28rem, 48cqh)
@@ -579,7 +574,7 @@
         grid-template: auto minmax(0, 1fr) / minmax(0, 1fr)
 
       &[data-game='matchsticks'] .matchsticks-prompt
-        --sticks-max-height: 44cqh
+        --sticks-max-height: 38cqh
 
       // The count gives up its last rows whole (`useWholeChips`) before the
       // round's podium under it leaves the panel: the line, the tally and the
@@ -677,6 +672,9 @@
       // what its rows need, its chips at a size of their own.
       &[data-game='atlas']
         grid-template-rows: minmax(0, 1fr) auto auto auto
+
+        &:where(:not(:has(> :nth-child(4))))
+          grid-template-rows: minmax(0, 1fr) auto auto
 
         // The map's own floor would push it over the list in a short row.
         .world-map

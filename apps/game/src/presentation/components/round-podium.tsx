@@ -1,22 +1,20 @@
 import type React from 'react'
+import { useRef } from 'react'
 
 import type { BoardPosition } from '@melee/protocol/board'
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
 import type { Award } from '@melee/protocol/scoring'
 
-import { byBetterAnswer } from '@melee/core/board/answer-order'
 import { reactionMsOf } from '@melee/core/reflex/reaction'
-import { roundPlacingOf } from '@melee/core/scoring/scoreboard'
 import { isFoundOrMissed } from '@melee/core/scoring/verdict'
 
 import {
   matchsticksContent,
   reflexContent,
-  revealedInOrder,
-  swatchContent
+  revealedInOrder
 } from '@/helpers/round-content'
-import { PODIUM_MOST_ROWS, roundScorers } from '@/helpers/round-scorers'
+import { roundPlaceOf, roundScorers } from '@/helpers/round-scorers'
 import { shownPoints } from '@/helpers/shown-points'
 import { typedName } from '@/presentation/components/typed-name'
 import { durationFigure } from '@/presentation/i18n/duration-figure'
@@ -27,8 +25,8 @@ import { usePlaysOnTrack } from './board-kind'
 import { MatchstickRow } from './matchstick-row'
 import { Pawn } from './pawn'
 import { StakeMark } from './stake-mark'
-import { SwatchChip } from './swatch-chip'
 import { useAnswerWords } from './use-distance-words'
+import { usePodiumRows } from './use-podium-rows'
 import { VisuallyHidden } from './visually-hidden'
 import { useWalkedLabel } from './walked-label'
 
@@ -43,7 +41,7 @@ export type RacePlay = {
 
 type RoundPodiumProps = {
   /**
-   * Lists every seat the round opened on rather than the best few — the ones
+   * Lists every seat the round opened on rather than those the height holds — the ones
    * it paid first, then the rest at nought, a wrong answer and a silence each
    * said as such: a seat's own screen, which scrolls, where everyone looks for
    * their own line. Each row runs on two lines there, the whole name over
@@ -62,22 +60,17 @@ type RoundPodiumProps = {
 }
 
 /**
- * What a seat said, drawn the way the round showed it: a rebuilt colour on a
- * chip, a moved stick on its slip — `6+4=10` in type is not what anybody
- * looked at for a minute — and the words everywhere else.
+ * What a seat said, drawn the way the round showed it: a moved stick on its
+ * slip — `6+4=10` in type is not what anybody looked at for a minute — and the
+ * words everywhere else.
  */
 export const useWordsOf = (
   round: RoundView
 ): ((playerId: string, said: string) => React.ReactNode) => {
   const matchsticks = matchsticksContent(round)
   const moves = matchsticks?.revealedMoves ?? []
-  const isShades = swatchContent(round) !== null
 
   return (playerId, said) => {
-    if (isShades) {
-      return <SwatchChip colour={said} />
-    }
-
     const sent = moves.find((move) => move.playerId === playerId)
 
     return sent === undefined ? (
@@ -97,8 +90,7 @@ export const useWordsOf = (
  * round with what it said and how long it took, over how many of those it
  * opened on scored. Every figure on it is the round's — the game so far is the
  * standings' — so a screen read across the room draws as many of the best as
- * its height holds, `PODIUM_MOST_ROWS` at most, and a seat's own screen every
- * seat.
+ * its height holds whole (`usePodiumRows`), and a seat's own screen every seat.
  */
 export const RoundPodium: React.FC<RoundPodiumProps> = ({
   isEverySeat = false,
@@ -111,13 +103,13 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
   const translate = useTranslate()
   const answerWords = useAnswerWords(round)
   const isOnTrack = usePlaysOnTrack()
+  const podium = useRef<HTMLOListElement>(null)
+
+  usePodiumRows({ isFitted: !isEverySeat, list: podium })
+
   const boardOf = (playerId: string): BoardPosition | null =>
     players.find((player) => player.id === playerId)?.board ?? null
   const scorers = roundScorers({ awards: round.awards, isOnTrack })
-  const placeOf = (award: Award): number | null =>
-    isOnTrack
-      ? scorers.filter((other) => byBetterAnswer(other, award) < 0).length + 1
-      : roundPlacingOf({ awards: round.awards, playerId: award.playerId })
   const answers = revealedInOrder(round)
   const reflex = reflexContent(round)
   // A reflex race's answer is a press, timed from the flip rather than from
@@ -147,7 +139,6 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
         .filter((id) => !scorers.some((award) => award.playerId === id))
         .toSorted((left, right) => unpaidRank(left) - unpaidRank(right))
     : []
-  const podium = isEverySeat ? scorers : scorers.slice(0, PODIUM_MOST_ROWS)
 
   const nameOf = (playerId: string): string =>
     players.find((player) => player.id === playerId)?.nickname ?? '—'
@@ -160,10 +151,6 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
 
     return stake !== undefined && <StakeMark stake={stake.stake} />
   }
-
-  const unsentScorers = scorers
-    .filter((award) => award.isUnsent)
-    .map((award) => award.playerId)
 
   // A table answering aloud holds no seat, and its scores are the teams'.
   if (players.length === 0) {
@@ -241,13 +228,19 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
       {scorers.length === 0 && (
         <p className='round-nobody'>{translate('round.nobody')}</p>
       )}
-      <ol className='podium'>
-        {podium.map((award) => (
+      <ol className='podium' ref={podium}>
+        {scorers.map((award) => (
           <li
             className={award.playerId === youId ? 'you' : undefined}
             key={award.playerId}
           >
-            <span className='place'>{placeOf(award)}</span>
+            <span className='place'>
+              {roundPlaceOf({
+                awards: round.awards,
+                isOnTrack,
+                playerId: award.playerId
+              })}
+            </span>
             <Pawn seat={seatOf(award.playerId)} />
             <span className='nickname'>{nameOf(award.playerId)}</span>
             {youCell(award.playerId)}
@@ -307,18 +300,37 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
             })}
           </span>
         )}
-        {unsentScorers.length > 0 && (
-          <span className='unsent'>
-            <RichText
-              parts={translate.rich('round.unsentSeats', {
-                name: typedName,
-                names: unsentScorers.map(nameOf).join(', ')
-              })}
-            />
-          </span>
-        )}
+        <UnsentSeats awards={scorers} players={players} />
       </p>
     </div>
+  )
+}
+
+/** Who the round paid for an answer never sent, named once under its rows. */
+export const UnsentSeats: React.FC<{
+  /** The awards that paid (`roundScorers`), never a round's nought. */
+  awards: readonly Award[]
+  players: readonly PublicPlayer[]
+}> = ({ awards, players }) => {
+  const translate = useTranslate()
+  const names = awards
+    .filter((award) => award.isUnsent)
+    .map(
+      (award) =>
+        players.find((player) => player.id === award.playerId)?.nickname ?? '—'
+    )
+
+  return (
+    names.length > 0 && (
+      <span className='unsent-seats'>
+        <RichText
+          parts={translate.rich('round.unsentSeats', {
+            name: typedName,
+            names: names.join(', ')
+          })}
+        />
+      </span>
+    )
   )
 }
 
@@ -326,7 +338,7 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
  * Nought, on a row the round paid nothing: _0 pt_, or on a track an empty
  * cell where its pawn walked none — every row keeps its figure's column.
  */
-const UnpaidFigure: React.FC<{
+export const UnpaidFigure: React.FC<{
   /** The seat's own pawn; `null` with no pawn of its own. */
   board: BoardPosition | null
 }> = ({ board }) => {

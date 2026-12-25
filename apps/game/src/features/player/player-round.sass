@@ -24,16 +24,9 @@
     // stay packed at the top whatever the standings' height.
     grid-template-rows: auto auto auto 1fr
 
-    &:has(> .round-lists > .table-colours)
-      grid-template-areas: 'outcome overall' 'hold overall' 'ready overall' 'podium overall' 'colours overall'
-      grid-template-rows: auto auto auto auto 1fr
-
-    .round-podium
+    :is(.round-podium, .swatch-sheet)
       align-self: start
       grid-area: podium
-
-    .table-colours
-      grid-area: colours
 
     .outcome
       grid-area: outcome
@@ -722,13 +715,22 @@
     // What surrounds the payout settles once the card has struck, rather
     // than cutting in beside a card still striking.
     > :is(.hold, .back-at-the-table, .overall),
-    > .round-lists > :is(.round-podium, .table-colours)
+    > .round-lists > :is(.round-podium, .swatch-sheet)
       animation: page-enter var(--transition-base, 0s) var(--ease-out) calc(var(--transition-slow, 0s) * 0.6) backwards
 
     // A board laid or taken up mid-game: the race's strip comes in over the
     // list, or goes, under a copy of what stood there.
     .overall
       @include reshape.cross-fades-on-reshape
+
+      display: flex
+      flex-direction: column
+      gap: var(--space-xs)
+      margin-block-start: var(--space-s)
+      min-width: 0
+      // The page scrolls under the corner Menu, fixed at the top: the own
+      // row held at that edge stops under the Menu, where it hid it.
+      --ranked-you-inset-start: calc(var(--layout-padding-block-start) + var(--control-height) + var(--space-s))
 
       // Its layers are its own: lifted in the page's, the copy drew over the
       // corner Menu.
@@ -739,16 +741,6 @@
       > .reshape-copy
         margin: 0
         z-index: 3
-
-    :is(.overall, .table-colours)
-      display: flex
-      flex-direction: column
-      gap: var(--space-xs)
-      margin-block-start: var(--space-s)
-      min-width: 0
-      // The page scrolls under the corner Menu, fixed at the top: the own
-      // row held at that edge stops under the Menu, where it hid it.
-      --ranked-you-inset-start: calc(var(--layout-padding-block-start) + var(--control-height) + var(--space-s))
 
       .scoreboard li
         padding-block: var(--space-xs)

@@ -243,6 +243,12 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Nuancier's results lay every guess against the colour.** On a
+  player's screen one sheet replaces the two lists: the colour to find runs
+  down its edge, and each player's own touches it, wide enough to compare.
+- `[Game]` **The round's ranking uses the room there is.** On the host's screen
+  and the wall it stopped at three rows over half an empty panel; it now shows
+  as many whole rows as fit, up to every player who scored.
 - `[Game]` **_Cash_ shows the answer sent.** Its one try gone, the field folds
   away and the line sent takes its place, on a tile like a pick, over _Les
   autres répondent encore._ It says neither right nor wrong before the reveal;

@@ -22,6 +22,7 @@
       flex-direction: column
       gap: var(--space-2xs)
       list-style: none
+      position: relative
 
       @media (height >= 45rem)
         gap: calc(0.1875rem * 2 + var(--space-2xs))
@@ -45,6 +46,12 @@
 
         @media (height >= 45rem)
           padding: 0.22em 0.6em
+
+        // On its way out it stands where it stood, out of the flow, so what
+        // is under it already glides into the room it leaves.
+        &[data-leaving]
+          inset: var(--leaving-from, 0) 0 auto
+          position: absolute
 
         &:first-child
           font-size: clamp(var(--text-m), calc(var(--stage-unit) * 4.2), 2.5rem)
@@ -149,9 +156,9 @@
         flex: none
         margin-inline-start: auto
 
-      // A picture is no line of words: a slip or a chip cut short shows a
+      // A picture is no line of words: a slip cut short shows a
       // sliver, never an ellipsis, so it keeps its width like a figure does.
-      .words:has(> .matchstick-row, > .swatch-chip)
+      .words:has(> .matchstick-row)
         display: flex
         flex: none
         justify-content: flex-end
@@ -161,7 +168,7 @@
       // sends them and the points under a whole name rather than cutting it.
       // The name pushes the rest to the end of its line, so whatever wraps —
       // the points alone, or the figure with them — lands at the end too.
-      li:has(> .words[data-figure], > .words > .matchstick-row, > .words > .swatch-chip)
+      li:has(> .words[data-figure], > .words > .matchstick-row)
         flex-wrap: wrap
         justify-content: flex-end
         row-gap: 0rem
@@ -178,11 +185,6 @@
         height: 1.85em
         padding: 0.12em 0.3em
         width: auto
-
-      // A rebuilt colour on a chip of its own, the way the colour was shown.
-      .words > .swatch-chip
-        block-size: 1.85em
-        flex: none
 
     // A seat's own screen scrolls: the name runs over as many lines as it
     // takes, broken between its words — a single word wider than the row

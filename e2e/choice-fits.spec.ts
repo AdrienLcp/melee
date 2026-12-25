@@ -3084,6 +3084,99 @@ const wallRevealOfAFullTable = () => {
   }
 }
 
+/** Seven seats who all found it, over a short question. */
+const revealEverySeatFound = () => {
+  const view = wallRevealOfAFullTable()
+  const players = fullTable.slice(0, 7)
+
+  return {
+    ...view,
+    players,
+    round: {
+      ...view.round,
+      awards: players.map(({ id }, order) => ({
+        isPerfect: true,
+        isUnsent: false,
+        playerId: id,
+        points: (100 - order) * BOARD_POINT,
+        scoredAfterMs: 7_000 + order * 400,
+        speedBonus: (10 - order) * BOARD_POINT,
+        verdict: { isCorrect: true, kind: 'single' }
+      })),
+      content: {
+        ...QUIZ_WITH_A_NOTE,
+        prompt: {
+          ...QUIZ_WITH_A_NOTE.prompt,
+          prompt: {
+            en: 'Who gave it?',
+            fr: 'Qui l’a offerte ?',
+            pt: 'Quem a deu?'
+          }
+        }
+      },
+      openedWithPlayerIds: players.map(({ id }) => id),
+      revealedAnswers: players.map(({ id }) => ({
+        atServerTime: SERVER_TIME - 1_000,
+        isCorrect: true,
+        playerId: id,
+        said: 'France'
+      }))
+    }
+  }
+}
+
+for (const role of ['host', 'wall'] as const) {
+  test(`[layout] ${role}, a reveal seven seats found: as many whole rows as the panel holds`, async ({
+    page
+  }) => {
+    await serveRoom({ page, view: revealEverySeatFound() })
+    await page.addInitScript(() => {
+      localStorage.setItem('melee:locale', 'fr')
+      localStorage.setItem('melee:volume', '0')
+    })
+    await page.setViewportSize({ height: 1080, width: 1920 })
+    await page.goto(`/${role}/${ROOM_CODE}`)
+    await expect(
+      page.locator('.round-podium .podium > li').first()
+    ).toBeVisible()
+
+    const shown: Record<string, number> = {}
+
+    for (const [width, height] of [
+      [1920, 1080],
+      [1280, 720],
+      [960, 540],
+      [1920, 1080]
+    ] as const) {
+      await resizeTo({ height, page, width })
+
+      const rows = await page.evaluate(() => {
+        const panel = document.querySelector('.reveal-panel')
+        const foot = panel?.getBoundingClientRect().bottom ?? 0
+        const visible = [
+          ...document.querySelectorAll('.round-podium .podium > li')
+        ].filter((row) => row.checkVisibility())
+
+        return {
+          count: visible.length,
+          cut: visible.filter(
+            (row) => row.getBoundingClientRect().bottom > foot + 0.5
+          ).length
+        }
+      })
+
+      expect(rows.cut, `${width}×${height}`).toBe(0)
+      shown[`${width}×${height}`] = rows.count
+    }
+
+    // Four at least where three stood over an empty half of the panel, and
+    // the rows a short screen gave up are back on the tall one.
+    expect(shown['1920×1080']).toBeGreaterThanOrEqual(6)
+    expect(shown['1280×720']).toBeGreaterThanOrEqual(4)
+    expect(shown['960×540']).toBeGreaterThanOrEqual(4)
+  })
+}
+
 test('[layout] wall, the reveal of a full table: nothing scrolls, from 720p to 4K', async ({
   page
 }) => {
@@ -3723,6 +3816,68 @@ for (const reveal of PLAYER_REVEALS) {
     })
   }
 }
+
+test('[layout] player, the shades reveal of a full table: every guess against the colour, no name cut', async ({
+  page
+}) => {
+  test.slow()
+
+  const {
+    wallCount: _,
+    wallNumber: __,
+    ...view
+  } = wallShadesRevealOfAFullTable()
+
+  await serveRoom({ page, view: { ...view, youId: 'p7', yourVerdict: null } })
+  await page.addInitScript(() => {
+    localStorage.setItem('melee:locale', 'fr')
+    localStorage.setItem('melee:volume', '0')
+  })
+  await page.setViewportSize({ height: 844, width: 390 })
+  await page.goto(`/play/${ROOM_CODE}`)
+  await expect(page.locator('.swatch-sheet li')).toHaveCount(fullTable.length)
+
+  const faults: string[] = []
+
+  for (const [width, height] of VIEWPORTS) {
+    await resizeTo({ height, page, width })
+
+    const measured = await page.evaluate(() => {
+      const root = document.scrollingElement ?? document.documentElement
+      const sheet = document.querySelector('.swatch-sheet .held-against')
+      const guesses = [
+        ...document.querySelectorAll<HTMLElement>('.swatch-sheet .guess')
+      ]
+
+      return {
+        cut: [
+          ...document.querySelectorAll<HTMLElement>(
+            '.swatch-sheet :is(li, .seat, .nickname, .paid)'
+          )
+        ]
+          .filter((piece) => piece.scrollWidth > piece.clientWidth + 1)
+          .map((piece) => piece.textContent),
+        isSheetWhole:
+          sheet !== null && sheet.scrollHeight <= sheet.clientHeight + 1,
+        narrowest: Math.min(...guesses.map((guess) => guess.offsetWidth)),
+        shortest: Math.min(...guesses.map((guess) => guess.offsetHeight)),
+        sideways: Math.max(0, root.scrollWidth - innerWidth)
+      }
+    })
+
+    if (
+      measured.cut.length > 0 ||
+      !measured.isSheetWhole ||
+      measured.narrowest < 40 ||
+      measured.shortest < 40 ||
+      measured.sideways > 0
+    ) {
+      faults.push(`${width}×${height} ${JSON.stringify(measured)}`)
+    }
+  }
+
+  expect(faults).toEqual([])
+})
 
 /** Lying down with the height for it, from a tablet on its side to an ultrawide. */
 const SPREAD_VIEWPORTS = [

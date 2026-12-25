@@ -2,7 +2,7 @@
 
 Asked by Adrien on 2026-11-17: Portuguese everywhere — the interface, every
 question bank, Atlas with Portugal's cities beside France's. Nine sessions, one
-handoff each (`handoffs/README.md`); this file holds what they share. Session 01
+handoff each; this file holds what they share. Session 01
 changed no user-visible string: it made the third locale a compiler-guided job.
 
 ## Decided

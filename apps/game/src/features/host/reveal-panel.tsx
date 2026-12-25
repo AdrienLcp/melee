@@ -730,13 +730,7 @@ const FittedGuesses: React.FC<
   })
 
   return (
-    <SwatchGuesses
-      layout='grid'
-      players={players}
-      ref={grid}
-      round={round}
-      youId={youId}
-    />
+    <SwatchGuesses players={players} ref={grid} round={round} youId={youId} />
   )
 }
 

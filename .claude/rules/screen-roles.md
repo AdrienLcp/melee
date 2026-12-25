@@ -98,11 +98,11 @@ height for one — and at the floor a row's padding gives way before the row
 leaves the box. Lying down, a wall splits the answer or the winner from the
 standings at any width, a phone lying down as the room's screen included, and
 under 36rem tall it drops its header at a reveal and on the final board. The
-round's podium starts from the best five where its stage holds them beside
-the answer chips (a 1080p wall), drops to three — the fourth and fifth go
-before any chip — then to the first alone ("+ N autres"), then to the count
-alone, and the tally is cut in whole chips
-(`useWholeChips`), never scrolled. The other screens may use the same order
+round's podium shows as many whole rows as its panel holds, up to every seat
+it paid (`usePodiumRows`): the best three come before the answer chips, a
+fourth row and the ones after it only take room no chip, answer or map wants,
+and it falls to the first alone ("+ N autres"), then to the count alone.
+The tally is cut in whole chips (`useWholeChips`), never scrolled. The other screens may use the same order
 to stay legible.
 
 The lobby gives way the same way: past eight seats on a short screen the

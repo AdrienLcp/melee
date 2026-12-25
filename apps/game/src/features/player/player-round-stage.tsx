@@ -163,7 +163,7 @@ import { Scoreboard } from '@/presentation/components/scoreboard'
 import { SeatPodium } from '@/presentation/components/seat-podium'
 import { SectionHeading } from '@/presentation/components/section-heading'
 import { SwatchChip } from '@/presentation/components/swatch-chip'
-import { SwatchGuesses } from '@/presentation/components/swatch-guesses'
+import { SwatchSheet } from '@/presentation/components/swatch-sheet'
 import { TeamMove } from '@/presentation/components/team-move'
 import { TeamRoster } from '@/presentation/components/team-roster'
 import { ThisRoundHeading } from '@/presentation/components/this-round-heading'
@@ -272,38 +272,6 @@ const OverallStandings: React.FC<{
   )
 }
 
-/**
- * Every seat's colour held against the one shown, after the press and before
- * the game so far: the first screen owes the round's own block, and the page
- * scrolls to the rest of the table.
- */
-const TableColours: React.FC<{
-  round: RoundView
-  view: PlayerRoomView
-}> = ({ round, view }) => {
-  const translate = useTranslate()
-  const titleId = useId()
-  const colours = swatchContent(round)?.revealedColours ?? []
-
-  if (colours.length === 0) {
-    return null
-  }
-
-  return (
-    <section aria-labelledby={titleId} className='table-colours'>
-      <SectionHeading id={titleId}>
-        {translate('swatch.reveal.table')}
-      </SectionHeading>
-      <SwatchGuesses
-        layout='rows'
-        players={view.players}
-        round={round}
-        youId={view.youId}
-      />
-    </section>
-  )
-}
-
 type HostAwayFoldProps = Pick<PlayerRoomView, 'isHostConnected'>
 
 /**
@@ -392,15 +360,22 @@ const RevealedRound: React.FC<RevealedRoundProps> = ({
         until the page scrolls to where it rests; on a wide screen the list
         scrolls instead. */}
       <div className='round-lists'>
-        <RoundPodium
-          isEverySeat
-          players={view.players}
-          plays={racePlays}
-          round={round}
-          wordsOf={wordsOf}
-          youId={view.youId}
-        />
-        <TableColours round={round} view={view} />
+        {(swatchContent(round)?.revealedColours ?? []).length > 0 ? (
+          <SwatchSheet
+            players={view.players}
+            round={round}
+            youId={view.youId}
+          />
+        ) : (
+          <RoundPodium
+            isEverySeat
+            players={view.players}
+            plays={racePlays}
+            round={round}
+            wordsOf={wordsOf}
+            youId={view.youId}
+          />
+        )}
       </div>
       <OverallStandings view={view} />
       <BackAtTheTable

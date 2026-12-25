@@ -1735,10 +1735,13 @@ The reflex finishing order and the slate's marking use one chip per player or
 answer: pawn, name, words, points. Right is filled (`--good` / `--good-soft`);
 wrong or silent is an empty dashed outline; the player's own is in a keyline.
 **The reveal** shows the round's podium instead (`RoundPodium`, shared by the
-console, the wall and the player's screen): the top three by points, each with
-its place in the round (ties share one), what it said and its `+N` with the
-speed half, then _Found: N of M_, falling back on the stage's height to the
-first alone (_+ N others_) and then the count alone; the seat a screen holds
+console, the wall and the player's screen): the seats the round paid, by
+points, each with its place in the round (ties share one), what it said and its
+`+N` with the speed half, then _Found: N of M_. It shows as many whole rows as
+the panel holds, measured (`usePodiumRows`): three before the answer chips,
+more only in room nothing else wants, down to the first alone and then the
+count alone. A row a resize brings or takes fades, and what is under it
+glides; the seat a screen holds
 takes the _yours_ keyline. A seat's own screen lists every seat the round
 opened on instead (`isEverySeat`) and never folds by height: the page scrolls
 — its own column on a wide screen — and a race's time, count or lights stand on
@@ -2050,9 +2053,17 @@ round card at phone width). The colour's own chip shrank from 48 stage units
 to `clamp(9.5rem, min(28 × --stage-unit, 30cqh), 20rem)`, and stays the
 largest chip. A standing wall splits its height evenly between the colours
 and the standings, a narrow one hands them as much as the standings, up to
-52dvh. A player's screen lists the same chips one seat a row after the Ready
-press, its own row in the _yours_ keyline, and its own reveal chip is held to
-18dvh so Ready stays in the first screen at 360×640.
+52dvh. A player's own reveal chip is held to 18dvh so Ready stays in the first
+screen at 360×640.
+
+**A player's screen holds every guess against the colour** (`SwatchSheet`),
+after the Ready press. One sheet in the colour shown replaces the podium and
+the chips: the colour runs unbroken down its end, each seat's guess is a
+square-edged block laid against it, and the place, pawn and name stand on the
+row's green — paper for a seat paid nothing. Nothing is ever inked on a colour
+nobody chose: the points and the word _La couleur_ stand on paper tags. A chip
+in a row was a third colour and two thirds frame; here a guess is 44px wide at
+320 and 64px at 390. The reader's row is ringed inside the sheet.
 
 ### Most likely (`SeatTile`, `MostLikelyTally`)
 

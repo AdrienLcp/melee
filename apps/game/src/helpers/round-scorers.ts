@@ -1,17 +1,19 @@
+import type { PlayerId } from '@melee/protocol/identifiers'
 import type { Award } from '@melee/protocol/scoring'
 
 import { byBetterAnswer } from '@melee/core/board/answer-order'
 import { answerPointsOf } from '@melee/core/board/answer-points'
+import { roundPlacingOf } from '@melee/core/scoring/scoreboard'
 
 /**
- * How many of a round's scorers its podium shows on any screen tall enough
- * for three: a seat whose answer is there needs no line in the tally.
+ * How many of a round's scorers its podium shows before the answer chips get
+ * any room: a seat whose answer is there needs no line in the tally.
  */
 export const PODIUM_PLACES = 3
 
 /**
- * The most rows a podium read across the room draws: the best five on a wall
- * tall enough, given up from the fifth as the height runs out.
+ * The most rows a podium draws in a panel that grows with them, where no
+ * height says when to stop.
  */
 export const PODIUM_MOST_ROWS = 5
 
@@ -35,3 +37,28 @@ export const roundScorers = ({
     .toSorted((left, right) =>
       isOnTrack ? byBetterAnswer(left, right) : right.points - left.points
     )
+
+/**
+ * Where the round alone placed a seat among those it paid, ranked the way
+ * `roundScorers` orders them; `null` for a seat it paid nothing.
+ */
+export const roundPlaceOf = ({
+  awards,
+  isOnTrack,
+  playerId
+}: {
+  awards: readonly Award[]
+  isOnTrack: boolean
+  playerId: PlayerId
+}): number | null => {
+  if (!isOnTrack) {
+    return roundPlacingOf({ awards, playerId })
+  }
+
+  const scorers = roundScorers({ awards, isOnTrack })
+  const yours = scorers.find((award) => award.playerId === playerId)
+
+  return yours === undefined
+    ? null
+    : 1 + scorers.filter((other) => byBetterAnswer(other, yours) < 0).length
+}

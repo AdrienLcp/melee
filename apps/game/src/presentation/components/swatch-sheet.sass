@@ -1,0 +1,166 @@
+@use '../styles/piece'
+@use '../styles/rank'
+@use '../styles/typography'
+
+@layer components
+  .swatch-sheet
+    container-type: inline-size
+    display: flex
+    flex-direction: column
+    gap: var(--space-2xs)
+    // A size container has no width of its own to stand at.
+    inline-size: 100%
+    min-width: 0
+
+    // One piece for the whole table, in the colour shown: every guess is laid
+    // on it, and what is left bare down its end is what each is held against.
+    .held-against
+      @include piece.small-edge
+
+      background: var(--swatch-shown)
+      border: var(--stroke-bold) solid var(--tile-ink)
+      box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard)
+      color: var(--tile-ink)
+      font-size: var(--text-m)
+
+    // No ink is legible on a colour nobody chose, so whatever is read over it
+    // stands on paper.
+    .tag,
+    .points
+      background: var(--card)
+      border: var(--stroke-thin) solid var(--card-ink)
+      color: var(--card-ink)
+      padding: 0.1em 0.4em
+      white-space: nowrap
+
+    .shown
+      @include typography.title
+
+      border-block-end: var(--stroke-bold) solid var(--tile-ink)
+      margin: 0
+      padding: 0.4em
+      text-align: end
+
+      .tag
+        display: inline-block
+
+    // The points take the width they need, the longest of them setting the
+    // bare column for every row, so the guesses all end on one line.
+    ol
+      display: grid
+      grid-template-columns: minmax(0, 1fr) minmax(3.25rem, 19%) minmax(4rem, auto)
+      list-style: none
+      margin: 0
+
+    li
+      display: grid
+      grid-column: 1 / -1
+      grid-template-columns: subgrid
+      min-block-size: 3.25rem
+
+      + li .seat
+        border-block-start: var(--stroke-thin) solid var(--tile-ink)
+
+      &[data-unpaid] .seat
+        background: var(--card)
+
+      // The ring is drawn inside the row: outside, the sheet's own contour
+      // hides it on the first and the last.
+      &.you
+        outline: calc(var(--stroke-bold) * 1.5) solid var(--tile-ink)
+        outline-offset: calc(var(--stroke-bold) * -1)
+        position: relative
+
+    .seat
+      @include typography.title
+
+      align-items: center
+      background: var(--good-soft)
+      border-inline-end: var(--stroke-bold) solid var(--tile-ink)
+      display: flex
+      gap: 0.4em
+      min-width: 0
+      padding: 0.3em 0.45em
+
+      .pawn
+        block-size: 1.4em
+        flex: none
+        inline-size: auto
+
+    .place
+      @include rank.before-pawn($figures: 1, $gap: 0.4em, $name-gap: 0.4em)
+
+      flex: none
+      font-size: var(--text-em-s)
+
+    // The page scrolls, so a name runs over as many lines as it takes.
+    .nickname
+      @include typography.typed
+      @include typography.tight
+
+      min-width: 0
+      overflow-wrap: anywhere
+
+    .silent
+      @include typography.aside
+
+      color: var(--card-muted)
+      display: block
+      font-size: var(--text-em-s)
+      font-style: italic
+
+    // Laid over the colour shown once the page has settled, row after row.
+    .guess
+      animation: guess-laid var(--transition-slow, 0s) var(--ease-out) calc(var(--transition-slow, 0s) + var(--transition-fast, 0s) * min(var(--order, 0), 12) * 0.3) backwards
+      background: var(--swatch)
+
+      &[data-empty]
+        background: repeating-linear-gradient(135deg, var(--card) 0 0.5rem, var(--card-socket) 0.5rem 1rem)
+
+    .paid
+      align-items: center
+      display: flex
+      justify-content: flex-end
+      padding: 0.3em 0.45em
+
+    // Its unit goes under the figure rather than widen the column, which the
+    // names would pay for.
+    .points
+      @include typography.numeric
+      @include typography.tight
+
+      inline-size: min-content
+      text-align: center
+      white-space: normal
+
+      &:empty
+        display: none
+
+    .unsent-seats
+      @include typography.caption-strong
+
+      color: var(--ink-muted)
+
+    // The narrowest phones: the place stands over its pawn and the guess
+    // gives a little, so the name keeps a column wide enough for its words.
+    @container (width < 20rem)
+      ol
+        font-size: var(--text-s)
+        grid-template-columns: minmax(0, 1fr) 2.75rem minmax(3.5rem, auto)
+
+      .seat
+        column-gap: 0.4em
+        display: grid
+        grid-template-columns: auto minmax(0, 1fr)
+        justify-items: center
+
+      .place
+        margin: 0
+        min-inline-size: 0
+
+      .nickname
+        grid-area: 1 / 2 / span 2
+        justify-self: start
+
+      li[data-unpaid] .place
+        display: none
