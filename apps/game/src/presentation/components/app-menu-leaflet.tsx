@@ -138,7 +138,7 @@ const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
 
   // Leaving the room is what pressing this *means* on a screen that holds a
   // seat, and saying so is the only way the roster on the console can be true
-  // rather than true in ten minutes. A closing socket cannot carry it: a
+  // rather than true in half an hour. A closing socket cannot carry it: a
   // player who locks their screen closes one too, and that seat has to come
   // back.
   if (closeRoom === null) {

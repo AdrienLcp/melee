@@ -185,7 +185,13 @@ export type Room = {
   duelsBySeat: Map<PlayerId, number>
   /** Spoken black-square rounds each team has guessed this evening — see `drawSpokenTurn`. */
   guessesByTeam: Map<TeamId, number>
-  /** The last guest number this table dealt: a seat that goes takes its number with it. */
+  /**
+   * The number each guest's session was dealt, by the session's digest like a
+   * seat's: a guest whose seat was freed comes back under the same one. At
+   * most `MOST_GUESTS_REMEMBERED`, and gone with the room.
+   */
+  guestNumbers: Map<SessionId, number>
+  /** The last guest number this table dealt: no other session is ever dealt it again. */
   guestsDealt: number
   /**
    * When the last console's socket went, and `null` while one is attached. The

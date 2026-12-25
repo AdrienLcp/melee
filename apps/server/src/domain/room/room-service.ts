@@ -104,6 +104,13 @@ export const joinAsPlayer = ({
       return Result.failure('nickname_of_away_seat')
     }
 
+    // The number goes with the seat: dealt again to the session that lost it,
+    // it would name two guests.
+    if (namesake.guestNumber !== undefined) {
+      room.guestNumbers.delete(namesake.sessionId)
+      rememberGuest({ guestNumber: namesake.guestNumber, room, sessionId })
+    }
+
     namesake.sessionId = sessionId
     namesake.disconnectedAt = null
     namesake.isConnected = true
@@ -134,7 +141,7 @@ export const joinAsPlayer = ({
     id: newPlayerId,
     isConnected: true,
     isReady: false,
-    ...(nickname === null ? dealGuestSeat(room) : { nickname }),
+    ...(nickname === null ? dealGuestSeat({ room, sessionId }) : { nickname }),
     score: 0,
     seatedAt: now,
     sessionId,
@@ -147,21 +154,55 @@ export const joinAsPlayer = ({
 }
 
 /**
- * What a guest's seat is held under: a number of the table's own, counted on
- * from the last one dealt so a guest that goes never hands its number on, and
- * the server's wording of it. No screen prints that wording — each writes the
+ * The sessions whose guest number a room keeps, the oldest forgotten first:
+ * four full tables of them, so only a page opening sockets in a loop gets
+ * there, and it must not grow the stored room without end.
+ */
+const MOST_GUESTS_REMEMBERED = 4 * MAX_PLAYERS_PER_ROOM
+
+const rememberGuest = ({
+  guestNumber,
+  room,
+  sessionId
+}: {
+  guestNumber: number
+  room: Room
+  sessionId: SessionId
+}): void => {
+  room.guestNumbers.set(sessionId, guestNumber)
+
+  const [oldest] = room.guestNumbers.keys()
+
+  if (oldest !== undefined && room.guestNumbers.size > MOST_GUESTS_REMEMBERED) {
+    room.guestNumbers.delete(oldest)
+  }
+}
+
+/**
+ * What a guest's seat is held under: a number of the table's own — the one
+ * this session was dealt before, since a phone sent to the background in the
+ * lobby loses its seat and is the same guest when it is back, else the next
+ * after the last one dealt, so a guest that goes never hands its number on —
+ * and the server's wording of it. No screen prints that wording — each writes the
  * number in its own language — and no seat can type any of them as its name
  * (`guestNumberRead`), so a number is never another seat's.
  */
-const dealGuestSeat = (
+const dealGuestSeat = ({
+  room,
+  sessionId
+}: {
   room: Room
-): Required<Pick<Participant, 'guestNumber' | 'nickname'>> => {
-  room.guestsDealt += 1
+  sessionId: SessionId
+}): Required<Pick<Participant, 'guestNumber' | 'nickname'>> => {
+  let guestNumber = room.guestNumbers.get(sessionId)
 
-  return {
-    guestNumber: room.guestsDealt,
-    nickname: `Guest ${room.guestsDealt}`
+  if (guestNumber === undefined) {
+    room.guestsDealt += 1
+    guestNumber = room.guestsDealt
+    rememberGuest({ guestNumber, room, sessionId })
   }
+
+  return { guestNumber, nickname: `Guest ${guestNumber}` }
 }
 
 /**
@@ -434,9 +475,8 @@ export const removePlayer = (
 
 /**
  * Gives up the seats nobody has been behind for long enough that they are not
- * coming back. A greyed row costs nothing for a minute; a game runs half an
- * hour, and a player whose screen died in the first round should not be on the
- * scoreboard at the end of it.
+ * coming back. A greyed row costs nothing through a break; a player who went
+ * home in the first game should not be on the scoreboard of the last one.
  *
  * Returns who went, because the caller has to release whatever they were
  * holding — the floor, most of all — before it broadcasts.

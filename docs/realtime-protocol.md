@@ -29,15 +29,17 @@ seated as the table's next **guest**: the seat's public view carries
 (`Guest 3`), which no screen prints — each one writes the guest in its own
 language from the number (`useGuestsNamed`), so one seat reads _Guest 3_ on
 an English screen and its French on the phone beside it. The number is the
-table's: dealt from the room's `guestsDealt`, never handed out twice, a freed
-seat's included. `player.rename` gives the seat a name of its own and drops
+table's: dealt from the room's `guestsDealt`, never handed to a second
+session, a freed seat's included, and given back to the session it was dealt
+to (`guestNumbers`) — an iPhone closes the socket of a browser sent to the
+background, and its player is the same guest on the way back. `player.rename` gives the seat a name of its own and drops
 the number for good. A host's `hello` takes a guest seat only when it says
 `takesGuestSeat: true` — a console with no name is the ordinary console that
 is not playing — and a session already holding a seat keeps it whatever the
 `hello` carries, so a console seated as a guest comes back to its seat with
 nothing stored. A guest seat whose screen leaves **in the lobby**, with
-nothing scored, is freed at once rather than kept away: nothing of it is
-worth coming back to, and a lobby would fill with the seats of screens that
+nothing scored, is freed at once rather than kept away: nothing of it but
+its number is worth coming back to, and a lobby would fill with the seats of screens that
 only opened the link. **No seat may take a guest's wording as its name**, in
 any of the three languages a screen writes it in — _Invité 2_, `guest 2`,
 `CONVIDADO2`, case, accents and spaces aside (`guestNumberRead`): a name is

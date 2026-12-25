@@ -85,6 +85,27 @@ describe('a seat that is asked no name', () => {
     expect(seatsOn(hostView(host))).toEqual([1, 3])
   })
 
+  // An iPhone closes the socket of a browser sent to the background.
+  it('[guest] gives a guest back its number when its screen leaves the lobby and returns', async () => {
+    const { code, host } = await harness.openRoom(SEATED_CONSOLE_GAME)
+    const guest = await harness.seat({ code })
+    const sessionId = sessionIdOf(guest)
+
+    guest.close()
+    await waitFor(
+      () => hostView(host)?.players.length === 0,
+      'the guest’s seat to be freed'
+    )
+    await harness.seat({ code, sessionId })
+    await harness.seat({ code })
+    await waitFor(
+      () => hostView(host)?.players.length === 2,
+      'both guests to be seated'
+    )
+
+    expect(seatsOn(hostView(host))).toEqual([1, 2])
+  })
+
   it('[guest] makes a named seat of a guest that types a name, on the same seat', async () => {
     const { code, host } = await harness.openRoom(SEATED_CONSOLE_GAME)
     const guest = await harness.seat({ code })

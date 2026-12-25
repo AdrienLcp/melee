@@ -415,7 +415,7 @@ are the reasons.
   itself in from it, and the menu is where it is read back and changed —
   because a screen that never met a form never saw it. **No screen is asked a
   name to sit**: one holding none is seated as the table's next **guest**
-  (`guestNumber`, dealt once per table and never twice), written in each
+  (`guestNumber`, dealt to one session and given back to it alone), written in each
   screen's own language — _Invité 3_ here, _Guest 3_ on the phone beside it
   (`useGuestsNamed`) — and never stored as the device's name. Its lobby keeps
   a name field over the press, which works without it; a name typed there is

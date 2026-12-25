@@ -182,6 +182,56 @@ describe('joinAsPlayer', () => {
     expect(back.status === 'success' && back.data.guestNumber).toBe(1)
     expect(room.players.size).toBe(2)
   })
+
+  // The seat taken over keeps its number, so the session that lost it must
+  // not be dealt that number again.
+  it('[guest] moves a guest’s number with the seat another screen takes back', () => {
+    const guest = join(null, 'session-guest')
+
+    if (guest.status !== 'success') {
+      throw new Error('the guest should have been seated')
+    }
+
+    markPlayerDisconnected(room, guest.data.id, NOW)
+    joinAsPlayer({
+      askedPiece: null,
+      newPlayerId: 'player-session-other',
+      nickname: 'Invité 1',
+      now: NOW,
+      room,
+      sessionId: 'session-other',
+      takesBackAwaySeat: true
+    })
+
+    const first = join(null, 'session-guest')
+
+    expect(first.status === 'success' && first.data.guestNumber).toBe(2)
+
+    removePlayer(room, guest.data.id, NOW)
+
+    const other = join(null, 'session-other')
+
+    expect(other.status === 'success' && other.data.guestNumber).toBe(1)
+  })
+
+  it('[guest] forgets the oldest guests past four full tables of them', () => {
+    const arrivals = 4 * MAX_PLAYERS_PER_ROOM + 1
+
+    for (let index = 1; index <= arrivals; index++) {
+      join(null, `session-${index}`)
+      removePlayer(room, `player-session-${index}`, NOW)
+    }
+
+    const newest = join(null, `session-${arrivals}`)
+    const oldest = join(null, 'session-1')
+
+    expect(newest.status === 'success' && newest.data.guestNumber).toBe(
+      arrivals
+    )
+    expect(oldest.status === 'success' && oldest.data.guestNumber).toBe(
+      arrivals + 1
+    )
+  })
 })
 
 describe('renameSeat', () => {

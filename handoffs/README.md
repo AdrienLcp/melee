@@ -13,7 +13,6 @@ The screenshots are git-excluded in the main checkout:
 
 | #   | File            | Subject                                                        | Needs Adrien              |
 | --- | --------------- | -------------------------------------------------------------- | ------------------------- |
-| 2   | `02-guests.md`  | A guest who leaves and comes back is a new guest               | no                        |
 | 3   | `03-screens.md` | Cash's field, Lumières' count, Cinq indices' tiles, two texts  | no                        |
 | 4   | `04-reveals.md` | Nuancier's rows on a phone, the console's ranking cut at three | to pick a Nuancier mockup |
 

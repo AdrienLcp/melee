@@ -67,6 +67,7 @@ import { digestOf } from '@/infrastructure/secret-digest'
 type StoredRoom = Omit<
   Room,
   | 'decks'
+  | 'guestNumbers'
   | 'guestsDealt'
   | 'hostTokenDigest'
   | 'ledger'
@@ -82,6 +83,7 @@ type StoredRoom = Omit<
     Pick<
       Room,
       | 'decks'
+      | 'guestNumbers'
       | 'guestsDealt'
       | 'hostTokenDigest'
       | 'ledger'
@@ -247,6 +249,7 @@ export class RoomObject extends DurableObject<Env> {
         ...stored,
         ...games,
         ...secrets,
+        guestNumbers: stored.guestNumbers ?? new Map(),
         guestsDealt: stored.guestsDealt ?? 0,
         // A table opened before the ledger: its row counts from the reload on.
         // `console` and `readyMade` came after the ledger: a table stored

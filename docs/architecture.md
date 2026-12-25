@@ -128,7 +128,8 @@ patch each for the field a deploy added (`stored-seats.ts`, `stored-round.ts`).
 
 A room nobody is connected to is closed an hour after the last socket left —
 long enough that a table breaking for dinner keeps its game. A seat is dropped
-after ten minutes, because an empty seat is a name the others watch.
+after half an hour, a break's length, because an empty seat is a name the
+others watch.
 
 ## Time
 

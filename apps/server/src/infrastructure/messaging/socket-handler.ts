@@ -3033,7 +3033,7 @@ const evict = (playerId: PlayerId, engine: RoomEngine): void => {
 /**
  * Leaving on purpose, which is the one thing a closing socket cannot say: a
  * locked screen closes one too, and that seat has to come back. So the seat
- * goes now rather than in ten minutes.
+ * goes now rather than in half an hour.
  *
  * The socket closing a beat later is harmless — `markPlayerDisconnected`
  * looks the seat up and finds nothing, which is exactly the right answer for
@@ -3351,7 +3351,7 @@ const leave = (engine: RoomEngine, connection: Connection): void => {
   // A screen whose socket was merely replaced still has somebody behind it.
   // Marking the seat away on the dead one greys the name for the rest of the
   // game — and stamps `disconnectedAt` on a player who would then be dropped
-  // ten minutes later, mid-game, score and all.
+  // half an hour later, mid-game, score and all.
   const participant = playerId === null ? undefined : room.players.get(playerId)
 
   if (

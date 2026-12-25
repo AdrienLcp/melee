@@ -37,11 +37,17 @@ export const RECONNECT_GRACE_MS = 15_000
  * a twenty-fifth player arriving at a room whose ghosts have not yet cleared,
  * and the host can evict on the spot when it happens.
  *
+ * Half an hour, because a break is what empties seats: the table goes to eat,
+ * every phone locks, and the console left open keeps the room running. At ten
+ * minutes the whole scoreboard was gone by dessert. Not the room's hour: a seat
+ * away holds the start a table all ready would make on its own, and somebody
+ * who went home would hold it for the rest of the evening.
+ *
  * Well clear of `RECONNECT_GRACE_MS`, because the two answer different
  * questions and a player who is merely slow to reconnect must never meet this
  * one.
  */
-export const ABANDONED_SEAT_MS = 10 * 60 * 1_000
+export const ABANDONED_SEAT_MS = 30 * 60 * 1_000
 
 type Presence = {
   /** Server time the socket closed, and `null` while it is open. */

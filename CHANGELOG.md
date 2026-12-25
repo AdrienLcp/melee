@@ -552,6 +552,13 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A guest who comes back is the same guest.** A phone that left
+  its browser in the lobby lost its seat and came back as the next number:
+  _Invité 3_, then _Invité 4_, then _Invité 5_. The table now remembers the
+  number it dealt to each browser, and gives it back.
+- `[Shared]` **A break no longer empties the scoreboard.** With the console left
+  open, a seat whose phone was locked for ten minutes went, and its score with
+  it. It is kept half an hour.
 - `[Shared]` `[Server]` **The quiz takes the right answers it refused.** A line
   that says the answer twice is right, _Pise la tour de Pise_, as is one led
   in by the question's own words, _La tour de Pise_ for _Pise_; _trois ou
