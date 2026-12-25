@@ -1,12 +1,6 @@
 @use '../../presentation/styles/fade'
 @use '../../presentation/styles/typography'
 
-// Registered so the nought's mask can sweep round as it is drawn.
-@property --nought-sweep
-  syntax: '<angle>'
-  inherits: false
-  initial-value: 0deg
-
 @layer components
   // The tray is one square of one size on every phone, at the foot of the
   // room the seat's screen leaves: filling it made a big phone's thumb travel
@@ -189,14 +183,14 @@
     &[data-pressed][data-state='dark']
       background: var(--socket)
 
-  // A hit leaves a nought drawn in one stroke in the square it left, then
-  // fading, while the next light is already up elsewhere.
+  // A hit leaves a nought stamped in the square it left, then fading, while
+  // the next light is already up elsewhere. Scale and opacity alone: a mask
+  // swept round it was repainted on every frame of the race.
   .lights-cell .hit-mark
     animation: lights-nought var(--transition-slow, 0s) var(--ease-out) forwards
     border: clamp(0.25rem, 1.6cqmin, 0.4375rem) solid var(--ink)
     border-radius: 50%
     inset: 22%
-    mask: conic-gradient(from -90deg, black var(--nought-sweep), transparent 0)
     opacity: 0
     pointer-events: none
     position: absolute
@@ -261,16 +255,16 @@
 
   @keyframes lights-nought
     from
-      --nought-sweep: 0deg
       opacity: 1
+      scale: 0.6
 
     45%
-      --nought-sweep: 360deg
       opacity: 1
+      scale: 1
 
     to
-      --nought-sweep: 360deg
       opacity: 0
+      scale: 1
 
   @keyframes lights-trap-shake
     20%

@@ -1990,9 +1990,11 @@ a coral token, inked, on a doubled shadow, printing the seat's count in the
 monument face — because a tray of inked sockets each with its shadow left
 the lit one no louder than its neighbours (Adrien, 20/12, from the mockups
 in `.impeccable/directions/lights-redesign/`). The trap is the grid's cross
-in `--wrong-ink`, no fill; a hit leaves a nought drawn in one stroke
-(`--nought-sweep`, `--transition-slow`) then fading; a trap shakes the grid
-and hatches its lines with felt for its second. On a fine pointer each
+in `--wrong-ink`, no fill; a hit leaves a nought stamped in place
+(`lights-nought`, `--transition-slow`) then fading, on scale and opacity
+alone: drawn in one stroke by a mask swept round it, it was repainted on
+every frame of the race and cost a slow phone a third more work a hit
+(measured 25/12/2026, report 66). A trap shakes the grid and hatches its lines with felt for its second. On a fine pointer each
 square prints its key flat in its corner. The wall counts in tally marks,
 one drawing per lane shrunk by its own viewBox, the bundle still open in
 `--primary` while the race runs, in `--wrong-ink` under a trap.

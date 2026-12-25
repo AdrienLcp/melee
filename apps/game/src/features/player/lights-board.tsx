@@ -101,7 +101,7 @@ type LightsBoardProps = {
  * screen, a coral token carrying the seat's count, in its square on the
  * frame it lights, with no entrance — a reaction game measures that frame. A
  * trap is the grid's cross, told apart by shape rather than colour, and a hit
- * leaves a nought drawn in the square it left.
+ * leaves a nought stamped in the square it left.
  *
  * The board lights and darkens on this device's estimate of the server
  * clock, so every seat plays a window of the same length whatever its Wi-Fi.

@@ -573,6 +573,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Lumières asks less of a phone.** The ring a hit leaves behind was
+  redrawn on every frame of the race; it is now stamped in one go, which takes
+  a quarter off the work of each hit.
 - `[Game]` **Cinq indices never cuts its four names.** With long film titles a
   phone lost two answers off the bottom of the screen. The names now size on the
   longest, stand one a row when they need to, and the clues already read give
