@@ -1994,7 +1994,10 @@ in `--wrong-ink`, no fill; a hit leaves a nought stamped in place
 (`lights-nought`, `--transition-slow`) then fading, on scale and opacity
 alone: drawn in one stroke by a mask swept round it, it was repainted on
 every frame of the race and cost a slow phone a third more work a hit
-(measured 25/12/2026, report 66). A trap shakes the grid and hatches its lines with felt for its second. On a fine pointer each
+(measured 25/12/2026, report 66). It stands on `.hit-layer`, over the squares
+and on a layer the board always holds: animated inside the square, it made
+Safari on an iPhone show the light again for an instant. A trap shakes the
+grid and hatches its lines with felt for its second. On a fine pointer each
 square prints its key flat in its corner. The wall counts in tally marks,
 one drawing per lane shrunk by its own viewBox, the bundle still open in
 `--primary` while the race runs, in `--wrong-ink` under a trap.

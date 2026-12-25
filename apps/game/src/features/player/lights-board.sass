@@ -183,16 +183,31 @@
     &[data-pressed][data-state='dark']
       background: var(--socket)
 
+  // Over the squares and always on a layer of its own: a ring animated inside
+  // the square the light just left made Safari on an iPhone create one there
+  // at that instant, and show the light again for a frame.
+  .hit-layer
+    display: grid
+    gap: var(--grid-line)
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr))
+    inset: 0
+    pointer-events: none
+    position: absolute
+    will-change: transform
+    z-index: 1
+
+    > span
+      position: relative
+
   // A hit leaves a nought stamped in the square it left, then fading, while
   // the next light is already up elsewhere. Scale and opacity alone: a mask
   // swept round it was repainted on every frame of the race.
-  .lights-cell .hit-mark
+  .hit-layer .hit-mark
     animation: lights-nought var(--transition-slow, 0s) var(--ease-out) forwards
     border: clamp(0.25rem, 1.6cqmin, 0.4375rem) solid var(--ink)
     border-radius: 50%
     inset: 22%
     opacity: 0
-    pointer-events: none
     position: absolute
 
   .lights-tray[data-frozen],

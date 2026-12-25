@@ -2430,15 +2430,13 @@ export const FR_DICTIONARY = defineDictionary({
     window: 'Durée',
     trial: {
       hits: 'Cases touchées',
+      layered: 'Calque',
+      painted: 'Peint',
       lateFrames: 'Images en retard',
       longestFrameMs: 'Image la plus longue (ms)',
       lostPresses: 'Appuis perdus',
-      none: 'Sans',
       ring: 'Rond',
-      stamped: 'Nouveau',
-      still: 'Fixe',
-      start: 'Lancer',
-      swept: 'Ancien'
+      start: 'Lancer'
     }
   },
   loading: 'Chargement…',

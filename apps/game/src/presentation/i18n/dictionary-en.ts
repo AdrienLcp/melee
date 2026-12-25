@@ -2509,15 +2509,13 @@ export const EN_DICTIONARY = defineDictionary({
     window: 'Duration',
     trial: {
       hits: 'Squares hit',
+      layered: 'Layer',
+      painted: 'Paint',
       lateFrames: 'Late frames',
       longestFrameMs: 'Longest frame (ms)',
       lostPresses: 'Presses lost',
-      none: 'None',
       ring: 'Ring',
-      stamped: 'New',
-      still: 'Still',
-      start: 'Start',
-      swept: 'Old'
+      start: 'Start'
     }
   },
   /**

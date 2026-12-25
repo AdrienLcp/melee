@@ -2716,15 +2716,13 @@ const PORTUGUESE = defineDictionary({
     window: 'Duração',
     trial: {
       hits: 'Casas acertadas',
+      layered: 'Camada',
+      painted: 'Pintura',
       lateFrames: 'Imagens atrasadas',
       longestFrameMs: 'Imagem mais longa (ms)',
       lostPresses: 'Toques perdidos',
-      none: 'Sem',
       ring: 'Círculo',
-      stamped: 'Novo',
-      still: 'Fixo',
-      start: 'Começar',
-      swept: 'Antigo'
+      start: 'Começar'
     }
   },
   loading: 'A carregar…',

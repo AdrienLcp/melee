@@ -34,14 +34,12 @@ const LATE_FRAME_MS = 34
 
 const OWN_CLOCK: ClockEstimate = { offsetMs: 0, roundTripMs: 0 }
 
-const RINGS = ['stamped', 'swept', 'still', 'none'] as const
+const RINGS = ['layered', 'painted'] as const
 
 /**
- * The ring a hit leaves:
- * - `stamped` — the one players get;
- * - `swept` — the masked one it replaced;
- * - `still` — drawn with no animation, until the next hit;
- * - `none` — no ring at all.
+ * How the ring a hit leaves is animated:
+ * - `layered` — the one players get, on a layer the board always holds;
+ * - `painted` — the same drawing on properties no layer is made for.
  */
 type Ring = (typeof RINGS)[number]
 
@@ -198,15 +196,13 @@ const TrialRound: React.FC<TrialRoundProps> = ({ onDone, round }) => {
  */
 export const LightsTrialPage: React.FC = () => {
   const translate = useTranslate()
-  const [ring, setRing] = useState<Ring>('stamped')
+  const [ring, setRing] = useState<Ring>('layered')
   const [round, setRound] = useState<RoundView | null>(null)
   const [tallies, setTallies] = useState<Partial<Record<Ring, Tally>>>({})
 
   const ringNames: Record<Ring, string> = {
-    none: translate('lights.trial.none'),
-    stamped: translate('lights.trial.stamped'),
-    still: translate('lights.trial.still'),
-    swept: translate('lights.trial.swept')
+    layered: translate('lights.trial.layered'),
+    painted: translate('lights.trial.painted')
   }
 
   return (
@@ -220,7 +216,7 @@ export const LightsTrialPage: React.FC = () => {
           <SegmentedControl
             label={translate('lights.trial.ring')}
             onChange={(value) =>
-              setRing(RINGS.find((known) => known === value) ?? 'stamped')
+              setRing(RINGS.find((known) => known === value) ?? 'layered')
             }
             options={RINGS.map((value) => ({ label: ringNames[value], value }))}
             value={ring}

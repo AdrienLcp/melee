@@ -1,11 +1,5 @@
 @use '../../presentation/styles/typography'
 
-// The ring as it was before 25/12/2026, kept here alone to be compared.
-@property --nought-sweep
-  syntax: '<angle>'
-  inherits: false
-  initial-value: 0deg
-
 @layer components
   .lights-trial-page
     > *
@@ -43,26 +37,24 @@
     tbody td
       @include typography.numeric
 
-    &[data-ring='none'] .lights-cell .hit-mark
-      display: none
+    &[data-ring='painted']
+      .hit-layer
+        will-change: auto
 
-    &[data-ring='still'] .lights-cell .hit-mark
-      animation: none
-      opacity: 1
+      .hit-mark
+        animation-name: lights-nought-painted
+        opacity: 1
 
-    &[data-ring='swept'] .lights-cell .hit-mark
-      animation-name: lights-nought-swept
-      mask: conic-gradient(from -90deg, black var(--nought-sweep), transparent 0)
-
-  @keyframes lights-nought-swept
+  // `lights-nought` without scale nor opacity, which each make a layer.
+  @keyframes lights-nought-painted
     from
-      --nought-sweep: 0deg
-      opacity: 1
+      border-color: var(--ink)
+      inset: 33%
 
     45%
-      --nought-sweep: 360deg
-      opacity: 1
+      border-color: var(--ink)
+      inset: 22%
 
     to
-      --nought-sweep: 360deg
-      opacity: 0
+      border-color: transparent
+      inset: 22%

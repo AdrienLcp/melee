@@ -294,13 +294,6 @@ export const LightsBoard: React.FC<LightsBoardProps> = ({
                 <span className='face'>
                   {state === 'lit' && <b className='in-light'>{step}</b>}
                 </span>
-                {lastHit?.cell === cell && (
-                  <i
-                    aria-hidden='true'
-                    className='hit-mark'
-                    key={lastHit.serial}
-                  />
-                )}
                 <kbd className='key-cap'>
                   {(
                     keyLabels.get(letter) ?? codeLetterOf(letter)
@@ -309,6 +302,15 @@ export const LightsBoard: React.FC<LightsBoardProps> = ({
               </ReactAriaButton>
             )
           })}
+          <div aria-hidden='true' className='hit-layer'>
+            {CELLS.map((cell) => (
+              <span key={cell}>
+                {lastHit?.cell === cell && (
+                  <i className='hit-mark' key={lastHit.serial} />
+                )}
+              </span>
+            ))}
+          </div>
         </div>
         <p className='lights-foot' role='status'>
           <i
