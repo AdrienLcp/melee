@@ -2427,7 +2427,17 @@ export const FR_DICTIONARY = defineDictionary({
     traps: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} piège', other: '{?} pièges' } }
     }),
-    window: 'Durée'
+    window: 'Durée',
+    trial: {
+      hits: 'Cases touchées',
+      lateFrames: 'Images en retard',
+      longestFrameMs: 'Image la plus longue (ms)',
+      lostPresses: 'Appuis perdus',
+      ring: 'Rond',
+      stamped: 'Nouveau',
+      start: 'Lancer',
+      swept: 'Ancien'
+    }
   },
   loading: 'Chargement…',
   lineUpColours: {

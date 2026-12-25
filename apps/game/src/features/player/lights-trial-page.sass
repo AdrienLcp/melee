@@ -1,0 +1,59 @@
+@use '../../presentation/styles/typography'
+
+// The ring as it was before 25/12/2026, kept here alone to be compared.
+@property --nought-sweep
+  syntax: '<angle>'
+  inherits: false
+  initial-value: 0deg
+
+@layer components
+  .lights-trial-page
+    > *
+      animation: page-enter var(--transition-base, 0s) var(--ease-out)
+
+    // Where a player's framed round puts its board.
+    .race
+      display: grid
+      grid-area: round
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr)
+      min-height: 0
+      padding-block-start: var(--control-height)
+
+      // `player-round.sass` lands after the board's sheet here, not in a room.
+      > .lights-board
+        display: grid
+
+    .bench
+      display: grid
+      gap: var(--space-l)
+      margin-block: auto
+
+    th,
+    td
+      padding-block: var(--space-xs)
+      text-align: end
+
+    tbody th
+      @include typography.caption-strong
+
+      text-align: start
+
+    tbody td
+      @include typography.numeric
+
+    &[data-ring='swept'] .lights-cell .hit-mark
+      animation-name: lights-nought-swept
+      mask: conic-gradient(from -90deg, black var(--nought-sweep), transparent 0)
+
+  @keyframes lights-nought-swept
+    from
+      --nought-sweep: 0deg
+      opacity: 1
+
+    45%
+      --nought-sweep: 360deg
+      opacity: 1
+
+    to
+      --nought-sweep: 360deg
+      opacity: 0

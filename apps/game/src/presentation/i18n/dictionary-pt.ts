@@ -2713,7 +2713,17 @@ const PORTUGUESE = defineDictionary({
         }
       }
     }),
-    window: 'Duração'
+    window: 'Duração',
+    trial: {
+      hits: 'Casas acertadas',
+      lateFrames: 'Imagens atrasadas',
+      longestFrameMs: 'Imagem mais longa (ms)',
+      lostPresses: 'Toques perdidos',
+      ring: 'Círculo',
+      stamped: 'Novo',
+      start: 'Começar',
+      swept: 'Antigo'
+    }
   },
   loading: 'A carregar…',
   lineUpColours: {

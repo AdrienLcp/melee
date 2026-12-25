@@ -53,6 +53,13 @@ const pageFor = {
     }),
     module: 'src/features/admin/admin-page.tsx'
   },
+  [paths.lightsTrial]: {
+    lazy: async () => ({
+      Component: (await import('@/features/player/lights-trial-page'))
+        .LightsTrialPage
+    }),
+    module: 'src/features/player/lights-trial-page.tsx'
+  },
   [paths.timerScenes]: {
     lazy: async () => ({
       Component: (await import('@/features/admin/timer-scenes-page'))
