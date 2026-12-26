@@ -326,7 +326,9 @@
         .five-clues-ladder
           --rung-columns: var(--worth-size) minmax(0, 1fr)
 
-      @media (height < 22rem)
+      // A folding phone's half is too narrow for its clues to keep one line
+      // each, and gives the ladder up sooner.
+      @media (height < 22rem) or ((height < 24rem) and (width < 40rem))
         align-content: center
         grid-template: 'holder summit' auto 'choices summit' auto / minmax(0, 0.75fr) minmax(0, 1.25fr)
 

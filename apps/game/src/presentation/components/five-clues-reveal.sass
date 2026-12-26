@@ -111,6 +111,17 @@
         .ranked
           row-gap: 0.125rem
 
+    // A wall near square keeps the standings under a ladder as short as a
+    // television's: the finders stand five abreast, one row a rung.
+    @media (aspect-ratio > 3 / 4) and (aspect-ratio <= 13 / 10) and (height < 60rem)
+      &[data-size='reveal'] > .five-clues-ladder
+        --rung-gap: var(--space-2xs)
+        --worth-size: 2rem
+
+        @container (height < 22rem)
+          > .rung
+            --rung-columns: var(--worth-size) minmax(0, 1fr) minmax(0, 1.5fr)
+
     // On a stage a television leaves, the misses keep one row and the
     // ladder's rungs close up round smaller worths: five rungs a line pair
     // tall is all a 540px screen holds under the summit.
