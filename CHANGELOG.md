@@ -573,6 +573,10 @@ one part.
 
 ### Fixes
 
+- `[Server]` **More than a hundred questions were wrong or unfair.** All
+  1,759 rows from Mintaka were read again: records that had fallen, a decoy that was right too,
+  a title asked by its own name, a spelling that took another answer.
+  Eighty-four are corrected, forty-one are gone.
 - `[Game]` **An answer that never arrived can be given again.** Refused under
   a pause, or lost in a connection that dropped, it left the seat's screen
   locked for the whole round. The screen now hands the answer back; a Petit

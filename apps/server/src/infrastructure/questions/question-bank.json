@@ -79105,7 +79105,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel président américain a obtenu le plus de voix ?",
+      "prompt": "Quel président américain a obtenu le plus de voix lors d'une seule élection ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -79468,7 +79468,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film a été réalisé par les frère Coen et figure John Turturro ?",
+      "prompt": "Quel film des frères Coen avec John Turturro a reçu la Palme d'or en 1991 ?",
       "theme": "movies/intersection",
       "homeCountry": null
     },
@@ -79847,7 +79847,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle actrice a joué dans Marvin’s Room et détient le record du plus de récompenses pour tout acteur confondu ?",
+      "prompt": "Quelle actrice a joué dans Simples Secrets (Marvin's Room) et détient le record de nominations aux Oscars d'interprétation ?",
       "theme": "movies/intersection",
       "homeCountry": null
     },
@@ -80344,7 +80344,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film réalisé par Brian De Palma a pour acteur principal Al Pacino ?",
+      "prompt": "Quel film réalisé par Brian De Palma, sorti en 1993, a pour acteur principal Al Pacino ?",
       "theme": "movies/intersection",
       "homeCountry": null
     },
@@ -80479,7 +80479,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film réalisé par Martin Scorsese a pour acteur Daniel Day-Lewis ?",
+      "prompt": "Quel film de Martin Scorsese avec Daniel Day-Lewis est sorti en 2002 ?",
       "theme": "movies/intersection",
       "homeCountry": null
     },
@@ -80966,13 +80966,9 @@
     },
     {
       "accepted": [
-        "Twilight chapitre V : Révélation 2e partie",
-        "Twilight chapitre V : Révélation 2ème partie",
         "Twilight, chapitre 4 : Révélation 1re partie",
-        "Twilight, chapitre 5 : Révélation 2e partie",
         "Twilight, chapitre IV : Révélation 1ère partie",
-        "Twilight, chapitre IV partie 1 : Révélation",
-        "Twilight, chapitre IV partie 2 : Révélation"
+        "Twilight, chapitre IV partie 1 : Révélation"
       ],
       "answer": "Twilight, chapitre IV : Révélation, partie 1",
       "category": "cinema",
@@ -81450,29 +81446,6 @@
     },
     {
       "accepted": [
-        "First Blood",
-        "Rambo : Le Dévastateur",
-        "Rambo I"
-      ],
-      "answer": "Rambo",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Thor : Le Monde des ténèbres",
-        "Call Me by Your Name",
-        "Batman v Superman : L'Aube de la justice"
-      ],
-      "id": "mintaka-671fa282",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le titre du premier film de la série Rambo ?",
-      "theme": "movies/ordinal",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
         "Harry Potter and the Chamber of Secrets"
       ],
       "answer": "Harry Potter et la Chambre des secrets",
@@ -81559,25 +81532,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quel est le troisième film Twilight ?",
-      "theme": "movies/ordinal",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Hunger Games",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Misery",
-        "Harry Potter et la Coupe de feu",
-        "Le Dernier Tango à Paris"
-      ],
-      "id": "mintaka-204812e6",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le premier film de la série de film Hunger Games ?",
       "theme": "movies/ordinal",
       "homeCountry": null
     },
@@ -81728,7 +81682,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Dans l’ordre chronologique de l’histoire, films dérivés compris, quel est le quatrième film Star Wars ?",
+      "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le quatrième film Star Wars ?",
       "theme": "movies/ordinal",
       "homeCountry": null
     },
@@ -81749,7 +81703,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Dans l’ordre chronologique de l’histoire, films dérivés compris, quel est le cinquième film Star Wars ?",
+      "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le cinquième film Star Wars ?",
       "theme": "movies/ordinal",
       "homeCountry": null
     },
@@ -81773,7 +81727,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Dans l’ordre chronologique de l’histoire, films dérivés compris, quel est le sixième film Star Wars ?",
+      "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le sixième film Star Wars ?",
       "theme": "movies/ordinal",
       "homeCountry": null
     },
@@ -81798,7 +81752,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Dans l’ordre chronologique de l’histoire, films dérivés compris, quel est le septième film Star Wars ?",
+      "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le septième film Star Wars ?",
       "theme": "movies/ordinal",
       "homeCountry": null
     },
@@ -81884,66 +81838,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Sous quel titre est connu le troisième film de la saga Fast and Furious ?",
-      "theme": "movies/ordinal",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "Fast 5",
-        "Fast Five"
-      ],
-      "answer": "Fast and Furious 5",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Incassable",
-        "La colline a des yeux",
-        "Sin City"
-      ],
-      "id": "mintaka-8b0fbe97",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Sous quel titre est connu le cinquième opus de la saga Fast and Furious ?",
-      "theme": "movies/ordinal",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Fast and Furious 8",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Le Parrain 3",
-        "Full Metal Jacket",
-        "La Nuit au musée"
-      ],
-      "id": "mintaka-9bd0b6f2",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Sous quel titre est sorti le 8e opus de la saga Fast and Furious ?",
-      "theme": "movies/ordinal",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Fast and Furious 9",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Le Seigneur des anneaux : Les Deux Tours",
-        "Star Wars, épisode VII : Le Réveil de la Force",
-        "Wonder Woman"
-      ],
-      "id": "mintaka-75085dd5",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Sous quel titre est connu le 9e opus de la saga Fast and Furious ?",
       "theme": "movies/ordinal",
       "homeCountry": null
     },
@@ -82119,25 +82013,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Lequel des films de la série Harry Potter a rapporté le moins d’argent ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Avatar",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Casino Royale",
-        "Star Wars, épisode IV : Un nouvel espoir",
-        "Split"
-      ],
-      "id": "mintaka-d1ffc2f1",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le film qui a rapporté le plus d’argent ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82359,25 +82234,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Avatar",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Star Wars, épisode IV : Un nouvel espoir",
-        "The Revenant",
-        "Thor : Ragnarok"
-      ],
-      "id": "mintaka-17e2beec",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le film le plus lucratif de tous les temps ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "Clinton Eastwood Jr.",
         "Clinton Elias Eastwood, Jr."
@@ -82521,25 +82377,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Tatum O'Neal",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Christina Applegate",
-        "Marla Maples",
-        "Frances McDormand"
-      ],
-      "id": "mintaka-851faa9d",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Qui est le plus jeune acteur à avoir remporté un Oscar ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "Back to the Future Part III",
         "Retour vers le futur III"
@@ -82599,7 +82436,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la plus jeune personne à remporter un Oscar ?",
+      "prompt": "Qui est la plus jeune personne à avoir remporté un Oscar, hors Oscars d'honneur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82687,25 +82524,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Avatar",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Star Wars, épisode IV : Un nouvel espoir",
-        "The Revenant",
-        "Thor : Ragnarok"
-      ],
-      "id": "mintaka-9c9b40ee",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le film le plus important sur le plan des recettes brutes dans le monde ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "Katharine Houghton Hepburn"
       ],
@@ -82723,25 +82541,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Qui est l’actrice ayant remporté le plus d’Oscars ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Meryl Streep",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Scarlett Johansson",
-        "Natalie Portman",
-        "Meghan, Duchesse de Sussex"
-      ],
-      "id": "mintaka-bf9ec32a",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Qui est l’acteur qui fut le plus nominé aux Oscars ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82772,16 +82571,16 @@
       "category": "cinema",
       "choiceOnly": false,
       "decoys": [
-        "Autant en emporte le vent",
-        "Mourir peut attendre",
-        "Le Seigneur des anneaux : La Communauté de l'anneau"
+        "Les Infiltrés",
+        "Shutter Island",
+        "Hugo Cabret"
       ],
       "id": "mintaka-3d62451a",
       "isAdult": false,
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film contient le plus de jurons ?",
+      "prompt": "Quel film de Martin Scorsese, sorti en 2013, contient plus de 500 fois le mot « fuck » ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82947,25 +82746,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quel film a remporté le plus d’Oscars sans remporter celui du meilleur film ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Avatar",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Star Wars, épisode IV : Un nouvel espoir",
-        "Thor : Ragnarok",
-        "L'Impasse"
-      ],
-      "id": "mintaka-a225f9ee",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel film de science fiction a eu le plus de recettes de tous les temps au box-office ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83139,7 +82919,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus court des films Star Wars ?",
+      "prompt": "Quel est le plus court des films Star Wars en prise de vues réelles ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83394,28 +83174,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [
-        "Eric Anthony Roberts",
-        "Walter Anthony Roberts"
-      ],
-      "answer": "Eric Roberts",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "John Carpenter",
-        "Tim Robbins",
-        "Brian De Palma"
-      ],
-      "id": "mintaka-3658a9af",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel acteur a joué dans le plus de films ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
       "accepted": [],
       "answer": "Anthony Hopkins",
       "category": "cinema",
@@ -83540,29 +83298,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [
-        "Avengers 4",
-        "Avengers: Infinity War (deuxième partie)",
-        "Avengers: Phase finale"
-      ],
-      "answer": "Star Wars, épisode VII : Le Réveil de la Force",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Memento",
-        "Once Upon a Time in... Hollywood",
-        "Fenêtre sur cour"
-      ],
-      "id": "mintaka-be293282",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le plus gros succès cinématographique de tous les temps aux États-Unis ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
       "accepted": [],
       "answer": "Transformers : L'Âge de l'extinction",
       "category": "cinema",
@@ -83602,8 +83337,9 @@
     },
     {
       "accepted": [
-        "Jurassic Park : le Monde Perdu",
-        "Jurassic Park II"
+        "Jurassic World 3",
+        "Le Monde d'après",
+        "Jurassic World: Dominion"
       ],
       "answer": "Jurassic World : Le Monde d'après",
       "category": "cinema",
@@ -83638,32 +83374,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Lequel des films Hobbit est le plus long ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "Ascension du Chevalier Noir",
-        "Batman 3",
-        "Batman : The Dark Knight Rises\"",
-        "John Blake",
-        "L'Ascension du Chevalier Noir",
-        "L'ascension du chevalier noir"
-      ],
-      "answer": "The Dark Knight Rises",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Avengers",
-        "Parasite",
-        "Matrix"
-      ],
-      "id": "mintaka-9fa8a79b",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le film le plus cher produit par Christopher Nolan ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83708,7 +83418,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a participé au All Star game 2021 de la NBA et joue pour les Milwaukee Bucks ?",
+      "prompt": "Quel joueur des Bucks de Milwaukee a participé au All-Star Game 2021 de la NBA ?",
       "theme": "sports/intersection",
       "homeCountry": null
     },
@@ -83787,7 +83497,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a remporté six championnats de NBA et mesure 2 m 01 ?",
+      "prompt": "Qui a remporté six championnats de NBA et mesure 1,98 m ?",
       "theme": "sports/intersection",
       "homeCountry": null
     },
@@ -84883,7 +84593,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui possède le plus d’anneaux du Super Bowl ?",
+      "prompt": "Quel joueur possède le plus de bagues du Super Bowl ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85054,7 +84764,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays a gagné le plus grand nombre de médailles d’or aux Jeux Olympiques de 2018 ?",
+      "prompt": "Quel pays a remporté le plus de médailles, toutes couleurs confondues, aux Jeux olympiques d'hiver de 2018 ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85219,7 +84929,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la plus jeune personne à avoir remporté une coupe de ligue des champions de l’UEFA ?",
+      "prompt": "Quel attaquant de l'Ajax a marqué, à 18 ans, le but de la victoire en finale de la Ligue des champions 1995 ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85725,7 +85435,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel État américain possède à la fois le plus grand nombre de pics montagneux et l’altitude moyenne la plus élevée de tous les États américains ?",
+      "prompt": "Quel État américain a l'altitude moyenne la plus élevée ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -85767,7 +85477,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus grand État américain par sa superficie et se classe au 33e rang parmi les 239 pays ?",
+      "prompt": "Quel est le plus grand État américain par sa superficie ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -85845,14 +85555,14 @@
       "decoys": [
         "Hudson",
         "Colorado",
-        "río Grande"
+        "Potomac"
       ],
       "id": "mintaka-fdc3c6d4",
       "isAdult": false,
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel fleuve est le plus long des États-Unis et se jette dans le golfe du Mexique ?",
+      "prompt": "Quel fleuve traverse La Nouvelle-Orléans avant de se jeter dans le golfe du Mexique ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -85989,7 +85699,9 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "Missouri"
+      ],
       "answer": "rivière Missouri",
       "category": "geography",
       "choiceOnly": false,
@@ -86792,16 +86504,16 @@
       "category": "geography",
       "choiceOnly": false,
       "decoys": [
-        "Illinois",
-        "Missouri",
-        "New Jersey"
+        "Géorgie",
+        "Caroline du Nord",
+        "État de New York"
       ],
       "id": "mintaka-dca9611f",
       "isAdult": false,
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel État des États-Unis se trouve sur la côte Est et possède la plus vaste étendue terrestre ?",
+      "prompt": "Quel État de la côte Est des États-Unis a la plus grande superficie totale, eaux comprises ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -86850,31 +86562,6 @@
     },
     {
       "accepted": [
-        "Grand-Duché de Luxembourg",
-        "Grand-duché de Luxembourg",
-        "Lux.",
-        "grand-duché de Luxembourg",
-        "le Grand-Duché de Luxembourg"
-      ],
-      "answer": "Luxembourg",
-      "category": "geography",
-      "choiceOnly": false,
-      "decoys": [
-        "Pologne",
-        "Corée du Sud",
-        "Madagascar"
-      ],
-      "id": "mintaka-0ea61937",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel petit pays européen est le plus riche du monde par habitant ?",
-      "theme": "geography/intersection",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
         "South Dakota",
         "État du Mont Rushmore"
       ],
@@ -86913,7 +86600,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel fleuve coule du Nord au Sud et est le plus long d’Amérique du Nord ?",
+      "prompt": "Quel grand fleuve d'Amérique du Nord coule du nord au sud, du Minnesota au golfe du Mexique ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -87238,25 +86925,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quel est le troisième plus grand des Grands Lacs en termes de volume ?",
-      "theme": "geography/ordinal",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Kinshasa",
-      "category": "geography",
-      "choiceOnly": true,
-      "decoys": [
-        "Tokyo",
-        "Rome",
-        "Istanbul"
-      ],
-      "id": "mintaka-48eaaf25",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quelle est la plus grande capitale d’Afrique par sa population ?",
       "theme": "geography/ordinal",
       "homeCountry": null
     },
@@ -88374,21 +88042,23 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Kinshasa",
+      "accepted": [
+        "Caire"
+      ],
+      "answer": "Le Caire",
       "category": "geography",
       "choiceOnly": true,
       "decoys": [
-        "Tokyo",
-        "Rome",
-        "Istanbul"
+        "Lagos",
+        "Kinshasa",
+        "Nairobi"
       ],
       "id": "mintaka-aed9d850",
       "isAdult": false,
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la ville la plus peuplée d’Afrique ?",
+      "prompt": "Quelle est l'agglomération la plus peuplée d'Afrique ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -88432,10 +88102,8 @@
     },
     {
       "accepted": [
-        "Chine",
-        "Chine communiste",
-        "Chine continentale",
-        "Chine populaire"
+        "République d'Inde",
+        "République de l'Inde"
       ],
       "answer": "Inde",
       "category": "geography",
@@ -88467,37 +88135,15 @@
       "choiceOnly": false,
       "decoys": [
         "Pologne",
-        "Corée du Sud",
-        "Madagascar"
+        "Portugal",
+        "Grèce"
       ],
       "id": "mintaka-cb6798d5",
       "isAdult": false,
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le pays le plus riche du monde par habitant ?",
-      "theme": "geography/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "République du Burundi",
-        "la République du Burundi"
-      ],
-      "answer": "Burundi",
-      "category": "geography",
-      "choiceOnly": true,
-      "decoys": [
-        "Saint-Marin",
-        "Cité du Vatican",
-        "Moldavie"
-      ],
-      "id": "mintaka-53a16389",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le pays le plus pauvre du monde ?",
+      "prompt": "Quel pays de l'Union européenne a le PIB par habitant le plus élevé ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -88829,7 +88475,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la ville américaine la plus pluvieuse ?",
+      "prompt": "Quelle ville a été classée la plus pluvieuse des États-Unis, hors Alaska et Hawaï, dans une étude de 2007 ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -90670,25 +90316,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Call of Duty: Modern Warfare",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Assassin's Creed Valhalla",
-        "The Legend of Zelda: Twilight Princess",
-        "No Man's Sky"
-      ],
-      "id": "mintaka-00686d0b",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le jeu vidéo ayant rapporté le plus en 2020 ?",
-      "theme": "videogames/superlative",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "MGS 5",
         "MGS5",
@@ -90788,25 +90415,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quel est le jeu de Switch le plus acheté en 2020 ?",
-      "theme": "videogames/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Assassin's Creed Valhalla",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Call of Duty: Modern Warfare",
-        "No Man's Sky",
-        "Assassin's Creed Origins"
-      ],
-      "id": "mintaka-b6f09984",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le jeu de la série Assassins Creed qui a été le plus vendu ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -91094,25 +90702,6 @@
     },
     {
       "accepted": [],
-      "answer": "Grand Theft Auto: Chinatown Wars",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Halo : Reach",
-        "The Dark Pictures Anthology: Man of Medan",
-        "Ōkami"
-      ],
-      "id": "mintaka-5e5c14f0",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le jeu de la série Grand Theft Auto qui a été le moins vendu ?",
-      "theme": "videogames/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
       "answer": "Uncharted 4: A Thief's End",
       "category": "videogames",
       "choiceOnly": false,
@@ -91297,7 +90886,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu a reçu le plus de nominations Game of the Year en 2019 ?",
+      "prompt": "Quel jeu a été élu jeu de l'année aux Game Awards 2019 ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -91568,7 +91157,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays faisait partie des puissances Alliées et a été envahi par l’Allemagne ?",
+      "prompt": "Quel pays a été envahi par l'Allemagne en juin 1941, lors de l'opération Barbarossa ?",
       "theme": "history/intersection",
       "homeCountry": null
     },
@@ -92104,7 +91693,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui était le fils de Livia Drusilla et le beau-fils légal de l’empereur Auguste ?",
+      "prompt": "Quel fils de Livia Drusilla, frère cadet de Tibère, était le beau-fils de l'empereur Auguste ?",
       "theme": "history/intersection",
       "homeCountry": null
     },
@@ -93701,7 +93290,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a été le premier président des États-Unis à avoir été destitué ?",
+      "prompt": "Quel président des États-Unis a été le premier visé par une procédure de destitution votée par la Chambre des représentants ?",
       "theme": "history/ordinal",
       "homeCountry": null
     },
@@ -94412,7 +94001,6 @@
       "accepted": [
         "César Auguste",
         "Empereur Romain Auguste",
-        "Gaius Julius Caesar",
         "Gaius Julius Caesar Augustus",
         "Octave",
         "Octavien",
@@ -94432,32 +94020,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Comment s’appelle l’empereur romain qui est resté au pouvoir le plus longtemps ?",
-      "theme": "history/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "Edouard IV d'Angleterre",
-        "Edouard IV d’Angleterre",
-        "Edouard de March",
-        "Edward IV",
-        "Edward IV d'Angleterre",
-        "Édouard IV d’Angleterre"
-      ],
-      "answer": "Édouard IV",
-      "category": "history",
-      "choiceOnly": false,
-      "decoys": [
-        "Richard III",
-        "Henri VI",
-        "Sheev Palpatine"
-      ],
-      "id": "mintaka-fb759159",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Comment s’appelait le roi le plus élancé de l’histoire de l’Angleterre ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -94840,7 +94402,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le pays qui a abrité la plupart des Jeux olympiques modernes ?",
+      "prompt": "Quel pays a accueilli le plus de Jeux olympiques modernes ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -95048,7 +94610,6 @@
       "accepted": [
         "César Auguste",
         "Empereur Romain Auguste",
-        "Gaius Julius Caesar",
         "Gaius Julius Caesar Augustus",
         "Octave",
         "Octavien",
@@ -95078,15 +94639,15 @@
       "choiceOnly": false,
       "decoys": [
         "Galba",
-        "Nerva",
-        "Titus"
+        "Vitellius",
+        "Vespasien"
       ],
       "id": "mintaka-410c6d19",
       "isAdult": false,
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel empereur romain a servi le moins longtemps pendant le Principat ?",
+      "prompt": "Lequel des quatre empereurs romains de l'an 69 a régné le moins longtemps ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -95129,25 +94690,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quelle bataille dans le Pacifique pendant la Seconde Guerre mondiale a coûté la vie au plus grand nombre de soldats américains ?",
-      "theme": "history/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Othon",
-      "category": "history",
-      "choiceOnly": false,
-      "decoys": [
-        "Galba",
-        "Nerva",
-        "Titus"
-      ],
-      "id": "mintaka-d647d492",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel empereur Romain a eu le règne le plus court ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -95281,7 +94823,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est l’État dans lequel la plupart des présidents américains sont nés ?",
+      "prompt": "Quel État a vu naître le plus de présidents américains ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -95509,7 +95051,8 @@
     },
     {
       "accepted": [
-        "William IV du Royaume-Uni"
+        "Charles III du Royaume-Uni",
+        "Charles"
       ],
       "answer": "Charles III",
       "category": "history",
@@ -96011,25 +95554,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Kill Bill : Volume 1",
-      "category": "cinema",
-      "choiceOnly": true,
-      "decoys": [
-        "Thor",
-        "Black Panther",
-        "Jurassic World"
-      ],
-      "id": "mintaka-5965b76b",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel film a été réalisé par Quentin Tarantino et dans lequel figurait Uma Thurman ?",
-      "theme": "movies/intersection",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "Edward Murphy",
         "Edward Regan Murphy"
@@ -96330,25 +95854,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Retour vers le futur 3",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Lincoln",
-        "Star Trek",
-        "La Nuit des masques"
-      ],
-      "id": "mintaka-44c30f4d",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel était le titre du troisième film « Retour vers le Futur » ?",
-      "theme": "movies/ordinal",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "Episode 1 star wars",
         "La Guerre des étoiles I",
@@ -96376,25 +95881,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quel est le premier film de la Guerre des étoiles chronologiquement ?",
-      "theme": "movies/ordinal",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Rocky 3",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "2 Fast 2 Furious",
-        "Casino",
-        "Jojo Rabbit"
-      ],
-      "id": "mintaka-17cb0347",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le titre du troisième film de la série « Rocky » ?",
       "theme": "movies/ordinal",
       "homeCountry": null
     },
@@ -96476,27 +95962,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Qui est la plus jeune personne à remporter un Oscar de meilleur réalisateur ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "The Avengers: Age of Ultron"
-      ],
-      "answer": "Avengers : L'Ère d'Ultron",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Thelma et Louise",
-        "The Rocky Horror Picture Show",
-        "Shining"
-      ],
-      "id": "mintaka-f94f1042",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel film Avengers a eu le moins de recettes ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96758,29 +96223,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Qui a remporté le plus d’Oscars ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "Avengers 4",
-        "Avengers: Infinity War (deuxième partie)",
-        "Avengers: Phase finale"
-      ],
-      "answer": "Avengers: Endgame",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Fenêtre sur cour",
-        "Spider-Man",
-        "The Dark Knight : Le Chevalier noir"
-      ],
-      "id": "mintaka-f7db19e8",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel film détient le record pour le weekend d’ouverture le plus rentable ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -97328,29 +96770,6 @@
     },
     {
       "accepted": [
-        "Norv.",
-        "Royaume de Norvège",
-        "le Royaume de Norvège"
-      ],
-      "answer": "Norvège",
-      "category": "sport",
-      "choiceOnly": false,
-      "decoys": [
-        "Allemagne",
-        "Islande",
-        "États-Unis"
-      ],
-      "id": "mintaka-5c7a84d4",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel pays a remporté le plus de médailles d’or lors des Jeux olympiques d’hiver de 2018 ?",
-      "theme": "sports/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
         "Boston Celtics"
       ],
       "answer": "Celtics de Boston",
@@ -97551,7 +96970,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel fleuve traverse l’Équateur tout en étant le plus grand fleuve d’Amérique du Sud ?",
+      "prompt": "Quel est le plus grand fleuve d'Amérique du Sud ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -97608,7 +97027,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quels États sont limitrophes avec la Géorgie et le Tennessee ?",
+      "prompt": "Quel État est limitrophe à la fois de la Géorgie, du Tennessee et du Mississippi ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -97657,8 +97076,7 @@
     },
     {
       "accepted": [
-        "South Dakota",
-        "État du Mont Rushmore"
+        "South Dakota"
       ],
       "answer": "Dakota du Sud",
       "category": "geography",
@@ -98741,25 +98159,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Tatum O'Neal",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Marla Maples",
-        "Debbie Reynolds",
-        "Daisy Ridley"
-      ],
-      "id": "mintaka-7cb0e936",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quelle est l’actrice la plus jeune à avoir remporté un Oscar ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "Londres, Angleterre"
       ],
@@ -99276,11 +98675,11 @@
     },
     {
       "accepted": [
-        "Black Ops",
-        "Call of Duty 7",
-        "CoD 7"
+        "Black Ops III",
+        "Black Ops 3",
+        "Call of Duty: Black Ops 3"
       ],
-      "answer": "Call of Duty: Black Ops",
+      "answer": "Call of Duty: Black Ops III",
       "category": "videogames",
       "choiceOnly": false,
       "decoys": [
@@ -99293,7 +98692,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu de la série Call of Duty s’est vendu à plus d’exemplaires ?",
+      "prompt": "Quel jeu de la série Call of Duty s'est vendu au plus grand nombre d'exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -99333,7 +98732,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a gagné l’Oscar du meilleur acteur en mille neuf cent cinquante ?",
+      "prompt": "Qui a remporté l'Oscar du meilleur acteur en 1951, pour Cyrano de Bergerac ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -99914,25 +99313,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Qui a incarné Hermione Granger dans la série Harry Potter ?",
-      "theme": "movies/generic",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "X-Men 2",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Le Seigneur des anneaux : Le Retour du roi",
-        "Le Dernier Tango à Paris",
-        "Misery"
-      ],
-      "id": "mintaka-40174426",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Comment s’appelait le deuxième film des X-Men ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -100608,7 +99988,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a joué dans le film Le Parrain ?",
+      "prompt": "Qui joue Michael Corleone dans Le Parrain ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -100890,7 +100270,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a remporté l’Oscar de la meilleure actrice en 1947 ?",
+      "prompt": "Qui a remporté l'Oscar de la meilleure actrice en 1948 ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -101356,7 +100736,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Dans le film Shawshank Redemption de mille neuf cent quatre vingt-quatorze, qui était l’un des acteurs principaux ?",
+      "prompt": "Qui joue Andy Dufresne dans Les Évadés, sorti en 1994 ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -101479,7 +100859,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel acteur a le plus grand nombre de nominations aux Oscars pour ses performances ?",
+      "prompt": "Quel homme a reçu le plus de nominations aux Oscars d'interprétation ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -102449,8 +101829,7 @@
     {
       "accepted": [
         "Capitale du jeu",
-        "Sin City",
-        "ville du péché"
+        "Sin City"
       ],
       "answer": "Las Vegas",
       "category": "geography",
@@ -102515,7 +101894,6 @@
     },
     {
       "accepted": [
-        "La Grosse Pomme",
         "Ville de New York",
         "Ville de New-York"
       ],
@@ -103290,8 +102668,7 @@
     },
     {
       "accepted": [
-        "South Dakota",
-        "État du Mont Rushmore"
+        "South Dakota"
       ],
       "answer": "Dakota du Sud",
       "category": "geography",
@@ -103361,16 +102738,16 @@
       "category": "geography",
       "choiceOnly": true,
       "decoys": [
-        "Washington",
         "Bruxelles",
-        "Saint-Pétersbourg"
+        "Madrid",
+        "Rome"
       ],
       "id": "mintaka-59bcc7a0",
       "isAdult": false,
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel ville est entièrement construite sur de longs poteaux de bois ?",
+      "prompt": "Quelle capitale européenne est en grande partie construite sur des pieux de bois ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -103485,8 +102862,7 @@
     },
     {
       "accepted": [
-        "South Dakota",
-        "État du Mont Rushmore"
+        "South Dakota"
       ],
       "answer": "Dakota du Sud",
       "category": "geography",
@@ -103508,7 +102884,6 @@
     {
       "accepted": [
         "La ville aux sept collines",
-        "La ville éternelle",
         "l'Urbs"
       ],
       "answer": "Rome",
@@ -104018,8 +103393,7 @@
     {
       "accepted": [
         "Capitale du jeu",
-        "Sin City",
-        "ville du péché"
+        "Sin City"
       ],
       "answer": "Las Vegas",
       "category": "geography",
@@ -104039,9 +103413,7 @@
       "homeCountry": null
     },
     {
-      "accepted": [
-        "Beantown"
-      ],
+      "accepted": [],
       "answer": "Boston",
       "category": "geography",
       "choiceOnly": false,
@@ -104129,8 +103501,7 @@
         "Paname",
         "Pantruche",
         "Ville de Paris",
-        "Ville de l'Amour",
-        "Ville-Lumière"
+        "Ville de l'Amour"
       ],
       "answer": "Paris",
       "category": "geography",
@@ -104333,25 +103704,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Pittsburgh",
-      "category": "geography",
-      "choiceOnly": false,
-      "decoys": [
-        "Portland",
-        "Houston",
-        "Honolulu"
-      ],
-      "id": "mintaka-7b6d6d83",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quelle ville des États-Unis compte le plus grand nombre de ponts ?",
-      "theme": "geography/generic",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "République tunisienne",
         "Tun."
@@ -104420,8 +103772,7 @@
     {
       "accepted": [
         "Capitale du jeu",
-        "Sin City",
-        "ville du péché"
+        "Sin City"
       ],
       "answer": "Las Vegas",
       "category": "geography",
@@ -104610,16 +103961,16 @@
       "category": "history",
       "choiceOnly": false,
       "decoys": [
-        "Groenland",
         "Chili",
-        "Mongolie"
+        "Mexique",
+        "Colombie"
       ],
       "id": "mintaka-1a2653aa",
       "isAdult": false,
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Dans quel pays se trouvait la civilisation inca ?",
+      "prompt": "Dans quel pays actuel se trouve Cuzco, la capitale de l'Empire inca ?",
       "theme": "history/generic",
       "homeCountry": null
     },
@@ -105771,7 +105122,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Comment s’appelle la montagne sur laquelle, dans la Grèce antique, vivaient les douze dieux de l’Olympe ?",
+      "prompt": "Sur quelle montagne vivaient Zeus et les principaux dieux de la Grèce antique ?",
       "theme": "history/generic",
       "homeCountry": null
     },
@@ -106964,27 +106315,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [
-        "Call of Duty Classic"
-      ],
-      "answer": "Call of Duty",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Final Fantasy",
-        "Pokémon Jaune",
-        "Tomb Raider"
-      ],
-      "id": "mintaka-2553c011",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Comment s’appelait le premier jeu Call of Duty ?",
-      "theme": "videogames/generic",
-      "homeCountry": null
-    },
-    {
       "accepted": [],
       "answer": "Tetris",
       "category": "videogames",
@@ -107045,7 +106375,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Dans quel État se trouvent la plupart des universités de l’Ivy League ?",
+      "prompt": "Quel État compte le plus d'universités de l'Ivy League ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -107558,25 +106888,6 @@
     },
     {
       "accepted": [],
-      "answer": "Jack Nicholson",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Marlon Brando",
-        "Vin Diesel",
-        "Daniel Craig"
-      ],
-      "id": "mintaka-0e964779",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel acteur a le plus été nominé aux Oscars ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
       "answer": "Die Hard 4 : Retour en enfer",
       "category": "cinema",
       "choiceOnly": false,
@@ -107613,27 +106924,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quel est le film de la saga Piège de cristal qui a rapporté le moins d’argent à travers le monde ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "La meglio gioventù"
-      ],
-      "answer": "Nos meilleures années",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Lara Croft : Tomb Raider, le berceau de la vie",
-        "Première Sortie",
-        "Guerre et Paix"
-      ],
-      "id": "mintaka-24d536ed",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le plus long film en 2003 ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -108488,29 +107778,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [
-        "Black Ops",
-        "Call of Duty 7",
-        "CoD 7"
-      ],
-      "answer": "Call of Duty: Black Ops",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Les Sims 4",
-        "Spider-Man: Miles Morales",
-        "Disco Elysium"
-      ],
-      "id": "mintaka-7ac3e911",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel jeu Call of Duty a vendu le plus d’exemplaires ?",
-      "theme": "videogames/superlative",
-      "homeCountry": null
-    },
-    {
       "accepted": [],
       "answer": "Les Sims 4",
       "category": "videogames",
@@ -108548,25 +107815,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quel est le jeu de la série Mario Kart qui a vendu le plus d’exemplaires ?",
-      "theme": "videogames/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Star Citizen",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "The Legend of Zelda: Breath of the Wild",
-        "The Witcher 3 : Wild Hunt",
-        "The Last of Us Part II"
-      ],
-      "id": "mintaka-c3b10ad3",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel était le jeu vidéo le plus cher a développer ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -109157,17 +108405,9 @@
     },
     {
       "accepted": [
-        "Attack of the Clones",
-        "L'Attaque des clones",
-        "La Guerre des étoiles, épisode II",
-        "La Guerres des étoiles, épisode 2",
-        "Star Wars : L'Attaque des clones",
-        "Star Wars Episode II",
-        "Star Wars II",
-        "Star Wars, Episode II: Attack of the Clones",
-        "Star Wars: Attack of the Clones",
-        "Star Wars: Episode II - Attack of the Clones",
-        "Star Wars: L'Attaque des clones"
+        "La Revanche des Sith",
+        "Star Wars 3",
+        "Star Wars III"
       ],
       "answer": "Star Wars, épisode III : La Revanche des Sith",
       "category": "cinema",
@@ -109335,7 +108575,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a joué dans Fast and Furious ?",
+      "prompt": "Qui joue Dominic Toretto dans Fast and Furious ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -109498,7 +108738,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui jouait dans Le masque de Zorro ?",
+      "prompt": "Qui joue Zorro, alias Alejandro Murrieta, dans Le Masque de Zorro ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -109934,8 +109174,7 @@
     },
     {
       "accepted": [
-        "Ville de Détroit",
-        "Ville du Moteur"
+        "Ville de Détroit"
       ],
       "answer": "Détroit",
       "category": "geography",
@@ -110086,17 +109325,15 @@
     },
     {
       "accepted": [
-        "Stonewall Jackson",
-        "Thomas J. Jackson",
-        "Thomas Jackson"
+        "Stonewall Jackson"
       ],
-      "answer": "Stonewall Jackson",
+      "answer": "Stonewall",
       "category": "history",
       "choiceOnly": false,
       "decoys": [
-        "Benjamin Harrison",
-        "Franklin Pierce",
-        "Rutherford Birchard Hayes"
+        "Old Hickory",
+        "Honest Abe",
+        "Rough and Ready"
       ],
       "id": "mintaka-bfaa3b41",
       "isAdult": false,
@@ -110476,7 +109713,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film a été réalisé par David Fincher dans lequel figure Brad Pitt ?",
+      "prompt": "Quel film de David Fincher avec Brad Pitt est sorti en 1999 ?",
       "theme": "movies/intersection",
       "homeCountry": null
     },
@@ -110538,7 +109775,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film a été produit par Steven Spielberg et est sorti en 2005 ?",
+      "prompt": "Quel film réalisé par Rob Marshall et produit par Steven Spielberg est sorti en 2005 ?",
       "theme": "movies/intersection",
       "homeCountry": null
     },
@@ -110616,7 +109853,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle actrice de cinéma a épousé Cooke Maroney et a joué par après dans les films X-Men ?",
+      "prompt": "Quelle actrice, mariée à Cooke Maroney, a joué Mystique dans les films X-Men ?",
       "theme": "movies/intersection",
       "homeCountry": null
     },
@@ -110759,7 +109996,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film réalisé par Martin Scorsese a pour acteur Leonardo DiCaprio ?",
+      "prompt": "Dans quel film de Martin Scorsese Leonardo DiCaprio joue-t-il Howard Hughes ?",
       "theme": "movies/intersection",
       "homeCountry": null
     },
@@ -110914,28 +110151,9 @@
     },
     {
       "accepted": [
-        "Spider-Man : the movie"
-      ],
-      "answer": "Spider-Man",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Avengers: Endgame",
-        "Dune",
-        "Shutter Island"
-      ],
-      "id": "mintaka-7e658640",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le premier film Spider-Man en prise de vues réelles ?",
-      "theme": "movies/ordinal",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "Jurassic World 2"
+        "Le Monde perdu",
+        "Jurassic Park 2",
+        "The Lost World"
       ],
       "answer": "Le Monde perdu : Jurassic Park",
       "category": "cinema",
@@ -111258,37 +110476,16 @@
       "category": "cinema",
       "choiceOnly": false,
       "decoys": [
-        "Le Temps d'un week-end",
-        "Solo: A Star Wars Story",
-        "Divergente 2 : L'Insurrection"
+        "Transformers : L'Âge de l'extinction",
+        "Transformers : La Face cachée de la Lune",
+        "Transformers: The Last Knight"
       ],
       "id": "mintaka-3b0e4f5c",
       "isAdult": false,
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus court des films Transformers ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "Richmond Reed Carradine"
-      ],
-      "answer": "John Carradine",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Tobin Bell",
-        "Wilt Chamberlain",
-        "Warwick Davis"
-      ],
-      "id": "mintaka-7a5c98ee",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel acteur a joué dans le plus de films et le plus de séries télévisées ?",
+      "prompt": "Quel est le plus court des films Transformers en prise de vues réelles ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -111456,14 +110653,14 @@
       "decoys": [
         "Raptors de Toronto",
         "Thunder d'Oklahoma City",
-        "Liberty de New York"
+        "Knicks de New York"
       ],
       "id": "mintaka-68aa514d",
       "isAdult": false,
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle équipe est à domicile au Barclays Center et est la propriété de Joe Tsai ?",
+      "prompt": "Quelle équipe de NBA joue à domicile au Barclays Center et appartient à Joe Tsai ?",
       "theme": "sports/intersection",
       "homeCountry": null
     },
@@ -111579,9 +110776,10 @@
     },
     {
       "accepted": [
-        "Minnesota Timberwolves"
+        "Milwaukee Bucks",
+        "Bucks"
       ],
-      "answer": "Timberwolves du Minnesota",
+      "answer": "Bucks de Milwaukee",
       "category": "sport",
       "choiceOnly": false,
       "decoys": [
@@ -111594,7 +110792,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle a été la première équipe de Ray Allen, lorsqu’il a commencé sa carrière ?",
+      "prompt": "Avec quelle équipe Ray Allen a-t-il commencé sa carrière en NBA ?",
       "theme": "sports/ordinal",
       "homeCountry": null
     },
@@ -111912,7 +111110,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays sert de frontière et unit deux continents en même temps ?",
+      "prompt": "Quel pays relie l'Afrique et l'Asie par la péninsule du Sinaï ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -112659,29 +111857,6 @@
     },
     {
       "accepted": [
-        "Sans coeur",
-        "Sans cœur",
-        "Série Kingdom Hearts"
-      ],
-      "answer": "Kingdom Hearts",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Tomb Raider",
-        "Halo",
-        "The Legend of Zelda"
-      ],
-      "id": "mintaka-67c048a6",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel jeu Kingdom Hearts a été le plus vendu ?",
-      "theme": "videogames/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
         "Pol.",
         "République de Pologne",
         "République polonaise",
@@ -112979,7 +112154,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel était le quatrième État à ratifier les articles de la confédération ?",
+      "prompt": "Quel a été le quatrième État à ratifier la Constitution des États-Unis ?",
       "theme": "history/ordinal",
       "homeCountry": null
     },
@@ -113144,25 +112319,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Qui était le vingt-septième président des États-Unis d’Amérique ?",
-      "theme": "history/ordinal",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Egbert",
-      "category": "history",
-      "choiceOnly": false,
-      "decoys": [
-        "Pépin d'Italie",
-        "Alfred le Grand",
-        "Charlemagne"
-      ],
-      "id": "mintaka-7c93d484",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Qui était le premier souverain d’Angleterre ?",
       "theme": "history/ordinal",
       "homeCountry": null
     },
@@ -113659,7 +112815,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel État joint le Mississippi et l’Arkansas ?",
+      "prompt": "Quel État borde à la fois le Mississippi, l'Arkansas et le Texas ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -113702,7 +112858,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel État abrite le parc national de Grand Teton et fait de l’alouette des champs son oiseau emblématique ?",
+      "prompt": "Quel État abrite le parc national de Grand Teton et a pour oiseau emblématique la sturnelle de l'Ouest ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -113926,25 +113082,6 @@
       "note": null,
       "prompt": "Dans l'ordre chronologique de l'histoire, quel est le deuxième film de l'univers cinématographique Marvel ?",
       "theme": "movies/ordinal",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Le Hobbit : La Bataille des Cinq Armées",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "La Fureur de vivre",
-        "Démineurs",
-        "Very Bad Trip 2"
-      ],
-      "id": "mintaka-0c57e1eb",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel film de la Terre du Milieu, entre Le Seigneur des anneaux et Le Hobbit, a eu le plus gros budget ?",
-      "theme": "movies/superlative",
       "homeCountry": null
     },
     {
@@ -114291,7 +113428,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a remporté l’Oscar du meilleur acteur en deux mille onze ?",
+      "prompt": "Qui a remporté l'Oscar du meilleur acteur en 2012 ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -114897,9 +114034,7 @@
       "homeCountry": null
     },
     {
-      "accepted": [
-        "Beantown"
-      ],
+      "accepted": [],
       "answer": "Boston",
       "category": "geography",
       "choiceOnly": false,
@@ -115047,15 +114182,15 @@
       "choiceOnly": true,
       "decoys": [
         "Saint-Louis",
-        "Shanghai",
-        "Dubaï"
+        "Boston",
+        "San Francisco"
       ],
       "id": "mintaka-33752d33",
       "isAdult": false,
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle ville a connu un incendie majeur dans les années mille huit cent ?",
+      "prompt": "Quelle ville américaine a été ravagée par un grand incendie en octobre 1871 ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -115378,7 +114513,7 @@
       "category": "history",
       "choiceOnly": false,
       "decoys": [
-        "Californie",
+        "Alaska",
         "Floride",
         "Hawaï"
       ],
@@ -115387,7 +114522,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Dans quel État américain s’est déroulée la guerre américano-mexicaine ?",
+      "prompt": "L'annexion de quel État par les États-Unis, en 1845, a contribué à déclencher la guerre américano-mexicaine ?",
       "theme": "history/generic",
       "homeCountry": null
     },
@@ -116003,16 +115138,11 @@
     },
     {
       "accepted": [
-        "14-18",
-        "Grande Guerre",
-        "Grande guerre",
-        "Guerre 14-18",
-        "Guerre mondiale (1914-1918)",
-        "Première guerre",
-        "guerre de 14-18",
-        "la der des ders",
-        "la guerre pour mettre fin à la guerre",
-        "la guerre pour mettre fin à toutes les guerres"
+        "Deuxième Guerre mondiale",
+        "2e Guerre mondiale",
+        "Deuxième Guerre",
+        "39-45",
+        "Guerre 39-45"
       ],
       "answer": "Seconde Guerre mondiale",
       "category": "history",
@@ -116027,16 +115157,14 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la guerre dans laquelle la plupart des pays se sont impliquées ?",
+      "prompt": "Quelle guerre a impliqué le plus grand nombre de pays ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
     {
       "accepted": [
-        "Chine",
-        "Chine communiste",
-        "Chine continentale",
-        "Chine populaire"
+        "République d'Inde",
+        "République de l'Inde"
       ],
       "answer": "Inde",
       "category": "geography",
@@ -264485,7 +263613,7 @@
       "category": "geography",
       "choiceOnly": true,
       "decoys": [
-        "St. Louis",
+        "Miami",
         "Xangai",
         "Dubai"
       ],
@@ -265869,14 +264997,14 @@
       "category": "geography",
       "choiceOnly": true,
       "decoys": [
-        "Washington",
         "Bruxelas",
-        "São Petersburgo"
+        "Madrid",
+        "Roma"
       ],
       "id": "pt-mintaka-59bcc7a0",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual destas cidades está inteiramente construída sobre longas estacas de madeira?",
+      "prompt": "Que capital europeia foi em grande parte construída sobre estacas de madeira?",
       "theme": "geography/generic",
       "isAdult": false,
       "language": "pt",
@@ -268678,25 +267806,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Avatar",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "A Guerra das Estrelas",
-        "The Revenant: O Renascido",
-        "Thor: Ragnarok"
-      ],
-      "id": "pt-mintaka-9c9b40ee",
-      "isWellKnown": true,
-      "note": null,
-      "prompt": "Qual é o filme com a maior receita bruta de bilheteira do mundo?",
-      "theme": "movies/superlative",
-      "isAdult": false,
-      "language": "pt",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "Eastwood"
       ],
@@ -269335,7 +268444,7 @@
       "id": "pt-mintaka-b0b16347",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Na cronologia da história, contando com os spin-offs, qual é o quarto filme de Star Wars?",
+      "prompt": "Na cronologia da história, contando com os spin-offs mas sem a animação, qual é o quarto filme de Star Wars?",
       "theme": "movies/ordinal",
       "isAdult": false,
       "language": "pt",
@@ -270227,25 +269336,6 @@
       "note": null,
       "prompt": "Na cronologia da história, qual é o primeiro filme de A Guerra das Estrelas?",
       "theme": "movies/ordinal",
-      "isAdult": false,
-      "language": "pt",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Star Citizen",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "The Legend of Zelda: Breath of the Wild",
-        "The Witcher 3: Wild Hunt",
-        "The Last of Us Part II"
-      ],
-      "id": "pt-mintaka-c3b10ad3",
-      "isWellKnown": true,
-      "note": null,
-      "prompt": "Qual é o videojogo mais caro de sempre a desenvolver?",
-      "theme": "videogames/superlative",
       "isAdult": false,
       "language": "pt",
       "homeCountry": null

@@ -2207,7 +2207,7 @@
     "prompt": "Qual destas cidades foi devastada por um grande incêndio no século XIX?",
     "answer": "Chicago",
     "decoys": [
-      "St. Louis",
+      "Miami",
       "Xangai",
       "Dubai"
     ],
@@ -3454,12 +3454,12 @@
     "isWellKnown": true,
     "choiceOnly": true,
     "theme": "geography/generic",
-    "prompt": "Qual destas cidades está inteiramente construída sobre longas estacas de madeira?",
+    "prompt": "Que capital europeia foi em grande parte construída sobre estacas de madeira?",
     "answer": "Amesterdão",
     "decoys": [
-      "Washington",
       "Bruxelas",
-      "São Petersburgo"
+      "Madrid",
+      "Roma"
     ],
     "accepted": [
       "Amsterdam"
@@ -5994,23 +5994,6 @@
     "note": null
   },
   {
-    "id": "pt-mintaka-9c9b40ee",
-    "from": "mintaka-9c9b40ee",
-    "category": "cinema",
-    "isWellKnown": true,
-    "choiceOnly": false,
-    "theme": "movies/superlative",
-    "prompt": "Qual é o filme com a maior receita bruta de bilheteira do mundo?",
-    "answer": "Avatar",
-    "decoys": [
-      "A Guerra das Estrelas",
-      "The Revenant: O Renascido",
-      "Thor: Ragnarok"
-    ],
-    "accepted": [],
-    "note": null
-  },
-  {
     "id": "pt-mintaka-9dae698c",
     "from": "mintaka-9dae698c",
     "category": "cinema",
@@ -6579,7 +6562,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/ordinal",
-    "prompt": "Na cronologia da história, contando com os spin-offs, qual é o quarto filme de Star Wars?",
+    "prompt": "Na cronologia da história, contando com os spin-offs mas sem a animação, qual é o quarto filme de Star Wars?",
     "answer": "Han Solo: Uma História de Star Wars",
     "decoys": [
       "A Série Divergente: Insurreição",
@@ -7397,23 +7380,6 @@
       "Star Wars Episódio I",
       "The Phantom Menace"
     ],
-    "note": null
-  },
-  {
-    "id": "pt-mintaka-c3b10ad3",
-    "from": "mintaka-c3b10ad3",
-    "category": "videogames",
-    "isWellKnown": true,
-    "choiceOnly": false,
-    "theme": "videogames/superlative",
-    "prompt": "Qual é o videojogo mais caro de sempre a desenvolver?",
-    "answer": "Star Citizen",
-    "decoys": [
-      "The Legend of Zelda: Breath of the Wild",
-      "The Witcher 3: Wild Hunt",
-      "The Last of Us Part II"
-    ],
-    "accepted": [],
     "note": null
   },
   {

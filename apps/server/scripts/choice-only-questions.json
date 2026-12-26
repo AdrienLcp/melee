@@ -60,28 +60,10 @@
     "why": "Jericho, Byblos and others also claim to be the oldest inhabited city, so only the choices single out Damascus."
   },
   {
-    "id": "mintaka-48eaaf25",
-    "language": "fr",
-    "prompt": "Quelle est la plus grande capitale d’Afrique par sa population ?",
-    "why": "Cairo or Kinshasa depends on city limits versus metro area, so a typed Cairo is as defensible."
-  },
-  {
     "id": "mintaka-5134adc9",
     "language": "fr",
     "prompt": "Quel pays faisait partie des puissances Alliées et a été envahi par l’Allemagne ?",
     "why": "Germany invaded several Allied countries, Poland and France among them, so only the choices single out the USSR."
-  },
-  {
-    "id": "mintaka-53a16389",
-    "language": "fr",
-    "prompt": "Quel est le pays le plus pauvre du monde ?",
-    "why": "Burundi, South Sudan and others swap the bottom rank year to year, so only the choices single one out."
-  },
-  {
-    "id": "mintaka-5965b76b",
-    "language": "fr",
-    "prompt": "Quel film a été réalisé par Quentin Tarantino et dans lequel figurait Uma Thurman ?",
-    "why": "Pulp Fiction is also a Tarantino film with Uma Thurman, so typed the prompt does not single out Kill Bill."
   },
   {
     "id": "mintaka-59bcc7a0",

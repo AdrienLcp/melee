@@ -20,8 +20,8 @@
     "why": "'Console à commande manuelle' is a mistranslation of handheld."
   },
   "mintaka-0c57e1eb": {
-    "prompt": "Quel film de la Terre du Milieu, entre Le Seigneur des anneaux et Le Hobbit, a eu le plus gros budget ?",
-    "why": "The answer is a Hobbit film, not a Lord of the Rings one, and budget rankings are trivia nobody remembers."
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
   },
   "mintaka-0dde63bc": {
     "drop": true,
@@ -38,8 +38,8 @@
     "why": "The garbled prompt answers Russia for the USSR, and Ukraine as a decoy was part of the right answer."
   },
   "mintaka-0ea61937": {
-    "prompt": "Quel petit pays européen est le plus riche du monde par habitant ?",
-    "why": "Luxembourg is not the smallest country in the world, so the two clauses never meet in one answer."
+    "drop": true,
+    "why": "Asked elsewhere in the bank, and wrong or ambiguous here."
   },
   "mintaka-0eb83ec6": {
     "prompt": "Quelle est la plus haute montagne du monde ?",
@@ -75,7 +75,15 @@
   },
   "mintaka-1ee0fa7b": {
     "prompt": "Comment s’appelle l’empereur romain qui est resté au pouvoir le plus longtemps ?",
-    "why": "'Pendant longtemps' does not ask for a superlative, so several candidates fit."
+    "why": "The accepted spellings held the prompt's own words, or another answer.",
+    "accepted": [
+      "César Auguste",
+      "Empereur Romain Auguste",
+      "Gaius Julius Caesar Augustus",
+      "Octave",
+      "Octavien",
+      "Octavius Caesar"
+    ]
   },
   "mintaka-1f2af69b": {
     "prompt": "Qui joue Wolverine dans le film X-Men ?",
@@ -128,7 +136,15 @@
   "mintaka-2f806991": {
     "answer": "Seconde Guerre mondiale",
     "decoys": ["Première Guerre mondiale", "guerre de Sécession", "Vikings"],
-    "why": "The Second World War drew in more countries than the First, so the decoy was the right answer."
+    "why": "The accepted spellings held the prompt's own words, or another answer.",
+    "prompt": "Quelle guerre a impliqué le plus grand nombre de pays ?",
+    "accepted": [
+      "Deuxième Guerre mondiale",
+      "2e Guerre mondiale",
+      "Deuxième Guerre",
+      "39-45",
+      "Guerre 39-45"
+    ]
   },
   "mintaka-2fe22f4c": {
     "prompt": "Qui fut la première personne à remporter un Oscar d’interprétation pour un rôle dans une langue autre que l’anglais ?",
@@ -455,8 +471,8 @@
     "why": "it asks which country and answers Moscow; all three wrong answers are cities too"
   },
   "mintaka-17cb0347": {
-    "prompt": "Quel est le titre du troisième film de la série « Rocky » ?",
-    "why": "The prompt read \"du troisième la série\", a garbled machine translation."
+    "drop": true,
+    "why": "The prompt says its own answer."
   },
   "mintaka-21d8f51d": {
     "drop": true,
@@ -502,7 +518,8 @@
   "mintaka-38ea1979": {
     "answer": "Star Wars, épisode III : La Revanche des Sith",
     "prompt": "Dans l’ordre de l’histoire, quel est le troisième film de la saga Star Wars ?",
-    "why": "Episode II is third in neither story order (Episode III) nor release order (Episode VI)."
+    "why": "The accepted spellings held the prompt's own words, or another answer.",
+    "accepted": ["La Revanche des Sith", "Star Wars 3", "Star Wars III"]
   },
   "mintaka-40e75ee3": {
     "drop": true,
@@ -550,7 +567,8 @@
   },
   "mintaka-70c0c454": {
     "prompt": "Quelle ville est appelée la Ville du péché ?",
-    "why": "'pêché' means fished, the sin is 'péché'."
+    "why": "The accepted spellings held the prompt's own words, or another answer.",
+    "accepted": ["Capitale du jeu", "Sin City"]
   },
   "mintaka-70f78727": {
     "drop": true,
@@ -612,7 +630,8 @@
   },
   "mintaka-93c72042": {
     "answer": "Le Monde perdu : Jurassic Park",
-    "why": "The second Jurassic Park film is The Lost World, not Fallen Kingdom."
+    "why": "The accepted spellings held the prompt's own words, or another answer.",
+    "accepted": ["Le Monde perdu", "Jurassic Park 2", "The Lost World"]
   },
   "mintaka-95a0ec53": {
     "drop": true,
@@ -868,7 +887,8 @@
   },
   "mintaka-7487d160": {
     "answer": "Charles III",
-    "why": "Charles III acceded at 73, older than William IV at 64, so the answer is out of date."
+    "why": "The accepted spellings held the prompt's own words, or another answer.",
+    "accepted": ["Charles III du Royaume-Uni", "Charles"]
   },
   "mintaka-8191cb22": {
     "drop": true,
@@ -944,7 +964,8 @@
   },
   "mintaka-68143e57": {
     "prompt": "Quelle ville est surnommée la Ville du péché ?",
-    "why": "'Pêché' means fished; sin is 'péché'."
+    "why": "The accepted spellings held the prompt's own words, or another answer.",
+    "accepted": ["Capitale du jeu", "Sin City"]
   },
   "mintaka-68663d7b": {
     "drop": true,
@@ -959,8 +980,8 @@
     "why": "Nixon held no office during the Second World War and resigned rather than being removed, so neither half of the prompt fits him"
   },
   "mintaka-241197ce": {
-    "prompt": "Dans l’ordre chronologique de l’histoire, films dérivés compris, quel est le cinquième film Star Wars ?",
-    "why": "Read as release order, the fifth Star Wars film is Attack of the Clones; Rogue One is only fifth in story order."
+    "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le cinquième film Star Wars ?",
+    "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-433585d8": {
     "drop": true,
@@ -1073,7 +1094,12 @@
   "mintaka-a2f2b67c": {
     "answer": "Jurassic World : Le Monde d'après",
     "prompt": "Quel film, parmi les Jurassic Park et Jurassic World, est le plus long ?",
-    "why": "Dominion (147 min) is longer than The Lost World, the prompt misspells Jurassic, and running times are trivia nobody holds."
+    "why": "The accepted spellings held the prompt's own words, or another answer.",
+    "accepted": [
+      "Jurassic World 3",
+      "Le Monde d'après",
+      "Jurassic World: Dominion"
+    ]
   },
   "mintaka-a8bf3993": {
     "drop": true,
@@ -1156,8 +1182,8 @@
     "why": "the fastest goal in a World Cup is Hakan Şükür’s at eleven seconds; Benteke’s record is a qualifier"
   },
   "mintaka-b0b16347": {
-    "prompt": "Dans l’ordre chronologique de l’histoire, films dérivés compris, quel est le quatrième film Star Wars ?",
-    "why": "Read as release order, the fourth Star Wars film is The Phantom Menace; Solo is only fourth in story order."
+    "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le quatrième film Star Wars ?",
+    "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-b3dc4455": {
     "drop": true,
@@ -1237,7 +1263,8 @@
   },
   "mintaka-badad24a": {
     "answer": "Inde",
-    "why": "India overtook China as the most populous country in 2023."
+    "why": "The accepted spellings held the prompt's own words, or another answer.",
+    "accepted": ["République d'Inde", "République de l'Inde"]
   },
   "mintaka-baf21d28": {
     "drop": true,
@@ -1264,12 +1291,14 @@
     "why": "it asks for the best-selling Call of Duty, which the bank has already dropped as unsettled by sales figures by edition"
   },
   "mintaka-be293282": {
-    "answer": "Star Wars, épisode VII : Le Réveil de la Force",
-    "why": "The Force Awakens, not Endgame, holds the US domestic box-office record, and the domestic chart is American detail."
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
   },
   "mintaka-bfaa3b41": {
-    "answer": "Stonewall Jackson",
-    "why": "it asks for the nickname and answered with the name — unlike the Las Vegas row, the three wrong answers here are Civil War figures, so naming the nickname leaves a question that works picked as well as typed"
+    "answer": "Stonewall",
+    "why": "The accepted spellings held the prompt's own words, or another answer.",
+    "accepted": ["Stonewall Jackson"],
+    "decoys": ["Old Hickory", "Honest Abe", "Rough and Ready"]
   },
   "mintaka-bfdadd49": {
     "prompt": "Quelle équipe jouait au Staples Center et avait Chris Paul dans ses rangs ?",
@@ -1304,8 +1333,8 @@
     "why": "Never says which sport the national team plays."
   },
   "mintaka-c99a8a99": {
-    "prompt": "Dans l’ordre chronologique de l’histoire, films dérivés compris, quel est le septième film Star Wars ?",
-    "why": "Read as release order, the seventh Star Wars film is The Force Awakens; The Empire Strikes Back is only seventh in story order."
+    "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le septième film Star Wars ?",
+    "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-c475e41d": {
     "drop": true,
@@ -1332,8 +1361,9 @@
     "why": "Never says which league; the Indiana Fever or a college team also fit."
   },
   "mintaka-cb6798d5": {
-    "prompt": "Quel est le pays le plus riche du monde par habitant ?",
-    "why": "Without 'per capita' the richest country is the United States, not Luxembourg."
+    "prompt": "Quel pays de l'Union européenne a le PIB par habitant le plus élevé ?",
+    "why": "The answer was false or out of date for the question as asked.",
+    "decoys": ["Pologne", "Portugal", "Grèce"]
   },
   "mintaka-cbcd4bc4": {
     "prompt": "Quelle est la première ville à avoir accueilli les Jeux olympiques d’été et d’hiver ?",
@@ -1432,8 +1462,8 @@
     "why": "Daisy being Peach's cousin is a fan theory Nintendo never stated."
   },
   "mintaka-dd38c8ec": {
-    "prompt": "Dans l’ordre chronologique de l’histoire, films dérivés compris, quel est le sixième film Star Wars ?",
-    "why": "Read as release order, the sixth Star Wars film is Revenge of the Sith; A New Hope is only sixth in story order."
+    "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le sixième film Star Wars ?",
+    "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-dd49c33f": {
     "prompt": "Pendant quelle guerre se déroule le film Autant en emporte le vent ?",
@@ -1646,7 +1676,8 @@
   "mintaka-fc64b63c": {
     "answer": "Inde",
     "decoys": ["République populaire de Chine", "Israël", "Cap-Vert"],
-    "why": "India overtook China as Asia's most populous country in 2023."
+    "why": "The accepted spellings held the prompt's own words, or another answer.",
+    "accepted": ["République d'Inde", "République de l'Inde"]
   },
   "mintaka-fca3b99d": {
     "drop": true,
@@ -6543,5 +6574,468 @@
   "polyfact-Q912226-P61-Q312587": {
     "drop": true,
     "why": "Two of its three decoys were the same line."
+  },
+  "mintaka-2553c011": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "mintaka-44c30f4d": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "mintaka-40174426": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "mintaka-8b0fbe97": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "mintaka-9bd0b6f2": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "mintaka-75085dd5": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "mintaka-204812e6": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "mintaka-671fa282": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "mintaka-7e658640": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "mintaka-67c048a6": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-b6f09984": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-5e5c14f0": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-c3b10ad3": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-00686d0b": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-d1ffc2f1": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-17e2beec": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-9c9b40ee": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-9fa8a79b": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-f7db19e8": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-a225f9ee": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-f94f1042": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-53a16389": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-7b6d6d83": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-3658a9af": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-7a5c98ee": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-24d536ed": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-7c93d484": {
+    "drop": true,
+    "why": "A record that moves with each release, or that no source settles."
+  },
+  "mintaka-5c7a84d4": {
+    "drop": true,
+    "why": "Asked elsewhere in the bank, and wrong or ambiguous here."
+  },
+  "mintaka-7ac3e911": {
+    "drop": true,
+    "why": "Asked elsewhere in the bank, and wrong or ambiguous here."
+  },
+  "mintaka-48eaaf25": {
+    "drop": true,
+    "why": "Asked elsewhere in the bank, and wrong or ambiguous here."
+  },
+  "mintaka-d647d492": {
+    "drop": true,
+    "why": "Asked elsewhere in the bank, and wrong or ambiguous here."
+  },
+  "mintaka-fb759159": {
+    "drop": true,
+    "why": "Asked elsewhere in the bank, and wrong or ambiguous here."
+  },
+  "mintaka-0e964779": {
+    "drop": true,
+    "why": "Asked elsewhere in the bank, and wrong or ambiguous here."
+  },
+  "mintaka-bf9ec32a": {
+    "drop": true,
+    "why": "Asked elsewhere in the bank, and wrong or ambiguous here."
+  },
+  "mintaka-5965b76b": {
+    "drop": true,
+    "why": "Asked elsewhere in the bank, and wrong or ambiguous here."
+  },
+  "mintaka-851faa9d": {
+    "drop": true,
+    "why": "Asked elsewhere in the bank, and wrong or ambiguous here."
+  },
+  "mintaka-7cb0e936": {
+    "drop": true,
+    "why": "Asked elsewhere in the bank, and wrong or ambiguous here."
+  },
+  "mintaka-02ede5e4": {
+    "prompt": "Sur quelle montagne vivaient Zeus et les principaux dieux de la Grèce antique ?",
+    "why": "The prompt said its own answer."
+  },
+  "mintaka-25149fb9": {
+    "prompt": "Quel a été le quatrième État à ratifier la Constitution des États-Unis ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-59bf61bc": {
+    "prompt": "L'annexion de quel État par les États-Unis, en 1845, a contribué à déclencher la guerre américano-mexicaine ?",
+    "decoys": ["Alaska", "Floride", "Hawaï"],
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-d41203d0": {
+    "prompt": "Quel joueur des Bucks de Milwaukee a participé au All-Star Game 2021 de la NBA ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-9fcfcbda": {
+    "prompt": "Qui a remporté six championnats de NBA et mesure 1,98 m ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-4890a194": {
+    "prompt": "Quel joueur possède le plus de bagues du Super Bowl ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-6d4d9f3d": {
+    "prompt": "Quel pays a remporté le plus de médailles, toutes couleurs confondues, aux Jeux olympiques d'hiver de 2018 ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-f217e64e": {
+    "prompt": "Quel attaquant de l'Ajax a marqué, à 18 ans, le but de la victoire en finale de la Ligue des champions 1995 ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-68aa514d": {
+    "prompt": "Quelle équipe de NBA joue à domicile au Barclays Center et appartient à Joe Tsai ?",
+    "decoys": [
+      "Raptors de Toronto",
+      "Thunder d'Oklahoma City",
+      "Knicks de New York"
+    ],
+    "why": "The Liberty plays there too, for the same owner."
+  },
+  "mintaka-40e15d22": {
+    "prompt": "Avec quelle équipe Ray Allen a-t-il commencé sa carrière en NBA ?",
+    "answer": "Bucks de Milwaukee",
+    "accepted": ["Milwaukee Bucks", "Bucks"],
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-c26e9cad": {
+    "prompt": "Quel jeu de la série Call of Duty s'est vendu au plus grand nombre d'exemplaires ?",
+    "answer": "Call of Duty: Black Ops III",
+    "accepted": ["Black Ops III", "Black Ops 3", "Call of Duty: Black Ops 3"],
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-fe6cf8b0": {
+    "prompt": "Quel jeu a été élu jeu de l'année aux Game Awards 2019 ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-dca9611f": {
+    "prompt": "Quel État de la côte Est des États-Unis a la plus grande superficie totale, eaux comprises ?",
+    "decoys": ["Géorgie", "Caroline du Nord", "État de New York"],
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-cb358143": {
+    "prompt": "Quel grand fleuve d'Amérique du Nord coule du nord au sud, du Minnesota au golfe du Mexique ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-aed9d850": {
+    "prompt": "Quelle est l'agglomération la plus peuplée d'Afrique ?",
+    "answer": "Le Caire",
+    "accepted": ["Caire"],
+    "decoys": ["Lagos", "Kinshasa", "Nairobi"],
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-3b04a59e": {
+    "prompt": "Quelle ville a été classée la plus pluvieuse des États-Unis, hors Alaska et Hawaï, dans une étude de 2007 ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-ad15bd02": {
+    "prompt": "Quel État abrite le parc national de Grand Teton et a pour oiseau emblématique la sturnelle de l'Ouest ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-576f678b": {
+    "prompt": "Quel président des États-Unis a été le premier visé par une procédure de destitution votée par la Chambre des représentants ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-410c6d19": {
+    "prompt": "Lequel des quatre empereurs romains de l'an 69 a régné le moins longtemps ?",
+    "decoys": ["Galba", "Vitellius", "Vespasien"],
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-33752d33": {
+    "prompt": "Quelle ville américaine a été ravagée par un grand incendie en octobre 1871 ?",
+    "decoys": ["Saint-Louis", "Boston", "San Francisco"],
+    "why": "Saint-Louis burnt in 1849."
+  },
+  "mintaka-1a2653aa": {
+    "prompt": "Dans quel pays actuel se trouve Cuzco, la capitale de l'Empire inca ?",
+    "decoys": ["Chili", "Mexique", "Colombie"],
+    "why": "The Inca Empire reached into Chile."
+  },
+  "mintaka-bac7691e": {
+    "prompt": "Quel État est limitrophe à la fois de la Géorgie, du Tennessee et du Mississippi ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-93418219": {
+    "prompt": "Quel État borde à la fois le Mississippi, l'Arkansas et le Texas ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-f4616345": {
+    "prompt": "Quel pays relie l'Afrique et l'Asie par la péninsule du Sinaï ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-59bcc7a0": {
+    "prompt": "Quelle capitale européenne est en grande partie construite sur des pieux de bois ?",
+    "decoys": ["Bruxelles", "Madrid", "Rome"],
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-d821b090": {
+    "prompt": "Quel fils de Livia Drusilla, frère cadet de Tibère, était le beau-fils de l'empereur Auguste ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-5134adc9": {
+    "prompt": "Quel pays a été envahi par l'Allemagne en juin 1941, lors de l'opération Barbarossa ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-46cc53fc": {
+    "prompt": "Quel État compte le plus d'universités de l'Ivy League ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-605ceb23": {
+    "prompt": "Quel État a vu naître le plus de présidents américains ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-3a72ecbc": {
+    "prompt": "Quel pays a accueilli le plus de Jeux olympiques modernes ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-8c28dd69": {
+    "prompt": "Quel est le plus grand fleuve d'Amérique du Sud ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-fe541d01": {
+    "prompt": "Quel président américain a obtenu le plus de voix lors d'une seule élection ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-3d62451a": {
+    "prompt": "Quel film de Martin Scorsese, sorti en 2013, contient plus de 500 fois le mot « fuck » ?",
+    "decoys": ["Les Infiltrés", "Shutter Island", "Hugo Cabret"],
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-3b0e4f5c": {
+    "prompt": "Quel est le plus court des films Transformers en prise de vues réelles ?",
+    "decoys": [
+      "Transformers : L'Âge de l'extinction",
+      "Transformers : La Face cachée de la Lune",
+      "Transformers: The Last Knight"
+    ],
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-d6ef9a28": {
+    "prompt": "Qui a remporté l'Oscar du meilleur acteur en 1951, pour Cyrano de Bergerac ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-4b084e8a": {
+    "prompt": "Qui a remporté l'Oscar du meilleur acteur en 2012 ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-55eb1ed7": {
+    "prompt": "Qui a remporté l'Oscar de la meilleure actrice en 1948 ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-6092bf62": {
+    "prompt": "Qui est la plus jeune personne à avoir remporté un Oscar, hors Oscars d'honneur ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-bc601b46": {
+    "accepted": [
+      "Twilight, chapitre 4 : Révélation 1re partie",
+      "Twilight, chapitre IV : Révélation 1ère partie",
+      "Twilight, chapitre IV partie 1 : Révélation"
+    ],
+    "why": "The accepted spellings held the prompt's own words, or another answer."
+  },
+  "mintaka-d17bf935": {
+    "prompt": "Quelle actrice a joué dans Simples Secrets (Marvin's Room) et détient le record de nominations aux Oscars d'interprétation ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-fdc3c6d4": {
+    "prompt": "Quel fleuve traverse La Nouvelle-Orléans avant de se jeter dans le golfe du Mexique ?",
+    "decoys": ["Hudson", "Colorado", "Potomac"],
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-ae0a58fb": {
+    "prompt": "Quel est le plus grand État américain par sa superficie ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-61068fba": {
+    "prompt": "Quel État américain a l'altitude moyenne la plus élevée ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-d28e564f": {
+    "prompt": "Quelle actrice, mariée à Cooke Maroney, a joué Mystique dans les films X-Men ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-12a4c0ff": {
+    "prompt": "Quel homme a reçu le plus de nominations aux Oscars d'interprétation ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-77b2aca4": {
+    "prompt": "Quel film réalisé par Brian De Palma, sorti en 1993, a pour acteur principal Al Pacino ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-61cba0b9": {
+    "prompt": "Dans quel film de Martin Scorsese Leonardo DiCaprio joue-t-il Howard Hughes ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-293f70d0": {
+    "prompt": "Quel film de David Fincher avec Brad Pitt est sorti en 1999 ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-247f56fb": {
+    "prompt": "Quel film de Martin Scorsese avec Daniel Day-Lewis est sorti en 2002 ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-fd4d3a28": {
+    "prompt": "Quel film des frères Coen avec John Turturro a reçu la Palme d'or en 1991 ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-c0db4c57": {
+    "prompt": "Quel film réalisé par Rob Marshall et produit par Steven Spielberg est sorti en 2005 ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-a7502aef": {
+    "prompt": "Qui joue Dominic Toretto dans Fast and Furious ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-8345d8e2": {
+    "prompt": "Qui joue Michael Corleone dans Le Parrain ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-6006f70d": {
+    "prompt": "Qui joue Zorro, alias Alejandro Murrieta, dans Le Masque de Zorro ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-2eef33ab": {
+    "prompt": "Qui joue Andy Dufresne dans Les Évadés, sorti en 1994 ?",
+    "why": "Several answers fitted the words, or the French was garbled."
+  },
+  "mintaka-483627c7": {
+    "prompt": "Quel est le plus court des films Star Wars en prise de vues réelles ?",
+    "why": "The answer was false or out of date for the question as asked."
+  },
+  "mintaka-175b9eff": {
+    "accepted": ["Missouri"],
+    "why": "The river's bare name was refused."
+  },
+  "mintaka-72008f2b": {
+    "accepted": ["Capitale du jeu", "Sin City"],
+    "why": "The accepted spellings held the prompt's own words, or another answer."
+  },
+  "mintaka-13cdde92": {
+    "accepted": [],
+    "why": "The accepted spellings held the prompt's own words, or another answer."
+  },
+  "mintaka-744cb216": {
+    "accepted": [],
+    "why": "The accepted spellings held the prompt's own words, or another answer."
+  },
+  "mintaka-05aecdca": {
+    "accepted": ["South Dakota"],
+    "why": "The accepted spellings held the prompt's own words, or another answer."
+  },
+  "mintaka-6b2d6b91": {
+    "accepted": ["South Dakota"],
+    "why": "The accepted spellings held the prompt's own words, or another answer."
+  },
+  "mintaka-87159ed1": {
+    "accepted": ["South Dakota"],
+    "why": "The accepted spellings held the prompt's own words, or another answer."
+  },
+  "mintaka-2065ef28": {
+    "accepted": ["La ville aux sept collines", "l'Urbs"],
+    "why": "The accepted spellings held the prompt's own words, or another answer."
+  },
+  "mintaka-da200240": {
+    "accepted": [
+      "FR-75",
+      "Lutèce",
+      "Paname",
+      "Pantruche",
+      "Ville de Paris",
+      "Ville de l'Amour"
+    ],
+    "why": "The accepted spellings held the prompt's own words, or another answer."
+  },
+  "mintaka-003056f0": {
+    "accepted": ["Ville de New York", "Ville de New-York"],
+    "why": "The accepted spellings held the prompt's own words, or another answer."
+  },
+  "mintaka-507af740": {
+    "accepted": ["Ville de Détroit"],
+    "why": "The accepted spellings held the prompt's own words, or another answer."
+  },
+  "mintaka-d04de8b7": {
+    "accepted": [
+      "César Auguste",
+      "Empereur Romain Auguste",
+      "Gaius Julius Caesar Augustus",
+      "Octave",
+      "Octavien",
+      "Octavius Caesar"
+    ],
+    "why": "The accepted spellings held the prompt's own words, or another answer."
   }
 }

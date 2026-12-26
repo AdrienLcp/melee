@@ -1,11 +1,5 @@
 [
   {
-    "id": "mintaka-00686d0b",
-    "language": "fr",
-    "prompt": "Quel est le jeu vidéo ayant rapporté le plus en 2020 ?",
-    "why": "The top-grossing game of 2020 is a sales-chart detail nobody at a table knows."
-  },
-  {
     "id": "mintaka-021c4433",
     "language": "fr",
     "prompt": "Quelle dynastie a régné le plus longtemps sur la Chine ?",
@@ -124,12 +118,6 @@
     "language": "fr",
     "prompt": "Qui était le premier souverain de Grèce ?",
     "why": "Otto of Bavaria as the first king of modern Greece is a detail almost nobody knows."
-  },
-  {
-    "id": "mintaka-0c57e1eb",
-    "language": "fr",
-    "prompt": "Quel film de la Terre du Milieu, entre Le Seigneur des anneaux et Le Hobbit, a eu le plus gros budget ?",
-    "why": "The answer is a Hobbit film, not a Lord of the Rings one, and budget rankings are trivia nobody remembers."
   },
   {
     "id": "mintaka-0ce053f9",
@@ -384,12 +372,6 @@
     "why": "Winslet is misspelt 'Winslow', and that Cameron drew it himself is behind-the-scenes trivia."
   },
   {
-    "id": "mintaka-24d536ed",
-    "language": "fr",
-    "prompt": "Quel est le plus long film en 2003 ?",
-    "why": "La meglio gioventù as the longest film of 2003 is a running-time record nobody knows."
-  },
-  {
     "id": "mintaka-24e8eae1",
     "language": "fr",
     "prompt": "Quel film a été réalisé par George Lucas et est sorti en 1971 ?",
@@ -568,12 +550,6 @@
     "language": "fr",
     "prompt": "Quel montagne se situe dans la chaîne des Cascades et est le plus élevé de l’État de Washington ?",
     "why": "Washington State's highest peak is US state geography that never crossed over."
-  },
-  {
-    "id": "mintaka-3658a9af",
-    "language": "fr",
-    "prompt": "Quel acteur a joué dans le plus de films ?",
-    "why": "Eric Roberts having the most film credits is a database curiosity no quiz player knows."
   },
   {
     "id": "mintaka-37b050bd",
@@ -984,12 +960,6 @@
     "why": "Each Twilight film's running time is detail nobody remembers."
   },
   {
-    "id": "mintaka-5e5c14f0",
-    "language": "fr",
-    "prompt": "Quel est le jeu de la série Grand Theft Auto qui a été le moins vendu ?",
-    "why": "The worst-selling GTA is a sales-chart detail nobody knows."
-  },
-  {
     "id": "mintaka-5e897784",
     "language": "fr",
     "prompt": "Qui a été le premier président américain à effectuer deux mandats non consécutifs ?",
@@ -1126,12 +1096,6 @@
     "language": "fr",
     "prompt": "Quelle est la troisième montagne la plus haute d’Asie ?",
     "why": "Naming the third-highest summit in Asia is mountaineering trivia beyond a typical table."
-  },
-  {
-    "id": "mintaka-67c048a6",
-    "language": "fr",
-    "prompt": "Quel jeu Kingdom Hearts a été le plus vendu ?",
-    "why": "Sales figures across Kingdom Hearts entries are known to almost nobody."
   },
   {
     "id": "mintaka-67d58d44",
@@ -1398,24 +1362,6 @@
     "why": "Counting the Super Smash Bros. series to its fifth entry is fan-level trivia."
   },
   {
-    "id": "mintaka-7a5c98ee",
-    "language": "fr",
-    "prompt": "Quel acteur a joué dans le plus de films et le plus de séries télévisées ?",
-    "why": "John Carradine's credit count is a record almost nobody knows."
-  },
-  {
-    "id": "mintaka-7ac3e911",
-    "language": "fr",
-    "prompt": "Quel jeu Call of Duty a vendu le plus d’exemplaires ?",
-    "why": "Which Call of Duty sold most is disputed sales data nobody knows."
-  },
-  {
-    "id": "mintaka-7b6d6d83",
-    "language": "fr",
-    "prompt": "Quelle ville des États-Unis compte le plus grand nombre de ponts ?",
-    "why": "Pittsburgh's bridge count is American trivia."
-  },
-  {
     "id": "mintaka-7b86635e",
     "language": "fr",
     "prompt": "Quel script d’un film des années 80 a été rejeté à plus de 40 reprises avant d’être acheté par Universal Studios ?",
@@ -1426,18 +1372,6 @@
     "language": "fr",
     "prompt": "Lequel des films Harry Potter est-il le plus long ?",
     "why": "Each Harry Potter film's running time is detail nobody remembers."
-  },
-  {
-    "id": "mintaka-7c93d484",
-    "language": "fr",
-    "prompt": "Qui était le premier souverain d’Angleterre ?",
-    "why": "England's first sovereign is contested between Egbert and Æthelstan and guessed blind."
-  },
-  {
-    "id": "mintaka-7cb0e936",
-    "language": "fr",
-    "prompt": "Quelle est l’actrice la plus jeune à avoir remporté un Oscar ?",
-    "why": "Tatum O'Neal is unknown to a French table and her record is Oscar-history trivia."
   },
   {
     "id": "mintaka-7d8a94d2",
@@ -1534,12 +1468,6 @@
     "language": "fr",
     "prompt": "Où a été moulée la Cloche de la liberté ?",
     "why": "Where the Liberty Bell was cast is American history trivia."
-  },
-  {
-    "id": "mintaka-851faa9d",
-    "language": "fr",
-    "prompt": "Qui est le plus jeune acteur à avoir remporté un Oscar ?",
-    "why": "Tatum O'Neal is a name almost no French player could produce."
   },
   {
     "id": "mintaka-85f17774",
@@ -1848,12 +1776,6 @@
     "why": "Which Final Fantasy grossed the most is revenue trivia only industry watchers know."
   },
   {
-    "id": "mintaka-9fa8a79b",
-    "language": "fr",
-    "prompt": "Quel est le film le plus cher produit par Christopher Nolan ?",
-    "why": "The budget ranking of Nolan's productions is film-industry detail a table would guess blind when typed."
-  },
-  {
     "id": "mintaka-9fafb67c",
     "language": "fr",
     "prompt": "Quel est le cinquième épisode de la série Call of Duty ?",
@@ -2046,12 +1968,6 @@
     "why": "The size ranking of the Great Lakes is US geography few French adults know."
   },
   {
-    "id": "mintaka-b6f09984",
-    "language": "fr",
-    "prompt": "Quel est le jeu de la série Assassins Creed qui a été le plus vendu ?",
-    "why": "Which Assassin's Creed sold best is a sales-chart detail, with Origins among the decoys."
-  },
-  {
     "id": "mintaka-b8f6c897",
     "language": "fr",
     "prompt": "Quel est le film au plus gros budget de tous les temps ?",
@@ -2128,12 +2044,6 @@
     "language": "fr",
     "prompt": "Quel film a gagné le plus d’Oscars sans remporter celui du meilleur film ?",
     "why": "Cabaret holding the most Oscars without Best Picture is an awards record few know."
-  },
-  {
-    "id": "mintaka-be293282",
-    "language": "fr",
-    "prompt": "Quel est le plus gros succès cinématographique de tous les temps aux États-Unis ?",
-    "why": "The Force Awakens, not Endgame, holds the US domestic box-office record, and the domestic chart is American detail."
   },
   {
     "id": "mintaka-bf6b8daa",
@@ -2404,12 +2314,6 @@
     "language": "fr",
     "prompt": "Qui est la mère de Carrie Fisher ?",
     "why": "Debbie Reynolds as Carrie Fisher's mother is Hollywood family trivia."
-  },
-  {
-    "id": "mintaka-d647d492",
-    "language": "fr",
-    "prompt": "Quel empereur Romain a eu le règne le plus court ?",
-    "why": "The shortest Roman reign is a contested detail (Gordian I and II were shorter than Otho) that nobody knows."
   },
   {
     "id": "mintaka-d6a510dc",
@@ -2796,12 +2700,6 @@
     "why": "Counting Call of Duty to its sixth instalment is fan-level trivia."
   },
   {
-    "id": "mintaka-f94f1042",
-    "language": "fr",
-    "prompt": "Quel film Avengers a eu le moins de recettes ?",
-    "why": "Which Avengers film grossed least is box-office detail nobody remembers."
-  },
-  {
     "id": "mintaka-f9d097f1",
     "language": "fr",
     "prompt": "Qui a animé la première cérémonie des Oscars ?",
@@ -2824,12 +2722,6 @@
     "language": "fr",
     "prompt": "Quelle ville est la capitale de la Californie ?",
     "why": "California's capital is US state trivia most French adults miss."
-  },
-  {
-    "id": "mintaka-fb759159",
-    "language": "fr",
-    "prompt": "Comment s’appelait le roi le plus élancé de l’histoire de l’Angleterre ?",
-    "why": "Edward IV as the tallest English king is a detail almost nobody knows."
   },
   {
     "id": "mintaka-fc0da314",
