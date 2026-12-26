@@ -1849,26 +1849,6 @@
     "note": null
   },
   {
-    "id": "pt-mintaka-292b20e6",
-    "from": "mintaka-292b20e6",
-    "category": "geography",
-    "isWellKnown": true,
-    "choiceOnly": false,
-    "theme": "geography/generic",
-    "prompt": "Em que cidade fica o Monumento a Washington?",
-    "answer": "Washington",
-    "decoys": [
-      "São Petersburgo",
-      "Munique",
-      "Amesterdão"
-    ],
-    "accepted": [
-      "Washington D.C.",
-      "Washington DC"
-    ],
-    "note": null
-  },
-  {
     "id": "pt-mintaka-2955c588",
     "from": "mintaka-2955c588",
     "category": "history",
@@ -14513,7 +14493,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Films de guerre",
-    "prompt": "Que filme de guerra começa com um discurso do general Patton?",
+    "prompt": "Que filme de guerra começa com o discurso de um general diante de uma enorme bandeira americana?",
     "answer": "Patton",
     "decoys": [
       "Nascido para Matar",

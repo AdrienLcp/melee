@@ -141,12 +141,12 @@
   },
   {
     "accepted": {
-      "en": ["Bactrian camel"],
+      "en": ["Camel"],
       "fr": ["Chameau de Bactriane"],
       "pt": ["Camelo-bactriano"]
     },
     "answer": {
-      "en": "Camel",
+      "en": "Bactrian camel",
       "fr": "Chameau",
       "pt": "Camelo"
     },

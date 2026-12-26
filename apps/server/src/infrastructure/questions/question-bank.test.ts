@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test'
 
 import { DEFAULT_QUIZ_SETTINGS, type QuizSettings } from '@melee/protocol/game'
+import { LOCALES } from '@melee/protocol/locale'
 import {
   type QuestionCategory,
   type QuestionLanguage,
@@ -320,6 +321,18 @@ describe('drawQuestion', () => {
 
     expect(winnable.map((question) => question.id)).toEqual([])
   }, 30_000)
+
+  it('[bank] deals four different lines in every language', () => {
+    const repeated = BANKED_QUESTIONS.filter(({ answer, decoys }) =>
+      LOCALES.some(
+        (locale) =>
+          new Set([answer, ...decoys].map((line) => line[locale])).size <=
+          decoys.length
+      )
+    )
+
+    expect(repeated.map(({ id }) => id)).toEqual([])
+  })
 
   /**
    * The guard a room has against repeating itself is by id, and upstream

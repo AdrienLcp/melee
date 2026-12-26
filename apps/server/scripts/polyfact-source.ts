@@ -500,7 +500,9 @@ export const withDecoysSpread = ({
             : (leastUsedFit({
                 answer: candidate.answer,
                 answerYear,
-                beside: kept,
+                // Those still to come as well: a swap that lands on one of
+                // them deals the row the same line twice.
+                beside: [...kept, ...candidate.decoys.slice(kept.length + 1)],
                 pool,
                 uses,
                 years

@@ -77,6 +77,7 @@ describe('withDecoysSpread', () => {
 
     expect(spread?.decoys).not.toContain('Pline le Jeune')
     expect(spread?.decoys.every((decoy) => MODERNS.includes(decoy))).toBe(true)
+    expect(new Set(spread?.decoys).size).toBe(3)
   })
 
   /**

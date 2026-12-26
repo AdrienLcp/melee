@@ -336,7 +336,7 @@
     "decoys": ["Une chèvre", "Un cheval", "Un cochon"],
     "id": "kids-fr-magic-beans",
     "note": null,
-    "prompt": "Dans « Jack et le Haricot magique », contre quoi Jack échange-t-il les haricots ?",
+    "prompt": "Dans « Jack et le Haricot magique », qu'est-ce que Jack échange contre les haricots magiques ?",
     "tier": "medium"
   },
   {

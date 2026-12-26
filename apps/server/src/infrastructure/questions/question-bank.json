@@ -6885,7 +6885,7 @@
       "isAdult": false,
       "language": "fr",
       "note": "« Un monde parfait » a été inspiré par son propre film, « Le Ricain », réalisé en 1977.",
-      "prompt": "Qui a réalisé en 1993 le film « Un monde parfait », avec Clint Eastwood ?",
+      "prompt": "Qui a réalisé en 1993 le film « Un monde parfait », avec Kevin Costner ?",
       "theme": "Clint Eastwood",
       "isWellKnown": true,
       "homeCountry": null
@@ -10400,7 +10400,7 @@
       "isAdult": false,
       "language": "fr",
       "note": "Le film a obtenu sept Oscars en 1970.",
-      "prompt": "Quel film de guerre commence par une allocution du général Patton ?",
+      "prompt": "Quel film de guerre commence par le discours d'un général devant un immense drapeau américain ?",
       "theme": "Films de guerre",
       "isWellKnown": true,
       "homeCountry": null
@@ -15743,25 +15743,6 @@
       "note": "Selon une certaine croyance populaire forte, la bière Hoegaarden est souvent citée comme étant la première des bières blanches.",
       "prompt": "Quelle bière belge reste la référence au pays des blanches ?",
       "theme": "Bières belges",
-      "isWellKnown": false,
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Asti",
-      "category": "everyday",
-      "choiceOnly": false,
-      "decoys": [
-        "Turin",
-        "Rivoli",
-        "Biella"
-      ],
-      "id": "oqdb-396-1",
-      "isAdult": false,
-      "language": "fr",
-      "note": "Seuls ont droit à la DOCG les vins blancs récoltés à l'intérieur de l'aire de production définie par le décret.",
-      "prompt": "Autour de quelle ville italienne fabrique-t-on l'Asti Spumante ?",
-      "theme": "Boissons hors des frontières",
       "isWellKnown": false,
       "homeCountry": null
     },
@@ -48789,28 +48770,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [
-        "L'Hexagone",
-        "la République française"
-      ],
-      "answer": "France",
-      "category": "everyday",
-      "choiceOnly": false,
-      "decoys": [
-        "tsarat de Moscou",
-        "Australie",
-        "tsarat de Moscou"
-      ],
-      "id": "polyfact-Q548205-P27-Q142",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "De quelle nationalité était Hubert Robert ?",
-      "theme": "country of citizenship",
-      "homeCountry": null
-    },
-    {
       "accepted": [],
       "answer": "Canada",
       "category": "everyday",
@@ -55208,25 +55167,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Qui est l'auteur de l'œuvre 'Les Orientales' ?",
-      "theme": "author",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "René Descartes",
-      "category": "arts",
-      "choiceOnly": false,
-      "decoys": [
-        "François Pétis de La Croix",
-        "François Pétis de La Croix",
-        "Charles Perrault"
-      ],
-      "id": "polyfact-Q1206702-P50-Q9191",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Qui est l'auteur de l'ouvrage 'Règles pour la direction de l'esprit' ?",
       "theme": "author",
       "homeCountry": null
     },
@@ -65192,25 +65132,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Apple",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Acorn Computers",
-        "Acorn Computers",
-        "Crytek UK"
-      ],
-      "id": "polyfact-Q648357-P178-Q312",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Par quelle entreprise FaceTime a-t-il été développé ?",
-      "theme": "developer",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "Free Radical Design"
       ],
@@ -65721,25 +65642,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Par quel studio Five Nights at Freddy's : Security Breach a-t-il été développé ?",
-      "theme": "developer",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Lockheed Martin",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Red Barrels",
-        "Nintendo Software Technology",
-        "Nintendo Software Technology"
-      ],
-      "id": "polyfact-Q837405-P178-Q7240",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Par quelle entreprise le Lockheed F-94 Starfire a-t-il été développé ?",
       "theme": "developer",
       "homeCountry": null
     },
@@ -66503,27 +66405,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [
-        "Mistwalker Corporation"
-      ],
-      "answer": "Mistwalker",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Posit PBC",
-        "Posit PBC",
-        "New World Computing"
-      ],
-      "id": "polyfact-Q1780896-P178-Q1584831",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Par quel studio The Last Story a-t-il été développé ?",
-      "theme": "developer",
-      "homeCountry": null
-    },
-    {
       "accepted": [],
       "answer": "Google",
       "category": "videogames",
@@ -67244,25 +67125,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Koei Tecmo Holdings",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Atlassian",
-        "Kemco",
-        "Kemco"
-      ],
-      "id": "polyfact-Q911976-P178-Q1576915",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Par quelle société le jeu Warriors: Legends of Troy a-t-il été développé ?",
-      "theme": "developer",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "Chunsoft Co., Ltd."
       ],
@@ -67755,25 +67617,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Par qui le jeu Just Dance 2016 a-t-il été développé ?",
-      "theme": "developer",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Team Ninja",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Lucasfilm Games",
-        "Cinemaware",
-        "Cinemaware"
-      ],
-      "id": "polyfact-Q1180890-P178-Q2740414",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Dead or Alive a été développé par qui ?",
       "theme": "developer",
       "homeCountry": null
     },
@@ -68388,25 +68231,6 @@
       "language": "fr",
       "note": null,
       "prompt": "World of Warcraft: Wrath of the Lich King a été développé par qui ?",
-      "theme": "developer",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Norinco",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Food and Drug Administration",
-        "Food and Drug Administration",
-        "Namco Tales Studio"
-      ],
-      "id": "polyfact-Q429898-P178-Q1538336",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Le char de combat Al-Khalid a été développé par quelle entreprise ?",
       "theme": "developer",
       "homeCountry": null
     },
@@ -70171,27 +69995,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [
-        "Damien Steven Hirst"
-      ],
-      "answer": "Damien Hirst",
-      "category": "arts",
-      "choiceOnly": false,
-      "decoys": [
-        "James Cameron",
-        "Jordan Mechner",
-        "Jordan Mechner"
-      ],
-      "id": "polyfact-Q6400207-P170-Q294326",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Par qui l'œuvre 'For the Love of God' a-t-elle été créée ?",
-      "theme": "creator",
-      "homeCountry": null
-    },
-    {
       "accepted": [],
       "answer": "Leslie Stevens",
       "category": "arts",
@@ -70573,27 +70376,6 @@
     },
     {
       "accepted": [
-        "Vincent Willem van Gogh"
-      ],
-      "answer": "Vincent van Gogh",
-      "category": "arts",
-      "choiceOnly": false,
-      "decoys": [
-        "George Orwell",
-        "Iwao Takamoto",
-        "George Orwell"
-      ],
-      "id": "polyfact-Q2271805-P170-Q5582",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel artiste a créé le tableau 'Champ de blé avec cyprès' ?",
-      "theme": "creator",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
         "IFAW-France"
       ],
       "answer": "Fonds international pour la protection des animaux",
@@ -70768,27 +70550,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Par qui Raksha a-t-elle été créée ?",
-      "theme": "creator",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "Donato di Niccolo di Betto Bardi"
-      ],
-      "answer": "Donatello",
-      "category": "arts",
-      "choiceOnly": false,
-      "decoys": [
-        "Antonello de Messine",
-        "Fra Angelico",
-        "Fra Angelico"
-      ],
-      "id": "polyfact-Q771017-P170-Q37562",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Par qui le monument équestre à Gattamelata a-t-il été créé ?",
       "theme": "creator",
       "homeCountry": null
     },
@@ -79220,28 +78981,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quel joueur d'échecs a inventé l'ouverture appelée partie catalane ?",
-      "theme": "discoverer or inventor",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "Claude Bertholet",
-        "Claude Berthollet"
-      ],
-      "answer": "Claude-Louis Berthollet",
-      "category": "science",
-      "choiceOnly": false,
-      "decoys": [
-        "Iwan Müller",
-        "John Hanning Speke",
-        "Iwan Müller"
-      ],
-      "id": "polyfact-Q912226-P61-Q312587",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Par qui l'eau de Javel a-t-elle été découverte ou inventée ?",
       "theme": "discoverer or inventor",
       "homeCountry": null
     },
@@ -94747,25 +94486,24 @@
     },
     {
       "accepted": [
-        "Louis Dieudonné",
-        "Louis XIV de France",
-        "Louis le Grand",
-        "le Roi-Soleil"
+        "Elizabeth II",
+        "Élisabeth",
+        "la reine Élisabeth II"
       ],
-      "answer": "Louis XIV",
+      "answer": "Élisabeth II",
       "category": "history",
       "choiceOnly": false,
       "decoys": [
+        "Victoria",
         "George III",
-        "George Washington",
-        "Benjamin Franklin"
+        "Henri VIII"
       ],
       "id": "mintaka-269e0ca7",
       "isAdult": false,
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel monarque britannique a-t-il eu le plus long règne ?",
+      "prompt": "Quel monarque britannique a eu le plus long règne ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -102963,31 +102701,6 @@
     },
     {
       "accepted": [
-        "Washington D.C.",
-        "Washington DC",
-        "Washington, D.C.",
-        "Washington, District de Columbia",
-        "Washington, district de Columbia"
-      ],
-      "answer": "Washington",
-      "category": "geography",
-      "choiceOnly": false,
-      "decoys": [
-        "Saint-Pétersbourg",
-        "Munich",
-        "Amsterdam"
-      ],
-      "id": "mintaka-292b20e6",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Où se trouve le monument de Washington ?",
-      "theme": "geography/generic",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
         "Municipalité et comté de Denver"
       ],
       "answer": "Denver",
@@ -107839,7 +107552,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus long film a avoir remporté un Oscar ?",
+      "prompt": "Quel est le plus long film de fiction à avoir remporté un Oscar ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -115229,25 +114942,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Pise",
-      "category": "geography",
-      "choiceOnly": false,
-      "decoys": [
-        "La Valette",
-        "Melbourne",
-        "Damas"
-      ],
-      "id": "mintaka-9ced84ad",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Dans quelle ville se trouve la Tour de Pise ?",
-      "theme": "geography/generic",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "Allemagne de l'Est",
         "DDR",
@@ -116526,25 +116220,6 @@
       "note": null,
       "prompt": "Quelle île hawaïenne comprend le volcan le plus actif de l’État, mais est aussi la plus grande île hawaïenne ?",
       "theme": "geography/intersection",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Djibouti",
-      "category": "geography",
-      "choiceOnly": false,
-      "decoys": [
-        "Somalie",
-        "Érythrée",
-        "Éthiopie"
-      ],
-      "id": "mintaka-3b4a2856",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "De quel pays Djibouti est-elle la capitale ?",
-      "theme": "geography/generic",
       "homeCountry": null
     },
     {
@@ -121193,13 +120868,13 @@
     },
     {
       "accepted": [],
-      "answer": "7 zones ;",
+      "answer": "7 zones",
       "category": "science",
       "choiceOnly": false,
       "decoys": [
-        "5 zones ;",
-        "6 zones ;",
-        "8 zones."
+        "5 zones",
+        "6 zones",
+        "8 zones"
       ],
       "id": "vikidia-droite-6",
       "isAdult": false,
@@ -121212,13 +120887,13 @@
     },
     {
       "accepted": [],
-      "answer": "11 zones ;",
+      "answer": "11 zones",
       "category": "science",
       "choiceOnly": false,
       "decoys": [
-        "8 zones ;",
-        "13 zones ;",
-        "16 zones."
+        "8 zones",
+        "13 zones",
+        "16 zones"
       ],
       "id": "vikidia-droite-7",
       "isAdult": false,
@@ -186110,27 +185785,6 @@
       "language": "en",
       "note": null,
       "prompt": "In Magic: The Gathering, what was a tribute card to Jamie Wakefield's late wife Marilyn, who loved horses?",
-      "theme": "Entertainment: Board Games",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "Carcassona"
-      ],
-      "answer": "Carcassonne",
-      "category": "everyday",
-      "choiceOnly": false,
-      "decoys": [
-        "Paris",
-        "Marseille",
-        "Clermont-Ferrand"
-      ],
-      "id": "otdb-5bfc1f0c5fcd",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "en",
-      "note": null,
-      "prompt": "Carcassonne is based on which French town?",
       "theme": "Entertainment: Board Games",
       "homeCountry": null
     },
@@ -264442,28 +264096,6 @@
     },
     {
       "accepted": [
-        "Washington D.C.",
-        "Washington DC"
-      ],
-      "answer": "Washington",
-      "category": "geography",
-      "choiceOnly": false,
-      "decoys": [
-        "São Petersburgo",
-        "Munique",
-        "Amesterdão"
-      ],
-      "id": "pt-mintaka-292b20e6",
-      "isWellKnown": true,
-      "note": null,
-      "prompt": "Em que cidade fica o Monumento a Washington?",
-      "theme": "geography/generic",
-      "isAdult": false,
-      "language": "pt",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
         "EUA",
         "América"
       ],
@@ -278475,7 +278107,7 @@
       "id": "pt-oqdb-39-4",
       "isWellKnown": true,
       "note": "O filme ganhou sete Óscares em 1971.",
-      "prompt": "Que filme de guerra começa com um discurso do general Patton?",
+      "prompt": "Que filme de guerra começa com o discurso de um general diante de uma enorme bandeira americana?",
       "theme": "Films de guerre",
       "isAdult": false,
       "language": "pt",

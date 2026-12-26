@@ -188,6 +188,7 @@ export const decoysOf = ({
 
   if (
     wrong.length !== 3 ||
+    new Set(wrong).size !== wrong.length ||
     first === undefined ||
     second === undefined ||
     third === undefined

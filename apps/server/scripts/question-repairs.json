@@ -147,8 +147,8 @@
     "why": "Red Dead Redemption 2, a decoy, also sold over 60 million and was co-developed by Rockstar North."
   },
   "mintaka-3b4a2856": {
-    "decoys": ["Somalie", "Érythrée", "Éthiopie"],
-    "why": "The question asks for a country but the decoys were cities."
+    "drop": true,
+    "why": "The prompt says its own answer."
   },
   "mintaka-3bc022e3": {
     "drop": true,
@@ -6450,5 +6450,98 @@
   "vikidia-atome-3": {
     "accepted": ["négative"],
     "why": "The adjective in its other gender."
+  },
+  "mintaka-269e0ca7": {
+    "accepted": ["Elizabeth II", "Élisabeth", "la reine Élisabeth II"],
+    "answer": "Élisabeth II",
+    "decoys": ["Victoria", "George III", "Henri VIII"],
+    "prompt": "Quel monarque britannique a eu le plus long règne ?",
+    "why": "The answer was Louis XIV, who never reigned over Britain."
+  },
+  "mintaka-234bfa40": {
+    "prompt": "Quel est le plus long film de fiction à avoir remporté un Oscar ?",
+    "why": "A longer documentary, O.J.: Made in America, has won one since."
+  },
+  "oqdb-89-2": {
+    "prompt": "Qui a réalisé en 1993 le film « Un monde parfait », avec Kevin Costner ?",
+    "why": "The prompt says its own answer."
+  },
+  "oqdb-39-4": {
+    "prompt": "Quel film de guerre commence par le discours d'un général devant un immense drapeau américain ?",
+    "why": "The prompt says its own answer."
+  },
+  "vikidia-droite-6": {
+    "answer": "7 zones",
+    "decoys": ["5 zones", "6 zones", "8 zones"],
+    "why": "The source's list punctuation was left on every line."
+  },
+  "vikidia-droite-7": {
+    "answer": "11 zones",
+    "decoys": ["8 zones", "13 zones", "16 zones"],
+    "why": "The source's list punctuation was left on every line."
+  },
+  "oqdb-396-1": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "mintaka-9ced84ad": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "mintaka-292b20e6": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "otdb-5bfc1f0c5fcd": {
+    "drop": true,
+    "why": "The prompt says its own answer."
+  },
+  "polyfact-Q548205-P27-Q142": {
+    "drop": true,
+    "why": "Two of its three decoys were the same line."
+  },
+  "polyfact-Q1206702-P50-Q9191": {
+    "drop": true,
+    "why": "Two of its three decoys were the same line."
+  },
+  "polyfact-Q648357-P178-Q312": {
+    "drop": true,
+    "why": "Two of its three decoys were the same line."
+  },
+  "polyfact-Q837405-P178-Q7240": {
+    "drop": true,
+    "why": "Two of its three decoys were the same line."
+  },
+  "polyfact-Q1780896-P178-Q1584831": {
+    "drop": true,
+    "why": "Two of its three decoys were the same line."
+  },
+  "polyfact-Q911976-P178-Q1576915": {
+    "drop": true,
+    "why": "Two of its three decoys were the same line."
+  },
+  "polyfact-Q1180890-P178-Q2740414": {
+    "drop": true,
+    "why": "Two of its three decoys were the same line."
+  },
+  "polyfact-Q429898-P178-Q1538336": {
+    "drop": true,
+    "why": "Two of its three decoys were the same line."
+  },
+  "polyfact-Q6400207-P170-Q294326": {
+    "drop": true,
+    "why": "Two of its three decoys were the same line."
+  },
+  "polyfact-Q2271805-P170-Q5582": {
+    "drop": true,
+    "why": "Two of its three decoys were the same line."
+  },
+  "polyfact-Q771017-P170-Q37562": {
+    "drop": true,
+    "why": "Two of its three decoys were the same line."
+  },
+  "polyfact-Q912226-P61-Q312587": {
+    "drop": true,
+    "why": "Two of its three decoys were the same line."
   }
 }
