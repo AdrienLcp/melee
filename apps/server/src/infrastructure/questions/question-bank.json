@@ -1937,7 +1937,7 @@
       "isAdult": true,
       "language": "fr",
       "note": "Pendant un certain temps, elle était connue sous le nom de Pamela Anderson Lee suite à son mariage avec Tommy Lee.",
-      "prompt": "Quelle Playmate a fait le plus de couvertures « Playboy » ?",
+      "prompt": "Fin 2026, quelle Playmate a fait le plus de couvertures « Playboy » ?",
       "theme": "Sexy playmate",
       "isWellKnown": true,
       "homeCountry": null
@@ -3764,7 +3764,7 @@
       "isAdult": false,
       "language": "fr",
       "note": "YouTube est un site web d'hébergement de vidéos sur lequel les utilisateurs peuvent envoyer, visualiser et partager des séquences vidéos. Il a été créé en février 2005 par trois anciens employés de PayPal.",
-      "prompt": "Quelle importante plate-forme de vidéos en ligne appartient à Google ?",
+      "prompt": "Fin 2026, quelle importante plate-forme de vidéos en ligne appartient à Google ?",
       "theme": "Alphaquizz #Y",
       "isWellKnown": true,
       "homeCountry": null
@@ -4466,7 +4466,7 @@
       "id": "oqdb-318-2",
       "isAdult": false,
       "language": "fr",
-      "note": "La girafe Sophie connaît encore un fort succès dans l'hexagone avec déjà plus de 816 000 exemplaires vendus en France.",
+      "note": null,
       "prompt": "Quelle girafe en caoutchouc pour bébés est apparue en 1961 ?",
       "theme": "Girafe au long cou",
       "isWellKnown": true,
@@ -6504,7 +6504,7 @@
       "id": "oqdb-498-1",
       "isAdult": false,
       "language": "fr",
-      "note": "L'actrice prononce le slogan « What did you expect » (À quoi vous attendiez-vous), qui reste le slogan actuel de Schweppes.",
+      "note": null,
       "prompt": "Pour quelle marque de boisson Nicole Kidman fut-elle égérie ?",
       "theme": "Boissons de stars",
       "isWellKnown": true,
@@ -6828,7 +6828,7 @@
       "isAdult": false,
       "language": "fr",
       "note": "Le Groupe Coyote fut durant un temps l'un des producteurs indépendants les plus importants du paysage audiovisuel français.",
-      "prompt": "Quelle société de production appartient à Christophe Dechavanne ?",
+      "prompt": "Quelle société de production Christophe Dechavanne a-t-il fondée ?",
       "theme": "Christophe Dechavanne",
       "isWellKnown": false,
       "homeCountry": "FRA"
@@ -7188,8 +7188,8 @@
       "id": "oqdb-227-2",
       "isAdult": false,
       "language": "fr",
-      "note": "La Space Exploration Technologies Corporation, qui emploie aujourd'hui plus de 6 000 personnes, fut fondée le 6 mai 2002.",
-      "prompt": "De quelle société astronautique Elon Musk est-il cofondateur et PDG ?",
+      "note": "La Space Exploration Technologies Corporation fut fondée le 6 mai 2002.",
+      "prompt": "Fin 2026, de quelle société astronautique Elon Musk est-il le fondateur et le PDG ?",
       "theme": "Elon Musk",
       "isWellKnown": true,
       "homeCountry": null
@@ -15076,7 +15076,7 @@
       "isAdult": false,
       "language": "fr",
       "note": "La source de Chaudfontaine se situe dans la commune belge éponyme de Chaudfontaine, en Région wallonne.",
-      "prompt": "Quelle marque d'eau minérale belge appartient au groupe Coca-Cola ?",
+      "prompt": "Fin 2026, quelle marque d'eau minérale belge appartient au groupe Coca-Cola ?",
       "theme": "Voyage en eaux souterraines",
       "isWellKnown": false,
       "homeCountry": null
@@ -15133,7 +15133,7 @@
       "isAdult": false,
       "language": "fr",
       "note": "La série a été interrompue en 2002 puis relancée deux fois : en 2016 (saison 10) et en 2018 (saison 11). Ces retours ont ajouté 16 épisodes supplémentaires aux 202 épisodes initiaux, portant le total à 218 épisodes.",
-      "prompt": "Combien y a-t-il eu d'épisodes de la série télévisée « X-Files » ?",
+      "prompt": "Combien y a-t-il eu d'épisodes de la série « X-Files » avec Mulder et Scully, retours de 2016 et 2018 compris ?",
       "theme": "Défi chiffré #01",
       "isWellKnown": true,
       "homeCountry": null
@@ -19556,13 +19556,13 @@
       "decoys": [
         "Larry Ellison",
         "Bill Gates",
-        "Steeve Jobs"
+        "Steve Jobs"
       ],
       "id": "oqdb-303-1",
       "isAdult": false,
       "language": "fr",
       "note": "Linus Torvalds a découvert l'informatique vers l'âge de 11 ans grâce à l'ordinateur de son grand-père, un Commodore VIC-20.",
-      "prompt": "Qui a créé et dirige encore le noyau Linux ?",
+      "prompt": "Qui a créé le noyau Linux et le dirige encore fin 2026 ?",
       "theme": "Linux",
       "isWellKnown": true,
       "homeCountry": null
@@ -24885,7 +24885,7 @@
       "id": "oqdb-417-4",
       "isAdult": false,
       "language": "fr",
-      "note": "Rohff est le rappeur français qui a vendu le plus d'album solo parmi les rappeurs toujours en activité.",
+      "note": null,
       "prompt": "Quel est le style musical de l'album de Rohff, « La fierté des années » ?",
       "theme": "Chanteurs français",
       "isWellKnown": true,
@@ -26368,7 +26368,7 @@
       "isAdult": false,
       "language": "fr",
       "note": "Hormis la vapeur d'eau évacuée en quelques jours, les gaz à effet de serre mettent très longtemps à s'éliminer de l'atmosphère.",
-      "prompt": "Quel pays est le plus grand émetteur de gaz à effet de serre ?",
+      "prompt": "En 2025, quel pays est le plus grand émetteur de gaz à effet de serre ?",
       "theme": "Alerte climat",
       "isWellKnown": true,
       "homeCountry": null
@@ -26710,7 +26710,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays est aujourd'hui le plus grand producteur d'amandes ?",
+      "prompt": "En 2025, quel pays est le plus grand producteur d'amandes ?",
       "theme": "Exploration de l'amandier",
       "isWellKnown": false,
       "homeCountry": null
@@ -32925,7 +32925,7 @@
       "isAdult": false,
       "language": "fr",
       "note": "En Amérique du Nord, Volvic est considérée comme une eau de source, du fait de sa faible teneur en minéraux.",
-      "prompt": "À quel groupe agroalimentaire français appartient la marque Volvic ?",
+      "prompt": "Fin 2026, à quel groupe agroalimentaire français appartient la marque Volvic ?",
       "theme": "Eaux minérales",
       "isWellKnown": true,
       "homeCountry": "FRA"
@@ -35111,7 +35111,7 @@
       "id": "oqdb-73-1",
       "isAdult": false,
       "language": "fr",
-      "note": "Champion du monde de F1 en 2008, 2014, 2015, 2017, 2018 et 2019, il est aussi recordman du nombre de pole positions.",
+      "note": null,
       "prompt": "Qui a remporté en 2019 le titre de champion du monde de Formule 1 ?",
       "theme": "Champions de Formule 1",
       "isWellKnown": true,
@@ -35149,7 +35149,7 @@
       "id": "oqdb-73-3",
       "isAdult": false,
       "language": "fr",
-      "note": "À ce jour, Michael Schumacher détient la plupart des records de la Formule 1.",
+      "note": null,
       "prompt": "Combien de titres mondiaux Michael Schumacher a-t-il décrochés ?",
       "theme": "Champions de Formule 1",
       "isWellKnown": true,
@@ -35834,7 +35834,7 @@
       "isAdult": false,
       "language": "fr",
       "note": "Capable de conclure les points rapidement, Pete Sampras est le seul joueur de l'ère Open à avoir achevé six saisons au premier rang.",
-      "prompt": "Qui est devenu à 19 ans le plus jeune vainqueur du tournoi US Open ?",
+      "prompt": "Fin 2026, quel joueur, sacré à 19 ans, est le plus jeune vainqueur du simple messieurs de l'US Open ?",
       "theme": "Joueurs de tennis",
       "isWellKnown": true,
       "homeCountry": null
@@ -36232,7 +36232,7 @@
       "id": "oqdb-382-3",
       "isAdult": false,
       "language": "fr",
-      "note": "La franchise, évoluant dans la Division Sud-Est de la Conférence Est, appartient à Michael Jordan depuis 2010.",
+      "note": null,
       "prompt": "Quelle franchise fut en 2012 la pire équipe NBA en victoires ?",
       "theme": "NBA",
       "isWellKnown": true,
@@ -37144,7 +37144,7 @@
       "id": "oqdb-369-2",
       "isAdult": false,
       "language": "fr",
-      "note": "Il évolue dans l'équipe des Spurs de San Antonio depuis son arrivée dans la NBA en 2001.",
+      "note": null,
       "prompt": "Dans quelle pays est né le joueur de basket-ball Tony Parker ?",
       "theme": "Stars de la NBA",
       "isWellKnown": true,
@@ -37563,7 +37563,7 @@
       "isAdult": false,
       "language": "fr",
       "note": "Olivier Minne a fait des apparitions dans la série « Un gars, une fille », incarnant alors un des copains de Jean.",
-      "prompt": "Qui a dirigé depuis 2003 les candidats de « Fort Boyard » ?",
+      "prompt": "Qui a présenté « Fort Boyard » de 2003 à 2025 ?",
       "theme": "Animateurs télé",
       "isWellKnown": true,
       "homeCountry": "FRA"
@@ -37695,7 +37695,7 @@
       "id": "oqdb-75-3",
       "isAdult": false,
       "language": "fr",
-      "note": "De nationalité française, Alain Delon est également citoyen suisse depuis 1999.",
+      "note": null,
       "prompt": "Qui est devenu en 2011 président à vie du jury de Miss France ?",
       "theme": "Au royaume des Miss",
       "isWellKnown": true,
@@ -39539,7 +39539,7 @@
       "isAdult": false,
       "language": "fr",
       "note": "La série décrit les différentes enquêtes des agents spéciaux du FBI Fox Mulder et Dana Scully sur des dossiers classés X (X-Files).",
-      "prompt": "Combien de saisons compte la série télévisée « X-Files » ?",
+      "prompt": "Combien de saisons compte la série « X-Files » avec Mulder et Scully, retours de 2016 et 2018 compris ?",
       "theme": "X-Files : la série",
       "isWellKnown": true,
       "homeCountry": null
@@ -40412,7 +40412,7 @@
       "id": "oqdb-289-4",
       "isAdult": false,
       "language": "fr",
-      "note": "La version 11 du navigateur Internet Explorer sera toujours présente dans Windows 10 avant le passage progressif à Microsoft Edge.",
+      "note": null,
       "prompt": "Quel nom portait le navigateur Internet devenu « Microsoft Edge » ?",
       "theme": "Applications web",
       "isWellKnown": true,
@@ -79105,7 +79105,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel président américain a obtenu le plus de voix lors d'une seule élection ?",
+      "prompt": "Fin 2026, quel président américain a obtenu le plus de voix dans les urnes lors d'une seule élection ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -79847,7 +79847,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle actrice a joué dans Simples Secrets (Marvin's Room) et détient le record de nominations aux Oscars d'interprétation ?",
+      "prompt": "Fin 2026, quelle actrice a joué dans Simples Secrets (Marvin's Room) et détient le record de nominations aux Oscars d'interprétation ?",
       "theme": "movies/intersection",
       "homeCountry": null
     },
@@ -81682,7 +81682,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le quatrième film Star Wars ?",
+      "prompt": "Fin 2026, dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le quatrième film Star Wars ?",
       "theme": "movies/ordinal",
       "homeCountry": null
     },
@@ -81703,7 +81703,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le cinquième film Star Wars ?",
+      "prompt": "Fin 2026, dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le cinquième film Star Wars ?",
       "theme": "movies/ordinal",
       "homeCountry": null
     },
@@ -81727,7 +81727,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le sixième film Star Wars ?",
+      "prompt": "Fin 2026, dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le sixième film Star Wars ?",
       "theme": "movies/ordinal",
       "homeCountry": null
     },
@@ -81752,7 +81752,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le septième film Star Wars ?",
+      "prompt": "Fin 2026, dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le septième film Star Wars ?",
       "theme": "movies/ordinal",
       "homeCountry": null
     },
@@ -82052,7 +82052,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est l’acteur ou l’actrice ayant reçu le plus de nomination aux Oscars ?",
+      "prompt": "Fin 2026, quel acteur ou quelle actrice a reçu le plus de nominations aux Oscars ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82074,7 +82074,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le réalisateur qui a reçu le plus d’Oscars du meilleur réalisateur ?",
+      "prompt": "Fin 2026, qui est le réalisateur qui a reçu le plus d’Oscars du meilleur réalisateur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82093,7 +82093,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le film de Spider-Man qui avait le plus petit budget ?",
+      "prompt": "Fin 2026, quel film de Spider-Man sorti au cinéma depuis 2002 a eu le plus petit budget ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82112,7 +82112,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de Quentin Tarantino a le plus rapporté ?",
+      "prompt": "Fin 2026, quel film de Quentin Tarantino a le plus rapporté ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82133,7 +82133,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de Steven Spielberg a le plus rapporté ?",
+      "prompt": "Fin 2026, quel film de Steven Spielberg a le plus rapporté au cinéma ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82251,7 +82251,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le réalisateur le plus âgé à avoir remporté l’Oscar du meilleur réalisateur ?",
+      "prompt": "Fin 2026, quel est le réalisateur le plus âgé à avoir remporté l’Oscar du meilleur réalisateur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82273,7 +82273,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la personne la plus âgée à avoir remporté l’Oscar du meilleur réalisateur ?",
+      "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté l’Oscar du meilleur réalisateur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82372,7 +82372,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle actrice a été la plus nominée aux Golden Globes ?",
+      "prompt": "Fin 2026, quelle actrice a été la plus nominée aux Golden Globes ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82417,7 +82417,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Parmi les films Marvel, lequel rapporta le plus d’argent ?",
+      "prompt": "Au 26 décembre 2026, quel film Marvel a rapporté le plus d’argent au cinéma ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82436,7 +82436,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la plus jeune personne à avoir remporté un Oscar, hors Oscars d'honneur ?",
+      "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté un Oscar, hors Oscars d'honneur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82455,7 +82455,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est l’acteur le plus âgé à avoir remporté l’Oscar du meilleur acteur ?",
+      "prompt": "Fin 2026, qui est l’acteur le plus âgé à avoir remporté l’Oscar du meilleur acteur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82519,7 +82519,31 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le film Superman qui a engrangé le plus d’argent ?",
+      "prompt": "Fin 2026, quel film avec Superman a engrangé le plus d’argent, hors inflation ?",
+      "theme": "movies/superlative",
+      "homeCountry": null
+    },
+    {
+      "accepted": [
+        "Avengers 4",
+        "Endgame",
+        "Avengers : Endgame",
+        "Avengers: Phase finale"
+      ],
+      "answer": "Avengers: Endgame",
+      "category": "cinema",
+      "choiceOnly": false,
+      "decoys": [
+        "Avatar",
+        "Titanic",
+        "Star Wars, épisode VII : Le Réveil de la Force"
+      ],
+      "id": "mintaka-9c9b40ee",
+      "isAdult": false,
+      "isWellKnown": true,
+      "language": "fr",
+      "note": null,
+      "prompt": "Au 26 décembre 2026, quel film a fait les plus grosses recettes au cinéma dans le monde, hors inflation ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82540,7 +82564,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est l’actrice ayant remporté le plus d’Oscars ?",
+      "prompt": "Fin 2026, quelle actrice a remporté le plus d’Oscars d'interprétation ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82559,7 +82583,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est l’homme le plus âgé à avoir remporté l’Oscar du meilleur acteur ?",
+      "prompt": "Fin 2026, qui est l’homme le plus âgé à avoir remporté l’Oscar du meilleur acteur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82604,7 +82628,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de la saga Pirates des Caraïbes a fait le moins de recettes brutes ?",
+      "prompt": "Fin 2026, quel film de la saga Pirates des Caraïbes a rapporté le moins d'argent dans le monde ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82626,7 +82650,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de la série Pirates des Caraïbes avait le plus gros budget ?",
+      "prompt": "Fin 2026, quel film de la série Pirates des Caraïbes a eu le plus gros budget ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82645,7 +82669,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de la saga Pirates des Caraïbes est le plus long ?",
+      "prompt": "Fin 2026, quel film de la saga Pirates des Caraïbes est le plus long ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82683,7 +82707,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le plus vieux lauréat de l’Oscar du meilleur acteur ?",
+      "prompt": "Fin 2026, quel est l'homme le plus âgé à avoir reçu l’Oscar du meilleur acteur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82704,7 +82728,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui était la plus jeune actrice a gagner un Oscar de la meilleure actrice ?",
+      "prompt": "Fin 2026, qui est la plus jeune actrice à avoir gagné l'Oscar de la meilleure actrice ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82726,7 +82750,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la personne la plus âgée a avoir remporté un Oscar du meilleur réalisateur ?",
+      "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté un Oscar du meilleur réalisateur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82745,7 +82769,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film a remporté le plus d’Oscars sans remporter celui du meilleur film ?",
+      "prompt": "Fin 2026, quel film a remporté le plus d’Oscars sans remporter celui du meilleur film ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82789,7 +82813,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel épisode du Seigneur des anneaux a le plus rapporté ?",
+      "prompt": "Fin 2026, quel film du Seigneur des anneaux a le plus rapporté ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82808,7 +82832,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de la saga Harry Potter a fait le plus de bénéfices ?",
+      "prompt": "Fin 2026, quel film de la saga Harry Potter a rapporté le plus d'argent au cinéma ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82895,7 +82919,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus long film de la série Star Wars ?",
+      "prompt": "Fin 2026, quel est le plus long film de la série Star Wars ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82919,7 +82943,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus court des films Star Wars en prise de vues réelles ?",
+      "prompt": "Fin 2026, quel est le plus court des films Star Wars en prise de vues réelles ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82959,7 +82983,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus long des films Transformers ?",
+      "prompt": "Fin 2026, quel est le plus long des films Transformers ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -82981,7 +83005,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film du Seigneur des anneaux est le plus court ?",
+      "prompt": "Fin 2026, quel film du Seigneur des anneaux en prise de vues réelles est le plus court ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83041,7 +83065,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus court des films de Quentin Tarantino ?",
+      "prompt": "Fin 2026, quel est le plus court des films de Quentin Tarantino sortis au cinéma en France ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83062,7 +83086,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la plus jeune personne a avoir remporté l’Oscar du meilleur réalisateur ?",
+      "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté l’Oscar du meilleur réalisateur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83083,7 +83107,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la plus jeune personne à avoir remporté un Oscar de la meilleure actrice ?",
+      "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté l'Oscar de la meilleure actrice ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83106,7 +83130,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le film des Pirates des Caraïbes qui a fait le plus de recettes brutes ?",
+      "prompt": "Fin 2026, quel film des Pirates des Caraïbes a fait le plus de recettes dans le monde ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83125,7 +83149,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Lequel des films Hunger Games a fait le plus d’argent ?",
+      "prompt": "Au 26 décembre 2026, lequel des films Hunger Games a rapporté le plus d’argent ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83148,7 +83172,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film des Avengers a fait le plus d’argent ?",
+      "prompt": "Au 26 décembre 2026, quel film des Avengers a rapporté le plus d’argent ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83169,7 +83193,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle actrice ou quel acteur a remporté le plus d'Oscars d'interprétation ?",
+      "prompt": "Fin 2026, quelle actrice ou quel acteur a remporté le plus d'Oscars d'interprétation ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83188,7 +83212,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui était le plus vieux lauréat de l’Oscar du meilleur acteur ?",
+      "prompt": "Fin 2026, qui est le plus vieux lauréat de l’Oscar du meilleur acteur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83207,7 +83231,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a été le plus jeune nominé aux Oscars ?",
+      "prompt": "Fin 2026, qui est la plus jeune personne jamais nommée aux Oscars ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83226,7 +83250,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle actrice a été le plus nominée aux Oscars ?",
+      "prompt": "Fin 2026, quelle actrice a été la plus nominée aux Oscars ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83270,7 +83294,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de James Cameron est le plus gros succès au box-office mondial ?",
+      "prompt": "Fin 2026, quel film de James Cameron est le plus gros succès au box-office mondial ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83293,7 +83317,29 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de Star Wars a connu le plus gros succès au box-office mondial ?",
+      "prompt": "Fin 2026, quel film de Star Wars a connu le plus gros succès au box-office mondial ?",
+      "theme": "movies/superlative",
+      "homeCountry": null
+    },
+    {
+      "accepted": [
+        "Brand New Day",
+        "Spider-Man Brand New Day"
+      ],
+      "answer": "Spider-Man: Brand New Day",
+      "category": "cinema",
+      "choiceOnly": false,
+      "decoys": [
+        "Star Wars, épisode VII : Le Réveil de la Force",
+        "Avengers: Endgame",
+        "Top Gun: Maverick"
+      ],
+      "id": "mintaka-be293282",
+      "isAdult": false,
+      "isWellKnown": false,
+      "language": "fr",
+      "note": null,
+      "prompt": "Au 26 décembre 2026, quel film a rapporté le plus d’argent aux États-Unis et au Canada, hors inflation ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83312,7 +83358,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel Transformers est le plus long ?",
+      "prompt": "Fin 2026, quel est le plus long film Transformers ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83331,7 +83377,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de Pirates des Caraïbes est le plus long ?",
+      "prompt": "Fin 2026, quel film de Pirates des Caraïbes est le plus long ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83354,7 +83400,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film, parmi les Jurassic Park et Jurassic World, est le plus long ?",
+      "prompt": "Fin 2026, quel film, parmi les Jurassic Park et Jurassic World, est le plus long ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -83516,7 +83562,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel ancien basketteur de 1,98 m compte parmi les Américains noirs les plus riches ?",
+      "prompt": "En 2026, d'après Forbes, quel ancien basketteur de 1,98 m compte parmi les Américains noirs les plus riches ?",
       "theme": "sports/intersection",
       "homeCountry": null
     },
@@ -84513,7 +84559,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le joueur le plus âgé à avoir remporté un prix du meilleur joueur en NBA ?",
+      "prompt": "Fin 2026, qui est le joueur le plus âgé à avoir remporté le trophée de meilleur joueur de la saison (MVP) en NBA ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84532,7 +84578,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a marqué le plus de points en un match de NBA ?",
+      "prompt": "Au 26 décembre 2026, qui a marqué le plus de points en un match de NBA ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84551,7 +84597,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur de la NBA a remporté le plus de championnats ?",
+      "prompt": "Fin 2026, quel joueur de la NBA a remporté le plus de championnats ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84574,7 +84620,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur de la NBA à remporté le plus de récompenses MVP ?",
+      "prompt": "Fin 2026, quel joueur de la NBA a remporté le plus de récompenses MVP ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84593,7 +84639,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur possède le plus de bagues du Super Bowl ?",
+      "prompt": "Fin 2026, quel joueur possède le plus de bagues du Super Bowl ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84612,7 +84658,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel boxeur a remporté un championnat dans le plus grand nombre catégories de poids ?",
+      "prompt": "Fin 2026, quel boxeur a été champion du monde dans le plus grand nombre de catégories de poids ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84631,7 +84677,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le plus jeune joueur à avoir remporté le concours de Slam Dunk de la NBA ?",
+      "prompt": "Fin 2026, qui est le plus jeune joueur à avoir remporté le concours de Slam Dunk de la NBA ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84650,7 +84696,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a remporté le plus grand nombre de titres de singles à l’Open d’Australie ?",
+      "prompt": "Fin 2026, qui a remporté le plus grand nombre de titres en simple à l’Open d’Australie ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84680,7 +84726,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays a remporté le plus de coupes du monde FIFA ?",
+      "prompt": "Fin 2026, quel pays a remporté le plus de coupes du monde FIFA ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84701,7 +84747,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la plus jeune personne à avoir gagné un Grand Chelem ?",
+      "prompt": "Fin 2026, qui est la plus jeune personne à avoir gagné un tournoi du Grand Chelem en simple dans l'ère Open ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84720,7 +84766,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le plus vieux joueur à avoir remporté un Super Bowl ?",
+      "prompt": "Fin 2026, qui est le plus vieux joueur à avoir remporté un Super Bowl ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84741,7 +84787,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le plus jeune joueur à avoir gagné les Masters ?",
+      "prompt": "Fin 2026, qui est le plus jeune golfeur à avoir gagné le Masters ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84785,7 +84831,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est joueur qui a marqué le plus de points dans la LNH ?",
+      "prompt": "Fin 2026, quel joueur a marqué le plus de points dans l'histoire de la LNH ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84806,7 +84852,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle équipe de la NBA a remporté le plus grand nombre de finales de la même discipline ?",
+      "prompt": "Fin 2026, quelle équipe a remporté le plus grand nombre de finales NBA ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84825,7 +84871,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est l’État qui a remporté le plus de Super Bowl depuis 2000 ?",
+      "prompt": "Fin 2026, quel est l’État américain dont les équipes ont remporté le plus de Super Bowls depuis 2000 ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84865,7 +84911,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur de la NBA a plus d’anneaux ?",
+      "prompt": "Fin 2026, quel joueur de la NBA a gagné le plus de bagues de champion ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84907,7 +84953,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur de football a marqué plus de buts tout au long de son parcours ?",
+      "prompt": "Fin 2026, quel joueur de football a marqué le plus de buts officiels dans sa carrière ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -84980,7 +85026,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le plus jeune vainqueur du Grand Chelem ?",
+      "prompt": "Fin 2026, qui a gagné un tournoi du Grand Chelem en simple au plus jeune âge dans l'ère Open ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85001,7 +85047,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel golfeur est le plus jeune vainqueur du Masters ?",
+      "prompt": "Fin 2026, quel golfeur est le plus jeune vainqueur du Masters ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85022,7 +85068,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle équipe a le plus de participations au Super Bowl ?",
+      "prompt": "Fin 2026, quelle équipe a le plus de participations au Super Bowl ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85043,7 +85089,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui détient le record de buts marqués en une seule saison régulière de NHL ?",
+      "prompt": "Fin 2026, qui détient le record de buts marqués en une seule saison régulière de NHL ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85073,7 +85119,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays a remporté le plus de Coupes du Monde de la FIFA ?",
+      "prompt": "Fin 2026, quel pays a remporté le plus de Coupes du Monde de la FIFA ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85092,7 +85138,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur de la NBA a marqué le plus de points en un seul match ?",
+      "prompt": "Au 26 décembre 2026, quel joueur de la NBA a marqué le plus de points en un seul match ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85111,7 +85157,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a lancé le plus de touchdowns en une saison dans la NFL ?",
+      "prompt": "Au 26 décembre 2026, qui a lancé le plus de touchdowns en une saison dans la NFL ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85132,7 +85178,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle équipe de la NFL a participé le plus au Super Bowl ?",
+      "prompt": "Fin 2026, quelle équipe de la NFL a participé le plus souvent au Super Bowl ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85151,7 +85197,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur de football a reçu le plus de récompenses ?",
+      "prompt": "Fin 2026, quel joueur de football a remporté le plus de Ballons d'or ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85172,7 +85218,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le plus jeune joueur à avoir remporté le trophée Hart de la NHL ?",
+      "prompt": "Fin 2026, qui est le plus jeune joueur à avoir remporté le trophée Hart de la NHL ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85193,7 +85239,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a terminé en tête du podium le plus de fois en Formule 1 ?",
+      "prompt": "Fin 2026, quel pilote a remporté le plus de Grands Prix de Formule 1 ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85214,7 +85260,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est l’équipe de NFL qui a participé au plus grand nombre de Super Bowl ?",
+      "prompt": "Fin 2026, quelle est l’équipe de NFL qui a participé au plus grand nombre de Super Bowl ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85233,7 +85279,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur de NBA a remporté le plus de championnats de NBA ?",
+      "prompt": "Fin 2026, quel joueur de NBA a remporté le plus de championnats de NBA ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85254,7 +85300,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle équipe a remporté le plus de championnats de NBA ?",
+      "prompt": "Fin 2026, quelle équipe a remporté le plus de championnats de NBA ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85273,7 +85319,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur de NBA a marqué le plus de paniers à trois points dans un match ?",
+      "prompt": "Au 26 décembre 2026, quel joueur de NBA a marqué le plus de paniers à trois points dans un match ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -85378,7 +85424,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel État américain a la plus grande population et le plus grand nombre de parcs nationaux ?",
+      "prompt": "Fin 2026, quel État américain a la plus grande population et le plus grand nombre de parcs nationaux ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -85397,7 +85443,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel État est limitrophe du Nouveau-Mexique et abrite la capitale la plus peuplée des États-Unis ?",
+      "prompt": "En 2025, quel État limitrophe du Nouveau-Mexique abrite la capitale d’État la plus peuplée des États-Unis ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -85416,7 +85462,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel État est le deuxième plus grand par sa superficie et celui où réside le 43e président des États-Unis ?",
+      "prompt": "Quel État est le deuxième plus grand par sa superficie et a eu pour gouverneur le 43e président des États-Unis ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -85584,7 +85630,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel État est le plus peuplé et abrite le parc national de Yosemite ?",
+      "prompt": "Fin 2026, quel État des États-Unis est le plus peuplé et abrite le parc national de Yosemite ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -86864,7 +86910,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Comment s’appelle la deuxième plus grande ville d’Australie ?",
+      "prompt": "En 2026, d’après l’ONU, quelle est la deuxième ville la plus peuplée d’Australie ?",
       "theme": "geography/ordinal",
       "homeCountry": null
     },
@@ -87093,7 +87139,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la quatrième plus grande ville aux États-Unis ?",
+      "prompt": "En 2025, quelle est la quatrième plus grande ville des États-Unis en nombre d’habitants ?",
       "theme": "geography/ordinal",
       "homeCountry": null
     },
@@ -87239,7 +87285,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le deuxième pays africain le plus peuplé ?",
+      "prompt": "En 2026, quel est le deuxième pays africain le plus peuplé ?",
       "theme": "geography/ordinal",
       "homeCountry": null
     },
@@ -87523,7 +87569,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la deuxième plus grande ville de Californie ?",
+      "prompt": "En 2025, quelle est la deuxième ville la plus peuplée de Californie ?",
       "theme": "geography/ordinal",
       "homeCountry": null
     },
@@ -87553,7 +87599,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le troisième pays le plus peuplé du monde ?",
+      "prompt": "En 2026, quel est le troisième pays le plus peuplé du monde ?",
       "theme": "geography/ordinal",
       "homeCountry": null
     },
@@ -87708,7 +87754,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la ville la plus peuplée de l’Océanie ?",
+      "prompt": "En 2026, d’après l’ONU, quelle est la ville la plus peuplée de l’Océanie ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -87970,7 +88016,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le pays le plus peuplé d’Afrique ?",
+      "prompt": "En 2025, d’après l’ONU, quel est le pays le plus peuplé d’Afrique ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -88058,7 +88104,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est l'agglomération la plus peuplée d'Afrique ?",
+      "prompt": "En 2026, d’après l’ONU, quelle est l’agglomération la plus peuplée d’Afrique ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -88082,25 +88128,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Houston",
-      "category": "geography",
-      "choiceOnly": false,
-      "decoys": [
-        "Portland",
-        "Pittsburgh",
-        "Manille"
-      ],
-      "id": "mintaka-3acb1c9f",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quelle est la ville la plus peuplée du Texas ?",
-      "theme": "geography/superlative",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "République d'Inde",
         "République de l'Inde"
@@ -88118,7 +88145,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le pays le plus peuplé du monde ?",
+      "prompt": "En 2026, quel est le pays le plus peuplé du monde ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -88143,7 +88170,29 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays de l'Union européenne a le PIB par habitant le plus élevé ?",
+      "prompt": "En 2025, d’après Eurostat, quel pays de l’Union européenne a le PIB par habitant le plus élevé ?",
+      "theme": "geography/superlative",
+      "homeCountry": null
+    },
+    {
+      "accepted": [
+        "République du Burundi",
+        "la République du Burundi"
+      ],
+      "answer": "Burundi",
+      "category": "geography",
+      "choiceOnly": true,
+      "decoys": [
+        "Madagascar",
+        "Mozambique",
+        "Sierra Leone"
+      ],
+      "id": "mintaka-53a16389",
+      "isAdult": false,
+      "isWellKnown": true,
+      "language": "fr",
+      "note": null,
+      "prompt": "En 2026, d’après le FMI, quel pays a le plus faible PIB par habitant du monde ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -88346,7 +88395,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la ville la plus peuplée du Kansas ?",
+      "prompt": "En 2025, quelle est la ville la plus peuplée du Kansas ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -88705,7 +88754,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu Animal Crossing s’est vendu à plus de 30 millions d’exemplaires ?",
+      "prompt": "Fin 2026, quel jeu Animal Crossing s’est vendu à plus de 30 millions d’exemplaires ?",
       "theme": "videogames/intersection",
       "homeCountry": null
     },
@@ -89067,7 +89116,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu est sorti en 2011 et possède techniquement la plus grande carte jamais réalisée dans un jeu ?",
+      "prompt": "Quel jeu sorti en 2011 propose un monde plusieurs fois plus grand que la surface de la Terre ?",
       "theme": "videogames/intersection",
       "homeCountry": null
     },
@@ -90185,7 +90234,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le jeu vidéo qui enregistre les deuxièmes meilleures ventes ?",
+      "prompt": "Au 26 décembre 2026, quel est le deuxième jeu vidéo le plus vendu, sans additionner les versions de Tetris ?",
       "theme": "videogames/ordinal",
       "homeCountry": null
     },
@@ -90210,28 +90259,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu de plateforme Mario a vendu le plus d'exemplaires ?",
-      "theme": "videogames/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "GTA V"
-      ],
-      "answer": "Grand Theft Auto V",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Grand Theft Auto: San Andreas",
-        "Minecraft",
-        "Red Dead Redemption 2"
-      ],
-      "id": "mintaka-0e37348c",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel jeu vidéo Xbox One a vendu le plus d’exemplaires ?",
+      "prompt": "Fin 2026, quel jeu de plateforme Mario a vendu le plus d'exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90254,7 +90282,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu Animal Crossing a vendu le plus d’exemplaires ?",
+      "prompt": "Fin 2026, quel jeu Animal Crossing a vendu le plus d’exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90311,30 +90339,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu a vendu le plus d’exemplaires de tous les temps ?",
-      "theme": "videogames/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "MGS 5",
-        "MGS5",
-        "Metal Gear Solid 5"
-      ],
-      "answer": "Metal Gear Solid V: The Phantom Pain",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Pong",
-        "Nier",
-        "Mario Kart 8"
-      ],
-      "id": "mintaka-0a54abb9",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel est le jeu de la série Metal Gear Solid qui a vendu le plus d’exemplaires ?",
+      "prompt": "Fin 2026, quel jeu vidéo a vendu le plus d’exemplaires de tous les temps, d’après le Guinness des records ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90391,7 +90396,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le jeu de plateforme de la série Mario qui a été le plus vendu ?",
+      "prompt": "Fin 2026, quel est le jeu de plateforme de la série Mario le plus vendu ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90433,7 +90438,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le jeu de la série Fallout qui a été le plus vendu ?",
+      "prompt": "Fin 2026, quel est le jeu de la série Fallout le plus vendu ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90477,7 +90482,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le jeu vidéo le plus vendu de tous les temps, toutes plateformes confondues ?",
+      "prompt": "Fin 2026, quel est le jeu vidéo le plus vendu de tous les temps, toutes plateformes confondues, d’après le Guinness des records ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90496,7 +90501,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu de la série Fallout a réalisé le plus de ventes ?",
+      "prompt": "Fin 2026, quel jeu de la série Fallout a réalisé le plus de ventes ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90520,7 +90525,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu de la série Final Fantasy a vendu le plus d’exemplaires ?",
+      "prompt": "Fin 2026, quel jeu de la série Final Fantasy a vendu le plus d’exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90539,7 +90544,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le jeu MMORPG le plus vendu de tous les temps ?",
+      "prompt": "Fin 2026, quel est le jeu MMORPG le plus vendu de tous les temps ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90562,55 +90567,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu de la série Animal Crossing a vendu le plus d’exemplaires ?",
-      "theme": "videogames/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "FF7",
-        "FFVII",
-        "Final Fantasy 7",
-        "Sister Ray"
-      ],
-      "answer": "Final Fantasy VII",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "Resident Evil 4",
-        "Assassin's Creed Rogue",
-        "Death Stranding"
-      ],
-      "id": "mintaka-ae03e153",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel jeu de la société Square Enix a été le plus vendu ?",
-      "theme": "videogames/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "FF 14",
-        "FF XIV",
-        "FF14",
-        "Final fantasy 14"
-      ],
-      "answer": "Final Fantasy XIV",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "BioShock",
-        "Halo: Combat Evolved",
-        "The Legend of Zelda: The Wind Waker"
-      ],
-      "id": "mintaka-9f7b6380",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel jeu Final Fantasy a le revenu brut le plus élevé ?",
+      "prompt": "Fin 2026, quel jeu de la série Animal Crossing a vendu le plus d’exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90634,7 +90591,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le jeu de la série Final Fantasy qui a été le plus vendu ?",
+      "prompt": "Fin 2026, quel est le jeu de la série Final Fantasy le plus vendu ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90653,7 +90610,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le jeu vidéo le plus vendu de tous les temps ?",
+      "prompt": "Fin 2026, quel est le jeu vidéo le plus vendu de tous les temps, d’après le Guinness des records ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90672,7 +90629,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu de la série Silent Hill a vendu le plus d’exemplaires ?",
+      "prompt": "Fin 2026, quel jeu de la série Silent Hill a vendu le plus d’exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90736,7 +90693,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le jeu de la série Super Smash Bros qui propose plus de personnages jouables ?",
+      "prompt": "Fin 2026, quel est le jeu de la série Super Smash Bros. qui propose le plus de personnages jouables ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90779,7 +90736,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel a été le jeu Zelda le plus vendu ?",
+      "prompt": "Fin 2026, quel est le jeu Zelda le plus vendu ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90803,7 +90760,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu Final Fantasy a vendu le plus d’exemplaires ?",
+      "prompt": "Fin 2026, quel jeu Final Fantasy a vendu le plus d’exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90822,7 +90779,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu Sims a vendu le plus d’exemplaires ?",
+      "prompt": "Fin 2026, quel épisode principal des Sims a réuni le plus de joueurs ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90832,7 +90789,7 @@
       ],
       "answer": "Tomb Raider",
       "category": "videogames",
-      "choiceOnly": false,
+      "choiceOnly": true,
       "decoys": [
         "Resident Evil 5",
         "Super Mario 64",
@@ -90843,7 +90800,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu de la série Tomb Raider a vendu le plus d’exemplaires ?",
+      "prompt": "Fin 2026, quel jeu de la série Tomb Raider a vendu le plus d’exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -90937,16 +90894,16 @@
       "category": "videogames",
       "choiceOnly": false,
       "decoys": [
-        "Grand Theft Auto: Vice City",
-        "Fortnite",
-        "The Legend of Zelda: Ocarina of Time"
+        "Red Dead Redemption",
+        "Red Dead Revolver",
+        "Red Dead Redemption: Undead Nightmare"
       ],
       "id": "mintaka-30df4ce0",
       "isAdult": false,
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la meilleure vente du jeu Red Dead ?",
+      "prompt": "Fin 2026, quel jeu de la série Red Dead s’est le plus vendu ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -94132,7 +94089,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel président des États-Unis était le plus âgé lors de sa première investiture ?",
+      "prompt": "Fin 2026, quel président des États-Unis est le plus âgé de l'histoire lors de sa première investiture ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -94151,7 +94108,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel président des États-Unis était le plus grand par la taille ?",
+      "prompt": "Fin 2026, quel président des États-Unis est le plus grand de l'histoire par la taille ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -94173,7 +94130,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel était le président américain le plus lourd ?",
+      "prompt": "Fin 2026, quel président américain est le plus lourd de l'histoire ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -94708,7 +94665,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel président américain était le plus petit ?",
+      "prompt": "Fin 2026, quel président américain est le plus petit de l'histoire par la taille ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -94823,7 +94780,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel État a vu naître le plus de présidents américains ?",
+      "prompt": "Fin 2026, quel État a vu naître le plus de présidents américains ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -95902,7 +95859,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus vieux réalisateur à avoir remporté l’Oscar du meilleur réalisateur ?",
+      "prompt": "Fin 2026, quel est le plus vieux réalisateur à avoir remporté l’Oscar du meilleur réalisateur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -95921,7 +95878,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus court des films Hunger Games ?",
+      "prompt": "Fin 2026, quel est le plus court des films Hunger Games ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -95940,7 +95897,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la personne la plus âgée à remporter un Oscar, toutes catégories confondues ?",
+      "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté un Oscar, toutes catégories confondues, hors Oscars d'honneur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -95961,7 +95918,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la plus jeune personne à remporter un Oscar de meilleur réalisateur ?",
+      "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté un Oscar du meilleur réalisateur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96003,7 +95960,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle actrice a remporté le plus d’Oscars de la meilleure actrice ?",
+      "prompt": "Fin 2026, quelle actrice a remporté le plus d’Oscars de la meilleure actrice ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96026,7 +95983,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de Marvel est le plus long ?",
+      "prompt": "Fin 2026, quel film de Marvel est le plus long ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96045,7 +96002,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de Harry Potter a reçu le taux d’IMDb le plus élevé ?",
+      "prompt": "En 2025, quel film de Harry Potter avait la meilleure note sur IMDb ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96085,7 +96042,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel acteur ou quelle actrice a remporté le plus d’Oscars d’interprétation ?",
+      "prompt": "Fin 2026, quel acteur ou quelle actrice a remporté le plus d’Oscars d’interprétation ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96104,7 +96061,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film a gagné le plus d’Oscars sans remporter celui du meilleur film ?",
+      "prompt": "Fin 2026, quel film a gagné le plus d’Oscars sans remporter celui du meilleur film ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96123,7 +96080,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus long film à avoir remporté l’Oscar du meilleur film ?",
+      "prompt": "Fin 2026, quel est le plus long film à avoir remporté l’Oscar du meilleur film ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96142,7 +96099,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel était le film le plus rentable à remporter le Meilleur film ?",
+      "prompt": "Fin 2026, quel film sacré meilleur film aux Oscars a rapporté le plus d’argent au cinéma ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96163,7 +96120,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la plus jeune actrice à avoir remporté l’Oscar de la meilleure actrice ?",
+      "prompt": "Fin 2026, qui est la plus jeune actrice à avoir remporté l’Oscar de la meilleure actrice ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96182,7 +96139,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est l’acteur le plus âgé à remporter un Oscar ?",
+      "prompt": "Fin 2026, qui est l’acteur le plus âgé à avoir remporté un Oscar d’interprétation ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96203,7 +96160,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est l’acteur le plus âgé à avoir été nominé pour un Oscar ?",
+      "prompt": "Fin 2026, qui est l’acteur le plus âgé à avoir été nominé pour un Oscar ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96227,6 +96184,30 @@
       "homeCountry": null
     },
     {
+      "accepted": [
+        "Avengers 4",
+        "Avengers : Phase finale",
+        "Avengers Endgame",
+        "Endgame"
+      ],
+      "answer": "Avengers: Endgame",
+      "category": "cinema",
+      "choiceOnly": false,
+      "decoys": [
+        "Avengers: Doomsday",
+        "Spider-Man: Brand New Day",
+        "Spider-Man: No Way Home"
+      ],
+      "id": "mintaka-f7db19e8",
+      "isAdult": false,
+      "isWellKnown": true,
+      "language": "fr",
+      "note": null,
+      "prompt": "Fin 2026, quel film détient le record mondial de recettes pour un week-end de sortie ?",
+      "theme": "movies/superlative",
+      "homeCountry": null
+    },
+    {
       "accepted": [],
       "answer": "James Ivory",
       "category": "cinema",
@@ -96241,7 +96222,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la personne la plus âgée à remporter un Oscar ?",
+      "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté un Oscar, hors Oscars d'honneur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -96633,7 +96614,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur de football détient le record du plus grand nombre de buts dans le tournoi de l’UEFA Champions League ?",
+      "prompt": "Fin 2026, quel joueur de football détient le record du plus grand nombre de buts en Ligue des champions ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -96652,7 +96633,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur détient le record du plus grand nombre de buts marqués pour le FC Barcelone ?",
+      "prompt": "Fin 2026, quel joueur détient le record du plus grand nombre de buts marqués pour le FC Barcelone ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -96671,7 +96652,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur détient le record du plus grand nombre de buts en Premier League ?",
+      "prompt": "Fin 2026, quel joueur détient le record du plus grand nombre de buts en Premier League ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -96690,7 +96671,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur détient le record du nombre de buts avec l’équipe nationale argentine de football ?",
+      "prompt": "Fin 2026, quel joueur détient le record du nombre de buts avec l’équipe nationale argentine de football ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -96764,7 +96745,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle équipe de la NBA a le plus de championnats ?",
+      "prompt": "Fin 2026, quelle équipe de la NBA a gagné le plus de championnats ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -96785,7 +96766,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle équipe de NBA a le plus de championnats à son actif ?",
+      "prompt": "Fin 2026, quelle équipe de NBA a le plus de championnats à son actif ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -96815,7 +96796,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays a remporté le plus de médailles olympiques ?",
+      "prompt": "Fin 2026, quel pays a remporté le plus de médailles olympiques ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -96834,7 +96815,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pilote a remporté le plus de titres de champion du monde de vitesse moto, toutes catégories confondues ?",
+      "prompt": "Fin 2026, quel pilote a remporté le plus de titres de champion du monde de vitesse moto, toutes catégories confondues ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -96858,7 +96839,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays d’Asie a remporté le plus de médailles d’or olympiques ?",
+      "prompt": "Fin 2026, quel pays d’Asie a remporté le plus de médailles d’or olympiques ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -96877,7 +96858,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel quarterback de NFL a parcouru le plus de yards en une saison ?",
+      "prompt": "Au 26 décembre 2026, quel quarterback de NFL a gagné le plus de yards à la passe en une saison ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -96907,7 +96888,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays a le plus de victoires de l’histoire de la Coupe du monde masculine ?",
+      "prompt": "Fin 2026, quel pays a remporté le plus de fois la Coupe du monde masculine de football ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -97500,7 +97481,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la ville la plus peuplée du Tennessee ?",
+      "prompt": "En 2025, quelle est la ville la plus peuplée du Tennessee ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -97611,7 +97592,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la ville la plus grande d’Amérique du Sud ?",
+      "prompt": "En 2026, d’après l’ONU, quelle est la ville la plus peuplée d’Amérique du Sud ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -97653,7 +97634,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus petit pays d’Amérique du Nord en nombre d’habitants ?",
+      "prompt": "En 2026, quel est le plus petit pays d’Amérique du Nord en nombre d’habitants ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -97753,7 +97734,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la plus jeune personne a avoir remporté l’Oscar du cinéma du meilleur acteur ?",
+      "prompt": "Fin 2026, quelle est la plus jeune personne à avoir remporté l’Oscar du meilleur acteur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -97864,7 +97845,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la première ville d’Europe en termes de population ?",
+      "prompt": "En 2026, d’après l’ONU, quelle est la ville la plus peuplée d’Europe ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -97936,7 +97917,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Lequel des jeux de la série Witcher s’est vendue à plus d’exemplaires ?",
+      "prompt": "Fin 2026, lequel des jeux de la série The Witcher s’est vendu au plus grand nombre d’exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -97979,7 +97960,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le troisième État le plus peuplé des États-Unis ?",
+      "prompt": "En 2026, quel est le troisième État le plus peuplé des États-Unis ?",
       "theme": "geography/ordinal",
       "homeCountry": null
     },
@@ -98003,7 +97984,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le cinquième pays le plus peuplé d’Europe ?",
+      "prompt": "En 2025, d’après l’ONU, quel est le cinquième pays le plus peuplé d’Europe, Russie comprise et Turquie non comprise ?",
       "theme": "geography/ordinal",
       "homeCountry": null
     },
@@ -98650,7 +98631,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu de Final Fantasy pour un seul joueur s’est vendu à plus d’exemplaires ?",
+      "prompt": "Fin 2026, quel Final Fantasy pour un seul joueur s’est vendu au plus grand nombre d’exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -98669,7 +98650,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu Final Fantasy comporte le plus de personnages principaux ?",
+      "prompt": "Fin 2026, quel épisode principal de Final Fantasy compte le plus de personnages jouables permanents ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -98692,7 +98673,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu de la série Call of Duty s'est vendu au plus grand nombre d'exemplaires ?",
+      "prompt": "Fin 2026, quel jeu de la série Call of Duty s'est vendu au plus grand nombre d'exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -99150,7 +99131,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "À qui Mila Kunis est-elle mariée ?",
+      "prompt": "Qui Mila Kunis a-t-elle épousé en 2015 ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -99403,7 +99384,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a remporté le plus grand nombre d’Oscars du meilleur réalisateur ?",
+      "prompt": "Fin 2026, qui a remporté le plus grand nombre d’Oscars du meilleur réalisateur ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -99452,7 +99433,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays a récolté le plus grand nombre de palmes d’or ?",
+      "prompt": "Fin 2026, quel pays a récolté le plus grand nombre de palmes d’or ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -99923,7 +99904,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Avec qui Steve Carell est-il marié ?",
+      "prompt": "Fin 2026, avec qui Steve Carell est-il marié ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -100033,21 +100014,23 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "Louis-Dreyfus"
+      ],
       "answer": "Julia Louis-Dreyfus",
       "category": "cinema",
       "choiceOnly": false,
       "decoys": [
-        "Shirley Temple",
-        "Vivien Leigh",
-        "Gisele Bündchen"
+        "Jean Smart",
+        "Allison Janney",
+        "Cloris Leachman"
       ],
       "id": "mintaka-f1b4c6a2",
       "isAdult": false,
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel acteur a remporté le plus grand nombre de Emmys Award ?",
+      "prompt": "Fin 2026, quelle actrice a remporté le plus de Primetime Emmy Awards, en comptant ses prix de productrice ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -100598,7 +100581,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la personne la plus jeune à être nominée aux Oscars ?",
+      "prompt": "Fin 2026, quelle est la personne la plus jeune à avoir été nominée aux Oscars ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -100859,7 +100842,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel homme a reçu le plus de nominations aux Oscars d'interprétation ?",
+      "prompt": "Fin 2026, quel homme a reçu le plus de nominations aux Oscars d'interprétation ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -100924,27 +100907,6 @@
     },
     {
       "accepted": [
-        "George Herman Ruth, Jr."
-      ],
-      "answer": "Babe Ruth",
-      "category": "sport",
-      "choiceOnly": false,
-      "decoys": [
-        "Patrick Mahomes",
-        "Derek Jeter",
-        "Billy Crystal"
-      ],
-      "id": "mintaka-b918aeea",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Qui a frappé le coup de circuit le plus long en MLB ?",
-      "theme": "sports/generic",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
         "Beantown"
       ],
       "answer": "Boston",
@@ -101000,7 +100962,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel entraîneur principal détient le record des titres en NBA ?",
+      "prompt": "Fin 2026, quel entraîneur principal détient le record des titres en NBA ?",
       "theme": "sports/generic",
       "homeCountry": null
     },
@@ -101061,7 +101023,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le plus petit joueur de l’histoire de la NBA ?",
+      "prompt": "Fin 2026, qui est le plus petit joueur de l’histoire de la NBA ?",
       "theme": "sports/generic",
       "homeCountry": null
     },
@@ -101124,7 +101086,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui détient le record des rebonds en une saison de la NBA ?",
+      "prompt": "Fin 2026, qui détient le record des rebonds en une saison de la NBA ?",
       "theme": "sports/generic",
       "homeCountry": null
     },
@@ -101270,7 +101232,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui détient le record de points marqués en un seul match de la NBA ?",
+      "prompt": "Au 26 décembre 2026, qui détient le record de points marqués en un seul match de la NBA ?",
       "theme": "sports/generic",
       "homeCountry": null
     },
@@ -101401,7 +101363,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle équipe de NFL détient le record des pénalités en un seul match ?",
+      "prompt": "Au 26 décembre 2026, quelle équipe de NFL détient le record des pénalités en un seul match ?",
       "theme": "sports/generic",
       "homeCountry": null
     },
@@ -101462,7 +101424,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur de la NBA détient le plus grand nombre de bagues ?",
+      "prompt": "Fin 2026, quel joueur de la NBA détient le plus grand nombre de bagues de champion ?",
       "theme": "sports/generic",
       "homeCountry": null
     },
@@ -101545,7 +101507,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le joueur de basketball le plus court de l’histoire de la NBA ?",
+      "prompt": "Fin 2026, qui est le basketteur le plus petit de l’histoire de la NBA ?",
       "theme": "sports/generic",
       "homeCountry": null
     },
@@ -101644,7 +101606,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le recordman absolu du nombre de rebonds effectués en NBA ?",
+      "prompt": "Fin 2026, qui a pris le plus de rebonds dans l’histoire de la NBA ?",
       "theme": "sports/generic",
       "homeCountry": null
     },
@@ -101684,7 +101646,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le recordman des lancers francs de l’histoire de la NBA ?",
+      "prompt": "Fin 2026, qui a réussi le plus de lancers francs dans l’histoire de la NBA ?",
       "theme": "sports/generic",
       "homeCountry": null
     },
@@ -101869,7 +101831,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Dans quel pays se trouve la plus grande statue du monde ?",
+      "prompt": "Fin 2026, dans quel pays se trouve la plus haute statue du monde ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -102174,7 +102136,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la plus grande ville de l’État du Iowa ?",
+      "prompt": "En 2025, quelle est la ville la plus peuplée de l’État de l’Iowa ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -102231,7 +102193,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle ville du Tennessee est la plus peuplée ?",
+      "prompt": "En 2025, quelle ville du Tennessee est la plus peuplée ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -102522,7 +102484,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la plus grande ville du Wyoming ?",
+      "prompt": "En 2025, quelle est la ville la plus peuplée du Wyoming ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -102771,28 +102733,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quelle ville a accueilli les Jeux Olympiques d’été de 2008 ?",
-      "theme": "geography/generic",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "Aéroport de Cheyenne",
-        "Cheyenne Airport"
-      ],
-      "answer": "Cheyenne",
-      "category": "geography",
-      "choiceOnly": false,
-      "decoys": [
-        "Richmond",
-        "Wichita",
-        "Annapolis"
-      ],
-      "id": "mintaka-5b5e04ba",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quelle est la ville la plus peuplée du Wyoming ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -103203,7 +103143,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la neuvième ville la plus peuplée des États-Unis ?",
+      "prompt": "En 2025, quelle est la neuvième ville la plus peuplée des États-Unis ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -103304,7 +103244,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la quatrième ville la plus peuplée des États-Unis ?",
+      "prompt": "En 2025, quelle est la quatrième ville la plus peuplée des États-Unis ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -103606,25 +103546,6 @@
     },
     {
       "accepted": [],
-      "answer": "Glasgow",
-      "category": "geography",
-      "choiceOnly": false,
-      "decoys": [
-        "Katmandou",
-        "Seattle",
-        "Nashville"
-      ],
-      "id": "mintaka-3d1c08be",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quelle est la plus grande ville écossaise ?",
-      "theme": "geography/generic",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
       "answer": "Albany",
       "category": "geography",
       "choiceOnly": false,
@@ -103699,7 +103620,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la plus grande ville de Colombie-Britannique, au Canada ?",
+      "prompt": "En 2025, quelle est la ville la plus peuplée de Colombie-Britannique, au Canada ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -106112,7 +106033,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le fondateur et PDG de Roblox ?",
+      "prompt": "Fin 2026, qui est le PDG de Roblox, dont il est aussi le fondateur ?",
       "theme": "videogames/generic",
       "homeCountry": null
     },
@@ -106353,7 +106274,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays a la plus longue période entre deux titres à l’Euro ?",
+      "prompt": "Fin 2026, quel pays a connu la plus longue période entre deux titres à l’Euro ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -106436,7 +106357,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la personne la plus âgée à avoir remporté un Oscar, toutes catégories confondues ?",
+      "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté un Oscar, toutes catégories confondues mais hors Oscars d'honneur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -106882,7 +106803,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus long film de fiction à avoir remporté un Oscar ?",
+      "prompt": "Fin 2026, quel est le plus long film de fiction à avoir remporté un Oscar ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -106946,7 +106867,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film Star Wars a le plus rapporté ?",
+      "prompt": "Fin 2026, quel film Star Wars a le plus rapporté, hors inflation ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -107031,7 +106952,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la plus jeune personne à avoir remporté un trophée de Most Valuable Player de la NBA ?",
+      "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté un trophée de Most Valuable Player de la NBA ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -107054,7 +106975,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel joueur de NBA a remporté le plus de trophées MVP ?",
+      "prompt": "Fin 2026, quel joueur de NBA a remporté le plus de trophées MVP ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -107322,7 +107243,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le pays le plus peuplé d’Europe ?",
+      "prompt": "En 2026, quel est le pays le plus peuplé d’Europe ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -107729,7 +107650,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le jeu de la série The Elder Scrolls qui a été le plus vendu ?",
+      "prompt": "Fin 2026, quel est le jeu de la série The Elder Scrolls le plus vendu ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -107748,7 +107669,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le jeu de la série Far Cry qui a été le plus vendu ?",
+      "prompt": "Fin 2026, quel est le jeu de la série Far Cry le plus vendu ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -107773,7 +107694,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est jeu ayant obtenu les meilleures notes de tous les temps, selon le site d’agrégation de critiques Metacritic ?",
+      "prompt": "Au 26 décembre 2026, quel jeu vidéo a la meilleure note de tous les temps sur le site Metacritic ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -107792,7 +107713,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu Sims a été le plus vendu ?",
+      "prompt": "Fin 2026, quel épisode principal de la série Les Sims compte le plus de joueurs ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -107814,7 +107735,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le jeu de la série Mario Kart qui a vendu le plus d’exemplaires ?",
+      "prompt": "Fin 2026, quel est le jeu de la série Mario Kart qui a vendu le plus d’exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -108244,7 +108165,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le seul homme à avoir remporté le plus grand nombre d’Oscars du meilleur acteur ?",
+      "prompt": "Fin 2026, quel homme a remporté le plus d’Oscars du meilleur acteur ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -108511,28 +108432,6 @@
       "language": "fr",
       "note": null,
       "prompt": "Quel est le plus petit État des États-Unis en terme superficie totale ?",
-      "theme": "geography/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "Saint-Paul",
-        "ville de São Paulo"
-      ],
-      "answer": "São Paulo",
-      "category": "geography",
-      "choiceOnly": false,
-      "decoys": [
-        "San Francisco",
-        "Syracuse",
-        "Lagos"
-      ],
-      "id": "mintaka-8598eb8d",
-      "isAdult": false,
-      "isWellKnown": true,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quelle est la ville la plus peuplée d’Amérique du Sud ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -108817,7 +108716,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "À qui Will Smith est-il marié ?",
+      "prompt": "Fin 2026, à qui Will Smith est-il marié ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -108957,7 +108856,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le meilleur passeur de tous les temps en NBA ?",
+      "prompt": "Fin 2026, qui est le meilleur passeur de tous les temps en NBA ?",
       "theme": "sports/generic",
       "homeCountry": null
     },
@@ -108976,7 +108875,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est l’entraîneur le plus titré de la NBA ?",
+      "prompt": "Fin 2026, quel entraîneur a remporté le plus de titres de champion NBA ?",
       "theme": "sports/generic",
       "homeCountry": null
     },
@@ -109471,7 +109370,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film a remporté le plus de Golden Globes ?",
+      "prompt": "Fin 2026, quel film a remporté le plus de Golden Globes ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -109853,7 +109752,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle actrice, mariée à Cooke Maroney, a joué Mystique dans les films X-Men ?",
+      "prompt": "Quelle actrice, qui a épousé Cooke Maroney en 2019, a joué Mystique dans les films X-Men ?",
       "theme": "movies/intersection",
       "homeCountry": null
     },
@@ -110332,7 +110231,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel Star Wars est le plus long ?",
+      "prompt": "Fin 2026, quel film Star Wars est le plus long ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -110442,7 +110341,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de Pirates des Caraïbes a le plus rapporté ?",
+      "prompt": "Fin 2026, quel film de Pirates des Caraïbes a le plus rapporté ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -110466,7 +110365,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de Pirates des Caraïbes a le plus petit budget ?",
+      "prompt": "Fin 2026, quel film de Pirates des Caraïbes a eu le plus petit budget ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -110485,7 +110384,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus court des films Transformers en prise de vues réelles ?",
+      "prompt": "Fin 2026, quel est le plus court des films Transformers en prise de vues réelles ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -110506,7 +110405,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film de Harry Potter a fait le moins d’argent ?",
+      "prompt": "Fin 2026, quel film de Harry Potter a rapporté le moins d’argent au cinéma ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -110544,7 +110443,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Parmi les films Pirates des Caraïbes, lequel est le plus long ?",
+      "prompt": "Fin 2026, parmi les films Pirates des Caraïbes, lequel est le plus long ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -110603,7 +110502,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui joue pour les Golden State Warriors et a remporté le prix du meilleur défenseur de l’année ?",
+      "prompt": "En 2017, quel joueur des Golden State Warriors a remporté le prix du meilleur défenseur de l’année ?",
       "theme": "sports/intersection",
       "homeCountry": null
     },
@@ -110660,7 +110559,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle équipe de NBA joue à domicile au Barclays Center et appartient à Joe Tsai ?",
+      "prompt": "Fin 2026, quelle équipe de NBA joue à domicile au Barclays Center et appartient à Joe Tsai ?",
       "theme": "sports/intersection",
       "homeCountry": null
     },
@@ -110833,7 +110732,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le plus jeune joueur à avoir gagné un Wimbledon ?",
+      "prompt": "Fin 2026, qui est le plus jeune joueur à avoir gagné Wimbledon en simple messieurs ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -110863,7 +110762,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays a le plus grand nombre de coupes du monde de football dans son palmarès ?",
+      "prompt": "Fin 2026, quel pays a le plus grand nombre de coupes du monde de football dans son palmarès ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -111089,7 +110988,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel État américain est situé sur la côte Est et a la plus grande population ?",
+      "prompt": "En 2026, quel État américain de la côte Est a la plus grande population ?",
       "theme": "geography/intersection",
       "homeCountry": null
     },
@@ -111350,7 +111249,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est la ville la plus peuplée d’Australie ?",
+      "prompt": "En 2026, d’après l’ONU, quelle est la ville la plus peuplée d’Australie ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -111390,7 +111289,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus haut gratte-ciel du monde ?",
+      "prompt": "Fin 2026, quel est le plus haut gratte-ciel du monde ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -111411,7 +111310,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est l’État le moins peuplé des États-Unis ?",
+      "prompt": "En 2026, quel est l’État le moins peuplé des États-Unis ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -111430,7 +111329,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la plus petite capitale des États-Unis ?",
+      "prompt": "Au recensement de 2020, quelle est la capitale d’État la moins peuplée des États-Unis ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -111725,7 +111624,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel titre principal des Sims compte le plus d’extensions, de packs et d’add-ons ?",
+      "prompt": "Fin 2026, quel titre principal des Sims compte le plus d’extensions, de packs et de kits ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -111773,7 +111672,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le jeu de la série Witcher qui a reçu le plus de trophées ?",
+      "prompt": "Fin 2026, quel est le jeu de la série The Witcher qui a reçu le plus de récompenses ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -111781,7 +111680,7 @@
       "accepted": [],
       "answer": "God of War",
       "category": "videogames",
-      "choiceOnly": false,
+      "choiceOnly": true,
       "decoys": [
         "Overwatch",
         "Resident Evil: Code Veronica",
@@ -111792,7 +111691,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu dans les séries God of War a vendu le plus d’exemplaires ?",
+      "prompt": "Fin 2026, quel jeu de la série God of War a vendu le plus d’exemplaires ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -111811,7 +111710,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu Assassin’s Creed a la carte la plus grande ?",
+      "prompt": "Fin 2026, quel jeu Assassin’s Creed a la plus grande carte, mer comprise ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -111840,7 +111739,7 @@
       ],
       "answer": "Tomb Raider",
       "category": "videogames",
-      "choiceOnly": false,
+      "choiceOnly": true,
       "decoys": [
         "Resident Evil 5",
         "Super Mario 64",
@@ -111851,7 +111750,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu Tomb Raider a été le plus vendu ?",
+      "prompt": "Fin 2026, quel jeu Tomb Raider est le plus vendu ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -112389,7 +112288,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel président américain, investi en 2021, est devenu le plus âgé jamais investi ?",
+      "prompt": "Quel président américain, investi en 2021, est alors devenu le plus âgé jamais investi ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -112410,7 +112309,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel président Américain était le plus jeune lors de sa prise de fonction ?",
+      "prompt": "Fin 2026, quel président américain est le plus jeune de l'histoire à être entré en fonction ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -112431,7 +112330,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quels état aux États-Unis possède le plus petit nombre d’universités privées en son sein ?",
+      "prompt": "À la rentrée 2022, quel État des États-Unis compte le moins d'universités privées ?",
       "theme": "history/superlative",
       "homeCountry": null
     },
@@ -112675,26 +112574,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est l’actrice la plus âgée à remporter un Oscar en tant que meilleure actrice ?",
-      "theme": "movies/superlative",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "Casino",
-      "category": "cinema",
-      "choiceOnly": false,
-      "decoys": [
-        "Birdman",
-        "Piège de cristal",
-        "Star Wars, épisode VI : Le Retour du Jedi"
-      ],
-      "id": "mintaka-df2240ef",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Quel film a le plus de dialogues ?",
+      "prompt": "Fin 2026, qui est l’actrice la plus âgée à avoir remporté l'Oscar de la meilleure actrice ?",
       "theme": "movies/superlative",
       "homeCountry": null
     },
@@ -112732,7 +112612,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui a le plus de cartons rouges en Liga ?",
+      "prompt": "Fin 2026, quel joueur a reçu le plus de cartons rouges dans le championnat d'Espagne, la Liga ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -112751,7 +112631,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui était le plus jeune joueur de tennis masculin à remporter l’US Open ?",
+      "prompt": "Fin 2026, qui est le plus jeune joueur à avoir remporté l’US Open de tennis en simple messieurs ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -112770,7 +112650,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est le plus jeune athlète masculin à avoir remporté le titre de champion de Wimbledon ?",
+      "prompt": "Fin 2026, qui est le plus jeune champion de Wimbledon en simple messieurs ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -112791,7 +112671,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Qui est la plus jeune joueuse de tennis à s’être qualifiée pour le tournoi principal de Wimbledon ?",
+      "prompt": "Fin 2026, qui est la plus jeune joueuse de tennis à être sortie des qualifications de Wimbledon dans l'ère Open ?",
       "theme": "sports/superlative",
       "homeCountry": null
     },
@@ -112970,7 +112850,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la ville la plus importante d’Amérique du Nord en nombre d’habitants ?",
+      "prompt": "En 2026, d’après l’ONU, quelle est la ville la plus peuplée d’Amérique du Nord ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -113226,7 +113106,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le MMORPG le plus vendu de tous les temps ?",
+      "prompt": "Fin 2026, quel est le MMORPG le plus vendu de tous les temps ?",
       "theme": "videogames/superlative",
       "homeCountry": null
     },
@@ -113731,7 +113611,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel film d’horreur a touché les recettes les plus élevées au box office ?",
+      "prompt": "Fin 2026, quel film d’horreur a fait le plus de recettes au cinéma dans le monde, hors inflation ?",
       "theme": "movies/generic",
       "homeCountry": null
     },
@@ -113865,7 +113745,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle équipe détient le record du nombre de victoires en saison régulière de la NBA ?",
+      "prompt": "Fin 2026, quelle équipe détient le record du nombre de victoires en une seule saison régulière de NBA ?",
       "theme": "sports/generic",
       "homeCountry": null
     },
@@ -114114,7 +113994,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la plus grande ville du Texas ?",
+      "prompt": "En 2025, quelle est la ville la plus peuplée du Texas ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -114251,7 +114131,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Dans quelle ville se trouve le bâtiment le plus haut du monde ?",
+      "prompt": "Fin 2026, dans quelle ville se trouve le bâtiment le plus haut du monde ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -114335,7 +114215,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle est la ville la plus peuplée d’Écosse ?",
+      "prompt": "En 2025, quelle est la ville la plus peuplée d’Écosse ?",
       "theme": "geography/generic",
       "homeCountry": null
     },
@@ -115109,7 +114989,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel jeu vidéo s’est vendu à plus de 60 000 000 exemplaires et a été développé par Rockstar North ?",
+      "prompt": "Fin 2026, quel jeu vidéo développé par Rockstar North s’est vendu à plus de 200 millions d’exemplaires ?",
       "theme": "videogames/intersection",
       "homeCountry": null
     },
@@ -115179,7 +115059,7 @@
       "isWellKnown": true,
       "language": "fr",
       "note": null,
-      "prompt": "Quel pays est le plus peuplé d’Asie ?",
+      "prompt": "En 2026, quel pays est le plus peuplé d’Asie ?",
       "theme": "geography/superlative",
       "homeCountry": null
     },
@@ -116717,7 +116597,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est l'animal le plus vieux connu sur Terre?",
+      "prompt": "Fin 2026, quel animal détient le record de l'individu le plus vieux dont l'âge est connu avec précision ?",
       "theme": "Animaux",
       "isWellKnown": true,
       "homeCountry": null
@@ -119552,7 +119432,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle équipe a perdu trois finales de Coupe du monde de rugby sans jamais en gagner ?",
+      "prompt": "Fin 2026, quelle équipe a perdu trois finales de Coupe du monde de rugby sans jamais en gagner ?",
       "theme": "Coupe du monde de rugby",
       "isWellKnown": true,
       "homeCountry": null
@@ -119685,7 +119565,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quelle équipe a été éliminée dès la phase de poules de la Coupe du monde de rugby qu'elle organisait ?",
+      "prompt": "Fin 2026, quelle équipe a déjà été éliminée dès la phase de poules de la Coupe du monde de rugby qu'elle organisait ?",
       "theme": "Coupe du monde de rugby",
       "isWellKnown": true,
       "homeCountry": null
@@ -121591,8 +121471,11 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "68 millions",
+      "accepted": [
+        "69",
+        "69,1 millions"
+      ],
+      "answer": "69 millions",
       "category": "geography",
       "choiceOnly": false,
       "decoys": [
@@ -121604,7 +121487,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Combien y a-t-il d'habitants en France ?",
+      "prompt": "Au 1er janvier 2026, d'après l'Insee, combien y a-t-il d'habitants en France ?",
       "theme": "Géographie de la France",
       "isWellKnown": true,
       "homeCountry": null
@@ -128659,7 +128542,10 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
+      "accepted": [
+        "Supersonic Legend",
+        "Légende supersonique"
+      ],
       "answer": "SSL",
       "category": "videogames",
       "choiceOnly": false,
@@ -128672,7 +128558,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le meilleur rank de Rocket League ?",
+      "prompt": "Fin 2026, quel est le plus haut rang de Rocket League ?",
       "theme": "Rocket league",
       "isWellKnown": true,
       "homeCountry": null
@@ -130572,7 +130458,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Combien y a-t-il de membres dans le groupe Stray Kids ?",
+      "prompt": "Fin 2026, combien y a-t-il de membres dans le groupe Stray Kids ?",
       "theme": "Stray Kids",
       "isWellKnown": true,
       "homeCountry": null
@@ -130838,7 +130724,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Combien y a-t-il de pays dans l'Union européenne(2021) ?",
+      "prompt": "Fin 2026, combien y a-t-il de pays dans l'Union européenne ?",
       "theme": "Union Européenne",
       "isWellKnown": true,
       "homeCountry": null
@@ -131332,7 +131218,7 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Combien y a-t-il d'habitants aux États-Unis ?",
+      "prompt": "En 2026, d'après le Census Bureau, combien y a-t-il environ d'habitants aux États-Unis ?",
       "theme": "États-Unis",
       "isWellKnown": true,
       "homeCountry": null
@@ -137263,7 +137149,7 @@
       "isWellKnown": false,
       "language": "fr",
       "note": null,
-      "prompt": "Quel est le plus grand pays musulman au monde avec plus de 200 millions de fidèles ?",
+      "prompt": "En 2020, d’après le Pew Research Center, quel pays compte le plus de musulmans au monde ?",
       "theme": "world_religions",
       "homeCountry": null
     },
@@ -138296,7 +138182,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "According to the United States' CDC, smoking causes about one in how many deaths in the US each year?",
+      "prompt": "At the end of 2026, according to the United States' CDC, smoking causes about one in how many deaths in the US each year?",
       "theme": "General Knowledge",
       "homeCountry": null
     },
@@ -141013,7 +140899,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "What are the tallest twin buildings in the world, with a height of 1,483 ft (451.9 m)?",
+      "prompt": "At the end of 2026, what are the tallest twin buildings in the world, with a height of 1,483 ft (451.9 m)?",
       "theme": "General Knowledge",
       "homeCountry": null
     },
@@ -142990,7 +142876,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "Which country, not including Japan, has the most people of Japanese descent?",
+      "prompt": "At the end of 2026, which country, not including Japan, has the most people of Japanese descent?",
       "theme": "General Knowledge",
       "homeCountry": null
     },
@@ -143161,7 +143047,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "What is the most-visited website out of these options?",
+      "prompt": "At the end of 2026, what is the most-visited website out of these options?",
       "theme": "General Knowledge",
       "homeCountry": null
     },
@@ -143413,7 +143299,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "Which country has the most Trappist breweries?",
+      "prompt": "At the end of 2026, which country has the most Trappist breweries?",
       "theme": "General Knowledge",
       "homeCountry": null
     },
@@ -143807,7 +143693,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "Virgin Trains, Virgin Atlantic and Virgin Racing, are all companies owned by which famous entrepreneur?",
+      "prompt": "Virgin Trains, Virgin Atlantic and Virgin Racing all took their name from the business group of which famous entrepreneur?",
       "theme": "General Knowledge",
       "homeCountry": null
     },
@@ -144388,7 +144274,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "De Eemhof, Port Zelande and Het Heijderbos are holiday villas owned by what company?",
+      "prompt": "At the end of 2026, De Eemhof, Port Zélande and Het Heijderbos are holiday parks run by which company?",
       "theme": "General Knowledge",
       "homeCountry": null
     },
@@ -149845,7 +149731,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "Which of the following actors has only been in a Quentin Tarantino directed film once?",
+      "prompt": "At the end of 2026, which of the following actors has only been in one film directed by Quentin Tarantino?",
       "theme": "Entertainment: Film",
       "homeCountry": null
     },
@@ -151187,24 +151073,21 @@
       "homeCountry": null
     },
     {
-      "accepted": [
-        "Federal Republic of Nigeria",
-        "Naija"
-      ],
-      "answer": "Nigeria",
+      "accepted": [],
+      "answer": "Japan",
       "category": "cinema",
       "choiceOnly": false,
       "decoys": [
         "United States",
         "China",
-        "France"
+        "Nigeria"
       ],
       "id": "otdb-be2e4c7d79a8",
       "isAdult": false,
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "After India, which country produces the second most movies per year?",
+      "prompt": "In 2024, according to the World Intellectual Property Organization, which country produced the most films after India?",
       "theme": "Entertainment: Film",
       "homeCountry": null
     },
@@ -153487,28 +153370,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [
-        "Death Grips - No Love Deep Web",
-        "NLDW"
-      ],
-      "answer": "No Love Deep Web",
-      "category": "arts",
-      "choiceOnly": false,
-      "decoys": [
-        "Bottomless Pit",
-        "The Money Store",
-        "The Powers That B"
-      ],
-      "id": "otdb-029e73df3c41",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "en",
-      "note": null,
-      "prompt": "Which Death Grips album is the only one to feature a band member?",
-      "theme": "Entertainment: Music",
-      "homeCountry": null
-    },
-    {
       "accepted": [],
       "answer": "Christopher Wallace",
       "category": "arts",
@@ -154354,7 +154215,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "How many members are in the Japanese rock band SCANDAL?",
+      "prompt": "At the end of 2026, how many members are in the Japanese rock band SCANDAL?",
       "theme": "Entertainment: Music",
       "homeCountry": null
     },
@@ -157023,7 +156884,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "What is the best selling album of all time from 1976 to 2018?",
+      "prompt": "At the end of 2026, what is the best-selling album of all time worldwide?",
       "theme": "Entertainment: Music",
       "homeCountry": null
     },
@@ -165128,7 +164989,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "Ellen McLain, the voice of GLaDOS in the Portal game series, is married to the voice actor for which Team Fortress 2 character?",
+      "prompt": "At the end of 2026, Ellen McLain, the voice of GLaDOS in the Portal game series, is married to the voice actor for which Team Fortress 2 character?",
       "theme": "Entertainment: Video Games",
       "homeCountry": null
     },
@@ -166345,7 +166206,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "In the ARPG \"Path of Exile,\" what is the highest amount of sockets that an item can have?",
+      "prompt": "At the end of 2026, in the ARPG \"Path of Exile\", what is the highest number of sockets an item can have?",
       "theme": "Entertainment: Video Games",
       "homeCountry": null
     },
@@ -177739,7 +177600,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "The rights to the \"Rayman\" series are owned by which company?",
+      "prompt": "At the end of 2026, which company owns the rights to the \"Rayman\" series?",
       "theme": "Entertainment: Video Games",
       "homeCountry": null
     },
@@ -183831,25 +183692,6 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Motorcycle",
-      "category": "videogames",
-      "choiceOnly": false,
-      "decoys": [
-        "PG-117",
-        "Dacia",
-        "Buggy"
-      ],
-      "id": "otdb-d301f1b9a0e9",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "en",
-      "note": null,
-      "prompt": "What vehicle in PUBG has the highest top speed?",
-      "theme": "Entertainment: Video Games",
-      "homeCountry": null
-    },
-    {
       "accepted": [
         "Cluj",
         "Kluyzenburg",
@@ -184434,7 +184276,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "In \"Magic: The Gathering\", what instant card has the highest converted mana cost?",
+      "prompt": "At the end of 2026, which \"Magic: The Gathering\" instant has the highest converted mana cost?",
       "theme": "Entertainment: Board Games",
       "homeCountry": null
     },
@@ -193524,7 +193366,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "What is the only Millennium Prize Problem that has been solved so far?",
+      "prompt": "As of 26 December 2026, what is the only Millennium Prize Problem that the Clay Institute has officially declared solved?",
       "theme": "Science: Mathematics",
       "homeCountry": null
     },
@@ -195553,7 +195395,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "Who has played the most tournaments in the German national soccer team?",
+      "prompt": "At the end of 2026, who has played the most matches for the German men's national soccer team?",
       "theme": "Sports",
       "homeCountry": null
     },
@@ -195667,7 +195509,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "Who is Manchester United's top premier league goal scorer?",
+      "prompt": "At the end of 2026, who is Manchester United's top Premier League goal scorer?",
       "theme": "Sports",
       "homeCountry": null
     },
@@ -195729,7 +195571,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "Which player holds the NHL record of 2,857 points?",
+      "prompt": "At the end of 2026, which player holds the NHL record of 2,857 points?",
       "theme": "Sports",
       "homeCountry": null
     },
@@ -196046,7 +195888,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "What is Tiger Woods' all-time best career golf-score?",
+      "prompt": "At the end of 2026, what is Tiger Woods' lowest score for a round on the PGA Tour?",
       "theme": "Sports",
       "homeCountry": null
     },
@@ -196268,7 +196110,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "Which basketball team has attended the most NBA grand finals?",
+      "prompt": "At the end of 2026, which basketball team has played in the most NBA Finals?",
       "theme": "Sports",
       "homeCountry": null
     },
@@ -196306,7 +196148,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "Which darts player has won the most World Championship titles?",
+      "prompt": "At the end of 2026, which darts player has won the most World Championship titles?",
       "theme": "Sports",
       "homeCountry": null
     },
@@ -196790,7 +196632,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "Which team has won the most Stanley Cups in the NHL?",
+      "prompt": "At the end of 2026, which team has won the most Stanley Cups in the NHL?",
       "theme": "Sports",
       "homeCountry": null
     },
@@ -196974,7 +196816,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "Who has played the most tournaments on the Brazilian national soccer team?",
+      "prompt": "At the end of 2026, who has played the most matches for the Brazilian men's national soccer team?",
       "theme": "Sports",
       "homeCountry": null
     },
@@ -198238,7 +198080,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "Which football manager won more trophies than any other during his tenure at English football club Manchester United?",
+      "prompt": "At the end of 2026, which manager has won the most trophies in charge of Manchester United?",
       "theme": "Sports",
       "homeCountry": null
     },
@@ -198257,7 +198099,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "Which player has scored the most goals in the England Premier League (EPL)?",
+      "prompt": "At the end of 2026, which player has scored the most goals in the English Premier League (EPL)?",
       "theme": "Sports",
       "homeCountry": null
     },
@@ -198381,7 +198223,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "Which is Kenesisa Bekele's personal best at marathon?",
+      "prompt": "At the end of 2026, what is Kenenisa Bekele's personal best in the marathon?",
       "theme": "Sports",
       "homeCountry": null
     },
@@ -199740,7 +199582,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "What is the busiest port in Europe?",
+      "prompt": "At the end of 2026, what is the busiest cargo port in Europe?",
       "theme": "Geography",
       "homeCountry": null
     },
@@ -200589,21 +200431,24 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "Atlanta, Georgia USA",
+      "accepted": [
+        "Atlanta, Georgia",
+        "Atlanta, Georgia USA"
+      ],
+      "answer": "Atlanta",
       "category": "geography",
       "choiceOnly": false,
       "decoys": [
-        "London, England",
-        "Chicago,Illinois ISA",
-        "Tokyo,Japan"
+        "London",
+        "Chicago",
+        "Tokyo"
       ],
       "id": "otdb-a8f841d302c8",
       "isAdult": false,
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "What city  has the busiest airport in the world?",
+      "prompt": "In 2025, according to Airports Council International, which city has the world's busiest airport by passengers?",
       "theme": "Geography",
       "homeCountry": null
     },
@@ -200958,7 +200803,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "Which US state has the highest population?",
+      "prompt": "In 2026, which US state has the highest population?",
       "theme": "Geography",
       "homeCountry": null
     },
@@ -202375,7 +202220,7 @@
       "isWellKnown": false,
       "language": "en",
       "note": null,
-      "prompt": "Where is the world's oldest still operational space launch facility located?",
+      "prompt": "At the end of 2026, where is the world's oldest still operational space launch facility located?",
       "theme": "Geography",
       "homeCountry": null
     },
@@ -202854,7 +202699,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "How many sovereign states are members of the United Nations?",
+      "prompt": "At the end of 2026, how many sovereign states are members of the United Nations?",
       "theme": "Geography",
       "homeCountry": null
     },
@@ -204379,7 +204224,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "What is the largest Muslim country in the world?",
+      "prompt": "In 2020, according to the Pew Research Center, which country has the largest Muslim population in the world?",
       "theme": "Geography",
       "homeCountry": null
     },
@@ -213445,25 +213290,6 @@
     },
     {
       "accepted": [],
-      "answer": "Yomba Shoshone Tribe",
-      "category": "history",
-      "choiceOnly": false,
-      "decoys": [
-        "Standing Rock Sioux Tribe",
-        "Kiowa Tribe of Oklahoma",
-        "Pawnee Nation of Oklahoma"
-      ],
-      "id": "otdb-145f20ee7431",
-      "isAdult": false,
-      "isWellKnown": false,
-      "language": "en",
-      "note": null,
-      "prompt": "Which Native American tribe/nation requires at least one half blood quantum (equivalent to one parent) to be eligible for membership?",
-      "theme": "Politics",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
       "answer": "The Kingfish",
       "category": "history",
       "choiceOnly": false,
@@ -217637,7 +217463,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "What is the name of Nissan's most popular electric car?",
+      "prompt": "At the end of 2026, what is the name of Nissan's best-selling electric car of all time?",
       "theme": "Vehicles",
       "homeCountry": null
     },
@@ -218048,7 +217874,7 @@
       "isWellKnown": true,
       "language": "en",
       "note": null,
-      "prompt": "Which Japanese company is the world's largest manufacturer of motorcycles?",
+      "prompt": "At the end of 2026, which Japanese company is the world's largest manufacturer of motorcycles?",
       "theme": "Vehicles",
       "homeCountry": null
     },
@@ -250531,7 +250357,7 @@
       "id": "videogames-fr-thrustmaster",
       "isWellKnown": false,
       "note": "La famille Guillemot a aussi fondé Ubisoft et Gameloft.",
-      "prompt": "Quelle marque de volants et de joysticks appartient au groupe breton Guillemot ?",
+      "prompt": "Fin 2026, quelle marque de volants et de joysticks appartient au groupe breton Guillemot ?",
       "category": "videogames",
       "isAdult": false,
       "language": "fr",
@@ -261565,7 +261391,7 @@
       "id": "pt-mintaka-08b14b03",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Quem é o realizador mais velho a ganhar o Óscar de melhor realização?",
+      "prompt": "No final de 2026, quem é o realizador mais velho a ganhar o Óscar de melhor realização?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -261876,7 +261702,7 @@
       "id": "pt-mintaka-1014b4b5",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Quem venceu mais títulos de singulares no Open da Austrália?",
+      "prompt": "No final de 2026, quem venceu mais títulos de singulares no Open da Austrália?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -261980,7 +261806,7 @@
       "id": "pt-mintaka-12a4c0ff",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que ator detém o recorde masculino de nomeações para os Óscares de interpretação?",
+      "prompt": "No final de 2026, que ator detém o recorde masculino de nomeações para os Óscares de interpretação?",
       "theme": "movies/generic",
       "isAdult": false,
       "language": "pt",
@@ -262087,7 +261913,7 @@
       "id": "pt-mintaka-14f20a5c",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Quem é a pessoa mais jovem a vencer um torneio do Grand Slam em singulares na era Open?",
+      "prompt": "No final de 2026, quem é a pessoa mais jovem a vencer um torneio do Grand Slam em singulares na era Open?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -262420,7 +262246,7 @@
       "id": "pt-mintaka-1be1cc36",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Quem é o melhor assistente de todos os tempos na NBA?",
+      "prompt": "No final de 2026, quem é o melhor assistente de todos os tempos na NBA?",
       "theme": "sports/generic",
       "isAdult": false,
       "language": "pt",
@@ -262752,7 +262578,7 @@
       "id": "pt-mintaka-21bb51ab",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Quem é a pessoa mais jovem a ter ganho o Óscar de melhor realização?",
+      "prompt": "No final de 2026, quem é a pessoa mais jovem a ter ganho o Óscar de melhor realização?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -263045,7 +262871,7 @@
       "id": "pt-mintaka-27d9cbff",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Que jogador da NBA marcou mais pontos num único jogo?",
+      "prompt": "Em 26 de dezembro de 2026, que jogador da NBA marcou mais pontos num único jogo?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -263216,7 +263042,7 @@
       "id": "pt-mintaka-2924cdfc",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Em que cidade fica o edifício mais alto do mundo?",
+      "prompt": "No final de 2026, em que cidade fica o edifício mais alto do mundo?",
       "theme": "geography/generic",
       "isAdult": false,
       "language": "pt",
@@ -263494,7 +263320,7 @@
       "id": "pt-mintaka-3050d01a",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Que futebolista detém o recorde de golos marcados na Liga dos Campeões?",
+      "prompt": "No final de 2026, que futebolista detém o recorde de golos marcados na Liga dos Campeões?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -263643,7 +263469,7 @@
       "id": "pt-mintaka-33f1aaba",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o jogo mais vendido da série The Witcher?",
+      "prompt": "No final de 2026, qual é o jogo mais vendido da série The Witcher?",
       "theme": "videogames/superlative",
       "isAdult": false,
       "language": "pt",
@@ -263685,7 +263511,7 @@
       "id": "pt-mintaka-346e4c6f",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que filme com o Super-Homem rendeu mais dinheiro nas bilheteiras?",
+      "prompt": "No final de 2026, que filme com o Super-Homem rendeu mais dinheiro nas bilheteiras, sem contar a inflação?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -263810,7 +263636,7 @@
       "id": "pt-mintaka-37fe2b75",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que filme de Quentin Tarantino rendeu mais dinheiro nas bilheteiras?",
+      "prompt": "No final de 2026, que filme de Quentin Tarantino rendeu mais dinheiro nas bilheteiras?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -263875,7 +263701,7 @@
       "id": "pt-mintaka-3add2741",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é a cidade mais populosa da Oceânia?",
+      "prompt": "Em 2026, segundo a ONU, qual é a cidade mais populosa da Oceânia?",
       "theme": "geography/superlative",
       "isAdult": false,
       "language": "pt",
@@ -263998,7 +263824,7 @@
       "id": "pt-mintaka-3f9ef76a",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o terceiro país mais populoso do mundo?",
+      "prompt": "Em 2026, qual é o terceiro país mais populoso do mundo?",
       "theme": "geography/ordinal",
       "isAdult": false,
       "language": "pt",
@@ -264017,7 +263843,7 @@
       "id": "pt-mintaka-3fc4b90b",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o segundo país mais populoso de África?",
+      "prompt": "Em 2026, qual é o segundo país mais populoso de África?",
       "theme": "geography/ordinal",
       "isAdult": false,
       "language": "pt",
@@ -264097,7 +263923,7 @@
       "id": "pt-mintaka-40e23792",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Que golfista é o mais jovem vencedor do Masters?",
+      "prompt": "No final de 2026, que golfista é o mais jovem vencedor do Masters?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -264280,14 +264106,14 @@
       "category": "geography",
       "choiceOnly": true,
       "decoys": [
-        "Luanda",
         "Nairobi",
-        "Adis Abeba"
+        "Adis Abeba",
+        "Dacar"
       ],
       "id": "pt-mintaka-48eaaf25",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual destas capitais africanas é a mais populosa?",
+      "prompt": "Em 2026, segundo a ONU, qual destas capitais africanas é a mais populosa?",
       "theme": "geography/ordinal",
       "isAdult": false,
       "language": "pt",
@@ -264451,7 +264277,7 @@
       "id": "pt-mintaka-4e3dac10",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o filme da Marvel que mais dinheiro rendeu nas bilheteiras?",
+      "prompt": "Em 26 de dezembro de 2026, qual é o filme da Marvel que mais dinheiro rendeu nas bilheteiras?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -264602,7 +264428,7 @@
       "id": "pt-mintaka-523dadd8",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é a cidade mais populosa da América do Norte?",
+      "prompt": "Em 2026, segundo a ONU, qual é a cidade mais populosa da América do Norte?",
       "theme": "geography/superlative",
       "isAdult": false,
       "language": "pt",
@@ -264621,7 +264447,7 @@
       "id": "pt-mintaka-523fceec",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é a maior cidade do Texas?",
+      "prompt": "Em 2025, qual é a cidade mais populosa do Texas?",
       "theme": "geography/generic",
       "isAdult": false,
       "language": "pt",
@@ -264730,7 +264556,7 @@
       "id": "pt-mintaka-53783c93",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é a maior cidade da América do Sul?",
+      "prompt": "Em 2026, segundo a ONU, qual é a cidade mais populosa da América do Sul?",
       "theme": "geography/superlative",
       "isAdult": false,
       "language": "pt",
@@ -265130,7 +264956,7 @@
       "id": "pt-mintaka-5b4a3b15",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que filme de «O Senhor dos Anéis» rendeu mais dinheiro?",
+      "prompt": "No final de 2026, que filme de «O Senhor dos Anéis» rendeu mais dinheiro?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -265215,7 +265041,7 @@
       "id": "pt-mintaka-5d149ae3",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que país ganhou mais Palmas de Ouro em Cannes?",
+      "prompt": "No final de 2026, que país ganhou mais Palmas de Ouro em Cannes?",
       "theme": "movies/generic",
       "isAdult": false,
       "language": "pt",
@@ -265299,7 +265125,7 @@
       "id": "pt-mintaka-5e868887",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o realizador mais idoso a ter ganho o Óscar de melhor realização?",
+      "prompt": "No final de 2026, qual é o realizador mais idoso a ter ganho o Óscar de melhor realização?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -265507,7 +265333,7 @@
       "id": "pt-mintaka-6539f937",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Que jogador da NBA ganhou mais vezes o prémio de MVP?",
+      "prompt": "No final de 2026, que jogador da NBA ganhou mais vezes o prémio de MVP?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -265798,7 +265624,7 @@
       "id": "pt-mintaka-6d96a11d",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Que futebolista marcou mais golos oficiais ao longo da carreira?",
+      "prompt": "No final de 2026, que futebolista marcou mais golos oficiais ao longo da carreira?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -266026,7 +265852,7 @@
       "id": "pt-mintaka-72c5d3c0",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é a segunda maior cidade da Austrália?",
+      "prompt": "Em 2026, segundo a ONU, qual é a segunda cidade mais populosa da Austrália?",
       "theme": "geography/ordinal",
       "isAdult": false,
       "language": "pt",
@@ -266494,7 +266320,7 @@
       "id": "pt-mintaka-7e189cc5",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o filme mais longo a ter ganho o Óscar de melhor filme?",
+      "prompt": "No final de 2026, qual é o filme mais longo a ter ganho o Óscar de melhor filme?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -266660,7 +266486,7 @@
       "id": "pt-mintaka-8219d73b",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que filme de Harry Potter tem a nota mais alta no IMDb?",
+      "prompt": "Em 2025, que filme de Harry Potter tinha a nota mais alta no IMDb?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -266863,7 +266689,7 @@
       "id": "pt-mintaka-87b2dd11",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Quem é o ator mais velho a ter ganho o Óscar de melhor ator?",
+      "prompt": "No final de 2026, quem é o ator mais velho a ter ganho o Óscar de melhor ator?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -267312,7 +267138,7 @@
       "id": "pt-mintaka-924474cb",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que filme dos Vingadores rendeu mais dinheiro?",
+      "prompt": "Em 26 de dezembro de 2026, que filme dos Vingadores rendeu mais dinheiro?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -267587,7 +267413,7 @@
       "id": "pt-mintaka-986fd3c3",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é a cidade mais populosa da Escócia?",
+      "prompt": "Em 2025, qual é a cidade mais populosa da Escócia?",
       "theme": "geography/generic",
       "isAdult": false,
       "language": "pt",
@@ -267799,8 +267625,31 @@
       "id": "pt-mintaka-9c98b2aa",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Quem é a tenista mais jovem a passar a qualificação de Wimbledon na era Open?",
+      "prompt": "No final de 2026, quem é a tenista mais jovem a passar a qualificação de Wimbledon na era Open?",
       "theme": "sports/superlative",
+      "isAdult": false,
+      "language": "pt",
+      "homeCountry": null
+    },
+    {
+      "accepted": [
+        "Endgame",
+        "Avengers: Endgame",
+        "Vingadores 4"
+      ],
+      "answer": "Vingadores: Endgame",
+      "category": "cinema",
+      "choiceOnly": false,
+      "decoys": [
+        "Avatar",
+        "Titanic",
+        "Star Wars: O Despertar da Força"
+      ],
+      "id": "pt-mintaka-9c9b40ee",
+      "isWellKnown": true,
+      "note": null,
+      "prompt": "Em 26 de dezembro de 2026, que filme rendeu mais dinheiro nas bilheteiras de todo o mundo, sem contar a inflação?",
+      "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
       "homeCountry": null
@@ -267820,7 +267669,7 @@
       "id": "pt-mintaka-9dae698c",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Quem é a pessoa mais velha a ter ganho o Óscar de melhor realização?",
+      "prompt": "No final de 2026, quem é a pessoa mais velha a ter ganho o Óscar de melhor realização?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -267981,7 +267830,7 @@
       "id": "pt-mintaka-a00b9527",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Qual é a quarta maior cidade dos Estados Unidos?",
+      "prompt": "Em 2025, qual é a quarta maior cidade dos Estados Unidos em número de habitantes?",
       "theme": "geography/ordinal",
       "isAdult": false,
       "language": "pt",
@@ -268357,7 +268206,7 @@
       "id": "pt-mintaka-af489cec",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Que pugilista foi campeão no maior número de categorias de peso?",
+      "prompt": "No final de 2026, que pugilista foi campeão do mundo no maior número de categorias de peso?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -268378,7 +268227,7 @@
       "id": "pt-mintaka-af73cdfa",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o jogo mais vendido da série The Elder Scrolls?",
+      "prompt": "No final de 2026, qual é o jogo mais vendido da série The Elder Scrolls?",
       "theme": "videogames/superlative",
       "isAdult": false,
       "language": "pt",
@@ -268421,7 +268270,7 @@
       "id": "pt-mintaka-b0ae271e",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que jogo Animal Crossing vendeu mais unidades?",
+      "prompt": "No final de 2026, que jogo Animal Crossing vendeu mais unidades?",
       "theme": "videogames/superlative",
       "isAdult": false,
       "language": "pt",
@@ -268444,7 +268293,7 @@
       "id": "pt-mintaka-b0b16347",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Na cronologia da história, contando com os spin-offs mas sem a animação, qual é o quarto filme de Star Wars?",
+      "prompt": "No final de 2026, na cronologia da história, contando com os spin-offs mas sem a animação, qual é o quarto filme de Star Wars?",
       "theme": "movies/ordinal",
       "isAdult": false,
       "language": "pt",
@@ -268612,7 +268461,7 @@
       "id": "pt-mintaka-b2d76026",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que filme de James Cameron é o maior sucesso de bilheteira mundial?",
+      "prompt": "No final de 2026, que filme de James Cameron é o maior sucesso de bilheteira mundial?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -268806,7 +268655,7 @@
       "id": "pt-mintaka-b84e6c35",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o jogo mais vendido da série Final Fantasy?",
+      "prompt": "No final de 2026, qual é o jogo mais vendido da série Final Fantasy?",
       "theme": "videogames/superlative",
       "isAdult": false,
       "language": "pt",
@@ -269138,7 +268987,7 @@
       "id": "pt-mintaka-bf9ec32a",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que intérprete recebeu mais nomeações para os Óscares?",
+      "prompt": "No final de 2026, que intérprete recebeu mais nomeações para os Óscares?",
       "theme": "movies/superlative",
       "isAdult": false,
       "language": "pt",
@@ -269464,7 +269313,7 @@
       "id": "pt-mintaka-c5bf6545",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Quem detém o recorde de golos numa única época regular da NHL?",
+      "prompt": "No final de 2026, quem detém o recorde de golos numa única época regular da NHL?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -269722,7 +269571,7 @@
       "id": "pt-mintaka-cec44e30",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é a cidade mais populosa da Europa?",
+      "prompt": "Em 2026, segundo a ONU, qual é a cidade mais populosa da Europa?",
       "theme": "geography/superlative",
       "isAdult": false,
       "language": "pt",
@@ -269785,7 +269634,7 @@
       "id": "pt-mintaka-d028b2cb",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o MMORPG mais vendido de sempre?",
+      "prompt": "No final de 2026, qual é o MMORPG mais vendido de sempre?",
       "theme": "videogames/superlative",
       "isAdult": false,
       "language": "pt",
@@ -269807,7 +269656,7 @@
       "id": "pt-mintaka-d0fb1684",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o jogo de plataformas da série Mario mais vendido?",
+      "prompt": "No final de 2026, qual é o jogo de plataformas da série Mario mais vendido?",
       "theme": "videogames/superlative",
       "isAdult": false,
       "language": "pt",
@@ -269847,7 +269696,7 @@
       "id": "pt-mintaka-d17bf935",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que atriz entrou em «Marvin's Room» e detém o recorde de nomeações para os Óscares?",
+      "prompt": "No final de 2026, que atriz entrou em «Marvin's Room» e detém o recorde de nomeações para os Óscares de representação?",
       "theme": "movies/intersection",
       "isAdult": false,
       "language": "pt",
@@ -269925,7 +269774,7 @@
       "id": "pt-mintaka-d28e564f",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que atriz casou com Cooke Maroney e entrou nos filmes X-Men?",
+      "prompt": "Que atriz, casada com Cooke Maroney em 2019, fez de Mystique nos filmes X-Men?",
       "theme": "movies/intersection",
       "isAdult": false,
       "language": "pt",
@@ -270089,7 +269938,7 @@
       "id": "pt-mintaka-d7efcef0",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Quem é o mais jovem vencedor de singulares masculinos em Wimbledon?",
+      "prompt": "No final de 2026, quem é o mais jovem vencedor de singulares masculinos em Wimbledon?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -270111,7 +269960,7 @@
       "id": "pt-mintaka-d80b955f",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Que país conquistou mais medalhas olímpicas de sempre?",
+      "prompt": "No final de 2026, que país conquistou mais medalhas olímpicas de sempre?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -270460,7 +270309,7 @@
       "id": "pt-mintaka-dfc8be9d",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Que jogador viu mais cartões vermelhos na Liga espanhola?",
+      "prompt": "No final de 2026, que jogador viu mais cartões vermelhos na Liga espanhola?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -270997,7 +270846,7 @@
       "id": "pt-mintaka-ef45415a",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Que jogador da NBA ganhou mais títulos de campeão?",
+      "prompt": "No final de 2026, que jogador da NBA ganhou mais títulos de campeão?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -271121,7 +270970,7 @@
       "id": "pt-mintaka-f217e64e",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Quem é o mais jovem marcador de sempre numa final da Liga dos Campeões?",
+      "prompt": "No final de 2026, quem é o mais jovem marcador de sempre numa final da Liga dos Campeões?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -271392,7 +271241,7 @@
       "id": "pt-mintaka-f73709d9",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Com quem é casada Mila Kunis?",
+      "prompt": "Com quem casou Mila Kunis em 2015?",
       "theme": "movies/generic",
       "isAdult": false,
       "language": "pt",
@@ -271495,7 +271344,7 @@
       "id": "pt-mintaka-facc245e",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Que país venceu mais vezes o Mundial de futebol masculino?",
+      "prompt": "No final de 2026, que país venceu mais vezes o Mundial de futebol masculino?",
       "theme": "sports/superlative",
       "isAdult": false,
       "language": "pt",
@@ -273958,7 +273807,7 @@
       "id": "pt-oqdb-227-2",
       "isWellKnown": true,
       "note": "A Space Exploration Technologies Corporation foi fundada a 6 de maio de 2002.",
-      "prompt": "De que empresa aeroespacial é Elon Musk cofundador e diretor executivo?",
+      "prompt": "No final de 2026, de que empresa aeroespacial é Elon Musk fundador e diretor executivo?",
       "theme": "Elon Musk",
       "isAdult": false,
       "language": "pt",
@@ -274482,7 +274331,7 @@
       "id": "pt-oqdb-253-3",
       "isWellKnown": true,
       "note": "Capaz de fechar os pontos muito depressa, Pete Sampras terminou seis anos seguidos como número um mundial.",
-      "prompt": "Quem se tornou, aos 19 anos, o mais jovem vencedor masculino do US Open?",
+      "prompt": "No final de 2026, quem é, com um título aos 19 anos, o mais jovem vencedor masculino do US Open?",
       "theme": "Joueurs de tennis",
       "isAdult": false,
       "language": "pt",
@@ -274987,7 +274836,7 @@
       "id": "pt-oqdb-285-1",
       "isWellKnown": true,
       "note": "A série segue as investigações dos agentes especiais do FBI Fox Mulder e Dana Scully sobre casos classificados como X.",
-      "prompt": "Quantas temporadas tem a série «X-Files»?",
+      "prompt": "Quantas temporadas tem a série «X-Files» com Mulder e Scully, contando os regressos de 2016 e 2018?",
       "theme": "X-Files : la série",
       "isAdult": false,
       "language": "pt",
@@ -275347,7 +275196,7 @@
       "id": "pt-oqdb-303-1",
       "isWellKnown": true,
       "note": "Linus Torvalds descobriu a informática por volta dos 11 anos, no computador do avô, um Commodore VIC-20.",
-      "prompt": "Quem criou e ainda dirige o núcleo Linux?",
+      "prompt": "Quem criou o núcleo Linux e ainda o dirige no final de 2026?",
       "theme": "Linux",
       "isAdult": false,
       "language": "pt",
@@ -278726,7 +278575,7 @@
       "id": "pt-oqdb-462-3",
       "isWellKnown": true,
       "note": "A série parou em 2002 e voltou em 2016 e em 2018, juntando 16 episódios aos 202 originais.",
-      "prompt": "Quantos episódios tem, ao todo, a série «Ficheiros Secretos»?",
+      "prompt": "Quantos episódios teve a série «Ficheiros Secretos» com Mulder e Scully, contando os regressos de 2016 e 2018?",
       "theme": "Défi chiffré #01",
       "isAdult": false,
       "language": "pt",
@@ -283446,7 +283295,7 @@
       "id": "pt-otdb-0a1d5579b644",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Que jogador tem mais jogos pela seleção brasileira de futebol?",
+      "prompt": "No final de 2026, que jogador tem mais jogos pela seleção brasileira masculina de futebol?",
       "theme": "Sports",
       "isAdult": false,
       "language": "pt",
@@ -283759,7 +283608,7 @@
       "id": "pt-otdb-0c89525e2bb3",
       "isWellKnown": false,
       "note": "Trata-se do cosmódromo de Baikonur, arrendado pela Rússia.",
-      "prompt": "Em que país fica a mais antiga base de lançamentos espaciais ainda em funcionamento?",
+      "prompt": "No final de 2026, em que país fica a mais antiga base de lançamentos espaciais ainda em funcionamento?",
       "theme": "Geography",
       "isAdult": false,
       "language": "pt",
@@ -284795,7 +284644,7 @@
       "id": "pt-otdb-149b4b212790",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que jogador marcou mais golos na história da Premier League inglesa?",
+      "prompt": "No final de 2026, que jogador marcou mais golos na história da Premier League inglesa?",
       "theme": "Sports",
       "isAdult": false,
       "language": "pt",
@@ -285093,7 +284942,7 @@
       "id": "pt-otdb-182b9c47cad9",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Tirando o Japão, que país tem mais pessoas de ascendência japonesa?",
+      "prompt": "No final de 2026, tirando o Japão, que país tem mais pessoas de ascendência japonesa?",
       "theme": "General Knowledge",
       "isAdult": false,
       "language": "pt",
@@ -287500,7 +287349,7 @@
       "id": "pt-otdb-2e5c76b30bfe",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Que jogador de dardos conquistou mais títulos mundiais?",
+      "prompt": "No final de 2026, que jogador de dardos conquistou mais títulos mundiais?",
       "theme": "Sports",
       "isAdult": false,
       "language": "pt",
@@ -289306,7 +289155,7 @@
       "id": "pt-otdb-3d4971518668",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Quais são as torres gémeas mais altas do mundo, com 451,9 m?",
+      "prompt": "No final de 2026, quais são as torres gémeas mais altas do mundo, com 451,9 m?",
       "theme": "General Knowledge",
       "isAdult": false,
       "language": "pt",
@@ -294039,7 +293888,7 @@
       "id": "pt-otdb-662622e323a1",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o país com mais muçulmanos do mundo?",
+      "prompt": "Em 2020, segundo o Pew Research Center, qual é o país com mais muçulmanos do mundo?",
       "theme": "Geography",
       "isAdult": false,
       "language": "pt",
@@ -294101,7 +293950,7 @@
       "id": "pt-otdb-667506f8091d",
       "isWellKnown": true,
       "note": null,
-      "prompt": "A Virgin Trains, a Virgin Atlantic e a Virgin Racing pertencem a que empresário famoso?",
+      "prompt": "A Virgin Trains, a Virgin Atlantic e a Virgin Racing devem o nome ao grupo de que empresário famoso?",
       "theme": "General Knowledge",
       "isAdult": false,
       "language": "pt",
@@ -294345,7 +294194,7 @@
       "id": "pt-otdb-6862fc52a7c3",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que treinador conquistou mais troféus no comando do Manchester United?",
+      "prompt": "No final de 2026, que treinador conquistou mais troféus no comando do Manchester United?",
       "theme": "Sports",
       "isAdult": false,
       "language": "pt",
@@ -295283,7 +295132,7 @@
       "id": "pt-otdb-70018acf2cca",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que empresa detém os direitos da série Rayman?",
+      "prompt": "No final de 2026, que empresa detém os direitos da série Rayman?",
       "theme": "Entertainment: Video Games",
       "isAdult": false,
       "language": "pt",
@@ -295342,7 +295191,7 @@
       "id": "pt-otdb-70680c230440",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o nome do carro elétrico mais popular da Nissan?",
+      "prompt": "No final de 2026, qual é o carro elétrico mais vendido de sempre da Nissan?",
       "theme": "Vehicles",
       "isAdult": false,
       "language": "pt",
@@ -296294,7 +296143,7 @@
       "id": "pt-otdb-7b10c8f2f412",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que país tem mais cervejeiras trapistas?",
+      "prompt": "No final de 2026, que país tem mais cervejeiras trapistas?",
       "theme": "General Knowledge",
       "isAdult": false,
       "language": "pt",
@@ -296784,7 +296633,7 @@
       "id": "pt-otdb-7f3a21a5caac",
       "isWellKnown": true,
       "note": null,
-      "prompt": "No ARPG Path of Exile, qual é o número máximo de encaixes que um objeto pode ter?",
+      "prompt": "No final de 2026, no ARPG Path of Exile, qual é o número máximo de encaixes que um objeto pode ter?",
       "theme": "Entertainment: Video Games",
       "isAdult": false,
       "language": "pt",
@@ -297705,7 +297554,7 @@
       "id": "pt-otdb-87302ce00e72",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o estado norte-americano mais populoso?",
+      "prompt": "Em 2026, qual é o estado norte-americano mais populoso?",
       "theme": "Geography",
       "isAdult": false,
       "language": "pt",
@@ -301487,7 +301336,7 @@
       "id": "pt-otdb-a34b0ff50f30",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que jogador de hóquei no gelo detém o recorde de pontos da NHL, com 2857?",
+      "prompt": "No final de 2026, que jogador de hóquei no gelo detém o recorde de pontos da NHL, com 2857?",
       "theme": "Sports",
       "isAdult": false,
       "language": "pt",
@@ -303571,7 +303420,7 @@
       "id": "pt-otdb-b56372c6ec30",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Qual é o melhor tempo pessoal de Kenenisa Bekele na maratona?",
+      "prompt": "No final de 2026, qual é o melhor tempo pessoal de Kenenisa Bekele na maratona?",
       "theme": "Sports",
       "isAdult": false,
       "language": "pt",
@@ -306328,7 +306177,7 @@
       "id": "pt-otdb-ccc0e1ae1afb",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Quem é o jogador com mais internacionalizações pela seleção alemã de futebol?",
+      "prompt": "No final de 2026, quem é o jogador com mais internacionalizações pela seleção alemã masculina de futebol?",
       "theme": "Sports",
       "isAdult": false,
       "language": "pt",
@@ -307297,7 +307146,7 @@
       "id": "pt-otdb-d4c1784d90a5",
       "isWellKnown": false,
       "note": null,
-      "prompt": "Qual é o país de maioria muçulmana mais populoso do mundo?",
+      "prompt": "Em 2026, qual é o país de maioria muçulmana mais populoso do mundo?",
       "theme": "Geography",
       "isAdult": false,
       "language": "pt",
@@ -307982,7 +307831,7 @@
       "id": "pt-otdb-d957b5ebc197",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Quantos Estados soberanos são membros das Nações Unidas?",
+      "prompt": "No final de 2026, quantos Estados soberanos são membros das Nações Unidas?",
       "theme": "Geography",
       "isAdult": false,
       "language": "pt",
@@ -309633,7 +309482,7 @@
       "id": "pt-otdb-eabc93e4b832",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual destes atores só entrou uma vez num filme realizado por Quentin Tarantino?",
+      "prompt": "No final de 2026, qual destes atores só entrou uma vez num filme realizado por Quentin Tarantino?",
       "theme": "Entertainment: Film",
       "isAdult": false,
       "language": "pt",
@@ -309896,7 +309745,7 @@
       "id": "pt-otdb-ed58988a8bae",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o porto mais movimentado da Europa?",
+      "prompt": "No final de 2026, qual é o porto de mercadorias mais movimentado da Europa?",
       "theme": "Geography",
       "isAdult": false,
       "language": "pt",
@@ -310239,7 +310088,7 @@
       "id": "pt-otdb-ef358cfc34cc",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Destes sites, qual é o mais visitado?",
+      "prompt": "No final de 2026, destes sites, qual é o mais visitado?",
       "theme": "General Knowledge",
       "isAdult": false,
       "language": "pt",
@@ -311467,7 +311316,7 @@
       "id": "pt-otdb-fa1950b984e7",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Qual é o álbum mais vendido de sempre em todo o mundo?",
+      "prompt": "No final de 2026, qual é o álbum mais vendido de sempre em todo o mundo?",
       "theme": "Entertainment: Music",
       "isAdult": false,
       "language": "pt",
@@ -312960,7 +312809,7 @@
       "id": "pt-portugal-benfica-european-cups",
       "isWellKnown": true,
       "note": "Em 1961 e 1962, seguidas.",
-      "prompt": "Quantas Taças dos Campeões Europeus venceu o Benfica?",
+      "prompt": "No final de 2026, quantas Taças dos Campeões Europeus venceu o Benfica?",
       "theme": "Portugal",
       "isAdult": false,
       "language": "pt",
@@ -317784,7 +317633,7 @@
       "id": "pt-portugal-porto-european-cups",
       "isWellKnown": true,
       "note": "Em 1987 e em 2004.",
-      "prompt": "Quantas vezes venceu o FC Porto a Taça dos Campeões ou a Liga dos Campeões?",
+      "prompt": "No final de 2026, quantas vezes venceu o FC Porto a Taça dos Campeões ou a Liga dos Campeões?",
       "theme": "Portugal",
       "isAdult": false,
       "language": "pt",
@@ -318371,7 +318220,7 @@
       "id": "pt-portugal-ronaldo-ballon-dor-count",
       "isWellKnown": true,
       "note": "Em 2008, 2013, 2014, 2016 e 2017.",
-      "prompt": "Quantas Bolas de Ouro ganhou Cristiano Ronaldo?",
+      "prompt": "No final de 2026, quantas Bolas de Ouro ganhou Cristiano Ronaldo?",
       "theme": "Portugal",
       "isAdult": false,
       "language": "pt",
@@ -327092,7 +326941,7 @@
       "id": "pt-vikidia-animaux-25",
       "isWellKnown": true,
       "note": "Ming, uma amêijoa-da-islândia, viveu 507 anos.",
-      "prompt": "Que animal detém o recorde do indivíduo mais velho com idade conhecida com precisão?",
+      "prompt": "No final de 2026, que animal detém o recorde do indivíduo mais velho com idade conhecida com precisão?",
       "theme": "Animaux",
       "isAdult": false,
       "language": "pt",
@@ -328585,7 +328434,7 @@
       "id": "pt-vikidia-coupe-du-monde-de-rugby-2",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Que seleção perdeu três finais do Mundial de râguebi sem nunca o ter ganho?",
+      "prompt": "No final de 2026, que seleção perdeu três finais do Mundial de râguebi sem nunca o ter ganho?",
       "theme": "Coupe du monde de rugby",
       "isAdult": false,
       "language": "pt",
@@ -328723,7 +328572,7 @@
       "id": "pt-vikidia-coupe-du-monde-de-rugby-9",
       "isWellKnown": true,
       "note": "Aconteceu em 2015.",
-      "prompt": "Que seleção foi eliminada na fase de grupos do Mundial de râguebi que ela própria organizava?",
+      "prompt": "No final de 2026, que seleção já foi eliminada na fase de grupos do Mundial de râguebi que ela própria organizava?",
       "theme": "Coupe du monde de rugby",
       "isAdult": false,
       "language": "pt",
@@ -329029,7 +328878,7 @@
       "id": "pt-vikidia-etats-unis-2",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Quantos habitantes têm os Estados Unidos?",
+      "prompt": "Em 2026, segundo o Census Bureau, quantos habitantes têm, aproximadamente, os Estados Unidos?",
       "theme": "États-Unis",
       "isAdult": false,
       "language": "pt",
@@ -329239,8 +329088,11 @@
       "homeCountry": null
     },
     {
-      "accepted": [],
-      "answer": "68 milhões",
+      "accepted": [
+        "69",
+        "69,1 milhões"
+      ],
+      "answer": "69 milhões",
       "category": "geography",
       "choiceOnly": false,
       "decoys": [
@@ -329251,7 +329103,7 @@
       "id": "pt-vikidia-geographie-de-la-france-2",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Quantos habitantes tem a França?",
+      "prompt": "Em 1 de janeiro de 2026, segundo o INSEE, quantos habitantes tem a França?",
       "theme": "Géographie de la France",
       "isAdult": false,
       "language": "pt",
@@ -331718,7 +331570,7 @@
       "id": "pt-vikidia-stray-kids-8",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Quantos membros tem o grupo Stray Kids?",
+      "prompt": "No final de 2026, quantos membros tem o grupo Stray Kids?",
       "theme": "Stray Kids",
       "isAdult": false,
       "language": "pt",
@@ -331817,7 +331669,7 @@
       "id": "pt-vikidia-union-europeenne-4",
       "isWellKnown": true,
       "note": null,
-      "prompt": "Quantos países fazem parte da União Europeia?",
+      "prompt": "No final de 2026, quantos países fazem parte da União Europeia?",
       "theme": "Union Européenne",
       "isAdult": false,
       "language": "pt",

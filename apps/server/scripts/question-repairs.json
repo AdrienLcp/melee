@@ -160,7 +160,8 @@
       "Minecraft",
       "Grand Theft Auto IV"
     ],
-    "why": "Red Dead Redemption 2, a decoy, also sold over 60 million and was co-developed by Rockstar North."
+    "why": "Red Dead Redemption 2, a decoy, also sold over 60 million and was co-developed by Rockstar North. GTA V is at 235 million; the threshold rises from 60 million because GTA VI is estimated near 60 million already. Source: https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+    "prompt": "Fin 2026, quel jeu vidéo développé par Rockstar North s’est vendu à plus de 200 millions d’exemplaires ?"
   },
   "mintaka-3b4a2856": {
     "drop": true,
@@ -255,12 +256,12 @@
     "why": "Never says which league or sport the MVP award belongs to."
   },
   "mintaka-5da2d5ad": {
-    "prompt": "Quel jeu Tomb Raider a été le plus vendu ?",
-    "why": "The prompt misspells the series as \"Tom Raider\"."
+    "prompt": "Fin 2026, quel jeu Tomb Raider est le plus vendu ?",
+    "why": "The prompt misspells the series as \"Tom Raider\". The 2013 game is the best-selling Tomb Raider, with 14.5 million copies by October 2021 and no larger figure since. Source: https://en.wikipedia.org/wiki/Tomb_Raider_(2013_video_game)"
   },
   "mintaka-5e868887": {
-    "prompt": "Quel est le réalisateur le plus âgé à avoir remporté l’Oscar du meilleur réalisateur ?",
-    "why": "'Un Oscar' also covers James Ivory, a director who won a screenplay Oscar at 89."
+    "prompt": "Fin 2026, quel est le réalisateur le plus âgé à avoir remporté l’Oscar du meilleur réalisateur ?",
+    "why": "'Un Oscar' also covers James Ivory, a director who won a screenplay Oscar at 89. Eastwood won at 74. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
   },
   "mintaka-5e897784": {
     "prompt": "Qui a été le premier président américain à effectuer deux mandats non consécutifs ?",
@@ -327,8 +328,8 @@
     "why": "Kevin Garnett has long been passed in career earnings; the 'highest-paid ever' changes over time."
   },
   "mintaka-7e189cc5": {
-    "prompt": "Quel est le plus long film à avoir remporté l’Oscar du meilleur film ?",
-    "why": "\"Le Prix de meilleur film\" names no award, and the record is for the Oscar."
+    "prompt": "Fin 2026, quel est le plus long film à avoir remporté l’Oscar du meilleur film ?",
+    "why": "\"Le Prix de meilleur film\" names no award, and the record is for the Oscar. Gone with the Wind, at least 224 minutes. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
   },
   "mintaka-7f2ffe2e": {
     "drop": true,
@@ -492,8 +493,8 @@
     "why": "Never says which league's championships."
   },
   "mintaka-27d9cbff": {
-    "prompt": "Quel joueur de la NBA a marqué le plus de points en un seul match ?",
-    "why": "Asks for a number of points while the answer is a player."
+    "prompt": "Au 26 décembre 2026, quel joueur de la NBA a marqué le plus de points en un seul match ?",
+    "why": "Asks for a number of points while the answer is a player. Chamberlain scored 100; Bam Adebayo came second with 83 in March 2026; the season is under way. Source: https://en.wikipedia.org/wiki/List_of_NBA_single-game_scoring_leaders"
   },
   "mintaka-28d58da8": {
     "prompt": "Quel acteur, interprète de Luke Hobbs dans Fast and Furious, était un catcheur ?",
@@ -558,8 +559,8 @@
     "why": "Kickboxer came out in 1989, not in the 1990s."
   },
   "mintaka-61dda9ec": {
-    "prompt": "Quel ancien basketteur de 1,98 m compte parmi les Américains noirs les plus riches ?",
-    "why": "The 'fifth richest' ranking is unanchored and changes over time."
+    "prompt": "En 2026, d'après Forbes, quel ancien basketteur de 1,98 m compte parmi les Américains noirs les plus riches ?",
+    "why": "The 'fifth richest' ranking is unanchored and changes over time. Forbes lists Jordan among Black billionaires; the prompt names the ranking. Source: https://www.ajc.com/life/celebrities/forbes-these-are-the-worlds-15-black-billionaires/PRWODTCBXNHZLLSQTZOHU5Y3B4/"
   },
   "mintaka-69daaabd": {
     "drop": true,
@@ -579,8 +580,8 @@
     "why": "The Detroit Pistons tied the 28-game losing streak in 2023-24, so the record is now shared."
   },
   "mintaka-73a4d785": {
-    "prompt": "Quelle est la quatrième ville la plus peuplée des États-Unis ?",
-    "why": "'Amérique' could mean the whole continent, where the answer would differ."
+    "prompt": "En 2025, quelle est la quatrième ville la plus peuplée des États-Unis ?",
+    "why": "'Amérique' could mean the whole continent, where the answer would differ. Census Bureau, 1 July 2025: Houston 2,397,315, fourth, ahead of Phoenix 1,665,481. Source: https://www.census.gov/newsroom/press-releases/2026/vintage-2025-city-town-pop-estimates.html"
   },
   "mintaka-75c8f656": {
     "drop": true,
@@ -603,12 +604,12 @@
     "why": "Clashes with the bank's other rows answering Minecraft; scoped to the candidates shown."
   },
   "mintaka-86cacb10": {
-    "prompt": "Qui est le plus vieux lauréat de l’Oscar du meilleur acteur ?",
-    "why": "James Ivory won a screenplay Oscar at 89, older than Hopkins; Hopkins holds only the Best Actor record."
+    "prompt": "Fin 2026, quel est l'homme le plus âgé à avoir reçu l’Oscar du meilleur acteur ?",
+    "why": "James Ivory won a screenplay Oscar at 89, older than Hopkins; Hopkins holds only the Best Actor record. Hopkins won at 83. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
   },
   "mintaka-87b2dd11": {
-    "prompt": "Qui est l’acteur le plus âgé à avoir remporté l’Oscar du meilleur acteur ?",
-    "why": "James Ivory won a screenplay Oscar at 89, older than Hopkins; Hopkins holds only the Best Actor record."
+    "prompt": "Fin 2026, qui est l’acteur le plus âgé à avoir remporté l’Oscar du meilleur acteur ?",
+    "why": "James Ivory won a screenplay Oscar at 89, older than Hopkins; Hopkins holds only the Best Actor record. Hopkins won at 83. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
   },
   "mintaka-88e23955": {
     "accepted": ["Back to the Future Part III", "Retour vers le futur III"],
@@ -650,8 +651,8 @@
     "why": "The question asks for a subscriber count and the answer is the game's name."
   },
   "mintaka-98b29d28": {
-    "prompt": "Quel film de la saga Pirates des Caraïbes est le plus long ?",
-    "why": "'Resté le plus longtemps à l'écran' mistranslates 'longest running time', and running times are detail few remember."
+    "prompt": "Fin 2026, quel film de la saga Pirates des Caraïbes est le plus long ?",
+    "why": "'Resté le plus longtemps à l'écran' mistranslates 'longest running time', and running times are detail few remember. At World's End runs 168 minutes. Source: https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_At_World%27s_End"
   },
   "mintaka-010c79ea": {
     "prompt": "Quel jeu de tennis sorti par Atari en 1972 a été le premier grand succès du jeu vidéo ?",
@@ -698,8 +699,8 @@
     "why": "Which Star Wars film shows the most lightsabers is an unverifiable count."
   },
   "mintaka-347ad9a1": {
-    "prompt": "Quel est le jeu vidéo le plus vendu de tous les temps, toutes plateformes confondues ?",
-    "why": "The machine translation 'en exemplaires ou avec des consoles' does not read as French."
+    "prompt": "Fin 2026, quel est le jeu vidéo le plus vendu de tous les temps, toutes plateformes confondues, d’après le Guinness des records ?",
+    "why": "The machine translation 'en exemplaires ou avec des consoles' does not read as French. Guinness lists Minecraft; naming it settles the dispute over adding up every version of Tetris. Source: https://guinnessworldrecords.com/world-records/best-selling-video-game"
   },
   "mintaka-367a8678": {
     "drop": true,
@@ -774,8 +775,8 @@
     "why": "Release order gives Iron Man 2, so the prompt must say it means story order, and ordinal MCU positions are fan trivia."
   },
   "mintaka-867a6013": {
-    "prompt": "Qui est le plus jeune joueur à avoir remporté le trophée Hart de la NHL ?",
-    "why": "Missing 'plus' makes the question meaningless."
+    "prompt": "Fin 2026, qui est le plus jeune joueur à avoir remporté le trophée Hart de la NHL ?",
+    "why": "Missing 'plus' makes the question meaningless. Gretzky was 19 years 71 days; Kucherov won in 2026. Source: https://www.nhl.com/sharks/news/trophy-tracker-hart-sharks-macklin-celebrini-early-choice-as-nhl-mvp-x7198"
   },
   "mintaka-905ddf82": {
     "prompt": "Quel est le lac le plus profond du monde ?",
@@ -786,8 +787,8 @@
     "why": "The prompt has no verb ('Quelle actrice ayant joué…')."
   },
   "mintaka-940bc564": {
-    "prompt": "Qui est le plus petit joueur de l’histoire de la NBA ?",
-    "why": "Typo 'cout' makes the prompt unreadable aloud."
+    "prompt": "Fin 2026, qui est le plus petit joueur de l’histoire de la NBA ?",
+    "why": "Typo 'cout' makes the prompt unreadable aloud. Bogues is 1.60 m, no one is shorter. Source: https://en.wikipedia.org/wiki/List_of_shortest_players_in_NBA_history"
   },
   "mintaka-944ee534": {
     "drop": true,
@@ -802,8 +803,8 @@
     "why": "Huron is second of the Great Lakes by area but lies half in Canada, while Michigan is the largest lake wholly in the United States, so the row has two answers"
   },
   "mintaka-0247df47": {
-    "prompt": "Quel pilote a remporté le plus de titres de champion du monde de vitesse moto, toutes catégories confondues ?",
-    "why": "'MotoGP championships' is ambiguous: Márquez and Rossi lead the MotoGP class, Agostini leads overall."
+    "prompt": "Fin 2026, quel pilote a remporté le plus de titres de champion du monde de vitesse moto, toutes catégories confondues ?",
+    "why": "'MotoGP championships' is ambiguous: Márquez and Rossi lead the MotoGP class, Agostini leads overall. Agostini has 15 titles, Marc Márquez 10 after the 2026 season. Source: https://en.wikipedia.org/wiki/List_of_Grand_Prix_motorcycle_racing_World_Champions"
   },
   "mintaka-0838be3e": {
     "drop": true,
@@ -819,7 +820,8 @@
   },
   "mintaka-2267b539": {
     "answer": "Hunger Games : L'Embrasement",
-    "why": "Catching Fire is the highest-grossing Hunger Games film, not Mockingjay Part 2, and the ranking is box-office detail."
+    "why": "Catching Fire is the highest-grossing Hunger Games film, not Mockingjay Part 2, and the ranking is box-office detail. Catching Fire has over 865 million dollars, against 591 million for the 2026 film still in cinemas. Source: https://en.wikipedia.org/wiki/The_Hunger_Games_(franchise)",
+    "prompt": "Au 26 décembre 2026, lequel des films Hunger Games a rapporté le plus d’argent ?"
   },
   "mintaka-2462b033": {
     "prompt": "Qui a remporté l’Oscar du meilleur acteur en 2020 ?",
@@ -866,8 +868,8 @@
     "why": "Asks for the shortest current player when the answer is the shortest ever."
   },
   "mintaka-4951f2a8": {
-    "prompt": "Quel État américain a la plus grande population et le plus grand nombre de parcs nationaux ?",
-    "why": "The prompt never says the state is American."
+    "prompt": "Fin 2026, quel État américain a la plus grande population et le plus grand nombre de parcs nationaux ?",
+    "why": "The prompt never says the state is American. California leads in 2026 with 39.2 million people and nine national parks, ahead of Alaska's eight. Source: https://morethanjustparks.com/list-of-national-parks-by-state/"
   },
   "mintaka-5312af2a": {
     "prompt": "Quel personnage infâme du cinéma a été incarné par Anthony Hopkins, Brian Cox et Gaspard Ulliel ?",
@@ -911,8 +913,8 @@
     "why": "The biggest launch-day sale belongs to GTA V, not PUBG, and it is not among the choices."
   },
   "mintaka-8990b5e7": {
-    "prompt": "Quel acteur ou quelle actrice a remporté le plus d’Oscars d’interprétation ?",
-    "why": "\"Star de cinéma\" with \"le plus d'Oscars\" invites Walt Disney, whereas Hepburn holds the record for acting Oscars."
+    "prompt": "Fin 2026, quel acteur ou quelle actrice a remporté le plus d’Oscars d’interprétation ?",
+    "why": "\"Star de cinéma\" with \"le plus d'Oscars\" invites Walt Disney, whereas Hepburn holds the record for acting Oscars. Hepburn holds the record with four. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
   },
   "mintaka-9321a417": {
     "drop": true,
@@ -927,8 +929,8 @@
     "why": "The machine translation left 'royaume-un' and a lower-case estuary name."
   },
   "mintaka-11917d3b": {
-    "prompt": "Quelle actrice ou quel acteur a remporté le plus d'Oscars d'interprétation ?",
-    "why": "Asked of an 'acteur' the answer Katharine Hepburn reads as wrong, and Oscars overall would be Walt Disney."
+    "prompt": "Fin 2026, quelle actrice ou quel acteur a remporté le plus d'Oscars d'interprétation ?",
+    "why": "Asked of an 'acteur' the answer Katharine Hepburn reads as wrong, and Oscars overall would be Walt Disney. Hepburn holds the record with four acting Oscars. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
   },
   "mintaka-14332c63": {
     "prompt": "Quelle équipe jouait au Staples Center et comptait Shaquille O’Neal dans ses rangs ?",
@@ -959,8 +961,8 @@
     "why": "'Qu'est-ce que la série Super Mario 3D et sorti' is a garbled translation."
   },
   "mintaka-56487c53": {
-    "prompt": "Quelle est la plus grande ville de Colombie-Britannique, au Canada ?",
-    "why": "The garbled tail about Portland's suburb makes the prompt unreadable."
+    "prompt": "En 2025, quelle est la ville la plus peuplée de Colombie-Britannique, au Canada ?",
+    "why": "The garbled tail about Portland's suburb makes the prompt unreadable. Official estimates, 1 July 2025: Vancouver 740,454, Surrey 703,531; Surrey is catching up. Source: https://www.citypopulation.de/en/canada/britishcolumbia/admin/"
   },
   "mintaka-68143e57": {
     "prompt": "Quelle ville est surnommée la Ville du péché ?",
@@ -980,8 +982,8 @@
     "why": "Nixon held no office during the Second World War and resigned rather than being removed, so neither half of the prompt fits him"
   },
   "mintaka-241197ce": {
-    "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le cinquième film Star Wars ?",
-    "why": "The answer was false or out of date for the question as asked."
+    "prompt": "Fin 2026, dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le cinquième film Star Wars ?",
+    "why": "The answer was false or out of date for the question as asked. Order is episodes I, II, III, Solo, Rogue One; the 2026 film is set later. Source: https://en.wikipedia.org/wiki/List_of_Star_Wars_films"
   },
   "mintaka-433585d8": {
     "drop": true,
@@ -1093,8 +1095,8 @@
   },
   "mintaka-a2f2b67c": {
     "answer": "Jurassic World : Le Monde d'après",
-    "prompt": "Quel film, parmi les Jurassic Park et Jurassic World, est le plus long ?",
-    "why": "The accepted spellings held the prompt's own words, or another answer.",
+    "prompt": "Fin 2026, quel film, parmi les Jurassic Park et Jurassic World, est le plus long ?",
+    "why": "The accepted spellings held the prompt's own words, or another answer. Dominion runs 147 minutes; Rebirth runs 134. Source: https://en.wikipedia.org/wiki/Jurassic_World_Dominion",
     "accepted": [
       "Jurassic World 3",
       "Le Monde d'après",
@@ -1114,8 +1116,8 @@
     "why": "Jaws was nominated for Best Picture but lost to One Flew Over the Cuckoo's Nest."
   },
   "mintaka-a9c40061": {
-    "prompt": "Quel président des États-Unis était le plus âgé lors de sa première investiture ?",
-    "why": "Trump was older at his 2025 inauguration than Biden in 2021, so Biden is only right for a first inauguration."
+    "prompt": "Fin 2026, quel président des États-Unis est le plus âgé de l'histoire lors de sa première investiture ?",
+    "why": "Trump was older at his 2025 inauguration than Biden in 2021, so Biden is only right for a first inauguration. Joe Biden was 78 at his first inauguration; Trump was older in 2025, but that was his second. Source: https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States_by_age"
   },
   "mintaka-a9f9a3ce": {
     "drop": true,
@@ -1182,8 +1184,8 @@
     "why": "the fastest goal in a World Cup is Hakan Şükür’s at eleven seconds; Benteke’s record is a qualifier"
   },
   "mintaka-b0b16347": {
-    "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le quatrième film Star Wars ?",
-    "why": "The answer was false or out of date for the question as asked."
+    "prompt": "Fin 2026, dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le quatrième film Star Wars ?",
+    "why": "The answer was false or out of date for the question as asked. A new film set early in the story would shift the order; the 2026 film is set after Episode VI and moves nothing here. Source: https://en.wikipedia.org/wiki/List_of_Star_Wars_films"
   },
   "mintaka-b3dc4455": {
     "drop": true,
@@ -1234,8 +1236,8 @@
     "why": "The Philippines also won independence from Spain and fought the US in 1899, so that decoy is just as right."
   },
   "mintaka-b0765f2e": {
-    "prompt": "Qui est la personne la plus âgée à remporter un Oscar, toutes catégories confondues ?",
-    "why": "\"La personne la personne\" is garbled, and James Ivory's screenplay Oscar at 89 is a record few know."
+    "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté un Oscar, toutes catégories confondues, hors Oscars d'honneur ?",
+    "why": "\"La personne la personne\" is garbled, and James Ivory's screenplay Oscar at 89 is a record few know. Ivory won at 89; honorary winners were older. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
   },
   "mintaka-b52644e1": {
     "drop": true,
@@ -1263,8 +1265,9 @@
   },
   "mintaka-badad24a": {
     "answer": "Inde",
-    "why": "The accepted spellings held the prompt's own words, or another answer.",
-    "accepted": ["République d'Inde", "République de l'Inde"]
+    "why": "The accepted spellings held the prompt's own words, or another answer. UN estimates for 2026: India 1.477 billion, China 1.413 billion. Source: https://www.worldometers.info/world-population/population-by-country/",
+    "accepted": ["République d'Inde", "République de l'Inde"],
+    "prompt": "En 2026, quel est le pays le plus peuplé du monde ?"
   },
   "mintaka-baf21d28": {
     "drop": true,
@@ -1291,8 +1294,15 @@
     "why": "it asks for the best-selling Call of Duty, which the bank has already dropped as unsettled by sales figures by edition"
   },
   "mintaka-be293282": {
-    "drop": true,
-    "why": "A record that moves with each release, or that no source settles."
+    "prompt": "Au 26 décembre 2026, quel film a rapporté le plus d’argent aux États-Unis et au Canada, hors inflation ?",
+    "answer": "Spider-Man: Brand New Day",
+    "accepted": ["Brand New Day", "Spider-Man Brand New Day"],
+    "decoys": [
+      "Star Wars, épisode VII : Le Réveil de la Force",
+      "Avengers: Endgame",
+      "Top Gun: Maverick"
+    ],
+    "why": "Box Office Mojo: Brand New Day $968.0m, The Force Awakens $936.7m, Endgame $898.5m. Source: https://www.boxofficemojo.com/chart/top_lifetime_gross/"
   },
   "mintaka-bfaa3b41": {
     "answer": "Stonewall",
@@ -1309,8 +1319,8 @@
     "why": "The machine translation dropped 'of the saga', leaving Piège de cristal read as the film itself."
   },
   "mintaka-c5bf6545": {
-    "prompt": "Qui détient le record de buts marqués en une seule saison régulière de NHL ?",
-    "why": "Ovechkin now holds the career goals record, so the unanchored prompt has two readings."
+    "prompt": "Fin 2026, qui détient le record de buts marqués en une seule saison régulière de NHL ?",
+    "why": "Ovechkin now holds the career goals record, so the unanchored prompt has two readings. Gretzky scored 92 in 1981-82; the 2026-27 season is under way. Source: https://en.wikipedia.org/wiki/List_of_NHL_records_(individual)"
   },
   "mintaka-c9ce0587": {
     "prompt": "Dans quelle ville se trouve le Panthéon antique reconstruit sous Hadrien ?",
@@ -1333,8 +1343,8 @@
     "why": "Never says which sport the national team plays."
   },
   "mintaka-c99a8a99": {
-    "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le septième film Star Wars ?",
-    "why": "The answer was false or out of date for the question as asked."
+    "prompt": "Fin 2026, dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le septième film Star Wars ?",
+    "why": "The answer was false or out of date for the question as asked. A new film set early in the story would shift the order; the 2026 film is set after Episode VI and moves nothing here. Source: https://en.wikipedia.org/wiki/List_of_Star_Wars_films"
   },
   "mintaka-c475e41d": {
     "drop": true,
@@ -1361,8 +1371,8 @@
     "why": "Never says which league; the Indiana Fever or a college team also fit."
   },
   "mintaka-cb6798d5": {
-    "prompt": "Quel pays de l'Union européenne a le PIB par habitant le plus élevé ?",
-    "why": "The answer was false or out of date for the question as asked.",
+    "prompt": "En 2025, d’après Eurostat, quel pays de l’Union européenne a le PIB par habitant le plus élevé ?",
+    "why": "The answer was false or out of date for the question as asked. Eurostat, December 2026, for 2025: Luxembourg 242% of the EU average, Ireland 219%. Source: https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261217-2",
     "decoys": ["Pologne", "Portugal", "Grèce"]
   },
   "mintaka-cbcd4bc4": {
@@ -1382,16 +1392,16 @@
     "why": "GTA VI is set in Vice City, not New York, and New York only fits GTA IV under a contested count."
   },
   "mintaka-cff146f1": {
-    "prompt": "Quel président américain, investi en 2021, est devenu le plus âgé jamais investi ?",
-    "why": "Trump's 2025 inauguration made him older than Biden was, so the record needs its date."
+    "prompt": "Quel président américain, investi en 2021, est alors devenu le plus âgé jamais investi ?",
+    "why": "Trump was older at his 2025 inauguration, so the record is told as of 2021."
   },
   "mintaka-d0f675aa": {
     "prompt": "Quel État américain du sud-est a eu Kay Ivey pour gouverneure à partir de 2017 ?",
     "why": "Present-tense 'has Kay Ivey as governor' expires with her term; anchor it with a year."
   },
   "mintaka-d0fb1684": {
-    "prompt": "Quel est le jeu de plateforme de la série Mario qui a été le plus vendu ?",
-    "why": "Mario Kart 8 Deluxe now outsells Super Mario Bros., so a typed Mario Kart is right unless the question is limited to platformers."
+    "prompt": "Fin 2026, quel est le jeu de plateforme de la série Mario le plus vendu ?",
+    "why": "Mario Kart 8 Deluxe now outsells Super Mario Bros., so a typed Mario Kart is right unless the question is limited to platformers. Super Mario Bros. is at 58 million, ahead of Super Mario Odyssey at 31 million. Source: https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
   },
   "mintaka-d2a7b20b": {
     "prompt": "Dans quelle ville se trouve le Panthéon antique, temple romain coiffé d’une coupole ?",
@@ -1462,8 +1472,8 @@
     "why": "Daisy being Peach's cousin is a fan theory Nintendo never stated."
   },
   "mintaka-dd38c8ec": {
-    "prompt": "Dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le sixième film Star Wars ?",
-    "why": "The answer was false or out of date for the question as asked."
+    "prompt": "Fin 2026, dans l'ordre chronologique de l'histoire, films dérivés compris mais hors animation, quel est le sixième film Star Wars ?",
+    "why": "The answer was false or out of date for the question as asked. A new film set early in the story would shift the order; the 2026 film is set after Episode VI and moves nothing here. Source: https://en.wikipedia.org/wiki/List_of_Star_Wars_films"
   },
   "mintaka-dd49c33f": {
     "prompt": "Pendant quelle guerre se déroule le film Autant en emporte le vent ?",
@@ -1474,8 +1484,8 @@
     "why": "Tom Cruise won the 2000 Golden Globe for supporting actor, not best actor, and no decoy is right."
   },
   "mintaka-dd8651d1": {
-    "prompt": "Quel jeu de plateforme Mario a vendu le plus d'exemplaires ?",
-    "why": "Mario Kart 8 Deluxe now outsells Super Mario Bros., so a typed Mario Kart is right unless the question is limited to platformers."
+    "prompt": "Fin 2026, quel jeu de plateforme Mario a vendu le plus d'exemplaires ?",
+    "why": "Mario Kart 8 Deluxe now outsells Super Mario Bros., so a typed Mario Kart is right unless the question is limited to platformers. Super Mario Bros. is at 58 million, ahead of Super Mario Odyssey at 31 million. Source: https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
   },
   "mintaka-de774371": {
     "prompt": "Quel joueur de Liverpool a été sélectionné dans l’équipe d’Angleterre pour la finale de l’Euro 2020 ?",
@@ -1574,12 +1584,12 @@
     "why": "Far Cry 6 is set on Yara, a fictional island modelled on Cuba, not in Cuba."
   },
   "mintaka-f7b101a0": {
-    "prompt": "Quel film a remporté le plus d’Oscars sans remporter celui du meilleur film ?",
-    "why": "Cabaret did win Best Cinematography; its record is the most Oscars without Best Picture."
+    "prompt": "Fin 2026, quel film a remporté le plus d’Oscars sans remporter celui du meilleur film ?",
+    "why": "Cabaret did win Best Cinematography; its record is the most Oscars without Best Picture. Cabaret's eight wins still stand after the 98th ceremony. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
   },
   "mintaka-f7d7984e": {
-    "prompt": "Quel jeu de la série Fallout a réalisé le plus de ventes ?",
-    "why": "The clause about games that were not free is garbled translation that adds nothing."
+    "prompt": "Fin 2026, quel jeu de la série Fallout a réalisé le plus de ventes ?",
+    "why": "The clause about games that were not free is garbled translation that adds nothing. Fallout 4 passed 35 million copies in July 2026. Source: https://www.vgchartz.com/article/468505/the-elder-scrolls-v-skyrim-sales-top-65-million-units-fallout-4-tops-35-million/"
   },
   "mintaka-f7e4dad9": {
     "prompt": "Quel est le quatrième plus long fleuve des États-Unis ?",
@@ -1598,8 +1608,8 @@
     "why": "The English article 'The' was left untranslated."
   },
   "mintaka-f00e5c81": {
-    "prompt": "Quelle actrice a remporté le plus d’Oscars de la meilleure actrice ?",
-    "why": "\"Prix d'interprétation féminine\" reads as the Cannes award in French, where Hepburn holds no record."
+    "prompt": "Fin 2026, quelle actrice a remporté le plus d’Oscars de la meilleure actrice ?",
+    "why": "\"Prix d'interprétation féminine\" reads as the Cannes award in French, where Hepburn holds no record. Hepburn's four wins still stand after the 98th ceremony. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
   },
   "mintaka-f01e2309": {
     "prompt": "Sous quelle dynastie a été bâtie la plus grande partie de la Grande Muraille visible aujourd’hui ?",
@@ -1614,8 +1624,8 @@
     "why": "it asks for Harriet Tubman’s real name — Araminta Ross — and answers Harriet Tubman"
   },
   "mintaka-f59ffaa0": {
-    "prompt": "Quel président des États-Unis était le plus grand par la taille ?",
-    "why": "\"Le plus grand président\" reads as the greatest president in French, which is opinion; the source means the tallest."
+    "prompt": "Fin 2026, quel président des États-Unis est le plus grand de l'histoire par la taille ?",
+    "why": "\"Le plus grand président\" reads as the greatest president in French, which is opinion; the source means the tallest. Abraham Lincoln, at 193 cm, is the tallest so far and a later president could be taller. Source: https://en.wikipedia.org/wiki/Heights_of_presidents_and_presidential_candidates_of_the_United_States"
   },
   "mintaka-f90d72a9": {
     "drop": true,
@@ -1676,8 +1686,9 @@
   "mintaka-fc64b63c": {
     "answer": "Inde",
     "decoys": ["République populaire de Chine", "Israël", "Cap-Vert"],
-    "why": "The accepted spellings held the prompt's own words, or another answer.",
-    "accepted": ["République d'Inde", "République de l'Inde"]
+    "why": "The accepted spellings held the prompt's own words, or another answer. UN estimates for 2026: India 1.477 billion, China 1.413 billion. Source: https://www.worldometers.info/world-population/population-by-country/",
+    "accepted": ["République d'Inde", "République de l'Inde"],
+    "prompt": "En 2026, quel pays est le plus peuplé d’Asie ?"
   },
   "mintaka-fca3b99d": {
     "drop": true,
@@ -1692,8 +1703,8 @@
     "why": "'Cette année' dates the question, and it asks 'qui' for a film."
   },
   "mintaka-ff027a48": {
-    "prompt": "Qui est le réalisateur qui a reçu le plus d’Oscars du meilleur réalisateur ?",
-    "why": "John Ford holds the Best Director record, not Best Picture, and few French players know him."
+    "prompt": "Fin 2026, qui est le réalisateur qui a reçu le plus d’Oscars du meilleur réalisateur ?",
+    "why": "John Ford holds the Best Director record, not Best Picture, and few French players know him. Ford's four wins still stand after the 98th ceremony. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
   },
   "mintaka-ffda4858": {
     "drop": true,
@@ -2319,7 +2330,8 @@
   },
   "oqdb-285-1": {
     "decoys": ["Neuf", "Huit", "Dix"],
-    "why": "a garbled decoy"
+    "why": "a garbled decoy A reboot with new agents was ordered in October 2026, so the prompt names the original series. Source: https://thegrio.com/2026/10/15/ryan-coogler-x-files-reboot-hulu/",
+    "prompt": "Combien de saisons compte la série « X-Files » avec Mulder et Scully, retours de 2016 et 2018 compris ?"
   },
   "oqdb-292-4": {
     "note": null,
@@ -2718,8 +2730,8 @@
     "why": "a bare 'This field ...' clue with no question and no antecedent"
   },
   "otdb-0d5228c64940": {
-    "prompt": "According to the United States' CDC, smoking causes about one in how many deaths in the US each year?",
-    "why": "The CDC figure is that smoking causes about one in five US deaths, not that one in five Americans dies of it each year."
+    "prompt": "At the end of 2026, according to the United States' CDC, smoking causes about one in how many deaths in the US each year?",
+    "why": "The CDC figure is that smoking causes about one in five US deaths, not that one in five Americans dies of it each year. The CDC page still says nearly one in five. Source: https://cdc.gov/tobacco/about"
   },
   "otdb-1b40f470a4fc": {
     "prompt": "How many sharps does the key of G# minor contain?",
@@ -3192,7 +3204,8 @@
   },
   "otdb-d957b5ebc197": {
     "answer": "193",
-    "why": "the UN has 193 members; 195 counts the two observer states"
+    "why": "the UN has 193 members; 195 counts the two observer states The UN still has 193 member states, with no admission in 2026. Source: https://en.wikipedia.org/wiki/Enlargement_of_the_United_Nations",
+    "prompt": "At the end of 2026, how many sovereign states are members of the United Nations?"
   },
   "otdb-d196521ca2f1": {
     "drop": true,
@@ -3224,7 +3237,8 @@
   },
   "otdb-e21b77c3b1e4": {
     "answer": "Montreal Canadiens",
-    "why": "The team is the Montreal Canadiens, and the answer misspells it."
+    "why": "The team is the Montreal Canadiens, and the answer misspells it. Canadiens 24; Carolina won in 2026. Source: https://en.wikipedia.org/wiki/List_of_Stanley_Cup_champions",
+    "prompt": "At the end of 2026, which team has won the most Stanley Cups in the NHL?"
   },
   "otdb-e8288bbd40fa": {
     "decoys": ["India Pale Ale", "Stout", "Baltic Porter"],
@@ -4503,8 +4517,8 @@
   "vikidia-coupe-du-monde-de-rugby-2": {
     "answer": "La France",
     "decoys": ["L’Italie", "L’Argentine", "Le pays de Galles"],
-    "prompt": "Quelle équipe a perdu trois finales de Coupe du monde de rugby sans jamais en gagner ?",
-    "why": "France is not the most frequent finalist — New Zealand has five — and three finals lost is its actual record; The answer and decoys carry made-up final counts ('L’Italie,10 fois') the prompt never asks for."
+    "prompt": "Fin 2026, quelle équipe a perdu trois finales de Coupe du monde de rugby sans jamais en gagner ?",
+    "why": "France is not the most frequent finalist — New Zealand has five — and three finals lost is its actual record; The answer and decoys carry made-up final counts ('L’Italie,10 fois') the prompt never asks for. France lost in 1987, 1999 and 2011; the next edition is in 2027. Source: https://en.wikipedia.org/wiki/Rugby_World_Cup"
   },
   "vikidia-coupe-du-monde-de-rugby-3": {
     "answer": "La France",
@@ -4545,8 +4559,8 @@
   "vikidia-coupe-du-monde-de-rugby-9": {
     "answer": "L'Angleterre",
     "decoys": ["La France", "La Nouvelle-Zélande", "L'Australie"],
-    "prompt": "Quelle équipe a été éliminée dès la phase de poules de la Coupe du monde de rugby qu'elle organisait ?",
-    "why": "the row named no competition, and football has hosts eliminated in the group stage too The answer carries ',en 2015', which a player would never type. The decoys are rewritten to the shortened answer's shape, so the right one does not stand out. One decoy was England itself."
+    "prompt": "Fin 2026, quelle équipe a déjà été éliminée dès la phase de poules de la Coupe du monde de rugby qu'elle organisait ?",
+    "why": "the row named no competition, and football has hosts eliminated in the group stage too The answer carries ',en 2015', which a player would never type. The decoys are rewritten to the shortened answer's shape, so the right one does not stand out. One decoy was England itself. England in 2015; Australia, a decoy, hosts in 2027. Source: https://en.wikipedia.org/wiki/Rugby_World_Cup"
   },
   "vikidia-detective-conan-1": {
     "answer": "Shinichi Kudo",
@@ -4644,7 +4658,8 @@
   },
   "vikidia-etats-unis-2": {
     "answer": "340 millions",
-    "why": "310 million is the 2010 figure; the US population is now about 340 million."
+    "why": "310 million is the 2010 figure; the US population is now about 340 million. The Vintage 2026 estimate is about 342.3 million on 1 July 2026, so 340 million is the right rounded line. Source: https://content.govdelivery.com/accounts/USCENSUS/bulletins/436c294",
+    "prompt": "En 2026, d'après le Census Bureau, combien y a-t-il environ d'habitants aux États-Unis ?"
   },
   "vikidia-europa-park-1": {
     "drop": true,
@@ -6490,8 +6505,8 @@
     "why": "The answer was Louis XIV, who never reigned over Britain."
   },
   "mintaka-234bfa40": {
-    "prompt": "Quel est le plus long film de fiction à avoir remporté un Oscar ?",
-    "why": "A longer documentary, O.J.: Made in America, has won one since."
+    "prompt": "Fin 2026, quel est le plus long film de fiction à avoir remporté un Oscar ?",
+    "why": "A longer documentary, O.J.: Made in America, has won one since. War and Peace, 431 minutes, is the longest fictional winner. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
   },
   "oqdb-89-2": {
     "prompt": "Qui a réalisé en 1993 le film « Un monde parfait », avec Kevin Costner ?",
@@ -6640,16 +6655,40 @@
     "why": "A record that moves with each release, or that no source settles."
   },
   "mintaka-9c9b40ee": {
-    "drop": true,
-    "why": "A record that moves with each release, or that no source settles."
+    "prompt": "Au 26 décembre 2026, quel film a fait les plus grosses recettes au cinéma dans le monde, hors inflation ?",
+    "answer": "Avengers: Endgame",
+    "accepted": [
+      "Avengers 4",
+      "Endgame",
+      "Avengers : Endgame",
+      "Avengers: Phase finale"
+    ],
+    "decoys": [
+      "Avatar",
+      "Titanic",
+      "Star Wars, épisode VII : Le Réveil de la Force"
+    ],
+    "why": "The 2026 re-release took Endgame past Avatar in October, to about 2.94 billion dollars. Source: https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
   },
   "mintaka-9fa8a79b": {
     "drop": true,
     "why": "A record that moves with each release, or that no source settles."
   },
   "mintaka-f7db19e8": {
-    "drop": true,
-    "why": "A record that moves with each release, or that no source settles."
+    "prompt": "Fin 2026, quel film détient le record mondial de recettes pour un week-end de sortie ?",
+    "answer": "Avengers: Endgame",
+    "accepted": [
+      "Avengers 4",
+      "Avengers : Phase finale",
+      "Avengers Endgame",
+      "Endgame"
+    ],
+    "decoys": [
+      "Avengers: Doomsday",
+      "Spider-Man: Brand New Day",
+      "Spider-Man: No Way Home"
+    ],
+    "why": "Endgame opened to $1.2bn worldwide; Doomsday took about $977m and holds only the North American record. Source: https://thewaltdisneycompany.com/news/avengers-doomsday-record-box-office-opening/"
   },
   "mintaka-a225f9ee": {
     "drop": true,
@@ -6660,8 +6699,11 @@
     "why": "A record that moves with each release, or that no source settles."
   },
   "mintaka-53a16389": {
-    "drop": true,
-    "why": "A record that moves with each release, or that no source settles."
+    "prompt": "En 2026, d’après le FMI, quel pays a le plus faible PIB par habitant du monde ?",
+    "answer": "Burundi",
+    "accepted": ["République du Burundi", "la République du Burundi"],
+    "decoys": ["Madagascar", "Mozambique", "Sierra Leone"],
+    "why": "IMF, October 2026, nominal dollars: Burundi 510 is the lowest 2026 figure, before Yemen 567; Afghanistan has no 2026 figure and is not offered. Source: https://www.imf.org/external/datamapper/NGDPDPC@WEO"
   },
   "mintaka-7b6d6d83": {
     "drop": true,
@@ -6745,8 +6787,8 @@
     "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-4890a194": {
-    "prompt": "Quel joueur possède le plus de bagues du Super Bowl ?",
-    "why": "The answer was false or out of date for the question as asked."
+    "prompt": "Fin 2026, quel joueur possède le plus de bagues du Super Bowl ?",
+    "why": "The answer was false or out of date for the question as asked. Brady has 7 rings, the most of any player. Source: https://profootballtalk.nbcsports.com/2021/02/08/tom-bradys-super-bowl-records/"
   },
   "mintaka-6d4d9f3d": {
     "prompt": "Quel pays a remporté le plus de médailles, toutes couleurs confondues, aux Jeux olympiques d'hiver de 2018 ?",
@@ -6757,13 +6799,13 @@
     "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-68aa514d": {
-    "prompt": "Quelle équipe de NBA joue à domicile au Barclays Center et appartient à Joe Tsai ?",
+    "prompt": "Fin 2026, quelle équipe de NBA joue à domicile au Barclays Center et appartient à Joe Tsai ?",
     "decoys": [
       "Raptors de Toronto",
       "Thunder d'Oklahoma City",
       "Knicks de New York"
     ],
-    "why": "The Liberty plays there too, for the same owner."
+    "why": "The Liberty plays there too, for the same owner. Joe Tsai has owned the team since 2019. Source: https://en.wikipedia.org/wiki/Brooklyn_Nets"
   },
   "mintaka-40e15d22": {
     "prompt": "Avec quelle équipe Ray Allen a-t-il commencé sa carrière en NBA ?",
@@ -6772,10 +6814,10 @@
     "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-c26e9cad": {
-    "prompt": "Quel jeu de la série Call of Duty s'est vendu au plus grand nombre d'exemplaires ?",
+    "prompt": "Fin 2026, quel jeu de la série Call of Duty s'est vendu au plus grand nombre d'exemplaires ?",
     "answer": "Call of Duty: Black Ops III",
     "accepted": ["Black Ops III", "Black Ops 3", "Call of Duty: Black Ops 3"],
-    "why": "The answer was false or out of date for the question as asked."
+    "why": "The answer was false or out of date for the question as asked. Black Ops III is at 43 million, ahead of Modern Warfare (2019) at 41 million, from a December 2024 court filing. Source: https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
   },
   "mintaka-fe6cf8b0": {
     "prompt": "Quel jeu a été élu jeu de l'année aux Game Awards 2019 ?",
@@ -6791,11 +6833,11 @@
     "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-aed9d850": {
-    "prompt": "Quelle est l'agglomération la plus peuplée d'Afrique ?",
+    "prompt": "En 2026, d’après l’ONU, quelle est l’agglomération la plus peuplée d’Afrique ?",
     "answer": "Le Caire",
     "accepted": ["Caire"],
     "decoys": ["Lagos", "Kinshasa", "Nairobi"],
-    "why": "The answer was false or out of date for the question as asked."
+    "why": "The answer was false or out of date for the question as asked. UN World Urbanization Prospects, 2026: Cairo 25.9 million, Lagos 13.0 million. Source: https://www.worldometers.info/population/largest-cities-in-the-world/"
   },
   "mintaka-3b04a59e": {
     "prompt": "Quelle ville a été classée la plus pluvieuse des États-Unis, hors Alaska et Hawaï, dans une étude de 2007 ?",
@@ -6854,8 +6896,8 @@
     "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-605ceb23": {
-    "prompt": "Quel État a vu naître le plus de présidents américains ?",
-    "why": "The answer was false or out of date for the question as asked."
+    "prompt": "Fin 2026, quel État a vu naître le plus de présidents américains ?",
+    "why": "The answer was false or out of date for the question as asked. Virginia has eight native presidents and Ohio seven, so one election could make a tie. Source: https://www.history.com/articles/which-states-have-produced-the-most-us-presidents"
   },
   "mintaka-3a72ecbc": {
     "prompt": "Quel pays a accueilli le plus de Jeux olympiques modernes ?",
@@ -6866,8 +6908,8 @@
     "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-fe541d01": {
-    "prompt": "Quel président américain a obtenu le plus de voix lors d'une seule élection ?",
-    "why": "The answer was false or out of date for the question as asked."
+    "prompt": "Fin 2026, quel président américain a obtenu le plus de voix dans les urnes lors d'une seule élection ?",
+    "why": "The answer was false or out of date for the question as asked. Biden's 81.3 million votes in 2020 still beat Trump's 77.3 million in 2024; the popular vote is named because Reagan, a decoy, holds the electoral-vote record. Source: https://www.fox9.com/news/presidents-most-popular-votes-trump-2024"
   },
   "mintaka-3d62451a": {
     "prompt": "Quel film de Martin Scorsese, sorti en 2013, contient plus de 500 fois le mot « fuck » ?",
@@ -6875,13 +6917,13 @@
     "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-3b0e4f5c": {
-    "prompt": "Quel est le plus court des films Transformers en prise de vues réelles ?",
+    "prompt": "Fin 2026, quel est le plus court des films Transformers en prise de vues réelles ?",
     "decoys": [
       "Transformers : L'Âge de l'extinction",
       "Transformers : La Face cachée de la Lune",
       "Transformers: The Last Knight"
     ],
-    "why": "The answer was false or out of date for the question as asked."
+    "why": "The answer was false or out of date for the question as asked. Bumblebee runs 114 minutes, the shortest live-action one. Source: https://en.wikipedia.org/wiki/Transformers_(film_series)"
   },
   "mintaka-d6ef9a28": {
     "prompt": "Qui a remporté l'Oscar du meilleur acteur en 1951, pour Cyrano de Bergerac ?",
@@ -6896,8 +6938,8 @@
     "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-6092bf62": {
-    "prompt": "Qui est la plus jeune personne à avoir remporté un Oscar, hors Oscars d'honneur ?",
-    "why": "The answer was false or out of date for the question as asked."
+    "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté un Oscar, hors Oscars d'honneur ?",
+    "why": "The answer was false or out of date for the question as asked. Tatum O'Neal won at 10. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
   },
   "mintaka-bc601b46": {
     "accepted": [
@@ -6908,8 +6950,8 @@
     "why": "The accepted spellings held the prompt's own words, or another answer."
   },
   "mintaka-d17bf935": {
-    "prompt": "Quelle actrice a joué dans Simples Secrets (Marvin's Room) et détient le record de nominations aux Oscars d'interprétation ?",
-    "why": "The answer was false or out of date for the question as asked."
+    "prompt": "Fin 2026, quelle actrice a joué dans Simples Secrets (Marvin's Room) et détient le record de nominations aux Oscars d'interprétation ?",
+    "why": "The answer was false or out of date for the question as asked. Streep still leads with 21 acting nominations. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
   },
   "mintaka-fdc3c6d4": {
     "prompt": "Quel fleuve traverse La Nouvelle-Orléans avant de se jeter dans le golfe du Mexique ?",
@@ -6925,12 +6967,12 @@
     "why": "The answer was false or out of date for the question as asked."
   },
   "mintaka-d28e564f": {
-    "prompt": "Quelle actrice, mariée à Cooke Maroney, a joué Mystique dans les films X-Men ?",
-    "why": "The answer was false or out of date for the question as asked."
+    "prompt": "Quelle actrice, qui a épousé Cooke Maroney en 2019, a joué Mystique dans les films X-Men ?",
+    "why": "The answer was false or out of date for the question as asked. Dating the wedding itself keeps the row true whatever happens to the marriage. Source: https://en.wikipedia.org/wiki/Cooke_Maroney"
   },
   "mintaka-12a4c0ff": {
-    "prompt": "Quel homme a reçu le plus de nominations aux Oscars d'interprétation ?",
-    "why": "Several answers fitted the words, or the French was garbled."
+    "prompt": "Fin 2026, quel homme a reçu le plus de nominations aux Oscars d'interprétation ?",
+    "why": "Several answers fitted the words, or the French was garbled. Nicholson leads the men with 12 acting nominations. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
   },
   "mintaka-77b2aca4": {
     "prompt": "Quel film réalisé par Brian De Palma, sorti en 1993, a pour acteur principal Al Pacino ?",
@@ -6973,8 +7015,8 @@
     "why": "Several answers fitted the words, or the French was garbled."
   },
   "mintaka-483627c7": {
-    "prompt": "Quel est le plus court des films Star Wars en prise de vues réelles ?",
-    "why": "The answer was false or out of date for the question as asked."
+    "prompt": "Fin 2026, quel est le plus court des films Star Wars en prise de vues réelles ?",
+    "why": "The answer was false or out of date for the question as asked. A New Hope runs 121 minutes; the 2026 film runs 132. Source: https://en.wikipedia.org/wiki/Star_Wars_(film)"
   },
   "mintaka-175b9eff": {
     "accepted": ["Missouri"],
@@ -7037,5 +7079,1069 @@
       "Octavius Caesar"
     ],
     "why": "The accepted spellings held the prompt's own words, or another answer."
+  },
+  "otdb-1d60c0dd7666": {
+    "prompt": "At the end of 2026, how many members are in the Japanese rock band SCANDAL?",
+    "why": "Still the original four, who stop in August 2027. Source: https://jpurecords.com/blogs/news/scandal-announce-2027-breakup"
+  },
+  "vikidia-stray-kids-8": {
+    "prompt": "Fin 2026, combien y a-t-il de membres dans le groupe Stray Kids ?",
+    "why": "Reported as an eight-member group in December 2026. Source: https://koreatimes.co.kr/entertainment/k-pop/20261217/stray-kids-brings-21-fan-favorites-to-streaming-as-year-end-gift"
+  },
+  "mintaka-0878c86f": {
+    "prompt": "Fin 2026, quel est le plus long film Transformers ?",
+    "why": "Age of Extinction runs 165 minutes, the longest of the series. Source: https://en.wikipedia.org/wiki/Transformers_(film_series)"
+  },
+  "mintaka-08b14b03": {
+    "prompt": "Fin 2026, quel est le plus vieux réalisateur à avoir remporté l’Oscar du meilleur réalisateur ?",
+    "why": "Eastwood won at 74; list current to the 98th ceremony. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-0a3cd351": {
+    "prompt": "Fin 2026, quel est le plus court des films de Quentin Tarantino sortis au cinéma en France ?",
+    "why": "Reservoir Dogs runs 99 minutes; the prompt says France because the US cut of Death Proof is 96 minutes and the international one 113. Source: https://en.wikipedia.org/wiki/Death_Proof"
+  },
+  "mintaka-0ced5471": {
+    "prompt": "Fin 2026, quel acteur ou quelle actrice a reçu le plus de nominations aux Oscars ?",
+    "why": "Streep has 21 nominations, ahead of every other performer. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
+  },
+  "mintaka-0d5d8cab": {
+    "prompt": "Fin 2026, quel film de la saga Pirates des Caraïbes a rapporté le moins d'argent dans le monde ?",
+    "why": "The first film made 654 million dollars, the least of the five. Source: https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean_(film_series)"
+  },
+  "mintaka-192e3a95": {
+    "prompt": "Fin 2026, quelle actrice a été la plus nominée aux Golden Globes ?",
+    "why": "Streep holds the record; sources differ only on 33 or 34 nominations. Source: https://www.guinnessworldrecords.com/world-records/78237-most-golden-globe-nominations-for-an-actress"
+  },
+  "mintaka-1c44d73d": {
+    "prompt": "Fin 2026, quel film Star Wars est le plus long ?",
+    "why": "The Last Jedi runs 152 minutes; the 2026 film runs 132. Source: https://en.wikipedia.org/wiki/Star_Wars:_The_Last_Jedi"
+  },
+  "mintaka-21bb51ab": {
+    "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté l’Oscar du meilleur réalisateur ?",
+    "why": "Chazelle won at 32; list current to the 98th ceremony. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-26ec3550": {
+    "prompt": "Fin 2026, quel film des Pirates des Caraïbes a fait le plus de recettes dans le monde ?",
+    "why": "Dead Man's Chest made 1.066 billion dollars, ahead of On Stranger Tides at 1.047. Source: https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean_(film_series)"
+  },
+  "mintaka-27402393": {
+    "prompt": "Fin 2026, quelle est la personne la plus jeune à avoir été nominée aux Oscars ?",
+    "why": "Justin Henry was nominated at 8. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-2b6a1597": {
+    "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté un Oscar, hors Oscars d'honneur ?",
+    "why": "Ivory won at 89; honorary winners such as Robert F. Boyle were older, so the prompt excludes them. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
+  },
+  "mintaka-346e4c6f": {
+    "prompt": "Fin 2026, quel film avec Superman a engrangé le plus d’argent, hors inflation ?",
+    "why": "Batman v Superman made 874 million dollars, against 619 million for Superman (2025). Source: https://en.wikipedia.org/wiki/Superman_in_film"
+  },
+  "mintaka-37fe2b75": {
+    "prompt": "Fin 2026, quel film de Quentin Tarantino a le plus rapporté ?",
+    "why": "Django Unchained leads with at least 426 million dollars. Source: https://en.wikipedia.org/wiki/List_of_works_by_Quentin_Tarantino"
+  },
+  "mintaka-3822f9e2": {
+    "prompt": "Fin 2026, qui est l’acteur le plus âgé à avoir été nominé pour un Oscar ?",
+    "why": "Plummer was nominated at 88. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-3c19a6a5": {
+    "prompt": "Fin 2026, quel film Star Wars a le plus rapporté, hors inflation ?",
+    "why": "The Force Awakens made 2.07 billion dollars; the 2026 film made about 345 million. Source: https://en.wikipedia.org/wiki/List_of_Star_Wars_films"
+  },
+  "mintaka-4602efcb": {
+    "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté l'Oscar de la meilleure actrice ?",
+    "why": "Matlin won at 21. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-46253439": {
+    "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté l’Oscar du meilleur réalisateur ?",
+    "why": "Eastwood won at 74. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-46a96e0b": {
+    "prompt": "Fin 2026, quel film du Seigneur des anneaux en prise de vues réelles est le plus court ?",
+    "why": "Fellowship runs 178 minutes; animated films of the title are shorter, so the prompt says live action. Source: https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)"
+  },
+  "mintaka-496cf7de": {
+    "prompt": "Fin 2026, qui a remporté le plus grand nombre d’Oscars du meilleur réalisateur ?",
+    "why": "John Ford holds the record with four. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
+  },
+  "mintaka-4b630abc": {
+    "prompt": "Fin 2026, qui est le plus vieux lauréat de l’Oscar du meilleur acteur ?",
+    "why": "Hopkins won at 83. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-4e3dac10": {
+    "prompt": "Au 26 décembre 2026, quel film Marvel a rapporté le plus d’argent au cinéma ?",
+    "why": "Endgame has 2.94 billion dollars; Doomsday, in cinemas, is at about 1.28. Source: https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
+  },
+  "mintaka-52be627d": {
+    "prompt": "Fin 2026, quel film d’horreur a fait le plus de recettes au cinéma dans le monde, hors inflation ?",
+    "why": "It (2017) tops the list with about 720 million dollars. Source: https://en.wikipedia.org/wiki/List_of_highest-grossing_horror_films"
+  },
+  "mintaka-554d7871": {
+    "prompt": "Fin 2026, quelle actrice a été la plus nominée aux Oscars ?",
+    "why": "Streep has 21 nominations. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
+  },
+  "mintaka-59b93457": {
+    "prompt": "Fin 2026, parmi les films Pirates des Caraïbes, lequel est le plus long ?",
+    "why": "At World's End runs 168 minutes; no sixth film is out. Source: https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_At_World%27s_End"
+  },
+  "mintaka-59e6d108": {
+    "prompt": "Fin 2026, quel film de Marvel est le plus long ?",
+    "why": "Endgame runs 181 minutes, against 150 for Doomsday. Source: https://en.wikipedia.org/wiki/Avengers:_Endgame"
+  },
+  "mintaka-5a548e6c": {
+    "prompt": "Fin 2026, qui est l’actrice la plus âgée à avoir remporté l'Oscar de la meilleure actrice ?",
+    "why": "Tandy won at 80. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-5b4a3b15": {
+    "prompt": "Fin 2026, quel film du Seigneur des anneaux a le plus rapporté ?",
+    "why": "The Return of the King made 1.149 billion dollars. Source: https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)"
+  },
+  "mintaka-5d149ae3": {
+    "prompt": "Fin 2026, quel pays a récolté le plus grand nombre de palmes d’or ?",
+    "why": "The festival counts 14 for the United States and 11 for France. Source: https://www.festival-cannes.com/cannes-focus/les-4-pays-les-plus-palmes/"
+  },
+  "mintaka-5d8dc3ff": {
+    "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté un Oscar, toutes catégories confondues mais hors Oscars d'honneur ?",
+    "why": "Ivory won at 89; honorary winners were older. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
+  },
+  "mintaka-5e11db69": {
+    "prompt": "Fin 2026, quel film de Harry Potter a rapporté le moins d’argent au cinéma ?",
+    "why": "Prisoner of Azkaban has the lowest total, 797 million dollars. Source: https://en.wikipedia.org/wiki/Harry_Potter_(film_series)"
+  },
+  "mintaka-5f4cadf4": {
+    "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté un Oscar du meilleur réalisateur ?",
+    "why": "Chazelle won at 32. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-6746a8ec": {
+    "prompt": "Fin 2026, quel film de la série Pirates des Caraïbes a eu le plus gros budget ?",
+    "why": "On Stranger Tides cost 378.5 million dollars net. Source: https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean_(film_series)"
+  },
+  "mintaka-7d8a94d2": {
+    "prompt": "Fin 2026, quel film de Pirates des Caraïbes est le plus long ?",
+    "why": "At World's End runs 168 minutes. Source: https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_At_World%27s_End"
+  },
+  "mintaka-8219d73b": {
+    "prompt": "En 2025, quel film de Harry Potter avait la meilleure note sur IMDb ?",
+    "why": "Rated 8.1 in July 2025, ahead of Azkaban at 7.9; no later dated reading was found, so the prompt says 2025. Source: https://www.comicbasics.com/?p=85360"
+  },
+  "mintaka-8394de4d": {
+    "prompt": "Fin 2026, avec qui Steve Carell est-il marié ?",
+    "why": "Reported as married to Nancy in July 2026. Source: https://www.boston.com/culture/celebs/2026/07/17/steve-carell-wife-nancy-walls-boston/"
+  },
+  "mintaka-87a5f306": {
+    "prompt": "Fin 2026, quel film de la saga Harry Potter a rapporté le plus d'argent au cinéma ?",
+    "why": "Deathly Hallows Part 2 made 1.342 billion dollars; the source counts takings, not profit. Source: https://en.wikipedia.org/wiki/Harry_Potter_(film_series)"
+  },
+  "mintaka-887c2db2": {
+    "prompt": "Fin 2026, quel film de Pirates des Caraïbes a le plus rapporté ?",
+    "why": "Dead Man's Chest made 1.066 billion dollars. Source: https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean_(film_series)"
+  },
+  "mintaka-89b66e02": {
+    "prompt": "Fin 2026, quel est le plus long film de la série Star Wars ?",
+    "why": "The Last Jedi runs 152 minutes. Source: https://en.wikipedia.org/wiki/Star_Wars:_The_Last_Jedi"
+  },
+  "mintaka-9084a064": {
+    "prompt": "Fin 2026, qui est l’homme le plus âgé à avoir remporté l’Oscar du meilleur acteur ?",
+    "why": "Hopkins won at 83. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-924474cb": {
+    "prompt": "Au 26 décembre 2026, quel film des Avengers a rapporté le plus d’argent ?",
+    "why": "Endgame has 2.94 billion dollars; Doomsday, in cinemas, is at about 1.28. Source: https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
+  },
+  "mintaka-935366d9": {
+    "prompt": "Fin 2026, quelle actrice a remporté le plus d’Oscars d'interprétation ?",
+    "why": "Hepburn has four; Frances McDormand also has four counting one as producer, so the prompt says acting Oscars. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
+  },
+  "mintaka-961935db": {
+    "prompt": "Fin 2026, quel est le plus court des films Hunger Games ?",
+    "why": "Mockingjay Part 1 runs 123 minutes; the 2026 film runs 158. Source: https://en.wikipedia.org/wiki/The_Hunger_Games_(franchise)"
+  },
+  "mintaka-9dae698c": {
+    "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté un Oscar du meilleur réalisateur ?",
+    "why": "Eastwood won at 74. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-9df0e116": {
+    "prompt": "Fin 2026, quelle est la plus jeune personne à avoir remporté l’Oscar du meilleur acteur ?",
+    "why": "Brody won at 29. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-9e760ae3": {
+    "prompt": "Fin 2026, qui est la plus jeune actrice à avoir gagné l'Oscar de la meilleure actrice ?",
+    "why": "Matlin won at 21. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-a68d6d8a": {
+    "prompt": "Fin 2026, à qui Will Smith est-il marié ?",
+    "why": "Separated since 2016 but still legally married; no divorce reported. Source: https://www.aol.com/articles/smith-wife-won-t-divorced-203043696.html"
+  },
+  "mintaka-af727562": {
+    "prompt": "Fin 2026, quel homme a remporté le plus d’Oscars du meilleur acteur ?",
+    "why": "Day-Lewis holds the record with three. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
+  },
+  "oqdb-125-3": {
+    "prompt": "Quelle société de production Christophe Dechavanne a-t-il fondée ?",
+    "why": "He founded it but sold control to Sixtine and left the presidency in 2024, so it no longer belongs to him; the new prompt needs no date. Source: https://www.ozap.com/actu/christophe-dechavanne-quitte-la-presidence-de-sa-societe-de-production-coyote/643056"
+  },
+  "mintaka-b2d76026": {
+    "prompt": "Fin 2026, quel film de James Cameron est le plus gros succès au box-office mondial ?",
+    "why": "Avatar ($2.92bn) leads Cameron's other films, Fire and Ash included. Source: https://www.boxofficemojo.com/chart/top_lifetime_gross/?area=XWW"
+  },
+  "mintaka-b8cfe00a": {
+    "prompt": "Fin 2026, qui est l’acteur le plus âgé à avoir remporté un Oscar d’interprétation ?",
+    "why": "Hopkins, 83, still holds the acting record after the March 2026 ceremony; 'interprétation' excludes older non-acting winners. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-bd99886c": {
+    "prompt": "Fin 2026, quel film a gagné le plus d’Oscars sans remporter celui du meilleur film ?",
+    "why": "Cabaret's eight wins still stand after the 98th ceremony. Source: https://en.wikipedia.org/wiki/List_of_Academy_Award_records"
+  },
+  "mintaka-bfe59e33": {
+    "prompt": "Fin 2026, quel film a remporté le plus de Golden Globes ?",
+    "why": "La La Land's seven wins still stand; the 2026 top winner took four. Source: https://www.koimoi.com/hollywood-news/golden-globes-2026-one-battle-after-another-is-the-biggest-winner-but-can-you-guess-which-film-still-holds-the-all-time-wins-record/"
+  },
+  "mintaka-c12386de": {
+    "prompt": "Fin 2026, quel film de Steven Spielberg a le plus rapporté au cinéma ?",
+    "why": "Jurassic Park ($1.10bn) leads; Disclosure Day (2026) made about $241m. Source: https://en.wikipedia.org/wiki/Steven_Spielberg_filmography"
+  },
+  "mintaka-cddee8e6": {
+    "prompt": "Fin 2026, qui est la plus jeune actrice à avoir remporté l’Oscar de la meilleure actrice ?",
+    "why": "Matlin, 21, still holds the record after the March 2026 ceremony. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "mintaka-d34606a6": {
+    "prompt": "Fin 2026, quel film de Pirates des Caraïbes a eu le plus petit budget ?",
+    "why": "The first film cost $140m, the least of the five; a sixth is in development. Source: https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean_(film_series)"
+  },
+  "mintaka-d98434ab": {
+    "prompt": "Fin 2026, quel film de Star Wars a connu le plus gros succès au box-office mondial ?",
+    "why": "The Force Awakens ($2.07bn) leads; the 2026 film made about $345m. Source: https://en.wikipedia.org/wiki/List_of_Star_Wars_films"
+  },
+  "mintaka-ddedd5d6": {
+    "prompt": "Fin 2026, quel film sacré meilleur film aux Oscars a rapporté le plus d’argent au cinéma ?",
+    "why": "Titanic is the only Best Picture winner above $2bn; the prompt now names gross rather than profitability. Source: https://www.koimoi.com/box-office/not-oppenheimer-or-forrest-gump-but-this-historic-film-is-the-highest-grossing-best-picture-oscar-winner/"
+  },
+  "mintaka-df2240ef": {
+    "drop": true,
+    "why": "The claim for Casino rests on fan and blog pages, and no record body or serious source counts words of dialogue across films."
+  },
+  "mintaka-e63bc905": {
+    "prompt": "Fin 2026, quel film de Spider-Man sorti au cinéma depuis 2002 a eu le plus petit budget ?",
+    "why": "Into the Spider-Verse ($90m) is the cheapest listed; the 2002 start leaves out the 1970s films. Source: https://www.the-numbers.com/movies/franchise/Spider-Man"
+  },
+  "mintaka-f1b4c6a2": {
+    "prompt": "Fin 2026, quelle actrice a remporté le plus de Primetime Emmy Awards, en comptant ses prix de productrice ?",
+    "answer": "Julia Louis-Dreyfus",
+    "accepted": ["Louis-Dreyfus"],
+    "decoys": ["Jean Smart", "Allison Janney", "Cloris Leachman"],
+    "why": "Since September 2026 four actresses share the acting record of eight, so the prompt counts producing wins, where Louis-Dreyfus leads alone with 11; the decoys are now real rivals. Source: https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Julia_Louis-Dreyfus"
+  },
+  "mintaka-f73709d9": {
+    "prompt": "Qui Mila Kunis a-t-elle épousé en 2015 ?",
+    "why": "Dating the wedding itself keeps the row true whatever happens to the marriage. Source: https://www.aol.com/ashton-kutcher-mila-kunis-spend-231930848.html"
+  },
+  "mintaka-fb4f01b0": {
+    "prompt": "Fin 2026, quel est le plus long des films Transformers ?",
+    "why": "Age of Extinction runs 165 minutes, the longest; more films are in development. Source: https://en.wikipedia.org/wiki/Transformers_(film_series)"
+  },
+  "mintaka-fc9e9d25": {
+    "prompt": "Fin 2026, qui est la plus jeune personne jamais nommée aux Oscars ?",
+    "why": "Justin Henry, 8, still holds the record after the March 2026 ceremony. Source: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees"
+  },
+  "oqdb-462-3": {
+    "prompt": "Combien y a-t-il eu d'épisodes de la série « X-Files » avec Mulder et Scully, retours de 2016 et 2018 compris ?",
+    "why": "A reboot with new agents was ordered in October 2026, so the prompt names the original series. Source: https://thegrio.com/2026/10/15/ryan-coogler-x-files-reboot-hulu/"
+  },
+  "otdb-be2e4c7d79a8": {
+    "prompt": "In 2024, according to the World Intellectual Property Organization, which country produced the most films after India?",
+    "answer": "Japan",
+    "accepted": [],
+    "decoys": ["United States", "China", "Nigeria"],
+    "why": "WIPO counts India 2,605, Japan 685, China 612, United States 544 and Nigeria 50 for 2024. Source: https://www.wipo.int/en/web/global-innovation-index/w/blogs/2026/lights-camera-records-global-film-production"
+  },
+  "otdb-eabc93e4b832": {
+    "prompt": "At the end of 2026, which of the following actors has only been in one film directed by Quentin Tarantino?",
+    "why": "No new Tarantino-directed feature since 2019; Travolta appears in Pulp Fiction alone. Source: https://en.wikipedia.org/wiki/Quentin_Tarantino_filmography"
+  },
+  "oqdb-292-1": {
+    "prompt": "Fin 2026, quelle importante plate-forme de vidéos en ligne appartient à Google ?",
+    "why": "Google has owned YouTube since 2006. Source: https://en.wikipedia.org/wiki/YouTube"
+  },
+  "oqdb-346-1": {
+    "prompt": "Fin 2026, à quel groupe agroalimentaire français appartient la marque Volvic ?",
+    "why": "A September 2026 Danone release still presents Volvic as its brand. Source: https://www.danone.com/content/dam/corp/global/danonecom/medias/medias-fr/2026/cpdanone280926.pdf.coredownload.pdf"
+  },
+  "oqdb-97-4": {
+    "prompt": "Fin 2026, quelle marque d'eau minérale belge appartient au groupe Coca-Cola ?",
+    "why": "Coca-Cola's Belgian site lists Chaudfontaine as a brand of its group. Source: https://www.coca-cola.com/be/fr/sustainability/coca-cola-en-belgique-luxembourg/nature"
+  },
+  "otdb-182b9c47cad9": {
+    "prompt": "At the end of 2026, which country, not including Japan, has the most people of Japanese descent?",
+    "why": "Brazil has about 2 to 2.7 million, the United States about 1.7 million. Source: https://en.wikipedia.org/wiki/Japanese_diaspora"
+  },
+  "otdb-3d4971518668": {
+    "prompt": "At the end of 2026, what are the tallest twin buildings in the world, with a height of 1,483 ft (451.9 m)?",
+    "why": "No taller twin buildings are completed. Source: https://en.wikipedia.org/wiki/List_of_tallest_twin_buildings_and_structures"
+  },
+  "otdb-4ce9be789cd1": {
+    "prompt": "At the end of 2026, De Eemhof, Port Zélande and Het Heijderbos are holiday parks run by which company?",
+    "why": "All three are current parks of the brand; they are parks rather than villas, and the parent group received a takeover offer in 2026. Source: https://en.wikipedia.org/wiki/Center_Parcs_Europe"
+  },
+  "otdb-667506f8091d": {
+    "prompt": "Virgin Trains, Virgin Atlantic and Virgin Racing all took their name from the business group of which famous entrepreneur?",
+    "why": "Virgin Racing was sold in 2010-2011 and Virgin Trains stopped in 2019, so present ownership was wrong; the name's origin is not. Source: https://en.wikipedia.org/wiki/Virgin_Racing"
+  },
+  "otdb-7b10c8f2f412": {
+    "prompt": "At the end of 2026, which country has the most Trappist breweries?",
+    "why": "Belgium has five; no other country has more than one. Source: https://en.wikipedia.org/wiki/Trappist_beer"
+  },
+  "otdb-ef358cfc34cc": {
+    "prompt": "At the end of 2026, what is the most-visited website out of these options?",
+    "why": "Similarweb's November 2026 ranking: Google, YouTube, Facebook, with Wikipedia 11th. Source: https://www.infobae.com/tecno/2026/12/24/segun-similarweb-asi-quedo-el-top-de-las-paginas-web-mas-visitadas-del-mundo-al-cierre-de-2026/"
+  },
+  "mintaka-1dade924": {
+    "prompt": "Fin 2026, quel État des États-Unis est le plus peuplé et abrite le parc national de Yosemite ?",
+    "why": "July 2026 estimates: California 39.2 million, Texas 31.9 million. Source: https://www.edhat.com/california/news/california-population-decline-migration-reversal/"
+  },
+  "mintaka-2738f9b7": {
+    "prompt": "En 2025, d’après l’ONU, quel est le pays le plus peuplé d’Afrique ?",
+    "why": "UN estimates put Nigeria about 100 million ahead of Ethiopia. Source: https://en.wikipedia.org/wiki/List_of_African_countries_by_population"
+  },
+  "mintaka-27acfd6a": {
+    "prompt": "En 2025, d’après l’ONU, quel est le cinquième pays le plus peuplé d’Europe, Russie comprise et Turquie non comprise ?",
+    "why": "UN 2025: Russia, Germany, United Kingdom, France, Italy; counting Turkey would move Italy to sixth. Source: https://en.wikipedia.org/wiki/List_of_European_countries_by_population"
+  },
+  "mintaka-289ca010": {
+    "prompt": "En 2025, quelle est la ville la plus peuplée de l’État de l’Iowa ?",
+    "why": "July 2025 estimates: Des Moines 212,086, Cedar Rapids 137,935. Source: https://www.citypopulation.de/en/usa/cities/iowa/"
+  },
+  "mintaka-30941a33": {
+    "prompt": "En 2025, quelle est la ville la plus peuplée du Tennessee ?",
+    "why": "July 2025 estimates: Nashville 721,074, Memphis 609,647. Source: https://www.citypopulation.de/en/usa/cities/tennessee/"
+  },
+  "mintaka-3acb1c9f": {
+    "drop": true,
+    "why": "Once dated it asks word for word what mintaka-523fceec asks."
+  },
+  "mintaka-3add2741": {
+    "prompt": "En 2026, d’après l’ONU, quelle est la ville la plus peuplée de l’Océanie ?",
+    "why": "UN World Urbanization Prospects, 2026: Sydney 4.18 million, Melbourne 3.66 million; other measures put them close, one of them Melbourne first, so the UN is named. Source: https://www.worldometers.info/population/largest-cities-in-the-world/"
+  },
+  "mintaka-fb284b25": {
+    "prompt": "En 2026, d’après l’ONU, quelle est la ville la plus peuplée d’Australie ?",
+    "why": "UN World Urbanization Prospects, 2026: Sydney 4.18 million, Melbourne 3.66 million; other measures put them close, one of them Melbourne first, so the UN is named. Source: https://www.worldometers.info/population/largest-cities-in-the-world/"
+  },
+  "mintaka-3f9ef76a": {
+    "prompt": "En 2026, quel est le troisième pays le plus peuplé du monde ?",
+    "why": "UN estimates for 2026: United States 349 million, third, ahead of Indonesia at 288 million. Source: https://www.worldometers.info/world-population/population-by-country/"
+  },
+  "mintaka-3fc4b90b": {
+    "prompt": "En 2026, quel est le deuxième pays africain le plus peuplé ?",
+    "why": "UN estimates for 2026: Nigeria 242 million, Ethiopia 139 million, Egypt 120 million. Source: https://www.worldometers.info/world-population/population-by-country/"
+  },
+  "mintaka-523dadd8": {
+    "prompt": "En 2026, d’après l’ONU, quelle est la ville la plus peuplée d’Amérique du Nord ?",
+    "why": "UN World Urbanization Prospects, 2026: Mexico City 17.8 million, New York 13.9 million. Source: https://www.worldometers.info/population/largest-cities-in-the-world/"
+  },
+  "mintaka-573b5640": {
+    "prompt": "En 2026, quel est le troisième État le plus peuplé des États-Unis ?",
+    "why": "Census Bureau, 1 July 2026: Florida 23.7 million, New York 19.9 million. Source: https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_population"
+  },
+  "mintaka-5b5e04ba": {
+    "drop": true,
+    "why": "Once dated it asks word for word what mintaka-6c9f07cf asks."
+  },
+  "mintaka-672d1f57": {
+    "prompt": "Au recensement de 2020, quelle est la capitale d’État la moins peuplée des États-Unis ?",
+    "why": "2020 census: Montpelier 8,074, Pierre 14,091; the old wording could be read as area or as a national capital. Source: https://worldatlas.com/cities/the-10-smallest-state-capitals-in-the-united-states.html"
+  },
+  "mintaka-68a92f48": {
+    "prompt": "En 2025, quelle est la neuvième ville la plus peuplée des États-Unis ?",
+    "why": "Census Bureau, 1 July 2025: Dallas 1,329,491, ninth, between San Diego and Fort Worth. Source: https://www.census.gov/newsroom/press-releases/2026/vintage-2025-city-town-pop-estimates.html"
+  },
+  "mintaka-a00b9527": {
+    "prompt": "En 2025, quelle est la quatrième plus grande ville des États-Unis en nombre d’habitants ?",
+    "why": "Census Bureau, 1 July 2025: Houston 2,397,315, fourth, ahead of Phoenix 1,665,481. Source: https://www.census.gov/newsroom/press-releases/2026/vintage-2025-city-town-pop-estimates.html"
+  },
+  "mintaka-8598eb8d": {
+    "drop": true,
+    "why": "Once dated it asks word for word what mintaka-53783c93 asks."
+  },
+  "mintaka-8882a322": {
+    "prompt": "En 2025, quelle est la ville la plus peuplée du Kansas ?",
+    "why": "Census Bureau, 1 July 2025: Wichita 400,987, Overland Park 203,677. Source: https://www2.ljworld.com/weblogs/town_talk/2026/may/15/latest-census-numbers-show-lawrence-lost-population-only-kansas-city-of-40k-or-more-to-post-a-loss/"
+  },
+  "mintaka-8900c412": {
+    "prompt": "Fin 2026, dans quel pays se trouve la plus haute statue du monde ?",
+    "why": "The Statue of Unity in India (182 m) is still the tallest, and no taller one is close to completion. Source: https://en.wikipedia.org/wiki/List_of_tallest_statues"
+  },
+  "mintaka-8cbbd3d0": {
+    "prompt": "Quel État est le deuxième plus grand par sa superficie et a eu pour gouverneur le 43e président des États-Unis ?",
+    "why": "Where George W. Bush lives can change; that he governed Texas cannot, so this wording needs no date. Source: https://en.wikipedia.org/wiki/George_W._Bush"
+  },
+  "mintaka-8d919070": {
+    "prompt": "En 2025, quelle ville du Tennessee est la plus peuplée ?",
+    "why": "Census Bureau, 1 July 2025: Nashville 721,074, Memphis 609,647. Source: https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population"
+  },
+  "mintaka-92517af7": {
+    "prompt": "En 2025, quel État limitrophe du Nouveau-Mexique abrite la capitale d’État la plus peuplée des États-Unis ?",
+    "why": "Census Bureau, 1 July 2025: Phoenix 1,665,481, Austin 1,002,632. Source: https://www.census.gov/newsroom/press-releases/2026/vintage-2025-city-town-pop-estimates.html"
+  },
+  "mintaka-986fd3c3": {
+    "prompt": "En 2025, quelle est la ville la plus peuplée d’Écosse ?",
+    "why": "National Records of Scotland, mid-2025: Glasgow 654,330, Edinburgh 531,370. Source: https://nrscotland.gov.uk/publications/mid-2025-population-estimates/"
+  },
+  "mintaka-bc125929": {
+    "prompt": "En 2026, quel est le plus petit pays d’Amérique du Nord en nombre d’habitants ?",
+    "why": "UN estimates for 2026: Saint Kitts and Nevis 46,992, Dominica 65,511. Source: https://www.worldometers.info/world-population/population-by-country/"
+  },
+  "mintaka-dbd11a48": {
+    "prompt": "En 2026, quel est le pays le plus peuplé d’Europe ?",
+    "why": "UN estimates for 2026: Russia 143 million, Germany 84 million. Source: https://www.worldometers.info/world-population/population-by-country/"
+  },
+  "mintaka-e38b49bd": {
+    "prompt": "En 2026, quel est l’État le moins peuplé des États-Unis ?",
+    "why": "Census Bureau, 1 July 2026: Wyoming 589,138, Vermont 641,312. Source: https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_population"
+  },
+  "mintaka-fad2000f": {
+    "prompt": "En 2026, quel État américain de la côte Est a la plus grande population ?",
+    "why": "Census Bureau, 1 July 2026: Florida 23.7 million, New York 19.9 million. Source: https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_population"
+  },
+  "mmmlu-world-religions-53": {
+    "prompt": "En 2020, d’après le Pew Research Center, quel pays compte le plus de musulmans au monde ?",
+    "why": "Pew's latest count is for 2020: Indonesia 239 million Muslims, Pakistan 227 million, with Pakistan catching up fast. The old hint of 200 million also fits Pakistan. Source: https://www.pewresearch.org/religion/2026/11/18/the-future-of-the-global-muslim-population-2/"
+  },
+  "otdb-662622e323a1": {
+    "prompt": "In 2020, according to the Pew Research Center, which country has the largest Muslim population in the world?",
+    "why": "Pew's latest count is for 2020: Indonesia 239 million Muslims, Pakistan 227 million, with Pakistan catching up fast. Source: https://www.pewresearch.org/religion/2026/11/18/the-future-of-the-global-muslim-population-2/"
+  },
+  "otdb-0c89525e2bb3": {
+    "prompt": "At the end of 2026, where is the world's oldest still operational space launch facility located?",
+    "why": "Baikonur's Site 31 was repaired in March 2026 and launched again up to 24 November 2026. Source: https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_31"
+  },
+  "otdb-87302ce00e72": {
+    "prompt": "In 2026, which US state has the highest population?",
+    "why": "Census Bureau, 1 July 2026: California 39.2 million, Texas 31.9 million. Source: https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_population"
+  },
+  "otdb-a8f841d302c8": {
+    "prompt": "In 2025, according to Airports Council International, which city has the world's busiest airport by passengers?",
+    "answer": "Atlanta",
+    "accepted": ["Atlanta, Georgia", "Atlanta, Georgia USA"],
+    "decoys": ["London", "Chicago", "Tokyo"],
+    "why": "Atlanta leads 2025 with 106.3 million passengers, but Chicago leads by flights, so the measure is named; the lines also had typos. Source: https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/"
+  },
+  "vikidia-geographie-de-la-france-2": {
+    "prompt": "Au 1er janvier 2026, d'après l'Insee, combien y a-t-il d'habitants en France ?",
+    "answer": "69 millions",
+    "accepted": ["69", "69,1 millions"],
+    "why": "INSEE counts 69.1 million inhabitants on 1 January 2026, overseas departments included, so 68 million is outdated. Source: https://www.insee.fr/fr/statistiques/8719824"
+  },
+  "vikidia-union-europeenne-4": {
+    "prompt": "Fin 2026, combien y a-t-il de pays dans l'Union européenne ?",
+    "why": "The Commission still counts 27 members in November 2026; the new date replaces a garbled (2021) stamp. Source: https://commission.europa.eu/topics/enlargement_en"
+  },
+  "mintaka-49e07de1": {
+    "prompt": "Fin 2026, quel président américain est le plus jeune de l'histoire à être entré en fonction ?",
+    "why": "Theodore Roosevelt took office at 42, ahead of Kennedy at 43, and a later president could be younger. Source: https://www.pewresearch.org/short-reads/2023/10/10/most-us-presidents-have-been-in-their-50s-at-inauguration/"
+  },
+  "mintaka-8442e45f": {
+    "prompt": "À la rentrée 2022, quel État des États-Unis compte le moins d'universités privées ?",
+    "why": "The NCES table for 2022-23 gives Wyoming one private institution, the fewest of any state, and the old prompt was garbled. Source: https://nces.ed.gov/programs/digest/d23/tables/dt23_317.20.asp"
+  },
+  "mintaka-9ee58c78": {
+    "prompt": "Fin 2026, quel président américain est le plus petit de l'histoire par la taille ?",
+    "why": "James Madison, at 163 cm, is the shortest so far and a later president could be shorter. Source: https://en.wikipedia.org/wiki/Heights_of_presidents_and_presidential_candidates_of_the_United_States"
+  },
+  "mintaka-a61698d7": {
+    "prompt": "Fin 2026, quel président américain est le plus lourd de l'histoire ?",
+    "why": "William Howard Taft is the heaviest president so far and a later one could be heavier. Source: https://www.statista.com/statistics/1108096/us-presidents-weights"
+  },
+  "otdb-145f20ee7431": {
+    "drop": true,
+    "why": "The one-half rule comes from the tribe's 1939 constitution; the current one (document dated 2014, as cited by Wikipedia) asks for one quarter, so the answer no longer holds."
+  },
+  "oqdb-367-4": {
+    "prompt": "En 2025, quel pays est le plus grand producteur d'amandes ?",
+    "why": "USDA: United States 1.36 of 1.77 million tons in 2025-26. Source: https://www.freshplaza.com/north-america/article/9788223/global-almond-production-to-reach-1-8-million-tons-in-2025-26/"
+  },
+  "oqdb-461-2": {
+    "prompt": "En 2025, quel pays est le plus grand émetteur de gaz à effet de serre ?",
+    "why": "EDGAR 2026: China 29.5%, United States 11.1%, India 8.3% in 2025. Source: https://www.argusmedia.com/en/news-and-insights/latest-market-news/2875017-global-ghg-emissions-reached-fresh-high-in-2025-report"
+  },
+  "otdb-54bafbad07ae": {
+    "prompt": "At the end of 2026, which Japanese company is the world's largest manufacturer of motorcycles?",
+    "why": "Honda sells about 40% of the world's motorcycles. Source: https://global.honda/en/sustainability/integratedreport/pdf/Honda_Report_2025-en-cs.pdf"
+  },
+  "otdb-70680c230440": {
+    "prompt": "At the end of 2026, what is the name of Nissan's best-selling electric car of all time?",
+    "why": "About 700,000 Leafs built, against 101,018 Sakuras by June 2026; the prompt names total sales. Source: https://www.nissan-global.com/EN/STORIES/RELEASES/the-all-new-leaf-a-truly-global-ev/"
+  },
+  "mintaka-02b1cff6": {
+    "prompt": "Fin 2026, quel joueur de football a remporté le plus de Ballons d'or ?",
+    "why": "\"Awards\" was uncountable, so the prompt names the Ballon d'Or: Messi has 8, Kane won the 2026 one. Source: https://en.wikipedia.org/wiki/Ballon_d%27Or"
+  },
+  "mintaka-044561fe": {
+    "prompt": "Fin 2026, quel pays a le plus grand nombre de coupes du monde de football dans son palmarès ?",
+    "why": "Brazil has 5, Germany and Italy 4; Spain won in 2026. Source: https://en.wikipedia.org/wiki/FIFA_World_Cup"
+  },
+  "mintaka-1014b4b5": {
+    "prompt": "Fin 2026, qui a remporté le plus grand nombre de titres en simple à l’Open d’Australie ?",
+    "why": "Court has 11 and Djokovic 10 after the 2026 tournament; the next one is in January 2027. Source: https://en.wikipedia.org/wiki/Australian_Open"
+  },
+  "mintaka-10934f5c": {
+    "prompt": "Fin 2026, quelle équipe a remporté le plus grand nombre de finales NBA ?",
+    "why": "Celtics 18 titles, Lakers 17; the Knicks won in 2026. Source: https://en.wikipedia.org/wiki/List_of_NBA_champions"
+  },
+  "mintaka-14f20a5c": {
+    "prompt": "Fin 2026, qui est la plus jeune personne à avoir gagné un tournoi du Grand Chelem en simple dans l'ère Open ?",
+    "why": "Hingis was 16 years 117 days at the 1997 Australian Open; the prompt now names singles and the Open Era. Source: https://www.guinnessworldrecords.com/world-records/676009-youngest-winner-of-a-grand-slam-singles-title-open-era"
+  },
+  "mintaka-15a7be58": {
+    "prompt": "Fin 2026, quel joueur détient le record du plus grand nombre de buts marqués pour le FC Barcelone ?",
+    "why": "Messi has 672 goals for Barcelona. Source: https://en.wikipedia.org/wiki/List_of_FC_Barcelona_records_and_statistics"
+  },
+  "mintaka-1fe65a23": {
+    "prompt": "Fin 2026, qui est le plus jeune joueur à avoir remporté le concours de Slam Dunk de la NBA ?",
+    "why": "Bryant won at 18 in 1997; no younger winner through 2026. Source: https://amp.cnn.com/cnn/2016/02/08/sport/nba-all-star-slam-dunk-champions"
+  },
+  "mintaka-22dffc41": {
+    "prompt": "Fin 2026, quel joueur de la NBA a gagné le plus de bagues de champion ?",
+    "why": "Bill Russell has 11 titles. Source: https://en.wikipedia.org/wiki/List_of_NBA_players_with_most_championships"
+  },
+  "mintaka-2c6a828a": {
+    "prompt": "Fin 2026, quelle équipe de la NFL a participé le plus souvent au Super Bowl ?",
+    "why": "Patriots 12 appearances after February 2026, four teams follow with 8. Source: https://www.guinnessworldrecords.com/world-records/461149-most-super-bowl-appearances-by-a-team"
+  },
+  "mintaka-3050d01a": {
+    "prompt": "Fin 2026, quel joueur de football détient le record du plus grand nombre de buts en Ligue des champions ?",
+    "why": "Ronaldo 140, Messi 129 as of December 2026. Source: https://en.wikipedia.org/wiki/List_of_UEFA_Champions_League_top_scorers"
+  },
+  "mintaka-3cbf127b": {
+    "prompt": "Fin 2026, quelle équipe a remporté le plus de championnats de NBA ?",
+    "why": "Celtics 18 titles, Lakers 17; the Knicks won in 2026. Source: https://en.wikipedia.org/wiki/List_of_NBA_champions"
+  },
+  "mintaka-40e23792": {
+    "prompt": "Fin 2026, quel golfeur est le plus jeune vainqueur du Masters ?",
+    "why": "Woods won at 21 in 1997; McIlroy won in 2026. Source: https://www.ajc.com/sports/2026/04/early-careers-to-golden-years-a-look-at-oldest-and-youngest-masters-golfers/"
+  },
+  "mintaka-48804af8": {
+    "prompt": "Fin 2026, quel joueur de NBA a remporté le plus de trophées MVP ?",
+    "why": "Abdul-Jabbar has 6, Jordan and Russell 5, LeBron James 4, Jokić 3. Source: https://en.wikipedia.org/wiki/NBA_Most_Valuable_Player_Award"
+  },
+  "mintaka-48f44d0d": {
+    "prompt": "Au 26 décembre 2026, quel quarterback de NFL a gagné le plus de yards à la passe en une saison ?",
+    "why": "Manning threw for 5,477 yards in 2013; the 2026 leader has 4,147 after 15 games; \"parcouru\" was wrong for passing yards. Source: https://en.wikipedia.org/wiki/List_of_NFL_annual_passing_yards_leaders"
+  },
+  "mintaka-50ba5e59": {
+    "prompt": "Au 26 décembre 2026, qui détient le record de points marqués en un seul match de la NBA ?",
+    "why": "Chamberlain scored 100; Bam Adebayo came second with 83 in March 2026; the season is under way. Source: https://en.wikipedia.org/wiki/List_of_NBA_single-game_scoring_leaders"
+  },
+  "mintaka-5218199e": {
+    "prompt": "Fin 2026, quel pays a connu la plus longue période entre deux titres à l’Euro ?",
+    "why": "Italy won the 1968 and 2020 editions, Spain follows with 44 years. Source: https://en.wikipedia.org/wiki/UEFA_European_Championship_records_and_statistics"
+  },
+  "mintaka-53973945": {
+    "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté un trophée de Most Valuable Player de la NBA ?",
+    "why": "Rose was 22 years 191 days. Source: https://en.wikipedia.org/wiki/List_of_NBA_regular_season_records"
+  },
+  "mintaka-57150b6d": {
+    "prompt": "Au 26 décembre 2026, qui a lancé le plus de touchdowns en une saison dans la NFL ?",
+    "why": "Manning threw 55 in 2013; the 2026 leaders are in the low thirties. Source: https://en.wikipedia.org/wiki/List_of_NFL_annual_passing_touchdowns_leaders"
+  },
+  "mintaka-6262d35e": {
+    "prompt": "Fin 2026, qui est le plus vieux joueur à avoir remporté un Super Bowl ?",
+    "why": "Brady won at 43 years 189 days. Source: https://www.guinnessworldrecords.com/world-records/87769-oldest-player-in-super-bowl-history"
+  },
+  "mintaka-6539f937": {
+    "prompt": "Fin 2026, quel joueur de la NBA a remporté le plus de récompenses MVP ?",
+    "why": "Abdul-Jabbar has 6, Jordan and Russell 5, LeBron James 4, Jokić 3. Source: https://en.wikipedia.org/wiki/NBA_Most_Valuable_Player_Award"
+  },
+  "mintaka-6d96a11d": {
+    "prompt": "Fin 2026, quel joueur de football a marqué le plus de buts officiels dans sa carrière ?",
+    "why": "IFFHS on 23 December 2026: Ronaldo 992, Messi 937. Source: https://en.wikipedia.org/wiki/List_of_men%27s_footballers_with_500_or_more_goals"
+  },
+  "mintaka-85bf9f85": {
+    "prompt": "Fin 2026, quel pays a remporté le plus de Coupes du Monde de la FIFA ?",
+    "why": "Brazil has 5, Germany and Italy 4; Spain won in 2026. Source: https://en.wikipedia.org/wiki/FIFA_World_Cup"
+  },
+  "mintaka-85d99919": {
+    "prompt": "Fin 2026, quel entraîneur principal détient le record des titres en NBA ?",
+    "why": "Jackson has 11, Auerbach 9. Source: https://www.nba.com/news/coaches-with-most-nba-championships"
+  },
+  "mintaka-8b803f1f": {
+    "prompt": "Fin 2026, qui est le plus jeune champion de Wimbledon en simple messieurs ?",
+    "why": "Becker was 17 in 1985; Sinner won in 2026; the prompt names the men's singles. Source: https://en.wikipedia.org/wiki/Boris_Becker"
+  },
+  "mintaka-8cdd4dae": {
+    "prompt": "Fin 2026, quel pays a remporté le plus de coupes du monde FIFA ?",
+    "why": "Brazil has 5, Germany and Italy 4; Spain won in 2026. Source: https://en.wikipedia.org/wiki/FIFA_World_Cup"
+  },
+  "mintaka-8d3d6316": {
+    "prompt": "Fin 2026, quel joueur détient le record du plus grand nombre de buts en Premier League ?",
+    "why": "Shearer 260, Kane 213, Salah 193 as of 19 December 2026. Source: https://en.wikipedia.org/wiki/List_of_footballers_with_100_or_more_Premier_League_goals"
+  },
+  "mintaka-8ea9d5a4": {
+    "prompt": "Fin 2026, quelle équipe détient le record du nombre de victoires en une seule saison régulière de NBA ?",
+    "why": "Warriors 73-9 in 2015-16; the best team of 2025-26 won 64; the prompt now says in one season. Source: https://basketball-reference.com/awards/reg_rec.html"
+  },
+  "mintaka-91f10e7c": {
+    "prompt": "Fin 2026, qui a gagné un tournoi du Grand Chelem en simple au plus jeune âge dans l'ère Open ?",
+    "why": "Hingis was 16 years 117 days at the 1997 Australian Open; the prompt now names singles and the Open Era. Source: https://www.guinnessworldrecords.com/world-records/676009-youngest-winner-of-a-grand-slam-singles-title-open-era"
+  },
+  "mintaka-956bce74": {
+    "prompt": "Fin 2026, qui est le joueur le plus âgé à avoir remporté le trophée de meilleur joueur de la saison (MVP) en NBA ?",
+    "why": "Malone was 35 years 284 days. Source: https://en.wikipedia.org/wiki/List_of_NBA_regular_season_records"
+  },
+  "mintaka-965489dc": {
+    "prompt": "Fin 2026, quelle est l’équipe de NFL qui a participé au plus grand nombre de Super Bowl ?",
+    "why": "Patriots 12 appearances after February 2026, four teams follow with 8. Source: https://www.guinnessworldrecords.com/world-records/461149-most-super-bowl-appearances-by-a-team"
+  },
+  "mintaka-9c98b2aa": {
+    "prompt": "Fin 2026, qui est la plus jeune joueuse de tennis à être sortie des qualifications de Wimbledon dans l'ère Open ?",
+    "why": "Gauff was 15 in 2019, an Open Era record. Source: https://www.guinnessworldrecords.com/world-records/582678-youngest-female-tennis-player-to-qualify-for-the-main-singles-draw-at-wimbledon"
+  },
+  "mintaka-af489cec": {
+    "prompt": "Fin 2026, quel boxeur a été champion du monde dans le plus grand nombre de catégories de poids ?",
+    "why": "Pacquiao is the only champion in eight divisions. Source: https://en.wikipedia.org/wiki/Octuple_champion"
+  },
+  "mintaka-b34209e7": {
+    "prompt": "Fin 2026, qui est le plus jeune golfeur à avoir gagné le Masters ?",
+    "why": "Woods won at 21 in 1997; McIlroy won in 2026. Source: https://www.ajc.com/sports/2026/04/early-careers-to-golden-years-a-look-at-oldest-and-youngest-masters-golfers/"
+  },
+  "mintaka-b55b7049": {
+    "prompt": "Au 26 décembre 2026, quel joueur de NBA a marqué le plus de paniers à trois points dans un match ?",
+    "why": "Thompson made 14 in 2018; the season is under way. Source: https://nba.com/news/most-3-pointers-made-single-game-nba-history"
+  },
+  "mintaka-bece4994": {
+    "prompt": "Fin 2026, quel joueur détient le record du nombre de buts avec l’équipe nationale argentine de football ?",
+    "why": "Messi ended his international career in 2026 with 125 goals. Source: https://www.outlookindia.com/sports/football/lionel-messi-argentina-career-stats-goals-records"
+  },
+  "mintaka-c2521f1c": {
+    "prompt": "Fin 2026, quel joueur a marqué le plus de points dans l'histoire de la LNH ?",
+    "why": "Gretzky has 2,857 points. Source: https://en.wikipedia.org/wiki/List_of_NHL_records_(individual)"
+  },
+  "mintaka-c3ff3eb7": {
+    "prompt": "Fin 2026, quel joueur de NBA a remporté le plus de championnats de NBA ?",
+    "why": "Bill Russell has 11 titles. Source: https://en.wikipedia.org/wiki/List_of_NBA_players_with_most_championships"
+  },
+  "mintaka-c6a94ae8": {
+    "prompt": "Au 26 décembre 2026, quelle équipe de NFL détient le record des pénalités en un seul match ?",
+    "why": "Raiders, 23 penalties on 30 October 2016; the season is under way. Source: https://www.guinnessworldrecords.com/world-records/458781-most-penalties-by-a-team-in-an-nfl-game"
+  },
+  "mintaka-cc596cca": {
+    "prompt": "Fin 2026, quel joueur de la NBA détient le plus grand nombre de bagues de champion ?",
+    "why": "Bill Russell has 11 titles. Source: https://en.wikipedia.org/wiki/List_of_NBA_players_with_most_championships"
+  },
+  "mintaka-d7efcef0": {
+    "prompt": "Fin 2026, qui est le plus jeune joueur à avoir gagné Wimbledon en simple messieurs ?",
+    "why": "Becker was 17 in 1985; Sinner won in 2026; the prompt names the men's singles. Source: https://en.wikipedia.org/wiki/Boris_Becker"
+  },
+  "mintaka-d80b955f": {
+    "prompt": "Fin 2026, quel pays a remporté le plus de médailles olympiques ?",
+    "why": "United States 3,137 medals through the 2026 Winter Games, far ahead. Source: https://en.wikipedia.org/wiki/All-time_Olympic_Games_medal_table"
+  },
+  "mintaka-dd93addb": {
+    "prompt": "Fin 2026, quelle équipe de la NBA a gagné le plus de championnats ?",
+    "why": "Celtics 18 titles, Lakers 17; the Knicks won in 2026. Source: https://en.wikipedia.org/wiki/List_of_NBA_champions"
+  },
+  "mintaka-dff4ac6e": {
+    "prompt": "Fin 2026, quelle équipe de NBA a le plus de championnats à son actif ?",
+    "why": "Celtics 18 titles, Lakers 17; the Knicks won in 2026. Source: https://en.wikipedia.org/wiki/List_of_NBA_champions"
+  },
+  "mintaka-e26e5714": {
+    "prompt": "Fin 2026, qui détient le record des rebonds en une saison de la NBA ?",
+    "why": "Chamberlain took 2,149 in 1960-61. Source: https://en.wikipedia.org/wiki/List_of_NBA_annual_rebounding_leaders"
+  },
+  "mintaka-e3d63925": {
+    "prompt": "Fin 2026, quel est l’État américain dont les équipes ont remporté le plus de Super Bowls depuis 2000 ?",
+    "why": "The Patriots won 6 since 2000, no other team more than 3. Source: https://en.wikipedia.org/wiki/List_of_Super_Bowl_champions"
+  },
+  "mintaka-e5e51713": {
+    "prompt": "Fin 2026, qui est le plus jeune joueur à avoir remporté l’US Open de tennis en simple messieurs ?",
+    "why": "Sampras was 19 years 28 days in 1990; Zverev won in 2026; younger women have won, so the prompt names the men's singles. Source: https://en.wikipedia.org/wiki/Pete_Sampras"
+  },
+  "mintaka-ef45415a": {
+    "prompt": "Fin 2026, quel joueur de la NBA a remporté le plus de championnats ?",
+    "why": "Bill Russell has 11 titles. Source: https://en.wikipedia.org/wiki/List_of_NBA_players_with_most_championships"
+  },
+  "mintaka-efd6ead7": {
+    "prompt": "Fin 2026, quel pays d’Asie a remporté le plus de médailles d’or olympiques ?",
+    "why": "China 330 golds, Japan 211, through the 2026 Winter Games. Source: https://en.wikipedia.org/wiki/All-time_Olympic_Games_medal_table"
+  },
+  "mintaka-f1c6fd22": {
+    "prompt": "Fin 2026, quelle équipe a le plus de participations au Super Bowl ?",
+    "why": "Patriots 12 appearances after February 2026, four teams follow with 8. Source: https://www.guinnessworldrecords.com/world-records/461149-most-super-bowl-appearances-by-a-team"
+  },
+  "mintaka-f2035f43": {
+    "prompt": "Fin 2026, qui est le basketteur le plus petit de l’histoire de la NBA ?",
+    "why": "Bogues is 1.60 m, no one is shorter. Source: https://en.wikipedia.org/wiki/List_of_shortest_players_in_NBA_history"
+  },
+  "mintaka-f64f47ee": {
+    "prompt": "En 2017, quel joueur des Golden State Warriors a remporté le prix du meilleur défenseur de l’année ?",
+    "why": "His club could change with a trade, so the prompt asks for the 2017 award, which cannot. Source: https://www.nba.com/warriors/news/draymond-dpoy-20170626"
+  },
+  "mintaka-facc245e": {
+    "prompt": "Fin 2026, quel pays a remporté le plus de fois la Coupe du monde masculine de football ?",
+    "why": "Brazil has 5, Germany and Italy 4; Spain won in 2026. Source: https://en.wikipedia.org/wiki/FIFA_World_Cup"
+  },
+  "oqdb-253-3": {
+    "prompt": "Fin 2026, quel joueur, sacré à 19 ans, est le plus jeune vainqueur du simple messieurs de l'US Open ?",
+    "why": "Sampras was 19 years 28 days in 1990; Zverev won in 2026; younger women have won, so the prompt names the men's singles. Source: https://en.wikipedia.org/wiki/Pete_Sampras"
+  },
+  "otdb-0a1d5579b644": {
+    "prompt": "At the end of 2026, who has played the most matches for the Brazilian men's national soccer team?",
+    "why": "Cafu 142 caps, Neymar 130; the prompt names the men's team, since Formiga has more caps. Source: https://en.wikipedia.org/wiki/Brazil_national_football_team_records_and_statistics"
+  },
+  "otdb-149b4b212790": {
+    "prompt": "At the end of 2026, which player has scored the most goals in the English Premier League (EPL)?",
+    "why": "Shearer 260, Kane 213, Salah 193 as of 19 December 2026. Source: https://en.wikipedia.org/wiki/List_of_footballers_with_100_or_more_Premier_League_goals"
+  },
+  "otdb-2e5c76b30bfe": {
+    "prompt": "At the end of 2026, which darts player has won the most World Championship titles?",
+    "why": "Taylor has 16 titles (14 PDC, 2 BDO), van Gerwen 3. Source: https://en.wikipedia.org/wiki/PDC_World_Darts_Championship"
+  },
+  "otdb-a34b0ff50f30": {
+    "prompt": "At the end of 2026, which player holds the NHL record of 2,857 points?",
+    "why": "Gretzky has 2,857 points. Source: https://en.wikipedia.org/wiki/List_of_NHL_records_(individual)"
+  },
+  "otdb-c4a8fbe1d149": {
+    "prompt": "At the end of 2026, which basketball team has played in the most NBA Finals?",
+    "why": "Lakers 32 Finals, Celtics 23; \"attended\" and \"grand finals\" were garbled. Source: https://en.wikipedia.org/wiki/List_of_NBA_champions"
+  },
+  "otdb-ccc0e1ae1afb": {
+    "prompt": "At the end of 2026, who has played the most matches for the German men's national soccer team?",
+    "why": "Matthäus 150 caps, Klose 137; the prompt names the men's team, since women have more caps. Source: https://en.wikipedia.org/wiki/List_of_Germany_international_footballers"
+  },
+  "mintaka-b918aeea": {
+    "drop": true,
+    "why": "No serious source measures it: Ruth's 575 feet is an old estimate, others credit Mantle or longer Ruth shots, and the longest tracked by Statcast is Mazara's 505."
+  },
+  "mintaka-0a54abb9": {
+    "drop": true,
+    "why": "Sources disagree between Metal Gear Solid 2, the 1998 game and The Phantom Pain, and Konami publishes only series totals."
+  },
+  "mintaka-0c68e8d6": {
+    "prompt": "Fin 2026, quel est le jeu de la série Super Smash Bros. qui propose le plus de personnages jouables ?",
+    "why": "Ultimate brings back every earlier fighter and is still the latest game. Source: https://en.wikipedia.org/wiki/Super_Smash_Bros."
+  },
+  "mintaka-0dfa6b26": {
+    "prompt": "Fin 2026, quel est le jeu de la série Far Cry le plus vendu ?",
+    "why": "Far Cry 5 has the highest published figure, over 20 million; Ubisoft gives none for Far Cry 6. Source: https://gameworldobserver.com/2024/03/15/far-cry-90-million-players-best-selling-games"
+  },
+  "mintaka-0e37348c": {
+    "drop": true,
+    "why": "Microsoft publishes no per-console sales; the lists rest on a 2018 estimate for GTA V, close to figures that mix in PC copies."
+  },
+  "mintaka-0fb66515": {
+    "prompt": "Fin 2026, quel jeu Assassin’s Creed a la plus grande carte, mer comprise ?",
+    "why": "Odyssey covers 256 km² with the sea, ahead of Black Flag; the measure is now named. Source: https://guinnessworldrecords.com/world-records/557771-largest-explorable-landmass-in-an-assassins-creed-videogame"
+  },
+  "mintaka-16034331": {
+    "prompt": "Fin 2026, quel jeu de la série Final Fantasy a vendu le plus d’exemplaires ?",
+    "why": "Final Fantasy VII has sold over 15.3 million units (September 2025), the most in the series. Source: https://en.wikipedia.org/wiki/Final_Fantasy_VII"
+  },
+  "mintaka-260c51dd": {
+    "prompt": "Fin 2026, quel jeu Final Fantasy a vendu le plus d’exemplaires ?",
+    "why": "Final Fantasy VII has sold over 15.3 million units (September 2025), the most in the series. Source: https://en.wikipedia.org/wiki/Final_Fantasy_VII"
+  },
+  "mintaka-522d1fa9": {
+    "prompt": "Fin 2026, quel Final Fantasy pour un seul joueur s’est vendu au plus grand nombre d’exemplaires ?",
+    "why": "Final Fantasy VII has sold over 15.3 million units (September 2025), the most in the series. Source: https://en.wikipedia.org/wiki/Final_Fantasy_VII"
+  },
+  "mintaka-b84e6c35": {
+    "prompt": "Fin 2026, quel est le jeu de la série Final Fantasy le plus vendu ?",
+    "why": "Final Fantasy VII has sold over 15.3 million units (September 2025), the most in the series. Source: https://en.wikipedia.org/wiki/Final_Fantasy_VII"
+  },
+  "mintaka-26e7bca0": {
+    "prompt": "Fin 2026, quel titre principal des Sims compte le plus d’extensions, de packs et de kits ?",
+    "why": "The Sims 4 has 21 expansions, 12 game packs, 20 stuff packs and 64 kits. Source: https://en.wikipedia.org/wiki/List_of_The_Sims_video_games"
+  },
+  "mintaka-2a588b57": {
+    "prompt": "Fin 2026, quel est le jeu de la série Fallout le plus vendu ?",
+    "why": "Fallout 4 passed 35 million copies in July 2026. Source: https://www.vgchartz.com/article/468505/the-elder-scrolls-v-skyrim-sales-top-65-million-units-fallout-4-tops-35-million/"
+  },
+  "mintaka-33f1aaba": {
+    "prompt": "Fin 2026, lequel des jeux de la série The Witcher s’est vendu au plus grand nombre d’exemplaires ?",
+    "why": "The Witcher 3 passed 65 million copies in May 2026. Source: https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  "mintaka-6132a33a": {
+    "prompt": "Fin 2026, quel est le jeu vidéo le plus vendu de tous les temps, d’après le Guinness des records ?",
+    "why": "Guinness lists Minecraft; naming it settles the dispute over adding up every version of Tetris. Source: https://guinnessworldrecords.com/world-records/best-selling-video-game"
+  },
+  "mintaka-9731721d": {
+    "prompt": "Fin 2026, quel jeu vidéo a vendu le plus d’exemplaires de tous les temps, d’après le Guinness des records ?",
+    "why": "Guinness lists Minecraft; naming it settles the dispute over adding up every version of Tetris. Source: https://guinnessworldrecords.com/world-records/best-selling-video-game"
+  },
+  "mintaka-698ef14a": {
+    "prompt": "Fin 2026, quel jeu de la série Tomb Raider a vendu le plus d’exemplaires ?",
+    "why": "The 2013 game is the best-selling Tomb Raider, with 14.5 million copies by October 2021 and no larger figure since. Source: https://en.wikipedia.org/wiki/Tomb_Raider_(2013_video_game)"
+  },
+  "mintaka-6df96bfa": {
+    "prompt": "Fin 2026, quel est le jeu MMORPG le plus vendu de tous les temps ?",
+    "why": "Guinness lists World of Warcraft as the best-selling MMO, with 40.6 million units including expansions. Source: https://www.guinnessworldrecords.com/world-records/106828-best-selling-mmo-videogame"
+  },
+  "mintaka-d028b2cb": {
+    "prompt": "Fin 2026, quel est le MMORPG le plus vendu de tous les temps ?",
+    "why": "Guinness lists World of Warcraft as the best-selling MMO, with 40.6 million units including expansions. Source: https://www.guinnessworldrecords.com/world-records/106828-best-selling-mmo-videogame"
+  },
+  "mintaka-712a79ea": {
+    "prompt": "Fin 2026, quel est le jeu Zelda le plus vendu ?",
+    "why": "Breath of the Wild is at 35.98 million, ahead of Tears of the Kingdom at 22.9 million. Source: https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  "mintaka-764dda14": {
+    "prompt": "Fin 2026, quel jeu de la série Silent Hill a vendu le plus d’exemplaires ?",
+    "why": "The Silent Hill 2 remake alone is at 6 million, against 2 million for Silent Hill f. Source: https://www.animenewsnetwork.com/news/2026-05-14/silent-hill-f-game-sells-2-million-copies-silent-hill-2-remake-sells-6-million-units-worldwide/.237350"
+  },
+  "mintaka-78fa2aee": {
+    "prompt": "Fin 2026, quel jeu de la série God of War a vendu le plus d’exemplaires ?",
+    "why": "The 2018 God of War is at 23 million, against 15 million for Ragnarök at its last count. Source: https://www.guinnessworldrecords.com/world-records/110346-best-selling-god-of-war-videogame"
+  },
+  "mintaka-831757fd": {
+    "prompt": "Fin 2026, quel épisode principal des Sims a réuni le plus de joueurs ?",
+    "why": "EA counts players, not copies: over 85 million for The Sims 4, now free, so the measure is changed to players. Source: https://en.wikipedia.org/wiki/The_Sims_4"
+  },
+  "mintaka-dba70dc8": {
+    "prompt": "Fin 2026, quel épisode principal de la série Les Sims compte le plus de joueurs ?",
+    "why": "EA counts players, not copies: over 85 million for The Sims 4, now free, so the measure is changed to players. Source: https://en.wikipedia.org/wiki/The_Sims_4"
+  },
+  "mintaka-88c5e45a": {
+    "prompt": "Fin 2026, quel jeu de la série Animal Crossing a vendu le plus d’exemplaires ?",
+    "why": "New Horizons is at 50.63 million copies, far ahead of the other games of the series. Source: https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games"
+  },
+  "mintaka-b0ae271e": {
+    "prompt": "Fin 2026, quel jeu Animal Crossing a vendu le plus d’exemplaires ?",
+    "why": "New Horizons is at 50.63 million copies, far ahead of the other games of the series. Source: https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games"
+  },
+  "mintaka-c137979e": {
+    "prompt": "Fin 2026, quel jeu Animal Crossing s’est vendu à plus de 30 millions d’exemplaires ?",
+    "why": "New Horizons is at 50.63 million copies, far ahead of the other games of the series. Source: https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games"
+  },
+  "mintaka-8ce45bc7": {
+    "prompt": "Fin 2026, quel est le jeu de la série Mario Kart qui a vendu le plus d’exemplaires ?",
+    "why": "Mario Kart 8 and its Deluxe version total 80.46 million. Source: https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  "mintaka-9f7b6380": {
+    "drop": true,
+    "why": "Square Enix publishes no revenue per game; only fan-made estimates rank Final Fantasy XIV first."
+  },
+  "mintaka-ac272df8": {
+    "prompt": "Fin 2026, quel est le jeu de la série The Witcher qui a reçu le plus de récompenses ?",
+    "why": "The Witcher 3 won a record number of game of the year awards; \"trophées\" also read as console trophies. Source: https://www.gamerevolution.com/news/12340-the-witcher-3-has-won-more-game-of-the-year-awards-than-any-other-game/?amp"
+  },
+  "mintaka-ae03e153": {
+    "drop": true,
+    "why": "Too close to call: the 2013 Tomb Raider, published by Square Enix, had 14.5 million in 2021 against 15.3 million for Final Fantasy VII in 2025."
+  },
+  "mintaka-af73cdfa": {
+    "prompt": "Fin 2026, quel est le jeu de la série The Elder Scrolls le plus vendu ?",
+    "why": "Skyrim passed 65 million copies in July 2026. Source: https://www.vgchartz.com/article/468505/the-elder-scrolls-v-skyrim-sales-top-65-million-units-fallout-4-tops-35-million/"
+  },
+  "mintaka-b1478db7": {
+    "prompt": "Fin 2026, quel épisode principal de Final Fantasy compte le plus de personnages jouables permanents ?",
+    "why": "Final Fantasy VI has fourteen permanent playable characters, the most of the main series. Source: https://wikiwand.com/en/articles/Final_Fantasy_VI"
+  },
+  "mintaka-cba3b367": {
+    "prompt": "Quel jeu sorti en 2011 propose un monde plusieurs fois plus grand que la surface de la Terre ?",
+    "answer": "Minecraft",
+    "why": "\"Largest map ever made\" is false since No Man's Sky; the playable 4.1 billion km² is about eight times the Earth's surface, a fact that needs no date. Source: https://www.guinnessworldrecords.com/world-records/87977-largest-playable-area-in-a-videogame"
+  },
+  "otdb-70018acf2cca": {
+    "prompt": "At the end of 2026, which company owns the rights to the \"Rayman\" series?",
+    "why": "Ubisoft released Rayman Legends Retold in 2026 as its own series. Source: https://www.gamespress.com/en-GB/RAYMAN-LEGENDS-RETOLD-IS-AVAILABLE-NOW"
+  },
+  "otdb-7ebef9a26d57": {
+    "prompt": "At the end of 2026, Ellen McLain, the voice of GLaDOS in the Portal game series, is married to the voice actor for which Team Fortress 2 character?",
+    "why": "She has been married since 1986 to John Patrick Lowrie, who voices the Sniper. Source: https://en.wikipedia.org/wiki/John_Patrick_Lowrie"
+  },
+  "videogames-fr-thrustmaster": {
+    "prompt": "Fin 2026, quelle marque de volants et de joysticks appartient au groupe breton Guillemot ?",
+    "why": "Thrustmaster is still a brand of Guillemot Corporation. Source: https://www.guillemot.com/"
+  },
+  "oqdb-525-2": {
+    "prompt": "Fin 2026, quelle Playmate a fait le plus de couvertures « Playboy » ?",
+    "why": "Anderson holds the record with 14 US covers. Source: https://en.wikipedia.org/wiki/Pamela_Anderson"
+  },
+  "oqdb-303-1": {
+    "prompt": "Qui a créé le noyau Linux et le dirige encore fin 2026 ?",
+    "decoys": ["Larry Ellison", "Bill Gates", "Steve Jobs"],
+    "why": "Torvalds released Linux 7.4 on 20 December 2026; the decoy \"Steeve Jobs\" was misspelt. Source: https://www.phoronix.com/news/Linux-7.4-Released"
+  },
+  "mintaka-a26229e0": {
+    "prompt": "Fin 2026, qui est le PDG de Roblox, dont il est aussi le fondateur ?",
+    "why": "Baszucki is still listed as founder and CEO, and was named so in the press in December 2026. Source: https://corp.roblox.com/people"
+  },
+  "mintaka-0443cd39": {
+    "prompt": "Fin 2026, quel est le plus haut gratte-ciel du monde ?",
+    "why": "Burj Khalifa stands at 828 m; Jeddah Tower is still under construction, near 454 m at the last report, with completion expected in 2028. Source: https://www.dezeen.com/2026/04/23/jeddah-tower-100th-floor-construction-photos-saudi-arabia/amp/"
+  },
+  "mintaka-2924cdfc": {
+    "prompt": "Fin 2026, dans quelle ville se trouve le bâtiment le plus haut du monde ?",
+    "why": "Burj Khalifa stands at 828 m; Jeddah Tower is still under construction, near 454 m at the last report, with completion expected in 2028. Source: https://www.dezeen.com/2026/04/23/jeddah-tower-100th-floor-construction-photos-saudi-arabia/amp/"
+  },
+  "mintaka-3d1c08be": {
+    "drop": true,
+    "why": "Once dated it asks word for word what mintaka-986fd3c3 asks."
+  },
+  "mintaka-523fceec": {
+    "prompt": "En 2025, quelle est la ville la plus peuplée du Texas ?",
+    "why": "Census Bureau, 1 July 2025: Houston 2,397,315, San Antonio 1,548,422. Source: https://www.census.gov/newsroom/press-releases/2026/vintage-2025-city-town-pop-estimates.html"
+  },
+  "mintaka-53783c93": {
+    "prompt": "En 2026, d’après l’ONU, quelle est la ville la plus peuplée d’Amérique du Sud ?",
+    "why": "UN World Urbanization Prospects, 2026: São Paulo 19.0 million, Buenos Aires 14.0 million. Source: https://www.worldometers.info/population/largest-cities-in-the-world/"
+  },
+  "mintaka-6c9f07cf": {
+    "prompt": "En 2025, quelle est la ville la plus peuplée du Wyoming ?",
+    "why": "Census Bureau, 1 July 2025: Cheyenne 66,507, Casper 58,771. Source: https://www.citypopulation.de/php/usa-wyoming.php?cityid=5650415"
+  },
+  "mintaka-cec44e30": {
+    "prompt": "En 2026, d’après l’ONU, quelle est la ville la plus peuplée d’Europe ?",
+    "why": "UN World Urbanization Prospects, 2026: Istanbul 15.1 million, Moscow 14.6 million. Source: https://www.worldometers.info/population/largest-cities-in-the-world/"
+  },
+  "otdb-ed58988a8bae": {
+    "prompt": "At the end of 2026, what is the busiest cargo port in Europe?",
+    "why": "January to September 2026: Rotterdam 323.2 million tonnes, Antwerp-Bruges 200.9 million; the prompt names cargo, since passengers rank otherwise. Source: https://www.ajot.com/news/throughput-in-the-port-of-rotterdam-rose-by-0.9-in-the-first-nine-months-of-the-year"
+  },
+  "mintaka-1be1cc36": {
+    "prompt": "Fin 2026, qui est le meilleur passeur de tous les temps en NBA ?",
+    "why": "Stockton 15,806, Chris Paul 12,552 as of 24 December 2026. Source: https://en.wikipedia.org/wiki/List_of_NBA_career_assists_leaders"
+  },
+  "mintaka-6d29ee01": {
+    "prompt": "Fin 2026, quel entraîneur a remporté le plus de titres de champion NBA ?",
+    "why": "Jackson has 11 titles, Auerbach 9, no active coach more than 4. Source: https://www.nba.com/news/coaches-with-most-nba-championships"
+  },
+  "mintaka-9e6abe76": {
+    "prompt": "Fin 2026, quel pilote a remporté le plus de Grands Prix de Formule 1 ?",
+    "why": "After the 2026 season: Hamilton 106 wins, Schumacher 91, Verstappen 76; \"en tête du podium le plus de fois\" was garbled. Source: https://en.wikipedia.org/wiki/List_of_Formula_One_driver_records"
+  },
+  "mintaka-dfc8be9d": {
+    "prompt": "Fin 2026, quel joueur a reçu le plus de cartons rouges dans le championnat d'Espagne, la Liga ?",
+    "why": "Ramos has 20 red cards, the next players 18. Source: https://www.90min.com/es/posts/los-10-jugadores-que-mas-tarjetas-rojas-recibieron-en-la-historia-de-la-liga"
+  },
+  "mintaka-f63db8e9": {
+    "prompt": "Au 26 décembre 2026, qui a marqué le plus de points en un match de NBA ?",
+    "why": "Chamberlain scored 100; Bam Adebayo came second with 83 in March 2026; the season is under way. Source: https://en.wikipedia.org/wiki/List_of_NBA_single-game_scoring_leaders"
+  },
+  "mintaka-f86f98f3": {
+    "prompt": "Fin 2026, qui a réussi le plus de lancers francs dans l’histoire de la NBA ?",
+    "why": "As of 24 December 2026: Malone 9,787, LeBron James 8,940. Source: https://en.wikipedia.org/wiki/List_of_NBA_career_free_throw_scoring_leaders"
+  },
+  "mintaka-27625430": {
+    "prompt": "Fin 2026, qui a pris le plus de rebonds dans l’histoire de la NBA ?",
+    "why": "Chamberlain 23,924, Russell 21,620; no active player is near. Source: https://www.espn.com/nba/history/leaders/_/stat/rebounds"
+  },
+  "otdb-b56372c6ec30": {
+    "prompt": "At the end of 2026, what is Kenenisa Bekele's personal best in the marathon?",
+    "why": "His best is still Berlin 2019; he still races and dropped out in Valencia on 6 December 2026. The name was misspelt. Source: https://www.letsrun.com/news/2026/12/2026-valencia-marathon-how-will-kenenisa-bekele-yaseen-abdalla-ethan-shuley-fare/"
+  },
+  "otdb-c9f7d7cd4c40": {
+    "prompt": "At the end of 2026, what is Tiger Woods' lowest score for a round on the PGA Tour?",
+    "why": "He shot 61 four times on the Tour; his 59 came in a private round, so the Tour is named. Source: https://golfmonthly.com/tour/what-is-tiger-woods-lowest-score"
+  },
+  "mintaka-18e238c7": {
+    "prompt": "Au 26 décembre 2026, quel est le deuxième jeu vidéo le plus vendu, sans additionner les versions de Tetris ?",
+    "why": "Minecraft 425 million, GTA V 235 million, Red Dead Redemption 2 89 million; all Tetris versions together would come first. Source: https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  "mintaka-30df4ce0": {
+    "prompt": "Fin 2026, quel jeu de la série Red Dead s’est le plus vendu ?",
+    "decoys": [
+      "Red Dead Redemption",
+      "Red Dead Revolver",
+      "Red Dead Redemption: Undead Nightmare"
+    ],
+    "why": "89 million of the 118 million copies of the series; the prompt was garbled and no decoy was a Red Dead game. Source: https://www.vgchartz.com/article/469605/gta-series-sales-near-480m-rdr-series-tops-118m-gta5-nears-235m/"
+  },
+  "mintaka-d2cda8b2": {
+    "prompt": "Au 26 décembre 2026, quel jeu vidéo a la meilleure note de tous les temps sur le site Metacritic ?",
+    "why": "Ocarina of Time 99, then GTA VI, released in November 2026, at 98. Source: https://www.metacritic.com/browse/game/"
+  },
+  "vikidia-animaux-25": {
+    "prompt": "Fin 2026, quel animal détient le record de l'individu le plus vieux dont l'âge est connu avec précision ?",
+    "why": "Ming the clam lived 507 years. Source: https://www.guinnessworldrecords.com/world-records/113005-longest-lived-non-colonial-animal"
+  },
+  "oqdb-227-2": {
+    "prompt": "Fin 2026, de quelle société astronautique Elon Musk est-il le fondateur et le PDG ?",
+    "note": "La Space Exploration Technologies Corporation fut fondée le 6 mai 2002.",
+    "why": "Musk still leads SpaceX in late December 2026. Source: https://247wallst.com/investing/2026/12/23/elon-musk-said-spacex-would-be-worth-more-than-the-rest-of-earth-did-he-just-take-a-giant-leap-toward-achieving-it/"
+  },
+  "otdb-e42460bd0fef": {
+    "prompt": "As of 26 December 2026, what is the only Millennium Prize Problem that the Clay Institute has officially declared solved?",
+    "why": "Proofs of Navier-Stokes, the Riemann hypothesis and others were claimed in late 2026, but the Clay Institute has declared none solved, so the prompt names it. Source: https://en.wikipedia.org/wiki/Millennium_Prize_Problems"
+  },
+  "vikidia-rocket-league-2": {
+    "prompt": "Fin 2026, quel est le plus haut rang de Rocket League ?",
+    "accepted": ["Supersonic Legend", "Légende supersonique"],
+    "why": "Supersonic Legend is still the top rank in Season 24; the full name was not accepted. Source: https://www.strafe.com/news/read/rocket-league-ranks-explained/"
+  },
+  "otdb-7f3a21a5caac": {
+    "prompt": "At the end of 2026, in the ARPG \"Path of Exile\", what is the highest number of sockets an item can have?",
+    "why": "Six is still the ceiling; the 2026 patches changed socket colours, not the count. Source: https://www.poewiki.net/wiki/Item_socket"
+  },
+  "otdb-83468df8e7a4": {
+    "prompt": "At the end of 2026, which \"Magic: The Gathering\" instant has the highest converted mana cost?",
+    "why": "The card database gives Blinkmoth Infusion 14, the next instant 13. Source: https://scryfall.com/search?q=t%3Ainstant+mv%3E%3D9&order=cmc&dir=desc"
+  },
+  "otdb-6862fc52a7c3": {
+    "prompt": "At the end of 2026, which manager has won the most trophies in charge of Manchester United?",
+    "why": "Ferguson won 38 trophies, Busby 13. Source: https://en.wikipedia.org/wiki/List_of_Manchester_United_F.C._managers"
+  },
+  "otdb-fa1950b984e7": {
+    "prompt": "At the end of 2026, what is the best-selling album of all time worldwide?",
+    "why": "Guinness still lists Thriller, at an estimated 67 million or more. Source: https://www.guinnessworldrecords.com/world-records/70133-best-selling-album"
+  },
+  "oqdb-259-4": {
+    "prompt": "Qui a présenté « Fort Boyard » de 2003 à 2025 ?",
+    "why": "Minne left for M6 and Cyril Féraud has hosted since July 2026, so the closed period is named. Source: https://www.ozap.com/actu/cyril-feraud-succede-a-olivier-minne-a-lanimation-de-fort-boyard-sur-france-2-mais-arrete-duels-en-famille-sur-france-3/654784"
+  },
+  "otdb-d301f1b9a0e9": {
+    "drop": true,
+    "why": "The Motorcycle is no longer the fastest: an October 2026 list gives the Pillar Security Car 180 km/h, the Coupe RB and Mirado 150, and the Motorcycle 141, level with the Buggy, a decoy."
+  },
+  "mintaka-72c5d3c0": {
+    "prompt": "En 2026, d’après l’ONU, quelle est la deuxième ville la plus peuplée d’Australie ?",
+    "why": "Another Australian measure puts Melbourne first, so the source and the year are named. Source: https://www.worldometers.info/population/largest-cities-in-the-world/"
+  },
+  "mintaka-9995c309": {
+    "prompt": "En 2025, quelle est la deuxième ville la plus peuplée de Californie ?",
+    "why": "A city ranking moves with each estimate. Source: https://www.citypopulation.de/en/usa/cities/california"
+  },
+  "otdb-d5c86fb8ce65": {
+    "prompt": "At the end of 2026, who is Manchester United's top Premier League goal scorer?",
+    "why": "The club record can fall. Source: https://www.statmuse.com/fc/ask/man-utd-top-goalscorers"
+  },
+  "oqdb-382-3": {
+    "note": null,
+    "why": "Michael Jordan sold the franchise in 2023."
+  },
+  "oqdb-369-2": {
+    "note": null,
+    "why": "Tony Parker left the Spurs in 2018 and has retired."
+  },
+  "oqdb-75-3": {
+    "note": null,
+    "why": "Alain Delon died in 2024."
+  },
+  "oqdb-73-1": {
+    "note": null,
+    "why": "The note stops at 2019 and leaves out the 2020 title."
+  },
+  "oqdb-289-4": {
+    "note": null,
+    "why": "The note announces a switch to Edge that is long done."
+  },
+  "oqdb-417-4": {
+    "note": null,
+    "why": "A sales ranking of rappers still active, true at an unknown date."
+  },
+  "oqdb-318-2": {
+    "note": null,
+    "why": "A sales count of an unknown date."
+  },
+  "oqdb-498-1": {
+    "note": null,
+    "why": "The slogan is no longer known to be the current one."
+  },
+  "otdb-029e73df3c41": {
+    "drop": true,
+    "why": "The prompt is garbled: every album 'features' the band, and no source supports the claim it meant about the cover."
+  },
+  "oqdb-73-3": {
+    "note": null,
+    "why": "The note says Schumacher holds most Formula 1 records 'to this day', which Hamilton and Verstappen have ended."
   }
 }

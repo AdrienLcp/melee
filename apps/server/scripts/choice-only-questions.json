@@ -134,7 +134,7 @@
   {
     "id": "mintaka-aed9d850",
     "language": "fr",
-    "prompt": "Quelle est la ville la plus peuplée d’Afrique ?",
+    "prompt": "En 2026, d’après l’ONU, quelle est l’agglomération la plus peuplée d’Afrique ?",
     "why": "Lagos, Cairo and Kinshasa each lead depending on city or metro limits, so a typed answer has no single right reading."
   },
   {
@@ -1964,7 +1964,7 @@
   {
     "id": "otdb-3d4971518668",
     "language": "en",
-    "prompt": "What are the tallest twin buildings in the world, with a height of 1,483 ft (451.9 m)?",
+    "prompt": "At the end of 2026, what are the tallest twin buildings in the world, with a height of 1,483 ft (451.9 m)?",
     "why": "the answer appends a country the prompt never asks for, so the building's name alone is scored wrong"
   },
   {
@@ -4406,7 +4406,7 @@
   {
     "id": "otdb-eabc93e4b832",
     "language": "en",
-    "prompt": "Which of the following actors has only been in a Quentin Tarantino directed film once?",
+    "prompt": "At the end of 2026, which of the following actors has only been in one film directed by Quentin Tarantino?",
     "why": "constraint holds over the offered actors only"
   },
   {
@@ -4454,7 +4454,7 @@
   {
     "id": "otdb-ef358cfc34cc",
     "language": "en",
-    "prompt": "What is the most-visited website out of these options?",
+    "prompt": "At the end of 2026, what is the most-visited website out of these options?",
     "why": "'out of these options' is the whole constraint"
   },
   {
@@ -4790,7 +4790,7 @@
   {
     "id": "vikidia-animaux-25",
     "language": "fr",
-    "prompt": "Quel est l'animal le plus vieux connu sur Terre?",
+    "prompt": "Fin 2026, quel animal détient le record de l'individu le plus vieux dont l'âge est connu avec précision ?",
     "why": "the answer is a category the sentence never narrows"
   },
   {
@@ -5782,5 +5782,23 @@
     "language": "fr",
     "prompt": "Lequel de ces jeux est immédiatement télécharger lors de la mise à niveau vers Windows 10",
     "why": "'Lequel de ces jeux' only has an answer among the candidates."
+  },
+  {
+    "id": "mintaka-78fa2aee",
+    "language": "fr",
+    "prompt": "Fin 2026, quel jeu de la série God of War a vendu le plus d’exemplaires ?",
+    "why": "The game bears the name of its series, so the prompt spells the answer to a room that types."
+  },
+  {
+    "id": "mintaka-5da2d5ad",
+    "language": "fr",
+    "prompt": "Fin 2026, quel jeu Tomb Raider est le plus vendu ?",
+    "why": "The game bears the name of its series, so the prompt spells the answer to a room that types."
+  },
+  {
+    "id": "mintaka-698ef14a",
+    "language": "fr",
+    "prompt": "Fin 2026, quel jeu de la série Tomb Raider a vendu le plus d’exemplaires ?",
+    "why": "The game bears the name of its series, so the prompt spells the answer to a room that types."
   }
 ]

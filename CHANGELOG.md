@@ -243,6 +243,11 @@ one part.
 
 ### Improvements
 
+- `[Server]` **A quiz question about a record says when it was true.** _Fin
+  2026, quel film…_: some 380 questions on sales, titles, rankings and
+  offices, in the three languages, were checked against a source and dated, so
+  the next record no longer makes them wrong. Answers that had already moved
+  were corrected, and the box office is asked again.
 - `[Game]` **Nuancier's results lay every guess against the colour.** On a
   player's screen one sheet replaces the two lists: the colour to find runs
   down its edge, and each player's own touches it, wide enough to compare.

@@ -89,6 +89,11 @@ const BANK_PATH = join(
  *   reads as a year or a day to a table that never met the sunspot cycle. A
  *   question the room cannot read is a defect like a wrong answer, and it is
  *   rewritten rather than captioned: there is no field shown before answering.
+ * - a `prompt` whose answer can move — a record, a ranking, sales, a post, an
+ *   owner. It is dated, _Fin 2026, quel film…_, so it stays true whatever
+ *   happens next, and by the exact day when the answer could still change
+ *   before the year ends. A source that dates its own figures lends its year:
+ *   _En 2025, d'après l'ONU…_. The `why` names the page it was checked on.
  *
  * It is not a place to make a good question better. Every row carries the `why` it
  * was repaired for, so a later reader can disagree with the judgement rather

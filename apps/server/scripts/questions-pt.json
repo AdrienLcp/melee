@@ -343,7 +343,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Quem é o realizador mais velho a ganhar o Óscar de melhor realização?",
+    "prompt": "No final de 2026, quem é o realizador mais velho a ganhar o Óscar de melhor realização?",
     "answer": "Clint Eastwood",
     "decoys": [
       "Martin Scorsese",
@@ -623,7 +623,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Quem venceu mais títulos de singulares no Open da Austrália?",
+    "prompt": "No final de 2026, quem venceu mais títulos de singulares no Open da Austrália?",
     "answer": "Margaret Court",
     "decoys": [
       "Serena Williams",
@@ -718,7 +718,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/generic",
-    "prompt": "Que ator detém o recorde masculino de nomeações para os Óscares de interpretação?",
+    "prompt": "No final de 2026, que ator detém o recorde masculino de nomeações para os Óscares de interpretação?",
     "answer": "Jack Nicholson",
     "decoys": [
       "Laurence Olivier",
@@ -815,7 +815,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Quem é a pessoa mais jovem a vencer um torneio do Grand Slam em singulares na era Open?",
+    "prompt": "No final de 2026, quem é a pessoa mais jovem a vencer um torneio do Grand Slam em singulares na era Open?",
     "answer": "Martina Hingis",
     "decoys": [
       "Monica Seles",
@@ -1116,7 +1116,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/generic",
-    "prompt": "Quem é o melhor assistente de todos os tempos na NBA?",
+    "prompt": "No final de 2026, quem é o melhor assistente de todos os tempos na NBA?",
     "answer": "John Stockton",
     "decoys": [
       "Magic Johnson",
@@ -1416,7 +1416,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Quem é a pessoa mais jovem a ter ganho o Óscar de melhor realização?",
+    "prompt": "No final de 2026, quem é a pessoa mais jovem a ter ganho o Óscar de melhor realização?",
     "answer": "Damien Chazelle",
     "decoys": [
       "Orson Welles",
@@ -1681,7 +1681,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Que jogador da NBA marcou mais pontos num único jogo?",
+    "prompt": "Em 26 de dezembro de 2026, que jogador da NBA marcou mais pontos num único jogo?",
     "answer": "Wilt Chamberlain",
     "decoys": [
       "Kobe Bryant",
@@ -1838,7 +1838,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "geography/generic",
-    "prompt": "Em que cidade fica o edifício mais alto do mundo?",
+    "prompt": "No final de 2026, em que cidade fica o edifício mais alto do mundo?",
     "answer": "Dubai",
     "decoys": [
       "Edimburgo",
@@ -2086,7 +2086,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Que futebolista detém o recorde de golos marcados na Liga dos Campeões?",
+    "prompt": "No final de 2026, que futebolista detém o recorde de golos marcados na Liga dos Campeões?",
     "answer": "Cristiano Ronaldo",
     "decoys": [
       "Lionel Messi",
@@ -2221,7 +2221,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "videogames/superlative",
-    "prompt": "Qual é o jogo mais vendido da série The Witcher?",
+    "prompt": "No final de 2026, qual é o jogo mais vendido da série The Witcher?",
     "answer": "The Witcher 3: Wild Hunt",
     "decoys": [
       "Assassin's Creed Odyssey",
@@ -2259,7 +2259,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Que filme com o Super-Homem rendeu mais dinheiro nas bilheteiras?",
+    "prompt": "No final de 2026, que filme com o Super-Homem rendeu mais dinheiro nas bilheteiras, sem contar a inflação?",
     "answer": "Batman v Super-Homem: O Despertar da Justiça",
     "decoys": [
       "Chama-me Pelo Teu Nome",
@@ -2373,7 +2373,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Que filme de Quentin Tarantino rendeu mais dinheiro nas bilheteiras?",
+    "prompt": "No final de 2026, que filme de Quentin Tarantino rendeu mais dinheiro nas bilheteiras?",
     "answer": "Django Libertado",
     "decoys": [
       "Homem de Ferro 3",
@@ -2433,7 +2433,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "geography/superlative",
-    "prompt": "Qual é a cidade mais populosa da Oceânia?",
+    "prompt": "Em 2026, segundo a ONU, qual é a cidade mais populosa da Oceânia?",
     "answer": "Sydney",
     "decoys": [
       "Kansas City",
@@ -2543,7 +2543,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "geography/ordinal",
-    "prompt": "Qual é o terceiro país mais populoso do mundo?",
+    "prompt": "Em 2026, qual é o terceiro país mais populoso do mundo?",
     "answer": "Estados Unidos",
     "decoys": [
       "Espanha",
@@ -2563,7 +2563,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "geography/ordinal",
-    "prompt": "Qual é o segundo país mais populoso de África?",
+    "prompt": "Em 2026, qual é o segundo país mais populoso de África?",
     "answer": "Etiópia",
     "decoys": [
       "Tailândia",
@@ -2633,7 +2633,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Que golfista é o mais jovem vencedor do Masters?",
+    "prompt": "No final de 2026, que golfista é o mais jovem vencedor do Masters?",
     "answer": "Tiger Woods",
     "decoys": [
       "Jack Nicklaus",
@@ -2807,12 +2807,12 @@
     "isWellKnown": true,
     "choiceOnly": true,
     "theme": "geography/ordinal",
-    "prompt": "Qual destas capitais africanas é a mais populosa?",
+    "prompt": "Em 2026, segundo a ONU, qual destas capitais africanas é a mais populosa?",
     "answer": "Kinshasa",
     "decoys": [
-      "Luanda",
       "Nairobi",
-      "Adis Abeba"
+      "Adis Abeba",
+      "Dacar"
     ],
     "accepted": [],
     "note": null
@@ -2952,7 +2952,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Qual é o filme da Marvel que mais dinheiro rendeu nas bilheteiras?",
+    "prompt": "Em 26 de dezembro de 2026, qual é o filme da Marvel que mais dinheiro rendeu nas bilheteiras?",
     "answer": "Vingadores: Endgame",
     "decoys": [
       "Vingadores: Guerra do Infinito",
@@ -3089,7 +3089,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "geography/superlative",
-    "prompt": "Qual é a cidade mais populosa da América do Norte?",
+    "prompt": "Em 2026, segundo a ONU, qual é a cidade mais populosa da América do Norte?",
     "answer": "Cidade do México",
     "decoys": [
       "Rio de Janeiro",
@@ -3109,7 +3109,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "geography/generic",
-    "prompt": "Qual é a maior cidade do Texas?",
+    "prompt": "Em 2025, qual é a cidade mais populosa do Texas?",
     "answer": "Houston",
     "decoys": [
       "Portland",
@@ -3208,7 +3208,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "geography/superlative",
-    "prompt": "Qual é a maior cidade da América do Sul?",
+    "prompt": "Em 2026, segundo a ONU, qual é a cidade mais populosa da América do Sul?",
     "answer": "São Paulo",
     "decoys": [
       "Las Vegas",
@@ -3567,7 +3567,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Que filme de «O Senhor dos Anéis» rendeu mais dinheiro?",
+    "prompt": "No final de 2026, que filme de «O Senhor dos Anéis» rendeu mais dinheiro?",
     "answer": "O Senhor dos Anéis: O Regresso do Rei",
     "decoys": [
       "X-Men 2",
@@ -3643,7 +3643,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/generic",
-    "prompt": "Que país ganhou mais Palmas de Ouro em Cannes?",
+    "prompt": "No final de 2026, que país ganhou mais Palmas de Ouro em Cannes?",
     "answer": "Estados Unidos",
     "decoys": [
       "França",
@@ -3721,7 +3721,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Qual é o realizador mais idoso a ter ganho o Óscar de melhor realização?",
+    "prompt": "No final de 2026, qual é o realizador mais idoso a ter ganho o Óscar de melhor realização?",
     "answer": "Clint Eastwood",
     "decoys": [
       "Martin Scorsese",
@@ -3908,7 +3908,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Que jogador da NBA ganhou mais vezes o prémio de MVP?",
+    "prompt": "No final de 2026, que jogador da NBA ganhou mais vezes o prémio de MVP?",
     "answer": "Kareem Abdul-Jabbar",
     "decoys": [
       "Michael Jordan",
@@ -4170,7 +4170,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Que futebolista marcou mais golos oficiais ao longo da carreira?",
+    "prompt": "No final de 2026, que futebolista marcou mais golos oficiais ao longo da carreira?",
     "answer": "Cristiano Ronaldo",
     "decoys": [
       "Kylian Mbappé",
@@ -4380,7 +4380,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "geography/ordinal",
-    "prompt": "Qual é a segunda maior cidade da Austrália?",
+    "prompt": "Em 2026, segundo a ONU, qual é a segunda cidade mais populosa da Austrália?",
     "answer": "Melbourne",
     "decoys": [
       "Damasco",
@@ -4800,7 +4800,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Qual é o filme mais longo a ter ganho o Óscar de melhor filme?",
+    "prompt": "No final de 2026, qual é o filme mais longo a ter ganho o Óscar de melhor filme?",
     "answer": "E Tudo o Vento Levou",
     "decoys": [
       "007: Sem Tempo para Morrer",
@@ -4949,7 +4949,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Que filme de Harry Potter tem a nota mais alta no IMDb?",
+    "prompt": "Em 2025, que filme de Harry Potter tinha a nota mais alta no IMDb?",
     "answer": "Harry Potter e os Talismãs da Morte – Parte 2",
     "decoys": [
       "O Paciente Inglês",
@@ -5133,7 +5133,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Quem é o ator mais velho a ter ganho o Óscar de melhor ator?",
+    "prompt": "No final de 2026, quem é o ator mais velho a ter ganho o Óscar de melhor ator?",
     "answer": "Anthony Hopkins",
     "decoys": [
       "Henry Fonda",
@@ -5538,7 +5538,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Que filme dos Vingadores rendeu mais dinheiro?",
+    "prompt": "Em 26 de dezembro de 2026, que filme dos Vingadores rendeu mais dinheiro?",
     "answer": "Vingadores: Endgame",
     "decoys": [
       "Memento",
@@ -5791,7 +5791,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "geography/generic",
-    "prompt": "Qual é a cidade mais populosa da Escócia?",
+    "prompt": "Em 2025, qual é a cidade mais populosa da Escócia?",
     "answer": "Glasgow",
     "decoys": [
       "Katmandu",
@@ -5980,7 +5980,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Quem é a tenista mais jovem a passar a qualificação de Wimbledon na era Open?",
+    "prompt": "No final de 2026, quem é a tenista mais jovem a passar a qualificação de Wimbledon na era Open?",
     "answer": "Coco Gauff",
     "decoys": [
       "Emma Raducanu",
@@ -5994,13 +5994,34 @@
     "note": null
   },
   {
+    "id": "pt-mintaka-9c9b40ee",
+    "from": "mintaka-9c9b40ee",
+    "category": "cinema",
+    "isWellKnown": true,
+    "choiceOnly": false,
+    "theme": "movies/superlative",
+    "prompt": "Em 26 de dezembro de 2026, que filme rendeu mais dinheiro nas bilheteiras de todo o mundo, sem contar a inflação?",
+    "answer": "Vingadores: Endgame",
+    "decoys": [
+      "Avatar",
+      "Titanic",
+      "Star Wars: O Despertar da Força"
+    ],
+    "accepted": [
+      "Endgame",
+      "Avengers: Endgame",
+      "Vingadores 4"
+    ],
+    "note": null
+  },
+  {
     "id": "pt-mintaka-9dae698c",
     "from": "mintaka-9dae698c",
     "category": "cinema",
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Quem é a pessoa mais velha a ter ganho o Óscar de melhor realização?",
+    "prompt": "No final de 2026, quem é a pessoa mais velha a ter ganho o Óscar de melhor realização?",
     "answer": "Clint Eastwood",
     "decoys": [
       "Martin Scorsese",
@@ -6147,7 +6168,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "geography/ordinal",
-    "prompt": "Qual é a quarta maior cidade dos Estados Unidos?",
+    "prompt": "Em 2025, qual é a quarta maior cidade dos Estados Unidos em número de habitantes?",
     "answer": "Houston",
     "decoys": [
       "Phoenix",
@@ -6485,7 +6506,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Que pugilista foi campeão no maior número de categorias de peso?",
+    "prompt": "No final de 2026, que pugilista foi campeão do mundo no maior número de categorias de peso?",
     "answer": "Manny Pacquiao",
     "decoys": [
       "Floyd Mayweather",
@@ -6504,7 +6525,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "videogames/superlative",
-    "prompt": "Qual é o jogo mais vendido da série The Elder Scrolls?",
+    "prompt": "No final de 2026, qual é o jogo mais vendido da série The Elder Scrolls?",
     "answer": "The Elder Scrolls V: Skyrim",
     "decoys": [
       "Tetris",
@@ -6542,7 +6563,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "videogames/superlative",
-    "prompt": "Que jogo Animal Crossing vendeu mais unidades?",
+    "prompt": "No final de 2026, que jogo Animal Crossing vendeu mais unidades?",
     "answer": "Animal Crossing: New Horizons",
     "decoys": [
       "Secret of Mana",
@@ -6562,7 +6583,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/ordinal",
-    "prompt": "Na cronologia da história, contando com os spin-offs mas sem a animação, qual é o quarto filme de Star Wars?",
+    "prompt": "No final de 2026, na cronologia da história, contando com os spin-offs mas sem a animação, qual é o quarto filme de Star Wars?",
     "answer": "Han Solo: Uma História de Star Wars",
     "decoys": [
       "A Série Divergente: Insurreição",
@@ -6718,7 +6739,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Que filme de James Cameron é o maior sucesso de bilheteira mundial?",
+    "prompt": "No final de 2026, que filme de James Cameron é o maior sucesso de bilheteira mundial?",
     "answer": "Avatar",
     "decoys": [
       "Thor: Ragnarok",
@@ -6890,7 +6911,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "videogames/superlative",
-    "prompt": "Qual é o jogo mais vendido da série Final Fantasy?",
+    "prompt": "No final de 2026, qual é o jogo mais vendido da série Final Fantasy?",
     "answer": "Final Fantasy VII",
     "decoys": [
       "Resident Evil 4",
@@ -7192,7 +7213,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/superlative",
-    "prompt": "Que intérprete recebeu mais nomeações para os Óscares?",
+    "prompt": "No final de 2026, que intérprete recebeu mais nomeações para os Óscares?",
     "answer": "Meryl Streep",
     "decoys": [
       "Katharine Hepburn",
@@ -7488,7 +7509,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Quem detém o recorde de golos numa única época regular da NHL?",
+    "prompt": "No final de 2026, quem detém o recorde de golos numa única época regular da NHL?",
     "answer": "Wayne Gretzky",
     "decoys": [
       "Mario Lemieux",
@@ -7722,7 +7743,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "geography/superlative",
-    "prompt": "Qual é a cidade mais populosa da Europa?",
+    "prompt": "Em 2026, segundo a ONU, qual é a cidade mais populosa da Europa?",
     "answer": "Istambul",
     "decoys": [
       "Tóquio",
@@ -7779,7 +7800,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "videogames/superlative",
-    "prompt": "Qual é o MMORPG mais vendido de sempre?",
+    "prompt": "No final de 2026, qual é o MMORPG mais vendido de sempre?",
     "answer": "World of Warcraft",
     "decoys": [
       "Assassin's Creed Odyssey",
@@ -7798,7 +7819,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "videogames/superlative",
-    "prompt": "Qual é o jogo de plataformas da série Mario mais vendido?",
+    "prompt": "No final de 2026, qual é o jogo de plataformas da série Mario mais vendido?",
     "answer": "Super Mario Bros.",
     "decoys": [
       "Overwatch",
@@ -7835,7 +7856,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/intersection",
-    "prompt": "Que atriz entrou em «Marvin's Room» e detém o recorde de nomeações para os Óscares?",
+    "prompt": "No final de 2026, que atriz entrou em «Marvin's Room» e detém o recorde de nomeações para os Óscares de representação?",
     "answer": "Meryl Streep",
     "decoys": [
       "Diane Keaton",
@@ -7907,7 +7928,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/intersection",
-    "prompt": "Que atriz casou com Cooke Maroney e entrou nos filmes X-Men?",
+    "prompt": "Que atriz, casada com Cooke Maroney em 2019, fez de Mystique nos filmes X-Men?",
     "answer": "Jennifer Lawrence",
     "decoys": [
       "Halle Berry",
@@ -8053,7 +8074,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Quem é o mais jovem vencedor de singulares masculinos em Wimbledon?",
+    "prompt": "No final de 2026, quem é o mais jovem vencedor de singulares masculinos em Wimbledon?",
     "answer": "Boris Becker",
     "decoys": [
       "Björn Borg",
@@ -8072,7 +8093,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Que país conquistou mais medalhas olímpicas de sempre?",
+    "prompt": "No final de 2026, que país conquistou mais medalhas olímpicas de sempre?",
     "answer": "Estados Unidos",
     "decoys": [
       "União Soviética",
@@ -8388,7 +8409,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Que jogador viu mais cartões vermelhos na Liga espanhola?",
+    "prompt": "No final de 2026, que jogador viu mais cartões vermelhos na Liga espanhola?",
     "answer": "Sergio Ramos",
     "decoys": [
       "Pepe",
@@ -8873,7 +8894,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Que jogador da NBA ganhou mais títulos de campeão?",
+    "prompt": "No final de 2026, que jogador da NBA ganhou mais títulos de campeão?",
     "answer": "Bill Russell",
     "decoys": [
       "Michael Jordan",
@@ -8985,7 +9006,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Quem é o mais jovem marcador de sempre numa final da Liga dos Campeões?",
+    "prompt": "No final de 2026, quem é o mais jovem marcador de sempre numa final da Liga dos Campeões?",
     "answer": "Patrick Kluivert",
     "decoys": [
       "Clarence Seedorf",
@@ -9230,7 +9251,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "movies/generic",
-    "prompt": "Com quem é casada Mila Kunis?",
+    "prompt": "Com quem casou Mila Kunis em 2015?",
     "answer": "Ashton Kutcher",
     "decoys": [
       "Zac Efron",
@@ -9325,7 +9346,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "sports/superlative",
-    "prompt": "Que país venceu mais vezes o Mundial de futebol masculino?",
+    "prompt": "No final de 2026, que país venceu mais vezes o Mundial de futebol masculino?",
     "answer": "Brasil",
     "decoys": [
       "Alemanha",
@@ -11544,7 +11565,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Elon Musk",
-    "prompt": "De que empresa aeroespacial é Elon Musk cofundador e diretor executivo?",
+    "prompt": "No final de 2026, de que empresa aeroespacial é Elon Musk fundador e diretor executivo?",
     "answer": "SpaceX",
     "decoys": [
       "Flagship",
@@ -12014,7 +12035,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Joueurs de tennis",
-    "prompt": "Quem se tornou, aos 19 anos, o mais jovem vencedor masculino do US Open?",
+    "prompt": "No final de 2026, quem é, com um título aos 19 anos, o mais jovem vencedor masculino do US Open?",
     "answer": "Pete Sampras",
     "decoys": [
       "Roger Federer",
@@ -12469,7 +12490,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "X-Files : la série",
-    "prompt": "Quantas temporadas tem a série «X-Files»?",
+    "prompt": "Quantas temporadas tem a série «X-Files» com Mulder e Scully, contando os regressos de 2016 e 2018?",
     "answer": "Onze",
     "decoys": [
       "Nove",
@@ -12793,7 +12814,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Linux",
-    "prompt": "Quem criou e ainda dirige o núcleo Linux?",
+    "prompt": "Quem criou o núcleo Linux e ainda o dirige no final de 2026?",
     "answer": "Linus Torvalds",
     "decoys": [
       "Larry Ellison",
@@ -15834,7 +15855,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Défi chiffré #01",
-    "prompt": "Quantos episódios tem, ao todo, a série «Ficheiros Secretos»?",
+    "prompt": "Quantos episódios teve a série «Ficheiros Secretos» com Mulder e Scully, contando os regressos de 2016 e 2018?",
     "answer": "218",
     "decoys": [
       "230",
@@ -20088,7 +20109,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "Sports",
-    "prompt": "Que jogador tem mais jogos pela seleção brasileira de futebol?",
+    "prompt": "No final de 2026, que jogador tem mais jogos pela seleção brasileira masculina de futebol?",
     "answer": "Cafu",
     "decoys": [
       "Ronaldo",
@@ -20368,7 +20389,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "Geography",
-    "prompt": "Em que país fica a mais antiga base de lançamentos espaciais ainda em funcionamento?",
+    "prompt": "No final de 2026, em que país fica a mais antiga base de lançamentos espaciais ainda em funcionamento?",
     "answer": "Cazaquistão",
     "decoys": [
       "Rússia",
@@ -21303,7 +21324,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Sports",
-    "prompt": "Que jogador marcou mais golos na história da Premier League inglesa?",
+    "prompt": "No final de 2026, que jogador marcou mais golos na história da Premier League inglesa?",
     "answer": "Alan Shearer",
     "decoys": [
       "Wayne Rooney",
@@ -21573,7 +21594,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "General Knowledge",
-    "prompt": "Tirando o Japão, que país tem mais pessoas de ascendência japonesa?",
+    "prompt": "No final de 2026, tirando o Japão, que país tem mais pessoas de ascendência japonesa?",
     "answer": "Brasil",
     "decoys": [
       "China",
@@ -23738,7 +23759,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "Sports",
-    "prompt": "Que jogador de dardos conquistou mais títulos mundiais?",
+    "prompt": "No final de 2026, que jogador de dardos conquistou mais títulos mundiais?",
     "answer": "Phil Taylor",
     "decoys": [
       "Michael van Gerwen",
@@ -25366,7 +25387,7 @@
     "isWellKnown": true,
     "choiceOnly": true,
     "theme": "General Knowledge",
-    "prompt": "Quais são as torres gémeas mais altas do mundo, com 451,9 m?",
+    "prompt": "No final de 2026, quais são as torres gémeas mais altas do mundo, com 451,9 m?",
     "answer": "Torres Petronas, Malásia",
     "decoys": [
       "Emirates Towers, Emirados Árabes Unidos",
@@ -29627,7 +29648,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Geography",
-    "prompt": "Qual é o país com mais muçulmanos do mundo?",
+    "prompt": "Em 2020, segundo o Pew Research Center, qual é o país com mais muçulmanos do mundo?",
     "answer": "Indonésia",
     "decoys": [
       "Paquistão",
@@ -29681,7 +29702,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "General Knowledge",
-    "prompt": "A Virgin Trains, a Virgin Atlantic e a Virgin Racing pertencem a que empresário famoso?",
+    "prompt": "A Virgin Trains, a Virgin Atlantic e a Virgin Racing devem o nome ao grupo de que empresário famoso?",
     "answer": "Richard Branson",
     "decoys": [
       "Alan Sugar",
@@ -29900,7 +29921,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Sports",
-    "prompt": "Que treinador conquistou mais troféus no comando do Manchester United?",
+    "prompt": "No final de 2026, que treinador conquistou mais troféus no comando do Manchester United?",
     "answer": "Alex Ferguson",
     "decoys": [
       "David Moyes",
@@ -30747,7 +30768,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Entertainment: Video Games",
-    "prompt": "Que empresa detém os direitos da série Rayman?",
+    "prompt": "No final de 2026, que empresa detém os direitos da série Rayman?",
     "answer": "Ubisoft",
     "decoys": [
       "Nintendo",
@@ -30800,7 +30821,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Vehicles",
-    "prompt": "Qual é o nome do carro elétrico mais popular da Nissan?",
+    "prompt": "No final de 2026, qual é o carro elétrico mais vendido de sempre da Nissan?",
     "answer": "Leaf",
     "decoys": [
       "Micra",
@@ -31656,7 +31677,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "General Knowledge",
-    "prompt": "Que país tem mais cervejeiras trapistas?",
+    "prompt": "No final de 2026, que país tem mais cervejeiras trapistas?",
     "answer": "Bélgica",
     "decoys": [
       "Países Baixos",
@@ -32096,7 +32117,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Entertainment: Video Games",
-    "prompt": "No ARPG Path of Exile, qual é o número máximo de encaixes que um objeto pode ter?",
+    "prompt": "No final de 2026, no ARPG Path of Exile, qual é o número máximo de encaixes que um objeto pode ter?",
     "answer": "6",
     "decoys": [
       "5",
@@ -32927,7 +32948,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Geography",
-    "prompt": "Qual é o estado norte-americano mais populoso?",
+    "prompt": "Em 2026, qual é o estado norte-americano mais populoso?",
     "answer": "Califórnia",
     "decoys": [
       "Nova Iorque",
@@ -36331,7 +36352,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Sports",
-    "prompt": "Que jogador de hóquei no gelo detém o recorde de pontos da NHL, com 2857?",
+    "prompt": "No final de 2026, que jogador de hóquei no gelo detém o recorde de pontos da NHL, com 2857?",
     "answer": "Wayne Gretzky",
     "decoys": [
       "Mario Lemieux",
@@ -38209,7 +38230,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "Sports",
-    "prompt": "Qual é o melhor tempo pessoal de Kenenisa Bekele na maratona?",
+    "prompt": "No final de 2026, qual é o melhor tempo pessoal de Kenenisa Bekele na maratona?",
     "answer": "2:01:41",
     "decoys": [
       "2:01:12",
@@ -40690,7 +40711,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "Sports",
-    "prompt": "Quem é o jogador com mais internacionalizações pela seleção alemã de futebol?",
+    "prompt": "No final de 2026, quem é o jogador com mais internacionalizações pela seleção alemã masculina de futebol?",
     "answer": "Lothar Matthäus",
     "decoys": [
       "Miroslav Klose",
@@ -41565,7 +41586,7 @@
     "isWellKnown": false,
     "choiceOnly": false,
     "theme": "Geography",
-    "prompt": "Qual é o país de maioria muçulmana mais populoso do mundo?",
+    "prompt": "Em 2026, qual é o país de maioria muçulmana mais populoso do mundo?",
     "answer": "Indonésia",
     "decoys": [
       "Arábia Saudita",
@@ -42180,7 +42201,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Geography",
-    "prompt": "Quantos Estados soberanos são membros das Nações Unidas?",
+    "prompt": "No final de 2026, quantos Estados soberanos são membros das Nações Unidas?",
     "answer": "193",
     "decoys": [
       "201",
@@ -43667,7 +43688,7 @@
     "isWellKnown": true,
     "choiceOnly": true,
     "theme": "Entertainment: Film",
-    "prompt": "Qual destes atores só entrou uma vez num filme realizado por Quentin Tarantino?",
+    "prompt": "No final de 2026, qual destes atores só entrou uma vez num filme realizado por Quentin Tarantino?",
     "answer": "John Travolta",
     "decoys": [
       "Christoph Waltz",
@@ -43903,7 +43924,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Geography",
-    "prompt": "Qual é o porto mais movimentado da Europa?",
+    "prompt": "No final de 2026, qual é o porto de mercadorias mais movimentado da Europa?",
     "answer": "Roterdão",
     "decoys": [
       "Antuérpia",
@@ -44215,7 +44236,7 @@
     "isWellKnown": true,
     "choiceOnly": true,
     "theme": "General Knowledge",
-    "prompt": "Destes sites, qual é o mais visitado?",
+    "prompt": "No final de 2026, destes sites, qual é o mais visitado?",
     "answer": "Google",
     "decoys": [
       "YouTube",
@@ -45319,7 +45340,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Entertainment: Music",
-    "prompt": "Qual é o álbum mais vendido de sempre em todo o mundo?",
+    "prompt": "No final de 2026, qual é o álbum mais vendido de sempre em todo o mundo?",
     "answer": "Thriller",
     "decoys": [
       "Back in Black",
@@ -46664,7 +46685,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Portugal",
-    "prompt": "Quantas Taças dos Campeões Europeus venceu o Benfica?",
+    "prompt": "No final de 2026, quantas Taças dos Campeões Europeus venceu o Benfica?",
     "answer": "2",
     "decoys": [
       "1",
@@ -51014,7 +51035,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Portugal",
-    "prompt": "Quantas vezes venceu o FC Porto a Taça dos Campeões ou a Liga dos Campeões?",
+    "prompt": "No final de 2026, quantas vezes venceu o FC Porto a Taça dos Campeões ou a Liga dos Campeões?",
     "answer": "2",
     "decoys": [
       "1",
@@ -51543,7 +51564,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Portugal",
-    "prompt": "Quantas Bolas de Ouro ganhou Cristiano Ronaldo?",
+    "prompt": "No final de 2026, quantas Bolas de Ouro ganhou Cristiano Ronaldo?",
     "answer": "5",
     "decoys": [
       "3",
@@ -59426,7 +59447,7 @@
     "isWellKnown": true,
     "choiceOnly": true,
     "theme": "Animaux",
-    "prompt": "Que animal detém o recorde do indivíduo mais velho com idade conhecida com precisão?",
+    "prompt": "No final de 2026, que animal detém o recorde do indivíduo mais velho com idade conhecida com precisão?",
     "answer": "Uma amêijoa",
     "decoys": [
       "Uma tartaruga",
@@ -60771,7 +60792,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Coupe du monde de rugby",
-    "prompt": "Que seleção perdeu três finais do Mundial de râguebi sem nunca o ter ganho?",
+    "prompt": "No final de 2026, que seleção perdeu três finais do Mundial de râguebi sem nunca o ter ganho?",
     "answer": "França",
     "decoys": [
       "Itália",
@@ -60895,7 +60916,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Coupe du monde de rugby",
-    "prompt": "Que seleção foi eliminada na fase de grupos do Mundial de râguebi que ela própria organizava?",
+    "prompt": "No final de 2026, que seleção já foi eliminada na fase de grupos do Mundial de râguebi que ela própria organizava?",
     "answer": "Inglaterra",
     "decoys": [
       "França",
@@ -61171,7 +61192,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "États-Unis",
-    "prompt": "Quantos habitantes têm os Estados Unidos?",
+    "prompt": "Em 2026, segundo o Census Bureau, quantos habitantes têm, aproximadamente, os Estados Unidos?",
     "answer": "340 milhões",
     "decoys": [
       "380 milhões",
@@ -61371,14 +61392,17 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Géographie de la France",
-    "prompt": "Quantos habitantes tem a França?",
-    "answer": "68 milhões",
+    "prompt": "Em 1 de janeiro de 2026, segundo o INSEE, quantos habitantes tem a França?",
+    "answer": "69 milhões",
     "decoys": [
       "24 milhões",
       "44 milhões",
       "84 milhões"
     ],
-    "accepted": [],
+    "accepted": [
+      "69",
+      "69,1 milhões"
+    ],
     "note": null
   },
   {
@@ -63590,7 +63614,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Stray Kids",
-    "prompt": "Quantos membros tem o grupo Stray Kids?",
+    "prompt": "No final de 2026, quantos membros tem o grupo Stray Kids?",
     "answer": "8",
     "decoys": [
       "5",
@@ -63679,7 +63703,7 @@
     "isWellKnown": true,
     "choiceOnly": false,
     "theme": "Union Européenne",
-    "prompt": "Quantos países fazem parte da União Europeia?",
+    "prompt": "No final de 2026, quantos países fazem parte da União Europeia?",
     "answer": "27",
     "decoys": [
       "25",

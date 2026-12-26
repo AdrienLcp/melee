@@ -62,7 +62,7 @@
   {
     "id": "mintaka-0878c86f",
     "language": "fr",
-    "prompt": "Quel Transformers est le plus long ?",
+    "prompt": "Fin 2026, quel est le plus long film Transformers ?",
     "why": "Which Transformers film runs longest is a running-time detail nobody remembers."
   },
   {
@@ -92,14 +92,8 @@
   {
     "id": "mintaka-0a3cd351",
     "language": "fr",
-    "prompt": "Quel est le plus court des films de Quentin Tarantino ?",
+    "prompt": "Fin 2026, quel est le plus court des films de Quentin Tarantino sortis au cinéma en France ?",
     "why": "Each Tarantino film's running time is detail nobody remembers."
-  },
-  {
-    "id": "mintaka-0a54abb9",
-    "language": "fr",
-    "prompt": "Quel est le jeu de la série Metal Gear Solid qui a vendu le plus d’exemplaires ?",
-    "why": "Which Metal Gear Solid sold best is a sales-chart detail."
   },
   {
     "id": "mintaka-0a793d3b",
@@ -140,20 +134,14 @@
   {
     "id": "mintaka-0d5d8cab",
     "language": "fr",
-    "prompt": "Quel film de la saga Pirates des Caraïbes a fait le moins de recettes brutes ?",
+    "prompt": "Fin 2026, quel film de la saga Pirates des Caraïbes a rapporté le moins d'argent dans le monde ?",
     "why": "Which Pirates of the Caribbean film grossed the least is box-office detail nobody remembers."
   },
   {
     "id": "mintaka-0dfa6b26",
     "language": "fr",
-    "prompt": "Quel est le jeu de la série Far Cry qui a été le plus vendu ?",
+    "prompt": "Fin 2026, quel est le jeu de la série Far Cry le plus vendu ?",
     "why": "Which Far Cry sold best is a sales figure nobody knows."
-  },
-  {
-    "id": "mintaka-0e37348c",
-    "language": "fr",
-    "prompt": "Quel jeu vidéo Xbox One a vendu le plus d’exemplaires ?",
-    "why": "The best-selling Xbox One game is a sales-chart detail, and Minecraft among the decoys may well be as right."
   },
   {
     "id": "mintaka-0e392685",
@@ -302,7 +290,7 @@
   {
     "id": "mintaka-1c44d73d",
     "language": "fr",
-    "prompt": "Quel Star Wars est le plus long ?",
+    "prompt": "Fin 2026, quel film Star Wars est le plus long ?",
     "why": "Which Star Wars runs longest is a running-time detail nobody remembers."
   },
   {
@@ -344,13 +332,13 @@
   {
     "id": "mintaka-2267b539",
     "language": "fr",
-    "prompt": "Lequel des films Hunger Games a fait le plus d’argent ?",
+    "prompt": "Au 26 décembre 2026, lequel des films Hunger Games a rapporté le plus d’argent ?",
     "why": "Catching Fire is the highest-grossing Hunger Games film, not Mockingjay Part 2, and the ranking is box-office detail."
   },
   {
     "id": "mintaka-234bfa40",
     "language": "fr",
-    "prompt": "Quel est le plus long film a avoir remporté un Oscar ?",
+    "prompt": "Fin 2026, quel est le plus long film de fiction à avoir remporté un Oscar ?",
     "why": "Bondarchuk's War and Peace as the longest Oscar winner is deep awards trivia."
   },
   {
@@ -410,13 +398,13 @@
   {
     "id": "mintaka-26ec3550",
     "language": "fr",
-    "prompt": "Quel est le film des Pirates des Caraïbes qui a fait le plus de recettes brutes ?",
+    "prompt": "Fin 2026, quel film des Pirates des Caraïbes a fait le plus de recettes dans le monde ?",
     "why": "Dead Man's Chest out-grossed On Stranger Tides by about two percent, which nobody can tell apart from memory."
   },
   {
     "id": "mintaka-27402393",
     "language": "fr",
-    "prompt": "Quelle est la personne la plus jeune à être nominée aux Oscars ?",
+    "prompt": "Fin 2026, quelle est la personne la plus jeune à avoir été nominée aux Oscars ?",
     "why": "Justin Henry is unknown, and the youngest-nominee record is Oscar trivia."
   },
   {
@@ -434,7 +422,7 @@
   {
     "id": "mintaka-289ca010",
     "language": "fr",
-    "prompt": "Quelle est la plus grande ville de l’État du Iowa ?",
+    "prompt": "En 2025, quelle est la ville la plus peuplée de l’État de l’Iowa ?",
     "why": "Iowa's largest city is American geography trivia."
   },
   {
@@ -458,7 +446,7 @@
   {
     "id": "mintaka-2b6a1597",
     "language": "fr",
-    "prompt": "Qui est la personne la plus âgée à remporter un Oscar ?",
+    "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté un Oscar, hors Oscars d'honneur ?",
     "why": "James Ivory's screenplay Oscar at 89 is a record few know."
   },
   {
@@ -506,7 +494,7 @@
   {
     "id": "mintaka-30941a33",
     "language": "fr",
-    "prompt": "Quelle est la ville la plus peuplée du Tennessee ?",
+    "prompt": "En 2025, quelle est la ville la plus peuplée du Tennessee ?",
     "why": "Nashville over Memphis as Tennessee's largest city is US state trivia."
   },
   {
@@ -560,14 +548,8 @@
   {
     "id": "mintaka-3822f9e2",
     "language": "fr",
-    "prompt": "Qui est l’acteur le plus âgé à avoir été nominé pour un Oscar ?",
+    "prompt": "Fin 2026, qui est l’acteur le plus âgé à avoir été nominé pour un Oscar ?",
     "why": "Christopher Plummer as the oldest acting nominee is an awards record few know."
-  },
-  {
-    "id": "mintaka-3acb1c9f",
-    "language": "fr",
-    "prompt": "Quelle est la ville la plus peuplée du Texas ?",
-    "why": "Texas's largest city is US geography a French table would guess between Dallas and Houston."
   },
   {
     "id": "mintaka-3b04a59e",
@@ -578,7 +560,7 @@
   {
     "id": "mintaka-3b0e4f5c",
     "language": "fr",
-    "prompt": "Quel est le plus court des films Transformers ?",
+    "prompt": "Fin 2026, quel est le plus court des films Transformers en prise de vues réelles ?",
     "why": "Which Transformers film runs shortest is a running-time detail nobody remembers."
   },
   {
@@ -680,13 +662,13 @@
   {
     "id": "mintaka-4602efcb",
     "language": "fr",
-    "prompt": "Qui est la plus jeune personne à avoir remporté un Oscar de la meilleure actrice ?",
+    "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté l'Oscar de la meilleure actrice ?",
     "why": "Marlee Matlin is a name almost no French player could produce."
   },
   {
     "id": "mintaka-46a96e0b",
     "language": "fr",
-    "prompt": "Quel film du Seigneur des anneaux est le plus court ?",
+    "prompt": "Fin 2026, quel film du Seigneur des anneaux en prise de vues réelles est le plus court ?",
     "why": "The theatrical cuts of the first two Lord of the Rings films differ by a minute, which nobody remembers."
   },
   {
@@ -722,7 +704,7 @@
   {
     "id": "mintaka-483627c7",
     "language": "fr",
-    "prompt": "Quel est le plus court des films Star Wars ?",
+    "prompt": "Fin 2026, quel est le plus court des films Star Wars en prise de vues réelles ?",
     "why": "Each Star Wars film's running time is detail nobody remembers."
   },
   {
@@ -740,13 +722,13 @@
   {
     "id": "mintaka-496cf7de",
     "language": "fr",
-    "prompt": "Qui a remporté le plus grand nombre d’Oscars du meilleur réalisateur ?",
+    "prompt": "Fin 2026, qui a remporté le plus grand nombre d’Oscars du meilleur réalisateur ?",
     "why": "John Ford's four directing Oscars are cinephile trivia beyond a casual table."
   },
   {
     "id": "mintaka-49e07de1",
     "language": "fr",
-    "prompt": "Quel président Américain était le plus jeune lors de sa prise de fonction ?",
+    "prompt": "Fin 2026, quel président américain est le plus jeune de l'histoire à être entré en fonction ?",
     "why": "Theodore Roosevelt as youngest in office is US trivia; a French table answers Kennedy."
   },
   {
@@ -776,7 +758,7 @@
   {
     "id": "mintaka-4b630abc",
     "language": "fr",
-    "prompt": "Qui était le plus vieux lauréat de l’Oscar du meilleur acteur ?",
+    "prompt": "Fin 2026, qui est le plus vieux lauréat de l’Oscar du meilleur acteur ?",
     "why": "Hopkins being the oldest Best Actor winner is Oscar-ceremony trivia a table would guess blind when typed."
   },
   {
@@ -884,7 +866,7 @@
   {
     "id": "mintaka-573b5640",
     "language": "fr",
-    "prompt": "Quel est le troisième État le plus peuplé des États-Unis ?",
+    "prompt": "En 2026, quel est le troisième État le plus peuplé des États-Unis ?",
     "why": "Ranking US states by population is American school trivia."
   },
   {
@@ -902,7 +884,7 @@
   {
     "id": "mintaka-59b93457",
     "language": "fr",
-    "prompt": "Parmi les films Pirates des Caraïbes, lequel est le plus long ?",
+    "prompt": "Fin 2026, parmi les films Pirates des Caraïbes, lequel est le plus long ?",
     "why": "Ranking the Pirates of the Caribbean films by runtime is trivia nobody remembers."
   },
   {
@@ -914,14 +896,8 @@
   {
     "id": "mintaka-5a548e6c",
     "language": "fr",
-    "prompt": "Qui est l’actrice la plus âgée à remporter un Oscar en tant que meilleure actrice ?",
+    "prompt": "Fin 2026, qui est l’actrice la plus âgée à avoir remporté l'Oscar de la meilleure actrice ?",
     "why": "Jessica Tandy as the oldest Best Actress winner is Oscar record trivia nobody remembers."
-  },
-  {
-    "id": "mintaka-5b5e04ba",
-    "language": "fr",
-    "prompt": "Quelle est la ville la plus peuplée du Wyoming ?",
-    "why": "Wyoming's most populous city is US state trivia."
   },
   {
     "id": "mintaka-5c982425",
@@ -944,13 +920,13 @@
   {
     "id": "mintaka-5d8dc3ff",
     "language": "fr",
-    "prompt": "Qui est la personne la plus âgée à avoir remporté un Oscar, toutes catégories confondues ?",
+    "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté un Oscar, toutes catégories confondues mais hors Oscars d'honneur ?",
     "why": "James Ivory as the oldest Oscar winner is a record nobody outside awards trivia knows."
   },
   {
     "id": "mintaka-5e11db69",
     "language": "fr",
-    "prompt": "Quel film de Harry Potter a fait le moins d’argent ?",
+    "prompt": "Fin 2026, quel film de Harry Potter a rapporté le moins d’argent au cinéma ?",
     "why": "Which Harry Potter film grossed least is box-office trivia."
   },
   {
@@ -980,7 +956,7 @@
   {
     "id": "mintaka-5f4cadf4",
     "language": "fr",
-    "prompt": "Qui est la plus jeune personne à remporter un Oscar de meilleur réalisateur ?",
+    "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté un Oscar du meilleur réalisateur ?",
     "why": "Damien Chazelle as the youngest Best Director winner is an awards record few know."
   },
   {
@@ -1004,7 +980,7 @@
   {
     "id": "mintaka-605ceb23",
     "language": "fr",
-    "prompt": "Quel est l’État dans lequel la plupart des présidents américains sont nés ?",
+    "prompt": "Fin 2026, quel État a vu naître le plus de présidents américains ?",
     "why": "Which state produced the most US presidents is American trivia."
   },
   {
@@ -1016,7 +992,7 @@
   {
     "id": "mintaka-6092bf62",
     "language": "fr",
-    "prompt": "Qui est la plus jeune personne à remporter un Oscar ?",
+    "prompt": "Fin 2026, qui est la plus jeune personne à avoir remporté un Oscar, hors Oscars d'honneur ?",
     "why": "Tatum O'Neal is a name almost no French player could produce."
   },
   {
@@ -1082,13 +1058,13 @@
   {
     "id": "mintaka-672d1f57",
     "language": "fr",
-    "prompt": "Quelle est la plus petite capitale des États-Unis ?",
+    "prompt": "Au recensement de 2020, quelle est la capitale d’État la moins peuplée des États-Unis ?",
     "why": "Montpelier as the smallest US state capital is American trivia."
   },
   {
     "id": "mintaka-6746a8ec",
     "language": "fr",
-    "prompt": "Quel film de la série Pirates des Caraïbes avait le plus gros budget ?",
+    "prompt": "Fin 2026, quel film de la série Pirates des Caraïbes a eu le plus gros budget ?",
     "why": "Which Pirates of the Caribbean film had the biggest budget is detail nobody remembers."
   },
   {
@@ -1124,7 +1100,7 @@
   {
     "id": "mintaka-68a92f48",
     "language": "fr",
-    "prompt": "Quelle est la neuvième ville la plus peuplée des États-Unis ?",
+    "prompt": "En 2025, quelle est la neuvième ville la plus peuplée des États-Unis ?",
     "why": "Nobody knows the ninth most populous US city."
   },
   {
@@ -1148,7 +1124,7 @@
   {
     "id": "mintaka-698ef14a",
     "language": "fr",
-    "prompt": "Quel jeu de la série Tomb Raider a vendu le plus d’exemplaires ?",
+    "prompt": "Fin 2026, quel jeu de la série Tomb Raider a vendu le plus d’exemplaires ?",
     "why": "Which Tomb Raider sold best is a sales-chart detail, and the answer shares the series name."
   },
   {
@@ -1202,7 +1178,7 @@
   {
     "id": "mintaka-6c9f07cf",
     "language": "fr",
-    "prompt": "Quelle est la plus grande ville du Wyoming ?",
+    "prompt": "En 2025, quelle est la ville la plus peuplée du Wyoming ?",
     "why": "Wyoming's largest city is US state trivia."
   },
   {
@@ -1280,7 +1256,7 @@
   {
     "id": "mintaka-73a4d785",
     "language": "fr",
-    "prompt": "Quelle est la quatrième ville la plus peuplée d’Amérique ?",
+    "prompt": "En 2025, quelle est la quatrième ville la plus peuplée des États-Unis ?",
     "why": "The fourth most populous US city is American trivia."
   },
   {
@@ -1322,7 +1298,7 @@
   {
     "id": "mintaka-764dda14",
     "language": "fr",
-    "prompt": "Quel jeu de la série Silent Hill a vendu le plus d’exemplaires ?",
+    "prompt": "Fin 2026, quel jeu de la série Silent Hill a vendu le plus d’exemplaires ?",
     "why": "Which Silent Hill sold best is a sales-chart detail."
   },
   {
@@ -1376,7 +1352,7 @@
   {
     "id": "mintaka-7d8a94d2",
     "language": "fr",
-    "prompt": "Quel film de Pirates des Caraïbes est le plus long ?",
+    "prompt": "Fin 2026, quel film de Pirates des Caraïbes est le plus long ?",
     "why": "Which Pirates of the Caribbean film runs longest is a running-time detail nobody remembers."
   },
   {
@@ -1436,7 +1412,7 @@
   {
     "id": "mintaka-831757fd",
     "language": "fr",
-    "prompt": "Quel jeu Sims a vendu le plus d’exemplaires ?",
+    "prompt": "Fin 2026, quel épisode principal des Sims a réuni le plus de joueurs ?",
     "why": "Which Sims game sold best is a sales-chart detail."
   },
   {
@@ -1448,7 +1424,7 @@
   {
     "id": "mintaka-8394de4d",
     "language": "fr",
-    "prompt": "Avec qui Steve Carell est-il marié ?",
+    "prompt": "Fin 2026, avec qui Steve Carell est-il marié ?",
     "why": "Steve Carell's wife is not a public figure anyone at a table could name."
   },
   {
@@ -1460,7 +1436,7 @@
   {
     "id": "mintaka-8442e45f",
     "language": "fr",
-    "prompt": "Quels état aux États-Unis possède le plus petit nombre d’universités privées en son sein ?",
+    "prompt": "À la rentrée 2022, quel État des États-Unis compte le moins d'universités privées ?",
     "why": "Counts of private universities per US state are American trivia."
   },
   {
@@ -1490,19 +1466,19 @@
   {
     "id": "mintaka-887c2db2",
     "language": "fr",
-    "prompt": "Quel film de Pirates des Caraïbes a le plus rapporté ?",
+    "prompt": "Fin 2026, quel film de Pirates des Caraïbes a le plus rapporté ?",
     "why": "Dead Man's Chest edges On Stranger Tides by a margin nobody remembers."
   },
   {
     "id": "mintaka-8882a322",
     "language": "fr",
-    "prompt": "Quelle est la ville la plus peuplée du Kansas ?",
+    "prompt": "En 2025, quelle est la ville la plus peuplée du Kansas ?",
     "why": "Wichita is a city no French table could name as Kansas's largest."
   },
   {
     "id": "mintaka-89b66e02",
     "language": "fr",
-    "prompt": "Quel est le plus long film de la série Star Wars ?",
+    "prompt": "Fin 2026, quel est le plus long film de la série Star Wars ?",
     "why": "Each Star Wars film's running time is detail nobody remembers."
   },
   {
@@ -1538,7 +1514,7 @@
   {
     "id": "mintaka-8d919070",
     "language": "fr",
-    "prompt": "Quelle ville du Tennessee est la plus peuplée ?",
+    "prompt": "En 2025, quelle ville du Tennessee est la plus peuplée ?",
     "why": "Tennessee's most populous city is American geography trivia, and Memphis held the title until recently."
   },
   {
@@ -1586,7 +1562,7 @@
   {
     "id": "mintaka-92517af7",
     "language": "fr",
-    "prompt": "Quel État est limitrophe du Nouveau-Mexique et abrite la capitale la plus peuplée des États-Unis ?",
+    "prompt": "En 2025, quel État limitrophe du Nouveau-Mexique abrite la capitale d’État la plus peuplée des États-Unis ?",
     "why": "Phoenix being the most populous US state capital is American civics trivia."
   },
   {
@@ -1616,7 +1592,7 @@
   {
     "id": "mintaka-961935db",
     "language": "fr",
-    "prompt": "Quel est le plus court des films Hunger Games ?",
+    "prompt": "Fin 2026, quel est le plus court des films Hunger Games ?",
     "why": "The running time of each Hunger Games film is a figure nobody remembers."
   },
   {
@@ -1646,7 +1622,7 @@
   {
     "id": "mintaka-98b29d28",
     "language": "fr",
-    "prompt": "Quel film de la saga Pirates des Caraïbes est le plus long ?",
+    "prompt": "Fin 2026, quel film de la saga Pirates des Caraïbes est le plus long ?",
     "why": "'Resté le plus longtemps à l'écran' mistranslates 'longest running time', and running times are detail few remember."
   },
   {
@@ -1676,7 +1652,7 @@
   {
     "id": "mintaka-9995c309",
     "language": "fr",
-    "prompt": "Quelle est la deuxième plus grande ville de Californie ?",
+    "prompt": "En 2025, quelle est la deuxième ville la plus peuplée de Californie ?",
     "why": "California's second city is US geography a French table would guess."
   },
   {
@@ -1754,13 +1730,13 @@
   {
     "id": "mintaka-9e760ae3",
     "language": "fr",
-    "prompt": "Qui était la plus jeune actrice a gagner un Oscar de la meilleure actrice ?",
+    "prompt": "Fin 2026, qui est la plus jeune actrice à avoir gagné l'Oscar de la meilleure actrice ?",
     "why": "Marlee Matlin is a name almost no French player could produce."
   },
   {
     "id": "mintaka-9ee58c78",
     "language": "fr",
-    "prompt": "Quel président américain était le plus petit ?",
+    "prompt": "Fin 2026, quel président américain est le plus petit de l'histoire par la taille ?",
     "why": "Madison as the shortest US president is American trivia unknown in France."
   },
   {
@@ -1768,12 +1744,6 @@
     "language": "fr",
     "prompt": "Qui est le producteur de la série The Oval ?",
     "why": "Tyler Perry's The Oval never aired in France."
-  },
-  {
-    "id": "mintaka-9f7b6380",
-    "language": "fr",
-    "prompt": "Quel jeu Final Fantasy a le revenu brut le plus élevé ?",
-    "why": "Which Final Fantasy grossed the most is revenue trivia only industry watchers know."
   },
   {
     "id": "mintaka-9fafb67c",
@@ -1784,7 +1754,7 @@
   {
     "id": "mintaka-a00b9527",
     "language": "fr",
-    "prompt": "Quelle est la quatrième plus grande ville aux États-Unis ?",
+    "prompt": "En 2025, quelle est la quatrième plus grande ville des États-Unis en nombre d’habitants ?",
     "why": "The ranking of US cities below New York, Los Angeles and Chicago is American trivia."
   },
   {
@@ -1808,7 +1778,7 @@
   {
     "id": "mintaka-a26229e0",
     "language": "fr",
-    "prompt": "Qui est le fondateur et PDG de Roblox ?",
+    "prompt": "Fin 2026, qui est le PDG de Roblox, dont il est aussi le fondateur ?",
     "why": "Roblox's CEO is a name almost nobody knows."
   },
   {
@@ -1820,7 +1790,7 @@
   {
     "id": "mintaka-a2f2b67c",
     "language": "fr",
-    "prompt": "Quel film, parmi les Jurassic Park et Jurassic World, est le plus long ?",
+    "prompt": "Fin 2026, quel film, parmi les Jurassic Park et Jurassic World, est le plus long ?",
     "why": "Dominion (147 min) is longer than The Lost World, the prompt misspells Jurassic, and running times are trivia nobody holds."
   },
   {
@@ -1844,7 +1814,7 @@
   {
     "id": "mintaka-a61698d7",
     "language": "fr",
-    "prompt": "Quel était le président américain le plus lourd ?",
+    "prompt": "Fin 2026, quel président américain est le plus lourd de l'histoire ?",
     "why": "Taft as the heaviest US president is American trivia unknown in France."
   },
   {
@@ -1910,7 +1880,7 @@
   {
     "id": "mintaka-b0765f2e",
     "language": "fr",
-    "prompt": "Qui est la personne la plus âgée à remporter un Oscar, toutes catégories confondues ?",
+    "prompt": "Fin 2026, qui est la personne la plus âgée à avoir remporté un Oscar, toutes catégories confondues, hors Oscars d'honneur ?",
     "why": "\"La personne la personne\" is garbled, and James Ivory's screenplay Oscar at 89 is a record few know."
   },
   {
@@ -1928,7 +1898,7 @@
   {
     "id": "mintaka-b1478db7",
     "language": "fr",
-    "prompt": "Quel jeu Final Fantasy comporte le plus de personnages principaux ?",
+    "prompt": "Fin 2026, quel épisode principal de Final Fantasy compte le plus de personnages jouables permanents ?",
     "why": "Counting main characters across Final Fantasy games is fan trivia."
   },
   {
@@ -2024,7 +1994,7 @@
   {
     "id": "mintaka-bc125929",
     "language": "fr",
-    "prompt": "Quel est le plus petit pays d’Amérique du Nord en nombre d’habitants ?",
+    "prompt": "En 2026, quel est le plus petit pays d’Amérique du Nord en nombre d’habitants ?",
     "why": "Nobody knows Saint Kitts and Nevis is North America's least populous country, and the decoys give it away rather than test it."
   },
   {
@@ -2042,7 +2012,7 @@
   {
     "id": "mintaka-bd99886c",
     "language": "fr",
-    "prompt": "Quel film a gagné le plus d’Oscars sans remporter celui du meilleur film ?",
+    "prompt": "Fin 2026, quel film a gagné le plus d’Oscars sans remporter celui du meilleur film ?",
     "why": "Cabaret holding the most Oscars without Best Picture is an awards record few know."
   },
   {
@@ -2060,7 +2030,7 @@
   {
     "id": "mintaka-bfe59e33",
     "language": "fr",
-    "prompt": "Quel film a remporté le plus de Golden Globes ?",
+    "prompt": "Fin 2026, quel film a remporté le plus de Golden Globes ?",
     "why": "La La Land's Golden Globe record is awards trivia."
   },
   {
@@ -2108,7 +2078,7 @@
   {
     "id": "mintaka-c26e9cad",
     "language": "fr",
-    "prompt": "Quel jeu de la série Call of Duty s’est vendu à plus d’exemplaires ?",
+    "prompt": "Fin 2026, quel jeu de la série Call of Duty s'est vendu au plus grand nombre d'exemplaires ?",
     "why": "Which Call of Duty sold best is contested between several entries and known to nobody casually."
   },
   {
@@ -2216,7 +2186,7 @@
   {
     "id": "mintaka-cddee8e6",
     "language": "fr",
-    "prompt": "Qui est la plus jeune actrice à avoir remporté l’Oscar de la meilleure actrice ?",
+    "prompt": "Fin 2026, qui est la plus jeune actrice à avoir remporté l’Oscar de la meilleure actrice ?",
     "why": "Marlee Matlin as the youngest Best Actress winner is an awards record few know."
   },
   {
@@ -2288,7 +2258,7 @@
   {
     "id": "mintaka-d34606a6",
     "language": "fr",
-    "prompt": "Quel film de Pirates des Caraïbes a le plus petit budget ?",
+    "prompt": "Fin 2026, quel film de Pirates des Caraïbes a eu le plus petit budget ?",
     "why": "Pirates of the Caribbean budgets are figures nobody remembers."
   },
   {
@@ -2396,7 +2366,7 @@
   {
     "id": "mintaka-dba70dc8",
     "language": "fr",
-    "prompt": "Quel jeu Sims a été le plus vendu ?",
+    "prompt": "Fin 2026, quel épisode principal de la série Les Sims compte le plus de joueurs ?",
     "why": "Which Sims game sold most is a sales figure nobody knows."
   },
   {
@@ -2416,12 +2386,6 @@
     "language": "fr",
     "prompt": "Quel est le titre du cinquième jeu de la série The Legend of Zelda ?",
     "why": "Counting the Zelda series to its fifth entry is something only collectors can do."
-  },
-  {
-    "id": "mintaka-df2240ef",
-    "language": "fr",
-    "prompt": "Quel film a le plus de dialogues ?",
-    "why": "Which film has the most dialogue is an unsourced record nobody knows."
   },
   {
     "id": "mintaka-dfa65264",
@@ -2492,7 +2456,7 @@
   {
     "id": "mintaka-e38b49bd",
     "language": "fr",
-    "prompt": "Quel est l’État le moins peuplé des États-Unis ?",
+    "prompt": "En 2026, quel est l’État le moins peuplé des États-Unis ?",
     "why": "The least populous US state is American trivia."
   },
   {
@@ -2510,7 +2474,7 @@
   {
     "id": "mintaka-e63bc905",
     "language": "fr",
-    "prompt": "Quel est le film de Spider-Man qui avait le plus petit budget ?",
+    "prompt": "Fin 2026, quel film de Spider-Man sorti au cinéma depuis 2002 a eu le plus petit budget ?",
     "why": "Which Spider-Man film had the smallest budget is box-office detail nobody remembers."
   },
   {
@@ -2630,7 +2594,7 @@
   {
     "id": "mintaka-f1b4c6a2",
     "language": "fr",
-    "prompt": "Quel acteur a remporté le plus grand nombre de Emmys Award ?",
+    "prompt": "Fin 2026, quelle actrice a remporté le plus de Primetime Emmy Awards, en comptant ses prix de productrice ?",
     "why": "Emmy records and Julia Louis-Dreyfus are American television trivia."
   },
   {
@@ -2684,7 +2648,7 @@
   {
     "id": "mintaka-f7b101a0",
     "language": "fr",
-    "prompt": "Quel film a remporté le plus d’Oscars sans remporter celui du meilleur film ?",
+    "prompt": "Fin 2026, quel film a remporté le plus d’Oscars sans remporter celui du meilleur film ?",
     "why": "Cabaret did win Best Cinematography; its record is the most Oscars without Best Picture."
   },
   {
@@ -2708,13 +2672,13 @@
   {
     "id": "mintaka-fad2000f",
     "language": "fr",
-    "prompt": "Quel État américain est situé sur la côte Est et a la plus grande population ?",
+    "prompt": "En 2026, quel État américain de la côte Est a la plus grande population ?",
     "why": "Ranking East Coast states by population is US trivia; a French table answers New York."
   },
   {
     "id": "mintaka-fb4f01b0",
     "language": "fr",
-    "prompt": "Quel est le plus long des films Transformers ?",
+    "prompt": "Fin 2026, quel est le plus long des films Transformers ?",
     "why": "Each Transformers film's running time is detail nobody remembers."
   },
   {
@@ -2756,7 +2720,7 @@
   {
     "id": "mintaka-fc9e9d25",
     "language": "fr",
-    "prompt": "Qui a été le plus jeune nominé aux Oscars ?",
+    "prompt": "Fin 2026, qui est la plus jeune personne jamais nommée aux Oscars ?",
     "why": "Justin Henry is a child actor of Kramer vs. Kramer whom nobody remembers."
   },
   {
@@ -2786,7 +2750,7 @@
   {
     "id": "mintaka-ff027a48",
     "language": "fr",
-    "prompt": "Qui est le réalisateur qui a reçu le plus d’Oscars du meilleur réalisateur ?",
+    "prompt": "Fin 2026, qui est le réalisateur qui a reçu le plus d’Oscars du meilleur réalisateur ?",
     "why": "John Ford holds the Best Director record, not Best Picture, and few French players know him."
   },
   {
@@ -3212,7 +3176,7 @@
   {
     "id": "otdb-0a1d5579b644",
     "language": "en",
-    "prompt": "Who has played the most tournaments on the Brazilian national soccer team?",
+    "prompt": "At the end of 2026, who has played the most matches for the Brazilian men's national soccer team?",
     "why": "Brazil's most-capped player is football statistics."
   },
   {
@@ -3362,7 +3326,7 @@
   {
     "id": "otdb-0c89525e2bb3",
     "language": "en",
-    "prompt": "Where is the world's oldest still operational space launch facility located?",
+    "prompt": "At the end of 2026, where is the world's oldest still operational space launch facility located?",
     "why": "Baikonur being in Kazakhstan is spaceflight geography."
   },
   {
@@ -3416,7 +3380,7 @@
   {
     "id": "otdb-0d5228c64940",
     "language": "en",
-    "prompt": "According to the United States' CDC, one in how many Americans die annually due to smoking?",
+    "prompt": "At the end of 2026, according to the United States' CDC, smoking causes about one in how many deaths in the US each year?",
     "why": "A CDC smoking statistic is American public-health trivia."
   },
   {
@@ -4136,7 +4100,7 @@
   {
     "id": "otdb-1d60c0dd7666",
     "language": "en",
-    "prompt": "How many members are in the Japanese rock band SCANDAL?",
+    "prompt": "At the end of 2026, how many members are in the Japanese rock band SCANDAL?",
     "why": "The line-up size of the Japanese band SCANDAL is J-rock fandom."
   },
   {
@@ -4982,7 +4946,7 @@
   {
     "id": "otdb-2e5c76b30bfe",
     "language": "en",
-    "prompt": "Which darts player has won the most World Championship titles?",
+    "prompt": "At the end of 2026, which darts player has won the most World Championship titles?",
     "why": "The most-titled darts world champion is darts-fan knowledge."
   },
   {
@@ -8216,7 +8180,7 @@
   {
     "id": "otdb-7ebef9a26d57",
     "language": "en",
-    "prompt": "Ellen McLain, the voice of GLaDOS in the Portal game series, is married to the voice actor for which Team Fortress 2 character?",
+    "prompt": "At the end of 2026, Ellen McLain, the voice of GLaDOS in the Portal game series, is married to the voice actor for which Team Fortress 2 character?",
     "why": "The marriage of GLaDOS's voice actress to the TF2 Sniper's is voice-cast trivia."
   },
   {
@@ -8402,7 +8366,7 @@
   {
     "id": "otdb-83468df8e7a4",
     "language": "en",
-    "prompt": "In \"Magic: The Gathering\", what instant card has the highest converted mana cost?",
+    "prompt": "At the end of 2026, which \"Magic: The Gathering\" instant has the highest converted mana cost?",
     "why": "The costliest instant in Magic: The Gathering is deep card-game trivia."
   },
   {
@@ -10220,7 +10184,7 @@
   {
     "id": "otdb-a8f841d302c8",
     "language": "en",
-    "prompt": "What city  has the busiest airport in the world?",
+    "prompt": "In 2025, according to Airports Council International, which city has the world's busiest airport by passengers?",
     "why": "Atlanta having the busiest airport is an aviation statistic."
   },
   {
@@ -11198,7 +11162,7 @@
   {
     "id": "otdb-be2e4c7d79a8",
     "language": "en",
-    "prompt": "After India, which country produces the second most movies per year?",
+    "prompt": "In 2024, according to the World Intellectual Property Organization, which country produced the most films after India?",
     "why": "Nigeria out-producing the United States in films is a surprising statistic few know."
   },
   {
@@ -11498,7 +11462,7 @@
   {
     "id": "otdb-c4a8fbe1d149",
     "language": "en",
-    "prompt": "Which basketball team has attended the most NBA grand finals?",
+    "prompt": "At the end of 2026, which basketball team has played in the most NBA Finals?",
     "why": "The team with most NBA Finals appearances is basketball statistics."
   },
   {
@@ -11720,7 +11684,7 @@
   {
     "id": "otdb-c9f7d7cd4c40",
     "language": "en",
-    "prompt": "What is Tiger Woods' all-time best career golf-score?",
+    "prompt": "At the end of 2026, what is Tiger Woods' lowest score for a round on the PGA Tour?",
     "why": "Tiger Woods's lowest round is golf statistics."
   },
   {
@@ -11834,7 +11798,7 @@
   {
     "id": "otdb-ccc0e1ae1afb",
     "language": "en",
-    "prompt": "Who has played the most tournaments in the German national soccer team?",
+    "prompt": "At the end of 2026, who has played the most matches for the German men's national soccer team?",
     "why": "Germany's most-capped player is football statistics."
   },
   {
@@ -12072,12 +12036,6 @@
     "why": "Nova Prospekt in Half-Life 2 is known to its players alone."
   },
   {
-    "id": "otdb-d301f1b9a0e9",
-    "language": "en",
-    "prompt": "What vehicle in PUBG has the highest top speed?",
-    "why": "The fastest vehicle in PUBG is a battle-royale detail."
-  },
-  {
     "id": "otdb-d30621c18716",
     "language": "en",
     "prompt": "Only 9% of US Households owned a television in",
@@ -12218,7 +12176,7 @@
   {
     "id": "otdb-d5c86fb8ce65",
     "language": "en",
-    "prompt": "Who is Manchester United's top premier league goal scorer?",
+    "prompt": "At the end of 2026, who is Manchester United's top Premier League goal scorer?",
     "why": "Manchester United's top Premier League scorer is football statistics."
   },
   {
@@ -12758,7 +12716,7 @@
   {
     "id": "otdb-e21b77c3b1e4",
     "language": "en",
-    "prompt": "Which team has won the most Stanley Cups in the NHL?",
+    "prompt": "At the end of 2026, which team has won the most Stanley Cups in the NHL?",
     "why": "The team with most Stanley Cups is hockey trivia."
   },
   {
