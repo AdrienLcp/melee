@@ -28,7 +28,7 @@
     "@melee/core": "workspace:*",
     "@melee/protocol": "workspace:*",
     "d3-geo": "^3.1.2",
-    "lucide-react": "^1.95.0",
+    "lucide-react": "^1.96.0",
     "motion": "15.0.3",
     "qrcode.react": "^4.2.0",
     "react": "19.3.1",
