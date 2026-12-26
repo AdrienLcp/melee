@@ -573,6 +573,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Lumières no longer goes dark after a good press.** On an iPhone
+  one press could count twice, and the second was taken for a miss: the next
+  square showed for an instant, vanished for a third of a second, then came
+  back.
 - `[Server]` **More than a hundred questions were wrong or unfair.** All
   1,759 rows from Mintaka were read again: records that had fallen, a decoy that was right too,
   a title asked by its own name, a spelling that took another answer.

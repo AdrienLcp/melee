@@ -49,6 +49,20 @@ export type LightsTap = {
  */
 export type TapOutcome = 'hit' | 'trap' | 'uncounted'
 
+/**
+ * A press on the cell the seat just put out: never a miss. An iPhone reports
+ * one hit twice, the finger still down on the square it darkened.
+ */
+export const isHitRepeated = ({
+  cell,
+  run,
+  step
+}: {
+  cell: LightsCell
+  run: readonly LightsStep[]
+  step: number
+}): boolean => run[step - 1]?.target === cell
+
 /** The most a seat can be counted, and so the run's length: the floor reaches past the grace after it. */
 export const lightsRunLengthOf = (windowMs: number): number =>
   Math.floor((windowMs + LATE_TAP_GRACE_MS) / HIT_FLOOR_MS)

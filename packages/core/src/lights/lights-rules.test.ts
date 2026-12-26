@@ -6,6 +6,7 @@ import { MOST_A_ROUND_PAYS, POINT } from '@melee/protocol/scoring'
 import { isPaidForSpeed, pointsFor } from '../scoring/verdict'
 import {
   HIT_FLOOR_MS,
+  isHitRepeated,
   LATE_TAP_GRACE_MS,
   type LightsTap,
   lightsRunLengthOf,
@@ -22,6 +23,25 @@ const runsOf = (hasTraps: boolean): LightsStep[][] =>
 
 const pairsOf = (run: readonly LightsStep[]) =>
   run.slice(1).map((step, index) => ({ previous: run[index], step }))
+
+describe('a press on the cell just hit', () => {
+  const run: LightsStep[] = [
+    { target: 4, trap: null },
+    { target: 7, trap: 2 },
+    { target: 4, trap: null }
+  ]
+
+  it('[lights] is the same hit said twice, not a miss', () => {
+    expect(isHitRepeated({ cell: 4, run, step: 1 })).toBe(true)
+    expect(isHitRepeated({ cell: 7, run, step: 2 })).toBe(true)
+  })
+
+  it('[lights] is a miss on any other cell, and on the first light', () => {
+    expect(isHitRepeated({ cell: 3, run, step: 1 })).toBe(false)
+    expect(isHitRepeated({ cell: 4, run, step: 2 })).toBe(false)
+    expect(isHitRepeated({ cell: 4, run, step: 0 })).toBe(false)
+  })
+})
 
 describe('the lights run', () => {
   it('[lights] builds the same run from the same seed', () => {

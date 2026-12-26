@@ -39,7 +39,10 @@ settings (`shelf-cards.ts`).
   move on: the same target and trap come back when the board relights.
 - **A miss** — a cell neither lit nor trapped — darkens the board for
   `MISS_FREEZE_MS` (300 ms). Without it, sweeping a hand over all nine cells
-  is the best play.
+  is the best play. **The cell just hit is never a miss** (`isHitRepeated`):
+  an iPhone reports one hit twice, the finger still down, and the board went
+  dark for 300 ms after a third of the hits — the next light seen for a frame,
+  gone, then back, which read as a drawing bug.
 - **The window**: `windowMs`, 20 s by default, 15 to 30. A countdown on every
   screen first, as every round has.
 - **The pay**: a seat's hits over the round's best, as a share of

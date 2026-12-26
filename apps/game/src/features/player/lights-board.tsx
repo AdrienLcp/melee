@@ -7,6 +7,7 @@ import { LIGHTS_CELL_COUNT, type LightsCell } from '@melee/protocol/lights'
 import type { RoundView } from '@melee/protocol/room'
 
 import {
+  isHitRepeated,
   lightsRunLengthOf,
   MISS_FREEZE_MS,
   TRAP_FREEZE_MS
@@ -213,7 +214,9 @@ export const LightsBoard: React.FC<LightsBoardProps> = ({
       return
     }
 
-    setFreeze({ kind: 'miss', serial: nowMs() })
+    if (!isHitRepeated({ cell, run, step })) {
+      setFreeze({ kind: 'miss', serial: nowMs() })
+    }
   }
 
   const onKey = useEffectEvent(
