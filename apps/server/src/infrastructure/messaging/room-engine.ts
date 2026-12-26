@@ -20,6 +20,7 @@ import {
   tableRowOf
 } from '@/infrastructure/reports/ledger-rows'
 import {
+  isNeverSeated,
   liveRoomFactsOf,
   liveRoomRowToWrite,
   type WrittenLiveRoom
@@ -397,14 +398,17 @@ export const closeRoomEngine = (
     engine.heldBroadcast = null
   }
 
-  engine.background(
-    keepLiveRoom({
-      ...liveRoomFactsOfEngine(engine),
-      closedAt: now,
-      code: engine.room.code,
-      openedAt: engine.room.createdAt,
-      updatedAt: now
-    })
-  )
+  if (!isNeverSeated(engine.room)) {
+    engine.background(
+      keepLiveRoom({
+        ...liveRoomFactsOfEngine(engine),
+        closedAt: now,
+        code: engine.room.code,
+        openedAt: engine.room.createdAt,
+        updatedAt: now
+      })
+    )
+  }
+
   engine.discard(ending)
 }

@@ -12,7 +12,7 @@ import {
 
 const OPENED_AT = 1_000_000
 
-const room = {
+const unseatedRoom = {
   ...newRoom({
     code: 'ABCD',
     games: [],
@@ -21,6 +21,11 @@ const room = {
     now: OPENED_AT
   }),
   settings: DEFAULT_ROOM_SETTINGS
+}
+
+const room = {
+  ...unseatedRoom,
+  ledger: { ...unseatedRoom.ledger, peakSeats: 2 }
 }
 
 const FACTS: LiveRoomFacts = {
@@ -46,6 +51,17 @@ describe('liveRoomRowToWrite', () => {
       openedAt: OPENED_AT,
       updatedAt: OPENED_AT + 5
     })
+  })
+
+  it('[live-rooms] writes no row for a room nobody ever sat in', () => {
+    expect(
+      liveRoomRowToWrite({
+        facts: { ...FACTS, seatCount: 0 },
+        last: null,
+        now: OPENED_AT + 5,
+        room: unseatedRoom
+      })
+    ).toBeNull()
   })
 
   it('[live-rooms] skips a commit that changes nothing the page shows', () => {

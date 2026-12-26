@@ -26,9 +26,12 @@ describe('live rooms and what a room reports', () => {
     await harness.stop()
   })
 
-  it('[live-rooms] writes a row as a room opens, gains a seat and closes, and never a name', async () => {
+  it('[live-rooms] writes a row once a room gains a seat and as it closes, and never a name', async () => {
     const { code, host } = await harness.openRoom(FAST_GAME)
     const rowOf = () => harness.reports.liveRoomRows.get(code)
+
+    await harness.seat({ code, nickname: 'Zoe Martin' })
+    await waitFor(() => rowOf()?.seatCount === 1, 'the seat to be counted')
 
     expect(rowOf()).toMatchObject({
       closedAt: null,
@@ -37,14 +40,24 @@ describe('live rooms and what a room reports', () => {
       phase: 'lobby',
       wallCount: 0
     })
-
-    await harness.seat({ code, nickname: 'Zoe Martin' })
-    await waitFor(() => rowOf()?.seatCount === 1, 'the seat to be counted')
-
     expect(JSON.stringify(rowOf())).not.toContain('Zoe')
 
     host.send({ type: 'host.closeRoom' })
     await waitFor(() => rowOf()?.closedAt != null, 'the room to say it closed')
+  })
+
+  it('[live-rooms] keeps no row of a room nobody sat in, open or closed', async () => {
+    const { code, host } = await harness.openRoom(FAST_GAME)
+
+    expect(harness.reports.liveRoomRows.has(code)).toBe(false)
+
+    host.send({ type: 'host.closeRoom' })
+    await waitFor(
+      () => host.frames.some(({ message }) => message.type === 'error'),
+      'the room to close'
+    )
+
+    expect(harness.reports.liveRoomRows.has(code)).toBe(false)
   })
 
   it('[live-rooms] follows the phase as a round opens', async () => {

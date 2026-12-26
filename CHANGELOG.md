@@ -578,6 +578,8 @@ one part.
 - `[Server]` **A crawler no longer opens tables.** Meta's followed every
   game's link and opened one empty table each, listed on `/admin`. A browser
   that signs itself as a crawler is now refused a table.
+- `[Server]` **`/admin` lists a table once somebody sits at it.** One opened
+  and left empty no longer shows among the live tables.
 - `[Game]` **Lumières asks less of a phone.** The ring a hit leaves behind was
   redrawn on every frame of the race; it is now stamped in one go, which takes
   a quarter off the work of each hit. It also stands over the squares, so

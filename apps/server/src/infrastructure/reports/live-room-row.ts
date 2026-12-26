@@ -78,8 +78,12 @@ const isSameFacts = (first: LiveRoomFacts, second: LiveRoomFacts): boolean =>
   first.seatCount === second.seatCount &&
   first.wallCount === second.wallCount
 
+/** Nobody ever sat and no round opened: a door pressed and left, or a robot, which `/admin` does not list. */
+export const isNeverSeated = ({ ledger, players, round }: Room): boolean =>
+  players.size === 0 && ledger.peakSeats === 0 && round === null
+
 /**
- * The row to write, or `null` when the last one still says it all. A room
+ * The row to write, or `null` when nobody ever sat or the last one still says it all. A room
  * commits on every frame that changes it — a guess, a vote, a ready press —
  * and only a change `/admin` shows, or the touch falling due, costs a write.
  */
@@ -94,9 +98,10 @@ export const liveRoomRowToWrite = ({
   now: number
   room: Room
 }): AdminLiveRoom | null =>
-  last !== null &&
-  isSameFacts(last.facts, facts) &&
-  now - last.at < LIVE_ROOM_TOUCH_MS
+  isNeverSeated(room) ||
+  (last !== null &&
+    isSameFacts(last.facts, facts) &&
+    now - last.at < LIVE_ROOM_TOUCH_MS)
     ? null
     : {
         ...facts,
