@@ -947,6 +947,10 @@
           &[data-long-choices] > .answered-pawns
             display: none
 
+          // WebKit sets the bank's longest question a line longer.
+          &:has(> .printed-choices):not(.wall-page *) > .round-card .category
+            display: none
+
         @container playing (width < 35rem) and (height < 20rem)
           &[data-choices] .answer-tile
             min-height: var(--target)

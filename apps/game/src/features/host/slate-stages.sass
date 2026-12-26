@@ -229,8 +229,9 @@
       overflow-y: auto
 
       // A television's height holds the sheets or the key and the names, not
-      // all three: the game tab keeps its own copy of the two editors.
-      @media (height < 36rem)
+      // all three: the game tab keeps its own copy of the two editors. A
+      // folding phone's, a little taller, loses more of it to the header.
+      @media (height < 38rem)
         > :not(.sheets)
           display: none
 
@@ -537,7 +538,7 @@
     // token its size and the press its height, or the last answer ran under
     // the presses.
     @include layout.wide
-      @media (height < 36rem)
+      @media (height < 38rem)
         .token
           --token-size: clamp(3.5rem, min(20cqh, 18cqi), 9.5rem)
 

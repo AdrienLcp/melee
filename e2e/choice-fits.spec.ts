@@ -5920,13 +5920,17 @@ const measureAnswering = ({
           return false
         }
 
-        const slack = Math.max(1, 0.05 * Number.parseFloat(style.fontSize))
+        const em = Number.parseFloat(style.fontSize)
+        const slack = Math.max(1, 0.05 * em)
+        // Firefox counts the face's whole descent, a tenth of an em under a
+        // tight line and past any descender's ink.
+        const slackDown = Math.max(1, 0.12 * em)
         // Clipped across only, ink past the line box is drawn, never cut.
         const isCutDown = style.overflowY !== 'visible'
 
         return (
           element.scrollWidth > element.clientWidth + slack ||
-          (isCutDown && element.scrollHeight > element.clientHeight + slack)
+          (isCutDown && element.scrollHeight > element.clientHeight + slackDown)
         )
       })
       .map(
