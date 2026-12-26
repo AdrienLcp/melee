@@ -13,6 +13,7 @@ import { LazyChatBubbles } from '@/presentation/chat/lazy-chat-bubbles'
 import { TableChatProvider } from '@/presentation/chat/table-chat'
 import { AppMenu } from '@/presentation/components/app-menu'
 import { LazyNoticeRegion } from '@/presentation/components/lazy-notice-region'
+import { LazyTooSmallScreen } from '@/presentation/components/lazy-too-small-screen'
 import {
   PageOffTheMenu,
   pageOpensNoLonger
@@ -93,6 +94,7 @@ export const AppShell: React.FC = () => {
                 <ReconnectingNotice />
                 <LazyChatBubbles />
                 <LazyNoticeRegion />
+                <LazyTooSmallScreen />
               </div>
             </RoomActionsProvider>
           </TableChatProvider>

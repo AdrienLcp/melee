@@ -1,0 +1,30 @@
+// Side-effect module: styles `.too-small-screen`, the notice a closed Flip reads in place of the app.
+
+@layer components
+  .too-small-screen
+    align-items: center
+    background: var(--field)
+    display: flex
+    inset: 0
+    justify-content: center
+    padding: var(--space-m)
+    position: fixed
+    // Over every sheet, the shelf's at 30 the highest.
+    z-index: 31
+
+    &[data-entering]
+      animation: too-small-screen-fades var(--transition-base, 0s) var(--ease-out)
+
+    &[data-exiting]
+      animation: too-small-screen-fades var(--transition-base, 0s) var(--ease-in) reverse forwards
+
+    .too-small-notice,
+    .too-small-dialog
+      display: flex
+      justify-content: center
+      outline: none
+      width: 100%
+
+  @keyframes too-small-screen-fades
+    from
+      opacity: 0

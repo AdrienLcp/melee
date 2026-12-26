@@ -4219,6 +4219,11 @@ export const EN_DICTIONARY = defineDictionary({
       tech: 'Technology'
     }
   },
+  tooSmallScreen: {
+    /** Over the whole app, on a closed Flip's cover screen. */
+    detail: 'Join the table on a bigger screen.',
+    title: 'Screen too small'
+  },
   wall: {
     arriving: 'The table is on its way…',
     hostAway: {

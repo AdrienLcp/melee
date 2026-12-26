@@ -318,6 +318,24 @@ export const onShownViewportChange = (
   }
 }
 
+/** The device's own screen, in CSS pixels, whatever the window or a keyboard leaves of it. */
+export const deviceScreen = (): { height: number; width: number } => ({
+  height: window.screen.height,
+  width: window.screen.width
+})
+
+/** Whether a finger can press this screen, a touch laptop's included. */
+export const isTouchScreen = (): boolean => navigator.maxTouchPoints > 0
+
+/** A phone folded or unfolded: the page moves to the other screen, at its size. */
+export const onDeviceScreenChange = (listener: () => void): (() => void) => {
+  window.addEventListener('resize', listener)
+
+  return () => {
+    window.removeEventListener('resize', listener)
+  }
+}
+
 /** The layout viewport's width, scrollbar included, as a script in the head reads it too. */
 export const viewportWidth = (): number => window.innerWidth
 

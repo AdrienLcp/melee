@@ -7025,6 +7025,13 @@ for (const keyboard of KEYBOARD_SCREENS) {
         })
         await page.addInitScript(() => {
           localStorage.setItem('melee:locale', 'fr')
+          // A keyboard takes from the window, never from the screen, which
+          // Playwright shrinks with it: under 500px the app reads a closed
+          // Flip and lays its notice over the page.
+          Object.defineProperties(window.screen, {
+            height: { value: 844 },
+            width: { value: 390 }
+          })
         })
         await page.setViewportSize({ height: 844, width: 390 })
         await page.goto(path)
@@ -7075,6 +7082,37 @@ for (const keyboard of KEYBOARD_SCREENS) {
     }
   }
 }
+
+/** A closed Flip's cover screen, one viewport a generation. */
+const COVER_SCREENS = [
+  [399, 280],
+  [361, 300],
+  [466, 320]
+] as const
+
+test('[layout] player, a closed Flip: told the screen is too small, and back in the round once unfolded', async ({
+  page
+}) => {
+  await serveRoom({ page, view: choosingView(LONGEST_PROMPT) })
+  await page.addInitScript(() => {
+    localStorage.setItem('melee:locale', 'fr')
+    Object.defineProperty(navigator, 'maxTouchPoints', { value: 5 })
+  })
+  await page.setViewportSize({ height: 830, width: 411 })
+  await page.goto(`/play/${ROOM_CODE}`)
+  await expect(page.locator('.answer-tile')).toHaveCount(4)
+
+  const card = page.locator('.too-small-screen .notice-card')
+
+  for (const [width, height] of COVER_SCREENS) {
+    await resizeTo({ height, page, width })
+    await expect(card).toBeInViewport({ ratio: 1 })
+  }
+
+  await resizeTo({ height: 830, page, width: 411 })
+  await expect(card).toBeHidden()
+  await expect(page.locator('.answer-tile')).toHaveCount(4)
+})
 
 /**
  * An engine that lays its keyboard over the page — Safari on iOS, the

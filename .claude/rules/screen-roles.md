@@ -173,6 +173,12 @@ focused the question, the field and the send press still sit in it: at
 320×284 the seated console hides its tab bar until the keyboard goes down.
 `DESIGN.md`, _A keyboard is half the screen_, holds the engines.
 
+**A screen whose long side is under 500px plays nothing**: a closed Flip's
+cover reads _Écran trop petit_ over the app (`LazyTooSmallScreen`), which stays
+mounted under it, so unfolding finds the round again. The device's
+screen decides, never the window: a keyboard up leaves an ordinary phone a
+page as small.
+
 ## The shapes every screen is checked at
 
 16:9 and 9:16, small and large, and a folding phone open or closed

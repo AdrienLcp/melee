@@ -4543,6 +4543,10 @@ const PORTUGUESE = defineDictionary({
       tech: 'Tecnologia'
     }
   },
+  tooSmallScreen: {
+    detail: 'Junta-te à mesa num ecrã maior.',
+    title: 'Ecrã demasiado pequeno'
+  },
   wall: {
     arriving: 'A mesa está a caminho…',
     hostAway: {

@@ -243,6 +243,10 @@ one part.
 
 ### Improvements
 
+- `[Game]` **A closed Flip says its screen is too small.** Its cover screen
+  cut most games; it now reads _Écran trop petit. Rejoins la table sur un
+  écran plus grand._, and the round is where it was once the phone is
+  unfolded.
 - `[Server]` **A quiz question about a record says when it was true.** _Fin
   2026, quel film…_: some 380 questions on sales, titles, rankings and
   offices, in the three languages, were checked against a source and dated, so

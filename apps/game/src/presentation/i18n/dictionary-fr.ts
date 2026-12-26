@@ -4047,6 +4047,10 @@ export const FR_DICTIONARY = defineDictionary({
       tech: 'Technologie'
     }
   },
+  tooSmallScreen: {
+    detail: 'Rejoins la table sur un écran plus grand.',
+    title: 'Écran trop petit'
+  },
   wall: {
     arriving: 'La table arrive…',
     hostAway: {
