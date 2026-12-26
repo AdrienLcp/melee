@@ -17,6 +17,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import type { PlayerAnswer } from './answer-forms'
 import { useLean } from './use-lean'
+import { useSentAnswer } from './use-sent-answer'
 
 import './think-alike-answer.sass'
 
@@ -59,13 +60,16 @@ export const ThinkAlikeAnswer: React.FC<ThinkAlikeAnswerProps> = ({
   const translate = useTranslate()
   const leaning = useLean({ closesInMs, onLean })
   const [draft, setDraft] = useState('')
-  const [sentAnswer, setSentAnswer] = useState<string | null>(null)
+  const isCounted = round.answers.some((answer) => answer.playerId === youId)
+  const [sentAnswer, setSentAnswer] = useSentAnswer<string>({
+    isCounted,
+    round
+  })
   const content = thinkAlikeContent(round)
   const seat = players.findIndex((player) => player.id === youId)
   // The server's record is what survives a reload, and it carries the line back with it.
   const sent = sentAnswer ?? content?.yourAnswer ?? null
-  const hasAnswered =
-    sent !== null || round.answers.some((answer) => answer.playerId === youId)
+  const hasAnswered = sent !== null || isCounted
 
   if (content === null) {
     return null

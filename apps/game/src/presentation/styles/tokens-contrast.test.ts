@@ -200,6 +200,11 @@ describe('colour tokens', () => {
           minimum: WCAG_AA.nonText
         },
         {
+          background: '--card',
+          foreground: '--good-edge',
+          minimum: WCAG_AA.nonText
+        },
+        {
           background: '--board',
           foreground: '--wrong-ink',
           minimum: WCAG_AA.nonText

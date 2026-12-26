@@ -573,6 +573,32 @@ one part.
 
 ### Fixes
 
+- `[Game]` **An answer that never arrived can be given again.** Refused under
+  a pause, or lost in a connection that dropped, it left the seat's screen
+  locked for the whole round. The screen now hands the answer back; a Petit
+  Bac or slate sheet sends its lines again by itself.
+- `[Server]` **A score below zero no longer freezes the table.** A host taking
+  points back could bring a seat or a team under zero, and every screen then
+  refused what the room sent.
+- `[Shared]` **A question's id stays on the server.** The emoji rubric's ids
+  spell the title to find, and each screen received them.
+- `[Server]` **A round no longer waits for somebody gone.** It ends when the
+  last seat it waited for leaves or is removed, and a room read back after a
+  restart counts out the seats whose screens never came back.
+- `[Server]` **Two candidates always hold the right one.** When a clip would
+  not load and another took its place, the pair dealt to _Au choix_ was still
+  the first clip's.
+- `[Server]` **A pause stops the clock for good.** It started again under the
+  pause when the seat holding the floor left.
+- `[Game]` **A sound check stopped while it loads says nothing.** It announced
+  a fault nobody had, or still played on the wall.
+- `[Game]` **Found marks read in the dark theme**, in Pairs and in _Le compte
+  est bon_.
+- `[Server]` **Wrong or giveaway questions fixed.** The longest British reign
+  is Elizabeth II's, no longer Louis XIV's; six questions whose words said
+  their answer and twelve offering the same line twice are gone, and three
+  more reworded. Seven clues of _Cinq indices_ are true again, and the
+  silhouette of the two-humped camel says so in English.
 - `[Server]` **The brick riddle leaves the quiz.** _A brick weighs 1 kg plus
   half a brick_ was hard only by the way it was put.
 - `[Server]` **A crawler no longer opens tables.** Meta's followed every
@@ -1163,6 +1189,11 @@ one part.
 
 ### Internal
 
+- **Dependencies moved up.** pnpm, Vite+, lucide and Hono's Node server.
+  `sass` stays under 2, which Vite+ does not take yet, and `flag-icons` at its
+  version: rebuilding the flags re-tiers them from fresh Wikipedia views.
+- `[Server]` **The question build deals no line twice.** Swapping a decoy
+  only looked at the ones already kept, so it could land on the next one.
 - `[Server]` **The build's own files no longer count against Cloudflare's
   daily requests.** Every file of `/assets/*` went through the Worker, some
   fifty a fresh browser, and a day of tests reached 75 % of the ceiling that

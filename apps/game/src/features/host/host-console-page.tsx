@@ -256,7 +256,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   // anywhere a reload would find it again.
   const [rightAway, setRightAway] = useState<RightAwayStart>('idle')
 
-  useReportConnection({ clock, openings, status })
+  useReportConnection({ clock, openings, refusal: error, status })
   useOwnLinesInRoom({ send, view })
   usePhaseField(view?.phase ?? null)
   const slateWall = useSlateWall(view)

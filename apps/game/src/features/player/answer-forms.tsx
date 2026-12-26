@@ -32,6 +32,7 @@ import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import type { PlainTranslationKey } from '@/presentation/i18n/translation'
 
 import { useLean } from './use-lean'
+import { useSentAnswer } from './use-sent-answer'
 
 import './answer-forms.sass'
 
@@ -171,7 +172,12 @@ export const ChoiceAnswer: React.FC<ChoiceAnswerProps> = ({
   youId
 }) => {
   const { locale } = useI18n()
-  const [chosenIndex, setChosenIndex] = useState<number | null>(null)
+  const isCounted =
+    round?.answers.some((answer) => answer.playerId === youId) ?? false
+  const [chosenIndex, setChosenIndex] = useSentAnswer<number>({
+    isCounted,
+    round
+  })
 
   if (round === null) {
     return null
@@ -180,9 +186,7 @@ export const ChoiceAnswer: React.FC<ChoiceAnswerProps> = ({
   // The server's answer is what survives a reload; the local pick is there
   // because the round trip is 20–80 ms and a grid that stays live that long
   // takes a second press the server then refuses in silence.
-  const hasAnswered =
-    chosenIndex !== null ||
-    round.answers.some((answer) => answer.playerId === youId)
+  const hasAnswered = chosenIndex !== null || isCounted
   const candidates = candidatesIn({ locale, round })
 
   return (
@@ -248,7 +252,10 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
   const translate = useTranslate()
   const leaning = useLean({ closesInMs, onLean })
   const [guess, setGuess] = useState('')
-  const [sentLine, setSentLine] = useState<string | null>(null)
+  const [sentLine, setSentLine] = useSentAnswer<string>({
+    isCounted: verdict !== null,
+    round
+  })
   const field = useRef<HTMLElement>(null)
 
   if (round === null) {

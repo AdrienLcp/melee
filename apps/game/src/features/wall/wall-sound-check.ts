@@ -48,6 +48,10 @@ export const useWallSoundCheck = ({
 
     const outcome = await check.play(url)
 
+    if (outcome === null) {
+      return
+    }
+
     send({ checkId, outcome, type: 'speaker.reportSoundCheck' })
     saySoundCheck({
       onRetry: () => {

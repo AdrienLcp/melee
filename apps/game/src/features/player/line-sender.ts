@@ -15,6 +15,8 @@ export type LineSender = {
   dispose: () => void
   /** Sends every line not yet sent, now: a field left, a stop called, the sheet closing. */
   flush: () => void
+  /** Sends every line again, now: a frame written into a socket that was dying never arrived, so a reopened one is owed them. */
+  resend: () => void
 }
 
 /**
@@ -61,5 +63,10 @@ export const createLineSender = (
     }
   }
 
-  return { change, dispose, flush }
+  const resend = (): void => {
+    sent.clear()
+    flush()
+  }
+
+  return { change, dispose, flush, resend }
 }

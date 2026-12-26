@@ -1,5 +1,5 @@
 import type React from 'react'
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { PublicPlayer, RoundView } from '@melee/protocol/room'
@@ -11,6 +11,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import type { PlayerAnswer } from './answer-forms'
 import { useSeatColumns } from './use-seat-columns'
+import { useSentAnswer } from './use-sent-answer'
 
 import './most-likely-ballot.sass'
 
@@ -37,12 +38,15 @@ export const MostLikelyBallot: React.FC<MostLikelyBallotProps> = ({
   youId
 }) => {
   const translate = useTranslate()
-  const [castFor, setCastFor] = useState<PlayerId | null>(null)
+  const isCounted = round.answers.some((answer) => answer.playerId === youId)
+  const [castFor, setCastFor] = useSentAnswer<PlayerId>({
+    isCounted,
+    round
+  })
   // The server's record is what survives a reload; the local one covers the
   // round trip, in which a grid left live takes a second press it then refuses.
   const ballot = castFor ?? mostLikelyContent(round)?.yourBallot ?? null
-  const hasVoted =
-    ballot !== null || round.answers.some((answer) => answer.playerId === youId)
+  const hasVoted = ballot !== null || isCounted
   const seats = selfFirst(
     players
       .map((player, seat) => ({ player, seat }))

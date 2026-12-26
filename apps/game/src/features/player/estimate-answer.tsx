@@ -19,6 +19,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import type { PlayerAnswer } from './answer-forms'
 import { useLean } from './use-lean'
+import { useSentAnswer } from './use-sent-answer'
 
 import './estimate-answer.sass'
 
@@ -52,13 +53,16 @@ export const EstimateAnswer: React.FC<EstimateAnswerProps> = ({
   const quantityWords = useQuantityWords()
   const unitName = useUnitName()
   const [guess, setGuess] = useState(Number.NaN)
-  const [sentGuess, setSentGuess] = useState<number | null>(null)
+  const isCounted = round.answers.some((answer) => answer.playerId === youId)
+  const [sentGuess, setSentGuess] = useSentAnswer<number>({
+    isCounted,
+    round
+  })
   const content = estimateContent(round)
   // The server's record is what survives a reload, and it carries the guess
   // back with it.
   const sent = sentGuess ?? content?.yourGuess ?? null
-  const hasAnswered =
-    sent !== null || round.answers.some((answer) => answer.playerId === youId)
+  const hasAnswered = sent !== null || isCounted
 
   if (content === null) {
     return null

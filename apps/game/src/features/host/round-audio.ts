@@ -210,9 +210,10 @@ export type SoundCheck = {
   /**
    * Plays `url` through the element blessed when the check was armed, and
    * resolves as soon as the browser has said how it went: `heard` once it
-   * moves — then it sounds for `SOUND_CHECK_MS` — or the fault it met.
+   * moves — then it sounds for `SOUND_CHECK_MS` — or the fault it met. `null`
+   * once stopped before that: somebody cut it, which is no news to say.
    */
-  play: (url: string) => Promise<SoundCheckOutcome>
+  play: (url: string) => Promise<SoundCheckOutcome | null>
   stop: () => void
 }
 
@@ -233,6 +234,8 @@ export const armSoundCheck = ({
 }): SoundCheck => {
   const audio = new Audio(SILENCE)
   let cut: number | undefined
+  let isStopped = false
+  let settleAsStopped = (): void => {}
 
   audio.volume = volume
 
@@ -242,14 +245,16 @@ export const armSoundCheck = ({
   )
 
   const stop = (): void => {
+    isStopped = true
     window.clearTimeout(cut)
     audio.pause()
+    settleAsStopped()
     onEnded()
   }
 
   const outcomeOf = (url: string) =>
-    new Promise<SoundCheckOutcome>((resolve) => {
-      const settle = (outcome: SoundCheckOutcome): void => {
+    new Promise<SoundCheckOutcome | null>((resolve) => {
+      const settle = (outcome: SoundCheckOutcome | null): void => {
         window.clearTimeout(stalled)
         audio.removeEventListener('error', onError)
         audio.removeEventListener('timeupdate', onMoved)
@@ -268,6 +273,9 @@ export const armSoundCheck = ({
         settle('stalled')
       }, SOUND_CHECK_STALL_MS)
 
+      settleAsStopped = () => {
+        settle(null)
+      }
       audio.addEventListener('error', onError)
       audio.addEventListener('timeupdate', onMoved)
       audio.pause()
@@ -283,7 +291,13 @@ export const armSoundCheck = ({
 
   return {
     play: async (url) => {
-      if ((await blessing) === 'NotAllowedError') {
+      const refused = await blessing
+
+      if (isStopped) {
+        return null
+      }
+
+      if (refused === 'NotAllowedError') {
         onEnded()
 
         return 'blocked'
@@ -293,7 +307,7 @@ export const armSoundCheck = ({
 
       if (outcome === 'heard') {
         cut = window.setTimeout(stop, SOUND_CHECK_MS)
-      } else {
+      } else if (outcome !== null) {
         stop()
       }
 

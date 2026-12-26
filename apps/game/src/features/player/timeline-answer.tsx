@@ -15,6 +15,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import type { PlayerAnswer } from './answer-forms'
 import { useLean } from './use-lean'
+import { useSentAnswer } from './use-sent-answer'
 
 import './timeline-answer.sass'
 
@@ -51,12 +52,13 @@ export const TimelineAnswer: React.FC<TimelineAnswerProps> = ({
   const [order, setOrder] = useState<TimelineEventId[]>(() =>
     events.map((event) => event.id)
   )
-  const [isSent, setIsSent] = useState(false)
+  const isCounted = round.answers.some((answer) => answer.playerId === youId)
+  const [sent, setSent] = useSentAnswer<true>({ isCounted, round })
+  const isSent = sent !== null
 
   // The server's record is what survives a reload; the order itself does not,
   // since no screen is told what anyone sent before the reveal.
-  const hasAnswered =
-    isSent || round.answers.some((answer) => answer.playerId === youId)
+  const hasAnswered = isSent || isCounted
   const showsCards = !hasAnswered || isSent
   const ordered = order
     .map((id) => events.find((event) => event.id === id))
@@ -109,7 +111,7 @@ export const TimelineAnswer: React.FC<TimelineAnswerProps> = ({
 
             if (onAnswer({ eventIds: order, kind: 'order' })) {
               fadeOffACopyOfTheForm(event.target)
-              setIsSent(true)
+              setSent(true)
             }
           }}
           size='large'

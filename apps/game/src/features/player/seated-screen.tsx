@@ -105,7 +105,7 @@ export const SeatedScreen: React.FC<SeatedScreenProps> = ({
 
   useWorldMapAhead(view?.settings.lineUp ?? [])
 
-  useReportConnection({ clock, openings, status })
+  useReportConnection({ clock, openings, refusal: error, status })
   usePhaseField(view?.phase ?? null)
   const isRoundDealt = useRoundDealt(view)
   const isStageLate = useStageLandsLate(view)

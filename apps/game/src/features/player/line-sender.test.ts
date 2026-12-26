@@ -91,4 +91,19 @@ describe('a sheet’s lines on their way', () => {
 
     expect(written.map(({ text }) => text)).toEqual(['Bison'])
   })
+  it('[petitbac] sends every line again once the socket it was written into died', () => {
+    const { sender, written } = recorder()
+
+    sender.change(0, 'Brazil')
+    sender.change(2, 'Bison')
+    sender.flush()
+    sender.resend()
+
+    expect(written.map(({ line, text }) => `${line}:${text}`)).toEqual([
+      '0:Brazil',
+      '2:Bison',
+      '0:Brazil',
+      '2:Bison'
+    ])
+  })
 })

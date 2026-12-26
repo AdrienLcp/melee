@@ -103,6 +103,8 @@ export const useSoundCheck = ({
   const [isTesting, setIsTesting] = useState(false)
   const checkRef = useRef<SoundCheck | null>(null)
   const isAwaitingWallRef = useRef(false)
+  /** The press the wall's sample is being fetched for; a stop drops it, so the sample is never sent. */
+  const wallAskRef = useRef<symbol | null>(null)
   const wallEndRef = useRef<number | undefined>(undefined)
 
   const endOnWallAfter = (ms: number): void => {
@@ -144,15 +146,22 @@ export const useSoundCheck = ({
 
     const outcome = await check.play(sample.data.previewUrl)
 
-    if (outcome !== 'heard' || checkRef.current === check) {
+    if (outcome !== null) {
       saySoundCheck({ onRetry: test, outcome })
     }
   }
 
   const testOnWall = async (): Promise<void> => {
+    const ask = Symbol('asked of the wall')
+
+    wallAskRef.current = ask
     setIsTesting(true)
 
     const sample = await fetchSoundCheck()
+
+    if (wallAskRef.current !== ask) {
+      return
+    }
 
     if (sample.status === 'failure') {
       setIsTesting(false)
@@ -179,6 +188,7 @@ export const useSoundCheck = ({
       checkRef.current.stop()
     } else {
       isAwaitingWallRef.current = false
+      wallAskRef.current = null
       window.clearTimeout(wallEndRef.current)
       send({ type: 'host.stopSoundTest' })
       setIsTesting(false)

@@ -18,6 +18,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import type { PlayerAnswer } from './answer-forms'
 import { useLean } from './use-lean'
+import { useSentAnswer } from './use-sent-answer'
 
 import './swatch-answer.sass'
 
@@ -52,12 +53,15 @@ export const SwatchAnswer: React.FC<SwatchAnswerProps> = ({
   const translate = useTranslate()
   const leaning = useLean({ closesInMs, onLean })
   const [colour, setColour] = useState<ColourHex>(PICKER_START_COLOUR)
-  const [sentColour, setSentColour] = useState<ColourHex | null>(null)
+  const isCounted = round.answers.some((answer) => answer.playerId === youId)
+  const [sentColour, setSentColour] = useSentAnswer<ColourHex>({
+    isCounted,
+    round
+  })
   // The server's record is what survives a reload, and it carries the colour
   // back with it.
   const sent = sentColour ?? swatchContent(round)?.yourColour ?? null
-  const hasAnswered =
-    sent !== null || round.answers.some((answer) => answer.playerId === youId)
+  const hasAnswered = sent !== null || isCounted
 
   if (hasAnswered) {
     return (

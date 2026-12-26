@@ -17,6 +17,7 @@ import type { PlainTranslationKey } from '@/presentation/i18n/translation'
 
 import type { PlayerAnswer } from './answer-forms'
 import { useLean } from './use-lean'
+import { useSentAnswer } from './use-sent-answer'
 
 import './matchsticks-move.sass'
 
@@ -56,7 +57,10 @@ export const MatchsticksMove: React.FC<MatchsticksMoveProps> = ({
   const content = matchsticksContent(round)
   const [lifted, setLifted] = useState<StickPlace | null>(null)
   const [placed, setPlaced] = useState<StickMove | null>(null)
-  const [isSent, setIsSent] = useState(false)
+  const [sentMove, setSentMove] = useSentAnswer<StickMove>({
+    isCounted: content !== null && content.yourMove !== null,
+    round
+  })
   // Remounts the board with focus on its first stick once a move is put back,
   // since the press that put it back is disabled under the reader.
   const [putBackCount, setPutBackCount] = useState(0)
@@ -67,7 +71,7 @@ export const MatchsticksMove: React.FC<MatchsticksMoveProps> = ({
 
   const glyphs = content.puzzle.glyphs
   // The server's copy is what survives a reload.
-  const sent = content.yourMove ?? (isSent ? placed : null)
+  const sent = content.yourMove ?? sentMove
 
   const hintKey: PlainTranslationKey =
     sent !== null
@@ -138,7 +142,7 @@ export const MatchsticksMove: React.FC<MatchsticksMoveProps> = ({
                   onAnswer({ kind: 'move', move: placed })
                 ) {
                   leaning.cancel()
-                  setIsSent(true)
+                  setSentMove(placed)
                 }
               }}
               size='large'

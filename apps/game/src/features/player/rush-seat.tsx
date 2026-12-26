@@ -1,5 +1,4 @@
 import type React from 'react'
-import { useState } from 'react'
 import { Button as ReactAriaButton } from 'react-aria-components'
 
 import type { PlayerId } from '@melee/protocol/identifiers'
@@ -17,6 +16,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useRushPot } from '@/presentation/theme/use-rush-pot'
 
 import { RushPot } from './rush-pot'
+import { useSentAnswer } from './use-sent-answer'
 
 import './rush-seat.sass'
 
@@ -48,7 +48,12 @@ export const RushSeat: React.FC<RushSeatProps> = ({
   youId
 }) => {
   const translate = useTranslate()
-  const [sentRoundId, setSentRoundId] = useState<string | null>(null)
+  const [sentRoundId, setSentRoundId] = useSentAnswer<string>({
+    isCounted:
+      rushContent(round)?.takes.some(({ playerId }) => playerId === youId) ??
+      false,
+    round
+  })
   const content = rushContent(round)
   const pot = useRushPot({
     climbMs: content?.climbMs ?? 1,
@@ -81,9 +86,11 @@ export const RushSeat: React.FC<RushSeatProps> = ({
       return
     }
 
-    setSentRoundId(round.id)
     buzzFeedback('press')
-    onBuzz(round.id)
+
+    if (onBuzz(round.id)) {
+      setSentRoundId(round.id)
+    }
   }
 
   return (

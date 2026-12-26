@@ -15,6 +15,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import type { PlayerAnswer } from './answer-forms'
 import { useLean } from './use-lean'
+import { useSentAnswer } from './use-sent-answer'
 
 import './map-answer.sass'
 
@@ -52,12 +53,13 @@ export const MapAnswer: React.FC<MapAnswerProps> = ({
   const leaning = useLean({ closesInMs, onLean })
   const piece = usePawnPiece({ seat })
   const [point, setPoint] = useState<GeoPoint | null>(null)
-  const [isSent, setIsSent] = useState(false)
+  const isCounted = round.answers.some((answer) => answer.playerId === youId)
+  const [sent, setSent] = useSentAnswer<true>({ isCounted, round })
+  const isSent = sent !== null
 
   // The server's record is what survives a reload — the pawn itself does not,
   // since no screen is told where anyone put theirs before the reveal.
-  const hasAnswered =
-    isSent || round.answers.some((answer) => answer.playerId === youId)
+  const hasAnswered = isSent || isCounted
   const content = atlasContent(round)
 
   return (
@@ -76,7 +78,7 @@ export const MapAnswer: React.FC<MapAnswerProps> = ({
 
                   if (onAnswer({ kind: 'point', point })) {
                     fadeOffACopyOfTheForm(event.target)
-                    setIsSent(true)
+                    setSent(true)
                   }
                 }}
                 size='large'

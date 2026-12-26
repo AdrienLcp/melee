@@ -16,6 +16,7 @@ import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import type { PlayerAnswer } from './answer-forms'
 import { useLean } from './use-lean'
+import { useSentAnswer } from './use-sent-answer'
 
 import './scale-seat.sass'
 
@@ -151,7 +152,11 @@ export const ScaleSeat: React.FC<ScaleSeatProps> = ({
   const piece = useSeatPawnPiece(seat)
   const leaning = useLean({ closesInMs, onLean })
   const [ratio, setRatio] = useState(OPENING_RATIO)
-  const [sentRatio, setSentRatio] = useState<number | null>(null)
+  const isCounted = round.answers.some((answer) => answer.playerId === youId)
+  const [sentRatio, setSentRatio] = useSentAnswer<number>({
+    isCounted,
+    round
+  })
   const resize = (next: number) => {
     const held = withinScale(next)
 
@@ -161,8 +166,7 @@ export const ScaleSeat: React.FC<ScaleSeatProps> = ({
 
   // The server's record is what survives a reload, and it carries the size back.
   const sent = sentRatio ?? content?.yourRatio ?? null
-  const hasSent =
-    sent !== null || round.answers.some((answer) => answer.playerId === youId)
+  const hasSent = sent !== null || isCounted
   const pinch = usePinch({ isOff: hasSent, onScale: resize, ratio })
 
   if (content === null) {

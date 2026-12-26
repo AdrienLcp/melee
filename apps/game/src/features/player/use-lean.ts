@@ -4,7 +4,7 @@ import type { LeanAnswer } from '@melee/protocol/client-message'
 
 import { leanDelayMs } from '@/helpers/lean-delay'
 import { nowMs } from '@/infrastructure/clock'
-import { useSocketOpenings } from '@/presentation/connection/connection-provider'
+import { useOnSocketReopened } from '@/presentation/connection/connection-provider'
 
 import { createLeanSender, type LeanSender } from './lean-sender'
 
@@ -30,8 +30,6 @@ export const useLean = ({
 } => {
   const sender = useRef<LeanSender | null>(null)
   const closesAt = useRef<number | null>(null)
-  const openings = useSocketOpenings()
-  const seenOpenings = useRef(openings)
   const write = useEffectEvent(
     (answer: LeanAnswer | null) => onLean?.(answer) ?? false
   )
@@ -51,12 +49,9 @@ export const useLean = ({
     }
   }, [])
 
-  useEffect(() => {
-    if (openings !== seenOpenings.current) {
-      seenOpenings.current = openings
-      sender.current?.resend()
-    }
-  }, [openings])
+  useOnSocketReopened(() => {
+    sender.current?.resend()
+  })
 
   const cancel = () => {
     sender.current?.cancel()

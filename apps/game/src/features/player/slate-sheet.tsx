@@ -17,6 +17,7 @@ import { Disclosure } from '@/presentation/components/disclosure'
 import { LockIcon } from '@/presentation/components/icons'
 import { TextField } from '@/presentation/components/text-field'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
+import { useOnSocketReopened } from '@/presentation/connection/connection-provider'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import './slate-sheet.sass'
@@ -112,6 +113,14 @@ export const SlateSheet: React.FC<SlateSheetProps> = ({
 
     return () => clearTimeout(timer)
   }, [draft])
+
+  // What was written into the socket that died may never have arrived, and
+  // the sheet the server sends back says which lines did.
+  useOnSocketReopened(() => {
+    for (const index of open) {
+      save(index)
+    }
+  })
 
   if (content === null || shown === null) {
     return null

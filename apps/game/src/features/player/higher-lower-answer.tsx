@@ -17,6 +17,7 @@ import { usePairAsks } from '@/presentation/components/use-pair-asks'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 
 import type { PlayerAnswer } from './answer-forms'
+import { useSentAnswer } from './use-sent-answer'
 
 import './higher-lower-answer.sass'
 
@@ -48,7 +49,11 @@ export const HigherLowerAnswer: React.FC<HigherLowerAnswerProps> = ({
   const { locale, translate } = useI18n()
   const asksOf = usePairAsks()
   const [picks, setPicks] = useState<HigherLowerSide[]>([])
-  const [sentPicks, setSentPicks] = useState<HigherLowerSide[] | null>(null)
+  const isCounted = round.answers.some((answer) => answer.playerId === youId)
+  const [sentPicks, setSentPicks] = useSentAnswer<HigherLowerSide[]>({
+    isCounted,
+    round
+  })
   const content = higherLowerContent(round)
 
   if (content === null) {
@@ -58,8 +63,7 @@ export const HigherLowerAnswer: React.FC<HigherLowerAnswerProps> = ({
   // The server's record is what survives a reload, and it carries the sheet
   // back with it.
   const sent = sentPicks ?? content.yourPicks
-  const hasAnswered =
-    sent !== null || round.answers.some((answer) => answer.playerId === youId)
+  const hasAnswered = sent !== null || isCounted
 
   if (hasAnswered) {
     return (

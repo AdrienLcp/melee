@@ -32,6 +32,7 @@ import { ToggleButton } from '@/presentation/components/toggle-button'
 import { typedName } from '@/presentation/components/typed-name'
 import { useLastShown } from '@/presentation/components/use-last-shown'
 import { VisuallyHidden } from '@/presentation/components/visually-hidden'
+import { useOnSocketReopened } from '@/presentation/connection/connection-provider'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { petitBacCategoryName } from '@/presentation/i18n/petit-bac-category-name'
 import { RichText } from '@/presentation/i18n/rich-text'
@@ -166,6 +167,10 @@ export const PetitBacSheet: React.FC<PetitBacSheetProps> = ({
       sender.current = null
     }
   }, [])
+
+  useOnSocketReopened(() => {
+    sender.current?.resend()
+  })
 
   // The server takes lines a short grace past this moment, so what the sheet
   // holds when its clock runs out lands rather than vanishing with the sheet.
