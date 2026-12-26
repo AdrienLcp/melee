@@ -327,12 +327,31 @@ export const deviceScreen = (): { height: number; width: number } => ({
 /** Whether a finger can press this screen, a touch laptop's included. */
 export const isTouchScreen = (): boolean => navigator.maxTouchPoints > 0
 
-/** A phone folded or unfolded: the page moves to the other screen, at its size. */
+/**
+ * A phone folded or unfolded: the page moves to the other screen, at its size.
+ * Said again a little after each resize, which WebKit fires while the screen
+ * still reads its old size.
+ */
 export const onDeviceScreenChange = (listener: () => void): (() => void) => {
-  window.addEventListener('resize', listener)
+  let rereads: ReturnType<typeof setTimeout>[] = []
+  const stopRereading = () => {
+    for (const reread of rereads) {
+      clearTimeout(reread)
+    }
+  }
+  const onResize = () => {
+    listener()
+    stopRereading()
+    rereads = VIEWPORT_REREAD_DELAYS_MS.map((delayMs) =>
+      setTimeout(listener, delayMs)
+    )
+  }
+
+  window.addEventListener('resize', onResize)
 
   return () => {
-    window.removeEventListener('resize', listener)
+    stopRereading()
+    window.removeEventListener('resize', onResize)
   }
 }
 
