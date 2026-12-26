@@ -76,6 +76,9 @@ Category `logic`, labelled _Logique_, _Logic_, _Lógica_.
 
 ## The first bank: 60 rows
 
+59 since 26/12/2026: the brick that weighs 1 kg plus half a brick went, hard
+only by its wording. A riddle earns its place by the reasoning it asks for.
+
 | Family     | What it asks                                                                                          | Rows |
 | ---------- | ----------------------------------------------------------------------------------------------------- | ---- |
 | Figures    | Which shape, which area, which perimeter, with the lengths written on the shapes; the traps live here | 15   |

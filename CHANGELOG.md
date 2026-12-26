@@ -573,6 +573,8 @@ one part.
 
 ### Fixes
 
+- `[Server]` **The brick riddle leaves the quiz.** _A brick weighs 1 kg plus
+  half a brick_ was hard only by the way it was put.
 - `[Game]` **Lumières asks less of a phone.** The ring a hit leaves behind was
   redrawn on every frame of the race; it is now stamped in one go, which takes
   a quarter off the work of each hit. It also stands over the squares, so

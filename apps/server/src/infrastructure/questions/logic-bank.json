@@ -2231,59 +2231,6 @@
   {
     "accepted": {
       "en": [
-        "2 kilos",
-        "two kilos"
-      ],
-      "fr": [
-        "2 kilos",
-        "deux kilos"
-      ],
-      "pt": [
-        "2 quilos",
-        "dois quilos"
-      ]
-    },
-    "answer": {
-      "en": "2 kg",
-      "fr": "2 kg",
-      "pt": "2 kg"
-    },
-    "choiceOnly": false,
-    "decoys": [
-      {
-        "en": "1.5 kg",
-        "fr": "1,5 kg",
-        "pt": "1,5 kg"
-      },
-      {
-        "en": "1 kg",
-        "fr": "1 kg",
-        "pt": "1 kg"
-      },
-      {
-        "en": "3 kg",
-        "fr": "3 kg",
-        "pt": "3 kg"
-      }
-    ],
-    "family": "riddles",
-    "figure": null,
-    "id": "logic-50",
-    "note": {
-      "en": "Half a brick weighs 1 kg, so a whole one weighs 2 kg.",
-      "fr": "La demi-brique pèse 1 kg, donc la brique entière 2 kg.",
-      "pt": "Meio tijolo pesa 1 kg, por isso o tijolo inteiro pesa 2 kg."
-    },
-    "prompt": {
-      "en": "A brick weighs 1 kg plus half a brick. How much does a brick weigh?",
-      "fr": "Une brique pèse 1 kg plus une demi-brique. Combien pèse une brique ?",
-      "pt": "Um tijolo pesa 1 kg mais meio tijolo. Quanto pesa um tijolo?"
-    },
-    "tier": "medium"
-  },
-  {
-    "accepted": {
-      "en": [
         "10 cents"
       ],
       "fr": [
