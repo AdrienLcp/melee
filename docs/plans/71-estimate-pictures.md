@@ -144,6 +144,9 @@ pictures is what would let it in with a short name beside it.
 - **French architecture under copyright** — the Louvre pyramid, Millau, La
   Défense's towers — ships as Commons keeps it. Commons may delete one; the
   next build then drops the row.
+  It rests on France's exception for private persons outside any commercial
+  use (article L122-5 11° of the _Code de la propriété intellectuelle_): the
+  day Melee earns money or a company publishes it, those pictures go first.
 - `picture-bank.test.ts` holds the bank to the served folder, both ways,
   and to the rows the banks deal.
 
