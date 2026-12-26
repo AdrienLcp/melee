@@ -560,7 +560,7 @@ describe('a quiz through the seam', () => {
 
     expect(quizRound(playerView(zoe))?.prompt.rebus).toBe('🧊🚢💔')
     expect(hostQuestion(host)?.rebus).toBe('🧊🚢💔')
-    expect(transcriptOf(zoe)).not.toContain('Titanic')
+    expect(transcriptOf(zoe)).not.toMatch(/titanic/i)
   })
 
   it('[quiz] never asks the same question twice in one game', async () => {
@@ -574,10 +574,10 @@ describe('a quiz through the seam', () => {
         `round ${round + 1} to open`
       )
 
-      const id = quizRound(playerView(zoe))?.prompt.id
+      const prompt = quizRound(playerView(zoe))?.prompt.prompt.en ?? ''
 
-      expect(asked.has(id ?? '')).toBe(false)
-      asked.add(id ?? '')
+      expect(asked.has(prompt)).toBe(false)
+      asked.add(prompt)
 
       host.send({
         roundId: playerView(zoe)?.round?.id ?? '',

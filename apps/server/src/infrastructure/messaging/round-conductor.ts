@@ -35,11 +35,7 @@ import {
   unplayedEveningLines
 } from '@/domain/round/deck-dealer'
 import { estimateContent } from '@/domain/round/estimate-round'
-import {
-  climbOnTime,
-  climbWhenEveryoneGuessed,
-  fiveCluesContent
-} from '@/domain/round/five-clues-round'
+import { climbOnTime, fiveCluesContent } from '@/domain/round/five-clues-round'
 import { drawFresh } from '@/domain/round/fresh-draw'
 import {
   bankedPairOf,
@@ -73,8 +69,9 @@ import {
   atlasContent,
   blindtestContent,
   closeRound,
+  closeWhenNobodyIsAwaited,
   countInMs,
-  everyoneIsDone,
+  drawnDuo,
   finishGame,
   holdRoundClock,
   isDrawnOnCandidates,
@@ -1335,11 +1332,16 @@ export const replaceUnplayableClip = async (
   } else {
     const now = engine.now()
 
-    room.round.content = blindtestContent({
+    const content = blindtestContent({
       clipId: newClipId(),
       room,
       track: replaced.data.track
     })
+
+    room.round.content = content
+    // The four were shuffled again, so the pair drawn among the old ones no
+    // longer holds the answer.
+    room.round.duoChoiceIndexes = drawnDuo({ content, mode: room.round.mode })
 
     if (room.round.startsAt !== null) {
       room.round.startsAt = Math.max(
@@ -1569,12 +1571,7 @@ const runDeadline = (
 
     case 'presence': {
       room.presenceAnnouncedUntil = now
-      climbWhenEveryoneGuessed(room, now)
-
-      if (isWaitingOnlyOnAnswers(room) && everyoneIsDone(room, now)) {
-        closeRound(room, now)
-      }
-
+      closeWhenNobodyIsAwaited(room, now)
       publishRoom(engine)
 
       return
@@ -1597,25 +1594,6 @@ const runDeadline = (
       return
     }
   }
-}
-
-/**
- * The rounds a `player.answer` closes the moment the last expected seat has
- * answered. A sheet closes item by item or on its clock, and a buzzer or a
- * spoken round on the host's word, so a seat dropping out never ends one.
- */
-const isWaitingOnlyOnAnswers = (room: Room): boolean => {
-  const round = room.round
-
-  return (
-    round !== null &&
-    room.phase === 'playing' &&
-    round.mode.kind !== 'buzzer' &&
-    round.mode.kind !== 'spoken' &&
-    round.content.kind !== 'slate' &&
-    round.content.kind !== 'petitbac' &&
-    round.isPaused !== true
-  )
 }
 
 /**

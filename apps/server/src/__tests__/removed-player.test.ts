@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
+import { DEFAULT_MODE_SETTINGS } from '@melee/protocol/room'
 import type { PlayerServerMessage } from '@melee/protocol/server-message'
 
 import { startRoomHarness } from './node-room-harness'
@@ -120,6 +121,32 @@ describe('a player the host removes', () => {
     expect(
       playerView(ada)?.players.some((player) => player.nickname === 'Zoe')
     ).toBe(false)
+  })
+
+  it('[eviction] ends a round that waited for that seat alone', async () => {
+    const { code, host } = await harness.openRoom({
+      ...SEATED_CONSOLE_GAME,
+      mode: DEFAULT_MODE_SETTINGS.choice
+    })
+    const zoe = await harness.seat({ code, nickname: 'Zoe' })
+    const ada = await harness.seat({ code, nickname: 'Ada' })
+
+    host.send({ type: 'host.startRound' })
+    await waitFor(() => playerView(ada)?.phase === 'playing', 'the clip')
+    ada.send({
+      answer: { choiceIndex: 0, kind: 'choice' },
+      roundId: playerView(ada)?.round?.id ?? '',
+      type: 'player.answer'
+    })
+    await waitFor(
+      () => playerView(zoe)?.round?.answers.length === 1,
+      'Ada to answer'
+    )
+    zoe.send({ type: 'player.leave' })
+    await waitFor(
+      () => playerView(ada)?.phase === 'revealed',
+      'the round to end without Zoe'
+    )
   })
 
   /**

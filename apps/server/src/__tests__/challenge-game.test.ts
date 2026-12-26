@@ -12,6 +12,7 @@ import {
   DEFAULT_ROOM_SETTINGS,
   type RoomSettings
 } from '@melee/protocol/room'
+import { POINT } from '@melee/protocol/scoring'
 import {
   type HostServerMessage,
   type PlayerServerMessage,
@@ -211,6 +212,39 @@ describe('a challenge played at the table', () => {
       pointsForPlace(1)
     ])
     expect(hostView(host)?.round?.awards).toHaveLength(2)
+  })
+
+  it('[challenge] keeps every screen fed when a correction takes back more than a seat holds', async () => {
+    const { anna, ben, host, roundId } = await openChallenge()
+
+    await awardPlaces({
+      host,
+      places: [{ place: 1, target: seatFor(idOf(anna)) }],
+      roundId
+    })
+    host.send({
+      change: { kind: 'points', points: -10 * POINT },
+      target: seatFor(idOf(anna)),
+      type: 'host.adjustScore'
+    })
+    await waitFor(
+      () => scoresOf(host, ['Anna'])[0] === pointsForPlace(1) - 10 * POINT,
+      'the correction'
+    )
+    await awardPlaces({
+      host,
+      places: [{ place: 1, target: seatFor(idOf(ben)) }],
+      roundId
+    })
+    await waitFor(
+      () => scoresOf(host, ['Ben'])[0] === pointsForPlace(1),
+      'the new placement'
+    )
+
+    expect(scoresOf(host, ['Anna'])).toEqual([0])
+    expect(playerView(ben)?.players.map(({ score }) => score)).toContain(
+      pointsForPlace(1)
+    )
   })
 
   it('[challenge] refuses a placement before the table has started', async () => {

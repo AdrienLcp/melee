@@ -756,7 +756,7 @@ const boardPositionOf = ({
 
   const move = room.phase === 'revealed' ? moveOf(moves, holder.id) : 0
 
-  return { case: holder.bankedCase + move, move }
+  return { case: Math.max(0, holder.bankedCase + move), move }
 }
 
 /**
@@ -791,7 +791,7 @@ export const toTeamViews = (room: Room): Team[] => {
       gain: room.phase === 'revealed' ? roundResult : 0,
       id: team.id,
       name: team.name,
-      score: team.bankedScore + roundResult,
+      score: Math.max(0, team.bankedScore + roundResult),
       seatIds: seatsOf(room, team.id).map((seat) => seat.id)
     }
   })

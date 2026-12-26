@@ -239,7 +239,7 @@ export const isDrawnOnCandidates = (mode: ModeSettings): boolean =>
  * The duo of a `staked` round: the answer and one decoy drawn among the
  * other three, in the order the four stand so the pair says nothing of which.
  */
-const drawnDuo = ({
+export const drawnDuo = ({
   content,
   mode
 }: {
@@ -2671,6 +2671,37 @@ const waiveHolds = (round: Round): void => {
 }
 
 /**
+ * The rounds a `player.answer` closes the moment the last expected seat has
+ * answered. A sheet closes item by item or on its clock, and a buzzer or a
+ * spoken round on the host's word, so a seat dropping out never ends one.
+ */
+const isWaitingOnlyOnAnswers = (room: Room): boolean => {
+  const round = room.round
+
+  return (
+    round !== null &&
+    room.phase === 'playing' &&
+    round.mode.kind !== 'buzzer' &&
+    round.mode.kind !== 'spoken' &&
+    round.content.kind !== 'slate' &&
+    round.content.kind !== 'petitbac' &&
+    round.isPaused !== true
+  )
+}
+
+/**
+ * Moves the round on once the seats it still waits for are all answered: a
+ * seat gone, for good or past its grace, was the last one it was held for.
+ */
+export const closeWhenNobodyIsAwaited = (room: Room, now: number): void => {
+  climbWhenEveryoneGuessed(room, now)
+
+  if (isWaitingOnlyOnAnswers(room) && everyoneIsDone(room, now)) {
+    closeRound(room, now)
+  }
+}
+
+/**
  * Ends the open round the way its game ends one, and one function rather than a
  * branch at each caller because the reflex race is what a branch gets wrong:
  * it is buzzer-moded and settles like a simultaneous round, so reading the mode
@@ -2999,7 +3030,8 @@ const resumeOrReveal = (room: Room, now: number): VerdictOutcome => {
   }
 
   room.phase = 'playing'
-  round.runningSince = now
+  // A held room puts the clock back on itself, in `resumeRoundClock`.
+  round.runningSince = round.heldSince === null ? now : null
   touch(room, now)
 
   return 'resumed'
@@ -3007,7 +3039,7 @@ const resumeOrReveal = (room: Room, now: number): VerdictOutcome => {
 
 /**
  * The clue clock picks up where the buzz stopped it, the window's remainder
- * given back, unless the room is paused under the floor. Unlike the shell's
+ * given back, unless the room is held under the floor. Unlike the shell's
  * resume, every seat held is no reason to reveal: the next clue lets them back,
  * and opens at once when every seat still racing has missed on this one. Only
  * the last clue closes the round that way.
@@ -3020,7 +3052,7 @@ const resumeFiveCluesClimb = (room: Room, now: number): VerdictOutcome => {
   }
 
   room.phase = 'playing'
-  round.runningSince = round.isPaused ? null : now
+  round.runningSince = round.heldSince === null ? now : null
   climbWhenEveryoneGuessed(room, now)
 
   if (isFiveCluesSettled(room, now)) {

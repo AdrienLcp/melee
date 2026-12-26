@@ -2,7 +2,10 @@ import type { PlayerId } from '@melee/protocol/identifiers'
 
 import type { Room } from '@/domain/room/room'
 import { removePlayer } from '@/domain/room/room-service'
-import { releaseBuzz } from '@/domain/round/round-service'
+import {
+  closeWhenNobodyIsAwaited,
+  releaseBuzz
+} from '@/domain/round/round-service'
 
 import { forgetSeat } from './room-connections'
 import { publishRoom, type RoomEngine } from './room-engine'
@@ -32,6 +35,7 @@ export const unseat = (playerId: PlayerId, engine: RoomEngine): void => {
   forgetSeat(engine, playerId)
   removePlayer(room, playerId, engine.now())
   releaseBuzz({ now: engine.now(), playerId, room })
+  closeWhenNobodyIsAwaited(room, engine.now())
   publishRoom(engine)
 }
 

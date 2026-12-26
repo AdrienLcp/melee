@@ -15,7 +15,10 @@ import { NOTHING_HEARD } from '@melee/core/blindtest/track-variety'
 
 import { newRoom, type TableMarks } from '@/domain/room/new-room'
 import type { Room } from '@/domain/room/room'
-import { noticeUnseenHostExit } from '@/domain/room/room-service'
+import {
+  noticeUnseenHostExit,
+  noticeUnseenSeatExits
+} from '@/domain/room/room-service'
 import {
   withClipFields,
   withDealtIds,
@@ -300,6 +303,15 @@ export class RoomObject extends DurableObject<Env> {
       })
       noticeUnseenHostExit({
         isHostConnected: isHostConnected(this.engine),
+        now: nowMs(),
+        room: this.engine.room
+      })
+      noticeUnseenSeatExits({
+        connectedIds: new Set(
+          this.engine.connections
+            .all()
+            .flatMap(({ playerId }) => (playerId === null ? [] : [playerId]))
+        ),
         now: nowMs(),
         room: this.engine.room
       })

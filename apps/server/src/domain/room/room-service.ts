@@ -448,6 +448,29 @@ export const noticeUnseenHostExit = ({
   }
 }
 
+/**
+ * The same for the seats: one a stored room still counts as connected, with no
+ * socket behind it, left while the object was down. Left so, every round waits
+ * for it and its nickname stays taken. Counted from the read, so a screen
+ * coming back with everybody else keeps its grace.
+ */
+export const noticeUnseenSeatExits = ({
+  connectedIds,
+  now,
+  room
+}: {
+  connectedIds: ReadonlySet<PlayerId>
+  now: number
+  room: Room
+}): void => {
+  for (const participant of room.players.values()) {
+    if (participant.isConnected && !connectedIds.has(participant.id)) {
+      participant.disconnectedAt = now
+      participant.isConnected = false
+    }
+  }
+}
+
 export const markPlayerDisconnected = (
   room: Room,
   playerId: PlayerId,

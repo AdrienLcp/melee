@@ -125,6 +125,31 @@ describe('a host who pauses the room', () => {
     expect(hostView(host)?.phase).toBe('buzzed')
   })
 
+  it('[pause] spends none of the pause when the seat on the floor leaves under it', async () => {
+    const { code, host } = await harness.openRoom(LONG_CLIP)
+    const player = await harness.seat({ code, nickname: 'Zoe' })
+    const other = await harness.seat({ code, nickname: 'Max' })
+
+    host.send({ type: 'host.startRound' })
+    await waitFor(() => playerView(other)?.phase === 'playing', 'the clip')
+
+    const roundId = hostView(host)?.round?.id ?? ''
+
+    player.send({ roundId, type: 'player.buzz' })
+    await waitFor(() => hostView(host)?.phase === 'buzzed', 'the buzz')
+    host.send({ isPaused: true, roundId, type: 'host.pause' })
+    await waitFor(() => hostView(host)?.isPaused === true, 'the pause')
+    player.send({ type: 'player.leave' })
+    await waitFor(() => hostView(host)?.phase === 'playing', 'the floor freed')
+    await sleep(PAUSED_FOR_MS)
+    host.send({ isPaused: false, roundId, type: 'host.pause' })
+    await waitFor(() => hostView(host)?.isPaused === false, 'the resume')
+
+    expect(playerView(other)?.roundElapsedMs ?? 0).toBeLessThan(
+      PAUSED_FOR_MS / 2
+    )
+  })
+
   it('[pause] gives the countdown back rather than resuming it late', async () => {
     const { code, host } = await harness.openRoom({
       ...LONG_CLIP,

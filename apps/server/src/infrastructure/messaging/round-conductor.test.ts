@@ -1,6 +1,7 @@
 import { Result } from '@adrienlcp/result'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
+import { DEFAULT_MODE_SETTINGS } from '@melee/protocol/room'
 import type { HostTrack } from '@melee/protocol/track'
 
 import { generateHostToken } from '@melee/core/room/host-token'
@@ -363,6 +364,36 @@ describe('a clip replaced before its round starts', () => {
     expect(engine.room.phase).toBe('countdown')
     expect(trackIdOf(engine.room)).toBe(FIRST_TRACK.id)
     expect(engine.room.round?.startsAt).toBe(HELD_UNTIL + 500 + 1_000)
+  })
+
+  it('[clip] keeps the answer in the duo of a round whose clip was replaced', async () => {
+    const { engine, roundId } = await countingDown()
+    const { round } = engine.room
+
+    if (round === null) {
+      throw new Error('no round is counting down')
+    }
+
+    round.mode = DEFAULT_MODE_SETTINGS.staked
+    engine.room.settings.mode = DEFAULT_MODE_SETTINGS.staked
+    engine.room.trackPool = ['a', 'b', 'c', 'd'].map((id) => ({
+      artist: `Artist ${id}`,
+      coverUrl: null,
+      film: null,
+      id,
+      title: `Song ${id}`
+    }))
+    // No position the replacement can draw, so a duo left as it was shows.
+    round.duoChoiceIndexes = [-1, -2]
+    draw.next = async () => Result.success({ faults: [], track: FIRST_TRACK })
+    await replaceUnplayableClip(engine, { reporter: null, roundId })
+
+    const { content } = round
+
+    expect(content.kind).toBe('blindtest')
+    expect(round.duoChoiceIndexes).toContain(
+      content.kind === 'blindtest' ? content.correctChoiceIndex : null
+    )
   })
 
   it("[clip] replaces a round's clip once", async () => {

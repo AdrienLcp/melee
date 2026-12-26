@@ -13,6 +13,7 @@ import {
   markHostAway,
   markPlayerDisconnected,
   noticeUnseenHostExit,
+  noticeUnseenSeatExits,
   removePlayer,
   renameSeat
 } from './room-service'
@@ -489,6 +490,25 @@ describe('claimHost', () => {
     const early = claim({ at: PAST_GRACE, sessionId: 'session-zoe' })
 
     expect(early.status === 'failure' && early.error).toBe('host_reconnecting')
+  })
+
+  it('[room] counts a seat gone whose close nobody heard, and keeps the ones still there', () => {
+    join('Zoe', 'session-zoe')
+    join('Max', 'session-max')
+    noticeUnseenSeatExits({
+      connectedIds: new Set(['player-session-max']),
+      now: LEFT,
+      room
+    })
+
+    expect(room.players.get('player-session-zoe')).toMatchObject({
+      disconnectedAt: LEFT,
+      isConnected: false
+    })
+    expect(room.players.get('player-session-max')).toMatchObject({
+      disconnectedAt: null,
+      isConnected: true
+    })
   })
 
   it('[room] refuses a seated player in a room no console ever claimed', () => {

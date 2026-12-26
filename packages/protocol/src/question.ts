@@ -150,7 +150,10 @@ export const estimatePhotoSchema = z.object({
   width: z.number().int().positive().max(PICTURE_LONG_SIDE)
 })
 
-/** The half a player may see: the question without any of its answers. */
+/**
+ * The half a player may see: the question without any of its answers. Without
+ * its id either, which the banks name after the answer (`rebus-en-titanic`).
+ */
 export const questionPromptSchema = z.object({
   /** `null` for a question an evening brought with no subject of the bank's: the screen shows no chip. */
   category: questionCategorySchema.nullable(),
@@ -162,7 +165,6 @@ export const questionPromptSchema = z.object({
   figure: figureFileSchema.nullable(),
   /** The flag the question is about, drawn beside the prompt; `null` on every other question. */
   flag: flagFileSchema.nullable(),
-  id: z.string().min(1),
   /** The face a "who is this?" question asks to name, beside the prompt; `null` on every other question. */
   photo: estimatePhotoSchema.nullable(),
   /**

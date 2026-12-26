@@ -532,7 +532,8 @@ const toPublicPlayers = ({
     isConnected: isStillExpected(participant, now),
     isReady: participant.isReady,
     nickname: participant.nickname,
-    score: participant.score
+    // A correction made mid-round can take back more than the round then pays.
+    score: Math.max(0, participant.score)
   }))
 }
 
@@ -746,7 +747,6 @@ const toContentView = ({
       category,
       figure,
       flag,
-      id,
       note,
       photo,
       prompt,
@@ -762,7 +762,7 @@ const toContentView = ({
         youId
       }),
       kind: 'quiz',
-      prompt: { category, figure, flag, id, photo, prompt, rebus, silhouette },
+      prompt: { category, figure, flag, photo, prompt, rebus, silhouette },
       revealedQuestion: round.revealed ? { answer, note } : null
     }
   }
