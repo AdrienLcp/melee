@@ -578,6 +578,16 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Folding phones, open and closed, hold every screen.** On an
+  iPhone Duo, a Galaxy Fold or an open Flip, a seated host saw the map cover
+  the name to place, and had to scroll Petit Bac to reach _Stop_ — on an iPad
+  too. Held sideways, any phone gave that host's sheet half its width. A
+  console with no wall drew the pawns, the menu or _Donner la réponse_ over an
+  answer when the question or the answers ran long; held sideways, its
+  question now stands under the menu and the answers beside it. The menu no
+  longer covers the round's count on _Most likely_, nor the hits in _Lumières_.
+  An iPhone Duo opened on its side shows a player's reveal, lobby and final
+  board whole, as a tablet does.
 - `[Game]` **Lumières no longer goes dark after a good press.** On an iPhone
   one press could count twice, and the second was taken for a miss: the next
   square showed for an instant, vanished for a third of a second, then came

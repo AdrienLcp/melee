@@ -16,6 +16,22 @@ import { expect, type Page, test } from '@playwright/test'
 // under the fold. The geometry under test is the settled one.
 test.use({ reducedMotion: 'reduce' })
 
+/**
+ * Folding phones in CSS pixels, their browser's bars taken off: an iPhone Duo
+ * closed, open and split in two, then a Galaxy Z Flip open on its side and a
+ * Fold Ultra open. Near square or short and wide, between the shapes below.
+ * A closed Flip is left out: nobody is meant to play on a screen that small.
+ */
+const FOLDING_PHONES = [
+  [382, 580],
+  [594, 368],
+  [669, 867],
+  [951, 585],
+  [385, 571],
+  [840, 345],
+  [859, 840]
+] as const
+
 const VIEWPORTS = [
   [320, 568],
   [360, 640],
@@ -32,7 +48,8 @@ const VIEWPORTS = [
   [1920, 1080],
   [2560, 1080],
   [3440, 1440],
-  [1080, 1920]
+  [1080, 1920],
+  ...FOLDING_PHONES
 ] as const
 
 /**
@@ -482,7 +499,7 @@ type Overflow = {
   page: number
   /** Every tile or card whose words run past its own box. */
   spills: string[]
-  /** Every tile or card whose box runs past the viewport. */
+  /** Every tile or card whose box runs past the viewport, or that something is drawn over. */
   strays: string[]
 }
 
@@ -506,6 +523,12 @@ const measure = (): Overflow => {
       '.answer-tile, .asked-question, .round-card, .stake-press'
     )
   ]
+
+  const laidOver = [
+    ...document.querySelectorAll<HTMLElement>(
+      '.app-menu button, .answered-pawns, main > footer :is(button, a)'
+    )
+  ].filter((element) => element.checkVisibility())
 
   // A folded panel keeps its contents laid out under `content-visibility:
   // hidden`, which still reports a box; nobody can see it, so it reaches
@@ -556,8 +579,8 @@ const measure = (): Overflow => {
         )
       })
       .map((piece) => piece.textContent?.slice(0, 24) ?? ''),
-    strays: pieces
-      .filter((piece) => {
+    strays: [
+      ...pieces.filter((piece) => {
         const box = piece.getBoundingClientRect()
 
         return (
@@ -566,8 +589,25 @@ const measure = (): Overflow => {
           box.bottom > innerHeight + 0.5 ||
           box.right > innerWidth + 0.5
         )
-      })
-      .map((piece) => piece.textContent?.slice(0, 24) ?? '')
+      }),
+      // The console's pawns and presses, and the menu in its corner, are laid
+      // out apart from the tiles: a stage short of height drew them over the
+      // last ones without a pixel scrolling.
+      ...pieces.filter(
+        (piece) =>
+          piece.matches('.answer-tile') &&
+          laidOver.some((other) => {
+            const one = piece.getBoundingClientRect()
+            const two = other.getBoundingClientRect()
+
+            return (
+              Math.min(one.right, two.right) - Math.max(one.left, two.left) >
+                1 &&
+              Math.min(one.bottom, two.bottom) - Math.max(one.top, two.top) > 1
+            )
+          })
+      )
+    ].map((piece) => piece.textContent?.slice(0, 24) ?? '')
   }
 }
 
@@ -3957,6 +3997,8 @@ test('[layout] player, the shades reveal of a full table: every guess against th
 
 /** Lying down with the height for it, from a tablet on its side to an ultrawide. */
 const SPREAD_VIEWPORTS = [
+  [933, 590],
+  [951, 585],
   [960, 540],
   [1024, 768],
   [1280, 720],
@@ -4068,10 +4110,15 @@ for (const screen of SPREAD_SCREENS) {
 
 /**
  * Every answering screen on the shelf, held to a phone: a full table of long
- * names, in French, at the seven shapes a phone is held in.
+ * names, in French, at the shapes a phone is held in, a folding one open
+ * included.
  */
 const PHONE_VIEWPORTS = VIEWPORTS.filter(
-  ([width, height]) => Math.min(width, height) <= 430
+  ([width, height]) =>
+    Math.min(width, height) <= 430 ||
+    FOLDING_PHONES.some(
+      ([foldWidth, foldHeight]) => width === foldWidth && height === foldHeight
+    )
 )
 
 const fullSeats = fullTable.map((player) => ({ ...player, isReady: false }))

@@ -97,6 +97,30 @@
       align-self: center
       flex: none
 
+    // A short phone upright as the console: the tiles step down to a press's
+    // height, then the count gives its rows up, before either is drawn over
+    // the last answer.
+    @media #{layout.$upright}
+      @container playing (height < 30rem)
+        &[data-choices] > :is(.printed-choices, .answer-form.choices) .answer-tile
+          min-height: var(--target)
+
+        // Four sentences at the floor ask for the category's line too.
+        &[data-long-choices]
+          > .round-card .category
+            display: none
+
+          > .printed-choices .answer-tile
+            padding-block: calc(0.3em - var(--stroke-bold))
+
+      @container playing (height < 27rem)
+        &[data-choices] > .answered-pawns
+          display: none
+
+      @media (height < 36rem)
+        &[data-choices] > .answered-pawns
+          display: none
+
     // Upright, the host's rows for a table answering aloud would leave the
     // tiles no height: the stage grows with them and the page scrolls.
     @media #{layout.$upright}
@@ -125,17 +149,20 @@
       // An upright room screen: the whole width in the world's own
       // proportion, pushed low, where a standing adult's hand already is on
       // a wall stood on the floor — the tally keeps it off the very bottom.
+      // A stage near square has no height for that, and its map ran over the
+      // name to place: there it takes what the card leaves, as elsewhere.
       @media #{layout.$upright} and (width >= 48rem)
-        > .answer-form.map-answer
-          flex: none
-          grid-template-rows: auto auto
-          margin-block: auto 0
+        @container playing (aspect-ratio < 9 / 10)
+          > .answer-form.map-answer
+            flex: none
+            grid-template-rows: auto auto
+            margin-block: auto 0
 
-          .world-map
-            aspect-ratio: 1000 / 530
+            .world-map
+              aspect-ratio: 1000 / 530
 
-        > .answered-pawns
-          margin-block-end: 13vh
+          > .answered-pawns
+            margin-block-end: 13vh
 
       // A phone upright as the console: the count gives its rows to the map,
       // whose zoom column needs the height. Every player's screen counts too.
@@ -821,6 +848,8 @@
           > .answered-pawns
             display: none
 
+        // Above the smallest phone its line had room, and ran under the menu.
+        @media (height < 23.5rem)
           > .matchsticks-move:not([data-sent]) .hint
             @include accessibility.visually-hidden
 
@@ -894,6 +923,43 @@
         > .printed-choices,
         > .answer-form.choices
           grid-area: choices
+
+        // The console's header has gone and the menu stands alone in the
+        // corner: the card takes that side and starts its words under the
+        // menu, as the map's does, rather than an answer going under it.
+        @media (height < 36rem)
+          &:has(> .printed-choices):not(.wall-page *)
+            grid-template-areas: 'choices card' 'tally tally'
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr)
+
+            &[data-long-choices]
+              grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr)
+
+            > .round-card
+              padding-block-start: calc(var(--control-height) + var(--space-xs))
+
+              > .round-progress
+                inset-inline-end: calc(var(--menu-width, 7.25rem) + var(--space-xs))
+
+        // Four sentences need the pawns' row, and so do four names too narrow
+        // for two by two.
+        @media (height < 23.5rem)
+          &[data-long-choices] > .answered-pawns
+            display: none
+
+        @container playing (width < 35rem) and (height < 20rem)
+          &[data-choices] .answer-tile
+            min-height: var(--target)
+
+          > .answered-pawns
+            display: none
+
+        @media (height < 22rem)
+          &:has(> .printed-choices):not(.wall-page *)
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
+
+            &[data-long-choices]
+              grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr)
 
         > .answer-form:not(.choices)
           align-self: center

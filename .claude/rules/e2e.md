@@ -90,10 +90,10 @@ it covers that a socket test cannot; the answer is usually "nothing".
 `choice-fits.spec.ts` plays nothing: it answers the player's socket in
 the page (`page.routeWebSocket`) with a snapshot built in the spec, so the
 question on screen is the bank row under test, and measures the choice screen
-— a player's and a seated host's — at sixteen viewports: no scroll, every tile inside the viewport, nothing under
+— a player's and a seated host's — at twenty-three viewports, folding phones among them: no scroll, every tile inside the viewport, nothing under
 the 14px floor — and the player's buzzer screens the same way, the reflex
 race's included. It measures every other stage of the room's console too, at
-the same sixteen — the reveal, the countdown, the verdict, the final board, the
+the same ones — the reveal, the countdown, the verdict, the final board, the
 slate's two stages and the reflex race's wait, flip and finishing order: no
 scroll, and no row drawn past the list that holds it nor squeezed narrower than
 its own contents — a size container keeps its overflow off the page, so a

@@ -1042,7 +1042,7 @@
           flex: 1 1 auto
           min-height: 0
 
-          @media (height < 30rem)
+          @media (height < 37.5rem)
             --panel-gap: var(--space-xs)
 
           > .tally
@@ -1139,6 +1139,27 @@
   // under the card stays in view. Lying down with nothing in the footer, the
   // sheet takes the footer's column too.
   .host-console-page:has(> .stage.petit-bac-seat)
+    // Past the split too, or a sheet taller than the screen pushed the stop
+    // under it: the list scrolls in its card at every width.
+    @include layout.wide
+      @include layout.arrived
+      display: grid
+      gap: var(--space-stage-rows)
+      grid-template-rows: auto minmax(0, 1fr) auto
+
+      > .stage.petit-bac-seat
+        container-type: size
+
+      @media (height < 36rem)
+        grid-template-rows: minmax(0, 1fr) auto
+
+        > header:not(.round-chrome)
+          +hidden-header
+
+        // The menu keeps the top of the sheet's own column.
+        > .stage.petit-bac-seat .head
+          margin-block-start: calc(var(--control-height) + var(--space-xs))
+
     @include layout.narrow
       > .stage.petit-bac-seat
         container-type: size
@@ -1146,21 +1167,22 @@
       // Lying down the sheet lays its own column beside the list, so the
       // host's presses go under the stage rather than take a third.
       @media #{layout.$lying-down}
-        grid-template-areas: 'header' 'track' 'stage' 'footer'
-        grid-template-columns: minmax(0, 1fr)
-        grid-template-rows: auto auto minmax(0, 1fr) auto
+        &:not(.wall-page)
+          grid-template-areas: 'header' 'track' 'stage' 'footer'
+          grid-template-columns: minmax(0, 1fr)
+          grid-template-rows: auto auto minmax(0, 1fr) auto
 
-        > footer
-          flex-flow: row wrap
-          justify-content: flex-end
+          > footer
+            flex-flow: row wrap
+            justify-content: flex-end
 
-        @media (height < 36rem)
-          grid-template-areas: 'track' 'stage' 'footer'
-          grid-template-rows: auto minmax(0, 1fr) auto
+          @media (height < 36rem)
+            grid-template-areas: 'track' 'stage' 'footer'
+            grid-template-rows: auto minmax(0, 1fr) auto
 
-          // The menu keeps the top of the sheet's own column.
-          > .stage.petit-bac-seat .head
-            margin-block-start: calc(var(--control-height) + var(--space-xs))
+            // The menu keeps the top of the sheet's own column.
+            > .stage.petit-bac-seat .head
+              margin-block-start: calc(var(--control-height) + var(--space-xs))
 
       // Upright, once the header has gone, the sheet starts under the menu
       // and keeps its whole head; under 24rem the letter and the clock take

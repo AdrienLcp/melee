@@ -106,6 +106,16 @@
         @container slate (height < 17rem)
           display: none
 
+      // A phone lying down: two rows of squares cut the second one short, so a
+      // piece keeps a thumb's height and gives up the rest.
+      @media #{layout.$lying-down}
+        @container slate (height < 20rem)
+          row-gap: var(--space-xs)
+
+          .tile
+            aspect-ratio: auto
+            block-size: var(--target)
+
       // A word on a piece needs the width a number does not: the columns widen
       // for the whole grid so the pieces stay one size, and a label longer than
       // its piece ends in an ellipsis — the sheet above spells it in full.

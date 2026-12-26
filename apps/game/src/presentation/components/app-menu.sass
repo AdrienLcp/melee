@@ -11,6 +11,18 @@
 @function field-edge($side)
   @return max(var(--gutter-#{$side}), calc(50% - var(--stage-max-width) / 2 + var(--gutter-#{$side}) - var(--app-menu-outreach, 0rem)))
 
+// The corner at the start of the line, over what the left column holds.
+=at-the-start
+  --app-menu-align-items: flex-start
+  --app-menu-inset-inline-start: #{field-edge(left)}
+  --app-menu-inset-inline-end: auto
+  // After the menu there, which keeps its place as the glyph comes and goes.
+  --app-menu-sound-order: 1
+  // A corner is not a length a transition can travel between, so the
+  // menu fades in at the one it lands in, and the rule it leaves for
+  // plays `page-enter` again on the way back.
+  --app-menu-animation: swap-in var(--transition-base, 0s) var(--ease-out)
+
 @layer components
   // **Where the corner is, the page says on the root.** Each page's condition
   // is a `:root:has()` that sets an `--app-menu-*` property, read below with
@@ -65,17 +77,16 @@
   // column, so the menu moves to the start of the chrome over the question.
   // So does a ballot of seats, whose line takes the left.
   @media #{layout.$lying-down}
-    :root:has(.player-page.framed, .host-console-page.framed, .player-page.playing > .player-round.most-likely-round, .host-console-page > .stage.playing[data-most-likely='voting'])
-      --app-menu-align-items: flex-start
-      --app-menu-inset-inline-start: #{field-edge(left)}
-      --app-menu-inset-inline-end: auto
-      // After the menu there, which keeps its place as the glyph comes and goes.
-      --app-menu-sound-order: 1
-      // A corner is not a length a transition can travel between, so the
-      // menu fades in at the one it lands in, and the rule it leaves for
-      // plays `page-enter` again on the way back.
-      --app-menu-animation: swap-in var(--transition-base, 0s) var(--ease-out)
+    :root:has(.player-page.framed, .host-console-page.framed, .player-page.playing > .player-round.most-likely-round)
+      @include at-the-start
 
+  // The console's, only where its header has gone: under one, the menu would
+  // stand on the round's count.
+  @media #{layout.$lying-down} and (height < 36rem)
+    :root:has(.host-console-page > .stage.playing[data-most-likely='voting'])
+      @include at-the-start
+
+  @media #{layout.$lying-down}
     // Not in the podium, whose four tiles are in its middle column: the menu
     // keeps the bar's corner. Matched as deep as the rule above. Nor over a
     // climb, whose ladder takes the start of the screen whole.

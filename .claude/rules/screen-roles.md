@@ -39,7 +39,7 @@ Two floors hold on every role:
   the next-round press — sits in the first viewport. Below 45rem tall, a table
   past eight seats keeps the score track to one line that swipes sideways.
 
-**Lying down with 60rem of width and 33rem of height** (`layout.$seat-spread`),
+**Lying down with 58rem of width and 33rem of height** (`layout.$seat-spread`),
 a player's reveal, lobby and final board hold the screen: the page never
 scrolls, the Ready press is always at its foot, and each list scrolls in its
 own box. The reveal is three columns — the answer, the seat's own result and
@@ -175,7 +175,10 @@ focused the question, the field and the send press still sit in it: at
 
 ## The shapes every screen is checked at
 
-16:9 and 9:16, small and large, for each role — the wall included at 9:16,
+16:9 and 9:16, small and large, and a folding phone open or closed
+(`FOLDING_PHONES`: near square, or short and wide — neither a phone upright nor a
+wide screen, which is where a rule written for one of the two leaves a hole;
+a closed Flip is out, too small to play on), for each role — the wall included at 9:16,
 which is rarer than a television but real. **A television's own browser** is
 one of them: a 1080p panel at twice the density hands the page **960×540**,
 short and wide, read from three metres and never hovered, and a console runs

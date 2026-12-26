@@ -230,7 +230,7 @@ never scrolls.
 - Two faces: Bricolage Grotesque condensed for what is printed on the box and
   stamped in capitals on every control, Atkinson Hyperlegible Next for what is
   read and for everything a person typed.
-- A question and its four choices never scroll, measured at sixteen viewports.
+- A question and its four choices never scroll, measured at twenty-three viewports.
 
 ## Colors
 
@@ -608,16 +608,18 @@ foot of a seat's pawn on the wall and the console as it is taken, and beside
 the figure on each row of _This round_.
 
 **The No-Scroll Rule.** A question and its four choices never scroll.
-`e2e/choice-fits.spec.ts` stubs the socket and measures sixteen viewports —
+`e2e/choice-fits.spec.ts` stubs the socket and measures twenty-three viewports —
 320×568, 360×640, 390×844, 430×932, 568×320, 667×375, 812×375, 768×1024,
 1024×768, 900×900, 1280×720, 1440×900, 1920×1080, 2560×1080, 3440×1440,
-1080×1920 — across a player, a seated host and the room (which also takes
+1080×1920, and folding phones, near square or short and wide (382×580,
+594×368, 385×571, 669×867, 951×585, 840×345, 859×840) — across a player, a seated host and the room (which also takes
 3840×2160 and 2160×3840, a 4K panel either way up), over the bank's worst
 rows (the 192-char prompt, the 158-char choice, the most choice text, a long
 prompt over long choices): no document overflow, every tile and the card in
-the viewport, no word spilling its box, nothing under 14px. The same spec
+the viewport, no word spilling its box, no pawn, press or menu laid over a tile, nothing
+under 14px. The same spec
 holds the console's reveal, countdown, floor, final board, slate and reflex,
-and every player screen, across all sixteen as well — a console held in a
+and every player screen, across all of them as well — a console held in a
 hand included. The wall itself is opened on its lobby, a round, a team's turn,
 the map's round and the final board over a track, at every one of those whose
 short side is 720px or more — a wall is a television or a tablet hung up, never
@@ -1595,7 +1597,7 @@ in the read face), floored at `--text-xs`; only a name still too long at the
 floor ends on an ellipsis, never one cut at full size after five letters
 (two _Anne-_ read as one seat). At 1024 wide, 24 names of 17 to 20
 characters keep about twelve letters each. `choice-fits.spec.ts` holds 24
-names of 17 to 20 characters to this at its sixteen viewports, console and
+names of 17 to 20 characters to this at its viewports, console and
 player, and fails a name cut above the floor. The console's stage
 carries no ✕ — the room reads that roster, and the Players tab holds the same
 one with its ✕. The console's own seat is offered under the launch, where an
@@ -2400,7 +2402,7 @@ the games are the console's.
 - **Don't** repaint the board for a phase; ink the round's marks.
 - **Don't** put a kicker label above a heading. The quiz category is the only
   visible line above a question, because the table reads it.
-- **Don't** let a question and its choices scroll, at any of the sixteen
+- **Don't** let a question and its choices scroll, at any of the measured
   viewports, or shrink a question under 14px to get there — repair the content
   instead (the 275-char choice became 123).
 - **Don't** tell anything apart by colour alone.

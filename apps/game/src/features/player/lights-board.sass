@@ -1,4 +1,5 @@
 @use '../../presentation/styles/fade'
+@use '../../presentation/styles/layout'
 @use '../../presentation/styles/typography'
 
 @layer components
@@ -31,6 +32,10 @@
     font-size: clamp(var(--text-xl), 14cqmin, 6rem)
     min-width: 1.2em
     transform-origin: 0 100%
+
+    // Lying down, the menu stands right over it.
+    @media #{layout.$lying-down}
+      font-size: clamp(var(--text-xl), 11cqmin, 5rem)
 
   // The instruction stands on the tray's top edge, both at the foot of the
   // room. The tray is a square of at most 22.75rem; a room too short for it, a

@@ -40,7 +40,7 @@
       // Standing up on a short screen, that is no more than their names: the
       // map's three presses stack down its height.
       @container choosing #{layout.$upright} and (height < 45rem)
-        .answer-tile
+        :is(.answer-form.choices, .printed-choices) .answer-tile
           min-height: var(--target)
 
     // An outline is read whole at any size, so it gives way before a tile:
@@ -48,6 +48,10 @@
     // inside the card to fit.
     &:has(.country-silhouette, .figure-picture)
       grid-template-rows: minmax(0, auto) minmax(min-content, 1fr)
+
+      @container choosing #{layout.$upright} and (height < 36rem)
+        :is(.answer-form.choices, .printed-choices) .answer-tile
+          min-height: var(--target)
 
       :is(.country-silhouette, .figure-picture)
         flex: 0 1 auto
