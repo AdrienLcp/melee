@@ -43,6 +43,7 @@ import {
   ROOM_CREATION_BODY_MAX_BYTES,
   SMALL_BODY_MAX_BYTES
 } from '@/infrastructure/http/body-limit'
+import { refuseCrawlers } from '@/infrastructure/http/crawler-guard'
 import { registerCspReportRoute } from '@/infrastructure/http/csp-reports'
 import { invalidInput } from '@/infrastructure/http/error-responses'
 import type { RoomDoor, WallPairings } from '@/infrastructure/http/http-ports'
@@ -357,6 +358,7 @@ export const registerHttpRoutes = ({
 
   app.post(
     API_ROUTES.rooms,
+    refuseCrawlers,
     limits.roomCreation,
     limitBody({ maxBytes: ROOM_CREATION_BODY_MAX_BYTES }),
     zValidator('json', createRoomRequestSchema, invalidInput),
