@@ -110,8 +110,6 @@ export const roomPaths = {
   compose: COMPOSE_PATH,
   host: '/host/:roomCode',
   invite: '/invite/:roomCode',
-  /** One race alone, no room behind it. Static, and no room code is six letters long. */
-  lightsTrial: '/play/lights',
   newTable: NEW_TABLE_PATH,
   play: '/play/:roomCode',
   wall: '/wall/:roomCode'

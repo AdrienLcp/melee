@@ -2506,17 +2506,7 @@ export const EN_DICTIONARY = defineDictionary({
     traps: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} trap', other: '{?} traps' } }
     }),
-    window: 'Duration',
-    trial: {
-      hits: 'Squares hit',
-      layered: 'Layer',
-      painted: 'Paint',
-      lateFrames: 'Late frames',
-      longestFrameMs: 'Longest frame (ms)',
-      lostPresses: 'Presses lost',
-      ring: 'Ring',
-      start: 'Start'
-    }
+    window: 'Duration'
   },
   /**
    * The app itself arriving, which is the one wait with nothing more specific
