@@ -30,6 +30,7 @@ const runningRound: RoundView = {
     playback: { hasEnded: false, isPaused: false, restarts: 0 },
     revealedTrack: null
   },
+  countdownMs: 3_000,
   duel: null,
   durationMs: 30_000,
   id: 'r1',

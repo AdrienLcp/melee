@@ -664,7 +664,7 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Un pays, une capitale ou une ville de France ou du Portugal s’affiche, et chacun pose son pion sur la carte, zoomée du bout des doigts : dessus, c’est le plein de points ; à côté, ça se paie au kilomètre. Au dévoilement, chaque pion tire son trait jusqu’au lieu. Ou dans l’autre sens : la carte allume un lieu, et la table le nomme.',
+        'Un pays, une capitale ou une ville de France ou du Portugal s’affiche, et chacun pose son pion sur une carte qu’il peut zoomer : dessus, c’est le plein de points ; à côté, ça se paie au kilomètre. Au dévoilement, chaque pion tire son trait jusqu’au lieu. Ou dans l’autre sens : la carte allume un lieu, et la table le nomme.',
       rules: {
         first:
           'Un lieu s’affiche sur chaque écran\u00a0: un pays, une capitale, ou une ville de France ou du Portugal.',
@@ -676,13 +676,17 @@ export const FR_DICTIONARY = defineDictionary({
           'À la réponse, chaque pion trace sa ligne jusqu’au vrai lieu, et toute la table voit qui était le plus près. Dans l’autre sens, la carte allume un lieu et tout le monde le nomme.'
       }
     },
+    howTo: {
+      name: 'Trouve le nom du lieu allumé.',
+      place: 'Pose ton pion là où se trouve le lieu.'
+    },
     map: {
       hint: 'Zoome, puis pose ton pion dessus',
       label: 'Carte du monde',
       labelFrance: 'Carte de France',
       labelPortugal: 'Carte du Portugal',
       loading: 'On déplie la carte…',
-      moveHint: 'Touche ailleurs pour le déplacer',
+      moveHint: 'Choisis un autre endroit pour le déplacer',
       whole: 'Le monde entier',
       wholeFrance: 'Toute la France',
       wholePortugal: 'Tout le Portugal',
@@ -795,6 +799,7 @@ export const FR_DICTIONARY = defineDictionary({
           'La réponse retourne chaque case cachée, et le mot noir avec. En équipes, on peut aussi jouer à voix haute\u00a0: une équipe parle, un joueur d’une autre coche les réponses.'
       }
     },
+    howTo: 'Trouve les réponses cachées et évite le mot noir.',
     lone: {
       doubled: '×2',
       hint: 'Une réponse trouvée par un seul joueur rapporte double.',
@@ -917,6 +922,14 @@ export const FR_DICTIONARY = defineDictionary({
         third:
           'Puis la réponse s’affiche avec la pochette, le titre et l’artiste, et le classement avance. En flash, le morceau ne passe qu’une seconde ou deux, et tu réponds dans le silence.'
       }
+    },
+    howTo: {
+      buzzer: 'Buzze dès que tu sais, puis réponds à voix haute.',
+      choice: 'Écoute, puis choisis le bon titre.',
+      staked: 'Choisis entre deux ou quatre réponses, ou écris la tienne.',
+      typed: 'Écris le titre et l’artiste.',
+      typedFilm: 'Écris le film et le compositeur.',
+      typedMixed: 'Écris le titre ou le film, et l’artiste.'
     },
     listening: 'À l’écoute…',
     name: 'Blind test',
@@ -1082,6 +1095,7 @@ export const FR_DICTIONARY = defineDictionary({
           'Celui qui a la main répond à voix haute, et l’hôte dit juste ou faux. L’hôte décide si une mauvaise réponse sort pour le reste de la manche, et peut relancer la course.'
       }
     },
+    howTo: 'Buzze dès que tu as la réponse.',
     lockout: 'Une mauvaise réponse met hors-jeu',
     name: 'Buzzer',
     play: 'Jouer au Buzzer',
@@ -1119,6 +1133,7 @@ export const FR_DICTIONARY = defineDictionary({
           'L’hôte désigne le premier, le deuxième et le troisième, et les points arrivent au classement comme pour n’importe quelle manche.'
       }
     },
+    howTo: 'Lis le défi et joue-le à table.',
     line: {
       aloud: 'Vide, tu l’annonces à voix haute.',
       description:
@@ -1397,6 +1412,7 @@ export const FR_DICTIONARY = defineDictionary({
           'La réponse aligne chaque estimation face au vrai chiffre. Plus ou moins se joue depuis la même boîte\u00a0: deux villes, deux fleuves, et il suffit de dire lequel est le plus grand.'
       }
     },
+    howTo: 'Écris un nombre. Le plus proche marque le plus.',
     line: {
       divided: '÷{factor}',
       times: '×{factor}'
@@ -1481,6 +1497,7 @@ export const FR_DICTIONARY = defineDictionary({
           'Une mauvaise réponse ne te coûte que cet indice\u00a0: attends le suivant et retente.'
       }
     },
+    howTo: 'Lis les indices et trouve la réponse le plus tôt possible.',
     kind: {
       cities: 'Villes',
       comparison: 'Taille comparée',
@@ -1561,6 +1578,7 @@ export const FR_DICTIONARY = defineDictionary({
       description:
         'Deux villes, deux fleuves, deux sommets : lequel compte le plus d’habitants, lequel est le plus long, lequel est le plus haut ? Une paire par manche, un choix, et le dévoilement affiche les deux chiffres.'
     },
+    howTo: 'Lis la question et choisis l’une des deux réponses.',
     name: 'Plus ou moins',
     play: 'Jouer à Plus ou moins',
     reveal: {
@@ -1652,7 +1670,7 @@ export const FR_DICTIONARY = defineDictionary({
       solve: 'On résout les casse-tête',
       spoken: 'Équipe par équipe',
       staked: 'Au choix',
-      tap: 'Toucher les carrés',
+      tap: 'Attraper les carrés',
       typed: 'On tape',
       vote: 'On vote pour quelqu’un',
       word: 'On trouve le mot'
@@ -1830,7 +1848,7 @@ export const FR_DICTIONARY = defineDictionary({
     game: {
       label: 'À quoi on joue',
       prompt:
-        'Touche un jeu pour le prévoir. Tu pourras en ajouter d’autres pour les enchaîner.'
+        'Choisis un jeu pour le prévoir. Tu pourras en ajouter d’autres pour les enchaîner.'
     },
     holdReveal: 'Attendre',
     homeContent: {
@@ -2202,6 +2220,7 @@ export const FR_DICTIONARY = defineDictionary({
           'La réponse montre l’écart de chaque appui, en avance ou en retard.'
       }
     },
+    howTo: 'Compte dans ta tête et appuie une seule fois.',
     name: 'Horloge interne',
     nobody: 'Personne n’a appuyé',
     play: 'Jouer à l’Horloge interne',
@@ -2411,18 +2430,19 @@ export const FR_DICTIONARY = defineDictionary({
     hasTraps: 'Pièges',
     home: {
       description:
-        'Une grille de neuf cases sur l’écran de chacun, un seul carré à la fois : touche-le et le suivant apparaît ailleurs. Vingt secondes pour en toucher autant que tes mains le peuvent, et de temps en temps une croix apparaît en même temps : touche-la et ta grille se bloque une seconde. Le grand écran montre la course, une barre par joueur, qui monte à chaque touche.'
+        'Une grille de neuf cases sur l’écran de chacun, un seul carré à la fois : attrape-le et le suivant apparaît ailleurs. Vingt secondes pour en attraper le plus possible, et de temps en temps une croix apparaît en même temps : appuie dessus et ta grille se bloque une seconde. Le grand écran montre la course, une barre par joueur, qui monte à chaque carré.'
     },
+    howTo: 'Attrape le carré allumé, puis le suivant.',
     instruction: {
-      plain: 'Touche le carré.',
-      trapped: 'Touche le carré, évite la croix.'
+      plain: 'Attrape le carré.',
+      trapped: 'Attrape le carré, évite la croix.'
     },
     name: 'Lumières',
     play: 'Jouer à Lumières',
     race: 'La course',
     scoring:
-      'Chaque carré touché compte : le plus de touches de la manche marque 100 points, moitié moins en marque 50.',
-    tagline: 'Touche le carré. Puis le suivant.',
+      'Chaque carré attrapé compte : qui en attrape le plus dans la manche marque 100 points, moitié moins en marque 50.',
+    tagline: 'Attrape le carré. Puis le suivant.',
     trapped: 'Piège · 1 s',
     traps: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} piège', other: '{?} pièges' } }
@@ -2467,6 +2487,7 @@ export const FR_DICTIONARY = defineDictionary({
           'Le grand écran montre la longueur du mot de chacun, jamais le mot, jusqu’à ce que la réponse donne le plus long que le tirage permettait.'
       }
     },
+    howTo: 'Écris le mot le plus long avec neuf lettres.',
     kept: ', le mot gardé',
     language: 'Mots en',
     name: 'Mot le plus long',
@@ -2504,7 +2525,7 @@ export const FR_DICTIONARY = defineDictionary({
   makenumber: {
     distance: 'à {distance:number}',
     exact: 'Le compte est bon !',
-    hint: 'Touche une plaque, un signe, puis une autre plaque.',
+    hint: 'Choisis une plaque, un signe, puis une autre plaque.',
     home: {
       description:
         'Six plaques et un nombre à trouver s’affichent sur tous les écrans. Chacun assemble les plaques deux à deux — addition, soustraction, multiplication, division — vers le nombre, autant de calculs qu’il veut : seul le plus proche compte. La pièce voit le nombre de chacun, jamais comment il l’a fait, jusqu’à ce que la révélation montre le plus court chemin que permettaient les plaques.',
@@ -2519,6 +2540,7 @@ export const FR_DICTIONARY = defineDictionary({
           'Le grand écran montre le nombre de chacun, jamais le calcul, jusqu’à ce que la réponse écrive le chemin le plus court que les plaques permettaient.'
       }
     },
+    howTo: 'Combine les plaques pour t’approcher du nombre.',
     kept: ', le calcul gardé',
     made: ', plaque calculée',
     name: 'Le compte est bon',
@@ -2589,6 +2611,10 @@ export const FR_DICTIONARY = defineDictionary({
         third:
           'Ou à voix haute\u00a0: le premier qui buzze dit quelle allumette bouge et où, et l’hôte dit juste ou faux. Chaque énigme est tirée à neuf, et chacune a une solution.'
       }
+    },
+    howTo: {
+      buzzer: 'Buzze dès que tu sais quelle allumette déplacer.',
+      move: 'Déplace une seule allumette pour trouver la solution.'
     },
     move: {
       groove:
@@ -2711,6 +2737,7 @@ export const FR_DICTIONARY = defineDictionary({
           'La réponse montre qui a voté pour qui, et qui la table a choisi.'
       }
     },
+    howTo: 'Lis la phrase et vote pour quelqu’un de la table.',
     name: 'Qui de nous ?',
     own: {
       add: 'Ajouter',
@@ -2761,6 +2788,7 @@ export const FR_DICTIONARY = defineDictionary({
           'Le grand écran montre la grille de chacun en couleurs, jamais les lettres\u00a0: la table suit la course sans rien gâcher.'
       }
     },
+    howTo: 'Trouve le mot caché en six essais.',
     keyboard: {
       erase: 'Effacer',
       label: 'Lettres',
@@ -2872,6 +2900,7 @@ export const FR_DICTIONARY = defineDictionary({
           'Deux cartes pareilles retournées par le même joueur lui donnent la paire. La manche s’arrête quand toutes sont prises.'
       }
     },
+    howTo: 'Retourne les cartes et trouve les paires avant les autres.',
     left: defineTranslation('{count:plural}', {
       plural: {
         count: { one: '{?} paire à trouver', other: '{?} paires à trouver' }
@@ -3008,6 +3037,7 @@ export const FR_DICTIONARY = defineDictionary({
       nextCategory: 'Catégorie suivante',
       toScores: 'Voir les scores'
     },
+    howTo: 'Sur chaque ligne, écris un mot qui commence par la lettre.',
     letter: 'Lettre {letter}',
     name: 'Petit Bac',
     play: 'Jouer au Petit Bac',
@@ -3217,6 +3247,7 @@ export const FR_DICTIONARY = defineDictionary({
           'À la fin du temps, la solution du plateau où la table a calé est rejouée coup par coup.'
       }
     },
+    howTo: 'Résous trois casse-tête, du plus facile au plus dur.',
     kinds: {
       label: 'Quels casse-tête',
       pipes: 'Tuyaux',
@@ -3333,6 +3364,12 @@ export const FR_DICTIONARY = defineDictionary({
           'La réponse s’affiche pour toute la table, puis la question suivante arrive. Une rubrique enfants permet à un enfant de dix ans de jouer à côté des adultes.'
       }
     },
+    howTo: {
+      buzzer: 'Buzze dès que tu sais, puis réponds à voix haute.',
+      choice: 'Choisis la bonne réponse.',
+      staked: 'Choisis entre deux ou quatre réponses, ou écris la tienne.',
+      typed: 'Écris la réponse.'
+    },
     language: 'Langue des questions',
     name: 'Quiz',
     play: 'Jouer au Quiz',
@@ -3368,6 +3405,10 @@ export const FR_DICTIONARY = defineDictionary({
       bestOf: {
         caption: 'Presque tous les jeux : le premier à la case 40 gagne.',
         name: 'Best-of'
+      },
+      calm: {
+        caption: 'Des jeux simples, et le temps de répondre.',
+        name: 'Tranquille'
       },
       family: {
         caption: 'Petits et grands à la même table, la vitesse ne compte pas.',
@@ -3423,17 +3464,18 @@ export const FR_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'Rien à savoir, rien à dire. L’écran reste immobile, puis il change — et les trois plus rapides marquent, le premier le plus. Pars avant qu’il change et celle-là, tu la regardes depuis le banc. Ou bien une grille de neuf cases, un seul carré à la fois : vingt secondes pour en toucher autant que tes mains le peuvent.',
+        'Rien à savoir, rien à dire. L’écran reste immobile, puis il change — et les trois plus rapides marquent, le premier le plus. Pars avant qu’il change et celle-là, tu la regardes depuis le banc. Ou bien une grille de neuf cases, un seul carré à la fois : vingt secondes pour en attraper le plus possible.',
       rules: {
         first:
           'Chaque écran affiche une couleur et ne bouge plus. Rien à savoir, rien à répondre\u00a0: il faut attendre.',
         points:
-          'Les trois plus rapides marquent\u00a0: 100 points pour le premier, puis 60 et 30. Lumières se joue depuis la même boîte\u00a0: une grille de neuf cases, un seul carré à la fois, vingt secondes pour en toucher le plus possible, et une croix qui bloque ta grille une seconde. Le plus de touches prend les 100 points.',
+          'Les trois plus rapides marquent\u00a0: 100 points pour le premier, puis 60 et 30. Lumières se joue depuis la même boîte\u00a0: une grille de neuf cases, un seul carré à la fois, vingt secondes pour en attraper le plus possible, et une croix qui bloque ta grille une seconde. Qui en attrape le plus prend les 100 points.',
         second: 'Puis l’écran change de couleur. Appuie le plus vite possible.',
         third:
           'Appuie avant qu’il change et c’est un faux départ\u00a0: tu regardes la fin de la manche depuis le banc.'
       }
     },
+    howTo: 'Attends que l’écran change de couleur, puis appuie vite.',
     landed: defineTranslation('{count:plural}', {
       plural: {
         count: { one: '{?} joueur a appuyé', other: '{?} joueurs ont appuyé' }
@@ -3562,6 +3604,7 @@ export const FR_DICTIONARY = defineDictionary({
           'Elle finit par éclater\u00a0: qui est encore dedans ne gagne rien. À partir de trois joueurs, le dernier à rester non plus.'
       }
     },
+    howTo: 'Prends la cagnotte avant qu’elle éclate.',
     inAtBurst: 'encore dedans à l’éclatement',
     lastIn: 'Dernier dedans',
     lastInRow: 'dernier dedans',
@@ -3605,17 +3648,18 @@ export const FR_DICTIONARY = defineDictionary({
     hint: 'Tire la poignée vers le haut ou le bas, pince le dessin, ou les flèches haut et bas du clavier.',
     home: {
       description:
-        'Deux silhouettes côte à côte sur tous les écrans, un animal, un monument, un objet, et l’une des deux n’est pas à la bonne taille. Chacun l’agrandit ou la rétrécit du doigt jusqu’à sa vraie taille à côté de l’autre. Le dévoilement trace la vraie hauteur et pose chaque essai contre elle\u00a0: plus tu es près, plus tu gagnes.',
+        'Deux silhouettes côte à côte sur tous les écrans, un animal, un monument, un objet, et l’une des deux n’est pas à la bonne taille. Chacun l’agrandit ou la rétrécit jusqu’à sa vraie taille à côté de l’autre. Le dévoilement trace la vraie hauteur et pose chaque essai contre elle\u00a0: plus tu es près, plus tu gagnes.',
       rules: {
         first:
           'Deux dessins s’affichent côte à côte sur chaque écran, l’un d’eux pas à la bonne taille.',
         points:
           'Pile à la bonne taille, à 3 % près, ça rapporte 100 points, puis de moins en moins jusqu’à rien au double ou à la moitié.',
         second:
-          'Chacun le redimensionne du doigt jusqu’à ce qu’il lui semble à l’échelle de l’autre.',
+          'Chacun le redimensionne jusqu’à ce qu’il lui semble à l’échelle de l’autre.',
         third: 'La réponse trace la vraie taille et pose chaque essai à côté.'
       }
     },
+    howTo: 'Agrandis ou réduis le dessin jusqu’à sa vraie taille.',
     length: '{size} de long',
     metres: '{size} m',
     millimetres: '{size} mm',
@@ -3704,6 +3748,7 @@ export const FR_DICTIONARY = defineDictionary({
           'Sur le grand écran, l’hôte corrige un numéro à la fois, les réponses de chacun côte à côte, et accepte ou refuse chacune.'
       }
     },
+    howTo: 'Écris tes réponses. Personne d’autre ne les voit.',
     item: 'N° {index:number}',
     itemOf: 'N° {index:number} sur {count:number}',
     items: {
@@ -3806,6 +3851,7 @@ export const FR_DICTIONARY = defineDictionary({
           'La réponse pose chaque essai à côté de la vraie couleur, du plus proche au plus loin.'
       }
     },
+    howTo: 'Regarde bien la couleur, puis refais-la de mémoire.',
     name: 'Nuancier',
     play: 'Jouer au Nuancier',
     rebuildDuration: 'Temps pour la refaire',
@@ -3888,7 +3934,7 @@ export const FR_DICTIONARY = defineDictionary({
     setting: {
       aloud: 'À voix haute',
       aloudHint:
-        'Personne ne rejoint : le grand écran pose la question, les équipes crient, tu touches celles qui ont trouvé.',
+        'Personne ne rejoint : le grand écran pose la question, les équipes crient, tu choisis celles qui ont trouvé.',
       aloudNeedsNoPhone:
         'Pour jouer à voix haute, personne ne doit avoir rejoint : demande à chacun de quitter d’abord.',
       chosen: 'Au choix',
@@ -3939,6 +3985,7 @@ export const FR_DICTIONARY = defineDictionary({
           'La réponse retourne les mots, des isolés jusqu’au plus gros groupe. L’hôte peut réunir deux réponses qui veulent dire la même chose, comme frigo et réfrigérateur.'
       }
     },
+    howTo: 'Écris le mot que les autres vont écrire.',
     language: 'Consignes en',
     name: 'Pense comme la table',
     own: {
@@ -4021,6 +4068,7 @@ export const FR_DICTIONARY = defineDictionary({
           'La réponse dévoile les années et l’ordre exact à côté de celui de chacun.'
       }
     },
+    howTo: 'Range les événements du plus ancien au plus récent.',
     name: 'Frise chronologique',
     play: 'Jouer à la Frise chronologique',
     reveal: {

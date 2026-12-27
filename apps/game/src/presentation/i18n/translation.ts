@@ -2,13 +2,16 @@ import type { DotPath, PlainKey, Translator } from '@adrienlcp/i18n'
 
 import type { AtlasDirection, AtlasPlaces } from '@melee/protocol/atlas'
 import type { ProtocolErrorCode } from '@melee/protocol/error-code'
-import type { GameKind, ShelvedGame } from '@melee/protocol/game'
+import type { GameKind, GameSettings, ShelvedGame } from '@melee/protocol/game'
 import type { QuestionCategory } from '@melee/protocol/question'
 import type { AnswerMode } from '@melee/protocol/room'
 import type { PawnHead } from '@melee/protocol/team'
 
 import type { ClipRefusal } from '@melee/core/blindtest/clip-audio'
-import type { TrackAnswers } from '@melee/core/blindtest/track-answers'
+import {
+  type TrackAnswers,
+  trackAnswersOf
+} from '@melee/core/blindtest/track-answers'
 import { guestNumberRead } from '@melee/core/room/guest-name'
 import type { ShelfCard } from '@melee/core/room/shelf-cards'
 import type { BuzzBlocker } from '@melee/core/round/buzz-eligibility'
@@ -311,6 +314,64 @@ export const scoringKey = ({
       return atlas !== null && atlas.places.length > 1
         ? 'atlas.scoringMixed'
         : ATLAS_SCORING_KEYS[atlas?.places[0] ?? 'countries']
+  }
+}
+
+type ToldByMode = 'atlas' | 'blindtest' | 'matchsticks' | 'quiz'
+
+type HowToKey = BuiltKey<
+  | `${Exclude<GameKind, ToldByMode>}.howTo`
+  | 'atlas.howTo.name'
+  | 'atlas.howTo.place'
+  | 'blindtest.howTo.typedFilm'
+  | 'blindtest.howTo.typedMixed'
+  | 'matchsticks.howTo.buzzer'
+  | 'matchsticks.howTo.move'
+  | `blindtest.howTo.${'buzzer' | 'choice' | 'staked' | 'typed'}`
+  | `quiz.howTo.${'buzzer' | 'choice' | 'staked' | 'typed'}`
+>
+
+const servedHowTo = (
+  answerMode: AnswerMode
+): 'buzzer' | 'choice' | 'staked' | 'typed' =>
+  answerMode === 'buzzer' || answerMode === 'staked' || answerMode === 'typed'
+    ? answerMode
+    : 'choice'
+
+/**
+ * What a seat does in a round, in the one sentence its countdown leaves time
+ * to read. It names the answer, never a finger: a seat may be on a laptop.
+ */
+export const howToKey = ({
+  answerMode,
+  game
+}: {
+  answerMode: AnswerMode
+  game: GameSettings
+}): HowToKey => {
+  switch (game.kind) {
+    case 'atlas':
+      return `atlas.howTo.${game.direction}`
+    case 'blindtest': {
+      const served = servedHowTo(answerMode)
+      const answers = trackAnswersOf(game.source)
+
+      if (served !== 'typed' || answers === 'songs') {
+        return `blindtest.howTo.${served}`
+      }
+
+      return answers === 'films'
+        ? 'blindtest.howTo.typedFilm'
+        : 'blindtest.howTo.typedMixed'
+    }
+    case 'matchsticks':
+      return answerMode === 'buzzer'
+        ? 'matchsticks.howTo.buzzer'
+        : 'matchsticks.howTo.move'
+    case 'quiz':
+      return `quiz.howTo.${servedHowTo(answerMode)}`
+    default:
+      return `${game.kind}.howTo`
   }
 }
 

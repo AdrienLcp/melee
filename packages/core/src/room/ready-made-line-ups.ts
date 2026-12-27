@@ -14,6 +14,7 @@ import {
   DEFAULT_HIGHER_LOWER_SETTINGS,
   DEFAULT_LONGEST_WORD_SETTINGS,
   DEFAULT_MATCHSTICKS_SETTINGS,
+  DEFAULT_MOST_LIKELY_SETTINGS,
   DEFAULT_MYSTERY_WORD_SETTINGS,
   DEFAULT_PETIT_BAC_SETTINGS,
   DEFAULT_PUZZLES_SETTINGS,
@@ -36,6 +37,7 @@ import {
 } from '@melee/protocol/question'
 import {
   DEFAULT_MODE_SETTINGS,
+  DEFAULT_ROOM_SETTINGS,
   type ModeSettings,
   type RoomSettings
 } from '@melee/protocol/room'
@@ -56,6 +58,7 @@ export const readyMadeLineUpIds = [
   'international',
   'firstGame',
   'family',
+  'calm',
   'music',
   'generalKnowledge',
   'quick',
@@ -66,7 +69,10 @@ export type ReadyMadeLineUpId = (typeof readyMadeLineUpIds)[number]
 
 /** The room settings a ready-made line-up may answer beside its entries. */
 export type ReadyMadeRoom = Partial<
-  Pick<RoomSettings, 'board' | 'isFamilyFriendly' | 'paysForSpeed'>
+  Pick<
+    RoomSettings,
+    'board' | 'countdownMs' | 'isFamilyFriendly' | 'paysForSpeed'
+  >
 > & {
   /**
    * The catch-up switch laid on whatever track the table plays, off where the
@@ -563,6 +569,82 @@ const familyFor = (locale: Locale): SavedEntry[] => {
   ]
 }
 
+/** The count a calm evening opens every round on, the longest the setup offers. */
+const CALM_COUNTDOWN_MS = 10_000
+
+/** Nobody hurried: time to read before a round, and nothing paid for being quick. */
+const CALM_ROOM = {
+  countdownMs: CALM_COUNTDOWN_MS,
+  paysForSpeed: false
+} as const satisfies ReadyMadeRoom
+
+/**
+ * The songs a calm evening plays: the music special's own country's, then the
+ * two decades its oldest players danced to. A Portuguese table, which has no
+ * French song, hears its nineties.
+ */
+const CALM_SOURCES_OF_LOCALE = {
+  en: [
+    FRENCH_CHANSON,
+    catalogueOf({ decades: ['1970s'] }),
+    catalogueOf({ decades: ['1980s'] })
+  ],
+  fr: [
+    FRENCH_CHANSON,
+    catalogueOf({ decades: ['1970s'] }),
+    catalogueOf({ decades: ['1980s'] })
+  ],
+  pt: [
+    catalogueOf({ decades: ['1970s'] }),
+    catalogueOf({ decades: ['1980s'] }),
+    catalogueOf({ decades: ['1990s'] })
+  ]
+} as const satisfies Record<Locale, readonly BlindtestSettings['source'][]>
+
+/**
+ * A table with somebody no screen comes easily to: the games answered by
+ * choosing one thing among a few, nothing written, dragged or raced, on the
+ * longest times each setup offers short of a wait for everybody else.
+ */
+const calmFor = (locale: Locale): SavedEntry[] => {
+  const homeCountry = homeCountryFor(locale)
+  const quizzes = [
+    ['history', 'geography', 'everyday'],
+    ['arts', 'cinema', 'science']
+  ] as const satisfies QuestionCategory[][]
+
+  return [
+    ...quizzes.map((categories) => ({
+      ...DEFAULT_QUIZ_SETTINGS,
+      categories: [...categories],
+      difficulty: 'easy' as const,
+      homeCountry,
+      language: questionLanguageFor(locale),
+      roundDurationMs: 60_000
+    })),
+    ...CALM_SOURCES_OF_LOCALE[locale].map((source) => ({
+      ...DEFAULT_BLINDTEST_SETTINGS,
+      difficulty: 'easy' as const,
+      homeCountry,
+      roundDurationMs: 30_000,
+      source
+    })),
+    {
+      ...DEFAULT_HIGHER_LOWER_SETTINGS,
+      difficulty: 'easy',
+      homeCountry,
+      roundDurationMs: 20_000
+    },
+    {
+      ...DEFAULT_FIVE_CLUES_SETTINGS,
+      clueDurationMs: 20_000,
+      difficulty: 'easy',
+      homeCountry
+    },
+    { ...DEFAULT_MOST_LIKELY_SETTINGS, roundDurationMs: 60_000 }
+  ]
+}
+
 /**
  * A table's first evening, every game spelled out at its easiest rather than
  * named bare: a bare game takes what this host last left it at, and a blind
@@ -585,7 +667,7 @@ const firstGameFor = (locale: Locale): SavedEntry[] => [
 ]
 
 /**
- * The eight, in the order the home page and the lobby draw them, and the
+ * The nine, in the order the home page and the lobby draw them, and the
  * trial line-up last while a game is on trial. A game named
  * bare takes what this host last left it at, or its opening settings; a
  * variant — a blind test on one source, a quiz on one subject — is spelled out.
@@ -629,6 +711,15 @@ export const readyMadeLineUpsFor = (
     lineUp: familyFor(locale),
     lineUpDeals: [],
     room: FAMILY_ROOM,
+    roundCount: 20,
+    runningOrder: []
+  },
+  {
+    id: 'calm',
+    lineUp: calmFor(locale),
+    lineUpDeals: [],
+    modes: { blindtest: DEFAULT_MODE_SETTINGS.choice },
+    room: CALM_ROOM,
     roundCount: 20,
     runningOrder: []
   },
@@ -762,6 +853,9 @@ export const withReadyMadeFiled = ({
  * `settings` with what `lineUp` answers of the room laid over them. Every
  * ready-made line-up runs on the table's ready: a console that once kept the
  * presses to itself would otherwise leave nobody able to say they are back.
+ * What the family and calm evenings lay of their own — speed unpaid, the long
+ * count — is taken back by the next one: the console remembers a room, and
+ * they would otherwise be left on every evening after them.
  */
 export const withReadyMadeRoom = ({
   lineUp,
@@ -771,12 +865,18 @@ export const withReadyMadeRoom = ({
   settings: RoomSettings
 }): RoomSettings => {
   const { catchUp = false, ...room } = lineUp.room ?? {}
+  const countdownMs =
+    settings.countdownMs === CALM_COUNTDOWN_MS
+      ? DEFAULT_ROOM_SETTINGS.countdownMs
+      : settings.countdownMs
   const board = room.board ?? settings.board
 
   return {
     ...settings,
+    countdownMs,
     hostOpensNextRound: false,
     lineUpName: null,
+    paysForSpeed: true,
     ...room,
     board: board.kind === 'track' ? { ...board, catchUp } : board
   }

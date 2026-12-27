@@ -28,6 +28,28 @@ const MOTIFS = {
       transform='rotate(-10 50 50)'
     />
   ),
+  calm: (
+    <g transform='rotate(-8 50 50)'>
+      <path
+        className='outline'
+        d='M12 42h62v22a26 26 0 0 1-26 26H38a26 26 0 0 1-26-26z'
+        strokeLinejoin='round'
+        strokeWidth='9'
+      />
+      <path
+        className='outline'
+        d='M74 50h8a11 11 0 0 1 0 24h-10'
+        strokeLinecap='round'
+        strokeWidth='8'
+      />
+      <path
+        className='outline'
+        d='M31 28c-6-8 6-12 0-22M52 28c-6-8 6-12 0-22'
+        strokeLinecap='round'
+        strokeWidth='7'
+      />
+    </g>
+  ),
   family: (
     <g transform='rotate(-14 50 50)'>
       <path
@@ -125,7 +147,8 @@ const MOTIFS = {
  * What a ready-made line-up plays, as one large mark printed tone on tone in
  * its lid's corner and cropped by it: a star for the best-of, a die for a first game, a record for
  * music, a question mark for general knowledge, a bolt for the quick one,
- * a kite for the one a child plays beside the adults, a flask for the
+ * a kite for the one a child plays beside the adults, a hot cup for the calm
+ * one, a flask for the
  * games on trial, and a globe with no border drawn on it for the evening every screen reads
  * in its own language.
  */

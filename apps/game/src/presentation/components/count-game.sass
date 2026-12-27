@@ -22,9 +22,10 @@
       min-inline-size: 0
       overflow-wrap: anywhere
 
+    // What to do, in a size a grandparent reads at arm's length.
     .line
       @include typography.tagline
 
       animation: page-enter var(--transition-base, 0s) var(--ease-out) var(--transition-fast, 0s) backwards
-      font-size: clamp(1rem, calc(var(--stage-unit) * 2.2), 1.375rem)
+      font-size: clamp(1.25rem, calc(var(--stage-unit) * 4), 2rem)
       text-wrap: balance

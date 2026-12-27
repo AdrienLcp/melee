@@ -8,6 +8,13 @@ one part.
 
 ### Features
 
+- `[Game]` **_Tranquille_, a ready-made evening for whoever a screen comes hard
+  to.** A blind test, a quiz, _Plus ou moins_, _Cinq indices_ and _Qui de
+  nous ?_, all answered by choosing: nothing to write, long times, ten seconds
+  before each round, and nothing paid for being quick.
+- `[Game]` `[Server]` **Each game says how it is played before it opens.** One
+  sentence stands under its name on every screen while the round counts in, and
+  a game's first round counts for eight seconds at least, to leave time to read.
 - `[Game]` `[Server]` **The host sets where the sound plays by default.** On
   the _Salle_ tab, _Joué sur_ is always there and gains _Tous les écrans_,
   for a table playing from several places: every screen then plays the clip,
@@ -591,6 +598,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **No sentence asks for a touch screen any more.** _Touche le carré_
+  is _Attrape le carré_, and everything else that told a player to tap or use a
+  finger says what to choose instead, in the three languages.
+- `[Game]` **_En famille_ no longer switches speed off for the evenings after
+  it.** The next ready-made evening pays for speed again.
 - `[Game]` **La ruée's jar hides its crack until it bursts.** Players saw a stray
   dot in the middle of the screen while the pot climbed. The crack waited there
   as a line of no length, which some phones may draw as a dot.

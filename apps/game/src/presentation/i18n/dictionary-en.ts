@@ -661,7 +661,7 @@ export const EN_DICTIONARY = defineDictionary({
     },
     home: {
       description:
-        'A country, a capital or a city of France or Portugal comes up, and everyone puts a pawn down on a map they zoom with their fingers: on it scores in full, off it is paid by the kilometre. At the reveal, every pawn draws its line to the place. Or the other way round: the map lights a place up, and the table names it.',
+        'A country, a capital or a city of France or Portugal comes up, and everyone puts a pawn down on a map they can zoom: on it scores in full, off it is paid by the kilometre. At the reveal, every pawn draws its line to the place. Or the other way round: the map lights a place up, and the table names it.',
       /** A round of it in three steps and what it pays, on the game’s own page. */
       rules: {
         first:
@@ -674,13 +674,17 @@ export const EN_DICTIONARY = defineDictionary({
           'At the answer, every pawn draws its line to the real place, and the whole table sees who was closest. The other way round, the map lights up a place and everyone names it.'
       }
     },
+    howTo: {
+      name: 'Name the place that lights up.',
+      place: 'Put your pawn where the place is.'
+    },
     map: {
       hint: 'Zoom in, then put your pawn down on it',
       label: 'World map',
       labelFrance: 'Map of France',
       labelPortugal: 'Map of Portugal',
       loading: 'Unfolding the map…',
-      moveHint: 'Tap somewhere else to move it',
+      moveHint: 'Choose another spot to move it',
       whole: 'Whole world',
       wholeFrance: 'Whole of France',
       wholePortugal: 'Whole of Portugal',
@@ -789,6 +793,7 @@ export const EN_DICTIONARY = defineDictionary({
           'The answer turns over every hidden square, the black word with them. Teams can also play it out loud: one team speaks while a player from another ticks the answers.'
       }
     },
+    howTo: 'Find the hidden answers and avoid the black word.',
     lone: {
       doubled: '×2',
       hint: 'An answer only one player finds pays double.',
@@ -941,6 +946,14 @@ export const EN_DICTIONARY = defineDictionary({
         third:
           'Then the answer goes up with the cover, the title and the artist, and the standings move. Played as a flash, the track plays for a second or two and you answer in silence.'
       }
+    },
+    howTo: {
+      buzzer: 'Buzz as soon as you know, then answer out loud.',
+      choice: 'Listen, then choose the right title.',
+      staked: 'Choose from two or four answers, or write your own.',
+      typed: 'Write the title and the artist.',
+      typedFilm: 'Write the film and the composer.',
+      typedMixed: 'Write the title or the film, and the artist.'
     },
     listening: 'Listening…',
     name: 'Blind test',
@@ -1108,6 +1121,7 @@ export const EN_DICTIONARY = defineDictionary({
           'Whoever has the floor answers out loud, and the host says right or wrong. The host decides whether a wrong answer sits out the rest of the round, and can reopen the race.'
       }
     },
+    howTo: 'Buzz as soon as you have the answer.',
     lockout: 'A wrong answer sits you out',
     name: 'Buzzer',
     play: 'Play Buzzer',
@@ -1148,6 +1162,7 @@ export const EN_DICTIONARY = defineDictionary({
           'The host says who came first, second and third, and the points land on the board like any other round’s.'
       }
     },
+    howTo: 'Read the challenge and play it at the table.',
     line: {
       aloud: 'Left empty, you say it aloud.',
       description: 'Left empty, the line shown is played — or type your own.',
@@ -1427,6 +1442,7 @@ export const EN_DICTIONARY = defineDictionary({
           'The answer lines every guess up against the true figure. Higher or lower is played from the same box: two cities, two rivers, and all you say is which one is bigger.'
       }
     },
+    howTo: 'Write a number. The closest scores the most.',
     line: {
       divided: '÷{factor}',
       times: '×{factor}'
@@ -1516,6 +1532,7 @@ export const EN_DICTIONARY = defineDictionary({
           'A wrong answer only costs you that clue: wait for the next one and try again.'
       }
     },
+    howTo: 'Read the clues and find the answer as early as you can.',
     kind: {
       cities: 'Cities',
       comparison: 'Compared size',
@@ -1597,6 +1614,7 @@ export const EN_DICTIONARY = defineDictionary({
       description:
         'Two cities, two rivers, two mountains: which one has more people, which is longer, which is higher? One pair a round, one pick, and the reveal puts both numbers up.'
     },
+    howTo: 'Read the question and choose one of the two answers.',
     name: 'Higher or lower',
     play: 'Play Higher or lower',
     reveal: {
@@ -1700,7 +1718,7 @@ export const EN_DICTIONARY = defineDictionary({
       solve: 'Solve the puzzles',
       spoken: 'Team by team',
       staked: 'Your call',
-      tap: 'Tap the squares',
+      tap: 'Catch the squares',
       typed: 'Type it',
       vote: 'Vote for someone',
       word: 'Find the word'
@@ -2278,6 +2296,7 @@ export const EN_DICTIONARY = defineDictionary({
         third: 'The answer shows how far off each press landed, early or late.'
       }
     },
+    howTo: 'Count in your head and press just once.',
     name: 'Inner clock',
     nobody: 'Nobody pressed',
     play: 'Play Inner clock',
@@ -2490,18 +2509,19 @@ export const EN_DICTIONARY = defineDictionary({
     hasTraps: 'Traps',
     home: {
       description:
-        'A nine-cell grid on everyone’s screen, one square at a time: tap it and the next one comes up somewhere else. Twenty seconds to tap as many as your hands can, and now and then a cross comes up with it: tap that and your grid locks for a second. The big screen shows the race, one bar a player, climbing with every hit.'
+        'A nine-cell grid on everyone’s screen, one square at a time: catch it and the next one comes up somewhere else. Twenty seconds to catch as many as you can, and now and then a cross comes up with it: press that and your grid locks for a second. The big screen shows the race, one bar a player, climbing with every hit.'
     },
+    howTo: 'Catch the lit square, then the next one.',
     instruction: {
-      plain: 'Tap the square.',
-      trapped: 'Tap the square, avoid the cross.'
+      plain: 'Catch the square.',
+      trapped: 'Catch the square, avoid the cross.'
     },
     name: 'Lights',
     play: 'Play Lights',
     race: 'The race',
     scoring:
       'Every square you hit counts: the most hits of the round score 100 points, half as many score 50.',
-    tagline: 'Tap the square. Then the next one.',
+    tagline: 'Catch the square. Then the next one.',
     trapped: 'Trap · 1 s',
     traps: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} trap', other: '{?} traps' } }
@@ -2551,6 +2571,7 @@ export const EN_DICTIONARY = defineDictionary({
           'The big screen shows how long each word is, never the word, until the answer names the longest word the draw held.'
       }
     },
+    howTo: 'Write the longest word you can from nine letters.',
     kept: ', the word kept',
     language: 'Words in',
     name: 'Longest word',
@@ -2590,7 +2611,7 @@ export const EN_DICTIONARY = defineDictionary({
   makenumber: {
     distance: '{distance:number} off',
     exact: 'Spot on!',
-    hint: 'Tap a tile, a sign, then another tile.',
+    hint: 'Choose a tile, a sign, then another tile.',
     home: {
       description:
         'Six number tiles and a target go up on every screen. Everyone merges the tiles two at a time — add, subtract, multiply, divide — towards the target, as many calculations as they like: only the nearest counts. The table sees everyone’s number, never how they made it, until the reveal shows the shortest way the tiles allowed.',
@@ -2605,6 +2626,7 @@ export const EN_DICTIONARY = defineDictionary({
           'The big screen shows each player’s number, never how they got there, until the answer writes out the shortest way the tiles allowed.'
       }
     },
+    howTo: 'Combine the tiles to get close to the number.',
     kept: ', the calculation kept',
     made: ', a calculated tile',
     name: 'Make the number',
@@ -2677,6 +2699,10 @@ export const EN_DICTIONARY = defineDictionary({
         third:
           'Or play it out loud: first to buzz says which match moves and where, and the host says right or wrong. Every puzzle is dealt fresh, and every one has an answer.'
       }
+    },
+    howTo: {
+      buzzer: 'Buzz as soon as you know which match to move.',
+      move: 'Move just one match to find the solution.'
     },
     move: {
       groove:
@@ -2810,6 +2836,7 @@ export const EN_DICTIONARY = defineDictionary({
         third: 'The answer shows who voted for whom, and who the table chose.'
       }
     },
+    howTo: 'Read the line and vote for someone at the table.',
     name: 'Most likely',
     own: {
       add: 'Add',
@@ -2866,6 +2893,7 @@ export const EN_DICTIONARY = defineDictionary({
           'The big screen shows each player’s grid in colours, never the letters, so the table follows the race without spoiling it.'
       }
     },
+    howTo: 'Find the hidden word in six tries.',
     keyboard: {
       erase: 'Erase',
       label: 'Letters',
@@ -2975,6 +3003,7 @@ export const EN_DICTIONARY = defineDictionary({
           'Two matching cards turned by the same player win them the pair. The round ends when every pair is taken.'
       }
     },
+    howTo: 'Turn the cards and find the pairs before the others.',
     left: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} pair to find', other: '{?} pairs to find' } }
     }),
@@ -3120,6 +3149,7 @@ export const EN_DICTIONARY = defineDictionary({
       nextCategory: 'Next category',
       toScores: 'Show the scores'
     },
+    howTo: 'On each line, write a word that starts with the letter.',
     letter: 'Letter {letter}',
     name: 'Categories',
     play: 'Play Categories',
@@ -3348,6 +3378,7 @@ export const EN_DICTIONARY = defineDictionary({
           'When time is up, the board the table got stuck on is replayed move by move.'
       }
     },
+    howTo: 'Solve three puzzles, from easiest to hardest.',
     kinds: {
       label: 'Which puzzles',
       pipes: 'Pipes',
@@ -3463,6 +3494,12 @@ export const EN_DICTIONARY = defineDictionary({
           'The answer goes up for the whole table, then the next question comes. A kids’ rubric lets a ten-year-old play beside the adults.'
       }
     },
+    howTo: {
+      buzzer: 'Buzz as soon as you know, then answer out loud.',
+      choice: 'Choose the right answer.',
+      staked: 'Choose from two or four answers, or write your own.',
+      typed: 'Write the answer.'
+    },
     language: 'Question language',
     name: 'Quiz',
     play: 'Play Quiz',
@@ -3498,6 +3535,10 @@ export const EN_DICTIONARY = defineDictionary({
       bestOf: {
         caption: 'Nearly every game: first to square 40 wins.',
         name: 'Best-of'
+      },
+      calm: {
+        caption: 'Simple games, and time to answer.',
+        name: 'Easy does it'
       },
       family: {
         caption: 'Young and old at one table, and speed doesn’t count.',
@@ -3564,6 +3605,7 @@ export const EN_DICTIONARY = defineDictionary({
           'Press before it changes and it is a false start: you watch the rest of the round from the bench.'
       }
     },
+    howTo: 'Wait for the screen to change colour, then press fast.',
     landed: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} player in', other: '{?} players in' } }
     }),
@@ -3733,6 +3775,7 @@ export const EN_DICTIONARY = defineDictionary({
           'It bursts in the end: whoever is still in gets nothing. From three players up, so does the last one left.'
       }
     },
+    howTo: 'Take the pot before it bursts.',
     inAtBurst: 'still in when it burst',
     lastIn: 'Last one in',
     lastInRow: 'last one in',
@@ -3775,17 +3818,17 @@ export const EN_DICTIONARY = defineDictionary({
     hint: 'Drag the handle up or down, pinch the drawing, or use the up and down arrow keys.',
     home: {
       description:
-        'Two silhouettes side by side on every screen, an animal, a landmark, an object, and one of them is the wrong size. Everyone stretches or shrinks it with a finger until it stands at its true size beside the other. The reveal draws the true height and sets every try against it: the closer you are, the more you score.',
+        'Two silhouettes side by side on every screen, an animal, a landmark, an object, and one of them is the wrong size. Everyone stretches or shrinks it until it stands at its true size beside the other. The reveal draws the true height and sets every try against it: the closer you are, the more you score.',
       rules: {
         first:
           'Two drawings show side by side on every screen, one of them the wrong size.',
         points:
           'Spot on, within 3%, scores 100 points, then less and less down to nothing at twice or half the size.',
-        second:
-          'Everyone resizes it with a finger until it looks to scale beside the other.',
+        second: 'Everyone resizes it until it looks to scale beside the other.',
         third: 'The answer draws the true size and sets every try beside it.'
       }
     },
+    howTo: 'Make the drawing bigger or smaller until it is its true size.',
     length: '{size} long',
     metres: '{size} m',
     millimetres: '{size} mm',
@@ -3868,6 +3911,7 @@ export const EN_DICTIONARY = defineDictionary({
           'On the big screen, the host marks one number at a time, everyone’s answers side by side, accepting or refusing each one.'
       }
     },
+    howTo: 'Write your answers. Nobody else sees them.',
     item: 'No. {index:number}',
     itemOf: 'No. {index:number} of {count:number}',
     items: {
@@ -3968,6 +4012,7 @@ export const EN_DICTIONARY = defineDictionary({
           'The answer lays every guess beside the real colour, nearest first.'
       }
     },
+    howTo: 'Look closely at the colour, then remake it from memory.',
     name: 'Shades',
     play: 'Play Shades',
     rebuildDuration: 'Time to rebuild it',
@@ -4057,7 +4102,7 @@ export const EN_DICTIONARY = defineDictionary({
     setting: {
       aloud: 'Aloud',
       aloudHint:
-        'Nobody joins: the big screen asks, the teams shout, and you tap who got it.',
+        'Nobody joins: the big screen asks, the teams shout, and you pick who got it.',
       aloudNeedsNoPhone:
         'Answering aloud takes a table nobody has joined: ask everyone to leave first.',
       chosen: 'Players choose',
@@ -4109,6 +4154,7 @@ export const EN_DICTIONARY = defineDictionary({
           'The answer turns the words over, from the lone ones up to the biggest crowd. The host can merge two answers that mean the same thing, like fridge and refrigerator.'
       }
     },
+    howTo: 'Write the word the others will write.',
     language: 'Prompts in',
     name: 'Great minds',
     own: {
@@ -4193,6 +4239,7 @@ export const EN_DICTIONARY = defineDictionary({
           'The answer brings the years out and shows the true order beside everyone’s.'
       }
     },
+    howTo: 'Put the events in order, oldest to newest.',
     name: 'Before & after',
     play: 'Play Before & after',
     reveal: {

@@ -755,7 +755,7 @@ const PORTUGUESE = defineDictionary({
     },
     home: {
       description:
-        'Aparece um país, uma capital ou uma cidade de Portugal ou de França, e toda a gente pousa um peão num mapa que se amplia com os dedos: em cima, conta por inteiro; fora, paga-se ao quilómetro. Na revelação, cada peão traça a sua linha até ao local. Ou ao contrário: o mapa assinala um local, e a mesa diz o nome.',
+        'Aparece um país, uma capital ou uma cidade de Portugal ou de França, e toda a gente pousa um peão num mapa que se pode ampliar: em cima, conta por inteiro; fora, paga-se ao quilómetro. Na revelação, cada peão traça a sua linha até ao local. Ou ao contrário: o mapa assinala um local, e a mesa diz o nome.',
       rules: {
         first:
           'Aparece um lugar em cada ecrã: um país, uma capital, ou uma cidade de França ou de Portugal.',
@@ -767,13 +767,17 @@ const PORTUGUESE = defineDictionary({
           'Na resposta, cada peão traça a sua linha até ao lugar verdadeiro, e a mesa toda vê quem ficou mais perto. Ao contrário, o mapa acende um lugar e toda a gente o nomeia.'
       }
     },
+    howTo: {
+      name: 'Descobre o nome do local assinalado.',
+      place: 'Pousa o teu peão onde fica o local.'
+    },
     map: {
       hint: 'Amplia e pousa o teu peão em cima',
       label: 'Mapa do mundo',
       labelFrance: 'Mapa de França',
       labelPortugal: 'Mapa de Portugal',
       loading: 'A desdobrar o mapa…',
-      moveHint: 'Toca noutro sítio para o mudar',
+      moveHint: 'Escolhe outro sítio para o mudar',
       whole: 'O mundo inteiro',
       wholeFrance: 'Toda a França',
       wholePortugal: 'Todo o Portugal',
@@ -897,6 +901,7 @@ const PORTUGUESE = defineDictionary({
           'A resposta vira todas as casas escondidas, e a palavra negra com elas. Em equipas, também se pode jogar em voz alta: uma equipa fala, um jogador de outra marca as respostas.'
       }
     },
+    howTo: 'Descobre as respostas escondidas e evita a palavra preta.',
     lone: {
       doubled: '×2',
       hint: 'Uma resposta que só um jogador encontra vale a dobrar.',
@@ -1048,6 +1053,14 @@ const PORTUGUESE = defineDictionary({
         third:
           'Depois aparece a resposta, com a capa, o título e o artista, e a classificação avança. Em modo flash, a música toca só um segundo ou dois, e respondes em silêncio.'
       }
+    },
+    howTo: {
+      buzzer: 'Carrega na campainha assim que souberes e responde em voz alta.',
+      choice: 'Ouve e escolhe o título certo.',
+      staked: 'Escolhe entre duas ou quatro respostas, ou escreve a tua.',
+      typed: 'Escreve o título e o artista.',
+      typedFilm: 'Escreve o filme e o compositor.',
+      typedMixed: 'Escreve o título ou o filme, e o artista.'
     },
     listening: 'A ouvir…',
     name: 'Adivinha a música',
@@ -1228,6 +1241,7 @@ const PORTUGUESE = defineDictionary({
           'Quem tem a palavra responde em voz alta, e o anfitrião diz se está certo ou errado. O anfitrião decide se uma resposta errada fica de fora o resto da ronda, e pode reabrir a corrida.'
       }
     },
+    howTo: 'Carrega na campainha assim que tiveres a resposta.',
     lockout: 'Uma resposta errada deixa-te fora',
     name: 'Campainha',
     play: 'Jogar à Campainha',
@@ -1271,6 +1285,7 @@ const PORTUGUESE = defineDictionary({
           'O anfitrião diz quem ficou em primeiro, segundo e terceiro, e os pontos chegam à classificação como em qualquer outra ronda.'
       }
     },
+    howTo: 'Lê o desafio e joga-o à mesa.',
     line: {
       aloud: 'Se ficar vazio, dizes-o em voz alta.',
       description:
@@ -1556,6 +1571,7 @@ const PORTUGUESE = defineDictionary({
           'A resposta alinha cada estimativa com o número verdadeiro. Mais ou menos joga-se a partir da mesma caixa: duas cidades, dois rios, e basta dizer qual é o maior.'
       }
     },
+    howTo: 'Escreve um número. Quem ficar mais perto marca mais.',
     line: {
       divided: '÷{factor}',
       times: '×{factor}'
@@ -1644,6 +1660,7 @@ const PORTUGUESE = defineDictionary({
           'Uma resposta errada só te custa essa pista: espera pela seguinte e tenta outra vez.'
       }
     },
+    howTo: 'Lê as pistas e descobre a resposta o mais cedo possível.',
     kind: {
       cities: 'Cidades',
       comparison: 'Tamanho comparado',
@@ -1734,6 +1751,7 @@ const PORTUGUESE = defineDictionary({
       description:
         'Duas cidades, dois rios, duas montanhas: qual tem mais habitantes, qual é mais comprido, qual é mais alta? Um par por ronda, uma escolha, e a revelação mostra os dois números.'
     },
+    howTo: 'Lê a pergunta e escolhe uma das duas respostas.',
     name: 'Mais ou menos',
     play: 'Jogar Mais ou menos',
     reveal: {
@@ -1840,7 +1858,7 @@ const PORTUGUESE = defineDictionary({
       solve: 'Resolver os quebra-cabeças',
       spoken: 'Equipa a equipa',
       staked: 'À escolha',
-      tap: 'Tocar nos quadrados',
+      tap: 'Apanhar os quadrados',
       typed: 'Escrever',
       vote: 'Votar em alguém',
       word: 'Encontrar a palavra'
@@ -2475,6 +2493,7 @@ const PORTUGUESE = defineDictionary({
           'A resposta mostra a distância de cada toque, adiantado ou atrasado.'
       }
     },
+    howTo: 'Conta de cabeça e carrega uma só vez.',
     name: 'Relógio interno',
     nobody: 'Ninguém carregou',
     play: 'Jogar Relógio interno',
@@ -2691,18 +2710,19 @@ const PORTUGUESE = defineDictionary({
     hasTraps: 'Armadilhas',
     home: {
       description:
-        'Uma grelha de nove casas no ecrã de cada um, um só quadrado de cada vez: toca-lhe e o seguinte aparece noutro sítio. Vinte segundos para acertar em tantos quantos as tuas mãos conseguirem, e de vez em quando aparece uma cruz ao mesmo tempo: toca-lhe e a tua grelha bloqueia por um segundo. O ecrã grande mostra a corrida, uma barra por jogador, a subir a cada acerto.'
+        'Uma grelha de nove casas no ecrã de cada um, um só quadrado de cada vez: apanha-o e o seguinte aparece noutro sítio. Vinte segundos para apanhar o máximo possível, e de vez em quando aparece uma cruz ao mesmo tempo: carrega nela e a tua grelha bloqueia por um segundo. O ecrã grande mostra a corrida, uma barra por jogador, a subir a cada acerto.'
     },
+    howTo: 'Apanha o quadrado aceso, depois o seguinte.',
     instruction: {
-      plain: 'Toca no quadrado.',
-      trapped: 'Toca no quadrado, evita a cruz.'
+      plain: 'Apanha o quadrado.',
+      trapped: 'Apanha o quadrado, evita a cruz.'
     },
     name: 'Luzes',
     play: 'Jogar Luzes',
     race: 'A corrida',
     scoring:
       'Cada quadrado acertado conta: quem acertar mais na ronda marca 100 pontos, metade disso marca 50.',
-    tagline: 'Toca no quadrado. Depois no seguinte.',
+    tagline: 'Apanha o quadrado. Depois o seguinte.',
     trapped: 'Armadilha · 1 s',
     traps: defineTranslation('{count:plural}', {
       plural: {
@@ -2755,6 +2775,7 @@ const PORTUGUESE = defineDictionary({
           'O ecrã grande mostra o tamanho da palavra de cada um, nunca a palavra, até a resposta revelar a mais longa que o sorteio permitia.'
       }
     },
+    howTo: 'Escreve a palavra mais longa com nove letras.',
     kept: ', a palavra guardada',
     language: 'Palavras em',
     name: 'Palavra mais longa',
@@ -2802,7 +2823,7 @@ const PORTUGUESE = defineDictionary({
   makenumber: {
     distance: 'a {distance:number}',
     exact: 'Conta certa!',
-    hint: 'Toca numa peça, num sinal, depois noutra peça.',
+    hint: 'Escolhe uma peça, um sinal, depois outra peça.',
     home: {
       description:
         'Seis peças com números e um alvo aparecem em todos os ecrãs. Cada um junta as peças duas a duas — somar, subtrair, multiplicar, dividir — rumo ao alvo, quantas contas quiser: só vale a mais próxima. A mesa vê o número de cada um, nunca como lá chegou, até a revelação mostrar o caminho mais curto que as peças permitiam.',
@@ -2816,6 +2837,7 @@ const PORTUGUESE = defineDictionary({
           'O ecrã grande mostra o número de cada um, nunca a conta, até a resposta escrever o caminho mais curto que as placas permitiam.'
       }
     },
+    howTo: 'Combina as peças para te aproximares do número.',
     kept: ', a conta guardada',
     made: ', uma peça calculada',
     name: 'Conta certa',
@@ -2886,6 +2908,10 @@ const PORTUGUESE = defineDictionary({
         third:
           'Ou em voz alta: quem tocar primeiro diz que fósforo se mexe e para onde, e o anfitrião diz se está certo. Cada enigma é tirado de novo, e todos têm solução.'
       }
+    },
+    howTo: {
+      buzzer: 'Carrega na campainha assim que souberes que fósforo mover.',
+      move: 'Move um só fósforo para encontrar a solução.'
     },
     move: {
       groove: 'Espaço vazio {slot}, no {glyph} na posição {position:number}',
@@ -3021,6 +3047,7 @@ const PORTUGUESE = defineDictionary({
         third: 'A resposta mostra quem votou em quem, e quem a mesa escolheu.'
       }
     },
+    howTo: 'Lê a frase e vota em alguém da mesa.',
     name: 'Quem de nós?',
     own: {
       add: 'Adicionar',
@@ -3084,6 +3111,7 @@ const PORTUGUESE = defineDictionary({
           'O ecrã grande mostra a grelha de cada um em cores, nunca as letras, e a mesa segue a corrida sem estragar nada.'
       }
     },
+    howTo: 'Descobre a palavra escondida em seis tentativas.',
     keyboard: {
       erase: 'Apagar',
       label: 'Letras',
@@ -3205,6 +3233,7 @@ const PORTUGUESE = defineDictionary({
           'Duas cartas iguais viradas pelo mesmo jogador dão-lhe o par. A ronda acaba quando todos os pares forem levados.'
       }
     },
+    howTo: 'Vira as cartas e encontra os pares antes dos outros.',
     left: defineTranslation('{count:plural}', {
       plural: {
         count: {
@@ -3357,6 +3386,7 @@ const PORTUGUESE = defineDictionary({
       nextCategory: 'Categoria seguinte',
       toScores: 'Ver as pontuações'
     },
+    howTo: 'Em cada linha, escreve uma palavra que comece pela letra.',
     letter: 'Letra {letter}',
     name: 'Stop',
     play: 'Jogar Stop',
@@ -3596,6 +3626,7 @@ const PORTUGUESE = defineDictionary({
           'No fim do tempo, a solução do tabuleiro onde a mesa encravou é repetida jogada a jogada.'
       }
     },
+    howTo: 'Resolve três quebra-cabeças, do mais fácil ao mais difícil.',
     kinds: {
       label: 'Que quebra-cabeças',
       pipes: 'Canos',
@@ -3713,6 +3744,12 @@ const PORTUGUESE = defineDictionary({
           'A resposta aparece para a mesa toda, e segue-se a pergunta seguinte. Uma rubrica para miúdos deixa uma criança de dez anos jogar ao lado dos adultos.'
       }
     },
+    howTo: {
+      buzzer: 'Carrega na campainha assim que souberes e responde em voz alta.',
+      choice: 'Escolhe a resposta certa.',
+      staked: 'Escolhe entre duas ou quatro respostas, ou escreve a tua.',
+      typed: 'Escreve a resposta.'
+    },
     language: 'Língua das perguntas',
     name: 'Quiz',
     play: 'Jogar Quiz',
@@ -3748,6 +3785,10 @@ const PORTUGUESE = defineDictionary({
       bestOf: {
         caption: 'Quase todos os jogos: ganha quem chegar primeiro à casa 40.',
         name: 'Best-of'
+      },
+      calm: {
+        caption: 'Jogos simples, com tempo para responder.',
+        name: 'Com calma'
       },
       family: {
         caption: 'Miúdos e graúdos à mesma mesa, a rapidez não conta.',
@@ -3817,6 +3858,7 @@ const PORTUGUESE = defineDictionary({
           'Carrega antes de mudar e é uma falsa partida: ficas a ver o resto da ronda do banco.'
       }
     },
+    howTo: 'Espera que o ecrã mude de cor e carrega depressa.',
     landed: defineTranslation('{count:plural}', {
       plural: {
         count: {
@@ -4005,6 +4047,7 @@ const PORTUGUESE = defineDictionary({
           'Acaba por rebentar: quem ainda lá está não ganha nada. A partir de três jogadores, o último a ficar também não.'
       }
     },
+    howTo: 'Fica com o prémio antes que rebente.',
     inAtBurst: 'ainda dentro quando rebentou',
     lastIn: 'Último dentro',
     lastInRow: 'último dentro',
@@ -4052,18 +4095,18 @@ const PORTUGUESE = defineDictionary({
     hint: 'Puxa a pega para cima ou para baixo, belisca o desenho, ou usa as setas para cima e para baixo do teclado.',
     home: {
       description:
-        'Duas silhuetas lado a lado em todos os ecrãs, um animal, um monumento, um objeto, e uma delas não tem o tamanho certo. Cada um aumenta-a ou diminui-a com o dedo até ao seu verdadeiro tamanho ao lado da outra. A revelação traça a altura verdadeira e põe cada tentativa ao lado dela: quanto mais perto, mais ganhas.',
+        'Duas silhuetas lado a lado em todos os ecrãs, um animal, um monumento, um objeto, e uma delas não tem o tamanho certo. Cada um aumenta-a ou diminui-a até ao seu verdadeiro tamanho ao lado da outra. A revelação traça a altura verdadeira e põe cada tentativa ao lado dela: quanto mais perto, mais ganhas.',
       rules: {
         first:
           'Dois desenhos aparecem lado a lado em cada ecrã, um deles sem o tamanho certo.',
         points:
           'No tamanho certo, a 3 % de margem, vale 100 pontos, depois cada vez menos até nada no dobro ou na metade.',
-        second:
-          'Cada um redimensiona-o com o dedo até lhe parecer à escala do outro.',
+        second: 'Cada um redimensiona-o até lhe parecer à escala do outro.',
         third:
           'A resposta traça o tamanho verdadeiro e põe cada tentativa ao lado.'
       }
     },
+    howTo: 'Aumenta ou diminui o desenho até ao tamanho verdadeiro.',
     length: '{size} de comprimento',
     metres: '{size} m',
     millimetres: '{size} mm',
@@ -4159,6 +4202,7 @@ const PORTUGUESE = defineDictionary({
           'No ecrã grande, o anfitrião corrige um número de cada vez, com as respostas de todos lado a lado, e aceita ou recusa cada uma.'
       }
     },
+    howTo: 'Escreve as tuas respostas. Mais ninguém as vê.',
     item: 'N.º {index:number}',
     itemOf: 'N.º {index:number} de {count:number}',
     items: {
@@ -4273,6 +4317,7 @@ const PORTUGUESE = defineDictionary({
           'A resposta põe cada tentativa ao lado da cor verdadeira, da mais próxima para a mais afastada.'
       }
     },
+    howTo: 'Olha bem para a cor e refá-la de memória.',
     name: 'Tons',
     play: 'Jogar aos Tons',
     rebuildDuration: 'Tempo para a refazer',
@@ -4362,7 +4407,7 @@ const PORTUGUESE = defineDictionary({
     setting: {
       aloud: 'Em voz alta',
       aloudHint:
-        'Ninguém entra: o ecrã grande pergunta, as equipas gritam, e tu tocas em quem acertou.',
+        'Ninguém entra: o ecrã grande pergunta, as equipas gritam, e tu escolhes quem acertou.',
       aloudNeedsNoPhone:
         'Responder em voz alta exige uma mesa onde ninguém entrou: pede a toda a gente que saia primeiro.',
       chosen: 'À escolha',
@@ -4417,6 +4462,7 @@ const PORTUGUESE = defineDictionary({
           'A resposta vira as palavras, das solitárias até ao maior grupo. O anfitrião pode juntar duas respostas que querem dizer o mesmo, como carro e automóvel.'
       }
     },
+    howTo: 'Escreve a palavra que os outros vão escrever.',
     language: 'Temas em',
     name: 'Pensa como a mesa',
     own: {
@@ -4513,6 +4559,7 @@ const PORTUGUESE = defineDictionary({
           'A resposta revela os anos e a ordem certa ao lado da de cada um.'
       }
     },
+    howTo: 'Ordena os acontecimentos do mais antigo ao mais recente.',
     name: 'Linha do tempo',
     play: 'Jogar Linha do tempo',
     reveal: {

@@ -5,7 +5,7 @@ import { READY_HOLD_MS } from '@melee/protocol/room'
 
 import { drawPlayableNumbers } from '@melee/core/makenumber/playable-draw'
 import { generateHostToken } from '@melee/core/room/host-token'
-import { COUNT_IN_LEAD_MS } from '@melee/core/time/count-in'
+import { COUNT_IN_LEAD_MS, RULE_COUNTDOWN_MS } from '@melee/core/time/count-in'
 
 import { newRoom } from '@/domain/room/new-room'
 import type { Round } from '@/domain/room/room'
@@ -28,6 +28,7 @@ import {
   registerLean,
   remainingRoundMs,
   resumeRoundClock,
+  roundCountdownMs,
   revealRound,
   settleReadyHold,
   startRoundClock,
@@ -39,6 +40,8 @@ const OPENED_AT = 1_000_000
 const COUNTDOWN_MS = 3_000
 /** The countdown phase: the room's count and the silent beat before it. */
 const COUNT_IN_MS = COUNTDOWN_MS + COUNT_IN_LEAD_MS
+/** The same on a game's first round, counted in long enough to read its rule. */
+const FIRST_COUNT_IN_MS = RULE_COUNTDOWN_MS + COUNT_IN_LEAD_MS
 const HOLD_MS = 8_000
 const REVEALED_AT = OPENED_AT + 20_000
 
@@ -292,10 +295,41 @@ describe('openRound', () => {
     return room
   }
 
-  it('[clock] opens a count a silent beat before its first second, so the speaker has it before the 3', () => {
-    expect(countingRoom(COUNTDOWN_MS).round?.startsAt).toBe(
-      OPENED_AT + COUNTDOWN_MS + COUNT_IN_LEAD_MS
-    )
+  const SECOND_AT = OPENED_AT + 60_000
+
+  const openedAgain = () => {
+    const room = countingRoom(COUNTDOWN_MS)
+
+    openRound({
+      content: { kind: 'buzzer' },
+      id: 'round-2',
+      now: SECOND_AT,
+      room
+    })
+
+    return room
+  }
+
+  it('[clock] counts a game in long enough to read its rule the first time, a silent beat before its first second', () => {
+    const room = countingRoom(COUNTDOWN_MS)
+
+    expect(room.round?.startsAt).toBe(OPENED_AT + FIRST_COUNT_IN_MS)
+    expect(roundCountdownMs(room)).toBe(RULE_COUNTDOWN_MS)
+  })
+
+  it('[clock] counts the same game in on the room’s own count from then on', () => {
+    const room = openedAgain()
+
+    expect(room.round?.startsAt).toBe(SECOND_AT + COUNT_IN_MS)
+    expect(roundCountdownMs(room)).toBe(COUNTDOWN_MS)
+  })
+
+  it('[clock] restarts a held count at the length it opened on', () => {
+    const room = countingRoom(COUNTDOWN_MS)
+
+    resumeRoundClock(room, SECOND_AT)
+
+    expect(room.round?.startsAt).toBe(SECOND_AT + FIRST_COUNT_IN_MS)
   })
 
   it('[clock] gives a count under a second, which strikes no 3, 2, 1, no beat', () => {
@@ -304,7 +338,7 @@ describe('openRound', () => {
 })
 
 describe('resumeRoundClock', () => {
-  const PLAYING_AT = OPENED_AT + COUNT_IN_MS
+  const PLAYING_AT = OPENED_AT + FIRST_COUNT_IN_MS
   const RESTARTED_AFTER_MS = 22_000
 
   const playingRoom = () => {
@@ -341,7 +375,7 @@ describe('resumeRoundClock', () => {
 })
 
 describe('a round held while it plays', () => {
-  const PLAYING_AT = OPENED_AT + COUNT_IN_MS
+  const PLAYING_AT = OPENED_AT + FIRST_COUNT_IN_MS
   const HELD_AT = PLAYING_AT + 1_000
   const HELD_MS = 10_000
   const FLIP_DELAY_MS = 4_000

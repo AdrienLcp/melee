@@ -169,7 +169,7 @@
       &[data-own]
         color: var(--card-ink)
 
-      @each $id, $party in (bestOf: best-of, family: family, firstGame: first-game, generalKnowledge: general-knowledge, grandMix: grand-mix, international: international, music: music, quick: quick, trial: trial)
+      @each $id, $party in (bestOf: best-of, calm: calm, family: family, firstGame: first-game, generalKnowledge: general-knowledge, grandMix: grand-mix, international: international, music: music, quick: quick, trial: trial)
         &[data-lid='#{$id}']
           --lid: var(--party-#{$party})
 

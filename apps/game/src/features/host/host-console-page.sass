@@ -677,7 +677,7 @@
       // middle one, so it stays where a lone count is centred, and a token
       // that leaves the row above it the name and its line.
       &:has(> .count-game)
-        --count-game-room: 7rem
+        --count-game-room: 8rem
 
         display: grid
         grid-template-columns: minmax(0, 1fr)
@@ -693,10 +693,13 @@
 
   // Read from across the room: the wall keeps the billboard's own size.
   .wall-page > .stage.solo:has(> .count-game)
-    --count-game-room: 9rem
+    --count-game-room: 11rem
 
     .count-game .name
       font-size: clamp(1.75rem, calc(var(--stage-unit) * 6), 4.5rem)
+
+    .count-game .line
+      font-size: clamp(1.5rem, calc(var(--stage-unit) * 5), 3.5rem)
 
   // The reflex race the same way: its card, its signal and the pawns landing
   // under it are sized against the box the header and the footer leave. So

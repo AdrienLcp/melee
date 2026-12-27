@@ -275,7 +275,7 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
           <CountPrompt isCompact targetSeconds={counting.targetSeconds} />
           <Countdown
             clock={clock}
-            countdownMs={view.settings.countdownMs}
+            countdownMs={round.countdownMs}
             target={round.startsAt}
           />
         </section>
@@ -287,7 +287,7 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
         <CountingInGame view={view} />
         <Countdown
           clock={clock}
-          countdownMs={view.settings.countdownMs}
+          countdownMs={round.countdownMs}
           target={round.startsAt}
         />
       </section>

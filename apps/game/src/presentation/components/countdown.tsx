@@ -16,7 +16,7 @@ type CountdownProps = {
   clock: ClockEstimate | null
   className?: string
   /**
-   * The room's count. The server opens it a beat early so the speaker has it
+   * The round's count. The server opens it a beat early so the speaker has it
    * before its first tone: the token stays blank through that beat, and each
    * figure is struck as its tone sounds.
    */

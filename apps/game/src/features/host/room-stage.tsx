@@ -188,7 +188,7 @@ const PhaseStage: React.FC<RoomStageProps> = ({
       <div className='stage counting-in'>
         <Countdown
           clock={clock}
-          countdownMs={view.settings.countdownMs}
+          countdownMs={round.countdownMs}
           target={round.startsAt}
         />
         <CountPrompt targetSeconds={counting.targetSeconds} />
@@ -226,7 +226,7 @@ const PhaseStage: React.FC<RoomStageProps> = ({
         )}
         <Countdown
           clock={clock}
-          countdownMs={view.settings.countdownMs}
+          countdownMs={round.countdownMs}
           target={round.startsAt}
         />
         {recap !== null && (

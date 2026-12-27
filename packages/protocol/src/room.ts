@@ -1179,6 +1179,11 @@ export const roundViewSchema = z.object({
   awards: z.array(awardSchema),
   content: roundContentSchema,
   /**
+   * The count this round opens on: the room's, or longer the first time the
+   * table plays this game, whose rule it leaves time to read.
+   */
+  countdownMs: z.number().int().min(0),
+  /**
    * The two seats this round is a duel between, and `null` when everyone plays
    * it. Only those seats are stamped on the round.
    */

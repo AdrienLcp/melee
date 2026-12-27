@@ -814,3 +814,56 @@ describe('a ready-made line-up once loaded', () => {
     expect(lineUpHolds(cleared)).toBe(true)
   })
 })
+
+describe.each(LOCALES)('the calm evening in %s', (locale) => {
+  const lineUps = readyMadeLineUpsFor(locale)
+  const calm = lineUps.find(({ id }) => id === 'calm')
+
+  if (calm === undefined) {
+    throw new Error('The calm evening is missing')
+  }
+
+  const loaded = withReadyMadeRoom({
+    lineUp: calm,
+    settings: DEFAULT_ROOM_SETTINGS
+  })
+
+  it('[ready-made] asks every seat to choose, and never to write, drag or race', () => {
+    const modes = playedEntries({
+      lineUp: calm,
+      locale,
+      preferences: leftEveryGameOn({ locale, mode: 'typed' })
+    }).map(({ mode }) => mode.kind)
+
+    expect(new Set(modes)).toEqual(new Set(['choice', 'pairs', 'vote']))
+  })
+
+  it('[ready-made] counts ten seconds in and pays nothing for speed', () => {
+    expect(loaded.countdownMs).toBe(10_000)
+    expect(loaded.paysForSpeed).toBe(false)
+  })
+
+  it('[ready-made] leaves neither its count nor its unpaid speed on the next evening', () => {
+    for (const lineUp of lineUps) {
+      if (lineUp.id !== 'calm' && lineUp.id !== 'family') {
+        const next = withReadyMadeRoom({ lineUp, settings: loaded })
+
+        expect(next.countdownMs).toBe(DEFAULT_ROOM_SETTINGS.countdownMs)
+        expect(next.paysForSpeed).toBe(true)
+      }
+    }
+  })
+
+  it('[ready-made] keeps a count the host chose', () => {
+    for (const lineUp of lineUps) {
+      if (lineUp.id !== 'calm') {
+        expect(
+          withReadyMadeRoom({
+            lineUp,
+            settings: { ...DEFAULT_ROOM_SETTINGS, countdownMs: 5_000 }
+          }).countdownMs
+        ).toBe(5_000)
+      }
+    }
+  })
+})

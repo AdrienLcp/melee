@@ -1120,6 +1120,7 @@ Shared by all three:
   "round": {
     "id": "…",
     "index": 3,                    // 1-based
+    "countdownMs": 3000,           // the count this round strikes; 8000 at least on a game's first
     "startsAt": 1786215012000,     // server clock; schedule against your offset
     "advancesAt": 1786215042000,   // reveal only; null → nothing is counting it down
     "activeBuzz": { "playerId": "…", "atServerTime": 1786215014311,
@@ -1169,7 +1170,9 @@ wait they are expecting to watch.
 `advancesAt` is when the next clip **starts**, not when the next round opens:
 the server opens that round `countdownMs` earlier — and a blind test draws its
 track two seconds before that — so the countdown runs over the answer the room
-is still reading and the hold is the whole wait. The new round's `startsAt` is
+is still reading and the hold is the whole wait. A game's first round counts
+longer, to leave its rule time to be read (`RULE_COUNTDOWN_MS`), and that extra
+comes after the hold: `startsAt` is then later than the old `advancesAt`. The new round's `startsAt` is
 the old `advancesAt`, and the console and the wall keep the reveal they drew
 on screen while the round counts in. A player's screen counts in full size
 instead, so it ends its hold `countdownMs` before `advancesAt`. The last reveal opens nothing and ends the game at

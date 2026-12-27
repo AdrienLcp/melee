@@ -233,6 +233,7 @@ const choosingView = (question: Question) => ({
     id: 'r4',
     index: 4,
     isFinal: false,
+    countdownMs: 3_000,
     isFlaggedForReview: false,
     isReadyHold: false,
     joinedAfterStart: false,
@@ -963,6 +964,7 @@ const revealedView = (
         })),
       content,
       isFinal: false,
+      countdownMs: 3_000,
       isFlaggedForReview: false,
       isReadyHold: false,
       revealedAnswers,
@@ -1735,6 +1737,7 @@ const reflexView = (phase: 'playing' | 'revealed', flipsAt: number) => {
           : [],
       content: { flipsAt, kind: 'reflex', presses },
       isFinal: false,
+      countdownMs: 3_000,
       isFlaggedForReview: false,
       isReadyHold: false,
       lockedOutPlayerIds: phase === 'revealed' ? ['p5', 'p7'] : []
@@ -3114,6 +3117,7 @@ const wallRevealOfAFullTable = () => {
       })),
       content: QUIZ_WITH_A_NOTE,
       isFinal: false,
+      countdownMs: 3_000,
       isFlaggedForReview: false,
       isReadyHold: false,
       revealedAnswers
@@ -5097,6 +5101,7 @@ const lightsRoomView = (phase: 'playing' | 'revealed') => {
           : [],
       content: lightsContent(),
       isFinal: false,
+      countdownMs: 3_000,
       isFlaggedForReview: false,
       isReadyHold: false,
       lockedOutPlayerIds: [],
@@ -6450,6 +6455,7 @@ const fiveCluesRevealView = () => {
         verdict: { isCorrect: true, kind: 'single' }
       })),
       isFinal: false,
+      countdownMs: 3_000,
       isFlaggedForReview: false,
       isReadyHold: false,
       revealedAnswers: fullTable.map(({ id }) => ({
@@ -7421,6 +7427,7 @@ const tvRevealOf = ({
       })),
       content,
       isFinal: false,
+      countdownMs: 3_000,
       isFlaggedForReview: false,
       isReadyHold: false,
       openedWithPlayerIds: players.map(({ id }) => id),

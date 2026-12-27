@@ -111,6 +111,16 @@
       > .count-game
         align-self: end
 
+      // Beside it on a phone held sideways, which has no row to give above.
+      @include framed.lying-down
+        align-items: center
+        column-gap: var(--space-l)
+        grid-template-columns: minmax(0, 1fr) auto
+        grid-template-rows: minmax(0, 1fr)
+
+        > .count-game
+          align-self: center
+
   // What this player is about to play, on the game's own lid: the spine's
   // colour banded across the top, its name under it, and what a round of it
   // pays. Before the table decides there is no lid yet, only its recess.

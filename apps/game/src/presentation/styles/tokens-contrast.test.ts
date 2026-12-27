@@ -31,6 +31,7 @@ const PARTY_FILLS = [
   '--party-grand-mix',
   '--party-international',
   '--party-family',
+  '--party-calm',
   '--party-first-game',
   '--party-music',
   '--party-general-knowledge',

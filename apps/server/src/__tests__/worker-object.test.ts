@@ -31,6 +31,8 @@ import { MOST_A_ROUND_PAYS } from '@melee/protocol/scoring'
 import { hostServerMessageSchema } from '@melee/protocol/server-message'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
+import { RULE_COUNTDOWN_MS } from '@melee/core/time/count-in'
+
 import {
   closedWithin,
   errorsIn,
@@ -58,8 +60,11 @@ const BUZZER_GAME: RoomSettings = {
   roundCount: null
 }
 
-/** Long enough to tear the runtime down and bring it back inside it. */
-const COUNTDOWN_OUTLIVING_A_RESTART_MS = 4_000
+/**
+ * Long enough to tear the runtime down and bring it back inside it: the count a
+ * game's first round opens on, whatever shorter one the room sets.
+ */
+const COUNTDOWN_OUTLIVING_A_RESTART_MS = RULE_COUNTDOWN_MS
 
 /**
  * No console is attached between the restart and the host's return, and a

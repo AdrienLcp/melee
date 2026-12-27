@@ -77,7 +77,10 @@ import {
   pointsForSimultaneousAnswer,
   verdictKindFor
 } from '@melee/core/scoring/verdict'
-import { countInMs as countInMsOf } from '@melee/core/time/count-in'
+import {
+  countdownMsOf,
+  countInMs as countInMsOf
+} from '@melee/core/time/count-in'
 
 import { playingSeatIds } from '@/domain/room/console-seat'
 import type {
@@ -289,12 +292,39 @@ const floorWindowMs = ({ room, round }: { room: Room; round: Round }) => {
 export const countInMs = (room: Room): number =>
   countInMsOf(room.settings.countdownMs)
 
+/**
+ * The count of the round on screen. Read off the games opened so far, this
+ * round's among them, so nothing more is kept on a round.
+ */
+export const roundCountdownMs = (room: Room): number =>
+  countdownMsOf({
+    countdownMs: room.settings.countdownMs,
+    isFirstOfItsGame:
+      room.openedEntries.filter(({ kind }) => kind === room.round?.content.kind)
+        .length <= 1
+  })
+
+/**
+ * How long the round about to open counts in. A game's first round counts
+ * longer than `countInMs`, which the holds are cut on: the wait for the next
+ * round stays what it was, and the longer count comes after it.
+ */
+export const nextCountInMs = (room: Room): number =>
+  countInMsOf(
+    countdownMsOf({
+      countdownMs: room.settings.countdownMs,
+      isFirstOfItsGame: room.openedEntries.every(
+        ({ kind }) => kind !== room.settings.game?.kind
+      )
+    })
+  )
+
 export const openRound = ({
   content,
   id,
   now,
   room,
-  startsAt = now + countInMs(room)
+  startsAt = now + nextCountInMs(room)
 }: {
   content: Round['content']
   id: RoundId
@@ -2424,7 +2454,7 @@ export const resumeRoundClock = (room: Room, now: number): void => {
   round.heldSince = null
 
   if (room.phase === 'countdown') {
-    round.startsAt = now + countInMs(room)
+    round.startsAt = now + countInMsOf(roundCountdownMs(room))
     touch(room, now)
 
     return

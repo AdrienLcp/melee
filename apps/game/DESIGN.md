@@ -58,6 +58,7 @@ colors:
   party-best-of: "oklch(80% 0.14 22)"
   party-grand-mix: "oklch(86% 0.15 88)"
   party-international: "oklch(82% 0.1 300)"
+  party-calm: "oklch(88% 0.07 70)"
   party-first-game: "oklch(85% 0.11 160)"
   party-music: "oklch(81% 0.12 350)"
   party-general-knowledge: "oklch(83% 0.09 240)"
@@ -301,10 +302,10 @@ A cool mint table under warm, saturated printed inks, every value one
 
 - **Party lids** (`--party-best-of` coral, `--party-grand-mix` saffron,
   `--party-international`
-  lavender, `--party-first-game` mint,
+  lavender, `--party-calm` sand, `--party-first-game` mint,
   `--party-music` pink, `--party-general-knowledge` sky, `--party-quick`
   peach, all printed in `--party-ink`): each ready-made line-up's lid on the
-  front door. Light and chromatic (81–86% lightness), so a lid never reads
+  front door. Light and chromatic (80–88% lightness), so a lid never reads
   as a game's deep spine, and one value in both palettes because a lid is a
   printed piece. `--party-ink` on each is a text pair in
   `tokens-contrast.test.ts`.
@@ -1309,7 +1310,8 @@ under every answer mode a verdict is owed in.
     (`firstGameFirst`; the best-of takes its place among the others) — a
     square two wide and two tall,
     the second — the grand mix — a band two wide beside it, the others one
-    cell each under them and the trial lid a band of its own; two columns
+    cell each under them, the ninth and the band after it half a row each; two
+    columns
     from 31.25rem with the first two across both, one under that. The
     **compose box** (`ComposeLid`, _Your line-up · Compose_) closes the rack
     as a band at every width, last in the order it is read and walked by Tab,
@@ -1329,7 +1331,7 @@ under every answer mode a verdict is owed in.
     (9rem under 30rem), with a large tone-on-tone
     **motif** (`PartyMotif`) cropped by its corner at 16% of the ink — a star
     for the best-of, a record for music, a question mark for general
-    knowledge, a bolt for the quick one — which tilts a little on hover.
+    knowledge, a bolt for the quick one, a hot cup for the calm one — which tilts a little on hover.
 - **`GameShelf`** (`features/home`): the games as spines, each a toggle
   ticking it for the host's door — its spine colour, its name in the display
   face at `--text-l`, its tagline at `--text-xs`, a 1.75rem tick box, at
