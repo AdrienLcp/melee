@@ -94,6 +94,8 @@
       stroke-linejoin: round
       stroke-width: 2.4
       transition: stroke-dashoffset var(--transition-base, 0s) var(--ease-out)
+      // An undrawn dash with round caps may still leave a dot on some phones.
+      visibility: hidden
       width: 100%
 
     .stamp
@@ -134,6 +136,7 @@
 
       .crack
         stroke-dashoffset: 0
+        visibility: visible
 
       .chip[data-in]
         opacity: 0

@@ -591,6 +591,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **La ruée's jar hides its crack until it bursts.** Players saw a stray
+  dot in the middle of the screen while the pot climbed. The crack waited there
+  as a line of no length, which some phones may draw as a dot.
 - `[Game]` **Pressing _Lancer le son_ sounds the blind test on more Safaris.**
   The press first plays a moment of silence on two players. When only the
   second answered, or when the browser could not read that silence, every press
