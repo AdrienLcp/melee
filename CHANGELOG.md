@@ -591,6 +591,11 @@ one part.
 
 ### Fixes
 
+- `[Game]` **Pressing _Lancer le son_ sounds the blind test on more Safaris.**
+  The press first plays a moment of silence on two players. When only the
+  second answered, or when the browser could not read that silence, every press
+  ended on _Le son ne sort pas d'ici_ although the browser had granted it. The
+  clip is now tried after any press the browser did not refuse outright.
 - `[Game]` `[Server]` **A pawn catch-up helped says why it walked further.**
   In _En famille_ the seat alone in last place gains a square on a round it
   scores, and no screen said so: two alike answers that walked apart read as a

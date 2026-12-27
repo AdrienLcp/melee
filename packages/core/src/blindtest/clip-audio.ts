@@ -194,6 +194,32 @@ export const armingOutcomeOf = (
 }
 
 /**
+ * Why the first deck, tried alone, leaves the screen mute, `null` when it may
+ * sound. A press grants the element whatever its silence does: Safari 16 may
+ * never answer it, and a browser that cannot read it may still read the clip.
+ * Only a policy refusal stands then; a try nobody pressed for needs a yes.
+ */
+export const loneDeckRefusalFor = ({
+  blessing,
+  wasPressed
+}: {
+  blessing: Blessing
+  /** Whether the deck was first played inside a press. */
+  wasPressed: boolean
+}): ClipRefusal | null => {
+  if (blessing.outcome === 'played') {
+    return null
+  }
+
+  const refusal =
+    blessing.outcome === 'refused'
+      ? (clipRefusalFor(blessing.name) ?? 'broken')
+      : 'broken'
+
+  return wasPressed && refusal !== 'blocked' ? null : refusal
+}
+
+/**
  * How long a clip told to play may sit on the same second before its speaker
  * calls it silent. Long enough for a slow connection to buffer the start of a
  * thirty-second preview, short enough to be said while the round still runs.

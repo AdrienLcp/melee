@@ -13,6 +13,7 @@ import {
   isClipStalled,
   isClipUnheard,
   isClipWindowOpen,
+  loneDeckRefusalFor,
   seekTargetMs
 } from '@melee/core/blindtest/clip-audio'
 import {
@@ -145,9 +146,17 @@ const blessingOf = (deck: HTMLAudioElement): Promise<Blessing> =>
  * Blesses each deck alone, the other paused: a television sounds one element
  * at a time. The press is behind this by then, which Chromium's sticky
  * activation allows. A second deck it still refuses leaves one deck doing
- * both jobs, the next clip loading over the last one's reveal.
+ * both jobs, the next clip loading over the last one's reveal, and so does a
+ * first deck a press granted without its silence ever playing.
  */
-const blessOneAfterTheOther = async ([first, second]: Decks): Promise<
+const blessOneAfterTheOther = async ({
+  decks: [first, second],
+  wasPressed
+}: {
+  decks: Decks
+  /** Whether the decks were first played inside a press. */
+  wasPressed: boolean
+}): Promise<
   { decks: Decks; kind: 'armed' } | { kind: 'refused'; refusal: ClipRefusal }
 > => {
   const firstBlessing = await blessingOf(first)
@@ -157,13 +166,11 @@ const blessOneAfterTheOther = async ([first, second]: Decks): Promise<
   if (firstBlessing.outcome !== 'played') {
     noteArmingRefusal([firstBlessing])
 
-    return {
-      kind: 'refused',
-      refusal:
-        firstBlessing.outcome === 'refused'
-          ? (clipRefusalFor(firstBlessing.name) ?? 'broken')
-          : 'broken'
-    }
+    const refusal = loneDeckRefusalFor({ blessing: firstBlessing, wasPressed })
+
+    return refusal === null
+      ? { decks: [first, first], kind: 'armed' }
+      : { kind: 'refused', refusal }
   }
 
   const secondBlessing = await blessingOf(second)
@@ -660,7 +667,13 @@ export const useRoundAudio = ({
     const onError = (event: Event): void => {
       const loaded = loadedRef.current
 
-      if (loaded !== null && event.target === loaded.deck) {
+      // An emptied deck holds silence, which a browser may fail to read: no
+      // news of the clip, and loading that one again would play an old round.
+      if (
+        loaded !== null &&
+        event.target === loaded.deck &&
+        !loaded.deck.src.startsWith('data:')
+      ) {
         noteMediaError(loaded.deck.error?.code ?? null)
         failClip('unreachable', loaded)
       }
@@ -1135,7 +1148,10 @@ export const useRoundAudio = ({
 
               return
             case 'oneAfterTheOther': {
-              const decksOneByOne = await blessOneAfterTheOther(blessed)
+              const decksOneByOne = await blessOneAfterTheOther({
+                decks: blessed,
+                wasPressed: arming.asked === 'press'
+              })
 
               if (decksOneByOne.kind === 'refused') {
                 if (arming.asked === 'press') {

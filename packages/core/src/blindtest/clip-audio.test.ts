@@ -11,6 +11,7 @@ import {
   isClipStalled,
   isClipUnheard,
   isClipWindowOpen,
+  loneDeckRefusalFor,
   seekTargetMs
 } from './clip-audio'
 
@@ -229,6 +230,42 @@ describe('armingOutcomeOf', () => {
         { name: 'AbortError', outcome: 'refused' }
       ])
     ).toEqual({ kind: 'refused', refusal: 'blocked' })
+  })
+})
+
+describe('loneDeckRefusalFor', () => {
+  const unanswered = { outcome: 'unsettled' } as const
+  const unreadable = { name: 'NotSupportedError', outcome: 'refused' } as const
+  const blocked = { name: 'NotAllowedError', outcome: 'refused' } as const
+
+  it('[clip] lets a pressed screen try the clip when its silence went unanswered or unread', () => {
+    expect(
+      loneDeckRefusalFor({ blessing: unanswered, wasPressed: true })
+    ).toBeNull()
+    expect(
+      loneDeckRefusalFor({ blessing: unreadable, wasPressed: true })
+    ).toBeNull()
+  })
+
+  it('[clip] takes a policy refusal as final, pressed or not', () => {
+    expect(loneDeckRefusalFor({ blessing: blocked, wasPressed: true })).toBe(
+      'blocked'
+    )
+    expect(loneDeckRefusalFor({ blessing: blocked, wasPressed: false })).toBe(
+      'blocked'
+    )
+  })
+
+  it('[clip] needs a yes when nobody pressed', () => {
+    expect(
+      loneDeckRefusalFor({ blessing: unanswered, wasPressed: false })
+    ).toBe('broken')
+    expect(
+      loneDeckRefusalFor({
+        blessing: { outcome: 'played' },
+        wasPressed: false
+      })
+    ).toBeNull()
   })
 })
 
