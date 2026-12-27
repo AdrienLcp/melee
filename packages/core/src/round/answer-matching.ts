@@ -126,7 +126,7 @@ export const normalizeKeepingArticle = remembered((answer) =>
   wordsOf(foldCaseAndAccents(answer)).join('')
 )
 
-const foldCaseAndAccents = (answer: string): string =>
+export const foldCaseAndAccents = (answer: string): string =>
   answer
     .replace(APOSTROPHE_LOOKALIKES, "'")
     .normalize('NFD')

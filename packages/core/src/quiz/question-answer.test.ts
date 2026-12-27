@@ -1,4 +1,4 @@
-// cspell:words eiffel puit
+// cspell:words Bodini Buffon bufon Cori eiffel Gauff Gianluigi gogh Houten Mattia Milhouse Perin puit Zoff
 
 import { describe, expect, it } from 'vite-plus/test'
 
@@ -289,6 +289,83 @@ describe('gradeQuizGuess', () => {
     expect(isRight('Blanchett Cate')).toBe(false)
     expect(
       isRight('1916 1915', { accepted: [], answer: '1915 1916', decoys: [] })
+    ).toBe(false)
+  })
+
+  it('[quiz] takes a person by the family name alone', () => {
+    const goalkeeper: QuestionAnswer = {
+      accepted: [],
+      answer: 'Gianluigi Buffon',
+      decoys: ['Dino Zoff', 'Luciano Bodini', 'Mattia Perin'],
+      prompts: [
+        'Quel gardien de but a joué dix-sept ans pour le club de la Juventus ?'
+      ]
+    }
+    const painter: QuestionAnswer = {
+      accepted: [],
+      answer: 'Vincent van Gogh',
+      decoys: ['Paul Gauguin', 'Claude Monet'],
+      prompts: ['Who painted The Starry Night?']
+    }
+
+    expect(isRight('Buffon', goalkeeper)).toBe(true)
+    expect(isRight('bufon', goalkeeper)).toBe(true)
+    expect(isRight('Gianluigi', goalkeeper)).toBe(false)
+    expect(isRight('Zoff', goalkeeper)).toBe(false)
+    expect(isRight('Buffon Zoff', goalkeeper)).toBe(false)
+    expect(isRight('van gogh', painter)).toBe(true)
+    expect(isRight('Gogh', painter)).toBe(true)
+  })
+
+  it('[quiz] asks for the whole name when the family name settles nothing', () => {
+    expect(
+      isRight('Williams', {
+        accepted: [],
+        answer: 'Serena Williams',
+        decoys: ['Venus Williams', 'Cori Gauff'],
+        prompts: ['Who won the 2015 Wimbledon final?']
+      })
+    ).toBe(false)
+    expect(
+      isRight('Simpson', {
+        accepted: [],
+        answer: 'Bart Simpson',
+        decoys: ['Milhouse Van Houten'],
+        prompts: ['Who is the son of Homer Simpson?']
+      })
+    ).toBe(false)
+    expect(
+      isRight('Peninsula', {
+        accepted: [],
+        answer: 'Iberian Peninsula',
+        decoys: ['Balkan Peninsula'],
+        prompts: ['Which peninsula holds Spain and Portugal?']
+      })
+    ).toBe(false)
+    expect(
+      isRight('Los Angeles', {
+        accepted: [],
+        answer: 'Lakers de Los Angeles',
+        decoys: ['Heat de Miami'],
+        prompts: ['Dans quelle équipe qui a gagné en 2020 joue LeBron James ?']
+      })
+    ).toBe(false)
+  })
+
+  it('[quiz] asks for the whole name when the whole name is the question', () => {
+    const hero: QuestionAnswer = {
+      accepted: [],
+      answer: 'Steven Grant Rogers',
+      decoys: ['Tony Stark'],
+      prompts: ['Which character leads the Avengers?']
+    }
+
+    expect(isRight('Rogers', hero)).toBe(true)
+    expect(
+      isRight('Rogers', {
+        ...hero,
+        prompts: ['Who is Captain America? Give his real full name.']
+      })
     ).toBe(false)
   })
 

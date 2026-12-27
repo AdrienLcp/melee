@@ -10,6 +10,7 @@ import {
   remaindersAfterLeadIn,
   remaindersAfterWordsSaidIn
 } from '../round/answer-matching'
+import { familyNamesOf, namesAfterTheFirst } from './family-names'
 
 /** Everything grading a question needs, and nothing a player may hold. */
 export type QuestionAnswer = {
@@ -177,7 +178,8 @@ const lastWordFirst = (answer: string): string[] => {
  * Two lines say no more than the answer and count as it: one that opens on
  * words the question already says, _la tour de Pise_ for _Pise_, and one that
  * is nothing but accepted spellings in a row, _Pise la tour de Pise_. Every
- * word has to be used up, so a hedge is still refused.
+ * word has to be used up, so a hedge is still refused. A person is also
+ * answered by the family name alone (`familyNamesOf`).
  */
 export const gradeQuizGuess = ({
   guess: typed,
@@ -205,16 +207,26 @@ export const gradeQuizGuess = ({
       remaindersAfterWordsSaidIn({ answer, said: question.prompts ?? [] })
     )
   const said = shortened(expected)
-  const decoys =
-    said.length > 0
-      ? [...question.decoys, ...shortened(question.decoys)]
-      : question.decoys
+  const familyNames = familyNamesOf({
+    answer: question.answer,
+    decoys: question.decoys,
+    prompts: question.prompts ?? []
+  })
+  const decoys = [
+    ...question.decoys,
+    ...(said.length > 0 ? shortened(question.decoys) : []),
+    ...(familyNames.length > 0
+      ? question.decoys.flatMap(namesAfterTheFirst)
+      : [])
+  ]
   const isAnswer = (candidate: string, given: string): boolean =>
     matchesAnswer({ distinctFrom: decoys, expected: candidate, given })
   // A remainder or a swapped name a decoy also reads as is no longer the answer alone.
-  const remainders = [...said, ...expected.flatMap(lastWordFirst)].filter(
-    (remainder) => !decoys.some((decoy) => isAnswer(remainder, decoy))
-  )
+  const remainders = [
+    ...said,
+    ...familyNames,
+    ...expected.flatMap(lastWordFirst)
+  ].filter((remainder) => !decoys.some((decoy) => isAnswer(remainder, decoy)))
 
   const candidates = [...expected, ...remainders]
   const isSaidBy = (line: string): boolean =>
