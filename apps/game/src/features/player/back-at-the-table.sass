@@ -1,10 +1,14 @@
 @use '../../presentation/styles/control'
 @use '../../presentation/styles/fold'
 @use '../../presentation/styles/mark'
+@use '../../presentation/styles/typography'
 
 /// From here a band lays the name beside the press: a laptop and a phone
 /// lying down have the width to spare and none of the height.
 $-name-beside-press: 40rem
+
+/// The line naming the next round, and the gap that parts it from the press.
+$-next-round-height: 2.25rem
 
 @layer components
   // The band the press is held on at the foot of the screen: a row scrolled
@@ -12,7 +16,8 @@ $-name-beside-press: 40rem
   :root:has(.player-round > .back-at-the-table[data-open])
     --ready-press: 0rem
     --ready-name: 0rem
-    --ready-band: calc(var(--stroke-thin) + var(--space-s) + var(--ready-name) + var(--ready-press) + max(var(--space-s), var(--safe-area-bottom)))
+    --ready-next: 0rem
+    --ready-band: calc(var(--stroke-thin) + var(--space-s) + var(--ready-next) + var(--ready-name) + var(--ready-press) + max(var(--space-s), var(--safe-area-bottom)))
 
     scroll-padding-block-end: var(--ready-band)
 
@@ -23,6 +28,9 @@ $-name-beside-press: 40rem
 
   :root:has(.player-round > .back-at-the-table[data-asked])
     --ready-press: #{control.$large-height}
+
+  :root:has(.player-round > .back-at-the-table[data-next-named])
+    --ready-next: #{$-next-round-height}
 
   // A guest's name field over the press: its label, its input and the gap
   // that parts it from the press.
@@ -73,6 +81,29 @@ $-name-beside-press: 40rem
       .seat-name-form .button[data-disabled]
         @include control.put-out
 
+    // What the press goes on to, on one line that ends on its ellipsis.
+    .next-round
+      @include fold.opens-in-column($side: end)
+
+      .rolling-label
+        grid-template-columns: minmax(0, 1fr)
+        justify-items: start
+
+      .control-label
+        @include typography.title
+
+        align-items: center
+        display: flex
+        gap: var(--space-xs)
+        max-inline-size: 100%
+        min-block-size: calc(#{$-next-round-height} - var(--space-s))
+
+      .next-round-name
+        min-width: 0
+        overflow-x: clip
+        text-overflow: ellipsis
+        white-space: nowrap
+
     .ready
       @include fold.opens-in-column
 
@@ -86,7 +117,11 @@ $-name-beside-press: 40rem
     @media (width >= $-name-beside-press)
       > div
         align-items: end
-        flex-direction: row
+        flex-flow: row wrap
+
+      .next-round
+        flex: 0 0 100%
+        grid-template-columns: minmax(0, 1fr)
 
       .guest-name,
       .ready

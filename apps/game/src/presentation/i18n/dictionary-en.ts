@@ -1037,6 +1037,7 @@ export const EN_DICTIONARY = defineDictionary({
       ),
       level: 'Level at the front'
     },
+    lifted: 'Last-place boost',
     more: '+{count:number}',
     points: 'On points',
     recentre: 'Back to my square',
@@ -1824,7 +1825,6 @@ export const EN_DICTIONARY = defineDictionary({
       planned: defineTranslation('{count:plural}', {
         plural: { count: { one: 'Planned', other: 'Planned {?}×' } }
       }),
-      roundNamed: 'Round {number:number}: {name}',
       rounds: 'Planned games',
       settings: 'Set up',
       span: {
@@ -3672,6 +3672,7 @@ export const EN_DICTIONARY = defineDictionary({
     missed: 'Nothing this time.',
     nobody: 'Nobody got it',
     /** The round's podium cut to its first: how many more it paid. */
+    named: 'Round {number:number}: {name}',
     othersScored: defineTranslation('{count:plural}', {
       plural: { count: { other: '+ {?} more' } }
     }),

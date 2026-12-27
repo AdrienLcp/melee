@@ -9,7 +9,12 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { usePlaysOnTrack } from './board-kind'
 import { Pawn } from './pawn'
-import { AwardFigure, UnpaidFigure, UnsentSeats } from './round-podium'
+import {
+  AwardFigure,
+  LiftNote,
+  UnpaidFigure,
+  UnsentSeats
+} from './round-podium'
 import { VisuallyHidden } from './visually-hidden'
 
 import './swatch-sheet.sass'
@@ -93,6 +98,7 @@ export const SwatchSheet: React.FC<SwatchSheetProps> = ({
                         {translate('round.silent')}
                       </span>
                     )}
+                    <LiftNote board={board} />
                   </span>
                 </span>
                 <span

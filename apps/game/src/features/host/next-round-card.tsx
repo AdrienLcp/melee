@@ -50,7 +50,7 @@ export const NextRoundCard: React.FC<NextRoundCardProps> = ({
         <div className='headline'>
           <h3>
             <GameIcon game={game} />
-            {translate('host.evening.roundNamed', {
+            {translate('round.named', {
               name,
               number: (view.round?.index ?? 0) + 1
             })}

@@ -625,7 +625,7 @@ const OrderedRounds: React.FC<{
           const summary = summaries[round.at]
           const nameAlone = summary?.nameAlone ?? ''
           const number = round.roundAt + 1
-          const roundName = translate('host.evening.roundNamed', {
+          const roundName = translate('round.named', {
             name: nameAlone,
             number
           })

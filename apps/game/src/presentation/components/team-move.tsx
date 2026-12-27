@@ -6,6 +6,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { Button } from './button'
 import { MinusIcon, PlusIcon } from './icons'
+import { LiftNote } from './round-podium'
 
 import './team-move.sass'
 
@@ -50,6 +51,7 @@ export const TeamMove: React.FC<TeamMoveProps> = ({
             {translate('board.walked', { count: move })}
           </span>
         )}
+        <LiftNote board={position} />
         <span className='stands-on'>
           {translate('board.case', { case: standsOn, length })}
         </span>

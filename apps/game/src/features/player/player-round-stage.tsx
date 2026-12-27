@@ -154,6 +154,7 @@ import { MatchstickRow } from '@/presentation/components/matchstick-row'
 import { MatchsticksPrompt } from '@/presentation/components/matchsticks-prompt'
 import { MostLikelyTally } from '@/presentation/components/most-likely-tally'
 import { NoticeCard } from '@/presentation/components/notice-card'
+import { OwnSeatPress } from '@/presentation/components/own-seat-press'
 import { Pawn } from '@/presentation/components/pawn'
 import { PerGameList } from '@/presentation/components/per-game-list'
 import { RebusLine } from '@/presentation/components/rebus-line'
@@ -244,6 +245,7 @@ const OverallStandings: React.FC<{
           isRanked
           label={title}
           marksReady
+          ownRow={(cell) => <OwnSeatPress {...cell} />}
           players={view.players}
           teamDetail={
             board.kind === 'track'
@@ -263,6 +265,7 @@ const OverallStandings: React.FC<{
         <Scoreboard
           hasPawns
           marksReady
+          ownRow={(cell) => <OwnSeatPress {...cell} />}
           players={view.players}
           trackLength={board.kind === 'track' ? board.length : undefined}
           youId={view.youId}
@@ -1149,6 +1152,7 @@ const FinalRows: React.FC<{
       <Scoreboard
         hasPawns
         isResult
+        ownRow={(cell) => <OwnSeatPress {...cell} />}
         players={view.players}
         skipsPodium
         titles={titles}

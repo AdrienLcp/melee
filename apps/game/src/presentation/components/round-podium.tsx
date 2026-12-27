@@ -246,7 +246,10 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
             {youCell(award.playerId)}
             {saidLine(
               wordsCell(award.playerId),
-              tookCell(reactionOf(award.playerId) ?? award.scoredAfterMs)
+              <>
+                <LiftNote board={boardOf(award.playerId)} />
+                {tookCell(reactionOf(award.playerId) ?? award.scoredAfterMs)}
+              </>
             )}
             {stakeCell(award.playerId)}
             <AwardFigure award={award} board={boardOf(award.playerId)} />
@@ -303,6 +306,22 @@ export const RoundPodium: React.FC<RoundPodiumProps> = ({
         <UnsentSeats awards={scorers} players={players} />
       </p>
     </div>
+  )
+}
+
+/**
+ * Why catch-up walked a pawn a case past an answer like its own: two alike
+ * answers that walked apart read as a wrong count without it.
+ */
+export const LiftNote: React.FC<{ board: BoardPosition | null }> = ({
+  board
+}) => {
+  const translate = useTranslate()
+
+  return (
+    board?.isLifted === true && (
+      <span className='lift'>{translate('board.lifted')}</span>
+    )
   )
 }
 

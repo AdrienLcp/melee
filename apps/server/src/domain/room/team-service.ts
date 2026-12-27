@@ -754,9 +754,17 @@ const boardPositionOf = ({
     return null
   }
 
-  const move = room.phase === 'revealed' ? moveOf(moves, holder.id) : 0
+  const walked =
+    room.phase === 'revealed'
+      ? moves.find((each) => each.pawnId === holder.id)
+      : undefined
+  const move = walked?.cases ?? 0
 
-  return { case: Math.max(0, holder.bankedCase + move), move }
+  return {
+    case: Math.max(0, holder.bankedCase + move),
+    ...(walked?.isLifted && { isLifted: walked.isLifted }),
+    move
+  }
 }
 
 /**

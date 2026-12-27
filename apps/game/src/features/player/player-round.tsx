@@ -310,8 +310,8 @@ const PlayerRoundPhase: React.FC<PlayerRoundProps> = (props) => {
  * under *rules*: a paragraph of points was the first thing a newcomer read
  * about a game nobody had named to them. A line-up of several is named as the
  * console names it, over the caption of a ready-made one, and lists nothing:
- * each of its games is announced by its own countdown, so what the host
- * planned stays a surprise. The card is replaced whole as the table changes
+ * each of its games is announced as its turn comes, on the reveal before it
+ * and by its own countdown. The card is replaced whole as the table changes
  * its mind, the one leaving fading off over the one arriving.
  */
 const UpNext: React.FC<{ view: PlayerRoomView }> = ({ view }) => {

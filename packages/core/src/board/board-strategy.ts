@@ -40,6 +40,8 @@ export type PawnRoundResult = {
 
 export type PawnMove = {
   cases: number
+  /** Present when catch-up walked it a case past what its answer earned. */
+  isLifted?: true
   pawnId: PawnId
 }
 
@@ -148,10 +150,13 @@ export const advanceOnTrack = ({
   const moves = walked.map((move) => {
     const from = positions.get(move.pawnId) ?? 0
     const bonus = isBehindLifted && move.pawnId === behind ? 1 : 0
+    const cases = Math.max(0, Math.min(move.cases + bonus, length - from))
 
     return {
       ...move,
-      cases: Math.max(0, Math.min(move.cases + bonus, length - from))
+      cases,
+      // A pawn the finish stopped at what it earned was not lifted.
+      ...(cases > move.cases && { isLifted: true as const })
     }
   })
 

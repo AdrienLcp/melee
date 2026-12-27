@@ -672,6 +672,8 @@ see one of them.
   `false`, a track stored by a host before it existed included, and a
   ready-made line-up lays its own on whatever track the table plays
   (`withReadyMadeRoom`): on for the family evening, off for every other.
+  At the reveal the pawn it lifted carries `board.isLifted`, and its row says
+  why it walked further than an answer like its own (`LiftNote`).
 - **A reveal ranks the round on the answer, never on the squares.** The
   finish stops a perfect answer one case from home at +1, beside a near one
   that walked +1 honestly, so `roundScorers` orders a track's round by

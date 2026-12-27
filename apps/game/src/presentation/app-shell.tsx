@@ -12,6 +12,7 @@ import { OwnSoundProvider } from '@/presentation/audio/own-sound'
 import { LazyChatBubbles } from '@/presentation/chat/lazy-chat-bubbles'
 import { TableChatProvider } from '@/presentation/chat/table-chat'
 import { AppMenu } from '@/presentation/components/app-menu'
+import { CutTextTip } from '@/presentation/components/cut-text-tip'
 import { LazyNoticeRegion } from '@/presentation/components/lazy-notice-region'
 import { LazyTooSmallScreen } from '@/presentation/components/lazy-too-small-screen'
 import {
@@ -92,6 +93,7 @@ export const AppShell: React.FC = () => {
                   )}
                 </ViewTransition>
                 <ReconnectingNotice />
+                <CutTextTip />
                 <LazyChatBubbles />
                 <LazyNoticeRegion />
                 <LazyTooSmallScreen />

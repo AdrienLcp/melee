@@ -1015,6 +1015,7 @@ export const FR_DICTIONARY = defineDictionary({
       ),
       level: 'À égalité en tête'
     },
+    lifted: 'Coup de pouce au dernier',
     more: '+{count:number}',
     points: 'Aux points',
     recentre: 'Recentrer',
@@ -1776,7 +1777,6 @@ export const FR_DICTIONARY = defineDictionary({
       planned: defineTranslation('{count:plural}', {
         plural: { count: { one: 'Prévu', other: 'Prévu {?}×' } }
       }),
-      roundNamed: 'Manche {number:number} : {name}',
       rounds: 'Les jeux prévus',
       settings: 'Régler',
       span: {
@@ -3516,6 +3516,7 @@ export const FR_DICTIONARY = defineDictionary({
     label: 'Manche',
     missed: 'Rien cette fois.',
     nobody: 'Personne n’a trouvé',
+    named: 'Manche {number:number} : {name}',
     othersScored: defineTranslation('{count:plural}', {
       plural: { count: { one: '+ {?} autre', other: '+ {?} autres' } }
     }),

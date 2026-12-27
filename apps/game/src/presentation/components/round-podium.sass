@@ -62,10 +62,10 @@
           .words
             font-size: calc(var(--text-em-s) * 0.7)
 
-        // The seat's own row, pulled forward off the others.
+        // The seat's own row, its contour drawn twice as thick: moved off the
+        // others instead, it read as a row out of line.
         &.you
-          box-shadow: calc(var(--edge) * 2) calc(var(--edge) * 2) 0 0 var(--chipboard)
-          translate: calc(var(--edge) * -1) calc(var(--edge) * -1)
+          box-shadow: inset 0 0 0 var(--stroke-bold) var(--tile-ink), var(--edge) var(--edge) 0 0 var(--chipboard)
 
         // A seat the round paid nothing, on a seat's own screen: the same row
         // unfilled, so the eye finds its own line and still reads who scored.
@@ -78,6 +78,7 @@
 
           &.you
             border-style: solid
+            box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink)
 
       .place
         @include rank.before-pawn($figures: 1, $gap: 0.5em, $name-gap: 0.5em)
@@ -142,7 +143,24 @@
         white-space: nowrap
 
       .words + .took,
+      .lift + .took,
       .took + .points
+        margin-inline-start: 0
+
+      // Why the pawn walked a case past an answer like its own.
+      .lift
+        @include typography.caption-strong
+
+        // Gives way before the name does, in a row that holds all of it.
+        flex: 0 100 auto
+        margin-inline-start: auto
+        min-width: 0
+        overflow-x: clip
+        text-overflow: ellipsis
+        white-space: nowrap
+
+      .words + .lift,
+      .lift + .points
         margin-inline-start: 0
 
       // Nothing sent: said once, quietly, where the words would be.
@@ -243,8 +261,11 @@
           text-align: start
           white-space: normal
 
-        > .took
+        > :is(.lift, .took)
           margin-inline-start: auto
+
+        > .lift + .took
+          margin-inline-start: 0
 
       // A count and how far off it stopped, or the lights hit in marks.
       .counted,

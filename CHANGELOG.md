@@ -243,6 +243,15 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Press your own name to change it, on every list.** The lobby's row
+  already opened your name and pawn, but nothing on a phone said so: it now
+  shows its arrow, and the standings of a reveal and the final board open the
+  same sheet.
+- `[Game]` **A name cut short reads whole.** Touch it, or rest the mouse on it.
+- `[Game]` **Every player sees the next round coming.** On a reveal of an
+  evening of several games, _Manche 4 : Quiz · Drapeaux_ stands over _Prêt_,
+  as the host reads it.
+- `[Game]` **The QR code takes the whole width of a phone.**
 - `[Game]` **A closed Flip says its screen is too small.** Its cover screen
   cut most games; it now reads _Écran trop petit. Rejoins la table sur un
   écran plus grand._, and the round is where it was once the phone is
@@ -582,6 +591,12 @@ one part.
 
 ### Fixes
 
+- `[Game]` `[Server]` **A pawn catch-up helped says why it walked further.**
+  In _En famille_ the seat alone in last place gains a square on a round it
+  scores, and no screen said so: two alike answers that walked apart read as a
+  wrong count. Its row now reads _Coup de pouce au dernier_.
+- `[Game]` **Your own row stands in line with the others at a reveal.** It was
+  moved off them, which read as a mistake; a thicker contour marks it instead.
 - `[Game]` **Folding phones, open and closed, hold every screen.** On an
   iPhone Duo, a Galaxy Fold or an open Flip, a seated host saw the map cover
   the name to place, and had to scroll Petit Bac to reach _Stop_ — on an iPad

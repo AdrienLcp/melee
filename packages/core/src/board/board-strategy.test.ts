@@ -220,6 +220,34 @@ describe('board strategy', () => {
     ])
   })
 
+  it('[board] says which pawn catch-up lifted, and never one the finish stopped', () => {
+    const alike = (length: number) =>
+      advanceOnTrack({
+        catchUp: true,
+        length,
+        positions: new Map([
+          ['blue', 0],
+          ['green', 2],
+          ['red', 2]
+        ]),
+        results: ['blue', 'green', 'red'].map((pawnId) => ({
+          isPerfect: false,
+          pawnId,
+          points: POINTS_PER_CASE,
+          scoredAfterMs: null,
+          speedBonus: 0
+        })),
+        strategy: 'onePointOneCase'
+      }).moves
+
+    expect(alike(LENGTH)).toStrictEqual([
+      { cases: 2, isLifted: true, pawnId: 'blue' },
+      { cases: 1, pawnId: 'green' },
+      { cases: 1, pawnId: 'red' }
+    ])
+    expect(alike(1)[0]).toStrictEqual({ cases: 1, pawnId: 'blue' })
+  })
+
   it('[board] walks both seats of a black square that found three and two of nine, the better further', () => {
     const tiers = [1, 1, 1, 2, 2, 2, 3, 3, 3]
     const sheet = (foundCells: number[]) =>

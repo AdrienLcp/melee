@@ -1156,6 +1156,7 @@ const PORTUGUESE = defineDictionary({
       ),
       level: 'Empate na frente'
     },
+    lifted: 'Ajuda ao último',
     more: '+{count:number}',
     points: 'Aos pontos',
     recentre: 'Recentrar',
@@ -1977,7 +1978,6 @@ const PORTUGUESE = defineDictionary({
           }
         }
       }),
-      roundNamed: 'Ronda {number:number}: {name}',
       rounds: 'Jogos previstos',
       settings: 'Configurar',
       span: {
@@ -3940,6 +3940,7 @@ const PORTUGUESE = defineDictionary({
     missed: 'Nada desta vez.',
     nobody: 'Ninguém acertou',
     /** The round's podium cut to its first: how many more it paid. */
+    named: 'Ronda {number:number}: {name}',
     othersScored: defineTranslation('{count:plural}', {
       plural: {
         count: {

@@ -94,6 +94,11 @@ export const boardSettingsSchema = z.preprocess(
 export const boardPositionSchema = z.object({
   /** 0 is the start, `length` the finish. */
   case: z.number().int().nonnegative(),
+  /**
+   * Set when catch-up is what walked the pawn its last case, so the reveal can
+   * say why two alike answers walked apart. Absent on every other move.
+   */
+  isLifted: z.literal(true).optional(),
   move: z.number().int().nonnegative()
 })
 
