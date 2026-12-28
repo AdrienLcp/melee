@@ -1255,6 +1255,11 @@ one part.
 
 ### Internal
 
+- `[Shared]` **Production deploys are three commands, one action each.**
+  `pnpm deploy:production` only starts the deploy, `pnpm deploy:check` follows
+  it and prints the commit production serves, and `pnpm tables:live` lists the
+  tables playing. The deploy no longer refuses while one plays, and `--force`
+  is gone.
 - **Dependencies moved up.** pnpm, Vite+, lucide and Hono's Node server.
   `sass` stays under 2, which Vite+ does not take yet, and `flag-icons` at its
   version: rebuilding the flags re-tiers them from fresh Wikipedia views.

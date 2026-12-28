@@ -85,8 +85,7 @@ Before:
 
 After:
 
-6. The command below ends on `production serves <commit>`, and
-   `curl.exe -s https://melee.adrienlcp.com/api/health` agrees.
+6. `pnpm deploy:check` ends on `production serves <commit>`.
 
 `<production build>` is what `https://melee.adrienlcp.com/api/health` answers
 before the deploy.
@@ -102,16 +101,20 @@ pnpm deploy:production --commit abc1234
 ```
 
 any commit of `main`. `--dry-run` prints what it would start and starts
-nothing. It runs `deploy-production.yaml` (the same as **Actions → Deploy
-production → Run workflow** on GitHub), follows the run, then reads
-`/api/health`.
+nothing. It starts `deploy-production.yaml` (the same as **Actions → Deploy
+production → Run workflow** on GitHub) and hands the terminal back.
+
+```powershell
+pnpm deploy:check
+```
+
+follows that run to its end, then prints the commit production serves.
 
 A deploy that keeps production's `PROTOCOL_VERSION` goes at any hour: no
 table sees it (_What a deploy does to a table_ below). One that changes it
-may reload a screen mid-round, so the command then reads `rooms_live` and
-refuses while a table plays: a room holding a seat that moved in the last
-fifteen minutes. It names the tables; wait for them to end, or pass `--force`
-(also the way past a wrangler that cannot read D1).
+may reload a screen mid-round: `pnpm tables:live` lists the tables playing, a
+room holding a seat that moved in the last fifteen minutes. The deploy itself
+looks at none, so whoever starts it decides.
 
 The workflow refuses a commit that is not on `main` or has no green `validate`
 run, then builds that commit, applies the D1 migrations, deploys it and
@@ -124,9 +127,8 @@ Each production deploy then gets a GitHub release, tagged
 since the release before, or say it rolled back: `gh release list` is what
 production ran, and when. `CHANGELOG.md` keeps its single `Unreleased` block.
 
-Expected: the run's steps ticking green, then
-`deploy:production: production serves <commit>: https://melee.adrienlcp.com — finish the go-live checklist: docs/operations/deploying.md`,
-whose last step is the checklist's sixth line.
+Expected from `pnpm deploy:check`: the run's steps ticking green, then
+`deploy:check: production serves <commit>`.
 
 ### What a deploy does to a table
 
@@ -157,11 +159,11 @@ head (103 → 104):
   refusal.
 
 A deploy therefore needs no wait for a quiet hour unless the protocol
-changes, which is what `pnpm deploy:production` checks.
+changes; `pnpm tables:live` says whether one is needed then.
 
 | Error                                | Fix                                                                                     |
 | ------------------------------------ | --------------------------------------------------------------------------------------- |
-| `production serves …, expected …`    | A newer run deployed after this one: `gh run list --workflow deploy-production.yaml`.   |
+| `production serves` another commit   | A newer run deployed after this one: `gh run list --workflow deploy-production.yaml`.   |
 | `<sha> is not on main`               | Only a commit of `main` goes to production: push it there first.                        |
 | `<sha> predates the room secrets …`  | See _Roll back_: close the live rooms or wait a day, then `-f older-than-digests=true`. |
 | `<sha> has no green validate run`    | Its CI run failed or is still running: wait, or fix and ship again.                     |

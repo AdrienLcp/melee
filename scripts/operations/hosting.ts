@@ -4,8 +4,9 @@ export const HOSTING = {
   /** The `adrienlcp.com` zone, home of every personal project. */
   cloudflareZoneId: '7287a21bea71667f9344cb4f80087729',
   githubRepository: 'AdrienLcp/melee',
-  /** Deployed by `deploy-production.yaml`, run by hand. */
+  /** Deployed by `productionWorkflow`, run by hand. */
   productionDomain: 'melee.adrienlcp.com',
+  productionWorkflow: 'deploy-production.yaml',
   /** Deployed by every green push to `main`: what `pnpm ship` waits for. */
   stagingDomain: 'staging.melee.adrienlcp.com',
   /** Where wrangler and wrangler.jsonc live: `.`, or the Worker's app in a monorepo (`apps/worker`). */

@@ -5,6 +5,9 @@ and reads its summary; anyone runs it the same way without one. `--help` on any
 of them but `deps:upgrade` (a chain of pnpm commands, which runs anyway) prints
 its usage and runs nothing.
 
+A command does the one action it is named after. A check before or after it is
+a command of its own, named in the `--help` of the first.
+
 | Command                                                       | What it answers                                                                                                                     | Writes?                                                            |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | `pnpm worktree new <branch>`                                  | A worktree `C:/git/wt-<branch>` cut from `origin/main`, installed, ready for dev                                                    | A folder and a branch; `--dry-run` prints them                     |
@@ -13,7 +16,9 @@ its usage and runs nothing.
 | `pnpm worktree sync`                                          | The main checkout fast-forwarded to `origin/main`                                                                                   | The main checkout, fast-forward only                               |
 | `pnpm ci:watch [<sha>] [--workflow <file>] [--branch <name>]` | A commit's CI run, job by job, and the failing log up to its error; `--fail-fast` stops at the first red job                        | No                                                                 |
 | `pnpm ship`                                                   | `main` pushed from the main checkout, its run followed to the staging deploy                                                        | Pushes `main`                                                      |
-| `pnpm deploy:production`                                      | A commit of `main` in production, and the build production reports                                                                  | Production; `--dry-run`                                            |
+| `pnpm deploy:production`                                      | The production deploy of a commit of `main` started, nothing else                                                                   | Production; `--dry-run`                                            |
+| `pnpm deploy:check`                                           | The last production deploy followed to its end, and the commit production serves                                                    | No                                                                 |
+| `pnpm tables:live`                                            | The tables playing in production right now                                                                                          | No (reads D1 with the `wrangler login` token)                      |
 | `pnpm usage`                                                  | What the Cloudflare account spent each day against the Free plan's daily ceilings, Melee's share beside the account's               | No (reads analytics with the `wrangler login` token)               |
 | `pnpm rollback:drill`                                         | Whether this commit and the last two production releases pick up each other's rooms mid-round                                       | No (temp worktrees, local Workers)                                 |
 | `pnpm deploy:table <url>`                                     | What a deploy does to a table in play there: drops, notice, clip, rounds, late guests                                               | A room on that origin; films under the temp folder                 |
