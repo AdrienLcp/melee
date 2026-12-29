@@ -8,8 +8,9 @@ import {
 
 import { lazyModule } from '@/infrastructure/lazy-module'
 import {
+  hasHomeDoor,
   homePathFor,
-  paths,
+  isAdminPage,
   usePageKey,
   usePathname
 } from '@/infrastructure/router/navigation'
@@ -32,23 +33,6 @@ import { useDeployedBuild } from './use-deployed-build'
 import { useMenuWidth } from './use-menu-width'
 
 import './app-menu.sass'
-
-/**
- * The pages away from any room that keep the way back to the games in the
- * corner, beside the menu; a room's screens keep the corner to the menu alone.
- */
-const PAGES_WITH_A_HOME_DOOR = [
-  paths.admin,
-  paths.assistant,
-  paths.compose,
-  paths.credits,
-  paths.legal
-].map((path) => path.replace('/:locale', ''))
-
-const hasHomeDoor = (pageKey: string): boolean =>
-  PAGES_WITH_A_HOME_DOOR.some(
-    (page) => pageKey === page || pageKey.startsWith(`${page}/`)
-  )
 
 const leafletModule = lazyModule(() => import('./app-menu-leaflet'))
 
@@ -109,7 +93,7 @@ export const AppMenu: React.FC = () => {
   const pageKey = usePageKey()
   const homeLabel = translate('navigation.back')
   const [hasOpened, setHasOpened] = useState(false)
-  const build = useDeployedBuild(hasOpened)
+  const build = useDeployedBuild(hasOpened && !isAdminPage(pageKey))
   const [isWaitingForMenu, setIsWaitingForMenu] = useState(false)
   const corner = useRef<HTMLDivElement>(null)
   const { invitation, pawnRoom, rename } = useRoomActions()

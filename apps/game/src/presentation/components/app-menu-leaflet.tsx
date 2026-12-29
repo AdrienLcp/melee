@@ -24,12 +24,17 @@ import { promptInstall, useInstallState } from '@/infrastructure/install-prompt'
 import {
   assistantPathFor,
   creditsPathFor,
+  hasHomeDoor,
   homePathFor,
+  isAdminPage,
   legalPathFor,
   paths,
   useIsCurrentPath,
+  useIsOnNewTable,
+  useIsOnPairWall,
   useIsOnWall,
-  useNavigateToLocale
+  useNavigateToLocale,
+  usePageKey
 } from '@/infrastructure/router/navigation'
 import { preloadPage } from '@/infrastructure/router/routes'
 import { useOwnSound } from '@/presentation/audio/own-sound'
@@ -231,10 +236,18 @@ const RoomExit: React.FC<{ onDone: () => void }> = ({ onDone }) => {
 const HomeLink: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const { locale } = useI18n()
   const { closeRoom, leaveSeat } = useRoomActions()
+  const pageKey = usePageKey()
+  const isOnWall = useIsOnWall()
   const translate = useTranslate()
   const isOnHome = useIsCurrentPath(homePathFor(locale))
 
-  if (isOnHome || closeRoom !== null || leaveSeat !== null) {
+  if (
+    isOnHome ||
+    isOnWall ||
+    hasHomeDoor(pageKey) ||
+    closeRoom !== null ||
+    leaveSeat !== null
+  ) {
     return null
   }
 
@@ -444,26 +457,79 @@ export const AppMenuLeaflet: React.FC<AppMenuLeafletProps> = ({
   )
 }
 
+const PreferenceRows: React.FC = () => {
+  const { locale, setLocale, translate } = useI18n()
+  const navigateToLocale = useNavigateToLocale()
+  const { preference, setPreference } = useThemePreference(themeStore)
+
+  return (
+    <>
+      <LanguageChoice
+        label={translate('preferences.language')}
+        languages={LOCALES}
+        onChange={(next) => {
+          if (!navigateToLocale(next)) {
+            setLocale(next)
+          }
+        }}
+        value={locale}
+      />
+
+      <SegmentedControl
+        className='theme-choice'
+        label={translate('preferences.theme.label')}
+        onChange={(next) => {
+          if (isThemePreference(next)) {
+            // Found by its value: at `onChange` the focus has not reached
+            // the segment picked yet.
+            turnFromPress({
+              pressed:
+                document
+                  .querySelector(`.theme-choice input[value="${next}"]`)
+                  ?.closest('.segment-field')
+                  ?.querySelector('.segment') ?? null,
+              update: () => {
+                flushSync(() => {
+                  setPreference(next)
+                })
+              }
+            })
+          }
+        }}
+        options={THEME_PREFERENCES.map((value) => ({
+          label: translate(THEME_KEYS[value]),
+          value
+        }))}
+        value={preference}
+      />
+    </>
+  )
+}
+
 /** The leaflet's contents, which read the room once it is open. */
 const AppMenuItems: React.FC<AppMenuItemsProps> = ({
   build,
   close,
   seatRows
 }) => {
-  const { locale, setLocale, translate } = useI18n()
-  const navigateToLocale = useNavigateToLocale()
-  const { preference, setPreference } = useThemePreference(themeStore)
+  const { locale, translate } = useI18n()
   const connection = useConnection()
-  const isInsideRoom = useIsInsideRoom()
+  const pageKey = usePageKey()
+  const isOnWall = useIsOnWall()
+  const isInsideRoom = useIsInsideRoom() || isOnWall
+  const isHomeDoorShown = hasHomeDoor(pageKey)
   const { pauseRound, revealRound, roomVolume, setRoomVolume } =
     useRoomActions()
   const isOnAssistant = useIsCurrentPath(assistantPathFor(locale))
   const isOnCredits = useIsCurrentPath(creditsPathFor(locale))
   const isOnLegal = useIsCurrentPath(legalPathFor(locale))
   const isOnWallPairing = useIsCurrentPath(paths.wallPairing)
-  // Composing a line-up is a host's job: this screen is about to run the table.
-  const isOnCompose = useIsCurrentPath(paths.compose)
-  const isOnWall = useIsOnWall()
+  const isOnPairWall = useIsOnPairWall()
+  const isOnNewTable = useIsOnNewTable()
+
+  if (isAdminPage(pageKey)) {
+    return <PreferenceRows />
+  }
 
   const openFromPress = (event: PressEvent): void => {
     opensFromPress(event.target)
@@ -509,7 +575,7 @@ const AppMenuItems: React.FC<AppMenuItemsProps> = ({
       {/* Under the round's two presses, which a seated host opens the
                   menu mid-round for, and above everything that scrolls: a
                   screen across the room is put full screen first. */}
-      <Fullscreen />
+      {!isHomeDoorShown && <Fullscreen />}
 
       <OwnSoundRow />
 
@@ -531,44 +597,7 @@ const AppMenuItems: React.FC<AppMenuItemsProps> = ({
 
       {seatRows}
 
-      <LanguageChoice
-        label={translate('preferences.language')}
-        languages={LOCALES}
-        onChange={(next) => {
-          if (!navigateToLocale(next)) {
-            setLocale(next)
-          }
-        }}
-        value={locale}
-      />
-
-      <SegmentedControl
-        className='theme-choice'
-        label={translate('preferences.theme.label')}
-        onChange={(next) => {
-          if (isThemePreference(next)) {
-            // Found by its value: at `onChange` the focus has not reached
-            // the segment picked yet.
-            turnFromPress({
-              pressed:
-                document
-                  .querySelector(`.theme-choice input[value="${next}"]`)
-                  ?.closest('.segment-field')
-                  ?.querySelector('.segment') ?? null,
-              update: () => {
-                flushSync(() => {
-                  setPreference(next)
-                })
-              }
-            })
-          }
-        }}
-        options={THEME_PREFERENCES.map((value) => ({
-          label: translate(THEME_KEYS[value]),
-          value
-        }))}
-        value={preference}
-      />
+      <PreferenceRows />
 
       <InstallApp />
 
@@ -576,7 +605,7 @@ const AppMenuItems: React.FC<AppMenuItemsProps> = ({
 
       <ReportProblem />
 
-      {!isInsideRoom && !isOnWall && !isOnCompose && (
+      {!isInsideRoom && !isHomeDoorShown && !isOnPairWall && !isOnNewTable && (
         <div className='this-device'>
           {!isOnWallPairing && <BecomeWallLink onPress={close} />}
           <ProjectWithCode onDone={close} />

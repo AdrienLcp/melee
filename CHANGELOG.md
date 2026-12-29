@@ -598,6 +598,17 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The corner menu drops rows that duplicate the corner or do not fit
+  the page.** On `/admin` and `/admin/scenes`, the menu keeps language and theme
+  alone (and no longer fetches the deployed build). On every page that already
+  shows the house icon beside _Menu_ (`/admin`, `/admin/scenes`, `/assistant`,
+  `/host/compose`, `/credits`, `/legal`), the menu no longer repeats _Accueil_
+  nor offers _Plein écran_ or the big-screen block (_Devenir le grand écran_,
+  _Afficher le QR code d’une table_); the big-screen block is also dropped from
+  `/pair/:code` and `/host/new`. A wall inside a room (`/wall/:code`) is now
+  treated as inside the room: _Accueil_, _Crédits_ and _Préparer avec un
+  assistant_ are hidden there, and _Mentions légales_ opens in a new tab so
+  following it no longer drops the wall's socket.
 - `[Game]` **No sentence asks for a touch screen any more.** _Touche le carré_
   is _Attrape le carré_, and everything else that told a player to tap or use a
   finger says what to choose instead, in the three languages.

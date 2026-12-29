@@ -601,9 +601,48 @@ export const useIsCurrentPath = (path: string): boolean => {
   return withoutTrailingSlash(pathname) === withoutTrailingSlash(path)
 }
 
+/**
+ * The pages away from any room that keep the way back to the games in the
+ * corner, beside the menu; a room's screens keep the corner to the menu alone.
+ */
+const PAGES_WITH_A_HOME_DOOR = [
+  paths.admin,
+  paths.assistant,
+  paths.compose,
+  paths.credits,
+  paths.legal
+].map((path) => path.replace('/:locale', ''))
+
+const isOnPathOrChild = ({
+  pageKey,
+  path
+}: {
+  pageKey: string
+  path: string
+}): boolean => {
+  const normalized = withoutTrailingSlash(pageKey)
+
+  return normalized === path || normalized.startsWith(`${path}/`)
+}
+
+/** Whether `pageKey` keeps the house icon beside the corner menu. */
+export const hasHomeDoor = (pageKey: string): boolean =>
+  PAGES_WITH_A_HOME_DOOR.some((path) => isOnPathOrChild({ pageKey, path }))
+
+/** Whether `pageKey` belongs to the owner's back office. */
+export const isAdminPage = (pageKey: string): boolean =>
+  Object.values(adminPaths).some((path) => isOnPathOrChild({ pageKey, path }))
+
 /** The room's own screen, which already is what pairing would make it. */
 export const useIsOnWall = (): boolean =>
   matchPath(paths.wall, useLocation().pathname) !== null
+
+/** The screen pairing a waiting wall by its code, on the host's device. */
+export const useIsOnPairWall = (): boolean =>
+  matchPath(paths.pairWall, useLocation().pathname) !== null
+
+/** The transient route that opens a table and replaces itself with its room. */
+export const useIsOnNewTable = (): boolean => useIsCurrentPath(paths.newTable)
 
 /** The path of the page being drawn, which changes on every navigation. */
 export const usePathname = (): string => useLocation().pathname
