@@ -608,7 +608,10 @@ one part.
   `/pair/:code` and `/host/new`. A wall inside a room (`/wall/:code`) is now
   treated as inside the room: _Accueil_, _Crédits_ and _Préparer avec un
   assistant_ are hidden there, and _Mentions légales_ opens in a new tab so
-  following it no longer drops the wall's socket.
+  following it no longer drops the wall's socket. Outside a room, the folded
+  room-only rows (_Donner la réponse_, _Pause_, _Mettre le son_ and its volume
+  slider) are no longer mounted inert in the DOM; _Donner la réponse_ and
+  _Pause_ mount on the host console alone.
 - `[Game]` **No sentence asks for a touch screen any more.** _Touche le carré_
   is _Attrape le carré_, and everything else that told a player to tap or use a
   finger says what to choose instead, in the three languages.

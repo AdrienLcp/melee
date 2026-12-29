@@ -518,8 +518,9 @@ const AppMenuItems: React.FC<AppMenuItemsProps> = ({
   const isOnWall = useIsOnWall()
   const isInsideRoom = useIsInsideRoom() || isOnWall
   const isHomeDoorShown = hasHomeDoor(pageKey)
-  const { pauseRound, revealRound, roomVolume, setRoomVolume } =
+  const { closeRoom, pauseRound, revealRound, roomVolume, setRoomVolume } =
     useRoomActions()
+  const isHostConsole = closeRoom !== null
   const isOnAssistant = useIsCurrentPath(assistantPathFor(locale))
   const isOnCredits = useIsCurrentPath(creditsPathFor(locale))
   const isOnLegal = useIsCurrentPath(legalPathFor(locale))
@@ -545,39 +546,44 @@ const AppMenuItems: React.FC<AppMenuItemsProps> = ({
       )}
 
       {/* First, because it is the one thing a seated host opens the
-                  menu mid-round to press. */}
-      <HeldPress isOpen={revealRound !== null}>
-        <Button
-          isDisabled={connection?.status !== 'open'}
-          onPress={() => {
-            revealRound?.()
-            close()
-          }}
-          variant='outlined'
-        >
-          {translate('host.reveal')}
-        </Button>
-      </HeldPress>
+                  menu mid-round to press. Mounted on the host console alone:
+                  no other screen can reveal or pause a round. */}
+      {isHostConsole && (
+        <>
+          <HeldPress isOpen={revealRound !== null}>
+            <Button
+              isDisabled={connection?.status !== 'open'}
+              onPress={() => {
+                revealRound?.()
+                close()
+              }}
+              variant='outlined'
+            >
+              {translate('host.reveal')}
+            </Button>
+          </HeldPress>
 
-      <HeldPress isOpen={pauseRound !== null}>
-        <Button
-          isDisabled={connection?.status !== 'open'}
-          onPress={() => {
-            pauseRound?.()
-            close()
-          }}
-          variant='outlined'
-        >
-          {translate('room.pause.press')}
-        </Button>
-      </HeldPress>
+          <HeldPress isOpen={pauseRound !== null}>
+            <Button
+              isDisabled={connection?.status !== 'open'}
+              onPress={() => {
+                pauseRound?.()
+                close()
+              }}
+              variant='outlined'
+            >
+              {translate('room.pause.press')}
+            </Button>
+          </HeldPress>
+        </>
+      )}
 
       {/* Under the round's two presses, which a seated host opens the
                   menu mid-round for, and above everything that scrolls: a
                   screen across the room is put full screen first. */}
       {!isHomeDoorShown && <Fullscreen />}
 
-      <OwnSoundRow />
+      {isInsideRoom && <OwnSoundRow />}
 
       {/* The room's volume, on the console alone: it reaches whichever
           screen is sounding, so a wall carries no slider of its own. Here as
