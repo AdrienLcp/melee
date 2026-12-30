@@ -132,11 +132,18 @@
         height: 1.125rem
         width: 1.125rem
 
+    .copy-link,
     .remove
       background: transparent
       border: 0
-      color: var(--muted)
       padding: 0
+
+    // Stamped in on every outcome, as the worded copy press does.
+    .copy-link[data-outcome] > svg
+      animation: tick-stamp var(--transition-fast, 0s) var(--ease-out)
+
+    .remove
+      color: var(--muted)
 
       > svg
         height: 0.95rem
@@ -154,6 +161,11 @@
       box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
       transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
 
+    // Four presses leave the pill its arrow alone on a lid this wide.
+    @container (width < 19rem)
+      .go-word
+        display: none
+
     // Half a phone: the lid itself is the press that opens, so the pill
     // goes, and the name takes a size that fits two words to a line.
     @container (width < 13rem)
@@ -168,8 +180,13 @@
       .go
         display: none
 
+      // Four presses share the lid's width, so none pushes it past its cell.
       .tools
-        justify-content: space-between
-        padding: 0 var(--space-2xs) var(--space-2xs)
+        display: grid
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+        padding: 0 0 var(--space-2xs)
+
+        > *
+          inline-size: 100%
 
     @include swap.trades-in-place('.open, .tools', '.removed', '&[data-removed]')

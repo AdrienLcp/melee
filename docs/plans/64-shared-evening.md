@@ -74,8 +74,13 @@ nowhere to put what it composes. Two holes, one feature:
      so it takes the SPA fallback like a room.
    - **A link is written before the press.** Deflating takes a promise, and a
      clipboard written after one has left the press that allowed it — Safari
-     refuses — so the saved line-ups write every link ahead
-     (`useEveningLinks`) and _Copy the link_ waits disabled until its own is.
+     refuses — so every link is written ahead
+     (`useEveningFragment`) and _Copy the link_ waits disabled until its own is.
+   - **The link is offered where a line-up is seen** (30/12/2026): on each box
+     of _Tes parties_ (`own-line-up-box.tsx`) and in the compose page's foot,
+     not only in the console's saved line-ups. A box's four presses share its
+     width on a phone, and its pill keeps the arrow alone under 19rem. A played
+     ticket has none: the star keeps it, and the box it becomes has the press.
    - **The first commit never reached staging**: the Worker's types refused
      `TextEncoder` bytes as a `Blob` part, which the local build had not run.
      A `Blob` takes the JSON text and `Response.text()` reads it back.

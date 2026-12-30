@@ -8,6 +8,12 @@ one part.
 
 ### Features
 
+- `[Game]` **A line-up is sent as a link from the home page and the compose
+  page.** The link was only in the console's saved line-ups. Each box of _Tes
+  parties_ now carries a press that copies it, and the compose page has
+  _Copier le lien_ beside the export, saved or not. Whoever opens the link sees
+  the line-up, opens a table on it or keeps it. The link is a copy: a change
+  made afterwards does not reach it.
 - `[Game]` `[Server]` **A pick can change until time runs out.** On the quiz,
   the blind test and the map's four names, pressing another answer replaces
   the first: a thumb that slipped no longer costs the round. The clock pays

@@ -4,13 +4,13 @@ import { Button, Link } from 'react-aria-components'
 
 import type { SavedEvening } from '@melee/core/room/saved-evening'
 
+import { useEveningFragment } from '@/features/host/use-evening-fragment'
+import { newTablePathFor } from '@/infrastructure/router/navigation'
 import { Button as ControlButton } from '@/presentation/components/button'
 import { CrossIcon, StarIcon } from '@/presentation/components/icons'
 import { CutNameTip, LabelTip } from '@/presentation/components/label-tip'
 import { TableOpener } from '@/presentation/components/table-ticket'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
-
-import { useEveningTablePath } from './use-evening-table-path'
 
 import './line-up-ticket.sass'
 
@@ -99,7 +99,11 @@ export const LineUpTicket: React.FC<LineUpTicketProps> = ({
   removal
 }) => {
   const translate = useTranslate()
-  const href = useEveningTablePath(evening)
+  const eveningFragment = useEveningFragment(evening)
+  const href =
+    eveningFragment === undefined
+      ? undefined
+      : newTablePathFor({ door: 'lineUp', eveningFragment })
   const { openRef, putBackRef } = useRemovalFocus(removal.isRemoved)
   const nameRef = useRef<HTMLSpanElement>(null)
 

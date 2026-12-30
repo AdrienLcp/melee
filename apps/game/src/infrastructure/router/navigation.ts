@@ -208,14 +208,14 @@ export const useMcpUrl = (): string =>
  * A kept evening as a link anybody can open: the page that lays it out, with
  * the evening in the fragment, which no request carries to a server.
  */
-export const eveningUrlFor = async ({
-  evening,
+export const eveningUrlFor = ({
+  eveningFragment,
   locale
 }: {
-  evening: SavedEvening
+  eveningFragment: string
   locale: Locale
-}): Promise<string> =>
-  `${location.origin}${pathFor(paths.evening, { locale })}#${await eveningFragmentOf(evening)}`
+}): string =>
+  `${location.origin}${pathFor(paths.evening, { locale })}#${eveningFragment}`
 
 /**
  * The host a room's code is typed on, as an invitation prints it: the page's

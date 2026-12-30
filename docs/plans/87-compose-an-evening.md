@@ -89,6 +89,8 @@ _Ensuite_ ends a composed evening. A ready-made start is
   export holding this one evening, and _Importer_ among the starts reads any
   host export through `useHostImport` (shared with the lobby's transfer),
   keeps its evenings and its lines written ahead, and opens the first.
+- **A link**: _Copier le lien_ beside the export copies the ticket as it stands,
+  saved or not (plan 64).
 - **_Retirer_** waits for the card's slide-out (`getAnimations`, settled, not
   resolved: the arrival it replaces is cancelled) before the entry goes.
 

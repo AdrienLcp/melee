@@ -1817,6 +1817,7 @@ const PORTUGUESE = defineDictionary({
     untickAll: 'Desmarcar todos',
     /** The row of line-ups the host starred or played on this machine. */
     yourLineUps: {
+      copyLink: 'Copiar a ligação de «{name}»',
       edit: 'Editar «{name}»',
       editTip: 'Editar',
       forget: 'Esquecer «{name}»',

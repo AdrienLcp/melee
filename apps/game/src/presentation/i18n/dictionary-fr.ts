@@ -1635,6 +1635,7 @@ export const FR_DICTIONARY = defineDictionary({
     title: 'Mêlée',
     untickAll: 'Tout décocher',
     yourLineUps: {
+      copyLink: 'Copier le lien de « {name} »',
       edit: 'Modifier « {name} »',
       editTip: 'Modifier',
       forget: 'Oublier « {name} »',

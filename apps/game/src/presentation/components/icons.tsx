@@ -39,6 +39,7 @@ import {
   Image as ImageGlyph,
   Layers,
   Lightbulb,
+  Link as LinkGlyph,
   Lock,
   type LucideIcon,
   Map as MapGlyph,
@@ -106,6 +107,8 @@ export const ChevronRightIcon = inFamily(ChevronRight)
 export const ChevronUpIcon = inFamily(ChevronUp)
 export const ControlsIcon = inFamily(SlidersHorizontal)
 export const CopyIcon = inFamily(Copy)
+/** The link a press copies, where the copy glyph would read as a duplicate. */
+export const CopyLinkIcon = inFamily(LinkGlyph)
 export const CrossIcon = inFamily(X)
 export const FaultIcon = inFamily(TriangleExclamationPoint)
 export const CrownIcon = inFamily(Crown, { fill: 'currentColor' })

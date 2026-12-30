@@ -6,25 +6,33 @@ import { gameOfEntry } from '@melee/core/room/ready-made-line-ups'
 import type { LineUpColour, SavedEvening } from '@melee/core/room/saved-evening'
 import { cardOf } from '@melee/core/room/shelf-cards'
 
+import { useEveningFragment } from '@/features/host/use-evening-fragment'
 import { keyedRepeats } from '@/helpers/keyed-repeats'
-import { composePathFor } from '@/infrastructure/router/navigation'
+import {
+  composePathFor,
+  eveningUrlFor,
+  newTablePathFor
+} from '@/infrastructure/router/navigation'
 import {
   ArrowIcon,
+  CheckIcon,
+  CopyLinkIcon,
   CrossIcon,
+  FaultIcon,
   RenameIcon
 } from '@/presentation/components/icons'
 import { CutNameTip, LabelTip } from '@/presentation/components/label-tip'
 import { LineUpColourPress } from '@/presentation/components/line-up-colour-press'
 import { PendingGlyph } from '@/presentation/components/pending-glyph'
 import { TableOpener } from '@/presentation/components/table-ticket'
-import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { COPY_OUTCOME_KEYS, useCopy } from '@/presentation/components/use-copy'
+import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import {
   RemovedSocket,
   type TicketRemoval,
   useRemovalFocus
 } from './line-up-ticket'
-import { useEveningTablePath } from './use-evening-table-path'
 
 import './own-line-up-box.sass'
 
@@ -42,8 +50,9 @@ type OwnLineUpBoxProps = {
  * the ready-made lids' grammar, so theirs stand beside the app's at the same
  * weight: a tick per entry in its game's spine, its name, when it was last
  * played and an _Open →_ pill, the whole lid a link to a table opened on it.
- * The colour, the pencil that opens it on the compose page and the cross
- * that takes it off sit at its foot, presses of their own above the link.
+ * The colour, the pencil that opens it on the compose page, the link that
+ * shares it and the cross that takes it off sit at its foot, presses of their
+ * own above the lid's.
  */
 export const OwnLineUpBox: React.FC<OwnLineUpBoxProps> = ({
   evening,
@@ -52,7 +61,13 @@ export const OwnLineUpBox: React.FC<OwnLineUpBoxProps> = ({
   removal
 }) => {
   const translate = useTranslate()
-  const href = useEveningTablePath(evening)
+  const { locale } = useI18n()
+  const eveningFragment = useEveningFragment(evening)
+  const href =
+    eveningFragment === undefined
+      ? undefined
+      : newTablePathFor({ door: 'lineUp', eveningFragment })
+  const { copy, outcome, state } = useCopy()
   const { openRef, putBackRef } = useRemovalFocus(removal.isRemoved)
   const { colour = null, name } = evening
   const nameRef = useRef<HTMLSpanElement>(null)
@@ -92,7 +107,7 @@ export const OwnLineUpBox: React.FC<OwnLineUpBoxProps> = ({
               </span>
               {meta !== null && <span className='meta'>{meta}</span>}
               <span aria-hidden='true' className='go'>
-                {translate('readyMade.open')}
+                <span className='go-word'>{translate('readyMade.open')}</span>
                 <PendingGlyph>
                   <ArrowIcon />
                 </PendingGlyph>
@@ -113,6 +128,35 @@ export const OwnLineUpBox: React.FC<OwnLineUpBoxProps> = ({
               >
                 <RenameIcon />
               </Link>
+            </LabelTip>
+            <LabelTip
+              isShown
+              label={translate(
+                state === 'idle' ? 'invite.copyLink' : COPY_OUTCOME_KEYS[state]
+              )}
+            >
+              <Button
+                aria-label={
+                  state === 'idle'
+                    ? translate('home.yourLineUps.copyLink', { name })
+                    : translate(COPY_OUTCOME_KEYS[state])
+                }
+                className='token copy-link'
+                data-outcome={outcome}
+                onPress={() => {
+                  if (eveningFragment !== undefined) {
+                    void copy(eveningUrlFor({ eveningFragment, locale }))
+                  }
+                }}
+              >
+                {state === 'copied' ? (
+                  <CheckIcon />
+                ) : state === 'failed' ? (
+                  <FaultIcon />
+                ) : (
+                  <CopyLinkIcon />
+                )}
+              </Button>
             </LabelTip>
             <LabelTip isShown label={translate('home.yourLineUps.removeTip')}>
               <Button

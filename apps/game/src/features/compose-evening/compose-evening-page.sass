@@ -280,6 +280,10 @@
         &[data-empty]
           opacity: 0
 
+      // As tall as the presses it stands among.
+      .copy-button
+        min-height: var(--control-height)
+
       .save[data-saved] .control-icon
         animation: compose-saved-pop var(--transition-slow, 0s) var(--ease-land)
         color: var(--good)
@@ -514,18 +518,20 @@
       .name-edit .react-aria-Input
         font-size: var(--text-xl)
 
-      // Three presses share a phone's width, the count on its own line over
-      // them: the save drops its glyph.
+      // Two lines on a phone's width: the count with the two ways to send the
+      // evening, then the save, without its glyph, beside the play.
       .foot
-        display: grid
+        flex-wrap: wrap
         gap: var(--space-xs)
-        grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr)
         padding-inline: var(--space-s)
 
         .count
-          grid-column: 1 / -1
+          flex: 1 1 0
           margin: 0
-          text-align: center
+
+        .save,
+        .play
+          flex: 1 1 calc(50% - var(--space-xs))
 
         .save .control-icon
           display: none

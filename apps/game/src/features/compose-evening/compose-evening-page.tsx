@@ -29,6 +29,7 @@ import { cardOf } from '@melee/core/room/shelf-cards'
 
 import { BoardSetup } from '@/features/host/board-setup'
 import { TeamsSetup } from '@/features/host/teams-setup'
+import { useEveningFragment } from '@/features/host/use-evening-fragment'
 import { useHostImport } from '@/features/host/use-host-import'
 import { useSavedEvenings } from '@/features/host/use-saved-evenings'
 import { useTableSummary } from '@/features/host/use-settings-summary'
@@ -36,12 +37,14 @@ import { keyedRepeats } from '@/helpers/keyed-repeats'
 import { moveLayout, saveTextFile } from '@/infrastructure/browser'
 import {
   composePathFor,
+  eveningUrlFor,
   newTablePathForEvening,
   useEditedEveningName,
   usePageNavigation
 } from '@/infrastructure/router/navigation'
 import { hostExportText } from '@/infrastructure/storage/host-export-file'
 import { Button } from '@/presentation/components/button'
+import { CopyButton } from '@/presentation/components/copy-button'
 import { Disclosure } from '@/presentation/components/disclosure'
 import {
   ArrowIcon,
@@ -61,7 +64,7 @@ import { Switch } from '@/presentation/components/switch'
 import { usePointerReorder } from '@/presentation/components/use-pointer-reorder'
 import { useRowsTravel } from '@/presentation/components/use-rows-travel'
 import { DocumentTitle } from '@/presentation/head/document-title'
-import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useLineUpEntrySummaries } from '@/presentation/i18n/line-up-entry-names'
 import { answerModeLabelKey } from '@/presentation/i18n/translation'
 import {
@@ -152,6 +155,8 @@ export const ComposeEveningPage: React.FC = () => {
   const placeholder = translate('compose.name.placeholder')
   const composition = useComposition({ placeholder })
   const { cards, settings } = composition
+  const { locale } = useI18n()
+  const eveningFragment = useEveningFragment(composition.evening())
   const savedEvenings = useSavedEvenings()
   const editedName = useEditedEveningName()
   const readyMade = useOfferedReadyMadeLineUps()
@@ -716,6 +721,15 @@ export const ComposeEveningPage: React.FC = () => {
             >
               <ExportIcon />
             </Button>
+            <CopyButton
+              isDisabled={cards.length === 0}
+              label='invite.copyLink'
+              value={
+                eveningFragment === undefined
+                  ? ''
+                  : eveningUrlFor({ eveningFragment, locale })
+              }
+            />
             <Button
               className='save'
               data-saved={composition.isSaved || undefined}

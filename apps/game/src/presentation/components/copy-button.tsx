@@ -1,26 +1,13 @@
-import { copyText } from '@adrienlcp/browser'
 import type React from 'react'
-import { useEffect, useState } from 'react'
 
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import type { PlainTranslationKey } from '@/presentation/i18n/translation'
 
 import { Button } from './button'
 import { CheckIcon, CopyIcon } from './icons'
+import { COPY_OUTCOME_KEYS, COPY_STATES, useCopy } from './use-copy'
 
 import './copy-button.sass'
-
-/** Long enough to be read from where the host is standing, gone before the next glance. */
-const CONFIRMATION_MS = 2_000
-
-const COPY_STATES = ['idle', 'copied', 'failed'] as const
-
-type CopyState = (typeof COPY_STATES)[number]
-
-const OUTCOME_KEYS: Record<Exclude<CopyState, 'idle'>, PlainTranslationKey> = {
-  copied: 'invite.copied',
-  failed: 'invite.copyFailed'
-}
 
 type CopyButtonProps = Pick<
   React.ComponentProps<typeof Button>,
@@ -28,7 +15,7 @@ type CopyButtonProps = Pick<
 > & {
   /** Names what is copied — the code, the link — never a bare *copy*. */
   label: PlainTranslationKey
-  /** What lands in the clipboard. */
+  /** What lands in the clipboard; a press while it is still empty copies nothing. */
   value: string
 }
 
@@ -52,37 +39,17 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
   ...props
 }) => {
   const translate = useTranslate()
-  const [state, setState] = useState<CopyState>('idle')
-  const [hasCopied, setHasCopied] = useState(false)
-
-  useEffect(() => {
-    if (state === 'idle') {
-      return
-    }
-
-    const timer = window.setTimeout(() => {
-      setState('idle')
-    }, CONFIRMATION_MS)
-
-    return () => {
-      window.clearTimeout(timer)
-    }
-  }, [state])
-
-  const copy = async (): Promise<void> => {
-    const copied = await copyText(value)
-
-    setHasCopied(true)
-    setState(copied.status === 'success' ? 'copied' : 'failed')
-  }
+  const { copy, outcome, state } = useCopy()
 
   return (
     <Button
       {...props}
       className='copy-button'
-      data-outcome={hasCopied ? state : undefined}
+      data-outcome={outcome}
       onPress={() => {
-        void copy()
+        if (value !== '') {
+          void copy(value)
+        }
       }}
       size='small'
       variant='outlined'
@@ -96,7 +63,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
             data-shown={each === state || undefined}
             key={each}
           >
-            {translate(each === 'idle' ? label : OUTCOME_KEYS[each])}
+            {translate(each === 'idle' ? label : COPY_OUTCOME_KEYS[each])}
           </span>
         ))}
       </span>

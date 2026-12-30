@@ -1681,6 +1681,7 @@ export const EN_DICTIONARY = defineDictionary({
     untickAll: 'Untick all',
     /** The row of line-ups the host starred or played on this machine. */
     yourLineUps: {
+      copyLink: 'Copy the link to “{name}”',
       edit: 'Edit “{name}”',
       editTip: 'Edit',
       forget: 'Forget “{name}”',

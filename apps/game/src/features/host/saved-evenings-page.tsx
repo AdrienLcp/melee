@@ -11,6 +11,7 @@ import {
   type SavedEvening
 } from '@melee/core/room/saved-evening'
 
+import { eveningUrlFor } from '@/infrastructure/router/navigation'
 import { Button } from '@/presentation/components/button'
 import { CopyButton } from '@/presentation/components/copy-button'
 import {
@@ -20,13 +21,13 @@ import {
 } from '@/presentation/components/icons'
 import { TextField } from '@/presentation/components/text-field'
 import { useLastShown } from '@/presentation/components/use-last-shown'
-import { useTranslate } from '@/presentation/i18n/i18n-provider'
+import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
 import { gameNameKey } from '@/presentation/i18n/translation'
 
 import { EveningPage } from './evening-page'
 import { SavedEveningsTransfer } from './saved-evenings-transfer'
 import { useCrossFadeOnReshape } from './use-cross-fade-on-reshape'
-import { useEveningLinks } from './use-evening-links'
+import { useEveningFragment } from './use-evening-fragment'
 
 import './saved-evenings.sass'
 
@@ -129,7 +130,6 @@ export const SavedEveningsPage: React.FC<SavedEveningsPageProps> = ({
   const [keptWhenOpened] = useState(
     () => new Set(evenings.map((evening) => evening.name))
   )
-  const links = useEveningLinks(evenings)
   const kept = useRef<HTMLDivElement>(null)
 
   useCrossFadeOnReshape({
@@ -213,7 +213,6 @@ export const SavedEveningsPage: React.FC<SavedEveningsPageProps> = ({
                     hasArrived={!keptWhenOpened.has(evening.name)}
                     isRunnable={canRun}
                     key={evening.name}
-                    link={links.get(evening.name) ?? null}
                     onForget={onForget}
                     onRun={onRun}
                   />
@@ -233,12 +232,12 @@ const SavedEveningRow: React.FC<{
   /** Kept while the page was open, so it rises in rather than standing there already. */
   hasArrived: boolean
   isRunnable: boolean
-  /** The link it is shared by, or `null` until it is written. */
-  link: string | null
   onForget: (name: string) => void
   onRun: (evening: SavedEvening) => void
-}> = ({ evening, hasArrived, isRunnable, link, onForget, onRun }) => {
+}> = ({ evening, hasArrived, isRunnable, onForget, onRun }) => {
   const translate = useTranslate()
+  const { locale } = useI18n()
+  const eveningFragment = useEveningFragment(evening)
   const nameId = useId()
   const spines = spinesOf(evening.lineUp)
   const games = [...new Set(spines.map(({ kind }) => kind))]
@@ -273,9 +272,13 @@ const SavedEveningRow: React.FC<{
       </AriaButton>
       <CopyButton
         aria-describedby={nameId}
-        isDisabled={link === null}
+        isDisabled={eveningFragment === undefined}
         label='invite.copyLink'
-        value={link ?? ''}
+        value={
+          eveningFragment === undefined
+            ? ''
+            : eveningUrlFor({ eveningFragment, locale })
+        }
       />
       <Button
         aria-label={translate('host.saved.forget', { name: evening.name })}
