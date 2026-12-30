@@ -140,14 +140,13 @@ export const inProcessReportStore = (): InProcessReportStore => {
 
       return lastId
     },
-    removeReport: async (id) => {
-      const index = kept.findIndex((report) => report.id === id)
+    removeReports: async (ids) => {
+      const before = kept.length
+      const staying = kept.filter((report) => !ids.includes(report.id))
 
-      if (index !== -1) {
-        kept.splice(index, 1)
-      }
+      kept.splice(0, before, ...staying)
 
-      return index !== -1
+      return before - staying.length
     },
     report: async (id) => {
       const found = kept.find((report) => report.id === id)

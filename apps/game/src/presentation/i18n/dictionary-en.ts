@@ -229,8 +229,19 @@ export const EN_DICTIONARY = defineDictionary({
     },
     reports: {
       any: 'Any',
+      count: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: '{?} report', other: '{?} reports' }
+        }
+      }),
       empty: 'No report',
       emptyDetail: 'Widen the window or clear a filter.',
+      erase: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: 'Delete it', other: 'Delete all {?}' }
+        }
+      }),
+      eraseFailed: 'These reports were not deleted.',
       filters: {
         browser: 'Browser',
         build: 'Build',
@@ -241,6 +252,12 @@ export const EN_DICTIONARY = defineDictionary({
       },
       more: 'Older reports',
       noMessage: 'No message',
+      silentClip: 'Silent clip',
+      tables: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: '{?} table', other: '{?} tables' }
+        }
+      }),
       windows: {
         day: '24 hours',
         hour: '1 hour',

@@ -173,6 +173,25 @@ describe('admin routes', () => {
     ).toBe(200)
   })
 
+  it('[admin] erases the reports of one fault together, and no other', async () => {
+    const { app } = await appHolding([REPORT, REPORT, REPORT])
+    const erase = (body: unknown) =>
+      app.request(API_ROUTES.adminReports, {
+        body: JSON.stringify(body),
+        headers: { ...asAdmin.headers, 'content-type': 'application/json' },
+        method: 'DELETE'
+      })
+    const statusOf = async (id: string) =>
+      (await app.request(fillRoute(API_ROUTES.adminReport, { id }), asAdmin))
+        .status
+
+    expect((await erase({ ids: [] })).status).toBe(400)
+    expect((await erase({ ids: [1, 3, 99] })).status).toBe(204)
+    expect(await statusOf('1')).toBe(404)
+    expect(await statusOf('2')).toBe(200)
+    expect(await statusOf('3')).toBe(404)
+  })
+
   it('[admin] lists open rooms somebody still sits in, and the ones closed a moment ago', async () => {
     const { app, reports } = createApp({ adminToken: ADMIN_TOKEN })
     const row = {

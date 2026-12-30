@@ -267,6 +267,28 @@ export const deleteAdminReport = async ({
   }
 }
 
+/** Erases the reports of one fault in one request; one already gone is no failure. */
+export const deleteAdminReports = async ({
+  ids,
+  ...admin
+}: AdminRequest & { ids: readonly number[] }): Promise<
+  Result<void, ApiFailure>
+> => {
+  try {
+    const { headers, ...init } = asAdmin(admin)
+    const response = await fetch(API_ROUTES.adminReports, {
+      ...init,
+      body: JSON.stringify({ ids }),
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      method: 'DELETE'
+    })
+
+    return response.ok ? Result.success() : Result.failure('rejected')
+  } catch {
+    return Result.failure(admin.signal?.aborted ? 'aborted' : 'unreachable')
+  }
+}
+
 export const roomExists = async ({
   code,
   signal

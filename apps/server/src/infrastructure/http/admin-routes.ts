@@ -5,6 +5,7 @@ import { z } from 'zod'
 
 import {
   type AdminLiveRoomsResponse,
+  adminReportsEraseSchema,
   adminReportsQuerySchema,
   adminStatsQuerySchema,
   adminTablesQuerySchema
@@ -96,6 +97,16 @@ export const registerAdminRoutes = ({
       context.json(await reports.reports(context.req.valid('query')))
   )
 
+  app.delete(
+    API_ROUTES.adminReports,
+    zValidator('json', adminReportsEraseSchema, invalidInput),
+    async (context) => {
+      await reports.removeReports(context.req.valid('json').ids)
+
+      return context.body(null, 204)
+    }
+  )
+
   app.get(
     API_ROUTES.adminStats,
     zValidator('query', adminStatsQuerySchema, invalidInput),
@@ -148,7 +159,7 @@ export const registerAdminRoutes = ({
 
   app.delete(API_ROUTES.adminReport, async (context) => {
     const id = reportIdSchema.safeParse(context.req.param('id'))
-    const removed = id.success && (await reports.removeReport(id.data))
+    const removed = id.success && (await reports.removeReports([id.data])) > 0
 
     return removed ? context.body(null, 204) : context.json(reportGone, 404)
   })

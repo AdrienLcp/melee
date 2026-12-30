@@ -257,8 +257,13 @@ is not enabled on the account, so the bearer key stands in.
   takes it. A room writes its row on every
   change of game, phase, round, seats or walls, and at least every five
   minutes (`LIVE_ROOM_TOUCH_MS`), through `waitUntil` so no frame waits on it.
-- **Reports** lists the reports kept, newest first, filtered by kind,
-  browser, game, build, table code and window; a row opens beside the list on
+- **Reports** lists the reports kept, gathered by fault, filtered by kind,
+  browser, game, build, table code and window. A table's silent clips are one
+  fault, the screen's rows and the server's together; an error is one by its
+  message, whatever the table; what a person wrote is never gathered
+  (`report-faults.ts`). A fault unfolds on its reports and on a press that
+  erases them together (`DELETE /api/admin/reports`, their ids in the body);
+  it counts the pages loaded, not the whole table. A report opens beside the list on
   a wide screen — two panes the screen's height, each scrolling on its own —
   and in its place on a narrow one, with the error or note first, every
   context field by group, the frame trail and the stack. J and K step through

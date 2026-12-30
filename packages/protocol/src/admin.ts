@@ -55,6 +55,13 @@ export const adminLiveRoomsResponseSchema = z.object({
 export const ADMIN_REPORTS_PAGE_DEFAULT = 50
 export const ADMIN_REPORTS_PAGE_MAX = 100
 
+/** The reports one press erases together; a request, because the admin routes answer sixty a minute. */
+export const ADMIN_REPORTS_ERASED_MAX = 1000
+
+export const adminReportsEraseSchema = z.object({
+  ids: z.array(z.number().int().positive()).min(1).max(ADMIN_REPORTS_ERASED_MAX)
+})
+
 const optionalText = z
   .string()
   .trim()

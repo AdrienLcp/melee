@@ -224,8 +224,19 @@ export const FR_DICTIONARY = defineDictionary({
     },
     reports: {
       any: 'Tous',
+      count: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: '{?} rapport', other: '{?} rapports' }
+        }
+      }),
       empty: 'Aucun rapport',
       emptyDetail: 'Élargis la période ou retire un filtre.',
+      erase: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: 'Supprimer', other: 'Supprimer les {?}' }
+        }
+      }),
+      eraseFailed: 'Ces rapports n’ont pas été supprimés.',
       filters: {
         browser: 'Navigateur',
         build: 'Version',
@@ -236,6 +247,12 @@ export const FR_DICTIONARY = defineDictionary({
       },
       more: 'Rapports plus anciens',
       noMessage: 'Aucun message',
+      silentClip: 'Extrait muet',
+      tables: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: '{?} table', other: '{?} tables' }
+        }
+      }),
       windows: {
         day: '24 heures',
         hour: '1 heure',

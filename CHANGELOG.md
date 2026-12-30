@@ -139,6 +139,11 @@ one part.
   back the other way: each screen must come back to its seat, its score and
   its round. `pnpm deploy:table` films what a deploy does to a table in play.
 
+- `[Server]` `[Game]` **`/admin` gathers the reports of one fault.** A table
+  whose clips stayed silent all evening filled the list with twenty rows. It
+  is now one card with its count and its hours, which unfolds on the reports
+  and erases them all in one press. Errors gather by message across tables;
+  what a player wrote stays on its own.
 - `[Game]` **`/admin`'s reports read as two panes.** On a wide screen the
   list and the opened report each scroll in a pane of their own and the page
   holds still, where a panel scrolling inside a scrolling page left two bars.

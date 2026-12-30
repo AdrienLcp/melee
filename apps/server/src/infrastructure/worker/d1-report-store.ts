@@ -439,13 +439,16 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
       return null
     }
   },
-  removeReport: async (id) => {
+  // One bound list: D1 takes a hundred parameters a query at most.
+  removeReports: async (ids) => {
     const { meta } = await database
-      .prepare('DELETE FROM reports WHERE id = ?')
-      .bind(id)
+      .prepare(
+        'DELETE FROM reports WHERE id IN (SELECT value FROM json_each(?))'
+      )
+      .bind(JSON.stringify(ids))
       .run()
 
-    return meta.changes > 0
+    return meta.changes
   },
   report: async (id) => {
     const row = await database

@@ -1,4 +1,5 @@
 // Side-effect module: the back office's page.
+@use '../../presentation/styles/focus'
 @use '../../presentation/styles/fold'
 @use '../../presentation/styles/layout'
 @use '../../presentation/styles/piece'
@@ -160,6 +161,85 @@
       @media (hover: hover) and (pointer: fine)
         &[data-hovered]
           translate: 0 -0.125rem
+
+    // One card for a fault told several times: its reports are ruled rows
+    // inside it, never cards of their own.
+    .report-fault
+      @include piece.card(var(--radius-m))
+
+    .fault-head
+      @include focus.ring-inset
+
+      background: none
+      border: none
+      color: inherit
+      column-gap: var(--space-s)
+      cursor: pointer
+      display: grid
+      grid-template-columns: minmax(0, 1fr) auto
+      inline-size: 100%
+      padding: var(--space-s) var(--space-m)
+      row-gap: var(--space-2xs)
+      text-align: start
+
+      > :not(.chevron)
+        grid-column: 1
+
+      .chevron
+        align-self: center
+        grid-area: 1 / 2 / span 3
+        transition: rotate var(--transition-base, 0s) var(--ease-out)
+
+    .report-fault[data-expanded] .chevron
+      rotate: 180deg
+
+    .fault-panel
+      @include fold.opens-in-column(0rem, $closed: '&:is(.report-fault:not([data-expanded]) > *)')
+
+    .fault-reports
+      --row-gap-closed: 0rem
+
+      display: flex
+      flex-direction: column
+      list-style: none
+
+    .fault-report
+      @include focus.ring-inset
+      @include typography.caption
+
+      background: transparent
+      border: none
+      border-block-start: var(--hairline)
+      color: inherit
+      cursor: pointer
+      display: grid
+      gap: var(--space-s)
+      grid-template-columns: auto minmax(0, 1fr)
+      inline-size: 100%
+      min-block-size: var(--target)
+      overflow-wrap: anywhere
+      padding: var(--space-xs) var(--space-m)
+      place-content: center stretch
+      text-align: start
+      transition: background-color var(--transition-fast, 0s) var(--ease-out)
+
+      &[data-selected]
+        background: color-mix(in oklch, var(--primary) 18%, transparent)
+
+      @media (hover: hover) and (pointer: fine)
+        &[data-hovered]:not([data-selected])
+          background: color-mix(in oklch, var(--primary) 8%, transparent)
+
+    .fault-foot
+      align-items: start
+      border-block-start: var(--hairline)
+      display: flex
+      flex-direction: column
+      gap: var(--space-s)
+      padding: var(--space-s) var(--space-m)
+
+      > .fold
+        @include fold.opens-in-column(var(--space-s))
 
     // On the reports, the console is held to the screen's height so its two
     // panes scroll and the page does not.

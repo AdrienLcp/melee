@@ -1,6 +1,5 @@
 import type React from 'react'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { ToggleButton } from 'react-aria-components'
 
 import type {
   AdminReportSummary,
@@ -25,8 +24,9 @@ import { useLeavingValue } from '@/presentation/components/use-leaving-value'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { AdminRowsSkeleton } from './admin-skeleton'
-import { timeAgo } from './admin-time'
 import { ReportDetail } from './report-detail'
+import { ReportFaultRow, ReportRow } from './report-fault-row'
+import { faultsOf, type ReportFault } from './report-faults'
 import { Unreachable } from './unreachable'
 
 const KINDS = [...clientReportKinds, BUG_REPORT_KIND, ...serverReportKinds]
@@ -80,17 +80,18 @@ const queryOf = ({ since, ...filters }: Filters, now: number) => ({
 })
 
 /**
- * The reports kept, newest first, narrowed by its filters, one opened beside
- * the list. A queue to empty: J and K step through it, Delete erases the one
- * opened and opens the next, Escape closes it.
+ * The reports kept, gathered by fault, the last heard from first, narrowed by
+ * its filters, one opened beside the list. A queue to empty: J and K step
+ * through it, Delete erases the one opened and opens the next, Escape closes
+ * it. A step into a folded fault unfolds it.
  */
 export const ReportsView: React.FC<{
   /** The key the server accepted. */
   adminKey: string
   /** The report a mail's link opened the console on, opened at once. */
   linkedReportId: number | null
-  /** A report erased on the server, for the rail's count. */
-  onDeleted: (id: number) => void
+  /** Reports erased on the server, for the rail's count. */
+  onDeleted: (ids: ReadonlySet<number>) => void
   /** Called once the server stops accepting it. */
   onRefused: () => void
 }> = ({ adminKey, linkedReportId, onDeleted, onRefused }) => {
@@ -100,6 +101,10 @@ export const ReportsView: React.FC<{
   const [isUnreachable, setIsUnreachable] = useState(false)
   const [openedId, setOpenedId] = useState(linkedReportId)
   const [listedAt, setListedAt] = useState(0)
+  /** The faults somebody unfolded or folded back, by id; one never touched is absent. */
+  const [unfolded, setUnfolded] = useState<ReadonlyMap<string, boolean>>(
+    new Map()
+  )
   const olderRequest = useRef<AbortController | null>(null)
   const rowList = useRef<HTMLUListElement>(null)
   const opened = useLeavingValue(openedId)
@@ -165,27 +170,69 @@ export const ReportsView: React.FC<{
     }
   }
 
-  const listedIds = listed?.reports.map((report) => report.id) ?? []
+  const faults = faultsOf(listed?.reports ?? [])
+  const listedIds = faults.flatMap((fault) =>
+    fault.reports.map((report) => report.id)
+  )
+
+  // A fault once unfolded stays one down to its last report, rather than
+  // turning into a plain row under the press that erased the one before.
+  const isGathered = (fault: ReportFault): boolean =>
+    fault.reports.length > 1 || unfolded.has(fault.id)
+
+  const isUnfolded = (fault: ReportFault): boolean =>
+    unfolded.get(fault.id) ??
+    fault.reports.some((report) => report.id === openedId)
+
+  const fold = (fault: ReportFault, isExpanded: boolean) => {
+    setUnfolded((current) => new Map(current).set(fault.id, isExpanded))
+
+    if (!isExpanded && fault.reports.some((report) => report.id === openedId)) {
+      setOpenedId(null)
+    }
+  }
+
+  const open = (id: number | null) => {
+    const fault = faults.find(({ reports }) =>
+      reports.some((report) => report.id === id)
+    )
+
+    if (fault !== undefined && isGathered(fault)) {
+      fold(fault, true)
+    }
+
+    setOpenedId(id)
+  }
 
   const step = (by: 1 | -1) => {
     const at = openedId === null ? -1 : listedIds.indexOf(openedId)
     const next = listedIds[openedId === null ? 0 : at + by]
 
-    if (next !== undefined) setOpenedId(next)
+    if (next !== undefined) open(next)
   }
 
-  const letGo = (deletedId: number) => {
-    const at = listedIds.indexOf(deletedId)
+  const letGo = (deletedIds: ReadonlySet<number>) => {
+    if (openedId !== null && deletedIds.has(openedId)) {
+      const at = listedIds.indexOf(openedId)
+      const isKept = (id: number) => !deletedIds.has(id)
 
-    setOpenedId(listedIds[at + 1] ?? listedIds[at - 1] ?? null)
+      open(
+        listedIds.slice(at).find(isKept) ??
+          listedIds.slice(0, at).findLast(isKept) ??
+          null
+      )
+    }
+
     setListed(
       (current) =>
         current && {
           ...current,
-          reports: current.reports.filter((report) => report.id !== deletedId)
+          reports: current.reports.filter(
+            (report) => !deletedIds.has(report.id)
+          )
         }
     )
-    onDeleted(deletedId)
+    onDeleted(deletedIds)
   }
 
   const onKey = useEffectEvent((event: KeyboardEvent) => {
@@ -218,16 +265,13 @@ export const ReportsView: React.FC<{
 
   const drawn = useLeavingRows({
     exitAnimation: 'row-closes',
-    rows: (listed?.reports ?? []).map((report) => ({
-      ...report,
-      id: String(report.id),
-      reportId: report.id
-    }))
+    rows: faults
   })
   const isEmpty = listed !== null && listed.reports.length === 0
 
   const narrow = (change: Partial<Filters>) => {
     setOpenedId(null)
+    setUnfolded(new Map())
     setFilters({ ...filters, ...change })
   }
 
@@ -302,53 +346,44 @@ export const ReportsView: React.FC<{
               </div>
             </div>
             <ul className='admin-rows' ref={rowList}>
-              {drawn.rows.map((report) => {
-                const ago = timeAgo({
-                  at: report.receivedAt,
-                  now: listedAt
-                })
+              {drawn.rows.map((fault) => {
+                const [only] = fault.reports
 
                 return (
                   <li
                     className='admin-slot'
-                    data-arriving={report.isArriving || undefined}
-                    data-leaving={report.isLeaving || undefined}
-                    key={report.id}
+                    data-arriving={fault.isArriving || undefined}
+                    data-leaving={fault.isLeaving || undefined}
+                    key={fault.id}
                     onAnimationEnd={
-                      report.isLeaving ? drawn.endExitOf(report.id) : undefined
+                      fault.isLeaving ? drawn.endExitOf(fault.id) : undefined
                     }
                   >
-                    <ToggleButton
-                      className='admin-row report-row'
-                      isSelected={report.reportId === openedId}
-                      onChange={(isOpened) => {
-                        setOpenedId(isOpened ? report.reportId : null)
-                      }}
-                    >
-                      <span className='row-title'>
-                        {report.kind}
-                        {report.code !== null && (
-                          <span className='row-tag'>{report.code}</span>
-                        )}
-                      </span>
-                      <span className='row-message'>
-                        {report.errorMessage ??
-                          translate('admin.reports.noMessage')}
-                      </span>
-                      <span className='row-facts'>
-                        {[
-                          translate(ago.key, { when: ago.when }),
-                          report.browserName === null
-                            ? null
-                            : `${report.browserName} ${report.browserVersion ?? ''}`.trim(),
-                          report.role,
-                          report.game,
-                          report.roomCode
-                        ]
-                          .filter((fact) => fact !== null)
-                          .join(' · ')}
-                      </span>
-                    </ToggleButton>
+                    {isGathered(fault) ? (
+                      <ReportFaultRow
+                        adminKey={adminKey}
+                        fault={fault}
+                        isExpanded={isUnfolded(fault)}
+                        now={listedAt}
+                        onErased={letGo}
+                        onExpandedChange={(isExpanded) => {
+                          fold(fault, isExpanded)
+                        }}
+                        onOpen={open}
+                        openedId={openedId}
+                      />
+                    ) : (
+                      only !== undefined && (
+                        <ReportRow
+                          isOpened={only.id === openedId}
+                          now={listedAt}
+                          onOpenedChange={(isOpened) => {
+                            open(isOpened ? only.id : null)
+                          }}
+                          report={only}
+                        />
+                      )
+                    )}
                   </li>
                 )
               })}
@@ -370,7 +405,9 @@ export const ReportsView: React.FC<{
           onClose={() => {
             setOpenedId(null)
           }}
-          onDeleted={letGo}
+          onDeleted={(id) => {
+            letGo(new Set([id]))
+          }}
         />
       )}
     </div>

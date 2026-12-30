@@ -272,8 +272,27 @@ const PORTUGUESE = defineDictionary({
     },
     reports: {
       any: 'Todos',
+      count: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: '{?} relatório',
+            other: '{?} relatórios',
+            zero: '{?} relatórios'
+          }
+        }
+      }),
       empty: 'Nenhum relatório',
       emptyDetail: 'Alarga o período ou retira um filtro.',
+      erase: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: 'Apagar',
+            other: 'Apagar os {?}',
+            zero: 'Apagar os {?}'
+          }
+        }
+      }),
+      eraseFailed: 'Estes relatórios não foram apagados.',
       filters: {
         browser: 'Navegador',
         build: 'Versão',
@@ -284,6 +303,12 @@ const PORTUGUESE = defineDictionary({
       },
       more: 'Relatórios mais antigos',
       noMessage: 'Sem mensagem',
+      silentClip: 'Excerto sem som',
+      tables: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: '{?} mesa', other: '{?} mesas', zero: '{?} mesas' }
+        }
+      }),
       windows: {
         day: '24 horas',
         hour: '1 hora',

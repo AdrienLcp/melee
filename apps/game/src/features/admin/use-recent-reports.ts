@@ -12,7 +12,7 @@ import { DAY_MS } from './use-admin-stats'
 
 /**
  * The reports of the last day, which the rail counts and the search reads;
- * `null` until they land. `forget` drops one erased from the reports view, so
+ * `null` until they land. `forget` drops those erased from the reports view, so
  * the count falls with it.
  */
 export const useRecentReports = ({
@@ -20,7 +20,7 @@ export const useRecentReports = ({
 }: {
   adminKey: string
 }): {
-  forget: (id: number) => void
+  forget: (ids: ReadonlySet<number>) => void
   recent: AdminReportsResponse | null
 } => {
   const [recent, setRecent] = useState<AdminReportsResponse | null>(null)
@@ -43,12 +43,12 @@ export const useRecentReports = ({
     }
   }, [adminKey])
 
-  const forget = (id: number) => {
+  const forget = (ids: ReadonlySet<number>) => {
     setRecent(
       (current) =>
         current && {
           ...current,
-          reports: current.reports.filter((report) => report.id !== id)
+          reports: current.reports.filter((report) => !ids.has(report.id))
         }
     )
   }
