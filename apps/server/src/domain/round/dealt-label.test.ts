@@ -31,6 +31,24 @@ describe('a dealt label', () => {
     ).toBe('Italie')
   })
 
+  it.each([
+    ['biggest', '7303', '7303 · le plus grand'],
+    ['smallest', '7303', '7303 · le plus petit'],
+    ['equation', '9+7=13', '9+7=13']
+  ] as const)(
+    '[log] says which end a matchstick number is pushed to: %s',
+    (goal, glyphs, label) => {
+      expect(
+        dealtLabelOf({
+          kind: 'matchsticks',
+          moves: [],
+          puzzle: { glyphs, goal },
+          solutions: []
+        })
+      ).toBe(label)
+    }
+  )
+
   it('[log] names a round only when a bank dealt it, never a line the host wrote', () => {
     expect(
       isDealtFromBank({ content: mostLikely, dealtIds: ['mostlikely:12'] })

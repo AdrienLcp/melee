@@ -617,6 +617,12 @@ one part.
 
 ### Fixes
 
+- `[Server]` **The quiz's Python questions are no longer easy ones.** _Facile_
+  dealt eight of them, in French and Portuguese, to tables that do not code.
+  They now come up in _Mélangé_ and _Difficile_ alone, and each names Python.
+- `[Server]` **`/admin` says what a matchstick number was asked for.** _7303_
+  reads _7303 · le plus grand_ or _le plus petit_, without which a
+  flagged one could not be reviewed.
 - `[Game]` **The rules of _Cinq indices_ say what a wrong answer costs.** They
   promised another try on the next clue, which is true when typing or buzzing:
   a wrong pick among the four names puts the player out for the round.

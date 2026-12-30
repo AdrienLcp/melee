@@ -5999,17 +5999,25 @@
     "drop": true,
     "why": "the subject lived in the quiz page title, so the row names nobody once it is dealt alone"
   },
+  "vikidia-python-difficile-1": {
+    "prompt": "En Python, soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quelle est la valeur de wikis[1] ?",
+    "why": "the prompt never said the language was Python"
+  },
   "vikidia-python-difficile-2": {
     "prompt": "Soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quelle est la valeur de wikis[-1] ?",
     "why": "the list was defined by the row above it on the quiz page"
   },
   "vikidia-python-difficile-3": {
-    "prompt": "Soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quel est le type de la variable wikis ?",
+    "prompt": "En Python, soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quel est le type de la variable wikis ?",
     "why": "the list was defined by the row above it on the quiz page"
   },
   "vikidia-python-difficile-4": {
-    "prompt": "Soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quel est le type de la variable wikis[0] ?",
+    "prompt": "En Python, soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quel est le type de la variable wikis[0] ?",
     "why": "the list was defined by the row above it on the quiz page"
+  },
+  "vikidia-python-facile-7": {
+    "prompt": "En Python, à quoi sert l'instruction def ?",
+    "why": "the prompt never said the language was Python"
   },
   "vikidia-rainbow-friends-2": {
     "drop": true,

@@ -1,5 +1,35 @@
 [
   {
+    "id": "vikidia-python-difficile-1",
+    "language": "fr",
+    "prompt": "En Python, soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quelle est la valeur de wikis[1] ?",
+    "why": "Python is programmer knowledge."
+  },
+  {
+    "id": "vikidia-python-difficile-3",
+    "language": "fr",
+    "prompt": "En Python, soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quel est le type de la variable wikis ?",
+    "why": "Python is programmer knowledge."
+  },
+  {
+    "id": "vikidia-python-difficile-4",
+    "language": "fr",
+    "prompt": "En Python, soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quel est le type de la variable wikis[0] ?",
+    "why": "Python is programmer knowledge."
+  },
+  {
+    "id": "vikidia-python-facile-1",
+    "language": "fr",
+    "prompt": "Quel est le type de langage de Python ?",
+    "why": "Python is programmer knowledge."
+  },
+  {
+    "id": "vikidia-python-facile-7",
+    "language": "fr",
+    "prompt": "En Python, à quoi sert l'instruction def ?",
+    "why": "Python is programmer knowledge."
+  },
+  {
     "id": "mintaka-021c4433",
     "language": "fr",
     "prompt": "Quelle dynastie a régné le plus longtemps sur la Chine ?",

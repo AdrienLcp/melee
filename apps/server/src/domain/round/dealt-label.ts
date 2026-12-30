@@ -1,3 +1,5 @@
+import type { MatchsticksGoal } from '@melee/protocol/matchsticks'
+
 import { whatTheRoomNames } from '@melee/core/blindtest/typed-answer'
 import { COUNTRY_NAMES_FR } from '@melee/core/countries/country-names-fr'
 import { isBankContentId } from '@melee/core/room/evening-decks'
@@ -17,6 +19,13 @@ export const isDealtFromBank = (
 ): boolean => round.content.kind === 'blindtest' || bankIdsOf(round).length > 0
 
 const BETWEEN_ITEMS = ' · '
+
+/** An equation says its own goal; a number alone does not say which end it is pushed to. */
+const NUMBER_GOALS = {
+  biggest: 'le plus grand',
+  equation: null,
+  smallest: 'le plus petit'
+} as const satisfies Record<MatchsticksGoal, string | null>
 
 /**
  * What a round was dealt, in French words a reader of the logs and of
@@ -60,7 +69,9 @@ export const dealtLabelOf = (content: Round['content']): string | null => {
     case 'fiveclues':
       return content.answer.answer.fr
     case 'matchsticks':
-      return content.puzzle.glyphs
+      return [content.puzzle.glyphs, NUMBER_GOALS[content.puzzle.goal]]
+        .filter((part) => part !== null)
+        .join(BETWEEN_ITEMS)
     default:
       return null
   }

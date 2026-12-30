@@ -128327,9 +128327,9 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quelle est la valeur de wikis[1] ?",
+      "prompt": "En Python, soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quelle est la valeur de wikis[1] ?",
       "theme": "Python",
-      "isWellKnown": true,
+      "isWellKnown": false,
       "homeCountry": null
     },
     {
@@ -128346,9 +128346,9 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quel est le type de la variable wikis ?",
+      "prompt": "En Python, soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quel est le type de la variable wikis ?",
       "theme": "Python",
-      "isWellKnown": true,
+      "isWellKnown": false,
       "homeCountry": null
     },
     {
@@ -128365,9 +128365,9 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "Soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quel est le type de la variable wikis[0] ?",
+      "prompt": "En Python, soit la liste wikis = [\"Vikidia\", \"Wikipédia\", \"Wiktionnaire\", \"Dico des Ados\"]. Quel est le type de la variable wikis[0] ?",
       "theme": "Python",
-      "isWellKnown": true,
+      "isWellKnown": false,
       "homeCountry": null
     },
     {
@@ -128386,7 +128386,7 @@
       "note": null,
       "prompt": "Quel est le type de langage de Python ?",
       "theme": "Python",
-      "isWellKnown": true,
+      "isWellKnown": false,
       "homeCountry": null
     },
     {
@@ -128403,9 +128403,9 @@
       "isAdult": false,
       "language": "fr",
       "note": null,
-      "prompt": "A quoi sert l'instruction def ?",
+      "prompt": "En Python, à quoi sert l'instruction def ?",
       "theme": "Python",
-      "isWellKnown": true,
+      "isWellKnown": false,
       "homeCountry": null
     },
     {
@@ -330677,7 +330677,7 @@
         "Booleano (bool)"
       ],
       "id": "pt-vikidia-python-difficile-3",
-      "isWellKnown": true,
+      "isWellKnown": false,
       "note": null,
       "prompt": "Em Python, de que tipo é a variável wikis = [\"Vikidia\", \"Wikipédia\", \"Wikcionário\"]?",
       "theme": "Python",
@@ -330699,7 +330699,7 @@
         "Lista (list)"
       ],
       "id": "pt-vikidia-python-difficile-4",
-      "isWellKnown": true,
+      "isWellKnown": false,
       "note": null,
       "prompt": "Em Python, com wikis = [\"Vikidia\", \"Wikipédia\", \"Wikcionário\"], de que tipo é wikis[0]?",
       "theme": "Python",
@@ -330720,7 +330720,7 @@
         "Linguagem assembly"
       ],
       "id": "pt-vikidia-python-facile-1",
-      "isWellKnown": true,
+      "isWellKnown": false,
       "note": null,
       "prompt": "Que tipo de linguagem é o Python?",
       "theme": "Python",
