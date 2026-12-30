@@ -212,11 +212,12 @@ type WrittenClue =
 /** A five clues round's content as stored while it dealt one language for the table. */
 type WrittenFiveCluesContent = Omit<
   FiveCluesContent,
-  'answer' | 'choices' | 'ladder'
+  'answer' | 'choices' | 'ladder' | 'picks'
 > & {
   answer: QuestionAnswer
   choices: string[]
   ladder: WrittenClue[]
+  picks?: FiveCluesContent['picks']
 }
 
 const isWrittenFiveClues = (
@@ -253,7 +254,14 @@ export const withLocalizedFiveClues = <
   const { content } = round
 
   if (!isWrittenFiveClues(content)) {
-    return { ...round, content }
+    return {
+      ...round,
+      // A round stored before picks were held has none.
+      content:
+        content.kind === 'fiveclues'
+          ? { ...content, picks: content.picks ?? new Map() }
+          : content
+    }
   }
 
   return {
@@ -266,7 +274,8 @@ export const withLocalizedFiveClues = <
         decoys: content.answer.decoys.map(sameInEveryLocale)
       },
       choices: content.choices.map(sameInEveryLocale),
-      ladder: content.ladder.map(localizedClue)
+      ladder: content.ladder.map(localizedClue),
+      picks: content.picks ?? new Map()
     }
   }
 }

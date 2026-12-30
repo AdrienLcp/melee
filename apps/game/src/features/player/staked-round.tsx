@@ -81,7 +81,7 @@ export const StakedRound: React.FC<StakedRoundProps> = ({
         verdict={verdict}
       />
     ) : held !== null && candidates.length > 0 ? (
-      <ChoiceAnswer onAnswer={onAnswer} round={round} youId={youId} />
+      <ChoiceAnswer onAnswer={onAnswer} round={round} />
     ) : null
 
   return (

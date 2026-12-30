@@ -1259,7 +1259,8 @@ export const roundViewSchema = z.object({
   /**
    * The candidate the reader picked, as its place among the `choices` they
    * hold, and `null` before a pick, on a screen with no seat and in a round
-   * answered another way. It may be changed until the round closes, so the
+   * answered another way. It may be changed until the round closes, or
+   * the clue in a five-clues one, so the
    * screen reads here which one the server holds.
    */
   yourPick: z.number().int().min(0).nullable()

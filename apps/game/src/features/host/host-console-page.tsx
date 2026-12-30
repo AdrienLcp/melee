@@ -823,7 +823,6 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
               })
             }
             round={choosing.round}
-            youId={choosing.youId}
           />
         )}
         <div

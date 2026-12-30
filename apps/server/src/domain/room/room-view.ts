@@ -43,7 +43,10 @@ import {
   blackSquareGrid
 } from '@/domain/round/black-square-round'
 import { deckSummariesOf } from '@/domain/round/deck-dealer'
-import { fiveCluesContentView } from '@/domain/round/five-clues-round'
+import {
+  fiveCluesContentView,
+  heldFiveCluesAnswers
+} from '@/domain/round/five-clues-round'
 import { isHeldPick, pickedIndexIn } from '@/domain/round/held-pick'
 import { lightsContentView } from '@/domain/round/lights-round'
 import { longestWordContentView } from '@/domain/round/longest-word-round'
@@ -533,6 +536,12 @@ const yourPickIn = ({
   round: Round
   youId: PlayerId | null
 }): number | null => {
+  if (round.content.kind === 'fiveclues') {
+    return youId === null
+      ? null
+      : (round.content.picks.get(youId)?.choiceIndex ?? null)
+  }
+
   const held = round.attempts.find((entry) => entry.playerId === youId)
 
   if (held === undefined || !isHeldPick({ attempts: held, round })) {
@@ -608,10 +617,13 @@ const toRoundView = ({
         },
   advancesAt: round.advancesAt,
   answerMode: round.mode.kind,
-  answers: round.attempts.map(({ firstGuessedAt, playerId }) => ({
-    atServerTime: firstGuessedAt,
-    playerId
-  })),
+  answers: [
+    ...round.attempts.map(({ firstGuessedAt, playerId }) => ({
+      atServerTime: firstGuessedAt,
+      playerId
+    })),
+    ...heldFiveCluesAnswers(round)
+  ],
   awards: round.awards,
   content: toContentView({ now, room, round, seesEveryCandidate, youId }),
   countdownMs: roundCountdownMs(room),

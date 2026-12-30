@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
-import type { FiveCluesClue } from '@melee/protocol/five-clues'
+import {
+  type FiveCluesClue,
+  MIN_CLUE_DURATION_MS
+} from '@melee/protocol/five-clues'
 import { DEFAULT_FIVE_CLUES_SETTINGS } from '@melee/protocol/game'
 import type { HostToken } from '@melee/protocol/identifiers'
 import { pickedChoiceIndexOf } from '@melee/protocol/picked-choice'
@@ -257,6 +260,9 @@ const pick = ({
     type: 'player.answer'
   })
 
+const takeBack = ({ roundId, seat }: { roundId: string; seat: Seat }) =>
+  seat.send({ answer: { kind: 'takenBack' }, roundId, type: 'player.answer' })
+
 const openClueOf = (seat: Seat) =>
   cluesRound(playerView(seat))?.openClueIndex ?? null
 
@@ -417,22 +423,90 @@ describe('a five-clues round through the seam', () => {
     })
   })
 
-  it('[fiveclues] puts a wrong pick out for the round', async () => {
-    const { roundId, zoe } = await roundInPlay({ mode: 'choice' })
-    const choices = cluesRound(playerView(zoe))?.choices ?? []
-    const right = choices.findIndex(({ fr }) => fr === PERU_NAME)
-    const wrong = choices.findIndex(({ fr }) => fr !== PERU_NAME)
+  const yourPickOf = (seat: Seat) => playerView(seat)?.round?.yourPick ?? null
+
+  const namesIn = (seat: Seat) => {
+    const choices = cluesRound(playerView(seat))?.choices ?? []
+
+    return {
+      right: choices.findIndex(({ fr }) => fr === PERU_NAME),
+      wrong: choices.findIndex(({ fr }) => fr !== PERU_NAME)
+    }
+  }
+
+  it('[fiveclues] holds a pick until its clue closes, a wrong one then out and one taken back still racing', async () => {
+    const { host, max, roundId, zoe } = await roundInPlay({
+      clueDurationMs: MIN_CLUE_DURATION_MS,
+      mode: 'choice'
+    })
+    const { right, wrong } = namesIn(zoe)
 
     pick({ choiceIndex: wrong, roundId, seat: zoe })
-    await waitFor(
-      () => cluesRound(playerView(zoe))?.yourStanding?.status === 'out',
-      'the wrong pick to land'
-    )
-    pick({ choiceIndex: right, roundId, seat: zoe })
-    await waitFor(() => errorsIn(zoe).length === 1, 'the second pick refused')
+    await waitFor(() => yourPickOf(zoe) === wrong, 'the pick to be held')
 
-    expect(errorsIn(zoe).map(({ code }) => code)).toEqual(['player_locked_out'])
+    // Judged now, it would say whether to press another.
+    expect(cluesRound(playerView(zoe))?.yourStanding?.status).toBe('racing')
+    expect(playerView(zoe)?.yourVerdict).toBeNull()
+    // The room sees that she answered, never what.
+    expect(
+      playerView(max)?.round?.answers.map(({ playerId }) => playerId)
+    ).toEqual([idOf(zoe)])
+    expect(yourPickOf(max)).toBeNull()
+
+    takeBack({ roundId, seat: zoe })
+    await waitFor(() => yourPickOf(zoe) === null, 'the pick to be let go')
+    expect(playerView(max)?.round?.answers).toEqual([])
+
+    pick({ choiceIndex: wrong, roundId, seat: max })
+    await waitFor(() => yourPickOf(max) === wrong, 'the other pick to be held')
+    await waitFor(
+      () => openClueOf(zoe) === 1,
+      'the clue to run out',
+      MIN_CLUE_DURATION_MS + 2_000
+    )
+
+    expect(cluesRound(playerView(zoe))?.yourStanding?.status).toBe('racing')
+    expect(cluesRound(playerView(max))?.yourStanding?.status).toBe('out')
+
+    pick({ choiceIndex: right, roundId, seat: max })
+    takeBack({ roundId, seat: max })
+    await waitFor(() => errorsIn(max).length === 2, 'both to be refused')
+
+    expect(errorsIn(max).map(({ code }) => code)).toEqual([
+      'player_locked_out',
+      'player_locked_out'
+    ])
+    expect(yourPickOf(max)).toBe(wrong)
+
+    pick({ choiceIndex: right, roundId, seat: zoe })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    expect(cluesRound(playerView(zoe))?.yourStanding).toEqual({
+      clueIndex: 1,
+      status: 'found'
+    })
+    expect(errorsIn(zoe)).toEqual([])
+  }, 15_000)
+
+  it('[fiveclues] judges the last name picked on a clue, and closes once every seat holds one', async () => {
+    const { host, max, roundId, zoe } = await roundInPlay({ mode: 'choice' })
+    const { right, wrong } = namesIn(zoe)
+
+    pick({ choiceIndex: wrong, roundId, seat: zoe })
+    pick({ choiceIndex: right, roundId, seat: zoe })
+    await waitFor(() => yourPickOf(zoe) === right, 'the change to land')
     expect(playerView(zoe)?.phase).toBe('playing')
+
+    pick({ choiceIndex: wrong, roundId, seat: max })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    expect(cluesRound(playerView(zoe))?.standings).toEqual(
+      expect.arrayContaining([
+        { clueIndex: 0, playerId: idOf(zoe), status: 'found' },
+        { playerId: idOf(max), status: 'out' }
+      ])
+    )
+    expect(errorsIn(zoe)).toEqual([])
   })
 
   it('[fiveclues] deals four names a screen reads in its own language, the same country in each', async () => {

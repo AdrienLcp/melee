@@ -54,7 +54,9 @@ _Five clues_ in English, _Cinco pistas_ in Portuguese.
   guess locks the seat until the next clue opens, which keeps people from
   spraying every country they know. Choice allows **one pick for the round**:
   a wrong pick is out, because four candidates with retries is the answer
-  with extra steps.
+  with extra steps. Since 2026-12-30 a pick is held until its clue closes,
+  and may change or be taken back until then: nothing says right or wrong
+  before, so it is no retry, and a slip no longer costs the round.
 - **The decoys are a staircase: each of the first three clues strikes one
   as it opens.** Reversed on 23/11/2026, Adrien's word after a weekend of
   play: the decoys used to share the region clue on purpose — the three

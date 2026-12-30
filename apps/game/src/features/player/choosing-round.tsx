@@ -1,6 +1,5 @@
 import type React from 'react'
 
-import type { PlayerId } from '@melee/protocol/identifiers'
 import type { RoundView } from '@melee/protocol/room'
 
 import {
@@ -25,8 +24,6 @@ type ChoosingRoundProps = {
   /** Sends the pick, and says whether the socket took it. */
   onAnswer: (answer: PlayerAnswer) => boolean
   round: RoundView
-  /** The seat answering: a player's, or the console's once its host sat down. */
-  youId: PlayerId | null
 }
 
 /**
@@ -36,8 +33,7 @@ type ChoosingRoundProps = {
  */
 export const ChoosingRound: React.FC<ChoosingRoundProps> = ({
   onAnswer,
-  round,
-  youId
+  round
 }) => {
   const { locale } = useI18n()
   const choiceLength = longestChoiceLength(candidatesIn({ locale, round }))
@@ -49,12 +45,7 @@ export const ChoosingRound: React.FC<ChoosingRoundProps> = ({
       style={{ '--choice-length': choiceLength }}
     >
       <RoundQuestion round={round} />
-      <ChoiceAnswer
-        key={round.id}
-        onAnswer={onAnswer}
-        round={round}
-        youId={youId}
-      />
+      <ChoiceAnswer key={round.id} onAnswer={onAnswer} round={round} />
     </section>
   )
 }

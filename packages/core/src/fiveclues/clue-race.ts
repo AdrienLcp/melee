@@ -26,7 +26,8 @@ export const LAST_CLUE_INDEX = FIVE_CLUES_CLUE_COUNT - 1
 
 /**
  * One guess per clue, so nobody sprays every country they know. A `choice`
- * seat never reaches a second clue racing: its one pick found it or put it out.
+ * seat that picked never reaches a second clue racing: its pick, judged as the
+ * clue closed, found it or put it out.
  */
 export const mayGuess = ({
   openClueIndex,

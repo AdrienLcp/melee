@@ -216,7 +216,8 @@ describe('a five clues round stored while it dealt one language for the table', 
         { kind: 'text', text: everywhere('Titicaca') },
         { cities: ['Cuzco', 'Arequipa'].map(everywhere), kind: 'cities' },
         { capital: everywhere('Lima'), flag: 'abcdef012345.svg', kind: 'flag' }
-      ]
+      ],
+      picks: new Map()
     })
   })
 

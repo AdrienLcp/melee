@@ -1526,6 +1526,9 @@ export const FR_DICTIONARY = defineDictionary({
     tagline: 'Trouve-le avant les autres.',
     you: {
       found: 'Trouvé à l’indice {index:number}',
+      kept: 'Réponse gardée jusqu’au prochain indice. Appuie encore dessus pour l’annuler.',
+      keptLast:
+        'Réponse gardée jusqu’à la fin du temps. Appuie encore dessus pour l’annuler.',
       held: 'Une réponse par indice. Prochain essai à l’indice {index:number}',
       heldLast: 'Une réponse par indice, et c’était le dernier',
       lockedLast: 'Raté, et il ne reste plus d’indice',

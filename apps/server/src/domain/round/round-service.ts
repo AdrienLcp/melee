@@ -116,8 +116,9 @@ import {
   judgeFiveCluesBuzz,
   leanFiveCluesLine,
   payFiveClues,
+  takeBackFiveCluesPick,
   registerFiveCluesGuess,
-  takeUnsentFiveCluesLines
+  closeOpenClue
 } from '@/domain/round/five-clues-round'
 import { isHeldPick } from '@/domain/round/held-pick'
 import { gradePicks } from '@/domain/round/higher-lower-round'
@@ -1199,7 +1200,7 @@ export const registerAnswer = ({
   roundId,
   shapeOf
 }: {
-  attempt: Attempt
+  attempt: Attempt | PickTakenBack
   /** Whether a word game's line is a word, read from the dictionary the server holds. */
   isWord: IsWord
   now: number
@@ -1216,13 +1217,18 @@ export const registerAnswer = ({
   }
 
   const round = open.data
+
+  if (asSent.kind === 'takenBack') {
+    return takeBackFiveCluesPick({ now, playerId, room, round })
+  }
+
   const sent = stakedAttempt({ attempt: asSent, playerId, round })
 
   if (sent === null) {
     return Result.failure('invalid_message')
   }
 
-  // One guess a clue, graded as it lands and paid at the close by the clue it
+  // One guess a clue, a pick held until the clue closes, paid by the clue it
   // found on, so none of the shared retries and banking below applies.
   if (round.content.kind === 'fiveclues') {
     return sent.kind === 'choice' || sent.kind === 'typed'
@@ -1942,6 +1948,9 @@ export const settleReflexRound = (room: Room, now: number): void => {
 const byFirstScored = (one: PlayerAttempts, other: PlayerAttempts): number =>
   (one.scoredAfterMs ?? Number.POSITIVE_INFINITY) -
   (other.scoredAfterMs ?? Number.POSITIVE_INFINITY)
+
+/** A five-clues seat letting go of its pick: no answer, so nothing grades it. */
+type PickTakenBack = { kind: 'takenBack' }
 
 type Attempt =
   | { kind: 'choice'; choiceIndex: number }
@@ -2877,7 +2886,7 @@ export const closeRound = (room: Room, now: number): void => {
   }
 
   if (round.content.kind === 'fiveclues') {
-    takeUnsentFiveCluesLines(room, now)
+    closeOpenClue(room, now)
     payFiveClues(room)
     revealRound(room, now)
 

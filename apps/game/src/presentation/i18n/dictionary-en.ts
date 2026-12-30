@@ -1561,6 +1561,8 @@ export const EN_DICTIONARY = defineDictionary({
     tagline: 'Name it before anyone else.',
     you: {
       found: 'Found on clue {index:number}',
+      kept: 'Answer kept until the next clue. Press it again to cancel it.',
+      keptLast: 'Answer kept until time runs out. Press it again to cancel it.',
       held: 'One guess a clue. Next try on clue {index:number}',
       heldLast: 'One guess a clue, and that was the last',
       lockedLast: 'Wrong, and no clue is left',

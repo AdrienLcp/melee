@@ -32,7 +32,7 @@ import {
 import { isExpectedInRound } from '@melee/core/round/round-roster'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 
-import type { Room, Round } from '@/domain/room/room'
+import type { Participant, Room, Round } from '@/domain/room/room'
 import { touch } from '@/domain/room/room-service'
 import {
   type AnswerRejection,
@@ -73,6 +73,7 @@ export const fiveCluesContent = ({
     kind: 'fiveclues',
     ladder,
     openClueIndex: 0,
+    picks: new Map(),
     seats: new Map(),
     subject
   }
@@ -81,7 +82,25 @@ export const fiveCluesContent = ({
 const fiveCluesOf = (room: Room): FiveCluesContent | null =>
   room.round?.content.kind === 'fiveclues' ? room.round.content : null
 
-/** The seats the round still waits on, a dropped one only through its grace, each where it stands. */
+/** The seats the round still waits on, a dropped one only through its grace. */
+const expectedIn = ({
+  now,
+  room,
+  round
+}: {
+  now: number
+  room: Room
+  round: Round
+}): Participant[] =>
+  [...room.players.values()].filter((participant) =>
+    isExpectedInRound({
+      now,
+      openedWithPlayerIds: round.openedWithPlayerIds,
+      participant
+    })
+  )
+
+/** Where each seat the round still waits on stands. */
 const seatsInRace = ({
   content,
   now,
@@ -93,15 +112,77 @@ const seatsInRace = ({
   room: Room
   round: Round
 }): CluesSeat[] =>
-  [...room.players.values()]
-    .filter((participant) =>
-      isExpectedInRound({
-        now,
-        openedWithPlayerIds: round.openedWithPlayerIds,
-        participant
+  expectedIn({ now, room, round }).map(
+    ({ id }) => content.seats.get(id) ?? RACING_SEAT
+  )
+
+/**
+ * Every pick held on the open clue, judged on it: found or out, timed on the
+ * press that last changed it. Run as the clue closes, before the next opens,
+ * so a seat judged on an earlier one is left as it stands.
+ */
+const judgeHeldPicks = ({
+  content,
+  room,
+  round
+}: {
+  content: FiveCluesContent
+  room: Room
+  round: Round
+}): void => {
+  for (const [playerId, { choiceIndex, elapsedMs, heardAt }] of content.picks) {
+    const seat = content.seats.get(playerId) ?? RACING_SEAT
+    const graded = gradeGuess({
+      content,
+      guess: { choiceIndex, kind: 'choice' }
+    })
+
+    if (
+      graded === null ||
+      !room.players.has(playerId) ||
+      seat.status !== 'racing'
+    ) {
+      continue
+    }
+
+    content.seats.set(
+      playerId,
+      seatAfterGuess({
+        elapsedInClueMs: elapsedMs - content.clueOpenedAtElapsedMs,
+        isCorrect: graded.isCorrect,
+        mode: 'choice',
+        openClueIndex: content.openClueIndex
       })
     )
-    .map((participant) => content.seats.get(participant.id) ?? RACING_SEAT)
+    keepAttempt({
+      elapsedMs,
+      graded,
+      isUnsent: false,
+      now: heardAt,
+      playerId,
+      round
+    })
+  }
+}
+
+/** Whether every seat still racing holds a pick: nobody is left thinking, so the clue closes on them. */
+const isEveryPickHeld = ({
+  content,
+  now,
+  room,
+  round
+}: {
+  content: FiveCluesContent
+  now: number
+  room: Room
+  round: Round
+}): boolean => {
+  const racing = expectedIn({ now, room, round }).filter(
+    ({ id }) => (content.seats.get(id) ?? RACING_SEAT).status === 'racing'
+  )
+
+  return racing.length > 0 && racing.every(({ id }) => content.picks.has(id))
+}
 
 /** A buzzing seat held on the clue it missed is let back on the floor as the next one opens. */
 const openNextClue = ({
@@ -120,8 +201,8 @@ const openNextClue = ({
 
 /**
  * The next clue opening before its time once every seat still racing has
- * guessed on the open one. Run after a guess, and after a dropped seat stops
- * being waited for.
+ * guessed on the open one, the picks held on it judged first. Run after a
+ * guess, and after a dropped seat stops being waited for.
  */
 export const climbWhenEveryoneGuessed = (room: Room, now: number): void => {
   const round = room.round
@@ -129,6 +210,11 @@ export const climbWhenEveryoneGuessed = (room: Room, now: number): void => {
 
   if (round === null || content === null || room.phase !== 'playing') {
     return
+  }
+
+  if (isEveryPickHeld({ content, now, room, round })) {
+    judgeHeldPicks({ content, room, round })
+    touch(room, now)
   }
 
   if (
@@ -162,7 +248,7 @@ export const climbOnTime = (room: Room, now: number): boolean => {
     return false
   }
 
-  takeUnsentFiveCluesLines(room, now)
+  closeOpenClue(room, now)
   openNextClue({
     content,
     openedAtElapsedMs: content.clueOpenedAtElapsedMs + content.clueDurationMs,
@@ -222,8 +308,9 @@ const gradeGuess = ({
 }
 
 /**
- * One guess on the open clue, graded as it lands. A seat that found is done,
- * a wrong pick is out, and a wrong typed line holds its seat until the next
+ * One guess on the open clue. A pick is held until the clue closes, so it may
+ * be changed or taken back; a typed line is graded as it lands: a seat that
+ * found is done, and a wrong one holds its seat until the next
  * clue opens — which may be at once, if it was the last seat thinking.
  */
 export const registerFiveCluesGuess = ({
@@ -267,6 +354,22 @@ export const registerFiveCluesGuess = ({
 
   const elapsedMs = elapsedRoundMs(round, now)
 
+  if (guess.kind === 'choice') {
+    // The same name again keeps the time it was first taken at.
+    if (content.picks.get(playerId)?.choiceIndex !== guess.choiceIndex) {
+      content.picks.set(playerId, {
+        choiceIndex: guess.choiceIndex,
+        elapsedMs,
+        heardAt: now
+      })
+    }
+
+    climbWhenEveryoneGuessed(room, now)
+    touch(room, now)
+
+    return Result.success()
+  }
+
   content.seats.set(
     playerId,
     seatAfterGuess({
@@ -282,6 +385,56 @@ export const registerFiveCluesGuess = ({
   touch(room, now)
 
   return Result.success()
+}
+
+/** A seat letting go of the pick it holds on the open clue, to answer it again or wait for the next. */
+export const takeBackFiveCluesPick = ({
+  now,
+  playerId,
+  room,
+  round
+}: {
+  now: number
+  playerId: PlayerId
+  room: Room
+  round: Round
+}): Result<void, AnswerRejection> => {
+  const content = round.content
+
+  if (content.kind !== 'fiveclues' || round.mode.kind !== 'choice') {
+    return Result.failure('invalid_message')
+  }
+
+  const seat = content.seats.get(playerId) ?? RACING_SEAT
+
+  if (seat.status !== 'racing') {
+    return Result.failure(
+      seat.status === 'out' ? 'player_locked_out' : 'already_buzzed'
+    )
+  }
+
+  content.picks.delete(playerId)
+  touch(room, now)
+
+  return Result.success()
+}
+
+/**
+ * The picks held on the open clue, as the answers a room sees: who holds one,
+ * never which.
+ */
+export const heldFiveCluesAnswers = (
+  round: Round
+): { atServerTime: number; playerId: PlayerId }[] => {
+  const { content } = round
+
+  return content.kind !== 'fiveclues'
+    ? []
+    : [...content.picks].flatMap(([playerId, { heardAt }]) =>
+        round.attempts.some((entry) => entry.playerId === playerId)
+          ? []
+          : [{ atServerTime: heardAt, playerId }]
+      )
 }
 
 /**
@@ -340,18 +493,20 @@ export const leanFiveCluesLine = ({
 }
 
 /**
- * Every line left in a field as the open clue's window runs out, guessed for
- * its seat on that clue at the window's end — so it races nothing, the clock
+ * What the open clue still holds as it closes: every pick judged on it, and
+ * every line left in a field guessed for its seat on that clue at the window's end — so it races nothing, the clock
  * having run out — and flagged unsent. Run before the next clue opens and as
  * the round closes; the lines go with the clue that took them.
  */
-export const takeUnsentFiveCluesLines = (room: Room, now: number): void => {
+export const closeOpenClue = (room: Room, now: number): void => {
   const round = room.round
   const content = fiveCluesOf(room)
 
   if (round === null || content === null) {
     return
   }
+
+  judgeHeldPicks({ content, room, round })
 
   const elapsedMs = Math.min(
     elapsedRoundMs(round, now),

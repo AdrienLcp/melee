@@ -24,7 +24,8 @@ import {
   verdictKindFor
 } from '@melee/core/scoring/verdict'
 
-import { bankedHalves } from '@/helpers/round-content'
+import { bankedHalves, fiveCluesContent } from '@/helpers/round-content'
+import { nowMs } from '@/infrastructure/clock'
 import { AnswerTile } from '@/presentation/components/answer-tile'
 import { Button } from '@/presentation/components/button'
 import { TextField } from '@/presentation/components/text-field'
@@ -47,6 +48,7 @@ type AnswerFormProps = {
 }
 
 export type PlayerAnswer =
+  | { kind: 'takenBack' }
   | { choiceIndex: number; kind: 'choice' }
   | { guess: string; kind: 'typed' }
   | { kind: 'point'; point: GeoPoint }
@@ -141,10 +143,8 @@ export const candidatesIn = ({
   }
 }
 
-type ChoiceAnswerProps = AnswerFormProps & {
-  /** `null` on a console that is only running the room, which shows no form. */
-  youId: PlayerId | null
-}
+/** Two presses this close are one thumb bouncing, and never take a pick back. */
+const DOUBLE_PRESS_MS = 600
 
 /**
  * How long the longest candidate is, which is what the four tiles are sized
@@ -162,25 +162,23 @@ export const longestChoiceLength = (candidates: readonly Candidate[]): number =>
 /**
  * One pick and the round waits for the others — it takes no floor the way a
  * buzz does, and the music keeps running under everyone. Another tile takes
- * its place until the round closes; a five-clues pick alone is judged as
- * it lands, and spends the tiles.
+ * its place until the round closes. A five-clues pick is held until its clue
+ * closes instead, and a second press on it takes it back: waiting for the next
+ * clue is a move there, since a wrong name is out.
  *
  * Mounted under `key={round.id}`, so the pick is about this round and nothing
  * else.
  */
-export const ChoiceAnswer: React.FC<ChoiceAnswerProps> = ({
+export const ChoiceAnswer: React.FC<AnswerFormProps> = ({
   onAnswer,
-  round,
-  youId
+  round
 }) => {
   const { locale } = useI18n()
-  const isCounted =
-    round?.answers.some((answer) => answer.playerId === youId) ?? false
-  const isFinal = round?.content.kind === 'fiveclues'
-  // A changed pick is counted before the server has read it, so only a final
-  // one stands on that; the rest fall back to the pick the server holds.
-  const [sentIndex, setSentIndex] = useSentAnswer<number>({
-    isCounted: isFinal && isCounted,
+  const pressedAt = useRef(0)
+  // A changed pick is counted before the server has read it, so none stands on
+  // that: refused or lost, it falls back to the pick the server holds.
+  const [sent, setSent] = useSentAnswer<{ index: number | null }>({
+    isCounted: false,
     round
   })
 
@@ -188,8 +186,10 @@ export const ChoiceAnswer: React.FC<ChoiceAnswerProps> = ({
     return null
   }
 
-  const chosenIndex = sentIndex ?? round.yourPick
-  const isSpent = isFinal && (chosenIndex !== null || isCounted)
+  const chosenIndex = sent === null ? round.yourPick : sent.index
+  const fiveClues = fiveCluesContent(round)
+  const isSpent =
+    fiveClues !== null && fiveClues.yourStanding?.status !== 'racing'
   const candidates = candidatesIn({ locale, round })
 
   return (
@@ -206,11 +206,20 @@ export const ChoiceAnswer: React.FC<ChoiceAnswerProps> = ({
                 !isSpent && chosenIndex !== null && chosenIndex !== index
               }
               onPress={() => {
-                if (
-                  index !== chosenIndex &&
-                  onAnswer({ choiceIndex: index, kind: 'choice' })
+                const isBounce = nowMs() - pressedAt.current < DOUBLE_PRESS_MS
+
+                pressedAt.current = nowMs()
+
+                if (index !== chosenIndex) {
+                  if (onAnswer({ choiceIndex: index, kind: 'choice' })) {
+                    setSent({ index })
+                  }
+                } else if (
+                  fiveClues !== null &&
+                  !isBounce &&
+                  onAnswer({ kind: 'takenBack' })
                 ) {
-                  setSentIndex(index)
+                  setSent({ index: null })
                 }
               }}
               subtitle={candidate.subtitle}

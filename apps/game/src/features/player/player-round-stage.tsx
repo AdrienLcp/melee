@@ -913,13 +913,7 @@ export const PlayerRoundStage: React.FC<PlayerRoundProps> = ({
     }
 
     if (round.answerMode === 'choice') {
-      return (
-        <ChoosingRound
-          onAnswer={answerWithRound}
-          round={round}
-          youId={view.youId}
-        />
-      )
+      return <ChoosingRound onAnswer={answerWithRound} round={round} />
     }
 
     if (round.answerMode === 'staked') {

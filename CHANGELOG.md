@@ -13,6 +13,11 @@ one part.
   the first: a thumb that slipped no longer costs the round. The clock pays
   the last change, no screen says right or wrong before the reveal, and the
   round still ends as soon as everyone has answered.
+- `[Game]` `[Server]` **In _Cinq indices_, a pick can change or be cancelled
+  until the next clue.** A wrong name puts a player out, so a slip cost the
+  whole round. Pressing another name replaces the first, pressing the same one
+  again lets it go, and the screen says so. Found or out is told as the clue
+  closes, which comes early once everyone still in has answered.
 - `[Game]` **_Tranquille_, a ready-made evening for whoever a screen comes hard
   to.** A blind test, a quiz, _Plus ou moins_, _Cinq indices_ and _Qui de
   nous ?_, all answered by choosing: nothing to write, long times, ten seconds

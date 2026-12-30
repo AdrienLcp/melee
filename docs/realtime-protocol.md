@@ -295,8 +295,9 @@ retry:
 
 `round.yourPick` is the candidate the server holds, as its place among the
 `choices` the reader was handed; the screen falls back on it when a change was
-refused or lost with its socket. No other screen sees that a pick moved. A
-_Cinq indices_ pick stays final, because it is judged as it lands.
+refused or lost with its socket. No other screen sees that a pick moved.
+In _Cinq indices_ a pick may change until its **clue** closes, and be taken
+back: see that game's own section.
 
 ### A lean is not an answer
 
@@ -1597,8 +1598,15 @@ come with the reveal. `standings` says who found on which clue and who is
 out, never what anyone guessed; `yourStanding` adds the reader's
 `guessedOnClue`, which holds a typed or buzzing seat until the next clue.
 Answers are `player.answer` of kind `typed` or `choice`: one typed guess a
-clue, a second `already_buzzed`; one pick a round, a pick after a wrong one
-`player_locked_out`. In `buzzer` they are the shell's floor: `player.buzz`
+clue, a second `already_buzzed`. A pick is **held** on its clue
+(`content.picks`, read back as `round.yourPick`): another replaces it, and
+`{ kind: 'takenBack' }` lets it go, because a wrong name puts the seat out and
+waiting for the next clue is a move. It is judged as the clue closes
+(`judgeHeldPicks`) — its window over, or every seat still racing holding one —
+and paid on the press that last changed it. Until then nothing says right or
+wrong, and `answers` tells the room who holds one, never which. Once judged, a
+pick or an undo is `player_locked_out`, or `already_buzzed` for a seat that
+found. In `buzzer` they are the shell's floor: `player.buzz`
 takes it and stops the round's clock — `nextClueAt` `null`, no clue opening
 under it, the window's remainder given back after — and `host.judge` grants a
 `single` verdict. A miss or a floor run out holds the seat on

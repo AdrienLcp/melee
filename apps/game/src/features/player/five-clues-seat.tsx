@@ -104,9 +104,12 @@ export const FiveCluesSeatLadder: React.FC<FiveCluesSeatLadderProps> = ({
 /** What the seat's own standing says between the climb and its answer, or `null` while it is free to answer. */
 const standingLine = ({
   content,
+  holdsPick,
   translate
 }: {
   content: FiveCluesContent
+  /** Whether the server holds a name the seat may still change or take back. */
+  holdsPick: boolean
   translate: Translate
 }): string | null => {
   const standing = content.yourStanding
@@ -123,6 +126,12 @@ const standingLine = ({
     case 'out':
       return translate('fiveclues.you.out')
     case 'racing':
+      if (holdsPick) {
+        return content.openClueIndex === LAST_CLUE_INDEX
+          ? translate('fiveclues.you.keptLast')
+          : translate('fiveclues.you.kept')
+      }
+
       if (standing.guessedOnClue !== content.openClueIndex) {
         return null
       }
@@ -150,8 +159,8 @@ type FiveCluesSeatProps = {
 
 /**
  * A seat's climb in a `choice` or `typed` round: the ladder down to the
- * field, then the seat's own standing said plainly — held until the next
- * clue after a wrong guess, found on which clue, out after a wrong pick —
+ * field, then the seat's own standing said plainly — its pick kept until the
+ * clue closes, held until the next clue after a wrong guess, found on which clue, out after a wrong pick —
  * then the four names or the one field.
  */
 export const FiveCluesSeat: React.FC<FiveCluesSeatProps> = ({
@@ -166,7 +175,14 @@ export const FiveCluesSeat: React.FC<FiveCluesSeatProps> = ({
   const { locale, translate } = useI18n()
   const content = fiveCluesContent(round)
   const nameLength = longestChoiceLength(candidatesIn({ locale, round }))
-  const line = content === null ? null : standingLine({ content, translate })
+  const line =
+    content === null
+      ? null
+      : standingLine({
+          content,
+          holdsPick: round.yourPick !== null,
+          translate
+        })
   const shownLine = useLastShown(line)
 
   if (content === null) {
@@ -213,12 +229,7 @@ export const FiveCluesSeat: React.FC<FiveCluesSeatProps> = ({
           </p>
         </div>
         {round.answerMode === 'choice' ? (
-          <ChoiceAnswer
-            key={round.id}
-            onAnswer={onAnswer}
-            round={round}
-            youId={youId}
-          />
+          <ChoiceAnswer key={round.id} onAnswer={onAnswer} round={round} />
         ) : (
           <div className='fold' data-open={!isDone || undefined} inert={isDone}>
             <FiveCluesGuess

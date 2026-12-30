@@ -306,7 +306,14 @@ export const answerMessageSchema = z.object({
     lettersAnswerSchema,
     calculationAnswerSchema,
     matchAnswerSchema,
-    sizeAnswerSchema
+    sizeAnswerSchema,
+    z.object({
+      /**
+       * A five-clues seat letting go of the name it picked, while the clue it
+       * picked it on is still open. Refused in every other game.
+       */
+      kind: z.literal('takenBack')
+    })
   ]),
   roundId: roundIdSchema,
   type: z.literal('player.answer')

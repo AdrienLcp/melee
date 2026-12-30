@@ -448,12 +448,7 @@ export const PlayingStage: React.FC<PlayingStageProps> = ({
         (onAnswer === null ? (
           <PrintedChoices round={round} />
         ) : (
-          <ChoiceAnswer
-            key={round.id}
-            onAnswer={onAnswer}
-            round={round}
-            youId={answersAs}
-          />
+          <ChoiceAnswer key={round.id} onAnswer={onAnswer} round={round} />
         ))}
       {isTyping && (
         <TypedAnswer

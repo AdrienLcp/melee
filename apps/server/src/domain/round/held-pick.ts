@@ -7,7 +7,8 @@ import type { PlayerAttempts, Round } from '@/domain/room/room'
 /**
  * Whether a seat's answer this round is a pick among candidates, which it may
  * change until the round closes. A cash line of a `staked` round is typed, and
- * a five-clues pick is judged as it lands, so neither is one.
+ * a five-clues pick is held on its content until its clue closes, so neither is
+ * one.
  */
 export const isHeldPick = ({
   attempts,

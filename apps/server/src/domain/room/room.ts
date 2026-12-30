@@ -415,6 +415,15 @@ export type Lean = {
   graded: { said: string; verdict: Verdict }
 }
 
+/** A seat's pick in a five-clues round, stamped as it last changed. */
+export type FiveCluesPick = {
+  choiceIndex: number
+  /** On the round's own clock, which its pay is read off. */
+  elapsedMs: number
+  /** When the server heard it, the attempt's stamp on the reveal. */
+  heardAt: number
+}
+
 export type PlayerAttempts = {
   /** Their first guess of any kind — the name appearing on the room's screen. */
   firstGuessedAt: number
@@ -778,6 +787,12 @@ export type Round = {
         /** All five clues; a screen is sent only the ones already open. */
         ladder: FiveCluesLadder
         openClueIndex: number
+        /**
+         * The name each seat of a `choice` round holds, changed or taken back
+         * while its clue is open and judged as that clue closes. Kept once
+         * judged, so the seat's screen still shows which it took.
+         */
+        picks: Map<PlayerId, FiveCluesPick>
         /** Each seat that has guessed; a seat absent here is still racing, having guessed on no clue. */
         seats: Map<PlayerId, CluesSeat>
         subject: FiveCluesSubject

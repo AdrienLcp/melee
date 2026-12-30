@@ -6,14 +6,14 @@
 @use '../../presentation/styles/typography'
 
 @mixin one-name-a-row
+  --name-height: var(--target)
+  --name-rows: 4
+
   ul
     gap: calc(var(--edge-small) + var(--space-2xs))
-    grid-auto-rows: minmax(var(--target), auto)
+    grid-auto-rows: minmax(var(--name-height), auto)
     grid-template-columns: minmax(0, 1fr)
     grid-template-rows: none
-
-  .answer-tile
-    min-block-size: var(--target)
 
 @layer components
   .player-round.five-clues-seat
@@ -69,16 +69,18 @@
         outline: var(--stroke-thin) dashed var(--socket-line)
         outline-offset: calc(-1 * var(--stroke-thin))
 
-    // The open rung grows into whatever height it is handed and leaves the
-    // rest blank, so the four names take a share of it, never less than
-    // their own height: on a short screen that share is all they need.
-    // `min-content`, because the ground's own floor is nothing: read off it,
-    // `auto` let two long film titles run under the screen.
+    // The names never move under a thumb: their height is read off the screen
+    // alone and they stand at the ground's end, so the line opening over them
+    // takes its room from the climb. Shrunk to make room instead, a second
+    // press on the same spot landed on another name.
     &[data-mode='choice']
-      grid-template-rows: minmax(0, 1fr) minmax(min-content, 0.32fr)
+      --name-height: clamp(max(var(--target), 3.25rem), calc(17.6dvh - 3.8rem), 5.5rem)
 
-      > .ground > .answer-form.choices
-        flex: 1 1 auto
+      > .ground
+        justify-content: end
+
+        > .answer-form.choices
+          flex: none
 
     // One column the ground's width: left to size itself, it took the
     // longest name's, and four short names sat in a narrow square mid-screen.
@@ -91,7 +93,7 @@
         display: grid
         gap: var(--space-xs)
         grid-template-columns: repeat(2, minmax(0, 1fr))
-        grid-template-rows: repeat(2, minmax(max(var(--target), 3.25rem), 1fr))
+        grid-template-rows: repeat(2, minmax(var(--name-height), auto))
         list-style: none
         margin: 0
         padding: 0
@@ -103,8 +105,9 @@
       // cut only once it is too long for its line.
       .answer-tile
         font-size: clamp(var(--text-xs), calc(var(--stage-unit) * 4.4 * min(1, 5 / sqrt(var(--choice-length)))), var(--text-l))
+        block-size: 100%
         hyphenate-limit-chars: 12 4 4
-        min-block-size: max(var(--target), 3.25rem)
+        min-block-size: var(--name-height)
 
     // One name a row on a phone lying down, and on one held upright once they
     // are long: two abreast, a film's title ran to six lines, half its words
@@ -181,8 +184,17 @@
       column-gap: clamp(var(--space-s), calc(var(--stage-unit) * 3), var(--space-l))
       grid-template: 'ladder ground' minmax(0, 1fr) / minmax(0, 1.2fr) minmax(0, 1fr)
 
-      > .ground
+      &:not([data-mode='choice']) > .ground
         justify-content: center
+
+      // Beside the climb, the names fill the column save the two lines the
+      // standing may open over them.
+      &[data-mode='choice']
+        > .ground
+          container-type: size
+
+        .answer-form.choices
+          --name-height: max(var(--target), calc((100cqb - 5.5rem) / var(--name-rows, 2) - var(--space-xs)))
 
       // The send goes under its field: beside it, the column the climb
       // leaves crushed the field to a letter.

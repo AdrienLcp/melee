@@ -1695,6 +1695,9 @@ const PORTUGUESE = defineDictionary({
     tagline: 'Descobre-o antes dos outros.',
     you: {
       found: 'Encontrado na pista {index:number}',
+      kept: 'Resposta guardada até à próxima pista. Carrega nela outra vez para a anular.',
+      keptLast:
+        'Resposta guardada até ao fim do tempo. Carrega nela outra vez para a anular.',
       held: 'Uma resposta por pista. Próxima tentativa na pista {index:number}',
       heldLast: 'Uma resposta por pista, e esta era a última',
       lockedLast: 'Erraste, e já não há pistas',
