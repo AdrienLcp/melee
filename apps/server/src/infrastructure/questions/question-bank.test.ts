@@ -518,8 +518,8 @@ describe('drawQuestion', () => {
    * test offers is buildable here for the first time: three bands over French
    * history deal a hundred and seventy each where they would have dealt
    * twenty-one. **Science is the one that did not move**, because Mintaka has
-   * none at all; it is what stage 22's second source exists for. See the floor
-   * below and `docs/plans/22-thin-french-subjects.md`.
+   * none at all; it is what Vikidia, the second source, exists for. See
+   * the floor below.
    */
   it('[bank] leaves every subject an evening of well-known questions', () => {
     const ENOUGH_FOR_AN_EVENING = 40
@@ -620,7 +620,7 @@ describe('drawQuestion', () => {
    * The four subjects the French half was thin in, held to the depth the
    * English half already had. Three hundred is where English sits and what lets
    * three difficulty bands deal a hundred questions each rather than twenty-one
-   * — it is the target stage 22 was scoped to, not a round number.
+   * — it is a target, not a round number.
    *
    * **Science was the last of the four and carried an exception until Vikidia**,
    * because Mintaka has no science at all: its answer is a Wikidata entity, and

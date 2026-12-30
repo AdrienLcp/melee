@@ -174,9 +174,8 @@ components:
 
 # Design System: Melee
 
-Recorded from the world built in stage 89 (`docs/plans/89-neo-brutalism.md`),
-over the box of stage 29 (`docs/plans/29-redesign.md`), not from the intention
-that preceded either. The tokens live in
+Recorded from the world built in December 2026, over the game box of October,
+not from the intention that preceded either. The tokens live in
 `src/presentation/styles/_tokens.sass`; where this file and that one disagree,
 the code is right and this file is stale.
 
@@ -196,7 +195,7 @@ scattered over it; paper stays light when the lights go down.
 The world was chosen by Adrien on 2026-12-17 from the neo-brutalist mockups
 (_maison_ palette, _gribouillis_ ground); the mockups gave the system, never
 the layouts, since the app had moved on since they were drawn. It replaced the
-game box of 2026-10-04 (stage 29), whose structure — board, paper, pieces,
+game box of 2026-10-04, whose structure — board, paper, pieces,
 sockets, spines, pawns — it keeps whole and redraws. Two looks are ruled out
 by `PRODUCT.md`: the party-game app (near-black, one neon accent, glows) and
 any period costume.
@@ -2785,7 +2784,6 @@ iOS Safari, so every pattern says something the screen says too.
 
 - [`PRODUCT.md`](PRODUCT.md) — who plays, where, and the constraints behind
   this world
-- `docs/plans/29-redesign.md` — the decisions and measurements, screen by screen
 - `.claude/rules/sass-architecture.md` — layers, pure and side-effect modules,
   both palettes
 - `.claude/rules/design-system.md` — wrapping a react-aria primitive

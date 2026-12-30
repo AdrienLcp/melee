@@ -40,9 +40,8 @@ last two decided by the server and scored by speed on top of being right.
 It is covered end to end: the socket suites drive a real server over real
 sockets, and three Playwright journeys drive the two screens against a stubbed
 catalogue. What is _not_ covered is any single component in isolation, on
-purpose — see [`docs/plans/06-testing.md`](docs/plans/06-testing.md). The stages
-past 08 came out of playing the game rather than out of planning it. See
-[`docs/plans/`](docs/plans/).
+purpose: a decision a component holds moves into `packages/core`, where it is
+tested.
 
 No game is the whole product: the room, the QR code, the seats, the anti-cheat
 and the corner menu are a shell the three of them share, and the seam between
@@ -115,8 +114,8 @@ Deploying, rolling back, the hosting, the secrets and what to do when a step
 breaks — each with its prerequisites, the exact command and the errors met
 most often — are in [`docs/operations/`](docs/operations/).
 
-Why a Durable Object per room, and what Render cost before it, is in
-[`docs/plans/28-cloudflare.md`](docs/plans/28-cloudflare.md).
+What was weighed and turned down, hosting included, is in
+[`docs/refused-ideas.md`](docs/refused-ideas.md).
 
 ## Docs
 
@@ -131,7 +130,7 @@ Why a Durable Object per room, and what Render cost before it, is in
 - [`docs/realtime-protocol.md`](docs/realtime-protocol.md) — the wire format
 - [`docs/game-catalogue.md`](docs/game-catalogue.md) — the games after this one,
   and the seams that stay open for them
-- [`docs/plans/`](docs/plans/) — the staged build, finished: one file per stage
+- [`docs/refused-ideas.md`](docs/refused-ideas.md) — what was turned down, and why
 - [`.claude/`](.claude/) — the conventions, for humans and assistants alike
 
 ## Contributing

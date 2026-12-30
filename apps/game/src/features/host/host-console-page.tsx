@@ -263,8 +263,8 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   useMarkingField(view?.phase === 'playing' && slateWall.isOnWall)
   useScreenAwake(status !== 'refused' && view?.phase !== 'finished')
 
-  // One screen sounds, and two a few milliseconds apart are the flange stage 10
-  // measured — so the console falls silent while a wall is the speaker, and
+  // One screen sounds, and two a few milliseconds apart are heard as a
+  // flange — so the console falls silent while a wall is the speaker, and
   // picks the clip up again where the room's clock says it is.
   const isSpeaker = view?.walls.some((wall) => wall.isSpeaker) !== true
   const ownSound = useOwnSoundChoice({

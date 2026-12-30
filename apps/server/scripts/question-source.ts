@@ -36,7 +36,7 @@ export type BankedQuestion = {
    * Whether the room can be expected to have heard of what this asks about.
    * Each source decides it its own way and neither is the other's measure —
    * Open Trivia DB says so itself, and the French half is read off the traffic
-   * its subject's Wikipedia article takes. See `docs/plans/21-…`.
+   * its subject's Wikipedia article takes.
    */
   isWellKnown: boolean
   language: QuestionLanguage

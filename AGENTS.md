@@ -7,7 +7,7 @@ Entry point for coding agents working in **Melee** (a pnpm monorepo of party gam
 ## Start here
 
 1. Read [`.claude/CLAUDE.md`](.claude/CLAUDE.md) for the product overview, commands and rules; what each game and concept is lives in [`docs/domain-vocabulary.md`](docs/domain-vocabulary.md), looked up by entry.
-2. [`docs/plans/`](docs/plans/README.md) is the record of finished stages: open one only to learn why something was built that way.
+2. [`docs/refused-ideas.md`](docs/refused-ideas.md) holds what was weighed and turned down: read it before proposing a question source, a host or a new kind of room.
 3. Read [`docs/game-catalogue.md`](docs/game-catalogue.md) before generalising anything (hoisting a field to the room, splitting a union, naming something "shared").
 
 ## Tech stack

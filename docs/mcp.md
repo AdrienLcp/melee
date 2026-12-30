@@ -1,8 +1,7 @@
 # The assistant's door: `/mcp`
 
 An assistant that cannot read this repository does not know the games exist.
-`/mcp` tells it, and turns what it composes into a link the host opens. Stage
-64 (`docs/plans/64-shared-evening.md`) holds the reasoning.
+`/mcp` tells it, and turns what it composes into a link the host opens.
 
 ## The URL to give an assistant
 
@@ -14,7 +13,7 @@ An assistant that cannot read this repository does not know the games exist.
 It is a remote MCP server over plain HTTP: no account, no key, no OAuth.
 
 The site gives a host the same steps at `/:locale/assistant`
-(`features/assistant/`, stage 65), from the front door's menu, with the
+(`features/assistant/`), from the front door's menu, with the
 address of whichever origin serves it. Keep the two in step.
 
 - **Claude (web, desktop, mobile)**: Settings → Connectors → _Add custom

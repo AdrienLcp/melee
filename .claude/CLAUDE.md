@@ -141,7 +141,7 @@ with the path that proves it: [`docs/saas-rules.md`](../docs/saas-rules.md).
 - Delete a report once its fix is on `main` — `pnpm reports delete <id>`, every
   row of that cause, on the environment it came from (`docs/observability.md`)
 - One line in `CHANGELOG.md` for what a player or host can notice, and no other
-  bookkeeping: no plan notes, no discovery written up
+  bookkeeping: no discovery written up
 - **A game rule that changes takes its documents with it, in the same commit**:
   the rules text the app shows, and every line of `docs/domain-vocabulary.md`,
   `docs/glossary.md`, `docs/game-catalogue.md`, `docs/realtime-protocol.md` and
@@ -181,8 +181,9 @@ anything** — before hoisting a field to the room, splitting a union, or naming
 something "shared". It holds the open seams, the shapes the remaining games fall
 into, and every argument already settled.
 
-## The staged build is over
+## Work larger than a session
 
-`docs/plans/` is the record of 87 stages, done or dropped, not work to do: open a file
-only to learn why something is the way it is
-([`docs/plans/README.md`](../docs/plans/README.md)).
+Its plan lives in `.handoff/` while it runs and is deleted when it ships;
+nothing planned is committed. An idea refused for good takes a line in
+[`docs/refused-ideas.md`](../docs/refused-ideas.md), read before proposing a
+question source, a host or a new kind of room.

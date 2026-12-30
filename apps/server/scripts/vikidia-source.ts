@@ -23,7 +23,7 @@ import { USER_AGENT } from './wikimedia-client'
  * Vikidia is the French encyclopedia written for eight-to-thirteens, and its
  * quiz namespace is the only open French-native source found with any science
  * in it — every other candidate with depth is an English corpus translated
- * after the fact. See `docs/plans/22-thin-french-subjects.md`.
+ * after the fact (`docs/refused-ideas.md` lists those turned down).
  */
 const API_URL = 'https://fr.vikidia.org/w/api.php'
 const FRENCH_WIKIPEDIA_API = 'https://fr.wikipedia.org/w/api.php'

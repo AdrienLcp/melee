@@ -5723,7 +5723,7 @@ one part.
   `cinema` reads **Cinéma** and `everyday` reads **Quotidien**, picked on what
   the short form costs rather than on what it saves, and the container query
   stays at 55rem. See
-  [`docs/plans/24-the-chip-that-says-what-it-gives.md`](docs/plans/24-the-chip-that-says-what-it-gives.md).
+  `docs/plans/24-the-chip-that-says-what-it-gives.md`.
 
 - `[Shared]` **A press in the reflex race is called a press**, and
   `PROTOCOL_VERSION` goes to 15. A tap is what a thumb does to glass, and this
@@ -5761,7 +5761,7 @@ one part.
   `isWellKnown` their own way. It is not on `reshapesRound`, so it moves
   mid-game and lands on the next round, the same as the blind test's
   difficulty. See
-  [`docs/plans/21-well-known-questions.md`](docs/plans/21-well-known-questions.md)
+  `docs/plans/21-well-known-questions.md`
 
 - `[Shared]` A blind test can be filled from **film composers**, and
   `PROTOCOL_VERSION` goes to 13. `TrackSource` gains `{ kind: 'film' }` and
@@ -6047,7 +6047,7 @@ one part.
   other four sources already banked. Left on the table: **401 rows carrying only
   three candidates**, 101 of them science, because the bank asks for exactly
   three decoys and inventing a fourth is writing the question. See
-  [`docs/plans/22-thin-french-subjects.md`](docs/plans/22-thin-french-subjects.md)
+  `docs/plans/22-thin-french-subjects.md`
 
 - `[Server]` **Three of the four thin French subjects now hold an evening of
   their own.** Mintaka is the bank's fourth source and its second built on
@@ -6083,7 +6083,7 @@ one part.
   below and 2 recovered by the decoy rung. The build reports 20 unwinnable and
   68 repeated prompts across the whole bank, which now holds **9 620
   questions**.
-  See [`docs/plans/22-thin-french-subjects.md`](docs/plans/22-thin-french-subjects.md)
+  See `docs/plans/22-thin-french-subjects.md`
 
 - `[Game]` **The front door offers the rooms this device can walk back into.**
   Closing the console's tab lost nothing — the room outlives its host by ten
@@ -6188,7 +6188,7 @@ one part.
   the reader's own on the first reload, since a room's URL names none.
   Switching language in the menu navigates on a page that names one and stays
   put in a room, where leaving the path would drop the socket and hand the seat
-  back. This is half of [stage 19](docs/plans/19-locale-urls.md); the served
+  back. This is half of stage 19; the served
   documents, their heads and the prerender are the other half
 
 - `[Game]` **The page now paints before the JavaScript runs, in the language its
@@ -6214,7 +6214,7 @@ one part.
   exception `.claude/rules/i18n.md` already carved for the document head, kept
   rather than widened: the home screen says _Taverla_ and _The tavern is open._,
   and neither is a search result. See
-  [stage 19](docs/plans/19-locale-urls.md)
+  stage 19
 
 - `[Game]` **A phone waiting on the room is told what it is waiting on.** Four
   facts the server was already sending reached no screen a player holds: who
@@ -6550,7 +6550,7 @@ one part.
   everybody knows. 732 rows lose the flag and stay in the bank for a game that
   takes everything; the well-known French half goes from 4 844 rows to 4 112,
   sport keeping 126. See
-  [`docs/plans/33-questions-a-french-table-knows.md`](docs/plans/33-questions-a-french-table-knows.md).
+  `docs/plans/33-questions-a-french-table-knows.md`.
 
 - `[Game]` **The round's clock counts.** Every timer — the console's, the
   wall's, a player's, the hold before the next round — is one groove draining
@@ -8717,7 +8717,7 @@ one part.
   three hundred OpenQuizzDB rows name an article that does not exist, _Noeud
   double_ for what is filed under _Nœud_, and a rule reading that as a low score
   put _who directed Apocalypse Now_ in the hardest bucket. See
-  [`docs/plans/21-well-known-questions.md`](docs/plans/21-well-known-questions.md).
+  `docs/plans/21-well-known-questions.md`.
 
 - `[Game]` **Every component carries `React.FC<Props>`.** The shape was already
   in `code-style.md`, as an example rather than as a sentence, and forty-one

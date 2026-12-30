@@ -18,7 +18,7 @@ mockup, a dev server, `DESIGN.md` — first fast-forwards it, the one move it
 takes: `pnpm worktree sync`.
 
 Left behind, it serves the code of days ago as today's: mockups of the shelf
-were once built on the box of stage 29, 39 commits after the neo-brutalist
+were once built on the game box of October, 39 commits after the neo-brutalist
 redraw had landed.
 
 `pnpm worktree new <branch>`, from the main checkout, cuts

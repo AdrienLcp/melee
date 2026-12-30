@@ -20,8 +20,8 @@ import {
 /**
  * OpenAI's professional French translation of MMLU's test split: a benchmark
  * rather than a quiz, so most of it is thrown away, and what survives is the
- * only French science with any depth that an open licence reaches. See
- * `docs/plans/22-thin-french-subjects.md`.
+ * only French science with any depth that an open licence reaches. The
+ * sources turned down are in `docs/refused-ideas.md`.
  */
 const CSV_URL =
   'https://huggingface.co/datasets/openai/MMMLU/resolve/main/test/mmlu_FR-FR.csv'

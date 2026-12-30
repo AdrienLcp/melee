@@ -89,7 +89,7 @@ const ADULT_RUBRIC = 'ADULTES'
  * a subject's Wikipedia article takes, and a riddle has no subject — the pack
  * fills its `wikipédia` field with a dash on all 120 rows. So a host holding
  * the room to what it has heard of sees none of them, which is the safe
- * direction of stage 21's rule rather than a judgement about these rows. The
+ * direction of that rule rather than a judgement about these rows. The
  * case for rating the rubric well-known by construction is that its answers are
  * common nouns and its candidates carry the obscure ones — *Quintine* is a beer
  * nobody knows, beside Quidam, Québec and Quota — and it has not been made.

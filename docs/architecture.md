@@ -105,7 +105,7 @@ Each room is a `RoomEngine` (`infrastructure/messaging/room-engine.ts`): the
 room, its own sockets, a clock, one wake and a `persist` hook, with nothing
 process-wide underneath. On Node, `infrastructure/node/in-process-rooms.ts`
 keeps the engines in a `Map` and `persist` does nothing, so a restart still
-drops every room — the limitation stage 28 removes by giving each room a
+drops every room — the limitation production avoids by giving each room a
 Durable Object whose storage `persist` writes to.
 
 Nothing a room waits for is a closure. The countdown, the round running out,
@@ -225,7 +225,6 @@ the clock are the shell, and a game supplies a surface inside it.
 ## What is deliberately absent
 
 No database, no authentication, no analytics. Each is a real gap rather than an
-oversight, and each has a stage in `docs/plans/` or a note there explaining why
-it is not planned. CI is not among them any more —
+oversight. CI is not among them any more —
 [`.github/workflows/ci.yaml`](../.github/workflows/ci.yaml) lints, builds and
 tests every push.
