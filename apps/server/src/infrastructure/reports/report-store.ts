@@ -92,7 +92,10 @@ export type ReportStore = {
   }>
   /** Writes a room's row whole, replacing what it held: a code drawn again is a new room. Never throws. */
   keepLiveRoom: (row: AdminLiveRoom) => Promise<void>
-  /** Open rooms, and the ones closed since `closedSince`, most recently moved first, `LIVE_ROOMS_LISTED_MAX` at most. */
+  /**
+   * Open rooms, and the ones closed since `closedSince`, most recently moved first, `LIVE_ROOMS_LISTED_MAX` at most.
+   * A room whose last seat was freed is left out: everybody went home.
+   */
   liveRooms: (input: { closedSince: number }) => Promise<AdminLiveRoom[]>
   purge: (input: { now: number }) => Promise<{
     liveRooms: number

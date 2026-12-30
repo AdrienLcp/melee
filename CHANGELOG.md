@@ -266,6 +266,9 @@ one part.
 
 ### Improvements
 
+- `[Server]` **`/admin`'s live tables leave out a table everybody left.** It
+  stayed listed at 0 seats until the room closed, up to an hour after its
+  last screen went, and for a quarter of an hour more as closed.
 - `[Game]` **Press your own name to change it, on every list.** The lobby's row
   already opened your name and pawn, but nothing on a phone said so: it now
   shows its arrow, and the standings of a reveal and the final board open the

@@ -102,7 +102,11 @@ export const inProcessReportStore = (): InProcessReportStore => {
     liveRoomRows,
     liveRooms: async ({ closedSince }) =>
       [...liveRoomRows.values()]
-        .filter((row) => row.closedAt === null || row.closedAt >= closedSince)
+        .filter(
+          (row) =>
+            row.seatCount > 0 &&
+            (row.closedAt === null || row.closedAt >= closedSince)
+        )
         .toSorted((first, second) => second.updatedAt - first.updatedAt)
         .slice(0, LIVE_ROOMS_LISTED_MAX),
     purge: async ({ now }) => {

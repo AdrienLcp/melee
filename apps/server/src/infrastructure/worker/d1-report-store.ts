@@ -367,7 +367,7 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
     const { results } = await database
       .prepare(
         `SELECT ${LIVE_ROOM_COLUMNS} FROM rooms_live
-        WHERE closed_at IS NULL OR closed_at >= ?
+        WHERE seat_count > 0 AND (closed_at IS NULL OR closed_at >= ?)
         ORDER BY updated_at DESC
         LIMIT ?`
       )

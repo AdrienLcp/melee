@@ -138,7 +138,7 @@ describe('body limits', () => {
         readyMade: null,
         roundCount: 10,
         roundIndex: null,
-        seatCount: 0,
+        seatCount: 1,
         updatedAt: index,
         wallCount: 0
       })

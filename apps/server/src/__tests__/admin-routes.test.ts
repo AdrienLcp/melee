@@ -8,6 +8,7 @@ import {
 import type { ErrorReport } from '@melee/protocol/http'
 import { API_ROUTES, fillRoute } from '@melee/protocol/routes'
 
+import { nowMs } from '@/infrastructure/clock'
 import { createApp } from '@/infrastructure/node/node-app'
 import { storedClientReport } from '@/infrastructure/reports/report-store'
 
@@ -172,7 +173,7 @@ describe('admin routes', () => {
     ).toBe(200)
   })
 
-  it('[admin] lists open rooms and the ones closed a moment ago', async () => {
+  it('[admin] lists open rooms somebody still sits in, and the ones closed a moment ago', async () => {
     const { app, reports } = createApp({ adminToken: ADMIN_TOKEN })
     const row = {
       closedAt: null,
@@ -192,6 +193,13 @@ describe('admin routes', () => {
 
     await reports.keepLiveRoom(row)
     await reports.keepLiveRoom({ ...row, closedAt: 3, code: 'EFGH' })
+    await reports.keepLiveRoom({ ...row, code: 'JKLM', seatCount: 0 })
+    await reports.keepLiveRoom({
+      ...row,
+      closedAt: nowMs(),
+      code: 'GHJK',
+      seatCount: 0
+    })
 
     const listed = adminLiveRoomsResponseSchema.parse(
       await (await app.request(API_ROUTES.adminRooms, asAdmin)).json()

@@ -248,8 +248,9 @@ Worker with no secret — answers 404, so the routes cannot be told from absent
 ones. Cloudflare Access would have put an email login in front instead, but it
 is not enabled on the account, so the bearer key stands in.
 
-- **Live tables** lists each `rooms_live` row, refreshed every ten seconds (a
-  room nobody ever sat in writes none):
+- **Live tables** lists each `rooms_live` row that still holds a seat,
+  refreshed every ten seconds — a room nobody ever sat in writes none, and one
+  everybody left drops off as its last seat is freed, `ABANDONED_SEAT_MS` later:
   code, the device that opened it (numbered as in the sessions once it has
   played a table of the period), game, phase, round, seats, walls, when it
   opened and when it was last active, and a closed room until the daily sweep
