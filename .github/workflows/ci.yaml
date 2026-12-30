@@ -70,7 +70,7 @@ jobs:
       - uses: ./.github/actions/setup-workspace
 
       # A critical advisory on what the Worker or the page ships stops the run.
-      # The rest of the tree — Wrangler, Lighthouse, Playwright — never reaches
+      # The rest of the tree — cf, Lighthouse, Playwright — never reaches
       # a player; its high advisories are listed, never blocking, and tracked
       # in docs/operations/vulnerabilities.md.
       - name: Audit the production dependencies
@@ -284,15 +284,18 @@ jobs:
       # database without it. A migration is additive for the same reason.
       - name: Migrate the observability database
         if: steps.newest.outputs.deploys == 'true'
-        run: pnpm --filter @melee/server exec wrangler d1 migrations apply OBSERVABILITY --remote --env staging
+        run: pnpm --filter @melee/server migrate:staging
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
+      # `cf deploy` builds the Worker again, over the game built above: the
+      # environment and the commit are written into the build.
       - name: Deploy
         if: steps.newest.outputs.deploys == 'true'
-        run: pnpm --filter @melee/server exec wrangler deploy --env staging --var "GIT_COMMIT:${GITHUB_SHA}" --var "GIT_COMMIT_EPOCH:$(git log -1 --format=%ct)"
+        run: GIT_COMMIT_EPOCH=$(git log -1 --format=%ct) pnpm --filter @melee/server exec cf deploy --mode staging
         env:
+          GIT_COMMIT: ${{ github.sha }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 

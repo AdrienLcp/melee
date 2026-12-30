@@ -141,13 +141,18 @@ export default defineConfig({
       // Durable Object the deployed room lives in. A state directory of the
       // run's own, or a room from the last run would still hold its code.
       command: [
-        `pnpm --filter @melee/server exec wrangler d1 migrations apply OBSERVABILITY --local --persist-to ${WORKER_STATE} &&`,
-        'pnpm --filter @melee/server exec wrangler dev',
-        `--ip 127.0.0.1 --port ${SERVER_PORT}`,
-        `--persist-to ${WORKER_STATE}`,
-        `--var DEEZER_API_URL:${CATALOGUE_URL}`,
-        '--var DURABLE_OBJECT_JURISDICTION:none'
-      ].join(' '),
+        `pnpm --filter @melee/server migrate:local --persist-to ${WORKER_STATE}`,
+        'pnpm --filter @melee/server exec cf dev --mode e2e'
+      ].join(' && '),
+      env: {
+        DEEZER_API_URL: CATALOGUE_URL,
+        WORKER_PORT: String(SERVER_PORT),
+        WORKER_STATE
+      },
+      // `cf dev` runs the server in a process group of its own, which it stops
+      // on a signal alone: killed outright, it leaves the server alive and
+      // the run waiting on it for good. Windows kills the whole tree instead.
+      gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
       reuseExistingServer: false,
       timeout: 120_000,
       // Any room code answers `{ exists: false }`, which is all a probe needs.

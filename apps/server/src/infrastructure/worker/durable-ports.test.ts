@@ -4,9 +4,9 @@ import { normalizeRoomCode } from '@melee/core/room/room-code'
 
 type Reached = { jurisdiction: string | null; name: string }
 
-const reached: Record<'ROOMS' | 'WALL_PAIRINGS', Reached[]> = {
-  ROOMS: [],
-  WALL_PAIRINGS: []
+const reached: Record<'RoomObject' | 'WallPairingObject', Reached[]> = {
+  RoomObject: [],
+  WallPairingObject: []
 }
 
 /**
@@ -14,7 +14,7 @@ const reached: Record<'ROOMS' | 'WALL_PAIRINGS', Reached[]> = {
  * pairing that opens on the first try.
  */
 const namespaceRecording = (
-  binding: keyof typeof reached,
+  exported: keyof typeof reached,
   jurisdiction: string | null = null
 ): unknown => ({
   get: () => ({
@@ -22,17 +22,17 @@ const namespaceRecording = (
     open: async () => ({ code: 'ROOM', hostToken: 'token' })
   }),
   idFromName: (name: string) => {
-    reached[binding].push({ jurisdiction, name })
+    reached[exported].push({ jurisdiction, name })
 
     return name
   },
-  jurisdiction: (nested: string) => namespaceRecording(binding, nested)
+  jurisdiction: (nested: string) => namespaceRecording(exported, nested)
 })
 
 vi.mock('cloudflare:workers', () => ({
-  env: {
-    ROOMS: namespaceRecording('ROOMS'),
-    WALL_PAIRINGS: namespaceRecording('WALL_PAIRINGS')
+  exports: {
+    RoomObject: namespaceRecording('RoomObject'),
+    WallPairingObject: namespaceRecording('WallPairingObject')
   }
 }))
 
@@ -51,16 +51,16 @@ describe('the Durable Object doors', () => {
     await durableRoomDoor.roomExists(code)
     await durableRoomDoor.openRoom({ games: ['buzzer'], locale: 'fr' })
 
-    expect(reached.ROOMS.length).toBe(3)
+    expect(reached.RoomObject.length).toBe(3)
     expect(
-      reached.ROOMS.every(({ jurisdiction }) => jurisdiction === 'eu')
+      reached.RoomObject.every(({ jurisdiction }) => jurisdiction === 'eu')
     ).toBe(true)
   })
 
   it('[jurisdiction] names every wall pairing in the eu namespace', async () => {
     await durableWallPairings.open()
 
-    expect(reached.WALL_PAIRINGS.length).toBe(1)
-    expect(reached.WALL_PAIRINGS[0]?.jurisdiction).toBe('eu')
+    expect(reached.WallPairingObject.length).toBe(1)
+    expect(reached.WallPairingObject[0]?.jurisdiction).toBe('eu')
   })
 })

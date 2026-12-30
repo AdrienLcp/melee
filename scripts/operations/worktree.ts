@@ -1,7 +1,6 @@
 import {
   cpSync,
   existsSync,
-  mkdirSync,
   readFileSync,
   rmSync,
   writeFileSync
@@ -142,8 +141,6 @@ const cut = (branch: string) => {
       })
     }
   }
-  // wrangler dev exits when the assets folder it names does not exist
-  if (!isDryRun) mkdirSync(join(path, 'apps/game/dist'), { recursive: true })
 
   printStep(SCOPE, `${isDryRun ? 'dry run: would be ready' : 'ready'}: ${path}`)
 }

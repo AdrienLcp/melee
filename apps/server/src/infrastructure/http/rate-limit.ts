@@ -68,7 +68,7 @@ const isWithinAllowance = async ({
 /**
  * The platform's counter rather than one process's: an isolate holds nothing
  * between two requests. Its window is a minute at most, so each limit is set
- * in `wrangler.jsonc` per minute rather than per ten.
+ * in `cloudflare.config.ts` per minute rather than per ten.
  */
 const limitPerAddressWith =
   ({

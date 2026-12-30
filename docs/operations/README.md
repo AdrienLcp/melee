@@ -29,7 +29,7 @@ Every script, what it answers and whether it writes: [scripts.md](scripts.md).
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | The game              | https://melee.adrienlcp.com, and https://staging.melee.adrienlcp.com before it ([hosting.md](hosting.md))                 |
 | Repository            | `AdrienLcp/melee` on GitHub; a push to `main` runs `.github/workflows/ci.yaml`, production is `deploy-production.yaml`    |
-| Worker configuration  | `apps/server/wrangler.jsonc`, both environments                                                                           |
+| Worker configuration  | `apps/server/cloudflare.config.ts`, both environments                                                                     |
 | Secrets               | The personal Bitwarden account, read at run time; never a committed file, and only `apps/server/.dev.vars` for `pnpm dev` |
 | Hosting identifiers   | `scripts/operations/hosting.ts`                                                                                           |
 | Bitwarden entry names | `scripts/operations/secret-entries.ts`, and the `ADMIN_TOKEN` items in [secrets.md](secrets.md)                           |

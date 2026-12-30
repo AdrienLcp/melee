@@ -20,11 +20,14 @@ const GAME_SHELL = readFileSync(
   'utf8'
 )
 
-const WORKER_FIRST = /"run_worker_first":\s*\[([^\]]*)\]/
-const QUOTED = /"([^"]*)"/g
+const WORKER_FIRST = /runWorkerFirst: \[([^\]]*)\]/
+const QUOTED = /'([^']*)'/g
 
 const workerFirstPatterns = (): string[] => {
-  const config = readFileSync(resolve(SERVER_ROOT, 'wrangler.jsonc'), 'utf8')
+  const config = readFileSync(
+    resolve(SERVER_ROOT, 'cloudflare.config.ts'),
+    'utf8'
+  )
   const list = WORKER_FIRST.exec(config)?.[1] ?? ''
 
   return [...list.matchAll(QUOTED)].map(([, pattern = '']) => pattern)

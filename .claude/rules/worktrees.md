@@ -24,15 +24,13 @@ redraw had landed.
 `pnpm worktree new <branch>`, from the main checkout, cuts
 `C:/git/wt-<branch>` from `origin/main`, installs it, copies the git-ignored
 inputs (`apps/server/.dev.vars`, `.claude/skills/`,
-`.claude/settings.local.json`) and leaves the empty `apps/game/dist` that
-`wrangler dev` needs. What it encodes, for when it refuses:
+`.claude/settings.local.json`). What it encodes, for when it refuses:
 
 - **Under `C:/git/wt-<branch>`**, short: a worktree under a deep temp folder
   pushes pnpm's `node_modules` paths past Windows' limit.
 - **A worktree holds only what git tracks**, hence the copied inputs: the
   admin token `pnpm dev` needs, the vendored skills, the local settings.
-- **`wrangler dev` exits on an assets folder that does not exist**; an empty
-  one is enough for a dev stack, where Vite serves the pages. Start each half
+- **A dev stack needs no built game**: Vite serves the pages. Start each half
   with `pnpm exec`, not `npx`, which looks for the binary in the wrong folder.
 - **Its end-to-end servers take ports of their own.**
   `e2e/support/worktree-ports.ts` picks three ports from 20000–27799 by a
@@ -104,8 +102,8 @@ runs it itself. The handoff in `C:/git/melee/.handoff/` is deleted by the
 session with its last commit. `clean` refuses a
 worktree with uncommitted changes or commits not on `origin/main` (a rebased
 branch is never seen as merged, so that log is the check, and `-D` the
-delete), and one a process still runs from: `wrangler dev` keeps its
-`.wrangler/` SQLite files locked. `--stop-servers` kills those by their
+delete), and one a process still runs from: `cf dev` keeps its
+`.cloudflare/` SQLite files locked. `--stop-servers` kills those by their
 process tree first — only processes whose command line names that worktree.
 It removes the folder through the `\\?\` long-path prefix (`git worktree
 remove` fails half-way on pnpm's `node_modules`), prunes, deletes the branch
@@ -118,8 +116,8 @@ and lists the worktrees left: only what other sessions hold.
   the shell that ran `pnpm dev` leaves its `node` and `workerd` children
   holding 3100 and 5273. Never by image name: other sessions' servers and the
   user's own browser run under the same names.
-- **Never rebuild `apps/game/dist` under a running `wrangler dev`**: it serves
-  404 while the folder is emptied, then hangs. Stop it, build, start it again.
+- **Never rebuild `apps/game/dist` under a running `cf dev`**: its pages answer
+  404 while the folder is emptied. Stop it, build, start it again.
 - **Git Bash rewrites an argument that starts with `/`** into a Windows path
   (`/ws/rooms` → `C:/Program Files/Git/ws/rooms`): prefix the command with
   `MSYS_NO_PATHCONV=1` when an argument is a URL path or a `/X` option.
@@ -127,7 +125,7 @@ and lists the worktrees left: only what other sessions hold.
   `cpSync(from, to, { dereference: true, recursive: true })`. pnpm and a
   worktree's copied data use junctions, and `cpSync` copying the junction
   itself fails with `EPERM`.
-- **`wrangler dev --persist-to` takes a long path, never an 8.3 short one**
+- **`WORKER_STATE` and `--persist-to` take a long path, never an 8.3 short one**
   (`C:/Users/ABCDEF~1/…`, what `%TEMP%` hands out): under one, D1 and the
   Durable Objects work and every rate limiter throws `internal error` inside
   miniflare, so `POST /api/rooms` answers 500 and the home page says _That

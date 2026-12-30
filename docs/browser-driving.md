@@ -34,9 +34,8 @@ fifty a load: staging took 68 474 requests and production 3 881.
 
   ```bash
   # in apps/server
-  pnpm exec wrangler d1 migrations apply OBSERVABILITY --local
-  pnpm exec wrangler dev --port 3217 --var DURABLE_OBJECT_JURISDICTION:none \
-    --var TRIAL_GAMES:true --var ALLOWED_ORIGINS:http://localhost:5397
+  pnpm migrate:local
+  WORKER_PORT=3217 ALLOWED_ORIGINS=http://localhost:5397 pnpm exec cf dev
   # in apps/game
   VITE_DEV_PORT=5397 VITE_SERVER_ORIGIN=http://localhost:3217 \
     pnpm exec vp dev --port 5397 --strictPort
@@ -138,19 +137,19 @@ More that cost time to learn:
   printed and read.
 
 - **A room outlives a dev server reload.** `pnpm dev` runs the Worker under
-  `wrangler dev`, and each room is a Durable Object whose state is kept in
-  `apps/server/.wrangler/state`: an edit in `apps/server`, a second session's
-  edit, or your own `pnpm build` reloads the Worker, every socket drops and
-  reconnects, and the room, its seats and its scores come back. Verified on a
-  lobby with a seated player across a reload (October 2026). What a reload
-  still costs is a blink: a reading taken during it sees a reconnecting
-  screen, so wait for the room's view before blaming the page. Two sessions in
+  `cf dev`, and each room is a Durable Object whose state is kept in
+  `apps/server/.cloudflare/state`: an edit in `apps/server`, or a second
+  session's, is hot updated: the next request runs the new code and the sockets
+  stay open (seen on a lobby, December 2026). Restarting the server drops
+  them, and the room, its seats and its scores come back; a reading taken
+  meanwhile sees a reconnecting screen, so wait for the room's view before
+  blaming the page. Two sessions in
   one working tree is still the ordinary case — check `git status` for files
   this pass did not touch, and the ports: a second `pnpm dev` finds 3100 and
   5273 taken and a Vite on someone else's server answers instead of yours.
 
 - **Cutting the socket takes Vite down with it.** `pnpm dev` runs the two
-  servers under one `--parallel`, so stopping `wrangler dev`'s process tree to
+  servers under one `--parallel`, so stopping `cf dev`'s process tree to
   watch a screen reconnect ends Vite too, and the page then waits on a
   server that is not coming back. Restart each alone —
   `pnpm --filter @melee/server dev`, `pnpm --filter @melee/game dev` — and
@@ -655,10 +654,10 @@ schemes, came back clean after the dark hover fixes, and costs two minutes of
 browser per run. Wait past the countdown before measuring a round: a sweep
 that starts on the `3` hovers one control and reports nothing.
 
-**A `wrangler dev` in a shared checkout reloads on another session's edit.**
-It watches `apps/server`, and a reload drops the sockets in the pass: a
-driver awaiting a socket's `open` waits forever. Read the server log for
-_Local server updated_ before chasing a run that hung, and bound every wait.
+**A `cf dev` in a shared checkout takes another session's edit.** It watches
+`apps/server`, and an edit half written answers errors in the pass: a driver
+awaiting a socket's `open` waits forever. Read the server log for _hot updated_
+before chasing a run that hung, and bound every wait.
 
 ## What a pass covers
 
@@ -676,7 +675,7 @@ Chromium: a snapshot from
 `storage.googleapis.com/chromium-browser-snapshots/Win_x64/<position>/chrome-win.zip`
 (position 911519 is Chromium 94), unzipped outside the repository and
 launched with `chromium.launch({ executablePath })` against the built app
-under `wrangler dev`. Two traps:
+under `pnpm --filter @melee/server preview`. Two traps:
 
 - **Playwright's own selector engine calls `checkVisibility`**, which
   Chromium 94 lacks in the utility world where that engine runs — so every
@@ -842,7 +841,7 @@ keystore).
 
 ## A screen with no server, from Vite alone
 
-A layout is checked without `wrangler`, a room or the shared dev ports
+A layout is checked without the Worker, a room or the shared dev ports
 (3100, 5273, which other sessions hold): Vite alone in the worktree, on a free
 port, pointed at a server that does not exist —
 
@@ -988,8 +987,8 @@ What this found, each invisible in any still:
   sampled at its half (`currentTime`) tells whether a box eases there.
 - **A first arrival only a real network shows**: the dev server serves no
   prerendered page, and a local build starts the app while the page is still
-  arriving. Film a cold load of the built page (`wrangler dev` on a port of
-  your own, after the build) under CDP throttling — `Network.emulateNetworkConditions`
+  arriving. Film a cold load of the built page (`pnpm build`, then
+  `pnpm --filter @melee/server preview` with a `WORKER_PORT` of your own) under CDP throttling — `Network.emulateNetworkConditions`
   and `Emulation.setCPUThrottlingRate` at 4. That, and a film on staging,
   showed the page blanking and arriving again when the app took over after the
   arrival had ended, the face landing after the page and re-laying it, and the

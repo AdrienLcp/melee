@@ -8,9 +8,9 @@ paths:
 
 ## Build before running them
 
-Playwright serves the server through `wrangler dev`, so the Worker itself is
+Playwright serves the server through `cf dev --mode e2e`, so the Worker itself is
 rebuilt from source on every run — but its static assets are `apps/game/dist`,
-which `wrangler dev` refuses to start without, and the app the journeys drive
+which only a build writes, and the app the journeys drive
 comes from Vite. Run `pnpm validate` (which builds) or `pnpm build` before a
 spec run on its own.
 
@@ -20,8 +20,7 @@ staging, and `scripts/operations/probe.ts` reads the deployed shell, a
 script, their cache headers and a room lookup after each deploy. A journey
 against staging was weighed and left out: the journeys need the stubbed
 catalogue (`support/deezer-stub.ts`), which a deployed Worker does not have.
-Driving the built app means dropping the Vite server for `wrangler dev`
-alone, the app then same-origin with the Worker — an accepted gap until a
+Driving the built app means dropping the Vite server for `pnpm --filter @melee/server preview` alone, the app then same-origin with the Worker — an accepted gap until a
 bug shows only in the bundle.
 
 ## Locally, only the specs a change touches
@@ -37,7 +36,7 @@ change its answer. `full-game` stays in all three, one whole room in each.
 full local run takes about half an
 hour on the two workers the config allows outside CI: four starved the local
 servers into failures no code had caused.
-Each run gets a fresh `--persist-to` directory, so no room from a previous run
+Each run gets a fresh `WORKER_STATE` directory, so no room from a previous run
 still holds its code.
 
 ## Three journeys, and no fourth

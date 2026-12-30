@@ -115,12 +115,12 @@ describe('the Cloudflare usage alert', () => {
     ])
   })
 
-  it('[usage] runs on a Cron Trigger wrangler.jsonc declares', () => {
+  it('[usage] runs on a Cron Trigger cloudflare.config.ts declares', () => {
     const config = readFileSync(
-      resolve(import.meta.dirname, '../../../wrangler.jsonc'),
+      resolve(import.meta.dirname, '../../../cloudflare.config.ts'),
       'utf8'
     )
 
-    expect(config).toContain(`"${USAGE_CHECK_CRON}"`)
+    expect(config).toContain(`'${USAGE_CHECK_CRON}'`)
   })
 })

@@ -65,7 +65,8 @@ for the second. Mintaka holds 2 500 raw rows of each the day a chip is wanted.
   startup against 103–137 ms with `legacy_module_registry`, out of the second
   allowed (past it a deploy fails with code 10021). When Cloudflare retires the
   flag, move the question banks out of the bundle if the registry still costs
-  that. `wrangler check startup` is not reliable; the deploy log is.
+  that. `cf workers check` is not reliable, it measures this
+  machine; the deploy log is.
 
 <!-- cspell:locale en,en-GB,fr -->
 <!-- cspell:words gouv Qulture quizz Belebele Zeuh manu Leclere Urologue Urologie FQuAD QFrCoRE Quizz Taverne -->

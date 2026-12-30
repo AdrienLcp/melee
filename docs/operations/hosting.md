@@ -2,8 +2,8 @@
 
 One Worker per environment serves everything — the built app as static
 assets, the API, the socket — so the QR code resolves on the origin the host
-was served from. Every piece is declared in `apps/server/wrangler.jsonc`,
-production at the top level and staging under `env.staging`.
+was served from. Every piece is declared in `apps/server/cloudflare.config.ts`,
+production by default and staging with `--mode staging`.
 
 | Piece                | Provider                                    | Production                                    | Staging                                        |
 | -------------------- | ------------------------------------------- | --------------------------------------------- | ---------------------------------------------- |
@@ -22,28 +22,27 @@ CI secrets that let GitHub deploy to Cloudflare are covered in
 
 ## How it is created
 
-Almost nothing by hand: the CI's deploy step runs `wrangler deploy` (with
-`--env staging` for staging), which creates the Worker on the first run,
-uploads a new version on each run after, creates its Durable Object classes
-from `migrations`, and attaches the custom domain in `routes`, with its DNS
+Almost nothing by hand: the CI's deploy step runs `cf deploy --mode production`
+(`--mode staging` for staging), which creates the Worker on the first run,
+uploads a new version on each run after, creates its Durable Object classes from `exports`, and attaches the custom domain in `domains`, with its DNS
 record and certificate. A Worker deleted by mistake comes back with the next
 deploy — `pnpm ship` for staging, `pnpm deploy:production` for
 production — its rooms gone with it. The custom domain answers once its
 certificate is issued, a few minutes later.
 
-**The D1 database is the exception**: `wrangler.jsonc` names it by id, and a
+**The D1 database is the exception**: `scripts/operations/hosting.ts` names it by id, and a
 deploy does not create one. Recreating it, in a terminal set up as in _Worker
 secrets_, from `apps/server`:
 
 ```powershell
-pnpm exec wrangler d1 create melee-observability-eu --jurisdiction eu
+pnpm exec cf d1 create --name melee-observability-eu --jurisdiction eu
 ```
 
 (`melee-staging-observability-eu` for staging). Never without
 `--jurisdiction eu`: a jurisdiction is only set at creation, and
-`--location weur` is a hint that keeps nothing in the Union. Expected: the
-new `database_id`. Put it in `wrangler.jsonc` in place of the old one, commit and
-deploy: the deploy job applies every migration to the empty database before
+`--primary-location-hint weur` is a hint that keeps nothing in the Union. Expected: the
+new database and its id. Put the id in `hosting.ts` and in the `migrate:*` scripts
+of `apps/server/package.json` in place of the old one, commit and deploy: the deploy job applies every migration to the empty database before
 the Worker ships.
 
 **The D1 database is disposable, so it has no backup.** It holds error
@@ -55,15 +54,13 @@ Cloudflare keeps D1's history on its own — Time Travel, 7 days on the Workers
 Free plan and 30 on Paid — which is the restore: in the terminal above, from `apps/server`,
 
 ```powershell
-pnpm exec wrangler d1 time-travel info melee-observability
-pnpm exec wrangler d1 time-travel restore melee-observability --timestamp 2026-12-02T22:46:03Z
+pnpm exec cf d1 time-travel restore da219bda-5eae-4e68-a8be-8da80db248ae --timestamp 2026-12-02T22:46:03Z
 ```
 
-with `melee-staging-observability` and `--env staging` for staging. `info`
-prints the current bookmark; `restore` overwrites the database with its state
+with the staging id (`scripts/operations/hosting.ts`) for staging. It overwrites the database with its state
 at that moment and prints the bookmark to restore to undo it. Tried on
-staging on 2026-12-02: restored ten minutes back, row counts read before and
-after with `wrangler d1 execute --remote`.
+staging on 2026-12-02, with Wrangler: restored ten minutes back, row counts read
+before and after. Not tried since with `cf`.
 
 `ADMIN_TOKEN` is optional, so a recreated Worker deploys without it and keeps
 `/admin` shut until it is set again (_Worker secrets_).
@@ -72,7 +69,7 @@ after with `wrangler d1 execute --remote`.
 
 Everything this repository stores sits in the European Union, by
 jurisdiction rather than by hint. Read on 2026-12-03 with
-`pnpm exec wrangler d1 info <name>` and the D1 API.
+`wrangler d1 info` and the D1 API.
 
 | Store                                     | Where                                                 | How it is held there                                                                       |
 | ----------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -81,9 +78,10 @@ jurisdiction rather than by hint. Read on 2026-12-03 with
 | Request logs (Workers Logs)               | Cloudflare's core data centres, worldwide             | no Customer Metadata Boundary: an Enterprise feature this account does not have            |
 | Audience measurement (`C:/git/analytics`) | D1 `analytics` (`b2670059…`), `WEUR`, no jurisdiction | a location hint only; that repository's to move                                            |
 
-The local runtime (`wrangler dev`, the end-to-end journeys, the worker
-suite) implements no jurisdiction and refuses one, so those runs pass
-`DURABLE_OBJECT_JURISDICTION=none`; absent, the variable means `eu`, so a
+The local runtime (`cf dev`, the end-to-end journeys, the worker
+suite) implements no jurisdiction and refuses one, so the
+modes `development` and `e2e` of `cloudflare.config.ts` set
+`DURABLE_OBJECT_JURISDICTION=none`, which no deployed mode reads; absent, the variable means `eu`, so a
 deploy leaves the Union only by saying so.
 
 The jurisdiction is its own id space: a room named `ABCD` in it is not the
@@ -97,7 +95,7 @@ The databases the move replaced are still on the account, untouched:
 `WEUR` with no jurisdiction. Production writes to its old one until its next
 deploy; after that, neither is bound and their reports are at most 30 days
 old. Deleting them is Adrien's call, from the dashboard or
-`pnpm exec wrangler d1 delete <name>`.
+`pnpm exec cf d1 delete <database id>`.
 
 Cloudflare, Inc. is a US company: its Data Processing Addendum, part of the
 self-serve terms, covers transfers out of the Union under the EU–US Data
@@ -185,8 +183,8 @@ read without a code (a shared, public deck) would reopen this.
 
 The Worker reads two secrets: `ADMIN_TOKEN`, one per environment, and
 `CLOUDFLARE_ANALYTICS_TOKEN`, production's alone ([secrets.md](secrets.md),
-_The entries_). The value goes from Bitwarden to Wrangler without being
-printed, through this machine's `wrangler login`; the script runs Wrangler in `apps/server` (`workerDirectory` in
+_The entries_). The value goes from Bitwarden to `cf` without being printed,
+through this machine's `cf auth login`; the script runs `cf` in `apps/server` (`workerDirectory` in
 `scripts/operations/hosting.ts`):
 
 ```powershell
@@ -201,7 +199,7 @@ pnpm worker:secret ADMIN_TOKEN "melee ADMIN_TOKEN staging" --env staging
 pnpm worker:secret CLOUDFLARE_ANALYTICS_TOKEN "melee CLOUDFLARE_ANALYTICS_TOKEN production" --env production
 ```
 
-Expected: Wrangler's `Success! Uploaded secret ADMIN_TOKEN`, then
+Expected: cf's answer naming the secret, never its value, then
 `ADMIN_TOKEN set on <environment> from "…"`. `--dry-run` reads the entry
 and sets nothing.
 
@@ -227,25 +225,26 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
-From `apps/server`, staging first, then production without `--env staging`:
+From `apps/server`, staging first, then production with `production` in place of
+`staging`:
 
 ```powershell
-pnpm exec wrangler d1 migrations apply OBSERVABILITY --remote --env staging
+pnpm migrate:staging
 ```
 
 ```powershell
-pnpm exec wrangler deploy --env staging --var "GIT_COMMIT:$(git rev-parse HEAD)" --var "GIT_COMMIT_EPOCH:$(git log -1 --format=%ct)"
+$env:GIT_COMMIT = git rev-parse HEAD; $env:GIT_COMMIT_EPOCH = git log -1 --format=%ct; pnpm exec cf deploy --mode staging
 ```
 
-The two `--var` are what `/api/health` reports; without them it says `dev`.
+The two variables are what `/api/health` reports; without them it says `dev`.
 
 ## Common errors
 
-| Message                                                          | Fix                                                                                                                                                                  |
-| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A `Bitwarden …` message                                          | See [secrets.md](secrets.md).                                                                                                                                        |
-| `Authentication error [code: 10000]`                             | The Cloudflare token lacks a permission listed in [secrets.md](secrets.md), or expired: renew it.                                                                    |
-| The migration step fails on a D1 database it cannot find         | The database named by id in `wrangler.jsonc` is gone: recreate it (_How it is created_).                                                                             |
-| `wrangler deploy` refuses the custom domain: a DNS record exists | A record already holds the hostname: in the dashboard, _adrienlcp.com → DNS → Records_, delete it, then re-run the deploy.                                           |
-| The site answers `522` or a certificate error                    | The certificate is not issued yet: wait ten minutes. Still failing: dashboard → _Workers & Pages → melee → Settings → Domains & Routes_, and follow what it reports. |
-| `/admin` refuses every key, `/api/admin/*` answers 404           | The Worker has no `ADMIN_TOKEN`, or one shorter than 32 characters: set it (_Worker secrets_).                                                                       |
+| Message                                                    | Fix                                                                                                                                                                  |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A `Bitwarden …` message                                    | See [secrets.md](secrets.md).                                                                                                                                        |
+| `Authentication error [code: 10000]`                       | The Cloudflare token lacks a permission listed in [secrets.md](secrets.md), or expired: renew it.                                                                    |
+| The migration step fails on a D1 database it cannot find   | The database named by id in `hosting.ts` is gone: recreate it (_How it is created_).                                                                                 |
+| `cf deploy` refuses the custom domain: a DNS record exists | A record already holds the hostname: in the dashboard, _adrienlcp.com → DNS → Records_, delete it, then re-run the deploy.                                           |
+| The site answers `522` or a certificate error              | The certificate is not issued yet: wait ten minutes. Still failing: dashboard → _Workers & Pages → melee → Settings → Domains & Routes_, and follow what it reports. |
+| `/admin` refuses every key, `/api/admin/*` answers 404     | The Worker has no `ADMIN_TOKEN`, or one shorter than 32 characters: set it (_Worker secrets_).                                                                       |

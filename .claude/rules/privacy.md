@@ -10,7 +10,7 @@ paths:
   - "apps/server/src/infrastructure/music/**"
   - "apps/server/src/infrastructure/worker/**"
   - "apps/server/src/domain/room/room-deadlines.ts"
-  - "apps/server/wrangler.jsonc"
+  - "apps/server/cloudflare.config.ts"
 ---
 
 # Privacy

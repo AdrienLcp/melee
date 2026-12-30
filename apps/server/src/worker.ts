@@ -54,7 +54,7 @@ const app = createHttpApp()
 const CLOUDFLARE_ACCOUNT_ID = '431a529079f2d76802b95056e39950f0'
 
 /**
- * The `BUG_REPORT_MAIL` binding of `wrangler.jsonc` sends to this address
+ * The `BUG_REPORT_MAIL` binding of `cloudflare.config.ts` sends to this address
  * alone, verified in the account's Email Routing, from the domain whose
  * Email Routing is on (`docs/observability.md`, _Alerts_).
  */
@@ -172,7 +172,7 @@ app.get('*', async (context, next) => {
 })
 
 /**
- * The daily Cron Trigger of `wrangler.jsonc`: reports past their thirty days,
+ * The daily Cron Trigger of `cloudflare.config.ts`: reports past their thirty days,
  * and live-room rows no room has touched in a day. A failed run throws, so
  * Cloudflare lists it as failed and the next day tries again.
  */

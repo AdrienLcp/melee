@@ -6,13 +6,17 @@
   "type": "module",
   "scripts": {
     "blacksquare:build": "node --import tsx scripts/build-black-square-bank.ts",
-    "build": "wrangler types && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && wrangler deploy --dry-run --outdir dist",
+    "build": "cf workers types --quiet && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && cf build",
     "capitals:build": "node --import tsx scripts/build-capital-bank.ts",
-    "deploy": "wrangler deploy",
-    "dev": "wrangler d1 migrations apply OBSERVABILITY --local && wrangler dev --var DURABLE_OBJECT_JURISDICTION:none --var TRIAL_GAMES:true",
+    "deploy": "cf deploy",
+    "dev": "pnpm migrate:local && cf dev",
     "flags:build": "node --import tsx scripts/build-flag-bank.ts",
     "logic:figures": "node --import tsx scripts/build-logic-figures.ts",
+    "migrate:local": "cf d1 migrations apply da219bda-5eae-4e68-a8be-8da80db248ae --local",
+    "migrate:production": "cf d1 migrations apply da219bda-5eae-4e68-a8be-8da80db248ae",
+    "migrate:staging": "cf d1 migrations apply a40c59bb-5abb-47cd-9061-2128b4ff31fb",
     "pictures:build": "node --import tsx scripts/build-picture-bank.ts",
+    "preview": "pnpm migrate:local && cf build --mode development && vp preview",
     "quantities:build": "node --import tsx scripts/build-quantity-bank.ts",
     "questions:build": "node --import tsx scripts/build-question-bank.ts",
     "silhouettes:build": "node --import tsx scripts/build-silhouette-bank.ts",
@@ -35,6 +39,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@hono/node-server": "^2.2.0",
     "@melee/game": "workspace:*",
     "@types/d3-geo": "^3.1.1",
@@ -43,12 +48,13 @@
     "@types/topojson-specification": "^1.0.5",
     "@types/ws": "^8.18.2",
     "@vitest/coverage-v8": "catalog:",
+    "cf": "^1.4.0",
     "flag-icons": "7.9.0",
     "hyparquet": "^1.35.3",
     "sharp": "0.35.6",
     "tsx": "^4.23.16",
+    "vite-plus": "catalog:",
     "vitest": "catalog:",
-    "wrangler": "^4.177.0",
     "ws": "^8.23.4"
   }
 }

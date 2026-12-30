@@ -57,7 +57,7 @@ on this machine: several sessions' runs together starve it.
 that all is well after ([`docs/operations/production.md`](../docs/operations/production.md)).
 Claude does none of the three unless he asks for it in the session.
 
-`pnpm dev` runs the Worker under `wrangler dev` (3100) and the app (5273),
+`pnpm dev` runs the Worker under `cf dev` (3100) and the app (5273),
 `pnpm test` covers protocol, core and server, `pnpm test:core:watch` is the
 red-green loop. **Browser checks run on a local copy, never on staging**, which
 spends the daily quota production plays on (`docs/browser-driving.md`, _Local,

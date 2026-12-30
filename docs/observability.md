@@ -5,7 +5,7 @@ What the deployed game tells us about itself, and where to read it.
 | Source            | Holds                                                                                | Kept    | Read with                                      |
 | ----------------- | ------------------------------------------------------------------------------------ | ------- | ---------------------------------------------- |
 | Workers Logs      | every request, and every `logger` line                                               | 7 days  | Cloudflare dashboard → Workers → melee → Logs  |
-| `reports` (D1)    | each screen's errors, the server's own, reported clips, reports sent from the menu   | 30 days | `wrangler d1 execute` (below)                  |
+| `reports` (D1)    | each screen's errors, the server's own, reported clips, reports sent from the menu   | 30 days | `pnpm reports` (below)                         |
 | `rooms_live` (D1) | one row per open room somebody sat in: game, phase, seats, walls, the opening device | 1 day   | written by every room as it changes            |
 | `rounds` (D1)     | one row per round revealed or dropped: game, rubric, level, tallies, flags           | 13 mo.  | `pnpm stats`, `/admin`, `GET /api/admin/stats` |
 | `tables` (D1)     | one row per closed table: length, peak seats, wall, games, ending, door, markers     | 13 mo.  | the same                                       |
@@ -17,14 +17,14 @@ One room's whole evening is the filter `$workers.durableObjectId` — read the
 id off any line carrying the room's `code` (a `needle`) — and it holds what no
 `logger` line does: each socket's close with its code, every alarm, and the
 arrival time of every frame (never its payload). That is production alone:
-staging sets `invocation_logs: false` and keeps only its `logger` lines.
+staging sets `invocationLogs: false` and keeps only its `logger` lines.
 
 The Free plan takes in 0.5 GB of logs a day for the whole account, reset at
 00:00 UTC, and past it Cloudflare drops new lines until the reset; the game is
 not affected. On 23 December 2026 the account reached 75 % of it, on some
 72 000 Worker requests that were nearly all test browsers opening staging: a
 fresh browser then asked the Worker for every file of `/assets/*`. Those files
-have since gone out without it, free and uncounted (`wrangler.jsonc`,
+have since gone out without it, free and uncounted (`cloudflare.config.ts`,
 `assets`), and only a lost one still reaches it. The same day used
 75 % of the 100 000 Worker requests a day, and that ceiling is the one that
 stops the game (`pnpm usage` shows it). Production was 3 881 of those
@@ -48,8 +48,8 @@ of the day's (`usage-alert.ts`, production's hourly Cron Trigger), and so does
 that check when it keeps failing ([hosting](operations/hosting.md)).
 
 **A report sent from the menu** mails the owner once it is kept
-(`bug-report-mail.ts`, through the `BUG_REPORT_MAIL` `send_email` binding of
-`apps/server/wrangler.jsonc`, both environments). Email Routing is on for
+(`bug-report-mail.ts`, through the `BUG_REPORT_MAIL` `sendEmail` binding of
+`apps/server/cloudflare.config.ts`, both environments). Email Routing is on for
 `adrienlcp.com` — its MX, SPF and DKIM records were added by Cloudflare, and
 the domain had no mail before — and the binding sends from
 `melee@adrienlcp.com` to the account's verified address alone. The mail
@@ -74,8 +74,7 @@ repository:
   the account's plan offers, to the owner's address; then throw on purpose
   on staging once and check the mail arrives.
 - **A day with server errors.** Each one is a `server-error` row in
-  `reports`, read when somebody looks. Closing it: a second `send_email`
-  binding beside `BUG_REPORT_MAIL` (Email Routing is already on), and the
+  `reports`, read when somebody looks. Closing it: a second `sendEmail` binding beside `BUG_REPORT_MAIL` (Email Routing is already on), and the
   daily purge (`purgeObservability` in
   `apps/server/src/worker.ts`) counting the last day's `server-error` rows
   and sending one mail when there are any.
@@ -280,7 +279,7 @@ is not enabled on the account, so the bearer key stands in.
 The databases are `melee-observability-eu` (production) and
 `melee-staging-observability-eu` (staging), bound as `OBSERVABILITY`.
 `pnpm reports` (`scripts/operations/reports.ts`) runs the usual SELECTs
-through `wrangler d1 execute`, with the wrangler login on the machine:
+through `cf d1 raw`, with the cf login on the machine:
 
 ```sh
 pnpm reports             # the last twenty, newest first
@@ -291,8 +290,8 @@ pnpm reports delete 42   # erase one report (below)
 ```
 
 `--env staging` reads staging, `--local` the copy `pnpm dev` writes to
-(`apps/server/.wrangler/state`), `--limit` changes the row count and
-`--dry-run` prints the wrangler command — the starting point for a query of
+(`apps/server/.cloudflare/state`), `--limit` changes the row count and
+`--dry-run` prints the cf command — the starting point for a query of
 your own, run from `apps/server`.
 
 ## Erasing a report
@@ -347,13 +346,13 @@ renames the branch's file to the next one.
 statements that undo it (the same test refuses one without it). D1 records an
 applied migration by name and has no `down`, so undoing one is two steps, on
 the environment concerned: run the statements of its comment with
-`pnpm exec wrangler d1 execute OBSERVABILITY --remote [--env staging]
---command "…"` from `apps/server`, then forget the name with
+`pnpm exec cf d1 raw <database id> --sql "…"` (the ids are in
+`scripts/operations/hosting.ts`) from `apps/server`, then forget the name with
 `DELETE FROM d1_migrations WHERE name = '0002_…sql'`, and delete or fix the
 file before the next deploy applies it again. Because a migration is additive,
 the Worker already running never needed what it added, so the way back is
 safe while it serves. The day a migration drops or rewrites data, its way back
-is a restore — D1's Time Travel (`wrangler d1 time-travel restore`) to a
+is a restore — D1's Time Travel (`cf d1 time-travel restore`) to a
 moment before it ran — and that is written in its comment instead.
 
 ## Log lines

@@ -1,7 +1,7 @@
 # Deploying
 
 Two Workers on Cloudflare, built from the same commit by the same config
-(`apps/server/wrangler.jsonc`):
+(`apps/server/cloudflare.config.ts`):
 
 | Environment | Address                               | Worker          | Deployed by                                                       |
 | ----------- | ------------------------------------- | --------------- | ----------------------------------------------------------------- |
@@ -124,19 +124,20 @@ head (103 → 104):
 A deploy therefore needs no wait for a quiet hour unless the protocol
 changes; `pnpm tables:live` says whether one is needed then.
 
-| Error                                | Fix                                                                                     |
-| ------------------------------------ | --------------------------------------------------------------------------------------- |
-| `production serves` another commit   | A newer run deployed after this one: `gh run list --workflow deploy-production.yaml`.   |
-| `<sha> is not on main`               | Only a commit of `main` goes to production: push it there first.                        |
-| `<sha> predates the room secrets …`  | See _Roll back_: close the live rooms or wait a day, then `-f older-than-digests=true`. |
-| `<sha> has no green validate run`    | Its CI run failed or is still running: wait, or fix and ship again.                     |
-| `Authentication error [code: 10000]` | The Cloudflare token expired or lost a permission: renew it ([secrets.md](secrets.md)). |
+| Error                                 | Fix                                                                                     |
+| ------------------------------------- | --------------------------------------------------------------------------------------- |
+| `production serves` another commit    | A newer run deployed after this one: `gh run list --workflow deploy-production.yaml`.   |
+| `<sha> is not on main`                | Only a commit of `main` goes to production: push it there first.                        |
+| `<sha> predates cloudflare.config.ts` | It cannot be deployed any more: see _Roll back_, revert the change on `main`.           |
+| `<sha> predates the room secrets …`   | See _Roll back_: close the live rooms or wait a day, then `-f older-than-digests=true`. |
+| `<sha> has no green validate run`     | Its CI run failed or is still running: wait, or fix and ship again.                     |
+| `Authentication error [code: 10000]`  | The Cloudflare token expired or lost a permission: renew it ([secrets.md](secrets.md)). |
 
 ## Roll back
 
 A rollback of one or two versions is safe by construction, and CI holds it
 so: `rollback-drill` (`pnpm rollback:drill`), a job `validate` waits for,
-runs this commit's Worker under `wrangler dev`, opens a table of every
+runs this commit's Worker locally, opens a table of every
 shelved game and plays each into the middle of a round (a buzz holding the
 floor, a pause, a reveal, every game's round in play), stops it, starts the
 last production release on the same Durable Object storage, and has every
@@ -158,10 +159,18 @@ The same command, with the last good commit:
 pnpm deploy:production --commit <last good commit>
 ```
 
-When even two minutes is too long, `pnpm exec wrangler rollback` from
-`apps/server`, in a terminal set up as in [hosting.md](hosting.md), _Worker
-secrets_, puts the previous version back at once, with no build — the one
-command run from a laptop, since it ships nothing new. The next run of the
+**Never to a commit older than `apps/server/cloudflare.config.ts`.** The first
+deploy by `cf` declared the Durable Object classes under `exports`, and
+Cloudflare takes no `migrations` configuration, Wrangler's, after that
+([its documentation](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/)).
+The workflow refuses such a commit: revert the change on `main` and ship it.
+The drill still plays the releases before it, with their own Wrangler: it
+proves the rooms they left open survive the deploy.
+
+When even two minutes is too long, the dashboard (_Workers & Pages → melee →
+Deployments_, the previous version, _Rollback_) puts the previous version back
+at once, with no build. Cloudflare does not say whether it takes one uploaded
+before the switch above, and nobody has tried. The next run of the
 workflow replaces it, so follow it with a proper deploy of the fix. A
 migration already applied stays: migrations are additive for that reason.
 
@@ -171,7 +180,7 @@ written since keeps its host token, console and seats as digests alone, which
 the older Worker reads as no token at all: the room code would admit a wall,
 and its clip is the answer. The workflow refuses such a commit; close every
 live room or wait a day (a room lives no longer), then run it with
-`-f older-than-digests=true`. `wrangler rollback` has no such guard: it is
+`-f older-than-digests=true`. The dashboard has no such guard: it is
 for the version just before, never one behind that commit.
 
 ### Rehearse it on staging
@@ -188,12 +197,12 @@ Expected: the run green, its probe on the older commit, and
 commit as `build`. `gh workflow run ci.yaml --ref main` puts staging back on
 the head. No release is cut for staging. Rehearsed on 2026-12-21, one
 version back and two (`41273c3`, then `c78b42e`), each under a table in
-play: both green, and the table never noticed. `wrangler rollback --env
-staging` was not tried in that sitting.
+play: both green, and the table never noticed. The dashboard rollback
+was not tried in that sitting.
 
 ## Nothing else is deployed from a laptop
 
-`wrangler deploy` from a checkout ships whatever the working tree holds,
+`cf deploy` from a checkout ships whatever the working tree holds,
 uncommitted changes included, and stamps no commit. Both environments are
 deployed by CI only, with the `CLOUDFLARE_ACCOUNT_ID` repository secret and
 each environment's own `CLOUDFLARE_API_TOKEN`, written by `pnpm secrets:sync`

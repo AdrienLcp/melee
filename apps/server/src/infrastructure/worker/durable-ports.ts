@@ -1,4 +1,4 @@
-import { env } from 'cloudflare:workers'
+import { exports } from 'cloudflare:workers'
 
 import type { RoomCode } from '@melee/protocol/identifiers'
 
@@ -30,9 +30,9 @@ const inJurisdiction = <T extends Rpc.DurableObjectBranded | undefined>(
     ? namespace
     : namespace.jurisdiction(serverEnv.DURABLE_OBJECT_JURISDICTION)
 
-const rooms = () => inJurisdiction(env.ROOMS)
+const rooms = () => inJurisdiction(exports.RoomObject)
 
-const wallPairings = () => inJurisdiction(env.WALL_PAIRINGS)
+const wallPairings = () => inJurisdiction(exports.WallPairingObject)
 
 export const roomObjectFor = (code: RoomCode) => {
   const namespace = rooms()

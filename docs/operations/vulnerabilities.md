@@ -25,7 +25,7 @@ Worker and the page.
 Counted from the day the advisory is published. A **production** dependency
 is one `pnpm audit --prod` lists: it runs in the Worker or in a player's
 browser. A **dev** dependency only runs on a workstation or a CI runner
-(Wrangler's local server, Lighthouse, Playwright, the build).
+(the Worker's local server, Lighthouse, Playwright, the build).
 
 | Severity | Production dependency                 | Dev dependency                           |
 | -------- | ------------------------------------- | ---------------------------------------- |

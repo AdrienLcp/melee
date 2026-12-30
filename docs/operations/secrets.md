@@ -84,7 +84,7 @@ folder, the scripts use the default profile.
 
 Each script asks for the master password when the vault is locked, and keeps
 the session for that run only. To type it once for several commands in a
-row — the Wrangler commands of [hosting.md](hosting.md) among them —
+row — the `cf` commands of [hosting.md](hosting.md) among them —
 unlock in the terminal that runs them:
 
 ```powershell
@@ -135,11 +135,10 @@ Done once; until it is, the repository-level `CLOUDFLARE_API_TOKEN` (the
    repository one), and run step 4 again: both deploys now read their
    environment's token only.
 6. Revoke the old token on Cloudflare, and delete the `Cloudflare Pages token`
-   entry once [hosting.md](hosting.md), _Deploy by hand_, reads
-   `melee Cloudflare deploy production` instead.
+   entry once [hosting.md](hosting.md), _Deploy by hand_, reads `melee Cloudflare deploy production` instead
+   and `pnpm usage` and `pnpm storage` have a read-only entry of their own.
 
-GitHub Actions has no federated (OIDC) login to Cloudflare for
-`wrangler deploy`: Cloudflare's Workers CI guide and `wrangler-action` both
+GitHub Actions has no federated (OIDC) login to Cloudflare for a deploy: Cloudflare's Workers CI guide and `wrangler-action` both
 require an API token (checked 2026-12-03). The defence is the scope and the
 expiry above; read the guide again at each renewal.
 

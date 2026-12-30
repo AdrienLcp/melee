@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vite-plus/test'
 
 /**
- * Two branches each adding a `0002_*.sql` both land, and wrangler applies them
+ * Two branches each adding a `0002_*.sql` both land, and `cf` applies them
  * in file-name order as two migrations: nothing refuses the second number, so
  * this does. Rebasing onto a `main` that took the number renames the branch's
  * file to the next one.

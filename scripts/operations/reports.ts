@@ -1,10 +1,10 @@
 import { parseArgs } from 'node:util'
 
-import { REPOSITORY_ROOT, runCommand } from './shell.ts'
+import { queryCommand, readRows } from './observability-database.ts'
 
 /**
  * `pnpm reports` — reads the `reports` table of the OBSERVABILITY D1
- * database through `wrangler d1 execute`: the queries docs/observability.md
+ * database through `cf d1 raw`: the queries docs/observability.md
  * used to list by hand. Every query is a SELECT but `delete`, which answers
  * an erasure request (docs/observability.md, _Erasing a report_).
  *
@@ -18,21 +18,20 @@ import { REPOSITORY_ROOT, runCommand } from './shell.ts'
  *   pnpm reports delete 42           erase one report, and print its id if it was there
  *
  * Production by default; `--env staging` for staging, `--local` for the copy
- * `pnpm dev` writes to. Needs the wrangler login on the machine, or a terminal
+ * `pnpm dev` writes to. Needs the cf login on the machine, or a terminal
  * set up as in docs/operations/hosting.md, _Worker secrets_.
- * Exits with wrangler's status, 2 on a bad option.
+ * Exits 1 when the query cannot run, 2 on a bad option.
  */
 
 const SCOPE = 'reports'
 const DEFAULT_LIMIT = 20
-const SERVER_DIRECTORY = `${REPOSITORY_ROOT}apps/server`
 
 const USAGE = `Usage: pnpm reports [latest | bugs | top | show <id> | trail [<id>] | room <code> | delete <id>] [options]
 
   --env staging   read staging instead of production
   --local         read the local copy pnpm dev writes to
   --limit <n>     rows for latest, bugs and top (default ${DEFAULT_LIMIT})
-  --dry-run       print the wrangler command, run nothing
+  --dry-run       print the cf command, run nothing
   -h, --help      this help`
 
 type Query = { json: boolean; sql: string }
@@ -171,19 +170,16 @@ const limit =
 const query = queryFor(positionals, limit)
 const oneLineSql = query.sql.replace(/\s+/g, ' ')
 
-const command = [
-  'pnpm exec wrangler d1 execute OBSERVABILITY',
-  values.local ? '--local' : '--remote',
-  values.env ? `--env ${values.env}` : '',
-  query.json ? '--json' : '',
-  `--command "${oneLineSql}"`
-]
-  .filter(Boolean)
-  .join(' ')
+const where = values.local ? 'local' : values.env ? 'staging' : 'production'
 
 if (values['dry-run']) {
-  process.stdout.write(`${SCOPE}: would run, from apps/server:\n${command}\n`)
+  process.stdout.write(
+    `${SCOPE}: would run, from apps/server:\n${queryCommand(oneLineSql, where)}\n`
+  )
   process.exit(0)
 }
 
-process.exit(runCommand(command, { cwd: SERVER_DIRECTORY }) ? 0 : 1)
+const rows = readRows(oneLineSql, where) ?? process.exit(1)
+
+if (query.json) process.stdout.write(`${JSON.stringify(rows, null, 2)}\n`)
+else console.table(rows)

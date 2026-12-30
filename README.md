@@ -98,13 +98,13 @@ One Worker on Cloudflare, one origin. It serves the built app as static
 assets, the API, and the socket — which is what makes the QR code resolve for
 the phone that scans it — and every room is a Durable Object of its own, so a
 room keeps its state across a deploy and nothing sleeps between two evenings.
-[`apps/server/wrangler.jsonc`](apps/server/wrangler.jsonc) is the whole
+[`apps/server/cloudflare.config.ts`](apps/server/cloudflare.config.ts) is the whole
 configuration.
 
 Every push to `main`, or `gh workflow run ci.yaml` by hand, deploys `main` to
 **staging** once lint, tests and the end-to-end journeys are green:
 `https://staging.melee.adrienlcp.com`, the `melee-staging` Worker
-(`wrangler deploy --env staging`), with rooms of its own and kept out of search
+(`cf deploy --mode staging`), with rooms of its own and kept out of search
 engines. Production, `https://melee.adrienlcp.com`, is deployed by hand with
 `gh workflow run deploy-production.yaml` — the commit staging runs, or any
 commit of `main`, which is also the rollback. Shipping is `pnpm ship`: it

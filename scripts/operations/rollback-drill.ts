@@ -1,4 +1,5 @@
 import { type ChildProcess, execFileSync, spawn } from 'node:child_process'
+import { once } from 'node:events'
 import {
   existsSync,
   mkdirSync,
@@ -15,7 +16,8 @@ import { REPOSITORY_ROOT, exitWithError, printStep } from './shell.ts'
 
 const HELP = `rollback-drill — can one build of the Worker pick up the rooms another left?
 
-Runs the Worker of one commit under wrangler dev, opens a table per game on it
+Runs the Worker of one commit locally, with the tool that commit is built with
+(cf, or Wrangler before it), opens a table per game on it
 and plays each into the middle of a round (a buzz holding the floor, a round
 paused, a reveal up, every game's round in play), stops it, starts the Worker
 of another commit on the same Durable Object storage, and has every screen
@@ -51,7 +53,7 @@ worktree and installs it. Takes this checkout's end-to-end ports
 (e2e/support/worktree-ports.ts): not beside its own pnpm test:e2e.
 
 Exit 0 when every pair held, 1 when a room did not come back whole (the
-differences printed), 2 when a server would not start.
+differences printed), 2 when a server would not start or stop.
 
 Example:
   node scripts/operations/rollback-drill.ts
@@ -72,6 +74,7 @@ const CATALOGUE_PORT = E2E_PORTS.catalogue
 const ORIGIN = `http://127.0.0.1:${SERVER_PORT}`
 const SOCKET_ORIGIN = `ws://127.0.0.1:${SERVER_PORT}`
 const START_TIMEOUT_MS = 120_000
+const STOP_TIMEOUT_MS = 20_000
 const FRAME_TIMEOUT_MS = 10_000
 
 const git = (...args: string[]) =>
@@ -192,33 +195,69 @@ const protocolVersionOf = (tree: string): number => {
   )
 }
 
-const stopTree = (child: ChildProcess) => {
+/**
+ * Asked by a signal, never killed outright: `cf dev` runs the server in a
+ * process group of its own, which a kill leaves alive on the port, and the
+ * next commit's screens would come back to this one. `close` waits for the
+ * server too, which holds the output it was handed.
+ */
+const stopTree = async (child: ChildProcess) => {
   if (child.pid === undefined) return
+  const closed = once(child, 'close').then(() => true)
   try {
     if (process.platform === 'win32') {
       execFileSync('taskkill', ['/T', '/F', '/PID', String(child.pid)], {
         stdio: 'ignore'
       })
     } else {
-      process.kill(-child.pid, 'SIGKILL')
+      process.kill(-child.pid, 'SIGTERM')
     }
   } catch {
     // Already gone.
+    return
+  }
+  const isGone = await Promise.race([closed, wait(STOP_TIMEOUT_MS, false)])
+  if (!isGone) {
+    printStep(SCOPE, 'a server did not stop')
+    process.exit(2)
   }
 }
 
-const spawnIn = (cwd: string, command: string, args: string[]): ChildProcess =>
+const spawnIn = (
+  cwd: string,
+  command: string,
+  args: string[],
+  env: NodeJS.ProcessEnv = {}
+): ChildProcess =>
   spawn(command, args, {
     cwd,
     detached: process.platform !== 'win32',
+    env: { ...process.env, ...env },
     shell: process.platform === 'win32',
     stdio: ['ignore', 'pipe', 'pipe']
   })
 
-const startServer = async (
-  tree: string,
-  state: string
-): Promise<ChildProcess> => {
+const launchWithCf = (tree: string, state: string): ChildProcess => {
+  execFileSync(
+    'pnpm',
+    ['--filter', '@melee/server', 'migrate:local', '--persist-to', state],
+    { cwd: tree, shell: process.platform === 'win32', stdio: 'ignore' }
+  )
+
+  return spawnIn(
+    tree,
+    'pnpm',
+    ['--filter', '@melee/server', 'exec', 'cf', 'dev', '--mode', 'e2e'],
+    {
+      DEEZER_API_URL: `http://127.0.0.1:${CATALOGUE_PORT}`,
+      WORKER_PORT: String(SERVER_PORT),
+      WORKER_STATE: state
+    }
+  )
+}
+
+/** shortcut: only the releases before `cloudflare.config.ts`; goes once two later ones are in production. */
+const launchWithWrangler = (tree: string, state: string): ChildProcess => {
   // wrangler dev exits on an assets folder that does not exist.
   mkdirSync(join(tree, 'apps/game/dist'), { recursive: true })
   execFileSync(
@@ -238,7 +277,7 @@ const startServer = async (
     ],
     { cwd: tree, shell: process.platform === 'win32', stdio: 'ignore' }
   )
-  const server = spawnIn(tree, 'pnpm', [
+  return spawnIn(tree, 'pnpm', [
     '--filter',
     '@melee/server',
     'exec',
@@ -255,6 +294,18 @@ const startServer = async (
     '--var',
     'DURABLE_OBJECT_JURISDICTION:none'
   ])
+}
+
+const startServer = async (
+  tree: string,
+  state: string
+): Promise<ChildProcess> => {
+  const isBuiltWithCf = existsSync(
+    join(tree, 'apps/server/cloudflare.config.ts')
+  )
+  const server = isBuiltWithCf
+    ? launchWithCf(tree, state)
+    : launchWithWrangler(tree, state)
   let output = ''
   server.stdout?.on('data', (chunk) => (output += chunk))
   server.stderr?.on('data', (chunk) => (output += chunk))
@@ -267,7 +318,7 @@ const startServer = async (
     if (answered) return server
     await wait(500)
   }
-  stopTree(server)
+  await stopTree(server)
   console.error(output.slice(-4000))
   printStep(SCOPE, `the Worker of ${tree} did not start`)
   process.exit(2)
@@ -661,8 +712,7 @@ try {
     const screensLeftAt = nowMs()
     for (const table of tables)
       for (const screen of table.screens) screen.close()
-    stopTree(writing)
-    await wait(1000)
+    await stopTree(writing)
     printStep(SCOPE, `${label}: ${tables.length} tables written, reading`)
     const reading = await startServer(readerTree, state)
     const readerVersion = protocolVersionOf(readerTree)
@@ -678,11 +728,10 @@ try {
       }
     }
     for (const line of skipped) console.info(`· ${label} skipped ${line}`)
-    stopTree(reading)
-    await wait(1000)
+    await stopTree(reading)
   }
 } finally {
-  stopTree(stub)
+  await stopTree(stub)
   if (!argv.includes('--keep')) {
     for (const tree of drillTrees()) {
       try {

@@ -69,6 +69,12 @@ jobs:
           fi
           sha=$(git rev-parse --verify "${requested}^{commit}")
           git merge-base --is-ancestor "$sha" origin/main || { echo "::error::$sha is not on main"; exit 1; }
+          # Cloudflare takes no Worker configured the way of Wrangler once one
+          # was deployed by cf (docs/operations/deploying.md, _Roll back_).
+          if ! git cat-file -e "${sha}:apps/server/cloudflare.config.ts"; then
+            echo "::error::$sha predates cloudflare.config.ts and cannot be deployed any more: revert the change on main instead"
+            exit 1
+          fi
           # A room written since stores its secrets as digests alone, which an
           # older Worker reads as no token at all: the room code would then
           # admit a wall. Rooms live a day (docs/operations/deploying.md).
@@ -98,21 +104,20 @@ jobs:
       # Before the Worker, so the code that writes a new column never meets a
       # database without it. A migration is additive for the same reason.
       - name: Migrate the observability database
-        run: |
-          scope=(); [ "$TARGET" = staging ] && scope=(--env staging)
-          pnpm --filter @melee/server exec wrangler d1 migrations apply OBSERVABILITY --remote "${scope[@]}"
+        run: pnpm --filter @melee/server "migrate:$TARGET"
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
+      # `cf deploy` builds the Worker again, over the game built above: the
+      # environment and the commit are written into the build.
       # A room in progress does not notice: its Durable Object takes the new
       # code between two frames and keeps its sockets
       # (docs/operations/deploying.md, What a deploy does to a table).
       - name: Deploy
-        run: |
-          scope=(); [ "$TARGET" = staging ] && scope=(--env staging)
-          pnpm --filter @melee/server exec wrangler deploy "${scope[@]}" --var "GIT_COMMIT:$(git rev-parse HEAD)" --var "GIT_COMMIT_EPOCH:$(git log -1 --format=%ct)"
+        run: GIT_COMMIT_EPOCH=$(git log -1 --format=%ct) pnpm --filter @melee/server exec cf deploy --mode "$TARGET"
         env:
+          GIT_COMMIT: ${{ steps.commit.outputs.sha }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 

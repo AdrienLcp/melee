@@ -11,7 +11,7 @@ const isExactOrigin = (entry: string) =>
   URL.canParse(entry) && new URL(entry).origin === entry
 
 const envSchema = z.object({
-  /** A Worker secret (`wrangler secret put ADMIN_TOKEN`) that opens `/api/admin/*`; absent, those routes answer 404. */
+  /** A Worker secret (`pnpm worker:secret`) that opens `/api/admin/*`; absent, those routes answer 404. */
   ADMIN_TOKEN: z.string().optional(),
   /**
    * Comma-separated origins besides the server's own that may call the API

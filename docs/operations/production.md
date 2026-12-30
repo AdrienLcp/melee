@@ -4,7 +4,7 @@ Adrien's procedure, from a terminal. Claude runs none of it unless asked. What
 the deploy does underneath, and every error it can print, is in
 [deploying.md](deploying.md).
 
-Prerequisites: `gh` logged in (`gh auth status`), the `wrangler` login
+Prerequisites: `gh` logged in (`gh auth status`), the `cf` login
 for step 2, the Bitwarden CLI unlocked for the last command of step 5. Every command runs from the main checkout, brought up to date:
 
 ```powershell

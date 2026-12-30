@@ -5,8 +5,10 @@ import {
   CEILINGS,
   readSpendings
 } from '../../apps/server/src/infrastructure/usage/cloudflare-usage.ts'
+import { readSecret } from './bitwarden.ts'
 import { HOSTING } from './hosting.ts'
-import { exitWithError, readCommand } from './shell.ts'
+import { SECRET_ENTRIES } from './secret-entries.ts'
+import { exitWithError } from './shell.ts'
 
 /**
  * `pnpm usage` — what the Cloudflare account spent per day against the Free
@@ -22,8 +24,9 @@ import { exitWithError, readCommand } from './shell.ts'
  * Production's Worker checks the same figures every hour and mails the owner as
  * one nears (docs/operations/hosting.md, _The Free plan's daily ceilings_).
  *
- * Reads the token in CLOUDFLARE_API_TOKEN, or the one of `wrangler login`, never
- * printed. Changes nothing. Exits 1 when Cloudflare refuses, 2 on a bad option.
+ * Reads the token in CLOUDFLARE_API_TOKEN, or the Bitwarden entry
+ * `cloudflareToken` names, never printed. Changes nothing. Exits 1 when
+ * Cloudflare refuses, 2 on a bad option.
  */
 
 const SCOPE = 'usage'
@@ -79,18 +82,15 @@ if (!Number.isInteger(days) || days <= 0 || days > 31) {
   refuse(`--days must be an integer from 1 to 31, got "${values.days}"`)
 }
 
-const readLoginToken = () => {
-  const { ok, stdout } = readCommand('pnpm exec wrangler auth token', {
-    cwd: HOSTING.workerDirectory
-  })
+const readBitwardenToken = () => {
+  const secret = readSecret(SECRET_ENTRIES.cloudflareToken)
 
-  return ok ? stdout.split('\n').at(-1) : undefined
+  return secret.status === 'success'
+    ? secret.data
+    : exitWithError(SCOPE, secret.error)
 }
 
-const bearer =
-  process.env.CLOUDFLARE_API_TOKEN ||
-  readLoginToken() ||
-  exitWithError(SCOPE, 'no Cloudflare token: run `wrangler login` first')
+const bearer = process.env.CLOUDFLARE_API_TOKEN || readBitwardenToken()
 
 const askCloudflare = async (path: string) => {
   const response = await fetch(`https://api.cloudflare.com/client/v4/${path}`, {

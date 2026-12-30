@@ -1342,6 +1342,13 @@ one part.
 
 ### Internal
 
+- `[Server]` **`cf` replaces Wrangler.** The Worker is described by
+  `apps/server/cloudflare.config.ts`, staging and production sharing all but
+  their names, domains, database and rate limits, and built by Vite, over the
+  game built first. A variable of the local modes reaches no deployed Worker.
+  Cloudflare takes no commit older than this one once it is deployed: a bad
+  deploy is reverted on `main` (`docs/operations/deploying.md`, _Roll back_).
+  `pnpm usage` and `pnpm storage` read their token from Bitwarden.
 - **A mail comes before Cloudflare's daily limits do.** Production's server
   reads every hour what the account spent today — requests, object duration,
   database rows — and mails the owner past 50 %, then 80 %, of a ceiling, once

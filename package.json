@@ -18,7 +18,7 @@
     "dev": "pnpm --parallel --filter @melee/server --filter @melee/game dev",
     "lighthouse": "node --import tsx scripts/lighthouse.ts",
     "lint": "vp check --fix",
-    "lint:ci": "pnpm --filter @melee/server exec wrangler types && vp check",
+    "lint:ci": "pnpm --filter @melee/server exec cf workers types --quiet && vp check",
     "prepare": "git config core.hooksPath .githooks",
     "reports": "node scripts/operations/reports.ts",
     "scale:measure": "node --import tsx scripts/measure-scale-figures.ts",

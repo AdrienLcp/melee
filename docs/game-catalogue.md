@@ -168,7 +168,7 @@ first step:
   kinds that are served and drawn, with no card, no front door and no
   place in any other ready-made line-up.
 - A Worker variable, `TRIAL_GAMES`, `"true"` on staging alone
-  (`apps/server/wrangler.jsonc:105`, `apps/server/src/env.ts`), as
+  (`apps/server/cloudflare.config.ts`, `apps/server/src/env.ts`), as
   `INDEXABLE` is. Both Workers are built by one config, so the switch is
   read at run time and never at build time.
 - With the switch off the server refuses a trial kind wherever one can

@@ -1,11 +1,11 @@
-import { execFileSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, realpathSync, rmSync } from 'node:fs'
 import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
+import { cloudflare } from '@cloudflare/vite-plugin'
+import { createBuilder, type InlineConfig, preview } from 'vite-plus'
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test'
-import { unstable_startWorker } from 'wrangler'
 
 import {
   DEFAULT_BUZZER_SETTINGS,
@@ -70,142 +70,56 @@ const COUNTDOWN_RESUMED_WITHIN_MS = COUNTDOWN_OUTLIVING_A_RESTART_MS + 4_000
 
 const RUNTIME_BOOT_MS = 60_000
 
-const SERVER_ROOT = resolve(import.meta.dirname, '../..')
+const WORKER_ROOT = resolve(import.meta.dirname, 'reopening-worker')
 
-// The deployed config without its static assets: `wrangler.jsonc` points them
-// at the game's build, which a test run must not depend on.
-const testConfig = ({
-  main,
-  noBundle
-}: {
-  main: string
-  noBundle: boolean
-}) => ({
-  compatibility_date: '2026-11-05',
-  compatibility_flags: ['nodejs_compat'],
-  durable_objects: {
-    bindings: [
-      { class_name: 'RoomObject', name: 'ROOMS' },
-      { class_name: 'WallPairingObject', name: 'WALL_PAIRINGS' }
-    ]
-  },
-  main,
-  migrations: [
-    {
-      new_sqlite_classes: ['RoomObject', 'WallPairingObject'],
-      tag: 'v1'
-    }
+const stateDirectory = realpathSync.native(
+  mkdtempSync(join(tmpdir(), 'melee-worker-'))
+)
+
+const viteConfig = (): InlineConfig => ({
+  configFile: false,
+  logLevel: 'error',
+  plugins: [
+    cloudflare({
+      inspectorPort: false,
+      persistState: { path: join(stateDirectory, 'state') }
+    })
   ],
-  name: 'melee-test',
-  no_bundle: noBundle,
-  ratelimits: [
-    {
-      name: 'ROOM_CREATION_LIMITER',
-      namespace_id: '1001',
-      simple: { limit: 1000, period: 60 }
-    },
-    {
-      name: 'ROOM_LOOKUP_LIMITER',
-      namespace_id: '1013',
-      simple: { limit: 1000, period: 60 }
-    },
-    {
-      name: 'ROOM_SOCKET_LIMITER',
-      namespace_id: '1015',
-      simple: { limit: 1000, period: 60 }
-    }
-  ],
-  // The local runtime implements no jurisdiction.
-  vars: { DURABLE_OBJECT_JURISDICTION: 'none' }
+  preview: { host: '127.0.0.1', port: 0 },
+  resolve: { alias: { '@': resolve(import.meta.dirname, '..') } },
+  root: WORKER_ROOT
 })
 
-const writeConfig = (path: string, config: ReturnType<typeof testConfig>) => {
-  writeFileSync(path, JSON.stringify(config))
-
-  return path
-}
-
-/**
- * Bundled once, while the file is collected and no timeout runs: left to
- * `unstable_startWorker`, every start bundles the worker again and its first
- * request waits on that, which a loaded machine stretched past the test's
- * minute. A restart then only starts the runtime again.
- */
-const bundleWorker = (directory: string): string => {
-  const sourceConfig = writeConfig(
-    join(directory, 'wrangler.source.json'),
-    testConfig({
-      main: join(SERVER_ROOT, 'src/__tests__/worker-reopening-codes.ts'),
-      noBundle: false
-    })
-  )
-  const outdir = join(directory, 'bundle')
-
-  execFileSync(
-    process.execPath,
-    [
-      join(SERVER_ROOT, 'node_modules/wrangler/bin/wrangler.js'),
-      'deploy',
-      '--dry-run',
-      '--config',
-      sourceConfig,
-      '--outdir',
-      outdir
-    ],
-    { cwd: SERVER_ROOT, stdio: 'ignore' }
-  )
-
-  return writeConfig(
-    join(directory, 'wrangler.json'),
-    testConfig({
-      main: join(outdir, 'worker-reopening-codes.js'),
-      noBundle: true
-    })
-  )
-}
-
-const stateDirectory = mkdtempSync(join(tmpdir(), 'melee-worker-'))
-const configPath = bundleWorker(stateDirectory)
+// Built once, while the file is collected and no timeout runs: a restart then
+// only starts the runtime again.
+await (await createBuilder(viteConfig())).buildApp()
 
 const bootRuntime = async (): Promise<RoomHarness> => {
-  const worker = await unstable_startWorker({
-    config: configPath,
-    dev: {
-      inspector: false,
-      persist: join(stateDirectory, 'state'),
-      server: { hostname: '127.0.0.1', port: 0 }
-    }
-  })
-  const died = new Promise<never>((_resolve, reject) => {
-    worker.raw.on('error', reject)
-  })
+  const server = await preview(viteConfig())
+  const url = new URL(server.resolvedUrls?.local[0] ?? '')
 
   try {
-    const url = await Promise.race([worker.url, died])
-
     // The address answers before the worker behind it has started.
-    await Promise.race([fetch(new URL(API_ROUTES.health, url)), died])
+    const { status } = await fetch(new URL(API_ROUTES.health, url))
 
-    return harnessAt({
-      origin: url.host,
-      shutDown: () => worker.dispose()
-    })
+    if (status !== 200) {
+      throw new Error(`The worker answered ${status} as it started`)
+    }
   } catch (error) {
-    // `dispose` waits for an address a dead boot never gives, and tearing the
-    // rest down rejects with the failure already in hand.
-    await worker.raw.teardown().catch(() => {})
+    await server.close()
     throw error
   }
+
+  return harnessAt({ origin: url.host, shutDown: () => server.close() })
 }
 
 const MOST_BOOTS = 3
 
 /**
- * Wrangler starts two `workerd` processes for one worker, and a machine busy
- * with other sessions now and then loses one as it starts. That boot is thrown
- * away and another started: left alone, its address never answered and every
- * test after it failed. A worker that cannot start fails them all, and the
- * last failure is the one reported.
+ * A machine busy with other sessions now and then loses `workerd` as it starts.
+ * That boot is thrown away and another started: left alone, every test after it
+ * failed. A worker that cannot start fails them all, and the last failure is
+ * the one reported.
  */
 const startRuntime = async (): Promise<RoomHarness> => {
   for (let boot = 1; ; boot++) {

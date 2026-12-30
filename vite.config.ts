@@ -98,7 +98,7 @@ export default defineConfig({
       'no-console': [
         'error',
         {
-          allow: ['debug', 'error', 'info', 'warn']
+          allow: ['debug', 'error', 'info', 'table', 'warn']
         }
       ],
       'no-restricted-globals': [

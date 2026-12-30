@@ -8,5 +8,7 @@ export const SECRET_ENTRIES = {
     production: 'melee Cloudflare deploy production',
     staging: 'melee Cloudflare deploy staging'
   },
+  /** Reads the account's figures: `pnpm usage` and `pnpm storage`. */
+  cloudflareToken: 'Cloudflare Pages token',
   githubToken: 'Github PAT'
 } as const

@@ -6,7 +6,7 @@ import { exitWithError, printStep } from './shell.ts'
  * Reads a deployed Melee from outside, the way a screen arriving at the table
  * would: the build it serves, the page shell and one of its scripts with the
  * cache headers each must carry, a script no build holds, and a room lookup
- * that wakes a Durable Object. Run by both deploy jobs right after `wrangler deploy`, with the
+ * that wakes a Durable Object. Run by both deploy jobs right after `cf deploy`, with the
  * commit they deployed, and by `probe.yaml` on a schedule, without one.
  *
  *   node scripts/operations/probe.ts https://staging.melee.adrienlcp.com 0f75a67…

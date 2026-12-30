@@ -7,7 +7,7 @@ import {
   type Spending
 } from '@/infrastructure/usage/cloudflare-usage'
 
-/** The Cron Trigger of `wrangler.jsonc` that runs the check, production's alone. */
+/** The Cron Trigger of `cloudflare.config.ts` that runs the check, production's alone. */
 export const USAGE_CHECK_CRON = '47 * * * *'
 
 /** The shares of a ceiling that mail the owner, in percent. */

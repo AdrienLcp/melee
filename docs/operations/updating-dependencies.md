@@ -22,8 +22,8 @@ Then:
    breaking changes. Three need more than that:
    - **TypeScript** stays on the native 7.x line; a tool that needs the
      JavaScript compiler API would pin it back (`.claude/CLAUDE.md`).
-   - **Wrangler** may move the `compatibility_date` it accepts: bump it in
-     `apps/server/wrangler.jsonc` deliberately, never as a side effect.
+   - **`cf` and `@cloudflare/vite-plugin`** may move the `compatibilityDate` they
+     accept: bump it in `apps/server/cloudflare.config.ts` deliberately, never as a side effect.
    - **`@adrienlcp/*`** are Adrien's own bricks: a change to one is made in
      its repository, and lands here only as this bump.
 2. Check everything:

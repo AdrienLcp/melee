@@ -10,9 +10,11 @@
   },
   "extends": "../../tsconfig.json",
   "files": [
-    "worker-configuration.d.ts",
+    ".cloudflare/types/index.d.ts",
+    "cloudflare.config.ts",
     "src/worker.ts",
-    "src/__tests__/worker-reopening-codes.ts"
+    "src/__tests__/reopening-worker/cloudflare.config.ts",
+    "src/__tests__/reopening-worker/worker.ts"
   ],
   "include": []
 }

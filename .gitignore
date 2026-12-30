@@ -6,15 +6,14 @@
 
 *.tsbuildinfo
 
-# Wrangler's local state, and the types `wrangler types` writes on install.
-**/.wrangler
-worker-configuration.d.ts
+# cf's builds, its local state, and the types `cf workers types` writes.
+**/.cloudflare
 
 # Secrets are never committed. Public config lives in committed .env files
 # (Vite convention); anything private goes in a gitignored .env.local override.
 *.env.local
 *.env.*.local
-# Wrangler's local secrets (`ADMIN_TOKEN` for `pnpm dev`).
+# The Worker's local secrets (`ADMIN_TOKEN` for `pnpm dev`).
 .dev.vars*
 
 .claude/settings.local.json

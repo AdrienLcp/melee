@@ -39,8 +39,8 @@ module.exports = {
       settings: {
         onlyCategories: ['accessibility', 'best-practices', 'seo']
       },
-      startServerCommand: 'pnpm --filter @melee/server dev',
-      startServerReadyPattern: 'Ready on',
+      startServerCommand: 'pnpm --filter @melee/server preview',
+      startServerReadyPattern: 'Local:',
       url: [...FRONT_DOORS.map((path) => `${ORIGIN}${path}`), PLAYER_ARRIVAL]
     },
     upload: {
