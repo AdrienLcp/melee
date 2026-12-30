@@ -61,10 +61,16 @@ const play = (
   audio: HTMLAudioElement,
   onRefused: (refusal: ClipRefusal) => void
 ): void => {
+  const { src } = audio
+
   void audio.play().catch((refusal: unknown) => {
     const refused = clipRefusalFor(nameOf(refusal))
+    // A file that fails under a play fires `error` first, whose handler has
+    // already loaded the clip from elsewhere: the rejection is old news, and
+    // heard as a second failure it told the room the clip was silent.
+    const isOldNews = refused === 'unsupported' && audio.src !== src
 
-    if (refused !== null) {
+    if (refused !== null && !isOldNews) {
       onRefused(refused)
     }
   })
