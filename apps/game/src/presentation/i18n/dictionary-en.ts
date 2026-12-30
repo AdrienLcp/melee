@@ -1529,7 +1529,7 @@ export const EN_DICTIONARY = defineDictionary({
         second:
           'Five clues open one after another on every screen, from the hardest to the most obvious. You get one answer per clue.',
         third:
-          'A wrong answer only costs you that clue: wait for the next one and try again.'
+          'When you pick from four choices, you can change your mind until the next clue, but a wrong pick puts you out for the round. When you type or buzz, you try again on the next clue.'
       }
     },
     howTo: 'Read the clues and find the answer as early as you can.',

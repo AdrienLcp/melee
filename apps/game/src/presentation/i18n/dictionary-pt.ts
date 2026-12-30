@@ -1657,7 +1657,7 @@ const PORTUGUESE = defineDictionary({
         second:
           'Cinco pistas abrem-se umas atrás das outras em cada ecrã, da mais difícil à mais óbvia. Uma resposta por pista.',
         third:
-          'Uma resposta errada só te custa essa pista: espera pela seguinte e tenta outra vez.'
+          'Quando escolhes entre quatro sugestões, podes mudar de ideias até à próxima pista, mas um erro elimina-te até ao fim da ronda. Quando escreves ou tocas na campainha, tentas outra vez na pista seguinte.'
       }
     },
     howTo: 'Lê as pistas e descobre a resposta o mais cedo possível.',

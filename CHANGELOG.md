@@ -608,6 +608,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The rules of _Cinq indices_ say what a wrong answer costs.** They
+  promised another try on the next clue, which is true when typing or buzzing:
+  a wrong pick among the four names puts the player out for the round.
 - `[Game]` **The music no longer stays silent on an iPhone that loaded it too
   early.** Safari before 27 can hand over a part of the app before it has run;
   every part loaded on demand is now waited for until it is ready.

@@ -1494,7 +1494,7 @@ export const FR_DICTIONARY = defineDictionary({
         second:
           'Cinq indices s’ouvrent l’un après l’autre sur chaque écran, du plus difficile au plus évident. Une réponse par indice.',
         third:
-          'Une mauvaise réponse ne te coûte que cet indice\u00a0: attends le suivant et retente.'
+          'Quand tu choisis parmi quatre propositions, tu peux changer d’avis jusqu’au prochain indice, mais une erreur t’élimine pour la manche. Quand tu écris ou que tu buzzes, tu retentes à l’indice suivant.'
       }
     },
     howTo: 'Lis les indices et trouve la réponse le plus tôt possible.',
