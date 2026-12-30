@@ -1,11 +1,13 @@
 import { type AtlasPlaces, placesOfTarget } from '@melee/protocol/atlas'
 import { HIGHER_LOWER_PAIR_COUNT } from '@melee/protocol/higher-lower'
+import type { RoomCode } from '@melee/protocol/identifiers'
 import type {
   HostRoomView,
   HostRoundContent,
   RoundContent,
   RoundView
 } from '@melee/protocol/room'
+import { API_ROUTES, fillRoute } from '@melee/protocol/routes'
 import type { HalvesVerdict, Verdict } from '@melee/protocol/scoring'
 import type { SentColour } from '@melee/protocol/swatch'
 import {
@@ -26,6 +28,21 @@ export const blindtestContent = (
   round: RoundView | null | undefined
 ): Extract<RoundContent, { kind: 'blindtest' }> | null =>
   round?.content.kind === 'blindtest' ? round.content : null
+
+/** The round's clip through our own server, which names no track and which nothing that blocks Deezer stops. */
+export const clipRouteFor = ({
+  roomCode,
+  round
+}: {
+  roomCode: RoomCode
+  round: RoundView | null | undefined
+}): string | null => {
+  const clipId = blindtestContent(round)?.clipId ?? ''
+
+  return clipId === ''
+    ? null
+    : fillRoute(API_ROUTES.roomClip, { clipId, code: roomCode })
+}
 
 export const quizContent = (
   round: RoundView | null | undefined

@@ -371,6 +371,7 @@ type SoundedView = {
 
 export const useRoundAudio = ({
   audioUrl: previewUrl,
+  backupUrl = null,
   clock,
   isSounding,
   joinsReveal,
@@ -380,6 +381,8 @@ export const useRoundAudio = ({
 }: {
   /** Where the round's clip is loaded from, and `null` on a round without one. */
   audioUrl: string | null
+  /** Where the same clip is loaded from once `audioUrl` would not sound. */
+  backupUrl?: string | null
   clock: ClockEstimate | null
   /** Whether this screen plays the clip: the speaker, or one whose sound somebody turned on. */
   isSounding: boolean
@@ -412,6 +415,12 @@ export const useRoundAudio = ({
   const loadedRef = useRef<LoadedClip | null>(null)
   /** The clip this screen last loaded again after it would not sound. */
   const retriedRef = useRef<string | null>(null)
+  /**
+   * Whether clips load from `backupUrl`. Kept from one round to the next: a
+   * network that blocks Deezer blocks every clip, and each would open on
+   * seconds of silence.
+   */
+  const usesBackupRef = useRef(false)
   /** When the round's elapsed time was last heard, to tell where it is now. */
   const elapsedSeenAtRef = useRef(0)
   /**
@@ -459,6 +468,12 @@ export const useRoundAudio = ({
     setDecks(null)
     setRefusal(refused)
   }, [])
+
+  const loadRoundClip = useEffectEvent(
+    (deck: HTMLAudioElement, url: string): void => {
+      loadClip(deck, usesBackupRef.current ? (backupUrl ?? url) : url)
+    }
+  )
 
   // Every pong moves the clock estimate, and a dependency on it would re-arm
   // the clip — restarting a running one — several times a second.
@@ -631,7 +646,8 @@ export const useRoundAudio = ({
       }
 
       retriedRef.current = clip
-      loadClip(loaded.deck, loaded.url)
+      usesBackupRef.current = !usesBackupRef.current
+      loadRoundClip(loaded.deck, loaded.url)
 
       // A countdown's clip is started by its own schedule, which still holds.
       if (
@@ -820,7 +836,7 @@ export const useRoundAudio = ({
         const [deck] = decks
 
         loadedRef.current = { deck, roundId, url: previewUrl }
-        loadClip(deck, previewUrl)
+        loadRoundClip(deck, previewUrl)
         moveTo(deck, clipStartMs)
 
         if (!isPaused && !hasEnded) {
@@ -905,10 +921,10 @@ export const useRoundAudio = ({
       const spare = previous?.deck === decks[0] ? decks[1] : decks[0]
 
       loadedRef.current = { deck: spare, roundId, url: previewUrl }
-      loadClip(spare, previewUrl)
+      loadRoundClip(spare, previewUrl)
     } else if (previous.url !== previewUrl) {
       loadedRef.current = { ...previous, url: previewUrl }
-      loadClip(previous.deck, previewUrl)
+      loadRoundClip(previous.deck, previewUrl)
     }
 
     const deck = loadedRef.current?.deck ?? decks[0]

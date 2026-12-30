@@ -623,6 +623,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The blind test plays where the network or a blocker cuts Deezer
+  off.** The host's screen and the big screen loaded each clip from Deezer
+  alone, and stayed silent when it did not answer. They now load it through
+  Melee's server instead, as players' phones do, for the rest of the evening.
 - `[Server]` **The quiz's Python questions are no longer easy ones.** _Facile_
   dealt eight of them, in French and Portuguese, to tables that do not code.
   They now come up in _Mélangé_ and _Difficile_ alone, and each names Python.

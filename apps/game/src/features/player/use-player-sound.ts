@@ -2,13 +2,12 @@ import { useEffect, useEffectEvent } from 'react'
 
 import type { RoomCode } from '@melee/protocol/identifiers'
 import type { PlayerRoomView } from '@melee/protocol/room'
-import { API_ROUTES, fillRoute } from '@melee/protocol/routes'
 
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
 import { type ClipOfferState, useClipNotice } from '@/features/host/clip-offer'
 import { type ArmingAsked, useRoundAudio } from '@/features/host/round-audio'
-import { blindtestContent } from '@/helpers/round-content'
+import { blindtestContent, clipRouteFor } from '@/helpers/round-content'
 import { hasPageBeenPressed, onEveryPress } from '@/infrastructure/browser'
 import { useAmbientMusic } from '@/presentation/audio/ambient-music'
 import { audibleVolume } from '@/presentation/audio/audible-volume'
@@ -42,12 +41,8 @@ export const usePlayerSound = ({
   })
   const volume = audibleVolume(useVolume().volume)
   const heard = isOn ? view : null
-  const clipId = blindtestContent(heard?.round)?.clipId ?? null
   const { canPlay, fault, refusal, unlock } = useRoundAudio({
-    audioUrl:
-      clipId === null
-        ? null
-        : fillRoute(API_ROUTES.roomClip, { clipId, code: roomCode }),
+    audioUrl: clipRouteFor({ roomCode, round: heard?.round }),
     clock,
     isSounding: isOn,
     joinsReveal: true,

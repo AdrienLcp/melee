@@ -19,7 +19,8 @@ import { useSlateWall } from '@/features/host/use-slate-wall'
 import { NotFoundPage } from '@/features/not-found/not-found-page'
 import {
   blackSquareContent,
-  blindtestHostContent
+  blindtestHostContent,
+  clipRouteFor
 } from '@/helpers/round-content'
 import { useWallConnection } from '@/infrastructure/messaging/use-wall-connection'
 import {
@@ -172,6 +173,7 @@ const Wall: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
 
   const { canPlay, fault, refusal, unlock } = useRoundAudio({
     audioUrl: blindtestHostContent(soundingView)?.audioUrl ?? null,
+    backupUrl: clipRouteFor({ roomCode, round: soundingView?.round }),
     clock,
     isSounding: isSpeaker || ownSound.isOn,
     joinsReveal: !isSpeaker,

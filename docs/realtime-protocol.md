@@ -1318,7 +1318,8 @@ A player's view never holds `audioUrl`: a Deezer address carries the track id,
 which Deezer resolves into the answer. It holds `round.content.clipId`, minted
 as the round opens and again when its clip is replaced, and a player's screen
 with its sound on loads `GET /api/rooms/:code/clips/:clipId`, which the Worker
-streams. What a screen's owner chose against the room's default is stored on the device
+streams. The console and the wall fall back on that route when `audioUrl` would
+not sound, and stay on it until it fails in turn. What a screen's owner chose against the room's default is stored on the device
 (`melee:own-sound`): the server is never told.
 
 `audioUrl` and `track` are separate because a host who has taken a seat keeps

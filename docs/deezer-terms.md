@@ -41,7 +41,9 @@ available through them.
 - **The console and the wall**, while they sound — as the room's speaker, or
   because somebody turned their sound on — fetch each round's preview straight
   from `*.dzcdn.net`, and the sound check's sample.
-  Deezer sees that screen's address and a request for that clip.
+  Deezer sees that screen's address and a request for that clip. Where the
+  CDN does not answer (a blocker, a filtered network), the screen loads its
+  clips from the player's route below instead.
 - **A player's screen** with its sound on loads the clip from
   `GET /api/rooms/:code/clips/:clipId`, which streams it from Deezer's CDN
   (`fetchClip`). The id is minted per round: it names no track, so the address

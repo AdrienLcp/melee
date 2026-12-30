@@ -48,6 +48,7 @@ import {
   makeNumberContent,
   mysteryWordContent,
   blindtestHostContent,
+  clipRouteFor,
   petitBacContent
 } from '@/helpers/round-content'
 import {
@@ -286,6 +287,7 @@ const HostConsole: React.FC<{ roomCode: RoomCode }> = ({ roomCode }) => {
   const isDesk = useMediaQuery(DESK_SCREEN_QUERY)
   const { canPlay, fault, refusal, unlock } = useRoundAudio({
     audioUrl: blindtestHostContent(soundingView)?.audioUrl ?? null,
+    backupUrl: clipRouteFor({ roomCode, round: soundingView?.round }),
     clock,
     isSounding: isSpeaker || ownSound.isOn,
     joinsReveal: !isSpeaker,

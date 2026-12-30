@@ -64,7 +64,8 @@ it counts) and **Deezer**: the server sends it
 the host's search or playlist, and only the **console** and the **wall** load
 the 30-second clips straight from Deezer's CDN, so Deezer receives that
 screen's IP. A player who turns the sound on gets the clip through
-`GET /api/rooms/:code/clips/:clipId`, which the Worker streams. Every
+`GET /api/rooms/:code/clips/:clipId`, which the Worker streams, and so do the
+console and the wall once Deezer's CDN would not answer them. Every
 screen loads a cover through `GET /api/covers`, which the Worker fetches, so no
 other address reaches Deezer — a new image or sound from Deezer goes the same
 way, never straight to a player (`docs/deezer-terms.md`).
