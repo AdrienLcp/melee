@@ -139,6 +139,21 @@ export const reloadOnStaleBuild = (): void => {
   })
 }
 
+const EVALUATION_POLL_MS = 50
+
+/** Past this the module is not late but broken, and the failure is left to surface. */
+const EVALUATION_WAIT_MS = 3_000
+
+/**
+ * Safari before 27 can resolve an `import()` before the module has run, its
+ * exports still `undefined`: on 30 December an iPhone on 26.4 called the
+ * soundtrack that way and stayed without music.
+ */
+const isEvaluated = (loaded: unknown): boolean =>
+  typeof loaded === 'object' && loaded !== null
+    ? !Object.values(loaded).includes(undefined)
+    : loaded !== undefined
+
 /**
  * Wraps a lazy import so a stale build, or a page being left, leaves the
  * screen as it is until the next one lands. A prevented `vite:preloadError`
@@ -147,13 +162,21 @@ export const reloadOnStaleBuild = (): void => {
  * "something went wrong" over a page that was about to heal — or, outside a
  * render, into an unhandled rejection. **Every `import()` in the app goes
  * through here**, or through `lazyModule`: a bare one is that rejection each
- * time Firefox leaves a page that was still loading.
+ * time Firefox leaves a page that was still loading. A module Safari hands
+ * over before it has run is asked for again here until it has: the same module
+ * comes back, and a `load` that picks one export reads it anew.
  */
 export const holdWhileReloading =
   <Loaded>(load: () => Promise<Loaded>) =>
   async (): Promise<Loaded> => {
     try {
-      const loaded = await load()
+      const deadline = nowMs() + EVALUATION_WAIT_MS
+      let loaded = await load()
+
+      while (!isEvaluated(loaded) && !isGoingAway() && nowMs() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, EVALUATION_POLL_MS))
+        loaded = await load()
+      }
 
       if (loaded !== undefined || !isGoingAway()) {
         return loaded

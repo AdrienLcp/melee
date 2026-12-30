@@ -761,6 +761,14 @@ with `locator.tap()` scrolls its target into view first**, which a finger
 never does: where the scroll is what is measured, send
 `page.touchscreen.tap(x, y)`.
 
+**Safari before 27 has another module loader**, which can resolve an
+`import()` before the module has run, its exports `undefined`
+(`holdWhileReloading` waits it out). The current WebKit builds carry the new
+loader and never show it; `webkit-2272` is a 26.6 and does, on three `import()`
+at once of a module with a top-level await. Current Playwright refuses that
+build on `PushAPIEnabled`: drive it from a scratch copy of `playwright-core`
+1.63 with that `Page.overrideSetting` call taken out.
+
 ## A socket slow in Firefox alone may be the network's IPv6
 
 A reload that waits some twenty seconds in Firefox, now and then, while

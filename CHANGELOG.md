@@ -598,6 +598,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The music no longer stays silent on an iPhone that loaded it too
+  early.** Safari before 27 can hand over a part of the app before it has run;
+  every part loaded on demand is now waited for until it is ready.
 - `[Server]` **A blind test's hits of the moment are the table's own country's.**
   Deezer's charts follow the country of whoever asks, which was our server:
   French and Portuguese tables were dealt German rap. They now come from

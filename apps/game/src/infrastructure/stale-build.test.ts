@@ -124,4 +124,31 @@ describe('reloadOnStaleBuild', () => {
 
     expect(settled).not.toHaveBeenCalled()
   })
+
+  it('[stale-build] waits for a module Safari hands over before it has run', async () => {
+    const { holdWhileReloading } = await loadPage()
+    const module: { Page: string | undefined } = { Page: undefined }
+    const settled = vi.fn()
+
+    // As a route does: the export is read inside the load.
+    void holdWhileReloading(async () => ({ Component: module.Page }))().then(
+      settled
+    )
+    await vi.advanceTimersByTimeAsync(200)
+    expect(settled).not.toHaveBeenCalled()
+
+    module.Page = 'page'
+    await vi.advanceTimersByTimeAsync(50)
+    expect(settled).toHaveBeenCalledWith({ Component: 'page' })
+  })
+
+  it('[stale-build] hands over a module that never runs, so its failure shows', async () => {
+    const { holdWhileReloading } = await loadPage()
+    const settled = vi.fn()
+
+    void holdWhileReloading(async () => ({ start: undefined }))().then(settled)
+    await vi.advanceTimersByTimeAsync(3_100)
+
+    expect(settled).toHaveBeenCalledOnce()
+  })
 })
