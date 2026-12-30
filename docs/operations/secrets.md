@@ -131,7 +131,8 @@ Done once; until it is, the repository-level `CLOUDFLARE_API_TOKEN` (the
 4. `gh workflow run ci.yaml --ref main`, and watch `deploy-staging` go
    green; then `pnpm deploy:production` with the commit staging runs.
 5. Give `usage.yaml` a token of its own first: it reads the repository one,
-   for the account's figures. Then
+   for the account's figures and the mail (_Account · Email Sending · Edit_).
+   Then
    `gh secret delete CLOUDFLARE_API_TOKEN -R AdrienLcp/melee` (the
    repository one), and run step 4 again: both deploys now read their
    environment's token only.

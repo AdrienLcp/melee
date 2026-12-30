@@ -16,33 +16,63 @@ import { exitWithError, readCommand } from './shell.ts'
  *   pnpm usage --days 7                       a shorter window
  *   pnpm usage --days 1 --alert-at 50,80      fails once today passes one
  *
- * `.github/workflows/usage.yaml` runs the last form every hour, and the failed
- * run is the mail (docs/operations/hosting.md, _The Free plan's daily ceilings_).
+ * `.github/workflows/usage.yaml` runs the last form every hour with
+ * `--mail` (docs/operations/hosting.md, _The Free plan's daily ceilings_).
  *
  * Reads the token in CLOUDFLARE_API_TOKEN, or the one of `wrangler login`, never
- * printed. Changes nothing on Cloudflare. Exits 1 past an alert not told yet or
+ * printed; `--mail` needs _Email Sending · Edit_ on it. Changes nothing on
+ * Cloudflare. Exits 1 past an alert not told yet or
  * when Cloudflare refuses, 2 on a bad option.
  */
 
 const SCOPE = 'usage'
 
-const USAGE = `Usage: pnpm usage [--days <n>] [--alert-at <percents>] [--told <file>]
+const USAGE = `Usage: pnpm usage [--days <n>] [--alert-at <percents>] [--told <file>] [--mail]
 
   --days <n>             the window, counted back from today (default 30, at most 31)
   --alert-at <percents>  fail when today passes one of these shares of a ceiling: 50,80
   --told <file>          the alerts already given today, read and written there, so
                          each ceiling fails the run once per share and per day
+  --mail                 mail the owner in place of failing, a refused mail failing still
   -h, --help             this help`
 
 /** The Workers Free plan's daily ceilings for the whole account, reset at 00:00 UTC. */
 const CEILINGS = {
-  workerRequests: { label: 'Worker requests', perDay: 100_000 },
-  objectRequests: { label: 'DO requests', perDay: 100_000 },
-  objectGbSeconds: { label: 'DO duration GB-s', perDay: 13_000 },
-  objectRowsRead: { label: 'DO rows read', perDay: 5_000_000 },
-  objectRowsWritten: { label: 'DO rows written', perDay: 100_000 },
-  databaseRowsRead: { label: 'D1 rows read', perDay: 5_000_000 },
-  databaseRowsWritten: { label: 'D1 rows written', perDay: 100_000 }
+  workerRequests: {
+    label: 'Worker requests',
+    mailed: 'requêtes des Workers',
+    perDay: 100_000
+  },
+  objectRequests: {
+    label: 'DO requests',
+    mailed: 'messages des parties',
+    perDay: 100_000
+  },
+  objectGbSeconds: {
+    label: 'DO duration GB-s',
+    mailed: 'durée des parties',
+    perDay: 13_000
+  },
+  objectRowsRead: {
+    label: 'DO rows read',
+    mailed: 'lignes lues par les parties',
+    perDay: 5_000_000
+  },
+  objectRowsWritten: {
+    label: 'DO rows written',
+    mailed: 'lignes écrites par les parties',
+    perDay: 100_000
+  },
+  databaseRowsRead: {
+    label: 'D1 rows read',
+    mailed: 'lignes lues dans D1',
+    perDay: 5_000_000
+  },
+  databaseRowsWritten: {
+    label: 'D1 rows written',
+    mailed: 'lignes écrites dans D1',
+    perDay: 100_000
+  }
 } as const
 
 type Ceiling = keyof typeof CEILINGS
@@ -79,6 +109,7 @@ const { values } = (() => {
         'alert-at': { type: 'string' },
         days: { type: 'string' },
         help: { short: 'h', type: 'boolean' },
+        mail: { type: 'boolean' },
         told: { type: 'string' }
       }
     })
@@ -129,7 +160,10 @@ const askCloudflare = async (path: string, init?: RequestInit) => {
   })
 
   if (!response.ok) {
-    exitWithError(SCOPE, `Cloudflare answered ${response.status} on ${path}`)
+    exitWithError(
+      SCOPE,
+      `Cloudflare answered ${response.status} on ${path}: ${await response.text()}`
+    )
   }
 
   return response.json()
@@ -369,20 +403,47 @@ const alerts = everyCeiling
   )
   .filter(({ line }) => !told.includes(line))
 
+const mailAlerts = async () => {
+  const reached = [...new Set(alerts.map(({ ceiling }) => ceiling))].map(
+    (ceiling) =>
+      `${CEILINGS[ceiling].mailed} à ${Math.round(percentOf({ ceiling, date }))} %`
+  )
+
+  // A refusal exits 1: the alert stays untold, and GitHub mails the red run.
+  await askCloudflare(
+    `accounts/${HOSTING.cloudflareAccountId}/email/sending/send`,
+    {
+      body: JSON.stringify({
+        from: { address: 'melee@adrienlcp.com', name: 'Melee' },
+        headers: { Importance: 'high' },
+        subject: `Limite Cloudflare bientôt atteinte : ${reached.join(', ')}`,
+        text: `Aujourd'hui, sur la limite gratuite du jour :\n\n${reached.map((line) => `- ${line}`).join('\n')}\n\nÀ 100 %, les parties en cours s'arrêtent jusqu'à minuit UTC. Le détail par projet : pnpm usage\n`,
+        to: 'adrienlcp@gmail.com'
+      }),
+      method: 'POST'
+    }
+  )
+}
+
 if (alerts.length > 0) {
+  if (values.mail) await mailAlerts()
   if (toldFile !== undefined) {
     writeFileSync(
       toldFile,
-      [...told, ...alerts.map(({ line }) => line)].join('\n')
+      [
+        ...told.filter((line) => line.startsWith(date)),
+        ...alerts.map(({ line }) => line)
+      ].join('\n')
     )
   }
-  exitWithError(
-    SCOPE,
-    alerts
-      .map(
-        ({ ceiling, share }) =>
-          `${CEILINGS[ceiling].label} at ${Math.round(percentOf({ ceiling, date }))} % of today's ceiling, past the ${share} % alert`
-      )
-      .join(`\n${SCOPE}: `)
-  )
+
+  const summary = alerts
+    .map(
+      ({ ceiling, share }) =>
+        `${CEILINGS[ceiling].label} at ${Math.round(percentOf({ ceiling, date }))} % of today's ceiling, past the ${share} % alert`
+    )
+    .join(`\n${SCOPE}: `)
+
+  if (!values.mail) exitWithError(SCOPE, summary)
+  process.stdout.write(`${SCOPE}: mailed: ${summary}\n`)
 }

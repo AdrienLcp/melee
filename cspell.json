@@ -125,7 +125,8 @@
         "apps/server/src/__tests__/longest-word-game.test.ts",
         "packages/core/src/thinkalike/*.ts",
         "apps/server/src/infrastructure/questions/five-clues-bank.test.ts",
-        "CHANGELOG.md"
+        "CHANGELOG.md",
+        "scripts/operations/usage.ts"
       ],
       "language": "en,en-GB,fr",
       "words": [

@@ -132,14 +132,17 @@ month included.
 Rows count too, 5 million read and 100 000 written a day, once for the Durable
 Objects and once for D1: 42 309 written by the objects on 2026-12-25, 42 %.
 
-`.github/workflows/usage.yaml` reads today's figures every hour. The run fails
-when a ceiling passes 50 %, then 80 %, and GitHub mails the owner: once per
-ceiling, per share and per day. GitHub may start a run late, so a sudden rush
-can pass a ceiling before the mail. The volume of logs is not in it: past its
+`.github/workflows/usage.yaml` reads today's figures and mails the owner from
+`melee@adrienlcp.com` when a ceiling passes 50 %, then 80 %: once per ceiling,
+per share and per day. The run itself turns red only when Cloudflare cannot be
+read or refuses the mail. It is planned every hour, but GitHub drops most
+planned runs: three in its first seventeen hours, and `probe.yaml`, planned
+every half hour, gets four or five a day. A rush of a few hours can pass a
+ceiling before the mail. The volume of logs is not in it: past its
 0.5 GB the game plays on. To try the mail:
 
 ```powershell
-gh workflow run usage.yaml -f alert-at=1
+gh workflow run usage.yaml -f alert-at=0.01
 ```
 
 ## Retention on Cloudflare's side
