@@ -268,6 +268,10 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The ready-made evenings are laid as a mosaic.** Each lid takes the
+  shape its drawing asks for, wide for the crowd of pawns, tall for the bolt
+  and the globe, and the drawings stand out in a light print with an ink
+  contour. An arrow stands for _Ouvrir_, and _Ta partie_ is a lid among them.
 - `[Server]` **`/admin`'s live tables leave out a table everybody left.** It
   stayed listed at 0 seats until the room closed, up to an hour after its
   last screen went, and for a quarter of an hour more as closed.

@@ -8,19 +8,22 @@
     @include piece.piece(var(--radius-l))
     @include piece.pressable
 
-    // The lid's own chipboard: its fill darkened by its ink, so the edge under
-    // a saffron lid is not the grey of a paper one.
+    // Everything drawn on it shares its fill and its ink, the chipboard edge
+    // included, so the edge under a saffron lid is not the grey of a paper one.
     --chipboard: var(--party-ink)
+    --picture-fill: color-mix(in oklab, var(--party) 40%, var(--party-light))
 
-    align-content: stretch
+    align-content: start
     background: var(--party)
     color: var(--party-ink)
     cursor: pointer
     display: grid
     font: inherit
-    gap: var(--space-m)
+    gap: var(--space-s)
+    grid-template-columns: minmax(0, 1fr)
+    grid-template-rows: auto 1fr
     isolation: isolate
-    min-height: 12rem
+    justify-items: start
     overflow: hidden
     padding: var(--space-m)
     text-align: start
@@ -59,61 +62,70 @@
     &[data-party='trial']
       --party: var(--party-trial)
 
-    // The pill keeps to the lid's foot whatever its name and caption take,
-    // so a rack of lids reads its presses on one line.
     .words
-      align-content: start
       display: grid
       gap: var(--space-xs)
-      grid-template-rows: auto auto 1fr
-      justify-items: start
-      max-width: 85%
+      grid-template-columns: minmax(0, 1fr)
+      padding-block-end: var(--picture-room)
+      width: var(--words)
 
     .name
       @include typography.party-name
 
-      font-size: var(--text-2xl)
+      font-size: var(--text-xl)
       hyphens: auto
       // A short word is never cut: balanced, `Mêlée` broke as `Mê-` / `lée`
       // on a phone with the whole word's room on the first line.
       hyphenate-limit-chars: 10 4 4
       text-wrap: balance
 
+      // Held to the lid's own room: the longest word a name holds —
+      // `knowledge`, 4.3 times its size — still fits the narrowest lid.
+      @supports (width: 1cqi)
+        font-size: min(var(--text-2xl), calc((100cqi - 2 * var(--space-m)) / 4.4))
+
     .caption
       @include typography.caption-strong
       @include typography.description
 
+      max-width: var(--caption, var(--measure-hint))
       text-wrap: pretty
 
+    // The whole lid is the press: one arrow at its foot, and no word said ten
+    // times over the rack.
     .go
-      @include typography.lid-name
-
-      align-items: center
+      align-self: end
       background: var(--party-ink)
       color: var(--party)
-      display: inline-flex
-      font-size: var(--text-s)
-      gap: var(--space-2xs)
-      align-self: end
-      margin-block-start: var(--space-s)
-      padding: var(--space-2xs) var(--space-s)
+      display: grid
+      height: 2.25rem
+      place-items: center
+      width: 2.25rem
 
     .go svg
-      height: 1.1em
-      width: 1.1em
+      height: 1.25rem
+      width: 1.25rem
 
-    .party-motif
-      color: var(--party-ink)
-      fill: currentColor
-      height: 9.5rem
-      inset-block-end: -1.5rem
-      inset-inline-end: -1.25rem
-      opacity: 0.16
+    // The drawing stands off the fill: the lid's colour lightened, cut out
+    // with a contour of its ink, cropped by the lid's corner. The rack says how
+    // large it is for the lid's shape.
+    .picture
+      inset-block-end: var(--picture-foot)
+      inset-inline-end: var(--picture-end)
       pointer-events: none
       position: absolute
       transition: transform var(--transition-base, 0s) var(--ease-out)
-      width: 9.5rem
+      width: var(--picture)
       z-index: -1
+
+    .party-motif
+      color: var(--picture-fill)
+      display: block
+      fill: currentColor
+      filter: drop-shadow(var(--stroke-bold) 0 0 var(--party-ink)) drop-shadow(calc(-1 * var(--stroke-bold)) 0 0 var(--party-ink)) drop-shadow(0 var(--stroke-bold) 0 var(--party-ink)) drop-shadow(0 calc(-1 * var(--stroke-bold)) 0 var(--party-ink))
+      height: auto
+      overflow: visible
+      width: 100%
 
       .outline
         fill: none
@@ -124,79 +136,46 @@
         .go svg
           translate: var(--space-2xs) 0
 
-        .party-motif
-          transform: rotate(-6deg) scale(1.06)
+      // The crowd hops on its own.
+      &[data-hovered]:not([data-party='grandMix']) .picture
+        transform: rotate(-6deg) scale(1.05)
 
-    // Two to a row on a phone: a lid half as wide, its type and motif with it.
-    @container ready-made (width < 31.25rem)
-      gap: var(--space-s)
-      min-height: 0rem
+    // A lid two cells wide and tall: its name as large as its longest word —
+    // `Première`, 2.9 times its size — leaves room for.
+    &[data-featured] .name
+      @include typography.party-feature-name
+
+      font-size: var(--text-3xl)
+
+      @supports (width: 1cqi)
+        font-size: min(var(--text-4xl), calc((100cqi - 2 * var(--space-m)) / 3.4))
+
+    // A phone's lid is half as wide and says it all in its name and caption:
+    // its arrow shows as the spinner alone, while the table opens.
+    @container ready-made (width < 44rem)
       padding: var(--space-s)
 
-      .words
-        max-width: none
-
       .name
-        font-size: var(--text-l)
-
-        // Held to the lid's own room: the longest word a name holds —
-        // `knowledge`, 4.3 times its size — still fits a narrow phone at
-        // twice the text size.
         @supports (width: 1cqi)
           font-size: min(var(--text-l), calc((100cqi - 2 * var(--space-s)) / 4.4))
+
+      &[data-featured] .name
+        @supports (width: 1cqi)
+          font-size: min(var(--text-3xl), calc((100cqi - 2 * var(--space-s)) / 3.4))
+
+      &[data-party='music'] .name
+        @supports (width: 1cqi)
+          font-size: min(var(--text-xl), calc((100cqi - 2 * var(--space-s)) / 3.4))
 
       .caption
         font-size: var(--text-xs)
 
       .go
-        margin-block-start: var(--space-2xs)
+        inset-block-end: var(--space-xs)
+        inset-inline-end: var(--space-xs)
+        opacity: 0
+        position: absolute
+        transition: opacity var(--transition-fast, 0s) var(--ease-out)
 
-      .party-motif
-        height: 5.5rem
-        inset-block-end: calc(-1 * var(--space-s))
-        inset-inline-end: calc(-1 * var(--space-s))
-        width: 5.5rem
-
-    // The crowd stands in the corner a motif takes, under the words.
-    &:not([data-featured]) .pawn-crowd
-      inset-block-end: var(--space-s)
-      inset-inline-end: var(--space-s)
-      position: absolute
-      width: min(55%, 16rem)
-      z-index: -1
-
-    // The featured lid: its name set large over its caption, its motif grown
-    // with the square it fills.
-    &[data-featured]
-      align-content: start
-      padding: var(--space-l)
-
-      .words
-        gap: var(--space-s)
-        grid-template-rows: auto
-        max-width: none
-
-      .go
-        align-self: start
-
-      .name
-        @include typography.party-feature-name
-
-        font-size: var(--text-3xl)
-
-        // Behind the query: a browser that knows no `cqi` keeps a size
-        // holding a `var()` and computes it to the caption's. Held to the
-        // lid's own room: its longest word — `Première`, 2.9 times its size
-        // — still fits a narrow phone at twice the text size.
-        @supports (width: 1cqi)
-          font-size: min(clamp(var(--text-3xl), 9cqi, 6.5rem), calc((100cqi - 2 * var(--space-l)) / 3.4))
-
-      .caption
-        font-size: var(--text-s)
-        max-width: var(--measure-hint)
-
-      .party-motif
-        height: 62cqi
-        inset-block-end: -8cqi
-        inset-inline-end: -6cqi
-        width: 62cqi
+      &[data-pending] .go
+        opacity: 1

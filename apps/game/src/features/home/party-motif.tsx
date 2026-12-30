@@ -144,8 +144,8 @@ const MOTIFS = {
 } satisfies Record<MotifId, React.ReactNode>
 
 /**
- * What a ready-made line-up plays, as one large mark printed tone on tone in
- * its lid's corner and cropped by it: a star for the best-of, a die for a first game, a record for
+ * What a ready-made line-up plays, as one large mark cut out in its lid's
+ * lightened colour and cropped by its corner: a star for the best-of, a die for a first game, a record for
  * music, a question mark for general knowledge, a bolt for the quick one,
  * a kite for the one a child plays beside the adults, a hot cup for the calm
  * one, a flask for the

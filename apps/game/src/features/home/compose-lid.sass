@@ -4,24 +4,25 @@
 @use '../../presentation/styles/typography'
 
 @layer components
-  // The empty box among the lids: sockets a pointer fills, a plus, its name.
+  // The empty box among the lids: its name, an arrow and a plus.
   .compose-lid
     @include focus.ring
 
     --edge: 0.25rem
 
-    align-content: space-between
+    align-content: start
     background: var(--track-a)
     border: var(--stroke-bold) solid var(--ink)
     border-radius: var(--radius-l)
     box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-card)
     color: var(--ink)
+    column-gap: var(--space-s)
     display: grid
-    gap: var(--space-m)
-    grid-template-columns: auto minmax(0, 1fr)
-    min-height: 11rem
+    grid-template-columns: minmax(0, 1fr) auto
+    grid-template-rows: auto auto 1fr
     overflow: hidden
     padding: var(--space-m)
+    row-gap: var(--space-xs)
     text-decoration: none
     transition: transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out)
     view-transition-name: compose
@@ -30,91 +31,56 @@
       box-shadow: calc(var(--edge) * 2) calc(var(--edge) * 2) 0 0 var(--chipboard), var(--shadow-lifted)
       transform: translate(calc(var(--edge) * -1), calc(var(--edge) * -1))
 
-    .sockets
-      display: flex
-      gap: var(--space-2xs)
+    .name
+      @include typography.party-name
+
+      font-size: var(--text-xl)
       grid-column: 1 / -1
 
-      > span
-        background: var(--socket)
-        border-radius: var(--radius-xs)
-        border: var(--stroke-thin) dashed var(--socket-line)
-        flex: 1
-        height: 1.25rem
-        overflow: hidden
-        position: relative
+    .caption
+      @include typography.caption-strong
+      @include typography.description
 
-        &::after
-          background: var(--spine)
-          content: ''
-          inset: 0
-          position: absolute
-          transition: translate var(--transition-base, 0s) var(--ease-out) calc(var(--at) * var(--transition-fast, 0s) * 0.4)
-          translate: 0 -105%
+      grid-column: 1 / -1
 
-    &[data-hovered] .sockets > span::after,
-    &[data-focus-visible] .sockets > span::after
-      translate: 0 0
+    // The other lids' arrow, in this lid's own ink.
+    .go
+      align-self: end
+      background: var(--ink)
+      color: var(--track-a)
+      display: grid
+      height: 2.25rem
+      place-items: center
+      width: 2.25rem
+
+    .go svg
+      height: 1.25rem
+      width: 1.25rem
 
     .plus
-      background: var(--socket)
-      border: var(--stroke-bold) solid var(--ink)
-      border-radius: var(--radius-m)
+      align-self: end
       display: grid
-      height: 3rem
+      height: 2.25rem
       place-items: center
       transition: rotate var(--transition-slow, 0s) var(--ease-land)
-      width: 3rem
+      width: 2.25rem
 
-    &[data-hovered] .plus
-      rotate: 90deg
+    .plus svg
+      height: 100%
+      width: 100%
 
-    .name
-      @include typography.lid-name
-
-      align-self: center
-      font-size: var(--text-xl)
-
-    .go
-      @include typography.caption-strong
-
-      align-items: center
-      // Outlined in the lid's own ink: the coral is the press that opens a
-      // table, and this one opens a page.
-      border: var(--stroke-thin) solid currentColor
-      display: inline-flex
-      gap: var(--space-2xs)
-      grid-column: 1 / -1
-      justify-self: start
-      padding: var(--space-2xs) var(--space-s)
-
-    // A low band under the lids on a phone: plus, name and press on one line,
-    // the sockets left to a box with the room to show them. The name is never
-    // squeezed under its longest word: where the three no longer fit — a
-    // narrow phone, text set large — the press goes under them.
-    @container ready-made (width < 31.25rem)
-      align-items: center
-      display: flex
-      flex-wrap: wrap
-      gap: var(--space-s)
-      min-height: 0rem
-      padding: var(--space-s) var(--space-m)
-
-      .sockets
-        display: none
-
+    &[data-hovered]
       .plus
-        flex: none
-        height: 2.5rem
-        width: 2.5rem
+        rotate: 90deg
+
+      .go svg
+        translate: var(--space-2xs) 0
+
+    @container ready-made (width < 44rem)
+      padding: var(--space-s)
 
       .name
-        flex: 1 1 0rem
         font-size: var(--text-l)
-        min-width: min-content
 
-      // Its arrow goes under its word before either leaves the lid.
-      .go
-        flex-wrap: wrap
-        margin-inline-start: auto
-        max-width: 100%
+      .caption
+        font-size: var(--text-xs)

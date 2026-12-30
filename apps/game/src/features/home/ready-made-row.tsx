@@ -1,6 +1,9 @@
 import type React from 'react'
 
-import type { ReadyMadeLineUp } from '@melee/core/room/ready-made-line-ups'
+import type {
+  ReadyMadeLineUp,
+  ReadyMadeLineUpId
+} from '@melee/core/room/ready-made-line-ups'
 
 import { newTablePathFor } from '@/infrastructure/router/navigation'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -17,43 +20,38 @@ const pictureOf = (lineUp: ReadyMadeLineUp): React.ReactNode =>
   lineUp.id === 'grandMix' ? <PawnCrowd /> : <PartyMotif id={lineUp.id} />
 
 /**
- * The rack's order: the line-up nobody has to explain takes the large lid, the
- * one a first visit reads first, and the best-of its place among the others.
+ * Where each lid stands in the rack, first to last: the order it is read and
+ * walked by Tab, which every width's mosaic follows. The line-up nobody has to
+ * explain leads.
  */
-const firstGameFirst = (
-  lineUps: readonly ReadyMadeLineUp[]
-): readonly ReadyMadeLineUp[] => {
-  const [lead, ...rest] = lineUps
-  const firstGame = rest.find(({ id }) => id === 'firstGame')
-
-  return lead === undefined || firstGame === undefined
-    ? lineUps
-    : [
-        firstGame,
-        ...rest.map((lineUp) => (lineUp === firstGame ? lead : lineUp))
-      ]
+const RACK_PLACES: Record<ReadyMadeLineUpId, number> = {
+  bestOf: 4,
+  calm: 8,
+  family: 6,
+  firstGame: 0,
+  generalKnowledge: 7,
+  grandMix: 1,
+  international: 3,
+  music: 5,
+  quick: 2,
+  trial: 9
 }
 
+/** The lids given a square two cells wide, their name set as large as it holds. */
+const FEATURED: ReadonlySet<ReadyMadeLineUpId> = new Set(['firstGame', 'music'])
+
 /**
- * The line-ups the app ships, each a lid in its own colour, laid as a bento:
- * the first a large square, the second a wide band beside it, the others small
- * under them. One press opens a table that plays them in a row, already set.
- * The empty box a host composes their own in closes the rack, at every width
- * and in the order it is read: it is the path of someone who knows the shelf.
+ * The line-ups the app ships, each a lid in its own colour, laid as a mosaic
+ * where a lid's shape is the one its drawing asks for: the crowd wide, the
+ * globe and the bolt tall, the die and the record square. One press opens a
+ * table that plays them in a row, already set. The empty box a host composes
+ * their own in closes the rack, at every width: it is the path of someone who
+ * knows the shelf.
  */
 export const ReadyMadeRow: React.FC = () => {
   const translate = useTranslate()
-  const [featured, ...others] = firstGameFirst(useOfferedReadyMadeLineUps())
-
-  const lidOf = (lineUp: ReadyMadeLineUp, isFeatured: boolean) => (
-    <PartyLid
-      caption={translate(`readyMade.lineUps.${lineUp.id}.caption`)}
-      href={newTablePathFor({ door: 'readyMade', readyMade: lineUp.id })}
-      id={lineUp.id}
-      isFeatured={isFeatured}
-      name={translate(`readyMade.lineUps.${lineUp.id}.name`)}
-      picture={pictureOf(lineUp)}
-    />
+  const lineUps = useOfferedReadyMadeLineUps().toSorted(
+    (left, right) => RACK_PLACES[left.id] - RACK_PLACES[right.id]
   )
 
   return (
@@ -62,16 +60,22 @@ export const ReadyMadeRow: React.FC = () => {
         {translate('readyMade.heading')}
       </h2>
       <ul aria-labelledby='ready-made-title' className='rack'>
-        {featured !== undefined && <li>{lidOf(featured, true)}</li>}
-        {others.map((lineUp) => (
-          <li
-            className={lineUp.id === 'trial' ? 'trial' : undefined}
-            key={lineUp.id}
-          >
-            {lidOf(lineUp, false)}
+        {lineUps.map((lineUp) => (
+          <li data-place={lineUp.id} key={lineUp.id}>
+            <PartyLid
+              caption={translate(`readyMade.lineUps.${lineUp.id}.caption`)}
+              href={newTablePathFor({
+                door: 'readyMade',
+                readyMade: lineUp.id
+              })}
+              id={lineUp.id}
+              isFeatured={FEATURED.has(lineUp.id)}
+              name={translate(`readyMade.lineUps.${lineUp.id}.name`)}
+              picture={pictureOf(lineUp)}
+            />
           </li>
         ))}
-        <li className='compose'>
+        <li data-place='compose'>
           <ComposeLid />
         </li>
       </ul>

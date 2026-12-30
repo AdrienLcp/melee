@@ -5,17 +5,15 @@
     display: block
     height: auto
     overflow: visible
-    // In the lid's ink, as faint as every other lid's motif.
-    opacity: 0.16
     width: 100%
 
     .crowd-pawn
-      fill: var(--party-ink)
+      fill: var(--picture-fill)
       transition: translate var(--transition-base, 0s) var(--ease-out)
 
     .parting
-      fill: var(--party)
-      stroke: var(--party)
+      fill: var(--party-ink)
+      stroke: var(--party-ink)
       stroke-linejoin: round
 
   @media (hover: hover) and (pointer: fine)

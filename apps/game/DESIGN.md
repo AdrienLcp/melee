@@ -1300,38 +1300,40 @@ under every answer mode a verdict is owed in.
   - **Ready-made line-ups** (`ReadyMadeRow`, `PartyLid`), the ones the app
     ships, with no star, no game list and no round count. Each is a
     **party lid**: a `piece.piece` in its own colour (`--party-*`, below),
-    its chipboard edge its fill mixed 55% into `--party-ink`, and everything
-    on it in `--party-ink` — its name in `party-name`, a caption-strong
-    caption, and an _Open →_ pill in the ink with the fill as its text, at
-    the lid's foot; the opening lid fades the pill's arrow into the spinner,
-    and the others sit back as tickets do. They are laid as a **bento**, so
-    no one evening stands alone over the rest: from a 47.5rem row four
-    columns, the first lid — the first game, the one nobody has to explain
-    (`firstGameFirst`; the best-of takes its place among the others) — a
-    square two wide and two tall,
-    the second — the grand mix — a band two wide beside it, the others one
-    cell each under them, the ninth and the band after it half a row each; two
-    columns
-    from 31.25rem with the first two across both, one under that. The
-    **compose box** (`ComposeLid`, _Your line-up · Compose_) closes the rack
-    as a band at every width, last in the order it is read and walked by Tab,
-    its press outlined in its own ink: the coral is the press that opens a
-    table, and this one opens a page. The first
-    is **featured**: its name in `party-feature-name` at
-    `clamp(--text-3xl, 9cqi, 6.5rem)` of its own width, over its caption and
-    pill, its motif grown to 62% of the lid in its corner — a die. The grand
-    mix carries a **crowd of pawns** in the corner a motif takes, under the
-    words, at most 55% of the lid — thirteen of the product's
-    own pawns (`PawnShape`) in the lid's ink at the motifs' 16%, never in the
-    games' spines, which made it the one lid in colours,
-    wearing the three heads in turn, the tallest in front, each drawn first
-    in the lid's colour with a 2.4-unit stroke so one in front parts from
-    the one behind without cutting its own head from its body. A few hop
-    0.375 to 0.625rem when the lid is hovered. The others are each 12rem tall
-    (9rem under 30rem), with a large tone-on-tone
-    **motif** (`PartyMotif`) cropped by its corner at 16% of the ink — a star
-    for the best-of, a record for music, a question mark for general
-    knowledge, a bolt for the quick one, a hot cup for the calm one — which tilts a little on hover.
+    its chipboard edge `--party-ink`, and everything on it in that ink — its
+    name in `party-name`, a caption-strong caption, and a 2.25rem square
+    **arrow** at its foot. The whole lid is the press, so no word is said ten
+    times over the rack; the opening lid fades the arrow into the spinner,
+    and the others sit back as tickets do. On a phone the arrow is not drawn,
+    and shows as that spinner alone.
+    They are laid as a **mosaic**: a lid's shape is the one its drawing asks
+    for — the crowd wide, the globe, the bolt and the question mark tall, the
+    die and the record square — and `RACK_PLACES` holds the order they are
+    read and walked by Tab at every width, the first game leading because
+    nobody has to explain it. Six columns from a 68rem row, four from 44rem,
+    and under that the first two across and the rest in two columns whose
+    joints never line up; one to a row under 16rem. Each width names every
+    place, so **a new line-up is given its own** in `ready-made-row.sass`;
+    until then it falls in the next free cell. Rows are a floor, never a
+    height: a longer language grows its lid. The trial lid, on staging alone,
+    is a band under the mosaic. The **compose box** (`ComposeLid`,
+    _Your line-up · Compose_) comes last in that order, on the board's paper
+    with a plus beside its arrow, a quarter turn under a pointer.
+    The first game and the music special are **featured**: a square two cells
+    wide, their name in `party-feature-name` at `--text-4xl`, held to the
+    lid's own width.
+    Each lid's **drawing** (`PartyMotif`, `PawnCrowd`) stands off its fill:
+    the lid's colour lightened (40% of it in `--party-light`), cut out with a
+    `--stroke-bold` contour of the ink and cropped by the corner. The rack sizes it for
+    the lid's shape (`place`), and on a phone the words keep their room above
+    it (`--picture-room`): dark text never runs over a contour. A star for the
+    best-of, a die for the first game, a record for music, a question mark
+    for general knowledge, a bolt for the quick one, a kite for the family, a
+    hot cup for the calm one, a globe for the one without borders; it tilts a
+    little on hover. The grand mix carries a **crowd of pawns**, thirteen of
+    the product's own (`PawnShape`), wearing the three heads in turn, the
+    tallest in front, never in the games' spines, which made it the one lid
+    in colours. A few hop 0.375 to 0.625rem when the lid is hovered.
 - **`GameShelf`** (`features/home`): the games as spines, each a toggle
   ticking it for the host's door — its spine colour, its name in the display
   face at `--text-l`, its tagline at `--text-xs`, a 1.75rem tick box, at

@@ -31,14 +31,14 @@ const STANDS = [
 const CROWD_VIEW_BOX = '0 20 316 126'
 
 /**
- * The lid's colour, drawn round each pawn under its own print so one in front
- * parts from the one behind without cutting its head from its body.
+ * The lid's ink, drawn round each pawn under its own print: the contour every
+ * motif carries, which also parts one in front from the one behind.
  */
-const PARTING_STROKE_WIDTH = 2.4
+const PARTING_STROKE_WIDTH = 3
 
 /**
- * A crowd of pawns wearing every head, the tallest in front, in the lid's ink
- * like every other lid's motif: the whole table at once, for the line-up that
+ * A crowd of pawns wearing every head, the tallest in front, printed like every
+ * other lid's motif: the whole table at once, for the line-up that
  * mixes every game. A few hop when the lid is hovered.
  */
 export const PawnCrowd: React.FC = () => (
