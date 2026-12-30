@@ -1,3 +1,4 @@
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 
 import { HOSTING } from './hosting.ts'
@@ -5,39 +6,66 @@ import { exitWithError, readCommand } from './shell.ts'
 
 /**
  * `pnpm usage` — what the Cloudflare account spent per day against the Free
- * plan's daily ceilings, from the account's GraphQL analytics: Durable Object
- * requests and duration (GB-s), Worker requests. Run it before an evening that
- * may draw many tables, and whenever the question "are we near the limits?"
- * comes up. The ceilings are the account's, shared with every other project on
- * it, so the account's total is printed beside Melee's own share.
+ * plan's daily ceilings, from the account's GraphQL analytics: Worker requests,
+ * Durable Object requests, duration (GB-s) and rows, D1 rows. Run it before an
+ * evening that may draw many tables, and whenever the question "are we near the
+ * limits?" comes up. The ceilings are the account's, shared with every other
+ * project on it, so the account's total is printed beside Melee's own share.
  *
- *   pnpm usage                 the last 30 days
- *   pnpm usage --days 7        a shorter window
+ *   pnpm usage                                the last 30 days
+ *   pnpm usage --days 7                       a shorter window
+ *   pnpm usage --days 1 --alert-at 50,80      fails once today passes one
  *
- * Prerequisite: `wrangler login` on this machine (the token comes from
- * `wrangler auth token`, never printed). Read only. Exits 1 when Cloudflare
- * refuses, 2 on a bad option.
+ * `.github/workflows/usage.yaml` runs the last form every hour, and the failed
+ * run is the mail (docs/operations/hosting.md, _The Free plan's daily ceilings_).
+ *
+ * Reads the token in CLOUDFLARE_API_TOKEN, or the one of `wrangler login`, never
+ * printed. Changes nothing on Cloudflare. Exits 1 past an alert not told yet or
+ * when Cloudflare refuses, 2 on a bad option.
  */
 
 const SCOPE = 'usage'
 
-const USAGE = `Usage: pnpm usage [--days <n>]
+const USAGE = `Usage: pnpm usage [--days <n>] [--alert-at <percents>] [--told <file>]
 
-  --days <n>   the window, counted back from today (default 30, at most 31)
-  -h, --help   this help`
+  --days <n>             the window, counted back from today (default 30, at most 31)
+  --alert-at <percents>  fail when today passes one of these shares of a ceiling: 50,80
+  --told <file>          the alerts already given today, read and written there, so
+                         each ceiling fails the run once per share and per day
+  -h, --help             this help`
 
-/** The Workers Free plan's daily ceilings, reset at 00:00 UTC. */
-const FREE_PLAN_PER_DAY = {
-  durableObjectGbSeconds: 13_000,
-  durableObjectRequests: 100_000,
-  workerRequests: 100_000
+/** The Workers Free plan's daily ceilings for the whole account, reset at 00:00 UTC. */
+const CEILINGS = {
+  workerRequests: { label: 'Worker requests', perDay: 100_000 },
+  objectRequests: { label: 'DO requests', perDay: 100_000 },
+  objectGbSeconds: { label: 'DO duration GB-s', perDay: 13_000 },
+  objectRowsRead: { label: 'DO rows read', perDay: 5_000_000 },
+  objectRowsWritten: { label: 'DO rows written', perDay: 100_000 },
+  databaseRowsRead: { label: 'D1 rows read', perDay: 5_000_000 },
+  databaseRowsWritten: { label: 'D1 rows written', perDay: 100_000 }
 } as const
+
+type Ceiling = keyof typeof CEILINGS
+
+/** Two tables, so a line holds in a terminal. */
+const TABLES: Ceiling[][] = [
+  ['workerRequests', 'objectRequests', 'objectGbSeconds'],
+  [
+    'objectRowsRead',
+    'objectRowsWritten',
+    'databaseRowsRead',
+    'databaseRowsWritten'
+  ]
+]
 
 /** Duration is billed on 128 MB per object, whatever it uses. */
 const BILLED_GB_PER_OBJECT = 0.125
 
 /** Melee's Workers, which own its Durable Object namespaces. */
 const MELEE_SCRIPTS = new Set(['melee', 'melee-staging'])
+
+/** Production's and staging's D1 databases, former ones included. */
+const MELEE_DATABASE_PREFIX = 'melee-'
 
 const refuse = (message: string): never => {
   process.stderr.write(`${SCOPE}: ${message}\n${USAGE}\n`)
@@ -48,8 +76,10 @@ const { values } = (() => {
   try {
     return parseArgs({
       options: {
+        'alert-at': { type: 'string' },
         days: { type: 'string' },
-        help: { short: 'h', type: 'boolean' }
+        help: { short: 'h', type: 'boolean' },
+        told: { type: 'string' }
       }
     })
   } catch (error) {
@@ -68,15 +98,26 @@ if (!Number.isInteger(days) || days <= 0 || days > 31) {
   refuse(`--days must be an integer from 1 to 31, got "${values.days}"`)
 }
 
-const token = readCommand('pnpm exec wrangler auth token', {
-  cwd: `${HOSTING.workerDirectory}`
-})
+const alertShares = (values['alert-at']?.split(',') ?? []).map(Number)
 
-if (!token.ok || token.stdout === '') {
-  exitWithError(SCOPE, 'no Cloudflare token: run `wrangler login` first')
+if (alertShares.some((share) => !(share > 0 && share <= 100))) {
+  refuse(
+    '--alert-at takes percentages above 0 and up to 100, separated by commas'
+  )
 }
 
-const bearer = token.stdout.split('\n').at(-1) ?? ''
+const readLoginToken = () => {
+  const { ok, stdout } = readCommand('pnpm exec wrangler auth token', {
+    cwd: HOSTING.workerDirectory
+  })
+
+  return ok ? stdout.split('\n').at(-1) : undefined
+}
+
+const bearer =
+  process.env.CLOUDFLARE_API_TOKEN ||
+  readLoginToken() ||
+  exitWithError(SCOPE, 'no Cloudflare token: run `wrangler login` first')
 
 const askCloudflare = async (path: string, init?: RequestInit) => {
   const response = await fetch(`https://api.cloudflare.com/client/v4/${path}`, {
@@ -102,9 +143,22 @@ const isNamespaceList = (body: unknown): body is { result: Namespace[] } =>
   'result' in body &&
   Array.isArray(body.result)
 
-const namespaces = await askCloudflare(
-  `accounts/${HOSTING.cloudflareAccountId}/workers/durable_objects/namespaces?per_page=1000`
-)
+type Database = { name: string; uuid: string }
+
+const isDatabaseList = (body: unknown): body is { result: Database[] } =>
+  typeof body === 'object' &&
+  body !== null &&
+  'result' in body &&
+  Array.isArray(body.result)
+
+const [namespaces, databases] = await Promise.all([
+  askCloudflare(
+    `accounts/${HOSTING.cloudflareAccountId}/workers/durable_objects/namespaces?per_page=1000`
+  ),
+  askCloudflare(
+    `accounts/${HOSTING.cloudflareAccountId}/d1/database?per_page=100`
+  )
+])
 
 if (!isNamespaceList(namespaces)) {
   exitWithError(SCOPE, 'the namespace list came back in a shape not known')
@@ -118,12 +172,21 @@ const meleeNamespaces = new Set(
     : []
 )
 
+const meleeDatabases = new Set(
+  isDatabaseList(databases)
+    ? databases.result
+        .filter(({ name }) => name.startsWith(MELEE_DATABASE_PREFIX))
+        .map(({ uuid }) => uuid)
+    : []
+)
+
 const today = Temporal.Now.plainDateISO('UTC')
 const since = today.subtract({ days: days - 1 }).toString()
 
 const query = `query ($account: String!, $since: Date!) { viewer { accounts(filter: { accountTag: $account }) {
-  objects: durableObjectsPeriodicGroups(limit: 10000, filter: { date_geq: $since }) { dimensions { date namespaceId } sum { activeTime } }
+  objects: durableObjectsPeriodicGroups(limit: 10000, filter: { date_geq: $since }) { dimensions { date namespaceId } sum { activeTime rowsRead rowsWritten } }
   calls: durableObjectsInvocationsAdaptiveGroups(limit: 10000, filter: { date_geq: $since }) { dimensions { date namespaceId } sum { requests } }
+  databases: d1AnalyticsAdaptiveGroups(limit: 10000, filter: { date_geq: $since }) { dimensions { date databaseId } sum { rowsRead rowsWritten } }
   workers: workersInvocationsAdaptive(limit: 10000, filter: { date_geq: $since }) { dimensions { date scriptName } sum { requests } }
 } } }`
 
@@ -131,7 +194,14 @@ type Row<Dimensions, Sum> = { dimensions: Dimensions; sum: Sum }
 
 type Analytics = {
   calls: Row<{ date: string; namespaceId: string }, { requests: number }>[]
-  objects: Row<{ date: string; namespaceId: string }, { activeTime: number }>[]
+  databases: Row<
+    { date: string; databaseId: string },
+    { rowsRead: number; rowsWritten: number }
+  >[]
+  objects: Row<
+    { date: string; namespaceId: string },
+    { activeTime: number; rowsRead: number; rowsWritten: number }
+  >[]
   workers: Row<{ date: string; scriptName: string }, { requests: number }>[]
 }
 
@@ -158,107 +228,161 @@ if (!isAnalytics(answer)) {
   )
 }
 
-const account = isAnalytics(answer) ? answer.data.viewer.accounts[0] : undefined
-
-if (account === undefined) {
+const account =
+  (isAnalytics(answer) ? answer.data.viewer.accounts[0] : undefined) ??
   exitWithError(SCOPE, 'the analytics answer holds no account')
+
+type Spent = { account: number; melee: number }
+
+const byDay = new Map<string, Map<Ceiling, Spent>>()
+
+const spentOn = ({ ceiling, date }: { ceiling: Ceiling; date: string }) =>
+  byDay.get(date)?.get(ceiling) ?? { account: 0, melee: 0 }
+
+const spend = ({
+  amount,
+  ceiling,
+  date,
+  isMelee
+}: {
+  amount: number
+  ceiling: Ceiling
+  date: string
+  isMelee: boolean
+}) => {
+  const before = spentOn({ ceiling, date })
+  const day = byDay.get(date) ?? new Map<Ceiling, Spent>()
+
+  day.set(ceiling, {
+    account: before.account + amount,
+    melee: before.melee + (isMelee ? amount : 0)
+  })
+  byDay.set(date, day)
 }
 
-type Day = {
-  accountGbSeconds: number
-  accountObjectRequests: number
-  accountWorkerRequests: number
-  meleeGbSeconds: number
-  meleeObjectRequests: number
-  meleeWorkerRequests: number
-}
-
-const byDay = new Map<string, Day>()
-
-const dayOf = (date: string): Day => {
-  const known = byDay.get(date)
-
-  if (known !== undefined) return known
-
-  const fresh: Day = {
-    accountGbSeconds: 0,
-    accountObjectRequests: 0,
-    accountWorkerRequests: 0,
-    meleeGbSeconds: 0,
-    meleeObjectRequests: 0,
-    meleeWorkerRequests: 0
-  }
-
-  byDay.set(date, fresh)
-
-  return fresh
-}
-
-for (const { dimensions, sum } of account?.objects ?? []) {
-  const day = dayOf(dimensions.date)
+for (const { dimensions, sum } of account.objects) {
+  const { date } = dimensions
+  const isMelee = meleeNamespaces.has(dimensions.namespaceId)
   // activeTime is in microseconds.
   const gbSeconds = (sum.activeTime / 1_000_000) * BILLED_GB_PER_OBJECT
 
-  day.accountGbSeconds += gbSeconds
-  if (meleeNamespaces.has(dimensions.namespaceId))
-    day.meleeGbSeconds += gbSeconds
+  spend({ amount: gbSeconds, ceiling: 'objectGbSeconds', date, isMelee })
+  spend({ amount: sum.rowsRead, ceiling: 'objectRowsRead', date, isMelee })
+  spend({
+    amount: sum.rowsWritten,
+    ceiling: 'objectRowsWritten',
+    date,
+    isMelee
+  })
 }
 
-for (const { dimensions, sum } of account?.calls ?? []) {
-  const day = dayOf(dimensions.date)
-
-  day.accountObjectRequests += sum.requests
-  if (meleeNamespaces.has(dimensions.namespaceId))
-    day.meleeObjectRequests += sum.requests
+for (const { dimensions, sum } of account.calls) {
+  spend({
+    amount: sum.requests,
+    ceiling: 'objectRequests',
+    date: dimensions.date,
+    isMelee: meleeNamespaces.has(dimensions.namespaceId)
+  })
 }
 
-for (const { dimensions, sum } of account?.workers ?? []) {
-  const day = dayOf(dimensions.date)
+for (const { dimensions, sum } of account.databases) {
+  const { date } = dimensions
+  const isMelee = meleeDatabases.has(dimensions.databaseId)
 
-  day.accountWorkerRequests += sum.requests
-  if (MELEE_SCRIPTS.has(dimensions.scriptName))
-    day.meleeWorkerRequests += sum.requests
+  spend({ amount: sum.rowsRead, ceiling: 'databaseRowsRead', date, isMelee })
+  spend({
+    amount: sum.rowsWritten,
+    ceiling: 'databaseRowsWritten',
+    date,
+    isMelee
+  })
 }
 
-const percentOf = (value: number, ceiling: number) =>
-  `${Math.round((value / ceiling) * 100)
+for (const { dimensions, sum } of account.workers) {
+  spend({
+    amount: sum.requests,
+    ceiling: 'workerRequests',
+    date: dimensions.date,
+    isMelee: MELEE_SCRIPTS.has(dimensions.scriptName)
+  })
+}
+
+const percentOf = ({ ceiling, date }: { ceiling: Ceiling; date: string }) =>
+  (spentOn({ ceiling, date }).account / CEILINGS[ceiling].perDay) * 100
+
+const CELL_WIDTH = 26
+
+const cell = ({ ceiling, date }: { ceiling: Ceiling; date: string }) => {
+  const { account: total, melee } = spentOn({ ceiling, date })
+  const share = Math.round(percentOf({ ceiling, date }))
+
+  return `${Math.round(melee).toString().padStart(7)} / ${Math.round(total)
     .toString()
-    .padStart(3)} %`
-
-const cell = (melee: number, total: number, ceiling: number) =>
-  `${Math.round(melee).toString().padStart(7)} / ${Math.round(total)
-    .toString()
-    .padStart(7)} ${percentOf(total, ceiling)}`
-
-process.stdout.write(
-  `${SCOPE}: Melee / whole account, and the account's share of each Free plan daily ceiling\n` +
-    `date         DO duration GB-s           DO requests                Worker requests\n`
-)
+    .padStart(7)} ${share.toString().padStart(3)} %`.padEnd(CELL_WIDTH)
+}
 
 const dates = [...byDay.keys()].toSorted()
 
-for (const date of dates) {
-  const day = dayOf(date)
+process.stdout.write(
+  `${SCOPE}: Melee / whole account, and the account's share of each Free plan daily ceiling\n`
+)
 
-  process.stdout.write(
-    `${date}   ${cell(day.meleeGbSeconds, day.accountGbSeconds, FREE_PLAN_PER_DAY.durableObjectGbSeconds)}   ${cell(day.meleeObjectRequests, day.accountObjectRequests, FREE_PLAN_PER_DAY.durableObjectRequests)}   ${cell(day.meleeWorkerRequests, day.accountWorkerRequests, FREE_PLAN_PER_DAY.workerRequests)}\n`
+for (const table of TABLES) {
+  const heads = table.map((ceiling) =>
+    CEILINGS[ceiling].label.padEnd(CELL_WIDTH)
   )
+
+  process.stdout.write(`\ndate         ${heads.join('').trimEnd()}\n`)
+  for (const date of dates) {
+    const cells = table.map((ceiling) => cell({ ceiling, date }))
+
+    process.stdout.write(`${date}   ${cells.join('').trimEnd()}\n`)
+  }
 }
 
+const everyCeiling = TABLES.flat()
 const peakShare = Math.max(
-  ...dates.map((date) => {
-    const day = dayOf(date)
-
-    return Math.max(
-      day.accountGbSeconds / FREE_PLAN_PER_DAY.durableObjectGbSeconds,
-      day.accountObjectRequests / FREE_PLAN_PER_DAY.durableObjectRequests,
-      day.accountWorkerRequests / FREE_PLAN_PER_DAY.workerRequests
-    )
-  }),
-  0
+  0,
+  ...dates.flatMap((date) =>
+    everyCeiling.map((ceiling) => percentOf({ ceiling, date }))
+  )
 )
 
 process.stdout.write(
-  `${SCOPE}: busiest day reached ${Math.round(peakShare * 100)} % of a daily ceiling over ${days} days\n` +
+  `\n${SCOPE}: busiest day reached ${Math.round(peakShare)} % of a daily ceiling over ${days} days\n` +
     `${SCOPE}: DO requests count every WebSocket message; Cloudflare bills an incoming one as 1/20 of a request, so the share billed is lower\n`
 )
+
+const date = today.toString()
+const toldFile = values.told
+/** One line an alert, dated: yesterday's never silence today's. */
+const told =
+  toldFile !== undefined && existsSync(toldFile)
+    ? readFileSync(toldFile, 'utf8').split('\n')
+    : []
+
+const alerts = everyCeiling
+  .flatMap((ceiling) =>
+    alertShares
+      .filter((share) => percentOf({ ceiling, date }) >= share)
+      .map((share) => ({ ceiling, line: `${date} ${ceiling} ${share}`, share }))
+  )
+  .filter(({ line }) => !told.includes(line))
+
+if (alerts.length > 0) {
+  if (toldFile !== undefined) {
+    writeFileSync(
+      toldFile,
+      [...told, ...alerts.map(({ line }) => line)].join('\n')
+    )
+  }
+  exitWithError(
+    SCOPE,
+    alerts
+      .map(
+        ({ ceiling, share }) =>
+          `${CEILINGS[ceiling].label} at ${Math.round(percentOf({ ceiling, date }))} % of today's ceiling, past the ${share} % alert`
+      )
+      .join(`\n${SCOPE}: `)
+  )
+}

@@ -41,6 +41,7 @@ run, to the owner:
 | `probe.yaml`, every half hour | production's `/api/health`, `/fr`, one of its scripts or a room lookup fails, or a cache header is wrong |
 | `ci.yaml`, `deploy-staging`   | staging fails the same probe right after its deploy, or does not serve the commit it was just given      |
 | `deploy-production.yaml`      | the same, on the environment it just deployed                                                            |
+| `usage.yaml`, every hour      | today's Cloudflare usage passes 50 %, then 80 %, of a daily ceiling ([hosting](operations/hosting.md))   |
 | `audit.yaml`, every Monday    | a critical advisory on a production dependency ([vulnerabilities](operations/vulnerabilities.md))        |
 
 **A report sent from the menu** mails the owner once it is kept

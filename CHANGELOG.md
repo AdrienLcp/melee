@@ -1290,6 +1290,10 @@ one part.
 
 ### Internal
 
+- **A mail comes before Cloudflare's daily limits do.** Every hour, a run reads
+  what the account spent today — requests, object duration, database rows — and
+  fails past 50 %, then 80 %, of a ceiling: one mail each a day. `pnpm usage`
+  now prints the rows too.
 - `[Game]` **`domutils` is held at 4.1 or later.** Six advisories covered the 3.2
   that `linkedom` brought in to prerender the pages. It runs at build only, on
   our own pages, and the built site is the same byte for byte.

@@ -129,6 +129,19 @@ a timed phase (`QUIET_PING_INTERVAL_MS`). If a month comes near a ceiling,
 Workers Paid ($5 a month) raises it to 1 million requests and 400 000 GB-s a
 month included.
 
+Rows count too, 5 million read and 100 000 written a day, once for the Durable
+Objects and once for D1: 42 309 written by the objects on 2026-12-25, 42 %.
+
+`.github/workflows/usage.yaml` reads today's figures every hour. The run fails
+when a ceiling passes 50 %, then 80 %, and GitHub mails the owner: once per
+ceiling, per share and per day. GitHub may start a run late, so a sudden rush
+can pass a ceiling before the mail. The volume of logs is not in it: past its
+0.5 GB the game plays on. To try the mail:
+
+```powershell
+gh workflow run usage.yaml -f alert-at=1
+```
+
 ## Retention on Cloudflare's side
 
 What the platform keeps beyond what this code deletes, read on 2026-12-03 on
