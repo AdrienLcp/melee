@@ -12,6 +12,7 @@
     "deploy:production": "node scripts/operations/deploy-production.ts",
     "deploy:table": "node scripts/operations/table-across-deploy.ts",
     "usage": "node scripts/operations/usage.ts",
+    "storage": "node scripts/operations/storage.ts",
     "rollback:drill": "node scripts/operations/rollback-drill.ts",
     "deps:upgrade": "corepack use pnpm@latest && pnpm -r up -L",
     "dev": "pnpm --parallel --filter @melee/server --filter @melee/game dev",
