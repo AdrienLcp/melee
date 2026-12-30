@@ -33,7 +33,7 @@ vi.mock('@/infrastructure/music/deezer-client', async () => {
 const OUTAGE: MusicSourceFault = {
   detail: '503',
   kind: 'http_error',
-  path: '/chart/0/tracks'
+  path: '/playlist/3155776842/tracks'
 }
 
 const TYPO: MusicSourceFault = {

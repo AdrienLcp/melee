@@ -131,11 +131,11 @@ describe('fetchTracksFor', () => {
 
   it('[genres] merges every chosen chart and keeps a shared track once', async () => {
     const requested = catalogueByPath({
-      '/chart/132/tracks': [
+      '/playlist/1282483245/tracks': [
         namedTrack('a', 'Pop one'),
         namedTrack('c', 'Both')
       ],
-      '/chart/152/tracks': [
+      '/playlist/752286631/tracks': [
         namedTrack('b', 'Rock one'),
         namedTrack('c', 'Both')
       ]
@@ -149,12 +149,12 @@ describe('fetchTracksFor', () => {
     expect(
       found.status === 'success' && found.data.tracks.map((t) => t.title)
     ).toEqual(['Pop one', 'Both', 'Rock one'])
-    expect(requested()).toHaveLength(2)
+    expect(requested()).toHaveLength(4)
   })
 
   it('[genres] reads the all-genres chart when nothing was chosen', async () => {
     const requested = catalogueByPath({
-      '/chart/0/tracks': [namedTrack('a', 'Everything')]
+      '/playlist/1282483245/tracks': [namedTrack('a', 'Everything')]
     })
 
     const found = await fetchTracksFor({
@@ -165,11 +165,45 @@ describe('fetchTracksFor', () => {
     expect(
       found.status === 'success' && found.data.tracks.map((t) => t.title)
     ).toEqual(['Everything'])
-    expect(requested()).toEqual(['/chart/0/tracks?limit=100'])
+    expect(requested()).toEqual([
+      '/playlist/1282483245/tracks?limit=200',
+      '/playlist/1386208615/tracks?limit=200',
+      '/playlist/706093725/tracks?limit=200'
+    ])
   })
 
+  it.each([
+    [
+      'FRA',
+      'beside',
+      ['1677006641', '10335983602', '3272614282', '1701025601']
+    ],
+    ['FRA', 'only', ['3272614282', '1701025601']],
+    ['FRA', 'none', ['1677006641', '10335983602']],
+    ['PRT', 'only', ['1677006641', '10335983602']],
+    [null, 'beside', ['1677006641', '10335983602']]
+  ] as const)(
+    '[charts] deals a table of %s its rap by its own country (%s), never by where the server runs',
+    async (homeCountry, homeContent, playlistIds) => {
+      const requested = catalogueByPath({})
+
+      await fetchTracksFor({
+        difficulty: 'easy',
+        homeContent,
+        homeCountry,
+        source: catalogueOf({ genres: [116], hasCharts: true })
+      })
+
+      expect(requested()).toEqual(
+        playlistIds.map((id) => `/playlist/${id}/tracks?limit=200`)
+      )
+    }
+  )
+
   it('[genres] plays on when one chart of several is down', async () => {
-    catalogueByPath({ '/chart/152/tracks': [namedTrack('b', 'Rock one')] })
+    catalogueByPath({
+      '/playlist/752286631/tracks': [namedTrack('b', 'Rock one')]
+    })
 
     const found = await fetchTracksFor({
       difficulty: 'easy',
@@ -222,7 +256,7 @@ describe('fetchTracksFor', () => {
 
   it('[genre-decades] plays the rock charting today or any eighties hit when the genres are mixed with the decades', async () => {
     const requested = catalogueByPath({
-      '/chart/152/tracks': [namedTrack('a', 'Rock today')],
+      '/playlist/752286631/tracks': [namedTrack('a', 'Rock today')],
       '/playlist/867825522/tracks': [namedTrack('b', 'Take On Me')]
     })
 
@@ -237,7 +271,8 @@ describe('fetchTracksFor', () => {
     })
 
     expect(requested().toSorted()).toEqual([
-      '/chart/152/tracks?limit=100',
+      '/playlist/1306931615/tracks?limit=200',
+      '/playlist/752286631/tracks?limit=200',
       '/playlist/867825522/tracks?limit=200'
     ])
   })
@@ -320,8 +355,10 @@ describe('fetchTracksFor', () => {
     expect(requested()).toHaveLength(trackDecades.length * 2)
   })
 
-  it('[genres] keeps the charts that answered, and names the one that did not', async () => {
-    catalogueByPath({ '/chart/132/tracks': [trackAtRank(CLASSIC_RANK)] })
+  it('[genres] keeps the charts that answered, and names those that did not', async () => {
+    catalogueByPath({
+      '/playlist/1282483245/tracks': [trackAtRank(CLASSIC_RANK)]
+    })
 
     const found = await fetchTracksFor({
       difficulty: 'easy',
@@ -333,7 +370,17 @@ describe('fetchTracksFor', () => {
       {
         detail: '502',
         kind: 'http_error',
-        path: '/chart/152/tracks'
+        path: '/playlist/1386208615/tracks'
+      },
+      {
+        detail: '502',
+        kind: 'http_error',
+        path: '/playlist/752286631/tracks'
+      },
+      {
+        detail: '502',
+        kind: 'http_error',
+        path: '/playlist/1306931615/tracks'
       }
     ])
   })
@@ -353,12 +400,22 @@ describe('fetchTracksFor', () => {
           {
             detail: '502',
             kind: 'http_error',
-            path: '/chart/132/tracks'
+            path: '/playlist/1282483245/tracks'
           },
           {
             detail: '502',
             kind: 'http_error',
-            path: '/chart/152/tracks'
+            path: '/playlist/1386208615/tracks'
+          },
+          {
+            detail: '502',
+            kind: 'http_error',
+            path: '/playlist/752286631/tracks'
+          },
+          {
+            detail: '502',
+            kind: 'http_error',
+            path: '/playlist/1306931615/tracks'
           }
         ]
       },
@@ -578,7 +635,7 @@ describe('the classics', () => {
 
     const paths = requested().map((path) => path.split('?')[0])
 
-    expect(paths.filter((path) => path?.startsWith('/chart/'))).toEqual([])
+    expect(paths).not.toContain('/playlist/1109890291/tracks')
     expect(paths).toHaveLength(trackDecades.length * 2)
     expect(paths).toContain('/playlist/867825522/tracks')
     expect(paths).toContain('/playlist/791349661/tracks')
@@ -797,12 +854,12 @@ describe('a catalogue mixing strands', () => {
 
     const paths = requested().map((path) => path.split('?')[0])
 
-    expect(paths.filter((path) => path === '/chart/0/tracks')).toHaveLength(1)
+    expect(paths).toContain('/playlist/1282483245/tracks')
     expect(paths.filter((path) => path?.startsWith('/playlist/'))).toHaveLength(
-      3
+      6
     )
     expect(paths.filter((path) => path?.startsWith('/artist/'))).toHaveLength(6)
-    expect(paths).toHaveLength(10)
+    expect(paths).toHaveLength(12)
   })
 
   it('[catalogue] draws from the strands ticked and from no other', async () => {
@@ -815,7 +872,6 @@ describe('a catalogue mixing strands', () => {
 
     const paths = requested().map((path) => path.split('?')[0])
 
-    expect(paths.filter((path) => path?.startsWith('/chart/'))).toEqual([])
     const playlists = paths.filter((path) => path?.startsWith('/playlist/'))
 
     expect(playlists).toHaveLength(1)
@@ -840,7 +896,7 @@ describe('a catalogue mixing strands', () => {
       const path = url.replace(/^https?:\/\/[^/]+/, '')
       const data = path.startsWith('/artist/')
         ? [cue]
-        : path.startsWith('/chart/')
+        : path.startsWith('/playlist/1282483245/')
           ? [single, { ...cue, id: 'charted-cue' }]
           : []
 
@@ -876,6 +932,9 @@ const COMPOSERS = [
   'Ennio Morricone',
   'Alan Silvestri'
 ]
+
+/** What every genre's chart is read from, beside the decades' own playlists. */
+const CHARTS = ['1282483245', '1386208615', '706093725']
 
 describe('a catalogue mixing strands, weighed', () => {
   it('[catalogue] deals film one round in six and every decade alike', async () => {
@@ -916,7 +975,11 @@ describe('a catalogue mixing strands, weighed', () => {
     const pool = found.status === 'success' ? found.data.tracks : []
     const film = pool.filter((track) => track.film !== null)
     const perPlaylist = Map.groupBy(
-      pool.filter((track) => track.id.startsWith('/playlist/')),
+      pool.filter(
+        (track) =>
+          track.id.startsWith('/playlist/') &&
+          !CHARTS.some((id) => track.id.startsWith(`/playlist/${id}/`))
+      ),
       (track) => track.id.split('-')[0]
     )
 

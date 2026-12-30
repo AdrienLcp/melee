@@ -153,8 +153,8 @@ const decadesOfGenre = (genreId: number): readonly TrackDecade[] =>
   isGenreId(genreId) ? GENRE_DECADES[genreId] : []
 
 /**
- * The catalogues this product curates, drawn from side by side: Deezer's genre
- * charts, its editors' decade playlists, a table of film composers, the
+ * The catalogues this product curates, drawn from side by side: what charts
+ * today, its editors' decade playlists, a table of film composers, the
  * classics and the children's songs. Each strand is in or out, and a room
  * opens on the first three, because a host who has not chosen yet has not
  * narrowed anything — and has not asked for nursery rhymes either.
@@ -187,9 +187,11 @@ const catalogueSourceSchema = z
      */
     genres: z.array(z.number().int().nonnegative()),
     /**
-     * Deezer's genre charts, the genres' own or the all-genres one: each is a
-     * hundred tracks charting today, the cheapest definition of "a song people
-     * know", and the only strand that is about now.
+     * What charts today, the genres' own or all of them, the table's own
+     * country's beside the world's: the cheapest definition of "a song people
+     * know", and the only strand that is about now. Read from playlists
+     * Deezer's editors keep, never its chart, which follows the server's
+     * country.
      */
     hasCharts: z.boolean(),
     /**

@@ -62,7 +62,7 @@ playable tracks / artists / left at two a artist):
 - Portugal's own playlists clear 200k with Xutos, GNR, Variações and
   Abrunhosa (231 tracks); 300k (118) is the fallback if a table finds it too
   deep. They also carry Brazilian and Cape Verdean rows — a listener's list.
-- **The chart stays out.** `/chart/0` is geolocated on the caller (60 of 100
+- **The chart stays out.** `/chart/0` is geolocated on the caller, our server (60 of 100
   in Top France from a French address) and today's — Jul, this week's
   releases — ranked 866k to 1M, so no floor tells it from a classic.
 - Two Portuguese playlists hold 126 and 145 tracks: decade playlists are now

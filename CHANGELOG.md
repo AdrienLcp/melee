@@ -598,6 +598,11 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A blind test's hits of the moment are the table's own country's.**
+  Deezer's charts follow the country of whoever asks, which was our server:
+  French and Portuguese tables were dealt German rap. They now come from
+  playlists its editors keep, the world's and, for a French or Portuguese
+  table, its country's beside them, as _Musique française_ says.
 - `[Game]` **The corner menu drops rows that duplicate the corner or do not fit
   the page.** On `/admin` and `/admin/scenes`, the menu keeps language and theme
   alone (and no longer fetches the deployed build). On every page that already

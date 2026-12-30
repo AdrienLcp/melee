@@ -223,7 +223,10 @@ composers, so a mix costs Deezer what one strand does. The genres are not a
 strand but a narrowing of two: the charts and the decades alike, so rock and
 the eighties is the rock of the eighties, each cell its genre editors' own
 playlist (protocol 100) — filtering the decade playlists by album genre left
-26 rock tracks in the eighties, measured 14 December 2026. It replaced four arms
+26 rock tracks in the eighties, measured 14 December 2026. The charts are
+playlists too, the world's and the table's own country's: Deezer's `/chart`
+answers with the chart of whoever asks, our server, and dealt French and
+Portuguese tables German rap until 30 December 2026. It replaced four arms
 (`all`, `chart`, `decade`, `film`, protocol 67): `all` had been the strip with
 nothing pressed, and nobody reads an empty strip as _everything_, so the mix
 became what is ticked. A playlist and a search stay arms of their own, because a

@@ -153,7 +153,7 @@ export const fetchTracksFor = async ({
   difficulty: Difficulty
   /** Whether the country's own lists play beside the world's, alone, or not at all. */
   homeContent?: HomeContent
-  /** The table's own country, whose hits a decade and the classics deal beside the world's: `null` for the world's alone. */
+  /** The table's own country, whose hits the charts, a decade and the classics deal beside the world's: `null` for the world's alone. */
   homeCountry?: CountryCode | null
   /**
    * The browser's own request, so a preview the host has already moved past
@@ -262,7 +262,7 @@ const weighed = (
 }
 
 /**
- * Deezer puts the same track on more than one genre chart, so a host who picked
+ * Deezer's editors put the same track on more than one genre's playlist, so a host who picked
  * both rock and pop would otherwise get a pool where the overlap is twice as
  * likely to be drawn.
  */
@@ -606,15 +606,40 @@ const clearsFloor = ({
  * and Portugal's own playlists, measured at their fifth like every decade's,
  * clear 200k with Xutos, GNR, Variações and Abrunhosa: 457 by 294.
  *
- * The chart stays out. Deezer's all-genres chart is the caller's country's
- * and today's — 60 of its 100 are France's top, this week's rap among them —
- * ranked 866k to a million, so no floor tells it from a classic, and it would
- * deal a Portuguese table France's new releases.
+ * The charts stay out: this week's releases rank 866k to a million, so no
+ * floor tells them from a classic.
  */
 const CLASSICS_FLOOR = 850_000
 
-/** `0` is Deezer's all-genres chart, which is what an empty selection means. */
+/** `0` stands for every genre, which is what an empty selection means. */
 const EVERY_GENRE = 0
+
+type ChartGenre = GenreId | typeof EVERY_GENRE
+
+/**
+ * What charts today, a genre or all of them, as playlists Deezer's editors keep
+ * current. Never `/chart/{genre}`: Deezer answers it with the chart of the
+ * caller's country, and the caller is this server, so French and Portuguese
+ * tables were dealt German rap in December 2026. A playlist is the same
+ * wherever it is asked from. Picked 30 December 2026, two where one holds too
+ * few tracks for an evening. Every genre is the pop and dance ones together:
+ * Deezer's _Top Worldwide_ was sixty American Christmas songs in a hundred.
+ */
+const CHART_PLAYLIST_IDS: Record<ChartGenre, readonly string[]> = {
+  0: ['1282483245', '1386208615', '706093725'],
+  52: ['1189520191', '788022051'],
+  106: ['1902101402'],
+  113: ['706093725', '1291471565'],
+  116: ['1677006641', '10335983602'],
+  129: ['1615514485', '1721215521'],
+  132: ['1282483245', '1386208615'],
+  144: ['1503415633', '2448918882'],
+  152: ['752286631', '1306931615'],
+  165: ['1999466402', '5014647904'],
+  169: ['1257789321', '3798795702'],
+  197: ['178699142'],
+  464: ['1388965575', '2655390504']
+}
 
 /**
  * What a decade costs, in the only vocabulary that knows: Deezer has no date
@@ -681,6 +706,36 @@ const HOME_DECADE_PLAYLISTS = {
     rankShare: number
   }
 >
+
+/**
+ * The charts of a table's own country, dealt beside the world's as its decades
+ * are: _Top France_ and the genres Deezer's French editors keep a current list
+ * of. Portugal's are its 2020s: Deezer's _Top Portugal_, read 30 December 2026,
+ * is Brazilian and French hits with a dozen Portuguese ones among them.
+ */
+const HOME_CHART_PLAYLISTS: Partial<
+  Record<
+    CountryCode,
+    {
+      playlistIds: Partial<Record<ChartGenre, readonly string[]>>
+      rankShare: number
+    }
+  >
+> = {
+  FRA: {
+    playlistIds: {
+      0: ['1109890291'],
+      116: ['3272614282', '1701025601'],
+      132: ['764714001'],
+      165: ['1384018035']
+    },
+    rankShare: 1
+  },
+  PRT: {
+    playlistIds: { 0: HOME_DECADE_PLAYLISTS.PRT.playlistIds['2020s'] },
+    rankShare: HOME_DECADE_PLAYLISTS.PRT.rankShare
+  }
+}
 
 /**
  * A genre's decades, each its Deezer editors' own playlist of it — _80s Rock_,
@@ -954,15 +1009,15 @@ type Strand =
   | { kind: 'children' }
   | { kind: 'classics' }
   | { decades: readonly TrackDecade[]; kind: 'decade' }
-  | { genreIds: readonly number[]; kind: 'chart' }
+  | { kind: 'chart' }
   | { kind: 'film' }
 
 /**
  * What one pool of a catalogue mixing strands asks of each. The decades alone
  * are twelve playlists and the composers forty-nine artists, so a mix samples
  * both afresh on every fill — as the film scores alone already do — rather than
- * asking Deezer for sixty-two lists to serve one evening. A chart is one list
- * and goes in whole.
+ * asking Deezer for sixty-two lists to serve one evening. The charts are a list
+ * or two a genre and go in whole.
  */
 const DECADES_PER_MIXED_POOL = 3
 const COMPOSERS_PER_MIXED_POOL = 6
@@ -1029,10 +1084,8 @@ const sharesOf = ({
     ...(hasCharts
       ? [
           {
-            paths: pathsFor({ genreIds: genres, kind: 'chart' }).map(
-              atFullFloor
-            ),
-            strand: { genreIds: genres, kind: 'chart' as const },
+            paths: chartPathsFor({ genres, homeCountry }),
+            strand: { kind: 'chart' as const },
             weight: 1
           }
         ]
@@ -1175,17 +1228,12 @@ export const keptFor = <TList>({
 }
 
 const pathsFor = (
-  strand: Exclude<Strand, { kind: 'children' | 'classics' | 'decade' }>
+  strand: Exclude<
+    Strand,
+    { kind: 'chart' | 'children' | 'classics' | 'decade' }
+  >
 ): string[] => {
   switch (strand.kind) {
-    case 'chart': {
-      const genreIds =
-        strand.genreIds.length === 0 ? [EVERY_GENRE] : strand.genreIds
-
-      return genreIds.map(
-        (genreId) => `/chart/${genreId}/tracks?limit=${POOL_SIZE}`
-      )
-    }
     case 'film':
       return shuffled(Object.values(FILM_COMPOSER_IDS))
         .slice(0, COMPOSERS_PER_POOL)
@@ -1209,6 +1257,37 @@ const DECADE_PLAYLIST_LIMIT = 200
 
 const playlistPath = (playlistId: string): string =>
   `/playlist/${playlistId}/tracks?limit=${DECADE_PLAYLIST_LIMIT}`
+
+/** The playlists of what charts today, for the genres chosen or for all of them. */
+const chartPathsFor = ({
+  genres,
+  homeCountry
+}: {
+  genres: readonly number[]
+  homeCountry: HomeTable
+}): SharePath[] => {
+  const offered = genres.filter(isOfferedGenre)
+  const asked: readonly ChartGenre[] =
+    offered.length === 0 ? [EVERY_GENRE] : offered
+  const home =
+    homeCountry.country === null
+      ? undefined
+      : HOME_CHART_PLAYLISTS[homeCountry.country]
+
+  return asked.flatMap((genreId) =>
+    keptFor({
+      home:
+        home?.playlistIds[genreId]?.map((playlistId) => ({
+          path: playlistPath(playlistId),
+          rankShare: home.rankShare
+        })) ?? [],
+      homeContent: homeCountry.content,
+      world: CHART_PLAYLIST_IDS[genreId].map((playlistId) =>
+        atFullFloor(playlistPath(playlistId))
+      )
+    })
+  )
+}
 
 /** A decade's lists for a table: the world's at the full floor, its country's at that country's share. */
 const decadePathsFor = ({

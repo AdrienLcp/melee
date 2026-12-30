@@ -75,7 +75,9 @@ const NEXT_TRACK: HostTrack = {
 
 const OUTAGE: MusicSourceFailure = {
   code: 'music_source_unavailable',
-  faults: [{ detail: '503', kind: 'http_error', path: '/chart/0/tracks' }]
+  faults: [
+    { detail: '503', kind: 'http_error', path: '/playlist/3155776842/tracks' }
+  ]
 }
 
 const host: Connection = {
