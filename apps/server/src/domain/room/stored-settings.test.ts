@@ -66,6 +66,7 @@ describe('a room stored before a deploy', () => {
       settings: {
         ...DEFAULT_ROOM_SETTINGS,
         board: DEFAULT_TRACK_SETTINGS,
+        countdownMs: 3_000,
         game: onEveryStrand,
         lineUp: [
           onEveryStrand,

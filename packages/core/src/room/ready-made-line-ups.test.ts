@@ -860,9 +860,9 @@ describe.each(LOCALES)('the calm evening in %s', (locale) => {
         expect(
           withReadyMadeRoom({
             lineUp,
-            settings: { ...DEFAULT_ROOM_SETTINGS, countdownMs: 5_000 }
+            settings: { ...DEFAULT_ROOM_SETTINGS, countdownMs: 3_000 }
           }).countdownMs
-        ).toBe(5_000)
+        ).toBe(3_000)
       }
     }
   })

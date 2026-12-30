@@ -71,7 +71,6 @@ import {
   closeRound,
   closeWhenNobodyIsAwaited,
   countInMs,
-  nextCountInMs,
   drawnDuo,
   finishGame,
   holdRoundClock,
@@ -444,9 +443,7 @@ const dealAndOpenRound = async (
   // instant, a draw slower than its lead: one cut short struck its first
   // second for a fraction of one, a "3" gone before anyone read it.
   const startsAtOf = (now: number): number | undefined =>
-    heldUntil === null
-      ? undefined
-      : Math.max(heldUntil, now + nextCountInMs(room))
+    heldUntil === null ? undefined : Math.max(heldUntil, now + countInMs(room))
 
   // Resolving a track is a network call, and the host pressing "start" twice
   // before it answers would open two rounds over each other.

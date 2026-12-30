@@ -4,7 +4,7 @@ import { POINT } from '@melee/protocol/scoring'
 
 import { generateHostToken } from '@melee/core/room/host-token'
 import { burstsAfterMs } from '@melee/core/rush/pot'
-import { COUNT_IN_LEAD_MS, RULE_COUNTDOWN_MS } from '@melee/core/time/count-in'
+import { COUNT_IN_LEAD_MS } from '@melee/core/time/count-in'
 
 import { newRoom } from '@/domain/room/new-room'
 import { joinAsPlayer } from '@/domain/room/room-service'
@@ -15,7 +15,7 @@ import { registerRushTake } from './rush-round'
 const OPENED_AT = 1_000_000
 const COUNTDOWN_MS = 3_000
 /** The countdown phase: the room's count and the silent beat before it. */
-const COUNT_IN_MS = RULE_COUNTDOWN_MS + COUNT_IN_LEAD_MS
+const COUNT_IN_MS = COUNTDOWN_MS + COUNT_IN_LEAD_MS
 const CLIMBS_FROM = OPENED_AT + COUNT_IN_MS
 const CLIMB_MS = 25_000
 const BURST = 64 * POINT

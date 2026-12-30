@@ -574,7 +574,7 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   autoAdvanceMs: null,
   board: DEFAULT_BOARD_SETTINGS,
   chat: DEFAULT_CHAT_SETTINGS,
-  countdownMs: 3_000,
+  countdownMs: 5_000,
   endsAtFinish: true,
   /** A freshly opened room is a code on a screen; the game is the table's first decision. */
   game: null,
@@ -1178,10 +1178,7 @@ export const roundViewSchema = z.object({
   /** Points already granted this round, in the order the host granted them. */
   awards: z.array(awardSchema),
   content: roundContentSchema,
-  /**
-   * The count this round opens on: the room's, or longer the first time the
-   * table plays this game, whose rule it leaves time to read.
-   */
+  /** The count this round opens on, the room's own. */
   countdownMs: z.number().int().min(0),
   /**
    * The two seats this round is a duel between, and `null` when everyone plays

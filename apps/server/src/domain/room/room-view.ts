@@ -63,8 +63,7 @@ import { puzzlesContentView } from '@/domain/round/puzzles-round'
 import {
   elapsedRoundMs,
   flipsAtOf,
-  isFinalRound,
-  roundCountdownMs
+  isFinalRound
 } from '@/domain/round/round-service'
 import { scaleContentView } from '@/domain/round/scale-round'
 import { answerGroupsFor, blankPlayerIdsFor } from '@/domain/round/slate-round'
@@ -626,7 +625,7 @@ const toRoundView = ({
   ],
   awards: round.awards,
   content: toContentView({ now, room, round, seesEveryCandidate, youId }),
-  countdownMs: roundCountdownMs(room),
+  countdownMs: room.settings.countdownMs,
   duel: round.duel,
   durationMs: round.durationMs,
   id: round.id,
