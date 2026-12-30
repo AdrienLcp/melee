@@ -1290,6 +1290,9 @@ one part.
 
 ### Internal
 
+- `[Game]` **`domutils` is held at 4.1 or later.** Six advisories covered the 3.2
+  that `linkedom` brought in to prerender the pages. It runs at build only, on
+  our own pages, and the built site is the same byte for byte.
 - `[Shared]` **Production deploys are three commands, one action each.**
   `pnpm deploy:production` only starts the deploy, `pnpm deploy:check` follows
   it and prints the commit production serves, and `pnpm tables:live` lists the

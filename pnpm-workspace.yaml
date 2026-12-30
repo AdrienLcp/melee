@@ -21,6 +21,10 @@ minimumReleaseAgeExclude:
   - '@adrienlcp/*'
 
 overrides:
+  # linkedom, which the build renders the pages with, holds htmlparser2 at 10 and
+  # that one domutils at 3, whose tree walks a deep document can exhaust.
+  # Drop this once linkedom takes htmlparser2 12.
+  htmlparser2@10>domutils: ^4.1.0
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
 catalog:
