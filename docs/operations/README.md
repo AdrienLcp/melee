@@ -7,9 +7,9 @@ met most often.
 | Action                          | Command                                    | Page                                                 |
 | ------------------------------- | ------------------------------------------ | ---------------------------------------------------- |
 | Deploy to staging               | `pnpm ship`                                | [deploying.md](deploying.md)                         |
-| Deploy to production            | `pnpm deploy:production`                   | [deploying.md](deploying.md)                         |
-| Follow that deploy              | `pnpm deploy:check`                        | [deploying.md](deploying.md)                         |
-| See who is playing              | `pnpm tables:live`                         | [deploying.md](deploying.md)                         |
+| Deploy to production            | `pnpm deploy:production`                   | [production.md](production.md)                       |
+| Follow that deploy              | `pnpm deploy:check`                        | [production.md](production.md)                       |
+| See who is playing              | `pnpm tables:live`                         | [production.md](production.md)                       |
 | Update the dependencies         | `pnpm deps:upgrade`                        | [updating-dependencies.md](updating-dependencies.md) |
 | Look up or recreate the hosting | —                                          | [hosting.md](hosting.md)                             |
 | Set or renew the secrets        | `pnpm secrets:sync`                        | [secrets.md](secrets.md)                             |

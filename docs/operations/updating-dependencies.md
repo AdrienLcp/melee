@@ -37,7 +37,7 @@ Then:
    CI after the push: read that run before going further.
 
 3. Commit, then `pnpm ship` ([deploying.md](deploying.md)); before production,
-   its go-live checklist.
+   [production.md](production.md).
 
 The CI actions (the `uses:` lines under `.github/`) are not touched by this
 command. Each is pinned to a full commit SHA with its `# vX.Y.Z` beside it,

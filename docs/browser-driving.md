@@ -1,7 +1,7 @@
 # Driving the app in a browser
 
-`CLAUDE.md` carries the imperative — a change to what a user sees is verified by
-driving the real app, muted. This page is how.
+`CLAUDE.md` says when: a **new screen** is verified by driving the real app,
+muted; a retouch is Adrien's to look at. This page is how.
 
 ## Muted, before the first navigation
 
@@ -53,8 +53,8 @@ fifty a load: staging took 68 474 requests and production 3 881.
   spare machine.
 - **What only a deployed Worker shows** is asked for, in one line with what
   it would tell and about how many page loads it takes.
-- **After a production deploy**, one browser context opens the home and one
-  lazy page, once.
+- **After a production deploy**, nothing is opened: Adrien looks
+  ([production.md](operations/production.md)).
 - `pnpm usage --days 2` says how much of the day is spent.
 
 ## `addInitScript` is reachable, through one door
@@ -896,6 +896,8 @@ below). What made it work:
   reads the board's own pieces, not every element on the page.
 
 ## Filming a motion
+
+Only when Adrien reports a jump, or asks for it.
 
 A screenshot cannot say whether something arrived or cut in, and neither can
 a green build: a motion is checked on a **filmstrip**. Inside one

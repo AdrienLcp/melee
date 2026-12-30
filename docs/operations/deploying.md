@@ -56,59 +56,22 @@ curl.exe -s https://staging.melee.adrienlcp.com/api/health
 
 ## Put a commit in production
 
-Production gets nothing on a push. It is deployed once every line of
-the go-live checklist holds.
+Production gets nothing on a push: Adrien deploys it, step by step in
+[production.md](production.md). This section is what happens underneath.
 
-### Go-live checklist
+Whoever writes the change, before it lands:
 
-Before:
+- the migrations it adds are additive: new files only, none dropping or
+  renaming a column — a rollback leaves them applied;
+- a `PROTOCOL_VERSION` bump is meant: a screen open in production that cannot
+  read the new views reloads once onto the new build;
+- when it changes how a room is stored or a socket kept, and Adrien agrees to
+  spend the requests, `pnpm deploy:table` films a staging table through the
+  deploy.
 
-1. Staging serves the commit:
-   `curl.exe -s https://staging.melee.adrienlcp.com/api/health` gives its
-   short sha as `build`.
-2. One round played end to end on a local copy of the commit, never on
-   staging, whose requests are production's (`docs/browser-driving.md`,
-   _Local, never staging_), from a phone and a second screen: the code typed,
-   a seat taken, an answer sent, the reveal and the board.
-3. Only when the range changes how a room is stored or a socket kept, and
-   Adrien agrees to spend the requests: a table opened on staging before the
-   push kept playing through the deploy, its seats and scores kept
-   (`pnpm deploy:table` films it).
-4. The migrations the range adds are additive:
-   `git diff --stat <production build>..<commit> -- apps/server/migrations`
-   shows only new files, and none drops or renames a column — a rollback
-   leaves them applied.
-5. A `PROTOCOL_VERSION` bump in the range
-   (`git diff <production build>..<commit> -- packages/protocol/src/version.ts`)
-   is one the range meant: a screen open in production that cannot read
-   the new views reloads once onto the new build.
-
-After:
-
-6. `pnpm deploy:check` ends on `production serves <commit>`.
-
-`<production build>` is what `https://melee.adrienlcp.com/api/health` answers
-before the deploy.
-
-```powershell
-pnpm deploy:production
-```
-
-deploys the commit staging runs, and
-
-```powershell
-pnpm deploy:production --commit abc1234
-```
-
-any commit of `main`. `--dry-run` prints what it would start and starts
-nothing. It starts `deploy-production.yaml` (the same as **Actions → Deploy
-production → Run workflow** on GitHub) and hands the terminal back.
-
-```powershell
-pnpm deploy:check
-```
-
-follows that run to its end, then prints the commit production serves.
+`pnpm deploy:production` starts `deploy-production.yaml` (the same as
+**Actions → Deploy production → Run workflow** on GitHub) and hands the
+terminal back; `pnpm deploy:check` follows that run to its end.
 
 A deploy that keeps production's `PROTOCOL_VERSION` goes at any hour: no
 table sees it (_What a deploy does to a table_ below). One that changes it

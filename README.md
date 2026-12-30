@@ -131,7 +131,7 @@ Why a Durable Object per room, and what Render cost before it, is in
 - [`docs/realtime-protocol.md`](docs/realtime-protocol.md) — the wire format
 - [`docs/game-catalogue.md`](docs/game-catalogue.md) — the games after this one,
   and the seams that stay open for them
-- [`docs/plans/`](docs/plans/) — the staged build, one file per session
+- [`docs/plans/`](docs/plans/) — the staged build, finished: one file per stage
 - [`.claude/`](.claude/) — the conventions, for humans and assistants alike
 
 ## Contributing

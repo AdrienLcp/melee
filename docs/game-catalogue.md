@@ -186,7 +186,7 @@ first step:
   the list is empty.
 - **Promoting a game is one commit**: out of `trialGames`, into
   `shelvedGames` and `shelfCards`, with its card, its front door, its
-  place in the ready-made evenings, `CLAUDE.md` and the glossary. **A game
+  place in the ready-made evenings, `docs/domain-vocabulary.md` and the glossary. **A game
   that did not work is deleted** — code, strings, tests and docs. When
   `trialGames` is empty the line-up, the variable and the list go too.
 

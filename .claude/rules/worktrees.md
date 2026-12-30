@@ -47,15 +47,16 @@ inputs (`apps/server/.dev.vars`, `.claude/skills/`,
 The branch stays local: the work lands on `main` itself, with no pull
 request.
 
-1. The targeted tests of what changed — never `pnpm validate` or e2e locally (`CLAUDE.md`, _Commands_).
-2. `pnpm worktree land`, **in the background**: it lasts as long as a CI run,
-   the slowest e2e shard. It rebases on `origin/main`, pushes to
+1. Claude runs the targeted tests of what changed — never `pnpm validate` or
+   e2e locally — commits, and ends its turn on the two commands below.
+2. **Adrien runs** `pnpm -C C:/git/wt-<branch> worktree land` in a terminal: it
+   lasts as long as a CI run, the slowest e2e shard. It rebases on `origin/main`, pushes to
    `land/<branch>`, waits for that run in the three engines, and only then
    puts the commit on `main` and waits for staging. It ends on
    _green_ — the work is done — or stops at the first red job with `main`
    untouched.
-3. On a red run, `pnpm ci:watch <sha>` prints the failing log. Fix, commit,
-   `land` again; for a network hiccup, `gh run rerun <id> --failed`, then
+3. When Adrien says the run is red, `pnpm ci:watch <sha>` prints the failing
+   log. Claude fixes and commits, Adrien lands again; for a network hiccup, `gh run rerun <id> --failed`, then
    `land` again, which picks the same run up.
 4. On a rebase conflict it stops: a conflict in `CHANGELOG.md` keeps both
    entries, the newest first; `git rebase --continue`, then land again.
@@ -69,7 +70,8 @@ turn is given back on the push to `main` or at the first red job. The lock is
 unless only Markdown moved.
 
 **Two pushes skip the suite**: Markdown alone, which `land` sees by itself
-and sends straight to `main`, and `land --now`, `/speed`'s hotfix. Whoever
+and sends straight to `main` — Claude lands that one itself, there being no
+run to follow — and `land --now`, `/speed`'s hotfix. Whoever
 uses `--now` reads the run and fixes or reverts a red one at once: every
 landing after it is rebased on that commit and fails with it.
 
@@ -96,9 +98,10 @@ resolves — step 2 is what catches it.
 
 ## Clean up as the work ends
 
-Once the last push of the work is on `main` — in the same step that deletes
-its handoff in `C:/git/melee/.handoff/` — the session removes everything it
-made with `pnpm worktree clean <branch>`, from the main checkout. It refuses a
+Once the landing is green, Adrien runs
+`pnpm -C C:/git/melee worktree clean <branch>`; a session that landed Markdown
+runs it itself. The handoff in `C:/git/melee/.handoff/` is deleted by the
+session with its last commit. `clean` refuses a
 worktree with uncommitted changes or commits not on `origin/main` (a rebased
 branch is never seen as merged, so that log is the check, and `-D` the
 delete), and one a process still runs from: `wrangler dev` keeps its
