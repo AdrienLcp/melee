@@ -8,6 +8,11 @@ one part.
 
 ### Features
 
+- `[Game]` `[Server]` **A pick can change until time runs out.** On the quiz,
+  the blind test and the map's four names, pressing another answer replaces
+  the first: a thumb that slipped no longer costs the round. The clock pays
+  the last change, no screen says right or wrong before the reveal, and the
+  round still ends as soon as everyone has answered.
 - `[Game]` **_Tranquille_, a ready-made evening for whoever a screen comes hard
   to.** A blind test, a quiz, _Plus ou moins_, _Cinq indices_ and _Qui de
   nous ?_, all answered by choosing: nothing to write, long times, ten seconds

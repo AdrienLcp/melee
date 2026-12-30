@@ -44,6 +44,7 @@ import {
 } from '@/domain/round/black-square-round'
 import { deckSummariesOf } from '@/domain/round/deck-dealer'
 import { fiveCluesContentView } from '@/domain/round/five-clues-round'
+import { isHeldPick, pickedIndexIn } from '@/domain/round/held-pick'
 import { lightsContentView } from '@/domain/round/lights-round'
 import { longestWordContentView } from '@/domain/round/longest-word-round'
 import { makeNumberContentView } from '@/domain/round/make-number-round'
@@ -492,6 +493,8 @@ const toBaseView = ({
  * What the reader has banked, except a matchstick move or a colour before the
  * reveal: each is one shot, so the verdict helps its seat with nothing, and a
  * seat told it was right has an answer worth whispering to the next one. A
+ * pick among candidates waits because it may still be changed, and a seat
+ * told it was wrong would only have to press the next one. A
  * longest word's verdict waits too, because it carries how long the draw's
  * longest is.
  */
@@ -501,19 +504,55 @@ const yourVerdictIn = ({
 }: {
   round: Round
   youId: PlayerId
-}): Verdict | null =>
-  (round.content.kind === 'matchsticks' ||
+}): Verdict | null => {
+  const held = round.attempts.find((entry) => entry.playerId === youId)
+
+  if (held === undefined) {
+    return null
+  }
+
+  const isWithheld =
+    round.content.kind === 'matchsticks' ||
     round.content.kind === 'swatch' ||
     round.content.kind === 'mostlikely' ||
     round.content.kind === 'estimate' ||
     round.content.kind === 'scale' ||
     round.content.kind === 'thinkalike' ||
     round.content.kind === 'higherlower' ||
-    round.content.kind === 'longestword') &&
-  !round.revealed
-    ? null
-    : (round.attempts.find((entry) => entry.playerId === youId)?.verdict ??
-      null)
+    round.content.kind === 'longestword' ||
+    isHeldPick({ attempts: held, round })
+
+  return isWithheld && !round.revealed ? null : held.verdict
+}
+
+/** The candidate the reader holds, as its place among the `choices` this view hands them: a duo seat holds two of the four until the reveal. */
+const yourPickIn = ({
+  round,
+  youId
+}: {
+  round: Round
+  youId: PlayerId | null
+}): number | null => {
+  const held = round.attempts.find((entry) => entry.playerId === youId)
+
+  if (held === undefined || !isHeldPick({ attempts: held, round })) {
+    return null
+  }
+
+  const index = pickedIndexIn({ attempts: held, content: round.content })
+
+  if (
+    index === null ||
+    round.revealed ||
+    round.stakes.get(held.playerId) !== 'duo'
+  ) {
+    return index
+  }
+
+  const place = round.duoChoiceIndexes.indexOf(index)
+
+  return place === -1 ? null : place
+}
 
 const toPublicPlayers = ({
   now,
@@ -603,7 +642,8 @@ const toRoundView = ({
       }))
     : [],
   stakes: [...round.stakes].map(([playerId, stake]) => ({ playerId, stake })),
-  startsAt: round.startsAt
+  startsAt: round.startsAt,
+  yourPick: yourPickIn({ round, youId })
 })
 
 /**

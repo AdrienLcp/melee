@@ -125,21 +125,94 @@ describe('answering all at once', () => {
     )
   })
 
-  it('[choice] refuses a second answer from the same player', async () => {
-    const { zoe } = await roundInPlay(CHOICE_GAME)
+  it('[choice] lets a pick change until the round closes, paid on the last one and its time', async () => {
+    const { host, max, zoe } = await roundInPlay(CHOICE_GAME)
 
     const roundId = playerView(zoe)?.round?.id ?? ''
-    const answer = {
-      answer: { choiceIndex: 0, kind: 'choice' as const },
-      roundId,
-      type: 'player.answer' as const
+    const choices = blindtestRound(playerView(zoe))?.choices ?? []
+    const right = choices.findIndex(
+      (choice) => choice.title === hostContent(host)?.track?.title
+    )
+    const wrong = (right + 1) % choices.length
+    const pickAndWait = async (seat: typeof zoe, choiceIndex: number) => {
+      seat.send({
+        answer: { choiceIndex, kind: 'choice' },
+        roundId,
+        type: 'player.answer'
+      })
+      await waitFor(
+        () => playerView(seat)?.round?.yourPick === choiceIndex,
+        'the pick to land'
+      )
     }
 
-    zoe.send(answer)
-    zoe.send(answer)
+    await pickAndWait(zoe, wrong)
+    // Told it was wrong, a seat would only have to press the next one.
+    expect(playerView(zoe)?.yourVerdict).toBeNull()
 
-    await waitFor(() => errorsIn(zoe).length > 0, 'the refusal')
-    expect(errorsIn(zoe)[0]).toMatchObject({ code: 'already_buzzed' })
+    const changedAfterMs = 60
+    await new Promise((resolve) => setTimeout(resolve, changedAfterMs))
+    await pickAndWait(zoe, right)
+
+    expect(playerView(zoe)?.yourVerdict).toBeNull()
+    expect(playerView(zoe)?.phase).toBe('playing')
+    expect(playerView(max)?.round?.answers).toHaveLength(1)
+    expect(playerView(max)?.round?.yourPick).toBeNull()
+
+    max.send({
+      answer: { choiceIndex: wrong, kind: 'choice' },
+      roundId,
+      type: 'player.answer'
+    })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const round = hostView(host)?.round
+    const zoeId = playerView(zoe)?.youId
+    const award = round?.awards.find(({ playerId }) => playerId === zoeId)
+
+    expect(award?.points).toBeGreaterThan(0)
+    expect(award?.scoredAfterMs).toBeGreaterThanOrEqual(changedAfterMs)
+    expect(
+      round?.revealedAnswers.find(({ playerId }) => playerId === zoeId)?.said
+    ).toContain(choices[right]?.title)
+    expect(errorsIn(zoe)).toEqual([])
+  })
+
+  it('[choice] pays nothing to a right pick changed for a wrong one', async () => {
+    const { host, max, zoe } = await roundInPlay(CHOICE_GAME)
+
+    const roundId = playerView(zoe)?.round?.id ?? ''
+    const choices = blindtestRound(playerView(zoe))?.choices ?? []
+    const right = choices.findIndex(
+      (choice) => choice.title === hostContent(host)?.track?.title
+    )
+    const wrong = (right + 1) % choices.length
+
+    for (const choiceIndex of [right, wrong]) {
+      zoe.send({
+        answer: { choiceIndex, kind: 'choice' },
+        roundId,
+        type: 'player.answer'
+      })
+    }
+    await waitFor(
+      () => playerView(zoe)?.round?.yourPick === wrong,
+      'the change to land'
+    )
+    max.send({
+      answer: { choiceIndex: right, kind: 'choice' },
+      roundId,
+      type: 'player.answer'
+    })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    const pointsOf = (seat: typeof zoe) =>
+      hostView(host)?.round?.awards.find(
+        ({ playerId }) => playerId === playerView(seat)?.youId
+      )?.points
+
+    expect(pointsOf(zoe)).toBe(0)
+    expect(pointsOf(max)).toBeGreaterThan(0)
   })
 
   it('[choice] refuses a buzz, whatever the client sends by hand', async () => {

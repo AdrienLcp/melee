@@ -38,7 +38,7 @@ type MatchsticksMoveProps = {
 
 /**
  * One stick picked up and laid on any empty place, as often as the player
- * likes until they send it: a move is one shot a seat, like a pick. Nothing is
+ * likes until they send it: a move is one shot a seat. Nothing is
  * refused — sticks that read as nothing simply answer nothing, and saying so
  * before the send would be a hint. A stick laid and never sent is the seat's
  * move if the clock runs out first.

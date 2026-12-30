@@ -729,9 +729,9 @@ export const FR_DICTIONARY = defineDictionary({
       'Tout le monde pose son pion en même temps — un pays, une capitale ou une ville, selon la manche. Plus ton pion est près, plus il rapporte, jusqu’à 100 points.',
     scoringName: {
       choice:
-        'La carte montre un lieu et propose quatre noms, à tout le monde en même temps. Le bon rapporte 100 points.',
+        'La carte montre un lieu et propose quatre noms, à tout le monde en même temps. Le bon rapporte 100 points, et chacun peut changer jusqu’à la fin du temps.',
       staked:
-        'La carte montre un lieu et chacun choisit comment il répond : deux noms, quatre noms, ou il tape. Le bon rapporte 40, 60 ou 100 points, en un seul essai.',
+        'La carte montre un lieu et chacun choisit comment il répond : deux noms, quatre noms, ou il tape. Le bon rapporte 40, 60 ou 100 points. Un nom choisi peut changer jusqu’à la fin du temps ; ce qu’on tape part une seule fois.',
       typed:
         'La carte montre un lieu et chacun tape son nom en même temps. Le bon nom rapporte 100 points.'
     },
@@ -954,9 +954,9 @@ export const FR_DICTIONARY = defineDictionary({
       buzzer:
         'Le premier qui buzze répond à voix haute. L’hôte juge le titre et l’artiste, 40 points chacun et 100 pour les deux — une mauvaise réponse te met hors-jeu pour le reste de la manche.',
       choice:
-        'Quatre propositions sur le même extrait, et tout le monde répond. La bonne rapporte 100 points.',
+        'Quatre propositions sur le même extrait, et tout le monde répond. La bonne rapporte 100 points, et chacun peut changer jusqu’à la fin du temps.',
       staked:
-        'Chacun choisit comment il répond sur le même extrait : deux propositions, quatre propositions, ou il tape. La bonne rapporte 40, 60 ou 100 points ; en tapant, titre ou artiste seul en rapporte 40, en un seul essai.',
+        'Chacun choisit comment il répond sur le même extrait : deux propositions, quatre propositions, ou il tape. La bonne rapporte 40, 60 ou 100 points ; en tapant, titre ou artiste seul en rapporte 40. Une proposition choisie peut changer jusqu’à la fin du temps ; ce qu’on tape part une seule fois.',
       typed:
         'Tout le monde tape, sur le même extrait. Titre ou artiste seul rapporte 40 points, les deux ensemble 100.'
     },
@@ -3383,9 +3383,9 @@ export const FR_DICTIONARY = defineDictionary({
       buzzer:
         'Le premier qui buzze répond à voix haute, et l’hôte dit si c’est bon. 100 points si c’est juste — et une mauvaise réponse te met hors-jeu pour le reste de la manche.',
       choice:
-        'Quatre propositions, et tout le monde répond en même temps. La bonne rapporte 100 points.',
+        'Quatre propositions, et tout le monde répond en même temps. La bonne rapporte 100 points, et chacun peut changer jusqu’à la fin du temps.',
       staked:
-        'Chacun choisit comment il répond : deux propositions, quatre propositions, ou il tape. La bonne rapporte 40, 60 ou 100 points, en un seul essai.',
+        'Chacun choisit comment il répond : deux propositions, quatre propositions, ou il tape. La bonne rapporte 40, 60 ou 100 points. Une proposition choisie peut changer jusqu’à la fin du temps ; ce qu’on tape part une seule fois.',
       typed:
         'Tout le monde tape sa réponse en même temps. La bonne rapporte 100 points.'
     },

@@ -54,7 +54,9 @@ place when a table disagrees.
 - **A stake is `duo`, `square` or `cash`**, taken once a round by each seat,
   after the question is up and the clock is running, and **final**: a seat
   that read four candidates never moves to cash.
-- **One answer each, whatever the stake.** A pick is one shot as it is today;
+- **One answer each, whatever the stake.** A pick was one shot when this was
+  written; since 2026-12-30 it may change until the round closes
+  (`docs/realtime-protocol.md`, _A pick may change until the round closes_);
   a cash line is one shot too — in the blind test it banks whichever halves it
   holds, both, one or none, and the field closes. A cash line still in its
   field when the clock runs out is graded as the seat's answer, as a typed

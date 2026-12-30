@@ -1255,7 +1255,14 @@ export const roundViewSchema = z.object({
    * Every client schedules against its own clock offset, which is what lands the
    * countdown on every device together.
    */
-  startsAt: serverTimeSchema.nullable()
+  startsAt: serverTimeSchema.nullable(),
+  /**
+   * The candidate the reader picked, as its place among the `choices` they
+   * hold, and `null` before a pick, on a screen with no seat and in a round
+   * answered another way. It may be changed until the round closes, so the
+   * screen reads here which one the server holds.
+   */
+  yourPick: z.number().int().min(0).nullable()
 })
 
 /** The refusals a round the room was waiting for can meet as it opens. */

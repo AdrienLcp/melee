@@ -727,9 +727,9 @@ export const EN_DICTIONARY = defineDictionary({
       'Everyone puts a pawn down at once — a country, a capital or a city, round by round. The nearer your pawn, the more it scores, up to 100 points.',
     scoringName: {
       choice:
-        'The map shows a place and offers four names, everyone at once. The right one scores 100 points.',
+        'The map shows a place and offers four names, everyone at once. The right one scores 100 points, and you can change your pick until time runs out.',
       staked:
-        'The map shows a place and everyone picks how they answer: two names, four names, or they type it. The right one scores 40, 60 or 100 points, in one go.',
+        'The map shows a place and everyone picks how they answer: two names, four names, or they type it. The right one scores 40, 60 or 100 points. A name picked can be changed until time runs out; a typed answer goes once.',
       typed:
         'The map shows a place and everyone types its name at once. The right one scores 100 points.'
     },
@@ -977,9 +977,9 @@ export const EN_DICTIONARY = defineDictionary({
       buzzer:
         'First to buzz answers out loud. The host judges the title and the artist, 40 points each and 100 for both — a wrong answer sits you out for the rest of the round.',
       choice:
-        'Four choices over the same clip, everyone at once. The right one scores 100 points.',
+        'Four choices over the same clip, everyone at once. The right one scores 100 points, and you can change your pick until time runs out.',
       staked:
-        'Everyone picks how they answer over the same clip: two choices, four choices, or they type it. The right one scores 40, 60 or 100 points; typed, title or artist alone scores 40, in one go.',
+        'Everyone picks how they answer over the same clip: two choices, four choices, or they type it. The right one scores 40, 60 or 100 points; typed, title or artist alone scores 40. A choice picked can be changed until time runs out; a typed answer goes once.',
       typed:
         'Everyone types, over the same clip. Title or artist alone scores 40 points, and both together score 100.'
     },
@@ -3513,9 +3513,9 @@ export const EN_DICTIONARY = defineDictionary({
       buzzer:
         'First to buzz answers out loud, and the host says right or wrong. 100 points for right — and a wrong answer sits you out for the rest of the round.',
       choice:
-        'Four choices, everyone at once. The right one scores 100 points.',
+        'Four choices, everyone at once. The right one scores 100 points, and you can change your pick until time runs out.',
       staked:
-        'Everyone picks how they answer: two choices, four choices, or they type it. The right one scores 40, 60 or 100 points, in one go.',
+        'Everyone picks how they answer: two choices, four choices, or they type it. The right one scores 40, 60 or 100 points. A choice picked can be changed until time runs out; a typed answer goes once.',
       typed:
         'Everyone types their answer at once. The right one scores 100 points.'
     },

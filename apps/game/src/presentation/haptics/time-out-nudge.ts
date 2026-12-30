@@ -1,5 +1,4 @@
 import type { PlayerId } from '@melee/protocol/identifiers'
-import type { Verdict } from '@melee/protocol/scoring'
 
 import type { ClockEstimate } from '@melee/core/time/clock-sync'
 
@@ -15,10 +14,12 @@ const NUDGE_AT_SECOND = 3
 
 type RacingView = TimedView & {
   round:
-    | (NonNullable<TimedView['round']> & { lockedOutPlayerIds: PlayerId[] })
+    | (NonNullable<TimedView['round']> & {
+        answers: { playerId: PlayerId }[]
+        lockedOutPlayerIds: PlayerId[]
+      })
     | null
   youId: PlayerId | null
-  yourVerdict: Verdict | null
 }
 
 /**
@@ -46,8 +47,8 @@ const racingDeadline = ({
     case 'floor':
       return view.round?.activeBuzz?.playerId === youId ? deadline : null
     case 'round':
-      return view.yourVerdict === null &&
-        view.round?.lockedOutPlayerIds.includes(youId) !== true
+      return view.round?.answers.some(({ playerId }) => playerId === youId) !==
+        true && view.round?.lockedOutPlayerIds.includes(youId) !== true
         ? deadline
         : null
     default:

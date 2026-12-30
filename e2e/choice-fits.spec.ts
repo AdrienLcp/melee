@@ -242,7 +242,8 @@ const choosingView = (question: Question) => ({
     openedWithPlayerIds: null,
     revealedAnswers: [],
     stakes: [],
-    startsAt: SERVER_TIME - 2_000
+    startsAt: SERVER_TIME - 2_000,
+    yourPick: null
   },
   roundElapsedMs: 2_000,
   settings: {

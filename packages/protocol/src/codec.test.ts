@@ -35,7 +35,8 @@ const runningRound = {
   openedWithPlayerIds: null,
   revealedAnswers: [],
   stakes: [],
-  startsAt: 1_700_000_000_000
+  startsAt: 1_700_000_000_000,
+  yourPick: null
 }
 
 const playerView: PlayerRoomView = {

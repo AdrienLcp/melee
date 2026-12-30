@@ -23,6 +23,7 @@
     // A press has to land the moment the thumb does; this keeps WebKit from
     // holding it back to see whether a second tap makes it a zoom.
     touch-action: manipulation
+    transition: transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out), background-color var(--transition-base, 0s) var(--ease-out)
     width: 100%
 
     // The mark has a column of its own, centred on everything printed beside
@@ -94,6 +95,11 @@
 
       grid-area: subtitle
       margin-block-start: 0.15em
+
+    // Another tile was taken and this one still can be: paler, so the taken
+    // one reads at a glance, and still standing on its shadow as a press does.
+    &[data-passed-over]
+      background: color-mix(in oklab, var(--tile) 30%, var(--card))
 
     // Spent rather than dead: the tile the player took stays in its ink and
     // the other three go flat into the board, so the screen keeps saying what

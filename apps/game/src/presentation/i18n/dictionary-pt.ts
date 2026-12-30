@@ -820,9 +820,9 @@ const PORTUGUESE = defineDictionary({
       'Toda a gente pousa o peão ao mesmo tempo — um país, uma capital ou uma cidade, conforme a ronda. Quanto mais perto o teu peão, mais vale, até 100 pontos.',
     scoringName: {
       choice:
-        'O mapa mostra um local e propõe quatro nomes, a toda a gente ao mesmo tempo. O certo vale 100 pontos.',
+        'O mapa mostra um local e propõe quatro nomes, a toda a gente ao mesmo tempo. O certo vale 100 pontos, e cada um pode mudar até ao fim do tempo.',
       staked:
-        'O mapa mostra um local e cada um escolhe como responde: dois nomes, quatro nomes, ou escreve. O certo vale 40, 60 ou 100 pontos, numa só tentativa.',
+        'O mapa mostra um local e cada um escolhe como responde: dois nomes, quatro nomes, ou escreve. O certo vale 40, 60 ou 100 pontos. Um nome escolhido pode mudar até ao fim do tempo; o que se escreve só se envia uma vez.',
       typed:
         'O mapa mostra um local e toda a gente escreve o nome ao mesmo tempo. O nome certo vale 100 pontos.'
     },
@@ -1084,9 +1084,9 @@ const PORTUGUESE = defineDictionary({
       buzzer:
         'Quem tocar primeiro responde em voz alta. O anfitrião decide o título e o artista, 40 pontos cada e 100 pelos dois — uma resposta errada deixa-te fora da ronda até ao fim.',
       choice:
-        'Quatro opções sobre o mesmo excerto, toda a gente ao mesmo tempo. A certa vale 100 pontos.',
+        'Quatro opções sobre o mesmo excerto, toda a gente ao mesmo tempo. A certa vale 100 pontos, e cada um pode mudar até ao fim do tempo.',
       staked:
-        'Cada um escolhe como responde sobre o mesmo excerto: duas opções, quatro opções, ou escreve. A certa vale 40, 60 ou 100 pontos; a escrever, título ou artista sozinho vale 40, numa só tentativa.',
+        'Cada um escolhe como responde sobre o mesmo excerto: duas opções, quatro opções, ou escreve. A certa vale 40, 60 ou 100 pontos; a escrever, título ou artista sozinho vale 40. Uma opção escolhida pode mudar até ao fim do tempo; o que se escreve só se envia uma vez.',
       typed:
         'Toda a gente escreve, sobre o mesmo excerto. Título ou artista sozinho vale 40 pontos, e os dois juntos valem 100.'
     },
@@ -3763,9 +3763,9 @@ const PORTUGUESE = defineDictionary({
       buzzer:
         'Quem tocar primeiro responde em voz alta, e o anfitrião decide se está certo. 100 pontos se acertar — e uma resposta errada deixa-te fora da ronda até ao fim.',
       choice:
-        'Quatro opções, e toda a gente responde ao mesmo tempo. A certa vale 100 pontos.',
+        'Quatro opções, e toda a gente responde ao mesmo tempo. A certa vale 100 pontos, e cada um pode mudar até ao fim do tempo.',
       staked:
-        'Cada um escolhe como responde: duas opções, quatro opções, ou escreve. A certa vale 40, 60 ou 100 pontos, numa só tentativa.',
+        'Cada um escolhe como responde: duas opções, quatro opções, ou escreve. A certa vale 40, 60 ou 100 pontos. Uma opção escolhida pode mudar até ao fim do tempo; o que se escreve só se envia uma vez.',
       typed:
         'Toda a gente escreve a resposta ao mesmo tempo. A certa vale 100 pontos.'
     },

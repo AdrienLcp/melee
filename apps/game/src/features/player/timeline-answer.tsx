@@ -33,7 +33,7 @@ type TimelineAnswerProps = {
 
 /**
  * The five cards, put in order as often as the player likes, and sent once by
- * the press under them: an order is one shot a seat, like a pick. An order
+ * the press under them: an order is one shot a seat. An order
  * the player has moved is saved as it changes, and paid if the clock runs out
  * before the press; the order as dealt is never sent, because it is no guess.
  *

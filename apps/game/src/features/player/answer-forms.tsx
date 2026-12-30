@@ -161,7 +161,9 @@ export const longestChoiceLength = (candidates: readonly Candidate[]): number =>
 
 /**
  * One pick and the round waits for the others — it takes no floor the way a
- * buzz does, and the music keeps running under everyone.
+ * buzz does, and the music keeps running under everyone. Another tile takes
+ * its place until the round closes; a five-clues pick alone is judged as
+ * it lands, and spends the tiles.
  *
  * Mounted under `key={round.id}`, so the pick is about this round and nothing
  * else.
@@ -174,8 +176,11 @@ export const ChoiceAnswer: React.FC<ChoiceAnswerProps> = ({
   const { locale } = useI18n()
   const isCounted =
     round?.answers.some((answer) => answer.playerId === youId) ?? false
-  const [chosenIndex, setChosenIndex] = useSentAnswer<number>({
-    isCounted,
+  const isFinal = round?.content.kind === 'fiveclues'
+  // A changed pick is counted before the server has read it, so only a final
+  // one stands on that; the rest fall back to the pick the server holds.
+  const [sentIndex, setSentIndex] = useSentAnswer<number>({
+    isCounted: isFinal && isCounted,
     round
   })
 
@@ -183,10 +188,8 @@ export const ChoiceAnswer: React.FC<ChoiceAnswerProps> = ({
     return null
   }
 
-  // The server's answer is what survives a reload; the local pick is there
-  // because the round trip is 20–80 ms and a grid that stays live that long
-  // takes a second press the server then refuses in silence.
-  const hasAnswered = chosenIndex !== null || isCounted
+  const chosenIndex = sentIndex ?? round.yourPick
+  const isSpent = isFinal && (chosenIndex !== null || isCounted)
   const candidates = candidatesIn({ locale, round })
 
   return (
@@ -195,12 +198,19 @@ export const ChoiceAnswer: React.FC<ChoiceAnswerProps> = ({
         {candidates.map((candidate, index) => (
           <li key={candidate.key}>
             <AnswerTile
+              aria-pressed={chosenIndex === index}
               index={index}
               isChosen={chosenIndex === index}
-              isDisabled={hasAnswered}
+              isDisabled={isSpent}
+              isPassedOver={
+                !isSpent && chosenIndex !== null && chosenIndex !== index
+              }
               onPress={() => {
-                if (onAnswer({ choiceIndex: index, kind: 'choice' })) {
-                  setChosenIndex(index)
+                if (
+                  index !== chosenIndex &&
+                  onAnswer({ choiceIndex: index, kind: 'choice' })
+                ) {
+                  setSentIndex(index)
                 }
               }}
               subtitle={candidate.subtitle}

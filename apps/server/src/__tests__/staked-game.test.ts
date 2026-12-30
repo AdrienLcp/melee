@@ -318,6 +318,40 @@ describe('a staked round', () => {
     expect(award?.isPerfect).toBe(false)
   })
 
+  it('[staked] changes a duo pick between its two, read back by its place among them', async () => {
+    const { host, seats } = await roundInPlay(STAKED_QUIZ, ['Zoe', 'Max'])
+    const zoe = seatAt(seats, 0)
+    const answer = hostQuestion(host)?.answer.en ?? ''
+
+    await stakeAndWait(zoe, 'duo')
+
+    const duo = quizRound(playerView(zoe))?.choices ?? []
+    const right = duo.findIndex(({ en }) => en === answer)
+
+    for (const choiceIndex of [1 - right, right]) {
+      zoe.send({
+        answer: { choiceIndex, kind: 'choice' },
+        roundId: roundIdOf(zoe),
+        type: 'player.answer'
+      })
+      await waitFor(
+        () => playerView(zoe)?.round?.yourPick === choiceIndex,
+        'the pick to land'
+      )
+      expect(playerView(zoe)?.yourVerdict).toBeNull()
+    }
+
+    host.send({ roundId: roundIdOf(zoe), type: 'host.reveal' })
+    await waitFor(() => hostView(host)?.phase === 'revealed', 'the reveal')
+
+    expect(
+      basePointsFor({
+        playerId: playerView(zoe)?.youId ?? null,
+        view: hostView(host)
+      })
+    ).toBeGreaterThan(0)
+  })
+
   it('[staked] refuses a second stake, and an answer the stake does not allow', async () => {
     const { seats } = await roundInPlay(STAKED_QUIZ, ['Zoe', 'Max'])
     const [zoe, max] = [seatAt(seats, 0), seatAt(seats, 1)]

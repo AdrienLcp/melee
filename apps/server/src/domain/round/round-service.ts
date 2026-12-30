@@ -119,6 +119,7 @@ import {
   registerFiveCluesGuess,
   takeUnsentFiveCluesLines
 } from '@/domain/round/five-clues-round'
+import { isHeldPick } from '@/domain/round/held-pick'
 import { gradePicks } from '@/domain/round/higher-lower-round'
 import { payInnerclockCounts } from '@/domain/round/innerclock-round'
 import { lightsOpenPhaseMs, payLights } from '@/domain/round/lights-round'
@@ -1184,7 +1185,8 @@ const takeUnsentLeans = (room: Room, now: number): void => {
  * claims the floor: everyone answers over the same music, and the round ends
  * when the last of them has or when the clip runs out.
  *
- * `already_buzzed` is the code for a second answer from the same player —
+ * A pick among candidates may be changed until then. `already_buzzed` is the
+ * code for a second answer from the same player in every other mode —
  * borrowed rather than invented because it says exactly the right thing, "you
  * have had your go".
  */
@@ -1237,9 +1239,16 @@ export const registerAnswer = ({
 
   const held = round.attempts.find((entry) => entry.playerId === playerId)
 
-  // A pick is one shot — four candidates with retries is just the answer with
-  // extra steps. Typing is open until the clip runs out, and closes only once
-  // there is nothing left to win.
+  if (
+    held !== undefined &&
+    sent.kind === 'choice' &&
+    isHeldPick({ attempts: held, round })
+  ) {
+    return changePick({ held, now, pick: sent, room, round, shapeOf })
+  }
+
+  // Typing is open until the clip runs out, and closes only once there is
+  // nothing left to win; every other answer sent is final.
   if (held !== undefined && (!takesRetries(round.mode) || isDone(held))) {
     return Result.failure('already_buzzed')
   }
@@ -1265,6 +1274,49 @@ export const registerAnswer = ({
   // The line the lean held is the one just sent: what the field holds next
   // leans again, graded after this try.
   round.leans.delete(playerId)
+  touch(room, now)
+
+  return Result.success()
+}
+
+/**
+ * Another candidate in the place of the one a seat held, timed as it lands so
+ * a second thought costs its share of the clock. Nothing says which was right
+ * before the reveal, so changing is no retry. Rewritten in place: the room
+ * sees no trace of the change. The same candidate again changes nothing, its
+ * time included.
+ */
+const changePick = ({
+  held,
+  now,
+  pick,
+  room,
+  round,
+  shapeOf
+}: {
+  held: PlayerAttempts
+  now: number
+  pick: Extract<Attempt, { kind: 'choice' }>
+  room: Room
+  round: Round
+  shapeOf: ShapeOf
+}): Result<void, AnswerRejection> => {
+  const graded = grade({ attempt: pick, held: undefined, round, shapeOf })
+
+  if (graded === null) {
+    return Result.failure('invalid_message')
+  }
+
+  if (graded.said === (held.landed.at(-1) ?? held.lastMiss)) {
+    return Result.success()
+  }
+
+  const isRight = pointsFor(graded.verdict) > 0
+
+  held.landed = isRight ? [graded.said] : []
+  held.lastMiss = isRight ? null : graded.said
+  held.scoredAfterMs = isRight ? elapsedRoundMs(round, now) : null
+  held.verdict = graded.verdict
   touch(room, now)
 
   return Result.success()
@@ -1531,7 +1583,7 @@ const bank = ({
  * player answers ends the round on everybody else.
  *
  * "Done" is per mode, and the difference is the whole point of allowing
- * retries: a pick ends a player's round, where a typed player is only finished
+ * retries: a pick is enough to wait on nobody, changed or not, where a typed player is only finished
  * once they hold both halves — until then the clip is still theirs to use.
  */
 export const everyoneIsDone = (room: Room, now: number): boolean => {

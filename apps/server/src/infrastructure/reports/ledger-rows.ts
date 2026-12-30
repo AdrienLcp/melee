@@ -1,11 +1,9 @@
 import type { RoundPay } from '@melee/protocol/admin'
 import type { GameSettings } from '@melee/protocol/game'
 import type { TableConsole } from '@melee/protocol/http'
-import { pickedChoiceIndexOf } from '@melee/protocol/picked-choice'
 import type { RoomSettings } from '@melee/protocol/room'
 import type { Award } from '@melee/protocol/scoring'
 
-import { whatTheRoomNames } from '@melee/core/blindtest/typed-answer'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { pointsFor } from '@melee/core/scoring/verdict'
 
@@ -16,6 +14,7 @@ import {
   dealtLabelOf,
   isDealtFromBank
 } from '@/domain/round/dealt-label'
+import { pickedIndexIn } from '@/domain/round/held-pick'
 import { tierOfBankedQuestion } from '@/infrastructure/questions/question-bank'
 
 import { settingsWithoutTypedText } from './ledger-settings'
@@ -165,18 +164,9 @@ const choiceCountsOf = (round: Round): RoundRow['choiceCounts'] => {
   const counts = content.choices.map(() => 0)
 
   for (const attempt of round.attempts) {
-    const said = attempt.landed.at(-1) ?? attempt.lastMiss
-    const index =
-      said === null
-        ? null
-        : content.kind === 'blindtest'
-          ? content.choices.findIndex(
-              (choice) =>
-                said === `${whatTheRoomNames(choice)} — ${choice.artist}`
-            )
-          : pickedChoiceIndexOf(said)
+    const index = pickedIndexIn({ attempts: attempt, content })
 
-    if (index !== null && index >= 0 && index < counts.length) {
+    if (index !== null && index < counts.length) {
       counts[index] = (counts[index] ?? 0) + 1
     }
   }

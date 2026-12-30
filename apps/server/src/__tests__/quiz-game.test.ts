@@ -319,19 +319,24 @@ describe('a quiz through the seam', () => {
     })
   })
 
-  it('[quiz] refuses a second pick, and keeps typing open until it lands', async () => {
+  it('[quiz] changes a pick, and keeps typing open until it lands', async () => {
     const picked = await contestedRoundInPlay(CHOICE_QUIZ)
-    const twice = {
-      answer: { choiceIndex: 0, kind: 'choice' as const },
-      roundId: playerView(picked.zoe)?.round?.id ?? '',
-      type: 'player.answer' as const
+
+    for (const choiceIndex of [0, 1]) {
+      picked.zoe.send({
+        answer: { choiceIndex, kind: 'choice' },
+        roundId: playerView(picked.zoe)?.round?.id ?? '',
+        type: 'player.answer'
+      })
     }
 
-    picked.zoe.send(twice)
-    picked.zoe.send(twice)
-
-    await waitFor(() => errorsIn(picked.zoe).length > 0, 'the refusal')
-    expect(errorsIn(picked.zoe)[0]).toMatchObject({ code: 'already_buzzed' })
+    await waitFor(
+      () => playerView(picked.zoe)?.round?.yourPick === 1,
+      'the change to land'
+    )
+    expect(playerView(picked.zoe)?.phase).toBe('playing')
+    expect(playerView(picked.zoe)?.yourVerdict).toBeNull()
+    expect(errorsIn(picked.zoe)).toEqual([])
 
     await harness.stop()
     harness = await startRoomHarness()

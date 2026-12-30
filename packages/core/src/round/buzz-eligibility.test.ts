@@ -44,7 +44,8 @@ const runningRound: RoundView = {
   openedWithPlayerIds: null,
   revealedAnswers: [],
   stakes: [],
-  startsAt: 1_000
+  startsAt: 1_000,
+  yourPick: null
 }
 
 const viewFor = (

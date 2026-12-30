@@ -279,6 +279,25 @@ a day at most.
 neither is in `HOST_ONLY_MESSAGE_TYPES` and why both guard on
 `connection.playerId` rather than on `connection.role`.
 
+### A pick may change until the round closes
+
+In a `choice` round, and for a duo or a square of a `staked` one, a second
+`player.answer` replaces the seat's pick (`changePick`): one press sends it,
+so a thumb that slipped had cost the round. Three things keep it from being a
+retry:
+
+- **No verdict before the reveal.** `yourVerdict` stays `null` for a pick
+  (`isHeldPick`) — a seat told it was wrong would press the next one.
+- **The clock pays the last change**, never the first press. The same
+  candidate sent again changes nothing, its time included.
+- **The round still closes as the last seat answers**, so that seat has
+  nothing left to change.
+
+`round.yourPick` is the candidate the server holds, as its place among the
+`choices` the reader was handed; the screen falls back on it when a change was
+refused or lost with its socket. No other screen sees that a pick moved. A
+_Cinq indices_ pick stays final, because it is judged as it lands.
+
 ### A lean is not an answer
 
 `player.lean` saves what a seat's screen holds before it is sent — the colour
@@ -852,7 +871,7 @@ on its `roundDurationMs`.
 
 **A matchstick moved on a screen is judged by the server.** In the `move`
 mode, which matchsticks alone offers and opens on, a seat answers with
-`player.answer` `{ kind: 'move', move }`: one shot, like a pick. **Any stick
+`player.answer` `{ kind: 'move', move }`: one shot. **Any stick
 may go to any empty place**: the server takes every move `isPlayableMove`
 accepts (`@melee/core/matchsticks/one-move`) and reads what it made with
 `applyMove`, the same function the solver enumerates, so the two cannot
@@ -893,7 +912,7 @@ is `null` until the reveal, then the same events earliest first with their
 the years, and `null` while the console holds a seat — nobody judges, so a
 seat is offered. The wall arm is the kind alone. A seat answers with
 `player.answer` `{ kind: 'order', eventIds }`, every event once, earliest
-first: one shot, like a pick, in a mode of its own, `order`, which no other
+first: one shot, in a mode of its own, `order`, which no other
 game offers. The grade is a fourth shape of verdict, `{ kind: 'order',
 swappedPairs }` — the pairs the order puts the wrong way round, so one
 neighbour swapped is one — priced by `@melee/core/timeline/order-pay`'s tiers
@@ -1294,7 +1313,7 @@ French city full within 25 km and nothing from 150, a Portuguese one, on a map
 drawn twice as close, full within 12 km and nothing from 75 — the clock cutting its
 tenth as everywhere else, so a marker 400 km off placed at once no longer
 beats one inside the country placed late. It is answered in a mode of its own, `point`: one
-shot a seat, like a pick, and offered by no other game.
+shot a seat, and offered by no other game.
 
 A player's view never holds `audioUrl`: a Deezer address carries the track id,
 which Deezer resolves into the answer. It holds `round.content.clipId`, minted
@@ -1448,7 +1467,7 @@ is refused with `colour_still_shown`, because rebuilding a colour while looking
 at it is copying it. `swatch-game.test.ts` searches the raw frames for it.
 
 **Most likely's ballots never leave the server attached to a voter.** A ballot
-is a `player.answer` naming a seat the round opened on, one shot like a pick.
+is a `player.answer` naming a seat the round opened on, one shot.
 Until the reveal, a screen is sent its own ballot (`yourBallot`) and nothing
 else: `tally` is `null`, because a count seen while the box is open is a vote
 to follow. At the reveal the tally is counts per seat, and the reveal's list of

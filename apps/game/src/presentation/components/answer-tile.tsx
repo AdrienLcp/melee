@@ -11,8 +11,10 @@ import './answer-tile.sass'
 type AnswerTileProps = Omit<ReactAriaButtonProps, 'children' | 'className'> & {
   /** Which of the four tiles, and so its ink and its shape. */
   index: number
-  /** Whether this is the tile the player took, which stays inked once spent. */
+  /** Whether this is the tile the player took, which stays ringed, and inked once the others are spent. */
   isChosen?: boolean
+  /** Whether the player took another tile and may still take this one: it pales, and stays a press. */
+  isPassedOver?: boolean
   /** Printed above the candidate, filling the tile's room the words leave; `null` for none. */
   picture?: React.ReactNode
   /** The blind test's second line — the artist — or `null` for one line. */
@@ -54,6 +56,7 @@ export const tileInks = (index: number) => ({
 export const AnswerTile: React.FC<AnswerTileProps> = ({
   index,
   isChosen = false,
+  isPassedOver = false,
   picture = null,
   subtitle,
   title,
@@ -63,6 +66,7 @@ export const AnswerTile: React.FC<AnswerTileProps> = ({
     {...props}
     className='answer-tile'
     data-chosen={isChosen || undefined}
+    data-passed-over={isPassedOver || undefined}
     style={tileInks(index)}
   >
     <AnswerTileFace

@@ -166,25 +166,25 @@ export const renameMessageSchema = z.object({
 
 const pointAnswerSchema = z.object({
   kind: z.literal('point'),
-  /** Where the marker was confirmed. One shot, like a pick. */
+  /** Where the marker was confirmed. One shot. */
   point: geoPointSchema
 })
 
 const orderAnswerSchema = z.object({
-  /** Every event of the round, earliest first. One shot, like a pick. */
+  /** Every event of the round, earliest first. One shot. */
   eventIds: timelineOrderSchema,
   kind: z.literal('order')
 })
 
 const colourAnswerSchema = z.object({
-  /** The colour rebuilt on the picker. One shot, like a pick. */
+  /** The colour rebuilt on the picker. One shot. */
   colour: colourHexSchema,
   kind: z.literal('colour')
 })
 
 const sizeAnswerSchema = z.object({
   kind: z.literal('size'),
-  /** The figure's drawn height over the reference's, as the seat set it. One shot, like a pick. */
+  /** The figure's drawn height over the reference's, as the seat set it. One shot. */
   ratio: sizeRatioSchema
 })
 
@@ -243,21 +243,21 @@ const typedAnswerSchema = z.object({
 const moveAnswerSchema = z.object({
   kind: z.literal('move'),
   /**
-   * One stick of the puzzle picked up and put down. One shot, like a pick;
+   * One stick of the puzzle picked up and put down. One shot;
    * a move the sticks cannot make is refused and spends nothing.
    */
   move: stickMoveSchema
 })
 
 const numberAnswerSchema = z.object({
-  /** The estimate, in the question's unit. One shot, like a pick. */
+  /** The estimate, in the question's unit. One shot. */
   guess: estimateGuessSchema,
   kind: z.literal('number')
 })
 
 const pairsAnswerSchema = z.object({
   kind: z.literal('pairs'),
-  /** One pick per pair, the whole sheet at once. One shot, like a pick. */
+  /** One pick per pair, the whole sheet at once. One shot. */
   picks: higherLowerPicksSchema
 })
 
@@ -295,7 +295,7 @@ export const answerMessageSchema = z.object({
       kind: z.literal('seat'),
       /**
        * The seat voted for, any the round opened on, the voter's own
-       * included. One shot, like a pick: a vote that can move waits to see
+       * included. One shot: a vote that can move waits to see
        * the others.
        */
       playerId: playerIdSchema

@@ -344,8 +344,9 @@ are the reasons.
   on ira" banks the title and still owes the artist. Whole words are the guard:
   `normalizeAnswer` drops whitespace, and `Hell` is inside `Michelle`. Typed
   mode allows as many guesses as the clip does and closes once a player holds
-  both halves; a pick is one shot, because four candidates with retries is the
-  answer with extra steps. **Searching _within_ a line is the blind test's
+  both halves; a pick may change until the round closes, timed on its last
+  change and never told right or wrong before the reveal — a verdict would make
+  it a retry, which is the answer with extra steps. **Searching _within_ a line is the blind test's
   alone** — the quiz matches the whole of what was typed, because "trois ou
   quatre" contains the answer to how many languages Switzerland has. **So is
   catalogue noise**: `(Radio Edit)` and `- Remastered 2011` belong to a music
