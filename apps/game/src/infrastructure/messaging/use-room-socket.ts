@@ -35,6 +35,7 @@ import {
   forgetRoom,
   isOurOwnMalformedFrame,
   noteFrame,
+  noteRoomAnswered,
   noteSocketEvent,
   reportFatalRefusal,
   reportRefusedFrame
@@ -340,6 +341,7 @@ export const useRoomSocket = ({
         }
 
         if (control.message.type === 'time.pong') {
+          noteRoomAnswered(control.message.clientSentAt)
           recordPongAt({
             clientReceivedAt: nowMs(),
             clientSentAt: control.message.clientSentAt,

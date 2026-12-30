@@ -71,8 +71,20 @@ const passesGate = createReportGate()
 
 /** Each role's connection hook calls this on every snapshot it draws. */
 export const noteRoomView = (context: RoomReportContext): void => {
+  if (room === null) {
+    roomSeenAt = nowMs()
+  }
+
   room = context
-  roomSeenAt = nowMs()
+}
+
+/**
+ * The room answered a ping this screen sent at `sentAt`. A snapshot proves no
+ * such thing: a phone asleep is handed the ones it was sent all at once on
+ * waking, an hour late, and each would read as the room being there now.
+ */
+export const noteRoomAnswered = (sentAt: number): void => {
+  roomSeenAt = sentAt
 }
 
 /** The socket closing for good: a report after it is about no room. */

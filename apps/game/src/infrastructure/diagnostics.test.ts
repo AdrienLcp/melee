@@ -3,8 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { ABANDONED_SEAT_MS } from '@melee/core/room/seat-presence'
 
 import { sendErrorReport } from '@/infrastructure/api/melee-api'
+import { nowMs } from '@/infrastructure/clock'
 
 import {
+  forgetRoom,
+  noteRoomAnswered,
   noteRoomView,
   reportFatalRefusal,
   watchUnhandledFaults
@@ -48,6 +51,7 @@ describe('reportFatalRefusal', () => {
     vi.useFakeTimers()
     vi.stubGlobal('window', {})
     vi.mocked(sendErrorReport).mockClear()
+    forgetRoom()
   })
 
   afterEach(() => {
@@ -72,6 +76,28 @@ describe('reportFatalRefusal', () => {
 
     expect(sendErrorReport).not.toHaveBeenCalled()
   })
+
+  it('[diagnostics] stays quiet when the snapshots of before the sleep land on waking', () => {
+    seeRoom(4)
+    noteRoomAnswered(nowMs())
+    vi.advanceTimersByTime(ABANDONED_SEAT_MS)
+    seeRoom(4)
+
+    reportFatalRefusal(roomNotFound)
+
+    expect(sendErrorReport).not.toHaveBeenCalled()
+  })
+
+  it('[diagnostics] reports a room lost long after the screen joined it, while it still answered', () => {
+    seeRoom(5)
+    vi.advanceTimersByTime(ABANDONED_SEAT_MS)
+    noteRoomAnswered(nowMs())
+
+    reportFatalRefusal(roomNotFound)
+
+    expect(sendErrorReport).toHaveBeenCalledOnce()
+  })
+
   it('[diagnostics] stays quiet for a console taken over from another screen', () => {
     seeRoom(3)
 
