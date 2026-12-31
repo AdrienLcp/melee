@@ -41,11 +41,11 @@ run, to the owner:
 | `probe.yaml`, every half hour | production's `/api/health`, `/fr`, one of its scripts or a room lookup fails, or a cache header is wrong |
 | `ci.yaml`, `deploy-staging`   | staging fails the same probe right after its deploy, or does not serve the commit it was just given      |
 | `deploy-production.yaml`      | the same, on the environment it just deployed                                                            |
-| `usage.yaml`, every hour      | Cloudflare's usage cannot be read, or its own mail is refused ([hosting](operations/hosting.md))         |
 | `audit.yaml`, every Monday    | a critical advisory on a production dependency ([vulnerabilities](operations/vulnerabilities.md))        |
 
 **A Cloudflare ceiling nearing** mails the owner by itself, at 50 % then 80 %
-of the day's (`usage.yaml`, through Cloudflare's email API).
+of the day's (`usage-alert.ts`, production's hourly Cron Trigger), and so does
+that check when it keeps failing ([hosting](operations/hosting.md)).
 
 **A report sent from the menu** mails the owner once it is kept
 (`bug-report-mail.ts`, through the `BUG_REPORT_MAIL` `send_email` binding of

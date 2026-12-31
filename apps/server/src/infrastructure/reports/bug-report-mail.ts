@@ -15,6 +15,7 @@ export type BugReportMailer = (input: {
 export type MailSender = {
   send: (message: {
     from: { email: string; name: string }
+    headers?: Record<string, string>
     subject: string
     text: string
     to: string

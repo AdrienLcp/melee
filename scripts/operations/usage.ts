@@ -1,6 +1,10 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 
+import {
+  type Ceiling,
+  CEILINGS,
+  readSpendings
+} from '../../apps/server/src/infrastructure/usage/cloudflare-usage.ts'
 import { HOSTING } from './hosting.ts'
 import { exitWithError, readCommand } from './shell.ts'
 
@@ -14,68 +18,20 @@ import { exitWithError, readCommand } from './shell.ts'
  *
  *   pnpm usage                                the last 30 days
  *   pnpm usage --days 7                       a shorter window
- *   pnpm usage --days 1 --alert-at 50,80      fails once today passes one
  *
- * `.github/workflows/usage.yaml` runs the last form every hour with
- * `--mail` (docs/operations/hosting.md, _The Free plan's daily ceilings_).
+ * Production's Worker checks the same figures every hour and mails the owner as
+ * one nears (docs/operations/hosting.md, _The Free plan's daily ceilings_).
  *
  * Reads the token in CLOUDFLARE_API_TOKEN, or the one of `wrangler login`, never
- * printed; `--mail` needs _Email Sending · Edit_ on it. Changes nothing on
- * Cloudflare. Exits 1 past an alert not told yet or
- * when Cloudflare refuses, 2 on a bad option.
+ * printed. Changes nothing. Exits 1 when Cloudflare refuses, 2 on a bad option.
  */
 
 const SCOPE = 'usage'
 
-const USAGE = `Usage: pnpm usage [--days <n>] [--alert-at <percents>] [--told <file>] [--mail]
+const USAGE = `Usage: pnpm usage [--days <n>]
 
-  --days <n>             the window, counted back from today (default 30, at most 31)
-  --alert-at <percents>  fail when today passes one of these shares of a ceiling: 50,80
-  --told <file>          the alerts already given today, read and written there, so
-                         each ceiling fails the run once per share and per day
-  --mail                 mail the owner in place of failing, a refused mail failing still
-  -h, --help             this help`
-
-/** The Workers Free plan's daily ceilings for the whole account, reset at 00:00 UTC. */
-const CEILINGS = {
-  workerRequests: {
-    label: 'Worker requests',
-    mailed: 'requêtes des Workers',
-    perDay: 100_000
-  },
-  objectRequests: {
-    label: 'DO requests',
-    mailed: 'messages des parties',
-    perDay: 100_000
-  },
-  objectGbSeconds: {
-    label: 'DO duration GB-s',
-    mailed: 'durée des parties',
-    perDay: 13_000
-  },
-  objectRowsRead: {
-    label: 'DO rows read',
-    mailed: 'lignes lues par les parties',
-    perDay: 5_000_000
-  },
-  objectRowsWritten: {
-    label: 'DO rows written',
-    mailed: 'lignes écrites par les parties',
-    perDay: 100_000
-  },
-  databaseRowsRead: {
-    label: 'D1 rows read',
-    mailed: 'lignes lues dans D1',
-    perDay: 5_000_000
-  },
-  databaseRowsWritten: {
-    label: 'D1 rows written',
-    mailed: 'lignes écrites dans D1',
-    perDay: 100_000
-  }
-} as const
-
-type Ceiling = keyof typeof CEILINGS
+  --days <n>  the window, counted back from today (default 30, at most 31)
+  -h, --help  this help`
 
 /** Two tables, so a line holds in a terminal. */
 const TABLES: Ceiling[][] = [
@@ -87,9 +43,6 @@ const TABLES: Ceiling[][] = [
     'databaseRowsWritten'
   ]
 ]
-
-/** Duration is billed on 128 MB per object, whatever it uses. */
-const BILLED_GB_PER_OBJECT = 0.125
 
 /** Melee's Workers, which own its Durable Object namespaces. */
 const MELEE_SCRIPTS = new Set(['melee', 'melee-staging'])
@@ -106,11 +59,8 @@ const { values } = (() => {
   try {
     return parseArgs({
       options: {
-        'alert-at': { type: 'string' },
         days: { type: 'string' },
-        help: { short: 'h', type: 'boolean' },
-        mail: { type: 'boolean' },
-        told: { type: 'string' }
+        help: { short: 'h', type: 'boolean' }
       }
     })
   } catch (error) {
@@ -129,14 +79,6 @@ if (!Number.isInteger(days) || days <= 0 || days > 31) {
   refuse(`--days must be an integer from 1 to 31, got "${values.days}"`)
 }
 
-const alertShares = (values['alert-at']?.split(',') ?? []).map(Number)
-
-if (alertShares.some((share) => !(share > 0 && share <= 100))) {
-  refuse(
-    '--alert-at takes percentages above 0 and up to 100, separated by commas'
-  )
-}
-
 const readLoginToken = () => {
   const { ok, stdout } = readCommand('pnpm exec wrangler auth token', {
     cwd: HOSTING.workerDirectory
@@ -150,13 +92,9 @@ const bearer =
   readLoginToken() ||
   exitWithError(SCOPE, 'no Cloudflare token: run `wrangler login` first')
 
-const askCloudflare = async (path: string, init?: RequestInit) => {
+const askCloudflare = async (path: string) => {
   const response = await fetch(`https://api.cloudflare.com/client/v4/${path}`, {
-    ...init,
-    headers: {
-      authorization: `Bearer ${bearer}`,
-      'content-type': 'application/json'
-    }
+    headers: { authorization: `Bearer ${bearer}` }
   })
 
   if (!response.ok) {
@@ -214,57 +152,17 @@ const meleeDatabases = new Set(
     : []
 )
 
-const today = Temporal.Now.plainDateISO('UTC')
-const since = today.subtract({ days: days - 1 }).toString()
+const since = Temporal.Now.plainDateISO('UTC')
+  .subtract({ days: days - 1 })
+  .toString()
 
-const query = `query ($account: String!, $since: Date!) { viewer { accounts(filter: { accountTag: $account }) {
-  objects: durableObjectsPeriodicGroups(limit: 10000, filter: { date_geq: $since }) { dimensions { date namespaceId } sum { activeTime rowsRead rowsWritten } }
-  calls: durableObjectsInvocationsAdaptiveGroups(limit: 10000, filter: { date_geq: $since }) { dimensions { date namespaceId } sum { requests } }
-  databases: d1AnalyticsAdaptiveGroups(limit: 10000, filter: { date_geq: $since }) { dimensions { date databaseId } sum { rowsRead rowsWritten } }
-  workers: workersInvocationsAdaptive(limit: 10000, filter: { date_geq: $since }) { dimensions { date scriptName } sum { requests } }
-} } }`
-
-type Row<Dimensions, Sum> = { dimensions: Dimensions; sum: Sum }
-
-type Analytics = {
-  calls: Row<{ date: string; namespaceId: string }, { requests: number }>[]
-  databases: Row<
-    { date: string; databaseId: string },
-    { rowsRead: number; rowsWritten: number }
-  >[]
-  objects: Row<
-    { date: string; namespaceId: string },
-    { activeTime: number; rowsRead: number; rowsWritten: number }
-  >[]
-  workers: Row<{ date: string; scriptName: string }, { requests: number }>[]
-}
-
-const isAnalytics = (
-  body: unknown
-): body is { data: { viewer: { accounts: Analytics[] } } } =>
-  typeof body === 'object' &&
-  body !== null &&
-  'data' in body &&
-  body.data !== null
-
-const answer = await askCloudflare('graphql', {
-  body: JSON.stringify({
-    query,
-    variables: { account: HOSTING.cloudflareAccountId, since }
-  }),
-  method: 'POST'
-})
-
-if (!isAnalytics(answer)) {
-  exitWithError(
-    SCOPE,
-    `the analytics query was refused: ${JSON.stringify(answer)}`
-  )
-}
-
-const account =
-  (isAnalytics(answer) ? answer.data.viewer.accounts[0] : undefined) ??
-  exitWithError(SCOPE, 'the analytics answer holds no account')
+const spendings = await readSpendings({
+  accountId: HOSTING.cloudflareAccountId,
+  since,
+  token: bearer
+}).catch((error: unknown) =>
+  exitWithError(SCOPE, error instanceof Error ? error.message : String(error))
+)
 
 type Spent = { account: number; melee: number }
 
@@ -294,50 +192,15 @@ const spend = ({
   byDay.set(date, day)
 }
 
-for (const { dimensions, sum } of account.objects) {
-  const { date } = dimensions
-  const isMelee = meleeNamespaces.has(dimensions.namespaceId)
-  // activeTime is in microseconds.
-  const gbSeconds = (sum.activeTime / 1_000_000) * BILLED_GB_PER_OBJECT
-
-  spend({ amount: gbSeconds, ceiling: 'objectGbSeconds', date, isMelee })
-  spend({ amount: sum.rowsRead, ceiling: 'objectRowsRead', date, isMelee })
+for (const { amount, ceiling, date, spender } of spendings) {
   spend({
-    amount: sum.rowsWritten,
-    ceiling: 'objectRowsWritten',
+    amount,
+    ceiling,
     date,
-    isMelee
-  })
-}
-
-for (const { dimensions, sum } of account.calls) {
-  spend({
-    amount: sum.requests,
-    ceiling: 'objectRequests',
-    date: dimensions.date,
-    isMelee: meleeNamespaces.has(dimensions.namespaceId)
-  })
-}
-
-for (const { dimensions, sum } of account.databases) {
-  const { date } = dimensions
-  const isMelee = meleeDatabases.has(dimensions.databaseId)
-
-  spend({ amount: sum.rowsRead, ceiling: 'databaseRowsRead', date, isMelee })
-  spend({
-    amount: sum.rowsWritten,
-    ceiling: 'databaseRowsWritten',
-    date,
-    isMelee
-  })
-}
-
-for (const { dimensions, sum } of account.workers) {
-  spend({
-    amount: sum.requests,
-    ceiling: 'workerRequests',
-    date: dimensions.date,
-    isMelee: MELEE_SCRIPTS.has(dimensions.scriptName)
+    isMelee:
+      meleeNamespaces.has(spender) ||
+      meleeDatabases.has(spender) ||
+      MELEE_SCRIPTS.has(spender)
   })
 }
 
@@ -386,64 +249,3 @@ process.stdout.write(
   `\n${SCOPE}: busiest day reached ${Math.round(peakShare)} % of a daily ceiling over ${days} days\n` +
     `${SCOPE}: DO requests count every WebSocket message; Cloudflare bills an incoming one as 1/20 of a request, so the share billed is lower\n`
 )
-
-const date = today.toString()
-const toldFile = values.told
-/** One line an alert, dated: yesterday's never silence today's. */
-const told =
-  toldFile !== undefined && existsSync(toldFile)
-    ? readFileSync(toldFile, 'utf8').split('\n')
-    : []
-
-const alerts = everyCeiling
-  .flatMap((ceiling) =>
-    alertShares
-      .filter((share) => percentOf({ ceiling, date }) >= share)
-      .map((share) => ({ ceiling, line: `${date} ${ceiling} ${share}`, share }))
-  )
-  .filter(({ line }) => !told.includes(line))
-
-const mailAlerts = async () => {
-  const reached = [...new Set(alerts.map(({ ceiling }) => ceiling))].map(
-    (ceiling) =>
-      `${CEILINGS[ceiling].mailed} à ${Math.round(percentOf({ ceiling, date }))} %`
-  )
-
-  // A refusal exits 1: the alert stays untold, and GitHub mails the red run.
-  await askCloudflare(
-    `accounts/${HOSTING.cloudflareAccountId}/email/sending/send`,
-    {
-      body: JSON.stringify({
-        from: { address: 'melee@adrienlcp.com', name: 'Melee' },
-        headers: { Importance: 'high' },
-        subject: `Limite Cloudflare bientôt atteinte : ${reached.join(', ')}`,
-        text: `Aujourd'hui, sur la limite gratuite du jour :\n\n${reached.map((line) => `- ${line}`).join('\n')}\n\nÀ 100 %, les parties en cours s'arrêtent jusqu'à minuit UTC. Le détail par projet : pnpm usage\n`,
-        to: 'adrienlcp@gmail.com'
-      }),
-      method: 'POST'
-    }
-  )
-}
-
-if (alerts.length > 0) {
-  if (values.mail) await mailAlerts()
-  if (toldFile !== undefined) {
-    writeFileSync(
-      toldFile,
-      [
-        ...told.filter((line) => line.startsWith(date)),
-        ...alerts.map(({ line }) => line)
-      ].join('\n')
-    )
-  }
-
-  const summary = alerts
-    .map(
-      ({ ceiling, share }) =>
-        `${CEILINGS[ceiling].label} at ${Math.round(percentOf({ ceiling, date }))} % of today's ceiling, past the ${share} % alert`
-    )
-    .join(`\n${SCOPE}: `)
-
-  if (!values.mail) exitWithError(SCOPE, summary)
-  process.stdout.write(`${SCOPE}: mailed: ${summary}\n`)
-}

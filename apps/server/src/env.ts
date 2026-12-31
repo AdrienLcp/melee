@@ -24,6 +24,8 @@ const envSchema = z.object({
     .refine((value) => listedOrigins(value).every(isExactOrigin), {
       message: 'Each entry must be an origin exactly as a browser sends it'
     }),
+  /** A Worker secret, production's alone: reads what the account spent (_Account Analytics · Read_). Absent, the hourly usage check fails and says so by mail. */
+  CLOUDFLARE_ANALYTICS_TOKEN: z.string().optional(),
   DEEZER_API_URL: z.url().default('https://api.deezer.com'),
   /** `staging` on staging: which back office a bug report's mail links to. */
   DEPLOYMENT: z.enum(['production', 'staging']).default('production'),

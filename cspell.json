@@ -126,7 +126,7 @@
         "packages/core/src/thinkalike/*.ts",
         "apps/server/src/infrastructure/questions/five-clues-bank.test.ts",
         "CHANGELOG.md",
-        "scripts/operations/usage.ts"
+        "apps/server/src/infrastructure/usage/*.ts"
       ],
       "language": "en,en-GB,fr",
       "words": [

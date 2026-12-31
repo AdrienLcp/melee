@@ -322,7 +322,9 @@
     { "destination_address": "adrienlcp@gmail.com", "name": "BUG_REPORT_MAIL" }
   ],
   // The daily purge: reports past thirty days, live-room rows a day stale.
-  "triggers": { "crons": ["23 3 * * *"] },
+  // Then the hourly check of the account's daily ceilings, production's alone:
+  // one account, one mail (`USAGE_CHECK_CRON`).
+  "triggers": { "crons": ["23 3 * * *", "47 * * * *"] },
   // The workers.dev address was never shared: the game is only served at its
   // own domain.
   "workers_dev": false

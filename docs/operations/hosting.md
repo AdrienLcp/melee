@@ -132,18 +132,18 @@ month included.
 Rows count too, 5 million read and 100 000 written a day, once for the Durable
 Objects and once for D1: 42 309 written by the objects on 2026-12-25, 42 %.
 
-`.github/workflows/usage.yaml` reads today's figures and mails the owner from
-`melee@adrienlcp.com` when a ceiling passes 50 %, then 80 %: once per ceiling,
-per share and per day. The run itself turns red only when Cloudflare cannot be
-read or refuses the mail. It is planned every hour, but GitHub drops most
-planned runs: three in its first seventeen hours, and `probe.yaml`, planned
-every half hour, gets four or five a day. A rush of a few hours can pass a
-ceiling before the mail. The volume of logs is not in it: past its
-0.5 GB the game plays on. To try the mail:
+Production's Worker reads today's figures every hour, at minute 47
+(`USAGE_CHECK_CRON`, `apps/server/src/infrastructure/usage/`), and mails the
+owner from `melee@adrienlcp.com` when a ceiling passes 50 %, then 80 %: once
+per ceiling, per share and per day, kept in `usage_alerts` (D1). A check that
+fails twice in a day mails too, once: most often its token,
+`CLOUDFLARE_ANALYTICS_TOKEN` ([secrets.md](secrets.md)), has expired. Staging
+runs none, the account being the same. It ran on GitHub first, which drops most
+planned runs: three in seventeen hours. The volume of logs is not in it: past
+its 0.5 GB the game plays on.
 
-```powershell
-gh workflow run usage.yaml -f alert-at=0.01
-```
+Each check writes a _Read the Cloudflare usage of the day_ line in Workers
+Logs, with the busiest ceiling's share: that line is the proof it runs.
 
 ## Retention on Cloudflare's side
 

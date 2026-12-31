@@ -1323,11 +1323,12 @@ one part.
 
 ### Internal
 
-- **A mail comes before Cloudflare's daily limits do.** A run reads what the
-  account spent today — requests, object duration, database rows — and mails
-  the owner past 50 %, then 80 %, of a ceiling, once each a day. The mail names
-  the limit and comes from Melee, apart from GitHub's red runs. `pnpm usage`
-  now prints the rows too.
+- **A mail comes before Cloudflare's daily limits do.** Production's server
+  reads every hour what the account spent today — requests, object duration,
+  database rows — and mails the owner past 50 %, then 80 %, of a ceiling, once
+  each a day. The mail names the limit and comes from Melee, and one also says
+  when the check itself has stopped working. `pnpm usage` now prints the rows
+  too.
 - `[Game]` **`domutils` is held at 4.1 or later.** Six advisories covered the 3.2
   that `linkedom` brought in to prerender the pages. It runs at build only, on
   our own pages, and the built site is the same byte for byte.

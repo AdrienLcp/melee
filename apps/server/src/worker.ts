@@ -28,7 +28,13 @@ import {
 import { logger } from '@/infrastructure/logging/logger'
 import { mailBugReportsWith } from '@/infrastructure/reports/bug-report-mail'
 import { keepServerReportsIn } from '@/infrastructure/reports/server-reports'
+import { readSpendings } from '@/infrastructure/usage/cloudflare-usage'
+import {
+  checkUsageWith,
+  USAGE_CHECK_CRON
+} from '@/infrastructure/usage/usage-alert'
 import { d1ReportStore } from '@/infrastructure/worker/d1-report-store'
+import { d1ToldAlerts } from '@/infrastructure/worker/d1-told-alerts'
 import {
   durableRoomDoor,
   durableWallPairings,
@@ -43,6 +49,9 @@ const reports = d1ReportStore(env.OBSERVABILITY)
 keepServerReportsIn(reports)
 
 const app = createHttpApp()
+
+/** Not a secret: `HOSTING` in `scripts/operations/hosting.ts` holds the same. */
+const CLOUDFLARE_ACCOUNT_ID = '431a529079f2d76802b95056e39950f0'
 
 /**
  * The `BUG_REPORT_MAIL` binding of `wrangler.jsonc` sends to this address
@@ -175,7 +184,32 @@ const purgeObservability: ExportedHandlerScheduledHandler<Env> = async (
   logger.info('Purged expired observability rows', purged)
 }
 
+const checkUsage = checkUsageWith({
+  from: BUG_REPORT_MAIL_FROM,
+  readSpendings: async (since) => {
+    const token = serverEnv.CLOUDFLARE_ANALYTICS_TOKEN
+
+    if (token === undefined) {
+      throw new Error('CLOUDFLARE_ANALYTICS_TOKEN is not set')
+    }
+
+    return readSpendings({ accountId: CLOUDFLARE_ACCOUNT_ID, since, token })
+  },
+  sender: env.BUG_REPORT_MAIL,
+  to: BUG_REPORT_MAIL_TO,
+  told: d1ToldAlerts(env.OBSERVABILITY)
+})
+
+const runScheduled: ExportedHandlerScheduledHandler<Env> = async (
+  controller,
+  bindings,
+  context
+) =>
+  controller.cron === USAGE_CHECK_CRON
+    ? checkUsage({ now: controller.scheduledTime })
+    : purgeObservability(controller, bindings, context)
+
 export default {
   fetch: app.fetch,
-  scheduled: purgeObservability
+  scheduled: runScheduled
 } satisfies ExportedHandler<Env>
