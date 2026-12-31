@@ -88,7 +88,9 @@ it once the fix is on `main`, in the same step as the push —
 and every other row of the same cause with it, found by its message or by
 `pnpm reports room <code>`. A report of the same cause that comes back later,
 from a build carrying the fix (`client_build`, `server_build`), says the fix
-was not the whole answer. A report the code cannot act on — a browser
+was not the whole answer. Before a handled report is deleted, its lesson is
+written in the global `field-lessons` skill, or the reply says why the fault is
+specific to this app. A report the code cannot act on — a browser
 extension, a network that dropped — is deleted too, with a line in the
 commit or the reply saying why. What nobody reads goes on its own at
 `REPORT_RETENTION_MS`.

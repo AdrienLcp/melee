@@ -138,10 +138,12 @@ with the path that proves it: [`docs/saas-rules.md`](../docs/saas-rules.md).
 - A bracketed tag on every test — `it('[clock] …')`
 - Break a new test on purpose once, and watch it fail
 - Fix a reported bug on sight — where it came from is a clue, never a defence
+- Before a handled report is deleted, its lesson is written in the global
+  `field-lessons` skill, or the reply says why the fault is specific to this app
 - Delete a report once its fix is on `main` — `pnpm reports delete <id>`, every
   row of that cause, on the environment it came from (`docs/observability.md`)
 - One line in `CHANGELOG.md` for what a player or host can notice, and no other
-  bookkeeping: no discovery written up
+  bookkeeping in this repository: no discovery written up
 - **A game rule that changes takes its documents with it, in the same commit**:
   the rules text the app shows, and every line of `docs/domain-vocabulary.md`,
   `docs/glossary.md`, `docs/game-catalogue.md`, `docs/realtime-protocol.md` and
