@@ -1,6 +1,8 @@
 import type React from 'react'
 
-import type { AdminTable } from '@melee/protocol/admin'
+import type { AdminTableDetail } from '@melee/protocol/admin'
+
+import type { PlayedTable } from '@melee/core/ledger/tables'
 
 import { Button } from '@/presentation/components/button'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -10,8 +12,9 @@ import { useAdminFormat } from './admin-format'
 import { useModeName, useRubricName, useTierName } from './admin-names'
 import { GameName } from './game-name'
 import { RoundPaySheet } from './round-pay'
+import { Unreachable } from './unreachable'
 
-type Round = AdminTable['rounds'][number]
+type Round = PlayedTable['rounds'][number]
 
 const STAKES = ['cash', 'square', 'duo'] as const
 
@@ -22,8 +25,8 @@ const elsewhereOf = ({
   tables
 }: {
   round: Round
-  table: AdminTable
-  tables: readonly AdminTable[]
+  table: PlayedTable
+  tables: readonly PlayedTable[]
 }): { answers: number; correct: number; tables: number } => {
   const others = tables
     .filter((each) => each.tableId !== table.tableId)
@@ -53,13 +56,26 @@ const elsewhereOf = ({
  * and the same content at the other tables of the period.
  */
 export const RoundSheet: React.FC<{
+  /** What the table's rounds paid, read as it was opened; `null` when the server was out of reach. */
+  detail: AdminTableDetail | null
   onBack: () => void
   onBackToSessions: () => void
   onOpenRound: (roundId: string) => void
+  /** Reads the detail again. */
+  onRetry: () => void
   roundId: string
-  table: AdminTable
-  tables: readonly AdminTable[]
-}> = ({ onBack, onBackToSessions, onOpenRound, roundId, table, tables }) => {
+  table: PlayedTable
+  tables: readonly PlayedTable[]
+}> = ({
+  detail,
+  onBack,
+  onBackToSessions,
+  onOpenRound,
+  onRetry,
+  roundId,
+  table,
+  tables
+}) => {
   const translate = useTranslate()
   const format = useAdminFormat()
   const modeName = useModeName()
@@ -72,6 +88,7 @@ export const RoundSheet: React.FC<{
     return <p className='admin-empty'>{translate('admin.round.gone')}</p>
   }
 
+  const pay = detail?.pays[round.roundId] ?? null
   const before = table.rounds[index - 1]
   const after = table.rounds[index + 1]
   const elsewhere = elsewhereOf({ round, table, tables })
@@ -223,7 +240,8 @@ export const RoundSheet: React.FC<{
           </dl>
         </section>
       </div>
-      {round.pay !== null && <RoundPaySheet pay={round.pay} />}
+      {detail === null && <Unreachable onRetry={onRetry} />}
+      {pay !== null && <RoundPaySheet pay={pay} />}
       <nav aria-label={translate('admin.round.steps')} className='round-steps'>
         {before === undefined ? (
           <span />

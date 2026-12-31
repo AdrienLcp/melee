@@ -1,9 +1,10 @@
 import type React from 'react'
 import { useState } from 'react'
 
-import type { AdminTable } from '@melee/protocol/admin'
+import type { AdminTableDetail } from '@melee/protocol/admin'
 import { tableDoors } from '@melee/protocol/http'
 
+import type { PlayedTable } from '@melee/core/ledger/tables'
 import { readyMadeLineUpIds } from '@melee/core/room/ready-made-line-ups'
 
 import { Button } from '@/presentation/components/button'
@@ -21,6 +22,7 @@ import {
   playedSpanOf
 } from './sessions-view'
 import { TableSettings } from './table-settings'
+import { Unreachable } from './unreachable'
 
 /** A gap between two rounds at least this long is labelled a pause on the clock. */
 const PAUSE_MS = 10 * 60_000
@@ -28,7 +30,7 @@ const PAUSE_MS = 10 * 60_000
 /** How many rounds the list shows before it asks to show them all. */
 const ROUNDS_SHOWN = 20
 
-type Round = AdminTable['rounds'][number]
+type Round = PlayedTable['rounds'][number]
 
 const isDoor = (door: string): door is (typeof tableDoors)[number] =>
   tableDoors.some((each) => each === door)
@@ -38,7 +40,7 @@ const shareOf = (moment: number, span: { from: number; to: number }) =>
   `${((moment - span.from) / Math.max(span.to - span.from, 1)) * 100}%`
 
 /** Every round at its minute, a tick in its game's colour, so a pause is a gap you see. */
-const RoundTicks: React.FC<{ format: AdminFormat; table: AdminTable }> = ({
+const RoundTicks: React.FC<{ format: AdminFormat; table: PlayedTable }> = ({
   format,
   table
 }) => {
@@ -136,10 +138,14 @@ const RoundRow: React.FC<{
 export const TableSheet: React.FC<{
   /** The device's number on the sessions page; left out for a table no device opened. */
   consoleNumber: number | undefined
+  /** The table's settings, read as it was opened; `null` when the server was out of reach. */
+  detail: AdminTableDetail | null
   onBack: () => void
   onOpenRound: (roundId: string) => void
-  table: AdminTable
-}> = ({ consoleNumber, onBack, onOpenRound, table }) => {
+  /** Reads the detail again. */
+  onRetry: () => void
+  table: PlayedTable
+}> = ({ consoleNumber, detail, onBack, onOpenRound, onRetry, table }) => {
   const translate = useTranslate()
   const format = useAdminFormat()
   const [isAll, setIsAll] = useState(false)
@@ -294,11 +300,12 @@ export const TableSheet: React.FC<{
           </tbody>
         </table>
       </section>
-      {table.settings !== null && (
+      {detail === null && <Unreachable onRetry={onRetry} />}
+      {detail !== null && detail.settings !== null && (
         <TableSettings
           format={format}
-          loaded={table.readyMadeSettings}
-          settings={table.settings}
+          loaded={detail.readyMadeSettings}
+          settings={detail.settings}
         />
       )}
       <section className='admin-sheet'>

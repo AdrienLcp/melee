@@ -11,6 +11,7 @@ import type {
   ErrorReport,
   ServerReportKind
 } from '@melee/protocol/http'
+import type { LedgerQuery } from '@melee/protocol/ledger'
 
 import type { RoundRow, TableRow } from './ledger-rows'
 
@@ -88,11 +89,12 @@ export type ReportStore = {
   flagRound: (input: { flags: number; roundId: string }) => Promise<void>
   /** Takes the flags off every round these contents were dealt to; the rounds stay, since the statistics read them. */
   clearFlags: (contents: readonly FlaggedContent[]) => Promise<void>
-  /** The rows of `rounds` and `tables` that ended inside the window, every marker included. */
-  ledger: (window: { from: number; to: number }) => Promise<{
-    rounds: RoundRow[]
-    tables: TableRow[]
-  }>
+  /** The next rounds of the window, every marker included, as the JSON text of a `ledgerRoundsPageSchema`. */
+  roundsPage: (query: LedgerQuery) => Promise<string>
+  /** The next closed tables of the window, as the JSON text of a `ledgerTablesPageSchema`. */
+  tablesPage: (query: LedgerQuery) => Promise<string>
+  /** What a closed table's page left out, as the JSON text of an `adminTableDetailSchema`; `null` for an id never kept. */
+  tableDetail: (tableId: string) => Promise<string | null>
   /** Writes a room's row whole, replacing what it held: a code drawn again is a new room. Never throws. */
   keepLiveRoom: (row: AdminLiveRoom) => Promise<void>
   /**

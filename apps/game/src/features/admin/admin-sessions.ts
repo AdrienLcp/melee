@@ -1,24 +1,24 @@
-import type { AdminTable } from '@melee/protocol/admin'
+import type { PlayedTable } from '@melee/core/ledger/tables'
 
 /** Tables of one console a break shorter than this apart are one session. */
 export const SESSION_BREAK_MS = 3_600_000
 
 /** One device's tables played one after another, oldest first. */
 export type AdminSession = {
-  console: AdminTable['console']
+  console: PlayedTable['console']
   openedAt: number
   /** When its last results went up: a table outlives its last screen by an hour, so its closing says nothing of the play. */
   playedUntil: number
-  tables: AdminTable[]
+  tables: PlayedTable[]
 }
 
 /** When a table's last results went up, or its opening with none. */
-export const playedUntilOf = (table: AdminTable): number =>
+export const playedUntilOf = (table: PlayedTable): number =>
   table.rounds.at(-1)?.endedAt ?? table.openedAt
 
 /** Each device numbered from 1 in the order it first opened a table of the period. */
 export const consoleNumbersOf = (
-  tables: readonly AdminTable[]
+  tables: readonly PlayedTable[]
 ): Map<string, number> => {
   const numbers = new Map<string, number>()
 
@@ -38,7 +38,7 @@ export const consoleNumbersOf = (
  * starting a new session; a table with no device is a session of its own.
  * Newest session first.
  */
-export const sessionsOf = (tables: readonly AdminTable[]): AdminSession[] => {
+export const sessionsOf = (tables: readonly PlayedTable[]): AdminSession[] => {
   const sessions: AdminSession[] = []
   const lastByConsole = new Map<string, AdminSession>()
 
@@ -75,12 +75,12 @@ export const sessionsOf = (tables: readonly AdminTable[]): AdminSession[] => {
 }
 
 /** The tables' highest seat count, where a session is read as how many played. */
-export const peakSeatsOf = (tables: readonly AdminTable[]): number =>
+export const peakSeatsOf = (tables: readonly PlayedTable[]): number =>
   Math.max(0, ...tables.map(({ peakSeats }) => peakSeats))
 
 /** How many rounds each game played, most first. */
 export const gameCountsOf = (
-  tables: readonly AdminTable[]
+  tables: readonly PlayedTable[]
 ): { count: number; game: string }[] => {
   const counts = new Map<string, number>()
 

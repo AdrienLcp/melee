@@ -3,10 +3,11 @@ import { useId, useState } from 'react'
 
 import {
   ADMIN_FLAGS_CLEARED_MAX,
-  type AdminStatsResponse,
   type FlaggedContent,
   RUBRIC_CELL_MIN_ROUNDS
 } from '@melee/protocol/admin'
+
+import type { LedgerStats } from '@melee/core/ledger/stats'
 
 import { clearAdminFlags } from '@/infrastructure/api/melee-api'
 import { Button } from '@/presentation/components/button'
@@ -26,12 +27,10 @@ const PICKED_QUESTIONS = 6
 
 const TIERS = ['easy', 'medium', 'hard', null] as const
 
-type Question = AdminStatsResponse['byQuestion'][number]
+type Question = LedgerStats['byQuestion'][number]
 
-const questionText = (format: AdminFormat, question: Question): string =>
-  question.label === null
-    ? (question.caption ?? question.contentId)
-    : `${format.text(question.label.prompt)} — ${format.text(question.label.answer)}`
+const questionText = (question: Question): string =>
+  question.caption ?? question.contentId
 
 /** What somebody asked to look at again, each line cleared on its own or all of them together. */
 const FlaggedSheet: React.FC<{
@@ -39,7 +38,7 @@ const FlaggedSheet: React.FC<{
   format: AdminFormat
   /** Their flags are cleared on the server: the reading lets them go. */
   onUnflagged: (contents: readonly FlaggedContent[]) => void
-  stats: AdminStatsResponse
+  stats: LedgerStats
 }> = ({ adminKey, format, onUnflagged, stats }) => {
   const translate = useTranslate()
   const rubricName = useRubricName()
@@ -97,7 +96,7 @@ const FlaggedSheet: React.FC<{
               className='question'
               id={`${listId}-${encodeURIComponent(id)}`}
             >
-              {questionText(format, question)}
+              {questionText(question)}
             </span>
             <StatTip
               className='votes'
@@ -166,7 +165,7 @@ const FlaggedSheet: React.FC<{
 
 const RubricSheet: React.FC<{
   format: AdminFormat
-  stats: AdminStatsResponse
+  stats: LedgerStats
 }> = ({ format, stats }) => {
   const translate = useTranslate()
   const rubricName = useRubricName()
@@ -279,9 +278,8 @@ const RubricSheet: React.FC<{
 }
 
 const PicksSheet: React.FC<{
-  format: AdminFormat
-  stats: AdminStatsResponse
-}> = ({ format, stats }) => {
+  stats: LedgerStats
+}> = ({ stats }) => {
   const translate = useTranslate()
   const picked = stats.byQuestion
     .flatMap((question) =>
@@ -332,7 +330,7 @@ const PicksSheet: React.FC<{
               className='picks'
               key={`${question.game}-${question.contentId}`}
             >
-              <p className='question'>{questionText(format, question)}</p>
+              <p className='question'>{questionText(question)}</p>
               {bars.map((bar) => (
                 <StatTip
                   className='choice'
@@ -362,7 +360,7 @@ const PicksSheet: React.FC<{
   )
 }
 
-const BanksSheet: React.FC<{ stats: AdminStatsResponse }> = ({ stats }) => {
+const BanksSheet: React.FC<{ stats: LedgerStats }> = ({ stats }) => {
   const translate = useTranslate()
   const rubricName = useRubricName()
   const banks = stats.banks
@@ -418,7 +416,7 @@ const BanksSheet: React.FC<{ stats: AdminStatsResponse }> = ({ stats }) => {
 export const ContentsView: React.FC<{
   adminKey: string
   onUnflagged: (contents: readonly FlaggedContent[]) => void
-  stats: AdminStatsResponse
+  stats: LedgerStats
 }> = ({ adminKey, onUnflagged, stats }) => {
   const format = useAdminFormat()
 
@@ -433,7 +431,7 @@ export const ContentsView: React.FC<{
       <div className='admin-pair'>
         <RubricSheet format={format} stats={stats} />
         <div className='admin-stack'>
-          <PicksSheet format={format} stats={stats} />
+          <PicksSheet stats={stats} />
           <BanksSheet stats={stats} />
         </div>
       </div>

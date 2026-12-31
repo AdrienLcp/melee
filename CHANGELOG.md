@@ -643,6 +643,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` `[Server]` **`/admin` opens again, and asks for its key only when
+  the key is refused.** The statistics had outgrown the processor time
+  Cloudflare gives a request, and the page took that failure for a wrong key.
+  The browser now computes them.
 - `[Game]` **A held brick shows its two arrows again** in the sliding puzzle,
   one at each end, the ways it can go.
 - `[Server]` **A total is the sum of the points shown.** 382 and 94 could read

@@ -6,14 +6,12 @@ import {
   type AdminReportResponse,
   type AdminReportsQuery,
   type AdminReportsResponse,
-  type AdminStatsResponse,
-  type AdminTablesResponse,
+  type AdminTableDetail,
   type FlaggedContent,
   adminLiveRoomsResponseSchema,
   adminReportResponseSchema,
   adminReportsResponseSchema,
-  adminStatsResponseSchema,
-  adminTablesResponseSchema
+  adminTableDetailSchema
 } from '@melee/protocol/admin'
 import type { Difficulty } from '@melee/protocol/difficulty'
 import type { OpenableGame } from '@melee/protocol/game'
@@ -42,6 +40,14 @@ import {
   wallPairingPollResponseSchema
 } from '@melee/protocol/http'
 import type { RoomCode } from '@melee/protocol/identifiers'
+import {
+  LEDGER_PAGE_ROWS,
+  type LedgerCursor,
+  type LedgerRound,
+  type LedgerTable,
+  ledgerRoundsPageSchema,
+  ledgerTablesPageSchema
+} from '@melee/protocol/ledger'
 import type { Locale } from '@melee/protocol/locale'
 import { API_ROUTES, fillRoute } from '@melee/protocol/routes'
 
@@ -65,6 +71,7 @@ type Cancellable = {
 }
 
 const TOO_MANY_REQUESTS = 429
+const SERVER_FAULT = 500
 
 /**
  * Fire and forget: `sendBeacon` survives the page unloading under it, which is
@@ -196,46 +203,90 @@ export const fetchAdminReports = async ({
     asAdmin(admin)
   )
 
-export const fetchAdminStats = async ({
-  from,
-  to,
-  withOwn,
-  ...admin
-}: AdminRequest & {
-  from: number
-  to: number
-  /** Whether the owner's and the driven tables count. */
-  withOwn: boolean
-}): Promise<Result<AdminStatsResponse, ApiFailure>> =>
-  request(
-    withQuery(API_ROUTES.adminStats, {
-      from: String(from),
-      to: String(to),
-      withOwn: String(withOwn)
-    }),
-    adminStatsResponseSchema,
-    asAdmin(admin)
-  )
+/** The rounds and the closed tables of a window, as the database kept them. */
+export type Ledger = { rounds: LedgerRound[]; tables: LedgerTable[] }
 
-/** The tables closed in the window, each with its rounds, for `/admin`'s sessions. */
-export const fetchAdminTables = async ({
+/** Every row of the window, a page after the other until one comes short. */
+const everyRow = async <Row>({
+  cursorOf,
   from,
+  route,
+  schema,
   to,
-  withOwn,
   ...admin
 }: AdminRequest & {
+  cursorOf: (row: Row) => LedgerCursor
   from: number
+  route: string
+  schema: z.ZodType<Row[]>
   to: number
-  /** Whether the owner's and the driven tables are listed. */
-  withOwn: boolean
-}): Promise<Result<AdminTablesResponse, ApiFailure>> =>
-  request(
-    withQuery(API_ROUTES.adminTables, {
+}): Promise<Result<Row[], ApiFailure>> => {
+  const rows: Row[] = []
+  let after: LedgerCursor | null = null
+
+  for (;;) {
+    const query: Record<string, string> = {
       from: String(from),
       to: String(to),
-      withOwn: String(withOwn)
+      ...(after === null
+        ? {}
+        : { afterAt: String(after.at), afterId: after.id })
+    }
+    const page = await request(withQuery(route, query), schema, asAdmin(admin))
+
+    if (page.status === 'failure') {
+      return page
+    }
+
+    rows.push(...page.data)
+
+    const last = page.data.at(-1)
+
+    if (last === undefined || page.data.length < LEDGER_PAGE_ROWS) {
+      return Result.success(rows)
+    }
+
+    after = cursorOf(last)
+  }
+}
+
+export const fetchAdminLedger = async (
+  window: AdminRequest & { from: number; to: number }
+): Promise<Result<Ledger, ApiFailure>> => {
+  const [rounds, tables] = await Promise.all([
+    everyRow({
+      ...window,
+      cursorOf: ({ endedAt, roundId }) => ({ at: endedAt, id: roundId }),
+      route: API_ROUTES.adminRounds,
+      schema: ledgerRoundsPageSchema
     }),
-    adminTablesResponseSchema,
+    everyRow({
+      ...window,
+      cursorOf: ({ closedAt, tableId }) => ({ at: closedAt, id: tableId }),
+      route: API_ROUTES.adminTables,
+      schema: ledgerTablesPageSchema
+    })
+  ])
+
+  if (rounds.status === 'failure') {
+    return rounds
+  }
+
+  return tables.status === 'failure'
+    ? tables
+    : Result.success({ rounds: rounds.data, tables: tables.data })
+}
+
+/** What the ledger's pages leave out of a table: its settings, and what each round paid. */
+export const fetchAdminTable = async ({
+  id,
+  ...admin
+}: AdminRequest & { id: string }): Promise<
+  Result<AdminTableDetail, ApiFailure>
+> =>
+  request(
+    fillRoute(API_ROUTES.adminTable, { id }),
+    adminTableDetailSchema,
     asAdmin(admin)
   )
 
@@ -450,6 +501,12 @@ const request = async <TData>(
   // on: "wait a moment" is advice, "the server refused that" is not.
   if (response.status === TOO_MANY_REQUESTS) {
     return Result.failure('rate_limited')
+  }
+
+  // A server that failed refused nothing: read as a refusal, a crash of the
+  // statistics made `/admin` forget the key it had just accepted.
+  if (response.status >= SERVER_FAULT) {
+    return Result.failure('unreachable')
   }
 
   if (!response.ok) {

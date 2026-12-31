@@ -1,8 +1,9 @@
 import type React from 'react'
 
-import type { AdminTable, AdminTablesResponse } from '@melee/protocol/admin'
 import { gameKindSchema } from '@melee/protocol/game'
 import { reportBrowsers, reportSystems } from '@melee/protocol/http'
+
+import type { PlayedTable } from '@melee/core/ledger/tables'
 
 import { Button } from '@/presentation/components/button'
 import { SpineMark } from '@/presentation/components/spine-mark'
@@ -45,7 +46,7 @@ const consoleLabel = (id: string): string => `#${id.slice(0, 4).toUpperCase()}`
 
 /** What a device is called on the page: its number in the period, its id under the pointer. */
 export const ConsoleName: React.FC<{
-  console: AdminTable['console']
+  console: PlayedTable['console']
   /** Its number from `consoleNumbersOf`; read only when `console` is set. */
   number: number | undefined
 }> = ({ console: device, number }) => {
@@ -73,14 +74,14 @@ export const ConsoleName: React.FC<{
 
 /** When a table played: its first round to its last, or its whole life with none. */
 export const playedSpanOf = (
-  table: AdminTable
+  table: PlayedTable
 ): { from: number; to: number } => ({
   from: table.rounds[0]?.endedAt ?? table.openedAt,
   to: playedUntilOf(table)
 })
 
 /** How long a table played, from its opening to its last results. */
-export const minutesOf = (table: AdminTable): number =>
+export const minutesOf = (table: PlayedTable): number =>
   (playedUntilOf(table) - table.openedAt) / 60_000
 
 export const EndingPill: React.FC<{ ending: string }> = ({ ending }) => {
@@ -96,7 +97,7 @@ export const EndingPill: React.FC<{ ending: string }> = ({ ending }) => {
 /** Each game a set of tables played, by its mark, with how many rounds it had. */
 export const GameMarks: React.FC<{
   format: AdminFormat
-  tables: readonly AdminTable[]
+  tables: readonly PlayedTable[]
 }> = ({ format, tables }) => {
   const translate = useTranslate()
   const counts = gameCountsOf(tables)
@@ -133,7 +134,7 @@ export const deviceWordsOf = ({
   device,
   translate
 }: {
-  device: NonNullable<AdminTable['console']>
+  device: NonNullable<PlayedTable['console']>
   translate: Translate
 }): string =>
   translate('admin.sessions.device', {
@@ -319,12 +320,12 @@ const SessionArticle: React.FC<{
  */
 export const SessionsView: React.FC<{
   onOpenTable: (tableId: string) => void
-  tables: AdminTablesResponse
+  tables: readonly PlayedTable[]
 }> = ({ onOpenTable, tables }) => {
   const translate = useTranslate()
   const format = useAdminFormat()
-  const played = tables.tables.filter((table) => table.rounds.length > 0)
-  const empty = tables.tables.length - played.length
+  const played = tables.filter((table) => table.rounds.length > 0)
+  const empty = tables.length - played.length
   const sessions = sessionsOf(played)
   const numbers = consoleNumbersOf(played)
   const rounds = played.reduce((sum, table) => sum + table.rounds.length, 0)

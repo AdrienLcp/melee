@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vite-plus/test'
 
-import type { RoundRow, TableRow } from './ledger-rows'
-import { tablesOf } from './ledger-tables'
+import type { LedgerRound, LedgerTable } from '@melee/protocol/ledger'
 
-const table = (overrides: Partial<TableRow>): TableRow => ({
-  build: 'b',
+import { tablesOf } from './tables'
+
+const table = (overrides: Partial<LedgerTable>): LedgerTable => ({
   closedAt: 5000,
   console: { browser: 'chrome', id: 'abcdefghijkl', system: 'android' },
   door: 'lobby',
@@ -17,16 +17,13 @@ const table = (overrides: Partial<TableRow>): TableRow => ({
   openedAt: 1000,
   peakSeats: 4,
   readyMade: null,
-  readyMadeSettings: null,
-  rounds: 2,
-  settings: null,
+  roundCount: 2,
   tableId: 't1',
   ...overrides
 })
 
-const round = (overrides: Partial<RoundRow>): RoundRow => ({
+const round = (overrides: Partial<LedgerRound>): LedgerRound => ({
   answers: 4,
-  build: 'b',
   choiceCounts: null,
   contentId: null,
   correct: 2,
@@ -41,7 +38,6 @@ const round = (overrides: Partial<RoundRow>): RoundRow => ({
   level: null,
   medianMs: null,
   mode: 'staked',
-  pay: null,
   players: 4,
   roundId: crypto.randomUUID(),
   rubric: null,
@@ -53,7 +49,7 @@ const round = (overrides: Partial<RoundRow>): RoundRow => ({
 
 describe('tablesOf', () => {
   it('[admin] lists each table newest first with its rounds oldest first', () => {
-    const { tables } = tablesOf({
+    const tables = tablesOf({
       from: 0,
       rounds: [
         round({ endedAt: 3000, roundId: 'late' }),
@@ -78,7 +74,7 @@ describe('tablesOf', () => {
   })
 
   it('[admin] leaves out the owner’s tables and those outside the window', () => {
-    const { tables } = tablesOf({
+    const tables = tablesOf({
       from: 4000,
       rounds: [],
       tables: [

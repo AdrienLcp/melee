@@ -1,18 +1,26 @@
 import { readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 
+import { statsOf } from '../../packages/core/src/ledger/stats.ts'
+import { QUIZ_BANK_SIZES } from '../../packages/core/src/quiz/bank-sizes.ts'
+import {
+  LEDGER_PAGE_ROWS,
+  type LedgerCursor,
+  ledgerRoundsPageSchema,
+  ledgerTablesPageSchema
+} from '../../packages/protocol/src/ledger.ts'
 import { readSecret } from './bitwarden.ts'
 import { HOSTING } from './hosting.ts'
 import { REPOSITORY_ROOT } from './shell.ts'
 
 /**
- * `pnpm stats` — reads `GET /api/admin/stats`, the figures `/admin` draws,
- * for a session to read: the rounds and tables of the window, by game, by
+ * `pnpm stats` — computes the figures `/admin` draws from the same rows
+ * (`GET /api/admin/rounds` and `/tables`), for a session to read: the rounds and tables of the window, by game, by
  * rubric × level, the questions played often enough to be read alone.
  *
  *   pnpm stats                   the last 30 days of production, as text
  *   pnpm stats --days 7          a shorter window
- *   pnpm stats --json            the whole response
+ *   pnpm stats --json            every figure
  *   pnpm stats --with-own        the owner's and the driven tables included
  *
  * Production by default; `--env staging` for staging, `--local` for the
@@ -29,7 +37,7 @@ const USAGE = `Usage: pnpm stats [options]
   --local         read the pnpm dev stack
   --days <n>      the window, counted back from now (default 30)
   --with-own      include the owner's tables and driven browsers
-  --json          print the whole response
+  --json          print every figure
   -h, --help      this help`
 
 const refuse = (message: string): never => {
@@ -87,63 +95,85 @@ const origin = values.local
 const key = values.local
   ? localKey()
   : remoteKey(values.env === 'staging' ? 'staging' : 'production')
-const query = new URLSearchParams({
-  days: String(days),
-  withOwn: String(values['with-own'] === true)
-})
-const response = await fetch(`${origin}/api/admin/stats?${query}`, {
-  headers: { Authorization: `Bearer ${key}` }
-})
+const to = Math.round(performance.timeOrigin + performance.now())
+const from = to - days * 86_400_000
 
-if (!response.ok) {
-  process.stderr.write(`${SCOPE}: ${origin} answered ${response.status}\n`)
-  process.exit(1)
+/** Every row of the window, a page after the other until one comes short. */
+const everyRow = async <Row>({
+  cursorOf,
+  path,
+  schema
+}: {
+  cursorOf: (row: Row) => LedgerCursor
+  path: string
+  schema: { parse: (page: unknown) => Row[] }
+}): Promise<Row[]> => {
+  const rows: Row[] = []
+  let after: LedgerCursor | null = null
+
+  for (;;) {
+    const query = new URLSearchParams({
+      from: String(from),
+      to: String(to),
+      ...(after === null
+        ? {}
+        : { afterAt: String(after.at), afterId: after.id })
+    })
+    const response = await fetch(`${origin}/api/admin/${path}?${query}`, {
+      headers: { Authorization: `Bearer ${key}` }
+    })
+
+    if (!response.ok) {
+      process.stderr.write(`${SCOPE}: ${origin} answered ${response.status}\n`)
+      process.exit(1)
+    }
+
+    const page = schema.parse(await response.json())
+    const last = page.at(-1)
+    rows.push(...page)
+
+    if (last === undefined || page.length < LEDGER_PAGE_ROWS) {
+      return rows
+    }
+
+    after = cursorOf(last)
+  }
 }
 
-type Tally = { answers: number; correct: number; flags: number; rounds: number }
-type Stats = {
-  byGame: (Tally & { dropped: number; game: string; medianMs: number | null })[]
-  byQuestion: (Tally & {
-    contentId: string
-    game: string
-    rubric: string | null
-  })[]
-  byRubric: (Tally & {
-    game: string
-    rubric: string | null
-    tier: string | null
-  })[]
-  hidden: { rounds: number; tables: number }
-  tables: { count: number; withWall: number }
-  totals: Tally & { dropped: number }
-}
-
-const body: unknown = await response.json()
+const [rounds, tables] = await Promise.all([
+  everyRow({
+    cursorOf: ({ endedAt, roundId }) => ({ at: endedAt, id: roundId }),
+    path: 'rounds',
+    schema: ledgerRoundsPageSchema
+  }),
+  everyRow({
+    cursorOf: ({ closedAt, tableId }) => ({ at: closedAt, id: tableId }),
+    path: 'tables',
+    schema: ledgerTablesPageSchema
+  })
+])
+const stats = statsOf({
+  banks: QUIZ_BANK_SIZES,
+  from,
+  rounds,
+  tables,
+  to,
+  withOwn: values['with-own'] === true
+})
 
 if (values.json) {
-  process.stdout.write(`${JSON.stringify(body, null, 2)}
+  process.stdout.write(`${JSON.stringify(stats, null, 2)}
 `)
   process.exit(0)
 }
 
-/** The server parsed it through `adminStatsResponseSchema`; this checks only that it is that answer. */
-const isStats = (value: unknown): value is Stats =>
-  typeof value === 'object' &&
-  value !== null &&
-  ['byGame', 'byQuestion', 'byRubric', 'hidden', 'tables', 'totals'].every(
-    (field) => field in value
-  )
-
-if (!isStats(body)) {
-  process.stderr
-    .write(`${SCOPE}: ${origin} answered something other than the statistics
-`)
-  process.exit(1)
-}
-
-const stats = body
-
-const rate = ({ answers, correct }: Tally): string =>
+const rate = ({
+  answers,
+  correct
+}: {
+  answers: number
+  correct: number
+}): string =>
   answers === 0 ? '—' : `${Math.round((correct / answers) * 100)}%`
 
 const lines = [

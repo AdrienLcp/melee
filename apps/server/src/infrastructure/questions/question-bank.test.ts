@@ -733,3 +733,16 @@ describe('drawQuestion', () => {
     expect(heardOf / drawn.length).toBeCloseTo(1 / 2, 1)
   })
 })
+
+describe('the size of each quiz rubric', () => {
+  it('[bank] is written where /admin reads it, which cannot open the bank: refresh it with -u', async () => {
+    const sizes = questionCategories.map(
+      (rubric) =>
+        `  { game: 'quiz', rubric: '${rubric}', size: ${BANKED_QUESTIONS.filter(({ category }) => category === rubric).length} }`
+    )
+
+    await expect(
+      `/** How many questions each quiz rubric holds, written by \`question-bank.test.ts\`. */\nexport const QUIZ_BANK_SIZES = [\n${sizes.join(',\n')}\n] as const\n`
+    ).toMatchFileSnapshot('../../../../../packages/core/src/quiz/bank-sizes.ts')
+  })
+})

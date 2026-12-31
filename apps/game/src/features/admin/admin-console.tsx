@@ -1,8 +1,11 @@
 import type React from 'react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'react-aria-components'
 import { flushSync } from 'react-dom'
 
+import type { AdminTableDetail } from '@melee/protocol/admin'
+
+import { fetchAdminTable } from '@/infrastructure/api/melee-api'
 import { replaceScreen } from '@/infrastructure/browser'
 import { useLinkedReportId } from '@/infrastructure/router/navigation'
 import {
@@ -36,15 +39,19 @@ import {
   DAY_MS,
   isStatsPeriod,
   type StatsPeriod,
-  useAdminStats
-} from './use-admin-stats'
-import { useAdminTables } from './use-admin-tables'
+  useAdminLedger
+} from './use-admin-ledger'
 import { useRecentReports } from './use-recent-reports'
 
 import './admin-console.sass'
 
-/** The table the sessions opened, and the round that table opened, if any. */
-type Opened = { roundId: string | null; tableId: string }
+/** The table the sessions opened, what was read of it then, and the round that table opened, if any. */
+type Opened = {
+  /** `null` when the server was out of reach. */
+  detail: AdminTableDetail | null
+  roundId: string | null
+  tableId: string
+}
 
 const VIEW_ICONS = {
   activity: StatsIcon,
@@ -75,29 +82,58 @@ export const AdminConsole: React.FC<{
   const [opened, setOpened] = useState<Opened | null>(null)
   const [period, setPeriod] = useState<StatsPeriod>('week')
   const [withOwn, setWithOwn] = useState(false)
-  const { stats, unflag } = useAdminStats({
+  const { reading, retry, status, unflag } = useAdminLedger({
     adminKey,
     onRefused,
     period,
     withOwn
   })
-  const tables = useAdminTables({ adminKey, onRefused, period, withOwn })
+  const tables = reading?.tables ?? null
   const consoleNumbers = consoleNumbersOf(
-    (tables.tables?.tables ?? []).filter((table) => table.rounds.length > 0)
+    (tables ?? []).filter((table) => table.rounds.length > 0)
   )
   const { forget: forgetReport, recent } = useRecentReports({ adminKey })
+  const detailRequest = useRef<AbortController | null>(null)
   const open = (next: Opened | null) => {
+    detailRequest.current?.abort()
     replaceScreen(() => {
       flushSync(() => {
         setOpened(next)
       })
     })
   }
+  // The sheet waits for its detail rather than opening without it: the
+  // settings stand above the rounds, and would push them down as they land.
+  const openTable = async (next: Omit<Opened, 'detail'>) => {
+    detailRequest.current?.abort()
+    const controller = new AbortController()
+    detailRequest.current = controller
+
+    const detail = await fetchAdminTable({
+      adminKey,
+      id: next.tableId,
+      signal: controller.signal
+    })
+
+    if (!controller.signal.aborted) {
+      open({
+        ...next,
+        detail: detail.status === 'success' ? detail.data : null
+      })
+    }
+  }
+
+  useEffect(
+    () => () => {
+      detailRequest.current?.abort()
+    },
+    []
+  )
   const openedTable =
     opened === null
       ? undefined
-      : tables.tables?.tables.find(({ tableId }) => tableId === opened.tableId)
-  const current = stats.reading?.current ?? null
+      : tables?.find(({ tableId }) => tableId === opened.tableId)
+  const current = reading?.stats.current ?? null
   const hidden =
     current !== null &&
     !withOwn &&
@@ -111,10 +147,7 @@ export const AdminConsole: React.FC<{
     ...(current?.byQuestion ?? []).map((question) => ({
       group: 'contents' as const,
       id: `question-${question.game}-${question.contentId}`,
-      label:
-        question.label === null
-          ? (question.caption ?? question.contentId)
-          : format.text(question.label.prompt),
+      label: question.caption ?? question.contentId,
       meta: format.game(question.game),
       view: 'contents' as const
     })),
@@ -134,17 +167,13 @@ export const AdminConsole: React.FC<{
     }))
   ]
 
-  const statsOr = (draw: () => React.ReactNode) => {
-    if (stats.reading !== null) {
-      return draw()
-    }
-
-    return stats.status === 'unreachable' ? (
-      <Unreachable />
+  /** What stands in for a view before its first reading. */
+  const waiting = (label: string) =>
+    status === 'unreachable' ? (
+      <Unreachable onRetry={retry} />
     ) : (
-      <AdminSheetSkeleton label={translate('admin.nav.activity')} />
+      <AdminSheetSkeleton label={label} />
     )
-  }
 
   return (
     <Tabs
@@ -217,7 +246,7 @@ export const AdminConsole: React.FC<{
               {current !== null && (
                 <span
                   className='admin-span'
-                  data-loading={stats.status === 'loading' || undefined}
+                  data-loading={status === 'loading' || undefined}
                 >
                   {format.day(current.from)} – {format.day(current.to - DAY_MS)}
                 </span>
@@ -266,20 +295,14 @@ export const AdminConsole: React.FC<{
                     onRefused={onRefused}
                   />
                 </section>
-                {tables.tables === null ? (
-                  tables.status === 'unreachable' ? (
-                    <Unreachable />
-                  ) : (
-                    <AdminSheetSkeleton
-                      label={translate('admin.nav.sessions')}
-                    />
-                  )
+                {tables === null ? (
+                  waiting(translate('admin.nav.sessions'))
                 ) : (
                   <SessionsView
                     onOpenTable={(tableId) => {
-                      open({ roundId: null, tableId })
+                      void openTable({ roundId: null, tableId })
                     }}
-                    tables={tables.tables}
+                    tables={tables}
                   />
                 )}
               </>
@@ -290,47 +313,55 @@ export const AdminConsole: React.FC<{
                     ? undefined
                     : consoleNumbers.get(openedTable.console.id)
                 }
+                detail={opened.detail}
                 onBack={() => {
                   open(null)
                 }}
                 onOpenRound={(roundId) => {
-                  open({ roundId, tableId: openedTable.tableId })
+                  open({ ...opened, roundId })
+                }}
+                onRetry={() => {
+                  void openTable(opened)
                 }}
                 table={openedTable}
               />
             ) : (
               <RoundSheet
+                detail={opened.detail}
                 onBack={() => {
-                  open({ roundId: null, tableId: openedTable.tableId })
+                  open({ ...opened, roundId: null })
                 }}
                 onBackToSessions={() => {
                   open(null)
                 }}
                 onOpenRound={(roundId) => {
-                  open({ roundId, tableId: openedTable.tableId })
+                  open({ ...opened, roundId })
+                }}
+                onRetry={() => {
+                  void openTable(opened)
                 }}
                 roundId={opened.roundId}
                 table={openedTable}
-                tables={tables.tables?.tables ?? []}
+                tables={tables ?? []}
               />
             )}
           </TabPanel>
           <TabPanel className='admin-panel' id='activity'>
-            {statsOr(() =>
-              stats.reading === null ? null : (
-                <ActivityView period={period} reading={stats.reading} />
-              )
+            {reading === null ? (
+              waiting(translate('admin.nav.activity'))
+            ) : (
+              <ActivityView period={period} reading={reading.stats} />
             )}
           </TabPanel>
           <TabPanel className='admin-panel' id='contents'>
-            {statsOr(() =>
-              current === null ? null : (
-                <ContentsView
-                  adminKey={adminKey}
-                  onUnflagged={unflag}
-                  stats={current}
-                />
-              )
+            {current === null ? (
+              waiting(translate('admin.nav.contents'))
+            ) : (
+              <ContentsView
+                adminKey={adminKey}
+                onUnflagged={unflag}
+                stats={current}
+              />
             )}
           </TabPanel>
           <TabPanel className='admin-panel' id='reports'>

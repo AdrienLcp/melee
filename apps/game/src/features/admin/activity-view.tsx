@@ -1,8 +1,9 @@
 import type React from 'react'
 import { useState } from 'react'
 
-import type { AdminStatsResponse } from '@melee/protocol/admin'
 import { gameKindSchema } from '@melee/protocol/game'
+
+import type { LedgerStats } from '@melee/core/ledger/stats'
 
 import { Button } from '@/presentation/components/button'
 import { SpineMark } from '@/presentation/components/spine-mark'
@@ -10,7 +11,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { type AdminFormat, deltaOf, useAdminFormat } from './admin-format'
 import { StatTip } from './stat-tip'
-import { DAY_MS, type StatsPeriod, type StatsReading } from './use-admin-stats'
+import { DAY_MS, type StatsPeriod, type StatsReading } from './use-admin-ledger'
 
 /** A game losing this share of its rounds before the reveal is called out. */
 const DROPPED_WARNING = 0.15
@@ -25,7 +26,7 @@ const columnsOf = ({
   stats
 }: {
   period: StatsPeriod
-  stats: AdminStatsResponse
+  stats: LedgerStats
 }): Column[] => {
   const count =
     period === 'year' ? 12 : Math.round((stats.to - stats.from) / DAY_MS)
@@ -94,7 +95,7 @@ const Statement: React.FC<{
   reading: StatsReading
 }> = ({ format, period, reading: { current, previous } }) => {
   const translate = useTranslate()
-  const played = (stats: AdminStatsResponse) =>
+  const played = (stats: LedgerStats) =>
     stats.totals.rounds + stats.totals.dropped
   const before = (value: string) => (
     <span className='aside'>
@@ -301,7 +302,7 @@ const HeadTip: React.FC<{
   </th>
 )
 
-const droppedShare = (game: AdminStatsResponse['byGame'][number]) =>
+const droppedShare = (game: LedgerStats['byGame'][number]) =>
   game.dropped / Math.max(1, game.rounds + game.dropped)
 
 const GamesSheet: React.FC<{
@@ -459,7 +460,7 @@ const GamesSheet: React.FC<{
 
 const DroppedSheet: React.FC<{
   format: AdminFormat
-  stats: AdminStatsResponse
+  stats: LedgerStats
 }> = ({ format, stats }) => {
   const translate = useTranslate()
   const dropped = stats.byGame

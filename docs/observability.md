@@ -2,13 +2,13 @@
 
 What the deployed game tells us about itself, and where to read it.
 
-| Source            | Holds                                                                                | Kept    | Read with                                      |
-| ----------------- | ------------------------------------------------------------------------------------ | ------- | ---------------------------------------------- |
-| Workers Logs      | every request, and every `logger` line                                               | 7 days  | Cloudflare dashboard → Workers → melee → Logs  |
-| `reports` (D1)    | each screen's errors, the server's own, reported clips, reports sent from the menu   | 30 days | `pnpm reports` (below)                         |
-| `rooms_live` (D1) | one row per open room somebody sat in: game, phase, seats, walls, the opening device | 1 day   | written by every room as it changes            |
-| `rounds` (D1)     | one row per round revealed or dropped: game, rubric, level, tallies, flags           | 13 mo.  | `pnpm stats`, `/admin`, `GET /api/admin/stats` |
-| `tables` (D1)     | one row per closed table: length, peak seats, wall, games, ending, door, markers     | 13 mo.  | the same                                       |
+| Source            | Holds                                                                                | Kept    | Read with                                     |
+| ----------------- | ------------------------------------------------------------------------------------ | ------- | --------------------------------------------- |
+| Workers Logs      | every request, and every `logger` line                                               | 7 days  | Cloudflare dashboard → Workers → melee → Logs |
+| `reports` (D1)    | each screen's errors, the server's own, reported clips, reports sent from the menu   | 30 days | `pnpm reports` (below)                        |
+| `rooms_live` (D1) | one row per open room somebody sat in: game, phase, seats, walls, the opening device | 1 day   | written by every room as it changes           |
+| `rounds` (D1)     | one row per round revealed or dropped: game, rubric, level, tallies, flags           | 13 mo.  | `pnpm stats`, `/admin`                        |
+| `tables` (D1)     | one row per closed table: length, peak seats, wall, games, ending, door, markers     | 13 mo.  | the same                                      |
 
 Workers Logs answers the Cloudflare API as well as the dashboard:
 `POST /accounts/{account_id}/workers/observability/telemetry/query`, with
@@ -244,7 +244,8 @@ value per environment, each an item of the owner's personal Bitwarden: which
 item, and how it reaches each Worker and `pnpm dev`, is
 [`operations/secrets.md`](operations/secrets.md).
 The page calls
-`GET /api/admin/rooms`, `/api/admin/reports` and `/api/admin/reports/:id`,
+`GET /api/admin/rooms`, `/api/admin/rounds`, `/api/admin/tables`,
+`/api/admin/tables/:id`, `/api/admin/reports` and `/api/admin/reports/:id`,
 `DELETE /api/admin/reports/:id` and `DELETE /api/admin/flags`, with `Authorization: Bearer <key>`; anything else — no key, a wrong one, a
 Worker with no secret — answers 404, so the routes cannot be told from absent
 ones. Cloudflare Access would have put an email login in front instead, but it
@@ -440,21 +441,25 @@ build. Nothing in either names a person: counts, ids, timings.
   source.
 
 Read it with `pnpm stats` (`--days`, `--env staging`, `--local`, `--json`),
-on `/admin`, or `GET /api/admin/stats?from=&to=&withOwn=` behind the admin
-key. The statistics read difficulty by rubric × tier; a question shows on its
+or on `/admin`. **The Worker computes none of it**: the Free plan gives a
+request 10 ms of processor, and a week of rows took it 200 to 1500, so on
+31 December Cloudflare cut the reads. SQLite writes a page of rows as one JSON
+text (`GET /api/admin/rounds` and `/tables`, `LEDGER_PAGE_ROWS` a page) that
+the Worker hands on unparsed, and the browser or the script counts them
+(`packages/core/src/ledger/`). A table's settings and its rounds' pay weigh the
+most and come as it is opened (`GET /api/admin/tables/:id`). The statistics read difficulty by rubric × tier; a question shows on its
 own from `QUESTION_STATS_MIN_ROUNDS` (15) plays, or as soon as it is flagged.
 
-`/admin` reads each period twice — the one asked and the one of the same
-length before it — so every figure carries its gap (`use-admin-stats.ts`).
+`/admin` reads the period asked and the one of the same length before it, so
+every figure carries its gap (`use-admin-ledger.ts`).
 Its views and what feeds them:
 
 - **Activity**: the statement line, rounds by day (twelve equal columns for a
   year), the games with tables, success, time and share dropped.
-- **Content**: flagged questions, worded by the bank through `bank-facts.ts`
-  (the quiz alone); success by rubric × tier, hatched under
+- **Content**: flagged questions, worded by the label their round kept; success by rubric × tier, hatched under
   `RUBRIC_CELL_MIN_ROUNDS` (5); picks with the right candidate apart from the
-  decoys, summed by rank; each quiz rubric's size against what the window
-  served.
+  decoys, summed by rank; each quiz rubric's size (`bank-sizes.ts`, written
+  by the bank's own test) against what the window served.
 - **Tables**: the rooms open now, then the last `RECENT_TABLES_LISTED` (50)
   closed, by when and how — never by code.
 - **Reports**: the reports view as it was, the rail counting the last day's.

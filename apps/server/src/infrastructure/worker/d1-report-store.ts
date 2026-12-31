@@ -5,18 +5,12 @@ import {
   type AdminReportSummary,
   type AdminReportsQuery,
   adminLiveRoomSchema,
-  adminReportSummarySchema,
-  roundPaySchema
+  adminReportSummarySchema
 } from '@melee/protocol/admin'
-import { tableConsoleSchema } from '@melee/protocol/http'
-import { roomSettingsSchema } from '@melee/protocol/room'
+import { LEDGER_PAGE_ROWS, type LedgerQuery } from '@melee/protocol/ledger'
 
 import { logger } from '@/infrastructure/logging/logger'
-import {
-  LEDGER_RETENTION_MS,
-  type RoundRow,
-  type TableRow
-} from '@/infrastructure/reports/ledger-rows'
+import { LEDGER_RETENTION_MS } from '@/infrastructure/reports/ledger-rows'
 import {
   LIVE_ROOM_STALE_MS,
   LIVE_ROOMS_LISTED_MAX,
@@ -37,135 +31,35 @@ const LIVE_ROOM_COLUMNS = `code, opened_at AS openedAt, updated_at AS updatedAt,
   wall_count AS wallCount, closed_at AS closedAt, console_id AS consoleId,
   browser_name AS browserName, system`
 
-const ROUND_COLUMNS = `round_id AS roundId, table_id AS tableId,
-  ended_at AS endedAt, game, rubric, mode, language, content_id AS contentId,
-  level, tier, players, answers, correct, median_ms AS medianMs,
-  choice_counts AS choiceCounts, flags, is_dropped AS isDropped,
-  is_own AS isOwn, is_driven AS isDriven, build, label,
-  stake_counts AS stakeCounts, pay`
-
-const TABLE_COLUMNS = `table_id AS tableId, opened_at AS openedAt,
-  closed_at AS closedAt, peak_seats AS peakSeats, had_wall AS hadWall, games,
-  rounds, ending, door, is_own AS isOwn, is_driven AS isDriven, build,
-  console_id AS consoleId, browser_name AS browserName, system,
-  ready_made AS readyMade, ready_made_changed AS isReadyMadeChanged,
-  settings, ready_made_settings AS readyMadeSettings`
-
-const flag = z
-  .number()
-  .int()
-  .transform((value) => value === 1)
-
-const storedRoundRowSchema = z.object({
-  answers: z.number().int(),
-  build: z.string(),
-  choiceCounts: z
-    .string()
-    .nullable()
-    .transform((text) =>
-      text === null
-        ? null
-        : z
-            .object({
-              correct: z.number().int(),
-              counts: z.array(z.number().int())
-            })
-            .parse(JSON.parse(text))
-    ),
-  contentId: z.string().nullable(),
-  correct: z.number().int(),
-  endedAt: z.number().int(),
-  flags: z.number().int(),
-  game: z.string(),
-  isDriven: flag,
-  isDropped: flag,
-  isOwn: flag,
-  label: z.string().nullable(),
-  language: z.string().nullable(),
-  level: z.string().nullable(),
-  medianMs: z.number().int().nullable(),
-  mode: z.string(),
-  // A row a later schema cannot read is shown without its pay rather than dropping the table.
-  pay: z
-    .string()
-    .nullable()
-    .transform((text) =>
-      text === null
-        ? null
-        : (roundPaySchema.safeParse(JSON.parse(text)).data ?? null)
-    ),
-  players: z.number().int(),
-  roundId: z.string(),
-  rubric: z.string().nullable(),
-  stakeCounts: z
-    .string()
-    .nullable()
-    .transform((text) =>
-      text === null
-        ? null
-        : z
-            .object({
-              cash: z.number().int(),
-              duo: z.number().int(),
-              square: z.number().int()
-            })
-            .parse(JSON.parse(text))
-    ),
-  tableId: z.string(),
-  tier: z.string().nullable()
-}) satisfies z.ZodType<RoundRow, unknown>
-
 /**
- * A table's settings as its row kept them, read through today's schema, which
- * defaults what an older deploy did not write; `null` for one it cannot read.
+ * A page of the ledger as one JSON text SQLite writes, which the Worker hands
+ * on without parsing a row: the values follow the order of `ledgerRoundSchema`
+ * and `ledgerTableSchema`.
  */
-const storedSettings = z
-  .string()
-  .nullable()
-  .transform((text) =>
-    text === null
-      ? null
-      : (roomSettingsSchema.safeParse(JSON.parse(text)).data ?? null)
-  )
+const ROUNDS_PAGE = `SELECT json_group_array(json_array(
+    round_id, table_id, ended_at, game, rubric, mode, language, content_id,
+    level, tier, players, answers, correct, median_ms, json(choice_counts),
+    flags, is_dropped, is_own, is_driven, label, json(stake_counts))) AS page
+  FROM (SELECT * FROM rounds
+    WHERE (ended_at, round_id) > (?, ?) AND ended_at <= ?
+    ORDER BY ended_at, round_id LIMIT ?)`
 
-const storedTableRowSchema = z
-  .object({
-    browserName: z.string().nullable(),
-    build: z.string(),
-    closedAt: z.number().int(),
-    consoleId: z.string().nullable(),
-    door: z.string().nullable(),
-    ending: z.enum(['abandoned', 'closed', 'idle']),
-    games: z
-      .string()
-      .transform((text) => z.array(z.string()).parse(JSON.parse(text))),
-    hadWall: flag,
-    isDriven: flag,
-    isOwn: flag,
-    isReadyMadeChanged: flag
-      .nullable()
-      .transform((isChanged) => isChanged ?? false),
-    openedAt: z.number().int(),
-    peakSeats: z.number().int(),
-    readyMade: z.string().nullable(),
-    readyMadeSettings: storedSettings,
-    rounds: z.number().int(),
-    settings: storedSettings,
-    system: z.string().nullable(),
-    tableId: z.string()
-  })
-  .transform(({ browserName, consoleId, system, ...row }) => ({
-    ...row,
-    // Each column is written with the other two, and a row from before them holds none.
-    console:
-      consoleId === null
-        ? null
-        : (tableConsoleSchema.safeParse({
-            browser: browserName,
-            id: consoleId,
-            system
-          }).data ?? null)
-  })) satisfies z.ZodType<TableRow, unknown>
+const TABLES_PAGE = `SELECT json_group_array(json_array(
+    table_id, opened_at, closed_at, peak_seats, had_wall, json(games), rounds,
+    ending, door, is_own, is_driven, console_id, browser_name, system,
+    ready_made, ready_made_changed)) AS page
+  FROM (SELECT * FROM tables
+    WHERE (closed_at, table_id) > (?, ?) AND closed_at <= ?
+    ORDER BY closed_at, table_id LIMIT ?)`
+
+/** The rounds are found by the table's own hours, which `rounds_by_ended_at` serves; `table_id` has no index. */
+const TABLE_DETAIL = `SELECT json_object(
+    'settings', json(settings),
+    'readyMadeSettings', json(ready_made_settings),
+    'pays', json((SELECT json_group_object(round_id, json(pay)) FROM rounds
+      WHERE ended_at BETWEEN tables.opened_at AND tables.closed_at + 60000
+        AND rounds.table_id = tables.table_id AND pay IS NOT NULL))) AS detail
+  FROM tables WHERE table_id = ?`
 
 const storedLiveRoomRowSchema = adminLiveRoomSchema
   .omit({ console: true })
@@ -220,6 +114,21 @@ const reportFilters = (
     where: clauses.length === 0 ? '' : `WHERE ${clauses.join(' AND ')}`
   }
 }
+
+const pageOf = async ({
+  database,
+  query: { afterAt, afterId, from, to },
+  sql
+}: {
+  database: D1Database
+  query: LedgerQuery
+  sql: string
+}): Promise<string> =>
+  (await database
+    .prepare(sql)
+    // No id sorts before the empty one, so the first page opens on `from`.
+    .bind(afterAt ?? from, afterId ?? '', to, LEDGER_PAGE_ROWS)
+    .first<string>('page')) ?? '[]'
 
 /** The Worker's store: the `OBSERVABILITY` database, one per environment. */
 export const d1ReportStore = (database: D1Database): ReportStore => ({
@@ -350,29 +259,6 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
         .run()
     )
   },
-  ledger: async ({ from, to }) => {
-    const [rounds, tables] = await database.batch<Record<string, unknown>>([
-      database
-        .prepare(
-          `SELECT ${ROUND_COLUMNS} FROM rounds WHERE ended_at BETWEEN ? AND ?`
-        )
-        .bind(from, to),
-      database
-        .prepare(
-          `SELECT ${TABLE_COLUMNS} FROM tables WHERE closed_at BETWEEN ? AND ?`
-        )
-        .bind(from, to)
-    ])
-
-    return {
-      rounds: (rounds?.results ?? []).map((row) =>
-        storedRoundRowSchema.parse(row)
-      ),
-      tables: (tables?.results ?? []).map((row) =>
-        storedTableRowSchema.parse(row)
-      )
-    }
-  },
   liveRooms: async ({ closedSince }) => {
     const { results } = await database
       .prepare(
@@ -492,5 +378,9 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
         rows.length > query.limit ? (reports.at(-1)?.id ?? null) : null,
       reports
     }
-  }
+  },
+  roundsPage: async (query) => pageOf({ database, query, sql: ROUNDS_PAGE }),
+  tableDetail: async (tableId) =>
+    database.prepare(TABLE_DETAIL).bind(tableId).first<string>('detail'),
+  tablesPage: async (query) => pageOf({ database, query, sql: TABLES_PAGE })
 })

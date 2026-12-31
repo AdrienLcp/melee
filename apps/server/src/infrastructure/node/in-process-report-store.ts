@@ -3,6 +3,7 @@ import type {
   AdminReportSummary,
   AdminReportsQuery
 } from '@melee/protocol/admin'
+import type { LedgerQuery } from '@melee/protocol/ledger'
 
 import {
   LEDGER_RETENTION_MS,
@@ -50,6 +51,10 @@ const matches =
     (query.build === undefined ||
       report.clientBuild === query.build ||
       report.serverBuild === query.build)
+
+/** One page holds any suite's rows, so a cursor is never followed here. */
+const isInWindow = ({ at, query }: { at: number; query: LedgerQuery }) =>
+  at >= query.from && at <= query.to
 
 /** The database's stand-in for the Node suites, held in one process's memory. */
 export const inProcessReportStore = (): InProcessReportStore => {
@@ -103,14 +108,6 @@ export const inProcessReportStore = (): InProcessReportStore => {
       tableRows.set(row.tableId, row)
     },
     kept,
-    ledger: async ({ from, to }) => ({
-      rounds: [...roundRows.values()].filter(
-        (row) => row.endedAt >= from && row.endedAt <= to
-      ),
-      tables: [...tableRows.values()].filter(
-        (row) => row.closedAt >= from && row.closedAt <= to
-      )
-    }),
     liveRoomRows,
     liveRooms: async ({ closedSince }) =>
       [...liveRoomRows.values()]
@@ -178,6 +175,72 @@ export const inProcessReportStore = (): InProcessReportStore => {
       }
     },
     roundRows,
-    tableRows
+    roundsPage: async (query) =>
+      JSON.stringify(
+        [...roundRows.values()]
+          .filter((row) => isInWindow({ at: row.endedAt, query }))
+          .map((row) => [
+            row.roundId,
+            row.tableId,
+            row.endedAt,
+            row.game,
+            row.rubric,
+            row.mode,
+            row.language,
+            row.contentId,
+            row.level,
+            row.tier,
+            row.players,
+            row.answers,
+            row.correct,
+            row.medianMs,
+            row.choiceCounts,
+            row.flags,
+            Number(row.isDropped),
+            Number(row.isOwn),
+            Number(row.isDriven),
+            row.label,
+            row.stakeCounts
+          ])
+      ),
+    tableDetail: async (tableId) => {
+      const table = tableRows.get(tableId)
+
+      return table === undefined
+        ? null
+        : JSON.stringify({
+            pays: Object.fromEntries(
+              [...roundRows.values()]
+                .filter((row) => row.tableId === tableId && row.pay !== null)
+                .map((row) => [row.roundId, row.pay])
+            ),
+            readyMadeSettings: table.readyMadeSettings,
+            settings: table.settings
+          })
+    },
+    tableRows,
+    tablesPage: async (query) =>
+      JSON.stringify(
+        [...tableRows.values()]
+          .filter((row) => isInWindow({ at: row.closedAt, query }))
+          .map((row) => [
+            row.tableId,
+            row.openedAt,
+            row.closedAt,
+            row.peakSeats,
+            Number(row.hadWall),
+            row.games,
+            row.rounds,
+            row.ending,
+            row.door,
+            Number(row.isOwn),
+            Number(row.isDriven),
+            row.console?.id ?? null,
+            row.console?.browser ?? null,
+            row.console?.system ?? null,
+            row.readyMade,
+            row.readyMade === null ? null : Number(row.isReadyMadeChanged)
+          ])
+      )
   }
 }

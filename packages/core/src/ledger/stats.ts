@@ -1,12 +1,11 @@
-import {
-  type AdminStatsResponse,
-  QUESTION_STATS_MIN_ROUNDS
-} from '@melee/protocol/admin'
+import type { LedgerRound, LedgerTable } from '@melee/protocol/ledger'
 
-import type { RoundRow, TableRow } from './ledger-rows'
-
-/** The window `/admin` opens on when the query names none. */
-export const STATS_DEFAULT_DAYS = 30
+/**
+ * How often a question must have been played before `/admin` shows it on its
+ * own: below that, one table's luck reads as the question's difficulty, and
+ * the page shows the rubric and level it belongs to instead.
+ */
+export const QUESTION_STATS_MIN_ROUNDS = 15
 
 const LENGTH_BUCKETS = [
   { label: '<5', under: 5 },
@@ -19,7 +18,7 @@ const LENGTH_BUCKETS = [
 
 type Tally = { answers: number; correct: number; flags: number; rounds: number }
 
-const tallyOf = (rows: readonly RoundRow[]): Tally => ({
+const tallyOf = (rows: readonly LedgerRound[]): Tally => ({
   answers: rows.reduce((sum, row) => sum + row.answers, 0),
   correct: rows.reduce((sum, row) => sum + row.correct, 0),
   flags: rows.reduce((sum, row) => sum + row.flags, 0),
@@ -58,13 +57,13 @@ const medianOf = (values: readonly number[]): number | null => {
     : ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2
 }
 
-const minutesOf = (row: TableRow): number =>
+const minutesOf = (row: LedgerTable): number =>
   (row.closedAt - row.openedAt) / 60_000
 
 /** Picks summed over a question's rounds, the right candidate apart from the decoys. */
 const picksOf = (
-  rows: readonly RoundRow[]
-): AdminStatsResponse['byQuestion'][number]['picks'] => {
+  rows: readonly LedgerRound[]
+): { decoys: number[]; right: number } | null => {
   const counted = rows.flatMap((row) =>
     row.choiceCounts === null ? [] : [row.choiceCounts]
   )
@@ -90,36 +89,38 @@ const picksOf = (
   return { decoys, right }
 }
 
-/** What the server knows of its own banks: how a question reads, and how many each rubric holds. */
-export type BankFacts = {
-  labelOf: (question: {
-    contentId: string
-    game: string
-  }) => AdminStatsResponse['byQuestion'][number]['label']
-  sizes: readonly { game: string; rubric: string; size: number }[]
-}
-
-const NO_BANK_FACTS: BankFacts = { labelOf: () => null, sizes: [] }
+type BankSize = { game: string; rubric: string; size: number }
 
 const isMarked = (row: { isDriven: boolean; isOwn: boolean }): boolean =>
   row.isOwn || row.isDriven
 
-/** Everything `/admin` and `pnpm stats` read, from the rows of one window. */
+/**
+ * Everything `/admin` and `pnpm stats` draw, from the rows closed in the
+ * window. Computed where it is read: a month of rows takes the Worker a
+ * hundred times the processor the Free plan gives a request.
+ */
 export const statsOf = ({
-  bank = NO_BANK_FACTS,
+  banks,
   from,
-  rounds: allRounds,
-  tables: allTables,
+  rounds: everyRound,
+  tables: everyTable,
   to,
   withOwn
 }: {
-  bank?: BankFacts
+  /** Each bank's own size, by game and rubric: `QUIZ_BANK_SIZES`. */
+  banks: readonly BankSize[]
   from: number
-  rounds: readonly RoundRow[]
-  tables: readonly TableRow[]
+  rounds: readonly LedgerRound[]
+  tables: readonly LedgerTable[]
   to: number
   withOwn: boolean
-}): AdminStatsResponse => {
+}) => {
+  const allRounds = everyRound.filter(
+    ({ endedAt }) => endedAt >= from && endedAt <= to
+  )
+  const allTables = everyTable.filter(
+    ({ closedAt }) => closedAt >= from && closedAt <= to
+  )
   const rounds = withOwn ? allRounds : allRounds.filter((row) => !isMarked(row))
   const tables = withOwn ? allTables : allTables.filter((row) => !isMarked(row))
   const played = rounds.filter((row) => !row.isDropped)
@@ -140,7 +141,7 @@ export const statsOf = ({
   const medianSeats = medianOf(seats)
 
   return {
-    banks: bank.sizes.map(({ game, rubric, size }) => ({
+    banks: banks.map(({ game, rubric, size }) => ({
       game,
       rubric,
       served: new Set(
@@ -182,13 +183,10 @@ export const statsOf = ({
     )
       .map((group) => ({
         ...tallyOf(group),
+        /** What the round dealt in French, as the ledger kept it. */
         caption: group.findLast((row) => row.label !== null)?.label ?? null,
         contentId: group[0]?.contentId ?? '',
         game: group[0]?.game ?? '',
-        label: bank.labelOf({
-          contentId: group[0]?.contentId ?? '',
-          game: group[0]?.game ?? ''
-        }),
         picks: picksOf(group),
         rubric: group[0]?.rubric ?? null,
         tier: group[0]?.tier ?? null
@@ -253,7 +251,7 @@ export const statsOf = ({
               median: Math.round(medianSeats),
               min: Math.min(...seats)
             },
-      rounds: tables.reduce((sum, row) => sum + row.rounds, 0),
+      rounds: tables.reduce((sum, row) => sum + row.roundCount, 0),
       withWall: tables.filter((row) => row.hadWall).length
     },
     to,
@@ -265,3 +263,5 @@ export const statsOf = ({
     withOwn
   }
 }
+
+export type LedgerStats = ReturnType<typeof statsOf>

@@ -1,5 +1,5 @@
 import { zValidator } from '@hono/zod-validator'
-import type { Hono, MiddlewareHandler } from 'hono'
+import type { Context, Hono, MiddlewareHandler } from 'hono'
 import { createMiddleware } from 'hono/factory'
 import { z } from 'zod'
 
@@ -7,30 +7,20 @@ import {
   type AdminLiveRoomsResponse,
   adminFlagsClearSchema,
   adminReportsEraseSchema,
-  adminReportsQuerySchema,
-  adminStatsQuerySchema,
-  adminTablesQuerySchema
+  adminReportsQuerySchema
 } from '@melee/protocol/admin'
 import type { ApiErrorResponse } from '@melee/protocol/http'
+import { ledgerQuerySchema } from '@melee/protocol/ledger'
 import { API_PREFIX, API_ROUTES } from '@melee/protocol/routes'
 
 import { nowMs } from '@/infrastructure/clock'
 import { requireAdminToken } from '@/infrastructure/http/admin-access'
 import { invalidInput } from '@/infrastructure/http/error-responses'
 import { logger } from '@/infrastructure/logging/logger'
-import { quizBankFacts } from '@/infrastructure/reports/bank-facts'
-import {
-  STATS_DEFAULT_DAYS,
-  statsOf
-} from '@/infrastructure/reports/ledger-stats'
-import { tablesOf } from '@/infrastructure/reports/ledger-tables'
 import {
   CLOSED_ROOM_SHOWN_MS,
   type ReportStore
 } from '@/infrastructure/reports/report-store'
-
-/** A table lasts a day and an hour at most: its first round ended no further back than this before it closed. */
-const TABLE_SPAN_MAX_MS = 26 * 3_600_000
 
 const reportIdSchema = z.coerce.number().int().positive()
 
@@ -50,6 +40,11 @@ const logAdminRead = createMiddleware(async (context, next) => {
 const reportGone: ApiErrorResponse = {
   code: 'not_found',
   message: 'No report is kept under this id'
+}
+
+const tableGone: ApiErrorResponse = {
+  code: 'not_found',
+  message: 'No table is kept under this id'
 }
 
 /**
@@ -118,46 +113,32 @@ export const registerAdminRoutes = ({
     }
   )
 
-  app.get(
-    API_ROUTES.adminStats,
-    zValidator('query', adminStatsQuerySchema, invalidInput),
-    async (context) => {
-      const query = context.req.valid('query')
-      const to = query.to ?? nowMs()
-      const from =
-        query.from ?? to - (query.days ?? STATS_DEFAULT_DAYS) * 86_400_000
+  // The database wrote these as JSON already, and parsing them here to write
+  // them again is what the Free plan's 10 ms a request does not allow.
+  const jsonText = (context: Context, text: string) =>
+    context.body(text, 200, { 'Content-Type': 'application/json' })
 
-      return context.json(
-        statsOf({
-          ...(await reports.ledger({ from, to })),
-          bank: quizBankFacts(),
-          from,
-          to,
-          withOwn: query.withOwn
-        })
-      )
-    }
+  app.get(
+    API_ROUTES.adminRounds,
+    zValidator('query', ledgerQuerySchema, invalidInput),
+    async (context) =>
+      jsonText(context, await reports.roundsPage(context.req.valid('query')))
   )
 
   app.get(
     API_ROUTES.adminTables,
-    zValidator('query', adminTablesQuerySchema, invalidInput),
-    async (context) => {
-      const query = context.req.valid('query')
-      const to = query.to ?? nowMs()
-      const from =
-        query.from ?? to - (query.days ?? STATS_DEFAULT_DAYS) * 86_400_000
-
-      return context.json(
-        tablesOf({
-          ...(await reports.ledger({ from: from - TABLE_SPAN_MAX_MS, to })),
-          from,
-          to,
-          withOwn: query.withOwn
-        })
-      )
-    }
+    zValidator('query', ledgerQuerySchema, invalidInput),
+    async (context) =>
+      jsonText(context, await reports.tablesPage(context.req.valid('query')))
   )
+
+  app.get(API_ROUTES.adminTable, async (context) => {
+    const detail = await reports.tableDetail(context.req.param('id'))
+
+    return detail === null
+      ? context.json(tableGone, 404)
+      : jsonText(context, detail)
+  })
 
   app.get(API_ROUTES.adminReport, async (context) => {
     const id = reportIdSchema.safeParse(context.req.param('id'))

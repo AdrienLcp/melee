@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
 
-import type { AdminTable } from '@melee/protocol/admin'
+import type { PlayedTable } from '@melee/core/ledger/tables'
 
 import {
   consoleNumbersOf,
@@ -8,7 +8,7 @@ import {
   sessionsOf
 } from './admin-sessions'
 
-const round = (endedAt: number): AdminTable['rounds'][number] => ({
+const round = (endedAt: number): PlayedTable['rounds'][number] => ({
   answers: 3,
   choiceCounts: null,
   contentId: null,
@@ -16,17 +16,19 @@ const round = (endedAt: number): AdminTable['rounds'][number] => ({
   endedAt,
   flags: 0,
   game: 'quiz',
+  isDriven: false,
   isDropped: false,
+  isOwn: false,
   label: null,
   language: null,
   level: null,
   medianMs: null,
   mode: 'choice',
-  pay: null,
   players: 3,
   roundId: `round-${endedAt}`,
   rubric: null,
   stakeCounts: null,
+  tableId: 'table',
   tier: null
 })
 
@@ -41,7 +43,7 @@ const table = ({
   /** When its one round's results went up; no round when left out. */
   lastResultsAt?: number
   openedAt: number
-}): AdminTable => ({
+}): PlayedTable => ({
   closedAt,
   console:
     consoleId === null
@@ -51,14 +53,14 @@ const table = ({
   ending: 'closed',
   games: [],
   hadWall: false,
+  isDriven: false,
   isOwn: false,
   isReadyMadeChanged: false,
   openedAt,
   peakSeats: 3,
   readyMade: null,
-  readyMadeSettings: null,
+  roundCount: lastResultsAt === undefined ? 0 : 1,
   rounds: lastResultsAt === undefined ? [] : [round(lastResultsAt)],
-  settings: null,
   tableId: `${consoleId}-${openedAt}`
 })
 

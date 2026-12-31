@@ -8,7 +8,7 @@ import {
 import { fetchAdminReports } from '@/infrastructure/api/melee-api'
 import { nowMs } from '@/infrastructure/clock'
 
-import { DAY_MS } from './use-admin-stats'
+import { DAY_MS } from './use-admin-ledger'
 
 /**
  * The reports of the last day, which the rail counts and the search reads;

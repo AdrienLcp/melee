@@ -1,13 +1,11 @@
 import { describe, expect, it } from 'vite-plus/test'
 
-import { QUESTION_STATS_MIN_ROUNDS } from '@melee/protocol/admin'
+import type { LedgerRound } from '@melee/protocol/ledger'
 
-import type { RoundRow } from './ledger-rows'
-import { statsOf } from './ledger-stats'
+import { QUESTION_STATS_MIN_ROUNDS, statsOf } from './stats'
 
-const round = (overrides: Partial<RoundRow>): RoundRow => ({
+const round = (overrides: Partial<LedgerRound>): LedgerRound => ({
   answers: 4,
-  build: 'b',
   choiceCounts: null,
   contentId: 'q1',
   correct: 2,
@@ -22,7 +20,6 @@ const round = (overrides: Partial<RoundRow>): RoundRow => ({
   level: 'mixed',
   medianMs: 4000,
   mode: 'choice',
-  pay: null,
   players: 4,
   roundId: crypto.randomUUID(),
   rubric: 'history',
@@ -32,7 +29,7 @@ const round = (overrides: Partial<RoundRow>): RoundRow => ({
   ...overrides
 })
 
-const window = { from: 0, tables: [], to: 2000 }
+const window = { banks: [], from: 0, tables: [], to: 60 * 60_000 }
 
 describe('the statistics', () => {
   it('[stats] leave the owner’s and the driven tables out unless asked', () => {
@@ -74,10 +71,7 @@ describe('the statistics', () => {
     ]
     const stats = statsOf({
       ...window,
-      bank: {
-        labelOf: () => null,
-        sizes: [{ game: 'quiz', rubric: 'history', size: 10 }]
-      },
+      banks: [{ game: 'quiz', rubric: 'history', size: 10 }],
       rounds,
       withOwn: false
     })
@@ -90,11 +84,10 @@ describe('the statistics', () => {
 
   it('[stats] read the median table’s length and seats', () => {
     const table = (minutes: number, peakSeats: number) => ({
-      build: 'b',
       closedAt: minutes * 60_000,
       console: null,
       door: null,
-      ending: 'closed' as const,
+      ending: 'closed',
       games: ['quiz'],
       hadWall: false,
       isDriven: false,
@@ -103,9 +96,7 @@ describe('the statistics', () => {
       openedAt: 0,
       peakSeats,
       readyMade: null,
-      readyMadeSettings: null,
-      rounds: 3,
-      settings: null,
+      roundCount: 3,
       tableId: crypto.randomUUID()
     })
     const stats = statsOf({

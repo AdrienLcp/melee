@@ -39,7 +39,7 @@ export const dealtLabelOf = (content: Round['content']): string | null => {
     case 'blindtest':
       return `${whatTheRoomNames(content.track)} — ${content.track.artist}`
     case 'quiz':
-      return content.question.prompt.fr
+      return `${content.question.prompt.fr} — ${content.question.answer.fr}`
     case 'challenge':
       return content.labels?.fr ?? null
     case 'blacksquare':
