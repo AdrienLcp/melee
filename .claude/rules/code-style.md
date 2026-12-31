@@ -146,6 +146,7 @@ from npm and lives in `github.com/AdrienLcp/packages`; change its shape there.
 `pnpm lint` sorts every object literal's keys, a JSX element's attributes and
 `package.json`'s scripts, and moves nothing across a spread. So the order of an
 object's keys never carries a meaning: a display order, a sequence is an array.
-A JSON file other than `package.json` is sorted by hand, no tool here doing it.
+Every other `.json` file is sorted too, by `scripts/lint/sorted-json.ts`, save
+the two question tables it names; `package.json` itself keeps npm's order.
 The rules are in `vite.config.ts`; the attributes' is ours
 (`scripts/lint/sorted-attributes.ts`), Oxlint having none.

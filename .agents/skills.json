@@ -1,8 +1,8 @@
 {
   "entries": [
     {
-      "path": ".claude/skills",
-      "exclude": ["accessibility-a11y", "biome"]
+      "exclude": ["accessibility-a11y", "biome"],
+      "path": ".claude/skills"
     }
   ]
 }
