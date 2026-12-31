@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
 
-import { hasHomeDoor, isAdminPage } from './navigation'
+import { hasHomeDoor, isAdminPage, pagePathOf } from './navigation'
 
 describe('pages with a house icon beside the menu', () => {
   it('[menu] matches admin, assistant, compose, credits, legal and their children', () => {
@@ -28,6 +28,13 @@ describe('pages with a house icon beside the menu', () => {
 })
 
 describe('admin back-office pages', () => {
+  it('[menu] are one page whatever the address has open, the scenes apart', () => {
+    expect(pagePathOf('/admin')).toBe('/admin')
+    expect(pagePathOf('/admin/sessions/t1/r1')).toBe('/admin')
+    expect(pagePathOf('/admin/scenes')).toBe('/admin/scenes')
+    expect(pagePathOf('/host/ABCD')).toBe('/host/ABCD')
+  })
+
   it('[menu] matches /admin and its sub-pages only', () => {
     expect(isAdminPage('/admin')).toBe(true)
     expect(isAdminPage('/admin/')).toBe(true)

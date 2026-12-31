@@ -1,13 +1,11 @@
 import type React from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'react-aria-components'
-import { flushSync } from 'react-dom'
 
-import type { AdminTableDetail } from '@melee/protocol/admin'
-
-import { fetchAdminTable } from '@/infrastructure/api/melee-api'
-import { replaceScreen } from '@/infrastructure/browser'
-import { useLinkedReportId } from '@/infrastructure/router/navigation'
+import {
+  useAddressParams,
+  useParamsInAddress
+} from '@/infrastructure/router/navigation'
 import {
   FaultIcon,
   ReviewIcon,
@@ -22,18 +20,16 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { ActivityView } from './activity-view'
 import { useAdminFormat } from './admin-format'
+import { reportIdOf } from './admin-place'
 import { consoleNumbersOf } from './admin-sessions'
 import { AdminSheetSkeleton } from './admin-skeleton'
 import { type AdminView, isAdminView } from './admin-views'
 import { ContentsView } from './contents-view'
-import { LiveRoomsView } from './live-rooms-view'
 import { OwnDeviceSwitch } from './own-device-switch'
 import { ReportsView } from './reports-view'
-import { RoundSheet } from './round-sheet'
-import { SessionsView } from './sessions-view'
+import { SessionsPanel } from './sessions-panel'
 import { StatTip } from './stat-tip'
 import { type SearchEntry, StatsSearch } from './stats-search'
-import { TableSheet } from './table-sheet'
 import { Unreachable } from './unreachable'
 import {
   DAY_MS,
@@ -41,17 +37,12 @@ import {
   type StatsPeriod,
   useAdminLedger
 } from './use-admin-ledger'
+import { useAdminPlace } from './use-admin-place'
 import { useRecentReports } from './use-recent-reports'
 
 import './admin-console.sass'
 
-/** The table the sessions opened, what was read of it then, and the round that table opened, if any. */
-type Opened = {
-  /** `null` when the server was out of reach. */
-  detail: AdminTableDetail | null
-  roundId: string | null
-  tableId: string
-}
+const DEFAULT_PERIOD: StatsPeriod = 'week'
 
 const VIEW_ICONS = {
   activity: StatsIcon,
@@ -64,7 +55,9 @@ const VIEW_ICONS = {
  * The back office once its key is accepted: a band down the side naming the
  * four views, the search and the period over them, and every figure set
  * against the period before it. The sessions open on a table, and a table on
- * one of its rounds, inside their own view.
+ * one of its rounds, inside their own view. Each of those places has its own
+ * address (`admin-place.ts`); the period and the filters stay as they are set
+ * from one to the next, and the address follows them.
  */
 export const AdminConsole: React.FC<{
   /** The key the server accepted. */
@@ -74,14 +67,19 @@ export const AdminConsole: React.FC<{
 }> = ({ adminKey, onRefused }) => {
   const translate = useTranslate()
   const format = useAdminFormat()
-  const linkedInAddress = useLinkedReportId()
-  const [linkedReportId, setLinkedReportId] = useState(linkedInAddress)
-  const [view, setView] = useState<AdminView>(
-    linkedInAddress === null ? 'sessions' : 'reports'
-  )
-  const [opened, setOpened] = useState<Opened | null>(null)
-  const [period, setPeriod] = useState<StatsPeriod>('week')
-  const [withOwn, setWithOwn] = useState(false)
+  const { go, place } = useAdminPlace()
+  const { view } = place
+  const params = useAddressParams()
+  const [period, setPeriod] = useState<StatsPeriod>(() => {
+    const asked = params.get('period')
+
+    return asked !== null && isStatsPeriod(asked) ? asked : DEFAULT_PERIOD
+  })
+  const [withOwn, setWithOwn] = useState(() => params.has('own'))
+  useParamsInAddress({
+    own: withOwn ? '1' : undefined,
+    period: period === DEFAULT_PERIOD ? undefined : period
+  })
   const { reading, retry, status, unflag } = useAdminLedger({
     adminKey,
     onRefused,
@@ -97,46 +95,6 @@ export const AdminConsole: React.FC<{
     recent,
     refresh: refreshRecent
   } = useRecentReports({ adminKey })
-  const detailRequest = useRef<AbortController | null>(null)
-  const open = (next: Opened | null) => {
-    detailRequest.current?.abort()
-    replaceScreen(() => {
-      flushSync(() => {
-        setOpened(next)
-      })
-    })
-  }
-  // The sheet waits for its detail rather than opening without it: the
-  // settings stand above the rounds, and would push them down as they land.
-  const openTable = async (next: Omit<Opened, 'detail'>) => {
-    detailRequest.current?.abort()
-    const controller = new AbortController()
-    detailRequest.current = controller
-
-    const detail = await fetchAdminTable({
-      adminKey,
-      id: next.tableId,
-      signal: controller.signal
-    })
-
-    if (!controller.signal.aborted) {
-      open({
-        ...next,
-        detail: detail.status === 'success' ? detail.data : null
-      })
-    }
-  }
-
-  useEffect(
-    () => () => {
-      detailRequest.current?.abort()
-    },
-    []
-  )
-  const openedTable =
-    opened === null
-      ? undefined
-      : tables?.find(({ tableId }) => tableId === opened.tableId)
   const current = reading?.stats.current ?? null
   const hidden =
     current !== null &&
@@ -171,6 +129,16 @@ export const AdminConsole: React.FC<{
     }))
   ]
 
+  const openSession = ({
+    roundId,
+    tableId
+  }: {
+    roundId: string | null
+    tableId: string | null
+  }) => {
+    go({ itemId: tableId, roundId, view: 'sessions' })
+  }
+
   /** What stands in for a view before its first reading. */
   const waiting = (label: string) =>
     status === 'unreachable' ? (
@@ -184,8 +152,7 @@ export const AdminConsole: React.FC<{
       className='admin-console'
       onSelectionChange={(key) => {
         if (isAdminView(key)) {
-          setView(key)
-          setLinkedReportId(null)
+          go({ view: key })
         }
       }}
       orientation='vertical'
@@ -230,7 +197,12 @@ export const AdminConsole: React.FC<{
       </aside>
       <div className='admin-body'>
         <div className='admin-bar'>
-          <StatsSearch entries={entries} onOpen={setView} />
+          <StatsSearch
+            entries={entries}
+            onOpen={(next) => {
+              go({ view: next })
+            }}
+          />
           {view !== 'reports' && (
             <>
               <SegmentedControl
@@ -287,68 +259,16 @@ export const AdminConsole: React.FC<{
         </div>
         <TabPanels className='admin-panels'>
           <TabPanel className='admin-panel' id='sessions'>
-            {opened === null || openedTable === undefined ? (
-              <>
-                <section className='admin-sheet'>
-                  <header className='sheet-head'>
-                    <h2>{translate('admin.live.title')}</h2>
-                  </header>
-                  <LiveRoomsView
-                    adminKey={adminKey}
-                    consoleNumbers={consoleNumbers}
-                    onRefused={onRefused}
-                  />
-                </section>
-                {tables === null ? (
-                  waiting(translate('admin.nav.sessions'))
-                ) : (
-                  <SessionsView
-                    onOpenTable={(tableId) => {
-                      void openTable({ roundId: null, tableId })
-                    }}
-                    tables={tables}
-                  />
-                )}
-              </>
-            ) : opened.roundId === null ? (
-              <TableSheet
-                consoleNumber={
-                  openedTable.console === null
-                    ? undefined
-                    : consoleNumbers.get(openedTable.console.id)
-                }
-                detail={opened.detail}
-                onBack={() => {
-                  open(null)
-                }}
-                onOpenRound={(roundId) => {
-                  open({ ...opened, roundId })
-                }}
-                onRetry={() => {
-                  void openTable(opened)
-                }}
-                table={openedTable}
-              />
-            ) : (
-              <RoundSheet
-                detail={opened.detail}
-                onBack={() => {
-                  open({ ...opened, roundId: null })
-                }}
-                onBackToSessions={() => {
-                  open(null)
-                }}
-                onOpenRound={(roundId) => {
-                  open({ ...opened, roundId })
-                }}
-                onRetry={() => {
-                  void openTable(opened)
-                }}
-                roundId={opened.roundId}
-                table={openedTable}
-                tables={tables ?? []}
-              />
-            )}
+            <SessionsPanel
+              adminKey={adminKey}
+              consoleNumbers={consoleNumbers}
+              onOpen={openSession}
+              onRefused={onRefused}
+              roundId={place.roundId}
+              tableId={place.itemId}
+              tables={tables}
+              waiting={waiting(translate('admin.nav.sessions'))}
+            />
           </TabPanel>
           <TabPanel className='admin-panel' id='activity'>
             {reading === null ? (
@@ -363,10 +283,7 @@ export const AdminConsole: React.FC<{
             ) : (
               <ContentsView
                 adminKey={adminKey}
-                onOpenRound={(next) => {
-                  setView('sessions')
-                  void openTable(next)
-                }}
+                onOpenRound={openSession}
                 onUnflagged={unflag}
                 stats={current}
                 tables={tables ?? []}
@@ -376,10 +293,13 @@ export const AdminConsole: React.FC<{
           <TabPanel className='admin-panel' id='reports'>
             <ReportsView
               adminKey={adminKey}
-              linkedReportId={linkedReportId}
               onDeleted={forgetReport}
               onListed={refreshRecent}
+              onOpen={(id, options) => {
+                go({ itemId: id === null ? null : String(id) }, options)
+              }}
               onRefused={onRefused}
+              openedId={reportIdOf(place)}
             />
           </TabPanel>
         </TabPanels>

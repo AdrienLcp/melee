@@ -240,8 +240,8 @@ admin key: `GET /api/admin/reports?kind=bug-report` lists them and
 ## The back office: `/admin`
 
 `/admin` on any environment (`https://staging.melee.adrienlcp.com/admin`,
-the production host likewise) asks for the admin key and keeps it in memory
-alone: a reload asks again. The key is the Worker secret `ADMIN_TOKEN`, one
+the production host likewise) asks for the admin key and keeps it on the
+device (`melee:admin-key`) until the server refuses it. The key is the Worker secret `ADMIN_TOKEN`, one
 value per environment, each an item of the owner's personal Bitwarden: which
 item, and how it reaches each Worker and `pnpm dev`, is
 [`operations/secrets.md`](operations/secrets.md).
@@ -252,6 +252,12 @@ The page calls
 Worker with no secret — answers 404, so the routes cannot be told from absent
 ones. Cloudflare Access would have put an email login in front instead, but it
 is not enabled on the account, so the bearer key stands in.
+
+Every place in it has its address, which a reload keeps and the browser's back
+returns to: `/admin/sessions/<table>/<round>`, `/admin/activity`,
+`/admin/contents` and `/admin/reports/<id>`. The period and the filters ride
+after the `?` and replace the entry they are set on, so back never undoes them
+one by one.
 
 - **Live tables** lists each `rooms_live` row that still holds a seat,
   refreshed every ten seconds — a room nobody ever sat in writes none, and one

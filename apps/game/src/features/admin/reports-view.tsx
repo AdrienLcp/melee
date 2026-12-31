@@ -14,6 +14,10 @@ import {
 
 import { fetchAdminReports } from '@/infrastructure/api/melee-api'
 import { nowMs } from '@/infrastructure/clock'
+import {
+  useAddressParams,
+  useParamsInAddress
+} from '@/infrastructure/router/navigation'
 import { Button } from '@/presentation/components/button'
 import { NoticeCard } from '@/presentation/components/notice-card'
 import { SegmentedControl } from '@/presentation/components/segmented-control'
@@ -60,7 +64,8 @@ type Filters = Pick<
 
 type Listed = { nextBefore: number | null; reports: AdminReportSummary[] }
 
-const isWindow = (value: string): value is ReportWindow => value in WINDOW_MS
+const isWindow = (value: string): value is ReportWindow =>
+  Object.hasOwn(WINDOW_MS, value)
 
 const asKind = (value: string | undefined) =>
   KINDS.find((kind) => kind === value)
@@ -73,6 +78,22 @@ const isTyping = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement &&
   (target.isContentEditable ||
     ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName))
+
+const DEFAULT_WINDOW: ReportWindow = 'week'
+
+/** The filters an address carries, what it misspells left out. */
+const filtersIn = (params: URLSearchParams): Filters => {
+  const since = params.get('since')
+
+  return {
+    browser: asBrowser(params.get('browser') ?? undefined),
+    build: params.get('build') ?? undefined,
+    game: params.get('game') ?? undefined,
+    kind: asKind(params.get('kind') ?? undefined),
+    room: params.get('room') ?? undefined,
+    since: since !== null && isWindow(since) ? since : DEFAULT_WINDOW
+  }
+}
 
 const queryOf = ({ since, ...filters }: Filters, now: number) => ({
   ...filters,
@@ -88,20 +109,22 @@ const queryOf = ({ since, ...filters }: Filters, now: number) => ({
 export const ReportsView: React.FC<{
   /** The key the server accepted. */
   adminKey: string
-  /** The report a mail's link opened the console on, opened at once. */
-  linkedReportId: number | null
   /** Reports erased on the server, for the rail's count. */
   onDeleted: (ids: ReadonlySet<number>) => void
   /** The list was read again, so the rail's count is too. */
   onListed: () => void
+  /** Opens a report by its address, or closes it; `replace` leaves no step behind to go back to. */
+  onOpen: (id: number | null, options?: { replace?: boolean }) => void
   /** Called once the server stops accepting it. */
   onRefused: () => void
-}> = ({ adminKey, linkedReportId, onDeleted, onListed, onRefused }) => {
+  /** The report the address names. */
+  openedId: number | null
+}> = ({ adminKey, onDeleted, onListed, onOpen, onRefused, openedId }) => {
   const translate = useTranslate()
-  const [filters, setFilters] = useState<Filters>({ since: 'week' })
+  const params = useAddressParams()
+  const [filters, setFilters] = useState(() => filtersIn(params))
   const [listed, setListed] = useState<Listed | null>(null)
   const [isUnreachable, setIsUnreachable] = useState(false)
-  const [openedId, setOpenedId] = useState(linkedReportId)
   const [listedAt, setListedAt] = useState(0)
   /** The faults somebody unfolded or folded back, by id; one never touched is absent. */
   const [unfolded, setUnfolded] = useState<ReadonlyMap<string, boolean>>(
@@ -110,6 +133,25 @@ export const ReportsView: React.FC<{
   const olderRequest = useRef<AbortController | null>(null)
   const rowList = useRef<HTMLUListElement>(null)
   const opened = useLeavingValue(openedId)
+  /** Read once an erasure answers, by when another report may be open, or another view. */
+  const openedNow = useRef<number | null>(null)
+
+  useParamsInAddress({
+    browser: filters.browser,
+    build: filters.build,
+    game: filters.game,
+    kind: filters.kind,
+    room: filters.room,
+    since: filters.since === DEFAULT_WINDOW ? undefined : filters.since
+  })
+
+  useEffect(() => {
+    openedNow.current = openedId
+
+    return () => {
+      openedNow.current = null
+    }
+  }, [openedId])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -191,11 +233,11 @@ export const ReportsView: React.FC<{
     setUnfolded((current) => new Map(current).set(fault.id, isExpanded))
 
     if (!isExpanded && fault.reports.some((report) => report.id === openedId)) {
-      setOpenedId(null)
+      onOpen(null)
     }
   }
 
-  const open = (id: number | null) => {
+  const open = (id: number | null, options?: { replace?: boolean }) => {
     const fault = faults.find(({ reports }) =>
       reports.some((report) => report.id === id)
     )
@@ -204,25 +246,28 @@ export const ReportsView: React.FC<{
       fold(fault, true)
     }
 
-    setOpenedId(id)
+    onOpen(id, options)
   }
 
   const step = (by: 1 | -1) => {
     const at = openedId === null ? -1 : listedIds.indexOf(openedId)
     const next = listedIds[openedId === null ? 0 : at + by]
 
-    if (next !== undefined) open(next)
+    if (next !== undefined) open(next, { replace: openedId !== null })
   }
 
   const letGo = (deletedIds: ReadonlySet<number>) => {
-    if (openedId !== null && deletedIds.has(openedId)) {
-      const at = listedIds.indexOf(openedId)
+    const erasedId = openedNow.current
+
+    if (erasedId !== null && deletedIds.has(erasedId)) {
+      const at = listedIds.indexOf(erasedId)
       const isKept = (id: number) => !deletedIds.has(id)
 
       open(
         listedIds.slice(at).find(isKept) ??
           listedIds.slice(0, at).findLast(isKept) ??
-          null
+          null,
+        { replace: true }
       )
     }
 
@@ -249,7 +294,7 @@ export const ReportsView: React.FC<{
 
     if (event.key === 'j') step(1)
     else if (event.key === 'k') step(-1)
-    else if (event.key === 'Escape' && openedId !== null) setOpenedId(null)
+    else if (event.key === 'Escape' && openedId !== null) onOpen(null)
   })
 
   useEffect(() => {
@@ -273,7 +318,7 @@ export const ReportsView: React.FC<{
   const isEmpty = listed !== null && listed.reports.length === 0
 
   const narrow = (change: Partial<Filters>) => {
-    setOpenedId(null)
+    onOpen(null, { replace: true })
     setUnfolded(new Map())
     setFilters({ ...filters, ...change })
   }
@@ -406,7 +451,7 @@ export const ReportsView: React.FC<{
           isLeaving={opened.isLeaving}
           onAnimationEnd={opened.onAnimationEnd}
           onClose={() => {
-            setOpenedId(null)
+            onOpen(null)
           }}
           onDeleted={(id) => {
             letGo(new Set([id]))

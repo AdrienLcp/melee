@@ -127,7 +127,7 @@ export const pairingPaths = {
 
 /** The back office, read by its owner alone, never indexed and never translated into a path. */
 export const adminPaths = {
-  admin: ADMIN_PAGE_ROUTE,
+  admin: `${ADMIN_PAGE_ROUTE}/:view?/:itemId?/:roundId?`,
   timerScenes: '/admin/scenes'
 } as const
 
@@ -371,7 +371,7 @@ export const usePageNavigation = (): ((
  * corrects in the address.
  */
 export const usePageKey = (): string => {
-  const { pathname } = useLocation()
+  const pathname = usePathname()
   const [, first, ...rest] = pathname.split('/')
 
   if (asLocale(first) === null) {
@@ -409,11 +409,73 @@ export const useNewPageOpensAtTop = (): void => {
   }, [navigationType, pageKey])
 }
 
-/** The report the back office was opened on, by a sent report's mail, or `null`. */
-export const useLinkedReportId = (): number | null => {
-  const id = Number(useSearchParams()[0].get(ADMIN_REPORT_PARAM))
+/**
+ * What follows `/admin` in the address: a view, what it has open, and a round
+ * of it. A sent report's mail names its report by a parameter instead.
+ */
+export const useAdminSegments = (): readonly (string | undefined)[] => {
+  const { itemId, roundId, view } =
+    useParams<RouteParamOf<typeof paths.admin>>()
+  const reportId = useAddressParams().get(ADMIN_REPORT_PARAM)
 
-  return Number.isSafeInteger(id) && id > 0 ? id : null
+  return reportId === null ? [view, itemId, roundId] : ['reports', reportId]
+}
+
+/** Moves within the back office, the period and the filters carried along. */
+export const useAdminNavigation = () => {
+  const navigate = usePageNavigation()
+  const { search } = useLocation()
+
+  return (
+    segments: readonly (string | null)[],
+    options?: Pick<NavigateOptions, 'replace'>
+  ): void => {
+    const params = new URLSearchParams(search)
+    params.delete(ADMIN_REPORT_PARAM)
+
+    void navigate(
+      {
+        pathname: [
+          ADMIN_PAGE_ROUTE,
+          ...segments
+            .filter((segment) => segment !== null)
+            .map((segment) => encodeURIComponent(segment))
+        ].join('/'),
+        search: params.toString()
+      },
+      options
+    )
+  }
+}
+
+/** What the address carries after its `?`. */
+export const useAddressParams = (): URLSearchParams => useSearchParams()[0]
+
+/**
+ * Writes settings into the address as they change, `undefined` leaving one
+ * out, so a reload finds them again. They replace the entry they are set on:
+ * the browser's back leaves the page rather than undoing them one by one.
+ */
+export const useParamsInAddress = (
+  settings: Readonly<Record<string, string | undefined>>
+): void => {
+  const navigate = usePageNavigation()
+  const { pathname, search } = useLocation()
+  const params = new URLSearchParams(search)
+  const carried = params.toString()
+
+  for (const [name, value] of Object.entries(settings)) {
+    if (value === undefined) params.delete(name)
+    else params.set(name, value)
+  }
+
+  const wanted = params.toString()
+
+  useEffect(() => {
+    if (wanted !== carried) {
+      void navigate({ pathname, search: wanted }, { replace: true })
+    }
+  }, [carried, navigate, pathname, wanted])
 }
 
 export const useCameFromWall = (): boolean => {
@@ -606,7 +668,7 @@ export const useIsCurrentPath = (path: string): boolean => {
  * corner, beside the menu; a room's screens keep the corner to the menu alone.
  */
 const PAGES_WITH_A_HOME_DOOR = [
-  paths.admin,
+  ADMIN_PAGE_ROUTE,
   paths.assistant,
   paths.compose,
   paths.credits,
@@ -631,7 +693,7 @@ export const hasHomeDoor = (pageKey: string): boolean =>
 
 /** Whether `pageKey` belongs to the owner's back office. */
 export const isAdminPage = (pageKey: string): boolean =>
-  Object.values(adminPaths).some((path) => isOnPathOrChild({ pageKey, path }))
+  isOnPathOrChild({ pageKey, path: ADMIN_PAGE_ROUTE })
 
 /** The room's own screen, which already is what pairing would make it. */
 export const useIsOnWall = (): boolean =>
@@ -644,8 +706,17 @@ export const useIsOnPairWall = (): boolean =>
 /** The transient route that opens a table and replaces itself with its room. */
 export const useIsOnNewTable = (): boolean => useIsCurrentPath(paths.newTable)
 
-/** The path of the page being drawn, which changes on every navigation. */
-export const usePathname = (): string => useLocation().pathname
+/**
+ * The path of the page being drawn, which changes with the page. The back
+ * office is one page whatever its address has open: taken for another, each of
+ * its tabs would replay the page's arrival and lose the focus.
+ */
+export const usePathname = (): string => pagePathOf(useLocation().pathname)
+
+export const pagePathOf = (pathname: string): string =>
+  isAdminPage(pathname) && matchPath(adminPaths.timerScenes, pathname) === null
+    ? ADMIN_PAGE_ROUTE
+    : pathname
 
 const withoutTrailingSlash = (path: string): string =>
   path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path
