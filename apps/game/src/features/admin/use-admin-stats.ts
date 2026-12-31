@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import type { AdminStatsResponse } from '@melee/protocol/admin'
+import type { AdminStatsResponse, FlaggedContent } from '@melee/protocol/admin'
 
 import { fetchAdminStats } from '@/infrastructure/api/melee-api'
 import { nowMs } from '@/infrastructure/clock'
@@ -31,10 +31,26 @@ export type StatsState =
   | { status: 'ready'; reading: StatsReading }
   | { status: 'unreachable'; reading: StatsReading | null }
 
+export const withoutFlags = (
+  stats: AdminStatsResponse,
+  contents: readonly FlaggedContent[]
+): AdminStatsResponse => ({
+  ...stats,
+  byQuestion: stats.byQuestion.map((question) =>
+    contents.some(
+      ({ contentId, game }) =>
+        question.contentId === contentId && question.game === game
+    )
+      ? { ...question, flags: 0 }
+      : question
+  )
+})
+
 /**
  * The statistics of the period asked and of the period before it. A change of
  * period or filter aborts the reads it supersedes; the last reading stays
- * drawn until the new one lands.
+ * drawn until the new one lands. `unflag` takes the flags off contents the
+ * server cleared, so they leave the list without a second read.
  */
 export const useAdminStats = ({
   adminKey,
@@ -46,7 +62,10 @@ export const useAdminStats = ({
   onRefused: () => void
   period: StatsPeriod
   withOwn: boolean
-}): StatsState => {
+}): {
+  stats: StatsState
+  unflag: (contents: readonly FlaggedContent[]) => void
+} => {
   const [state, setState] = useState<StatsState>({
     reading: null,
     status: 'loading'
@@ -100,5 +119,19 @@ export const useAdminStats = ({
     }
   }, [adminKey, onRefused, period, withOwn])
 
-  return state
+  const unflag = (contents: readonly FlaggedContent[]) => {
+    setState((before) =>
+      before.reading === null
+        ? before
+        : {
+            ...before,
+            reading: {
+              ...before.reading,
+              current: withoutFlags(before.reading.current, contents)
+            }
+          }
+    )
+  }
+
+  return { stats: state, unflag }
 }

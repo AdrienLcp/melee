@@ -528,11 +528,12 @@ export const isEveningPaidForSpeed = ({
 /**
  * Whether a revealed round of it can be flagged as a question to look at
  * again: it serves its own content and that content can be wrong. A race
- * deals a moment, a colour or a lit cell, never a line a bank could hold
- * badly, so its reveal asks nothing.
+ * deals a moment, a lit cell or a climbing pot, never a line a bank could
+ * hold badly, so its reveal asks nothing.
  */
 export const hasAQuestionToReview = (game: GameKind): boolean =>
   capabilitiesOf(game).servesItsOwnContent &&
   game !== 'innerclock' &&
   game !== 'lights' &&
-  game !== 'reflex'
+  game !== 'reflex' &&
+  game !== 'rush'

@@ -5,6 +5,7 @@ import { z } from 'zod'
 
 import {
   type AdminLiveRoomsResponse,
+  adminFlagsClearSchema,
   adminReportsEraseSchema,
   adminReportsQuerySchema,
   adminStatsQuerySchema,
@@ -102,6 +103,16 @@ export const registerAdminRoutes = ({
     zValidator('json', adminReportsEraseSchema, invalidInput),
     async (context) => {
       await reports.removeReports(context.req.valid('json').ids)
+
+      return context.body(null, 204)
+    }
+  )
+
+  app.delete(
+    API_ROUTES.adminFlags,
+    zValidator('json', adminFlagsClearSchema, invalidInput),
+    async (context) => {
+      await reports.clearFlags(context.req.valid('json').contents)
 
       return context.body(null, 204)
     }

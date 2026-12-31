@@ -8,6 +8,7 @@ import {
   type AdminReportsResponse,
   type AdminStatsResponse,
   type AdminTablesResponse,
+  type FlaggedContent,
   adminLiveRoomsResponseSchema,
   adminReportResponseSchema,
   adminReportsResponseSchema,
@@ -267,18 +268,18 @@ export const deleteAdminReport = async ({
   }
 }
 
-/** Erases the reports of one fault in one request; one already gone is no failure. */
-export const deleteAdminReports = async ({
-  ids,
+const eraseAsAdmin = async ({
+  body,
+  route,
   ...admin
-}: AdminRequest & { ids: readonly number[] }): Promise<
+}: AdminRequest & { body: object; route: string }): Promise<
   Result<void, ApiFailure>
 > => {
   try {
     const { headers, ...init } = asAdmin(admin)
-    const response = await fetch(API_ROUTES.adminReports, {
+    const response = await fetch(route, {
       ...init,
-      body: JSON.stringify({ ids }),
+      body: JSON.stringify(body),
       headers: { ...headers, 'Content-Type': 'application/json' },
       method: 'DELETE'
     })
@@ -288,6 +289,23 @@ export const deleteAdminReports = async ({
     return Result.failure(admin.signal?.aborted ? 'aborted' : 'unreachable')
   }
 }
+
+/** Erases the reports of one fault in one request; one already gone is no failure. */
+export const deleteAdminReports = async ({
+  ids,
+  ...admin
+}: AdminRequest & { ids: readonly number[] }): Promise<
+  Result<void, ApiFailure>
+> => eraseAsAdmin({ ...admin, body: { ids }, route: API_ROUTES.adminReports })
+
+/** Takes the flags off these contents, on every round that dealt them. */
+export const clearAdminFlags = async ({
+  contents,
+  ...admin
+}: AdminRequest & { contents: readonly FlaggedContent[] }): Promise<
+  Result<void, ApiFailure>
+> =>
+  eraseAsAdmin({ ...admin, body: { contents }, route: API_ROUTES.adminFlags })
 
 export const roomExists = async ({
   code,

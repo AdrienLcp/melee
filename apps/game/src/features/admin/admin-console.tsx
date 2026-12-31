@@ -75,7 +75,12 @@ export const AdminConsole: React.FC<{
   const [opened, setOpened] = useState<Opened | null>(null)
   const [period, setPeriod] = useState<StatsPeriod>('week')
   const [withOwn, setWithOwn] = useState(false)
-  const stats = useAdminStats({ adminKey, onRefused, period, withOwn })
+  const { stats, unflag } = useAdminStats({
+    adminKey,
+    onRefused,
+    period,
+    withOwn
+  })
   const tables = useAdminTables({ adminKey, onRefused, period, withOwn })
   const consoleNumbers = consoleNumbersOf(
     (tables.tables?.tables ?? []).filter((table) => table.rounds.length > 0)
@@ -319,7 +324,13 @@ export const AdminConsole: React.FC<{
           </TabPanel>
           <TabPanel className='admin-panel' id='contents'>
             {statsOr(() =>
-              current === null ? null : <ContentsView stats={current} />
+              current === null ? null : (
+                <ContentsView
+                  adminKey={adminKey}
+                  onUnflagged={unflag}
+                  stats={current}
+                />
+              )
             )}
           </TabPanel>
           <TabPanel className='admin-panel' id='reports'>

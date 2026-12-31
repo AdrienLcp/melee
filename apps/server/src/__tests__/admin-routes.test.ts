@@ -192,6 +192,64 @@ describe('admin routes', () => {
     expect(await statusOf('3')).toBe(404)
   })
 
+  it('[admin] takes the flags off the contents named, and off no other', async () => {
+    const { app, reports } = createApp({ adminToken: ADMIN_TOKEN })
+    const keep = (roundId: string, contentId: string, game: string) =>
+      reports.keepRound({
+        answers: 1,
+        build: 'abc1234',
+        choiceCounts: null,
+        contentId,
+        correct: 1,
+        endedAt: 1,
+        flags: 1,
+        game,
+        isDriven: false,
+        isDropped: false,
+        isOwn: false,
+        label: null,
+        language: null,
+        level: null,
+        medianMs: null,
+        mode: 'choice',
+        pay: null,
+        players: 1,
+        roundId,
+        rubric: null,
+        stakeCounts: null,
+        tableId: 'table',
+        tier: null
+      })
+    const clear = (init: RequestInit, contents: unknown) =>
+      app.request(API_ROUTES.adminFlags, {
+        body: JSON.stringify({ contents }),
+        headers: { ...init.headers, 'content-type': 'application/json' },
+        method: 'DELETE'
+      })
+    const named = [{ contentId: 'one', game: 'quiz' }]
+
+    await keep('first', 'one', 'quiz')
+    await keep('again', 'one', 'quiz')
+    await keep('other', 'two', 'quiz')
+    await keep('sameId', 'one', 'scale')
+
+    expect((await clear({}, named)).status).toBe(404)
+    expect((await clear(asAdmin, [])).status).toBe(400)
+    expect(reports.roundRows.get('first')?.flags).toBe(1)
+    expect((await clear(asAdmin, named)).status).toBe(204)
+    expect(
+      [...reports.roundRows.values()].map(({ flags, roundId }) => [
+        roundId,
+        flags
+      ])
+    ).toEqual([
+      ['first', 0],
+      ['again', 0],
+      ['other', 1],
+      ['sameId', 1]
+    ])
+  })
+
   it('[admin] lists open rooms somebody still sits in, and the ones closed a moment ago', async () => {
     const { app, reports } = createApp({ adminToken: ADMIN_TOKEN })
     const row = {

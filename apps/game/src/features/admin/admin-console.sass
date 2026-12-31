@@ -1,4 +1,5 @@
 // Side-effect module: the back office once admitted.
+@use '../../presentation/styles/fold'
 @use '../../presentation/styles/layout'
 @use '../../presentation/styles/leaflet'
 @use '../../presentation/styles/typography'
@@ -623,7 +624,19 @@ $roomy-panel: 52rem
     color: var(--admin-warn)
     @include typography.strong
 
+  .flagged-sheet
+    display: flex
+    flex-direction: column
+
+    > .fold
+      @include fold.opens-in-column(0rem)
+
+  .flagged-foot
+    padding-block-start: var(--space-s)
+
   .flagged
+    --row-gap-closed: 0rem
+
     list-style: none
     margin: 0
     padding: 0
@@ -645,6 +658,11 @@ $roomy-panel: 52rem
     .aside
       grid-column: 1
 
+    .button
+      grid-column: 2
+      grid-row: 2
+      justify-self: end
+
     .votes
       background: var(--admin-warn-soft)
       border-radius: var(--radius-full)
@@ -652,7 +670,8 @@ $roomy-panel: 52rem
       font-size: var(--text-xs)
       @include typography.strong
       grid-column: 2
-      grid-row: 1 / 3
+      grid-row: 1
+      justify-self: end
       padding: 0.1em 0.7em
       white-space: nowrap
 

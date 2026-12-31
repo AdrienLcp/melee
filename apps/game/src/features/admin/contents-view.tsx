@@ -1,12 +1,18 @@
 import type React from 'react'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 
 import {
+  ADMIN_FLAGS_CLEARED_MAX,
   type AdminStatsResponse,
+  type FlaggedContent,
   RUBRIC_CELL_MIN_ROUNDS
 } from '@melee/protocol/admin'
 
+import { clearAdminFlags } from '@/infrastructure/api/melee-api'
+import { Button } from '@/presentation/components/button'
 import { Select } from '@/presentation/components/select'
+import { useLastShown } from '@/presentation/components/use-last-shown'
+import { useLeavingRows } from '@/presentation/components/use-leaving-rows'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { type AdminFormat, useAdminFormat } from './admin-format'
@@ -27,50 +33,133 @@ const questionText = (format: AdminFormat, question: Question): string =>
     ? (question.caption ?? question.contentId)
     : `${format.text(question.label.prompt)} — ${format.text(question.label.answer)}`
 
+/** What somebody asked to look at again, each line cleared on its own or all of them together. */
 const FlaggedSheet: React.FC<{
+  adminKey: string
   format: AdminFormat
+  /** Their flags are cleared on the server: the reading lets them go. */
+  onUnflagged: (contents: readonly FlaggedContent[]) => void
   stats: AdminStatsResponse
-}> = ({ format, stats }) => {
+}> = ({ adminKey, format, onUnflagged, stats }) => {
   const translate = useTranslate()
   const rubricName = useRubricName()
   const tierName = useTierName()
+  const listId = useId()
+  const [clearing, setClearing] = useState<readonly Question[]>([])
+  const [hasFailed, setHasFailed] = useState(false)
   const flagged = stats.byQuestion.filter(({ flags }) => flags > 0)
+  const drawn = useLeavingRows({
+    exitAnimation: 'row-closes',
+    rows: flagged.map((question) => ({
+      id: `${question.game}-${question.contentId}`,
+      question
+    }))
+  })
+  const isEmpty = flagged.length === 0
+  const hasSeveral = flagged.length > 1
+  const severalCount = useLastShown(hasSeveral ? flagged.length : null)
+
+  const clear = async (questions: readonly Question[]) => {
+    const contents = questions
+      .slice(0, ADMIN_FLAGS_CLEARED_MAX)
+      .map(({ contentId, game }) => ({ contentId, game }))
+
+    setHasFailed(false)
+    setClearing(questions)
+    const cleared = await clearAdminFlags({ adminKey, contents })
+    setClearing([])
+
+    if (cleared.status === 'success') onUnflagged(contents)
+    else setHasFailed(true)
+  }
 
   return (
-    <section className='admin-sheet'>
+    <section className='admin-sheet flagged-sheet'>
       <header className='sheet-head'>
         <h2>{translate('admin.flagged.title')}</h2>
       </header>
-      {flagged.length === 0 ? (
-        <p className='admin-empty'>{translate('admin.flagged.empty')}</p>
-      ) : (
-        <ul className='flagged'>
-          {flagged.map((question) => (
-            <li key={`${question.game}-${question.contentId}`}>
-              <span className='question'>{questionText(format, question)}</span>
-              <StatTip
-                className='votes'
-                tip={translate('admin.flagged.votesTip')}
-              >
-                {translate('admin.flagged.votes', { count: question.flags })}
-              </StatTip>
-              <span className='aside'>
-                {[
-                  format.game(question.game),
-                  rubricName(question),
-                  question.tier === null ? null : tierName(question.tier),
-                  translate('admin.flagged.rounds', { count: question.rounds }),
-                  translate('admin.flagged.success', {
-                    share: format.share(question.correct, question.answers)
-                  })
-                ]
-                  .filter((fact) => fact !== null)
-                  .join(' · ')}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
+      <div className='fold' data-open={isEmpty || undefined} inert={!isEmpty}>
+        <div>
+          <p className='admin-empty'>{translate('admin.flagged.empty')}</p>
+        </div>
+      </div>
+      <ul className='flagged'>
+        {drawn.rows.map(({ id, isArriving, isLeaving, question }) => (
+          <li
+            className='admin-slot'
+            data-arriving={isArriving || undefined}
+            data-leaving={isLeaving || undefined}
+            inert={isLeaving}
+            key={id}
+            onAnimationEnd={isLeaving ? drawn.endExitOf(id) : undefined}
+          >
+            <span
+              className='question'
+              id={`${listId}-${encodeURIComponent(id)}`}
+            >
+              {questionText(format, question)}
+            </span>
+            <StatTip
+              className='votes'
+              tip={translate('admin.flagged.votesTip')}
+            >
+              {translate('admin.flagged.votes', { count: question.flags })}
+            </StatTip>
+            <span className='aside'>
+              {[
+                format.game(question.game),
+                rubricName(question),
+                question.tier === null ? null : tierName(question.tier),
+                translate('admin.flagged.rounds', { count: question.rounds }),
+                translate('admin.flagged.success', {
+                  share: format.share(question.correct, question.answers)
+                })
+              ]
+                .filter((fact) => fact !== null)
+                .join(' · ')}
+            </span>
+            <Button
+              aria-describedby={`${listId}-${encodeURIComponent(id)}`}
+              isDisabled={clearing.length > 0 && !clearing.includes(question)}
+              isPending={clearing.includes(question)}
+              onPress={() => clear([question])}
+              size='small'
+              variant='outlined'
+            >
+              {translate('admin.flagged.clear', { count: 1 })}
+            </Button>
+          </li>
+        ))}
+      </ul>
+      <div
+        className='fold'
+        data-open={hasSeveral || undefined}
+        inert={!hasSeveral}
+      >
+        <div>
+          <div className='flagged-foot'>
+            <Button
+              isPending={clearing.length > 0}
+              onPress={() => clear(flagged)}
+              size='small'
+              variant='outlined'
+            >
+              {translate('admin.flagged.clear', { count: severalCount ?? 1 })}
+            </Button>
+          </div>
+        </div>
+      </div>
+      <div
+        className='fold'
+        data-open={hasFailed || undefined}
+        inert={!hasFailed}
+      >
+        <div>
+          <p className='admin-empty' role='alert'>
+            {translate('admin.flagged.clearFailed')}
+          </p>
+        </div>
+      </div>
     </section>
   )
 }
@@ -326,14 +415,21 @@ const BanksSheet: React.FC<{ stats: AdminStatsResponse }> = ({ stats }) => {
 }
 
 /** What the content asks of the room: what to look at again, how hard each rubric plays, and what the banks have left. */
-export const ContentsView: React.FC<{ stats: AdminStatsResponse }> = ({
-  stats
-}) => {
+export const ContentsView: React.FC<{
+  adminKey: string
+  onUnflagged: (contents: readonly FlaggedContent[]) => void
+  stats: AdminStatsResponse
+}> = ({ adminKey, onUnflagged, stats }) => {
   const format = useAdminFormat()
 
   return (
     <div className='admin-stack'>
-      <FlaggedSheet format={format} stats={stats} />
+      <FlaggedSheet
+        adminKey={adminKey}
+        format={format}
+        onUnflagged={onUnflagged}
+        stats={stats}
+      />
       <div className='admin-pair'>
         <RubricSheet format={format} stats={stats} />
         <div className='admin-stack'>

@@ -62,6 +62,25 @@ export const adminReportsEraseSchema = z.object({
   ids: z.array(z.number().int().positive()).min(1).max(ADMIN_REPORTS_ERASED_MAX)
 })
 
+/** The flagged contents one press clears together, each the pair `byQuestion` counts it under. */
+export const ADMIN_FLAGS_CLEARED_MAX = 500
+
+export const adminFlagsClearSchema = z.object({
+  contents: z
+    .array(
+      z.object({
+        contentId: z.string().min(1).max(2000),
+        game: z.string().min(1).max(64)
+      })
+    )
+    .min(1)
+    .max(ADMIN_FLAGS_CLEARED_MAX)
+})
+
+export type FlaggedContent = z.infer<
+  typeof adminFlagsClearSchema
+>['contents'][number]
+
 const optionalText = z
   .string()
   .trim()

@@ -2,7 +2,8 @@ import type {
   AdminLiveRoom,
   AdminReportResponse,
   AdminReportsQuery,
-  AdminReportsResponse
+  AdminReportsResponse,
+  FlaggedContent
 } from '@melee/protocol/admin'
 import type {
   BugReport,
@@ -85,6 +86,8 @@ export type ReportStore = {
   keepTable: (row: TableRow) => Promise<void>
   /** Sets how many screens flagged a round already written. Never throws. */
   flagRound: (input: { flags: number; roundId: string }) => Promise<void>
+  /** Takes the flags off every round these contents were dealt to; the rounds stay, since the statistics read them. */
+  clearFlags: (contents: readonly FlaggedContent[]) => Promise<void>
   /** The rows of `rounds` and `tables` that ended inside the window, every marker included. */
   ledger: (window: { from: number; to: number }) => Promise<{
     rounds: RoundRow[]

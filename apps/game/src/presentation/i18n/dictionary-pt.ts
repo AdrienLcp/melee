@@ -117,6 +117,16 @@ const PORTUGUESE = defineDictionary({
       title: 'Os mais largados'
     },
     flagged: {
+      clear: defineTranslation('{count:plural}', {
+        plural: {
+          count: {
+            one: 'Apagar',
+            other: 'Apagar as {?}',
+            zero: 'Apagar as {?}'
+          }
+        }
+      }),
+      clearFailed: 'Estas sinalizações não foram apagadas.',
       empty: 'Nenhuma pergunta assinalada.',
       rounds: defineTranslation('{count:plural}', {
         plural: {

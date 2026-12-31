@@ -243,7 +243,7 @@ item, and how it reaches each Worker and `pnpm dev`, is
 [`operations/secrets.md`](operations/secrets.md).
 The page calls
 `GET /api/admin/rooms`, `/api/admin/reports` and `/api/admin/reports/:id`,
-and `DELETE /api/admin/reports/:id`, with `Authorization: Bearer <key>`; anything else — no key, a wrong one, a
+`DELETE /api/admin/reports/:id` and `DELETE /api/admin/flags`, with `Authorization: Bearer <key>`; anything else — no key, a wrong one, a
 Worker with no secret — answers 404, so the routes cannot be told from absent
 ones. Cloudflare Access would have put an email login in front instead, but it
 is not enabled on the account, so the bearer key stands in.
@@ -426,8 +426,9 @@ build. Nothing in either names a person: counts, ids, timings.
   a game serving its own content (`round.flag`): rewritten whole on the row
   with each tap, one per seat and one for the console. Once a flagged content
   is reviewed, repaired or kept, its flags go and its rounds stay, since the
-  statistics read them: `UPDATE rounds SET flags = 0 WHERE round_id IN (…)`
-  through `wrangler d1 execute`. One nobody reviewed keeps adding up.
+  statistics read them: _Delete_ on `/admin`'s flagged list, one content or
+  all of them (`DELETE /api/admin/flags`, each `game` and `contentId` in the
+  body). One nobody reviewed keeps adding up.
 - **Markers**: a table opened from a device marked on `/admin`
   (`melee:own-device`) is `is_own`, one opened by a driven browser
   (`navigator.webdriver`) `is_driven`. Kept and marked; every view leaves them

@@ -74,6 +74,18 @@ export const inProcessReportStore = (): InProcessReportStore => {
   }
 
   return {
+    clearFlags: async (contents) => {
+      for (const [roundId, row] of roundRows) {
+        if (
+          contents.some(
+            ({ contentId, game }) =>
+              row.contentId === contentId && row.game === game
+          )
+        ) {
+          roundRows.set(roundId, { ...row, flags: 0 })
+        }
+      }
+    },
     flagRound: async ({ flags, roundId }) => {
       const row = roundRows.get(roundId)
 

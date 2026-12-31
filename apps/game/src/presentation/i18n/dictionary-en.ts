@@ -101,6 +101,12 @@ export const EN_DICTIONARY = defineDictionary({
       title: 'Most dropped'
     },
     flagged: {
+      clear: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: 'Delete it', other: 'Delete all {?}' }
+        }
+      }),
+      clearFailed: 'These flags were not deleted.',
       empty: 'No question flagged.',
       rounds: defineTranslation('{count:plural}', {
         plural: { count: { one: '{?} play', other: '{?} plays' } }

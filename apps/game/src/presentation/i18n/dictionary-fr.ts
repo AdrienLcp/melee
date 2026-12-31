@@ -101,6 +101,12 @@ export const FR_DICTIONARY = defineDictionary({
       title: 'Les plus lâchés'
     },
     flagged: {
+      clear: defineTranslation('{count:plural}', {
+        plural: {
+          count: { one: 'Supprimer', other: 'Supprimer les {?}' }
+        }
+      }),
+      clearFailed: 'Ces signalements n’ont pas été supprimés.',
       empty: 'Aucune question signalée.',
       rounds: defineTranslation('{count:plural}', {
         plural: { count: { one: '{?} passage', other: '{?} passages' } }

@@ -3313,6 +3313,10 @@
     "prompt": "Par qui le système d'intelligence artificielle Watson a-t-il été développé ?",
     "why": "'Watson' alone names nothing identifiable."
   },
+  "polyfact-Q125415454-P57-Q1291686": {
+    "prompt": "Par qui le film « Ballad of a Small Player » a-t-il été réalisé ?",
+    "why": "The film came out in France under its English title; the French one was a stale label."
+  },
   "polyfact-Q18403-P170-Q664300": {
     "drop": true,
     "why": "the prompt calls it the film \"Il bidone\" and banks the poster artist, so the room answers Fellini and is marked wrong"

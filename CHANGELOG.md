@@ -8,6 +8,9 @@ one part.
 
 ### Features
 
+- `[Game]` `[Server]` **A flagged question is cleared from `/admin`**, one line
+  or all of them at once, and its rounds stay counted. _La ruée_ no longer
+  offers the flag: it deals no question to look at again.
 - `[Game]` **A line-up is sent as a link from the home page and the compose
   page.** The link was only in the console's saved line-ups. Each box of _Tes
   parties_ now carries a press that copies it, and the compose page has

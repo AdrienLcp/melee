@@ -189,6 +189,7 @@ describe('hasAQuestionToReview', () => {
     expect(asked).not.toContain('reflex')
     expect(asked).not.toContain('innerclock')
     expect(asked).not.toContain('lights')
+    expect(asked).not.toContain('rush')
     expect(asked).not.toContain('buzzer')
   })
 })

@@ -223,6 +223,16 @@ const reportFilters = (
 
 /** The Worker's store: the `OBSERVABILITY` database, one per environment. */
 export const d1ReportStore = (database: D1Database): ReportStore => ({
+  clearFlags: async (contents) => {
+    await database
+      .prepare(
+        `UPDATE rounds SET flags = 0 WHERE flags > 0 AND (game, content_id) IN (
+          SELECT json_extract(value, '$.game'), json_extract(value, '$.contentId')
+          FROM json_each(?))`
+      )
+      .bind(JSON.stringify(contents))
+      .run()
+  },
   flagRound: async ({ flags, roundId }) => {
     await kept('Could not count a flagged round', () =>
       database
