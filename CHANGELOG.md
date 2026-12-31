@@ -640,6 +640,8 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A held brick shows its two arrows again** in the sliding puzzle,
+  one at each end, the ways it can go.
 - `[Server]` **A total is the sum of the points shown.** 382 and 94 could read
   477, the thousandths of each round adding up unseen.
 - `[Game]` **A puzzle piece stays under the finger.** Picked up, it jumped to

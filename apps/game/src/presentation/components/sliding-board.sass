@@ -186,10 +186,10 @@
       stroke-width: 3.4
       transition: opacity var(--transition-base) var(--ease-out), translate var(--transition-base) var(--ease-out)
 
-    [data-marked] .hint
+    [data-marked] .exit-arrow
       color: var(--primary)
 
-    [data-axis='row'] .hint
+    [data-axis='row'] .exit-arrow
       inset-block-start: 50%
 
       &[data-end='start']
@@ -201,7 +201,7 @@
         inset-inline-end: calc(var(--cell) * -0.3)
         translate: -0.4em -50%
 
-    [data-axis='column'] .hint
+    [data-axis='column'] .exit-arrow
       inset-inline-start: 50%
 
       &[data-end='start']
@@ -214,13 +214,13 @@
         rotate: 90deg
         translate: -50% -0.4em
 
-    [data-held] .hint
+    [data-held] .exit-arrow
       opacity: 1
 
-    [data-held][data-axis='row'] .hint
+    [data-held][data-axis='row'] .exit-arrow
       translate: 0 -50%
 
-    [data-held][data-axis='column'] .hint
+    [data-held][data-axis='column'] .exit-arrow
       translate: -50% 0
 
     // Out through the door: the marked brick runs on past the rim and fades.
