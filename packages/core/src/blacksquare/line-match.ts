@@ -1,6 +1,9 @@
+// cspell:words Douze Travaux travaux
+
 import type { BlackSquareCell } from '@melee/protocol/black-square'
 
 import { answerMatcherFor } from '../round/answer-matching'
+import { numbersAsDigits } from '../round/number-words'
 
 /** Every name a table may type for one answer, in every language. */
 type Names = readonly string[]
@@ -55,8 +58,38 @@ export const gradeLine = ({
   ...board
 }: Board & { line: string }): LineGrade => lineGraderFor(board)(line)
 
-/** `gradeLine` with each name's forgiveness settled once, for one board read line after line. */
-export const lineGraderFor = ({
+const DIGIT = /\p{N}/u
+
+/**
+ * `gradeLine` with each name's forgiveness settled once, for one board read
+ * line after line. A line holding a number that names nothing is read again
+ * with every number in digits: _12 travaux_ for _Les Douze Travaux_.
+ */
+export const lineGraderFor = (board: Board): ((line: string) => LineGrade) => {
+  const grade = writtenLineGraderFor(board)
+  let gradeInDigits: typeof grade | undefined
+
+  return (line) => {
+    const written = grade(line)
+    const inDigits = numbersAsDigits(line)
+
+    if (written.kind !== 'nothing' || !DIGIT.test(inDigits)) {
+      return written
+    }
+
+    gradeInDigits ??= writtenLineGraderFor({
+      answers: board.answers.map((names) => names.map(readInDigits)),
+      blackWord: board.blackWord.map(readInDigits),
+      leftOut: board.leftOut.map(readInDigits)
+    })
+
+    return gradeInDigits(inDigits)
+  }
+}
+
+const readInDigits = (name: string): string => numbersAsDigits(name)
+
+const writtenLineGraderFor = ({
   answers,
   blackWord,
   leftOut

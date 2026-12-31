@@ -18,9 +18,27 @@ describe('the board a count leaves behind', () => {
     })
 
     expect(board).toEqual([
-      { countedMs: 78_500, gapMs: 1_500, kind: 'counted', playerId: 'marc' },
-      { countedMs: 74_300, gapMs: -2_700, kind: 'counted', playerId: 'lea' },
-      { countedMs: 70_000, gapMs: -7_000, kind: 'counted', playerId: 'sam' }
+      {
+        countedMs: 78_500,
+        gapMs: 1_500,
+        isDeadOn: false,
+        kind: 'counted',
+        playerId: 'marc'
+      },
+      {
+        countedMs: 74_300,
+        gapMs: -2_700,
+        isDeadOn: false,
+        kind: 'counted',
+        playerId: 'lea'
+      },
+      {
+        countedMs: 70_000,
+        gapMs: -7_000,
+        isDeadOn: false,
+        kind: 'counted',
+        playerId: 'sam'
+      }
     ])
   })
 
@@ -33,7 +51,13 @@ describe('the board a count leaves behind', () => {
     })
 
     expect(board).toEqual([
-      { countedMs: 30_000, gapMs: 0, kind: 'counted', playerId: 'lea' },
+      {
+        countedMs: 30_000,
+        gapMs: 0,
+        isDeadOn: true,
+        kind: 'counted',
+        playerId: 'lea'
+      },
       { kind: 'silent', playerId: 'zoe' }
     ])
   })

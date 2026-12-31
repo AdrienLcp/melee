@@ -99,8 +99,9 @@ Teams, the board and who judges are the host's, laid over every entry.
 ## Points and squares
 
 **A round pays at most 100 points**, in every game and every mode
-(`MOST_A_ROUND_PAYS`). The board counts in thousandths; a screen prints the
-rounded point (`shownPoints`).
+(`MOST_A_ROUND_PAYS`). A round is paid and ranked in thousandths; a
+screen prints the rounded point (`shownPoints`), and that printed point is what
+a total adds (`countedPoints`), so the figures a table adds up are the board's.
 
 - Speed bonus on: a perfect answer keeps 90 and the clock adds up to 10; an
   imperfect one keeps nine tenths of what it earned and no speed. The console
@@ -127,10 +128,11 @@ How far a round walks a pawn is one rule for every game and every table
 
 - The clock walks that one square and no other: the quickest of two or more
   perfect answers, and never in a room with `paysForSpeed` off.
-- **Catch-up** (_Coup de pouce au dernier_, **off** by default, on in the
-  family evening alone): the pawn alone
-  on the rearmost square walks one more on a round it scored in, never level
-  with or past a better answer.
+- **Catch-up** (_Coup de pouce aux derniers_, **off** by default, on in the
+  family evening alone): the last quarter of the pawns, one at least, walk one
+  square more on a round they score in, when they stand six squares or more
+  behind the leader; never level with or past a better answer. No reveal says
+  who was helped.
 - A pawn stops on the last square. A track with no round count and
   `endsAtFinish` ends when a pawn gets there.
 - In teams, a team's round is its seats' sum, or their mean under

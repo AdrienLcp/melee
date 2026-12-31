@@ -23,6 +23,7 @@ import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
 import { LETTER_SLOT, SLOT_LETTERS } from '@melee/core/challenge/letter-slot'
 import { pointsForPlace } from '@melee/core/challenge/place-pay'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 
 import { bankedChallengeLines } from '@/infrastructure/questions/challenge-bank'
 
@@ -161,10 +162,10 @@ describe('a challenge played at the table', () => {
 
     expect(hostView(host)?.phase).toBe('revealed')
     expect(scoresOf(host, ['Anna', 'Ben', 'Chloe', 'Dan'])).toEqual([
-      pointsForPlace(2),
+      countedPoints(pointsForPlace(2)),
       0,
-      pointsForPlace(1),
-      pointsForPlace(3)
+      countedPoints(pointsForPlace(1)),
+      countedPoints(pointsForPlace(3))
     ])
     expect(playerView(ben)?.round?.awards).toHaveLength(3)
   })
@@ -183,9 +184,9 @@ describe('a challenge played at the table', () => {
     })
 
     expect(scoresOf(host, ['Anna', 'Ben', 'Chloe'])).toEqual([
-      pointsForPlace(1),
-      pointsForPlace(1),
-      pointsForPlace(2)
+      countedPoints(pointsForPlace(1)),
+      countedPoints(pointsForPlace(1)),
+      countedPoints(pointsForPlace(2))
     ])
   })
 
@@ -208,8 +209,8 @@ describe('a challenge played at the table', () => {
 
     expect(errorsIn(host)).toEqual([])
     expect(scoresOf(host, ['Anna', 'Ben'])).toEqual([
-      pointsForPlace(3),
-      pointsForPlace(1)
+      countedPoints(pointsForPlace(3)),
+      countedPoints(pointsForPlace(1))
     ])
     expect(hostView(host)?.round?.awards).toHaveLength(2)
   })
@@ -334,9 +335,9 @@ describe('a challenge between teams on a track', () => {
     ])
 
     expect(hostView(host)?.teams.map((team) => team.score)).toEqual([
-      pointsForPlace(2),
-      pointsForPlace(1),
-      pointsForPlace(3)
+      countedPoints(pointsForPlace(2)),
+      countedPoints(pointsForPlace(1)),
+      countedPoints(pointsForPlace(3))
     ])
   })
 

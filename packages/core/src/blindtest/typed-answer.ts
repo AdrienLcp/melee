@@ -7,6 +7,7 @@ import {
   normalizeAnswer,
   withoutCatalogueNoise
 } from '../round/answer-matching'
+import { numbersAsDigits } from '../round/number-words'
 
 export type TypedAttempt = {
   guess: string
@@ -103,13 +104,27 @@ export const gradeGuess = ({
   guess: string
   track: TrackAnswer
 }): HalvesVerdict => ({
-  artistCorrect: answerAppearsIn({ expected: track.artist, given: guess }),
+  artistCorrect: isNamedIn({ expected: track.artist, given: guess }),
   kind: 'halves',
-  titleCorrect: answerAppearsIn({
+  titleCorrect: isNamedIn({
     expected: whatTheRoomNames(track),
     given: guess
   })
 })
+
+/** Inside the line as typed, or once both are in digits: _seven rings_ for _7 rings_. */
+const isNamedIn = ({
+  expected,
+  given
+}: {
+  expected: string
+  given: string
+}): boolean =>
+  answerAppearsIn({ expected, given }) ||
+  answerAppearsIn({
+    expected: numbersAsDigits(expected),
+    given: numbersAsDigits(given)
+  })
 
 /**
  * Everything a player has banked so far. Verdicts only ever gain halves within

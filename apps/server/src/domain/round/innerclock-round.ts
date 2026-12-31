@@ -12,6 +12,7 @@ import {
   hasJoinedAfterStart,
   isExpectedInRound
 } from '@melee/core/round/round-roster'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 
 import type { Room, Round } from '@/domain/room/room'
@@ -123,7 +124,7 @@ export const payInnerclockCounts = (room: Room): void => {
     const participant = room.players.get(press.playerId)
 
     if (participant !== undefined) {
-      participant.score += points
+      participant.score += countedPoints(points)
     }
 
     round.awards.push({

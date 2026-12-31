@@ -7,7 +7,11 @@ import {
 } from '@melee/protocol/board'
 
 import { pointsForCells } from '../blacksquare/sheet-pay'
-import { advanceOnTrack, type PawnRoundResult } from './board-strategy'
+import {
+  CATCH_UP_LAG_CASES,
+  advanceOnTrack,
+  type PawnRoundResult
+} from './board-strategy'
 
 const LENGTH = 12
 
@@ -207,45 +211,43 @@ describe('board strategy', () => {
     expect(progress.isOver).toBe(false)
   })
 
-  it('[board] gives the team alone at the back one case more, never level with a better answer', () => {
-    expect(
-      play({ catchUp: true, rounds: EVENING, strategy: 'onePointOneCase' })
-    ).toEqual([
-      { isOver: false, positions: { blue: 2, green: 0, red: 3 } },
-      { isOver: false, positions: { blue: 4, green: 1, red: 4 } },
-      { isOver: false, positions: { blue: 7, green: 3, red: 4 } },
-      { isOver: false, positions: { blue: 7, green: 7, red: 6 } },
-      { isOver: false, positions: { blue: 9, green: 8, red: 10 } },
-      { isOver: true, positions: { blue: 12, green: 12, red: 12 } }
+  /** What each pawn walks when all of them answer alike, from the cases they stand on. */
+  const walkedAlike = ({
+    cases,
+    length = 40
+  }: {
+    cases: readonly number[]
+    length?: number
+  }): number[] =>
+    advanceOnTrack({
+      catchUp: true,
+      length,
+      positions: new Map(cases.map((at, pawn) => [`pawn-${pawn}`, at])),
+      results: cases.map((_, pawn) => ({
+        isPerfect: false,
+        pawnId: `pawn-${pawn}`,
+        points: POINTS_PER_CASE,
+        scoredAfterMs: null,
+        speedBonus: 0
+      })),
+      strategy: 'onePointOneCase'
+    }).moves.map((move) => move.cases)
+
+  it('[board] helps a pawn two perfect answers behind the leader, and none in a tight race', () => {
+    expect(walkedAlike({ cases: [CATCH_UP_LAG_CASES, 0] })).toEqual([1, 2])
+    expect(walkedAlike({ cases: [CATCH_UP_LAG_CASES - 1, 0] })).toEqual([1, 1])
+  })
+
+  it('[board] helps the last quarter of the pawns, and those level with it', () => {
+    expect(walkedAlike({ cases: [20, 3, 2, 1] })).toEqual([1, 1, 1, 2])
+    expect(walkedAlike({ cases: [20, 3, 1, 1] })).toEqual([1, 1, 2, 2])
+    expect(walkedAlike({ cases: [20, 7, 6, 5, 4, 3, 2, 1] })).toEqual([
+      1, 1, 1, 1, 1, 1, 2, 2
     ])
   })
 
-  it('[board] says which pawn catch-up lifted, and never one the finish stopped', () => {
-    const alike = (length: number) =>
-      advanceOnTrack({
-        catchUp: true,
-        length,
-        positions: new Map([
-          ['blue', 0],
-          ['green', 2],
-          ['red', 2]
-        ]),
-        results: ['blue', 'green', 'red'].map((pawnId) => ({
-          isPerfect: false,
-          pawnId,
-          points: POINTS_PER_CASE,
-          scoredAfterMs: null,
-          speedBonus: 0
-        })),
-        strategy: 'onePointOneCase'
-      }).moves
-
-    expect(alike(LENGTH)).toStrictEqual([
-      { cases: 2, isLifted: true, pawnId: 'blue' },
-      { cases: 1, pawnId: 'green' },
-      { cases: 1, pawnId: 'red' }
-    ])
-    expect(alike(1)[0]).toStrictEqual({ cases: 1, pawnId: 'blue' })
+  it('[board] never helps a pawn past the finish', () => {
+    expect(walkedAlike({ cases: [7, 1], length: 2 })[1]).toBe(1)
   })
 
   it('[board] walks both seats of a black square that found three and two of nine, the better further', () => {

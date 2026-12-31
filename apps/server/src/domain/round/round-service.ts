@@ -61,6 +61,7 @@ import {
   hasJoinedAfterStart,
   isExpectedInRound
 } from '@melee/core/round/round-roster'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { clockedPay } from '@melee/core/scoring/speed-bonus'
 import {
@@ -1686,7 +1687,7 @@ export const settleSimultaneousRound = ({
     const participant = room.players.get(attempts.playerId)
 
     if (participant !== undefined) {
-      participant.score += points
+      participant.score += countedPoints(points)
     }
 
     round.awards.push({
@@ -1894,7 +1895,7 @@ export const settleReflexRound = (room: Room, now: number): void => {
     const participant = room.players.get(press.playerId)
 
     if (participant !== undefined) {
-      participant.score += points
+      participant.score += countedPoints(points)
     }
 
     round.awards.push({
@@ -2325,7 +2326,7 @@ export const applyVerdict = ({
   const participant = room.players.get(playerId)
 
   if (participant !== undefined) {
-    participant.score += points
+    participant.score += countedPoints(points)
   }
 
   // A miss is recorded too: the reveal panel earns the right to say who tried

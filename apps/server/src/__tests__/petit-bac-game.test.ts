@@ -17,6 +17,8 @@ import {
 } from '@melee/protocol/server-message'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
+import { countedPoints } from '@melee/core/scoring/counted-points'
+
 import { startRoomHarness } from './node-room-harness'
 import {
   errorsIn,
@@ -644,7 +646,7 @@ describe('a Petit Bac round through the seam', () => {
       'the reveal to pay again'
     )
 
-    expect(scoreOf(zoe)).toBe(sheetPays(SHARED))
+    expect(scoreOf(zoe)).toBe(countedPoints(sheetPays(SHARED)))
     expect(
       petitBacRound(playerView(zoe))?.lines[2]?.find(
         ({ playerId }) => playerId === idOf(zoe)
@@ -657,7 +659,7 @@ describe('a Petit Bac round through the seam', () => {
       'the word put back to pay again'
     )
 
-    expect(scoreOf(zoe)).toBe(sheetPays(SHARED + UNIQUE))
+    expect(scoreOf(zoe)).toBe(countedPoints(sheetPays(SHARED + UNIQUE)))
 
     strike({ categoryIndex: 2, rowKey: 'nobody-wrote-this' })
     await waitFor(

@@ -69,7 +69,8 @@ export const boardSettingsSchema = z.preprocess(
     z.object({ kind: z.literal('points') }),
     z.object({
       /**
-       * A team alone at the back moves one case more on a round that walks it.
+       * A pawn left far behind moves one case more on a round that walks it.
+       * No screen of the game says so: naming who is helped shames them.
        * Defaulted, because a host's stored track predates it and must not be
        * thrown away for lacking it — and off, because a lift the table did not
        * ask for reads as a later answer walked further; the family evening
@@ -94,11 +95,6 @@ export const boardSettingsSchema = z.preprocess(
 export const boardPositionSchema = z.object({
   /** 0 is the start, `length` the finish. */
   case: z.number().int().nonnegative(),
-  /**
-   * Set when catch-up is what walked the pawn its last case, so the reveal can
-   * say why two alike answers walked apart. Absent on every other move.
-   */
-  isLifted: z.literal(true).optional(),
   move: z.number().int().nonnegative()
 })
 

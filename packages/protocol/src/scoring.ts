@@ -17,7 +17,8 @@ import { puzzleClearedSchema } from './puzzles'
  * One printed point, in the board's units. A thousand, because the clock pays
  * by the millisecond: three players right inside the same second are three
  * different scores, the first one highest, and a board of whole points could
- * only round them together. A screen prints `points / POINT`.
+ * only round them together. A screen prints `points / POINT` rounded, and a
+ * total adds that printed point (`countedPoints`), never the thousandths.
  */
 export const POINT = 1_000
 

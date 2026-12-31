@@ -10,6 +10,7 @@ import { POINT } from '@melee/protocol/scoring'
 import type { PlayerServerMessage } from '@melee/protocol/server-message'
 
 import { burstsAfterMs, potAt } from '@melee/core/rush/pot'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 
 import { nowMs } from '@/infrastructure/clock'
 
@@ -174,7 +175,7 @@ describe('a pot nobody judges', () => {
       expect(
         hostView(host)?.players.find((player) => player.id === take.playerId)
           ?.score
-      ).toBe(take.points)
+      ).toBe(countedPoints(take.points))
     }
   })
 

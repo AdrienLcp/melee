@@ -1051,7 +1051,6 @@ export const FR_DICTIONARY = defineDictionary({
       ),
       level: 'À égalité en tête'
     },
-    lifted: 'Coup de pouce au dernier',
     more: '+{count:number}',
     points: 'Aux points',
     recentre: 'Recentrer',
@@ -1064,8 +1063,8 @@ export const FR_DICTIONARY = defineDictionary({
     },
     setting: {
       catchUp: {
-        hint: 'Seul à la dernière place, on avance d’une case de plus sur une manche où l’on marque.',
-        label: 'Coup de pouce au dernier'
+        hint: 'Loin derrière le premier, on avance d’une case de plus sur une manche où l’on marque.',
+        label: 'Coup de pouce aux derniers'
       },
       hint: {
         points: 'Des points sur chaque écran : le plus gros total gagne.',
@@ -2222,6 +2221,7 @@ export const FR_DICTIONARY = defineDictionary({
         seconds: { maximumFractionDigits: 1, minimumFractionDigits: 1 }
       }
     }),
+    deadOn: 'Pile-poil',
     endCount: 'Arrêter le compte',
     gap: defineTranslation('{seconds:number} s', {
       number: {

@@ -4,6 +4,7 @@ import {
   estimateVerdictsOf,
   pointsForEstimate
 } from '@melee/core/estimate/estimate-pay'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 
 import type { Room, Round } from '@/domain/room/room'
@@ -43,7 +44,7 @@ export const payEstimates = (room: Room): void => {
     const attempts = round.attempts.find((entry) => entry.playerId === playerId)
 
     if (participant !== undefined) {
-      participant.score += points
+      participant.score += countedPoints(points)
     }
 
     if (attempts !== undefined) {

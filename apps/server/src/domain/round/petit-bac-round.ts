@@ -23,6 +23,7 @@ import {
   groupAnswers,
   isBlankAnswer
 } from '@melee/core/round/answer-groups'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 
 import type { Room, Round } from '@/domain/room/room'
@@ -804,7 +805,7 @@ const rescore = ({
     const participant = room.players.get(playerId)
 
     if (participant !== undefined) {
-      participant.score += points - paid
+      participant.score += countedPoints(points) - countedPoints(paid)
     }
 
     return {

@@ -27,6 +27,7 @@ import {
 } from '@melee/core/board/board-strategy'
 import { roundTotalsOf } from '@melee/core/room/played-games'
 import { hasJoinedAfterStart } from '@melee/core/round/round-roster'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { teamForLateSeat } from '@melee/core/team/late-seat'
 import {
@@ -442,13 +443,38 @@ const placeSeat = (room: Room, participant: Participant): void => {
   )
 }
 
-export const liveRoundResult = (room: Room, teamId: TeamId): number =>
+/** What the round on screen pays a team to the thousandth, which walks its pawn. */
+const liveRoundPay = (room: Room, teamId: TeamId): number =>
   room.round === null
     ? 0
     : liveSeatsResult({ awards: room.round.awards, room, teamId }) +
-      room.round.teamAwards
-        .filter((award) => award.teamId === teamId)
-        .reduce((total, award) => total + award.points, 0)
+      hostPaid({ round: room.round, teamId })
+
+/** What the round on screen adds to a team's score: its seats' printed points, so the table's sum is the board's. */
+export const liveRoundResult = (room: Room, teamId: TeamId): number =>
+  room.round === null
+    ? 0
+    : countedPoints(
+        liveSeatsResult({
+          awards: room.round.awards.map((award) => ({
+            playerId: award.playerId,
+            points: countedPoints(award.points)
+          })),
+          room,
+          teamId
+        })
+      ) + hostPaid({ round: room.round, teamId })
+
+const hostPaid = ({
+  round,
+  teamId
+}: {
+  round: NonNullable<Room['round']>
+  teamId: TeamId
+}): number =>
+  round.teamAwards
+    .filter((award) => award.teamId === teamId)
+    .reduce((total, award) => total + award.points, 0)
 
 /**
  * Whether the team's round on screen holds a perfect answer: a seat's, read
@@ -567,7 +593,7 @@ const trackPawnsOf = (room: Room): TrackPawn[] => {
       return {
         holder: team,
         isPerfect,
-        points: liveRoundResult(room, team.id),
+        points: liveRoundPay(room, team.id),
         scoredAfterMs: isPerfect
           ? quickestPerfectMs(
               (room.round?.awards ?? []).filter((award) =>
@@ -762,7 +788,6 @@ const boardPositionOf = ({
 
   return {
     case: Math.max(0, holder.bankedCase + move),
-    ...(walked?.isLifted && { isLifted: walked.isLifted }),
     move
   }
 }

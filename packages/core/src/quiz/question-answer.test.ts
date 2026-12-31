@@ -1,4 +1,4 @@
-// cspell:words Bodini Buffon bufon Cori eiffel Gauff Gianluigi gogh Houten Mattia Milhouse Perin puit Zoff
+// cspell:words neuff Bodini Buffon bufon Cori eiffel Gauff Gianluigi gogh Houten Mattia Milhouse Perin puit Zoff
 
 import { describe, expect, it } from 'vite-plus/test'
 
@@ -92,6 +92,25 @@ describe('gradeQuizGuess', () => {
         decoys: ['sete', 'seventeen', 'four']
       })
     ).toBe(false)
+  })
+
+  it('[quiz] takes one in digits or in words, an article where it counts', () => {
+    const count = (answer: string, decoys: string[]): QuestionAnswer => ({
+      accepted: [],
+      answer,
+      decoys
+    })
+
+    expect(isRight('Un', count('1', ['2', '3', '4']))).toBe(true)
+    expect(isRight('1', count('Un', ['Deux', 'Trois', 'Quatre']))).toBe(true)
+    expect(isRight('un', count('2', ['1', '3', '4']))).toBe(false)
+    expect(isRight('une minute', count('1 minute', ['2 minutes']))).toBe(true)
+    expect(isRight('dix-sept', count('17', ['16', '18', '19']))).toBe(true)
+    expect(isRight('17', count('Dix-sept', ['Dix-huit', 'Seize']))).toBe(true)
+    expect(isRight('dix-huit', count('17', ['16', '18', '19']))).toBe(false)
+    expect(isRight('pont neuff', count('Pont Neuf', ['Pont Mirabeau']))).toBe(
+      true
+    )
   })
 
   it('[quiz] keeps the words a decoy would answer with', () => {

@@ -72,11 +72,7 @@
   {
     "accepted": ["Harry Potter", "Harry Potter and the Philosopher's Stone"],
     "answer": "Harry Potter e a Pedra Filosofal",
-    "decoys": [
-      "Monstros Fantásticos e Onde Encontrá-los",
-      "As Crónicas de Nárnia",
-      "O Hobbit"
-    ],
+    "decoys": ["Monstros Fantásticos e Onde Encontrá-los", "As Crónicas de Nárnia", "O Hobbit"],
     "id": "rebus-pt-harry-potter-e-a-pedra-filosofal",
     "kind": "film",
     "note": "Chris Columbus, 2001.",
@@ -186,11 +182,7 @@
   {
     "accepted": ["Cinderella", "A Gata Borralheira"],
     "answer": "Cinderela",
-    "decoys": [
-      "A Bela Adormecida",
-      "Branca de Neve e os Sete Anões",
-      "Entrelaçados"
-    ],
+    "decoys": ["A Bela Adormecida", "Branca de Neve e os Sete Anões", "Entrelaçados"],
     "id": "rebus-pt-cinderela",
     "kind": "film",
     "note": "Clyde Geronimi, Wilfred Jackson e Hamilton Luske, 1950.",
@@ -380,11 +372,7 @@
   {
     "accepted": ["E.T.", "ET", "E.T. O Extraterrestre"],
     "answer": "E.T. - O Extraterrestre",
-    "decoys": [
-      "Encontros Imediatos do Terceiro Grau",
-      "Homens de Negro",
-      "O Dia da Independência"
-    ],
+    "decoys": ["Encontros Imediatos do Terceiro Grau", "Homens de Negro", "O Dia da Independência"],
     "id": "rebus-pt-e-t-o-extraterrestre",
     "kind": "film",
     "note": "Steven Spielberg, 1982.",
@@ -404,11 +392,7 @@
   {
     "accepted": ["Back to the Future"],
     "answer": "Regresso ao Futuro",
-    "decoys": [
-      "O Exterminador Implacável",
-      "Interstellar",
-      "A Máquina do Tempo"
-    ],
+    "decoys": ["O Exterminador Implacável", "Interstellar", "A Máquina do Tempo"],
     "id": "rebus-pt-regresso-ao-futuro",
     "kind": "film",
     "note": "Robert Zemeckis, 1985.",
@@ -488,11 +472,7 @@
   {
     "accepted": ["Tangled", "Rapunzel"],
     "answer": "Entrelaçados",
-    "decoys": [
-      "Frozen: O Reino do Gelo",
-      "Brave - Indomável",
-      "A Princesa e o Sapo"
-    ],
+    "decoys": ["Frozen: O Reino do Gelo", "Brave - Indomável", "A Princesa e o Sapo"],
     "id": "rebus-pt-entrelacados",
     "kind": "film",
     "note": "Nathan Greno e Byron Howard, 2010.",
@@ -540,11 +520,7 @@
     "tier": "medium"
   },
   {
-    "accepted": [
-      "The Lord of the Rings",
-      "Senhor dos Anéis",
-      "O Senhor dos Anéis: A Irmandade do Anel"
-    ],
+    "accepted": ["The Lord of the Rings", "Senhor dos Anéis", "O Senhor dos Anéis: A Irmandade do Anel"],
     "answer": "O Senhor dos Anéis",
     "decoys": ["As Crónicas de Nárnia", "Willow", "Eragon"],
     "id": "rebus-pt-o-senhor-dos-aneis",
@@ -566,11 +542,7 @@
   {
     "accepted": ["Leão da Estrela"],
     "answer": "O Leão da Estrela",
-    "decoys": [
-      "O Pátio das Cantigas",
-      "O Costa do Castelo",
-      "A Menina da Rádio"
-    ],
+    "decoys": ["O Pátio das Cantigas", "O Costa do Castelo", "A Menina da Rádio"],
     "id": "rebus-pt-o-leao-da-estrela",
     "kind": "film",
     "note": "Arthur Duarte, 1947.",
@@ -630,11 +602,7 @@
   {
     "accepted": ["The Wizard of Oz", "Feiticeiro de Oz"],
     "answer": "O Feiticeiro de Oz",
-    "decoys": [
-      "Alice no País das Maravilhas",
-      "A História Interminável",
-      "Peter Pan"
-    ],
+    "decoys": ["Alice no País das Maravilhas", "A História Interminável", "Peter Pan"],
     "id": "rebus-pt-o-feiticeiro-de-oz",
     "kind": "film",
     "note": "Victor Fleming, 1939.",
@@ -642,11 +610,7 @@
     "tier": "hard"
   },
   {
-    "accepted": [
-      "Indiana Jones",
-      "Raiders of the Lost Ark",
-      "Indiana Jones e os Salteadores da Arca Perdida"
-    ],
+    "accepted": ["Indiana Jones", "Raiders of the Lost Ark", "Indiana Jones e os Salteadores da Arca Perdida"],
     "answer": "Os Salteadores da Arca Perdida",
     "decoys": ["A Múmia", "Os Goonies", "Tomb Raider"],
     "id": "rebus-pt-os-salteadores-da-arca-perdida",
@@ -758,11 +722,7 @@
   {
     "accepted": ["Canção de Lisboa", "Cancao de Lisboa"],
     "answer": "A Canção de Lisboa",
-    "decoys": [
-      "O Pátio das Cantigas",
-      "A Aldeia da Roupa Branca",
-      "O Pai Tirano"
-    ],
+    "decoys": ["O Pátio das Cantigas", "A Aldeia da Roupa Branca", "O Pai Tirano"],
     "id": "rebus-pt-a-cancao-de-lisboa",
     "kind": "film",
     "note": "Cottinelli Telmo, 1933.",
@@ -870,11 +830,7 @@
     "tier": "medium"
   },
   {
-    "accepted": [
-      "SpongeBob SquarePants",
-      "SpongeBob Calças Quadradas",
-      "Bob Esponja"
-    ],
+    "accepted": ["SpongeBob SquarePants", "SpongeBob Calças Quadradas", "Bob Esponja"],
     "answer": "SpongeBob",
     "decoys": ["Phineas e Ferb", "Ben 10", "Tom & Jerry"],
     "id": "rebus-pt-spongebob",
@@ -974,11 +930,7 @@
     "tier": "medium"
   },
   {
-    "accepted": [
-      "The Fresh Prince of Bel-Air",
-      "Príncipe de Bel-Air",
-      "Principe de Bel-Air"
-    ],
+    "accepted": ["The Fresh Prince of Bel-Air", "Príncipe de Bel-Air", "Principe de Bel-Air"],
     "answer": "O Príncipe de Bel-Air",
     "decoys": ["Friends", "Seinfeld", "Foi Assim Que Aconteceu"],
     "id": "rebus-pt-o-principe-de-bel-air",
@@ -998,11 +950,7 @@
     "tier": "medium"
   },
   {
-    "accepted": [
-      "CSI",
-      "Crime Sob Investigação",
-      "CSI: Crime Scene Investigation"
-    ],
+    "accepted": ["CSI", "Crime Sob Investigação", "CSI: Crime Scene Investigation"],
     "answer": "CSI: Crime Sob Investigação",
     "decoys": ["Mentes Criminosas", "Ossos", "NCIS"],
     "id": "rebus-pt-csi-crime-sob-investigacao",
@@ -1204,11 +1152,7 @@
   {
     "accepted": ["Casa Portuguesa"],
     "answer": "Uma Casa Portuguesa",
-    "decoys": [
-      "Barco Negro",
-      "Estranha Forma de Vida",
-      "Povo Que Lavas no Rio"
-    ],
+    "decoys": ["Barco Negro", "Estranha Forma de Vida", "Povo Que Lavas no Rio"],
     "id": "rebus-pt-uma-casa-portuguesa",
     "kind": "song",
     "note": "Amália Rodrigues, 1953.",
@@ -1238,11 +1182,7 @@
   {
     "accepted": ["Depois do Adeus"],
     "answer": "E Depois do Adeus",
-    "decoys": [
-      "Grândola, Vila Morena",
-      "Desfolhada Portuguesa",
-      "Lisboa, Menina e Moça"
-    ],
+    "decoys": ["Grândola, Vila Morena", "Desfolhada Portuguesa", "Lisboa, Menina e Moça"],
     "id": "rebus-pt-e-depois-do-adeus",
     "kind": "song",
     "note": "Paulo de Carvalho, 1974.",
@@ -1252,11 +1192,7 @@
   {
     "accepted": [],
     "answer": "Canção do Mar",
-    "decoys": [
-      "Lusitana Paixão",
-      "O Meu Coração Não Tem Cor",
-      "Amor d'Água Fresca"
-    ],
+    "decoys": ["Lusitana Paixão", "O Meu Coração Não Tem Cor", "Amor d'Água Fresca"],
     "id": "rebus-pt-cancao-do-mar",
     "kind": "song",
     "note": "Dulce Pontes, 1993.",
@@ -1436,11 +1372,7 @@
   {
     "accepted": ["Primeiro Dia"],
     "answer": "O Primeiro Dia",
-    "decoys": [
-      "Com um Brilhozinho nos Olhos",
-      "Liberdade",
-      "Lisboa Que Amanhece"
-    ],
+    "decoys": ["Com um Brilhozinho nos Olhos", "Liberdade", "Lisboa Que Amanhece"],
     "id": "rebus-pt-o-primeiro-dia",
     "kind": "song",
     "note": "Sérgio Godinho, 1978.",
@@ -1550,11 +1482,7 @@
   {
     "accepted": [],
     "answer": "We Are the Champions",
-    "decoys": [
-      "Bohemian Rhapsody",
-      "We Will Rock You",
-      "Another One Bites the Dust"
-    ],
+    "decoys": ["Bohemian Rhapsody", "We Will Rock You", "Another One Bites the Dust"],
     "id": "rebus-pt-we-are-the-champions",
     "kind": "song",
     "note": "Queen, 1977.",
@@ -1594,11 +1522,7 @@
   {
     "accepted": [],
     "answer": "Hotel California",
-    "decoys": [
-      "Stairway to Heaven",
-      "Smoke on the Water",
-      "Sweet Child O' Mine"
-    ],
+    "decoys": ["Stairway to Heaven", "Smoke on the Water", "Sweet Child O' Mine"],
     "id": "rebus-pt-hotel-california",
     "kind": "song",
     "note": "Eagles, 1976.",
@@ -1708,11 +1632,7 @@
   {
     "accepted": [],
     "answer": "Cão que ladra não morde",
-    "decoys": [
-      "Quem não tem cão caça com gato",
-      "Dar-se como o cão e o gato",
-      "Levar uma vida de cão"
-    ],
+    "decoys": ["Quem não tem cão caça com gato", "Dar-se como o cão e o gato", "Levar uma vida de cão"],
     "id": "rebus-pt-cao-que-ladra-nao-morde",
     "kind": "saying",
     "note": "Quem ameaça muito raramente passa aos atos.",
@@ -1722,11 +1642,7 @@
   {
     "accepted": ["Mais vale um pássaro na mão que dois a voar"],
     "answer": "Mais vale um pássaro na mão do que dois a voar",
-    "decoys": [
-      "Uma andorinha não faz a primavera",
-      "Deus ajuda quem cedo madruga",
-      "Matar dois coelhos de uma cajadada"
-    ],
+    "decoys": ["Uma andorinha não faz a primavera", "Deus ajuda quem cedo madruga", "Matar dois coelhos de uma cajadada"],
     "id": "rebus-pt-mais-vale-um-passaro-na-mao-do-que-dois-a-voar",
     "kind": "saying",
     "note": "Mais vale o que é certo do que o que é incerto.",
@@ -1736,11 +1652,7 @@
   {
     "accepted": [],
     "answer": "Pagar o pato",
-    "decoys": [
-      "Cair que nem um patinho",
-      "Pagar as favas",
-      "Ser o bode expiatório"
-    ],
+    "decoys": ["Cair que nem um patinho", "Pagar as favas", "Ser o bode expiatório"],
     "id": "rebus-pt-pagar-o-pato",
     "kind": "saying",
     "note": "Sofrer as consequências do que outros fizeram.",
@@ -1750,11 +1662,7 @@
   {
     "accepted": ["Chover a potes", "Está a chover a cântaros"],
     "answer": "Chover a cântaros",
-    "decoys": [
-      "Depois da tempestade vem a bonança",
-      "Fazer uma tempestade num copo de água",
-      "Tirar o cavalinho da chuva"
-    ],
+    "decoys": ["Depois da tempestade vem a bonança", "Fazer uma tempestade num copo de água", "Tirar o cavalinho da chuva"],
     "id": "rebus-pt-chover-a-cantaros",
     "kind": "saying",
     "note": "Chover muito.",
@@ -1762,16 +1670,9 @@
     "tier": "easy"
   },
   {
-    "accepted": [
-      "Matar dois coelhos de uma cajadada só",
-      "Matar dois coelhos com uma cajadada"
-    ],
+    "accepted": ["Matar dois coelhos de uma cajadada só", "Matar dois coelhos com uma cajadada"],
     "answer": "Matar dois coelhos de uma cajadada",
-    "decoys": [
-      "Mais vale um pássaro na mão do que dois a voar",
-      "Quem não tem cão caça com gato",
-      "Ir buscar lã e vir tosquiado"
-    ],
+    "decoys": ["Mais vale um pássaro na mão do que dois a voar", "Quem não tem cão caça com gato", "Ir buscar lã e vir tosquiado"],
     "id": "rebus-pt-matar-dois-coelhos-de-uma-cajadada",
     "kind": "saying",
     "note": "Resolver duas coisas de uma só vez.",
@@ -1781,11 +1682,7 @@
   {
     "accepted": ["Chorar lágrimas de crocodilo"],
     "answer": "Lágrimas de crocodilo",
-    "decoys": [
-      "Chorar sobre leite derramado",
-      "Lobo em pele de cordeiro",
-      "Ter memória de elefante"
-    ],
+    "decoys": ["Chorar sobre leite derramado", "Lobo em pele de cordeiro", "Ter memória de elefante"],
     "id": "rebus-pt-lagrimas-de-crocodilo",
     "kind": "saying",
     "note": "Choro fingido, sem sentimento verdadeiro.",
@@ -1795,11 +1692,7 @@
   {
     "accepted": ["Memória de elefante"],
     "answer": "Ter memória de elefante",
-    "decoys": [
-      "Como um elefante numa loja de porcelanas",
-      "Lágrimas de crocodilo",
-      "Ter olhos de lince"
-    ],
+    "decoys": ["Como um elefante numa loja de porcelanas", "Lágrimas de crocodilo", "Ter olhos de lince"],
     "id": "rebus-pt-ter-memoria-de-elefante",
     "kind": "saying",
     "note": "Lembrar-se de tudo, mesmo muito tempo depois.",
@@ -1809,11 +1702,7 @@
   {
     "accepted": ["Chorar sobre o leite derramado"],
     "answer": "Chorar sobre leite derramado",
-    "decoys": [
-      "Lágrimas de crocodilo",
-      "Águas passadas não movem moinhos",
-      "Fazer uma tempestade num copo de água"
-    ],
+    "decoys": ["Lágrimas de crocodilo", "Águas passadas não movem moinhos", "Fazer uma tempestade num copo de água"],
     "id": "rebus-pt-chorar-sobre-leite-derramado",
     "kind": "saying",
     "note": "Lamentar o que já não tem remédio.",
@@ -1823,11 +1712,7 @@
   {
     "accepted": ["A faca e o queijo na mão"],
     "answer": "Ter a faca e o queijo na mão",
-    "decoys": [
-      "Pôr as mãos no fogo",
-      "Mais vale um pássaro na mão do que dois a voar",
-      "Meter a mão na massa"
-    ],
+    "decoys": ["Pôr as mãos no fogo", "Mais vale um pássaro na mão do que dois a voar", "Meter a mão na massa"],
     "id": "rebus-pt-ter-a-faca-e-o-queijo-na-mao",
     "kind": "saying",
     "note": "Ter todo o poder para decidir.",
@@ -1837,11 +1722,7 @@
   {
     "accepted": [],
     "answer": "Filho de peixe sabe nadar",
-    "decoys": [
-      "Estar como peixe na água",
-      "Tal pai, tal filho",
-      "Pela boca morre o peixe"
-    ],
+    "decoys": ["Estar como peixe na água", "Tal pai, tal filho", "Pela boca morre o peixe"],
     "id": "rebus-pt-filho-de-peixe-sabe-nadar",
     "kind": "saying",
     "note": "Os filhos herdam os talentos dos pais.",
@@ -1851,11 +1732,7 @@
   {
     "accepted": ["Ovelha negra", "A ovelha negra"],
     "answer": "Ser a ovelha negra",
-    "decoys": [
-      "Lobo em pele de cordeiro",
-      "Ovelha que berra, bocado que perde",
-      "Cada macaco no seu galho"
-    ],
+    "decoys": ["Lobo em pele de cordeiro", "Ovelha que berra, bocado que perde", "Cada macaco no seu galho"],
     "id": "rebus-pt-ser-a-ovelha-negra",
     "kind": "saying",
     "note": "Ser quem destoa do resto da família ou do grupo.",
@@ -1865,11 +1742,7 @@
   {
     "accepted": [],
     "answer": "Depois da tempestade vem a bonança",
-    "decoys": [
-      "Quem semeia ventos colhe tempestades",
-      "Fazer uma tempestade num copo de água",
-      "Há males que vêm por bem"
-    ],
+    "decoys": ["Quem semeia ventos colhe tempestades", "Fazer uma tempestade num copo de água", "Há males que vêm por bem"],
     "id": "rebus-pt-depois-da-tempestade-vem-a-bonanca",
     "kind": "saying",
     "note": "Depois dos maus momentos vêm os bons.",
@@ -1879,11 +1752,7 @@
   {
     "accepted": ["Mais vale tarde que nunca"],
     "answer": "Mais vale tarde do que nunca",
-    "decoys": [
-      "Mais vale prevenir do que remediar",
-      "Mais vale só do que mal acompanhado",
-      "Deus ajuda quem cedo madruga"
-    ],
+    "decoys": ["Mais vale prevenir do que remediar", "Mais vale só do que mal acompanhado", "Deus ajuda quem cedo madruga"],
     "id": "rebus-pt-mais-vale-tarde-do-que-nunca",
     "kind": "saying",
     "note": "É melhor fazer algo com atraso do que não o fazer.",
@@ -1893,11 +1762,7 @@
   {
     "accepted": ["Pôr as mãos no fogo por alguém", "Pôr a mão no fogo"],
     "answer": "Pôr as mãos no fogo",
-    "decoys": [
-      "Brincar com o fogo",
-      "Ter a faca e o queijo na mão",
-      "Meter os pés pelas mãos"
-    ],
+    "decoys": ["Brincar com o fogo", "Ter a faca e o queijo na mão", "Meter os pés pelas mãos"],
     "id": "rebus-pt-por-as-maos-no-fogo",
     "kind": "saying",
     "note": "Garantir a honestidade de alguém.",
@@ -1907,11 +1772,7 @@
   {
     "accepted": [],
     "answer": "Ficar a ver navios",
-    "decoys": [
-      "Ir por água abaixo",
-      "Quem vai ao mar perde o lugar",
-      "Andar com a cabeça nas nuvens"
-    ],
+    "decoys": ["Ir por água abaixo", "Quem vai ao mar perde o lugar", "Andar com a cabeça nas nuvens"],
     "id": "rebus-pt-ficar-a-ver-navios",
     "kind": "saying",
     "note": "Ficar desiludido, sem aquilo que se esperava.",
@@ -1921,11 +1782,7 @@
   {
     "accepted": [],
     "answer": "Engolir sapos",
-    "decoys": [
-      "Engolir em seco",
-      "Pagar o pato",
-      "Comer o pão que o diabo amassou"
-    ],
+    "decoys": ["Engolir em seco", "Pagar o pato", "Comer o pão que o diabo amassou"],
     "id": "rebus-pt-engolir-sapos",
     "kind": "saying",
     "note": "Aceitar calado algo desagradável.",
@@ -1935,11 +1792,7 @@
   {
     "accepted": ["Macaquinhos no sótão"],
     "answer": "Ter macaquinhos no sótão",
-    "decoys": [
-      "Cada macaco no seu galho",
-      "Vai pentear macacos",
-      "Ter um parafuso a menos"
-    ],
+    "decoys": ["Cada macaco no seu galho", "Vai pentear macacos", "Ter um parafuso a menos"],
     "id": "rebus-pt-ter-macaquinhos-no-sotao",
     "kind": "saying",
     "note": "Ter ideias disparatadas, ser um pouco maluco.",
@@ -1947,16 +1800,9 @@
     "tier": "medium"
   },
   {
-    "accepted": [
-      "Com a pulga atrás da orelha",
-      "Ficar com a pulga atrás da orelha"
-    ],
+    "accepted": ["Com a pulga atrás da orelha", "Ficar com a pulga atrás da orelha"],
     "answer": "Estar com a pulga atrás da orelha",
-    "decoys": [
-      "Fazer ouvidos de mercador",
-      "Dar com a língua nos dentes",
-      "Ter macaquinhos no sótão"
-    ],
+    "decoys": ["Fazer ouvidos de mercador", "Dar com a língua nos dentes", "Ter macaquinhos no sótão"],
     "id": "rebus-pt-estar-com-a-pulga-atras-da-orelha",
     "kind": "saying",
     "note": "Desconfiar de alguma coisa.",
@@ -1966,11 +1812,7 @@
   {
     "accepted": ["Meter o nariz onde não se é chamado"],
     "answer": "Meter o nariz onde não é chamado",
-    "decoys": [
-      "Torcer o nariz",
-      "Meter a foice em seara alheia",
-      "Dar com o nariz na porta"
-    ],
+    "decoys": ["Torcer o nariz", "Meter a foice em seara alheia", "Dar com o nariz na porta"],
     "id": "rebus-pt-meter-o-nariz-onde-nao-e-chamado",
     "kind": "saying",
     "note": "Intrometer-se no que não lhe diz respeito.",
@@ -1980,11 +1822,7 @@
   {
     "accepted": [],
     "answer": "Quem não tem cão caça com gato",
-    "decoys": [
-      "Cão que ladra não morde",
-      "Gato escaldado de água fria tem medo",
-      "À noite todos os gatos são pardos"
-    ],
+    "decoys": ["Cão que ladra não morde", "Gato escaldado de água fria tem medo", "À noite todos os gatos são pardos"],
     "id": "rebus-pt-quem-nao-tem-cao-caca-com-gato",
     "kind": "saying",
     "note": "Quem não tem o que precisa arranja-se com o que tem.",
@@ -1994,11 +1832,7 @@
   {
     "accepted": ["Grão a grão enche a galinha o papo"],
     "answer": "De grão a grão enche a galinha o papo",
-    "decoys": [
-      "A galinha da vizinha é sempre melhor do que a minha",
-      "Deitar-se com as galinhas",
-      "Água mole em pedra dura, tanto bate até que fura"
-    ],
+    "decoys": ["A galinha da vizinha é sempre melhor do que a minha", "Deitar-se com as galinhas", "Água mole em pedra dura, tanto bate até que fura"],
     "id": "rebus-pt-de-grao-a-grao-enche-a-galinha-o-papo",
     "kind": "saying",
     "note": "Pouco a pouco junta-se muito.",
@@ -2008,11 +1842,7 @@
   {
     "accepted": [],
     "answer": "Quem vê caras não vê corações",
-    "decoys": [
-      "Nem tudo o que reluz é ouro",
-      "Longe da vista, longe do coração",
-      "O hábito não faz o monge"
-    ],
+    "decoys": ["Nem tudo o que reluz é ouro", "Longe da vista, longe do coração", "O hábito não faz o monge"],
     "id": "rebus-pt-quem-ve-caras-nao-ve-coracoes",
     "kind": "saying",
     "note": "As aparências enganam.",
@@ -2020,16 +1850,9 @@
     "tier": "medium"
   },
   {
-    "accepted": [
-      "Cavalo dado não se olha o dente",
-      "A cavalo dado não se olha os dentes"
-    ],
+    "accepted": ["Cavalo dado não se olha o dente", "A cavalo dado não se olha os dentes"],
     "answer": "A cavalo dado não se olha o dente",
-    "decoys": [
-      "Tirar o cavalinho da chuva",
-      "Cão que ladra não morde",
-      "Pôr o carro à frente dos bois"
-    ],
+    "decoys": ["Tirar o cavalinho da chuva", "Cão que ladra não morde", "Pôr o carro à frente dos bois"],
     "id": "rebus-pt-a-cavalo-dado-nao-se-olha-o-dente",
     "kind": "saying",
     "note": "Não se critica um presente.",
@@ -2039,11 +1862,7 @@
   {
     "accepted": [],
     "answer": "Dar com a língua nos dentes",
-    "decoys": [
-      "Morder a língua",
-      "Não ter papas na língua",
-      "Cão que ladra não morde"
-    ],
+    "decoys": ["Morder a língua", "Não ter papas na língua", "Cão que ladra não morde"],
     "id": "rebus-pt-dar-com-a-lingua-nos-dentes",
     "kind": "saying",
     "note": "Revelar um segredo.",
@@ -2053,11 +1872,7 @@
   {
     "accepted": ["Tempestade num copo de água"],
     "answer": "Fazer uma tempestade num copo de água",
-    "decoys": [
-      "Depois da tempestade vem a bonança",
-      "Quem semeia ventos colhe tempestades",
-      "Chover a cântaros"
-    ],
+    "decoys": ["Depois da tempestade vem a bonança", "Quem semeia ventos colhe tempestades", "Chover a cântaros"],
     "id": "rebus-pt-fazer-uma-tempestade-num-copo-de-agua",
     "kind": "saying",
     "note": "Exagerar um problema pequeno.",
@@ -2077,11 +1892,7 @@
   {
     "accepted": ["Deitar com as galinhas"],
     "answer": "Deitar-se com as galinhas",
-    "decoys": [
-      "De grão a grão enche a galinha o papo",
-      "A galinha da vizinha é sempre melhor do que a minha",
-      "Deus ajuda quem cedo madruga"
-    ],
+    "decoys": ["De grão a grão enche a galinha o papo", "A galinha da vizinha é sempre melhor do que a minha", "Deus ajuda quem cedo madruga"],
     "id": "rebus-pt-deitar-se-com-as-galinhas",
     "kind": "saying",
     "note": "Deitar-se muito cedo.",
@@ -2091,11 +1902,7 @@
   {
     "accepted": ["Tira o cavalinho da chuva"],
     "answer": "Tirar o cavalinho da chuva",
-    "decoys": [
-      "A cavalo dado não se olha o dente",
-      "Chover a cântaros",
-      "Pôr o carro à frente dos bois"
-    ],
+    "decoys": ["A cavalo dado não se olha o dente", "Chover a cântaros", "Pôr o carro à frente dos bois"],
     "id": "rebus-pt-tirar-o-cavalinho-da-chuva",
     "kind": "saying",
     "note": "Desistir de uma pretensão.",
@@ -2105,11 +1912,7 @@
   {
     "accepted": ["Um lobo em pele de cordeiro", "Lobo com pele de cordeiro"],
     "answer": "Lobo em pele de cordeiro",
-    "decoys": [
-      "Ser a ovelha negra",
-      "Quem não quer ser lobo não lhe veste a pele",
-      "Lágrimas de crocodilo"
-    ],
+    "decoys": ["Ser a ovelha negra", "Quem não quer ser lobo não lhe veste a pele", "Lágrimas de crocodilo"],
     "id": "rebus-pt-lobo-em-pele-de-cordeiro",
     "kind": "saying",
     "note": "Alguém mau que se faz passar por inofensivo.",
@@ -2119,11 +1922,7 @@
   {
     "accepted": [],
     "answer": "Quem semeia ventos colhe tempestades",
-    "decoys": [
-      "Depois da tempestade vem a bonança",
-      "Quem com ferros mata com ferros morre",
-      "Fazer uma tempestade num copo de água"
-    ],
+    "decoys": ["Depois da tempestade vem a bonança", "Quem com ferros mata com ferros morre", "Fazer uma tempestade num copo de água"],
     "id": "rebus-pt-quem-semeia-ventos-colhe-tempestades",
     "kind": "saying",
     "note": "Quem provoca o mal acaba por sofrer as consequências.",
@@ -2133,11 +1932,7 @@
   {
     "accepted": [],
     "answer": "Bater as botas",
-    "decoys": [
-      "Esticar o pernil",
-      "Ir desta para melhor",
-      "Levantar-se com o pé esquerdo"
-    ],
+    "decoys": ["Esticar o pernil", "Ir desta para melhor", "Levantar-se com o pé esquerdo"],
     "id": "rebus-pt-bater-as-botas",
     "kind": "saying",
     "note": "Morrer.",
@@ -2147,11 +1942,7 @@
   {
     "accepted": [],
     "answer": "Cada macaco no seu galho",
-    "decoys": [
-      "Ter macaquinhos no sótão",
-      "Vai pentear macacos",
-      "Cada um puxa a brasa à sua sardinha"
-    ],
+    "decoys": ["Ter macaquinhos no sótão", "Vai pentear macacos", "Cada um puxa a brasa à sua sardinha"],
     "id": "rebus-pt-cada-macaco-no-seu-galho",
     "kind": "saying",
     "note": "Cada um deve ocupar-se do que é seu.",
@@ -2161,11 +1952,7 @@
   {
     "accepted": [],
     "answer": "Quem tudo quer tudo perde",
-    "decoys": [
-      "Mais vale um pássaro na mão do que dois a voar",
-      "Quem muito abarca pouco aperta",
-      "Quem espera sempre alcança"
-    ],
+    "decoys": ["Mais vale um pássaro na mão do que dois a voar", "Quem muito abarca pouco aperta", "Quem espera sempre alcança"],
     "id": "rebus-pt-quem-tudo-quer-tudo-perde",
     "kind": "saying",
     "note": "Quem é ganancioso acaba sem nada.",
@@ -2175,11 +1962,7 @@
   {
     "accepted": ["Em casa de ferreiro espeto de pau"],
     "answer": "Em casa de ferreiro, espeto de pau",
-    "decoys": [
-      "Santos da casa não fazem milagres",
-      "Cada um puxa a brasa à sua sardinha",
-      "Quem com ferros mata com ferros morre"
-    ],
+    "decoys": ["Santos da casa não fazem milagres", "Cada um puxa a brasa à sua sardinha", "Quem com ferros mata com ferros morre"],
     "id": "rebus-pt-em-casa-de-ferreiro-espeto-de-pau",
     "kind": "saying",
     "note": "Falta muitas vezes em casa aquilo que se faz para os outros.",
@@ -2189,11 +1972,7 @@
   {
     "accepted": ["Água mole em pedra dura tanto bate até que fura"],
     "answer": "Água mole em pedra dura, tanto bate até que fura",
-    "decoys": [
-      "De grão a grão enche a galinha o papo",
-      "Quem espera sempre alcança",
-      "Águas passadas não movem moinhos"
-    ],
+    "decoys": ["De grão a grão enche a galinha o papo", "Quem espera sempre alcança", "Águas passadas não movem moinhos"],
     "id": "rebus-pt-agua-mole-em-pedra-dura-tanto-bate-ate-que-fura",
     "kind": "saying",
     "note": "Com persistência consegue-se tudo.",
@@ -2203,11 +1982,7 @@
   {
     "accepted": ["Dar pérolas a porcos"],
     "answer": "Deitar pérolas a porcos",
-    "decoys": [
-      "Ser a ovelha negra",
-      "Comprar gato por lebre",
-      "Burro velho não aprende línguas"
-    ],
+    "decoys": ["Ser a ovelha negra", "Comprar gato por lebre", "Burro velho não aprende línguas"],
     "id": "rebus-pt-deitar-perolas-a-porcos",
     "kind": "saying",
     "note": "Oferecer algo valioso a quem não o sabe apreciar.",
@@ -2217,11 +1992,7 @@
   {
     "accepted": [],
     "answer": "Gato escaldado de água fria tem medo",
-    "decoys": [
-      "À noite todos os gatos são pardos",
-      "Comprar gato por lebre",
-      "Quem não tem cão caça com gato"
-    ],
+    "decoys": ["À noite todos os gatos são pardos", "Comprar gato por lebre", "Quem não tem cão caça com gato"],
     "id": "rebus-pt-gato-escaldado-de-agua-fria-tem-medo",
     "kind": "saying",
     "note": "Quem já sofreu uma vez fica desconfiado.",
@@ -2241,11 +2012,7 @@
   {
     "accepted": ["Ver-se grego para", "Estar a ver-se grego"],
     "answer": "Ver-se grego",
-    "decoys": [
-      "Pensar na morte da bezerra",
-      "Andar com a cabeça nas nuvens",
-      "Ficar a ver navios"
-    ],
+    "decoys": ["Pensar na morte da bezerra", "Andar com a cabeça nas nuvens", "Ficar a ver navios"],
     "id": "rebus-pt-ver-se-grego",
     "kind": "saying",
     "note": "Ter muita dificuldade em fazer algo.",
@@ -2255,11 +2022,7 @@
   {
     "accepted": ["Rei na barriga"],
     "answer": "Ter o rei na barriga",
-    "decoys": [
-      "Ter a faca e o queijo na mão",
-      "Ter o coração ao pé da boca",
-      "Ter macaquinhos no sótão"
-    ],
+    "decoys": ["Ter a faca e o queijo na mão", "Ter o coração ao pé da boca", "Ter macaquinhos no sótão"],
     "id": "rebus-pt-ter-o-rei-na-barriga",
     "kind": "saying",
     "note": "Ser arrogante, julgar-se superior aos outros.",
@@ -2269,11 +2032,7 @@
   {
     "accepted": ["Zero à esquerda"],
     "answer": "Ser um zero à esquerda",
-    "decoys": [
-      "Levantar-se com o pé esquerdo",
-      "Meter os pés pelas mãos",
-      "Ser a ovelha negra"
-    ],
+    "decoys": ["Levantar-se com o pé esquerdo", "Meter os pés pelas mãos", "Ser a ovelha negra"],
     "id": "rebus-pt-ser-um-zero-a-esquerda",
     "kind": "saying",
     "note": "Não valer nada, ser incompetente.",
@@ -2283,11 +2042,7 @@
   {
     "accepted": [],
     "answer": "Pensar na morte da bezerra",
-    "decoys": [
-      "Andar com a cabeça nas nuvens",
-      "Ver-se grego",
-      "Bater as botas"
-    ],
+    "decoys": ["Andar com a cabeça nas nuvens", "Ver-se grego", "Bater as botas"],
     "id": "rebus-pt-pensar-na-morte-da-bezerra",
     "kind": "saying",
     "note": "Estar distraído, absorto nos pensamentos.",
@@ -2297,11 +2052,7 @@
   {
     "accepted": [],
     "answer": "Pôr o carro à frente dos bois",
-    "decoys": [
-      "Tirar o cavalinho da chuva",
-      "A cavalo dado não se olha o dente",
-      "Meter os pés pelas mãos"
-    ],
+    "decoys": ["Tirar o cavalinho da chuva", "A cavalo dado não se olha o dente", "Meter os pés pelas mãos"],
     "id": "rebus-pt-por-o-carro-a-frente-dos-bois",
     "kind": "saying",
     "note": "Fazer as coisas pela ordem errada, precipitar-se.",
@@ -2311,11 +2062,7 @@
   {
     "accepted": [],
     "answer": "Custar os olhos da cara",
-    "decoys": [
-      "Pagar o pato",
-      "Quem vê caras não vê corações",
-      "Abrir os olhos a alguém"
-    ],
+    "decoys": ["Pagar o pato", "Quem vê caras não vê corações", "Abrir os olhos a alguém"],
     "id": "rebus-pt-custar-os-olhos-da-cara",
     "kind": "saying",
     "note": "Ser muito caro.",
@@ -2325,11 +2072,7 @@
   {
     "accepted": [],
     "answer": "Uma andorinha não faz a primavera",
-    "decoys": [
-      "Mais vale um pássaro na mão do que dois a voar",
-      "Depois da tempestade vem a bonança",
-      "Quem semeia ventos colhe tempestades"
-    ],
+    "decoys": ["Mais vale um pássaro na mão do que dois a voar", "Depois da tempestade vem a bonança", "Quem semeia ventos colhe tempestades"],
     "id": "rebus-pt-uma-andorinha-nao-faz-a-primavera",
     "kind": "saying",
     "note": "Um caso isolado não faz a regra.",
@@ -2339,15 +2082,851 @@
   {
     "accepted": [],
     "answer": "Burro velho não aprende línguas",
-    "decoys": [
-      "A cavalo dado não se olha o dente",
-      "Cada macaco no seu galho",
-      "Filho de peixe sabe nadar"
-    ],
+    "decoys": ["A cavalo dado não se olha o dente", "Cada macaco no seu galho", "Filho de peixe sabe nadar"],
     "id": "rebus-pt-burro-velho-nao-aprende-linguas",
     "kind": "saying",
     "note": "Com a idade é difícil aprender coisas novas.",
     "rebus": "🐴👴 🚫📚",
     "tier": "hard"
+  },
+  {
+    "accepted": ["Ursinho Puff", "Winnie", "O Ursinho Puff"],
+    "answer": "Winnie the Pooh",
+    "decoys": ["Paddington", "Ted", "Kenai e Koda"],
+    "id": "rebus-pt-winnie-the-pooh",
+    "kind": "film",
+    "note": "Disney, 1977.",
+    "rebus": "🐻🍯",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Dumbo",
+    "decoys": ["Bambi", "Madagáscar", "O Livro da Selva"],
+    "id": "rebus-pt-dumbo",
+    "kind": "film",
+    "note": "Ben Sharpsteen, 1941.",
+    "rebus": "🐘👂🎪",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Bambi",
+    "decoys": ["Dumbo", "Papuça e Dentuça", "Kenai e Koda"],
+    "id": "rebus-pt-bambi",
+    "kind": "film",
+    "note": "David Hand, 1942.",
+    "rebus": "🦌🌲🐰",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Bee Movie"],
+    "answer": "A História de Uma Abelha",
+    "decoys": ["Uma Vida de Inseto", "A Abelha Maia", "Formiga Z"],
+    "id": "rebus-pt-a-historia-de-uma-abelha",
+    "kind": "film",
+    "note": "Simon J. Smith e Steve Hickner, 2007.",
+    "rebus": "🐝🎬",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Happy Feet",
+    "decoys": ["A Marcha dos Pinguins", "Madagáscar", "A Idade do Gelo"],
+    "id": "rebus-pt-happy-feet",
+    "kind": "film",
+    "note": "George Miller, 2006.",
+    "rebus": "😊🐧🦶",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "King Kong",
+    "decoys": ["Godzilla", "Tarzan", "O Planeta dos Macacos"],
+    "id": "rebus-pt-king-kong",
+    "kind": "film",
+    "note": "Merian C. Cooper e Ernest B. Schoedsack, 1933.",
+    "rebus": "🦍🏙️✈️",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Godzilla",
+    "decoys": ["King Kong", "Parque Jurássico", "Batalha do Pacífico"],
+    "id": "rebus-pt-godzilla",
+    "kind": "film",
+    "note": "Ishirō Honda, 1954.",
+    "rebus": "🦖🌊🏙️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Ant-Man", "Homem Formiga"],
+    "answer": "Homem-Formiga",
+    "decoys": ["Homem-Aranha", "Homem de Ferro", "Formiga Z"],
+    "id": "rebus-pt-homem-formiga",
+    "kind": "film",
+    "note": "Peyton Reed, 2015.",
+    "rebus": "🐜👨",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Iron Man"],
+    "answer": "Homem de Ferro",
+    "decoys": ["O Exterminador Implacável", "RoboCop", "Homem-Formiga"],
+    "id": "rebus-pt-homem-de-ferro",
+    "kind": "film",
+    "note": "Jon Favreau, 2008.",
+    "rebus": "🤖👨🔴",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Hulk", "Incrível Hulk"],
+    "answer": "O Incrível Hulk",
+    "decoys": ["Grinch", "Shrek", "A Máscara"],
+    "id": "rebus-pt-o-incrivel-hulk",
+    "kind": "film",
+    "note": "Louis Leterrier, 2008.",
+    "rebus": "🟢💪😡",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Thor",
+    "decoys": ["Hércules", "Homem de Ferro", "Aquaman"],
+    "id": "rebus-pt-thor",
+    "kind": "film",
+    "note": "Kenneth Branagh, 2011.",
+    "rebus": "🔨⚡👨",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Pantera Negra"],
+    "answer": "Black Panther",
+    "decoys": ["A Pantera Cor-de-Rosa", "Catwoman", "Batman"],
+    "id": "rebus-pt-black-panther",
+    "kind": "film",
+    "note": "Ryan Coogler, 2018.",
+    "rebus": "⚫🐆",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Superman", "Super Homem"],
+    "answer": "Super-Homem",
+    "decoys": ["Batman", "Thor", "Capitão América"],
+    "id": "rebus-pt-super-homem",
+    "kind": "film",
+    "note": "Richard Donner, 1978.",
+    "rebus": "🦸‍♂️🔴🔵",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["A Coisa", "It - A Coisa"],
+    "answer": "It",
+    "decoys": ["Joker", "Chucky", "Dumbo"],
+    "id": "rebus-pt-it",
+    "kind": "film",
+    "note": "Andy Muschietti, 2017.",
+    "rebus": "🤡🎈",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Hotel Transilvânia"],
+    "answer": "Hotel Transylvania",
+    "decoys": ["Drácula", "Shining", "A Família Addams"],
+    "id": "rebus-pt-hotel-transylvania",
+    "kind": "film",
+    "note": "Genndy Tartakovsky, 2012.",
+    "rebus": "🏨🧛",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["O Grinch"],
+    "answer": "Grinch",
+    "decoys": ["Polar Express", "O Incrível Hulk", "Klaus"],
+    "id": "rebus-pt-grinch",
+    "kind": "film",
+    "note": "Ron Howard, 2000.",
+    "rebus": "🟢😠🎄",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Elemental",
+    "decoys": ["Divertida-Mente", "O Quinto Elemento", "Soul"],
+    "id": "rebus-pt-elemental",
+    "kind": "film",
+    "note": "Peter Sohn, 2023.",
+    "rebus": "🔥❤️💧",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Brave", "Indomável"],
+    "answer": "Brave - Indomável",
+    "decoys": ["Mulan", "Entrelaçados", "Kenai e Koda"],
+    "id": "rebus-pt-brave-indomavel",
+    "kind": "film",
+    "note": "Mark Andrews e Brenda Chapman, 2012.",
+    "rebus": "👩‍🦰🏹🐻",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Mulan",
+    "decoys": ["Brave - Indomável", "Raya e o Último Dragão", "Pocahontas"],
+    "id": "rebus-pt-mulan",
+    "kind": "film",
+    "note": "Barry Cook e Tony Bancroft, 1998.",
+    "rebus": "👧⚔️🐉",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Hércules",
+    "decoys": ["Thor", "Percy Jackson", "Gladiador"],
+    "id": "rebus-pt-hercules",
+    "kind": "film",
+    "note": "Ron Clements e John Musker, 1997.",
+    "rebus": "💪⚡🏛️",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Tarzan",
+    "decoys": ["O Livro da Selva", "King Kong", "George, o Rei da Selva"],
+    "id": "rebus-pt-tarzan",
+    "kind": "film",
+    "note": "Kevin Lima e Chris Buck, 1999.",
+    "rebus": "👶🦍🌴",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Lilo e Stitch"],
+    "answer": "Lilo & Stitch",
+    "decoys": ["Vaiana", "E.T. - O Extraterrestre", "Monstros e Companhia"],
+    "id": "rebus-pt-lilo-stitch",
+    "kind": "film",
+    "note": "Chris Sanders e Dean DeBlois, 2002.",
+    "rebus": "👧🌺👽",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Corcunda de Notre Dame"],
+    "answer": "O Corcunda de Notre Dame",
+    "decoys": ["Os Miseráveis", "O Nome da Rosa", "A Bela e o Monstro"],
+    "id": "rebus-pt-o-corcunda-de-notre-dame",
+    "kind": "film",
+    "note": "Gary Trousdale e Kirk Wise, 1996.",
+    "rebus": "👨🔔⛪",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Dama e o Vagabundo"],
+    "answer": "A Dama e o Vagabundo",
+    "decoys": ["Os 101 Dálmatas", "Papuça e Dentuça", "Os Aristogatos"],
+    "id": "rebus-pt-a-dama-e-o-vagabundo",
+    "kind": "film",
+    "note": "Disney, 1955.",
+    "rebus": "🐶🍝🐕",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Princesa e o Sapo"],
+    "answer": "A Princesa e o Sapo",
+    "decoys": ["A Bela Adormecida", "Shrek", "Uma História de Encantar"],
+    "id": "rebus-pt-a-princesa-e-o-sapo",
+    "kind": "film",
+    "note": "Ron Clements e John Musker, 2009.",
+    "rebus": "👸🐸",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Sonic"],
+    "answer": "Sonic: O Filme",
+    "decoys": ["Super Mario Bros.: O Filme", "Turbo", "Hop"],
+    "id": "rebus-pt-sonic-o-filme",
+    "kind": "film",
+    "note": "Jeff Fowler, 2020.",
+    "rebus": "🔵🦔💨",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Super Mario Bros", "Super Mario", "Mario"],
+    "answer": "Super Mario Bros.: O Filme",
+    "decoys": ["Sonic: O Filme", "Força Ralph", "As Tartarugas Ninja"],
+    "id": "rebus-pt-super-mario-bros-o-filme",
+    "kind": "film",
+    "note": "Aaron Horvath e Michael Jelenic, 2023.",
+    "rebus": "🍄👨🐢",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Barbie",
+    "decoys": ["Pretty Woman", "O Diabo Veste Prada", "Giras e Terríveis"],
+    "id": "rebus-pt-barbie",
+    "kind": "film",
+    "note": "Greta Gerwig, 2023.",
+    "rebus": "👱‍♀️👠💗",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Joker",
+    "decoys": ["It", "Batman", "Esquadrão Suicida"],
+    "id": "rebus-pt-joker",
+    "kind": "film",
+    "note": "Todd Phillips, 2019.",
+    "rebus": "🤡🃏",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Como Treinar o Teu Dragão"],
+    "answer": "Como Treinares o Teu Dragão",
+    "decoys": ["Eragon", "Mulan", "A Lenda do Dragão"],
+    "id": "rebus-pt-como-treinares-o-teu-dragao",
+    "kind": "film",
+    "note": "Chris Sanders e Dean DeBlois, 2010.",
+    "rebus": "👦🐉",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Interstellar",
+    "decoys": ["Perdido em Marte", "Gravidade", "Apollo 13"],
+    "id": "rebus-pt-interstellar",
+    "kind": "film",
+    "note": "Christopher Nolan, 2014.",
+    "rebus": "👨‍🚀⏳🌌",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["The Martian"],
+    "answer": "Perdido em Marte",
+    "decoys": ["Interstellar", "Gravidade", "Desafio Total"],
+    "id": "rebus-pt-perdido-em-marte",
+    "kind": "film",
+    "note": "Ridley Scott, 2015.",
+    "rebus": "👨‍🚀🔴🥔",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["La La Land: Melodia de Amor"],
+    "answer": "La La Land",
+    "decoys": ["Grease", "Moulin Rouge!", "Chicago"],
+    "id": "rebus-pt-la-la-land",
+    "kind": "film",
+    "note": "Damien Chazelle, 2016.",
+    "rebus": "🎹💃🕺🌆",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Dança Comigo"],
+    "answer": "Dirty Dancing",
+    "decoys": ["Grease", "Footloose", "Flashdance"],
+    "id": "rebus-pt-dirty-dancing",
+    "kind": "film",
+    "note": "Emile Ardolino, 1987.",
+    "rebus": "💃🕺🍉",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Ghost", "O Espírito do Amor"],
+    "answer": "Ghost - O Espírito do Amor",
+    "decoys": ["Casper", "O Sexto Sentido", "Beetlejuice"],
+    "id": "rebus-pt-ghost-o-espirito-do-amor",
+    "kind": "film",
+    "note": "Jerry Zucker, 1990.",
+    "rebus": "👻🏺❤️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Forrest Gump",
+    "decoys": ["Rain Man", "Terminal de Aeroporto", "O Náufrago"],
+    "id": "rebus-pt-forrest-gump",
+    "kind": "film",
+    "note": "Robert Zemeckis, 1994.",
+    "rebus": "🏃‍♂️🍫🍤",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Gladiator"],
+    "answer": "Gladiador",
+    "decoys": ["Ben-Hur", "Troia", "300"],
+    "id": "rebus-pt-gladiador",
+    "kind": "film",
+    "note": "Ridley Scott, 2000.",
+    "rebus": "⚔️🏟️🐅",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Scream"],
+    "answer": "Gritos",
+    "decoys": ["Halloween", "Sexta-Feira 13", "Psico"],
+    "id": "rebus-pt-gritos",
+    "kind": "film",
+    "note": "Wes Craven, 1996.",
+    "rebus": "👻🔪📞",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Exorcista"],
+    "answer": "O Exorcista",
+    "decoys": ["Annabelle", "Carrie", "Poltergeist"],
+    "id": "rebus-pt-o-exorcista",
+    "kind": "film",
+    "note": "William Friedkin, 1973.",
+    "rebus": "👧😈✝️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["The Shining"],
+    "answer": "Shining",
+    "decoys": ["Psico", "Misery", "Hotel Transylvania"],
+    "id": "rebus-pt-shining",
+    "kind": "film",
+    "note": "Stanley Kubrick, 1980.",
+    "rebus": "🏨❄️🪓",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Pássaros"],
+    "answer": "Os Pássaros",
+    "decoys": ["Psico", "Rio", "Vertigo"],
+    "id": "rebus-pt-os-passaros",
+    "kind": "film",
+    "note": "Alfred Hitchcock, 1963.",
+    "rebus": "🐦🐦🐦😱",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Oppenheimer",
+    "decoys": ["Tenet", "Dr. Estranhoamor", "Uma Mente Brilhante"],
+    "id": "rebus-pt-oppenheimer",
+    "kind": "film",
+    "note": "Christopher Nolan, 2023.",
+    "rebus": "👨‍🔬💣☢️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Dune"],
+    "answer": "Duna",
+    "decoys": ["Lawrence da Arábia", "Mad Max", "A Guerra das Estrelas"],
+    "id": "rebus-pt-duna",
+    "kind": "film",
+    "note": "Denis Villeneuve, 2021.",
+    "rebus": "🏜️🐛",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Mamma Mia"],
+    "answer": "Mamma Mia!",
+    "decoys": ["Quatro Casamentos e Um Funeral", "O Amor Acontece", "Grease"],
+    "id": "rebus-pt-mamma-mia",
+    "kind": "film",
+    "note": "Phyllida Lloyd, 2008.",
+    "rebus": "👰🏝️👨👨👨",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["A Laranja Mecânica"],
+    "answer": "Laranja Mecânica",
+    "decoys": ["Tempos Modernos", "Shining", "Pulp Fiction"],
+    "id": "rebus-pt-laranja-mecanica",
+    "kind": "film",
+    "note": "Stanley Kubrick, 1971.",
+    "rebus": "🍊⚙️",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Miraculous", "Ladybug"],
+    "answer": "Miraculous: As Aventuras de Ladybug",
+    "decoys": ["Winx Club", "Heidi", "Peppa Pig"],
+    "id": "rebus-pt-miraculous-as-aventuras-de-ladybug",
+    "kind": "series",
+    "note": "Thomas Astruc (TF1), 2015.",
+    "rebus": "🐞👧🐱👦🗼",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["A Patrulha Pata", "Paw Patrol"],
+    "answer": "Patrulha Pata",
+    "decoys": ["O Bombeiro Sam", "Scooby-Doo", "Bluey"],
+    "id": "rebus-pt-patrulha-pata",
+    "kind": "series",
+    "note": "Keith Chapman, 2013.",
+    "rebus": "🐶🚒👮",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Scooby Doo"],
+    "answer": "Scooby-Doo",
+    "decoys": ["Casper", "Patrulha Pata", "Os Flintstones"],
+    "id": "rebus-pt-scooby-doo",
+    "kind": "series",
+    "note": "Hanna-Barbera, 1969.",
+    "rebus": "🐶👻🚐",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Tom & Jerry"],
+    "answer": "Tom e Jerry",
+    "decoys": ["Os Marretas", "Bip Bip", "Garfield"],
+    "id": "rebus-pt-tom-e-jerry",
+    "kind": "series",
+    "note": "William Hanna e Joseph Barbera, 1940.",
+    "rebus": "🐱🏃🐭",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Tartarugas Ninja"],
+    "answer": "As Tartarugas Ninja",
+    "decoys": ["Power Rangers", "Dragon Ball", "Franklin"],
+    "id": "rebus-pt-as-tartarugas-ninja",
+    "kind": "series",
+    "note": "Kevin Eastman e Peter Laird, 1987.",
+    "rebus": "🐢🐢🐢🐢🍕",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Bombeiro Sam"],
+    "answer": "O Bombeiro Sam",
+    "decoys": ["Patrulha Pata", "Bob o Construtor", "Noddy"],
+    "id": "rebus-pt-o-bombeiro-sam",
+    "kind": "series",
+    "note": "Série galesa, 1987.",
+    "rebus": "👨‍🚒🔥🚒",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Mr Bean", "Mister Bean"],
+    "answer": "Mr. Bean",
+    "decoys": ["Benny Hill", "Alf", "Columbo"],
+    "id": "rebus-pt-mr-bean",
+    "kind": "series",
+    "note": "Rowan Atkinson e Richard Curtis, 1990.",
+    "rebus": "👨🧸🚗🤐",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Heidi",
+    "decoys": ["A Abelha Maia", "Uma Casa na Pradaria", "Marco"],
+    "id": "rebus-pt-heidi",
+    "kind": "series",
+    "note": "Isao Takahata, 1974.",
+    "rebus": "👧🐐⛰️👴",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "The Last of Us",
+    "decoys": ["The Walking Dead", "Stranger Things", "Chernobyl"],
+    "id": "rebus-pt-the-last-of-us",
+    "kind": "series",
+    "note": "Craig Mazin e Neil Druckmann (HBO), 2023.",
+    "rebus": "🍄🧟👧",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Parabéns a Você", "Parabéns"],
+    "answer": "Parabéns a você",
+    "decoys": ["Pinheirinho de Natal", "A Todos Um Bom Natal", "Celebration"],
+    "id": "rebus-pt-parabens-a-voce",
+    "kind": "song",
+    "note": "Patty e Mildred Hill.",
+    "rebus": "🎂🎉🎶",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Jingle Bells",
+    "decoys": ["Noite Feliz", "A Todos Um Bom Natal", "Last Christmas"],
+    "id": "rebus-pt-jingle-bells",
+    "kind": "song",
+    "note": "James Lord Pierpont, 1857.",
+    "rebus": "🔔🔔🛷",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Noite de Paz"],
+    "answer": "Noite Feliz",
+    "decoys": ["Jingle Bells", "A Todos Um Bom Natal", "Last Christmas"],
+    "id": "rebus-pt-noite-feliz",
+    "kind": "song",
+    "note": "Franz Xaver Gruber, 1818.",
+    "rebus": "🌙😊🎄",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Bebé Tubarão"],
+    "answer": "Baby Shark",
+    "decoys": ["Baby One More Time", "Jingle Bells", "Waka Waka"],
+    "id": "rebus-pt-baby-shark",
+    "kind": "song",
+    "note": "Pinkfong, 2016.",
+    "rebus": "👶🦈",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Eye of the Tiger",
+    "decoys": ["Roar", "We Will Rock You", "The Final Countdown"],
+    "id": "rebus-pt-eye-of-the-tiger",
+    "kind": "song",
+    "note": "Survivor, 1982.",
+    "rebus": "👁️🐯",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Barbie Girl",
+    "decoys": ["Dancing Queen", "Material Girl", "Lollipop"],
+    "id": "rebus-pt-barbie-girl",
+    "kind": "song",
+    "note": "Aqua, 1997.",
+    "rebus": "👱‍♀️👧💗🎶",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Y.M.C.A."],
+    "answer": "YMCA",
+    "decoys": ["In the Navy", "Stayin' Alive", "Macho Man"],
+    "id": "rebus-pt-ymca",
+    "kind": "song",
+    "note": "Village People, 1978.",
+    "rebus": "👷👮🤠🕺",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Its Raining Men"],
+    "answer": "It's Raining Men",
+    "decoys": ["Umbrella", "Purple Rain", "Singin' in the Rain"],
+    "id": "rebus-pt-it-s-raining-men",
+    "kind": "song",
+    "note": "The Weather Girls, 1982.",
+    "rebus": "🌧️👨👨👨",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["De noite todos os gatos são pardos"],
+    "answer": "À noite todos os gatos são pardos",
+    "decoys": ["Gato escondido com o rabo de fora", "Quem não tem cão caça com gato", "Fazer gato-sapato"],
+    "id": "rebus-pt-a-noite-todos-os-gatos-sao-pardos",
+    "kind": "saying",
+    "note": "No escuro tudo se confunde.",
+    "rebus": "🌙🐱🐱🟤",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Gato escondido com o rabo de fora",
+    "decoys": ["À noite todos os gatos são pardos", "Gato escaldado de água fria tem medo", "Fazer gato-sapato"],
+    "id": "rebus-pt-gato-escondido-com-o-rabo-de-fora",
+    "kind": "saying",
+    "note": "Um segredo mal guardado.",
+    "rebus": "📦🐱➰",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Não há fumo sem fogo"],
+    "answer": "Onde há fumo há fogo",
+    "decoys": ["Brincar com o fogo", "Pôr as mãos no fogo", "Deitar lenha na fogueira"],
+    "id": "rebus-pt-onde-ha-fumo-ha-fogo",
+    "kind": "saying",
+    "note": "Um boato tem sempre algo de verdade.",
+    "rebus": "💨➡️🔥",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Brincar com o fogo",
+    "decoys": ["Pôr as mãos no fogo", "Onde há fumo há fogo", "Deitar lenha na fogueira"],
+    "id": "rebus-pt-brincar-com-o-fogo",
+    "kind": "saying",
+    "note": "Correr riscos sem necessidade.",
+    "rebus": "🎲🔥",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "As paredes têm ouvidos",
+    "decoys": ["Mais surdo que uma porta", "Entrar por um ouvido e sair pelo outro", "Dar com a cabeça nas paredes"],
+    "id": "rebus-pt-as-paredes-tem-ouvidos",
+    "kind": "saying",
+    "note": "Alguém pode estar a ouvir.",
+    "rebus": "🧱👂👂",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["O tempo é dinheiro"],
+    "answer": "Tempo é dinheiro",
+    "decoys": ["Dinheiro não traz felicidade", "Dar tempo ao tempo", "Quem espera sempre alcança"],
+    "id": "rebus-pt-tempo-e-dinheiro",
+    "kind": "saying",
+    "note": "Não se deve perder tempo.",
+    "rebus": "⏰💰",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["O dinheiro não traz felicidade"],
+    "answer": "Dinheiro não traz felicidade",
+    "decoys": ["Tempo é dinheiro", "Nem tudo o que reluz é ouro", "O barato sai caro"],
+    "id": "rebus-pt-dinheiro-nao-traz-felicidade",
+    "kind": "saying",
+    "note": "A riqueza não chega para ser feliz.",
+    "rebus": "💰🚫😊",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Nem tudo o que brilha é ouro"],
+    "answer": "Nem tudo o que reluz é ouro",
+    "decoys": ["O hábito não faz o monge", "O silêncio é de ouro", "Dinheiro não traz felicidade"],
+    "id": "rebus-pt-nem-tudo-o-que-reluz-e-ouro",
+    "kind": "saying",
+    "note": "As aparências enganam.",
+    "rebus": "✨🚫🥇",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "O hábito não faz o monge",
+    "decoys": ["Nem tudo o que reluz é ouro", "Quem vê caras não vê corações", "Uma andorinha não faz a primavera"],
+    "id": "rebus-pt-o-habito-nao-faz-o-monge",
+    "kind": "saying",
+    "note": "Não se julga pela aparência.",
+    "rebus": "👘🚫🙏",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "O amor é cego",
+    "decoys": ["Longe da vista, longe do coração", "Amor com amor se paga", "Quem vê caras não vê corações"],
+    "id": "rebus-pt-o-amor-e-cego",
+    "kind": "saying",
+    "note": "Não vemos os defeitos de quem amamos.",
+    "rebus": "❤️🙈",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Longe da vista longe do coração"],
+    "answer": "Longe da vista, longe do coração",
+    "decoys": ["O amor é cego", "Quem vê caras não vê corações", "Custar os olhos da cara"],
+    "id": "rebus-pt-longe-da-vista-longe-do-coracao",
+    "kind": "saying",
+    "note": "Esquecemos depressa quem está ausente.",
+    "rebus": "👀↔️ ❤️↔️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Colocar todos os ovos no mesmo cesto", "Não pôr os ovos todos no mesmo cesto"],
+    "answer": "Pôr todos os ovos no mesmo cesto",
+    "decoys": ["Não se fazem omeletes sem ovos", "Pisar ovos", "De grão a grão enche a galinha o papo"],
+    "id": "rebus-pt-por-todos-os-ovos-no-mesmo-cesto",
+    "kind": "saying",
+    "note": "Apostar tudo numa só coisa.",
+    "rebus": "🥚🥚🥚🧺",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Sem ovos não se fazem omeletes"],
+    "answer": "Não se fazem omeletes sem ovos",
+    "decoys": ["Pôr todos os ovos no mesmo cesto", "Pisar ovos", "Em casa de ferreiro, espeto de pau"],
+    "id": "rebus-pt-nao-se-fazem-omeletes-sem-ovos",
+    "kind": "saying",
+    "note": "É preciso ter os meios.",
+    "rebus": "🍳🚫🥚",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["O peixe morre pela boca"],
+    "answer": "Pela boca morre o peixe",
+    "decoys": ["Filho de peixe sabe nadar", "Como peixe na água", "Quem tem boca vai a Roma"],
+    "id": "rebus-pt-pela-boca-morre-o-peixe",
+    "kind": "saying",
+    "note": "Falar demais traz problemas.",
+    "rebus": "🐟👄💀",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Quem tem boca vai a Roma",
+    "decoys": ["Pela boca morre o peixe", "Todos os caminhos vão dar a Roma", "Em Roma sê romano"],
+    "id": "rebus-pt-quem-tem-boca-vai-a-roma",
+    "kind": "saying",
+    "note": "Quem pergunta chega onde quer.",
+    "rebus": "👄➡️🏛️",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Todos os caminhos vão dar a Roma",
+    "decoys": ["Quem tem boca vai a Roma", "Roma e Pavia não se fizeram num dia", "Em Roma sê romano"],
+    "id": "rebus-pt-todos-os-caminhos-vao-dar-a-roma",
+    "kind": "saying",
+    "note": "Há várias maneiras de lá chegar.",
+    "rebus": "🛣️🛣️🛣️➡️🏛️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Estar como peixe na água"],
+    "answer": "Como peixe na água",
+    "decoys": ["Pela boca morre o peixe", "Filho de peixe sabe nadar", "Como duas gotas de água"],
+    "id": "rebus-pt-como-peixe-na-agua",
+    "kind": "saying",
+    "note": "Estar muito à vontade.",
+    "rebus": "🐟💧😊",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Iguais como duas gotas de água"],
+    "answer": "Como duas gotas de água",
+    "decoys": ["Como peixe na água", "Água mole em pedra dura, tanto bate até que fura", "Fazer uma tempestade num copo de água"],
+    "id": "rebus-pt-como-duas-gotas-de-agua",
+    "kind": "saying",
+    "note": "Ser quase igual.",
+    "rebus": "👯💧💧",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Ser teimoso como uma mula", "Teimoso que nem uma mula"],
+    "answer": "Teimoso como uma mula",
+    "decoys": ["A cavalo dado não se olha o dente", "Tirar o cavalinho da chuva", "Burro velho não aprende línguas"],
+    "id": "rebus-pt-teimoso-como-uma-mula",
+    "kind": "saying",
+    "note": "Nunca mudar de ideias.",
+    "rebus": "🙅🐴",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Contar ovelhas", "Contar carneirinhos"],
+    "answer": "Contar carneiros",
+    "decoys": ["Ser a ovelha negra", "Deitar-se com as galinhas", "Lobo em pele de cordeiro"],
+    "id": "rebus-pt-contar-carneiros",
+    "kind": "saying",
+    "note": "Tentar adormecer.",
+    "rebus": "1️⃣🐑2️⃣🐑😴",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Ficar com pele de galinha", "Estar com pele de galinha"],
+    "answer": "Pele de galinha",
+    "decoys": ["Deitar-se com as galinhas", "Quando as galinhas tiverem dentes", "Meter o rabo entre as pernas"],
+    "id": "rebus-pt-pele-de-galinha",
+    "kind": "saying",
+    "note": "Arrepiar-se de frio ou de medo.",
+    "rebus": "🐔😨",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["No dia em que as galinhas tiverem dentes"],
+    "answer": "Quando as galinhas tiverem dentes",
+    "decoys": ["Pele de galinha", "Deitar-se com as galinhas", "Dar com a língua nos dentes"],
+    "id": "rebus-pt-quando-as-galinhas-tiverem-dentes",
+    "kind": "saying",
+    "note": "Nunca.",
+    "rebus": "🐔🦷🦷",
+    "tier": "easy"
   }
 ]

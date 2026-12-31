@@ -21,7 +21,7 @@ const emojisOf = (rebus: string): string[] =>
 const REBUSES = bankedRebusQuestions()
 
 /** Easy rebuses each language holds, enough for a table of children to play an evening on. */
-const EASY_FLOOR = 55
+const EASY_FLOOR = 110
 
 const PORTUGUESE_ASKS = new Set([
   'Que filme?',
@@ -46,7 +46,7 @@ describe('the rebus rubric', () => {
   })
 
   it.each(['fr', 'en', 'pt'] as const)(
-    '[rebus] holds fifty-five easy rebuses in %s',
+    '[rebus] holds its floor of easy rebuses in %s',
     (language) => {
       expect(
         REBUSES.filter(

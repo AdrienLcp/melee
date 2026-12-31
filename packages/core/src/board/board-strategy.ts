@@ -4,7 +4,7 @@ import type { TeamId } from '@melee/protocol/team'
 
 import { byBetterAnswer } from './answer-order'
 import { answerPointsOf } from './answer-points'
-import { onePointOneCase } from './one-point-one-case'
+import { onePointOneCase, PERFECT_ANSWER_CASES } from './one-point-one-case'
 
 /**
  * Whose pawn walks: a team's in a room that plays in teams, a seat's in one
@@ -40,8 +40,6 @@ export type PawnRoundResult = {
 
 export type PawnMove = {
   cases: number
-  /** Present when catch-up walked it a case past what its answer earned. */
-  isLifted?: true
   pawnId: PawnId
 }
 
@@ -69,31 +67,40 @@ export type TrackProgress = {
   moves: PawnMove[]
 }
 
+/** How far behind the leader a pawn is left behind rather than in the race: two perfect answers. */
+export const CATCH_UP_LAG_CASES = 2 * PERFECT_ANSWER_CASES
+
+/** The share of the pawns, rearmost first, catch-up may help: one up to four, two up to eight. */
+const CATCH_UP_SHARE = 1 / 4
+
 /**
- * The one pawn standing alone on the rearmost case, or `null` when the back
- * is shared — two pawns level at the back are a race, not a pawn left behind.
+ * The pawns left behind: in the last quarter of the track, and at least
+ * `CATCH_UP_LAG_CASES` from the leader, so a tight race is left alone. Pawns
+ * level on one case are helped alike.
  */
-const loneLastPawn = ({
+const pawnsLeftBehind = ({
   positions,
   results
 }: {
   positions: ReadonlyMap<PawnId, number>
   results: readonly PawnRoundResult[]
-}): PawnId | null => {
-  const cases = results.map((result) => ({
-    case: positions.get(result.pawnId) ?? 0,
-    pawnId: result.pawnId
-  }))
-  const rearmost = Math.min(...cases.map((entry) => entry.case))
-  const atTheBack = cases.filter((entry) => entry.case === rearmost)
+}): PawnId[] => {
+  const cases = results.map((result) => positions.get(result.pawnId) ?? 0)
+  const lead = Math.max(...cases)
+  const mostHelped = Math.ceil(results.length * CATCH_UP_SHARE)
 
-  return cases.length > 1 && atTheBack.length === 1
-    ? (atTheBack[0]?.pawnId ?? null)
-    : null
+  return results.flatMap(({ pawnId }, at) => {
+    const from = cases[at] ?? 0
+    const furtherBack = cases.filter((other) => other < from).length
+
+    return furtherBack < mostHelped && lead - from >= CATCH_UP_LAG_CASES
+      ? [pawnId]
+      : []
+  })
 }
 
 /**
- * Whether catch-up may lift the lone last pawn a case: only on a round it
+ * Whether catch-up may lift a pawn left behind a case: only on a round it
  * scored in, and never level with — let alone past — a pawn whose answer beat
  * it, because a better answer must walk further. A pawn that answered alike
  * may be passed, which is the whole of what catch-up is for.
@@ -104,7 +111,7 @@ const isLiftedByCatchUp = ({
   results
 }: {
   moves: readonly PawnMove[]
-  pawnId: PawnId | null
+  pawnId: PawnId
   results: readonly PawnRoundResult[]
 }): boolean => {
   const result = results.find((each) => each.pawnId === pawnId)
@@ -142,21 +149,19 @@ export const advanceOnTrack = ({
   strategy: BoardStrategy
 }): TrackProgress => {
   const walked = STRATEGIES[strategy](results)
-  const behind = catchUp ? loneLastPawn({ positions, results }) : null
-  const isBehindLifted =
-    behind !== null &&
-    isLiftedByCatchUp({ moves: walked, pawnId: behind, results })
+  const lifted = catchUp
+    ? pawnsLeftBehind({ positions, results }).filter((pawnId) =>
+        isLiftedByCatchUp({ moves: walked, pawnId, results })
+      )
+    : []
 
   const moves = walked.map((move) => {
     const from = positions.get(move.pawnId) ?? 0
-    const bonus = isBehindLifted && move.pawnId === behind ? 1 : 0
-    const cases = Math.max(0, Math.min(move.cases + bonus, length - from))
+    const bonus = lifted.includes(move.pawnId) ? 1 : 0
 
     return {
       ...move,
-      cases,
-      // A pawn the finish stopped at what it earned was not lifted.
-      ...(cases > move.cases && { isLifted: true as const })
+      cases: Math.max(0, Math.min(move.cases + bonus, length - from))
     }
   })
 

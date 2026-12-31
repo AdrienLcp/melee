@@ -32,6 +32,7 @@ import {
   TILING_RULES
 } from '@melee/core/puzzles/rules'
 import { hasJoinedAfterStart } from '@melee/core/round/round-roster'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { clockedPay } from '@melee/core/scoring/speed-bonus'
 import { isPaidForSpeed, pointsFor } from '@melee/core/scoring/verdict'
@@ -474,7 +475,7 @@ export const payPuzzles = (room: Room): void => {
     const participant = room.players.get(playerId)
 
     if (participant !== undefined) {
-      participant.score += points
+      participant.score += countedPoints(points)
     }
 
     return {

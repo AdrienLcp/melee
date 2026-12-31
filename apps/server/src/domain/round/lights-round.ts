@@ -19,6 +19,7 @@ import { bestHitsOf } from '@melee/core/lights/hits-pay'
 import { lightsRunOf } from '@melee/core/lights/lights-run'
 import { isRoundInPlay } from '@melee/core/room/room-phase'
 import { hasJoinedAfterStart } from '@melee/core/round/round-roster'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { pointsFor } from '@melee/core/scoring/verdict'
 
@@ -207,7 +208,7 @@ export const payLights = (room: Room): void => {
     const participant = room.players.get(playerId)
 
     if (participant !== undefined) {
-      participant.score += points
+      participant.score += countedPoints(points)
     }
 
     return {

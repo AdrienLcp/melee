@@ -23,6 +23,7 @@ import {
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
 import { worthOfClue } from '@melee/core/fiveclues/clue-pay'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 
 import {
   fiveCluesAnswerOf,
@@ -576,7 +577,7 @@ describe('a five-clues round through the seam', () => {
     expect(second?.points).toBeLessThanOrEqual(worthOfClue(1))
     expect(
       hostView(host)?.players.find(({ id }) => id === idOf(zoe))?.score
-    ).toBe(first?.points)
+    ).toBe(countedPoints(first?.points ?? 0))
   })
 
   it('[fiveclues] refuses a latecomer’s guess', async () => {
@@ -831,7 +832,7 @@ describe('a five-clues round on the buzzer', () => {
     )
     expect(
       hostView(host)?.players.find(({ id }) => id === idOf(zoe))?.score
-    ).toBe(won?.points)
+    ).toBe(countedPoints(won?.points ?? 0))
   }, 15_000)
 
   it('[fiveclues] sits a seated console out of a buzzer round and hands it the country to judge', async () => {

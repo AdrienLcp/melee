@@ -6,6 +6,7 @@ import {
   roomsChoice,
   tallyBallots
 } from '@melee/core/mostlikely/tally'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 
 import type { Room, Round } from '@/domain/room/room'
@@ -47,7 +48,7 @@ export const payBallotsWithTheRoom = (room: Room): void => {
     const attempts = round.attempts.find((entry) => entry.playerId === playerId)
 
     if (participant !== undefined) {
-      participant.score += points
+      participant.score += countedPoints(points)
     }
 
     if (attempts !== undefined) {

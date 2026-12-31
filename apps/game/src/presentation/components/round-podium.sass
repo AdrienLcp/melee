@@ -143,24 +143,7 @@
         white-space: nowrap
 
       .words + .took,
-      .lift + .took,
       .took + .points
-        margin-inline-start: 0
-
-      // Why the pawn walked a case past an answer like its own.
-      .lift
-        @include typography.caption-strong
-
-        // Gives way before the name does, in a row that holds all of it.
-        flex: 0 100 auto
-        margin-inline-start: auto
-        min-width: 0
-        overflow-x: clip
-        text-overflow: ellipsis
-        white-space: nowrap
-
-      .words + .lift,
-      .lift + .points
         margin-inline-start: 0
 
       // Nothing sent: said once, quietly, where the words would be.
@@ -261,11 +244,8 @@
           text-align: start
           white-space: normal
 
-        > :is(.lift, .took)
+        > .took
           margin-inline-start: auto
-
-        > .lift + .took
-          margin-inline-start: 0
 
       // A count and how far off it stopped, or the lights hit in marks.
       .counted,

@@ -17,6 +17,8 @@ import {
 } from '@melee/protocol/server-message'
 import { PROTOCOL_VERSION } from '@melee/protocol/version'
 
+import { countedPoints } from '@melee/core/scoring/counted-points'
+
 import { startRoomHarness } from './node-room-harness'
 import {
   errorsIn,
@@ -776,7 +778,7 @@ describe('a spoken black-square round through the seam', () => {
       [playerView(ben)?.youId, sheetPays({ found: 1 + 2 + 2 })]
     ])
     expect(view?.teams.map(({ score }) => score)).toEqual([
-      sheetPays({ found: 1 + 2 + 2 }),
+      countedPoints(sheetPays({ found: 1 + 2 + 2 })),
       0
     ])
     expect(revealed?.answers[3]?.foundBy).toEqual([

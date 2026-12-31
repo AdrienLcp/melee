@@ -1204,7 +1204,6 @@ const PORTUGUESE = defineDictionary({
       ),
       level: 'Empate na frente'
     },
-    lifted: 'Ajuda ao último',
     more: '+{count:number}',
     points: 'Aos pontos',
     recentre: 'Recentrar',
@@ -1216,8 +1215,8 @@ const PORTUGUESE = defineDictionary({
     },
     setting: {
       catchUp: {
-        hint: 'Quem estiver sozinho no último lugar avança mais uma casa numa ronda em que pontue.',
-        label: 'Ajudar o último'
+        hint: 'Quem estiver longe do primeiro avança mais uma casa numa ronda em que pontue.',
+        label: 'Ajudar os últimos'
       },
       /** The lobby's board preview, which opens the setup on the board's strip. */
       hint: {
@@ -2508,6 +2507,7 @@ const PORTUGUESE = defineDictionary({
         seconds: { maximumFractionDigits: 1, minimumFractionDigits: 1 }
       }
     }),
+    deadOn: 'Em cheio',
     endCount: 'Parar a contagem',
     gap: defineTranslation('{seconds:number} s', {
       number: {

@@ -1073,7 +1073,6 @@ export const EN_DICTIONARY = defineDictionary({
       ),
       level: 'Level at the front'
     },
-    lifted: 'Last-place boost',
     more: '+{count:number}',
     points: 'On points',
     recentre: 'Back to my square',
@@ -1085,8 +1084,8 @@ export const EN_DICTIONARY = defineDictionary({
     },
     setting: {
       catchUp: {
-        hint: 'Whoever is alone in last place moves one square more on a round they score.',
-        label: 'Help whoever is last'
+        hint: 'Whoever is far behind the leader moves one square more on a round they score.',
+        label: 'Help whoever is far behind'
       },
       /** The lobby's board preview, which opens the setup on the board's strip. */
       hint: {
@@ -2298,6 +2297,7 @@ export const EN_DICTIONARY = defineDictionary({
         seconds: { maximumFractionDigits: 1, minimumFractionDigits: 1 }
       }
     }),
+    deadOn: 'Spot on',
     endCount: 'Stop the count',
     gap: defineTranslation('{seconds:number} s', {
       number: {

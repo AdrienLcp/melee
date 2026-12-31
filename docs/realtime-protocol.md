@@ -674,7 +674,7 @@ see one of them.
   in cases a third the size. Catch-up is the one lever that shrank the lead
   without stretching the evening — at two seats of 0.7, 19 % → 15 %, the
   round-10 leader caught 14 % → 21 % of the time, a child finishing at 57 %
-  of the winner's walk instead of 50 % — so it is on by default. The quickest
+  of the winner's walk instead of 50 % — measured when it helped the lone last pawn whatever its lag. The quickest
   perfect answer's case left the balance as it was (the lead 19 % → 19 %).
 
   The window is the spread of arrival two presses made together can show: a
@@ -683,17 +683,18 @@ see one of them.
   and is under what a table can tell apart.
 
 - **Catch-up is the track's, not a strategy's.** With `catchUp` on,
-  `advanceOnTrack` gives one case more to a pawn standing _alone_ on the
-  rearmost case, on a round it scored in — a pawn whose answer walked nought
-  included — **unless that would bring it level with, or past, a pawn whose
-  answer beat it**: a better answer always walks further. A pawn that
-  answered alike may be passed, which is what catch-up is for. Two pawns level
-  at the back are a race, not a team left behind. The field defaults to
-  `false`, a track stored by a host before it existed included, and a
-  ready-made line-up lays its own on whatever track the table plays
-  (`withReadyMadeRoom`): on for the family evening, off for every other.
-  At the reveal the pawn it lifted carries `board.isLifted`, and its row says
-  why it walked further than an answer like its own (`LiftNote`).
+  `advanceOnTrack` gives one case more, on a round it scored in, to a pawn
+  left behind: in the last quarter of the pawns (one up to four, two up to
+  eight, those level with it included) **and** at least `CATCH_UP_LAG_CASES`
+  from the leader, two perfect answers — a tight race is left alone. **Never
+  where it would bring the pawn level with, or past, one whose answer beat
+  it**: a better answer always walks further. A pawn that answered alike may be
+  passed, which is what catch-up is for. The field defaults to `false`, a track
+  stored by a host before it existed included, and a ready-made line-up lays
+  its own on whatever track the table plays (`withReadyMadeRoom`): on for the
+  family evening, off for every other. **No reveal says who was helped**, and no
+  frame carries it: a label naming the last player shamed them in front of the
+  table. The setting's own hint says the rule to the host.
 - **A reveal ranks the round on the answer, never on the squares.** The
   finish stops a perfect answer one case from home at +1, beside a near one
   that walked +1 honestly, so `roundScorers` orders a track's round by

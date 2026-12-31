@@ -180,7 +180,8 @@ face-down cards that every seat turns at once, a pair to whoever turns it.
   `clockedPay`), falling linearly to nothing when the round runs out, on a
   board counted in `POINT`s of a thousand to the printed point so the clock
   separates players by the millisecond: of three quick answers inside one
-  second, the first is paid the most. Only a perfect answer races: an
+  second, the first is paid the most. A total adds the printed point of each
+  award (`countedPoints`), never its thousandths. Only a perfect answer races: an
   imperfect one keeps its nine tenths and no speed, so a nearer pin or a truer
   order is always paid more, and a wrong one earns none — unless the room's `paysForSpeed` is off, stamped on the round as
   it opens, for a table of children beside grandparents where being right is

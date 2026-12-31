@@ -17,6 +17,7 @@ import {
   potAt,
   RUSH_CLIMB_MS
 } from '@melee/core/rush/pot'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 
 import type { Room, Round } from '@/domain/room/room'
@@ -169,7 +170,7 @@ export const payRushTakes = (room: Room): void => {
     const participant = room.players.get(take.playerId)
 
     if (participant !== undefined) {
-      participant.score += take.points
+      participant.score += countedPoints(take.points)
     }
 
     round.awards.push({

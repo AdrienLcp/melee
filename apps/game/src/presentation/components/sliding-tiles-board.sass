@@ -124,7 +124,7 @@
       box-shadow: var(--edge) var(--edge) 0 0 var(--chipboard), var(--shadow-print)
       display: block
       position: relative
-      transition: box-shadow var(--transition-base) var(--ease-out), translate var(--transition-base) var(--ease-out), border-radius var(--transition-slow) var(--ease-out), block-size var(--transition-slow) var(--ease-out)
+      transition: box-shadow var(--transition-base) var(--ease-out), border-radius var(--transition-slow) var(--ease-out), block-size var(--transition-slow) var(--ease-out)
 
     // The number in the corner: two plain corners are never mistaken for
     // each other.
@@ -152,8 +152,9 @@
       opacity: 0
       scale: 1.08
 
-    // A piece beside the hole can go: lifted a little, an arrow at its edge
-    // pointing to the hole.
+    // A piece beside the hole can go: an arrow at its edge pointing to the
+    // hole. Its shadow alone lifts it, since a face moved off its cell leaves
+    // the line of its neighbours.
     // On a chip of the card, so it reads on any flag.
     .toward
       background: color-mix(in oklab, var(--card) 88%, transparent)
@@ -181,14 +182,12 @@
 
     [data-movable] .face
       box-shadow: calc(var(--edge) + var(--stroke-thin)) calc(var(--edge) + var(--stroke-thin)) 0 0 var(--chipboard), var(--shadow-print)
-      translate: 0 calc(var(--stroke-thin) * -1)
 
     .piece[data-held]
       z-index: 3
 
     [data-held] .face
       box-shadow: calc(var(--edge) + var(--stroke-bold)) calc(var(--edge) + var(--stroke-bold)) 0 0 var(--chipboard), var(--shadow-lifted)
-      translate: 0 calc(var(--stroke-bold) * -1)
 
   .sliding-tiles-board[data-playable] .piece[data-movable]
     cursor: grab

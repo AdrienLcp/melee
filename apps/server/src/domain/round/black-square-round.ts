@@ -30,6 +30,7 @@ import {
   withLineBanked
 } from '@melee/core/blacksquare/sheet-pay'
 import { drawSpokenTurn } from '@melee/core/blacksquare/spoken-turn'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { teamForLateSeat } from '@melee/core/team/late-seat'
 
@@ -254,7 +255,7 @@ export const payGuessingTeam = (room: Room): void => {
       return []
     }
 
-    participant.score += points
+    participant.score += countedPoints(points)
 
     return [
       {

@@ -16,6 +16,8 @@ import type {
   PlayerServerMessage
 } from '@melee/protocol/server-message'
 
+import { countedPoints } from '@melee/core/scoring/counted-points'
+
 import { startRoomHarness } from './node-room-harness'
 import {
   errorsIn,
@@ -55,6 +57,10 @@ const sheetPays = ({
   itemCount?: number
   right: number
 }) => Math.round((MOST_A_ROUND_PAYS * right) / itemCount)
+
+/** What that share adds to a total. */
+const totalPays = (sheet: Parameters<typeof sheetPays>[0]): number =>
+  countedPoints(sheetPays(sheet))
 
 /** Strings no fixture, nickname or id could contain by accident. */
 const ANA_SECRET = 'Paprika fumé d’Ana'
@@ -250,7 +256,7 @@ describe('slate', () => {
     await collect({ host, roundId })
     judge({ groupKey: 'sel', host, isCorrect: true, itemIndex: 0, roundId })
     await waitFor(
-      () => scoreOf(host, idOf(ana)) === sheetPays({ right: 1 }),
+      () => scoreOf(host, idOf(ana)) === totalPays({ right: 1 }),
       'the group paid'
     )
 
@@ -287,15 +293,15 @@ describe('slate', () => {
 
     judge({ groupKey: 'sel', host, isCorrect: true, itemIndex: 0, roundId })
     await waitFor(
-      () => scoreOf(host, idOf(bo)) === sheetPays({ right: 1 }),
+      () => scoreOf(host, idOf(bo)) === totalPays({ right: 1 }),
       'the group to be paid'
     )
-    expect(scoreOf(host, idOf(ana))).toBe(sheetPays({ right: 1 }))
+    expect(scoreOf(host, idOf(ana))).toBe(totalPays({ right: 1 }))
 
     await show({ host, itemIndex: 2, roundId })
     judge({ groupKey: 'poivre', host, isCorrect: true, itemIndex: 2, roundId })
     await waitFor(
-      () => scoreOf(host, idOf(ana)) === sheetPays({ right: 2 }),
+      () => scoreOf(host, idOf(ana)) === totalPays({ right: 2 }),
       'the third item paid'
     )
 
@@ -319,8 +325,8 @@ describe('slate', () => {
     )
 
     expect(playerView(ana)?.players.map((player) => player.score)).toEqual([
-      sheetPays({ right: 2 }),
-      sheetPays({ right: 1 })
+      totalPays({ right: 2 }),
+      totalPays({ right: 1 })
     ])
   })
 
@@ -432,7 +438,7 @@ describe('slate', () => {
     await collect({ host, roundId })
     judge({ groupKey: 'sel', host, isCorrect: true, itemIndex: 0, roundId })
     await waitFor(
-      () => scoreOf(host, idOf(cy)) === sheetPays({ right: 1 }),
+      () => scoreOf(host, idOf(cy)) === totalPays({ right: 1 }),
       'the latecomer paid'
     )
 
@@ -459,7 +465,7 @@ describe('slate', () => {
     await close({ host, itemIndex: 1, roundId })
     judge({ groupKey: 'ail', host, isCorrect: true, itemIndex: 1, roundId })
     await waitFor(
-      () => scoreOf(host, idOf(cy)) === sheetPays({ right: 1 }),
+      () => scoreOf(host, idOf(cy)) === totalPays({ right: 1 }),
       'the latecomer paid'
     )
     await collect({ host, roundId })
@@ -529,10 +535,10 @@ describe('slate', () => {
 
     judge({ groupKey: 'paprika', host, isCorrect: true, itemIndex: 0, roundId })
     await waitFor(
-      () => scoreOf(host, idOf(bo)) === sheetPays({ right: 1 }),
+      () => scoreOf(host, idOf(bo)) === totalPays({ right: 1 }),
       'the group paid'
     )
-    expect(scoreOf(host, idOf(ana))).toBe(sheetPays({ right: 1 }))
+    expect(scoreOf(host, idOf(ana))).toBe(totalPays({ right: 1 }))
 
     await show({ host, itemIndex: 1, roundId })
     await show({ host, itemIndex: 0, roundId })
@@ -732,7 +738,7 @@ describe('slate', () => {
     await write({ answer: BO_SECRET, itemIndex: 2, player: bo, roundId })
     judge({ groupKey: 'sel', host, isCorrect: true, itemIndex: 1, roundId })
     await waitFor(
-      () => scoreOf(host, idOf(bo)) === sheetPays({ right: 1 }),
+      () => scoreOf(host, idOf(bo)) === totalPays({ right: 1 }),
       'the item paid'
     )
 

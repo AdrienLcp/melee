@@ -8,6 +8,8 @@ one part.
 
 ### Features
 
+- `[Server]` **450 more emoji rebuses**: 260 in French, 106 in English, 84 in
+  Portuguese, of every difficulty.
 - `[Game]` `[Server]` **A flagged question is cleared from `/admin`**, one line
   or all of them at once, and its rounds stay counted. _La ruée_ no longer
   offers the flag: it deals no question to look at again.
@@ -276,6 +278,13 @@ one part.
 
 ### Improvements
 
+- `[Game]` `[Server]` **A number is read in digits or in words.** _un_ answers
+  _1_ and _12_ answers _douze_, wherever an answer is typed.
+- `[Game]` **_Horloge interne_ says _Pile-poil_** for a count that reads 0.0 s
+  off.
+- `[Game]` `[Server]` **Catch-up helps the last pawns, only when they are far
+  behind, and no screen says so.** It carries the last quarter of the pawns, at
+  least one, once they are six cases behind the leader.
 - `[Game]` **The ready-made evenings are laid as a mosaic.** Each lid takes the
   shape its drawing asks for, wide for the crowd of pawns, tall for the bolt
   and the globe, and the drawings stand out in a light print with an ink
@@ -631,6 +640,11 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A total is the sum of the points shown.** 382 and 94 could read
+  477, the thousandths of each round adding up unseen.
+- `[Game]` **A puzzle piece stays under the finger.** Picked up, it jumped to
+  the middle of the pointer; it now grows from where it lay, held by the spot
+  pressed.
 - `[Game]` **The blind test plays where the network or a blocker cuts Deezer
   off.** The host's screen and the big screen loaded each clip from Deezer
   alone, and stayed silent when it did not answer. They now load it through

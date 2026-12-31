@@ -112,11 +112,7 @@
   {
     "accepted": ["Harry Potter and the Sorcerer's Stone", "Harry Potter"],
     "answer": "Harry Potter and the Philosopher's Stone",
-    "decoys": [
-      "The Chronicles of Narnia",
-      "The Golden Compass",
-      "Percy Jackson & the Olympians: The Lightning Thief"
-    ],
+    "decoys": ["The Chronicles of Narnia", "The Golden Compass", "Percy Jackson & the Olympians: The Lightning Thief"],
     "id": "rebus-en-harry-potter-and-the-philosopher-s-stone",
     "kind": "film",
     "note": "Chris Columbus, 2001.",
@@ -146,11 +142,7 @@
   {
     "accepted": [],
     "answer": "Back to the Future",
-    "decoys": [
-      "Bill & Ted's Excellent Adventure",
-      "The Terminator",
-      "Hot Tub Time Machine"
-    ],
+    "decoys": ["Bill & Ted's Excellent Adventure", "The Terminator", "Hot Tub Time Machine"],
     "id": "rebus-en-back-to-the-future",
     "kind": "film",
     "note": "Robert Zemeckis, 1985.",
@@ -230,11 +222,7 @@
   {
     "accepted": [],
     "answer": "Aladdin",
-    "decoys": [
-      "Sinbad: Legend of the Seven Seas",
-      "The Thief and the Cobbler",
-      "Prince of Persia: The Sands of Time"
-    ],
+    "decoys": ["Sinbad: Legend of the Seven Seas", "The Thief and the Cobbler", "Prince of Persia: The Sands of Time"],
     "id": "rebus-en-aladdin",
     "kind": "film",
     "note": "Ron Clements and John Musker, 1992.",
@@ -414,11 +402,7 @@
   {
     "accepted": [],
     "answer": "Mary Poppins",
-    "decoys": [
-      "Nanny McPhee",
-      "Chitty Chitty Bang Bang",
-      "Bedknobs and Broomsticks"
-    ],
+    "decoys": ["Nanny McPhee", "Chitty Chitty Bang Bang", "Bedknobs and Broomsticks"],
     "id": "rebus-en-mary-poppins",
     "kind": "film",
     "note": "Robert Stevenson, 1964.",
@@ -526,17 +510,9 @@
     "tier": "medium"
   },
   {
-    "accepted": [
-      "The Lord of the Rings",
-      "Lord of the Rings",
-      "The Fellowship of the Ring"
-    ],
+    "accepted": ["The Lord of the Rings", "Lord of the Rings", "The Fellowship of the Ring"],
     "answer": "The Lord of the Rings: The Fellowship of the Ring",
-    "decoys": [
-      "The Hobbit: An Unexpected Journey",
-      "Willow",
-      "The NeverEnding Story"
-    ],
+    "decoys": ["The Hobbit: An Unexpected Journey", "Willow", "The NeverEnding Story"],
     "id": "rebus-en-the-lord-of-the-rings-the-fellowship-of-the-ring",
     "kind": "film",
     "note": "Peter Jackson, 2001.",
@@ -566,11 +542,7 @@
   {
     "accepted": [],
     "answer": "Edward Scissorhands",
-    "decoys": [
-      "Corpse Bride",
-      "Frankenweenie",
-      "The Nightmare Before Christmas"
-    ],
+    "decoys": ["Corpse Bride", "Frankenweenie", "The Nightmare Before Christmas"],
     "id": "rebus-en-edward-scissorhands",
     "kind": "film",
     "note": "Tim Burton, 1990.",
@@ -640,11 +612,7 @@
   {
     "accepted": [],
     "answer": "Chicken Run",
-    "decoys": [
-      "Flushed Away",
-      "Shaun the Sheep Movie",
-      "Wallace & Gromit: The Curse of the Were-Rabbit"
-    ],
+    "decoys": ["Flushed Away", "Shaun the Sheep Movie", "Wallace & Gromit: The Curse of the Were-Rabbit"],
     "id": "rebus-en-chicken-run",
     "kind": "film",
     "note": "Peter Lord and Nick Park, 2000.",
@@ -914,11 +882,7 @@
   {
     "accepted": [],
     "answer": "Wednesday",
-    "decoys": [
-      "Chilling Adventures of Sabrina",
-      "A Series of Unfortunate Events",
-      "Locke & Key"
-    ],
+    "decoys": ["Chilling Adventures of Sabrina", "A Series of Unfortunate Events", "Locke & Key"],
     "id": "rebus-en-wednesday",
     "kind": "series",
     "note": "Alfred Gough and Miles Millar (Netflix), 2022.",
@@ -958,11 +922,7 @@
   {
     "accepted": ["Scooby-Doo", "Scooby Doo"],
     "answer": "Scooby-Doo, Where Are You!",
-    "decoys": [
-      "Courage the Cowardly Dog",
-      "The Real Ghostbusters",
-      "Inspector Gadget"
-    ],
+    "decoys": ["Courage the Cowardly Dog", "The Real Ghostbusters", "Inspector Gadget"],
     "id": "rebus-en-scooby-doo-where-are-you",
     "kind": "series",
     "note": "Joe Ruby and Ken Spears (CBS), 1969.",
@@ -1112,11 +1072,7 @@
   {
     "accepted": [],
     "answer": "Purple Rain",
-    "decoys": [
-      "November Rain",
-      "Have You Ever Seen the Rain",
-      "When Doves Cry"
-    ],
+    "decoys": ["November Rain", "Have You Ever Seen the Rain", "When Doves Cry"],
     "id": "rebus-en-purple-rain",
     "kind": "song",
     "note": "Prince, 1984.",
@@ -1156,11 +1112,7 @@
   {
     "accepted": ["Wonder Wall"],
     "answer": "Wonderwall",
-    "decoys": [
-      "Don't Look Back in Anger",
-      "Another Brick in the Wall",
-      "Champagne Supernova"
-    ],
+    "decoys": ["Don't Look Back in Anger", "Another Brick in the Wall", "Champagne Supernova"],
     "id": "rebus-en-wonderwall",
     "kind": "song",
     "note": "Oasis, 1995.",
@@ -1370,11 +1322,7 @@
   {
     "accepted": [],
     "answer": "Crocodile Rock",
-    "decoys": [
-      "Rock Lobster",
-      "Rock Around the Clock",
-      "Saturday Night's Alright for Fighting"
-    ],
+    "decoys": ["Rock Lobster", "Rock Around the Clock", "Saturday Night's Alright for Fighting"],
     "id": "rebus-en-crocodile-rock",
     "kind": "song",
     "note": "Elton John, 1972.",
@@ -1454,11 +1402,7 @@
   {
     "accepted": [],
     "answer": "Old Town Road",
-    "decoys": [
-      "Take Me Home, Country Roads",
-      "Road to Nowhere",
-      "Hit the Road Jack"
-    ],
+    "decoys": ["Take Me Home, Country Roads", "Road to Nowhere", "Hit the Road Jack"],
     "id": "rebus-en-old-town-road",
     "kind": "song",
     "note": "Lil Nas X, 2018.",
@@ -1508,11 +1452,7 @@
   {
     "accepted": [],
     "answer": "Walking on Sunshine",
-    "decoys": [
-      "Walking on the Moon",
-      "Here Comes the Sun",
-      "Good Day Sunshine"
-    ],
+    "decoys": ["Walking on the Moon", "Here Comes the Sun", "Good Day Sunshine"],
     "id": "rebus-en-walking-on-sunshine",
     "kind": "song",
     "note": "Katrina and the Waves, 1985.",
@@ -1520,10 +1460,7 @@
     "tier": "medium"
   },
   {
-    "accepted": [
-      "Sweet Dreams (Are Made of This)",
-      "Sweet Dreams Are Made of This"
-    ],
+    "accepted": ["Sweet Dreams (Are Made of This)", "Sweet Dreams Are Made of This"],
     "answer": "Sweet Dreams",
     "decoys": ["Sweet Caroline", "Dream On", "Daydream Believer"],
     "id": "rebus-en-sweet-dreams",
@@ -1605,11 +1542,7 @@
   {
     "accepted": ["It's raining cats and dogs"],
     "answer": "Raining cats and dogs",
-    "decoys": [
-      "Let the cat out of the bag",
-      "Every dog has its day",
-      "Come rain or shine"
-    ],
+    "decoys": ["Let the cat out of the bag", "Every dog has its day", "Come rain or shine"],
     "id": "rebus-en-raining-cats-and-dogs",
     "kind": "saying",
     "note": "Raining very heavily.",
@@ -1649,11 +1582,7 @@
   {
     "accepted": [],
     "answer": "Let the cat out of the bag",
-    "decoys": [
-      "Curiosity killed the cat",
-      "Raining cats and dogs",
-      "Hit the sack"
-    ],
+    "decoys": ["Curiosity killed the cat", "Raining cats and dogs", "Hit the sack"],
     "id": "rebus-en-let-the-cat-out-of-the-bag",
     "kind": "saying",
     "note": "Reveal a secret by mistake.",
@@ -1703,11 +1632,7 @@
   {
     "accepted": ["Early bird catches the worm", "The early bird gets the worm"],
     "answer": "The early bird catches the worm",
-    "decoys": [
-      "A bird in the hand is worth two in the bush",
-      "Birds of a feather flock together",
-      "A can of worms"
-    ],
+    "decoys": ["A bird in the hand is worth two in the bush", "Birds of a feather flock together", "A can of worms"],
     "id": "rebus-en-the-early-bird-catches-the-worm",
     "kind": "saying",
     "note": "Those who start early succeed.",
@@ -1715,16 +1640,9 @@
     "tier": "easy"
   },
   {
-    "accepted": [
-      "Don't cry over spilled milk",
-      "No use crying over spilt milk"
-    ],
+    "accepted": ["Don't cry over spilled milk", "No use crying over spilt milk"],
     "answer": "Don't cry over spilt milk",
-    "decoys": [
-      "Cry wolf",
-      "Land of milk and honey",
-      "Don't count your chickens before they hatch"
-    ],
+    "decoys": ["Cry wolf", "Land of milk and honey", "Don't count your chickens before they hatch"],
     "id": "rebus-en-don-t-cry-over-spilt-milk",
     "kind": "saying",
     "note": "No use regretting what cannot be undone.",
@@ -1734,11 +1652,7 @@
   {
     "accepted": [],
     "answer": "Barking up the wrong tree",
-    "decoys": [
-      "All bark and no bite",
-      "Let sleeping dogs lie",
-      "Can't see the forest for the trees"
-    ],
+    "decoys": ["All bark and no bite", "Let sleeping dogs lie", "Can't see the forest for the trees"],
     "id": "rebus-en-barking-up-the-wrong-tree",
     "kind": "saying",
     "note": "Pursuing the wrong idea or person.",
@@ -1748,11 +1662,7 @@
   {
     "accepted": [],
     "answer": "Hold your horses",
-    "decoys": [
-      "Don't look a gift horse in the mouth",
-      "Straight from the horse's mouth",
-      "Get off your high horse"
-    ],
+    "decoys": ["Don't look a gift horse in the mouth", "Straight from the horse's mouth", "Get off your high horse"],
     "id": "rebus-en-hold-your-horses",
     "kind": "saying",
     "note": "Wait, slow down.",
@@ -1762,11 +1672,7 @@
   {
     "accepted": ["Crying wolf", "To cry wolf", "The boy who cried wolf"],
     "answer": "Cry wolf",
-    "decoys": [
-      "A wolf in sheep's clothing",
-      "Keep the wolf from the door",
-      "Cry me a river"
-    ],
+    "decoys": ["A wolf in sheep's clothing", "Keep the wolf from the door", "Cry me a river"],
     "id": "rebus-en-cry-wolf",
     "kind": "saying",
     "note": "Raise a false alarm.",
@@ -1786,11 +1692,7 @@
   {
     "accepted": ["A picture paints a thousand words"],
     "answer": "A picture is worth a thousand words",
-    "decoys": [
-      "Actions speak louder than words",
-      "Money talks",
-      "Put words in my mouth"
-    ],
+    "decoys": ["Actions speak louder than words", "Money talks", "Put words in my mouth"],
     "id": "rebus-en-a-picture-is-worth-a-thousand-words",
     "kind": "saying",
     "note": "An image says more than a description.",
@@ -1800,11 +1702,7 @@
   {
     "accepted": [],
     "answer": "Curiosity killed the cat",
-    "decoys": [
-      "Let the cat out of the bag",
-      "Cat got your tongue",
-      "A cat has nine lives"
-    ],
+    "decoys": ["Let the cat out of the bag", "Cat got your tongue", "A cat has nine lives"],
     "id": "rebus-en-curiosity-killed-the-cat",
     "kind": "saying",
     "note": "Being too nosy can get you in trouble.",
@@ -1814,11 +1712,7 @@
   {
     "accepted": [],
     "answer": "Every cloud has a silver lining",
-    "decoys": [
-      "Head in the clouds",
-      "Born with a silver spoon in your mouth",
-      "On cloud nine"
-    ],
+    "decoys": ["Head in the clouds", "Born with a silver spoon in your mouth", "On cloud nine"],
     "id": "rebus-en-every-cloud-has-a-silver-lining",
     "kind": "saying",
     "note": "Something good comes out of every bad situation.",
@@ -1828,11 +1722,7 @@
   {
     "accepted": [],
     "answer": "Don't put all your eggs in one basket",
-    "decoys": [
-      "Don't count your chickens before they hatch",
-      "Walking on eggshells",
-      "A bad egg"
-    ],
+    "decoys": ["Don't count your chickens before they hatch", "Walking on eggshells", "A bad egg"],
     "id": "rebus-en-don-t-put-all-your-eggs-in-one-basket",
     "kind": "saying",
     "note": "Don't risk everything on a single plan.",
@@ -1880,17 +1770,9 @@
     "tier": "easy"
   },
   {
-    "accepted": [
-      "Apple of my eye",
-      "The apple of his eye",
-      "The apple of her eye"
-    ],
+    "accepted": ["Apple of my eye", "The apple of his eye", "The apple of her eye"],
     "answer": "The apple of my eye",
-    "decoys": [
-      "An apple a day keeps the doctor away",
-      "A bad apple",
-      "See eye to eye"
-    ],
+    "decoys": ["An apple a day keeps the doctor away", "A bad apple", "See eye to eye"],
     "id": "rebus-en-the-apple-of-my-eye",
     "kind": "saying",
     "note": "Someone cherished above all others.",
@@ -1900,11 +1782,7 @@
   {
     "accepted": ["Have bigger fish to fry", "Other fish to fry"],
     "answer": "Bigger fish to fry",
-    "decoys": [
-      "Plenty more fish in the sea",
-      "A big fish in a small pond",
-      "Out of the frying pan into the fire"
-    ],
+    "decoys": ["Plenty more fish in the sea", "A big fish in a small pond", "Out of the frying pan into the fire"],
     "id": "rebus-en-bigger-fish-to-fry",
     "kind": "saying",
     "note": "More important things to deal with.",
@@ -1924,11 +1802,7 @@
   {
     "accepted": ["Fish out of water", "Like a fish out of water"],
     "answer": "A fish out of water",
-    "decoys": [
-      "Plenty more fish in the sea",
-      "Something fishy",
-      "In hot water"
-    ],
+    "decoys": ["Plenty more fish in the sea", "Something fishy", "In hot water"],
     "id": "rebus-en-a-fish-out-of-water",
     "kind": "saying",
     "note": "Someone uncomfortable in unfamiliar surroundings.",
@@ -1948,11 +1822,7 @@
   {
     "accepted": ["It's water under the bridge"],
     "answer": "Water under the bridge",
-    "decoys": [
-      "Cross that bridge when you come to it",
-      "Burn your bridges",
-      "In hot water"
-    ],
+    "decoys": ["Cross that bridge when you come to it", "Burn your bridges", "In hot water"],
     "id": "rebus-en-water-under-the-bridge",
     "kind": "saying",
     "note": "Past troubles, now forgotten.",
@@ -1962,11 +1832,7 @@
   {
     "accepted": ["Cat got your tongue?", "Has the cat got your tongue"],
     "answer": "Cat got your tongue",
-    "decoys": [
-      "Hold your tongue",
-      "Tongue in cheek",
-      "Like the cat that got the cream"
-    ],
+    "decoys": ["Hold your tongue", "Tongue in cheek", "Like the cat that got the cream"],
     "id": "rebus-en-cat-got-your-tongue",
     "kind": "saying",
     "note": "Why are you not saying anything?",
@@ -1974,18 +1840,9 @@
     "tier": "medium"
   },
   {
-    "accepted": [
-      "With a grain of salt",
-      "A grain of salt",
-      "Take it with a pinch of salt",
-      "With a pinch of salt"
-    ],
+    "accepted": ["With a grain of salt", "A grain of salt", "Take it with a pinch of salt", "With a pinch of salt"],
     "answer": "Take it with a grain of salt",
-    "decoys": [
-      "Rub salt in the wound",
-      "Salt of the earth",
-      "Separate the wheat from the chaff"
-    ],
+    "decoys": ["Rub salt in the wound", "Salt of the earth", "Separate the wheat from the chaff"],
     "id": "rebus-en-take-it-with-a-grain-of-salt",
     "kind": "saying",
     "note": "Don't believe it completely.",
@@ -1993,16 +1850,9 @@
     "tier": "hard"
   },
   {
-    "accepted": [
-      "Out of the frying pan and into the fire",
-      "From the frying pan into the fire"
-    ],
+    "accepted": ["Out of the frying pan and into the fire", "From the frying pan into the fire"],
     "answer": "Out of the frying pan into the fire",
-    "decoys": [
-      "Play with fire",
-      "Where there's smoke there's fire",
-      "A flash in the pan"
-    ],
+    "decoys": ["Play with fire", "Where there's smoke there's fire", "A flash in the pan"],
     "id": "rebus-en-out-of-the-frying-pan-into-the-fire",
     "kind": "saying",
     "note": "From a bad situation to a worse one.",
@@ -2022,11 +1872,7 @@
   {
     "accepted": ["Beat about the bush", "Don't beat around the bush"],
     "answer": "Beat around the bush",
-    "decoys": [
-      "A bird in the hand is worth two in the bush",
-      "March to the beat of your own drum",
-      "Barking up the wrong tree"
-    ],
+    "decoys": ["A bird in the hand is worth two in the bush", "March to the beat of your own drum", "Barking up the wrong tree"],
     "id": "rebus-en-beat-around-the-bush",
     "kind": "saying",
     "note": "Avoid getting to the point.",
@@ -2036,11 +1882,7 @@
   {
     "accepted": ["Rome was not built in a day"],
     "answer": "Rome wasn't built in a day",
-    "decoys": [
-      "When in Rome, do as the Romans do",
-      "All roads lead to Rome",
-      "Call it a day"
-    ],
+    "decoys": ["When in Rome, do as the Romans do", "All roads lead to Rome", "Call it a day"],
     "id": "rebus-en-rome-wasn-t-built-in-a-day",
     "kind": "saying",
     "note": "Great things take time.",
@@ -2048,17 +1890,9 @@
     "tier": "hard"
   },
   {
-    "accepted": [
-      "Open a can of worms",
-      "Opening a can of worms",
-      "Can of worms"
-    ],
+    "accepted": ["Open a can of worms", "Opening a can of worms", "Can of worms"],
     "answer": "A can of worms",
-    "decoys": [
-      "The early bird catches the worm",
-      "The worm has turned",
-      "Carry the can"
-    ],
+    "decoys": ["The early bird catches the worm", "The worm has turned", "Carry the can"],
     "id": "rebus-en-a-can-of-worms",
     "kind": "saying",
     "note": "A situation full of unexpected trouble.",
@@ -2076,18 +1910,9 @@
     "tier": "medium"
   },
   {
-    "accepted": [
-      "Born with a silver spoon",
-      "Born with a silver spoon in his mouth",
-      "Born with a silver spoon in her mouth",
-      "Silver spoon"
-    ],
+    "accepted": ["Born with a silver spoon", "Born with a silver spoon in his mouth", "Born with a silver spoon in her mouth", "Silver spoon"],
     "answer": "Born with a silver spoon in your mouth",
-    "decoys": [
-      "Every cloud has a silver lining",
-      "Spoon-feed",
-      "Born yesterday"
-    ],
+    "decoys": ["Every cloud has a silver lining", "Spoon-feed", "Born yesterday"],
     "id": "rebus-en-born-with-a-silver-spoon-in-your-mouth",
     "kind": "saying",
     "note": "Born into a wealthy family.",
@@ -2117,11 +1942,7 @@
   {
     "accepted": ["Speak of the devil and he shall appear", "Talk of the devil"],
     "answer": "Speak of the devil",
-    "decoys": [
-      "Devil's advocate",
-      "The devil is in the details",
-      "Speak your mind"
-    ],
+    "decoys": ["Devil's advocate", "The devil is in the details", "Speak your mind"],
     "id": "rebus-en-speak-of-the-devil",
     "kind": "saying",
     "note": "The person we were just talking about has arrived.",
@@ -2131,11 +1952,7 @@
   {
     "accepted": ["Bull in a china shop", "Like a bull in a china shop"],
     "answer": "A bull in a china shop",
-    "decoys": [
-      "Take the bull by the horns",
-      "Like a kid in a candy store",
-      "Not for all the tea in China"
-    ],
+    "decoys": ["Take the bull by the horns", "Like a kid in a candy store", "Not for all the tea in China"],
     "id": "rebus-en-a-bull-in-a-china-shop",
     "kind": "saying",
     "note": "Someone clumsy where care is needed.",
@@ -2145,11 +1962,7 @@
   {
     "accepted": ["Wolf in sheep's clothing"],
     "answer": "A wolf in sheep's clothing",
-    "decoys": [
-      "Cry wolf",
-      "The black sheep of the family",
-      "Keep the wolf from the door"
-    ],
+    "decoys": ["Cry wolf", "The black sheep of the family", "Keep the wolf from the door"],
     "id": "rebus-en-a-wolf-in-sheep-s-clothing",
     "kind": "saying",
     "note": "A danger disguised as something harmless.",
@@ -2169,15 +1982,1071 @@
   {
     "accepted": ["Snake in the grass"],
     "answer": "A snake in the grass",
-    "decoys": [
-      "The grass is always greener on the other side",
-      "Snake oil",
-      "Let the grass grow under your feet"
-    ],
+    "decoys": ["The grass is always greener on the other side", "Snake oil", "Let the grass grow under your feet"],
     "id": "rebus-en-a-snake-in-the-grass",
     "kind": "saying",
     "note": "A treacherous person who pretends to be a friend.",
     "rebus": "🐍🌱",
     "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Puss in Boots",
+    "decoys": ["Garfield", "The Aristocats", "Shrek"],
+    "id": "rebus-en-puss-in-boots",
+    "kind": "film",
+    "note": "Chris Miller, 2011.",
+    "rebus": "🐱👢",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Bee Movie",
+    "decoys": ["A Bug's Life", "Antz", "Maya the Bee"],
+    "id": "rebus-en-bee-movie",
+    "kind": "film",
+    "note": "Simon J. Smith and Steve Hickner, 2007.",
+    "rebus": "🐝🎬",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Happy Feet",
+    "decoys": ["March of the Penguins", "Surf's Up", "Penguins of Madagascar"],
+    "id": "rebus-en-happy-feet",
+    "kind": "film",
+    "note": "George Miller, 2006.",
+    "rebus": "😊🐧🦶",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Godzilla",
+    "decoys": ["King Kong", "Jurassic Park", "Pacific Rim"],
+    "id": "rebus-en-godzilla",
+    "kind": "film",
+    "note": "Ishirō Honda, 1954.",
+    "rebus": "🦖🌊🏙️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Antman"],
+    "answer": "Ant-Man",
+    "decoys": ["Spider-Man", "Iron Man", "Antz"],
+    "id": "rebus-en-ant-man",
+    "kind": "film",
+    "note": "Peyton Reed, 2015.",
+    "rebus": "🐜👨",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Hulk", "Incredible Hulk"],
+    "answer": "The Incredible Hulk",
+    "decoys": ["The Grinch", "Shrek", "The Mask"],
+    "id": "rebus-en-the-incredible-hulk",
+    "kind": "film",
+    "note": "Louis Leterrier, 2008.",
+    "rebus": "🟢💪😡",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Thor",
+    "decoys": ["Hercules", "Iron Man", "Aquaman"],
+    "id": "rebus-en-thor",
+    "kind": "film",
+    "note": "Kenneth Branagh, 2011.",
+    "rebus": "🔨⚡👨",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Black Panther",
+    "decoys": ["The Pink Panther", "Catwoman", "Batman"],
+    "id": "rebus-en-black-panther",
+    "kind": "film",
+    "note": "Ryan Coogler, 2018.",
+    "rebus": "⚫🐆",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Superman",
+    "decoys": ["Batman", "Thor", "Captain America"],
+    "id": "rebus-en-superman",
+    "kind": "film",
+    "note": "Richard Donner, 1978.",
+    "rebus": "🦸‍♂️🔴🔵",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Karate Kid"],
+    "answer": "The Karate Kid",
+    "decoys": ["Kung Fu Panda", "Rocky", "Enter the Dragon"],
+    "id": "rebus-en-the-karate-kid",
+    "kind": "film",
+    "note": "John G. Avildsen, 1984.",
+    "rebus": "🥋👦",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "It",
+    "decoys": ["Joker", "Child's Play", "Dumbo"],
+    "id": "rebus-en-it",
+    "kind": "film",
+    "note": "Andy Muschietti, 2017.",
+    "rebus": "🤡🎈",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Hotel Transylvania",
+    "decoys": ["Dracula", "The Shining", "The Addams Family"],
+    "id": "rebus-en-hotel-transylvania",
+    "kind": "film",
+    "note": "Genndy Tartakovsky, 2012.",
+    "rebus": "🏨🧛",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["The Grinch", "Grinch"],
+    "answer": "How the Grinch Stole Christmas",
+    "decoys": ["The Polar Express", "The Incredible Hulk", "Elf"],
+    "id": "rebus-en-how-the-grinch-stole-christmas",
+    "kind": "film",
+    "note": "Ron Howard, 2000.",
+    "rebus": "🟢😠🎄",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Polar Express"],
+    "answer": "The Polar Express",
+    "decoys": ["Snowpiercer", "Klaus", "Elf"],
+    "id": "rebus-en-the-polar-express",
+    "kind": "film",
+    "note": "Robert Zemeckis, 2004.",
+    "rebus": "🚂❄️🎅",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Nightmare Before Christmas"],
+    "answer": "The Nightmare Before Christmas",
+    "decoys": ["Corpse Bride", "Coco", "How the Grinch Stole Christmas"],
+    "id": "rebus-en-the-nightmare-before-christmas",
+    "kind": "film",
+    "note": "Henry Selick, 1993.",
+    "rebus": "🎃🎄💀",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Elemental",
+    "decoys": ["Inside Out", "The Fifth Element", "Soul"],
+    "id": "rebus-en-elemental",
+    "kind": "film",
+    "note": "Peter Sohn, 2023.",
+    "rebus": "🔥❤️💧",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Turning Red",
+    "decoys": ["Kung Fu Panda", "Mulan", "Inside Out"],
+    "id": "rebus-en-turning-red",
+    "kind": "film",
+    "note": "Domee Shi, 2022.",
+    "rebus": "👧🔴🐼",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Brave",
+    "decoys": ["Mulan", "Tangled", "Brother Bear"],
+    "id": "rebus-en-brave",
+    "kind": "film",
+    "note": "Mark Andrews and Brenda Chapman, 2012.",
+    "rebus": "👩‍🦰🏹🐻",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Mulan",
+    "decoys": ["Brave", "Raya and the Last Dragon", "Pocahontas"],
+    "id": "rebus-en-mulan",
+    "kind": "film",
+    "note": "Barry Cook and Tony Bancroft, 1998.",
+    "rebus": "👧⚔️🐉",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Hercules",
+    "decoys": ["Thor", "Percy Jackson", "Clash of the Titans"],
+    "id": "rebus-en-hercules",
+    "kind": "film",
+    "note": "Ron Clements and John Musker, 1997.",
+    "rebus": "💪⚡🏛️",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Tarzan",
+    "decoys": ["The Jungle Book", "King Kong", "George of the Jungle"],
+    "id": "rebus-en-tarzan",
+    "kind": "film",
+    "note": "Kevin Lima and Chris Buck, 1999.",
+    "rebus": "👶🦍🌴",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Lilo and Stitch"],
+    "answer": "Lilo & Stitch",
+    "decoys": ["Moana", "E.T. the Extra-Terrestrial", "Monsters, Inc."],
+    "id": "rebus-en-lilo-stitch",
+    "kind": "film",
+    "note": "Chris Sanders and Dean DeBlois, 2002.",
+    "rebus": "👧🌺👽",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Lady and the Tramp",
+    "decoys": ["101 Dalmatians", "The Fox and the Hound", "The Aristocats"],
+    "id": "rebus-en-lady-and-the-tramp",
+    "kind": "film",
+    "note": "Disney, 1955.",
+    "rebus": "🐶🍝🐕",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Fox and the Hound"],
+    "answer": "The Fox and the Hound",
+    "decoys": ["Lady and the Tramp", "Zootopia", "Robin Hood"],
+    "id": "rebus-en-the-fox-and-the-hound",
+    "kind": "film",
+    "note": "Disney, 1981.",
+    "rebus": "🦊🐶",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Princess and the Frog"],
+    "answer": "The Princess and the Frog",
+    "decoys": ["Sleeping Beauty", "Enchanted", "Shrek"],
+    "id": "rebus-en-the-princess-and-the-frog",
+    "kind": "film",
+    "note": "Ron Clements and John Musker, 2009.",
+    "rebus": "👸🐸",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Sleeping Beauty",
+    "decoys": ["Beauty and the Beast", "The Princess and the Frog", "Maleficent"],
+    "id": "rebus-en-sleeping-beauty",
+    "kind": "film",
+    "note": "Clyde Geronimi, 1959.",
+    "rebus": "👸😴🌹",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Sonic"],
+    "answer": "Sonic the Hedgehog",
+    "decoys": ["The Super Mario Bros. Movie", "Turbo", "Over the Hedge"],
+    "id": "rebus-en-sonic-the-hedgehog",
+    "kind": "film",
+    "note": "Jeff Fowler, 2020.",
+    "rebus": "🔵🦔💨",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Super Mario Bros", "Super Mario", "Mario"],
+    "answer": "The Super Mario Bros. Movie",
+    "decoys": ["Sonic the Hedgehog", "Wreck-It Ralph", "Teenage Mutant Ninja Turtles"],
+    "id": "rebus-en-the-super-mario-bros-movie",
+    "kind": "film",
+    "note": "Aaron Horvath and Michael Jelenic, 2023.",
+    "rebus": "🍄👨🐢",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Barbie",
+    "decoys": ["Legally Blonde", "Pretty Woman", "Clueless"],
+    "id": "rebus-en-barbie",
+    "kind": "film",
+    "note": "Greta Gerwig, 2023.",
+    "rebus": "👱‍♀️👠💗",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Joker",
+    "decoys": ["It", "Batman", "Suicide Squad"],
+    "id": "rebus-en-joker",
+    "kind": "film",
+    "note": "Todd Phillips, 2019.",
+    "rebus": "🤡🃏",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "How to Train Your Dragon",
+    "decoys": ["Eragon", "Pete's Dragon", "Mulan"],
+    "id": "rebus-en-how-to-train-your-dragon",
+    "kind": "film",
+    "note": "Chris Sanders and Dean DeBlois, 2010.",
+    "rebus": "👦🐉",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["The Minions"],
+    "answer": "Minions",
+    "decoys": ["Despicable Me", "The Simpsons Movie", "The Lego Movie"],
+    "id": "rebus-en-minions",
+    "kind": "film",
+    "note": "Pierre Coffin and Kyle Balda, 2015.",
+    "rebus": "🟡👓🍌",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Wreck It Ralph"],
+    "answer": "Wreck-It Ralph",
+    "decoys": ["Pixels", "Sonic the Hedgehog", "Ready Player One"],
+    "id": "rebus-en-wreck-it-ralph",
+    "kind": "film",
+    "note": "Rich Moore, 2012.",
+    "rebus": "👊🎮🍭",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Interstellar",
+    "decoys": ["The Martian", "Gravity", "Apollo 13"],
+    "id": "rebus-en-interstellar",
+    "kind": "film",
+    "note": "Christopher Nolan, 2014.",
+    "rebus": "👨‍🚀⏳🌌",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "The Martian",
+    "decoys": ["Interstellar", "Gravity", "Total Recall"],
+    "id": "rebus-en-the-martian",
+    "kind": "film",
+    "note": "Ridley Scott, 2015.",
+    "rebus": "👨‍🚀🔴🥔",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "La La Land",
+    "decoys": ["Grease", "Moulin Rouge!", "Chicago"],
+    "id": "rebus-en-la-la-land",
+    "kind": "film",
+    "note": "Damien Chazelle, 2016.",
+    "rebus": "🎹💃🕺🌆",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Dirty Dancing",
+    "decoys": ["Grease", "Footloose", "Flashdance"],
+    "id": "rebus-en-dirty-dancing",
+    "kind": "film",
+    "note": "Emile Ardolino, 1987.",
+    "rebus": "💃🕺🍉",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Ghost",
+    "decoys": ["Casper", "The Sixth Sense", "Beetlejuice"],
+    "id": "rebus-en-ghost",
+    "kind": "film",
+    "note": "Jerry Zucker, 1990.",
+    "rebus": "👻🏺❤️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Pretty Woman",
+    "decoys": ["The Devil Wears Prada", "Notting Hill", "Clueless"],
+    "id": "rebus-en-pretty-woman",
+    "kind": "film",
+    "note": "Garry Marshall, 1990.",
+    "rebus": "👠💳👗❤️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Scream",
+    "decoys": ["Halloween", "Friday the 13th", "I Know What You Did Last Summer"],
+    "id": "rebus-en-scream",
+    "kind": "film",
+    "note": "Wes Craven, 1996.",
+    "rebus": "👻🔪📞",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Exorcist"],
+    "answer": "The Exorcist",
+    "decoys": ["Annabelle", "Carrie", "Poltergeist"],
+    "id": "rebus-en-the-exorcist",
+    "kind": "film",
+    "note": "William Friedkin, 1973.",
+    "rebus": "👧😈✝️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Shining"],
+    "answer": "The Shining",
+    "decoys": ["Psycho", "Misery", "Hotel Transylvania"],
+    "id": "rebus-en-the-shining",
+    "kind": "film",
+    "note": "Stanley Kubrick, 1980.",
+    "rebus": "🏨❄️🪓",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Psycho",
+    "decoys": ["Scream", "The Birds", "The Shining"],
+    "id": "rebus-en-psycho",
+    "kind": "film",
+    "note": "Alfred Hitchcock, 1960.",
+    "rebus": "🚿🔪😱",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Birds"],
+    "answer": "The Birds",
+    "decoys": ["Psycho", "Rio", "Vertigo"],
+    "id": "rebus-en-the-birds",
+    "kind": "film",
+    "note": "Alfred Hitchcock, 1963.",
+    "rebus": "🐦🐦🐦😱",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Honey I Shrunk the Kids"],
+    "answer": "Honey, I Shrunk the Kids",
+    "decoys": ["Ant-Man", "A Bug's Life", "The Borrowers"],
+    "id": "rebus-en-honey-i-shrunk-the-kids",
+    "kind": "film",
+    "note": "Joe Johnston, 1989.",
+    "rebus": "🔬👧👦🐜",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Groundhog Day",
+    "decoys": ["Back to the Future", "Click", "Ice Age"],
+    "id": "rebus-en-groundhog-day",
+    "kind": "film",
+    "note": "Harold Ramis, 1993.",
+    "rebus": "🔁📅🐿️",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Oppenheimer",
+    "decoys": ["Tenet", "Dr. Strangelove", "A Beautiful Mind"],
+    "id": "rebus-en-oppenheimer",
+    "kind": "film",
+    "note": "Christopher Nolan, 2023.",
+    "rebus": "👨‍🔬💣☢️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Dune",
+    "decoys": ["Lawrence of Arabia", "Mad Max", "Star Wars"],
+    "id": "rebus-en-dune",
+    "kind": "film",
+    "note": "Denis Villeneuve, 2021.",
+    "rebus": "🏜️🐛",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Mamma Mia"],
+    "answer": "Mamma Mia!",
+    "decoys": ["Four Weddings and a Funeral", "My Big Fat Greek Wedding", "Love Actually"],
+    "id": "rebus-en-mamma-mia",
+    "kind": "film",
+    "note": "Phyllida Lloyd, 2008.",
+    "rebus": "👰🏝️👨👨👨",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Lego Movie", "Lego"],
+    "answer": "The Lego Movie",
+    "decoys": ["Toy Story", "Minecraft", "Bob the Builder"],
+    "id": "rebus-en-the-lego-movie",
+    "kind": "film",
+    "note": "Phil Lord and Christopher Miller, 2014.",
+    "rebus": "🧱👷🏙️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Space Jam",
+    "decoys": ["Who Framed Roger Rabbit", "Looney Tunes: Back in Action", "Men in Black"],
+    "id": "rebus-en-space-jam",
+    "kind": "film",
+    "note": "Joe Pytka, 1996.",
+    "rebus": "🏀🐰👽",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Clockwork Orange"],
+    "answer": "A Clockwork Orange",
+    "decoys": ["Modern Times", "The Shining", "Pulp Fiction"],
+    "id": "rebus-en-a-clockwork-orange",
+    "kind": "film",
+    "note": "Stanley Kubrick, 1971.",
+    "rebus": "🍊⚙️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Dance with Wolves"],
+    "answer": "Dances with Wolves",
+    "decoys": ["The Wolf of Wall Street", "White Fang", "The Last of the Mohicans"],
+    "id": "rebus-en-dances-with-wolves",
+    "kind": "film",
+    "note": "Kevin Costner, 1990.",
+    "rebus": "💃🐺🐺",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Green Mile"],
+    "answer": "The Green Mile",
+    "decoys": ["The Shawshank Redemption", "The Silence of the Lambs", "Dead Man Walking"],
+    "id": "rebus-en-the-green-mile",
+    "kind": "film",
+    "note": "Frank Darabont, 1999.",
+    "rebus": "🟢➖🐭⚡",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Mrs Doubtfire"],
+    "answer": "Mrs. Doubtfire",
+    "decoys": ["Mary Poppins", "Tootsie", "Nanny McPhee"],
+    "id": "rebus-en-mrs-doubtfire",
+    "kind": "film",
+    "note": "Chris Columbus, 1993.",
+    "rebus": "👨➡️👵🧹",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Cool Runnings",
+    "decoys": ["Ice Age", "Eddie the Eagle", "Frozen"],
+    "id": "rebus-en-cool-runnings",
+    "kind": "film",
+    "note": "Jon Turteltaub, 1993.",
+    "rebus": "🏝️🛷❄️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Twinkle Twinkle Little Star"],
+    "answer": "Twinkle, Twinkle, Little Star",
+    "decoys": ["Star Light, Star Bright", "A Sky Full of Stars", "Hey Diddle Diddle"],
+    "id": "rebus-en-twinkle-twinkle-little-star",
+    "kind": "song",
+    "note": "Nursery rhyme.",
+    "rebus": "👁️👁️⭐⭐✨",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Wheels on the Bus"],
+    "answer": "The Wheels on the Bus",
+    "decoys": ["Row, Row, Row Your Boat", "Magical Mystery Tour", "The Grand Old Duke of York"],
+    "id": "rebus-en-the-wheels-on-the-bus",
+    "kind": "song",
+    "note": "Nursery rhyme.",
+    "rebus": "🚌🎶🔄",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Old MacDonald", "Old McDonald Had a Farm"],
+    "answer": "Old MacDonald Had a Farm",
+    "decoys": ["The Farmer in the Dell", "Baa, Baa, Black Sheep", "Three Blind Mice"],
+    "id": "rebus-en-old-macdonald-had-a-farm",
+    "kind": "song",
+    "note": "Nursery rhyme.",
+    "rebus": "👨‍🌾🐄🐖🐔",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Baa Baa Black Sheep", "Black Sheep"],
+    "answer": "Baa, Baa, Black Sheep",
+    "decoys": ["Mary Had a Little Lamb", "Old MacDonald Had a Farm", "Little Bo-Peep"],
+    "id": "rebus-en-baa-baa-black-sheep",
+    "kind": "song",
+    "note": "Nursery rhyme.",
+    "rebus": "⚫🐑❓",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Mary Had a Little Lamb",
+    "decoys": ["Baa, Baa, Black Sheep", "Little Bo-Peep", "Little Miss Muffet"],
+    "id": "rebus-en-mary-had-a-little-lamb",
+    "kind": "song",
+    "note": "Nursery rhyme.",
+    "rebus": "👧🤏🐑",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["3 Blind Mice"],
+    "answer": "Three Blind Mice",
+    "decoys": ["Hickory Dickory Dock", "Five Little Monkeys", "Pop Goes the Weasel"],
+    "id": "rebus-en-three-blind-mice",
+    "kind": "song",
+    "note": "Nursery rhyme.",
+    "rebus": "🕶️🚫👀🐭🐭🐭",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Row Row Row Your Boat"],
+    "answer": "Row, Row, Row Your Boat",
+    "decoys": ["Sailing", "The Wheels on the Bus", "My Bonnie Lies over the Ocean"],
+    "id": "rebus-en-row-row-row-your-boat",
+    "kind": "song",
+    "note": "Nursery rhyme.",
+    "rebus": "🚣🚣🚣🌊",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Humpty Dumpty",
+    "decoys": ["Jack and Jill", "Little Boy Blue", "London Bridge Is Falling Down"],
+    "id": "rebus-en-humpty-dumpty",
+    "kind": "song",
+    "note": "Nursery rhyme.",
+    "rebus": "🥚🧱💥",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Incy Wincy Spider", "The Itsy Bitsy Spider"],
+    "answer": "Itsy Bitsy Spider",
+    "decoys": ["Little Miss Muffet", "It's Raining, It's Pouring", "Hickory Dickory Dock"],
+    "id": "rebus-en-itsy-bitsy-spider",
+    "kind": "song",
+    "note": "Nursery rhyme.",
+    "rebus": "🕷️🚿🌧️☀️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["London Bridge"],
+    "answer": "London Bridge Is Falling Down",
+    "decoys": ["Humpty Dumpty", "Bridge over Troubled Water", "Ring a Ring o' Roses"],
+    "id": "rebus-en-london-bridge-is-falling-down",
+    "kind": "song",
+    "note": "Nursery rhyme.",
+    "rebus": "🌉⬇️⬇️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Happy Birthday"],
+    "answer": "Happy Birthday to You",
+    "decoys": ["We Wish You a Merry Christmas", "Celebration", "For He's a Jolly Good Fellow"],
+    "id": "rebus-en-happy-birthday-to-you",
+    "kind": "song",
+    "note": "Patty and Mildred Hill.",
+    "rebus": "🎂🎉🎶",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Jingle Bells",
+    "decoys": ["Silent Night", "Let It Snow", "Sleigh Ride"],
+    "id": "rebus-en-jingle-bells",
+    "kind": "song",
+    "note": "James Lord Pierpont, 1857.",
+    "rebus": "🔔🔔🛷",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Rudolph", "Red-Nosed Reindeer"],
+    "answer": "Rudolph the Red-Nosed Reindeer",
+    "decoys": ["Jingle Bells", "Frosty the Snowman", "Run Rudolph Run"],
+    "id": "rebus-en-rudolph-the-red-nosed-reindeer",
+    "kind": "song",
+    "note": "Gene Autry, 1949.",
+    "rebus": "🔴👃🦌",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Silent Night",
+    "decoys": ["O Holy Night", "The Sound of Silence", "Away in a Manger"],
+    "id": "rebus-en-silent-night",
+    "kind": "song",
+    "note": "Franz Xaver Gruber, 1818.",
+    "rebus": "🤫🌙",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "White Christmas",
+    "decoys": ["Blue Christmas", "Last Christmas", "Let It Snow"],
+    "id": "rebus-en-white-christmas",
+    "kind": "song",
+    "note": "Bing Crosby, 1942.",
+    "rebus": "☁️🤍🎄💭",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Singing in the Rain"],
+    "answer": "Singin' in the Rain",
+    "decoys": ["Umbrella", "It's Raining Men", "Purple Rain"],
+    "id": "rebus-en-singin-in-the-rain",
+    "kind": "song",
+    "note": "Gene Kelly, 1952.",
+    "rebus": "🎤☔🕺",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Barbie Girl",
+    "decoys": ["Dancing Queen", "Material Girl", "Lollipop"],
+    "id": "rebus-en-barbie-girl",
+    "kind": "song",
+    "note": "Aqua, 1997.",
+    "rebus": "👱‍♀️👧💗🎶",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Its Raining Men"],
+    "answer": "It's Raining Men",
+    "decoys": ["Umbrella", "Singin' in the Rain", "Macho Man"],
+    "id": "rebus-en-it-s-raining-men",
+    "kind": "song",
+    "note": "The Weather Girls, 1982.",
+    "rebus": "🌧️👨👨👨",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "We Are the Champions",
+    "decoys": ["We Will Rock You", "Eye of the Tiger", "The Final Countdown"],
+    "id": "rebus-en-we-are-the-champions",
+    "kind": "song",
+    "note": "Queen, 1977.",
+    "rebus": "👬🏆🥇",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Y.M.C.A."],
+    "answer": "YMCA",
+    "decoys": ["In the Navy", "Stayin' Alive", "Macho Man"],
+    "id": "rebus-en-ymca",
+    "kind": "song",
+    "note": "Village People, 1978.",
+    "rebus": "👷👮🤠🕺",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Bee's knees"],
+    "answer": "The bee's knees",
+    "decoys": ["Busy as a bee", "Weak at the knees", "The cat's pyjamas"],
+    "id": "rebus-en-the-bee-s-knees",
+    "kind": "saying",
+    "note": "Something excellent.",
+    "rebus": "🐝🦵🦵",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Black sheep of the family", "Black sheep", "The black sheep"],
+    "answer": "The black sheep of the family",
+    "decoys": ["Counting sheep", "A wolf in sheep's clothing", "Like father, like son"],
+    "id": "rebus-en-the-black-sheep-of-the-family",
+    "kind": "saying",
+    "note": "The odd one out.",
+    "rebus": "🐑⚫👨‍👩‍👧",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Count sheep"],
+    "answer": "Counting sheep",
+    "decoys": ["Forty winks", "Let sleeping dogs lie", "The black sheep of the family"],
+    "id": "rebus-en-counting-sheep",
+    "kind": "saying",
+    "note": "Trying to fall asleep.",
+    "rebus": "1️⃣🐑2️⃣🐑😴",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Butterflies in my stomach", "Butterflies in the stomach"],
+    "answer": "Butterflies in your stomach",
+    "decoys": ["Ants in your pants", "Your eyes are bigger than your stomach", "A frog in your throat"],
+    "id": "rebus-en-butterflies-in-your-stomach",
+    "kind": "saying",
+    "note": "Feeling nervous.",
+    "rebus": "🦋🦋🤢",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Ants in my pants", "Have ants in your pants"],
+    "answer": "Ants in your pants",
+    "decoys": ["Butterflies in your stomach", "Fly by the seat of your pants", "Liar, liar, pants on fire"],
+    "id": "rebus-en-ants-in-your-pants",
+    "kind": "saying",
+    "note": "Unable to sit still.",
+    "rebus": "🐜🐜👖",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Frog in your throat", "Frog in my throat", "A frog in my throat"],
+    "answer": "A frog in your throat",
+    "decoys": ["Cat got your tongue", "Butterflies in your stomach", "A lump in your throat"],
+    "id": "rebus-en-a-frog-in-your-throat",
+    "kind": "saying",
+    "note": "Being hoarse.",
+    "rebus": "🐸😮",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Elephants never forget"],
+    "answer": "An elephant never forgets",
+    "decoys": ["The elephant in the room", "Food for thought", "A memory like a goldfish"],
+    "id": "rebus-en-an-elephant-never-forgets",
+    "kind": "saying",
+    "note": "Said of a very good memory.",
+    "rebus": "🐘🧠",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["An apple a day"],
+    "answer": "An apple a day keeps the doctor away",
+    "decoys": ["The apple of my eye", "Laughter is the best medicine", "Just what the doctor ordered"],
+    "id": "rebus-en-an-apple-a-day-keeps-the-doctor-away",
+    "kind": "saying",
+    "note": "Eating well keeps you healthy.",
+    "rebus": "🍎📅👨‍⚕️🚫",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Playing with fire"],
+    "answer": "Play with fire",
+    "decoys": ["Fight fire with fire", "Out of the frying pan into the fire", "Add fuel to the fire"],
+    "id": "rebus-en-play-with-fire",
+    "kind": "saying",
+    "note": "Taking foolish risks.",
+    "rebus": "🎲🔥",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Fighting fire with fire"],
+    "answer": "Fight fire with fire",
+    "decoys": ["Play with fire", "Out of the frying pan into the fire", "Where there's smoke, there's fire"],
+    "id": "rebus-en-fight-fire-with-fire",
+    "kind": "saying",
+    "note": "Using the enemy's methods.",
+    "rebus": "🔥🆚🔥",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["There's no smoke without fire", "No smoke without fire"],
+    "answer": "Where there's smoke, there's fire",
+    "decoys": ["Fight fire with fire", "Up in smoke", "Play with fire"],
+    "id": "rebus-en-where-there-s-smoke-there-s-fire",
+    "kind": "saying",
+    "note": "A rumour usually holds some truth.",
+    "rebus": "💨➡️🔥",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Walls have ears"],
+    "answer": "The walls have ears",
+    "decoys": ["A fly on the wall", "Drive someone up the wall", "Hit a brick wall"],
+    "id": "rebus-en-the-walls-have-ears",
+    "kind": "saying",
+    "note": "Someone may be listening.",
+    "rebus": "🧱👂👂",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Time is money",
+    "decoys": ["Time flies", "Money doesn't grow on trees", "Money talks"],
+    "id": "rebus-en-time-is-money",
+    "kind": "saying",
+    "note": "Do not waste time.",
+    "rebus": "⏰💰",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Money does not grow on trees"],
+    "answer": "Money doesn't grow on trees",
+    "decoys": ["Time is money", "Barking up the wrong tree", "Money talks"],
+    "id": "rebus-en-money-doesn-t-grow-on-trees",
+    "kind": "saying",
+    "note": "It has to be earned.",
+    "rebus": "💰🚫🌳",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Love is blind",
+    "decoys": ["Love at first sight", "Out of sight, out of mind", "A blind date"],
+    "id": "rebus-en-love-is-blind",
+    "kind": "saying",
+    "note": "We miss the faults of those we love.",
+    "rebus": "❤️🙈",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Love at first sight",
+    "decoys": ["Love is blind", "Out of sight, out of mind", "The apple of my eye"],
+    "id": "rebus-en-love-at-first-sight",
+    "kind": "saying",
+    "note": "Falling in love at once.",
+    "rebus": "👀1️⃣❤️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["A night owl", "Be a night owl"],
+    "answer": "Night owl",
+    "decoys": ["The early bird catches the worm", "Wise as an owl", "Once in a blue moon"],
+    "id": "rebus-en-night-owl",
+    "kind": "saying",
+    "note": "Someone who stays up late.",
+    "rebus": "🌙🦉",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Busy bee", "As busy as a bee"],
+    "answer": "Busy as a bee",
+    "decoys": ["The bee's knees", "Monkey business", "A hive of activity"],
+    "id": "rebus-en-busy-as-a-bee",
+    "kind": "saying",
+    "note": "Working hard.",
+    "rebus": "🐝💼",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Cunning as a fox", "As sly as a fox", "Clever as a fox"],
+    "answer": "Sly as a fox",
+    "decoys": ["Wise as an owl", "Cry wolf", "Stubborn as a mule"],
+    "id": "rebus-en-sly-as-a-fox",
+    "kind": "saying",
+    "note": "Very crafty.",
+    "rebus": "🦊🧠",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["As stubborn as a mule"],
+    "answer": "Stubborn as a mule",
+    "decoys": ["Hold your horses", "Sly as a fox", "Get off your high horse"],
+    "id": "rebus-en-stubborn-as-a-mule",
+    "kind": "saying",
+    "note": "Refusing to change your mind.",
+    "rebus": "🙅🐴",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Off your high horse"],
+    "answer": "Get off your high horse",
+    "decoys": ["Hold your horses", "Stubborn as a mule", "Straight from the horse's mouth"],
+    "id": "rebus-en-get-off-your-high-horse",
+    "kind": "saying",
+    "note": "Stop acting superior.",
+    "rebus": "⬇️⬆️🐎",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["From the horse's mouth"],
+    "answer": "Straight from the horse's mouth",
+    "decoys": ["Don't look a gift horse in the mouth", "Hold your horses", "Put your money where your mouth is"],
+    "id": "rebus-en-straight-from-the-horse-s-mouth",
+    "kind": "saying",
+    "note": "From a first-hand source.",
+    "rebus": "➡️🐎👄",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Never look a gift horse in the mouth"],
+    "answer": "Don't look a gift horse in the mouth",
+    "decoys": ["Straight from the horse's mouth", "Get off your high horse", "Hold your horses"],
+    "id": "rebus-en-don-t-look-a-gift-horse-in-the-mouth",
+    "kind": "saying",
+    "note": "Do not criticise a present.",
+    "rebus": "🎁🐎🚫👄👀",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["A bird in the hand"],
+    "answer": "A bird in the hand is worth two in the bush",
+    "decoys": ["Kill two birds with one stone", "The early bird catches the worm", "Beat around the bush"],
+    "id": "rebus-en-a-bird-in-the-hand-is-worth-two-in-the-bush",
+    "kind": "saying",
+    "note": "Keep what you already have.",
+    "rebus": "1️⃣🐦✋ 2️⃣🌳",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Ducks in a row"],
+    "answer": "Get your ducks in a row",
+    "decoys": ["Like water off a duck's back", "A sitting duck", "Lame duck"],
+    "id": "rebus-en-get-your-ducks-in-a-row",
+    "kind": "saying",
+    "note": "Getting organised.",
+    "rebus": "🦆🦆📏",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Water off a duck's back"],
+    "answer": "Like water off a duck's back",
+    "decoys": ["Get your ducks in a row", "Water under the bridge", "A sitting duck"],
+    "id": "rebus-en-like-water-off-a-duck-s-back",
+    "kind": "saying",
+    "note": "Having no effect at all.",
+    "rebus": "💧🦆🔙",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Burning the midnight oil"],
+    "answer": "Burn the midnight oil",
+    "decoys": ["Once in a blue moon", "Burn the candle at both ends", "Add fuel to the fire"],
+    "id": "rebus-en-burn-the-midnight-oil",
+    "kind": "saying",
+    "note": "Working late into the night.",
+    "rebus": "🌙💡🛢️🕛",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Burning the candle at both ends"],
+    "answer": "Burn the candle at both ends",
+    "decoys": ["Burn the midnight oil", "Fight fire with fire", "Play with fire"],
+    "id": "rebus-en-burn-the-candle-at-both-ends",
+    "kind": "saying",
+    "note": "Wearing yourself out.",
+    "rebus": "🔥🕯️🔥",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Break the ice",
+    "decoys": ["Skating on thin ice", "The tip of the iceberg", "Cool as a cucumber"],
+    "id": "rebus-en-break-the-ice",
+    "kind": "saying",
+    "note": "Easing the mood at a first meeting.",
+    "rebus": "🧊🔨",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["On thin ice", "Walking on thin ice"],
+    "answer": "Skating on thin ice",
+    "decoys": ["Break the ice", "The tip of the iceberg", "Cold feet"],
+    "id": "rebus-en-skating-on-thin-ice",
+    "kind": "saying",
+    "note": "Taking a risk.",
+    "rebus": "⛸️🧊😬",
+    "tier": "medium"
   }
 ]

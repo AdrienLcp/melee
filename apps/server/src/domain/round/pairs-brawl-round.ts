@@ -22,6 +22,7 @@ import {
   visiblePictureOf
 } from '@melee/core/pairs/pairs-board'
 import { boardWavesOf } from '@melee/core/room/board-waves'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { pointsFor } from '@melee/core/scoring/verdict'
 
@@ -245,7 +246,7 @@ export const payPairsBrawl = (room: Room): void => {
     const participant = room.players.get(playerId)
 
     if (participant !== undefined) {
-      participant.score += points
+      participant.score += countedPoints(points)
     }
 
     return {

@@ -10,6 +10,7 @@ import { byLocale } from '@melee/protocol/locale'
 import type { Award } from '@melee/protocol/scoring'
 
 import { pointsForPlace } from '@melee/core/challenge/place-pay'
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 
 import type { Room, Round, TeamAward } from '@/domain/room/room'
@@ -173,7 +174,7 @@ const rebuildAwards = ({
     const participant = room.players.get(award.playerId)
 
     if (participant !== undefined) {
-      participant.score -= award.points
+      participant.score -= countedPoints(award.points)
     }
   }
 
@@ -181,7 +182,7 @@ const rebuildAwards = ({
     const participant = room.players.get(playerId)
 
     if (participant !== undefined) {
-      participant.score += points
+      participant.score += countedPoints(points)
     }
 
     return {

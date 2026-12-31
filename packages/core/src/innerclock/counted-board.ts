@@ -1,10 +1,14 @@
 import type { PlayerId } from '@melee/protocol/identifiers'
 
+import { DEAD_ON_GAP_MS } from './gap-pay'
+
 export type CountedRow =
   | {
       countedMs: number
       /** Signed: negative stopped early, positive stopped late. */
       gapMs: number
+      /** A gap every screen would print as 0,0 s, which pays the whole round. */
+      isDeadOn: boolean
       kind: 'counted'
       playerId: PlayerId
     }
@@ -46,6 +50,7 @@ export const buildCountedBoard = ({
       return {
         countedMs,
         gapMs: countedMs - targetMs,
+        isDeadOn: Math.abs(countedMs - targetMs) < DEAD_ON_GAP_MS,
         kind: 'counted',
         playerId: press.playerId
       }

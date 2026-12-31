@@ -406,12 +406,10 @@ describe('answering all at once', () => {
       'the round to close once both hold the pair'
     )
 
-    const scores = new Map(
-      (playerView(zoe)?.players ?? []).map((player) => [
-        player.nickname,
-        player.score
-      ])
-    )
+    const paidTo = (seat: typeof zoe): number =>
+      playerView(zoe)?.round?.awards.find(
+        ({ playerId }) => playerId === playerView(seat)?.youId
+      )?.points ?? 0
 
     // The pair pays the same however it was reached; only the clock tells
     // them apart, and it pays whoever scored first more.
@@ -421,8 +419,8 @@ describe('answering all at once', () => {
         view: playerView(zoe)
       })
     ).toBe(answerShareOf(MOST_A_ROUND_PAYS))
-    expect(scores.get('Zoe')).toBeGreaterThan(scores.get('Max') ?? 0)
-    expect(scores.get('Max')).toBeGreaterThan(answerShareOf(MOST_A_ROUND_PAYS))
+    expect(paidTo(zoe)).toBeGreaterThan(paidTo(max))
+    expect(paidTo(max)).toBeGreaterThan(answerShareOf(MOST_A_ROUND_PAYS))
   })
 
   it('[typed] grades the line left in a field as one last guess, banking the half it holds, and a guess sent after a lean as sent', async () => {

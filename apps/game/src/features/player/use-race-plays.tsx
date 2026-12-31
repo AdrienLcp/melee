@@ -55,7 +55,11 @@ export const useRacePlays = (round: RoundView): RacePlay[] => {
               })}
             </span>
             <span className='gap'>
-              {translate('innerclock.gap', { seconds: row.gapMs / SECOND_MS })}
+              {row.isDeadOn
+                ? translate('innerclock.deadOn')
+                : translate('innerclock.gap', {
+                    seconds: row.gapMs / SECOND_MS
+                  })}
             </span>
           </span>
         )

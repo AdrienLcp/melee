@@ -87,9 +87,14 @@
       &[data-placed]
         z-index: 2
 
+      // Picked up it grows round the spot held, from where it lay: the deal
+      // stays in the list, or letting go would play it again.
       &[data-carried]
+        animation: tiling-piece-deal var(--transition-slow) var(--ease-out) backwards, tiling-piece-pick-up var(--transition-base) var(--ease-out)
+        animation-delay: calc(var(--transition-fast, 0s) * var(--order) * 0.4), 0s
         filter: drop-shadow(0 0.75rem 0.6rem var(--shadow-ink))
-        transition: inline-size var(--transition-fast) var(--ease-out), block-size var(--transition-fast) var(--ease-out), filter var(--transition-base) var(--ease-out)
+        transform-origin: calc(var(--grip-x) * var(--cell)) calc(var(--grip-y) * var(--cell))
+        transition: filter var(--transition-base) var(--ease-out)
         z-index: 3
 
       &[data-lifted]
@@ -151,6 +156,11 @@
     from
       opacity: 0
       scale: 0.8
+
+  @keyframes tiling-piece-pick-up
+    from
+      scale: var(--picked-scale)
+      transform: translate(var(--picked-x), var(--picked-y))
 
   @keyframes tiling-piece-turn
     from

@@ -2,6 +2,7 @@ import type { PlayerId } from '@melee/protocol/identifiers'
 
 import { compareText } from '../helpers/collation'
 import { normalizeAnswer } from './answer-matching'
+import { numbersAsDigits } from './number-words'
 
 export type SheetAnswer = {
   playerId: PlayerId
@@ -17,13 +18,14 @@ export type AnswerGroup = {
 }
 
 /**
- * The shared normalisation and nothing more: case, accents, spacing and a
- * leading article. No typo tolerance — a group is *the same answer*, and
+ * The shared normalisation and nothing more: case, accents, spacing, a
+ * leading article, and a number in digits or in words. No typo tolerance — a group is *the same answer*, and
  * whether a near miss is close enough is a judgement — the host's on the
  * slate, the room's vote in Petit Bac.
  * No catalogue-noise folding either; that is the blind test's alone.
  */
-export const answerGroupKey = (text: string): string => normalizeAnswer(text)
+export const answerGroupKey = (text: string): string =>
+  normalizeAnswer(numbersAsDigits(text))
 
 /** A line with nothing a group could be filed under — never written, or only punctuation. */
 export const isBlankAnswer = (text: string | null): boolean =>

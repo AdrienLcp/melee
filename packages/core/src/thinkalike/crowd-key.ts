@@ -1,8 +1,11 @@
+// cspell:words troi
+
 import type { PlayerId } from '@melee/protocol/identifiers'
 import type { ThinkAlikeGroup } from '@melee/protocol/think-alike'
 
 import { compareText } from '../helpers/collation'
 import { answerGroupKey } from '../round/answer-groups'
+import { numbersAsDigits } from '../round/number-words'
 
 /**
  * A final `s` or `x` on a word of four letters or more, punctuation after it
@@ -21,7 +24,10 @@ const withoutPlural = (word: string): string =>
  * folds: *frigo* and *réfrigérateur* are the host's merge.
  */
 export const crowdKey = (text: string): string =>
-  answerGroupKey(text.split(/\s+/u).map(withoutPlural).join(' '))
+  answerGroupKey(
+    // Before the plural fold, which reads _trois_ as _troi_.
+    numbersAsDigits(text).split(/\s+/u).map(withoutPlural).join(' ')
+  )
 
 export type CrowdAnswer = {
   playerId: PlayerId

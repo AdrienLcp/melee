@@ -5,6 +5,7 @@ import type { PlayerId, RoundId } from '@melee/protocol/identifiers'
 import type { RoundContent } from '@melee/protocol/room'
 import type { ThinkAlikeGroup } from '@melee/protocol/think-alike'
 
+import { countedPoints } from '@melee/core/scoring/counted-points'
 import { isPerfectPay } from '@melee/core/scoring/perfect-pay'
 import { crowdGroups } from '@melee/core/thinkalike/crowd-key'
 import { matchesOf, pointsForMatch } from '@melee/core/thinkalike/crowd-pay'
@@ -68,7 +69,7 @@ export const payThinkAlike = (room: Room): void => {
     const participant = room.players.get(attempts.playerId)
 
     if (participant !== undefined) {
-      participant.score += points - paid
+      participant.score += countedPoints(points) - countedPoints(paid)
     }
 
     attempts.verdict = verdict

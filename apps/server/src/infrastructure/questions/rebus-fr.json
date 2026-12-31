@@ -72,11 +72,7 @@
   {
     "accepted": ["Harry Potter", "Harry Potter and the Philosopher's Stone", "Harry Potter and the Sorcerer's Stone"],
     "answer": "Harry Potter à l'école des sorciers",
-    "decoys": [
-      "Les Animaux fantastiques",
-      "Le Monde de Narnia",
-      "L'Apprenti sorcier"
-    ],
+    "decoys": ["Les Animaux fantastiques", "Le Monde de Narnia", "L'Apprenti sorcier"],
     "id": "rebus-fr-harry-potter-a-l-ecole-des-sorciers",
     "kind": "film",
     "note": "Chris Columbus, 2001.",
@@ -166,11 +162,7 @@
   {
     "accepted": ["Le Diner de cons"],
     "answer": "Le Dîner de cons",
-    "decoys": [
-      "Le Père Noël est une ordure",
-      "Les Visiteurs",
-      "La Cité de la peur"
-    ],
+    "decoys": ["Le Père Noël est une ordure", "Les Visiteurs", "La Cité de la peur"],
     "id": "rebus-fr-le-diner-de-cons",
     "kind": "film",
     "note": "Francis Veber, 1998.",
@@ -180,11 +172,7 @@
   {
     "accepted": ["Mission Cléopâtre", "Astérix et Obélix Mission Cléopâtre"],
     "answer": "Astérix et Obélix : Mission Cléopâtre",
-    "decoys": [
-      "OSS 117 : Le Caire, nid d'espions",
-      "La Cité de la peur",
-      "Les Dix Commandements"
-    ],
+    "decoys": ["OSS 117 : Le Caire, nid d'espions", "La Cité de la peur", "Les Dix Commandements"],
     "id": "rebus-fr-asterix-et-obelix-mission-cleopatre",
     "kind": "film",
     "note": "Alain Chabat, 2002.",
@@ -194,11 +182,7 @@
   {
     "accepted": [],
     "answer": "Les Visiteurs",
-    "decoys": [
-      "Retour vers le futur",
-      "Kaamelott : Premier Volet",
-      "Le Dîner de cons"
-    ],
+    "decoys": ["Retour vers le futur", "Kaamelott : Premier Volet", "Le Dîner de cons"],
     "id": "rebus-fr-les-visiteurs",
     "kind": "film",
     "note": "Jean-Marie Poiré, 1993.",
@@ -218,11 +202,7 @@
   {
     "accepted": ["Les Intouchables"],
     "answer": "Intouchables",
-    "decoys": [
-      "Le Fabuleux Destin d'Amélie Poulain",
-      "La Famille Bélier",
-      "Le Sens de la fête"
-    ],
+    "decoys": ["Le Fabuleux Destin d'Amélie Poulain", "La Famille Bélier", "Le Sens de la fête"],
     "id": "rebus-fr-intouchables",
     "kind": "film",
     "note": "Olivier Nakache et Éric Toledano, 2011.",
@@ -392,11 +372,7 @@
   {
     "accepted": ["Cinderella"],
     "answer": "Cendrillon",
-    "decoys": [
-      "Blanche-Neige et les Sept Nains",
-      "La Belle au bois dormant",
-      "Raiponce"
-    ],
+    "decoys": ["Blanche-Neige et les Sept Nains", "La Belle au bois dormant", "Raiponce"],
     "id": "rebus-fr-cendrillon",
     "kind": "film",
     "note": "Clyde Geronimi, Wilfred Jackson et Hamilton Luske, 1950.",
@@ -456,11 +432,7 @@
   {
     "accepted": ["E.T.", "ET"],
     "answer": "E.T. l'extra-terrestre",
-    "decoys": [
-      "Rencontres du troisième type",
-      "Men in Black",
-      "Independence Day"
-    ],
+    "decoys": ["Rencontres du troisième type", "Men in Black", "Independence Day"],
     "id": "rebus-fr-e-t-l-extra-terrestre",
     "kind": "film",
     "note": "Steven Spielberg, 1982.",
@@ -480,11 +452,7 @@
   {
     "accepted": ["Aristochats", "The Aristocats"],
     "answer": "Les Aristochats",
-    "decoys": [
-      "Oliver et Compagnie",
-      "La Belle et le Clochard",
-      "Le Chat potté"
-    ],
+    "decoys": ["Oliver et Compagnie", "La Belle et le Clochard", "Le Chat potté"],
     "id": "rebus-fr-les-aristochats",
     "kind": "film",
     "note": "Wolfgang Reitherman, 1970.",
@@ -574,11 +542,7 @@
   {
     "accepted": [],
     "answer": "Peter Pan",
-    "decoys": [
-      "Pinocchio",
-      "Alice au pays des merveilles",
-      "Le Livre de la jungle"
-    ],
+    "decoys": ["Pinocchio", "Alice au pays des merveilles", "Le Livre de la jungle"],
     "id": "rebus-fr-peter-pan",
     "kind": "film",
     "note": "Clyde Geronimi, Wilfred Jackson et Hamilton Luske, 1953.",
@@ -628,11 +592,7 @@
   {
     "accepted": ["The Devil Wears Prada"],
     "answer": "Le Diable s'habille en Prada",
-    "decoys": [
-      "Pretty Woman",
-      "Confessions d'une accro du shopping",
-      "Coup de foudre à Notting Hill"
-    ],
+    "decoys": ["Pretty Woman", "Confessions d'une accro du shopping", "Coup de foudre à Notting Hill"],
     "id": "rebus-fr-le-diable-s-habille-en-prada",
     "kind": "film",
     "note": "David Frankel, 2006.",
@@ -742,11 +702,7 @@
   {
     "accepted": [],
     "answer": "Mary Poppins",
-    "decoys": [
-      "Nanny McPhee",
-      "Chitty Chitty Bang Bang",
-      "L'Apprentie sorcière"
-    ],
+    "decoys": ["Nanny McPhee", "Chitty Chitty Bang Bang", "L'Apprentie sorcière"],
     "id": "rebus-fr-mary-poppins",
     "kind": "film",
     "note": "Robert Stevenson, 1964.",
@@ -816,11 +772,7 @@
   {
     "accepted": ["PBLV"],
     "answer": "Plus belle la vie",
-    "decoys": [
-      "Demain nous appartient",
-      "Un si grand soleil",
-      "Ici tout commence"
-    ],
+    "decoys": ["Demain nous appartient", "Un si grand soleil", "Ici tout commence"],
     "id": "rebus-fr-plus-belle-la-vie",
     "kind": "series",
     "note": "France 3, 2004.",
@@ -1010,11 +962,7 @@
   {
     "accepted": ["Wednesday"],
     "answer": "Mercredi",
-    "decoys": [
-      "Les Nouvelles Aventures de Sabrina",
-      "Riverdale",
-      "Locke & Key"
-    ],
+    "decoys": ["Les Nouvelles Aventures de Sabrina", "Riverdale", "Locke & Key"],
     "id": "rebus-fr-mercredi",
     "kind": "series",
     "note": "Alfred Gough et Miles Millar (Netflix), 2022.",
@@ -1104,11 +1052,7 @@
   {
     "accepted": ["Prince de Bel-Air", "The Fresh Prince of Bel-Air"],
     "answer": "Le Prince de Bel-Air",
-    "decoys": [
-      "Ma famille d'abord",
-      "Notre belle famille",
-      "Tout le monde déteste Chris"
-    ],
+    "decoys": ["Ma famille d'abord", "Notre belle famille", "Tout le monde déteste Chris"],
     "id": "rebus-fr-le-prince-de-bel-air",
     "kind": "series",
     "note": "Andy et Susan Borowitz, 1990.",
@@ -1188,11 +1132,7 @@
   {
     "accepted": [],
     "answer": "Ne me quitte pas",
-    "decoys": [
-      "Amsterdam",
-      "Quand on n’a que l’amour",
-      "La Valse à mille temps"
-    ],
+    "decoys": ["Amsterdam", "Quand on n’a que l’amour", "La Valse à mille temps"],
     "id": "rebus-fr-ne-me-quitte-pas",
     "kind": "song",
     "note": "Jacques Brel, 1959.",
@@ -1202,11 +1142,7 @@
   {
     "accepted": ["The Lion Sleeps Tonight"],
     "answer": "Le Lion est mort ce soir",
-    "decoys": [
-      "Le Loup, la Biche et le Chevalier",
-      "Syracuse",
-      "Jardin d’hiver"
-    ],
+    "decoys": ["Le Loup, la Biche et le Chevalier", "Syracuse", "Jardin d’hiver"],
     "id": "rebus-fr-le-lion-est-mort-ce-soir",
     "kind": "song",
     "note": "Henri Salvador, 1962.",
@@ -1276,11 +1212,7 @@
   {
     "accepted": ["Les Copains d’abord"],
     "answer": "Les Copains d'abord",
-    "decoys": [
-      "Le Gorille",
-      "Les Amoureux des bancs publics",
-      "La Mauvaise Réputation"
-    ],
+    "decoys": ["Le Gorille", "Les Amoureux des bancs publics", "La Mauvaise Réputation"],
     "id": "rebus-fr-les-copains-d-abord",
     "kind": "song",
     "note": "Georges Brassens, 1964.",
@@ -1480,11 +1412,7 @@
   {
     "accepted": [],
     "answer": "Cendrillon",
-    "decoys": [
-      "Un autre monde",
-      "Ça (c’est vraiment toi)",
-      "New York avec toi"
-    ],
+    "decoys": ["Un autre monde", "Ça (c’est vraiment toi)", "New York avec toi"],
     "id": "rebus-fr-cendrillon-telephone",
     "kind": "song",
     "note": "Téléphone, 1982.",
@@ -1504,11 +1432,7 @@
   {
     "accepted": [],
     "answer": "Le Bal masqué",
-    "decoys": [
-      "Ça fait rire les oiseaux",
-      "Les Démons de minuit",
-      "La Danse des canards"
-    ],
+    "decoys": ["Ça fait rire les oiseaux", "Les Démons de minuit", "La Danse des canards"],
     "id": "rebus-fr-le-bal-masque",
     "kind": "song",
     "note": "La Compagnie créole, 1985.",
@@ -1528,11 +1452,7 @@
   {
     "accepted": [],
     "answer": "Frère Jacques",
-    "decoys": [
-      "Au clair de la lune",
-      "Une souris verte",
-      "Il était un petit navire"
-    ],
+    "decoys": ["Au clair de la lune", "Une souris verte", "Il était un petit navire"],
     "id": "rebus-fr-frere-jacques",
     "kind": "song",
     "note": "Comptine traditionnelle.",
@@ -1542,11 +1462,7 @@
   {
     "accepted": [],
     "answer": "Une souris verte",
-    "decoys": [
-      "Frère Jacques",
-      "Ainsi font, font, font",
-      "Il était un petit navire"
-    ],
+    "decoys": ["Frère Jacques", "Ainsi font, font, font", "Il était un petit navire"],
     "id": "rebus-fr-une-souris-verte",
     "kind": "song",
     "note": "Comptine traditionnelle.",
@@ -1586,11 +1502,7 @@
   {
     "accepted": [],
     "answer": "Tombe la neige",
-    "decoys": [
-      "Inch’Allah",
-      "Vous permettez, monsieur ?",
-      "Mes mains sur tes hanches"
-    ],
+    "decoys": ["Inch’Allah", "Vous permettez, monsieur ?", "Mes mains sur tes hanches"],
     "id": "rebus-fr-tombe-la-neige",
     "kind": "song",
     "note": "Adamo, 1963.",
@@ -1620,11 +1532,7 @@
   {
     "accepted": ["Paris s’éveille", "Paris s'éveille", "Il est cinq heures"],
     "answer": "Il est cinq heures, Paris s'éveille",
-    "decoys": [
-      "Et moi, et moi, et moi",
-      "Les Champs-Élysées",
-      "Sous le ciel de Paris"
-    ],
+    "decoys": ["Et moi, et moi, et moi", "Les Champs-Élysées", "Sous le ciel de Paris"],
     "id": "rebus-fr-il-est-cinq-heures-paris-s-eveille",
     "kind": "song",
     "note": "Jacques Dutronc, 1968.",
@@ -1634,11 +1542,7 @@
   {
     "accepted": ["Libérée délivrée", "Let It Go"],
     "answer": "Libérée, délivrée",
-    "decoys": [
-      "Je voudrais un bonhomme de neige",
-      "Ce rêve bleu",
-      "Hakuna Matata"
-    ],
+    "decoys": ["Je voudrais un bonhomme de neige", "Ce rêve bleu", "Hakuna Matata"],
     "id": "rebus-fr-liberee-delivree",
     "kind": "song",
     "note": "Anaïs Delva, La Reine des neiges, 2013.",
@@ -1658,11 +1562,7 @@
   {
     "accepted": [],
     "answer": "Poser un lapin",
-    "decoys": [
-      "Courir deux lièvres à la fois",
-      "Avoir une mémoire de poisson rouge",
-      "Être une poule mouillée"
-    ],
+    "decoys": ["Courir deux lièvres à la fois", "Avoir une mémoire de poisson rouge", "Être une poule mouillée"],
     "id": "rebus-fr-poser-un-lapin",
     "kind": "saying",
     "note": "Ne pas venir à un rendez-vous.",
@@ -1672,11 +1572,7 @@
   {
     "accepted": [],
     "answer": "Avoir un chat dans la gorge",
-    "decoys": [
-      "Donner sa langue au chat",
-      "Appeler un chat un chat",
-      "Avoir d’autres chats à fouetter"
-    ],
+    "decoys": ["Donner sa langue au chat", "Appeler un chat un chat", "Avoir d’autres chats à fouetter"],
     "id": "rebus-fr-avoir-un-chat-dans-la-gorge",
     "kind": "saying",
     "note": "Être enroué, avoir du mal à parler.",
@@ -1686,11 +1582,7 @@
   {
     "accepted": [],
     "answer": "Quand les poules auront des dents",
-    "decoys": [
-      "Être une poule mouillée",
-      "Avoir la chair de poule",
-      "Se coucher avec les poules"
-    ],
+    "decoys": ["Être une poule mouillée", "Avoir la chair de poule", "Se coucher avec les poules"],
     "id": "rebus-fr-quand-les-poules-auront-des-dents",
     "kind": "saying",
     "note": "Jamais.",
@@ -1700,11 +1592,7 @@
   {
     "accepted": ["Il tombe des cordes"],
     "answer": "Il pleut des cordes",
-    "decoys": [
-      "Il pleut comme vache qui pisse",
-      "Après la pluie, le beau temps",
-      "Ennuyeux comme la pluie"
-    ],
+    "decoys": ["Il pleut comme vache qui pisse", "Après la pluie, le beau temps", "Ennuyeux comme la pluie"],
     "id": "rebus-fr-il-pleut-des-cordes",
     "kind": "saying",
     "note": "Il pleut très fort.",
@@ -1714,11 +1602,7 @@
   {
     "accepted": ["Poule mouillée"],
     "answer": "Être une poule mouillée",
-    "decoys": [
-      "Quand les poules auront des dents",
-      "Avoir la chair de poule",
-      "Se coucher avec les poules"
-    ],
+    "decoys": ["Quand les poules auront des dents", "Avoir la chair de poule", "Se coucher avec les poules"],
     "id": "rebus-fr-etre-une-poule-mouillee",
     "kind": "saying",
     "note": "Être peureux.",
@@ -1728,11 +1612,7 @@
   {
     "accepted": ["Mémoire de poisson rouge"],
     "answer": "Avoir une mémoire de poisson rouge",
-    "decoys": [
-      "Être muet comme une carpe",
-      "Être comme un poisson dans l’eau",
-      "Noyer le poisson"
-    ],
+    "decoys": ["Être muet comme une carpe", "Être comme un poisson dans l’eau", "Noyer le poisson"],
     "id": "rebus-fr-avoir-une-memoire-de-poisson-rouge",
     "kind": "saying",
     "note": "Tout oublier très vite.",
@@ -1742,11 +1622,7 @@
   {
     "accepted": [],
     "answer": "Courir deux lièvres à la fois",
-    "decoys": [
-      "Poser un lapin",
-      "Courir sur le haricot",
-      "Prendre ses jambes à son cou"
-    ],
+    "decoys": ["Poser un lapin", "Courir sur le haricot", "Prendre ses jambes à son cou"],
     "id": "rebus-fr-courir-deux-lievres-a-la-fois",
     "kind": "saying",
     "note": "Poursuivre deux buts en même temps, au risque de rater les deux.",
@@ -1756,11 +1632,7 @@
   {
     "accepted": [],
     "answer": "Donner sa langue au chat",
-    "decoys": [
-      "Avoir un chat dans la gorge",
-      "Avoir une langue de vipère",
-      "Appeler un chat un chat"
-    ],
+    "decoys": ["Avoir un chat dans la gorge", "Avoir une langue de vipère", "Appeler un chat un chat"],
     "id": "rebus-fr-donner-sa-langue-au-chat",
     "kind": "saying",
     "note": "Renoncer à trouver la réponse.",
@@ -1770,11 +1642,7 @@
   {
     "accepted": [],
     "answer": "Appeler un chat un chat",
-    "decoys": [
-      "Donner sa langue au chat",
-      "Il n’y a pas un chat",
-      "Avoir un chat dans la gorge"
-    ],
+    "decoys": ["Donner sa langue au chat", "Il n’y a pas un chat", "Avoir un chat dans la gorge"],
     "id": "rebus-fr-appeler-un-chat-un-chat",
     "kind": "saying",
     "note": "Dire les choses franchement.",
@@ -1784,11 +1652,7 @@
   {
     "accepted": [],
     "answer": "Mettre la charrue avant les bœufs",
-    "decoys": [
-      "Qui vole un œuf vole un bœuf",
-      "Prendre le taureau par les cornes",
-      "Avoir un travail de bœuf"
-    ],
+    "decoys": ["Qui vole un œuf vole un bœuf", "Prendre le taureau par les cornes", "Avoir un travail de bœuf"],
     "id": "rebus-fr-mettre-la-charrue-avant-les-boeufs",
     "kind": "saying",
     "note": "Faire les choses dans le mauvais ordre.",
@@ -1798,11 +1662,7 @@
   {
     "accepted": [],
     "answer": "Tirer les vers du nez",
-    "decoys": [
-      "Les doigts dans le nez",
-      "Mener par le bout du nez",
-      "Ne pas voir plus loin que le bout de son nez"
-    ],
+    "decoys": ["Les doigts dans le nez", "Mener par le bout du nez", "Ne pas voir plus loin que le bout de son nez"],
     "id": "rebus-fr-tirer-les-vers-du-nez",
     "kind": "saying",
     "note": "Faire avouer quelqu’un petit à petit.",
@@ -1812,11 +1672,7 @@
   {
     "accepted": [],
     "answer": "Coûter les yeux de la tête",
-    "decoys": [
-      "Avoir les yeux plus gros que le ventre",
-      "Ne pas avoir froid aux yeux",
-      "Mon œil"
-    ],
+    "decoys": ["Avoir les yeux plus gros que le ventre", "Ne pas avoir froid aux yeux", "Mon œil"],
     "id": "rebus-fr-couter-les-yeux-de-la-tete",
     "kind": "saying",
     "note": "Coûter très cher.",
@@ -1826,11 +1682,7 @@
   {
     "accepted": [],
     "answer": "Tomber dans les pommes",
-    "decoys": [
-      "Haut comme trois pommes",
-      "Se faire du pain bénit",
-      "Ramener sa fraise"
-    ],
+    "decoys": ["Haut comme trois pommes", "Se faire du pain bénit", "Ramener sa fraise"],
     "id": "rebus-fr-tomber-dans-les-pommes",
     "kind": "saying",
     "note": "S’évanouir.",
@@ -1840,11 +1692,7 @@
   {
     "accepted": [],
     "answer": "Raconter des salades",
-    "decoys": [
-      "Raconter des bobards",
-      "Faire chou blanc",
-      "Les carottes sont cuites"
-    ],
+    "decoys": ["Raconter des bobards", "Faire chou blanc", "Les carottes sont cuites"],
     "id": "rebus-fr-raconter-des-salades",
     "kind": "saying",
     "note": "Mentir, raconter des histoires.",
@@ -1872,17 +1720,9 @@
     "tier": "medium"
   },
   {
-    "accepted": [
-      "C’est pas de la tarte",
-      "C'est pas de la tarte",
-      "Ce n’est pas de la tarte"
-    ],
+    "accepted": ["C’est pas de la tarte", "C'est pas de la tarte", "Ce n’est pas de la tarte"],
     "answer": "Ce n'est pas de la tarte",
-    "decoys": [
-      "C’est du gâteau",
-      "Pour des prunes",
-      "C’est la fin des haricots"
-    ],
+    "decoys": ["C’est du gâteau", "Pour des prunes", "C’est la fin des haricots"],
     "id": "rebus-fr-ce-n-est-pas-de-la-tarte",
     "kind": "saying",
     "note": "C’est difficile.",
@@ -1892,11 +1732,7 @@
   {
     "accepted": [],
     "answer": "Les carottes sont cuites",
-    "decoys": [
-      "C’est la fin des haricots",
-      "Raconter des salades",
-      "Faire chou blanc"
-    ],
+    "decoys": ["C’est la fin des haricots", "Raconter des salades", "Faire chou blanc"],
     "id": "rebus-fr-les-carottes-sont-cuites",
     "kind": "saying",
     "note": "C’est fichu, plus rien à faire.",
@@ -1906,11 +1742,7 @@
   {
     "accepted": [],
     "answer": "Faire chou blanc",
-    "decoys": [
-      "Ménager la chèvre et le chou",
-      "Les carottes sont cuites",
-      "Être dans les choux"
-    ],
+    "decoys": ["Ménager la chèvre et le chou", "Les carottes sont cuites", "Être dans les choux"],
     "id": "rebus-fr-faire-chou-blanc",
     "kind": "saying",
     "note": "Échouer, revenir bredouille.",
@@ -1920,11 +1752,7 @@
   {
     "accepted": ["Dans la lune"],
     "answer": "Être dans la lune",
-    "decoys": [
-      "Décrocher la lune",
-      "Promettre la lune",
-      "Avoir la tête dans les nuages"
-    ],
+    "decoys": ["Décrocher la lune", "Promettre la lune", "Avoir la tête dans les nuages"],
     "id": "rebus-fr-etre-dans-la-lune",
     "kind": "saying",
     "note": "Être distrait, rêvasser.",
@@ -1934,11 +1762,7 @@
   {
     "accepted": ["Mettre de l'eau dans son vin"],
     "answer": "Mettre de l’eau dans son vin",
-    "decoys": [
-      "Se noyer dans un verre d’eau",
-      "Il y a de l’eau dans le gaz",
-      "Quand le vin est tiré, il faut le boire"
-    ],
+    "decoys": ["Se noyer dans un verre d’eau", "Il y a de l’eau dans le gaz", "Quand le vin est tiré, il faut le boire"],
     "id": "rebus-fr-mettre-de-l-eau-dans-son-vin",
     "kind": "saying",
     "note": "Modérer ses exigences.",
@@ -1948,11 +1772,7 @@
   {
     "accepted": [],
     "answer": "Mettre les pieds dans le plat",
-    "decoys": [
-      "Casser les pieds",
-      "Partir du bon pied",
-      "Mettre la main à la pâte"
-    ],
+    "decoys": ["Casser les pieds", "Partir du bon pied", "Mettre la main à la pâte"],
     "id": "rebus-fr-mettre-les-pieds-dans-le-plat",
     "kind": "saying",
     "note": "Aborder maladroitement un sujet délicat.",
@@ -1962,11 +1782,7 @@
   {
     "accepted": [],
     "answer": "Casser les pieds",
-    "decoys": [
-      "Mettre les pieds dans le plat",
-      "Casser du sucre sur le dos",
-      "Se lever du pied gauche"
-    ],
+    "decoys": ["Mettre les pieds dans le plat", "Casser du sucre sur le dos", "Se lever du pied gauche"],
     "id": "rebus-fr-casser-les-pieds",
     "kind": "saying",
     "note": "Ennuyer, agacer quelqu’un.",
@@ -1986,11 +1802,7 @@
   {
     "accepted": ["Un froid de canard"],
     "answer": "Il fait un froid de canard",
-    "decoys": [
-      "Un vilain petit canard",
-      "Ça ne casse pas trois pattes à un canard",
-      "Il fait un temps de chien"
-    ],
+    "decoys": ["Un vilain petit canard", "Ça ne casse pas trois pattes à un canard", "Il fait un temps de chien"],
     "id": "rebus-fr-il-fait-un-froid-de-canard",
     "kind": "saying",
     "note": "Il fait très froid.",
@@ -2000,11 +1812,7 @@
   {
     "accepted": ["Une faim de loup"],
     "answer": "Avoir une faim de loup",
-    "decoys": [
-      "Quand on parle du loup",
-      "Se jeter dans la gueule du loup",
-      "Un froid de canard"
-    ],
+    "decoys": ["Quand on parle du loup", "Se jeter dans la gueule du loup", "Un froid de canard"],
     "id": "rebus-fr-avoir-une-faim-de-loup",
     "kind": "saying",
     "note": "Avoir très faim.",
@@ -2014,11 +1822,7 @@
   {
     "accepted": ["Quand on parle du loup, on en voit la queue"],
     "answer": "Quand on parle du loup",
-    "decoys": [
-      "Avoir une faim de loup",
-      "Se jeter dans la gueule du loup",
-      "Hurler avec les loups"
-    ],
+    "decoys": ["Avoir une faim de loup", "Se jeter dans la gueule du loup", "Hurler avec les loups"],
     "id": "rebus-fr-quand-on-parle-du-loup",
     "kind": "saying",
     "note": "La personne dont on parle arrive justement.",
@@ -2028,11 +1832,7 @@
   {
     "accepted": ["Malade comme un chien"],
     "answer": "Être malade comme un chien",
-    "decoys": [
-      "Avoir un mal de chien",
-      "S’entendre comme chien et chat",
-      "Il fait un temps de chien"
-    ],
+    "decoys": ["Avoir un mal de chien", "S’entendre comme chien et chat", "Il fait un temps de chien"],
     "id": "rebus-fr-etre-malade-comme-un-chien",
     "kind": "saying",
     "note": "Être très malade.",
@@ -2042,11 +1842,7 @@
   {
     "accepted": ["Langue de vipère"],
     "answer": "Avoir une langue de vipère",
-    "decoys": [
-      "Donner sa langue au chat",
-      "Avoir la langue bien pendue",
-      "Tourner sept fois sa langue dans sa bouche"
-    ],
+    "decoys": ["Donner sa langue au chat", "Avoir la langue bien pendue", "Tourner sept fois sa langue dans sa bouche"],
     "id": "rebus-fr-avoir-une-langue-de-vipere",
     "kind": "saying",
     "note": "Dire du mal des autres.",
@@ -2056,11 +1852,7 @@
   {
     "accepted": ["Larmes de crocodile"],
     "answer": "Verser des larmes de crocodile",
-    "decoys": [
-      "Pleurer comme une Madeleine",
-      "Rire jaune",
-      "Avoir une langue de vipère"
-    ],
+    "decoys": ["Pleurer comme une Madeleine", "Rire jaune", "Avoir une langue de vipère"],
     "id": "rebus-fr-verser-des-larmes-de-crocodile",
     "kind": "saying",
     "note": "Faire semblant d’être triste.",
@@ -2070,11 +1862,7 @@
   {
     "accepted": ["Fier comme un paon"],
     "answer": "Être fier comme un paon",
-    "decoys": [
-      "Être fier comme Artaban",
-      "Se pavaner",
-      "Être rusé comme un renard"
-    ],
+    "decoys": ["Être fier comme Artaban", "Se pavaner", "Être rusé comme un renard"],
     "id": "rebus-fr-etre-fier-comme-un-paon",
     "kind": "saying",
     "note": "Être très orgueilleux.",
@@ -2084,11 +1872,7 @@
   {
     "accepted": ["Muet comme une carpe"],
     "answer": "Être muet comme une carpe",
-    "decoys": [
-      "Avoir une mémoire de poisson rouge",
-      "Être comme un poisson dans l’eau",
-      "Noyer le poisson"
-    ],
+    "decoys": ["Avoir une mémoire de poisson rouge", "Être comme un poisson dans l’eau", "Noyer le poisson"],
     "id": "rebus-fr-etre-muet-comme-une-carpe",
     "kind": "saying",
     "note": "Ne rien dire du tout.",
@@ -2098,11 +1882,7 @@
   {
     "accepted": [],
     "answer": "Avoir des fourmis dans les jambes",
-    "decoys": [
-      "Prendre ses jambes à son cou",
-      "Casser les pieds",
-      "Avoir les jambes en coton"
-    ],
+    "decoys": ["Prendre ses jambes à son cou", "Casser les pieds", "Avoir les jambes en coton"],
     "id": "rebus-fr-avoir-des-fourmis-dans-les-jambes",
     "kind": "saying",
     "note": "Avoir les jambes engourdies, ou envie de bouger.",
@@ -2112,11 +1892,7 @@
   {
     "accepted": ["Revenons à nos moutons"],
     "answer": "Revenir à ses moutons",
-    "decoys": [
-      "Compter les moutons",
-      "Le mouton noir",
-      "Suivre comme un mouton"
-    ],
+    "decoys": ["Compter les moutons", "Le mouton noir", "Suivre comme un mouton"],
     "id": "rebus-fr-revenir-a-ses-moutons",
     "kind": "saying",
     "note": "Revenir au sujet de départ.",
@@ -2126,11 +1902,7 @@
   {
     "accepted": [],
     "answer": "Avoir la main verte",
-    "decoys": [
-      "Avoir le cœur sur la main",
-      "Mettre la main à la pâte",
-      "Avoir un poil dans la main"
-    ],
+    "decoys": ["Avoir le cœur sur la main", "Mettre la main à la pâte", "Avoir un poil dans la main"],
     "id": "rebus-fr-avoir-la-main-verte",
     "kind": "saying",
     "note": "Être doué pour faire pousser les plantes.",
@@ -2138,17 +1910,9 @@
     "tier": "medium"
   },
   {
-    "accepted": [
-      "Vendre la peau de l’ours",
-      "Vendre la peau de l'ours",
-      "Vendre la peau de l’ours avant de l’avoir tué"
-    ],
+    "accepted": ["Vendre la peau de l’ours", "Vendre la peau de l'ours", "Vendre la peau de l’ours avant de l’avoir tué"],
     "answer": "Vendre la peau de l'ours avant de l'avoir tué",
-    "decoys": [
-      "Qui vole un œuf vole un bœuf",
-      "Tourner autour du pot",
-      "Mettre la charrue avant les bœufs"
-    ],
+    "decoys": ["Qui vole un œuf vole un bœuf", "Tourner autour du pot", "Mettre la charrue avant les bœufs"],
     "id": "rebus-fr-vendre-la-peau-de-l-ours-avant-de-l-avoir-tue",
     "kind": "saying",
     "note": "Se réjouir d’un succès avant de l’avoir obtenu.",
@@ -2158,11 +1922,7 @@
   {
     "accepted": [],
     "answer": "La nuit porte conseil",
-    "decoys": [
-      "La nuit, tous les chats sont gris",
-      "Après la pluie, le beau temps",
-      "Le monde appartient à ceux qui se lèvent tôt"
-    ],
+    "decoys": ["La nuit, tous les chats sont gris", "Après la pluie, le beau temps", "Le monde appartient à ceux qui se lèvent tôt"],
     "id": "rebus-fr-la-nuit-porte-conseil",
     "kind": "saying",
     "note": "Mieux vaut dormir avant de décider.",
@@ -2172,11 +1932,7 @@
   {
     "accepted": ["Après la pluie le beau temps"],
     "answer": "Après la pluie, le beau temps",
-    "decoys": [
-      "Il pleut des cordes",
-      "La nuit porte conseil",
-      "Une hirondelle ne fait pas le printemps"
-    ],
+    "decoys": ["Il pleut des cordes", "La nuit porte conseil", "Une hirondelle ne fait pas le printemps"],
     "id": "rebus-fr-apres-la-pluie-le-beau-temps",
     "kind": "saying",
     "note": "Les bons moments suivent les mauvais.",
@@ -2186,11 +1942,7 @@
   {
     "accepted": [],
     "answer": "Qui vole un œuf vole un bœuf",
-    "decoys": [
-      "Mettre la charrue avant les bœufs",
-      "On ne fait pas d’omelette sans casser des œufs",
-      "Mettre tous ses œufs dans le même panier"
-    ],
+    "decoys": ["Mettre la charrue avant les bœufs", "On ne fait pas d’omelette sans casser des œufs", "Mettre tous ses œufs dans le même panier"],
     "id": "rebus-fr-qui-vole-un-oeuf-vole-un-boeuf",
     "kind": "saying",
     "note": "Qui commet un petit vol en commettra de plus grands.",
@@ -2200,11 +1952,7 @@
   {
     "accepted": [],
     "answer": "Tourner autour du pot",
-    "decoys": [
-      "Le pot aux roses",
-      "Payer les pots cassés",
-      "Tourner sept fois sa langue dans sa bouche"
-    ],
+    "decoys": ["Le pot aux roses", "Payer les pots cassés", "Tourner sept fois sa langue dans sa bouche"],
     "id": "rebus-fr-tourner-autour-du-pot",
     "kind": "saying",
     "note": "Ne pas aller droit au but.",
@@ -2214,11 +1962,7 @@
   {
     "accepted": [],
     "answer": "Couper la poire en deux",
-    "decoys": [
-      "Se fendre la poire",
-      "Ménager la chèvre et le chou",
-      "Garder une poire pour la soif"
-    ],
+    "decoys": ["Se fendre la poire", "Ménager la chèvre et le chou", "Garder une poire pour la soif"],
     "id": "rebus-fr-couper-la-poire-en-deux",
     "kind": "saying",
     "note": "Faire un compromis.",
@@ -2228,11 +1972,7 @@
   {
     "accepted": [],
     "answer": "Avoir du pain sur la planche",
-    "decoys": [
-      "Ça se vend comme des petits pains",
-      "Être bon comme du bon pain",
-      "Avoir la tête dans le guidon"
-    ],
+    "decoys": ["Ça se vend comme des petits pains", "Être bon comme du bon pain", "Avoir la tête dans le guidon"],
     "id": "rebus-fr-avoir-du-pain-sur-la-planche",
     "kind": "saying",
     "note": "Avoir beaucoup de travail.",
@@ -2242,11 +1982,7 @@
   {
     "accepted": ["Être haut comme trois pommes"],
     "answer": "Haut comme trois pommes",
-    "decoys": [
-      "Tomber dans les pommes",
-      "Pour des prunes",
-      "Se fendre la poire"
-    ],
+    "decoys": ["Tomber dans les pommes", "Pour des prunes", "Se fendre la poire"],
     "id": "rebus-fr-haut-comme-trois-pommes",
     "kind": "saying",
     "note": "Tout petit, en parlant d’un enfant.",
@@ -2256,11 +1992,7 @@
   {
     "accepted": [],
     "answer": "Rire jaune",
-    "decoys": [
-      "Rire aux larmes",
-      "Rire comme une baleine",
-      "Avoir une peur bleue"
-    ],
+    "decoys": ["Rire aux larmes", "Rire comme une baleine", "Avoir une peur bleue"],
     "id": "rebus-fr-rire-jaune",
     "kind": "saying",
     "note": "Rire à contrecœur, par gêne.",
@@ -2280,15 +2012,2611 @@
   {
     "accepted": [],
     "answer": "Avoir le cœur sur la main",
-    "decoys": [
-      "Avoir la main verte",
-      "Avoir un cœur d’artichaut",
-      "Coup de foudre"
-    ],
+    "decoys": ["Avoir la main verte", "Avoir un cœur d’artichaut", "Coup de foudre"],
     "id": "rebus-fr-avoir-le-coeur-sur-la-main",
     "kind": "saying",
     "note": "Être très généreux.",
     "rebus": "❤️ ✋",
     "tier": "medium"
+  },
+  {
+    "accepted": ["Winnie"],
+    "answer": "Winnie l'ourson",
+    "decoys": ["Paddington", "Petit Ours brun", "Frère des ours"],
+    "id": "rebus-fr-winnie-l-ourson",
+    "kind": "film",
+    "note": "Wolfgang Reitherman et John Lounsbery, 1977.",
+    "rebus": "🐻🍯",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Dumbo",
+    "decoys": ["Bambi", "Babar", "Madagascar"],
+    "id": "rebus-fr-dumbo",
+    "kind": "film",
+    "note": "Ben Sharpsteen, 1941.",
+    "rebus": "🐘👂🎪",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Bambi",
+    "decoys": ["Dumbo", "Rox et Rouky", "Frère des ours"],
+    "id": "rebus-fr-bambi",
+    "kind": "film",
+    "note": "David Hand, 1942.",
+    "rebus": "🦌🌲🐰",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Belle au bois dormant", "Sleeping Beauty"],
+    "answer": "La Belle au bois dormant",
+    "decoys": ["La Belle et la Bête", "La Princesse et la Grenouille", "Maléfique"],
+    "id": "rebus-fr-la-belle-au-bois-dormant",
+    "kind": "film",
+    "note": "Clyde Geronimi, 1959.",
+    "rebus": "👸😴🌹",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Chat potté"],
+    "answer": "Le Chat potté",
+    "decoys": ["Garfield", "Les Aristochats", "Shrek"],
+    "id": "rebus-fr-le-chat-potte",
+    "kind": "film",
+    "note": "Chris Miller, 2011.",
+    "rebus": "🐱👢",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Bee Movie : Drôle d'abeille"],
+    "answer": "Bee Movie",
+    "decoys": ["1001 pattes", "Fourmiz", "Maya l'abeille"],
+    "id": "rebus-fr-bee-movie",
+    "kind": "film",
+    "note": "Simon J. Smith et Steve Hickner, 2007.",
+    "rebus": "🐝🎬",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Happy Feet",
+    "decoys": ["La Marche de l'empereur", "Les Pingouins de Madagascar", "L'Âge de glace"],
+    "id": "rebus-fr-happy-feet",
+    "kind": "film",
+    "note": "George Miller, 2006.",
+    "rebus": "😊🐧🦶",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Charlie et la chocolaterie"],
+    "answer": "Charlie et la Chocolaterie",
+    "decoys": ["Wonka", "Le Chocolat", "James et la Pêche géante"],
+    "id": "rebus-fr-charlie-et-la-chocolaterie",
+    "kind": "film",
+    "note": "Tim Burton, 2005.",
+    "rebus": "🍫🏭",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "King Kong",
+    "decoys": ["Godzilla", "Tarzan", "La Planète des singes"],
+    "id": "rebus-fr-king-kong",
+    "kind": "film",
+    "note": "Merian C. Cooper et Ernest B. Schoedsack, 1933.",
+    "rebus": "🦍🏙️✈️",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Godzilla",
+    "decoys": ["King Kong", "Jurassic Park", "Pacific Rim"],
+    "id": "rebus-fr-godzilla",
+    "kind": "film",
+    "note": "Ishirō Honda, 1954.",
+    "rebus": "🦖🌊🏙️",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Paddington",
+    "decoys": ["Winnie l'ourson", "Ted", "L'Ours"],
+    "id": "rebus-fr-paddington",
+    "kind": "film",
+    "note": "Paul King, 2014.",
+    "rebus": "🐻🧥🧳",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Chicken Run",
+    "decoys": ["Chicken Little", "La ferme se rebelle", "Babe"],
+    "id": "rebus-fr-chicken-run",
+    "kind": "film",
+    "note": "Peter Lord et Nick Park, 2000.",
+    "rebus": "🐔🏃",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Interstellar",
+    "decoys": ["Seul sur Mars", "Gravity", "Apollo 13"],
+    "id": "rebus-fr-interstellar",
+    "kind": "film",
+    "note": "Christopher Nolan, 2014.",
+    "rebus": "👨‍🚀⏳🌌",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["The Martian"],
+    "answer": "Seul sur Mars",
+    "decoys": ["Interstellar", "Gravity", "Total Recall"],
+    "id": "rebus-fr-seul-sur-mars",
+    "kind": "film",
+    "note": "Ridley Scott, 2015.",
+    "rebus": "👨‍🚀🔴🥔",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Gravity",
+    "decoys": ["Interstellar", "Seul sur Mars", "Proxima"],
+    "id": "rebus-fr-gravity",
+    "kind": "film",
+    "note": "Alfonso Cuarón, 2013.",
+    "rebus": "👩‍🚀🌍😱",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Antman"],
+    "answer": "Ant-Man",
+    "decoys": ["Spider-Man", "Iron Man", "Fourmiz"],
+    "id": "rebus-fr-ant-man",
+    "kind": "film",
+    "note": "Peyton Reed, 2015.",
+    "rebus": "🐜👨",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Ironman"],
+    "answer": "Iron Man",
+    "decoys": ["Terminator", "RoboCop", "Ant-Man"],
+    "id": "rebus-fr-iron-man",
+    "kind": "film",
+    "note": "Jon Favreau, 2008.",
+    "rebus": "🤖👨🔴",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Hulk"],
+    "answer": "L'Incroyable Hulk",
+    "decoys": ["Le Grinch", "Shrek", "The Mask"],
+    "id": "rebus-fr-l-incroyable-hulk",
+    "kind": "film",
+    "note": "Louis Leterrier, 2008.",
+    "rebus": "🟢💪😡",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Thor",
+    "decoys": ["Hercule", "Iron Man", "Aquaman"],
+    "id": "rebus-fr-thor",
+    "kind": "film",
+    "note": "Kenneth Branagh, 2011.",
+    "rebus": "🔨⚡👨",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["La Panthère noire"],
+    "answer": "Black Panther",
+    "decoys": ["La Panthère rose", "Catwoman", "Batman"],
+    "id": "rebus-fr-black-panther",
+    "kind": "film",
+    "note": "Ryan Coogler, 2018.",
+    "rebus": "⚫🐆",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Captain America"],
+    "answer": "Captain America: First Avenger",
+    "decoys": ["Iron Man", "Thor", "Superman"],
+    "id": "rebus-fr-captain-america-first-avenger",
+    "kind": "film",
+    "note": "Joe Johnston, 2011.",
+    "rebus": "🛡️⭐👨",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Catwoman",
+    "decoys": ["Black Widow", "Batwoman", "Wonder Woman"],
+    "id": "rebus-fr-catwoman",
+    "kind": "film",
+    "note": "Pitof, 2004.",
+    "rebus": "🐱👩",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Superman",
+    "decoys": ["Batman", "Thor", "Captain America"],
+    "id": "rebus-fr-superman",
+    "kind": "film",
+    "note": "Richard Donner, 1978.",
+    "rebus": "🦸‍♂️🔴🔵",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Karate Kid", "The Karate Kid"],
+    "answer": "Karaté Kid",
+    "decoys": ["Kung Fu Panda", "Rocky", "Bruce Lee"],
+    "id": "rebus-fr-karate-kid",
+    "kind": "film",
+    "note": "John G. Avildsen, 1984.",
+    "rebus": "🥋👦",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Rocky",
+    "decoys": ["Raging Bull", "Million Dollar Baby", "Creed"],
+    "id": "rebus-fr-rocky",
+    "kind": "film",
+    "note": "John G. Avildsen, 1976.",
+    "rebus": "🥊🐓🏃‍♂️",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "La La Land",
+    "decoys": ["Grease", "Moulin Rouge", "Chicago"],
+    "id": "rebus-fr-la-la-land",
+    "kind": "film",
+    "note": "Damien Chazelle, 2016.",
+    "rebus": "🎹💃🕺🌆",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Dirty Dancing",
+    "decoys": ["Grease", "Footloose", "Flashdance"],
+    "id": "rebus-fr-dirty-dancing",
+    "kind": "film",
+    "note": "Emile Ardolino, 1987.",
+    "rebus": "💃🕺🍉",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Ghost",
+    "decoys": ["Casper", "Sixième Sens", "Beetlejuice"],
+    "id": "rebus-fr-ghost",
+    "kind": "film",
+    "note": "Jerry Zucker, 1990.",
+    "rebus": "👻🏺❤️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Pretty Woman",
+    "decoys": ["Le Diable s'habille en Prada", "Coup de foudre à Notting Hill", "Sex and the City"],
+    "id": "rebus-fr-pretty-woman",
+    "kind": "film",
+    "note": "Garry Marshall, 1990.",
+    "rebus": "👠💳👗❤️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Casino Royale",
+    "decoys": ["Goldfinger", "Ocean's Eleven", "Skyfall"],
+    "id": "rebus-fr-casino-royale",
+    "kind": "film",
+    "note": "Martin Campbell, 2006.",
+    "rebus": "🎰👑🍸",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Goldfinger",
+    "decoys": ["GoldenEye", "Casino Royale", "Skyfall"],
+    "id": "rebus-fr-goldfinger",
+    "kind": "film",
+    "note": "Guy Hamilton, 1964.",
+    "rebus": "🥇👆🍸",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Forrest Gump",
+    "decoys": ["Rain Man", "Le Terminal", "Seul au monde"],
+    "id": "rebus-fr-forrest-gump",
+    "kind": "film",
+    "note": "Robert Zemeckis, 1994.",
+    "rebus": "🏃‍♂️🍫🍤",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["The Matrix"],
+    "answer": "Matrix",
+    "decoys": ["Men in Black", "Inception", "Terminator"],
+    "id": "rebus-fr-matrix",
+    "kind": "film",
+    "note": "Les Wachowski, 1999.",
+    "rebus": "🔴💊🔵🕶️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Inception",
+    "decoys": ["Shutter Island", "Matrix", "Interstellar"],
+    "id": "rebus-fr-inception",
+    "kind": "film",
+    "note": "Christopher Nolan, 2010.",
+    "rebus": "😴💭🌀",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Gladiator",
+    "decoys": ["Ben-Hur", "Troie", "300"],
+    "id": "rebus-fr-gladiator",
+    "kind": "film",
+    "note": "Ridley Scott, 2000.",
+    "rebus": "⚔️🏟️🐅",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["The Godfather"],
+    "answer": "Le Parrain",
+    "decoys": ["Les Affranchis", "Scarface", "Casino"],
+    "id": "rebus-fr-le-parrain",
+    "kind": "film",
+    "note": "Francis Ford Coppola, 1972.",
+    "rebus": "🤵🐴🛏️🌹",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Scream",
+    "decoys": ["Halloween", "Vendredi 13", "Souviens-toi... l'été dernier"],
+    "id": "rebus-fr-scream",
+    "kind": "film",
+    "note": "Wes Craven, 1996.",
+    "rebus": "👻🔪📞",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["It"],
+    "answer": "Ça",
+    "decoys": ["Joker", "Chucky", "Dumbo"],
+    "id": "rebus-fr-ca",
+    "kind": "film",
+    "note": "Andy Muschietti, 2017.",
+    "rebus": "🤡🎈",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Exorciste"],
+    "answer": "L'Exorciste",
+    "decoys": ["Annabelle", "Carrie au bal du diable", "Poltergeist"],
+    "id": "rebus-fr-l-exorciste",
+    "kind": "film",
+    "note": "William Friedkin, 1973.",
+    "rebus": "👧😈✝️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["The Shining"],
+    "answer": "Shining",
+    "decoys": ["Psychose", "Misery", "Hôtel Transylvanie"],
+    "id": "rebus-fr-shining",
+    "kind": "film",
+    "note": "Stanley Kubrick, 1980.",
+    "rebus": "🏨❄️🪓",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Psycho"],
+    "answer": "Psychose",
+    "decoys": ["Scream", "Les Oiseaux", "Shining"],
+    "id": "rebus-fr-psychose",
+    "kind": "film",
+    "note": "Alfred Hitchcock, 1960.",
+    "rebus": "🚿🔪😱",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["The Birds"],
+    "answer": "Les Oiseaux",
+    "decoys": ["Psychose", "Rio", "Vertigo"],
+    "id": "rebus-fr-les-oiseaux",
+    "kind": "film",
+    "note": "Alfred Hitchcock, 1963.",
+    "rebus": "🐦🐦🐦😱",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Edward aux mains d’argent"],
+    "answer": "Edward aux mains d'argent",
+    "decoys": ["L'Étrange Noël de monsieur Jack", "Sweeney Todd", "Freddy"],
+    "id": "rebus-fr-edward-aux-mains-d-argent",
+    "kind": "film",
+    "note": "Tim Burton, 1990.",
+    "rebus": "✂️🤚👨",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Beetle Juice"],
+    "answer": "Beetlejuice",
+    "decoys": ["1001 pattes", "Gremlins", "Ghost"],
+    "id": "rebus-fr-beetlejuice",
+    "kind": "film",
+    "note": "Tim Burton, 1988.",
+    "rebus": "🐞🧃",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Hôtel Transylvanie",
+    "decoys": ["Dracula", "Le Petit Vampire", "Shining"],
+    "id": "rebus-fr-hotel-transylvanie",
+    "kind": "film",
+    "note": "Genndy Tartakovsky, 2012.",
+    "rebus": "🏨🧛",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["L'étrange Noël de Mr Jack", "L'étrange Noël de M. Jack"],
+    "answer": "L'Étrange Noël de monsieur Jack",
+    "decoys": ["Le Grinch", "Les Noces funèbres", "Coco"],
+    "id": "rebus-fr-l-etrange-noel-de-monsieur-jack",
+    "kind": "film",
+    "note": "Henry Selick, 1993.",
+    "rebus": "🎃🎄💀",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Grinch"],
+    "answer": "Le Grinch",
+    "decoys": ["Le Pôle Express", "L'Incroyable Hulk", "Super Noël"],
+    "id": "rebus-fr-le-grinch",
+    "kind": "film",
+    "note": "Ron Howard, 2000.",
+    "rebus": "🟢😠🎄",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Pôle Express"],
+    "answer": "Le Pôle Express",
+    "decoys": ["Le Grinch", "Snowpiercer", "Klaus"],
+    "id": "rebus-fr-le-pole-express",
+    "kind": "film",
+    "note": "Robert Zemeckis, 2004.",
+    "rebus": "🚂❄️🎅",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Chérie j'ai rétréci les gosses"],
+    "answer": "Chérie, j'ai rétréci les gosses",
+    "decoys": ["Ant-Man", "1001 pattes", "Arthur et les Minimoys"],
+    "id": "rebus-fr-cherie-j-ai-retreci-les-gosses",
+    "kind": "film",
+    "note": "Joe Johnston, 1989.",
+    "rebus": "🔬👧👦🐜",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Un jour sans fin",
+    "decoys": ["Retour vers le futur", "Click : Télécommandez votre vie", "L'Âge de glace"],
+    "id": "rebus-fr-un-jour-sans-fin",
+    "kind": "film",
+    "note": "Harold Ramis, 1993.",
+    "rebus": "🔁📅🐿️",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Mission : Impossible"],
+    "answer": "Mission impossible",
+    "decoys": ["Jason Bourne", "Mr. et Mrs. Smith", "Skyfall"],
+    "id": "rebus-fr-mission-impossible",
+    "kind": "film",
+    "note": "Brian De Palma, 1996.",
+    "rebus": "🕵️💣🚫✅",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Fast & Furious"],
+    "answer": "Fast and Furious",
+    "decoys": ["Taxi", "Cars", "Mad Max"],
+    "id": "rebus-fr-fast-and-furious",
+    "kind": "film",
+    "note": "Rob Cohen, 2001.",
+    "rebus": "🏎️💨😡",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Indiana Jones"],
+    "answer": "Les Aventuriers de l'arche perdue",
+    "decoys": ["À la poursuite du diamant vert", "La Momie", "Jumanji"],
+    "id": "rebus-fr-les-aventuriers-de-l-arche-perdue",
+    "kind": "film",
+    "note": "Steven Spielberg, 1981.",
+    "rebus": "🤠🐍🏺",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Encanto"],
+    "answer": "Encanto : La Fantastique Famille Madrigal",
+    "decoys": ["Coco", "Raya et le Dernier Dragon", "Vaiana"],
+    "id": "rebus-fr-encanto-la-fantastique-famille-madrigal",
+    "kind": "film",
+    "note": "Byron Howard et Jared Bush, 2021.",
+    "rebus": "🏠✨🦋🕯️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Luca",
+    "decoys": ["Ponyo sur la falaise", "Ratatouille", "Pinocchio"],
+    "id": "rebus-fr-luca",
+    "kind": "film",
+    "note": "Enrico Casarosa, 2021.",
+    "rebus": "👦🌊🛵🍝",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Elemental"],
+    "answer": "Élémentaire",
+    "decoys": ["Vice-versa", "Le Cinquième Élément", "Soul"],
+    "id": "rebus-fr-elementaire",
+    "kind": "film",
+    "note": "Peter Sohn, 2023.",
+    "rebus": "🔥❤️💧",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Turning Red"],
+    "answer": "Alerte rouge",
+    "decoys": ["Kung Fu Panda", "Mulan", "Vice-versa"],
+    "id": "rebus-fr-alerte-rouge",
+    "kind": "film",
+    "note": "Domee Shi, 2022.",
+    "rebus": "👧🔴🐼",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Brave"],
+    "answer": "Rebelle",
+    "decoys": ["Mulan", "Raiponce", "Frère des ours"],
+    "id": "rebus-fr-rebelle",
+    "kind": "film",
+    "note": "Mark Andrews et Brenda Chapman, 2012.",
+    "rebus": "👩‍🦰🏹🐻",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Mulan",
+    "decoys": ["Rebelle", "Raya et le Dernier Dragon", "Pocahontas"],
+    "id": "rebus-fr-mulan",
+    "kind": "film",
+    "note": "Barry Cook et Tony Bancroft, 1998.",
+    "rebus": "👧⚔️🐉",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Pocahontas : Une légende indienne"],
+    "answer": "Pocahontas",
+    "decoys": ["Vaiana", "Mulan", "Le Nouveau Monde"],
+    "id": "rebus-fr-pocahontas",
+    "kind": "film",
+    "note": "Mike Gabriel et Eric Goldberg, 1995.",
+    "rebus": "👩🍃🦝🚢",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Hercules"],
+    "answer": "Hercule",
+    "decoys": ["Thor", "Percy Jackson", "Astérix aux Jeux olympiques"],
+    "id": "rebus-fr-hercule",
+    "kind": "film",
+    "note": "Ron Clements et John Musker, 1997.",
+    "rebus": "💪⚡🏛️",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Tarzan",
+    "decoys": ["Le Livre de la jungle", "King Kong", "George de la jungle"],
+    "id": "rebus-fr-tarzan",
+    "kind": "film",
+    "note": "Kevin Lima et Chris Buck, 1999.",
+    "rebus": "👶🦍🌴",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Lilo & Stitch"],
+    "answer": "Lilo et Stitch",
+    "decoys": ["Vaiana", "E.T. l'extra-terrestre", "Monstres et Cie"],
+    "id": "rebus-fr-lilo-et-stitch",
+    "kind": "film",
+    "note": "Chris Sanders et Dean DeBlois, 2002.",
+    "rebus": "👧🌺👽",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Notre-Dame de Paris"],
+    "answer": "Le Bossu de Notre-Dame",
+    "decoys": ["Le Nom de la rose", "Les Misérables", "La Belle et la Bête"],
+    "id": "rebus-fr-le-bossu-de-notre-dame",
+    "kind": "film",
+    "note": "Gary Trousdale et Kirk Wise, 1996.",
+    "rebus": "👨🔔⛪",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Rox et Rouky",
+    "decoys": ["La Belle et le Clochard", "Zootopie", "Robin des Bois"],
+    "id": "rebus-fr-rox-et-rouky",
+    "kind": "film",
+    "note": "Disney, 1981.",
+    "rebus": "🦊🐶",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Belle et le Clochard"],
+    "answer": "La Belle et le Clochard",
+    "decoys": ["Les 101 Dalmatiens", "Rox et Rouky", "Les Aristochats"],
+    "id": "rebus-fr-la-belle-et-le-clochard",
+    "kind": "film",
+    "note": "Disney, 1955.",
+    "rebus": "🐶🍝🐕",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Merlin"],
+    "answer": "Merlin l'Enchanteur",
+    "decoys": ["Le Seigneur des anneaux", "Excalibur", "Fantasia"],
+    "id": "rebus-fr-merlin-l-enchanteur",
+    "kind": "film",
+    "note": "Wolfgang Reitherman, 1963.",
+    "rebus": "🧙‍♂️🦉⚔️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Basil détective privé"],
+    "answer": "Basil, détective privé",
+    "decoys": ["Bernard et Bianca", "Sherlock Holmes", "Stuart Little"],
+    "id": "rebus-fr-basil-detective-prive",
+    "kind": "film",
+    "note": "Disney, 1986.",
+    "rebus": "🐭🔍🎩",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Princesse et la grenouille"],
+    "answer": "La Princesse et la Grenouille",
+    "decoys": ["La Belle au bois dormant", "Princesse malgré elle", "Shrek"],
+    "id": "rebus-fr-la-princesse-et-la-grenouille",
+    "kind": "film",
+    "note": "Ron Clements et John Musker, 2009.",
+    "rebus": "👸🐸",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Ralph"],
+    "answer": "Les Mondes de Ralph",
+    "decoys": ["Pixels", "Sonic, le film", "Ready Player One"],
+    "id": "rebus-fr-les-mondes-de-ralph",
+    "kind": "film",
+    "note": "Rich Moore, 2012.",
+    "rebus": "👊🎮🍭",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Mille et une pattes"],
+    "answer": "1001 pattes",
+    "decoys": ["Fourmiz", "Bee Movie", "Microcosmos"],
+    "id": "rebus-fr-1001-pattes",
+    "kind": "film",
+    "note": "John Lasseter et Andrew Stanton, 1998.",
+    "rebus": "🐜🐜🎪",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Sonic"],
+    "answer": "Sonic, le film",
+    "decoys": ["Super Mario Bros.", "Nos voisins, les hommes", "Turbo"],
+    "id": "rebus-fr-sonic-le-film",
+    "kind": "film",
+    "note": "Jeff Fowler, 2020.",
+    "rebus": "🔵🦔💨",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Super Mario Bros", "Super Mario", "Mario"],
+    "answer": "Super Mario Bros. le film",
+    "decoys": ["Sonic, le film", "Les Mondes de Ralph", "Les Tortues Ninja"],
+    "id": "rebus-fr-super-mario-bros-le-film",
+    "kind": "film",
+    "note": "Aaron Horvath et Michael Jelenic, 2023.",
+    "rebus": "🍄👨🐢",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Barbie",
+    "decoys": ["La Revanche d'une blonde", "Pretty Woman", "Lolita malgré moi"],
+    "id": "rebus-fr-barbie",
+    "kind": "film",
+    "note": "Greta Gerwig, 2023.",
+    "rebus": "👱‍♀️👠💗",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Oppenheimer",
+    "decoys": ["Tenet", "Docteur Folamour", "Un homme d'exception"],
+    "id": "rebus-fr-oppenheimer",
+    "kind": "film",
+    "note": "Christopher Nolan, 2023.",
+    "rebus": "👨‍🔬💣☢️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Joker",
+    "decoys": ["Ça", "Batman", "Suicide Squad"],
+    "id": "rebus-fr-joker",
+    "kind": "film",
+    "note": "Todd Phillips, 2019.",
+    "rebus": "🤡🃏",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Dune",
+    "decoys": ["Lawrence d'Arabie", "Mad Max", "Star Wars"],
+    "id": "rebus-fr-dune",
+    "kind": "film",
+    "note": "Denis Villeneuve, 2021.",
+    "rebus": "🏜️🐛",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Twilight, chapitre 1 : Fascination"],
+    "answer": "Twilight",
+    "decoys": ["Underworld", "Vampire Diaries", "Entretien avec un vampire"],
+    "id": "rebus-fr-twilight",
+    "kind": "film",
+    "note": "Catherine Hardwicke, 2008.",
+    "rebus": "🧛❤️🐺",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["The Hunger Games"],
+    "answer": "Hunger Games",
+    "decoys": ["Divergente", "Rebelle", "Le Labyrinthe"],
+    "id": "rebus-fr-hunger-games",
+    "kind": "film",
+    "note": "Gary Ross, 2012.",
+    "rebus": "🏹🔥🐦👧",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Mamma Mia"],
+    "answer": "Mamma Mia !",
+    "decoys": ["Quatre mariages et un enterrement", "Le Grand Bleu", "Love Actually"],
+    "id": "rebus-fr-mamma-mia",
+    "kind": "film",
+    "note": "Phyllida Lloyd, 2008.",
+    "rebus": "👰🏝️👨👨👨",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Lego", "The Lego Movie"],
+    "answer": "La Grande Aventure Lego",
+    "decoys": ["Toy Story", "Playmobil, le film", "Bob le bricoleur"],
+    "id": "rebus-fr-la-grande-aventure-lego",
+    "kind": "film",
+    "note": "Phil Lord et Christopher Miller, 2014.",
+    "rebus": "🧱👷🏙️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["How to Train Your Dragon"],
+    "answer": "Dragons",
+    "decoys": ["Eragon", "Peter et Elliott le dragon", "Mulan"],
+    "id": "rebus-fr-dragons",
+    "kind": "film",
+    "note": "Chris Sanders et Dean DeBlois, 2010.",
+    "rebus": "👦🐉",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Minions"],
+    "answer": "Les Minions",
+    "decoys": ["Moi, moche et méchant", "Bob l'éponge", "Les Simpson"],
+    "id": "rebus-fr-les-minions",
+    "kind": "film",
+    "note": "Pierre Coffin et Kyle Balda, 2015.",
+    "rebus": "🟡👓🍌",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Grande Vadrouille"],
+    "answer": "La Grande Vadrouille",
+    "decoys": ["Le Corniaud", "La Septième Compagnie", "Les Aventures de Rabbi Jacob"],
+    "id": "rebus-fr-la-grande-vadrouille",
+    "kind": "film",
+    "note": "Gérard Oury, 1966.",
+    "rebus": "✈️🪂🎻🎨",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Soupe aux choux"],
+    "answer": "La Soupe aux choux",
+    "decoys": ["Le Gendarme et les Extra-terrestres", "L'Aile ou la Cuisse", "La Zizanie"],
+    "id": "rebus-fr-la-soupe-aux-choux",
+    "kind": "film",
+    "note": "Jean Girault, 1981.",
+    "rebus": "🥣🥬👽",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Aile ou la cuisse"],
+    "answer": "L'Aile ou la Cuisse",
+    "decoys": ["La Soupe aux choux", "Chicken Run", "Le Grand Restaurant"],
+    "id": "rebus-fr-l-aile-ou-la-cuisse",
+    "kind": "film",
+    "note": "Claude Zidi, 1976.",
+    "rebus": "🐔❓🍗",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Grand Bleu"],
+    "answer": "Le Grand Bleu",
+    "decoys": ["Océans", "Sauvez Willy", "Flipper"],
+    "id": "rebus-fr-le-grand-bleu",
+    "kind": "film",
+    "note": "Luc Besson, 1988.",
+    "rebus": "🌊🔵🐬",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Guerre du feu"],
+    "answer": "La Guerre du feu",
+    "decoys": ["Le Seigneur des anneaux", "La Guerre des mondes", "Backdraft"],
+    "id": "rebus-fr-la-guerre-du-feu",
+    "kind": "film",
+    "note": "Jean-Jacques Annaud, 1981.",
+    "rebus": "⚔️🔥",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["2 frères"],
+    "answer": "Deux Frères",
+    "decoys": ["L'Odyssée de Pi", "Les Trois Frères", "L'Ours"],
+    "id": "rebus-fr-deux-freres",
+    "kind": "film",
+    "note": "Jean-Jacques Annaud, 2004.",
+    "rebus": "🐅🐅👬",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Marche de l'empereur"],
+    "answer": "La Marche de l'empereur",
+    "decoys": ["Happy Feet", "Le Dernier Empereur", "Le Peuple migrateur"],
+    "id": "rebus-fr-la-marche-de-l-empereur",
+    "kind": "film",
+    "note": "Luc Jacquet, 2005.",
+    "rebus": "🚶👑🐧",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Belle et Sébastien",
+    "decoys": ["Croc-Blanc", "Heidi", "Beethoven"],
+    "id": "rebus-fr-belle-et-sebastien",
+    "kind": "film",
+    "note": "Nicolas Vanier, 2013.",
+    "rebus": "👦🐶⛰️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Guerre des boutons"],
+    "answer": "La Guerre des boutons",
+    "decoys": ["La Guerre du feu", "Star Wars", "Les Choristes"],
+    "id": "rebus-fr-la-guerre-des-boutons",
+    "kind": "film",
+    "note": "Yves Robert, 1962.",
+    "rebus": "⚔️🔘",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Rasta Rocket", "Cool Runnings"],
+    "answer": "Rasta Rockett",
+    "decoys": ["Brice de Nice", "Les Bronzés font du ski", "L'Âge de glace"],
+    "id": "rebus-fr-rasta-rockett",
+    "kind": "film",
+    "note": "Jon Turteltaub, 1993.",
+    "rebus": "🏝️🛷❄️",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Space Jam",
+    "decoys": ["Qui veut la peau de Roger Rabbit", "Les Looney Tunes passent à l'action", "Men in Black"],
+    "id": "rebus-fr-space-jam",
+    "kind": "film",
+    "note": "Joe Pytka, 1996.",
+    "rebus": "🏀🐰👽",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Babe"],
+    "answer": "Babe, le cochon devenu berger",
+    "decoys": ["Le Petit Monde de Charlotte", "Shaun le mouton", "Chicken Run"],
+    "id": "rebus-fr-babe-le-cochon-devenu-berger",
+    "kind": "film",
+    "note": "Chris Noonan, 1995.",
+    "rebus": "🐷🐑🏆",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Free Willy"],
+    "answer": "Sauvez Willy",
+    "decoys": ["Le Grand Bleu", "Moby Dick", "Flipper"],
+    "id": "rebus-fr-sauvez-willy",
+    "kind": "film",
+    "note": "Simon Wincer, 1993.",
+    "rebus": "🆘🐳",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Totoro"],
+    "answer": "Mon voisin Totoro",
+    "decoys": ["Princesse Mononoké", "Le Voyage de Chihiro", "Ponyo sur la falaise"],
+    "id": "rebus-fr-mon-voisin-totoro",
+    "kind": "film",
+    "note": "Hayao Miyazaki, 1988.",
+    "rebus": "👧👧🌳☔",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Chihiro", "Voyage de Chihiro"],
+    "answer": "Le Voyage de Chihiro",
+    "decoys": ["Mon voisin Totoro", "Porco Rosso", "Le Château ambulant"],
+    "id": "rebus-fr-le-voyage-de-chihiro",
+    "kind": "film",
+    "note": "Hayao Miyazaki, 2001.",
+    "rebus": "👧🐷🐷♨️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Château ambulant"],
+    "answer": "Le Château ambulant",
+    "decoys": ["Le Château dans le ciel", "Là-haut", "Le Voyage de Chihiro"],
+    "id": "rebus-fr-le-chateau-ambulant",
+    "kind": "film",
+    "note": "Hayao Miyazaki, 2004.",
+    "rebus": "🏰🚶",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Kiki"],
+    "answer": "Kiki la petite sorcière",
+    "decoys": ["Harry Potter à l'école des sorciers", "Hocus Pocus", "Mon voisin Totoro"],
+    "id": "rebus-fr-kiki-la-petite-sorciere",
+    "kind": "film",
+    "note": "Hayao Miyazaki, 1989.",
+    "rebus": "👧🧹🐈",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Ligne verte", "The Green Mile"],
+    "answer": "La Ligne verte",
+    "decoys": ["Les Évadés", "Le Silence des agneaux", "Dead Man Walking"],
+    "id": "rebus-fr-la-ligne-verte",
+    "kind": "film",
+    "note": "Frank Darabont, 1999.",
+    "rebus": "🟢➖🐭⚡",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Cercle des poètes disparus"],
+    "answer": "Le Cercle des poètes disparus",
+    "decoys": ["Le Seigneur des anneaux", "Will Hunting", "Ghost"],
+    "id": "rebus-fr-le-cercle-des-poetes-disparus",
+    "kind": "film",
+    "note": "Peter Weir, 1989.",
+    "rebus": "⭕✍️👻",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Dances with Wolves"],
+    "answer": "Danse avec les loups",
+    "decoys": ["Le Loup de Wall Street", "Croc-Blanc", "Le Pacte des loups"],
+    "id": "rebus-fr-danse-avec-les-loups",
+    "kind": "film",
+    "note": "Kevin Costner, 1990.",
+    "rebus": "💃🐺🐺",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Vol au dessus d'un nid de coucou"],
+    "answer": "Vol au-dessus d'un nid de coucou",
+    "decoys": ["Les Oiseaux", "Y a-t-il un pilote dans l'avion ?", "Le Peuple migrateur"],
+    "id": "rebus-fr-vol-au-dessus-d-un-nid-de-coucou",
+    "kind": "film",
+    "note": "Miloš Forman, 1975.",
+    "rebus": "✈️⬆️🐦🏠",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["L'Orange mécanique", "A Clockwork Orange"],
+    "answer": "Orange mécanique",
+    "decoys": ["Les Temps modernes", "Shining", "Pulp Fiction"],
+    "id": "rebus-fr-orange-mecanique",
+    "kind": "film",
+    "note": "Stanley Kubrick, 1971.",
+    "rebus": "🍊⚙️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Le bon la brute et le truand"],
+    "answer": "Le Bon, la Brute et le Truand",
+    "decoys": ["Il était une fois dans l'Ouest", "Django Unchained", "Lucky Luke"],
+    "id": "rebus-fr-le-bon-la-brute-et-le-truand",
+    "kind": "film",
+    "note": "Sergio Leone, 1966.",
+    "rebus": "😇👊🤥🤠",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Cast Away"],
+    "answer": "Seul au monde",
+    "decoys": ["Le Lagon bleu", "Robinson Crusoé", "Seul sur Mars"],
+    "id": "rebus-fr-seul-au-monde",
+    "kind": "film",
+    "note": "Robert Zemeckis, 2000.",
+    "rebus": "🏝️👨🏐",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Die Hard"],
+    "answer": "Piège de cristal",
+    "decoys": ["La Tour infernale", "Speed", "L'Arme fatale"],
+    "id": "rebus-fr-piege-de-cristal",
+    "kind": "film",
+    "note": "John McTiernan, 1988.",
+    "rebus": "💎🏢💥",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Dr Dolittle"],
+    "answer": "Docteur Dolittle",
+    "decoys": ["Ace Ventura", "La Planète des singes", "Le Livre de la jungle"],
+    "id": "rebus-fr-docteur-dolittle",
+    "kind": "film",
+    "note": "Betty Thomas, 1998.",
+    "rebus": "👨‍⚕️🗣️🐒🐶",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Mrs Doubtfire"],
+    "answer": "Madame Doubtfire",
+    "decoys": ["Mary Poppins", "Tootsie", "Nanny McPhee"],
+    "id": "rebus-fr-madame-doubtfire",
+    "kind": "film",
+    "note": "Chris Columbus, 1993.",
+    "rebus": "👨➡️👵🧹",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Nuit au musée"],
+    "answer": "La Nuit au musée",
+    "decoys": ["Jurassic Park", "Jumanji", "Da Vinci Code"],
+    "id": "rebus-fr-la-nuit-au-musee",
+    "kind": "film",
+    "note": "Shawn Levy, 2006.",
+    "rebus": "🌙🏛️🦖",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Roger Rabbit"],
+    "answer": "Qui veut la peau de Roger Rabbit",
+    "decoys": ["Space Jam", "Alice au pays des merveilles", "Zootopie"],
+    "id": "rebus-fr-qui-veut-la-peau-de-roger-rabbit",
+    "kind": "film",
+    "note": "Robert Zemeckis, 1988.",
+    "rebus": "🕵️❓🐰",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Miraculous", "Ladybug", "Ladybug et Chat Noir"],
+    "answer": "Miraculous, les aventures de Ladybug et Chat Noir",
+    "decoys": ["Totally Spies !", "Les Super Nanas", "Winx Club"],
+    "id": "rebus-fr-miraculous-les-aventures-de-ladybug-et-chat-noir",
+    "kind": "series",
+    "note": "Thomas Astruc (TF1), 2015.",
+    "rebus": "🐞👧🐱👦🗼",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Peppa"],
+    "answer": "Peppa Pig",
+    "decoys": ["Babe", "T'choupi", "Bluey"],
+    "id": "rebus-fr-peppa-pig",
+    "kind": "series",
+    "note": "Neville Astley et Mark Baker, 2004.",
+    "rebus": "🐷👧💦👢",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Pat Patrouille", "Paw Patrol"],
+    "answer": "La Pat' Patrouille",
+    "decoys": ["Sam le pompier", "Scooby-Doo", "Bluey"],
+    "id": "rebus-fr-la-pat-patrouille",
+    "kind": "series",
+    "note": "Keith Chapman, 2013.",
+    "rebus": "🐶🚒👮",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Schtroumpfs"],
+    "answer": "Les Schtroumpfs",
+    "decoys": ["Barbapapa", "Les Minimoys", "Les Bisounours"],
+    "id": "rebus-fr-les-schtroumpfs",
+    "kind": "series",
+    "note": "D'après Peyo, 1981.",
+    "rebus": "🔵👶🍄",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Scoubidou", "Scoubidou, où es-tu"],
+    "answer": "Scooby-Doo",
+    "decoys": ["Casper", "La Pat' Patrouille", "Courage, le chien froussard"],
+    "id": "rebus-fr-scooby-doo",
+    "kind": "series",
+    "note": "Hanna-Barbera, 1969.",
+    "rebus": "🐶👻🚐",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Tom & Jerry"],
+    "answer": "Tom et Jerry",
+    "decoys": ["Titi et Grosminet", "Itchy et Scratchy", "Bip Bip et Coyote"],
+    "id": "rebus-fr-tom-et-jerry",
+    "kind": "series",
+    "note": "William Hanna et Joseph Barbera, 1940.",
+    "rebus": "🐱🏃🐭",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Inspecteur Gadget",
+    "decoys": ["Sherlock", "Columbo", "Les Razmoket"],
+    "id": "rebus-fr-inspecteur-gadget",
+    "kind": "series",
+    "note": "Jean Chalopin, 1983.",
+    "rebus": "🕵️🎩🚁",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Totally Spies"],
+    "answer": "Totally Spies !",
+    "decoys": ["Les Super Nanas", "Drôles de dames", "Miraculous"],
+    "id": "rebus-fr-totally-spies",
+    "kind": "series",
+    "note": "Vincent Chalvon-Demersay et David Michel, 2001.",
+    "rebus": "👩‍🦰👩👱‍♀️🕵️‍♀️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Tortues Ninja", "TMNT"],
+    "answer": "Les Tortues Ninja",
+    "decoys": ["Franklin la tortue", "Power Rangers", "Dragon Ball"],
+    "id": "rebus-fr-les-tortues-ninja",
+    "kind": "series",
+    "note": "D'après Kevin Eastman et Peter Laird, 1987.",
+    "rebus": "🐢🐢🐢🐢🍕",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Sam le pompier",
+    "decoys": ["La Pat' Patrouille", "Bob le bricoleur", "Oui-Oui"],
+    "id": "rebus-fr-sam-le-pompier",
+    "kind": "series",
+    "note": "Série galloise, 1987.",
+    "rebus": "👨‍🚒🔥🚒",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Maya l'abeille",
+    "decoys": ["Heidi", "Bee Movie", "Miraculous"],
+    "id": "rebus-fr-maya-l-abeille",
+    "kind": "series",
+    "note": "D'après Waldemar Bonsels, 1975.",
+    "rebus": "🐝👧🌼",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["X-Files : Aux frontières du réel", "Aux frontières du réel"],
+    "answer": "X-Files",
+    "decoys": ["Fringe", "Les Envahisseurs", "Stranger Things"],
+    "id": "rebus-fr-x-files",
+    "kind": "series",
+    "note": "Chris Carter, 1993.",
+    "rebus": "👽🔍📁",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Baywatch"],
+    "answer": "Alerte à Malibu",
+    "decoys": ["Sous le soleil", "Hawaï, police d'État", "Les Dents de la mer"],
+    "id": "rebus-fr-alerte-a-malibu",
+    "kind": "series",
+    "note": "1989.",
+    "rebus": "🏖️🏊‍♀️🆘",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["10 pour cent", "10 %"],
+    "answer": "Dix pour cent",
+    "decoys": ["Le Bureau des légendes", "Plus belle la vie", "Clem"],
+    "id": "rebus-fr-dix-pour-cent",
+    "kind": "series",
+    "note": "Fanny Herrero (France 2), 2015.",
+    "rebus": "🔟💯🎬",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "The Last of Us",
+    "decoys": ["The Walking Dead", "Stranger Things", "Resident Evil"],
+    "id": "rebus-fr-the-last-of-us",
+    "kind": "series",
+    "note": "Craig Mazin et Neil Druckmann (HBO), 2023.",
+    "rebus": "🍄🧟👧",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Zorro",
+    "decoys": ["Les Trois Mousquetaires", "Lucky Luke", "Robin des Bois"],
+    "id": "rebus-fr-zorro",
+    "kind": "series",
+    "note": "Disney, 1957.",
+    "rebus": "🤺🎭🐎",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Mister Bean", "Mr Bean"],
+    "answer": "Mr. Bean",
+    "decoys": ["Benny Hill", "Ted", "Columbo"],
+    "id": "rebus-fr-mr-bean",
+    "kind": "series",
+    "note": "Rowan Atkinson et Richard Curtis, 1990.",
+    "rebus": "👨🧸🚗🤐",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Heidi",
+    "decoys": ["Belle et Sébastien", "Candy", "La Petite Maison dans la prairie"],
+    "id": "rebus-fr-heidi",
+    "kind": "series",
+    "note": "Isao Takahata, 1974.",
+    "rebus": "👧🐐⛰️👴",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Au clair de la lune",
+    "decoys": ["J'ai demandé à la lune", "Dans la forêt lointaine", "Frère Jacques"],
+    "id": "rebus-fr-au-clair-de-la-lune",
+    "kind": "song",
+    "note": "Chanson traditionnelle.",
+    "rebus": "🌕✏️🕯️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Savez-vous planter les choux"],
+    "answer": "Savez-vous planter les choux ?",
+    "decoys": ["La Soupe aux choux", "Meunier, tu dors", "Le Fermier dans son pré"],
+    "id": "rebus-fr-savez-vous-planter-les-choux",
+    "kind": "song",
+    "note": "Chanson traditionnelle.",
+    "rebus": "👉🌱🥬",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Un éléphant se balançait", "Un éléphant sur une toile d'araignée"],
+    "answer": "Un éléphant qui se balançait",
+    "decoys": ["L'Araignée Gipsy", "Une souris verte", "Les Crocodiles"],
+    "id": "rebus-fr-un-elephant-qui-se-balancait",
+    "kind": "song",
+    "note": "Comptine.",
+    "rebus": "🐘🕸️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Petit navire"],
+    "answer": "Il était un petit navire",
+    "decoys": ["Bateau sur l'eau", "La Mer", "Santiano"],
+    "id": "rebus-fr-il-etait-un-petit-navire",
+    "kind": "song",
+    "note": "Chanson traditionnelle.",
+    "rebus": "🤏⛵",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Meunier tu dors"],
+    "answer": "Meunier, tu dors",
+    "decoys": ["Frère Jacques", "Vive le vent", "Savez-vous planter les choux ?"],
+    "id": "rebus-fr-meunier-tu-dors",
+    "kind": "song",
+    "note": "Comptine.",
+    "rebus": "😴🌾💨",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "À la claire fontaine",
+    "decoys": ["Il pleut, bergère", "Bateau sur l'eau", "La Mer"],
+    "id": "rebus-fr-a-la-claire-fontaine",
+    "kind": "song",
+    "note": "Chanson traditionnelle.",
+    "rebus": "⛲💧🚶",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Sur le pont d'Avignon",
+    "decoys": ["Les Champs-Élysées", "Sous le ciel de Paris", "Le Pont de Nantes"],
+    "id": "rebus-fr-sur-le-pont-d-avignon",
+    "kind": "song",
+    "note": "Chanson traditionnelle.",
+    "rebus": "🌉💃🕺",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Promenons-nous dans les bois",
+    "decoys": ["Dans la forêt lointaine", "Pierre et le Loup", "Il court, il court, le furet"],
+    "id": "rebus-fr-promenons-nous-dans-les-bois",
+    "kind": "song",
+    "note": "Comptine.",
+    "rebus": "🚶🌲🐺❓",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Vive le vent",
+    "decoys": ["Petit Papa Noël", "Mon beau sapin", "Douce nuit"],
+    "id": "rebus-fr-vive-le-vent",
+    "kind": "song",
+    "note": "Francis Blanche, sur l'air de Jingle Bells.",
+    "rebus": "👏🌬️❄️🎄",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Mon beau sapin",
+    "decoys": ["Vive le vent", "Petit Papa Noël", "Douce nuit"],
+    "id": "rebus-fr-mon-beau-sapin",
+    "kind": "song",
+    "note": "D'après O Tannenbaum.",
+    "rebus": "😍🎄",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Joyeux anniversaire",
+    "decoys": ["Mon beau sapin", "Ainsi font, font, font", "Vive le vent"],
+    "id": "rebus-fr-joyeux-anniversaire",
+    "kind": "song",
+    "note": "Mildred et Patty Hill.",
+    "rebus": "🎂🎉🎶",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Dans la forêt lointaine",
+    "decoys": ["Promenons-nous dans les bois", "Alouette", "Une poule sur un mur"],
+    "id": "rebus-fr-dans-la-foret-lointaine",
+    "kind": "song",
+    "note": "Le coucou et le hibou s'y répondent.",
+    "rebus": "🌲🐦🦉",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Petit escargot",
+    "decoys": ["Une souris verte", "Les Petits Poissons", "Ma maison en carton"],
+    "id": "rebus-fr-petit-escargot",
+    "kind": "song",
+    "note": "Comptine.",
+    "rebus": "🤏🐌🏠",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Les Crocodiles"],
+    "answer": "Ah ! les crocodiles",
+    "decoys": ["Un éléphant qui se balançait", "Les Petits Poissons", "Malbrough s'en va-t-en guerre"],
+    "id": "rebus-fr-ah-les-crocodiles",
+    "kind": "song",
+    "note": "Comptine.",
+    "rebus": "🐊🐊🐊⚔️",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Une poule sur un mur",
+    "decoys": ["La Danse des canards", "Une souris verte", "Alouette"],
+    "id": "rebus-fr-une-poule-sur-un-mur",
+    "kind": "song",
+    "note": "Comptine.",
+    "rebus": "🐔🧱🍞",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Bateau sur l'eau",
+    "decoys": ["Il était un petit navire", "La Mer", "Les Petits Poissons"],
+    "id": "rebus-fr-bateau-sur-l-eau",
+    "kind": "song",
+    "note": "Comptine.",
+    "rebus": "⛵🌊💦",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Pirouette cacahuète", "Il était un petit homme"],
+    "answer": "Pirouette, cacahuète",
+    "decoys": ["Pomme de reinette et pomme d'api", "Une souris verte", "Ainsi font, font, font"],
+    "id": "rebus-fr-pirouette-cacahuete",
+    "kind": "song",
+    "note": "Comptine.",
+    "rebus": "🤸🥜",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Alouette, gentille alouette", "Gentille alouette"],
+    "answer": "Alouette",
+    "decoys": ["L'Aigle noir", "Une poule sur un mur", "Dans la forêt lointaine"],
+    "id": "rebus-fr-alouette",
+    "kind": "song",
+    "note": "Chanson traditionnelle, on la plume.",
+    "rebus": "🐦✂️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Fermier dans son pré"],
+    "answer": "Le Fermier dans son pré",
+    "decoys": ["Meunier, tu dors", "Dans la ferme de Mathurin", "Savez-vous planter les choux ?"],
+    "id": "rebus-fr-le-fermier-dans-son-pre",
+    "kind": "song",
+    "note": "Ronde traditionnelle.",
+    "rebus": "👨‍🌾🌾👰",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Soleil donne"],
+    "answer": "Le Soleil donne",
+    "decoys": ["Je te donne", "Laissons entrer le soleil", "Sous le soleil exactement"],
+    "id": "rebus-fr-le-soleil-donne",
+    "kind": "song",
+    "note": "Laurent Voulzy, 1988.",
+    "rebus": "☀️🎁",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Être une femme libérée"],
+    "answer": "Femme libérée",
+    "decoys": ["Libérée, délivrée", "Être une femme", "Elle a les yeux revolver"],
+    "id": "rebus-fr-femme-liberee",
+    "kind": "song",
+    "note": "Cookie Dingler, 1984.",
+    "rebus": "👩🔓",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Voyage voyage"],
+    "answer": "Voyage, voyage",
+    "decoys": ["Partir un jour", "Je vole", "L'Aventurier"],
+    "id": "rebus-fr-voyage-voyage",
+    "kind": "song",
+    "note": "Desireless, 1986.",
+    "rebus": "✈️🌍✈️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Il jouait du piano debout",
+    "decoys": ["Le Piano du pauvre", "Résiste", "La Bohème"],
+    "id": "rebus-fr-il-jouait-du-piano-debout",
+    "kind": "song",
+    "note": "France Gall, 1980.",
+    "rebus": "🎹🧍‍♂️",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Tous les garçons et les filles",
+    "decoys": ["Hélène et les Garçons", "Les Copains d'abord", "Mon amie la rose"],
+    "id": "rebus-fr-tous-les-garcons-et-les-filles",
+    "kind": "song",
+    "note": "Françoise Hardy, 1962.",
+    "rebus": "👦👦👧👧🎶",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Le Lac du Connemara", "Lacs du Connemara"],
+    "answer": "Les Lacs du Connemara",
+    "decoys": ["La Maladie d'amour", "Santiano", "Tri Martolod"],
+    "id": "rebus-fr-les-lacs-du-connemara",
+    "kind": "song",
+    "note": "Michel Sardou, 1981.",
+    "rebus": "🏞️🍀💒",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Poinçonneur des Lilas"],
+    "answer": "Le Poinçonneur des Lilas",
+    "decoys": ["La Javanaise", "Métro, boulot, dodo", "Sous le ciel de Paris"],
+    "id": "rebus-fr-le-poinconneur-des-lilas",
+    "kind": "song",
+    "note": "Serge Gainsbourg, 1958.",
+    "rebus": "🎫🕳️🚇",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Foule sentimentale",
+    "decoys": ["La Foule", "Allô maman bobo", "Tous les garçons et les filles"],
+    "id": "rebus-fr-foule-sentimentale",
+    "kind": "song",
+    "note": "Alain Souchon, 1993.",
+    "rebus": "👥👥❤️",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Quand la musique est bonne",
+    "decoys": ["Musique", "Il suffira d'un signe", "Je te donne"],
+    "id": "rebus-fr-quand-la-musique-est-bonne",
+    "kind": "song",
+    "note": "Jean-Jacques Goldman, 1982.",
+    "rebus": "⏰🎵👍",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Je te donne",
+    "decoys": ["Le Soleil donne", "Que je t'aime", "Donnez-moi"],
+    "id": "rebus-fr-je-te-donne",
+    "kind": "song",
+    "note": "Jean-Jacques Goldman et Michael Jones, 1985.",
+    "rebus": "🙋‍♂️👉🎁",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Joe le taxi",
+    "decoys": ["Taxi Girl", "Vieille canaille", "Petite Marie"],
+    "id": "rebus-fr-joe-le-taxi",
+    "kind": "song",
+    "note": "Vanessa Paradis, 1987.",
+    "rebus": "👨🚕🎷",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Maladie d'amour"],
+    "answer": "La Maladie d'amour",
+    "decoys": ["L'Hymne à l'amour", "Je suis malade", "Les Mots bleus"],
+    "id": "rebus-fr-la-maladie-d-amour",
+    "kind": "song",
+    "note": "Michel Sardou, 1973.",
+    "rebus": "🤒❤️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Rois du monde"],
+    "answer": "Les Rois du monde",
+    "decoys": ["Aimer", "Belle", "Le Temps des cathédrales"],
+    "id": "rebus-fr-les-rois-du-monde",
+    "kind": "song",
+    "note": "Roméo et Juliette, 2001.",
+    "rebus": "👑👑🌍",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Balance ton quoi",
+    "decoys": ["Basique", "Tout oublier", "La Grenade"],
+    "id": "rebus-fr-balance-ton-quoi",
+    "kind": "song",
+    "note": "Angèle, 2019.",
+    "rebus": "⚖️👉❓",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Ramenez la coupe à la maison",
+    "decoys": ["I Will Survive", "Magic in the Air", "Allez les Bleus"],
+    "id": "rebus-fr-ramenez-la-coupe-a-la-maison",
+    "kind": "song",
+    "note": "Vegedream, 2018.",
+    "rebus": "🏆🏠⚽",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Magic in the Air",
+    "decoys": ["Ramenez la coupe à la maison", "Premier Gaou", "Waka Waka"],
+    "id": "rebus-fr-magic-in-the-air",
+    "kind": "song",
+    "note": "Magic System, 2014.",
+    "rebus": "✨🌬️⚽",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Cornichons"],
+    "answer": "Les Cornichons",
+    "decoys": ["Le Téléfon", "Le Sud", "Salade de fruits"],
+    "id": "rebus-fr-les-cornichons",
+    "kind": "song",
+    "note": "Nino Ferrer, 1966.",
+    "rebus": "🥒🥒🎶",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Banana Split",
+    "decoys": ["Salade de fruits", "Les Cornichons", "Pop Corn"],
+    "id": "rebus-fr-banana-split",
+    "kind": "song",
+    "note": "Lio, 1979.",
+    "rebus": "🍌🍨",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Amour est un bouquet de violettes"],
+    "answer": "L'amour est un bouquet de violettes",
+    "decoys": ["Mexico", "L'Eau vive", "Les Roses blanches"],
+    "id": "rebus-fr-l-amour-est-un-bouquet-de-violettes",
+    "kind": "song",
+    "note": "Luis Mariano, 1952.",
+    "rebus": "❤️💐🟣",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Nuit de folie",
+    "decoys": ["Les Démons de minuit", "Nuit magique", "Nuits blanches"],
+    "id": "rebus-fr-nuit-de-folie",
+    "kind": "song",
+    "note": "Début de soirée, 1988.",
+    "rebus": "🌙🤪🕺",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Itsy bitsy petit bikini"],
+    "answer": "Itsi bitsi petit bikini",
+    "decoys": ["Sea, Sex and Sun", "Sous les sunlights des tropiques", "Banana Split"],
+    "id": "rebus-fr-itsi-bitsi-petit-bikini",
+    "kind": "song",
+    "note": "Dalida, 1960.",
+    "rebus": "🤏👙",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Salade de fruits",
+    "decoys": ["Banana Split", "Les Cornichons", "Pomme de reinette et pomme d'api"],
+    "id": "rebus-fr-salade-de-fruits",
+    "kind": "song",
+    "note": "Bourvil, 1959.",
+    "rebus": "😋🥗🍓🍍",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Roses blanches"],
+    "answer": "Les Roses blanches",
+    "decoys": ["La Vie en rose", "Mon amie la rose", "L'amour est un bouquet de violettes"],
+    "id": "rebus-fr-les-roses-blanches",
+    "kind": "song",
+    "note": "Berthe Sylva, 1925.",
+    "rebus": "⚪🌹🌹😢",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "We Are the Champions",
+    "decoys": ["We Will Rock You", "Eye of the Tiger", "The Final Countdown"],
+    "id": "rebus-fr-we-are-the-champions",
+    "kind": "song",
+    "note": "Queen, 1977.",
+    "rebus": "👬🏆🥇",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["L'Œil du tigre"],
+    "answer": "Eye of the Tiger",
+    "decoys": ["Roar", "We Are the Champions", "Another Brick in the Wall"],
+    "id": "rebus-fr-eye-of-the-tiger",
+    "kind": "song",
+    "note": "Survivor, 1982.",
+    "rebus": "👁️🐯",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Bébé requin"],
+    "answer": "Baby Shark",
+    "decoys": ["La Danse des canards", "Les Petits Poissons", "Baby One More Time"],
+    "id": "rebus-fr-baby-shark",
+    "kind": "song",
+    "note": "Pinkfong, 2016.",
+    "rebus": "👶🦈",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Y.M.C.A."],
+    "answer": "YMCA",
+    "decoys": ["In the Navy", "Stayin' Alive", "Macho Man"],
+    "id": "rebus-fr-ymca",
+    "kind": "song",
+    "note": "Village People, 1978.",
+    "rebus": "👷👮🤠🕺",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Singing in the Rain", "Chantons sous la pluie"],
+    "answer": "Singin' in the Rain",
+    "decoys": ["Umbrella", "It's Raining Men", "Tombe la neige"],
+    "id": "rebus-fr-singin-in-the-rain",
+    "kind": "song",
+    "note": "Gene Kelly, 1952.",
+    "rebus": "🎤☔🕺",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Barbie Girl",
+    "decoys": ["Dancing Queen", "Girls Just Want to Have Fun", "Lollipop"],
+    "id": "rebus-fr-barbie-girl",
+    "kind": "song",
+    "note": "Aqua, 1997.",
+    "rebus": "👱‍♀️👧💗🎶",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Its Raining Men"],
+    "answer": "It's Raining Men",
+    "decoys": ["Umbrella", "Singin' in the Rain", "YMCA"],
+    "id": "rebus-fr-it-s-raining-men",
+    "kind": "song",
+    "note": "The Weather Girls, 1982.",
+    "rebus": "🌧️👨👨👨",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["La tête dans les nuages"],
+    "answer": "Avoir la tête dans les nuages",
+    "decoys": ["Être sur un petit nuage", "Être dans la lune", "Tomber des nues"],
+    "id": "rebus-fr-avoir-la-tete-dans-les-nuages",
+    "kind": "saying",
+    "note": "Être distrait, rêveur.",
+    "rebus": "👤☁️☁️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Du coq à l'âne", "Sauter du coq à l'âne"],
+    "answer": "Passer du coq à l'âne",
+    "decoys": ["Être le dindon de la farce", "Être têtu comme une mule", "Être fier comme un coq"],
+    "id": "rebus-fr-passer-du-coq-a-l-ane",
+    "kind": "saying",
+    "note": "Changer brusquement de sujet.",
+    "rebus": "🐓➡️🐴",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Le chat parti, les souris dansent"],
+    "answer": "Quand le chat n'est pas là, les souris dansent",
+    "decoys": ["Chat échaudé craint l'eau froide", "Jouer au chat et à la souris", "La nuit, tous les chats sont gris"],
+    "id": "rebus-fr-quand-le-chat-n-est-pas-la-les-souris-dansent",
+    "kind": "saying",
+    "note": "Sans surveillance, chacun en profite.",
+    "rebus": "🐱🚫🐭💃",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Chat échaudé craint l'eau froide",
+    "decoys": ["Quand le chat n'est pas là, les souris dansent", "Il n'y a pas de fumée sans feu", "Être comme chien et chat"],
+    "id": "rebus-fr-chat-echaude-craint-l-eau-froide",
+    "kind": "saying",
+    "note": "Une mauvaise expérience rend prudent.",
+    "rebus": "🐱🔥💧😱",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["La nuit tous les chats sont gris"],
+    "answer": "La nuit, tous les chats sont gris",
+    "decoys": ["La nuit porte conseil", "Avoir d'autres chats à fouetter", "Il n'y a pas un chat"],
+    "id": "rebus-fr-la-nuit-tous-les-chats-sont-gris",
+    "kind": "saying",
+    "note": "Dans l'obscurité, tout se confond.",
+    "rebus": "🌙🐱🐱⚫",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Une hirondelle ne fait pas le printemps",
+    "decoys": ["Petit à petit, l'oiseau fait son nid", "L'habit ne fait pas le moine", "Un oiseau de mauvais augure"],
+    "id": "rebus-fr-une-hirondelle-ne-fait-pas-le-printemps",
+    "kind": "saying",
+    "note": "Un seul exemple ne prouve rien.",
+    "rebus": "🐦🚫🌸",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Petit à petit l'oiseau fait son nid"],
+    "answer": "Petit à petit, l'oiseau fait son nid",
+    "decoys": ["Une hirondelle ne fait pas le printemps", "Paris ne s'est pas fait en un jour", "Voler de ses propres ailes"],
+    "id": "rebus-fr-petit-a-petit-l-oiseau-fait-son-nid",
+    "kind": "saying",
+    "note": "La patience finit par payer.",
+    "rebus": "🤏🤏🐦🏠",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "L'habit ne fait pas le moine",
+    "decoys": ["Tout ce qui brille n'est pas or", "Se mettre sur son trente et un", "Une hirondelle ne fait pas le printemps"],
+    "id": "rebus-fr-l-habit-ne-fait-pas-le-moine",
+    "kind": "saying",
+    "note": "Ne pas juger sur l'apparence.",
+    "rebus": "👘🚫🙏",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Tout ce qui brille n'est pas d'or"],
+    "answer": "Tout ce qui brille n'est pas or",
+    "decoys": ["L'argent ne fait pas le bonheur", "Le silence est d'or", "L'habit ne fait pas le moine"],
+    "id": "rebus-fr-tout-ce-qui-brille-n-est-pas-or",
+    "kind": "saying",
+    "note": "Les apparences sont trompeuses.",
+    "rebus": "✨🚫🥇",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "L'argent ne fait pas le bonheur",
+    "decoys": ["Le temps, c'est de l'argent", "L'argent n'a pas d'odeur", "Tout ce qui brille n'est pas or"],
+    "id": "rebus-fr-l-argent-ne-fait-pas-le-bonheur",
+    "kind": "saying",
+    "note": "La richesse ne rend pas forcément heureux.",
+    "rebus": "💰🚫😊",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Le temps c'est de l'argent"],
+    "answer": "Le temps, c'est de l'argent",
+    "decoys": ["L'argent ne fait pas le bonheur", "Tout vient à point à qui sait attendre", "L'avenir appartient à ceux qui se lèvent tôt"],
+    "id": "rebus-fr-le-temps-c-est-de-l-argent",
+    "kind": "saying",
+    "note": "Perdre du temps, c'est perdre de l'argent.",
+    "rebus": "⏰➡️💰",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "L'amour est aveugle",
+    "decoys": ["Loin des yeux, loin du cœur", "Coup de foudre", "Avoir un cœur d'artichaut"],
+    "id": "rebus-fr-l-amour-est-aveugle",
+    "kind": "saying",
+    "note": "On ne voit pas les défauts de qui on aime.",
+    "rebus": "❤️🙈",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Loin des yeux loin du cœur"],
+    "answer": "Loin des yeux, loin du cœur",
+    "decoys": ["L'amour est aveugle", "Avoir les yeux plus gros que le ventre", "Avoir le cœur sur la main"],
+    "id": "rebus-fr-loin-des-yeux-loin-du-coeur",
+    "kind": "saying",
+    "note": "On oublie vite les absents.",
+    "rebus": "👀↔️ ❤️↔️",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["La vérité sort toujours de la bouche des enfants"],
+    "answer": "La vérité sort de la bouche des enfants",
+    "decoys": ["Tourner sept fois sa langue dans sa bouche", "Il n'y a que la vérité qui blesse", "Garder sa langue"],
+    "id": "rebus-fr-la-verite-sort-de-la-bouche-des-enfants",
+    "kind": "saying",
+    "note": "Les enfants disent ce qu'ils pensent.",
+    "rebus": "✅👄👶",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Mains froides cœur chaud", "Main froide, cœur chaud"],
+    "answer": "Mains froides, cœur chaud",
+    "decoys": ["Avoir le cœur sur la main", "Souffler le chaud et le froid", "Coup de foudre"],
+    "id": "rebus-fr-mains-froides-coeur-chaud",
+    "kind": "saying",
+    "note": "Une froideur qui cache de la tendresse.",
+    "rebus": "🥶✋ 🔥❤️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Noël au balcon Pâques au tison"],
+    "answer": "Noël au balcon, Pâques au tison",
+    "decoys": ["En avril, ne te découvre pas d'un fil", "Après la pluie, le beau temps", "Croire au Père Noël"],
+    "id": "rebus-fr-noel-au-balcon-paques-au-tison",
+    "kind": "saying",
+    "note": "Un Noël doux annonce un printemps froid.",
+    "rebus": "🎄☀️ 🥚🔥",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["En avril ne te découvre pas d'un fil"],
+    "answer": "En avril, ne te découvre pas d'un fil",
+    "decoys": ["Noël au balcon, Pâques au tison", "L'habit ne fait pas le moine", "Être cousu de fil blanc"],
+    "id": "rebus-fr-en-avril-ne-te-decouvre-pas-d-un-fil",
+    "kind": "saying",
+    "note": "Le froid peut encore revenir.",
+    "rebus": "🌷🧥🧵",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Mettre de l'huile sur le feu"],
+    "answer": "Jeter de l'huile sur le feu",
+    "decoys": ["Il n'y a pas de fumée sans feu", "Jouer avec le feu", "Mettre le feu aux poudres"],
+    "id": "rebus-fr-jeter-de-l-huile-sur-le-feu",
+    "kind": "saying",
+    "note": "Envenimer une dispute.",
+    "rebus": "🛢️🔥",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Se jeter dans la gueule du loup",
+    "decoys": ["Avoir une faim de loup", "Quand on parle du loup", "Crier au loup"],
+    "id": "rebus-fr-se-jeter-dans-la-gueule-du-loup",
+    "kind": "saying",
+    "note": "Aller soi-même au-devant du danger.",
+    "rebus": "🏃🐺👄",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Prendre le taureau par les cornes",
+    "decoys": ["Mettre la charrue avant les bœufs", "Monter sur ses grands chevaux", "Être fort comme un bœuf"],
+    "id": "rebus-fr-prendre-le-taureau-par-les-cornes",
+    "kind": "saying",
+    "note": "Affronter une difficulté de face.",
+    "rebus": "✊🐂",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Être têtu comme un âne", "Têtu comme un âne", "Têtu comme une mule"],
+    "answer": "Être têtu comme une mule",
+    "decoys": ["Monter sur ses grands chevaux", "Avoir une fièvre de cheval", "Avoir un caractère de cochon"],
+    "id": "rebus-fr-etre-tetu-comme-une-mule",
+    "kind": "saying",
+    "note": "Ne jamais vouloir changer d'avis.",
+    "rebus": "🙅🐴",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Manger comme un cochon",
+    "decoys": ["Avoir un caractère de cochon", "Manger comme un oiseau", "Avoir une faim de loup"],
+    "id": "rebus-fr-manger-comme-un-cochon",
+    "kind": "saying",
+    "note": "Manger salement.",
+    "rebus": "🍽️🐷",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Avoir un appétit d'oiseau", "Un appétit d'oiseau"],
+    "answer": "Manger comme un oiseau",
+    "decoys": ["Manger comme un cochon", "Être bavard comme une pie", "Une cervelle d'oiseau"],
+    "id": "rebus-fr-manger-comme-un-oiseau",
+    "kind": "saying",
+    "note": "Manger très peu.",
+    "rebus": "🍽️🐦",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Bavard comme une pie"],
+    "answer": "Être bavard comme une pie",
+    "decoys": ["Une cervelle d'oiseau", "Manger comme un oiseau", "Être muet comme une carpe"],
+    "id": "rebus-fr-etre-bavard-comme-une-pie",
+    "kind": "saying",
+    "note": "Parler sans arrêt.",
+    "rebus": "🗣️🗣️🐦",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Rusé comme un renard"],
+    "answer": "Être rusé comme un renard",
+    "decoys": ["Avoir une faim de loup", "Être malin comme un singe", "Avoir une mémoire d'éléphant"],
+    "id": "rebus-fr-etre-ruse-comme-un-renard",
+    "kind": "saying",
+    "note": "Être très malin.",
+    "rebus": "🧠🦊",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Une mémoire d'éléphant"],
+    "answer": "Avoir une mémoire d'éléphant",
+    "decoys": ["Avoir une mémoire de poisson rouge", "Être comme un éléphant dans un magasin de porcelaine", "Être rusé comme un renard"],
+    "id": "rebus-fr-avoir-une-memoire-d-elephant",
+    "kind": "saying",
+    "note": "Ne jamais rien oublier.",
+    "rebus": "🧠🐘",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Un éléphant dans un magasin de porcelaine", "Comme un éléphant dans un magasin de porcelaine"],
+    "answer": "Être comme un éléphant dans un magasin de porcelaine",
+    "decoys": ["Avoir une mémoire d'éléphant", "Payer les pots cassés", "Tourner autour du pot"],
+    "id": "rebus-fr-etre-comme-un-elephant-dans-un-magasin-de-porcelaine",
+    "kind": "saying",
+    "note": "Être très maladroit.",
+    "rebus": "🐘🏺💥",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Doux comme un agneau"],
+    "answer": "Être doux comme un agneau",
+    "decoys": ["Revenir à ses moutons", "Être sage comme une image", "Le mouton noir"],
+    "id": "rebus-fr-etre-doux-comme-un-agneau",
+    "kind": "saying",
+    "note": "Être très calme et gentil.",
+    "rebus": "😌🐑",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Mouton noir", "Être le mouton noir", "La brebis galeuse"],
+    "answer": "Le mouton noir",
+    "decoys": ["Revenir à ses moutons", "Être connu comme le loup blanc", "Compter les moutons"],
+    "id": "rebus-fr-le-mouton-noir",
+    "kind": "saying",
+    "note": "Celui qui fait tache dans le groupe.",
+    "rebus": "⚫🐑",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Compter les moutons",
+    "decoys": ["Revenir à ses moutons", "Le mouton noir", "Dormir à la belle étoile"],
+    "id": "rebus-fr-compter-les-moutons",
+    "kind": "saying",
+    "note": "Chercher le sommeil.",
+    "rebus": "1️⃣🐑2️⃣🐑😴",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Sage comme une image"],
+    "answer": "Être sage comme une image",
+    "decoys": ["Être doux comme un agneau", "Être beau comme un dieu", "Se faire une image"],
+    "id": "rebus-fr-etre-sage-comme-une-image",
+    "kind": "saying",
+    "note": "Être très sage.",
+    "rebus": "😇🖼️",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Rouge comme une tomate"],
+    "answer": "Être rouge comme une tomate",
+    "decoys": ["Tomber dans les pommes", "Voir rouge", "Rire jaune"],
+    "id": "rebus-fr-etre-rouge-comme-une-tomate",
+    "kind": "saying",
+    "note": "Rougir de honte ou de chaleur.",
+    "rebus": "😳🍅",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Être serré comme des sardines", "Serré comme des sardines", "Serrés comme des sardines"],
+    "answer": "Être serrés comme des sardines",
+    "decoys": ["Noyer le poisson", "Être dans le même bateau", "Se serrer la ceinture"],
+    "id": "rebus-fr-etre-serres-comme-des-sardines",
+    "kind": "saying",
+    "note": "Être entassés.",
+    "rebus": "👥👥👥🥫",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["D'autres chats à fouetter"],
+    "answer": "Avoir d'autres chats à fouetter",
+    "decoys": ["Appeler un chat un chat", "Il n'y a pas un chat", "Donner sa langue au chat"],
+    "id": "rebus-fr-avoir-d-autres-chats-a-fouetter",
+    "kind": "saying",
+    "note": "Avoir plus important à faire.",
+    "rebus": "➕🐱🐱👋",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Pas un chat", "Y a pas un chat"],
+    "answer": "Il n'y a pas un chat",
+    "decoys": ["Donner sa langue au chat", "La nuit, tous les chats sont gris", "Avoir un chat dans la gorge"],
+    "id": "rebus-fr-il-n-y-a-pas-un-chat",
+    "kind": "saying",
+    "note": "Il n'y a personne.",
+    "rebus": "🚫🐱",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["S'entendre comme chien et chat", "Comme chien et chat"],
+    "answer": "Être comme chien et chat",
+    "decoys": ["Un temps de chien", "Entre chien et loup", "Appeler un chat un chat"],
+    "id": "rebus-fr-etre-comme-chien-et-chat",
+    "kind": "saying",
+    "note": "Se disputer sans cesse.",
+    "rebus": "🐶🐱🤼",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Pas de fumée sans feu"],
+    "answer": "Il n'y a pas de fumée sans feu",
+    "decoys": ["Jeter de l'huile sur le feu", "Jouer avec le feu", "Partir en fumée"],
+    "id": "rebus-fr-il-n-y-a-pas-de-fumee-sans-feu",
+    "kind": "saying",
+    "note": "Une rumeur a toujours une part de vrai.",
+    "rebus": "🚫💨🚫🔥",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Jouer avec le feu",
+    "decoys": ["Jeter de l'huile sur le feu", "Donner le feu vert", "Il n'y a pas de fumée sans feu"],
+    "id": "rebus-fr-jouer-avec-le-feu",
+    "kind": "saying",
+    "note": "Prendre des risques inutiles.",
+    "rebus": "🎲🔥",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Se lever du pied gauche",
+    "decoys": ["Casser les pieds", "Couper l'herbe sous le pied", "Faire des pieds et des mains"],
+    "id": "rebus-fr-se-lever-du-pied-gauche",
+    "kind": "saying",
+    "note": "Être de mauvaise humeur dès le matin.",
+    "rebus": "🛏️⬅️🦶",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Avoir les yeux plus grands que le ventre", "Les yeux plus gros que le ventre"],
+    "answer": "Avoir les yeux plus gros que le ventre",
+    "decoys": ["Coûter les yeux de la tête", "Loin des yeux, loin du cœur", "Avoir l'estomac dans les talons"],
+    "id": "rebus-fr-avoir-les-yeux-plus-gros-que-le-ventre",
+    "kind": "saying",
+    "note": "Se servir plus qu'on ne peut manger.",
+    "rebus": "👀➕➕🍽️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Mettre tous ses œufs dans le même panier",
+    "decoys": ["On ne fait pas d'omelette sans casser des œufs", "Marcher sur des œufs", "Qui vole un œuf vole un bœuf"],
+    "id": "rebus-fr-mettre-tous-ses-oeufs-dans-le-meme-panier",
+    "kind": "saying",
+    "note": "Tout miser sur une seule chose.",
+    "rebus": "🥚🥚🥚🧺",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["On ne fait pas d'omelette sans casser d'œufs"],
+    "answer": "On ne fait pas d'omelette sans casser des œufs",
+    "decoys": ["Mettre tous ses œufs dans le même panier", "Va te faire cuire un œuf", "Marcher sur des œufs"],
+    "id": "rebus-fr-on-ne-fait-pas-d-omelette-sans-casser-des-oeufs",
+    "kind": "saying",
+    "note": "Tout résultat demande un sacrifice.",
+    "rebus": "🍳🔨🥚",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Marcher sur des œufs",
+    "decoys": ["Mettre tous ses œufs dans le même panier", "Qui vole un œuf vole un bœuf", "Casser les pieds"],
+    "id": "rebus-fr-marcher-sur-des-oeufs",
+    "kind": "saying",
+    "note": "Avancer avec beaucoup de prudence.",
+    "rebus": "🚶🥚🥚",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["La goutte d'eau qui fait déborder le vase"],
+    "answer": "C'est la goutte d'eau qui fait déborder le vase",
+    "decoys": ["Se ressembler comme deux gouttes d'eau", "Mettre de l'eau dans son vin", "Tourner autour du pot"],
+    "id": "rebus-fr-c-est-la-goutte-d-eau-qui-fait-deborder-le-vase",
+    "kind": "saying",
+    "note": "Le petit rien de trop.",
+    "rebus": "💧🏺🌊",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Comme deux gouttes d'eau"],
+    "answer": "Se ressembler comme deux gouttes d'eau",
+    "decoys": ["C'est la goutte d'eau qui fait déborder le vase", "Être comme un poisson dans l'eau", "Les deux font la paire"],
+    "id": "rebus-fr-se-ressembler-comme-deux-gouttes-d-eau",
+    "kind": "saying",
+    "note": "Être presque identiques.",
+    "rebus": "👯💧💧",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Au septième ciel", "Être au 7e ciel"],
+    "answer": "Être au septième ciel",
+    "decoys": ["Être sur un petit nuage", "Tomber du ciel", "Avoir la tête dans les nuages"],
+    "id": "rebus-fr-etre-au-septieme-ciel",
+    "kind": "saying",
+    "note": "Être au comble du bonheur.",
+    "rebus": "7️⃣☁️😍",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Sur un petit nuage"],
+    "answer": "Être sur un petit nuage",
+    "decoys": ["Être au septième ciel", "Avoir la tête dans les nuages", "Être dans la lune"],
+    "id": "rebus-fr-etre-sur-un-petit-nuage",
+    "kind": "saying",
+    "note": "Être tout à son bonheur.",
+    "rebus": "😊🤏☁️",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Décrocher la lune",
+    "decoys": ["Être dans la lune", "Demander la lune", "Dormir à la belle étoile"],
+    "id": "rebus-fr-decrocher-la-lune",
+    "kind": "saying",
+    "note": "Obtenir l'impossible.",
+    "rebus": "✊🌙",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Dormir à la belle étoile",
+    "decoys": ["Compter les moutons", "Être né sous une bonne étoile", "Décrocher la lune"],
+    "id": "rebus-fr-dormir-a-la-belle-etoile",
+    "kind": "saying",
+    "note": "Dormir dehors.",
+    "rebus": "😴⛺⭐",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Né sous une bonne étoile"],
+    "answer": "Être né sous une bonne étoile",
+    "decoys": ["Dormir à la belle étoile", "Décrocher la lune", "Être au septième ciel"],
+    "id": "rebus-fr-etre-ne-sous-une-bonne-etoile",
+    "kind": "saying",
+    "note": "Avoir de la chance.",
+    "rebus": "👶⭐👍",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Temps de chien", "Il fait un temps de chien"],
+    "answer": "Un temps de chien",
+    "decoys": ["Il pleut des cordes", "Être malade comme un chien", "Entre chien et loup"],
+    "id": "rebus-fr-un-temps-de-chien",
+    "kind": "saying",
+    "note": "Un très mauvais temps.",
+    "rebus": "🌧️🐶",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Entre chien et loup",
+    "decoys": ["Être comme chien et chat", "Un temps de chien", "Quand on parle du loup"],
+    "id": "rebus-fr-entre-chien-et-loup",
+    "kind": "saying",
+    "note": "À la tombée du jour.",
+    "rebus": "🐶🌆🐺",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Le bras long"],
+    "answer": "Avoir le bras long",
+    "decoys": ["Avoir les dents longues", "Baisser les bras", "Avoir le cœur sur la main"],
+    "id": "rebus-fr-avoir-le-bras-long",
+    "kind": "saying",
+    "note": "Avoir de l'influence.",
+    "rebus": "💪📏",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Les dents longues"],
+    "answer": "Avoir les dents longues",
+    "decoys": ["Avoir le bras long", "Avoir une dent contre quelqu'un", "Quand les poules auront des dents"],
+    "id": "rebus-fr-avoir-les-dents-longues",
+    "kind": "saying",
+    "note": "Être très ambitieux.",
+    "rebus": "🦷📏",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Avoir une dent contre", "Une dent contre quelqu'un"],
+    "answer": "Avoir une dent contre quelqu'un",
+    "decoys": ["Avoir les dents longues", "Être armé jusqu'aux dents", "Mentir comme un arracheur de dents"],
+    "id": "rebus-fr-avoir-une-dent-contre-quelqu-un",
+    "kind": "saying",
+    "note": "Lui en vouloir.",
+    "rebus": "🦷😠👤",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Une nuit blanche", "Nuit blanche", "Faire une nuit blanche"],
+    "answer": "Passer une nuit blanche",
+    "decoys": ["La nuit porte conseil", "La nuit, tous les chats sont gris", "Avoir une peur bleue"],
+    "id": "rebus-fr-passer-une-nuit-blanche",
+    "kind": "saying",
+    "note": "Ne pas dormir de la nuit.",
+    "rebus": "🌙⚪👀",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Voir rouge",
+    "decoys": ["Rire jaune", "Être rouge comme une tomate", "Donner le feu vert"],
+    "id": "rebus-fr-voir-rouge",
+    "kind": "saying",
+    "note": "Se mettre en colère.",
+    "rebus": "👀🔴😡",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Avoir le feu vert", "Le feu vert", "Feu vert"],
+    "answer": "Donner le feu vert",
+    "decoys": ["Voir rouge", "Avoir la main verte", "Jouer avec le feu"],
+    "id": "rebus-fr-donner-le-feu-vert",
+    "kind": "saying",
+    "note": "Autoriser à commencer.",
+    "rebus": "👉🟢🚦",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Noyer le poisson",
+    "decoys": ["Être comme un poisson dans l'eau", "Finir en queue de poisson", "Avoir une mémoire de poisson rouge"],
+    "id": "rebus-fr-noyer-le-poisson",
+    "kind": "saying",
+    "note": "Embrouiller pour éviter le sujet.",
+    "rebus": "🌊🐟😵",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Heureux comme un poisson dans l'eau", "Comme un poisson dans l'eau"],
+    "answer": "Être comme un poisson dans l'eau",
+    "decoys": ["Noyer le poisson", "Se ressembler comme deux gouttes d'eau", "Être muet comme une carpe"],
+    "id": "rebus-fr-etre-comme-un-poisson-dans-l-eau",
+    "kind": "saying",
+    "note": "Être parfaitement à l'aise.",
+    "rebus": "🐟💧😊",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Finir en queue de poisson",
+    "decoys": ["Noyer le poisson", "Être au bout du rouleau", "Être comme un poisson dans l'eau"],
+    "id": "rebus-fr-finir-en-queue-de-poisson",
+    "kind": "saying",
+    "note": "Se terminer sans vraie conclusion.",
+    "rebus": "🏁🔙🐟",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Tourner 7 fois sa langue dans sa bouche"],
+    "answer": "Tourner sept fois sa langue dans sa bouche",
+    "decoys": ["Donner sa langue au chat", "Avoir la langue bien pendue", "Tourner autour du pot"],
+    "id": "rebus-fr-tourner-sept-fois-sa-langue-dans-sa-bouche",
+    "kind": "saying",
+    "note": "Réfléchir avant de parler.",
+    "rebus": "7️⃣👅🔄👄",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Occupe toi de tes oignons", "Ce ne sont pas tes oignons"],
+    "answer": "Occupe-toi de tes oignons",
+    "decoys": ["Aux petits oignons", "Raconter des salades", "Mettre son grain de sel"],
+    "id": "rebus-fr-occupe-toi-de-tes-oignons",
+    "kind": "saying",
+    "note": "Mêle-toi de ce qui te regarde.",
+    "rebus": "👉🧅",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Au bout du rouleau"],
+    "answer": "Être au bout du rouleau",
+    "decoys": ["Finir en queue de poisson", "Voir le bout du tunnel", "Joindre les deux bouts"],
+    "id": "rebus-fr-etre-au-bout-du-rouleau",
+    "kind": "saying",
+    "note": "Être épuisé.",
+    "rebus": "🧻🔚😩",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Trouver la petite bête"],
+    "answer": "Chercher la petite bête",
+    "decoys": ["Avoir des fourmis dans les jambes", "Mettre la puce à l'oreille", "Chercher midi à quatorze heures"],
+    "id": "rebus-fr-chercher-la-petite-bete",
+    "kind": "saying",
+    "note": "Être pointilleux à l'excès.",
+    "rebus": "🔍🐜",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Chercher midi à 14 heures", "Chercher midi à 14h"],
+    "answer": "Chercher midi à quatorze heures",
+    "decoys": ["Chercher la petite bête", "Remettre les pendules à l'heure", "Le temps, c'est de l'argent"],
+    "id": "rebus-fr-chercher-midi-a-quatorze-heures",
+    "kind": "saying",
+    "note": "Compliquer inutilement.",
+    "rebus": "🔍🕛➡️🕑",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Ménager la chèvre et le chou",
+    "decoys": ["Faire chou blanc", "Devenir chèvre", "Couper la poire en deux"],
+    "id": "rebus-fr-menager-la-chevre-et-le-chou",
+    "kind": "saying",
+    "note": "Ne vouloir fâcher personne.",
+    "rebus": "🐐🥬⚖️",
+    "tier": "hard"
+  },
+  {
+    "accepted": ["Le dindon de la farce"],
+    "answer": "Être le dindon de la farce",
+    "decoys": ["Être fier comme un paon", "Être le bouc émissaire", "Passer du coq à l'âne"],
+    "id": "rebus-fr-etre-le-dindon-de-la-farce",
+    "kind": "saying",
+    "note": "Être celui dont on se moque.",
+    "rebus": "🦃🤡",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Peigner la girafe",
+    "decoys": ["Coiffer au poteau", "Se crêper le chignon", "Couper les cheveux en quatre"],
+    "id": "rebus-fr-peigner-la-girafe",
+    "kind": "saying",
+    "note": "Faire un travail inutile.",
+    "rebus": "💇🦒",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Monter sur ses grands chevaux",
+    "decoys": ["Prendre le taureau par les cornes", "Avoir une fièvre de cheval", "Être à cheval sur les principes"],
+    "id": "rebus-fr-monter-sur-ses-grands-chevaux",
+    "kind": "saying",
+    "note": "Se mettre en colère avec de grands airs.",
+    "rebus": "⬆️🐎🐎😡",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Fièvre de cheval", "Une fièvre de cheval"],
+    "answer": "Avoir une fièvre de cheval",
+    "decoys": ["Être malade comme un chien", "Monter sur ses grands chevaux", "Avoir la chair de poule"],
+    "id": "rebus-fr-avoir-une-fievre-de-cheval",
+    "kind": "saying",
+    "note": "Avoir une très forte fièvre.",
+    "rebus": "🤒🐴",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["C'est la montagne qui accouche d'une souris", "La montagne accouche d'une souris"],
+    "answer": "La montagne qui accouche d'une souris",
+    "decoys": ["Se faire une montagne de tout", "Quand le chat n'est pas là, les souris dansent", "Déplacer des montagnes"],
+    "id": "rebus-fr-la-montagne-qui-accouche-d-une-souris",
+    "kind": "saying",
+    "note": "Beaucoup de bruit pour un petit résultat.",
+    "rebus": "⛰️👶🐭",
+    "tier": "hard"
+  },
+  {
+    "accepted": [],
+    "answer": "Laver son linge sale en famille",
+    "decoys": ["Se serrer la ceinture", "Retourner sa veste", "L'habit ne fait pas le moine"],
+    "id": "rebus-fr-laver-son-linge-sale-en-famille",
+    "kind": "saying",
+    "note": "Régler ses disputes entre soi.",
+    "rebus": "🧼👕👨‍👩‍👧",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Couper l'herbe sous le pied",
+    "decoys": ["Se lever du pied gauche", "Couper la poire en deux", "Avoir la main verte"],
+    "id": "rebus-fr-couper-l-herbe-sous-le-pied",
+    "kind": "saying",
+    "note": "Devancer quelqu'un et prendre l'avantage.",
+    "rebus": "✂️🌿🦶",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Avoir la puce à l'oreille"],
+    "answer": "Mettre la puce à l'oreille",
+    "decoys": ["Les murs ont des oreilles", "Chercher la petite bête", "Dormir sur ses deux oreilles"],
+    "id": "rebus-fr-mettre-la-puce-a-l-oreille",
+    "kind": "saying",
+    "note": "Éveiller les soupçons.",
+    "rebus": "🐜➡️👂",
+    "tier": "medium"
+  },
+  {
+    "accepted": [],
+    "answer": "Les murs ont des oreilles",
+    "decoys": ["Mettre la puce à l'oreille", "Être au pied du mur", "Dormir sur ses deux oreilles"],
+    "id": "rebus-fr-les-murs-ont-des-oreilles",
+    "kind": "saying",
+    "note": "On peut nous écouter.",
+    "rebus": "🧱👂👂",
+    "tier": "easy"
+  },
+  {
+    "accepted": [],
+    "answer": "Dormir sur ses deux oreilles",
+    "decoys": ["Les murs ont des oreilles", "Compter les moutons", "Passer une nuit blanche"],
+    "id": "rebus-fr-dormir-sur-ses-deux-oreilles",
+    "kind": "saying",
+    "note": "Dormir sans aucune inquiétude.",
+    "rebus": "😴👂👂",
+    "tier": "easy"
+  },
+  {
+    "accepted": ["Une araignée au plafond"],
+    "answer": "Avoir une araignée au plafond",
+    "decoys": ["Avoir des fourmis dans les jambes", "Chercher la petite bête", "Mettre la puce à l'oreille"],
+    "id": "rebus-fr-avoir-une-araignee-au-plafond",
+    "kind": "saying",
+    "note": "Être un peu fou.",
+    "rebus": "🕷️🏠🤪",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["Jamais 2 sans 3"],
+    "answer": "Jamais deux sans trois",
+    "decoys": ["Haut comme trois pommes", "Un de perdu, dix de retrouvés", "Couper la poire en deux"],
+    "id": "rebus-fr-jamais-deux-sans-trois",
+    "kind": "saying",
+    "note": "Ce qui arrive deux fois arrivera encore.",
+    "rebus": "🚫2️⃣🚫3️⃣",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["1 de perdu 10 de retrouvés", "Une de perdue, dix de retrouvées"],
+    "answer": "Un de perdu, dix de retrouvés",
+    "decoys": ["Jamais deux sans trois", "Un tiens vaut mieux que deux tu l'auras", "Tourner sept fois sa langue dans sa bouche"],
+    "id": "rebus-fr-un-de-perdu-dix-de-retrouves",
+    "kind": "saying",
+    "note": "Ce qu'on perd se remplace.",
+    "rebus": "1️⃣😢🔟😁",
+    "tier": "medium"
+  },
+  {
+    "accepted": ["La chair de poule"],
+    "answer": "Avoir la chair de poule",
+    "decoys": ["Être une poule mouillée", "Avoir une peur bleue", "Quand les poules auront des dents"],
+    "id": "rebus-fr-avoir-la-chair-de-poule",
+    "kind": "saying",
+    "note": "Frissonner de froid ou de peur.",
+    "rebus": "🐔😨",
+    "tier": "easy"
   }
 ]

@@ -46,6 +46,10 @@ type Drag = {
   /** Where the pointer holds the piece, in cells from the top-left of its box. */
   grab: { column: number; row: number }
   hasMoved: boolean
+  /** How far above the pointer the piece rides, in cells: `TOUCH_LIFT` out of the tray under a finger, else nought. */
+  lift: number
+  /** How far the pointer had gone when the press became a drag, in CSS pixels: what the pick-up catches up from. */
+  picked: { x: number; y: number }
   piece: number
   pointerId: number
   /** Where the pointer stands now, in cells from the top-left of the field. */
@@ -223,6 +227,31 @@ export const TilingBoard: React.FC<TilingBoardProps> = ({
     }
   }
 
+  /** Where a piece at rest is drawn, in cells of the field, and at what share of its full size. */
+  const boxOf = (
+    piece: number
+  ): { column: number; row: number; scale: number } => {
+    const dealt = board.pieces[piece]
+    const slot = layout.slots[piece] ?? { column: 0, row: 0 }
+
+    if (dealt === undefined || dealt.at !== null) {
+      return {
+        column: layout.frameColumn + (dealt?.at?.column ?? 0),
+        row: dealt?.at?.row ?? 0,
+        scale: 1
+      }
+    }
+
+    const scale = layout.trayScale
+    const drawn = drawnPiece({ cells: dealt.cells, turns: turnsInTray(piece) })
+
+    return {
+      column: slot.column + (TILING_SLOT - drawn.columns * scale) / 2,
+      row: slot.row + (TILING_SLOT - drawn.rows * scale) / 2,
+      scale
+    }
+  }
+
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>): void => {
     if (!isPlayable || drag !== null || field.current === null) {
       return
@@ -242,20 +271,21 @@ export const TilingBoard: React.FC<TilingBoardProps> = ({
     const scale = field.current.getBoundingClientRect().width / layout.width
     const point = pointOf(event, scale)
     const turns = dealt.at?.turns ?? turnsInTray(piece)
-    const drawn = drawnPiece({ cells: dealt.cells, turns })
-    const lift = event.pointerType === 'touch' ? TOUCH_LIFT : 0
-    const grab =
-      dealt.at === null
-        ? { column: drawn.columns / 2, row: drawn.rows / 2 + lift }
-        : {
-            column: point.column - layout.frameColumn - dealt.at.column,
-            row: point.row - dealt.at.row
-          }
+    const lift =
+      dealt.at === null && event.pointerType === 'touch' ? TOUCH_LIFT : 0
+    const box = boxOf(piece)
+    // Held by the very spot pressed, so the piece never jumps under the pointer.
+    const grab = {
+      column: (point.column - box.column) / box.scale,
+      row: (point.row - box.row) / box.scale + lift
+    }
 
     event.currentTarget.setPointerCapture(event.pointerId)
     setDrag({
       grab,
       hasMoved: false,
+      lift,
+      picked: { x: 0, y: 0 },
       piece,
       point,
       pointerId: event.pointerId,
@@ -270,14 +300,16 @@ export const TilingBoard: React.FC<TilingBoardProps> = ({
       return
     }
 
+    const travelled = {
+      x: event.clientX - drag.start.x,
+      y: event.clientY - drag.start.y
+    }
+
     setDrag({
       ...drag,
       hasMoved:
-        drag.hasMoved ||
-        Math.hypot(
-          event.clientX - drag.start.x,
-          event.clientY - drag.start.y
-        ) >= DRAG_THRESHOLD,
+        drag.hasMoved || Math.hypot(travelled.x, travelled.y) >= DRAG_THRESHOLD,
+      picked: drag.hasMoved ? drag.picked : travelled,
       point: pointOf(event, drag.scale)
     })
   }
@@ -372,17 +404,23 @@ export const TilingBoard: React.FC<TilingBoardProps> = ({
 
   const placeOf = (piece: number): React.CSSProperties & { turns: number } => {
     const dealt = board.pieces[piece]
-    const slot = layout.slots[piece] ?? { column: 0, row: 0 }
 
     if (dealt === undefined) {
       return { turns: 0 }
     }
+
+    const box = boxOf(piece)
 
     if (drag?.piece === piece && drag.hasMoved) {
       const drawn = drawnPiece({ cells: dealt.cells, turns: drag.turns })
 
       return {
         '--columns': drawn.columns,
+        '--grip-x': drag.grab.column,
+        '--grip-y': drag.grab.row - drag.lift,
+        '--picked-scale': box.scale,
+        '--picked-x': `${-drag.picked.x / box.scale}px`,
+        '--picked-y': `${(drag.lift * drag.scale - drag.picked.y) / box.scale}px`,
         '--rows': drawn.rows,
         '--scale': 1,
         '--x': drag.point.column - drag.grab.column,
@@ -391,28 +429,15 @@ export const TilingBoard: React.FC<TilingBoardProps> = ({
       }
     }
 
-    if (dealt.at !== null) {
-      const drawn = drawnPiece({ cells: dealt.cells, turns: dealt.at.turns })
-
-      return {
-        '--columns': drawn.columns,
-        '--rows': drawn.rows,
-        '--scale': 1,
-        '--x': layout.frameColumn + dealt.at.column,
-        '--y': dealt.at.row,
-        turns: dealt.at.turns
-      }
-    }
-
-    const turns = turnsInTray(piece)
+    const turns = dealt.at?.turns ?? turnsInTray(piece)
     const drawn = drawnPiece({ cells: dealt.cells, turns })
 
     return {
       '--columns': drawn.columns,
       '--rows': drawn.rows,
-      '--scale': layout.trayScale,
-      '--x': slot.column + (TILING_SLOT - drawn.columns * layout.trayScale) / 2,
-      '--y': slot.row + (TILING_SLOT - drawn.rows * layout.trayScale) / 2,
+      '--scale': box.scale,
+      '--x': box.column,
+      '--y': box.row,
       turns
     }
   }
