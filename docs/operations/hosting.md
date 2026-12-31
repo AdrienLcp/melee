@@ -139,7 +139,8 @@ per ceiling, per share and per day, kept in `usage_alerts` (D1). A check that
 fails twice in a day mails too, once: most often its token,
 `CLOUDFLARE_ANALYTICS_TOKEN` ([secrets.md](secrets.md)), has expired. Staging
 runs none, the account being the same. It ran on GitHub first, which drops most
-planned runs: three in seventeen hours. The volume of logs is not in it: past
+planned runs: three in seventeen hours. That workflow, `usage.yaml`, stays until
+production is deployed with the Worker's check, then goes. The volume of logs is not in it: past
 its 0.5 GB the game plays on.
 
 Each check writes a _Read the Cloudflare usage of the day_ line in Workers
