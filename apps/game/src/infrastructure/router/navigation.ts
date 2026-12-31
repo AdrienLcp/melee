@@ -699,6 +699,10 @@ export const useGameParam = (): ShelvedGame | null => {
 const asLocale = (segment: string | undefined): Locale | null =>
   segment !== undefined && isLocale(segment) ? segment : null
 
+/** The language `pathname` names, or `null` on a page that names none — a room's, its pairing, the compose page. */
+export const localeOfPath = (pathname: string): Locale | null =>
+  asLocale(pathname.split('/')[1])
+
 /**
  * What a front door hands the console it opens, beside the room code: the
  * ready-made line-up it was asked for, or a line-up this host kept or played.

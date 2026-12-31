@@ -51,6 +51,8 @@ import {
 import type { Locale } from '@melee/protocol/locale'
 import { API_ROUTES, fillRoute } from '@melee/protocol/routes'
 
+import { BUILD_FILE, buildFileSchema } from './build-file'
+
 /** A failure the user is told about, through `apiErrorKey`. */
 export type ApiError =
   | 'unreachable'
@@ -165,6 +167,18 @@ export const fetchHealth = async ({ signal }: Cancellable = {}): Promise<
 > => request(API_ROUTES.health, healthResponseSchema, { signal })
 
 /** A sample the console plays to check the room hears it, signed afresh. */
+/** The build online now, read from a file the asset server answers for free. */
+export const fetchOnlineBuild = async ({ signal }: Cancellable = {}): Promise<
+  Result<string, ApiFailure>
+> => {
+  const file = await request(`/${BUILD_FILE}`, buildFileSchema, {
+    cache: 'no-cache',
+    signal
+  })
+
+  return file.status === 'failure' ? file : Result.success(file.data.build)
+}
+
 export const fetchSoundCheck = async ({ signal }: Cancellable = {}): Promise<
   Result<SoundCheckResponse, ApiFailure>
 > => request(API_ROUTES.soundCheck, soundCheckResponseSchema, { signal })

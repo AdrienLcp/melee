@@ -121,6 +121,12 @@ head (103 → 104):
   reloaded, it now tries again on the reconnect backoff instead of showing a
   refusal.
 
+- **A page outside a room, left open**, asks `/build.json` every ten minutes
+  and on coming back to the front, and reloads if it names another build
+  (`new-build-watch.ts`). It waits for a minute without a press or a scroll,
+  no open dialog and nothing typed. The file is served by the asset server, so
+  it spends none of the daily requests.
+
 A deploy therefore needs no wait for a quiet hour unless the protocol
 changes; `pnpm tables:live` says whether one is needed then.
 

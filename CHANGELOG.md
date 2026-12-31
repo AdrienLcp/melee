@@ -281,6 +281,9 @@ one part.
 
 ### Improvements
 
+- `[Game]` **A page left open updates itself.** The home and the other public
+  pages reload onto a new version once nobody has touched them for a minute,
+  never over an open panel or a half-typed code. A room is left alone.
 - `[Game]` `[Server]` **A number is read in digits or in words.** _un_ answers
   _1_ and _12_ answers _douze_, wherever an answer is typed.
 - `[Game]` **_Horloge interne_ says _Pile-poil_** for a count that reads 0.0 s

@@ -13,6 +13,7 @@ import {
   watchUnhandledFaults
 } from '@/infrastructure/diagnostics'
 import { listenForInstallPrompt } from '@/infrastructure/install-prompt'
+import { watchForNewBuild } from '@/infrastructure/new-build-watch'
 import { routes } from '@/infrastructure/router/routes'
 import { reloadOnStaleBuild } from '@/infrastructure/stale-build'
 import { AppProviders } from '@/presentation/app-providers'
@@ -27,6 +28,7 @@ import '@/presentation/styles/globals.sass'
 watchUnhandledFaults()
 watchScreenForReports()
 reloadOnStaleBuild()
+watchForNewBuild()
 listenForInstallPrompt()
 watchViewTransitions()
 

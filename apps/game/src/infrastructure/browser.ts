@@ -2,6 +2,7 @@ import { Result } from '@adrienlcp/result'
 
 import { allowTranslation, forbidTranslation } from '@/helpers/page-translation'
 import { usableLocaleTags } from '@/helpers/usable-locale-tags'
+import { BUILD_META } from '@/infrastructure/api/build-file'
 
 /**
  * The socket shares the page's origin: in dev the Vite proxy forwards `/ws` to
@@ -224,6 +225,29 @@ export const onEveryPress = (listener: () => void): (() => void) => {
     document.removeEventListener('keydown', listener, { capture: true })
   }
 }
+
+/** Every press, and a scroll: somebody is at the page. */
+export const onEverySignOfUse = (listener: () => void): void => {
+  onEveryPress(listener)
+  document.addEventListener('scroll', listener, {
+    capture: true,
+    passive: true
+  })
+}
+
+/** Whether a reload would close something open over the page, or lose what is typed. */
+export const holdsUnsentWork = (): boolean =>
+  document.querySelector('[role="dialog"], [role="alertdialog"]') !== null ||
+  [
+    ...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      'input:read-write, textarea:read-write'
+    )
+  ].some(({ value }) => value !== '')
+
+/** The build this page was written by, or `null` when none wrote it. */
+export const runningBuild = (): string | null =>
+  document.querySelector<HTMLMetaElement>(`meta[name="${BUILD_META}"]`)
+    ?.content ?? null
 
 /** Leaving by Escape or the browser's own control is announced here too. */
 export const onFullscreenChange = (listener: () => void): (() => void) => {

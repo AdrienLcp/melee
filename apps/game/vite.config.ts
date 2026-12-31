@@ -1,5 +1,7 @@
+import { createHash } from 'node:crypto'
+import { writeFile } from 'node:fs/promises'
 import type { ClientRequest, IncomingMessage } from 'node:http'
-import { resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 
 import { shellHead } from '@adrienlcp/prerender/vite'
 import { metricTwins } from '@adrienlcp/styles/metric-twins'
@@ -12,6 +14,11 @@ import { defineConfig, type Plugin } from 'vite-plus'
 import { DEFAULT_LOCALE } from '@melee/protocol/locale'
 import { API_PREFIX, SOCKET_PREFIX } from '@melee/protocol/routes'
 
+import {
+  BUILD_FILE,
+  BUILD_META,
+  type BuildFile
+} from './src/infrastructure/api/build-file.ts'
 import {
   IMAGE_ALTS,
   OPEN_GRAPH_LOCALES,
@@ -56,6 +63,55 @@ const routeFallbackShell = (): Plugin => ({
         .join('')}</main>`
     )
 })
+
+const SCRIPT_OR_STYLESHEET = /\.(?:css|js)$/
+
+/**
+ * Names the build in every page and in a file beside them, which a page left
+ * open reads to learn it is out of date (`new-build-watch.ts`). The name is a
+ * hash of the hashed file names, so a deploy that left the app as it was
+ * reloads nobody.
+ */
+const buildName = (): Plugin => {
+  let build: string | null = null
+
+  return {
+    name: 'build-name',
+    transformIndexHtml: {
+      handler: (_html, { bundle }) => {
+        if (bundle === undefined) {
+          return []
+        }
+
+        const files = Object.keys(bundle)
+          .filter((file) => SCRIPT_OR_STYLESHEET.test(file))
+          .toSorted()
+
+        build = createHash('sha256')
+          .update(files.join('\n'))
+          .digest('hex')
+          .slice(0, 16)
+
+        return [
+          {
+            attrs: { content: build, name: BUILD_META },
+            injectTo: 'head',
+            tag: 'meta'
+          }
+        ]
+      },
+      order: 'post'
+    },
+    writeBundle: async ({ dir }) => {
+      if (build !== null && dir !== undefined) {
+        await writeFile(
+          join(dir, BUILD_FILE),
+          JSON.stringify({ build } satisfies BuildFile)
+        )
+      }
+    }
+  }
+}
 
 /**
  * The oldest browsers the syntax is lowered for — a TV of 2020 among them.
@@ -129,7 +185,8 @@ export default defineConfig({
       title: EN_DICTIONARY.room.documentTitleLobby
     }),
     themePreferencePlugin(themeStore),
-    routeFallbackShell()
+    routeFallbackShell(),
+    buildName()
   ],
   resolve: {
     alias: [
