@@ -180,8 +180,8 @@ const QUIZ_SUBJECTS: Record<string, QuizSubject> = {
   'Quiz:Géographie de la France': { category: 'geography' },
   'Quiz:Halloween': { category: 'everyday' },
   'Quiz:Hamlet': { category: 'arts' },
-  'Quiz:Harry Potter 2': { category: 'arts' },
   'Quiz:Harry potter': { article: 'Harry Potter', category: 'arts' },
+  'Quiz:Harry Potter 2': { category: 'arts' },
   'Quiz:Histoire de Les Royaumes de feu': {
     article: 'Les Royaumes de feu',
     category: 'arts'

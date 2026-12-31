@@ -110,23 +110,23 @@ const instrument = () => {
           if (message.type === 'time.pong') return
           const view = message.view ?? message.room
           note('message', {
-            type: message.type,
             code: message.code,
-            protocolVersion: message.protocolVersion,
             phase: view?.phase,
+            protocolVersion: message.protocolVersion,
             round: view?.round
               ? {
-                  id: view.round.id,
-                  isPaused: view.round.isPaused,
                   clip: view.round.clip ?? null,
                   deadlines: Object.fromEntries(
                     Object.entries(view.round).filter(
                       ([key, value]) =>
                         typeof value === 'number' && /At$|Ms$/.test(key)
                     )
-                  )
+                  ),
+                  id: view.round.id,
+                  isPaused: view.round.isPaused
                 }
-              : null
+              : null,
+            type: message.type
           })
         } catch {
           note('message-unparsed')
@@ -379,6 +379,14 @@ for (const [name, log] of Object.entries(logs)) {
   console.info(
     JSON.stringify({
       closes: count('socket-close'),
+      errors: log.flatMap((entry) =>
+        entry.detail?.type === 'error' ? [String(entry.detail.code)] : []
+      ),
+      lastPhase: log.findLast((entry) => entry.kind === 'message')?.detail
+        ?.phase,
+      noticeMs,
+      reloads: count('reloaded'),
+      screen: name,
       serverProtocols: [
         ...new Set(
           log.flatMap((entry) =>
@@ -387,15 +395,7 @@ for (const [name, log] of Object.entries(logs)) {
               : []
           )
         )
-      ],
-      errors: log.flatMap((entry) =>
-        entry.detail?.type === 'error' ? [String(entry.detail.code)] : []
-      ),
-      lastPhase: log.findLast((entry) => entry.kind === 'message')?.detail
-        ?.phase,
-      noticeMs,
-      reloads: count('reloaded'),
-      screen: name
+      ]
     })
   )
 }

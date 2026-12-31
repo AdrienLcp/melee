@@ -180,8 +180,8 @@ const homeCountryById = new Map(
 /** The ingested row with this repository's own reading laid over the source's. */
 const banked = (question: BankedQuestion) => ({
   ...question,
-  homeCountry: homeCountryById.get(question.id) ?? null,
   choiceOnly: question.choiceOnly || choiceOnlyIds.has(question.id),
+  homeCountry: homeCountryById.get(question.id) ?? null,
   isWellKnown: question.isWellKnown && !notWellKnownIds.has(question.id)
 })
 

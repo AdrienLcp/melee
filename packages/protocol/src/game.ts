@@ -241,17 +241,17 @@ export const gameSettingsSchema = z.discriminatedUnion('kind', [
     /** Which themes are dealt. Defaulted so a setup remembered before the level existed still parses. */
     difficulty: difficultySchema.default('mixed'),
     /**
+     * What a round's themes are about. Defaulted to every domain so a setup
+     * remembered before they existed still parses.
+     */
+    domains: blackSquareDomainSetSchema.default([...blackSquareDomains]),
+    /**
      * *Nobody else had it*: at the reveal, a cell one seat alone found pays
      * double. Typed rounds only — a spoken round has one team guessing, so
      * every find is that team's alone. Defaulted so a setup remembered before
      * the switch existed still parses.
      */
     doublesLoneFinds: z.boolean().default(false),
-    /**
-     * What a round's themes are about. Defaulted to every domain so a setup
-     * remembered before they existed still parses.
-     */
-    domains: blackSquareDomainSetSchema.default([...blackSquareDomains]),
     /** What the table does with its own country's content (`isDealtHome`). */
     homeContent: homeContentSchema,
     /**
@@ -620,8 +620,8 @@ export const DEFAULT_CHALLENGE_SETTINGS: ChallengeSettings = {
 export const DEFAULT_BLACK_SQUARE_SETTINGS: BlackSquareSettings = {
   answerCount: BLACK_SQUARE_DEFAULT_ANSWER_COUNT,
   difficulty: 'mixed',
-  doublesLoneFinds: false,
   domains: [...blackSquareDomains],
+  doublesLoneFinds: false,
   homeContent: 'beside',
   homeCountry: null,
   kind: 'blacksquare',

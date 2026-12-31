@@ -38,13 +38,13 @@ export const Button: React.FC<ButtonProps> = ({
     <LabelTip isShown={isGlyph} label={props['aria-label']}>
       <ReactAriaButton
         {...props}
-        data-glyph={isGlyph || undefined}
         className={controlClassName({
           className,
           rootClassName: 'button',
           size,
           variant
         })}
+        data-glyph={isGlyph || undefined}
       >
         {composeRenderProps(children, (resolved, { isPending }) => (
           <>

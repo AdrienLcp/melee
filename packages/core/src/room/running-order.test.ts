@@ -49,7 +49,6 @@ const drawnAt = ({
 }) =>
   scheduledEntryAt({
     deals,
-    tours,
     lastAt,
     lineUp,
     order,
@@ -57,7 +56,8 @@ const drawnAt = ({
     random: () => roll,
     repeatsOrder,
     roundAt,
-    roundsLeft: null
+    roundsLeft: null,
+    tours
   })
 
 describe('scheduledEntryAt', () => {
@@ -149,7 +149,6 @@ describe('scheduledEntryAt', () => {
       expect(
         scheduledEntryAt({
           deals: ['both', 'both', 'both', 'chance'],
-          tours: [],
           lastAt: 3,
           lineUp: fourGames,
           order: [0, 1, 2, 3],
@@ -157,7 +156,8 @@ describe('scheduledEntryAt', () => {
           random: () => roll,
           repeatsOrder: false,
           roundAt: 4,
-          roundsLeft: null
+          roundsLeft: null,
+          tours: []
         })
       ).toBe(0)
     }
@@ -175,7 +175,6 @@ describe('scheduledEntryAt', () => {
       expect(
         scheduledEntryAt({
           deals: ['row', 'chance', 'both', 'chance'],
-          tours: [],
           lastAt: 3,
           lineUp: fourGames,
           order: [0, 1, 2, 3],
@@ -183,7 +182,8 @@ describe('scheduledEntryAt', () => {
           random: () => roll,
           repeatsOrder: false,
           roundAt: 4,
-          roundsLeft: null
+          roundsLeft: null,
+          tours: []
         })
       ).toBe(1)
     }
@@ -208,12 +208,12 @@ describe('rewoundToFirstRow', () => {
     expect(
       dealtOrder({
         deals: rewound.lineUpDeals,
-        tours: [],
         drawnAt: rewound.lineUpAt,
         lineUp,
         order: rewound.runningOrder,
         played: lineUp.map(() => 0),
         random: () => 0,
+        tours: [],
         upcoming: 0
       })
     ).toEqual([2, 0, 1, 3])
@@ -249,12 +249,12 @@ describe('rewoundToFirstRow', () => {
     expect(
       dealtOrder({
         deals: rewound.lineUpDeals,
-        tours: [],
         drawnAt: rewound.lineUpAt,
         lineUp,
         order: rewound.runningOrder,
         played: lineUp.map(() => 0),
         random: () => 0,
+        tours: [],
         upcoming: 0
       })
     ).toEqual([2, 0, 1, 3])
@@ -418,12 +418,12 @@ describe('scheduledEntryAt, playing the order again', () => {
     const played = games.map(() => 0)
     let order = dealtOrder({
       deals: [],
-      tours: [],
       drawnAt: null,
       lineUp: games,
       order: [],
       played,
       random,
+      tours: [],
       upcoming: 0
     })
     const plan = order.filter((row) => row !== null)
@@ -439,7 +439,6 @@ describe('scheduledEntryAt, playing the order again', () => {
       played[at] = (played[at] ?? 0) + 1
       at = scheduledEntryAt({
         deals: [],
-        tours: [],
         lastAt: at,
         lineUp: games,
         order,
@@ -447,16 +446,17 @@ describe('scheduledEntryAt, playing the order again', () => {
         random,
         repeatsOrder: true,
         roundAt: roundAt + 1,
-        roundsLeft: null
+        roundsLeft: null,
+        tours: []
       })
       order = dealtOrder({
         deals: [],
-        tours: [],
         drawnAt: at,
         lineUp: games,
         order,
         played,
         random,
+        tours: [],
         upcoming: roundAt + 1
       })
     }
@@ -486,12 +486,12 @@ describe('dealtOrder', () => {
   }) =>
     dealtOrder({
       deals,
-      tours,
       drawnAt,
       lineUp,
       order,
       played,
       random: () => roll,
+      tours,
       upcoming
     })
 
@@ -592,12 +592,12 @@ describe('dealtOrder', () => {
     expect(
       dealtOrder({
         deals: [],
-        tours: [],
         drawnAt: 0,
         lineUp: [DEFAULT_GAME_SETTINGS.quiz],
         order: [0, 0],
         played: [0],
         random: () => 0,
+        tours: [],
         upcoming: 0
       })
     ).toEqual([])

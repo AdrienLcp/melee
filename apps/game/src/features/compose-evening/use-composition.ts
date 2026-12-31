@@ -199,6 +199,29 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
       })
     },
     cards,
+    colour,
+    duplicate: (id: string) => {
+      const from = indexOf(id)
+      const card = cards[from]
+
+      if (card === undefined) {
+        return
+      }
+
+      const copied = withEntryDuplicated({ at: card.at, settings, upcoming: 0 })
+
+      if (copied.lineUp.length === settings.lineUp.length) {
+        return
+      }
+
+      compose({
+        cards: cards.toSpliced(from + 1, 0, {
+          at: copied.lineUp.length - 1,
+          id: newCardId()
+        }),
+        settings: copied
+      })
+    },
     /** The settings the entry at `at` is set on, as the lobby's page of that entry reads them. */
     entrySettingsAt: (at: number): RoomSettings =>
       at === settings.lineUpAt
@@ -292,6 +315,9 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
     },
     name,
     preferences,
+    recolour: (recoloured: LineUpColour | null) => {
+      setComposition({ ...composition, colour: recoloured })
+    },
     remove,
     /** Takes out the last card of `game`'s shelf card, the one a press on it last added. */
     removeLastOf: (game: ShelvedGame) => {
@@ -304,10 +330,6 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
       if (last !== undefined) {
         remove(last.id)
       }
-    },
-    colour,
-    recolour: (recoloured: LineUpColour | null) => {
-      setComposition({ ...composition, colour: recoloured })
     },
     rename: (renamed: string) => {
       setComposition({ ...composition, name: renamed })
@@ -379,28 +401,6 @@ export const useComposition = ({ placeholder }: { placeholder: string }) => {
         settings: changed
       })
     },
-    settings,
-    duplicate: (id: string) => {
-      const from = indexOf(id)
-      const card = cards[from]
-
-      if (card === undefined) {
-        return
-      }
-
-      const copied = withEntryDuplicated({ at: card.at, settings, upcoming: 0 })
-
-      if (copied.lineUp.length === settings.lineUp.length) {
-        return
-      }
-
-      compose({
-        cards: cards.toSpliced(from + 1, 0, {
-          at: copied.lineUp.length - 1,
-          id: newCardId()
-        }),
-        settings: copied
-      })
-    }
+    settings
   }
 }

@@ -44,7 +44,6 @@ const playerView: PlayerRoomView = {
   isHostConnected: true,
   isPaused: false,
   isWallConnected: false,
-  soundsEverywhere: false,
   openingRefusedFor: null,
   phase: 'playing',
   playedGames: [],
@@ -64,6 +63,7 @@ const playerView: PlayerRoomView = {
   round: runningRound,
   roundElapsedMs: 8_200,
   settings: DEFAULT_ROOM_SETTINGS,
+  soundsEverywhere: false,
   teams: [],
   youId: 'p1',
   yourVerdict: null
@@ -206,15 +206,15 @@ describe('encodeChecked', () => {
           kind: 'quiz' as const,
           prompt: {
             category: 'flags' as const,
-            flag: '0123456789ab.svg',
             figure: null,
+            flag: '0123456789ab.svg',
             id: 'flag-0123456789ab',
+            photo: null,
             prompt: {
               en: 'Whose flag is this?',
               fr: 'À qui est ce drapeau ?',
               pt: 'De quem é esta bandeira?'
             },
-            photo: null,
             rebus: null,
             silhouette: null
           },

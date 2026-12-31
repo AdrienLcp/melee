@@ -859,7 +859,6 @@ export const FR_DICTIONARY = defineDictionary({
     yours: 'Trouvée par toi'
   },
   blindtest: {
-    deezerCredit: 'Musique : Deezer',
     answer: {
       anyOrder:
         'Le titre, l’artiste, ou les deux — autant d’essais que tu veux.',
@@ -911,6 +910,7 @@ export const FR_DICTIONARY = defineDictionary({
       '2020s': 'Années 2020',
       label: 'Quelles années'
     },
+    deezerCredit: 'Musique : Deezer',
     flash: 'Flash',
     genre: {
       '52': 'Chanson française',
@@ -955,9 +955,6 @@ export const FR_DICTIONARY = defineDictionary({
       typedMixed: 'Écris le titre ou le film, et l’artiste.'
     },
     listening: 'À l’écoute…',
-    name: 'Blind test',
-    oneHearing: 'Une seule écoute',
-    play: 'Jouer au Blind test',
     mixing: {
       crossed: 'Croisés',
       crossedHint: 'Seulement les titres {genres} des {decades}.',
@@ -970,6 +967,9 @@ export const FR_DICTIONARY = defineDictionary({
       mixedHintEvery:
         'Un titre {genres} du moment, ou n’importe quel titre de n’importe quelle décennie.'
     },
+    name: 'Blind test',
+    oneHearing: 'Une seule écoute',
+    play: 'Jouer au Blind test',
     reveal: {
       title: 'C’était'
     },
@@ -1548,11 +1548,11 @@ export const FR_DICTIONARY = defineDictionary({
     tagline: 'Trouve-le avant les autres.',
     you: {
       found: 'Trouvé à l’indice {index:number}',
+      held: 'Une réponse par indice. Prochain essai à l’indice {index:number}',
+      heldLast: 'Une réponse par indice, et c’était le dernier',
       kept: 'Réponse gardée jusqu’au prochain indice. Appuie encore dessus pour l’annuler.',
       keptLast:
         'Réponse gardée jusqu’à la fin du temps. Appuie encore dessus pour l’annuler.',
-      held: 'Une réponse par indice. Prochain essai à l’indice {index:number}',
-      heldLast: 'Une réponse par indice, et c’était le dernier',
       lockedLast: 'Raté, et il ne reste plus d’indice',
       lockedUntil: 'Raté. Tu rebuzzes à l’indice {index:number}',
       out: 'Éliminé : mauvais choix'
@@ -2372,9 +2372,9 @@ export const FR_DICTIONARY = defineDictionary({
         'Si tu appuies sur « Signaler un problème » dans le menu, cet écran envoie à Mêlée ce que tu y as tapé, s’il y a quelque chose, avec ce qu’il sait à ce moment-là : la chaîne d’identification complète du navigateur, l’appli dans laquelle il a été ouvert, la taille de l’écran, son zoom et ses marges de sécurité, ton thème et ta langue, l’adresse de la page, le code de la table, son jeu, sa phase et sa manche, la table telle que cet écran l’affiche — pseudos compris —, l’état de sa connexion, et ce que l’écran a traversé ces deux dernières minutes : redimensionnements, rotations, ouverture du clavier, le type de champ qui avait le focus — jamais ce qui y a été tapé — et ses erreurs. L’éditeur en est prévenu par un mail, reçu sur sa messagerie Gmail (Google), qui ne contient que le numéro du rapport et un lien vers lui : ni ta note, ni rien de ce que l’écran a envoyé. Rien ne part avant que tu appuies sur Envoyer, aucune adresse IP n’est gardée avec, et le rapport est supprimé au bout de 30 jours.',
       challengeLines:
         'Les défis que l’hôte a écrits à l’avance, et lesquels ont déjà été joués.',
+      chat: 'Un message du tchat passe par le serveur pour s’afficher sur les écrans de la table. Il n’est pas gardé.',
       consoleId:
         'Un identifiant que cet appareil tire la première fois qu’il ouvre une table et envoie avec chaque table qu’il ouvre, sauf si tu as refusé la mesure d’audience : l’éditeur lit les tables d’un même appareil comme une seule session. Envoyé nulle part ailleurs, et tiré à nouveau au bout de 13 mois.',
-      chat: 'Un message du tchat passe par le serveur pour s’afficher sur les écrans de la table. Il n’est pas gardé.',
       device:
         'Mêlée ne dépose aucun cookie. Ce qu’elle retient reste dans ton navigateur, pour ce site seulement, jusqu’à ce que tu l’effaces :',
       errorReports:
@@ -2476,7 +2476,6 @@ export const FR_DICTIONARY = defineDictionary({
     }),
     window: 'Durée'
   },
-  loading: 'Chargement…',
   lineUpColours: {
     label: 'Couleur',
     labelOf: 'Couleur de « {name} »',
@@ -2493,6 +2492,7 @@ export const FR_DICTIONARY = defineDictionary({
     },
     none: 'Sans couleur'
   },
+  loading: 'Chargement…',
   longestword: {
     bestSaid: defineTranslation('Il y avait {word}, {count:plural}', {
       plural: { count: { one: '{?} lettre', other: '{?} lettres' } }
@@ -3356,8 +3356,8 @@ export const FR_DICTIONARY = defineDictionary({
       geography: 'Géographie',
       history: 'Histoire',
       kids: 'Questions d’enfants',
-      logic: 'Logique',
       label: 'Sur quels sujets',
+      logic: 'Logique',
       quotes: 'Citations',
       rebus: 'Emojis',
       science: 'Sciences',
@@ -3374,6 +3374,9 @@ export const FR_DICTIONARY = defineDictionary({
       spent: 'Questions maison épuisées'
     },
     duration: 'Temps par question',
+    figure: {
+      alt: 'La figure à lire'
+    },
     flag: {
       alt: 'Le drapeau à reconnaître'
     },
@@ -3415,9 +3418,6 @@ export const FR_DICTIONARY = defineDictionary({
         'Chacun choisit comment il répond : deux propositions, quatre propositions, ou il tape. La bonne rapporte 40, 60 ou 100 points. Une proposition choisie peut changer jusqu’à la fin du temps ; ce qu’on tape part une seule fois.',
       typed:
         'Tout le monde tape sa réponse en même temps. La bonne rapporte 100 points.'
-    },
-    figure: {
-      alt: 'La figure à lire'
     },
     silhouette: {
       alt: 'La silhouette à reconnaître'
@@ -3584,8 +3584,8 @@ export const FR_DICTIONARY = defineDictionary({
     indexOpen: 'Manche {index:number}',
     label: 'Manche',
     missed: 'Rien cette fois.',
-    nobody: 'Personne n’a trouvé',
     named: 'Manche {number:number} : {name}',
+    nobody: 'Personne n’a trouvé',
     othersScored: defineTranslation('{count:plural}', {
       plural: { count: { one: '+ {?} autre', other: '+ {?} autres' } }
     }),

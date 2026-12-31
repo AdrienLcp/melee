@@ -574,8 +574,8 @@ const toPublicPlayers = ({
   return [...room.players.values()].map((participant) => ({
     board: seatBoards.get(participant.id) ?? null,
     colour: participant.colour,
-    head: participant.head,
     guestNumber: participant.guestNumber,
+    head: participant.head,
     id: participant.id,
     isConnected: isStillExpected(participant, now),
     isReady: participant.isReady,

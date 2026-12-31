@@ -129,9 +129,9 @@ export const ComposedCard: React.FC<ComposedCardProps> = ({
   return (
     <GridListItem
       className='composed-card'
+      data-beside={!isFolding || undefined}
       data-leaving={isLeaving || undefined}
       data-open={(isFolding && isOpen) || undefined}
-      data-beside={!isFolding || undefined}
       data-shown={(!isFolding && isOpen) || undefined}
       id={card.id}
       style={{

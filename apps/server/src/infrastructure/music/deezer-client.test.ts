@@ -131,12 +131,12 @@ describe('fetchTracksFor', () => {
 
   it('[genres] merges every chosen chart and keeps a shared track once', async () => {
     const requested = catalogueByPath({
-      '/playlist/1282483245/tracks': [
-        namedTrack('a', 'Pop one'),
-        namedTrack('c', 'Both')
-      ],
       '/playlist/752286631/tracks': [
         namedTrack('b', 'Rock one'),
+        namedTrack('c', 'Both')
+      ],
+      '/playlist/1282483245/tracks': [
+        namedTrack('a', 'Pop one'),
         namedTrack('c', 'Both')
       ]
     })
@@ -235,8 +235,8 @@ describe('fetchTracksFor', () => {
 
   it('[genre-decades] plays the rock of the eighties on rock and the eighties, never the rock charting today nor every eighties hit', async () => {
     const requested = catalogueByPath({
-      '/playlist/8621268482/tracks': [namedTrack('a', 'Here I Go Again')],
-      '/playlist/1413309725/tracks': [namedTrack('b', 'Take On Me')]
+      '/playlist/1413309725/tracks': [namedTrack('b', 'Take On Me')],
+      '/playlist/8621268482/tracks': [namedTrack('a', 'Here I Go Again')]
     })
 
     const found = await fetchTracksFor({
@@ -279,8 +279,8 @@ describe('fetchTracksFor', () => {
 
   it('[genre-decades] skips a decade the genre holds no playlist for, and deals a French table its own rap beside the world’s', async () => {
     const requested = catalogueByPath({
-      '/playlist/1724212365/tracks': [namedTrack('a', 'Gin and Juice')],
-      '/playlist/1182010551/tracks': [namedTrack('b', 'Je danse le Mia')]
+      '/playlist/1182010551/tracks': [namedTrack('b', 'Je danse le Mia')],
+      '/playlist/1724212365/tracks': [namedTrack('a', 'Gin and Juice')]
     })
 
     await fetchTracksFor({

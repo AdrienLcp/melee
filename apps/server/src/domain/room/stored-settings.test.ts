@@ -40,8 +40,8 @@ const storedBeforeTheDraw = {
     mode: { kind: 'typed' },
     roundCount: 10,
     runningOrder: [0, 1, 2],
-    teamScoring: DEFAULT_ROOM_SETTINGS.teamScoring,
-    teams: DEFAULT_ROOM_SETTINGS.teams
+    teams: DEFAULT_ROOM_SETTINGS.teams,
+    teamScoring: DEFAULT_ROOM_SETTINGS.teamScoring
   }
 }
 

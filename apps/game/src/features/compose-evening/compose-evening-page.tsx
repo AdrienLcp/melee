@@ -437,6 +437,11 @@ export const ComposeEveningPage: React.FC = () => {
         value={settings.drawsEveryRound ? 'random' : 'balanced'}
       />
       <SegmentedControl
+        description={translate(
+          settings.repeatsRunningOrder
+            ? 'host.evening.pastThePlan.hint.repeat'
+            : 'host.evening.pastThePlan.hint.draw'
+        )}
         isDisabled={
           cards.length > 1 &&
           !canRepeatTheOrder({
@@ -444,11 +449,6 @@ export const ComposeEveningPage: React.FC = () => {
             lineUp: settings.lineUp
           })
         }
-        description={translate(
-          settings.repeatsRunningOrder
-            ? 'host.evening.pastThePlan.hint.repeat'
-            : 'host.evening.pastThePlan.hint.draw'
-        )}
         label={translate('host.evening.pastThePlan.label')}
         onChange={(value) => {
           composition.setTable({
@@ -760,10 +760,10 @@ export const ComposeEveningPage: React.FC = () => {
         onAdd={(game) => {
           composition.add(game)
         }}
+        onOpenChange={setIsShelfOpen}
         onRemoveLast={(game) => {
           composition.removeLastOf(game)
         }}
-        onOpenChange={setIsShelfOpen}
       />
     </Main>
   )

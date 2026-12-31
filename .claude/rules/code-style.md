@@ -140,3 +140,12 @@ then rethrows. Startup lines are `console.info`.
 
 **`Result` is not this repository's code.** `@adrienlcp/result` is installed
 from npm and lives in `github.com/AdrienLcp/packages`; change its shape there.
+
+## Keys and attributes are alphabetical, order lives in an array
+
+`pnpm lint` sorts every object literal's keys, a JSX element's attributes and
+`package.json`'s scripts, and moves nothing across a spread. So the order of an
+object's keys never carries a meaning: a display order, a sequence is an array.
+A JSON file other than `package.json` is sorted by hand, no tool here doing it.
+The rules are in `vite.config.ts`; the attributes' is ours
+(`scripts/lint/sorted-attributes.ts`), Oxlint having none.

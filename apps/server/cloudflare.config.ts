@@ -133,10 +133,10 @@ export default defineConfig(({ mode = 'production' }) => {
         ADMIN_LIMITER: perMinute(60, 1025),
         ASSETS: bindings.assets(),
         // Per address whatever room a report names, which the sender writes:
-        // sixty error reports a minute, and ten bug reports apart from them,
-        // so screens looping on a crash never use up the button.
+        // ten bug reports a minute, apart from the error reports
+        // (`REPORT_ADDRESS_LIMITER`), so screens looping on a crash never use
+        // up the button.
         BUG_REPORT_ADDRESS_LIMITER: perMinute(10, 1011),
-        REPORT_ADDRESS_LIMITER: perMinute(60, 1009),
         // Two reports a minute from one address in one room: a report is sent
         // by hand, and the menu itself waits thirty seconds between two.
         BUG_REPORT_LIMITER: perMinute(2, 1007),
@@ -168,6 +168,8 @@ export default defineConfig(({ mode = 'production' }) => {
         // (`docs/operations/hosting.md`). Its migrations are applied by the
         // deploy job before the Worker ships, and by `pnpm dev` on the local copy.
         OBSERVABILITY: bindings.d1(HOSTING.databases[environment]),
+        // Sixty error reports a minute from one address, whatever room they name.
+        REPORT_ADDRESS_LIMITER: perMinute(60, 1009),
         // A room, or a screen in none by its address, keeps twenty reports a
         // minute: one table's screens all hitting one bug is one allowance.
         REPORT_LIMITER: perMinute(20, 1003),

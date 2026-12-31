@@ -349,6 +349,18 @@ export const roomSettingsSchema = z.object({
   /** Milliseconds between "start" and the first note, so every device lands together. */
   countdownMs: z.number().int().min(0).max(10_000),
   /**
+   * Whether every round is drawn as it comes rather than read off a planned
+   * order: the table's random order. Each round is drawn among the
+   * entries as the rounds past the rows are (`lineUpDeals` set aside), every
+   * game played before any comes back and never the same one twice in a row;
+   * an entry whose content the host brings keeps its planned row, being drawn
+   * never.
+   *
+   * Off by default, and defaulted, so a stored setup from before it plays the
+   * planned order, as every evening did.
+   */
+  drawsEveryRound: z.boolean().default(false),
+  /**
    * Whether an evening on a track with no round count ends on the reveal a
    * pawn reaches the last case — *first home wins* — rather than when the
    * host says. A count, when there is one, is the only end: a pawn home before
@@ -417,20 +429,6 @@ export const roomSettingsSchema = z.object({
    */
   lineUpAt: lineUpAtSchema,
   /**
-   * The name its host kept this line-up under, for the wall's lobby to title
-   * the partie with. `null` for one nobody named: a ready-made one is named
-   * from its games on every screen (`readyMadeOfSettings`) and never by this.
-   * The server drops it the moment the games of the line-up change, unless the
-   * same frame names it again, so a name never outlives what it was given to.
-   */
-  lineUpName: z
-    .string()
-    .trim()
-    .min(1)
-    .max(LINE_UP_NAME_MAX_LENGTH)
-    .nullable()
-    .default(null),
-  /**
    * What each entry of `lineUp` is dealt to, by index and remapped with it on
    * every edit, as `runningOrder` is. An index past its end reads as its
    * entry's default (`dealOf`), so an old snapshot or a saved evening without
@@ -451,6 +449,20 @@ export const roomSettingsSchema = z.object({
     .array(modeSettingsSchema.nullable())
     .max(LINE_UP_MAX_ENTRIES)
     .default([]),
+  /**
+   * The name its host kept this line-up under, for the wall's lobby to title
+   * the partie with. `null` for one nobody named: a ready-made one is named
+   * from its games on every screen (`readyMadeOfSettings`) and never by this.
+   * The server drops it the moment the games of the line-up change, unless the
+   * same frame names it again, so a name never outlives what it was given to.
+   */
+  lineUpName: z
+    .string()
+    .trim()
+    .min(1)
+    .max(LINE_UP_NAME_MAX_LENGTH)
+    .nullable()
+    .default(null),
   /**
    * How many rows of the running order each entry of `lineUp` is owed, by
    * index and remapped with it as `lineUpDeals` is: the composer's passes, so
@@ -487,18 +499,6 @@ export const roomSettingsSchema = z.object({
    */
   repeatsRunningOrder: z.boolean().default(false),
   /**
-   * Whether every round is drawn as it comes rather than read off a planned
-   * order: the table's random order. Each round is drawn among the
-   * entries as the rounds past the rows are (`lineUpDeals` set aside), every
-   * game played before any comes back and never the same one twice in a row;
-   * an entry whose content the host brings keeps its planned row, being drawn
-   * never.
-   *
-   * Off by default, and defaulted, so a stored setup from before it plays the
-   * planned order, as every evening did.
-   */
-  drawsEveryRound: z.boolean().default(false),
-  /**
    * How many rounds the game runs for, or `null` for "until the host ends it".
    *
    * A fixed count is the blind test's shape — a playlist runs out — and it is
@@ -527,13 +527,13 @@ export const roomSettingsSchema = z.object({
    * `mix` by default, and defaulted, so a stored setup from before it plays.
    */
   soundtrack: soundtrackSchema.default('mix'),
+  /** Whether the room plays in teams, and how its seats get into them — see `team.ts`. */
+  teams: teamsSettingsSchema,
   /**
    * Whether a team is paid the sum or the mean of its seats — see `team.ts`.
    * Ignored by a room without seated teams.
    */
-  teamScoring: teamScoringSchema,
-  /** Whether the room plays in teams, and how its seats get into them — see `team.ts`. */
-  teams: teamsSettingsSchema
+  teamScoring: teamScoringSchema
 })
 
 export type AnswerMode = z.infer<typeof answerModeSchema>
@@ -575,6 +575,7 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   board: DEFAULT_BOARD_SETTINGS,
   chat: DEFAULT_CHAT_SETTINGS,
   countdownMs: 5_000,
+  drawsEveryRound: false,
   endsAtFinish: true,
   /** A freshly opened room is a code on a screen; the game is the table's first decision. */
   game: null,
@@ -593,12 +594,11 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   mode: DEFAULT_MODE_SETTINGS.typed,
   paysForSpeed: true,
   repeatsRunningOrder: false,
-  drawsEveryRound: false,
   roundCount: 10,
   runningOrder: [],
   soundtrack: 'mix',
-  teamScoring: DEFAULT_TEAM_SCORING,
-  teams: DEFAULT_TEAMS_SETTINGS
+  teams: DEFAULT_TEAMS_SETTINGS,
+  teamScoring: DEFAULT_TEAM_SCORING
 }
 
 export const publicPlayerSchema = z.object({
@@ -613,17 +613,17 @@ export const publicPlayerSchema = z.object({
    */
   colour: pawnColourSchema,
   /**
-   * The head worn with `colour`: the pair is the seat's piece, held by no other
-   * seat. A seat in a team wears the round head of the team's pawn instead.
-   */
-  head: pawnHeadSchema,
-  /**
    * The number the table dealt a seat that was asked no name, never dealt
    * twice at one table, and absent once the seat is named. Each screen writes
    * the guest's name from it in its own language (`useGuestsNamed`); `nickname`
    * then holds the server's own wording, which no screen prints.
    */
   guestNumber: z.number().int().positive().optional(),
+  /**
+   * The head worn with `colour`: the pair is the seat's piece, held by no other
+   * seat. A seat in a team wears the round head of the team's pawn instead.
+   */
+  head: pawnHeadSchema,
   id: playerIdSchema,
   /**
    * `false` once the seat's screen has been gone `RECONNECT_GRACE_MS`, never
@@ -1293,11 +1293,6 @@ const baseRoomViewSchema = z.object({
    */
   isWallConnected: z.boolean(),
   /**
-   * Whether the host has every screen play the sound: what a screen does until
-   * its owner turns the sound on or off there, which the server is never told.
-   */
-  soundsEverywhere: z.boolean(),
-  /**
    * Why the round the room was about to open did not: nothing new left to deal
    * on these settings, a spoken round short of a second team — every ready let
    * go with either — or a music catalogue that did not answer, tried again
@@ -1334,6 +1329,11 @@ const baseRoomViewSchema = z.object({
    */
   roundElapsedMs: z.number().int().nonnegative(),
   settings: roomSettingsSchema,
+  /**
+   * Whether the host has every screen play the sound: what a screen does until
+   * its owner turns the sound on or off there, which the server is never told.
+   */
+  soundsEverywhere: z.boolean(),
   /** Empty unless the room is drawn or chosen into teams. */
   teams: z.array(teamSchema),
   /**

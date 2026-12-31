@@ -184,8 +184,8 @@ const documentFor = async (page: PrerenderedPage): Promise<string> => {
     metaContents: {
       'name="description"': description,
       'property="og:description"': description,
-      'property="og:image:alt"': imageAlts[page.locale],
       'property="og:image"': `${origin}${shareImagePath}`,
+      'property="og:image:alt"': imageAlts[page.locale],
       'property="og:title"': title,
       'property="og:url"': url
     }
@@ -249,8 +249,8 @@ const rootDocument = (): string => {
     metaContents: {
       'name="description"': description,
       'property="og:description"': description,
-      'property="og:image:alt"': imageAlts.en,
       'property="og:image"': `${origin}${shareImagePath}`,
+      'property="og:image:alt"': imageAlts.en,
       'property="og:locale"': openGraphLocales.en,
       'property="og:title"': title,
       'property="og:url"': url

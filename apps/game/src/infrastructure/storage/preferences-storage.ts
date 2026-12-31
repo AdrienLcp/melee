@@ -137,10 +137,10 @@ const hostPreferencesSchema = z.preprocess(
       })
       .extend({
         board: boardSettingsSchema.optional().catch(undefined),
-        /** Stored before the choice existed: the default, not the sum it played then. */
-        teamScoring: teamScoringSchema.catch(DEFAULT_TEAM_SCORING),
         /** *A screen per team* is gone: its seats played as everyone for themselves. */
-        teams: teamsSettingsSchema.catch(DEFAULT_TEAMS_SETTINGS)
+        teams: teamsSettingsSchema.catch(DEFAULT_TEAMS_SETTINGS),
+        /** Stored before the choice existed: the default, not the sum it played then. */
+        teamScoring: teamScoringSchema.catch(DEFAULT_TEAM_SCORING)
       })
       .transform(({ board, ...room }) => ({
         ...room,

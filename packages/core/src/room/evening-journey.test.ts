@@ -85,7 +85,6 @@ const playedEvening = (seed: number) => {
 
     const drawn = scheduledEntryAt({
       deals: settings.lineUpDeals,
-      tours: [],
       lastAt: at,
       lineUp: settings.lineUp,
       order: settings.runningOrder,
@@ -93,7 +92,8 @@ const playedEvening = (seed: number) => {
       random,
       repeatsOrder: settings.repeatsRunningOrder,
       roundAt: roundAt + 1,
-      roundsLeft: roundCount - roundAt - 1
+      roundsLeft: roundCount - roundAt - 1,
+      tours: []
     })
     const entry = drawn === null ? undefined : settings.lineUp[drawn]
 

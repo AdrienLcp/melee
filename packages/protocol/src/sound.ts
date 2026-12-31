@@ -35,15 +35,15 @@ export const roomVolumeSchema = z.number().min(0).max(1)
 
 /** One wall as the console lists it. */
 export const wallScreenSchema = z.object({
-  id: wallIdSchema,
-  /** Whether this wall is the one sounding right now. */
-  isSpeaker: z.boolean(),
   /**
    * The shape of the wall's viewport, width over height, as the wall last
    * reported it — `null` until it has. What lets the console draw a screen as
    * the rectangle it is, beside the number it is called by.
    */
   aspect: z.number().positive().nullable(),
+  id: wallIdSchema,
+  /** Whether this wall is the one sounding right now. */
+  isSpeaker: z.boolean(),
   /**
    * What the wall shows of itself and the console calls it by, from 1: the
    * lowest number no other wall holds as it arrives.

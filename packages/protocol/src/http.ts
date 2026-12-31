@@ -88,6 +88,8 @@ export const tableDoors = ['game', 'lobby', 'lineUp', 'readyMade'] as const
 export type TableDoor = (typeof tableDoors)[number]
 
 export const createRoomRequestSchema = z.object({
+  /** The device that opened it, for `/admin`'s sessions — see `tableConsoleSchema`. */
+  console: tableConsoleSchema.nullable().default(null),
   /**
    * The front door pressed, for the table's row in `tables`: a ready-made
    * line-up, one the host kept or played, a game's own page, or the lobby.
@@ -101,8 +103,6 @@ export const createRoomRequestSchema = z.object({
       message: 'A game is ticked once'
     })
     .default([]),
-  /** The device that opened it, for `/admin`'s sessions — see `tableConsoleSchema`. */
-  console: tableConsoleSchema.nullable().default(null),
   /** The browser that opened the table is driven by a program (`navigator.webdriver`). */
   isDriven: z.boolean().default(false),
   /** The device says it is the owner's (`/admin`), so its tables stay out of the statistics. */

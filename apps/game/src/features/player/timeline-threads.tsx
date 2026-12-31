@@ -20,7 +20,7 @@ type TimelineThreadsProps = {
   sent: readonly DatedTimelineEvent[]
 }
 
-type Thread = { d: string; isSwapped: boolean }
+type Thread = { d: string; id: string; isSwapped: boolean }
 
 /** Every event caught in a pair this order put the wrong way round. */
 const swappedIdsOf = ({
@@ -129,6 +129,7 @@ export const TimelineThreads: React.FC<TimelineThreadsProps> = ({
                       y: slot.top - box.top
                     }
               }),
+              id: event.id,
               isSwapped: caught.has(event.id)
             }
           ]
@@ -159,13 +160,11 @@ export const TimelineThreads: React.FC<TimelineThreadsProps> = ({
           ))}
         </ol>
         <svg aria-hidden='true' className='threads'>
-          {threads.map(({ d, isSwapped }, index) => (
+          {threads.map(({ d, id, isSwapped }, index) => (
             <path
               d={d}
               data-swapped={isSwapped || undefined}
-              // The index is the card's place in the seat's order, which never
-              // moves under a reveal.
-              key={index}
+              key={id}
               pathLength={1}
               style={{ '--order': index }}
             />

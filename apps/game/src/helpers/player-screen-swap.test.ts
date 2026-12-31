@@ -167,7 +167,7 @@ describe('playerScreenLanding', () => {
         at('playing', { isLate: true })
       ],
       [
-        at('playing', { isLate: true, hasNoTeam: true }),
+        at('playing', { hasNoTeam: true, isLate: true }),
         at('playing', { isLate: true })
       ]
     ] as const

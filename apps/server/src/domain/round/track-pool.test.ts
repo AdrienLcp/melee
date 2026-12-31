@@ -121,7 +121,7 @@ describe('discardPoolIfStale', () => {
   it('[pool] tells every decade from no decade at all', () => {
     expect(
       poolSurvives({
-        from: playingFrom(catalogueOf({ hasCharts: true, decades: [] })),
+        from: playingFrom(catalogueOf({ decades: [], hasCharts: true })),
         to: playingFrom(catalogueOf({ hasCharts: true }))
       })
     ).toBe(false)

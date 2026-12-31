@@ -130,12 +130,12 @@ export const QUESTIONS: (HostQuestion & { choiceOnly: boolean })[] = [
     flag: '0123456789ab.svg',
     id: 'flag-0123456789ab',
     note: null,
+    photo: null,
     prompt: {
       en: 'Whose flag is this?',
       fr: 'À qui est ce drapeau ?',
       pt: 'De quem é esta bandeira?'
     },
-    photo: null,
     rebus: null,
     silhouette: null
   },

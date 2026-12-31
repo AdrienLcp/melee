@@ -203,7 +203,6 @@ const choosingView = (question: Question) => ({
   isHostConnected: true,
   isPaused: false,
   isWallConnected: false,
-  soundsEverywhere: false,
   openingRefusedFor: null,
   phase: 'playing',
   playedGames: [],
@@ -222,18 +221,18 @@ const choosingView = (question: Question) => ({
         figure: null,
         flag: null,
         id: question.id,
-        prompt: inEveryLocale(question.prompt),
         photo: null,
+        prompt: inEveryLocale(question.prompt),
         rebus: null,
         silhouette: null
       },
       revealedQuestion: null
     },
+    countdownMs: 3_000,
     duel: null,
     id: 'r4',
     index: 4,
     isFinal: false,
-    countdownMs: 3_000,
     isFlaggedForReview: false,
     isReadyHold: false,
     joinedAfterStart: false,
@@ -271,9 +270,10 @@ const choosingView = (question: Question) => ({
     mode: { kind: 'choice' },
     roundCount: 10,
     runningOrder: [],
-    teamScoring: 'balanced',
-    teams: { kind: 'off' }
+    teams: { kind: 'off' },
+    teamScoring: 'balanced'
   },
+  soundsEverywhere: false,
   teams: [],
   youId: 'p1',
   yourVerdict: null
@@ -293,12 +293,12 @@ const seatedHostView = (question: Question) => ({
   furthestCase: 0,
   isSpeaker: true,
   isWallConnected: false,
-  soundsEverywhere: false,
   lineUpPlayed: [],
   playedContentIds: [],
   remainingPoolSize: 40,
   silentClip: null,
   soundCheck: null,
+  soundsEverywhere: false,
   volume: null,
   wallCount: 0,
   walls: []
@@ -964,8 +964,8 @@ const revealedView = (
           verdict: { isCorrect: true, kind: 'single' }
         })),
       content,
-      isFinal: false,
       countdownMs: 3_000,
+      isFinal: false,
       isFlaggedForReview: false,
       isReadyHold: false,
       revealedAnswers,
@@ -1325,9 +1325,9 @@ const blindTestRound = (phase: 'buzzed' | 'countdown') => {
         kind: 'blindtest',
         roundDurationMs: 30_000,
         source: {
+          decades: null,
           genres: [],
           hasCharts: true,
-          decades: null,
           hasFilmScores: false,
           kind: 'catalogue'
         }
@@ -1338,9 +1338,9 @@ const blindTestRound = (phase: 'buzzed' | 'countdown') => {
           kind: 'blindtest',
           roundDurationMs: 30_000,
           source: {
+            decades: null,
             genres: [],
             hasCharts: true,
-            decades: null,
             hasFilmScores: false,
             kind: 'catalogue'
           }
@@ -1737,8 +1737,8 @@ const reflexView = (phase: 'playing' | 'revealed', flipsAt: number) => {
             ]
           : [],
       content: { flipsAt, kind: 'reflex', presses },
-      isFinal: false,
       countdownMs: 3_000,
+      isFinal: false,
       isFlaggedForReview: false,
       isReadyHold: false,
       lockedOutPlayerIds: phase === 'revealed' ? ['p5', 'p7'] : []
@@ -3117,8 +3117,8 @@ const wallRevealOfAFullTable = () => {
         verdict: { isCorrect: true, kind: 'single' }
       })),
       content: QUIZ_WITH_A_NOTE,
-      isFinal: false,
       countdownMs: 3_000,
+      isFinal: false,
       isFlaggedForReview: false,
       isReadyHold: false,
       revealedAnswers
@@ -4190,9 +4190,9 @@ const BLINDTEST_GAME = {
   kind: 'blindtest',
   roundDurationMs: 30_000,
   source: {
+    decades: null,
     genres: [],
     hasCharts: true,
-    decades: null,
     hasFilmScores: false,
     kind: 'catalogue'
   }
@@ -5101,8 +5101,8 @@ const lightsRoomView = (phase: 'playing' | 'revealed') => {
             }))
           : [],
       content: lightsContent(),
-      isFinal: false,
       countdownMs: 3_000,
+      isFinal: false,
       isFlaggedForReview: false,
       isReadyHold: false,
       lockedOutPlayerIds: [],
@@ -6455,8 +6455,8 @@ const fiveCluesRevealView = () => {
         speedBonus: (24 - order) * 400,
         verdict: { isCorrect: true, kind: 'single' }
       })),
-      isFinal: false,
       countdownMs: 3_000,
+      isFinal: false,
       isFlaggedForReview: false,
       isReadyHold: false,
       revealedAnswers: fullTable.map(({ id }) => ({
@@ -7234,6 +7234,7 @@ const OVERLAID_KEYBOARD_SCREENS = [
     ],
     name: "a guest's name on the lobby",
     path: `/play/${ROOM_CODE}`,
+    scrolls: true,
     view: {
       ...typedChoosing,
       phase: 'lobby',
@@ -7244,7 +7245,6 @@ const OVERLAID_KEYBOARD_SCREENS = [
       ),
       round: null
     },
-    scrolls: true,
     withoutNickname: true
   },
   ...KEYBOARD_SCREENS.flatMap((keyboard) =>
@@ -7427,8 +7427,8 @@ const tvRevealOf = ({
         verdict: { isCorrect: true, kind: 'single' }
       })),
       content,
-      isFinal: false,
       countdownMs: 3_000,
+      isFinal: false,
       isFlaggedForReview: false,
       isReadyHold: false,
       openedWithPlayerIds: players.map(({ id }) => id),
@@ -7525,9 +7525,9 @@ const TV_REVEALS = [
       kind: 'blindtest',
       roundDurationMs: 30_000,
       source: {
+        decades: null,
         genres: [],
         hasCharts: true,
-        decades: null,
         hasFilmScores: false,
         kind: 'catalogue'
       }

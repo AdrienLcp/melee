@@ -183,18 +183,18 @@ export const preloadPage = (path: RoutedPath): void => {
  */
 export const routes: RouteObject[] = [
   {
-    Component: AppShell,
     children: [
       { Component: NegotiatedLocaleRedirect, index: true },
       {
-        Component: LocalePrefixedRoutes,
-        children: Object.values(localizedPaths).map(routeFor)
+        children: Object.values(localizedPaths).map(routeFor),
+        Component: LocalePrefixedRoutes
       },
       ...Object.values(roomPaths).map(routeFor),
       ...Object.values(pairingPaths).map(routeFor),
       ...Object.values(adminPaths).map(routeFor),
       { Component: UnmatchedPathPage, path: '*' }
     ],
+    Component: AppShell,
     // On the root, so a throw anywhere below replaces the shell instead of
     // rendering a fallback inside chrome that may be part of what broke.
     ErrorBoundary: ErrorScreen,

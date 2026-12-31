@@ -229,10 +229,6 @@ const QuestionBankSettings: React.FC<{
         className='question-subjects'
         isDisabled={isDisabled}
         label={translate('quiz.category.label')}
-        tickAll={{
-          every: translate('home.tickAll'),
-          none: translate('home.untickAll')
-        }}
         onSelectionChange={(keys) => {
           const categories = tickedStored({ every: questionCategories, keys })
 
@@ -248,6 +244,10 @@ const QuestionBankSettings: React.FC<{
           every: questionCategories,
           ticked: game.categories
         })}
+        tickAll={{
+          every: translate('home.tickAll'),
+          none: translate('home.untickAll')
+        }}
       />
       <DifficultyChoice
         isDisabled={isDisabled}

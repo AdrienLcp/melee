@@ -1,6 +1,5 @@
 {
   "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
-  "ignoreRegExpList": ["GHSA(-[a-z0-9]{4}){3}"],
   "ignorePaths": [
     "node_modules",
     "pnpm-lock.yaml",
@@ -41,6 +40,7 @@
     "apps/server/src/infrastructure/questions/portuguese-city-bank.ts",
     "apps/server/src/infrastructure/questions/word-bank-*.json"
   ],
+  "ignoreRegExpList": ["GHSA(-[a-z0-9]{4}){3}"],
   "import": [
     "@cspell/dict-fr-fr/cspell-ext.json",
     "@cspell/dict-pt-pt/cspell-ext.json"

@@ -208,8 +208,8 @@ const entryAfterInOrder = ({
   })
   const after = rowLastPlayed({
     cycle,
-    played: order.slice(0, roundAt),
-    lastAt
+    lastAt,
+    played: order.slice(0, roundAt)
   })
 
   return cycle

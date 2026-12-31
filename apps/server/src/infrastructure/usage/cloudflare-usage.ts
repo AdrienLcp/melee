@@ -4,20 +4,25 @@ import { z } from 'zod'
 
 /** The Workers Free plan's daily ceilings for the whole account, reset at 00:00 UTC. */
 export const CEILINGS = {
-  workerRequests: {
-    label: 'Worker requests',
-    mailed: 'requêtes des Workers',
-    perDay: 100_000
+  databaseRowsRead: {
+    label: 'D1 rows read',
+    mailed: 'lignes lues dans D1',
+    perDay: 5_000_000
   },
-  objectRequests: {
-    label: 'DO requests',
-    mailed: 'messages des parties',
+  databaseRowsWritten: {
+    label: 'D1 rows written',
+    mailed: 'lignes écrites dans D1',
     perDay: 100_000
   },
   objectGbSeconds: {
     label: 'DO duration GB-s',
     mailed: 'durée des parties',
     perDay: 13_000
+  },
+  objectRequests: {
+    label: 'DO requests',
+    mailed: 'messages des parties',
+    perDay: 100_000
   },
   objectRowsRead: {
     label: 'DO rows read',
@@ -29,14 +34,9 @@ export const CEILINGS = {
     mailed: 'lignes écrites par les parties',
     perDay: 100_000
   },
-  databaseRowsRead: {
-    label: 'D1 rows read',
-    mailed: 'lignes lues dans D1',
-    perDay: 5_000_000
-  },
-  databaseRowsWritten: {
-    label: 'D1 rows written',
-    mailed: 'lignes écrites dans D1',
+  workerRequests: {
+    label: 'Worker requests',
+    mailed: 'requêtes des Workers',
     perDay: 100_000
   }
 } as const

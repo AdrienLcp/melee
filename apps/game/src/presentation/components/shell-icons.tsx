@@ -56,8 +56,8 @@ export const SettingsIcon = inFamily(Settings, {
 })
 
 const IN_THE_CORNER = {
-  strokeLinejoin: 'round',
   strokeLinecap: 'round',
+  strokeLinejoin: 'round',
   strokeWidth: 2.6
 } as const satisfies LucideProps
 

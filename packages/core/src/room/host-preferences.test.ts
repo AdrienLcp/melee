@@ -60,8 +60,8 @@ describe('rememberSettings', () => {
       paysForSpeed: true,
       repeatsRunningOrder: false,
       soundtrack: 'mix',
-      teamScoring: 'balanced',
-      teams: { kind: 'off' }
+      teams: { kind: 'off' },
+      teamScoring: 'balanced'
     })
   })
 
@@ -257,8 +257,8 @@ describe('rememberedSetupFor', () => {
         paysForSpeed: true,
         repeatsRunningOrder: false,
         soundtrack: 'mix',
-        teamScoring: 'balanced',
-        teams: { kind: 'off' }
+        teams: { kind: 'off' },
+        teamScoring: 'balanced'
       }
     }
 

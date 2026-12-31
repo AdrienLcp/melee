@@ -11,9 +11,9 @@ describe('trackSourceSchema', () => {
   it('[track-source] reads a source stored before the catalogue as the strands it drew', () => {
     expect(trackSourceSchema.parse({ kind: 'all' })).toEqual({
       crossesGenres: true,
+      decades: [],
       genres: [],
       hasCharts: true,
-      decades: [],
       hasChildrenSongs: false,
       hasClassics: false,
       hasFilmScores: true,
@@ -22,9 +22,9 @@ describe('trackSourceSchema', () => {
     expect(trackSourceSchema.parse({ genreIds: [152], kind: 'chart' })).toEqual(
       {
         crossesGenres: true,
+        decades: null,
         genres: [152],
         hasCharts: true,
-        decades: null,
         hasChildrenSongs: false,
         hasClassics: false,
         hasFilmScores: false,
@@ -35,9 +35,9 @@ describe('trackSourceSchema', () => {
       trackSourceSchema.parse({ decades: ['1980s'], kind: 'decade' })
     ).toEqual({
       crossesGenres: true,
+      decades: ['1980s'],
       genres: [],
       hasCharts: false,
-      decades: ['1980s'],
       hasChildrenSongs: false,
       hasClassics: false,
       hasFilmScores: false,
@@ -45,9 +45,9 @@ describe('trackSourceSchema', () => {
     })
     expect(trackSourceSchema.parse({ kind: 'film' })).toEqual({
       crossesGenres: true,
+      decades: null,
       genres: [],
       hasCharts: false,
-      decades: null,
       hasChildrenSongs: false,
       hasClassics: false,
       hasFilmScores: true,
@@ -104,9 +104,9 @@ describe('trackSourceSchema', () => {
       })
     ).toEqual({
       crossesGenres: false,
+      decades: null,
       genres: [],
       hasCharts: true,
-      decades: null,
       hasChildrenSongs: false,
       hasClassics: false,
       hasFilmScores: false,

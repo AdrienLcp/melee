@@ -56,7 +56,6 @@ const viewFor = (
   isHostConnected: true,
   isPaused: false,
   isWallConnected: false,
-  soundsEverywhere: false,
   openingRefusedFor: null,
   phase,
   playedGames: [],
@@ -76,6 +75,7 @@ const viewFor = (
   round,
   roundElapsedMs: 0,
   settings: DEFAULT_ROOM_SETTINGS,
+  soundsEverywhere: false,
   teams: [],
   youId: 'me',
   yourVerdict: null

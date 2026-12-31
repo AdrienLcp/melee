@@ -106,12 +106,12 @@ const playedKinds = ({
     lineUpAt: at,
     runningOrder: dealtOrder({
       deals: [],
-      tours: [],
       drawnAt: at,
       lineUp,
       order: settings.runningOrder,
       played,
       random,
+      tours: [],
       upcoming: roundAt
     })
   })
@@ -141,7 +141,6 @@ const playedKinds = ({
 
     const drawn = scheduledEntryAt({
       deals: [],
-      tours: [],
       lastAt: at,
       lineUp,
       order: settings.runningOrder,
@@ -149,7 +148,8 @@ const playedKinds = ({
       random,
       repeatsOrder,
       roundAt,
-      roundsLeft: null
+      roundsLeft: null,
+      tours: []
     })
 
     if (drawn !== null && drawn !== at && !isDrawMissed(roundAt)) {

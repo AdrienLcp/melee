@@ -855,7 +855,6 @@ export const EN_DICTIONARY = defineDictionary({
     yours: 'You found it'
   },
   blindtest: {
-    deezerCredit: 'Music from Deezer',
     answer: {
       anyOrder: 'The title, the artist, or both — as many goes as you like.',
       anyOrderFilm:
@@ -934,6 +933,7 @@ export const EN_DICTIONARY = defineDictionary({
       '2020s': '2020s',
       label: 'Which years'
     },
+    deezerCredit: 'Music from Deezer',
     flash: 'Flash',
     genre: {
       '52': 'French songs',
@@ -979,9 +979,6 @@ export const EN_DICTIONARY = defineDictionary({
       typedMixed: 'Write the title or the film, and the artist.'
     },
     listening: 'Listening…',
-    name: 'Blind test',
-    oneHearing: 'One hearing only',
-    play: 'Play Blind test',
     mixing: {
       crossed: 'Crossed',
       crossedHint: 'Only {genres} tracks from the {decades}.',
@@ -993,6 +990,9 @@ export const EN_DICTIONARY = defineDictionary({
       mixedHintEvery:
         'A {genres} track from today’s charts, or any track from any decade.'
     },
+    name: 'Blind test',
+    oneHearing: 'One hearing only',
+    play: 'Play Blind test',
     reveal: {
       title: 'It was'
     },
@@ -1583,10 +1583,10 @@ export const EN_DICTIONARY = defineDictionary({
     tagline: 'Name it before anyone else.',
     you: {
       found: 'Found on clue {index:number}',
-      kept: 'Answer kept until the next clue. Press it again to cancel it.',
-      keptLast: 'Answer kept until time runs out. Press it again to cancel it.',
       held: 'One guess a clue. Next try on clue {index:number}',
       heldLast: 'One guess a clue, and that was the last',
+      kept: 'Answer kept until the next clue. Press it again to cancel it.',
+      keptLast: 'Answer kept until time runs out. Press it again to cancel it.',
       lockedLast: 'Wrong, and no clue is left',
       lockedUntil: 'Wrong. You buzz again on clue {index:number}',
       out: 'Out: wrong pick'
@@ -2089,10 +2089,10 @@ export const EN_DICTIONARY = defineDictionary({
         titleTaken: 'Your seat at the table'
       },
       sound: {
+        everywhere: 'Every screen',
         here: 'Here',
         identify: 'Show which screen is which',
         playsOn: 'Played on',
-        everywhere: 'Every screen',
         title: 'The sound',
         wall: 'The big screen',
         wallNumbered: 'Screen {number:number}'
@@ -2452,9 +2452,9 @@ export const EN_DICTIONARY = defineDictionary({
         'If you press “Report a problem” in the menu, that screen sends Mêlée what you typed there, if anything, with what it knows at that moment: the browser’s full identification string, the app it was opened in, the screen’s size, zoom and safe margins, your theme and language, the page’s address, the table’s code, game, phase and round, the table as that screen shows it — the nicknames at it included —, the state of its connection, and what the screen went through in the last two minutes: resizes, rotations, the keyboard opening, which kind of field had the focus — never what was typed in it — and its errors. The publisher is told by an email, received in their Gmail inbox (Google), that holds only the report’s number and a link to it: neither your note nor anything the screen sent. Nothing leaves before you press Send, no IP address is kept with it, and the report is deleted after 30 days.',
       challengeLines:
         'The challenge lines the host wrote in advance, and which of them have been played.',
+      chat: 'A chat message goes through the server to show on the table’s screens. It is not kept.',
       consoleId:
         'An id this device draws the first time it opens a table and sends with each table it opens, unless you refused audience measurement: the publisher reads one device’s tables as one session. Never sent anywhere else, and drawn again after 13 months.',
-      chat: 'A chat message goes through the server to show on the table’s screens. It is not kept.',
       device:
         'Mêlée sets no cookies. What it remembers stays in your browser, for this site only, until you clear it:',
       errorReports:
@@ -2554,11 +2554,6 @@ export const EN_DICTIONARY = defineDictionary({
     }),
     window: 'Duration'
   },
-  /**
-   * The app itself arriving, which is the one wait with nothing more specific
-   * to say: at this point the route has not resolved and no room is known.
-   */
-  loading: 'Loading…',
   lineUpColours: {
     label: 'Colour',
     labelOf: 'Colour of “{name}”',
@@ -2575,6 +2570,11 @@ export const EN_DICTIONARY = defineDictionary({
     },
     none: 'No colour'
   },
+  /**
+   * The app itself arriving, which is the one wait with nothing more specific
+   * to say: at this point the route has not resolved and no room is known.
+   */
+  loading: 'Loading…',
   longestword: {
     bestSaid: defineTranslation('The draw held {word}, {count:plural}', {
       plural: { count: { one: '{?} letter', other: '{?} letters' } }
@@ -3481,8 +3481,8 @@ export const EN_DICTIONARY = defineDictionary({
       geography: 'Geography',
       history: 'History',
       kids: 'Kids’ questions',
-      logic: 'Logic',
       label: 'Which subjects',
+      logic: 'Logic',
       quotes: 'Quotes',
       rebus: 'Emoji',
       science: 'Science',
@@ -3502,6 +3502,9 @@ export const EN_DICTIONARY = defineDictionary({
       spent: 'Home-made questions used up'
     },
     duration: 'Time per question',
+    figure: {
+      alt: 'The figure to read'
+    },
     flag: {
       alt: 'The flag to name'
     },
@@ -3544,9 +3547,6 @@ export const EN_DICTIONARY = defineDictionary({
         'Everyone picks how they answer: two choices, four choices, or they type it. The right one scores 40, 60 or 100 points. A choice picked can be changed until time runs out; a typed answer goes once.',
       typed:
         'Everyone types their answer at once. The right one scores 100 points.'
-    },
-    figure: {
-      alt: 'The figure to read'
     },
     silhouette: {
       alt: 'The silhouette to name'
@@ -3738,9 +3738,9 @@ export const EN_DICTIONARY = defineDictionary({
      * scored.
      */
     missed: 'Nothing this time.',
-    nobody: 'Nobody got it',
     /** The round's podium cut to its first: how many more it paid. */
     named: 'Round {number:number}: {name}',
+    nobody: 'Nobody got it',
     othersScored: defineTranslation('{count:plural}', {
       plural: { count: { other: '+ {?} more' } }
     }),

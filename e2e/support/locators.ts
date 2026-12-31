@@ -42,6 +42,17 @@ export const hostConsole = (page: Page) => ({
    * *Host judges* stamp under it, so the match is anchored, not exact.
    */
   buzzerMode: page.getByText(/^First to buzz/),
+  /**
+   * The reveal stays up until the host goes on. A blind test's lasts eight
+   * seconds, and a slow engine reads its screens one by one for longer.
+   */
+  holdReveals: async (): Promise<void> => {
+    await page.getByRole('tab', { name: 'Rules' }).click()
+    await page
+      .getByRole('radiogroup', { name: 'Time before the next round' })
+      .getByText('You decide')
+      .click()
+  },
   /** What the QR code encodes. Following it is what scanning it does. */
   // The console's skeleton draws a `.join-url` too, holding no link, and the
   // invitation kept beside the page for a wide screen's band holds the link
@@ -81,17 +92,6 @@ export const hostConsole = (page: Page) => ({
     }
   },
   /**
-   * The reveal stays up until the host goes on. A blind test's lasts eight
-   * seconds, and a slow engine reads its screens one by one for longer.
-   */
-  holdReveals: async (): Promise<void> => {
-    await page.getByRole('tab', { name: 'Rules' }).click()
-    await page
-      .getByRole('radiogroup', { name: 'Time before the next round' })
-      .getByText('You decide')
-      .click()
-  },
-  /**
    * The blind test in the games tab's pick list, shown while the room has no
    * game. A press plans it and opens its page. Its name runs on into the
    * tagline.
@@ -120,17 +120,17 @@ export const hostConsole = (page: Page) => ({
   /** The board under the reveal — beside a wall, the players' column ranks them instead. */
   standings: page.getByRole('region', { name: 'Standings' }),
   startGame: page.getByRole('button', { name: 'Gather round' }),
+  theyBuzzed: (nickname: string) =>
+    page.getByRole('heading', { name: `${nickname} buzzed` }),
+  /** The typed journey's pick, found the same way as `buzzerMode`. */
+  typedMode: page.getByText('Type it', { exact: true }),
+  verdictBoth: page.getByRole('button', { name: 'Title + artist' }),
   /**
    * The bar of the console laid out flat, once the wall is connected. Waited
    * for before a press: the page changes shape as the wall arrives, and moved
    * the start from under one already aimed.
    */
-  wallConnected: page.locator('.podium-wall-on'),
-  theyBuzzed: (nickname: string) =>
-    page.getByRole('heading', { name: `${nickname} buzzed` }),
-  /** The typed journey's pick, found the same way as `buzzerMode`. */
-  typedMode: page.getByText('Type it', { exact: true }),
-  verdictBoth: page.getByRole('button', { name: 'Title + artist' })
+  wallConnected: page.locator('.podium-wall-on')
 })
 
 export const playerScreen = (page: Page) => ({

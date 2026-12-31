@@ -86,6 +86,7 @@ export const checkUsageWith =
     })
 
     const passed = shares
+      .toSorted((one, other) => other.percent - one.percent)
       .map(({ ceiling, percent }) => ({
         alerts: ALERT_SHARES.filter((share) => percent >= share)
           .map((share) => `${ceiling} ${share}`)

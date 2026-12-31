@@ -974,7 +974,6 @@ const PORTUGUESE = defineDictionary({
     yours: 'Encontraste-a'
   },
   blindtest: {
-    deezerCredit: 'Música do Deezer',
     answer: {
       anyOrder:
         'O título, o artista, ou os dois — quantas tentativas quiseres.',
@@ -1054,6 +1053,7 @@ const PORTUGUESE = defineDictionary({
       '2020s': 'Anos 2020',
       label: 'Que anos'
     },
+    deezerCredit: 'Música do Deezer',
     flash: 'Flash',
     genre: {
       '52': 'Canção francesa',
@@ -1098,9 +1098,6 @@ const PORTUGUESE = defineDictionary({
       typedMixed: 'Escreve o título ou o filme, e o artista.'
     },
     listening: 'A ouvir…',
-    name: 'Adivinha a música',
-    oneHearing: 'Só se ouve uma vez',
-    play: 'Jogar Adivinha a música',
     mixing: {
       crossed: 'Cruzados',
       crossedHint: 'Só faixas de {genres} dos {decades}.',
@@ -1112,6 +1109,9 @@ const PORTUGUESE = defineDictionary({
       mixedHintEvery:
         'Uma faixa de {genres} do momento, ou qualquer faixa de qualquer década.'
     },
+    name: 'Adivinha a música',
+    oneHearing: 'Só se ouve uma vez',
+    play: 'Jogar Adivinha a música',
     reveal: {
       title: 'Era'
     },
@@ -1729,11 +1729,11 @@ const PORTUGUESE = defineDictionary({
     tagline: 'Descobre-o antes dos outros.',
     you: {
       found: 'Encontrado na pista {index:number}',
+      held: 'Uma resposta por pista. Próxima tentativa na pista {index:number}',
+      heldLast: 'Uma resposta por pista, e esta era a última',
       kept: 'Resposta guardada até à próxima pista. Carrega nela outra vez para a anular.',
       keptLast:
         'Resposta guardada até ao fim do tempo. Carrega nela outra vez para a anular.',
-      held: 'Uma resposta por pista. Próxima tentativa na pista {index:number}',
-      heldLast: 'Uma resposta por pista, e esta era a última',
       lockedLast: 'Erraste, e já não há pistas',
       lockedUntil: 'Erraste. Voltas a carregar na pista {index:number}',
       out: 'Eliminado: escolha errada'
@@ -2262,10 +2262,10 @@ const PORTUGUESE = defineDictionary({
         titleTaken: 'O teu lugar à mesa'
       },
       sound: {
+        everywhere: 'Todos os ecrãs',
         here: 'Aqui',
         identify: 'Mostrar qual ecrã é qual',
         playsOn: 'Toca em',
-        everywhere: 'Todos os ecrãs',
         title: 'O som',
         wall: 'O ecrã grande',
         wallNumbered: 'Ecrã {number:number}'
@@ -2665,9 +2665,9 @@ const PORTUGUESE = defineDictionary({
         'Se carregares em «Comunicar um problema» no menu, esse ecrã envia ao Mêlée o que lá escreveste, se escreveste alguma coisa, com o que sabe nesse momento: a cadeia de identificação completa do navegador, a aplicação em que foi aberto, o tamanho do ecrã, o seu zoom e as suas margens de segurança, o teu tema e o teu idioma, o endereço da página, o código da mesa, o seu jogo, a sua fase e a sua ronda, a mesa tal como esse ecrã a mostra — incluindo os nomes de quem lá está —, o estado da sua ligação e o que o ecrã passou nos últimos dois minutos: redimensionamentos, rotações, a abertura do teclado, que tipo de campo tinha o foco — nunca o que lá foi escrito — e os seus erros. O editor é avisado por um e-mail, recebido na sua caixa do Gmail (Google), que contém apenas o número do relatório e uma ligação para ele: nem a tua nota, nem nada do que o ecrã enviou. Nada sai antes de carregares em Enviar, nenhum endereço IP é guardado com ele, e o relatório é apagado ao fim de 30 dias.',
       challengeLines:
         'As frases de desafio que o anfitrião escreveu antecipadamente, e quais delas já foram jogadas.',
+      chat: 'Uma mensagem do chat passa pelo servidor para aparecer nos ecrãs da mesa. Não é guardada.',
       consoleId:
         'Um identificador que este aparelho sorteia da primeira vez que abre uma mesa e envia com cada mesa que abre, salvo se recusaste a medição de audiência: o editor lê as mesas de um mesmo aparelho como uma só sessão. Nunca enviado para outro lado, e sorteado de novo ao fim de 13 meses.',
-      chat: 'Uma mensagem do chat passa pelo servidor para aparecer nos ecrãs da mesa. Não é guardada.',
       device:
         'O Mêlée não usa cookies. O que memoriza fica no teu navegador, só para este site, até o apagares:',
       errorReports:
@@ -2774,7 +2774,6 @@ const PORTUGUESE = defineDictionary({
     }),
     window: 'Duração'
   },
-  loading: 'A carregar…',
   lineUpColours: {
     label: 'Cor',
     labelOf: 'Cor de «{name}»',
@@ -2791,6 +2790,7 @@ const PORTUGUESE = defineDictionary({
     },
     none: 'Sem cor'
   },
+  loading: 'A carregar…',
   longestword: {
     bestSaid: defineTranslation('O sorteio tinha {word}, {count:plural}', {
       plural: {
@@ -3744,8 +3744,8 @@ const PORTUGUESE = defineDictionary({
       geography: 'Geografia',
       history: 'História',
       kids: 'Perguntas para miúdos',
-      logic: 'Lógica',
       label: 'Que temas',
+      logic: 'Lógica',
       quotes: 'Citações',
       rebus: 'Emojis',
       science: 'Ciências',
@@ -3766,6 +3766,9 @@ const PORTUGUESE = defineDictionary({
       spent: 'Perguntas da casa esgotadas'
     },
     duration: 'Tempo por pergunta',
+    figure: {
+      alt: 'A figura a ler'
+    },
     flag: {
       alt: 'A bandeira a identificar'
     },
@@ -3807,9 +3810,6 @@ const PORTUGUESE = defineDictionary({
         'Cada um escolhe como responde: duas opções, quatro opções, ou escreve. A certa vale 40, 60 ou 100 pontos. Uma opção escolhida pode mudar até ao fim do tempo; o que se escreve só se envia uma vez.',
       typed:
         'Toda a gente escreve a resposta ao mesmo tempo. A certa vale 100 pontos.'
-    },
-    figure: {
-      alt: 'A figura a ler'
     },
     silhouette: {
       alt: 'A silhueta a identificar'
@@ -4019,9 +4019,9 @@ const PORTUGUESE = defineDictionary({
      * scored.
      */
     missed: 'Nada desta vez.',
-    nobody: 'Ninguém acertou',
     /** The round's podium cut to its first: how many more it paid. */
     named: 'Ronda {number:number}: {name}',
+    nobody: 'Ninguém acertou',
     othersScored: defineTranslation('{count:plural}', {
       plural: {
         count: {

@@ -25,27 +25,26 @@ type Nation = {
 
 const NATIONS_ON_THE_MAP: readonly (Nation & { code: CountryCode })[] = [
   {
-    code: 'ARG',
     adjectives: [
       'Argentinian',
       'Argentin',
       'Argentine',
       'Argentino',
       'Argentina'
-    ]
+    ],
+    code: 'ARG'
   },
   {
-    code: 'AUS',
     adjectives: [
       'Australian',
       'Australien',
       'Australienne',
       'Australiano',
       'Australiana'
-    ]
+    ],
+    code: 'AUS'
   },
   {
-    code: 'AUT',
     adjectives: [
       'Austrian',
       'Autrichien',
@@ -53,26 +52,26 @@ const NATIONS_ON_THE_MAP: readonly (Nation & { code: CountryCode })[] = [
       'Austríaco',
       'Austríaca'
     ],
+    code: 'AUT',
     states: ["empire d'Autriche"]
   },
-  { code: 'BEL', adjectives: ['Belgian', 'Belge', 'Belga'] },
-  { code: 'BFA', adjectives: ['Burkinabé', 'Burkinabè', 'Burquinense'] },
+  { adjectives: ['Belgian', 'Belge', 'Belga'], code: 'BEL' },
+  { adjectives: ['Burkinabé', 'Burkinabè', 'Burquinense'], code: 'BFA' },
   {
-    code: 'BRA',
     adjectives: [
       'Brazilian',
       'Brésilien',
       'Brésilienne',
       'Brasileiro',
       'Brasileira'
-    ]
+    ],
+    code: 'BRA'
   },
   {
-    code: 'BRB',
-    adjectives: ['Barbadian', 'Barbadien', 'Barbadienne', 'Barbadense']
+    adjectives: ['Barbadian', 'Barbadien', 'Barbadienne', 'Barbadense'],
+    code: 'BRB'
   },
   {
-    code: 'CAN',
     adjectives: [
       'Canadian',
       'Canadien',
@@ -80,63 +79,64 @@ const NATIONS_ON_THE_MAP: readonly (Nation & { code: CountryCode })[] = [
       'Canadiano',
       'Canadiana',
       'Canadense'
-    ]
+    ],
+    code: 'CAN'
   },
   {
-    code: 'CHE',
-    adjectives: ['Swiss', 'Suisse', 'Suissesse', 'Suíço', 'Suíça']
+    adjectives: ['Swiss', 'Suisse', 'Suissesse', 'Suíço', 'Suíça'],
+    code: 'CHE'
   },
   {
-    code: 'CHN',
-    adjectives: ['Chinese', 'Chinois', 'Chinoise', 'Chinês', 'Chinesa']
+    adjectives: ['Chinese', 'Chinois', 'Chinoise', 'Chinês', 'Chinesa'],
+    code: 'CHN'
   },
   {
-    code: 'CIV',
     adjectives: [
       'Ivorian',
       'Ivoirien',
       'Ivoirienne',
       'Marfinense',
       'Costa-marfinense'
-    ]
+    ],
+    code: 'CIV'
   },
   {
-    code: 'CMR',
     adjectives: [
       'Cameroonian',
       'Camerounais',
       'Camerounaise',
       'Camaronês',
       'Camaronesa'
-    ]
+    ],
+    code: 'CMR'
   },
   {
-    code: 'COL',
     adjectives: [
       'Colombian',
       'Colombien',
       'Colombienne',
       'Colombiano',
       'Colombiana'
-    ]
+    ],
+    code: 'COL'
   },
   {
-    code: 'CPV',
     adjectives: [
       'Cape Verdean',
       'Cap-verdien',
       'Cap-verdienne',
       'Cabo-verdiano',
       'Cabo-verdiana'
-    ]
+    ],
+    code: 'CPV'
   },
   {
-    code: 'CUB',
-    adjectives: ['Cuban', 'Cubain', 'Cubaine', 'Cubano', 'Cubana']
+    adjectives: ['Cuban', 'Cubain', 'Cubaine', 'Cubano', 'Cubana'],
+    code: 'CUB'
   },
   {
-    code: 'DEU',
     adjectives: ['German', 'Allemand', 'Allemande', 'Alemão', 'Alemã'],
+    code: 'DEU',
     states: [
       'royaume de Saxe',
       'royaume de Bavière',
@@ -145,70 +145,70 @@ const NATIONS_ON_THE_MAP: readonly (Nation & { code: CountryCode })[] = [
     ]
   },
   {
-    code: 'ECU',
     adjectives: [
       'Ecuadorian',
       'Équatorien',
       'Équatorienne',
       'Equatoriano',
       'Equatoriana'
-    ]
+    ],
+    code: 'ECU'
   },
   {
-    code: 'EGY',
-    adjectives: ['Egyptian', 'Égyptien', 'Égyptienne', 'Egípcio', 'Egípcia']
+    adjectives: ['Egyptian', 'Égyptien', 'Égyptienne', 'Egípcio', 'Egípcia'],
+    code: 'EGY'
   },
   {
-    code: 'ESP',
-    adjectives: ['Spanish', 'Espagnol', 'Espagnole', 'Espanhol', 'Espanhola']
+    adjectives: ['Spanish', 'Espagnol', 'Espagnole', 'Espanhol', 'Espanhola'],
+    code: 'ESP'
   },
   {
-    code: 'FRA',
     adjectives: ['French', 'Français', 'Française', 'Francês', 'Francesa'],
+    code: 'FRA',
     states: ['royaume de France']
   },
   {
-    code: 'GBR',
     adjectives: ['British', 'Britannique', 'Britânico', 'Britânica'],
+    code: 'GBR',
     states: [
       "Royaume-Uni de Grande-Bretagne et d'Irlande",
       'royaume de Grande-Bretagne'
     ]
   },
-  { code: 'GRC', adjectives: ['Greek', 'Grec', 'Grecque', 'Grego', 'Grega'] },
+  { adjectives: ['Greek', 'Grec', 'Grecque', 'Grego', 'Grega'], code: 'GRC' },
   {
-    code: 'HUN',
-    adjectives: ['Hungarian', 'Hongrois', 'Hongroise', 'Húngaro', 'Húngara']
+    adjectives: ['Hungarian', 'Hongrois', 'Hongroise', 'Húngaro', 'Húngara'],
+    code: 'HUN'
   },
   {
-    code: 'IND',
-    adjectives: ['Indian', 'Indien', 'Indienne', 'Indiano', 'Indiana']
+    adjectives: ['Indian', 'Indien', 'Indienne', 'Indiano', 'Indiana'],
+    code: 'IND'
   },
   {
-    code: 'IRL',
-    adjectives: ['Irish', 'Irlandais', 'Irlandaise', 'Irlandês', 'Irlandesa']
+    adjectives: ['Irish', 'Irlandais', 'Irlandaise', 'Irlandês', 'Irlandesa'],
+    code: 'IRL'
   },
   {
-    code: 'IRN',
-    adjectives: ['Iranian', 'Iranien', 'Iranienne', 'Iraniano', 'Iraniana']
+    adjectives: ['Iranian', 'Iranien', 'Iranienne', 'Iraniano', 'Iraniana'],
+    code: 'IRN'
   },
   {
-    code: 'IRQ',
-    adjectives: ['Iraqi', 'Irakien', 'Irakienne', 'Iraquiano', 'Iraquiana']
+    adjectives: ['Iraqi', 'Irakien', 'Irakienne', 'Iraquiano', 'Iraquiana'],
+    code: 'IRQ'
   },
   {
-    code: 'ISR',
     adjectives: [
       'Israeli',
       'Israélien',
       'Israélienne',
       'Israelita',
       'Israelense'
-    ]
+    ],
+    code: 'ISR'
   },
   {
-    code: 'ITA',
     adjectives: ['Italian', 'Italien', 'Italienne', 'Italiano', 'Italiana'],
+    code: 'ITA',
     states: [
       "royaume d'Italie",
       'royaume de Naples',
@@ -217,26 +217,25 @@ const NATIONS_ON_THE_MAP: readonly (Nation & { code: CountryCode })[] = [
     ]
   },
   {
-    code: 'JPN',
-    adjectives: ['Japanese', 'Japonais', 'Japonaise', 'Japonês', 'Japonesa']
+    adjectives: ['Japanese', 'Japonais', 'Japonaise', 'Japonês', 'Japonesa'],
+    code: 'JPN'
   },
-  { code: 'KAZ', adjectives: ['Kazakh', 'Kazakhe', 'Cazaque'] },
+  { adjectives: ['Kazakh', 'Kazakhe', 'Cazaque'], code: 'KAZ' },
   {
-    code: 'KEN',
-    adjectives: ['Kenyan', 'Kényan', 'Kényane', 'Queniano', 'Queniana']
+    adjectives: ['Kenyan', 'Kényan', 'Kényane', 'Queniano', 'Queniana'],
+    code: 'KEN'
   },
   {
-    code: 'KHM',
     adjectives: [
       'Cambodian',
       'Cambodgien',
       'Cambodgienne',
       'Cambojano',
       'Cambojana'
-    ]
+    ],
+    code: 'KHM'
   },
   {
-    code: 'KOR',
     adjectives: [
       'Korean',
       'South Korean',
@@ -248,44 +247,44 @@ const NATIONS_ON_THE_MAP: readonly (Nation & { code: CountryCode })[] = [
       'Coreana',
       'Sul-coreano',
       'Sul-coreana'
-    ]
+    ],
+    code: 'KOR'
   },
   {
-    code: 'KWT',
     adjectives: [
       'Kuwaiti',
       'Koweïtien',
       'Koweïtienne',
       'Kuwaitiano',
       'Kuwaitiana'
-    ]
+    ],
+    code: 'KWT'
   },
   {
-    code: 'LBN',
-    adjectives: ['Lebanese', 'Libanais', 'Libanaise', 'Libanês', 'Libanesa']
+    adjectives: ['Lebanese', 'Libanais', 'Libanaise', 'Libanês', 'Libanesa'],
+    code: 'LBN'
   },
   {
-    code: 'MAR',
     adjectives: [
       'Moroccan',
       'Marocain',
       'Marocaine',
       'Marroquino',
       'Marroquina'
-    ]
+    ],
+    code: 'MAR'
   },
-  { code: 'MDA', adjectives: ['Moldovan', 'Moldave', 'Moldavo', 'Moldava'] },
-  { code: 'MDG', adjectives: ['Malagasy', 'Malgache'] },
+  { adjectives: ['Moldovan', 'Moldave', 'Moldavo', 'Moldava'], code: 'MDA' },
+  { adjectives: ['Malagasy', 'Malgache'], code: 'MDG' },
   {
-    code: 'MEX',
-    adjectives: ['Mexican', 'Mexicain', 'Mexicaine', 'Mexicano', 'Mexicana']
-  },
-  {
-    code: 'MLI',
-    adjectives: ['Malian', 'Malien', 'Malienne', 'Maliano', 'Maliana']
+    adjectives: ['Mexican', 'Mexicain', 'Mexicaine', 'Mexicano', 'Mexicana'],
+    code: 'MEX'
   },
   {
-    code: 'NLD',
+    adjectives: ['Malian', 'Malien', 'Malienne', 'Maliano', 'Maliana'],
+    code: 'MLI'
+  },
+  {
     adjectives: [
       'Dutch',
       'Néerlandais',
@@ -297,39 +296,39 @@ const NATIONS_ON_THE_MAP: readonly (Nation & { code: CountryCode })[] = [
       'Holandês',
       'Holandesa'
     ],
+    code: 'NLD',
     states: ['Royaume des Pays-Bas', 'Provinces-Unies']
   },
   {
-    code: 'NZL',
     adjectives: [
       'New Zealander',
       'Néo-zélandais',
       'Néo-zélandaise',
       'Neozelandês',
       'Neozelandesa'
-    ]
+    ],
+    code: 'NZL'
   },
   {
-    code: 'PAK',
     adjectives: [
       'Pakistani',
       'Pakistanais',
       'Pakistanaise',
       'Paquistanês',
       'Paquistanesa'
-    ]
+    ],
+    code: 'PAK'
   },
   {
-    code: 'PER',
-    adjectives: ['Peruvian', 'Péruvien', 'Péruvienne', 'Peruano', 'Peruana']
+    adjectives: ['Peruvian', 'Péruvien', 'Péruvienne', 'Peruano', 'Peruana'],
+    code: 'PER'
   },
   {
-    code: 'POL',
     adjectives: ['Polish', 'Polonais', 'Polonaise', 'Polaco', 'Polaca'],
+    code: 'POL',
     states: ['république des Deux Nations', 'couronne du royaume de Pologne']
   },
   {
-    code: 'PRT',
     adjectives: [
       'Portuguese',
       'Portugais',
@@ -337,46 +336,46 @@ const NATIONS_ON_THE_MAP: readonly (Nation & { code: CountryCode })[] = [
       'Português',
       'Portuguesa'
     ],
+    code: 'PRT',
     states: ['royaume de Portugal']
   },
   {
-    code: 'ROU',
-    adjectives: ['Romanian', 'Roumain', 'Roumaine', 'Romeno', 'Romena']
+    adjectives: ['Romanian', 'Roumain', 'Roumaine', 'Romeno', 'Romena'],
+    code: 'ROU'
   },
   {
-    code: 'RUS',
     adjectives: ['Russian', 'Russe', 'Russo', 'Russa'],
+    code: 'RUS',
     states: ['Empire russe', 'tsarat de Moscou']
   },
   {
-    code: 'SEN',
     adjectives: [
       'Senegalese',
       'Sénégalais',
       'Sénégalaise',
       'Senegalês',
       'Senegalesa'
-    ]
+    ],
+    code: 'SEN'
   },
   {
-    code: 'SRB',
     adjectives: ['Serbian', 'Serbe', 'Sérvio', 'Sérvia'],
+    code: 'SRB',
     states: ['Despotat de Serbie']
   },
   {
-    code: 'SWE',
-    adjectives: ['Swedish', 'Suédois', 'Suédoise', 'Sueco', 'Sueca']
+    adjectives: ['Swedish', 'Suédois', 'Suédoise', 'Sueco', 'Sueca'],
+    code: 'SWE'
   },
   {
-    code: 'TGO',
-    adjectives: ['Togolese', 'Togolais', 'Togolaise', 'Togolês', 'Togolesa']
+    adjectives: ['Togolese', 'Togolais', 'Togolaise', 'Togolês', 'Togolesa'],
+    code: 'TGO'
   },
   {
-    code: 'TUN',
-    adjectives: ['Tunisian', 'Tunisien', 'Tunisienne', 'Tunisino', 'Tunisina']
+    adjectives: ['Tunisian', 'Tunisien', 'Tunisienne', 'Tunisino', 'Tunisina'],
+    code: 'TUN'
   },
   {
-    code: 'USA',
     adjectives: [
       'American',
       'Américain',
@@ -385,27 +384,28 @@ const NATIONS_ON_THE_MAP: readonly (Nation & { code: CountryCode })[] = [
       'Americana',
       'Norte-americano',
       'Norte-americana'
-    ]
+    ],
+    code: 'USA'
   },
   {
-    code: 'ZAF',
     adjectives: [
       'South African',
       'Sud-africain',
       'Sud-africaine',
       'Sul-africano',
       'Sul-africana'
-    ]
+    ],
+    code: 'ZAF'
   },
   {
-    code: 'ZWE',
     adjectives: [
       'Zimbabwean',
       'Zimbabwéen',
       'Zimbabwéenne',
       'Zimbabuano',
       'Zimbabuana'
-    ]
+    ],
+    code: 'ZWE'
   }
 ]
 
