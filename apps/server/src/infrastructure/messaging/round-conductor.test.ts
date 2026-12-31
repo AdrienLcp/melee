@@ -42,7 +42,8 @@ const draw = vi.hoisted(() => ({
 vi.mock('@/domain/round/track-pool', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/domain/round/track-pool')>()),
   drawPlayableTrack: () => draw.next(),
-  replacementTrackFor: () => draw.next()
+  replacementTrackFor: () => draw.next(),
+  stockPool: async () => ({ faults: [], hasFilled: false, isStocked: true })
 }))
 
 const OPENED_AT = 1_000_000

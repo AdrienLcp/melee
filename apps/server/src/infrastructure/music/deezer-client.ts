@@ -228,8 +228,24 @@ export const fetchTracksFor = async ({
 
   return playable.length === 0
     ? Result.failure({ ...NOTHING_PLAYABLE, faults })
-    : Result.success({ faults, tracks: playable })
+    : Result.success({
+        faults,
+        previews: previewsOf(
+          lists.flatMap((list) => (list.status === 'success' ? list.data : []))
+        ),
+        tracks: playable
+      })
 }
+
+/** The address each track was listed with, by id, those Deezer's CDN serves alone. */
+const previewsOf = (tracks: DeezerTrack[]): Map<string, string> =>
+  new Map(
+    tracks.flatMap((track) => {
+      const previewUrl = previewUrlSchema.safeParse(track.preview)
+
+      return previewUrl.success ? [[track.id, previewUrl.data]] : []
+    })
+  )
 
 /**
  * Each share of a mix pays in tracks in proportion to its weight, measured
@@ -271,9 +287,9 @@ const withoutRepeats = (tracks: CatalogueTrack[]): CatalogueTrack[] => [
 ]
 
 /**
- * Resolved when a round starts, never earlier: preview URLs are signed with an
- * expiry (`hdnea=exp=…`, roughly a day), so a pool assembled in the lobby and
- * played later would hand the host dead links.
+ * One track with its clip's address as Deezer signs it now. An address lives a
+ * quarter of an hour (`preview-expiry.ts`), so one a pool was listed with is
+ * asked for again here once it has run out.
  */
 export const fetchHostTrack = async (
   trackId: string,

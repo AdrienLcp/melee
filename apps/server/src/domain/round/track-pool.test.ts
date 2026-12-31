@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vite-plus/test'
 
 import {
-  DEFAULT_BLINDTEST_SETTINGS,
-  type GameSettings
+  type BlindtestSettings,
+  DEFAULT_BLINDTEST_SETTINGS
 } from '@melee/protocol/game'
 import {
   catalogueOf,
@@ -14,23 +14,20 @@ import { generateHostToken } from '@melee/core/room/host-token'
 
 import { newRoom } from '@/domain/room/new-room'
 
-import { discardPoolIfStale, drawChoices } from './track-pool'
+import { drawChoices, dropPoolOfAnotherSource } from './track-pool'
 
-const playingFrom = (source: TrackSource): GameSettings => ({
+const playingFrom = (source: TrackSource): BlindtestSettings => ({
   ...DEFAULT_BLINDTEST_SETTINGS,
   source
 })
 
-/**
- * Whether the pool a room was already holding survives the settings frame that
- * moved it from one game to another.
- */
+/** Whether a pool filled for one blind test still serves another. */
 const poolSurvives = ({
   from,
   to
 }: {
-  from: GameSettings | null
-  to: GameSettings | null
+  from: BlindtestSettings
+  to: BlindtestSettings
 }): boolean => {
   const room = newRoom({
     code: 'ABCD',
@@ -40,7 +37,7 @@ const poolSurvives = ({
     now: 0
   })
 
-  room.settings.game = to
+  room.trackPoolAsk = from
   room.trackPool = [
     {
       artist: 'Daft Punk',
@@ -51,12 +48,12 @@ const poolSurvives = ({
     }
   ]
 
-  discardPoolIfStale({ previousGame: from, room })
+  dropPoolOfAnotherSource({ room, settings: to })
 
   return room.trackPool.length > 0
 }
 
-describe('discardPoolIfStale', () => {
+describe('dropPoolOfAnotherSource', () => {
   it('[pool] drops what a genre change no longer asks for', () => {
     expect(
       poolSurvives({
@@ -123,15 +120,6 @@ describe('discardPoolIfStale', () => {
       poolSurvives({
         from: playingFrom(catalogueOf({ decades: [], hasCharts: true })),
         to: playingFrom(catalogueOf({ hasCharts: true }))
-      })
-    ).toBe(false)
-  })
-
-  it('[pool] drops the pool a room left the blind test holding', () => {
-    expect(
-      poolSurvives({
-        from: playingFrom(catalogueOf({ hasCharts: true })),
-        to: null
       })
     ).toBe(false)
   })

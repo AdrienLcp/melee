@@ -654,6 +654,12 @@ one part.
 
 ### Fixes
 
+- `[Server]` **The blind test plays on when Deezer refuses our server.** On New
+  Year's Eve it did for minutes at a time, and tables waited on _Deezer ne
+  répond plus_. A table now gets its next tracks ready ahead, from the lobby
+  on, and plays them while it waits. A refused track is no longer lost for the
+  evening, nor a refusal taken for a source with nothing left. A table opened
+  during a refusal still has to wait for it to end.
 - `[Game]` **The empty lobby's two launches no longer touch.** The one that
   plays alone stands clear of _À table !_, and reads _Jouer_ (_Play now_ in
   English).

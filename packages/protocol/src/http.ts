@@ -188,9 +188,8 @@ export const pairWallRequestSchema = z.object({
 })
 
 /**
- * No `previewUrl`: Deezer signs those with a short expiry, so the audio is
- * resolved when the round starts. A pool built at lobby time and played an hour
- * later would carry dead signatures.
+ * No `previewUrl`: a browser listing tracks has no use for the clips, and the
+ * address would name the track to whoever saw it.
  */
 export const catalogueTrackSchema = trackIdentitySchema
 

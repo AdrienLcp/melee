@@ -51,5 +51,10 @@ export const isOutage = (faults: readonly MusicSourceFault[]): boolean =>
  */
 export type CataloguePool = {
   faults: readonly MusicSourceFault[]
+  /**
+   * The clip addresses the lists came with, by track id: beside the tracks and
+   * never on them, because a track is also what a browser is sent.
+   */
+  previews: ReadonlyMap<string, string>
   tracks: CatalogueTrack[]
 }

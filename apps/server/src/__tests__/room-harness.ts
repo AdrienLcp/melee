@@ -219,7 +219,7 @@ export const deezerClientStub = () => ({
         }
   }),
   fetchTracksFor: async () => ({
-    data: { faults: [], tracks: CATALOGUE },
+    data: { faults: [], previews: new Map(), tracks: CATALOGUE },
     status: 'success'
   })
 })

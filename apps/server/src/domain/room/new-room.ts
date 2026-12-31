@@ -109,6 +109,8 @@ export const newRoom = ({
     teams: [],
     trackHistory: NOTHING_HEARD,
     trackPool: [],
+    trackPoolAsk: null,
+    trackPreviews: new Map(),
     wallKeyDigests: []
   }
 

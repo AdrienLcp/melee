@@ -93,7 +93,6 @@ import { swatchContent } from '@/domain/round/swatch-round'
 import { thinkAlikeContent } from '@/domain/round/think-alike-round'
 import { timelineContent } from '@/domain/round/timeline-round'
 import {
-  discardPoolIfStale,
   drawPlayableTrack,
   replacementTrackFor
 } from '@/domain/round/track-pool'
@@ -164,6 +163,7 @@ import {
   publishRoom,
   type RoomEngine
 } from './room-engine'
+import { stockTracksSoon } from './track-stock'
 
 /**
  * The least a countdown may last once a replacement clip lands: the console
@@ -361,11 +361,8 @@ const dealNextEntryIfUndrawn = (engine: RoomEngine): void => {
     return
   }
 
-  const previousGame = room.settings.game
-
   updateSettings(room, settings, engine.now())
   fitTeamsToSettings(room)
-  discardPoolIfStale({ previousGame, room })
   keepChallengeAhead(room)
   unseatConsolesThatMustJudge(engine)
 }
@@ -420,6 +417,7 @@ export const beginRound = async (
       ? { poolSize: room.trackPool.length }
       : {})
   })
+  stockTracksSoon(engine)
 }
 
 type RoundPress = {
@@ -1180,7 +1178,11 @@ const dealAndOpenRound = async (
   // already past, and any frame committed in the meantime would wake the room
   // into a second draw for the same round.
   try {
-    drawn = await drawPlayableTrack({ room, settings: game })
+    drawn = await drawPlayableTrack({
+      now: engine.now(),
+      room,
+      settings: game
+    })
 
     if (drawn.status === 'success' && heldUntil !== null) {
       isStillWanted = await waitToOpen(engine, heldUntil)
@@ -1296,6 +1298,7 @@ export const replaceUnplayableClip = async (
 
   try {
     replaced = await replacementTrackFor({
+      now: engine.now(),
       room,
       settings: game,
       track: round.content.track

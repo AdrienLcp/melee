@@ -152,8 +152,20 @@ Two properties leak into the design and should not be hidden:
 - `api.deezer.com` answers **without** `Access-Control-Allow-Origin`, so the
   browser cannot call it. Catalogue reads are proxied by the server. Playback is
   unaffected: an `<audio src>` is not a CORS request.
-- Preview URLs are **signed with an expiry** of roughly a day. The audio for a
-  round is resolved when the round starts, never when the pool is built.
+- Preview URLs are **signed with an expiry** of a quarter of an hour, measured
+  31 December 2026. A pool keeps the addresses of a few tracks at most, each
+  read against its expiry (`preview-expiry.ts`) before a round opens on it.
+
+**Deezer refuses the server at times**: on 31 December 2026 it answered 403 for
+minutes on end to some rooms and not to others. So a table draws ahead of its
+rounds (`track-stock.ts`): from the lobby on, then after every round, it keeps
+at least `READY_TRACKS` tracks that open a round with no request at all, and
+tries again every fifteen seconds while refused. The lead is the room's own, in
+its own storage, and ends with it — a store shared by the tables would be the
+database Deezer's terms forbid (III.4), and asking from another address the
+circumvention they forbid (III.10). What it cannot cover is a table opened
+during a refusal, which has nothing in hand: its console says Deezer does not
+answer, and a press starts it once one of its tries has gone through.
 
 Everything above `deezer-client.ts` speaks `TrackSource`, `TrackSearchResult`
 and `HostTrack`. Swapping catalogue means rewriting that one file, and its two

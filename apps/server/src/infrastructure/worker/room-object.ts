@@ -81,6 +81,8 @@ type StoredRoom = Omit<
   | 'readyStartsAt'
   | 'recentContentIds'
   | 'trackHistory'
+  | 'trackPoolAsk'
+  | 'trackPreviews'
   | 'wallKeyDigests'
 > & { hostToken?: string } & Partial<
     Pick<
@@ -97,6 +99,8 @@ type StoredRoom = Omit<
       | 'readyStartsAt'
       | 'recentContentIds'
       | 'trackHistory'
+      | 'trackPoolAsk'
+      | 'trackPreviews'
       | 'wallKeyDigests'
     >
   >
@@ -301,7 +305,9 @@ export class RoomObject extends DurableObject<Env> {
                   )
                 )
               ),
-        trackHistory: stored.trackHistory ?? NOTHING_HEARD
+        trackHistory: stored.trackHistory ?? NOTHING_HEARD,
+        trackPoolAsk: stored.trackPoolAsk ?? null,
+        trackPreviews: stored.trackPreviews ?? new Map()
       })
       noticeUnseenHostExit({
         isHostConnected: isHostConnected(this.engine),

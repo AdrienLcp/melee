@@ -49,7 +49,7 @@ const catalogueDown = () =>
   })
 
 const oneUnknownPath = () =>
-  Result.success({ faults: [TYPO], tracks: CATALOGUE })
+  Result.success({ faults: [TYPO], previews: new Map(), tracks: CATALOGUE })
 
 let harness: RoomHarness
 let error: MockInstance<typeof logger.error>
@@ -104,7 +104,7 @@ describe('a catalogue failure is logged once, where it is decided', () => {
   })
 
   it('[logging] reports a round the catalogue refused as an error with its room', async () => {
-    fetchTracks.mockResolvedValueOnce(catalogueDown())
+    fetchTracks.mockResolvedValue(catalogueDown())
     const { code, host } = await harness.openRoom()
 
     host.send({ type: 'host.startRound' })
@@ -113,7 +113,7 @@ describe('a catalogue failure is logged once, where it is decided', () => {
     expect(warn).not.toHaveBeenCalled()
     expect(error).toHaveBeenCalledExactlyOnceWith('Could not draw a track', {
       code,
-      faults: [OUTAGE],
+      faults: [OUTAGE, OUTAGE],
       game: 'blindtest',
       phase: 'lobby',
       reason: 'music_source_unavailable'

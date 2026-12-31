@@ -18,7 +18,11 @@ import type {
   FiveCluesLadder,
   FiveCluesSubject
 } from '@melee/protocol/five-clues'
-import type { GameKind, GameSettings } from '@melee/protocol/game'
+import type {
+  BlindtestSettings,
+  GameKind,
+  GameSettings
+} from '@melee/protocol/game'
 import type {
   SentHigherLowerSheet,
   ValuedHigherLowerPair
@@ -322,12 +326,22 @@ export type Room = {
    * tidy up.
    */
   teams: RoomTeam[]
-  /**
-   * Candidates without their audio: preview URLs are signed with an expiry, so
-   * the playable `HostTrack` is resolved when a round starts, not here.
-   */
+  /** Candidates without their audio, which `trackPreviews` holds for a few. */
   trackPool: TrackIdentity[]
+  /** What `trackPool` was asked for, `null` before its first fill. */
+  trackPoolAsk: PoolAsk | null
+  /**
+   * The clip addresses of the few candidates ready to open a round without
+   * asking Deezer, by track id. Each expires (`previewExpiresAt`).
+   */
+  trackPreviews: ReadonlyMap<string, string>
 }
+
+/** The settings that decide which tracks a pool holds. */
+export type PoolAsk = Pick<
+  BlindtestSettings,
+  'homeContent' | 'homeCountry' | 'source'
+>
 
 /** A ready-made line as the bank deals it, its letter already filled in. */
 export type DealtChallengeLine = {

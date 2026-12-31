@@ -154,7 +154,6 @@ import {
   splitThinkAlikeGroup,
   type ThinkAlikeRejection
 } from '@/domain/round/think-alike-round'
-import { discardPoolIfStale } from '@/domain/round/track-pool'
 import { env } from '@/env'
 import { nowMs } from '@/infrastructure/clock'
 import { newDeckId, newPlayerId } from '@/infrastructure/ids'
@@ -211,6 +210,7 @@ import {
   type SocketMeter,
   spendFrame
 } from './socket-limits'
+import { stockTracksSoon } from './track-stock'
 
 /** Everything `dispatch` can see: `hello` and `time.ping` are answered before it. */
 type RoomActionMessage = Exclude<
@@ -496,6 +496,11 @@ const introduce = ({
 
   sendWelcome(seated, { engine, sessionId })
   publishRoom(engine)
+
+  if (seated.role === 'host') {
+    stockTracksSoon(engine)
+  }
+
   logger.info('Socket joined', {
     ...roomLogFields(engine.room),
     role: seated.role
@@ -2996,7 +3001,6 @@ const changeGame = (outbound: Outbound, engine: RoomEngine): void => {
 
   restartGame(room, now)
   updateSettings(room, withNothingPlanned(room.settings), now)
-  discardPoolIfStale({ previousGame: null, room })
   publishRoom(engine)
 }
 
@@ -3304,7 +3308,6 @@ const reconfigure = (
   }
 
   const now = engine.now()
-  const previousGame = room.settings.game
   const previousHoldMs = room.settings.autoAdvanceMs
 
   updateSettings(room, followedByLineUp(settings), now)
@@ -3313,7 +3316,6 @@ const reconfigure = (
     settings: room.settings
   })
   fitTeamsToSettings(room)
-  discardPoolIfStale({ previousGame, room })
   keepChallengeAhead(room)
   unseatConsolesThatMustJudge(engine)
 
@@ -3326,6 +3328,7 @@ const reconfigure = (
   }
 
   publishRoom(engine)
+  stockTracksSoon(engine)
 }
 
 const leave = (engine: RoomEngine, connection: Connection): void => {

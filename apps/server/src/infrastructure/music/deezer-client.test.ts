@@ -423,6 +423,29 @@ describe('fetchTracksFor', () => {
     })
   })
 
+  it('[preview] hands over the address each track was listed with, beside the tracks', async () => {
+    const previewUrl =
+      'https://cdnt-preview.dzcdn.net/a.mp3?hdnea=exp=1798752274~acl=x'
+
+    catalogueHolding([
+      { ...namedTrack('1', 'Listed'), preview: previewUrl },
+      namedTrack('2', 'Elsewhere')
+    ])
+
+    const found = await fetchTracksFor({
+      difficulty: 'easy',
+      source: { kind: 'search', query: 'anything' }
+    })
+
+    expect(found.status === 'success' && [...found.data.previews]).toEqual([
+      ['1', previewUrl]
+    ])
+    // A track is also what a browser is sent, and it never carries its clip.
+    expect(
+      found.status === 'success' && JSON.stringify(found.data.tracks)
+    ).not.toContain('preview')
+  })
+
   it('[search] names a failing search by its path, never by what was typed', async () => {
     catalogueByPath({})
 

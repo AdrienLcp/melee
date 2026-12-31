@@ -118,6 +118,17 @@ export type RoomEngine = RoomPorts & {
    * kept. Not persisted: a sample lasts seconds, and a woken object asks again.
    */
   soundCheckSent: number | null
+  /** The table's lead over its blind test rounds (`track-stock.ts`). Not persisted: the next round opened starts it again. */
+  stock: TrackStock
+}
+
+export type TrackStock = {
+  isRunning: boolean
+  /** Whether the refusal being waited out is already logged. */
+  isRefusalLogged: boolean
+  /** When the pool last asked for its lists ahead of need. */
+  filledAt: number | null
+  timer: ReturnType<typeof setTimeout> | null
 }
 
 export const createRoomEngine = (room: Room, ports: RoomPorts): RoomEngine => ({
@@ -134,7 +145,13 @@ export const createRoomEngine = (room: Room, ports: RoomPorts): RoomEngine => ({
   liveRoomWritten: null,
   room,
   roundOnWatch: room.round,
-  soundCheckSent: null
+  soundCheckSent: null,
+  stock: {
+    filledAt: null,
+    isRefusalLogged: false,
+    isRunning: false,
+    timer: null
+  }
 })
 
 const liveRoomFactsOfEngine = (engine: RoomEngine) =>
@@ -396,6 +413,11 @@ export const closeRoomEngine = (
   if (engine.heldBroadcast !== null) {
     clearTimeout(engine.heldBroadcast)
     engine.heldBroadcast = null
+  }
+
+  if (engine.stock.timer !== null) {
+    clearTimeout(engine.stock.timer)
+    engine.stock.timer = null
   }
 
   if (!isNeverSeated(engine.room)) {

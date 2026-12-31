@@ -41,7 +41,7 @@ vi.mock('@/infrastructure/music/deezer-client', () => ({
       : Result.success({ ...track, previewUrl: 'https://example.test/p.mp3' })
   },
   fetchTracksFor: async () =>
-    Result.success({ faults: [], tracks: [...CATALOGUE] })
+    Result.success({ faults: [], previews: new Map(), tracks: [...CATALOGUE] })
 }))
 
 const ROUNDS_IN_AN_EVENING = 30
@@ -60,7 +60,7 @@ describe('an evening of the curated catalogue', () => {
     const artists: string[] = []
 
     for (let round = 0; round < ROUNDS_IN_AN_EVENING; round++) {
-      const drawn = await drawPlayableTrack({ room, settings })
+      const drawn = await drawPlayableTrack({ now: 0, room, settings })
 
       if (drawn.status === 'failure') {
         throw new Error(`round ${round} found nothing: ${drawn.error.code}`)
@@ -93,7 +93,7 @@ describe('an evening of the curated catalogue', () => {
     const answersOfferedBefore: string[] = []
 
     for (let round = 0; round < 12; round++) {
-      const drawn = await drawPlayableTrack({ room, settings })
+      const drawn = await drawPlayableTrack({ now: 0, room, settings })
 
       if (drawn.status === 'failure') {
         throw new Error(`round ${round} found nothing: ${drawn.error.code}`)
