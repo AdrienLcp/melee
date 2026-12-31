@@ -654,6 +654,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **The empty lobby's two launches no longer touch.** The one that
+  plays alone stands clear of _À table !_, and reads _Jouer_ (_Play now_ in
+  English).
 - `[Game]` **A phone on Chrome 111 to 124 follows the round again.** The move
   between two screens threw there, and the screen stayed on the round before.
 - `[Game]` **`/admin`'s reports end inside the screen**, the page scrolls whole

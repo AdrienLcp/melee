@@ -336,11 +336,11 @@
         z-index: 1
 
         // The solo launch under the group's press keeps the block's
-        // alignment and its gap.
+        // alignment, and stands clear of that press: two launches, not one.
         > .play-right-away
           align-items: inherit
           align-self: stretch
-          gap: inherit
+          margin-block-start: var(--space-xs)
 
         // Dashes stay what they are on this screen, a seat nobody has taken.
         :is(.button, .toggle-button):is(.filled, .outlined)[data-disabled]

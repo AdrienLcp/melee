@@ -1062,7 +1062,7 @@ quarters of the way into it and a quarter stays showing.
 - **Put out** (`control.put-out`: the piece's own edge, solid in
   `--rule-strong`, on a `--well` fill, no shadow): a press that is there
   before it can act, on a screen that draws empty seats — the lobby's
-  _À table !_, _Jouer tout de suite_ and _Prendre place_, a guest's _OK_.
+  _À table !_, _Jouer_ and _Prendre place_, a guest's _OK_.
   Dashes there would read as one more seat nobody has taken.
 - **Overlay** and **Sheet**: the menu's popover and the same leaflet below the
   split are cards like any other, over `--scrim` for the sheet.
@@ -1604,7 +1604,7 @@ names of 17 to 20 characters to this at its viewports, console and
 player, and fails a name cut above the floor. The console's stage
 carries no ✕ — the room reads that roster, and the Players tab holds the same
 one with its ✕. The console's own seat is offered under the launch, where an
-empty table's _Jouer tout de suite_ stands, so it never pushes the seats; it
+empty table's _Jouer_ stands, so it never pushes the seats; it
 folds away (the offer fades, then its row closes) once the host sits or the
 table is full, and the Room tab says the table is full in the form's place.
 Above the split the side column scrolls inside itself when a full table is
@@ -2148,7 +2148,7 @@ first view draws the same `ConsoleSkeleton` and fades it off the same way
 the seated screen's chunk loading, then its snapshot — is `SeatSkeleton`: the
 chrome with the code written, the lid and the seats as sockets; the chunk's
 fallback copies the whole page as it goes (`isPageReplaced`), since the page
-leaves with it. _Play right away_ swaps the lobby for the countdown's token
+leaves with it. _Play now_ swaps the lobby for the countdown's token
 standing empty, which the first numeral is struck on. The cold load of a route,
 before its chunk, draws no blocks: its shape lives in that chunk, and a
 guessed one — a heading, a panel, a press — announced blocks the page never

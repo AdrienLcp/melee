@@ -2389,7 +2389,7 @@ export const EN_DICTIONARY = defineDictionary({
      * arriving after. Never *solo*, because the others can still come.
      */
     rightAway: {
-      action: 'Play right away',
+      action: 'Play now',
       as: 'As <name>{nickname}</name>',
       change: 'Change',
       name: 'What should we call you?',

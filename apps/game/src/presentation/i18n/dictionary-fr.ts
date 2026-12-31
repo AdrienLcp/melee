@@ -2308,7 +2308,7 @@ export const FR_DICTIONARY = defineDictionary({
       title: 'J’ai un code'
     },
     rightAway: {
-      action: 'Jouer tout de suite',
+      action: 'Jouer',
       as: 'Sous le nom de <name>{nickname}</name>',
       change: 'Changer',
       name: 'On t’appelle comment ?',
