@@ -263,6 +263,7 @@
       &[data-pressed],
       &[aria-expanded='true']
         --reach-start: calc(var(--edge) * 1.75)
+        --reach-rim: var(--stroke-bold)
 
         box-shadow: 0 0 0 0 var(--chipboard)
         transform: translate(var(--edge), var(--edge))
@@ -270,6 +271,7 @@
       @media (hover: hover) and (pointer: fine)
         &[data-hovered]:not([data-pressed], [aria-expanded='true'])
           --reach-end: calc(var(--edge) * 0.75)
+          --reach-rim: var(--stroke-bold)
 
           box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard)
           transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))

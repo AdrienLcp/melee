@@ -43,16 +43,20 @@
 /// fell on the table. The host sets `--reach-end` to its lift and
 /// `--reach-start` to the whole way a press takes it, and an unseen backing
 /// fills the difference, on the move's own transition so their edges hold
-/// still together. It is clipped by a host that hides its overflow.
+/// still together. `--reach-rim` is the contour, covered at once and only while
+/// the piece moves: at rest it would count as overflow. It is clipped by a host
+/// that hides its overflow.
 @mixin reach
   border-radius: 0
   content: ''
-  inset: calc(-1 * (var(--stroke-bold) + var(--reach-start))) calc(-1 * (var(--stroke-bold) + var(--reach-end))) calc(-1 * (var(--stroke-bold) + var(--reach-end))) calc(-1 * (var(--stroke-bold) + var(--reach-start)))
+  inset: calc(-1 * var(--reach-start)) calc(-1 * var(--reach-end)) calc(-1 * var(--reach-end)) calc(-1 * var(--reach-start))
+  margin: calc(-1 * var(--reach-rim))
   position: absolute
   transition: inset var(--transition-fast, 0s) var(--ease-out)
 
 @mixin keeps-pointer
   --reach-end: 0rem
+  --reach-rim: 0rem
   --reach-start: 0rem
 
   position: relative
@@ -73,12 +77,14 @@
     transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
     // From a pulled piece's place to a pressed one's.
     --reach-start: calc(var(--edge) * 1.75)
+    --reach-rim: var(--stroke-bold)
 
   @media (hover: hover) and (pointer: fine)
     &:not([data-disabled])[data-hovered]:not([data-pressed], [data-pending])
       box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
       transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
       --reach-end: calc(var(--edge) * 0.75)
+      --reach-rim: var(--stroke-bold)
 
 /// A piece the size of a word or a chip takes the small edge: a piece's or a
 /// card's own would outweigh what it holds.

@@ -12,6 +12,7 @@
 
     --fill: var(--line-up, var(--card))
     --reach-end: 0rem
+    --reach-rim: 0rem
     --reach-start: 0rem
     --chipboard: var(--party-ink)
     --muted: color-mix(in oklab, var(--party-ink) 72%, var(--fill))
@@ -152,6 +153,7 @@
     @media (hover: hover) and (pointer: fine)
       &:has(.open[data-hovered])
         --reach-end: calc(var(--edge) * 0.75)
+        --reach-rim: var(--stroke-bold)
 
         box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
         transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
@@ -161,6 +163,7 @@
 
     &:has(.open:is([data-pressed], [data-pending]))
       --reach-start: calc(var(--edge) * 1.75)
+      --reach-rim: var(--stroke-bold)
 
       box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
       transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
