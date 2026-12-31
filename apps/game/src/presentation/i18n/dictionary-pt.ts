@@ -258,7 +258,7 @@ const PORTUGUESE = defineDictionary({
       },
       games: 'Jogos',
       length: 'Duração',
-      lengthTip: 'Da abertura da mesa ao seu fim.',
+      lengthTip: 'Da primeira ronda à última.',
       rounds: 'Rondas',
       seats: 'Lugares',
       seatsTip: 'Lugares ocupados no pico da mesa.',
@@ -501,6 +501,8 @@ const PORTUGUESE = defineDictionary({
         safari: 'Safari',
         'samsung-internet': 'Samsung Internet'
       },
+      cityTip:
+        'Estimada pela Cloudflare a partir da ligação, logo aproximada. Apagada 30 dias depois do fim da mesa.',
       consoles: defineTranslation('{count:plural}', {
         plural: {
           count: {
@@ -606,7 +608,7 @@ const PORTUGUESE = defineDictionary({
         hoursFlat: '{h:number} h',
         label: 'Duração de uma mesa',
         minutes: '{n:number} min',
-        tip: 'Duração mediana entre a abertura e o fim de uma mesa.'
+        tip: 'Duração mediana, da primeira ronda de uma mesa à última.'
       },
       rounds: {
         label: 'Rondas',
@@ -619,7 +621,16 @@ const PORTUGUESE = defineDictionary({
       },
       tables: {
         label: 'Mesas',
-        tip: 'Mesas terminadas no período, quer tenham sido fechadas, esvaziadas ou deixadas inativas.'
+        tip: 'Mesas terminadas no período com pelo menos uma ronda jogada até à revelação. As outras são contadas à parte.',
+        unplayed: defineTranslation('{count:plural}', {
+          plural: {
+            count: {
+              one: '{?} aberta sem jogar',
+              other: '{?} abertas sem jogar',
+              zero: '{?} abertas sem jogar'
+            }
+          }
+        })
       }
     },
     table: {
@@ -2699,7 +2710,7 @@ const PORTUGUESE = defineDictionary({
       recentTables:
         'As partidas das últimas mesas que conduziste, cada uma com o seu código, quando foi jogada e quantas rondas durou, para voltares a conduzir uma.',
       rounds:
-        'Por cada ronda jogada, o Mêlée guarda uma linha de números: o jogo, a rubrica, o nível e a língua, o identificador do que foi tirado e o seu enunciado tal como o Mêlée o escreveu — um tema, uma pergunta, o título e o artista de uma música —, o modo de resposta, quantos jogaram, responderam e acertaram, o tempo de resposta mediano, quantos escolheram cada opção, quantos escolheram cada aposta, quantos ecrãs pediram para rever a pergunta e, para cada jogador reconhecido só pela cor e forma do seu peão, a aposta que escolheu, se a resposta estava certa ou a que distância ficou, quanto tempo levou, o que a ronda lhe pagou e quantas casas avançou. Por cada mesa, quando fecha: quanto durou, o maior número de jogadores, se um ecrã grande a mostrou, os seus jogos e número de rondas, como terminou, de onde foi aberta, as suas definições e as da partida já pronta que carregou — nunca uma palavra escrita pelo anfitrião, nem o nome de uma partida, nem uma playlist, nem uma pesquisa, nem uma categoria sua —, se um programa controlava o navegador que a abriu e, salvo se esse aparelho recusar a medição de audiência, o identificador que ele sorteou para si com o seu navegador e sistema, para que as mesas que um aparelho abre seguidas se leiam como uma só sessão. As duas estão ligadas por um identificador tirado ao acaso, nunca o código da mesa, e não contêm alcunha, nem a tua resposta em si, nem nada do que escreveste, nem endereço IP. Servem para corrigir as perguntas e equilibrar os jogos, e são apagadas ao fim de 13 meses.',
+        'Por cada ronda jogada, o Mêlée guarda uma linha de números: o jogo, a rubrica, o nível e a língua, o identificador do que foi tirado e o seu enunciado tal como o Mêlée o escreveu — um tema, uma pergunta, o título e o artista de uma música —, o modo de resposta, quantos jogaram, responderam e acertaram, o tempo de resposta mediano, quantos escolheram cada opção, quantos escolheram cada aposta, quantos ecrãs pediram para rever a pergunta e, para cada jogador reconhecido só pela cor e forma do seu peão, a aposta que escolheu, se a resposta estava certa ou a que distância ficou, quanto tempo levou, o que a ronda lhe pagou e quantas casas avançou. Por cada mesa, quando fecha: quanto durou, o maior número de jogadores, se um ecrã grande a mostrou, os seus jogos e número de rondas, como terminou, de onde foi aberta, as suas definições e as da partida já pronta que carregou — nunca uma palavra escrita pelo anfitrião, nem o nome de uma partida, nem uma playlist, nem uma pesquisa, nem uma categoria sua —, se um programa controlava o navegador que a abriu e, salvo se esse aparelho recusar a medição de audiência, o identificador que ele sorteou para si com o seu navegador e sistema, para que as mesas que um aparelho abre seguidas se leiam como uma só sessão, e a cidade onde a Cloudflare situa a sua ligação, para saber onde se joga Mêlée — essa cidade é apagada ao fim de 30 dias. As duas estão ligadas por um identificador tirado ao acaso, nunca o código da mesa, e não contêm alcunha, nem a tua resposta em si, nem nada do que escreveste, nem endereço IP. Servem para corrigir as perguntas e equilibrar os jogos, e são apagadas ao fim de 13 meses.',
       savedEvenings:
         'As partidas que guardaste com um nome, cada jogo com as suas definições, e o seu ritmo, para as voltares a conduzir.',
       seats:

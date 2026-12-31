@@ -20,6 +20,8 @@ export const NO_OWN_LINES: OwnLines = {
 
 /** What the create-room request said of the screen opening the table. */
 export type TableMarks = {
+  /** Where the request came from, as the host's network placed it. */
+  city: string | null
   console: TableConsole | null
   door: TableDoor | null
   isDriven: boolean
@@ -30,6 +32,7 @@ export type TableMarks = {
 
 /** A request that said nothing of itself, a test's or an older tab's. */
 export const NO_TABLE_MARKS: TableMarks = {
+  city: null,
   console: null,
   door: null,
   isDriven: false,
@@ -76,6 +79,7 @@ export const newRoom = ({
     keepsBySeat: new Map(),
     lastActivityAt: now,
     ledger: {
+      city: marks.city,
       console: marks.console,
       door: marks.door,
       gamesPlayed: [],

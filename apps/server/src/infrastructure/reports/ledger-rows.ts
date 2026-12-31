@@ -22,6 +22,9 @@ import { settingsWithoutTypedText } from './ledger-settings'
 /** How long a row of `rounds` or `tables` is kept, said on the legal page in all three dictionaries. */
 export const LEDGER_RETENTION_MS = 396 * 86_400_000
 
+/** How long a row of `tables` keeps its city, said on the legal page in all three dictionaries. */
+export const CITY_RETENTION_MS = 30 * 86_400_000
+
 /** One row of `rounds`: counts, ids and the bank's own label, never a nickname, an answer or a typed word. */
 export type RoundRow = {
   answers: number
@@ -60,6 +63,8 @@ export type TableEnding = 'abandoned' | 'closed' | 'idle'
 
 export type TableRow = {
   build: string
+  /** Emptied after `CITY_RETENTION_MS`; the row stays. */
+  city: string | null
   closedAt: number
   console: TableConsole | null
   door: string | null
@@ -299,6 +304,7 @@ export const tableRowOf = ({
   room: Room
 }): TableRow => ({
   build,
+  city: room.ledger.city,
   closedAt: now,
   console: room.ledger.console,
   door: room.ledger.door,

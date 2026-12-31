@@ -4,7 +4,11 @@ import { useState } from 'react'
 import type { AdminTableDetail } from '@melee/protocol/admin'
 import { tableDoors } from '@melee/protocol/http'
 
-import type { PlayedTable } from '@melee/core/ledger/tables'
+import {
+  type PlayedTable,
+  playedMinutesOf,
+  playedSpanOf
+} from '@melee/core/ledger/tables'
 import { readyMadeLineUpIds } from '@melee/core/room/ready-made-line-ups'
 
 import { Button } from '@/presentation/components/button'
@@ -15,12 +19,7 @@ import { type AdminFormat, useAdminFormat } from './admin-format'
 import { useModeName, useRubricName } from './admin-names'
 import { gameCountsOf } from './admin-sessions'
 import { GameName } from './game-name'
-import {
-  ConsoleName,
-  EndingPill,
-  minutesOf,
-  playedSpanOf
-} from './sessions-view'
+import { CityNames, ConsoleName, EndingPill } from './sessions-view'
 import { TableSettings } from './table-settings'
 import { Unreachable } from './unreachable'
 
@@ -46,8 +45,10 @@ const RoundTicks: React.FC<{ format: AdminFormat; table: PlayedTable }> = ({
 }) => {
   const translate = useTranslate()
   const span = playedSpanOf(table)
-  const pauses = table.rounds.flatMap((round, index) => {
-    const before = table.rounds[index - 1]
+  // The round the closing dropped ends an hour after the play: off the clock.
+  const rounds = table.rounds.filter(({ endedAt }) => endedAt <= span.to)
+  const pauses = rounds.flatMap((round, index) => {
+    const before = rounds[index - 1]
 
     return before !== undefined && round.endedAt - before.endedAt >= PAUSE_MS
       ? [{ from: before.endedAt, to: round.endedAt }]
@@ -56,7 +57,7 @@ const RoundTicks: React.FC<{ format: AdminFormat; table: PlayedTable }> = ({
 
   return (
     <div aria-hidden className='round-ticks'>
-      {table.rounds.map((round) => (
+      {rounds.map((round) => (
         <i
           key={round.roundId}
           style={{
@@ -154,7 +155,7 @@ export const TableSheet: React.FC<{
   const answers = played.reduce((sum, round) => sum + round.answers, 0)
   const seats = played.reduce((sum, round) => sum + round.players, 0)
   const shown = isAll ? table.rounds : table.rounds.slice(0, ROUNDS_SHOWN)
-  const lastRound = table.rounds.at(-1)
+  const lastRound = table.rounds.findLast((round) => !round.isDropped)
   const readyMade = readyMadeLineUpIds.find((id) => id === table.readyMade)
   const byGame = gameCountsOf([table]).map(({ count, game }) => {
     const rounds = played.filter((round) => round.game === game)
@@ -209,6 +210,7 @@ export const TableSheet: React.FC<{
               : translate('admin.table.noWall')}
           </span>
           <EndingPill ending={table.ending} />
+          <CityNames tables={[table]} />
           <span className='aside'>
             {translate('admin.table.closedAt', {
               time: format.clock(table.closedAt)
@@ -221,7 +223,9 @@ export const TableSheet: React.FC<{
           label={translate('admin.past.length')}
           tip={translate('admin.past.lengthTip')}
         >
-          <span className='figure'>{format.length(minutesOf(table))}</span>
+          <span className='figure'>
+            {format.length(playedMinutesOf(table))}
+          </span>
         </StatementCell>
         <StatementCell
           label={translate('admin.past.rounds')}

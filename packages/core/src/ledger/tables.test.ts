@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vite-plus/test'
 
 import type { LedgerRound, LedgerTable } from '@melee/protocol/ledger'
 
-import { tablesOf } from './tables'
+import { hasPlayed, playedMinutesOf, tablesOf } from './tables'
 
 const table = (overrides: Partial<LedgerTable>): LedgerTable => ({
+  city: null,
   closedAt: 5000,
   console: { browser: 'chrome', id: 'abcdefghijkl', system: 'android' },
   door: 'lobby',
@@ -45,6 +46,29 @@ const round = (overrides: Partial<LedgerRound>): LedgerRound => ({
   tableId: 't1',
   tier: null,
   ...overrides
+})
+
+describe('a table’s play', () => {
+  it('[admin] runs from its first round to its last results, not to its closing', () => {
+    const left = {
+      ...table({ closedAt: 4_200_000, openedAt: 0 }),
+      rounds: [
+        round({ endedAt: 60_000 }),
+        round({ endedAt: 600_000 }),
+        round({ endedAt: 4_200_000, isDropped: true })
+      ]
+    }
+
+    expect(playedMinutesOf(left)).toBe(9)
+  })
+
+  it('[admin] needs a round revealed', () => {
+    expect(hasPlayed({ ...table({}), rounds: [] })).toBe(false)
+    expect(
+      hasPlayed({ ...table({}), rounds: [round({ isDropped: true })] })
+    ).toBe(false)
+    expect(hasPlayed({ ...table({}), rounds: [round({})] })).toBe(true)
+  })
 })
 
 describe('tablesOf', () => {

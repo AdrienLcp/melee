@@ -6,6 +6,7 @@ import type {
 import type { LedgerQuery } from '@melee/protocol/ledger'
 
 import {
+  CITY_RETENTION_MS,
   LEDGER_RETENTION_MS,
   type RoundRow,
   type TableRow
@@ -136,6 +137,12 @@ export const inProcessReportStore = (): InProcessReportStore => {
 
       const cutoff = now - LEDGER_RETENTION_MS
 
+      for (const row of tableRows.values()) {
+        if (row.closedAt < now - CITY_RETENTION_MS) {
+          row.city = null
+        }
+      }
+
       return {
         liveRooms: staleCodes.length,
         reports: before - kept.length,
@@ -239,7 +246,8 @@ export const inProcessReportStore = (): InProcessReportStore => {
             row.console?.browser ?? null,
             row.console?.system ?? null,
             row.readyMade,
-            row.readyMade === null ? null : Number(row.isReadyMadeChanged)
+            row.readyMade === null ? null : Number(row.isReadyMadeChanged),
+            row.city
           ])
       )
   }

@@ -255,11 +255,12 @@ export class RoomObject extends DurableObject<Env> {
         guestNumbers: stored.guestNumbers ?? new Map(),
         guestsDealt: stored.guestsDealt ?? 0,
         // A table opened before the ledger: its row counts from the reload on.
-        // `console` and `readyMade` came after the ledger: a table stored
-        // before them has none.
+        // `city`, `console` and `readyMade` came after the ledger: a table
+        // stored before them has none.
         ledger:
           stored.ledger === undefined
             ? {
+                city: null,
                 console: null,
                 door: null,
                 gamesPlayed: [],
@@ -273,6 +274,7 @@ export class RoomObject extends DurableObject<Env> {
               }
             : {
                 ...stored.ledger,
+                city: stored.ledger.city ?? null,
                 console: stored.ledger.console ?? null,
                 readyMade: stored.ledger.readyMade ?? null
               },

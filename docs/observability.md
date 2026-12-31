@@ -2,13 +2,13 @@
 
 What the deployed game tells us about itself, and where to read it.
 
-| Source            | Holds                                                                                | Kept    | Read with                                     |
-| ----------------- | ------------------------------------------------------------------------------------ | ------- | --------------------------------------------- |
-| Workers Logs      | every request, and every `logger` line                                               | 7 days  | Cloudflare dashboard → Workers → melee → Logs |
-| `reports` (D1)    | each screen's errors, the server's own, reported clips, reports sent from the menu   | 30 days | `pnpm reports` (below)                        |
-| `rooms_live` (D1) | one row per open room somebody sat in: game, phase, seats, walls, the opening device | 1 day   | written by every room as it changes           |
-| `rounds` (D1)     | one row per round revealed or dropped: game, rubric, level, tallies, flags           | 13 mo.  | `pnpm stats`, `/admin`                        |
-| `tables` (D1)     | one row per closed table: length, peak seats, wall, games, ending, door, markers     | 13 mo.  | the same                                      |
+| Source            | Holds                                                                                                      | Kept    | Read with                                     |
+| ----------------- | ---------------------------------------------------------------------------------------------------------- | ------- | --------------------------------------------- |
+| Workers Logs      | every request, and every `logger` line                                                                     | 7 days  | Cloudflare dashboard → Workers → melee → Logs |
+| `reports` (D1)    | each screen's errors, the server's own, reported clips, reports sent from the menu                         | 30 days | `pnpm reports` (below)                        |
+| `rooms_live` (D1) | one row per open room somebody sat in: game, phase, seats, walls, the opening device                       | 1 day   | written by every room as it changes           |
+| `rounds` (D1)     | one row per round revealed or dropped: game, rubric, level, tallies, flags                                 | 13 mo.  | `pnpm stats`, `/admin`                        |
+| `tables` (D1)     | one row per closed table: length, peak seats, wall, games, ending, door, markers, and its city for 30 days | 13 mo.  | the same                                      |
 
 Workers Logs answers the Cloudflare API as well as the dashboard:
 `POST /accounts/{account_id}/workers/observability/telemetry/query`, with
@@ -334,7 +334,8 @@ local copy, the e2e server to its own state directory, and each deploy job
 Worker ships — so a migration stays additive: the Worker it lands under is
 still the previous one. The daily Cron Trigger (`23 3 * * *`, `worker.ts`)
 deletes reports older than `REPORT_RETENTION_MS` and `rooms_live` rows untouched
-for `LIVE_ROOM_STALE_MS`.
+for `LIVE_ROOM_STALE_MS`, and empties the city of tables closed longer ago than
+`CITY_RETENTION_MS`.
 
 A migration is `NNNN_snake_case.sql`, numbered from `0001` with no gap and no
 number twice: two branches each adding `0002_*.sql` would both land, applied
@@ -460,6 +461,13 @@ Its views and what feeds them:
   `RUBRIC_CELL_MIN_ROUNDS` (5); picks with the right candidate apart from the
   decoys, summed by rank; each quiz rubric's size (`bank-sizes.ts`, written
   by the bank's own test) against what the window served.
+- **A table counts once it played**: one round revealed (`hasPlayed`), from any
+  device. Those opened and left are a figure of their own beside the count. Its
+  length runs from its first round to its last results (`playedMinutesOf`),
+  never to its closing, which an emptied table reaches an hour later.
+- **City**: where Cloudflare places the device that opened the table
+  (`request-city.ts`), on its session and its sheet; none from a device that
+  refused audience measurement.
 - **Tables**: the rooms open now, then the last `RECENT_TABLES_LISTED` (50)
   closed, by when and how — never by code.
 - **Reports**: the reports view as it was, the rail counting the last day's.

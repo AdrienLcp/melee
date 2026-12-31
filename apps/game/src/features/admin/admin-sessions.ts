@@ -1,4 +1,4 @@
-import type { PlayedTable } from '@melee/core/ledger/tables'
+import { type PlayedTable, playedSpanOf } from '@melee/core/ledger/tables'
 
 /** Tables of one console a break shorter than this apart are one session. */
 export const SESSION_BREAK_MS = 3_600_000
@@ -11,10 +11,6 @@ export type AdminSession = {
   playedUntil: number
   tables: PlayedTable[]
 }
-
-/** When a table's last results went up, or its opening with none. */
-export const playedUntilOf = (table: PlayedTable): number =>
-  table.rounds.at(-1)?.endedAt ?? table.openedAt
 
 /** Each device numbered from 1 in the order it first opened a table of the period. */
 export const consoleNumbersOf = (
@@ -53,14 +49,14 @@ export const sessionsOf = (tables: readonly PlayedTable[]): AdminSession[] => {
       table.openedAt - last.playedUntil < SESSION_BREAK_MS
     ) {
       last.tables.push(table)
-      last.playedUntil = Math.max(last.playedUntil, playedUntilOf(table))
+      last.playedUntil = Math.max(last.playedUntil, playedSpanOf(table).to)
       continue
     }
 
     const session: AdminSession = {
       console: table.console,
       openedAt: table.openedAt,
-      playedUntil: playedUntilOf(table),
+      playedUntil: playedSpanOf(table).to,
       tables: [table]
     }
 
@@ -73,6 +69,11 @@ export const sessionsOf = (tables: readonly PlayedTable[]): AdminSession[] => {
 
   return sessions.toReversed()
 }
+
+/** The cities a session's tables were opened from, each once; none once they are forgotten. */
+export const citiesOf = (tables: readonly PlayedTable[]): string[] => [
+  ...new Set(tables.flatMap(({ city }) => (city === null ? [] : [city])))
+]
 
 /** The tables' highest seat count, where a session is read as how many played. */
 export const peakSeatsOf = (tables: readonly PlayedTable[]): number =>

@@ -82,33 +82,53 @@ describe('the statistics', () => {
     ])
   })
 
-  it('[stats] read the median table’s length and seats', () => {
-    const table = (minutes: number, peakSeats: number) => ({
-      closedAt: minutes * 60_000,
+  it('[stats] read the median of the tables that played, and count the others apart', () => {
+    const table = (tableId: string, peakSeats: number, isOwn = false) => ({
+      city: null,
+      closedAt: 50 * 60_000,
       console: null,
       door: null,
-      ending: 'closed',
+      ending: 'abandoned',
       games: ['quiz'],
       hadWall: false,
       isDriven: false,
-      isOwn: false,
+      isOwn,
       isReadyMadeChanged: false,
       openedAt: 0,
       peakSeats,
       readyMade: null,
-      roundCount: 3,
-      tableId: crypto.randomUUID()
+      roundCount: 2,
+      tableId
     })
+    const played = (tableId: string, minutes: number) => [
+      round({ endedAt: 60_000, tableId }),
+      round({ endedAt: (minutes + 1) * 60_000, tableId })
+    ]
     const stats = statsOf({
       ...window,
-      rounds: [],
-      tables: [table(10, 2), table(30, 6), table(50, 11)],
+      rounds: [
+        ...played('short', 10),
+        ...played('middle', 20),
+        ...played('long', 40),
+        round({ isDropped: true, tableId: 'dropped' })
+      ],
+      tables: [
+        table('short', 2),
+        table('middle', 6),
+        table('long', 11),
+        table('dropped', 1),
+        table('empty', 0),
+        table('mine', 0, true)
+      ],
       withOwn: false
     })
 
+    expect(stats.hidden.tables).toBe(1)
     expect(stats.tables).toMatchObject({
-      medianMinutes: 30,
-      peakSeats: { max: 11, median: 6, min: 2 }
+      count: 3,
+      medianMinutes: 20,
+      peakSeats: { max: 11, median: 6, min: 2 },
+      unplayed: 2
     })
   })
 })

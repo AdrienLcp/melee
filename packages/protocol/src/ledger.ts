@@ -122,7 +122,8 @@ export const ledgerTableSchema = z
     text,
     text,
     text,
-    flag.nullable()
+    flag.nullable(),
+    text
   ])
   .transform(
     ([
@@ -141,8 +142,11 @@ export const ledgerTableSchema = z
       browser,
       system,
       readyMade,
-      isReadyMadeChanged
+      isReadyMadeChanged,
+      city
     ]) => ({
+      /** Where Cloudflare placed the device that opened it; `null` past thirty days, with no `console`, or when it could not tell. */
+      city,
       closedAt,
       /** The device that opened it; `null` when it refused audience measurement, or opened it before the column. */
       console:

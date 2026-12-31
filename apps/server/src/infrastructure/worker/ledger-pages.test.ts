@@ -14,7 +14,11 @@ import { API_ROUTES, fillRoute } from '@melee/protocol/routes'
 
 import { inProcessReportStore } from '@/infrastructure/node/in-process-report-store'
 import { createApp } from '@/infrastructure/node/node-app'
-import type { RoundRow, TableRow } from '@/infrastructure/reports/ledger-rows'
+import {
+  CITY_RETENTION_MS,
+  type RoundRow,
+  type TableRow
+} from '@/infrastructure/reports/ledger-rows'
 import type { ReportStore } from '@/infrastructure/reports/report-store'
 
 import { d1ReportStore } from './d1-report-store'
@@ -57,6 +61,7 @@ const round: RoundRow = {
 
 const table: TableRow = {
   build: 'b',
+  city: 'Lyon',
   closedAt: 5000,
   console: { browser: 'chrome', id: 'abcdefghijkl', system: 'android' },
   door: 'lobby',
@@ -87,11 +92,15 @@ const databaseStore = (): ReportStore => {
     bind: (...values: SQLInputValue[]) => ({
       first: async (column: string) =>
         database.prepare(sql).get(...values)?.[column] ?? null,
-      run: async () => database.prepare(sql).run(...values)
+      run: async () => ({ meta: database.prepare(sql).run(...values) })
     })
   })
 
-  return d1ReportStore({ prepare })
+  return d1ReportStore({
+    batch: async (statements: { run: () => Promise<unknown> }[]) =>
+      Promise.all(statements.map(async (statement) => statement.run())),
+    prepare
+  })
 }
 
 const hours = { from: 0, to: 10_000 }
@@ -126,6 +135,21 @@ describe.each([
       )
     ).toEqual({ pays: { r1: pay }, readyMadeSettings, settings })
     expect(await store.tableDetail('none')).toBeNull()
+  })
+
+  it('[ledger] forgets a table’s city after thirty days and keeps its row', async () => {
+    const store = storeOf()
+    await store.keepTable({ ...table })
+    const cityAt = async (now: number) => {
+      await store.purge({ now })
+
+      return ledgerTablesPageSchema
+        .parse(JSON.parse(await store.tablesPage(hours)))
+        .map(({ city }) => city)
+    }
+
+    expect(await cityAt(table.closedAt + CITY_RETENTION_MS)).toEqual(['Lyon'])
+    expect(await cityAt(table.closedAt + CITY_RETENTION_MS + 1)).toEqual([null])
   })
 })
 

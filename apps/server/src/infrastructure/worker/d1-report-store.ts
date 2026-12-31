@@ -10,7 +10,10 @@ import {
 import { LEDGER_PAGE_ROWS, type LedgerQuery } from '@melee/protocol/ledger'
 
 import { logger } from '@/infrastructure/logging/logger'
-import { LEDGER_RETENTION_MS } from '@/infrastructure/reports/ledger-rows'
+import {
+  CITY_RETENTION_MS,
+  LEDGER_RETENTION_MS
+} from '@/infrastructure/reports/ledger-rows'
 import {
   LIVE_ROOM_STALE_MS,
   LIVE_ROOMS_LISTED_MAX,
@@ -47,7 +50,7 @@ const ROUNDS_PAGE = `SELECT json_group_array(json_array(
 const TABLES_PAGE = `SELECT json_group_array(json_array(
     table_id, opened_at, closed_at, peak_seats, had_wall, json(games), rounds,
     ending, door, is_own, is_driven, console_id, browser_name, system,
-    ready_made, ready_made_changed)) AS page
+    ready_made, ready_made_changed, city)) AS page
   FROM (SELECT * FROM tables
     WHERE (closed_at, table_id) > (?, ?) AND closed_at <= ?
     ORDER BY closed_at, table_id LIMIT ?)`
@@ -230,8 +233,8 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           `INSERT OR REPLACE INTO tables (table_id, opened_at, closed_at,
             peak_seats, had_wall, games, rounds, ending, door, is_own,
             is_driven, build, console_id, browser_name, system, ready_made,
-            ready_made_changed, settings, ready_made_settings)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            ready_made_changed, settings, ready_made_settings, city)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .bind(
           row.tableId,
@@ -254,7 +257,8 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
           row.settings === null ? null : JSON.stringify(row.settings),
           row.readyMadeSettings === null
             ? null
-            : JSON.stringify(row.readyMadeSettings)
+            : JSON.stringify(row.readyMadeSettings),
+          row.city
         )
         .run()
     )
@@ -285,7 +289,12 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
         .bind(now - LEDGER_RETENTION_MS),
       database
         .prepare('DELETE FROM tables WHERE closed_at < ?')
-        .bind(now - LEDGER_RETENTION_MS)
+        .bind(now - LEDGER_RETENTION_MS),
+      database
+        .prepare(
+          'UPDATE tables SET city = NULL WHERE closed_at < ? AND city IS NOT NULL'
+        )
+        .bind(now - CITY_RETENTION_MS)
     ])
 
     return {

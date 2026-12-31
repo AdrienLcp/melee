@@ -44,6 +44,7 @@ const table = ({
   lastResultsAt?: number
   openedAt: number
 }): PlayedTable => ({
+  city: null,
   closedAt,
   console:
     consoleId === null

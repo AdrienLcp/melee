@@ -3,6 +3,30 @@ import type { LedgerRound, LedgerTable } from '@melee/protocol/ledger'
 /** A closed table with the rounds it kept, oldest first. */
 export type PlayedTable = LedgerTable & { rounds: LedgerRound[] }
 
+/** Whether a round went to its reveal: a table opened and left, or dropped mid-round, was not played. */
+export const hasPlayed = (table: PlayedTable): boolean =>
+  table.rounds.some((round) => !round.isDropped)
+
+/**
+ * When a table played: its first round to its last results, or its opening
+ * twice with none. Never its closing, nor a round dropped by it: a table
+ * outlives its last screen by an hour.
+ */
+export const playedSpanOf = (
+  table: PlayedTable
+): { from: number; to: number } => ({
+  from: table.rounds[0]?.endedAt ?? table.openedAt,
+  to:
+    table.rounds.findLast((round) => !round.isDropped)?.endedAt ??
+    table.openedAt
+})
+
+export const playedMinutesOf = (table: PlayedTable): number => {
+  const { from, to } = playedSpanOf(table)
+
+  return Math.max(to - from, 0) / 60_000
+}
+
 const isMarked = (row: { isDriven: boolean; isOwn: boolean }): boolean =>
   row.isOwn || row.isDriven
 

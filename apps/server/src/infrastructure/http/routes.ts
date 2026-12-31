@@ -54,6 +54,7 @@ import {
   type RateLimiter,
   reportLimitKey
 } from '@/infrastructure/http/rate-limit'
+import { requestCityOf } from '@/infrastructure/http/request-city'
 import { logger } from '@/infrastructure/logging/logger'
 import { answerMcp } from '@/infrastructure/mcp/mcp-endpoint'
 import {
@@ -385,7 +386,16 @@ export const registerHttpRoutes = ({
       const opened = await rooms.openRoom({
         games,
         locale,
-        marks: { console, door, isDriven, isOwnDevice, recentContentIds }
+        marks: {
+          // A device that refused audience measurement sends no `console`, and
+          // that refusal covers its city too.
+          city: console === null ? null : requestCityOf(context.req.raw),
+          console,
+          door,
+          isDriven,
+          isOwnDevice,
+          recentContentIds
+        }
       })
 
       if (opened === null) {

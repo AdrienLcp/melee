@@ -130,6 +130,13 @@ const Statement: React.FC<{
           period={period}
         />
         {before(format.count(previous.tables.count))}
+        {current.tables.unplayed > 0 && (
+          <span className='aside'>
+            {translate('admin.statement.tables.unplayed', {
+              count: current.tables.unplayed
+            })}
+          </span>
+        )}
       </StatementCell>
       <StatementCell
         label={translate('admin.statement.seats.label')}

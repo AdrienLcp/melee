@@ -206,7 +206,7 @@ export const FR_DICTIONARY = defineDictionary({
       },
       games: 'Jeux',
       length: 'Durée',
-      lengthTip: 'De l’ouverture de la table à sa fin.',
+      lengthTip: 'De la première manche à la dernière.',
       rounds: 'Manches',
       seats: 'Places',
       seatsTip: 'Places occupées au plus fort de la table.',
@@ -414,6 +414,8 @@ export const FR_DICTIONARY = defineDictionary({
         safari: 'Safari',
         'samsung-internet': 'Samsung Internet'
       },
+      cityTip:
+        'Estimée par Cloudflare d’après la connexion, donc approximative. Effacée 30 jours après la fin de la table.',
       consoles: defineTranslation('{count:plural}', {
         plural: {
           count: {
@@ -513,7 +515,7 @@ export const FR_DICTIONARY = defineDictionary({
         hoursFlat: '{h:number} h',
         label: 'Durée d’une table',
         minutes: '{n:number} min',
-        tip: 'Durée médiane entre l’ouverture et la fin d’une table.'
+        tip: 'Durée médiane, de la première manche d’une table à la dernière.'
       },
       rounds: {
         label: 'Manches',
@@ -526,7 +528,15 @@ export const FR_DICTIONARY = defineDictionary({
       },
       tables: {
         label: 'Tables',
-        tip: 'Tables terminées sur la période, qu’elles aient été fermées, vidées ou laissées inactives.'
+        tip: 'Tables terminées sur la période avec au moins une manche jouée jusqu’à sa révélation. Les autres sont comptées à part.',
+        unplayed: defineTranslation('{count:plural}', {
+          plural: {
+            count: {
+              one: '{?} ouverte sans jouer',
+              other: '{?} ouvertes sans jouer'
+            }
+          }
+        })
       }
     },
     table: {
@@ -2406,7 +2416,7 @@ export const FR_DICTIONARY = defineDictionary({
       recentTables:
         'Les parties des dernières tables que tu as tenues, avec le code de chacune, quand elle a été jouée et combien de manches elle a duré, pour en relancer une.',
       rounds:
-        'Pour chaque manche jouée, Mêlée garde une ligne de chiffres : le jeu, sa rubrique, son niveau et sa langue, l’identifiant de ce qui a été tiré et son intitulé tel que Mêlée l’a écrit — un thème, une question, le titre et l’artiste d’un morceau —, le mode de réponse, combien ont joué, répondu et trouvé, le temps de réponse médian, combien ont choisi chaque proposition, combien ont pris chaque mise, combien d’écrans ont demandé à revoir la question et, pour chaque joueur reconnu seulement à la couleur et à la forme de son pion, la mise qu’il a prise, si sa réponse était juste ou à quelle distance elle tombait, en combien de temps il a répondu, ce que la manche lui a payé et de combien de cases il a avancé. Pour chaque table, à sa fermeture : sa durée, le plus grand nombre de joueurs, si un grand écran l’a affichée, ses jeux et son nombre de manches, comment elle s’est terminée, d’où elle a été ouverte, ses réglages et ceux de la partie toute prête qu’elle a chargée — jamais un mot tapé par l’hôte, ni le nom d’une partie, ni une playlist, ni une recherche, ni une catégorie à lui —, si un programme pilotait le navigateur qui l’a ouverte et, sauf si cet appareil refuse la mesure d’audience, l’identifiant qu’il a tiré pour lui-même avec son navigateur et son système, pour que les tables qu’un appareil ouvre à la suite se lisent comme une seule session. Les deux sont reliées par un identifiant tiré au hasard, jamais le code de la table, et ne contiennent ni pseudo, ni ta réponse elle-même, ni rien de ce que tu as tapé, ni adresse IP. Elles servent à corriger les questions et à équilibrer les jeux, et sont supprimées au bout de 13 mois.',
+        'Pour chaque manche jouée, Mêlée garde une ligne de chiffres : le jeu, sa rubrique, son niveau et sa langue, l’identifiant de ce qui a été tiré et son intitulé tel que Mêlée l’a écrit — un thème, une question, le titre et l’artiste d’un morceau —, le mode de réponse, combien ont joué, répondu et trouvé, le temps de réponse médian, combien ont choisi chaque proposition, combien ont pris chaque mise, combien d’écrans ont demandé à revoir la question et, pour chaque joueur reconnu seulement à la couleur et à la forme de son pion, la mise qu’il a prise, si sa réponse était juste ou à quelle distance elle tombait, en combien de temps il a répondu, ce que la manche lui a payé et de combien de cases il a avancé. Pour chaque table, à sa fermeture : sa durée, le plus grand nombre de joueurs, si un grand écran l’a affichée, ses jeux et son nombre de manches, comment elle s’est terminée, d’où elle a été ouverte, ses réglages et ceux de la partie toute prête qu’elle a chargée — jamais un mot tapé par l’hôte, ni le nom d’une partie, ni une playlist, ni une recherche, ni une catégorie à lui —, si un programme pilotait le navigateur qui l’a ouverte et, sauf si cet appareil refuse la mesure d’audience, l’identifiant qu’il a tiré pour lui-même avec son navigateur et son système, pour que les tables qu’un appareil ouvre à la suite se lisent comme une seule session, et la ville où Cloudflare situe sa connexion, pour savoir où Mêlée est joué — cette ville est effacée au bout de 30 jours. Les deux sont reliées par un identifiant tiré au hasard, jamais le code de la table, et ne contiennent ni pseudo, ni ta réponse elle-même, ni rien de ce que tu as tapé, ni adresse IP. Elles servent à corriger les questions et à équilibrer les jeux, et sont supprimées au bout de 13 mois.',
       savedEvenings:
         'Les parties que tu as enregistrées sous un nom, chaque jeu avec ses réglages, et leur déroulé, pour les relancer.',
       seats:

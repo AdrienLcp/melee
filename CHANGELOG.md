@@ -281,6 +281,11 @@ one part.
 
 ### Improvements
 
+- `[Game]` `[Server]` **`/admin` counts the tables that played.** One opened and
+  left no longer pulls the medians down: it is counted apart. A table's length
+  runs from its first round to its last, without the hour an empty table waits
+  before closing. Its city shows for 30 days, unless the device that opened it
+  refuses audience measurement.
 - `[Game]` **A page left open updates itself.** The home and the other public
   pages reload onto a new version once nobody has touched them for a minute,
   never over an open panel or a half-typed code. A room is left alone.

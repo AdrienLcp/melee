@@ -150,6 +150,8 @@ export type ReviewFlagger = PlayerId | 'console'
  * the two markers are what `/admin` leaves out by default.
  */
 export type RoomLedger = {
+  /** The city the table was opened from, `null` when its device refused audience measurement. */
+  city: string | null
   /** The device that opened the table, `null` when it refused audience measurement. */
   console: TableConsole | null
   door: TableDoor | null

@@ -1,5 +1,7 @@
 import type { LedgerRound, LedgerTable } from '@melee/protocol/ledger'
 
+import { hasPlayed, playedMinutesOf, tablesOf } from './tables'
+
 /**
  * How often a question must have been played before `/admin` shows it on its
  * own: below that, one table's luck reads as the question's difficulty, and
@@ -56,9 +58,6 @@ const medianOf = (values: readonly number[]): number | null => {
     ? (sorted[middle] ?? null)
     : ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2
 }
-
-const minutesOf = (row: LedgerTable): number =>
-  (row.closedAt - row.openedAt) / 60_000
 
 /** Picks summed over a question's rounds, the right candidate apart from the decoys. */
 const picksOf = (
@@ -122,7 +121,14 @@ export const statsOf = ({
     ({ closedAt }) => closedAt >= from && closedAt <= to
   )
   const rounds = withOwn ? allRounds : allRounds.filter((row) => !isMarked(row))
-  const tables = withOwn ? allTables : allTables.filter((row) => !isMarked(row))
+  const closed = tablesOf({
+    from,
+    rounds: everyRound,
+    tables: everyTable,
+    to,
+    withOwn
+  })
+  const tables = closed.filter(hasPlayed)
   const played = rounds.filter((row) => !row.isDropped)
   const days = new Map<number, { rounds: number; tables: number }>()
 
@@ -136,7 +142,7 @@ export const statsOf = ({
     days.set(dayOf(row.closedAt), { ...day, tables: day.tables + 1 })
   }
 
-  const lengths = tables.map(minutesOf)
+  const lengths = tables.map(playedMinutesOf)
   const seats = tables.map((row) => row.peakSeats)
   const medianSeats = medianOf(seats)
 
@@ -212,7 +218,7 @@ export const statsOf = ({
     from,
     hidden: {
       rounds: allRounds.length - rounds.length,
-      tables: allTables.length - tables.length
+      tables: allTables.length - closed.length
     },
     tables: {
       byDoor: groupedBy(tables, (row) => String(row.door)).map((group) => ({
@@ -229,7 +235,7 @@ export const statsOf = ({
         return {
           minutes: label,
           tables: tables.filter((row) => {
-            const minutes = minutesOf(row)
+            const minutes = playedMinutesOf(row)
 
             return minutes >= over && minutes < under
           }).length
@@ -252,6 +258,8 @@ export const statsOf = ({
               min: Math.min(...seats)
             },
       rounds: tables.reduce((sum, row) => sum + row.roundCount, 0),
+      /** Opened then left with no round revealed: in no other figure here. */
+      unplayed: closed.length - tables.length,
       withWall: tables.filter((row) => row.hadWall).length
     },
     to,

@@ -179,7 +179,7 @@ const rate = ({
 const lines = [
   `${origin}, last ${days} days${values['with-own'] ? ', own tables included' : ''}`,
   `${stats.totals.rounds} rounds (${stats.totals.dropped} dropped), ${stats.tables.count} tables (${stats.tables.withWall} with a wall), ${stats.totals.flags} flags`,
-  `left out: ${stats.hidden.rounds} rounds, ${stats.hidden.tables} tables`,
+  `left out: ${stats.hidden.rounds} rounds, ${stats.hidden.tables} tables; ${stats.tables.unplayed} more opened and never played`,
   '',
   'game            rounds  dropped  right  median  flags',
   ...stats.byGame.map(

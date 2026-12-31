@@ -3,7 +3,12 @@ import type React from 'react'
 import { gameKindSchema } from '@melee/protocol/game'
 import { reportBrowsers, reportSystems } from '@melee/protocol/http'
 
-import type { PlayedTable } from '@melee/core/ledger/tables'
+import {
+  hasPlayed,
+  type PlayedTable,
+  playedMinutesOf,
+  playedSpanOf
+} from '@melee/core/ledger/tables'
 
 import { Button } from '@/presentation/components/button'
 import { SpineMark } from '@/presentation/components/spine-mark'
@@ -14,10 +19,10 @@ import { StatementCell } from './activity-view'
 import { type AdminFormat, useAdminFormat } from './admin-format'
 import {
   type AdminSession,
+  citiesOf,
   consoleNumbersOf,
   gameCountsOf,
   peakSeatsOf,
-  playedUntilOf,
   sessionsOf
 } from './admin-sessions'
 import { StatTip } from './stat-tip'
@@ -72,17 +77,19 @@ export const ConsoleName: React.FC<{
   )
 }
 
-/** When a table played: its first round to its last, or its whole life with none. */
-export const playedSpanOf = (
-  table: PlayedTable
-): { from: number; to: number } => ({
-  from: table.rounds[0]?.endedAt ?? table.openedAt,
-  to: playedUntilOf(table)
-})
+/** Where a set of tables was opened from, nothing when no city is known. */
+export const CityNames: React.FC<{ tables: readonly PlayedTable[] }> = ({
+  tables
+}) => {
+  const translate = useTranslate()
+  const cities = citiesOf(tables)
 
-/** How long a table played, from its opening to its last results. */
-export const minutesOf = (table: PlayedTable): number =>
-  (playedUntilOf(table) - table.openedAt) / 60_000
+  return cities.length === 0 ? null : (
+    <StatTip tip={translate('admin.sessions.cityTip')}>
+      {cities.join(', ')}
+    </StatTip>
+  )
+}
 
 export const EndingPill: React.FC<{ ending: string }> = ({ ending }) => {
   const translate = useTranslate()
@@ -229,6 +236,7 @@ const SessionArticle: React.FC<{
       <header>
         <div className='session-who'>
           <DeviceName number={number} session={session} />
+          <CityNames tables={session.tables} />
           {isOwn && (
             <span className='pill'>{translate('admin.sessions.mine')}</span>
           )}
@@ -293,7 +301,7 @@ const SessionArticle: React.FC<{
                   {format.clock(table.openedAt)}
                 </Button>
               </th>
-              <td className='num'>{format.length(minutesOf(table))}</td>
+              <td className='num'>{format.length(playedMinutesOf(table))}</td>
               <td className='num'>{table.rounds.length}</td>
               <td className='num'>{table.peakSeats}</td>
               <td className='wide-only'>
@@ -324,7 +332,7 @@ export const SessionsView: React.FC<{
 }> = ({ onOpenTable, tables }) => {
   const translate = useTranslate()
   const format = useAdminFormat()
-  const played = tables.filter((table) => table.rounds.length > 0)
+  const played = tables.filter(hasPlayed)
   const empty = tables.length - played.length
   const sessions = sessionsOf(played)
   const numbers = consoleNumbersOf(played)
