@@ -3,7 +3,6 @@ import { parseArgs } from 'node:util'
 
 import { readSecret } from './bitwarden.ts'
 import { HOSTING } from './hosting.ts'
-import { SECRET_ENTRIES } from './secret-entries.ts'
 import {
   exitWithError,
   printStep,
@@ -24,13 +23,11 @@ Usage: pnpm worker:secret <NAME> <entry> --env <production|staging> [--dry-run]
   <NAME>      the variable the Worker reads (ADMIN_TOKEN)
   <entry>     the personal Bitwarden entry holding it ("melee ADMIN_TOKEN staging")
   --env       the Worker to set it on: production (melee) or staging (melee-staging)
-  --dry-run   read both secrets, say what would be set, set nothing
+  --dry-run   read the entry, say what would be set, set nothing
   -h, --help  this help
 
 Needs wrangler and wrangler.jsonc in HOSTING.workerDirectory (hosting.ts), the Worker
-deployed once, and the environment's Bitwarden deploy token
-("${SECRET_ENTRIES.cloudflareDeployToken.production}" or
-"${SECRET_ENTRIES.cloudflareDeployToken.staging}", docs/operations/secrets.md).
+deployed once, and this machine logged in to Cloudflare (\`wrangler login\`).
 Exits 0 once set, 1 when a secret cannot be read or Wrangler refuses, 2 on a
 bad option.`
 
@@ -81,13 +78,9 @@ if (!environment) {
   process.exit(2)
 }
 
-const unwrap = (secret: ReturnType<typeof readSecret>) =>
+const secret = readSecret(entry)
+const value =
   secret.status === 'success' ? secret.data : exitWithError(SCOPE, secret.error)
-
-const value = unwrap(readSecret(entry))
-const cloudflareToken = unwrap(
-  readSecret(SECRET_ENTRIES.cloudflareDeployToken[environment])
-)
 const wranglerEnv = environment === 'staging' ? ' --env staging' : ''
 
 if (values['dry-run']) {
@@ -98,13 +91,15 @@ if (values['dry-run']) {
   process.exit(0)
 }
 
+// a token left in the terminal would win over the login
+const { CLOUDFLARE_API_TOKEN: _token, ...loginEnv } = process.env
+
 // the value reaches Wrangler on stdin only; its own output stays on the console
 const set = runCommand(`pnpm exec wrangler secret put ${name}${wranglerEnv}`, {
   cwd: join(REPOSITORY_ROOT, HOSTING.workerDirectory),
   env: {
-    ...process.env,
-    CLOUDFLARE_ACCOUNT_ID: HOSTING.cloudflareAccountId,
-    CLOUDFLARE_API_TOKEN: cloudflareToken
+    ...loginEnv,
+    CLOUDFLARE_ACCOUNT_ID: HOSTING.cloudflareAccountId
   },
   input: value
 })

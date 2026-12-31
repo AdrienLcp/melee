@@ -182,10 +182,10 @@ read without a code (a shared, public deck) would reopen this.
 
 ## Worker secrets
 
-The only value the Worker reads as a secret is `ADMIN_TOKEN`, one per
-environment ([secrets.md](secrets.md), _The entries_). The value goes from
-Bitwarden to Wrangler without being printed, with the environment's deploy
-token; the script runs Wrangler in `apps/server` (`workerDirectory` in
+The Worker reads two secrets: `ADMIN_TOKEN`, one per environment, and
+`CLOUDFLARE_ANALYTICS_TOKEN`, production's alone ([secrets.md](secrets.md),
+_The entries_). The value goes from Bitwarden to Wrangler without being
+printed, through this machine's `wrangler login`; the script runs Wrangler in `apps/server` (`workerDirectory` in
 `scripts/operations/hosting.ts`):
 
 ```powershell
@@ -196,8 +196,12 @@ pnpm worker:secret ADMIN_TOKEN "melee ADMIN_TOKEN production" --env production
 pnpm worker:secret ADMIN_TOKEN "melee ADMIN_TOKEN staging" --env staging
 ```
 
+```powershell
+pnpm worker:secret CLOUDFLARE_ANALYTICS_TOKEN "melee CLOUDFLARE_ANALYTICS_TOKEN production" --env production
+```
+
 Expected: Wrangler's `Success! Uploaded secret ADMIN_TOKEN`, then
-`ADMIN_TOKEN set on <environment> from "…"`. `--dry-run` reads both secrets
+`ADMIN_TOKEN set on <environment> from "…"`. `--dry-run` reads the entry
 and sets nothing.
 
 The other commands of this page run in a terminal set up by hand: unlock
