@@ -11,6 +11,8 @@
     @include piece.piece(var(--radius-l))
 
     --fill: var(--line-up, var(--card))
+    --reach-end: 0rem
+    --reach-start: 0rem
     --chipboard: var(--party-ink)
     --muted: color-mix(in oklab, var(--party-ink) 72%, var(--fill))
 
@@ -36,10 +38,8 @@
       -webkit-tap-highlight-color: transparent
 
       &::after
-        border-radius: inherit
-        content: ''
-        inset: 0
-        position: absolute
+        @include piece.reach
+
         z-index: 0
 
     // One bar the lid's width, whatever the count: its entries share it, so
@@ -151,6 +151,8 @@
 
     @media (hover: hover) and (pointer: fine)
       &:has(.open[data-hovered])
+        --reach-end: calc(var(--edge) * 0.75)
+
         box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
         transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
 
@@ -158,6 +160,8 @@
           translate: var(--space-2xs) 0
 
     &:has(.open:is([data-pressed], [data-pending]))
+      --reach-start: calc(var(--edge) * 1.75)
+
       box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
       transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
 

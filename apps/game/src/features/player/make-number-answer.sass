@@ -415,6 +415,10 @@
         color: var(--on-primary)
         transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
 
+        // Held down, it lifts twice as far.
+        &:not([data-disabled])[data-hovered]:not([data-pressed])
+          --reach-end: calc(var(--edge) * 1.5)
+
       &[data-disabled]
         cursor: default
 

@@ -643,6 +643,9 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A press answers right up to its edge.** A button, a tile or a lid
+  lifts under the pointer, and a click on the edge it had just left did
+  nothing.
 - `[Game]` `[Server]` **`/admin` opens again, and asks for its key only when
   the key is refused.** The statistics had outgrown the processor time
   Cloudflare gives a request, and the page took that failure for a wrong key.

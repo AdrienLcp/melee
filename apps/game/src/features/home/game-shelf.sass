@@ -110,16 +110,21 @@ $longest-word-ems: 5.9
 
       &:is(.shelf-row:not([data-disabled]) *)
         &:is([data-pressed], [data-pending]):not(:has(.spine-rules[data-pressed])) .spine
+          --reach-start: calc(var(--edge) * 1.75)
+
           box-shadow: calc(var(--edge) * 0.25) calc(var(--edge) * 0.25) 0 0 var(--chipboard), var(--shadow-pressed)
           transform: translate(calc(var(--edge) * 0.75), calc(var(--edge) * 0.75))
 
         @media (hover: hover) and (pointer: fine)
           &[data-hovered]:not([data-pressed], [data-pending], :has(.spine-rules[data-hovered])) .spine
+            --reach-end: calc(var(--edge) * 0.75)
+
             box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard), var(--shadow-lifted)
             transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
 
     .spine
       @include piece.piece(var(--radius-s))
+      @include piece.keeps-pointer
 
       --ground: var(--field)
 

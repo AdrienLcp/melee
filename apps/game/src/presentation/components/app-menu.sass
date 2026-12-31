@@ -2,6 +2,7 @@
 @use '../styles/fold'
 @use '../styles/invitation'
 @use '../styles/layout'
+@use '../styles/piece'
 @use '../styles/typography'
 @use '@adrienlcp/styles/accessibility'
 
@@ -257,14 +258,19 @@
       padding: 0 var(--space-s)
       position: relative
       transition: transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out), background-color var(--transition-fast, 0s) var(--ease-out), color var(--transition-fast, 0s) var(--ease-out)
+      @include piece.keeps-pointer
 
       &[data-pressed],
       &[aria-expanded='true']
+        --reach-start: calc(var(--edge) * 1.75)
+
         box-shadow: 0 0 0 0 var(--chipboard)
         transform: translate(var(--edge), var(--edge))
 
       @media (hover: hover) and (pointer: fine)
         &[data-hovered]:not([data-pressed], [aria-expanded='true'])
+          --reach-end: calc(var(--edge) * 0.75)
+
           box-shadow: calc(var(--edge) * 1.75) calc(var(--edge) * 1.75) 0 0 var(--chipboard)
           transform: translate(calc(var(--edge) * -0.75), calc(var(--edge) * -0.75))
 

@@ -91,7 +91,6 @@
       gap: 0.3em
       min-block-size: 0
       min-width: 0
-      overflow: hidden
       padding: 0.45em 0.5em
       text-align: start
       touch-action: manipulation
@@ -102,6 +101,9 @@
 
         font-size: clamp(var(--text-xs), min(4.4cqi, 6.2cqb), var(--text-xl))
         hyphens: auto
+        min-block-size: 0
+        overflow: clip
+        overflow-clip-margin: 0.2em
         overflow-wrap: break-word
         text-wrap: balance
 

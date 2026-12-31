@@ -53,7 +53,9 @@ export const PartyLid: React.FC<PartyLidProps> = ({
             <ArrowIcon />
           </PendingGlyph>
         </span>
-        <span className='picture'>{picture}</span>
+        <span className='crop'>
+          <span className='picture'>{picture}</span>
+        </span>
       </Link>
     )}
   </TableOpener>

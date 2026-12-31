@@ -1,12 +1,14 @@
 // Side-effect module: the component's rules, in the components layer.
 
 @use '../../presentation/styles/focus'
+@use '../../presentation/styles/piece'
 @use '../../presentation/styles/typography'
 
 @layer components
   // The empty box among the lids: its name, an arrow and a plus.
   .compose-lid
     @include focus.ring
+    @include piece.keeps-pointer
 
     --edge: 0.25rem
 
@@ -20,7 +22,7 @@
     display: grid
     grid-template-columns: minmax(0, 1fr) auto
     grid-template-rows: auto auto 1fr
-    overflow: hidden
+    min-width: 0
     padding: var(--space-m)
     row-gap: var(--space-xs)
     text-decoration: none
@@ -28,6 +30,8 @@
     view-transition-name: compose
 
     &[data-hovered]
+      --reach-end: var(--edge)
+
       box-shadow: calc(var(--edge) * 2) calc(var(--edge) * 2) 0 0 var(--chipboard), var(--shadow-lifted)
       transform: translate(calc(var(--edge) * -1), calc(var(--edge) * -1))
 

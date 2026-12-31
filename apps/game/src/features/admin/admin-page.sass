@@ -149,6 +149,8 @@
       overflow-wrap: anywhere
 
     .report-row
+      @include piece.keeps-pointer
+
       cursor: pointer
       grid-template-columns: 1fr
       outline: var(--stroke-bold) solid transparent
@@ -161,6 +163,7 @@
       @media (hover: hover) and (pointer: fine)
         &[data-hovered]
           translate: 0 -0.125rem
+          --reach-end: 0.125rem
 
     // One card for a fault told several times: its reports are ruled rows
     // inside it, never cards of their own.

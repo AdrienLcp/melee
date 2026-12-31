@@ -24,7 +24,6 @@
     grid-template-rows: auto 1fr
     isolation: isolate
     justify-items: start
-    overflow: hidden
     padding: var(--space-m)
     text-align: start
     text-decoration: none
@@ -109,14 +108,20 @@
     // The drawing stands off the fill: the lid's colour lightened, cut out
     // with a contour of its ink, cropped by the lid's corner. The rack says how
     // large it is for the lid's shape.
+    .crop
+      border-radius: calc(var(--radius-l) - var(--stroke-bold))
+      inset: 0
+      overflow: hidden
+      pointer-events: none
+      position: absolute
+      z-index: -1
+
     .picture
       inset-block-end: var(--picture-foot)
       inset-inline-end: var(--picture-end)
-      pointer-events: none
       position: absolute
       transition: transform var(--transition-base, 0s) var(--ease-out)
       width: var(--picture)
-      z-index: -1
 
     .party-motif
       color: var(--picture-fill)
