@@ -711,13 +711,7 @@
   },
   {
     "accepted": {
-      "en": [
-        "Great Pyramid",
-        "Pyramid of Khufu",
-        "Pyramid of Cheops",
-        "Khufu",
-        "Cheops"
-      ],
+      "en": ["Great Pyramid", "Pyramid of Khufu", "Pyramid of Cheops", "Khufu", "Cheops"],
       "fr": ["Grande Pyramide", "Pyramide de Khéops", "Khéops"],
       "pt": ["Grande Pirâmide", "Pirâmide de Quéops", "Quéops"]
     },
@@ -3400,12 +3394,7 @@
     "accepted": {
       "en": ["Dom Luis I Bridge", "Ponte Luis I", "Ponte Dom Luis I"],
       "fr": ["Ponte Luís I", "Pont Dom-Luís-Ier", "Pont Luís-Ier"],
-      "pt": [
-        "Ponte D. Luís",
-        "Ponte D. Luís I",
-        "Ponte Dom Luís I",
-        "Ponte Dom Luís"
-      ]
+      "pt": ["Ponte D. Luís", "Ponte D. Luís I", "Ponte Dom Luís I", "Ponte Dom Luís"]
     },
     "clues": [
       {
@@ -3826,12 +3815,7 @@
   },
   {
     "accepted": {
-      "en": [
-        "St Basil’s",
-        "Saint Basil’s",
-        "St Basil’s Cathedral",
-        "Saint Basil"
-      ],
+      "en": ["St Basil’s", "Saint Basil’s", "St Basil’s Cathedral", "Saint Basil"],
       "fr": ["Saint-Basile", "Basile-le-Bienheureux"],
       "pt": ["São Basílio"]
     },
@@ -4245,6 +4229,1616 @@
       "en": "Iguazu Falls",
       "fr": "Chutes d’Iguazú",
       "pt": "Cataratas do Iguaçu"
+    },
+    "tier": "hard",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Louvre", "The Louvre"],
+      "fr": ["Louvre", "Le Louvre"],
+      "pt": ["Louvre", "O Louvre"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It began as a fortress, built around 1190 by Philip Augustus.",
+          "fr": "Il a d’abord été une forteresse, bâtie vers 1190 par Philippe Auguste.",
+          "pt": "Começou por ser uma fortaleza, construída por volta de 1190 por Filipe Augusto."
+        }
+      },
+      {
+        "text": {
+          "en": "The kings of France lived there until they preferred Versailles.",
+          "fr": "Les rois de France y ont vécu avant de lui préférer Versailles.",
+          "pt": "Os reis de França viveram lá antes de preferirem Versalhes."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1911 an Italian workman walked out with a painting under his smock.",
+          "fr": "En 1911, un ouvrier italien en est sorti avec un tableau sous sa blouse.",
+          "pt": "Em 1911, um operário italiano saiu de lá com um quadro debaixo da bata."
+        }
+      },
+      {
+        "text": {
+          "en": "The Venus de Milo and the Winged Victory of Samothrace are on show there.",
+          "fr": "La Vénus de Milo et la Victoire de Samothrace y sont exposées.",
+          "pt": "A Vénus de Milo e a Vitória de Samotrácia estão lá expostas."
+        }
+      },
+      {
+        "text": {
+          "en": "You go in through a glass pyramid to see the Mona Lisa.",
+          "fr": "On y entre par une pyramide de verre pour voir la Joconde.",
+          "pt": "Entra-se por uma pirâmide de vidro para ver a Mona Lisa."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Musée d’Orsay",
+        "fr": "Musée d’Orsay",
+        "pt": "Museu d’Orsay"
+      },
+      {
+        "en": "British Museum",
+        "fr": "British Museum",
+        "pt": "Museu Britânico"
+      },
+      {
+        "en": "Prado Museum",
+        "fr": "Musée du Prado",
+        "pt": "Museu do Prado"
+      }
+    ],
+    "homeCountry": null,
+    "id": "louvre",
+    "name": {
+      "en": "Louvre Museum",
+      "fr": "Musée du Louvre",
+      "pt": "Museu do Louvre"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["The White House"],
+      "fr": ["La Maison-Blanche"],
+      "pt": ["A Casa Branca"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "British soldiers set fire to it in 1814.",
+          "fr": "Les soldats britanniques l’ont incendiée en 1814.",
+          "pt": "Os soldados britânicos incendiaram-na em 1814."
+        }
+      },
+      {
+        "text": {
+          "en": "It has 132 rooms and 35 bathrooms.",
+          "fr": "Elle compte 132 pièces et 35 salles de bains.",
+          "pt": "Tem 132 divisões e 35 casas de banho."
+        }
+      },
+      {
+        "text": {
+          "en": "George Washington chose the site but never lived there.",
+          "fr": "George Washington en a choisi l’emplacement, mais n’y a jamais habité.",
+          "pt": "George Washington escolheu o local, mas nunca lá viveu."
+        }
+      },
+      {
+        "text": {
+          "en": "Its address is 1600 Pennsylvania Avenue.",
+          "fr": "Son adresse est le 1600 Pennsylvania Avenue.",
+          "pt": "A sua morada é 1600 Pennsylvania Avenue."
+        }
+      },
+      {
+        "text": {
+          "en": "The president of the United States works there, in the Oval Office.",
+          "fr": "Le président des États-Unis y travaille dans le Bureau ovale.",
+          "pt": "O presidente dos Estados Unidos trabalha lá, na Sala Oval."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Capitol",
+        "fr": "Capitole",
+        "pt": "Capitólio"
+      },
+      {
+        "en": "Pentagon",
+        "fr": "Pentagone",
+        "pt": "Pentágono"
+      },
+      {
+        "en": "Buckingham Palace",
+        "fr": "Buckingham Palace",
+        "pt": "Palácio de Buckingham"
+      }
+    ],
+    "homeCountry": null,
+    "id": "white-house",
+    "name": {
+      "en": "White House",
+      "fr": "Maison-Blanche",
+      "pt": "Casa Branca"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Buckingham"],
+      "fr": ["Buckingham", "Buckingham Palace"],
+      "pt": ["Buckingham", "Buckingham Palace"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Victoria was the first to make it an official residence, in 1837.",
+          "fr": "Victoria a été la première à en faire sa résidence officielle, en 1837.",
+          "pt": "Vitória foi a primeira a fazer dele residência oficial, em 1837."
+        }
+      },
+      {
+        "text": {
+          "en": "It has 775 rooms, 78 of them bathrooms.",
+          "fr": "Il compte 775 pièces, dont 78 salles de bains.",
+          "pt": "Tem 775 divisões, 78 das quais casas de banho."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1982 an intruder got as far as the Queen’s bedroom.",
+          "fr": "En 1982, un intrus y est entré jusque dans la chambre de la reine.",
+          "pt": "Em 1982, um intruso chegou até ao quarto da rainha."
+        }
+      },
+      {
+        "text": {
+          "en": "A flag shows when the sovereign is in.",
+          "fr": "Un drapeau y signale la présence du souverain.",
+          "pt": "Uma bandeira indica quando o soberano está presente."
+        }
+      },
+      {
+        "text": {
+          "en": "The King’s London palace, famous for the Changing of the Guard.",
+          "fr": "Le palais londonien du roi, célèbre pour la relève de la garde.",
+          "pt": "O palácio londrino do rei, famoso pelo render da guarda."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Windsor Castle",
+        "fr": "Château de Windsor",
+        "pt": "Castelo de Windsor"
+      },
+      {
+        "en": "Tower of London",
+        "fr": "Tour de Londres",
+        "pt": "Torre de Londres"
+      },
+      {
+        "en": "Palace of Westminster",
+        "fr": "Palais de Westminster",
+        "pt": "Palácio de Westminster"
+      }
+    ],
+    "homeCountry": null,
+    "id": "buckingham-palace",
+    "name": {
+      "en": "Buckingham Palace",
+      "fr": "Palais de Buckingham",
+      "pt": "Palácio de Buckingham"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Le Mont Blanc"],
+      "pt": ["Mont Blanc"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Jacques Balmat and Dr Paccard were first to the top, in 1786.",
+          "fr": "Jacques Balmat et le docteur Paccard en ont atteint le sommet les premiers, en 1786.",
+          "pt": "Jacques Balmat e o doutor Paccard foram os primeiros a chegar ao cume, em 1786."
+        }
+      },
+      {
+        "text": {
+          "en": "Its height changes a little between surveys, with the depth of the snow.",
+          "fr": "Sa hauteur change un peu d’une mesure à l’autre, selon l’épaisseur de la neige.",
+          "pt": "A sua altura muda um pouco de medição para medição, conforme a espessura da neve."
+        }
+      },
+      {
+        "text": {
+          "en": "A road tunnel over 11 km long has run through it since 1965.",
+          "fr": "Un tunnel routier de plus de 11 km le traverse depuis 1965.",
+          "pt": "Um túnel rodoviário com mais de 11 km atravessa-o desde 1965."
+        }
+      },
+      {
+        "text": {
+          "en": "It towers over Chamonix, between France and Italy.",
+          "fr": "Il domine Chamonix, entre la France et l’Italie.",
+          "pt": "Domina Chamonix, entre a França e a Itália."
+        }
+      },
+      {
+        "text": {
+          "en": "At more than 4,800 metres, the highest peak in the Alps.",
+          "fr": "Avec plus de 4 800 mètres, le plus haut sommet des Alpes.",
+          "pt": "Com mais de 4800 metros, o cume mais alto dos Alpes."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Mount Everest",
+        "fr": "Mont Everest",
+        "pt": "Monte Everest"
+      },
+      {
+        "en": "Matterhorn",
+        "fr": "Cervin",
+        "pt": "Matterhorn"
+      },
+      {
+        "en": "Monte Rosa",
+        "fr": "Mont Rose",
+        "pt": "Monte Rosa"
+      }
+    ],
+    "homeCountry": null,
+    "id": "mont-blanc",
+    "name": {
+      "en": "Mont Blanc",
+      "fr": "Mont Blanc",
+      "pt": "Monte Branco"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Hollywood"],
+      "fr": ["Hollywood", "Lettres Hollywood", "Les lettres d’Hollywood"],
+      "pt": ["Hollywood"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It went up in 1923 to sell building plots.",
+          "fr": "Il a été installé en 1923 pour vendre des terrains à bâtir.",
+          "pt": "Foi instalado em 1923 para vender terrenos para construção."
+        }
+      },
+      {
+        "text": {
+          "en": "It originally had four more letters.",
+          "fr": "Il comptait quatre lettres de plus à l’origine.",
+          "pt": "Tinha mais quatro letras no início."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1978 Alice Cooper and Hugh Hefner helped pay to rebuild it.",
+          "fr": "En 1978, Alice Cooper et Hugh Hefner ont aidé à payer sa reconstruction.",
+          "pt": "Em 1978, Alice Cooper e Hugh Hefner ajudaram a pagar a sua reconstrução."
+        }
+      },
+      {
+        "text": {
+          "en": "It stands on Mount Lee, above Los Angeles.",
+          "fr": "Il se dresse sur le mont Lee, au-dessus de Los Angeles.",
+          "pt": "Ergue-se no monte Lee, por cima de Los Angeles."
+        }
+      },
+      {
+        "text": {
+          "en": "Nine big white letters on the hill of American cinema.",
+          "fr": "Neuf grandes lettres blanches sur la colline du cinéma américain.",
+          "pt": "Nove grandes letras brancas na colina do cinema americano."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Walk of Fame",
+        "fr": "Walk of Fame",
+        "pt": "Passeio da Fama"
+      },
+      {
+        "en": "Times Square",
+        "fr": "Times Square",
+        "pt": "Times Square"
+      },
+      {
+        "en": "Mount Rushmore",
+        "fr": "Mont Rushmore",
+        "pt": "Monte Rushmore"
+      }
+    ],
+    "homeCountry": null,
+    "id": "hollywood-sign",
+    "name": {
+      "en": "Hollywood Sign",
+      "fr": "Panneau Hollywood",
+      "pt": "Letreiro de Hollywood"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Pompeios"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Whole loaves, turned to charcoal, were found in a baker’s oven there.",
+          "fr": "On y a retrouvé des pains carbonisés, encore entiers, dans le four d’un boulanger.",
+          "pt": "Encontraram-se lá pães carbonizados, ainda inteiros, no forno de um padeiro."
+        }
+      },
+      {
+        "text": {
+          "en": "A mosaic there warns visitors: “Beware of the dog”.",
+          "fr": "Une mosaïque y prévient le visiteur : « Attention au chien ».",
+          "pt": "Um mosaico avisa ali o visitante: «Cuidado com o cão»."
+        }
+      },
+      {
+        "text": {
+          "en": "Pliny the Younger described the disaster he witnessed.",
+          "fr": "Pline le Jeune a raconté la catastrophe dont il a été témoin.",
+          "pt": "Plínio, o Jovem, contou a catástrofe a que assistiu."
+        }
+      },
+      {
+        "text": {
+          "en": "Plaster casts show its people in their final positions.",
+          "fr": "Des moulages en plâtre montrent ses habitants dans leur dernière position.",
+          "pt": "Moldes de gesso mostram os habitantes na sua última posição."
+        }
+      },
+      {
+        "text": {
+          "en": "The Roman town buried by Vesuvius in AD 79.",
+          "fr": "La ville romaine ensevelie par le Vésuve en 79.",
+          "pt": "A cidade romana soterrada pelo Vesúvio no ano 79."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Herculaneum",
+        "fr": "Herculanum",
+        "pt": "Herculano"
+      },
+      {
+        "en": "Petra",
+        "fr": "Pétra",
+        "pt": "Petra"
+      },
+      {
+        "en": "Carthage",
+        "fr": "Carthage",
+        "pt": "Cartago"
+      }
+    ],
+    "homeCountry": null,
+    "id": "pompeii",
+    "name": {
+      "en": "Pompeii",
+      "fr": "Pompéi",
+      "pt": "Pompeia"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Vesuvius"],
+      "fr": ["Le Vésuve", "Mont Vésuve"],
+      "pt": ["Monte Vesúvio", "O Vesúvio"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Spartacus and his men took refuge on it early in their revolt.",
+          "fr": "Spartacus et ses hommes s’y sont réfugiés au début de leur révolte.",
+          "pt": "Espártaco e os seus homens refugiaram-se lá no início da revolta."
+        }
+      },
+      {
+        "text": {
+          "en": "Its last eruption, in 1944, destroyed American bombers.",
+          "fr": "Sa dernière éruption, en 1944, a détruit des bombardiers américains.",
+          "pt": "A última erupção, em 1944, destruiu bombardeiros americanos."
+        }
+      },
+      {
+        "text": {
+          "en": "A funicular used to climb it and inspired the song Funiculì, Funiculà.",
+          "fr": "Un funiculaire y grimpait et a inspiré la chanson Funiculì, funiculà.",
+          "pt": "Um funicular subia-o e inspirou a canção Funiculì, funiculà."
+        }
+      },
+      {
+        "text": {
+          "en": "It looms over the Bay of Naples.",
+          "fr": "Il domine la baie de Naples.",
+          "pt": "Domina a baía de Nápoles."
+        }
+      },
+      {
+        "text": {
+          "en": "The Italian volcano that buried Pompeii.",
+          "fr": "Le volcan italien qui a enseveli Pompéi.",
+          "pt": "O vulcão italiano que soterrou Pompeia."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Mount Etna",
+        "fr": "Etna",
+        "pt": "Etna"
+      },
+      {
+        "en": "Stromboli",
+        "fr": "Stromboli",
+        "pt": "Stromboli"
+      },
+      {
+        "en": "Krakatoa",
+        "fr": "Krakatoa",
+        "pt": "Krakatoa"
+      }
+    ],
+    "homeCountry": null,
+    "id": "vesuvius",
+    "name": {
+      "en": "Mount Vesuvius",
+      "fr": "Vésuve",
+      "pt": "Vesúvio"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Le Loch Ness", "Lac du Loch Ness"],
+      "pt": ["Loch Ness"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It holds more water than all the lakes of England and Wales together.",
+          "fr": "Il contient plus d’eau que tous les lacs d’Angleterre et du pays de Galles réunis.",
+          "pt": "Tem mais água do que todos os lagos de Inglaterra e do País de Gales juntos."
+        }
+      },
+      {
+        "text": {
+          "en": "John Cobb died there in 1952 attempting a water speed record.",
+          "fr": "John Cobb s’y est tué en 1952 en tentant un record de vitesse sur l’eau.",
+          "pt": "John Cobb morreu lá em 1952 a tentar um recorde de velocidade na água."
+        }
+      },
+      {
+        "text": {
+          "en": "The ruins of Urquhart Castle stand on its shore.",
+          "fr": "Les ruines du château d’Urquhart se dressent sur sa rive.",
+          "pt": "As ruínas do castelo de Urquhart erguem-se na sua margem."
+        }
+      },
+      {
+        "text": {
+          "en": "A famous photo from 1934 was a hoax made with a toy submarine.",
+          "fr": "Une photo célèbre de 1934 était un canular : un jouet sous-marin.",
+          "pt": "Uma fotografia célebre de 1934 era uma fraude feita com um submarino de brincar."
+        }
+      },
+      {
+        "text": {
+          "en": "The Scottish lake where a monster is said to hide.",
+          "fr": "Le lac écossais où se cacherait un monstre.",
+          "pt": "O lago escocês onde se esconderia um monstro."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Lake Geneva",
+        "fr": "Lac Léman",
+        "pt": "Lago Lemano"
+      },
+      {
+        "en": "Loch Lomond",
+        "fr": "Loch Lomond",
+        "pt": "Loch Lomond"
+      },
+      {
+        "en": "Lake Baikal",
+        "fr": "Lac Baïkal",
+        "pt": "Lago Baikal"
+      }
+    ],
+    "homeCountry": null,
+    "id": "loch-ness",
+    "name": {
+      "en": "Loch Ness",
+      "fr": "Loch Ness",
+      "pt": "Lago Ness"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Sahara Desert", "The Sahara"],
+      "fr": ["Désert du Sahara", "Le Sahara"],
+      "pt": ["Deserto do Saara", "Sahara"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its name comes from an Arabic word that simply means “desert”.",
+          "fr": "Son nom vient d’un mot arabe qui veut simplement dire « désert ».",
+          "pt": "O seu nome vem de uma palavra árabe que significa simplesmente «deserto»."
+        }
+      },
+      {
+        "text": {
+          "en": "Its dust fertilises the Amazon, across the ocean.",
+          "fr": "Ses poussières fertilisent l’Amazonie, de l’autre côté de l’océan.",
+          "pt": "As suas poeiras fertilizam a Amazónia, do outro lado do oceano."
+        }
+      },
+      {
+        "text": {
+          "en": "A few thousand years ago it was green, with hippos living in it.",
+          "fr": "Il y a quelques milliers d’années, il était vert et peuplé d’hippopotames.",
+          "pt": "Há alguns milhares de anos era verde e tinha hipopótamos."
+        }
+      },
+      {
+        "text": {
+          "en": "The Tuareg cross it with their camels.",
+          "fr": "Les Touaregs le traversent avec leurs dromadaires.",
+          "pt": "Os tuaregues atravessam-no com os seus dromedários."
+        }
+      },
+      {
+        "text": {
+          "en": "The world’s largest hot desert, in northern Africa.",
+          "fr": "Le plus grand désert chaud du monde, au nord de l’Afrique.",
+          "pt": "O maior deserto quente do mundo, no norte de África."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Gobi Desert",
+        "fr": "Désert de Gobi",
+        "pt": "Deserto de Gobi"
+      },
+      {
+        "en": "Atacama Desert",
+        "fr": "Désert d’Atacama",
+        "pt": "Deserto do Atacama"
+      },
+      {
+        "en": "Kalahari Desert",
+        "fr": "Désert du Kalahari",
+        "pt": "Deserto do Calaári"
+      }
+    ],
+    "homeCountry": null,
+    "id": "sahara",
+    "name": {
+      "en": "Sahara",
+      "fr": "Sahara",
+      "pt": "Saara"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["The Nile", "River Nile"],
+      "fr": ["Le Nil"],
+      "pt": ["O Nilo", "Rio Nilo"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Two branches, the Blue and the White, meet at Khartoum.",
+          "fr": "Deux de ses bras, le Bleu et le Blanc, se rejoignent à Khartoum.",
+          "pt": "Dois dos seus braços, o Azul e o Branco, juntam-se em Cartum."
+        }
+      },
+      {
+        "text": {
+          "en": "Explorers searched for its source for centuries.",
+          "fr": "Des explorateurs ont cherché sa source pendant des siècles.",
+          "pt": "Exploradores procuraram a sua nascente durante séculos."
+        }
+      },
+      {
+        "text": {
+          "en": "Its floods left a black silt that fed a whole country.",
+          "fr": "Ses crues déposaient un limon noir qui nourrissait tout un pays.",
+          "pt": "As suas cheias deixavam um lodo negro que alimentava um país inteiro."
+        }
+      },
+      {
+        "text": {
+          "en": "The Aswan Dam has held it back since the 1960s.",
+          "fr": "Le barrage d’Assouan le retient depuis les années 1960.",
+          "pt": "A barragem de Assuão retém-no desde os anos 1960."
+        }
+      },
+      {
+        "text": {
+          "en": "The great river of the pharaohs, flowing through Cairo.",
+          "fr": "Le grand fleuve des pharaons, qui traverse Le Caire.",
+          "pt": "O grande rio dos faraós, que atravessa o Cairo."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Amazon",
+        "fr": "Amazone",
+        "pt": "Amazonas"
+      },
+      {
+        "en": "Congo",
+        "fr": "Congo",
+        "pt": "Congo"
+      },
+      {
+        "en": "Danube",
+        "fr": "Danube",
+        "pt": "Danúbio"
+      }
+    ],
+    "homeCountry": null,
+    "id": "nile",
+    "name": {
+      "en": "Nile",
+      "fr": "Nil",
+      "pt": "Nilo"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Amazon", "The Amazon", "River Amazon"],
+      "fr": ["L’Amazone", "Fleuve Amazone"],
+      "pt": ["Rio Amazonas", "O Amazonas"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "No bridge crosses its main course.",
+          "fr": "Aucun pont ne le traverse sur son cours principal.",
+          "pt": "Nenhuma ponte atravessa o seu curso principal."
+        }
+      },
+      {
+        "text": {
+          "en": "It is named after women warriors of Greek mythology.",
+          "fr": "Il doit son nom à des guerrières de la mythologie grecque.",
+          "pt": "Deve o nome a guerreiras da mitologia grega."
+        }
+      },
+      {
+        "text": {
+          "en": "It pours out about a fifth of the river water reaching the oceans.",
+          "fr": "Il déverse environ un cinquième de l’eau douce qui arrive aux océans.",
+          "pt": "Despeja cerca de um quinto da água doce que chega aos oceanos."
+        }
+      },
+      {
+        "text": {
+          "en": "Pink dolphins and piranhas swim in it.",
+          "fr": "Des dauphins roses et des piranhas y nagent.",
+          "pt": "Nadam nele golfinhos cor-de-rosa e piranhas."
+        }
+      },
+      {
+        "text": {
+          "en": "The giant river of the Brazilian rainforest.",
+          "fr": "Le fleuve géant de la forêt brésilienne.",
+          "pt": "O rio gigante da floresta brasileira."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Nile",
+        "fr": "Nil",
+        "pt": "Nilo"
+      },
+      {
+        "en": "Mississippi",
+        "fr": "Mississippi",
+        "pt": "Mississípi"
+      },
+      {
+        "en": "Orinoco",
+        "fr": "Orénoque",
+        "pt": "Orinoco"
+      }
+    ],
+    "homeCountry": null,
+    "id": "amazon-river",
+    "name": {
+      "en": "Amazon River",
+      "fr": "Amazone",
+      "pt": "Amazonas"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["The Berlin Wall"],
+      "fr": ["Le mur de Berlin"],
+      "pt": ["O Muro de Berlim"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Work on it began overnight on 12–13 August 1961.",
+          "fr": "Sa construction a commencé dans la nuit du 12 au 13 août 1961.",
+          "pt": "A sua construção começou na noite de 12 para 13 de agosto de 1961."
+        }
+      },
+      {
+        "text": {
+          "en": "One soldier, Conrad Schumann, was photographed leaping over it in its first days.",
+          "fr": "Un soldat, Conrad Schumann, a été photographié en train de sauter par-dessus dès les premiers jours.",
+          "pt": "Um soldado, Conrad Schumann, foi fotografado a saltar por cima dele logo nos primeiros dias."
+        }
+      },
+      {
+        "text": {
+          "en": "Mstislav Rostropovich played the cello at its foot.",
+          "fr": "Mstislav Rostropovitch a joué du violoncelle à son pied.",
+          "pt": "Mstislav Rostropovitch tocou violoncelo junto dele."
+        }
+      },
+      {
+        "text": {
+          "en": "People crossed it at Checkpoint Charlie.",
+          "fr": "On le franchissait au poste de Checkpoint Charlie.",
+          "pt": "Atravessava-se no posto de Checkpoint Charlie."
+        }
+      },
+      {
+        "text": {
+          "en": "It split a German capital in two until 9 November 1989.",
+          "fr": "Il a coupé une capitale allemande en deux jusqu’au 9 novembre 1989.",
+          "pt": "Dividiu uma capital alemã em duas até 9 de novembro de 1989."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Great Wall of China",
+        "fr": "Grande Muraille de Chine",
+        "pt": "Grande Muralha da China"
+      },
+      {
+        "en": "Hadrian’s Wall",
+        "fr": "Mur d’Hadrien",
+        "pt": "Muralha de Adriano"
+      },
+      {
+        "en": "Western Wall",
+        "fr": "Mur des Lamentations",
+        "pt": "Muro das Lamentações"
+      }
+    ],
+    "homeCountry": null,
+    "id": "berlin-wall",
+    "name": {
+      "en": "Berlin Wall",
+      "fr": "Mur de Berlin",
+      "pt": "Muro de Berlim"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["The Dead Sea"],
+      "fr": ["La mer Morte"],
+      "pt": ["O Mar Morto"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Very old scrolls were found in nearby caves in 1947.",
+          "fr": "De très vieux manuscrits ont été découverts dans des grottes voisines en 1947.",
+          "pt": "Manuscritos muito antigos foram descobertos em grutas próximas em 1947."
+        }
+      },
+      {
+        "text": {
+          "en": "Its level drops by about a metre a year.",
+          "fr": "Son niveau baisse d’environ un mètre par an.",
+          "pt": "O seu nível desce cerca de um metro por ano."
+        }
+      },
+      {
+        "text": {
+          "en": "The Jordan flows into it, and nothing flows out.",
+          "fr": "Le Jourdain s’y jette et n’en ressort pas.",
+          "pt": "O rio Jordão desagua nela e não volta a sair."
+        }
+      },
+      {
+        "text": {
+          "en": "Its shores are the lowest point on dry land.",
+          "fr": "Ses rives sont le point le plus bas des terres émergées.",
+          "pt": "As suas margens são o ponto mais baixo em terra firme."
+        }
+      },
+      {
+        "text": {
+          "en": "So salty that you float in it reading the paper.",
+          "fr": "Elle est si salée qu’on y flotte sans nager, en lisant le journal.",
+          "pt": "É tão salgada que se flutua nela a ler o jornal."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Red Sea",
+        "fr": "Mer Rouge",
+        "pt": "Mar Vermelho"
+      },
+      {
+        "en": "Black Sea",
+        "fr": "Mer Noire",
+        "pt": "Mar Negro"
+      },
+      {
+        "en": "Caspian Sea",
+        "fr": "Mer Caspienne",
+        "pt": "Mar Cáspio"
+      }
+    ],
+    "homeCountry": null,
+    "id": "dead-sea",
+    "name": {
+      "en": "Dead Sea",
+      "fr": "Mer Morte",
+      "pt": "Mar Morto"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Barrier Reef", "The Great Barrier Reef"],
+      "fr": ["Grande Barrière", "La Grande Barrière de corail"],
+      "pt": ["Grande Barreira", "Grande Barreira de Corais"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "James Cook ran his ship, the Endeavour, aground on it in 1770.",
+          "fr": "James Cook y a échoué son navire, l’Endeavour, en 1770.",
+          "pt": "James Cook encalhou lá o seu navio, o Endeavour, em 1770."
+        }
+      },
+      {
+        "text": {
+          "en": "It is made of nearly 3,000 reefs and hundreds of islands.",
+          "fr": "Elle est formée de près de 3 000 récifs et de centaines d’îles.",
+          "pt": "É formada por quase 3000 recifes e centenas de ilhas."
+        }
+      },
+      {
+        "text": {
+          "en": "Water that is too warm bleaches it.",
+          "fr": "L’eau trop chaude la fait blanchir.",
+          "pt": "A água demasiado quente branqueia-a."
+        }
+      },
+      {
+        "text": {
+          "en": "Nemo and his father Marlin live there.",
+          "fr": "Nemo et son père Marin y habitent.",
+          "pt": "O Nemo e o pai Marlin vivem lá."
+        }
+      },
+      {
+        "text": {
+          "en": "Over 2,000 km of coral off Australia.",
+          "fr": "Plus de 2 000 km de coraux au large de l’Australie.",
+          "pt": "Mais de 2000 km de corais ao largo da Austrália."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Galápagos Islands",
+        "fr": "Îles Galápagos",
+        "pt": "Ilhas Galápagos"
+      },
+      {
+        "en": "Great Blue Hole",
+        "fr": "Grand Trou bleu",
+        "pt": "Grande Buraco Azul"
+      },
+      {
+        "en": "Mariana Trench",
+        "fr": "Fosse des Mariannes",
+        "pt": "Fossa das Marianas"
+      }
+    ],
+    "homeCountry": null,
+    "id": "great-barrier-reef",
+    "name": {
+      "en": "Great Barrier Reef",
+      "fr": "Grande Barrière de corail",
+      "pt": "Grande Barreira de Coral"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Alcatraz Island", "Alcatraz Prison"],
+      "fr": ["Île d’Alcatraz", "Prison d’Alcatraz"],
+      "pt": ["Ilha de Alcatraz", "Prisão de Alcatraz"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its name comes from a Spanish word for seabirds.",
+          "fr": "Son nom vient d’un mot espagnol désignant des oiseaux de mer.",
+          "pt": "O seu nome vem de uma palavra espanhola que designa aves marinhas."
+        }
+      },
+      {
+        "text": {
+          "en": "Native American activists occupied it from 1969 to 1971.",
+          "fr": "Des militants amérindiens l’ont occupée de 1969 à 1971.",
+          "pt": "Ativistas ameríndios ocuparam-na de 1969 a 1971."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1962 three men escaped, leaving dummy heads in their beds.",
+          "fr": "En 1962, trois hommes s’en sont enfuis en laissant de fausses têtes dans leur lit.",
+          "pt": "Em 1962, três homens fugiram de lá e deixaram cabeças falsas nas camas."
+        }
+      },
+      {
+        "text": {
+          "en": "Al Capone was locked up there.",
+          "fr": "Al Capone y a été enfermé.",
+          "pt": "Al Capone esteve lá preso."
+        }
+      },
+      {
+        "text": {
+          "en": "“The Rock”, the prison island in San Francisco Bay.",
+          "fr": "« Le Rocher », l’île-prison de la baie de San Francisco.",
+          "pt": "«O Rochedo», a ilha-prisão da baía de São Francisco."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Sing Sing",
+        "fr": "Sing Sing",
+        "pt": "Sing Sing"
+      },
+      {
+        "en": "Ellis Island",
+        "fr": "Ellis Island",
+        "pt": "Ellis Island"
+      },
+      {
+        "en": "Robben Island",
+        "fr": "Robben Island",
+        "pt": "Robben Island"
+      }
+    ],
+    "homeCountry": null,
+    "id": "alcatraz",
+    "name": {
+      "en": "Alcatraz",
+      "fr": "Alcatraz",
+      "pt": "Alcatraz"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "A settlement, Seneca Village, was razed to make room for it.",
+          "fr": "Un village, Seneca Village, a été rasé pour lui faire place.",
+          "pt": "Uma aldeia, Seneca Village, foi arrasada para lhe dar lugar."
+        }
+      },
+      {
+        "text": {
+          "en": "It holds an Egyptian obelisk and an “Imagine” mosaic.",
+          "fr": "On y trouve un obélisque égyptien et une mosaïque « Imagine ».",
+          "pt": "Tem um obelisco egípcio e um mosaico «Imagine»."
+        }
+      },
+      {
+        "text": {
+          "en": "Almost all of it is man-made, lakes included.",
+          "fr": "Presque tout y est artificiel, lacs compris.",
+          "pt": "Quase tudo ali é artificial, incluindo os lagos."
+        }
+      },
+      {
+        "text": {
+          "en": "It is bigger than the principality of Monaco.",
+          "fr": "Il est plus grand que la principauté de Monaco.",
+          "pt": "É maior do que o principado do Mónaco."
+        }
+      },
+      {
+        "text": {
+          "en": "The big green rectangle in the middle of Manhattan.",
+          "fr": "Le grand rectangle vert au milieu de Manhattan.",
+          "pt": "O grande retângulo verde no meio de Manhattan."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Hyde Park",
+        "fr": "Hyde Park",
+        "pt": "Hyde Park"
+      },
+      {
+        "en": "Tuileries Garden",
+        "fr": "Jardin des Tuileries",
+        "pt": "Jardim das Tulherias"
+      },
+      {
+        "en": "Golden Gate Park",
+        "fr": "Golden Gate Park",
+        "pt": "Golden Gate Park"
+      }
+    ],
+    "homeCountry": null,
+    "id": "central-park",
+    "name": {
+      "en": "Central Park",
+      "fr": "Central Park",
+      "pt": "Central Park"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Sacré-Cœur", "Sacred Heart", "Basilica of the Sacred Heart"],
+      "fr": ["Sacré-Cœur", "Le Sacré-Cœur", "Sacré-Cœur de Montmartre"],
+      "pt": ["Sacré-Cœur", "Sagrado Coração", "Basílica do Sagrado Coração"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its stone whitens in the rain, which keeps it bright.",
+          "fr": "Sa pierre blanchit sous la pluie, ce qui la garde claire.",
+          "pt": "A sua pedra branqueia com a chuva, o que a mantém clara."
+        }
+      },
+      {
+        "text": {
+          "en": "Its bell, the Savoyarde, weighs nearly 19 tonnes.",
+          "fr": "Sa cloche, la Savoyarde, pèse près de 19 tonnes.",
+          "pt": "O seu sino, a Savoyarde, pesa quase 19 toneladas."
+        }
+      },
+      {
+        "text": {
+          "en": "A funicular saves you climbing the steps to it.",
+          "fr": "Un funiculaire évite de gravir les marches qui y mènent.",
+          "pt": "Um funicular poupa a subida dos degraus que lá levam."
+        }
+      },
+      {
+        "text": {
+          "en": "Its domes recall Byzantine churches.",
+          "fr": "Ses dômes rappellent ceux des églises byzantines.",
+          "pt": "As suas cúpulas lembram as igrejas bizantinas."
+        }
+      },
+      {
+        "text": {
+          "en": "The big white church on top of Montmartre, in Paris.",
+          "fr": "La grande église blanche en haut de la butte Montmartre, à Paris.",
+          "pt": "A grande igreja branca no alto de Montmartre, em Paris."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Notre-Dame de Paris",
+        "fr": "Notre-Dame de Paris",
+        "pt": "Notre-Dame de Paris"
+      },
+      {
+        "en": "Panthéon",
+        "fr": "Panthéon",
+        "pt": "Panteão"
+      },
+      {
+        "en": "Les Invalides",
+        "fr": "Les Invalides",
+        "pt": "Os Inválidos"
+      }
+    ],
+    "homeCountry": null,
+    "id": "sacre-coeur",
+    "name": {
+      "en": "Sacré-Cœur Basilica",
+      "fr": "Basilique du Sacré-Cœur",
+      "pt": "Basílica do Sacré-Cœur"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["The Panama Canal"],
+      "fr": ["Canal du Panama"],
+      "pt": ["Canal de Panamá"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Ferdinand de Lesseps failed to build it.",
+          "fr": "Ferdinand de Lesseps a échoué à le construire.",
+          "pt": "Ferdinand de Lesseps falhou a sua construção."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1928 Richard Halliburton swam it for a toll of 36 cents.",
+          "fr": "En 1928, Richard Halliburton l’a parcouru à la nage pour 36 cents de péage.",
+          "pt": "Em 1928, Richard Halliburton percorreu-o a nado por 36 cêntimos de portagem."
+        }
+      },
+      {
+        "text": {
+          "en": "Yellow fever and malaria killed thousands of its workers.",
+          "fr": "La fièvre jaune et le paludisme y ont tué des milliers d’ouvriers.",
+          "pt": "A febre-amarela e a malária mataram milhares dos seus operários."
+        }
+      },
+      {
+        "text": {
+          "en": "Locks lift ships 26 metres above the sea.",
+          "fr": "Des écluses y hissent les navires à 26 mètres au-dessus de la mer.",
+          "pt": "As eclusas içam os navios 26 metros acima do mar."
+        }
+      },
+      {
+        "text": {
+          "en": "It has joined the Atlantic to the Pacific since 1914.",
+          "fr": "Il relie l’Atlantique au Pacifique depuis 1914.",
+          "pt": "Liga o Atlântico ao Pacífico desde 1914."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Suez Canal",
+        "fr": "Canal de Suez",
+        "pt": "Canal do Suez"
+      },
+      {
+        "en": "Corinth Canal",
+        "fr": "Canal de Corinthe",
+        "pt": "Canal de Corinto"
+      },
+      {
+        "en": "Canal du Midi",
+        "fr": "Canal du Midi",
+        "pt": "Canal du Midi"
+      }
+    ],
+    "homeCountry": null,
+    "id": "panama-canal",
+    "name": {
+      "en": "Panama Canal",
+      "fr": "Canal de Panama",
+      "pt": "Canal do Panamá"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["The Brooklyn Bridge"],
+      "fr": ["Brooklyn Bridge"],
+      "pt": ["Brooklyn Bridge"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Emily Roebling saw the work through in place of her sick husband.",
+          "fr": "Emily Roebling en a suivi le chantier à la place de son mari malade.",
+          "pt": "Emily Roebling acompanhou a obra em vez do marido doente."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1884, twenty-one elephants crossed it to prove it was safe.",
+          "fr": "En 1884, vingt et un éléphants l’ont traversé pour prouver sa solidité.",
+          "pt": "Em 1884, vinte e um elefantes atravessaram-na para provar que era sólida."
+        }
+      },
+      {
+        "text": {
+          "en": "A con man, George Parker, is said to have “sold” it many times.",
+          "fr": "Un escroc, George Parker, l’aurait « vendu » plusieurs fois.",
+          "pt": "Um burlão, George Parker, tê-la-á «vendido» várias vezes."
+        }
+      },
+      {
+        "text": {
+          "en": "Its two stone towers have pointed arches.",
+          "fr": "Ses deux tours de pierre ont des arches en ogive.",
+          "pt": "As suas duas torres de pedra têm arcos em ogiva."
+        }
+      },
+      {
+        "text": {
+          "en": "The New York suspension bridge opened over the East River in 1883.",
+          "fr": "Le pont suspendu new-yorkais ouvert en 1883 sur l’East River.",
+          "pt": "A ponte suspensa nova-iorquina aberta em 1883 sobre o East River."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Golden Gate Bridge",
+        "fr": "Pont du Golden Gate",
+        "pt": "Ponte Golden Gate"
+      },
+      {
+        "en": "Manhattan Bridge",
+        "fr": "Pont de Manhattan",
+        "pt": "Ponte de Manhattan"
+      },
+      {
+        "en": "Tower Bridge",
+        "fr": "Tower Bridge",
+        "pt": "Tower Bridge"
+      }
+    ],
+    "homeCountry": null,
+    "id": "brooklyn-bridge",
+    "name": {
+      "en": "Brooklyn Bridge",
+      "fr": "Pont de Brooklyn",
+      "pt": "Ponte de Brooklyn"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Saint Peter’s Basilica", "St Peter’s", "Saint Peter’s"],
+      "fr": ["Saint-Pierre de Rome", "Basilique Saint-Pierre de Rome"],
+      "pt": ["São Pedro", "Basílica de São Pedro do Vaticano"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It took 120 years to build, from 1506 to 1626.",
+          "fr": "Sa construction a duré 120 ans, de 1506 à 1626.",
+          "pt": "A sua construção durou 120 anos, de 1506 a 1626."
+        }
+      },
+      {
+        "text": {
+          "en": "Indulgences sold to pay for it angered Luther.",
+          "fr": "La vente d’indulgences pour la payer a mis Luther en colère.",
+          "pt": "A venda de indulgências para a pagar enfureceu Lutero."
+        }
+      },
+      {
+        "text": {
+          "en": "Michelangelo designed its dome and left his Pietà there.",
+          "fr": "Michel-Ange en a dessiné la coupole et y a laissé sa Pietà.",
+          "pt": "Miguel Ângelo desenhou a cúpula e deixou lá a sua Pietà."
+        }
+      },
+      {
+        "text": {
+          "en": "Bernini designed the colonnades of the square in front.",
+          "fr": "Le Bernin a dessiné les colonnades de la place devant elle.",
+          "pt": "Bernini desenhou as colunatas da praça em frente."
+        }
+      },
+      {
+        "text": {
+          "en": "The Pope’s great church, in the Vatican.",
+          "fr": "La grande église du pape, au Vatican.",
+          "pt": "A grande igreja do papa, no Vaticano."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Sistine Chapel",
+        "fr": "Chapelle Sixtine",
+        "pt": "Capela Sistina"
+      },
+      {
+        "en": "Pantheon",
+        "fr": "Panthéon de Rome",
+        "pt": "Panteão de Roma"
+      },
+      {
+        "en": "Florence Cathedral",
+        "fr": "Cathédrale de Florence",
+        "pt": "Catedral de Florença"
+      }
+    ],
+    "homeCountry": null,
+    "id": "st-peters-basilica",
+    "name": {
+      "en": "St Peter’s Basilica",
+      "fr": "Basilique Saint-Pierre",
+      "pt": "Basílica de São Pedro"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["The Moulin Rouge"],
+      "fr": ["Le Moulin Rouge"],
+      "pt": ["O Moulin Rouge"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It opened in 1889, like the Eiffel Tower.",
+          "fr": "Il a ouvert en 1889, comme la tour Eiffel.",
+          "pt": "Abriu em 1889, tal como a Torre Eiffel."
+        }
+      },
+      {
+        "text": {
+          "en": "Its garden held a giant plaster elephant.",
+          "fr": "Son jardin abritait un éléphant géant en plâtre.",
+          "pt": "O seu jardim tinha um elefante gigante de gesso."
+        }
+      },
+      {
+        "text": {
+          "en": "Le Pétomane made his fortune there, breaking wind on stage.",
+          "fr": "Le Pétomane y a fait fortune avec ses pets.",
+          "pt": "O Pétomane fez lá fortuna com os seus gases em palco."
+        }
+      },
+      {
+        "text": {
+          "en": "Toulouse-Lautrec drew its posters.",
+          "fr": "Toulouse-Lautrec en a dessiné les affiches.",
+          "pt": "Toulouse-Lautrec desenhou os seus cartazes."
+        }
+      },
+      {
+        "text": {
+          "en": "The Paris cabaret of the cancan, with sails on its roof.",
+          "fr": "Le cabaret parisien du french cancan, avec ses ailes sur le toit.",
+          "pt": "O cabaré parisiense do cancã, com velas no telhado."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Folies Bergère",
+        "fr": "Folies Bergère",
+        "pt": "Folies Bergère"
+      },
+      {
+        "en": "Lido",
+        "fr": "Lido",
+        "pt": "Lido"
+      },
+      {
+        "en": "Crazy Horse",
+        "fr": "Crazy Horse",
+        "pt": "Crazy Horse"
+      }
+    ],
+    "homeCountry": null,
+    "id": "moulin-rouge",
+    "name": {
+      "en": "Moulin Rouge",
+      "fr": "Moulin Rouge",
+      "pt": "Moulin Rouge"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["The Red Square"],
+      "fr": ["La place Rouge"],
+      "pt": ["A Praça Vermelha"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "In 1987 a young German, Mathias Rust, landed his plane right beside it.",
+          "fr": "En 1987, un jeune Allemand, Mathias Rust, a posé son avion tout à côté.",
+          "pt": "Em 1987, um jovem alemão, Mathias Rust, aterrou o seu avião mesmo ao lado."
+        }
+      },
+      {
+        "text": {
+          "en": "Its Russian name first meant “beautiful”.",
+          "fr": "Son nom russe voulait d’abord dire « belle ».",
+          "pt": "O seu nome russo queria dizer primeiro «bela»."
+        }
+      },
+      {
+        "text": {
+          "en": "The GUM department store fills one side of it.",
+          "fr": "Le grand magasin Goum en occupe un côté.",
+          "pt": "Os armazéns GUM ocupam um dos lados."
+        }
+      },
+      {
+        "text": {
+          "en": "Lenin lies there in a mausoleum.",
+          "fr": "Lénine y repose dans un mausolée.",
+          "pt": "Lenine repousa lá num mausoléu."
+        }
+      },
+      {
+        "text": {
+          "en": "Moscow’s great square, below the Kremlin.",
+          "fr": "La grande place de Moscou, au pied du Kremlin.",
+          "pt": "A grande praça de Moscovo, junto ao Kremlin."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Tiananmen Square",
+        "fr": "Place Tian’anmen",
+        "pt": "Praça Tiananmen"
+      },
+      {
+        "en": "Alexanderplatz",
+        "fr": "Alexanderplatz",
+        "pt": "Alexanderplatz"
+      },
+      {
+        "en": "St Mark’s Square",
+        "fr": "Place Saint-Marc",
+        "pt": "Praça de São Marcos"
+      }
+    ],
+    "homeCountry": null,
+    "id": "red-square",
+    "name": {
+      "en": "Red Square",
+      "fr": "Place Rouge",
+      "pt": "Praça Vermelha"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Centre Pompidou", "Pompidou", "Beaubourg"],
+      "fr": ["Beaubourg", "Centre Beaubourg", "Centre Georges-Pompidou"],
+      "pt": ["Beaubourg", "Centro Georges Pompidou"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its architects, still unknown, beat nearly 700 entries.",
+          "fr": "Ses architectes, encore inconnus, ont battu près de 700 projets.",
+          "pt": "Os seus arquitetos, ainda desconhecidos, venceram perto de 700 projetos."
+        }
+      },
+      {
+        "text": {
+          "en": "It is named after a president who died before it opened.",
+          "fr": "Il porte le nom d’un président mort avant son ouverture.",
+          "pt": "Tem o nome de um presidente que morreu antes da abertura."
+        }
+      },
+      {
+        "text": {
+          "en": "Renzo Piano and Richard Rogers designed it.",
+          "fr": "Renzo Piano et Richard Rogers l’ont dessiné.",
+          "pt": "Renzo Piano e Richard Rogers desenharam-no."
+        }
+      },
+      {
+        "text": {
+          "en": "A glass caterpillar carries its escalators up the front.",
+          "fr": "Une chenille de verre porte ses escaliers roulants en façade.",
+          "pt": "Uma lagarta de vidro leva as escadas rolantes pela fachada."
+        }
+      },
+      {
+        "text": {
+          "en": "The Paris modern art museum with coloured pipes, opened in 1977.",
+          "fr": "Le musée d’art moderne parisien aux tuyaux colorés, ouvert en 1977.",
+          "pt": "O museu parisiense de arte moderna com tubos coloridos, aberto em 1977."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Musée d’Orsay",
+        "fr": "Musée d’Orsay",
+        "pt": "Museu d’Orsay"
+      },
+      {
+        "en": "Louis Vuitton Foundation",
+        "fr": "Fondation Louis-Vuitton",
+        "pt": "Fundação Louis Vuitton"
+      },
+      {
+        "en": "Palais de Tokyo",
+        "fr": "Palais de Tokyo",
+        "pt": "Palais de Tokyo"
+      }
+    ],
+    "homeCountry": null,
+    "id": "centre-pompidou",
+    "name": {
+      "en": "Pompidou Centre",
+      "fr": "Centre Pompidou",
+      "pt": "Centro Pompidou"
     },
     "tier": "hard",
     "wikidata": null

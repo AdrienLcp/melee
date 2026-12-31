@@ -5535,5 +5535,1335 @@
     },
     "tier": "hard",
     "wikidata": "Q192029"
+  },
+  {
+    "accepted": {
+      "en": ["Domestic cat", "House cat"],
+      "fr": ["Chat domestique"],
+      "pt": ["Gato doméstico"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It cannot taste sweetness.",
+          "fr": "Il ne sent pas le goût du sucré.",
+          "pt": "Não sente o sabor doce."
+        }
+      },
+      {
+        "text": {
+          "en": "It sleeps through two thirds of its life.",
+          "fr": "Il passe les deux tiers de sa vie à dormir.",
+          "pt": "Passa dois terços da vida a dormir."
+        }
+      },
+      {
+        "text": {
+          "en": "Its whiskers tell it whether it fits through a gap.",
+          "fr": "Ses moustaches lui disent s’il peut passer dans un trou.",
+          "pt": "Os bigodes dizem-lhe se cabe num buraco."
+        }
+      },
+      {
+        "text": {
+          "en": "The Egyptians worshipped it as the goddess Bastet.",
+          "fr": "Les Égyptiens l’adoraient sous les traits de la déesse Bastet.",
+          "pt": "Os egípcios adoravam-no na figura da deusa Bastet."
+        }
+      },
+      {
+        "text": {
+          "en": "It purrs, hunts mice and lands on its feet.",
+          "fr": "Il ronronne, chasse les souris et retombe sur ses pattes.",
+          "pt": "Ronrona, caça ratos e cai sempre de pé."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Rabbit",
+        "fr": "Lapin",
+        "pt": "Coelho"
+      },
+      {
+        "en": "Ferret",
+        "fr": "Furet",
+        "pt": "Furão"
+      },
+      {
+        "en": "Dog",
+        "fr": "Chien",
+        "pt": "Cão"
+      }
+    ],
+    "homeCountry": null,
+    "id": "cat",
+    "name": {
+      "en": "Cat",
+      "fr": "Chat",
+      "pt": "Gato"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Domestic dog"],
+      "fr": ["Chien domestique"],
+      "pt": ["Cachorro", "Cão doméstico"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its nose leaves a unique print, like our fingers.",
+          "fr": "Son nez laisse une empreinte unique, comme nos doigts.",
+          "pt": "O seu nariz deixa uma marca única, como os nossos dedos."
+        }
+      },
+      {
+        "text": {
+          "en": "It sweats mostly through the pads of its paws.",
+          "fr": "Il transpire surtout par les coussinets de ses pattes.",
+          "pt": "Transpira sobretudo pelas almofadas das patas."
+        }
+      },
+      {
+        "text": {
+          "en": "Laika was the first of its kind in orbit, in 1957.",
+          "fr": "Laïka a été le premier de son espèce en orbite, en 1957.",
+          "pt": "A Laika foi a primeira da sua espécie em órbita, em 1957."
+        }
+      },
+      {
+        "text": {
+          "en": "It guides blind people and finds others under the snow.",
+          "fr": "Il guide les aveugles et retrouve des gens sous la neige.",
+          "pt": "Guia cegos e encontra pessoas debaixo da neve."
+        }
+      },
+      {
+        "text": {
+          "en": "Man’s best friend.",
+          "fr": "Le meilleur ami de l’homme.",
+          "pt": "O melhor amigo do homem."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Wolf",
+        "fr": "Loup",
+        "pt": "Lobo"
+      },
+      {
+        "en": "Fox",
+        "fr": "Renard",
+        "pt": "Raposa"
+      },
+      {
+        "en": "Cat",
+        "fr": "Chat",
+        "pt": "Gato"
+      }
+    ],
+    "homeCountry": null,
+    "id": "dog",
+    "name": {
+      "en": "Dog",
+      "fr": "Chien",
+      "pt": "Cão"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Ass"],
+      "fr": ["Baudet", "Bourricot"],
+      "pt": ["Jumento", "Asno"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It often has a cross of dark hair on its back.",
+          "fr": "Il porte souvent une croix de poils sombres sur le dos.",
+          "pt": "Tem muitas vezes uma cruz de pelo escuro no dorso."
+        }
+      },
+      {
+        "text": {
+          "en": "Faced with danger it freezes instead of running.",
+          "fr": "Devant un danger, il se fige au lieu de fuir.",
+          "pt": "Perante o perigo, fica parado em vez de fugir."
+        }
+      },
+      {
+        "text": {
+          "en": "Crossed with a mare, it gives a mule.",
+          "fr": "Croisé avec une jument, il donne un mulet.",
+          "pt": "Cruzado com uma égua, dá uma mula."
+        }
+      },
+      {
+        "text": {
+          "en": "It goes everywhere with Shrek.",
+          "fr": "Il accompagne Shrek partout.",
+          "pt": "Acompanha o Shrek para todo o lado."
+        }
+      },
+      {
+        "text": {
+          "en": "It has long ears, brays, and is said to be stubborn.",
+          "fr": "Il a de longues oreilles, brait et passe pour têtu.",
+          "pt": "Tem orelhas compridas, zurra e tem fama de teimoso."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Horse",
+        "fr": "Cheval",
+        "pt": "Cavalo"
+      },
+      {
+        "en": "Mule",
+        "fr": "Mulet",
+        "pt": "Mula"
+      },
+      {
+        "en": "Zebra",
+        "fr": "Zèbre",
+        "pt": "Zebra"
+      }
+    ],
+    "homeCountry": null,
+    "id": "donkey",
+    "name": {
+      "en": "Donkey",
+      "fr": "Âne",
+      "pt": "Burro"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Garden snail"],
+      "fr": ["Colimaçon"],
+      "pt": ["Caracoleta"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It has thousands of tiny teeth.",
+          "fr": "Il a des milliers de dents minuscules.",
+          "pt": "Tem milhares de dentes minúsculos."
+        }
+      },
+      {
+        "text": {
+          "en": "Most land ones are male and female at once.",
+          "fr": "Presque tous les siens sont mâles et femelles à la fois.",
+          "pt": "Quase todos os da terra são macho e fêmea ao mesmo tempo."
+        }
+      },
+      {
+        "text": {
+          "en": "In dry weather it can sleep for months behind a door of mucus.",
+          "fr": "Par temps sec, il peut dormir des mois derrière une porte de mucus.",
+          "pt": "Com tempo seco, pode dormir meses atrás de uma porta de muco."
+        }
+      },
+      {
+        "text": {
+          "en": "Its eyes are at the tips of its longer horns.",
+          "fr": "Ses yeux sont au bout de ses plus longues cornes.",
+          "pt": "Os olhos ficam na ponta dos corninhos mais compridos."
+        }
+      },
+      {
+        "text": {
+          "en": "It carries its house on its back and comes out in the rain.",
+          "fr": "Il porte sa maison sur le dos et sort quand il pleut.",
+          "pt": "Leva a casa às costas e sai quando chove."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Slug",
+        "fr": "Limace",
+        "pt": "Lesma"
+      },
+      {
+        "en": "Earthworm",
+        "fr": "Ver de terre",
+        "pt": "Minhoca"
+      },
+      {
+        "en": "Mussel",
+        "fr": "Moule",
+        "pt": "Mexilhão"
+      }
+    ],
+    "homeCountry": null,
+    "id": "snail",
+    "name": {
+      "en": "Snail",
+      "fr": "Escargot",
+      "pt": "Caracol"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Ladybug"],
+      "fr": ["Bête à bon Dieu"],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Attacked, it plays dead and bleeds yellow.",
+          "fr": "Elle fait la morte et saigne jaune quand on l’attaque.",
+          "pt": "Finge-se morta e sangra amarelo quando a atacam."
+        }
+      },
+      {
+        "text": {
+          "en": "It can eat some fifty aphids a day.",
+          "fr": "Elle peut dévorer une cinquantaine de pucerons par jour.",
+          "pt": "Pode devorar uns cinquenta pulgões por dia."
+        }
+      },
+      {
+        "text": {
+          "en": "Gardeners release it in greenhouses instead of pesticides.",
+          "fr": "Les jardiniers la lâchent dans les serres à la place des pesticides.",
+          "pt": "Os jardineiros soltam-na nas estufas em vez de pesticidas."
+        }
+      },
+      {
+        "text": {
+          "en": "People wrongly say you can count its age on its back.",
+          "fr": "On dit à tort que son âge se compte sur son dos.",
+          "pt": "Diz-se, sem razão, que a idade se conta nas costas."
+        }
+      },
+      {
+        "text": {
+          "en": "The little red insect with black spots.",
+          "fr": "Le petit insecte rouge à points noirs.",
+          "pt": "O pequeno inseto vermelho de pintas pretas."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Beetle",
+        "fr": "Scarabée",
+        "pt": "Escaravelho"
+      },
+      {
+        "en": "Shield bug",
+        "fr": "Punaise",
+        "pt": "Percevejo"
+      },
+      {
+        "en": "Firefly",
+        "fr": "Luciole",
+        "pt": "Pirilampo"
+      }
+    ],
+    "homeCountry": null,
+    "id": "ladybird",
+    "name": {
+      "en": "Ladybird",
+      "fr": "Coccinelle",
+      "pt": "Joaninha"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Some of them farm aphids for their sweet juice.",
+          "fr": "Certaines élèvent des pucerons pour leur jus sucré.",
+          "pt": "Algumas criam pulgões pelo seu suco doce."
+        }
+      },
+      {
+        "text": {
+          "en": "It has no lungs and breathes through its sides.",
+          "fr": "Elle n’a pas de poumons et respire par les côtés de son corps.",
+          "pt": "Não tem pulmões e respira pelos lados do corpo."
+        }
+      },
+      {
+        "text": {
+          "en": "It can carry far more than its own weight.",
+          "fr": "Elle peut porter bien plus que son propre poids.",
+          "pt": "Consegue carregar muito mais do que o seu peso."
+        }
+      },
+      {
+        "text": {
+          "en": "It follows its sisters’ scent, in a line, to the food.",
+          "fr": "Elle suit ses sœurs à la trace, en file, jusqu’à la nourriture.",
+          "pt": "Segue o rasto das irmãs, em fila, até à comida."
+        }
+      },
+      {
+        "text": {
+          "en": "In the fable, it works all summer while the grasshopper sings.",
+          "fr": "Chez La Fontaine, elle n’est pas prêteuse avec la cigale.",
+          "pt": "Na fábula, trabalha todo o verão enquanto a cigarra canta."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Termite",
+        "fr": "Termite",
+        "pt": "Térmita"
+      },
+      {
+        "en": "Bee",
+        "fr": "Abeille",
+        "pt": "Abelha"
+      },
+      {
+        "en": "Spider",
+        "fr": "Araignée",
+        "pt": "Aranha"
+      }
+    ],
+    "homeCountry": null,
+    "id": "ant",
+    "name": {
+      "en": "Ant",
+      "fr": "Fourmi",
+      "pt": "Formiga"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Melga"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "No animal kills more human beings.",
+          "fr": "Aucun animal ne tue plus d’êtres humains.",
+          "pt": "Nenhum animal mata mais seres humanos."
+        }
+      },
+      {
+        "text": {
+          "en": "Its larva lives in water and breathes through a tube.",
+          "fr": "Sa larve vit dans l’eau et respire par un tube.",
+          "pt": "A sua larva vive na água e respira por um tubo."
+        }
+      },
+      {
+        "text": {
+          "en": "It finds us by the gas we breathe out.",
+          "fr": "Il nous repère au gaz que nous expirons.",
+          "pt": "Encontra-nos pelo gás que expiramos."
+        }
+      },
+      {
+        "text": {
+          "en": "It spreads malaria and dengue.",
+          "fr": "Il transmet le paludisme et la dengue.",
+          "pt": "Transmite a malária e a dengue."
+        }
+      },
+      {
+        "text": {
+          "en": "Only the female bites; you hear it at night by your ear.",
+          "fr": "Seule la femelle pique ; on l’entend la nuit près de l’oreille.",
+          "pt": "Só a fêmea pica; ouve-se à noite junto ao ouvido."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Fly",
+        "fr": "Mouche",
+        "pt": "Mosca"
+      },
+      {
+        "en": "Tick",
+        "fr": "Tique",
+        "pt": "Carraça"
+      },
+      {
+        "en": "Wasp",
+        "fr": "Guêpe",
+        "pt": "Vespa"
+      }
+    ],
+    "homeCountry": null,
+    "id": "mosquito",
+    "name": {
+      "en": "Mosquito",
+      "fr": "Moustique",
+      "pt": "Mosquito"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Mute swan"],
+      "fr": ["Cygne tuberculé"],
+      "pt": ["Cisne-branco"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "In Britain the King can claim the unmarked ones.",
+          "fr": "Au Royaume-Uni, le roi peut réclamer ceux qui n’ont pas de maître.",
+          "pt": "No Reino Unido, o rei pode reclamar os que não têm dono."
+        }
+      },
+      {
+        "text": {
+          "en": "In Australia it is black.",
+          "fr": "En Australie, il est noir.",
+          "pt": "Na Austrália, é preto."
+        }
+      },
+      {
+        "text": {
+          "en": "Zeus took its shape to seduce Leda.",
+          "fr": "Zeus a pris sa forme pour séduire Léda.",
+          "pt": "Zeus tomou a sua forma para seduzir Leda."
+        }
+      },
+      {
+        "text": {
+          "en": "Tchaikovsky wrote a ballet about it.",
+          "fr": "Tchaïkovski lui a consacré un ballet.",
+          "pt": "Tchaikovsky dedicou-lhe um bailado."
+        }
+      },
+      {
+        "text": {
+          "en": "The ugly duckling grows into one.",
+          "fr": "Le vilain petit canard en devient un.",
+          "pt": "O patinho feio transforma-se num."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Goose",
+        "fr": "Oie",
+        "pt": "Ganso"
+      },
+      {
+        "en": "Flamingo",
+        "fr": "Flamant rose",
+        "pt": "Flamingo"
+      },
+      {
+        "en": "Heron",
+        "fr": "Héron",
+        "pt": "Garça"
+      }
+    ],
+    "homeCountry": null,
+    "id": "swan",
+    "name": {
+      "en": "Swan",
+      "fr": "Cygne",
+      "pt": "Cisne"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Geese"],
+      "fr": ["Oie domestique"],
+      "pt": ["Gansa"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its cries in the night are said to have saved Rome.",
+          "fr": "Les siennes auraient sauvé Rome en criant dans la nuit.",
+          "pt": "Os seus gritos na noite terão salvado Roma."
+        }
+      },
+      {
+        "text": {
+          "en": "People long wrote with its feathers.",
+          "fr": "On a longtemps écrit avec ses plumes.",
+          "pt": "Durante muito tempo escreveu-se com as suas penas."
+        }
+      },
+      {
+        "text": {
+          "en": "Newly hatched, it follows the first creature it sees.",
+          "fr": "À la naissance, elle suit le premier être qu’elle voit.",
+          "pt": "Ao nascer, segue o primeiro ser que vê."
+        }
+      },
+      {
+        "text": {
+          "en": "Nils Holgersson crosses Sweden on its back.",
+          "fr": "Nils Holgersson traverse la Suède sur son dos.",
+          "pt": "Nils Holgersson atravessa a Suécia às suas costas."
+        }
+      },
+      {
+        "text": {
+          "en": "It flies in a V, and in a fairy tale it lays golden eggs.",
+          "fr": "Elle a donné son nom à un jeu de 63 cases et vole en V.",
+          "pt": "Deu o nome a um jogo de 63 casas e voa em V."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Duck",
+        "fr": "Canard",
+        "pt": "Pato"
+      },
+      {
+        "en": "Swan",
+        "fr": "Cygne",
+        "pt": "Cisne"
+      },
+      {
+        "en": "Turkey",
+        "fr": "Dindon",
+        "pt": "Peru"
+      }
+    ],
+    "homeCountry": null,
+    "id": "goose",
+    "name": {
+      "en": "Goose",
+      "fr": "Oie",
+      "pt": "Ganso"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["European mole"],
+      "fr": ["Taupe d’Europe"],
+      "pt": ["Toupeira-europeia"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It keeps live, paralysed worms in a larder.",
+          "fr": "Elle garde des vers vivants, paralysés, dans un garde-manger.",
+          "pt": "Guarda minhocas vivas, paralisadas, numa despensa."
+        }
+      },
+      {
+        "text": {
+          "en": "Its fur lies either way, so it can back up without getting stuck.",
+          "fr": "Son poil se couche dans les deux sens, pour reculer sans se coincer.",
+          "pt": "O pelo deita-se nos dois sentidos, para recuar sem ficar presa."
+        }
+      },
+      {
+        "text": {
+          "en": "Its shovel hands have a sort of extra thumb.",
+          "fr": "Ses mains en pelle ont comme un pouce de plus.",
+          "pt": "As suas mãos em pá têm uma espécie de polegar a mais."
+        }
+      },
+      {
+        "text": {
+          "en": "Its name also means a spy on the inside.",
+          "fr": "Son nom désigne aussi un espion infiltré.",
+          "pt": "O seu nome também designa um espião infiltrado."
+        }
+      },
+      {
+        "text": {
+          "en": "Nearly blind, it digs tunnels under the lawn.",
+          "fr": "Presque aveugle, elle creuse des galeries sous la pelouse.",
+          "pt": "Quase cega, escava galerias debaixo do relvado."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Hedgehog",
+        "fr": "Hérisson",
+        "pt": "Ouriço"
+      },
+      {
+        "en": "Badger",
+        "fr": "Blaireau",
+        "pt": "Texugo"
+      },
+      {
+        "en": "Shrew",
+        "fr": "Musaraigne",
+        "pt": "Musaranho"
+      }
+    ],
+    "homeCountry": null,
+    "id": "mole",
+    "name": {
+      "en": "Mole",
+      "fr": "Taupe",
+      "pt": "Toupeira"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Boar"],
+      "fr": ["Sanglier d’Europe"],
+      "pt": ["Javardo"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its mother builds a nest of grass and branches to give birth.",
+          "fr": "Sa mère bâtit un nid d’herbes et de branches pour le mettre au monde.",
+          "pt": "A mãe faz um ninho de ervas e ramos para o dar à luz."
+        }
+      },
+      {
+        "text": {
+          "en": "It takes mud baths against parasites.",
+          "fr": "Il prend des bains de boue contre les parasites.",
+          "pt": "Toma banhos de lama contra os parasitas."
+        }
+      },
+      {
+        "text": {
+          "en": "When young it wears striped pyjamas.",
+          "fr": "Petit, il porte un pyjama rayé.",
+          "pt": "Em pequeno, usa um pijama às riscas."
+        }
+      },
+      {
+        "text": {
+          "en": "It turns fields over with its snout.",
+          "fr": "Il retourne les champs avec son groin.",
+          "pt": "Revolve os campos com o focinho."
+        }
+      },
+      {
+        "text": {
+          "en": "Obelix eats several at every banquet.",
+          "fr": "Obélix en mange plusieurs à chaque banquet.",
+          "pt": "O Obélix come vários em cada banquete."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Pig",
+        "fr": "Cochon",
+        "pt": "Porco"
+      },
+      {
+        "en": "Deer",
+        "fr": "Cerf",
+        "pt": "Veado"
+      },
+      {
+        "en": "Bear",
+        "fr": "Ours",
+        "pt": "Urso"
+      }
+    ],
+    "homeCountry": null,
+    "id": "wild-boar",
+    "name": {
+      "en": "Wild boar",
+      "fr": "Sanglier",
+      "pt": "Javali"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Lhama"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its red blood cells are oval, which helps at altitude.",
+          "fr": "Ses globules rouges sont ovales, ce qui l’aide en altitude.",
+          "pt": "Os seus glóbulos vermelhos são ovais, o que ajuda em altitude."
+        }
+      },
+      {
+        "text": {
+          "en": "Farmers use it to guard their sheep.",
+          "fr": "Des éleveurs s’en servent pour garder leurs moutons.",
+          "pt": "Há criadores que o usam para guardar ovelhas."
+        }
+      },
+      {
+        "text": {
+          "en": "The Incas used it to carry loads.",
+          "fr": "Les Incas l’utilisaient pour porter leurs charges.",
+          "pt": "Os incas usavam-no para transportar cargas."
+        }
+      },
+      {
+        "text": {
+          "en": "Emperor Kuzco turns into one in a Disney cartoon.",
+          "fr": "Kuzco en devient un dans un dessin animé Disney.",
+          "pt": "O imperador Kuzco transforma-se num, num filme da Disney."
+        }
+      },
+      {
+        "text": {
+          "en": "The woolly animal of the Andes that spits when cross.",
+          "fr": "Dans Tintin, quand lui fâché, lui toujours cracher.",
+          "pt": "O animal lanudo dos Andes que cospe quando se zanga."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Alpaca",
+        "fr": "Alpaga",
+        "pt": "Alpaca"
+      },
+      {
+        "en": "Bactrian camel",
+        "fr": "Chameau",
+        "pt": "Camelo"
+      },
+      {
+        "en": "Sheep",
+        "fr": "Mouton",
+        "pt": "Ovelha"
+      }
+    ],
+    "homeCountry": null,
+    "id": "llama",
+    "name": {
+      "en": "Llama",
+      "fr": "Lama",
+      "pt": "Lama"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Atlantic salmon"],
+      "fr": ["Saumon atlantique"],
+      "pt": ["Salmão-do-atlântico"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It finds its home river by smell.",
+          "fr": "Il retrouve sa rivière à l’odeur.",
+          "pt": "Reencontra o seu rio pelo cheiro."
+        }
+      },
+      {
+        "text": {
+          "en": "It is born in fresh water and grows up at sea.",
+          "fr": "Il naît en eau douce et grandit en mer.",
+          "pt": "Nasce em água doce e cresce no mar."
+        }
+      },
+      {
+        "text": {
+          "en": "Its flesh owes its colour to shrimp and krill.",
+          "fr": "Sa chair doit sa couleur aux crevettes et au krill.",
+          "pt": "A sua carne deve a cor aos camarões e ao krill."
+        }
+      },
+      {
+        "text": {
+          "en": "It leaps up waterfalls, under the noses of bears.",
+          "fr": "Il saute les cascades, sous le nez des ours.",
+          "pt": "Salta cascatas, mesmo à frente dos ursos."
+        }
+      },
+      {
+        "text": {
+          "en": "The pink fish of sushi and smoked slices.",
+          "fr": "Le poisson rose des sushis et des tranches fumées de Noël.",
+          "pt": "O peixe cor-de-rosa do sushi e das fatias fumadas."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Trout",
+        "fr": "Truite",
+        "pt": "Truta"
+      },
+      {
+        "en": "Tuna",
+        "fr": "Thon",
+        "pt": "Atum"
+      },
+      {
+        "en": "Sturgeon",
+        "fr": "Esturgeon",
+        "pt": "Esturjão"
+      }
+    ],
+    "homeCountry": null,
+    "id": "salmon",
+    "name": {
+      "en": "Salmon",
+      "fr": "Saumon",
+      "pt": "Salmão"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Alforreca", "Água-viva"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "One species can turn young again instead of dying.",
+          "fr": "Une de ses espèces peut redevenir jeune au lieu de mourir.",
+          "pt": "Uma das suas espécies pode voltar a ser jovem em vez de morrer."
+        }
+      },
+      {
+        "text": {
+          "en": "It was around before the dinosaurs.",
+          "fr": "Elle existait avant les dinosaures.",
+          "pt": "Já existia antes dos dinossauros."
+        }
+      },
+      {
+        "text": {
+          "en": "It has no brain, no heart and no bones.",
+          "fr": "Elle n’a ni cerveau, ni cœur, ni os.",
+          "pt": "Não tem cérebro, nem coração, nem ossos."
+        }
+      },
+      {
+        "text": {
+          "en": "Sea turtles love it, and swallow plastic bags by mistake.",
+          "fr": "Les tortues marines s’en régalent, et avalent des sacs plastique par erreur.",
+          "pt": "As tartarugas marinhas adoram-na e engolem sacos de plástico por engano."
+        }
+      },
+      {
+        "text": {
+          "en": "See-through and soft, it stings swimmers.",
+          "fr": "Transparente et molle, elle pique les baigneurs.",
+          "pt": "Transparente e mole, pica os banhistas."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Octopus",
+        "fr": "Pieuvre",
+        "pt": "Polvo"
+      },
+      {
+        "en": "Starfish",
+        "fr": "Étoile de mer",
+        "pt": "Estrela-do-mar"
+      },
+      {
+        "en": "Sea anemone",
+        "fr": "Anémone de mer",
+        "pt": "Anémona-do-mar"
+      }
+    ],
+    "homeCountry": null,
+    "id": "jellyfish",
+    "name": {
+      "en": "Jellyfish",
+      "fr": "Méduse",
+      "pt": "Medusa"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Lagosta-europeia"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It urinates from its head to send messages.",
+          "fr": "Il urine par la tête pour se faire comprendre.",
+          "pt": "Urina pela cabeça para comunicar."
+        }
+      },
+      {
+        "text": {
+          "en": "It keeps growing all its life.",
+          "fr": "Il continue de grandir toute sa vie.",
+          "pt": "Continua a crescer toda a vida."
+        }
+      },
+      {
+        "text": {
+          "en": "Its two claws differ: one crushes, the other cuts.",
+          "fr": "Ses deux pinces diffèrent : l’une broie, l’autre coupe.",
+          "pt": "As duas pinças são diferentes: uma esmaga, a outra corta."
+        }
+      },
+      {
+        "text": {
+          "en": "The poet Nerval is said to have walked one on a leash in Paris.",
+          "fr": "Gérard de Nerval en aurait promené un en laisse à Paris.",
+          "pt": "O poeta Nerval terá passeado um pela trela em Paris."
+        }
+      },
+      {
+        "text": {
+          "en": "Blue in the sea, it turns red when cooked.",
+          "fr": "Bleu dans la mer, il devient rouge à la cuisson.",
+          "pt": "Azul no mar, fica vermelho quando é cozido."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Spiny lobster",
+        "fr": "Langouste",
+        "pt": "Lagosta"
+      },
+      {
+        "en": "Crab",
+        "fr": "Crabe",
+        "pt": "Caranguejo"
+      },
+      {
+        "en": "Crayfish",
+        "fr": "Écrevisse",
+        "pt": "Lagostim-do-rio"
+      }
+    ],
+    "homeCountry": null,
+    "id": "lobster",
+    "name": {
+      "en": "Lobster",
+      "fr": "Homard",
+      "pt": "Lavagante"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Puffin"],
+      "fr": ["Macareux"],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its chick is called a puffling.",
+          "fr": "Son petit s’appelle un « puffling » en anglais.",
+          "pt": "A cria chama-se «puffling» em inglês."
+        }
+      },
+      {
+        "text": {
+          "en": "Its beak loses its colours in winter.",
+          "fr": "Son bec perd ses couleurs en hiver.",
+          "pt": "O bico perde as cores no inverno."
+        }
+      },
+      {
+        "text": {
+          "en": "It nests at the bottom of a burrow.",
+          "fr": "Il niche au fond d’un terrier.",
+          "pt": "Faz o ninho no fundo de uma toca."
+        }
+      },
+      {
+        "text": {
+          "en": "Iceland has more of them than any other country.",
+          "fr": "L’Islande en abrite plus que tout autre pays.",
+          "pt": "A Islândia tem mais do que qualquer outro país."
+        }
+      },
+      {
+        "text": {
+          "en": "The black-and-white seabird with a big orange beak, the clown of the sea.",
+          "fr": "L’oiseau marin noir et blanc au gros bec orange, surnommé perroquet de mer.",
+          "pt": "A ave marinha preta e branca de grande bico cor de laranja."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Razorbill",
+        "fr": "Pingouin torda",
+        "pt": "Torda-mergulheira"
+      },
+      {
+        "en": "Gannet",
+        "fr": "Fou de Bassan",
+        "pt": "Ganso-patola"
+      },
+      {
+        "en": "Seagull",
+        "fr": "Goéland",
+        "pt": "Gaivota"
+      }
+    ],
+    "homeCountry": null,
+    "id": "puffin",
+    "name": {
+      "en": "Atlantic puffin",
+      "fr": "Macareux moine",
+      "pt": "Papagaio-do-mar"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Hyena"],
+      "fr": ["Hyène"],
+      "pt": ["Hiena"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It is closer to the cat than to the dog.",
+          "fr": "Elle est plus proche du chat que du chien.",
+          "pt": "É mais próxima do gato do que do cão."
+        }
+      },
+      {
+        "text": {
+          "en": "In its clan the females are in charge.",
+          "fr": "Dans son clan, ce sont les femelles qui commandent.",
+          "pt": "No seu clã, são as fêmeas que mandam."
+        }
+      },
+      {
+        "text": {
+          "en": "It hunts most of its meals itself.",
+          "fr": "Elle chasse elle-même la plupart de ses repas.",
+          "pt": "Caça ela própria a maior parte das refeições."
+        }
+      },
+      {
+        "text": {
+          "en": "Its jaws crush bones.",
+          "fr": "Ses mâchoires broient les os.",
+          "pt": "As suas mandíbulas esmagam ossos."
+        }
+      },
+      {
+        "text": {
+          "en": "It “laughs” on the savanna and serves Scar in The Lion King.",
+          "fr": "Elle « rit » dans la savane et sert Scar dans Le Roi lion.",
+          "pt": "«Ri» na savana e serve o Scar em O Rei Leão."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "African wild dog",
+        "fr": "Lycaon",
+        "pt": "Mabeco"
+      },
+      {
+        "en": "Jackal",
+        "fr": "Chacal",
+        "pt": "Chacal"
+      },
+      {
+        "en": "Cheetah",
+        "fr": "Guépard",
+        "pt": "Chita"
+      }
+    ],
+    "homeCountry": null,
+    "id": "spotted-hyena",
+    "name": {
+      "en": "Spotted hyena",
+      "fr": "Hyène tachetée",
+      "pt": "Hiena-malhada"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Lacrau"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It glows blue-green under ultraviolet light.",
+          "fr": "Il brille en bleu-vert sous une lampe ultraviolette.",
+          "pt": "Brilha em azul-esverdeado sob luz ultravioleta."
+        }
+      },
+      {
+        "text": {
+          "en": "Its young ride on their mother’s back.",
+          "fr": "Ses petits voyagent sur le dos de leur mère.",
+          "pt": "As crias viajam às costas da mãe."
+        }
+      },
+      {
+        "text": {
+          "en": "It has eight legs, like its cousin the spider.",
+          "fr": "Il a huit pattes, comme l’araignée, sa cousine.",
+          "pt": "Tem oito patas, como a aranha, sua prima."
+        }
+      },
+      {
+        "text": {
+          "en": "A fable has it stinging the frog that carries it.",
+          "fr": "Une fable le montre piquant la grenouille qui le porte.",
+          "pt": "Uma fábula mostra-o a picar a rã que o transporta."
+        }
+      },
+      {
+        "text": {
+          "en": "Two pincers in front, a venomous sting on its tail.",
+          "fr": "Deux pinces devant, un dard venimeux au bout de la queue.",
+          "pt": "Duas pinças à frente e um ferrão venenoso na ponta da cauda."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Tarantula",
+        "fr": "Tarentule",
+        "pt": "Tarântula"
+      },
+      {
+        "en": "Centipede",
+        "fr": "Mille-pattes",
+        "pt": "Centopeia"
+      },
+      {
+        "en": "Crab",
+        "fr": "Crabe",
+        "pt": "Caranguejo"
+      }
+    ],
+    "homeCountry": null,
+    "id": "scorpion",
+    "name": {
+      "en": "Scorpion",
+      "fr": "Scorpion",
+      "pt": "Escorpião"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["European eel"],
+      "fr": ["Anguille d’Europe"],
+      "pt": ["Enguia-europeia"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Aristotle believed it was born from mud.",
+          "fr": "Aristote croyait qu’elle naissait de la boue.",
+          "pt": "Aristóteles acreditava que nascia da lama."
+        }
+      },
+      {
+        "text": {
+          "en": "Young Freud dissected hundreds, looking for their testicles.",
+          "fr": "Le jeune Freud en a disséqué des centaines pour trouver leurs testicules.",
+          "pt": "O jovem Freud dissecou centenas à procura dos testículos."
+        }
+      },
+      {
+        "text": {
+          "en": "It can crawl over wet grass from pond to pond.",
+          "fr": "Elle peut ramper sur l’herbe humide d’un étang à l’autre.",
+          "pt": "Pode rastejar na erva húmida de um charco para outro."
+        }
+      },
+      {
+        "text": {
+          "en": "It leaves to breed in the Sargasso Sea.",
+          "fr": "Elle part se reproduire dans la mer des Sargasses.",
+          "pt": "Parte para se reproduzir no mar dos Sargaços."
+        }
+      },
+      {
+        "text": {
+          "en": "This snake-shaped fish slips through your fingers.",
+          "fr": "Ce poisson en forme de serpent glisse entre les doigts.",
+          "pt": "Este peixe em forma de serpente escorrega entre os dedos."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Lamprey",
+        "fr": "Lamproie",
+        "pt": "Lampreia"
+      },
+      {
+        "en": "Conger",
+        "fr": "Congre",
+        "pt": "Congro"
+      },
+      {
+        "en": "Moray",
+        "fr": "Murène",
+        "pt": "Moreia"
+      }
+    ],
+    "homeCountry": null,
+    "id": "european-eel",
+    "name": {
+      "en": "Eel",
+      "fr": "Anguille",
+      "pt": "Enguia"
+    },
+    "tier": "hard",
+    "wikidata": null
   }
 ]

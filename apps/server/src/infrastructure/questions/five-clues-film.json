@@ -771,12 +771,7 @@
   },
   {
     "accepted": {
-      "en": [
-        "Harry Potter",
-        "Harry Potter and the Sorcerer's Stone",
-        "Philosopher's Stone",
-        "Sorcerer's Stone"
-      ],
+      "en": ["Harry Potter", "Harry Potter and the Sorcerer's Stone", "Philosopher's Stone", "Sorcerer's Stone"],
       "fr": ["Harry Potter", "École des sorciers"],
       "pt": ["Harry Potter", "Pedra Filosofal"]
     },
@@ -5882,6 +5877,1336 @@
       "pt": "Vertigem Azul"
     },
     "tier": "hard",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It beat Pulp Fiction to the Best Picture Oscar.",
+          "fr": "Il a battu Pulp Fiction à l’Oscar du meilleur film.",
+          "pt": "Venceu Pulp Fiction no Óscar de Melhor Filme."
+        }
+      },
+      {
+        "text": {
+          "en": "A floating feather opens and closes it.",
+          "fr": "Une plume volante l’ouvre et le referme.",
+          "pt": "Uma pena a voar abre e fecha o filme."
+        }
+      },
+      {
+        "text": {
+          "en": "Its hero meets three American presidents, thanks to trick shots.",
+          "fr": "Le héros y rencontre trois présidents américains grâce au trucage.",
+          "pt": "O herói encontra três presidentes americanos graças aos truques."
+        }
+      },
+      {
+        "text": {
+          "en": "He becomes a ping-pong champion, then a shrimp fisherman.",
+          "fr": "Il devient champion de ping-pong, puis pêcheur de crevettes.",
+          "pt": "Torna-se campeão de pingue-pongue e depois pescador de camarão."
+        }
+      },
+      {
+        "text": {
+          "en": "Tom Hanks on a bench: life is like a box of chocolates.",
+          "fr": "Tom Hanks sur un banc : la vie, c’est comme une boîte de chocolats.",
+          "pt": "Tom Hanks num banco: a vida é como uma caixa de chocolates."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Rain Man",
+        "fr": "Rain Man",
+        "pt": "Encontro de Irmãos"
+      },
+      {
+        "en": "Cast Away",
+        "fr": "Seul au monde",
+        "pt": "O Náufrago"
+      },
+      {
+        "en": "Big",
+        "fr": "Big",
+        "pt": "Big"
+      }
+    ],
+    "homeCountry": null,
+    "id": "forrest-gump",
+    "name": {
+      "en": "Forrest Gump",
+      "fr": "Forrest Gump",
+      "pt": "Forrest Gump"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Spiderman"],
+      "fr": ["Spiderman", "L’Homme-araignée"],
+      "pt": ["Spider-Man", "Homem Aranha"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "A trailer showing the Twin Towers was withdrawn in 2001.",
+          "fr": "Sa bande-annonce montrant les tours jumelles a été retirée en 2001.",
+          "pt": "Um trailer que mostrava as Torres Gémeas foi retirado em 2001."
+        }
+      },
+      {
+        "text": {
+          "en": "Sam Raimi directed it, after The Evil Dead.",
+          "fr": "Sam Raimi l’a réalisé, après Evil Dead.",
+          "pt": "Sam Raimi realizou-o, depois de A Morte Chega de Madrugada."
+        }
+      },
+      {
+        "text": {
+          "en": "Willem Dafoe plays the Green Goblin.",
+          "fr": "Willem Dafoe y joue le Bouffon vert.",
+          "pt": "Willem Dafoe faz de Duende Verde."
+        }
+      },
+      {
+        "text": {
+          "en": "It has an upside-down kiss in the rain.",
+          "fr": "On s’y embrasse la tête en bas, sous la pluie.",
+          "pt": "Há um beijo de cabeça para baixo, à chuva."
+        }
+      },
+      {
+        "text": {
+          "en": "Tobey Maguire, bitten by an eight-legged creature, climbs walls.",
+          "fr": "Tobey Maguire, piqué par une bête à huit pattes, y grimpe aux murs.",
+          "pt": "Tobey Maguire, picado por um bicho de oito patas, trepa paredes."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Superman",
+        "fr": "Superman",
+        "pt": "Super-Homem"
+      },
+      {
+        "en": "Batman",
+        "fr": "Batman",
+        "pt": "Batman"
+      },
+      {
+        "en": "Iron Man",
+        "fr": "Iron Man",
+        "pt": "Homem de Ferro"
+      }
+    ],
+    "homeCountry": null,
+    "id": "spider-man-2002",
+    "name": {
+      "en": "Spider-Man",
+      "fr": "Spider-Man",
+      "pt": "Homem-Aranha"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Charlie et la chocolaterie"],
+      "pt": ["A Fábrica de Chocolate"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Real squirrels were trained to crack nuts for it.",
+          "fr": "On y a dressé de vrais écureuils à casser des noix.",
+          "pt": "Treinaram-se esquilos verdadeiros para partir nozes."
+        }
+      },
+      {
+        "text": {
+          "en": "One actor, Deep Roy, plays 165 identical characters.",
+          "fr": "Un seul acteur, Deep Roy, y joue 165 personnages identiques.",
+          "pt": "Um só ator, Deep Roy, faz 165 personagens iguais."
+        }
+      },
+      {
+        "text": {
+          "en": "Tim Burton adapts Roald Dahl.",
+          "fr": "Tim Burton adapte ici Roald Dahl.",
+          "pt": "Tim Burton adapta Roald Dahl."
+        }
+      },
+      {
+        "text": {
+          "en": "Five children find a golden ticket.",
+          "fr": "Cinq enfants trouvent un ticket d’or.",
+          "pt": "Cinco crianças encontram um bilhete dourado."
+        }
+      },
+      {
+        "text": {
+          "en": "Johnny Depp as a sweet-maker, with his Oompa-Loompas.",
+          "fr": "Johnny Depp y joue Willy Wonka, avec ses Oompas-Loompas.",
+          "pt": "Johnny Depp faz de Willy Wonka, com os seus Oompa-Loompas."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Matilda",
+        "fr": "Matilda",
+        "pt": "Matilda"
+      },
+      {
+        "en": "The BFG",
+        "fr": "Le Bon Gros Géant",
+        "pt": "O Amigo Gigante"
+      },
+      {
+        "en": "James and the Giant Peach",
+        "fr": "James et la Pêche géante",
+        "pt": "James e o Pêssego Gigante"
+      }
+    ],
+    "homeCountry": null,
+    "id": "charlie-and-the-chocolate-factory",
+    "name": {
+      "en": "Charlie and the Chocolate Factory",
+      "fr": "Charlie et la Chocolaterie",
+      "pt": "Charlie e a Fábrica de Chocolate"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Chicken Run : La Grande Évasion"],
+      "pt": ["Chicken Run"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It spoofs The Great Escape.",
+          "fr": "Il parodie La Grande Évasion.",
+          "pt": "Parodia A Grande Evasão."
+        }
+      },
+      {
+        "text": {
+          "en": "It was the first feature film by Aardman.",
+          "fr": "C’est le premier long métrage du studio Aardman.",
+          "pt": "Foi a primeira longa-metragem do estúdio Aardman."
+        }
+      },
+      {
+        "text": {
+          "en": "Mel Gibson voices an American rooster.",
+          "fr": "Mel Gibson y prête sa voix à un coq américain, en version originale.",
+          "pt": "Mel Gibson dá voz a um galo americano, na versão original."
+        }
+      },
+      {
+        "text": {
+          "en": "Mrs Tweedy wants to turn her residents into pies.",
+          "fr": "Mme Tweedy veut faire des tourtes de ses pensionnaires.",
+          "pt": "A Sra. Tweedy quer fazer empadas com as suas hóspedes."
+        }
+      },
+      {
+        "text": {
+          "en": "Clay hens break out of their farm.",
+          "fr": "Des poules en pâte à modeler s’évadent de leur ferme.",
+          "pt": "Aves de plasticina escapam da quinta."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Wallace & Gromit",
+        "fr": "Wallace et Gromit",
+        "pt": "Wallace e Gromit"
+      },
+      {
+        "en": "Babe",
+        "fr": "Babe",
+        "pt": "Babe"
+      },
+      {
+        "en": "Chicken Little",
+        "fr": "Chicken Little",
+        "pt": "Chicken Little"
+      }
+    ],
+    "homeCountry": null,
+    "id": "chicken-run",
+    "name": {
+      "en": "Chicken Run",
+      "fr": "Chicken Run",
+      "pt": "A Fuga das Galinhas"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its hero comes from a 1958 book by Michael Bond.",
+          "fr": "Le héros est né dans un livre de Michael Bond, en 1958.",
+          "pt": "O herói nasceu num livro de Michael Bond, em 1958."
+        }
+      },
+      {
+        "text": {
+          "en": "Colin Firth was to be its voice, before Ben Whishaw.",
+          "fr": "Colin Firth devait en être la voix, avant Ben Whishaw.",
+          "pt": "Colin Firth devia ser a voz, antes de Ben Whishaw."
+        }
+      },
+      {
+        "text": {
+          "en": "Nicole Kidman wants to stuff its hero.",
+          "fr": "Nicole Kidman veut y empailler le héros.",
+          "pt": "Nicole Kidman quer empalhar o herói."
+        }
+      },
+      {
+        "text": {
+          "en": "The Brown family find him in a London station.",
+          "fr": "La famille Brown le trouve dans une gare de Londres.",
+          "pt": "A família Brown encontra-o numa estação de Londres."
+        }
+      },
+      {
+        "text": {
+          "en": "The Peruvian bear in a blue duffle coat, mad about marmalade.",
+          "fr": "L’ours péruvien au duffle-coat bleu, fou de marmelade.",
+          "pt": "O urso peruano de casaco azul, doido por compota de laranja."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Stuart Little",
+        "fr": "Stuart Little",
+        "pt": "Stuart Little"
+      },
+      {
+        "en": "Winnie the Pooh",
+        "fr": "Winnie l’ourson",
+        "pt": "Winnie the Pooh"
+      },
+      {
+        "en": "Ted",
+        "fr": "Ted",
+        "pt": "Ted"
+      }
+    ],
+    "homeCountry": null,
+    "id": "paddington",
+    "name": {
+      "en": "Paddington",
+      "fr": "Paddington",
+      "pt": "Paddington"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["The Grinch", "Grinch"],
+      "fr": ["Grinch"],
+      "pt": ["O Grinch"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its star was coached by a CIA expert to endure the costume.",
+          "fr": "Son acteur a suivi l’entraînement d’un expert de la CIA pour supporter son costume.",
+          "pt": "O ator foi treinado por um perito da CIA para aguentar o fato."
+        }
+      },
+      {
+        "text": {
+          "en": "Ron Howard made it from a Dr. Seuss book.",
+          "fr": "Ron Howard l’a réalisé d’après un livre du Dr. Seuss.",
+          "pt": "Ron Howard realizou-o a partir de um livro do Dr. Seuss."
+        }
+      },
+      {
+        "text": {
+          "en": "It won the Oscar for Best Makeup in 2001.",
+          "fr": "Il a reçu l’Oscar du meilleur maquillage en 2001.",
+          "pt": "Recebeu o Óscar de melhor caracterização em 2001."
+        }
+      },
+      {
+        "text": {
+          "en": "Cindy Lou Who is the only one not scared of the neighbour.",
+          "fr": "Cindy Lou est la seule à ne pas avoir peur du voisin.",
+          "pt": "A Cindy Lou é a única que não tem medo do vizinho."
+        }
+      },
+      {
+        "text": {
+          "en": "Jim Carrey, all green, steals a whole town’s presents.",
+          "fr": "Jim Carrey, tout vert, y vole les cadeaux de toute une ville.",
+          "pt": "Jim Carrey, todo verde, rouba os presentes de uma cidade inteira."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Elf",
+        "fr": "Elf",
+        "pt": "Elf"
+      },
+      {
+        "en": "The Polar Express",
+        "fr": "Le Pôle Express",
+        "pt": "Polar Express"
+      },
+      {
+        "en": "The Santa Clause",
+        "fr": "Super Noël",
+        "pt": "The Santa Clause"
+      }
+    ],
+    "homeCountry": null,
+    "id": "the-grinch",
+    "name": {
+      "en": "How the Grinch Stole Christmas",
+      "fr": "Le Grinch",
+      "pt": "Grinch"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["MIB"],
+      "fr": ["MIB"],
+      "pt": ["MIB", "Homens de Negro", "Men in Black"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Steven Spielberg produced it, in 1997.",
+          "fr": "Steven Spielberg l’a produit, en 1997.",
+          "pt": "Steven Spielberg produziu-o, em 1997."
+        }
+      },
+      {
+        "text": {
+          "en": "A whole galaxy hangs from a cat’s collar.",
+          "fr": "Une galaxie entière y tient au collier d’un chat.",
+          "pt": "Uma galáxia inteira cabe na coleira de um gato."
+        }
+      },
+      {
+        "text": {
+          "en": "A flashing pen wipes witnesses’ memories.",
+          "fr": "Un stylo lumineux y efface la mémoire des témoins.",
+          "pt": "Uma caneta luminosa apaga a memória das testemunhas."
+        }
+      },
+      {
+        "text": {
+          "en": "Frank, a talking pug, is an informer.",
+          "fr": "Un carlin bavard, Frank, y sert d’informateur.",
+          "pt": "Um pug falador, o Frank, serve de informador."
+        }
+      },
+      {
+        "text": {
+          "en": "Will Smith and Tommy Lee Jones, in dark suits, police aliens.",
+          "fr": "Will Smith et Tommy Lee Jones, en costume sombre, surveillent les extraterrestres.",
+          "pt": "Will Smith e Tommy Lee Jones, de fato escuro, vigiam extraterrestres."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Independence Day",
+        "fr": "Independence Day",
+        "pt": "O Dia da Independência"
+      },
+      {
+        "en": "Ghostbusters",
+        "fr": "SOS Fantômes",
+        "pt": "Os Caça-Fantasmas"
+      },
+      {
+        "en": "Mars Attacks!",
+        "fr": "Mars Attacks!",
+        "pt": "Marte Ataca!"
+      }
+    ],
+    "homeCountry": null,
+    "id": "men-in-black",
+    "name": {
+      "en": "Men in Black",
+      "fr": "Men in Black",
+      "pt": "MIB - Homens de Negro"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It comes from a picture book by Chris Van Allsburg.",
+          "fr": "Il est tiré d’un album illustré de Chris Van Allsburg.",
+          "pt": "Vem de um livro ilustrado de Chris Van Allsburg."
+        }
+      },
+      {
+        "text": {
+          "en": "Kirsten Dunst is in it, aged 13.",
+          "fr": "Kirsten Dunst y joue à 13 ans.",
+          "pt": "Kirsten Dunst entra nele aos 13 anos."
+        }
+      },
+      {
+        "text": {
+          "en": "A shoe factory keeps its town alive.",
+          "fr": "Une usine de chaussures y fait vivre la ville.",
+          "pt": "Uma fábrica de sapatos sustenta a cidade."
+        }
+      },
+      {
+        "text": {
+          "en": "Robin Williams comes out of the jungle after 26 years.",
+          "fr": "Robin Williams y sort de la jungle après 26 ans.",
+          "pt": "Robin Williams sai da selva ao fim de 26 anos."
+        }
+      },
+      {
+        "text": {
+          "en": "With every roll of the dice, wild animals invade the house.",
+          "fr": "À chaque lancer de dés, des bêtes sauvages envahissent la maison.",
+          "pt": "A cada lançamento dos dados, animais selvagens invadem a casa."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Zathura",
+        "fr": "Zathura",
+        "pt": "Zathura"
+      },
+      {
+        "en": "Night at the Museum",
+        "fr": "La Nuit au musée",
+        "pt": "À Noite, no Museu"
+      },
+      {
+        "en": "Hook",
+        "fr": "Hook",
+        "pt": "Hook"
+      }
+    ],
+    "homeCountry": null,
+    "id": "jumanji",
+    "name": {
+      "en": "Jumanji",
+      "fr": "Jumanji",
+      "pt": "Jumanji"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It was shot on Skopelos, a small island.",
+          "fr": "L’équipe a tourné sur Skopelos, une petite île.",
+          "pt": "Foi filmado em Skopelos, uma ilha pequena."
+        }
+      },
+      {
+        "text": {
+          "en": "Phyllida Lloyd made it from the musical she had staged.",
+          "fr": "Phyllida Lloyd l’a tiré de sa propre comédie musicale.",
+          "pt": "Phyllida Lloyd fê-lo a partir do musical que tinha encenado."
+        }
+      },
+      {
+        "text": {
+          "en": "Pierce Brosnan sings in it, and critics mocked him.",
+          "fr": "Pierce Brosnan y chante, et la critique s’en est moquée.",
+          "pt": "Pierce Brosnan canta, e a crítica troçou dele."
+        }
+      },
+      {
+        "text": {
+          "en": "A bride-to-be invites three men: one of them is her father.",
+          "fr": "Une future mariée y invite trois hommes : l’un d’eux est son père.",
+          "pt": "Uma noiva convida três homens: um deles é o pai."
+        }
+      },
+      {
+        "text": {
+          "en": "Meryl Streep sings ABBA hits in Greece.",
+          "fr": "Meryl Streep y chante les tubes d’ABBA en Grèce.",
+          "pt": "Meryl Streep canta os êxitos dos ABBA na Grécia."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Grease",
+        "fr": "Grease",
+        "pt": "Grease"
+      },
+      {
+        "en": "Dirty Dancing",
+        "fr": "Dirty Dancing",
+        "pt": "Dirty Dancing"
+      },
+      {
+        "en": "Hairspray",
+        "fr": "Hairspray",
+        "pt": "Hairspray"
+      }
+    ],
+    "homeCountry": null,
+    "id": "mamma-mia",
+    "name": {
+      "en": "Mamma Mia!",
+      "fr": "Mamma Mia !",
+      "pt": "Mamma Mia!"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Endgame", "Avengers Endgame"],
+      "fr": ["Endgame", "Avengers Endgame"],
+      "pt": ["Endgame", "Avengers: Endgame"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It runs three hours, with no scene after the credits.",
+          "fr": "Il dure trois heures, sans scène après le générique.",
+          "pt": "Dura três horas, sem cena depois dos créditos."
+        }
+      },
+      {
+        "text": {
+          "en": "In 2019 it overtook Avatar at the box office for a while.",
+          "fr": "En 2019, il a dépassé un temps les recettes d’Avatar.",
+          "pt": "Em 2019 ultrapassou durante uns tempos as receitas de Avatar."
+        }
+      },
+      {
+        "text": {
+          "en": "“I love you 3000,” says a little girl.",
+          "fr": "« Je t’aime trois mille », y dit une petite fille.",
+          "pt": "«Amo-te três mil», diz uma menina."
+        }
+      },
+      {
+        "text": {
+          "en": "The heroes go back in time for six stones.",
+          "fr": "Les héros remontent le temps pour reprendre six pierres.",
+          "pt": "Os heróis voltam atrás no tempo para recuperar seis pedras."
+        }
+      },
+      {
+        "text": {
+          "en": "Iron Man snaps his fingers to beat Thanos.",
+          "fr": "Iron Man y claque des doigts pour vaincre Thanos.",
+          "pt": "O Homem de Ferro estala os dedos para vencer Thanos."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Justice League",
+        "fr": "Justice League",
+        "pt": "Liga da Justiça"
+      },
+      {
+        "en": "Black Panther",
+        "fr": "Black Panther",
+        "pt": "Black Panther"
+      },
+      {
+        "en": "Guardians of the Galaxy",
+        "fr": "Les Gardiens de la Galaxie",
+        "pt": "Guardiões da Galáxia"
+      }
+    ],
+    "homeCountry": null,
+    "id": "avengers-endgame",
+    "name": {
+      "en": "Avengers: Endgame",
+      "fr": "Avengers: Endgame",
+      "pt": "Vingadores: Endgame"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Les Visiteurs"],
+      "fr": ["Visiteurs"],
+      "pt": ["Les Visiteurs"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Valérie Lemercier won a César for her double role.",
+          "fr": "Valérie Lemercier y a gagné un César pour un double rôle.",
+          "pt": "Valérie Lemercier ganhou um César pelo seu duplo papel."
+        }
+      },
+      {
+        "text": {
+          "en": "It was the biggest hit of 1993 in France, ahead of Jurassic Park.",
+          "fr": "C’est le plus gros succès de 1993 en France, devant Jurassic Park.",
+          "pt": "Foi o maior êxito de 1993 em França, à frente de Jurassic Park."
+        }
+      },
+      {
+        "text": {
+          "en": "A post van is taken for a devil’s cart.",
+          "fr": "Une voiture de La Poste y est prise pour un chariot du diable.",
+          "pt": "Uma carrinha dos correios é tomada por uma carroça do diabo."
+        }
+      },
+      {
+        "text": {
+          "en": "A doddering wizard gets his potion wrong.",
+          "fr": "Un enchanteur gâteux rate sa potion.",
+          "pt": "Um feiticeiro senil engana-se na poção."
+        }
+      },
+      {
+        "text": {
+          "en": "Jean Reno and Christian Clavier, a knight and his squire, land in our time.",
+          "fr": "Godefroy et Jacquouille débarquent du Moyen Âge : « Okaaay ! »",
+          "pt": "Jean Reno e Christian Clavier, cavaleiro e escudeiro, chegam aos nossos dias."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "The Dinner Game",
+        "fr": "Le Dîner de cons",
+        "pt": "O Jantar de Palermas"
+      },
+      {
+        "en": "The Three Brothers",
+        "fr": "Les Trois Frères",
+        "pt": "Les Trois Frères"
+      },
+      {
+        "en": "Kaamelott",
+        "fr": "Kaamelott",
+        "pt": "Kaamelott"
+      }
+    ],
+    "homeCountry": "FRA",
+    "id": "les-visiteurs",
+    "name": {
+      "en": "The Visitors",
+      "fr": "Les Visiteurs",
+      "pt": "Os Visitantes"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["La Grande Vadrouille", "Don’t Look Now"],
+      "fr": ["Grande Vadrouille"],
+      "pt": ["La Grande Vadrouille"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "For over forty years it was the most-seen French film in France.",
+          "fr": "Il est resté plus de quarante ans le film français le plus vu en France.",
+          "pt": "Durante mais de quarenta anos foi o filme francês mais visto em França."
+        }
+      },
+      {
+        "text": {
+          "en": "Gérard Oury shot it in 1966, partly at the Hospices de Beaune.",
+          "fr": "Gérard Oury l’a tourné en 1966, en partie aux Hospices de Beaune.",
+          "pt": "Gérard Oury filmou-o em 1966, em parte nos Hospícios de Beaune."
+        }
+      },
+      {
+        "text": {
+          "en": "Its heroes meet in a Turkish bath, whistling Tea for Two.",
+          "fr": "On s’y donne rendez-vous aux bains turcs en sifflant Tea for Two.",
+          "pt": "Os heróis marcam encontro num banho turco a assobiar Tea for Two."
+        }
+      },
+      {
+        "text": {
+          "en": "Pumpkins are thrown at a German motorbike.",
+          "fr": "Des citrouilles y servent de projectiles contre une moto allemande.",
+          "pt": "Abóboras servem de projéteis contra uma mota alemã."
+        }
+      },
+      {
+        "text": {
+          "en": "Bourvil and de Funès help British airmen flee occupied France.",
+          "fr": "Bourvil et de Funès aident des aviateurs anglais à fuir l’Occupation.",
+          "pt": "Bourvil e de Funès ajudam aviadores ingleses a fugir da Ocupação."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "The Sucker",
+        "fr": "Le Corniaud",
+        "pt": "Le Corniaud"
+      },
+      {
+        "en": "The Seventh Company",
+        "fr": "La Septième Compagnie",
+        "pt": "La Septième Compagnie"
+      },
+      {
+        "en": "Gramps Is in the Resistance",
+        "fr": "Papy fait de la résistance",
+        "pt": "Papy fait de la résistance"
+      }
+    ],
+    "homeCountry": "FRA",
+    "id": "la-grande-vadrouille",
+    "name": {
+      "en": "Don’t Look Now... We’re Being Shot At!",
+      "fr": "La Grande Vadrouille",
+      "pt": "A Grande Paródia"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Le Dîner de Cons"],
+      "fr": ["Dîner de cons"],
+      "pt": ["Jantar de Palermas", "Le Dîner de cons"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It comes from a play, first staged with Claude Brasseur.",
+          "fr": "Il est adapté d’une pièce, jouée d’abord avec Claude Brasseur.",
+          "pt": "É adaptado de uma peça, estreada com Claude Brasseur."
+        }
+      },
+      {
+        "text": {
+          "en": "A bad back cancels the evening planned.",
+          "fr": "Un tour de reins fait annuler la soirée prévue.",
+          "pt": "Um mau jeito nas costas anula a noite prevista."
+        }
+      },
+      {
+        "text": {
+          "en": "A tax inspector who supports Marseille eats an omelette in it.",
+          "fr": "Un contrôleur fiscal supporter de l’OM y mange une omelette.",
+          "pt": "Um inspetor das finanças, adepto do Marselha, come lá uma omelete."
+        }
+      },
+      {
+        "text": {
+          "en": "A joke turns on a man called Just Leblanc.",
+          "fr": "« Il s’appelle Juste Leblanc. — Il n’a pas de prénom ? »",
+          "pt": "Uma piada gira à volta de um homem chamado Juste Leblanc."
+        }
+      },
+      {
+        "text": {
+          "en": "Jacques Villeret shows Thierry Lhermitte his matchstick models.",
+          "fr": "Jacques Villeret y montre ses maquettes en allumettes à Thierry Lhermitte.",
+          "pt": "Jacques Villeret mostra a Thierry Lhermitte as suas maquetas de fósforos."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "The Closet",
+        "fr": "Le Placard",
+        "pt": "Le Placard"
+      },
+      {
+        "en": "La Chèvre",
+        "fr": "La Chèvre",
+        "pt": "La Chèvre"
+      },
+      {
+        "en": "What’s in a Name",
+        "fr": "Le Prénom",
+        "pt": "Le Prénom"
+      }
+    ],
+    "homeCountry": "FRA",
+    "id": "le-diner-de-cons",
+    "name": {
+      "en": "The Dinner Game",
+      "fr": "Le Dîner de cons",
+      "pt": "O Jantar de Palermas"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Le Père Noël est une ordure"],
+      "fr": ["Père Noël est une ordure"],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "The Paris métro refused its poster.",
+          "fr": "Le métro parisien avait refusé son affiche.",
+          "pt": "O metro de Paris recusou o seu cartaz."
+        }
+      },
+      {
+        "text": {
+          "en": "Jean-Marie Poiré made it from a play by the Splendid troupe.",
+          "fr": "Jean-Marie Poiré l’a tiré d’une pièce de la troupe du Splendid.",
+          "pt": "Jean-Marie Poiré tirou-o de uma peça do grupo Splendid."
+        }
+      },
+      {
+        "text": {
+          "en": "A Bulgarian neighbour hands out sweets rolled under his armpits.",
+          "fr": "Monsieur Preskovitch y offre des doubitchous roulés sous les aisselles.",
+          "pt": "Um vizinho búlgaro oferece doces enrolados debaixo dos braços."
+        }
+      },
+      {
+        "text": {
+          "en": "A knitted waistcoat is taken for a floorcloth.",
+          "fr": "Un gilet tricoté y est pris pour une serpillière.",
+          "pt": "Um colete de malha é tomado por um esfregão."
+        }
+      },
+      {
+        "text": {
+          "en": "Thérèse and Pierre man a helpline on the night of 24 December.",
+          "fr": "Thérèse et Pierre répondent à SOS Détresse Amitié, un soir de 24 décembre.",
+          "pt": "Thérèse e Pierre atendem uma linha de apoio na noite de 24 de dezembro."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "French Fried Vacation 2",
+        "fr": "Les Bronzés font du ski",
+        "pt": "Les Bronzés font du ski"
+      },
+      {
+        "en": "Gramps Is in the Resistance",
+        "fr": "Papy fait de la résistance",
+        "pt": "Papy fait de la résistance"
+      },
+      {
+        "en": "Come to My Place",
+        "fr": "Viens chez moi, j’habite chez une copine",
+        "pt": "Viens chez moi, j’habite chez une copine"
+      }
+    ],
+    "homeCountry": "FRA",
+    "id": "le-pere-noel-est-une-ordure",
+    "name": {
+      "en": "Santa Claus Is a Stinker",
+      "fr": "Le père Noël est une ordure",
+      "pt": "Le Père Noël est une ordure"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["The Lord of the Rings", "Lord of the Rings", "The Fellowship of the Ring"],
+      "fr": ["Le Seigneur des anneaux", "La Communauté de l’anneau"],
+      "pt": ["O Senhor dos Anéis", "A Irmandade do Anel"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Its main actors had the number 9 tattooed in Elvish.",
+          "fr": "Ses acteurs principaux se sont fait tatouer le chiffre 9 en elfique.",
+          "pt": "Os atores principais tatuaram o número 9 em élfico."
+        }
+      },
+      {
+        "text": {
+          "en": "Its two sequels were shot at the same time, in New Zealand.",
+          "fr": "Ses deux suites ont été tournées en même temps, en Nouvelle-Zélande.",
+          "pt": "As duas sequelas foram filmadas ao mesmo tempo, na Nova Zelândia."
+        }
+      },
+      {
+        "text": {
+          "en": "Sean Bean dies in it, shot full of arrows.",
+          "fr": "Sean Bean y meurt percé de flèches.",
+          "pt": "Sean Bean morre crivado de flechas."
+        }
+      },
+      {
+        "text": {
+          "en": "“You shall not pass!” shouts a wizard on a bridge.",
+          "fr": "« Vous ne passerez pas ! », crie un magicien sur un pont.",
+          "pt": "«Não passarás!», grita um feiticeiro numa ponte."
+        }
+      },
+      {
+        "text": {
+          "en": "Nine companions leave Rivendell with Frodo, bound for Mordor.",
+          "fr": "Neuf compagnons quittent Fondcombe avec Frodon, vers le Mordor.",
+          "pt": "Nove companheiros deixam Rivendell com Frodo, a caminho de Mordor."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "The Hobbit",
+        "fr": "Le Hobbit",
+        "pt": "O Hobbit"
+      },
+      {
+        "en": "The Chronicles of Narnia",
+        "fr": "Le Monde de Narnia",
+        "pt": "As Crónicas de Nárnia"
+      },
+      {
+        "en": "Willow",
+        "fr": "Willow",
+        "pt": "Willow"
+      }
+    ],
+    "homeCountry": null,
+    "id": "fellowship-of-the-ring",
+    "name": {
+      "en": "The Lord of the Rings: The Fellowship of the Ring",
+      "fr": "Le Seigneur des anneaux : La Communauté de l’anneau",
+      "pt": "O Senhor dos Anéis: A Irmandade do Anel"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["La La Land: Melodia de Amor"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "It was handed the Best Picture Oscar by mistake.",
+          "fr": "On lui a remis par erreur l’Oscar du meilleur film.",
+          "pt": "Entregaram-lhe por engano o Óscar de Melhor Filme."
+        }
+      },
+      {
+        "text": {
+          "en": "It made Damien Chazelle the youngest Best Director Oscar winner.",
+          "fr": "Damien Chazelle est devenu avec lui le plus jeune Oscar du meilleur réalisateur.",
+          "pt": "Fez de Damien Chazelle o mais jovem Óscar de melhor realizador."
+        }
+      },
+      {
+        "text": {
+          "en": "It opens with a dance in a traffic jam.",
+          "fr": "Il s’ouvre sur une danse dans un embouteillage.",
+          "pt": "Abre com uma dança num engarrafamento."
+        }
+      },
+      {
+        "text": {
+          "en": "City of Stars is its best-known song.",
+          "fr": "City of Stars en est la chanson la plus connue.",
+          "pt": "City of Stars é a sua canção mais conhecida."
+        }
+      },
+      {
+        "text": {
+          "en": "Emma Stone and Ryan Gosling dance above Los Angeles.",
+          "fr": "Emma Stone et Ryan Gosling dansent au-dessus de Los Angeles.",
+          "pt": "Emma Stone e Ryan Gosling dançam por cima de Los Angeles."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Moulin Rouge!",
+        "fr": "Moulin Rouge !",
+        "pt": "Moulin Rouge!"
+      },
+      {
+        "en": "Whiplash",
+        "fr": "Whiplash",
+        "pt": "Whiplash"
+      },
+      {
+        "en": "The Artist",
+        "fr": "The Artist",
+        "pt": "O Artista"
+      }
+    ],
+    "homeCountry": null,
+    "id": "la-la-land",
+    "name": {
+      "en": "La La Land",
+      "fr": "La La Land",
+      "pt": "La La Land"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Terminator"],
+      "fr": ["The Terminator"],
+      "pt": ["Terminator", "Exterminador Implacável"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "James Cameron got the idea from a nightmare in Rome.",
+          "fr": "James Cameron en a eu l’idée dans un cauchemar, à Rome.",
+          "pt": "James Cameron teve a ideia num pesadelo, em Roma."
+        }
+      },
+      {
+        "text": {
+          "en": "O. J. Simpson was considered for the title role.",
+          "fr": "On avait pensé à O. J. Simpson pour le rôle-titre.",
+          "pt": "Pensou-se em O. J. Simpson para o papel principal."
+        }
+      },
+      {
+        "text": {
+          "en": "Kyle Reese travels naked from 2029.",
+          "fr": "Kyle Reese y voyage nu depuis 2029.",
+          "pt": "Kyle Reese viaja nu desde 2029."
+        }
+      },
+      {
+        "text": {
+          "en": "The target is called Sarah Connor.",
+          "fr": "La cible s’appelle Sarah Connor.",
+          "pt": "O alvo chama-se Sarah Connor."
+        }
+      },
+      {
+        "text": {
+          "en": "“I’ll be back,” says Schwarzenegger, the killer robot.",
+          "fr": "« I’ll be back », y dit Schwarzenegger, robot tueur.",
+          "pt": "«I’ll be back», diz Schwarzenegger, robô assassino."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "RoboCop",
+        "fr": "RoboCop",
+        "pt": "RoboCop"
+      },
+      {
+        "en": "Predator",
+        "fr": "Predator",
+        "pt": "Predador"
+      },
+      {
+        "en": "Blade Runner",
+        "fr": "Blade Runner",
+        "pt": "Blade Runner"
+      }
+    ],
+    "homeCountry": null,
+    "id": "terminator",
+    "name": {
+      "en": "The Terminator",
+      "fr": "Terminator",
+      "pt": "O Exterminador Implacável"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Top Gun - Ases Indomáveis"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "The US Navy recruited outside cinemas showing it.",
+          "fr": "La marine américaine recrutait à la sortie des cinémas.",
+          "pt": "A marinha americana recrutava à saída dos cinemas."
+        }
+      },
+      {
+        "text": {
+          "en": "Tony Scott, Ridley’s brother, directed it in 1986.",
+          "fr": "Tony Scott, frère de Ridley, l’a réalisé en 1986.",
+          "pt": "Tony Scott, irmão de Ridley, realizou-o em 1986."
+        }
+      },
+      {
+        "text": {
+          "en": "Take My Breath Away won it the Oscar for Best Song.",
+          "fr": "Take My Breath Away lui a valu l’Oscar de la chanson.",
+          "pt": "Take My Breath Away valeu-lhe o Óscar de melhor canção."
+        }
+      },
+      {
+        "text": {
+          "en": "Goose dies in it, and Iceman is the great rival.",
+          "fr": "Goose y meurt, et Iceman y est le grand rival.",
+          "pt": "O Goose morre e o Iceman é o grande rival."
+        }
+      },
+      {
+        "text": {
+          "en": "Tom Cruise as Maverick, a fighter pilot in aviator shades.",
+          "fr": "Tom Cruise, alias Maverick, pilote de chasse à lunettes d’aviateur.",
+          "pt": "Tom Cruise é Maverick, piloto de caça de óculos de aviador."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Days of Thunder",
+        "fr": "Jours de tonnerre",
+        "pt": "Dias de Tempestade"
+      },
+      {
+        "en": "An Officer and a Gentleman",
+        "fr": "Officier et Gentleman",
+        "pt": "Oficial e Cavalheiro"
+      },
+      {
+        "en": "Iron Eagle",
+        "fr": "Iron Eagle",
+        "pt": "Águia de Aço"
+      }
+    ],
+    "homeCountry": null,
+    "id": "top-gun",
+    "name": {
+      "en": "Top Gun",
+      "fr": "Top Gun",
+      "pt": "Top Gun"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Some 500 acres of corn were planted for it.",
+          "fr": "On a semé 200 hectares de maïs pour le tourner.",
+          "pt": "Semearam-se 200 hectares de milho para o filmar."
+        }
+      },
+      {
+        "text": {
+          "en": "The physicist Kip Thorne worked out its black hole.",
+          "fr": "Le physicien Kip Thorne en a calculé le trou noir.",
+          "pt": "O físico Kip Thorne calculou o seu buraco negro."
+        }
+      },
+      {
+        "text": {
+          "en": "An hour on one planet is worth seven years on Earth.",
+          "fr": "Une heure sur une planète y vaut sept ans sur Terre.",
+          "pt": "Uma hora num planeta vale sete anos na Terra."
+        }
+      },
+      {
+        "text": {
+          "en": "Hans Zimmer scored it for the organ.",
+          "fr": "Hans Zimmer en a composé la musique à l’orgue.",
+          "pt": "Hans Zimmer usou um órgão na banda sonora."
+        }
+      },
+      {
+        "text": {
+          "en": "Christopher Nolan sends Matthew McConaughey to find a new Earth.",
+          "fr": "Christopher Nolan envoie Matthew McConaughey chercher une nouvelle Terre.",
+          "pt": "Christopher Nolan envia Matthew McConaughey à procura de uma nova Terra."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Gravity",
+        "fr": "Gravity",
+        "pt": "Gravidade"
+      },
+      {
+        "en": "The Martian",
+        "fr": "Seul sur Mars",
+        "pt": "Perdido em Marte"
+      },
+      {
+        "en": "Arrival",
+        "fr": "Premier Contact",
+        "pt": "O Primeiro Encontro"
+      }
+    ],
+    "homeCountry": null,
+    "id": "interstellar",
+    "name": {
+      "en": "Interstellar",
+      "fr": "Interstellar",
+      "pt": "Interstellar"
+    },
+    "tier": "medium",
     "wikidata": null
   }
 ]

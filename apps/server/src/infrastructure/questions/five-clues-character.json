@@ -4131,18 +4131,8 @@
   },
   {
     "accepted": {
-      "en": [
-        "Edmond Dantès",
-        "Dantès",
-        "Monte Cristo",
-        "Count of Monte Cristo"
-      ],
-      "fr": [
-        "Edmond Dantès",
-        "Dantès",
-        "Monte-Cristo",
-        "Comte de Monte-Cristo"
-      ],
+      "en": ["Edmond Dantès", "Dantès", "Monte Cristo", "Count of Monte Cristo"],
+      "fr": ["Edmond Dantès", "Dantès", "Monte-Cristo", "Comte de Monte-Cristo"],
       "pt": ["Edmond Dantès", "Dantès", "Monte Cristo", "Conde de Monte Cristo"]
     },
     "clues": [
@@ -5537,6 +5527,1196 @@
       "pt": "Atticus Finch"
     },
     "tier": "hard",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Wonder Woman", "Mulher Maravilha"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Her creator also worked on the lie detector.",
+          "fr": "Son créateur a aussi travaillé sur le détecteur de mensonges.",
+          "pt": "O seu criador também trabalhou no detetor de mentiras."
+        }
+      },
+      {
+        "text": {
+          "en": "In the early comics she was moulded from clay.",
+          "fr": "Dans les premières BD, elle a été modelée dans l’argile.",
+          "pt": "Nas primeiras BD, foi moldada em barro."
+        }
+      },
+      {
+        "text": {
+          "en": "She comes from Themyscira, island of the Amazons.",
+          "fr": "Elle vient de Themyscira, l’île des Amazones.",
+          "pt": "Vem de Themyscira, a ilha das Amazonas."
+        }
+      },
+      {
+        "text": {
+          "en": "Her bracelets stop bullets, her lasso makes people tell the truth.",
+          "fr": "Ses bracelets arrêtent les balles, son lasso fait dire la vérité.",
+          "pt": "As pulseiras param balas, o laço obriga a dizer a verdade."
+        }
+      },
+      {
+        "text": {
+          "en": "Diana Prince, played by Gal Gadot on screen.",
+          "fr": "Diana Prince, jouée par Gal Gadot au cinéma.",
+          "pt": "Diana Prince, interpretada por Gal Gadot no cinema."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Supergirl",
+        "fr": "Supergirl",
+        "pt": "Supergirl"
+      },
+      {
+        "en": "Catwoman",
+        "fr": "Catwoman",
+        "pt": "Catwoman"
+      },
+      {
+        "en": "Black Widow",
+        "fr": "Black Widow",
+        "pt": "Viúva Negra"
+      }
+    ],
+    "homeCountry": null,
+    "id": "wonder-woman",
+    "name": {
+      "en": "Wonder Woman",
+      "fr": "Wonder Woman",
+      "pt": "Mulher-Maravilha"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Tony Stark"],
+      "fr": ["Tony Stark", "L’Homme de fer"],
+      "pt": ["Iron Man", "Tony Stark"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "His father, Howard, was already making weapons.",
+          "fr": "Son père, Howard, fabriquait déjà des armes.",
+          "pt": "O pai, Howard, já fabricava armas."
+        }
+      },
+      {
+        "text": {
+          "en": "He escaped from a cave thanks to a heap of scrap.",
+          "fr": "Il s’est échappé d’une grotte grâce à un assemblage de ferraille.",
+          "pt": "Fugiu de uma gruta graças a um monte de sucata."
+        }
+      },
+      {
+        "text": {
+          "en": "An artificial intelligence, Jarvis, assists him.",
+          "fr": "Une intelligence artificielle, Jarvis, l’assiste.",
+          "pt": "Uma inteligência artificial, o Jarvis, ajuda-o."
+        }
+      },
+      {
+        "text": {
+          "en": "A glowing reactor shines in his chest.",
+          "fr": "Un réacteur lumineux brille dans sa poitrine.",
+          "pt": "Um reator luminoso brilha-lhe no peito."
+        }
+      },
+      {
+        "text": {
+          "en": "The billionaire in red and gold armour, played by Robert Downey Jr.",
+          "fr": "Le milliardaire en armure rouge et or, joué par Robert Downey Jr.",
+          "pt": "O milionário de armadura vermelha e dourada, com Robert Downey Jr."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Captain America",
+        "fr": "Captain America",
+        "pt": "Capitão América"
+      },
+      {
+        "en": "Thor",
+        "fr": "Thor",
+        "pt": "Thor"
+      },
+      {
+        "en": "Hulk",
+        "fr": "Hulk",
+        "pt": "Hulk"
+      }
+    ],
+    "homeCountry": null,
+    "id": "iron-man",
+    "name": {
+      "en": "Iron Man",
+      "fr": "Iron Man",
+      "pt": "Homem de Ferro"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Joker"],
+      "fr": ["Le Joker"],
+      "pt": ["O Joker"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "His face was inspired by a silent film actor, Conrad Veidt.",
+          "fr": "Son visage s’inspire d’un acteur de film muet, Conrad Veidt.",
+          "pt": "O seu rosto inspira-se num ator do cinema mudo, Conrad Veidt."
+        }
+      },
+      {
+        "text": {
+          "en": "Two actors have won an Oscar for playing him.",
+          "fr": "Deux acteurs ont reçu un Oscar pour l’avoir joué.",
+          "pt": "Dois atores ganharam um Óscar por o interpretarem."
+        }
+      },
+      {
+        "text": {
+          "en": "He was meant to die in his very first story, in 1940.",
+          "fr": "Il aurait dû mourir dès sa première aventure, en 1940.",
+          "pt": "Devia ter morrido logo na primeira aventura, em 1940."
+        }
+      },
+      {
+        "text": {
+          "en": "“Why so serious?” he asks.",
+          "fr": "« Pourquoi cet air si sérieux ? », demande-t-il.",
+          "pt": "«Porquê tão sério?», pergunta ele."
+        }
+      },
+      {
+        "text": {
+          "en": "Green hair and a red grin, Batman’s sworn enemy.",
+          "fr": "Cheveux verts et sourire rouge, l’ennemi juré de Batman.",
+          "pt": "Cabelo verde e sorriso vermelho, o maior inimigo do Batman."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "The Penguin",
+        "fr": "Le Pingouin",
+        "pt": "Pinguim"
+      },
+      {
+        "en": "Two-Face",
+        "fr": "Double-Face",
+        "pt": "Duas-Caras"
+      },
+      {
+        "en": "Harley Quinn",
+        "fr": "Harley Quinn",
+        "pt": "Harley Quinn"
+      }
+    ],
+    "homeCountry": null,
+    "id": "joker",
+    "name": {
+      "en": "The Joker",
+      "fr": "Joker",
+      "pt": "Joker"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Master Yoda"],
+      "fr": ["Maître Yoda"],
+      "pt": ["Mestre Yoda"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Frank Oz, the voice of Miss Piggy, worked him.",
+          "fr": "Frank Oz, voix de Miss Piggy, l’a animé.",
+          "pt": "Frank Oz, a voz da Miss Piggy, deu-lhe vida."
+        }
+      },
+      {
+        "text": {
+          "en": "His species has never been named.",
+          "fr": "Son espèce n’a jamais été nommée.",
+          "pt": "A sua espécie nunca foi nomeada."
+        }
+      },
+      {
+        "text": {
+          "en": "He lives 900 years and ends up on the planet Dagobah.",
+          "fr": "Il vit 900 ans et finit sur la planète Dagobah.",
+          "pt": "Vive 900 anos e acaba no planeta Dagobah."
+        }
+      },
+      {
+        "text": {
+          "en": "“Do or do not, there is no try,” he teaches.",
+          "fr": "Fais-le ou ne le fais pas, il n’y a pas d’essai : sa devise.",
+          "pt": "«Faz ou não faças, não há tentar», ensina ele."
+        }
+      },
+      {
+        "text": {
+          "en": "Small, green, big ears: backwards he speaks.",
+          "fr": "Petit, vert, de grandes oreilles : à l’envers il parle.",
+          "pt": "Pequeno, verde, orelhas grandes: ao contrário ele fala."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Obi-Wan Kenobi",
+        "fr": "Obi-Wan Kenobi",
+        "pt": "Obi-Wan Kenobi"
+      },
+      {
+        "en": "Chewbacca",
+        "fr": "Chewbacca",
+        "pt": "Chewbacca"
+      },
+      {
+        "en": "Jabba the Hutt",
+        "fr": "Jabba le Hutt",
+        "pt": "Jabba the Hutt"
+      }
+    ],
+    "homeCountry": null,
+    "id": "yoda",
+    "name": {
+      "en": "Yoda",
+      "fr": "Yoda",
+      "pt": "Yoda"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Pippi"],
+      "fr": ["Fifi", "Pippi"],
+      "pt": ["Pippi", "Pipi das Meias Altas"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "The author’s daughter made up her name, ill in bed.",
+          "fr": "La fille de l’autrice a inventé son nom, clouée au lit.",
+          "pt": "A filha da autora inventou-lhe o nome, doente na cama."
+        }
+      },
+      {
+        "text": {
+          "en": "Her father is king of a faraway island.",
+          "fr": "Son père est roi sur une île lointaine.",
+          "pt": "O pai é rei numa ilha distante."
+        }
+      },
+      {
+        "text": {
+          "en": "She keeps a horse on the porch and a monkey, Mr Nilsson.",
+          "fr": "Elle a un cheval sous la véranda et un singe, Monsieur Nilsson.",
+          "pt": "Tem um cavalo no alpendre e um macaco, o Senhor Nilsson."
+        }
+      },
+      {
+        "text": {
+          "en": "She can lift a horse with her bare hands.",
+          "fr": "Elle soulève un cheval à bout de bras.",
+          "pt": "Levanta um cavalo com os braços."
+        }
+      },
+      {
+        "text": {
+          "en": "The Swedish girl with red plaits that stick straight out.",
+          "fr": "La petite Suédoise rousse aux nattes à l’horizontale.",
+          "pt": "A menina sueca ruiva de tranças na horizontal."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Matilda",
+        "fr": "Matilda",
+        "pt": "Matilda"
+      },
+      {
+        "en": "Heidi",
+        "fr": "Heidi",
+        "pt": "Heidi"
+      },
+      {
+        "en": "Mafalda",
+        "fr": "Mafalda",
+        "pt": "Mafalda"
+      }
+    ],
+    "homeCountry": null,
+    "id": "pippi-longstocking",
+    "name": {
+      "en": "Pippi Longstocking",
+      "fr": "Fifi Brindacier",
+      "pt": "Pippi das Meias Altas"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Mowgli"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "His name means “frog”, according to his author.",
+          "fr": "Son nom voudrait dire « grenouille », selon son auteur.",
+          "pt": "O seu nome significa «rã», segundo o autor."
+        }
+      },
+      {
+        "text": {
+          "en": "Rudyard Kipling created him.",
+          "fr": "Rudyard Kipling l’a créé.",
+          "pt": "Rudyard Kipling criou-o."
+        }
+      },
+      {
+        "text": {
+          "en": "Wolves brought him up.",
+          "fr": "Des loups l’ont élevé.",
+          "pt": "Foi criado por lobos."
+        }
+      },
+      {
+        "text": {
+          "en": "Shere Khan wants to eat him.",
+          "fr": "Shere Khan veut le dévorer.",
+          "pt": "Shere Khan quer devorá-lo."
+        }
+      },
+      {
+        "text": {
+          "en": "The man-cub of The Jungle Book, friend of Baloo and Bagheera.",
+          "fr": "Le petit homme du Livre de la jungle, ami de Baloo et de Bagheera.",
+          "pt": "O menino de O Livro da Selva, amigo do Balu e da Bagheera."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Tarzan",
+        "fr": "Tarzan",
+        "pt": "Tarzan"
+      },
+      {
+        "en": "Kirikou",
+        "fr": "Kirikou",
+        "pt": "Kirikou"
+      },
+      {
+        "en": "Pocahontas",
+        "fr": "Pocahontas",
+        "pt": "Pocahontas"
+      }
+    ],
+    "homeCountry": null,
+    "id": "mowgli",
+    "name": {
+      "en": "Mowgli",
+      "fr": "Mowgli",
+      "pt": "Mogli"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Alice in Wonderland"],
+      "fr": ["Alice au pays des merveilles"],
+      "pt": ["Alice no País das Maravilhas"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "A little girl from Oxford inspired her.",
+          "fr": "Une petite fille d’Oxford lui a servi de modèle.",
+          "pt": "Uma menina de Oxford serviu-lhe de modelo."
+        }
+      },
+      {
+        "text": {
+          "en": "Her cat is called Dinah.",
+          "fr": "Son chat s’appelle Dinah.",
+          "pt": "A sua gata chama-se Dinah."
+        }
+      },
+      {
+        "text": {
+          "en": "She plays croquet with a flamingo.",
+          "fr": "Elle joue au croquet avec un flamant rose.",
+          "pt": "Joga croquet com um flamingo."
+        }
+      },
+      {
+        "text": {
+          "en": "A playing-card queen wants her head cut off.",
+          "fr": "Une reine de cartes veut lui faire couper la tête.",
+          "pt": "Uma rainha de cartas quer cortar-lhe a cabeça."
+        }
+      },
+      {
+        "text": {
+          "en": "She follows a hurried white rabbit down its hole.",
+          "fr": "Elle suit un lapin blanc pressé jusque dans son terrier.",
+          "pt": "Segue um coelho branco cheio de pressa até à toca."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Dorothy",
+        "fr": "Dorothy",
+        "pt": "Dorothy"
+      },
+      {
+        "en": "Wendy",
+        "fr": "Wendy",
+        "pt": "Wendy"
+      },
+      {
+        "en": "Goldilocks",
+        "fr": "Boucle d’or",
+        "pt": "Caracolinhos Dourados"
+      }
+    ],
+    "homeCountry": null,
+    "id": "alice",
+    "name": {
+      "en": "Alice",
+      "fr": "Alice",
+      "pt": "Alice"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Hook"],
+      "fr": ["Crochet", "Le capitaine Crochet"],
+      "pt": ["Gancho", "O Capitão Gancho"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "His author made him an old Etonian.",
+          "fr": "Son auteur en a fait un ancien élève d’Eton.",
+          "pt": "O autor fez dele um antigo aluno de Eton."
+        }
+      },
+      {
+        "text": {
+          "en": "On stage the same actor often plays Mr Darling.",
+          "fr": "Sur scène, le même acteur joue souvent M. Darling.",
+          "pt": "No teatro, o mesmo ator faz muitas vezes de Sr. Darling."
+        }
+      },
+      {
+        "text": {
+          "en": "Mr Smee is his right-hand man.",
+          "fr": "Monsieur Mouche est son bras droit.",
+          "pt": "O Smee é o seu braço direito."
+        }
+      },
+      {
+        "text": {
+          "en": "The ticking of a crocodile terrifies him.",
+          "fr": "Le tic-tac d’un crocodile le terrorise.",
+          "pt": "O tiquetaque de um crocodilo aterroriza-o."
+        }
+      },
+      {
+        "text": {
+          "en": "The pirate of Neverland, Peter Pan’s enemy.",
+          "fr": "Le pirate du pays imaginaire, ennemi de Peter Pan.",
+          "pt": "O pirata da Terra do Nunca, inimigo do Peter Pan."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Jack Sparrow",
+        "fr": "Jack Sparrow",
+        "pt": "Jack Sparrow"
+      },
+      {
+        "en": "Blackbeard",
+        "fr": "Barbe-Noire",
+        "pt": "Barba Negra"
+      },
+      {
+        "en": "Red Rackham",
+        "fr": "Rackham le Rouge",
+        "pt": "Rackham, o Vermelho"
+      }
+    ],
+    "homeCountry": null,
+    "id": "captain-hook",
+    "name": {
+      "en": "Captain Hook",
+      "fr": "Capitaine Crochet",
+      "pt": "Capitão Gancho"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Cruella"],
+      "fr": ["Cruella", "Cruella de Vil"],
+      "pt": ["Cruella", "Cruela"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Dodie Smith created her in a 1956 novel.",
+          "fr": "Dodie Smith l’a créée dans un roman de 1956.",
+          "pt": "Dodie Smith criou-a num romance de 1956."
+        }
+      },
+      {
+        "text": {
+          "en": "She hires two crooks, Jasper and Horace.",
+          "fr": "Elle emploie deux voyous, Jasper et Horace.",
+          "pt": "Contrata dois bandidos, o Jasper e o Horácio."
+        }
+      },
+      {
+        "text": {
+          "en": "Glenn Close, then Emma Stone, played her.",
+          "fr": "Glenn Close, puis Emma Stone, l’ont jouée.",
+          "pt": "Glenn Close e depois Emma Stone interpretaram-na."
+        }
+      },
+      {
+        "text": {
+          "en": "Her hair is half black, half white.",
+          "fr": "Ses cheveux sont moitié noirs, moitié blancs.",
+          "pt": "O seu cabelo é metade preto, metade branco."
+        }
+      },
+      {
+        "text": {
+          "en": "She wants a coat made of Dalmatian fur.",
+          "fr": "Elle veut un manteau en peau de dalmatiens.",
+          "pt": "Quer um casaco de pele de dálmata."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Maleficent",
+        "fr": "Maléfique",
+        "pt": "Maléfica"
+      },
+      {
+        "en": "Ursula",
+        "fr": "Ursula",
+        "pt": "Úrsula"
+      },
+      {
+        "en": "Lady Tremaine",
+        "fr": "Lady Tremaine",
+        "pt": "Lady Tremaine"
+      }
+    ],
+    "homeCountry": null,
+    "id": "cruella",
+    "name": {
+      "en": "Cruella de Vil",
+      "fr": "Cruella d’Enfer",
+      "pt": "Cruella de Vil"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Pacman"],
+      "fr": ["Pacman"],
+      "pt": ["Pacman"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "A pizza with a slice missing is said to have inspired his shape.",
+          "fr": "Une pizza entamée aurait inspiré sa forme.",
+          "pt": "Uma piza já começada terá inspirado a sua forma."
+        }
+      },
+      {
+        "text": {
+          "en": "He was born in Japan in 1980, under a slightly different name.",
+          "fr": "Au Japon, il est né en 1980 sous un nom à peine différent.",
+          "pt": "Nasceu no Japão em 1980, com um nome um pouco diferente."
+        }
+      },
+      {
+        "text": {
+          "en": "Level 256 of his game cannot be played, because of a bug.",
+          "fr": "Le niveau 256 de son jeu est injouable, à cause d’un bug.",
+          "pt": "O nível 256 do seu jogo não se consegue jogar, por causa de um erro."
+        }
+      },
+      {
+        "text": {
+          "en": "Four ghosts, Blinky and Clyde among them, chase him.",
+          "fr": "Quatre fantômes, dont Blinky et Clyde, le poursuivent.",
+          "pt": "Quatro fantasmas, entre eles Blinky e Clyde, perseguem-no."
+        }
+      },
+      {
+        "text": {
+          "en": "The yellow circle that gobbles dots in a maze.",
+          "fr": "Le rond jaune qui avale des points dans un labyrinthe.",
+          "pt": "O círculo amarelo que engole pontos num labirinto."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Kirby",
+        "fr": "Kirby",
+        "pt": "Kirby"
+      },
+      {
+        "en": "Mega Man",
+        "fr": "Mega Man",
+        "pt": "Mega Man"
+      },
+      {
+        "en": "Space Invaders",
+        "fr": "Space Invaders",
+        "pt": "Space Invaders"
+      }
+    ],
+    "homeCountry": null,
+    "id": "pac-man",
+    "name": {
+      "en": "Pac-Man",
+      "fr": "Pac-Man",
+      "pt": "Pac-Man"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["DK"],
+      "fr": ["DK"],
+      "pt": ["DK"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Universal sued over his name, and lost.",
+          "fr": "Un procès du studio Universal contre son nom a échoué en 1983.",
+          "pt": "O estúdio Universal processou por causa do seu nome, e perdeu."
+        }
+      },
+      {
+        "text": {
+          "en": "Shigeru Miyamoto drew him for an arcade machine in 1981.",
+          "fr": "Shigeru Miyamoto l’a dessiné pour une borne d’arcade en 1981.",
+          "pt": "Shigeru Miyamoto desenhou-o para uma máquina de jogos em 1981."
+        }
+      },
+      {
+        "text": {
+          "en": "In his first game he kidnaps a woman called Pauline.",
+          "fr": "Dans son premier jeu, il enlève une certaine Pauline.",
+          "pt": "No primeiro jogo, rapta uma tal Pauline."
+        }
+      },
+      {
+        "text": {
+          "en": "The villain King K. Rool steals his bananas.",
+          "fr": "Le méchant King K. Rool lui vole ses bananes.",
+          "pt": "O vilão King K. Rool rouba-lhe as bananas."
+        }
+      },
+      {
+        "text": {
+          "en": "The gorilla in a red tie who threw barrels at Mario.",
+          "fr": "Le gorille à cravate rouge qui lançait des tonneaux sur Mario.",
+          "pt": "O gorila de gravata vermelha que atirava barris ao Mario."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "King Kong",
+        "fr": "King Kong",
+        "pt": "King Kong"
+      },
+      {
+        "en": "Bowser",
+        "fr": "Bowser",
+        "pt": "Bowser"
+      },
+      {
+        "en": "Crash Bandicoot",
+        "fr": "Crash Bandicoot",
+        "pt": "Crash Bandicoot"
+      }
+    ],
+    "homeCountry": null,
+    "id": "donkey-kong",
+    "name": {
+      "en": "Donkey Kong",
+      "fr": "Donkey Kong",
+      "pt": "Donkey Kong"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Don Diego de la Vega"],
+      "fr": ["Don Diego de la Vega"],
+      "pt": ["Don Diego de la Vega"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "His name means “fox” in Spanish.",
+          "fr": "Son nom veut dire « renard » en espagnol.",
+          "pt": "O seu nome significa «raposa» em espanhol."
+        }
+      },
+      {
+        "text": {
+          "en": "His servant Bernardo pretends to be deaf.",
+          "fr": "Son valet Bernardo fait semblant d’être sourd.",
+          "pt": "O seu criado Bernardo finge ser surdo."
+        }
+      },
+      {
+        "text": {
+          "en": "His black horse is called Tornado.",
+          "fr": "Son cheval noir s’appelle Tornado.",
+          "pt": "O seu cavalo preto chama-se Tornado."
+        }
+      },
+      {
+        "text": {
+          "en": "Fat Sergeant Garcia never catches him.",
+          "fr": "Le gros sergent Garcia ne l’attrape jamais.",
+          "pt": "O gordo sargento Garcia nunca o apanha."
+        }
+      },
+      {
+        "text": {
+          "en": "The masked avenger who signs with a Z at the point of his sword.",
+          "fr": "Le justicier masqué qui signe d’un Z à la pointe de l’épée.",
+          "pt": "O justiceiro mascarado que assina com um Z na ponta da espada."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "D’Artagnan",
+        "fr": "D’Artagnan",
+        "pt": "D’Artagnan"
+      },
+      {
+        "en": "Robin Hood",
+        "fr": "Robin des Bois",
+        "pt": "Robin dos Bosques"
+      },
+      {
+        "en": "The Count of Monte Cristo",
+        "fr": "Le Comte de Monte-Cristo",
+        "pt": "O Conde de Monte Cristo"
+      }
+    ],
+    "homeCountry": null,
+    "id": "zorro",
+    "name": {
+      "en": "Zorro",
+      "fr": "Zorro",
+      "pt": "Zorro"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He is an English lord, John Clayton.",
+          "fr": "C’est un lord anglais, John Clayton.",
+          "pt": "É um lorde inglês, John Clayton."
+        }
+      },
+      {
+        "text": {
+          "en": "Edgar Rice Burroughs created him in 1912.",
+          "fr": "Edgar Rice Burroughs l’a créé en 1912.",
+          "pt": "Edgar Rice Burroughs criou-o em 1912."
+        }
+      },
+      {
+        "text": {
+          "en": "An Olympic swimming champion, Johnny Weissmuller, played him.",
+          "fr": "Un champion olympique de natation, Johnny Weissmuller, l’a joué.",
+          "pt": "Um campeão olímpico de natação, Johnny Weissmuller, interpretou-o."
+        }
+      },
+      {
+        "text": {
+          "en": "Phil Collins sings for him in the Disney cartoon.",
+          "fr": "Phil Collins chante pour lui dans le dessin animé Disney.",
+          "pt": "Phil Collins canta para ele no filme da Disney."
+        }
+      },
+      {
+        "text": {
+          "en": "Raised by apes, he yells from vine to vine and loves Jane.",
+          "fr": "Élevé par des singes, il crie de liane en liane et aime Jane.",
+          "pt": "Criado por macacos, grita de liana em liana e ama a Jane."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Mowgli",
+        "fr": "Mowgli",
+        "pt": "Mogli"
+      },
+      {
+        "en": "George of the Jungle",
+        "fr": "George de la jungle",
+        "pt": "George da Selva"
+      },
+      {
+        "en": "King Kong",
+        "fr": "King Kong",
+        "pt": "King Kong"
+      }
+    ],
+    "homeCountry": null,
+    "id": "tarzan",
+    "name": {
+      "en": "Tarzan",
+      "fr": "Tarzan",
+      "pt": "Tarzan"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Indy", "Indiana"],
+      "fr": ["Indy", "Indiana"],
+      "pt": ["Indy", "Indiana"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He was named after George Lucas’s dog.",
+          "fr": "Il doit son nom au chien de George Lucas.",
+          "pt": "Deve o nome ao cão de George Lucas."
+        }
+      },
+      {
+        "text": {
+          "en": "Sean Connery played his father.",
+          "fr": "Sean Connery a joué son père.",
+          "pt": "Sean Connery fez de seu pai."
+        }
+      },
+      {
+        "text": {
+          "en": "Between adventures he teaches at a university.",
+          "fr": "Entre deux aventures, il est professeur d’université.",
+          "pt": "Entre duas aventuras, é professor universitário."
+        }
+      },
+      {
+        "text": {
+          "en": "He hates snakes.",
+          "fr": "Il déteste les serpents.",
+          "pt": "Detesta cobras."
+        }
+      },
+      {
+        "text": {
+          "en": "The archaeologist with a hat and whip, played by Harrison Ford.",
+          "fr": "L’archéologue au chapeau et au fouet, joué par Harrison Ford.",
+          "pt": "O arqueólogo de chapéu e chicote, interpretado por Harrison Ford."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Lara Croft",
+        "fr": "Lara Croft",
+        "pt": "Lara Croft"
+      },
+      {
+        "en": "Han Solo",
+        "fr": "Han Solo",
+        "pt": "Han Solo"
+      },
+      {
+        "en": "James Bond",
+        "fr": "James Bond",
+        "pt": "James Bond"
+      }
+    ],
+    "homeCountry": null,
+    "id": "indiana-jones",
+    "name": {
+      "en": "Indiana Jones",
+      "fr": "Indiana Jones",
+      "pt": "Indiana Jones"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": ["Le Marsupilami"],
+      "pt": ["O Marsupilami"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He first appeared in 1952, in a Spirou adventure.",
+          "fr": "Il est apparu en 1952 dans une aventure de Spirou.",
+          "pt": "Apareceu em 1952 numa aventura do Spirou."
+        }
+      },
+      {
+        "text": {
+          "en": "He lives in Palombia, a made-up country.",
+          "fr": "Il vit en Palombie, un pays inventé.",
+          "pt": "Vive na Palômbia, um país inventado."
+        }
+      },
+      {
+        "text": {
+          "en": "He loves eating piranhas.",
+          "fr": "Il adore les piranhas.",
+          "pt": "Adora comer piranhas."
+        }
+      },
+      {
+        "text": {
+          "en": "“Houba houba!” he says.",
+          "fr": "« Houba houba ! », dit-il.",
+          "pt": "«Huba huba!», diz ele."
+        }
+      },
+      {
+        "text": {
+          "en": "Franquin’s yellow beast with black spots and an eight-metre tail.",
+          "fr": "La bête jaune à taches noires et à la queue de huit mètres, de Franquin.",
+          "pt": "O bicho amarelo de pintas pretas e cauda de oito metros, de Franquin."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Gaston",
+        "fr": "Gaston Lagaffe",
+        "pt": "Gaston Lagaffe"
+      },
+      {
+        "en": "Pif the Dog",
+        "fr": "Pif le chien",
+        "pt": "Pif, o Cão"
+      },
+      {
+        "en": "Billy and Buddy",
+        "fr": "Boule et Bill",
+        "pt": "Boule e Bill"
+      }
+    ],
+    "homeCountry": "FRA",
+    "id": "marsupilami",
+    "name": {
+      "en": "Marsupilami",
+      "fr": "Marsupilami",
+      "pt": "Marsupilami"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Zelda"],
+      "fr": ["Princesse Zelda", "La princesse Zelda"],
+      "pt": ["Princesa Zelda"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "She was named after the wife of the writer Scott Fitzgerald.",
+          "fr": "Elle doit son prénom à la femme de l’écrivain Scott Fitzgerald.",
+          "pt": "Deve o nome à mulher do escritor Scott Fitzgerald."
+        }
+      },
+      {
+        "text": {
+          "en": "Robin Williams named his daughter after her.",
+          "fr": "Robin Williams a donné son prénom à sa fille.",
+          "pt": "Robin Williams deu o nome dela à filha."
+        }
+      },
+      {
+        "text": {
+          "en": "She disguises herself as Sheik in Ocarina of Time.",
+          "fr": "Elle se déguise en Sheik dans Ocarina of Time.",
+          "pt": "Disfarça-se de Sheik em Ocarina of Time."
+        }
+      },
+      {
+        "text": {
+          "en": "She bears the Triforce of Wisdom.",
+          "fr": "Elle porte la Triforce de la Sagesse.",
+          "pt": "Tem a Triforce da Sabedoria."
+        }
+      },
+      {
+        "text": {
+          "en": "The princess of Hyrule whom Link must save from Ganon.",
+          "fr": "La princesse d’Hyrule, que Link doit sauver de Ganon.",
+          "pt": "A princesa de Hyrule, que o Link tem de salvar de Ganon."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Princess Peach",
+        "fr": "Princesse Peach",
+        "pt": "Princesa Peach"
+      },
+      {
+        "en": "Samus Aran",
+        "fr": "Samus Aran",
+        "pt": "Samus Aran"
+      },
+      {
+        "en": "Lara Croft",
+        "fr": "Lara Croft",
+        "pt": "Lara Croft"
+      }
+    ],
+    "homeCountry": null,
+    "id": "princess-zelda",
+    "name": {
+      "en": "Princess Zelda",
+      "fr": "Zelda",
+      "pt": "Zelda"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": ["Malévola"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Her raven is called Diablo.",
+          "fr": "Son corbeau s’appelle Diablo.",
+          "pt": "O seu corvo chama-se Diablo."
+        }
+      },
+      {
+        "text": {
+          "en": "Angry at not being invited, she takes revenge at a christening.",
+          "fr": "Vexée de ne pas être invitée, elle se venge à un baptême.",
+          "pt": "Ofendida por não ser convidada, vinga-se num batizado."
+        }
+      },
+      {
+        "text": {
+          "en": "She turns into a dragon to fight Prince Phillip.",
+          "fr": "Elle se change en dragon contre le prince Philippe.",
+          "pt": "Transforma-se em dragão contra o príncipe Filipe."
+        }
+      },
+      {
+        "text": {
+          "en": "Angelina Jolie played her in 2014.",
+          "fr": "Angelina Jolie l’a jouée en 2014.",
+          "pt": "Angelina Jolie interpretou-a em 2014."
+        }
+      },
+      {
+        "text": {
+          "en": "The black-horned witch of Sleeping Beauty.",
+          "fr": "La sorcière à cornes noires de La Belle au bois dormant.",
+          "pt": "A bruxa de chifres pretos de A Bela Adormecida."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Cruella de Vil",
+        "fr": "Cruella d’Enfer",
+        "pt": "Cruella de Vil"
+      },
+      {
+        "en": "Ursula",
+        "fr": "Ursula",
+        "pt": "Úrsula"
+      },
+      {
+        "en": "The Evil Queen",
+        "fr": "La Méchante Reine",
+        "pt": "A Rainha Má"
+      }
+    ],
+    "homeCountry": null,
+    "id": "maleficent",
+    "name": {
+      "en": "Maleficent",
+      "fr": "Maléfique",
+      "pt": "Maléfica"
+    },
+    "tier": "medium",
     "wikidata": null
   }
 ]

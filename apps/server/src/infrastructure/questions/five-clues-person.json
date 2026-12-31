@@ -4258,5 +4258,1825 @@
     },
     "tier": "hard",
     "wikidata": "Q160278"
+  },
+  {
+    "accepted": {
+      "en": ["Obama"],
+      "fr": ["Obama"],
+      "pt": ["Obama"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He spent part of his childhood in Indonesia.",
+          "fr": "Il a passé une partie de son enfance en Indonésie.",
+          "pt": "Passou parte da infância na Indonésia."
+        }
+      },
+      {
+        "text": {
+          "en": "He won two Grammys for reading his own books aloud.",
+          "fr": "Il a gagné deux Grammy Awards pour la lecture de ses livres.",
+          "pt": "Ganhou dois Grammys pela leitura dos seus próprios livros."
+        }
+      },
+      {
+        "text": {
+          "en": "He received the Nobel Peace Prize in 2009.",
+          "fr": "Il a reçu le prix Nobel de la paix en 2009.",
+          "pt": "Recebeu o Prémio Nobel da Paz em 2009."
+        }
+      },
+      {
+        "text": {
+          "en": "His campaign slogan was “Yes we can”.",
+          "fr": "Son slogan de campagne était « Yes we can ».",
+          "pt": "O seu lema de campanha era «Yes we can»."
+        }
+      },
+      {
+        "text": {
+          "en": "The first Black president of the United States, Michelle’s husband.",
+          "fr": "Le premier président noir des États-Unis, mari de Michelle.",
+          "pt": "O primeiro presidente negro dos Estados Unidos, marido da Michelle."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Joe Biden",
+        "fr": "Joe Biden",
+        "pt": "Joe Biden"
+      },
+      {
+        "en": "Donald Trump",
+        "fr": "Donald Trump",
+        "pt": "Donald Trump"
+      },
+      {
+        "en": "Bill Clinton",
+        "fr": "Bill Clinton",
+        "pt": "Bill Clinton"
+      }
+    ],
+    "homeCountry": null,
+    "id": "barack-obama",
+    "name": {
+      "en": "Barack Obama",
+      "fr": "Barack Obama",
+      "pt": "Barack Obama"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Martin Luther King", "Luther King", "MLK"],
+      "fr": ["Luther King"],
+      "pt": ["Luther King"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He was named Michael at birth.",
+          "fr": "Il s’appelait Michael à la naissance.",
+          "pt": "Chamava-se Michael quando nasceu."
+        }
+      },
+      {
+        "text": {
+          "en": "He led the Montgomery bus boycott.",
+          "fr": "Il a mené le boycott des bus de Montgomery.",
+          "pt": "Liderou o boicote aos autocarros de Montgomery."
+        }
+      },
+      {
+        "text": {
+          "en": "Nobel Peace Prize winner at 35, in 1964.",
+          "fr": "Prix Nobel de la paix à 35 ans, en 1964.",
+          "pt": "Prémio Nobel da Paz aos 35 anos, em 1964."
+        }
+      },
+      {
+        "text": {
+          "en": "A pastor, he was assassinated in Memphis in 1968.",
+          "fr": "Ce pasteur a été assassiné à Memphis en 1968.",
+          "pt": "Este pastor foi assassinado em Memphis em 1968."
+        }
+      },
+      {
+        "text": {
+          "en": "“I have a dream,” he told Washington in 1963.",
+          "fr": "« I have a dream », a-t-il lancé à Washington en 1963.",
+          "pt": "«I have a dream», disse em Washington em 1963."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Malcolm X",
+        "fr": "Malcolm X",
+        "pt": "Malcolm X"
+      },
+      {
+        "en": "Nelson Mandela",
+        "fr": "Nelson Mandela",
+        "pt": "Nelson Mandela"
+      },
+      {
+        "en": "Jesse Jackson",
+        "fr": "Jesse Jackson",
+        "pt": "Jesse Jackson"
+      }
+    ],
+    "homeCountry": null,
+    "id": "martin-luther-king",
+    "name": {
+      "en": "Martin Luther King Jr.",
+      "fr": "Martin Luther King",
+      "pt": "Martin Luther King"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Queen Elizabeth", "Queen Elizabeth II"],
+      "fr": ["Reine Élisabeth", "Elizabeth II", "Reine Elizabeth", "La reine Élisabeth II", "La reine d’Angleterre"],
+      "pt": ["Rainha Isabel II", "Rainha Isabel", "Isabel II de Inglaterra"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "During the war she trained to drive and repair trucks.",
+          "fr": "Pendant la guerre, elle a appris à conduire et à réparer des camions.",
+          "pt": "Durante a guerra aprendeu a conduzir e a reparar camiões."
+        }
+      },
+      {
+        "text": {
+          "en": "She celebrated her birthday twice a year.",
+          "fr": "Elle fêtait son anniversaire deux fois par an.",
+          "pt": "Festejava o aniversário duas vezes por ano."
+        }
+      },
+      {
+        "text": {
+          "en": "She owned more than thirty corgis.",
+          "fr": "Elle a possédé plus de trente corgis.",
+          "pt": "Teve mais de trinta corgis."
+        }
+      },
+      {
+        "text": {
+          "en": "She parachuted with James Bond, as a joke, in 2012.",
+          "fr": "Elle a sauté en parachute avec James Bond, pour rire, en 2012.",
+          "pt": "Saltou de paraquedas com o James Bond, a brincar, em 2012."
+        }
+      },
+      {
+        "text": {
+          "en": "Seventy years on the British throne, the mother of Charles III.",
+          "fr": "Soixante-dix ans sur le trône britannique, la mère de Charles III.",
+          "pt": "Setenta anos no trono britânico, mãe de Carlos III."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Queen Victoria",
+        "fr": "Victoria",
+        "pt": "Rainha Vitória"
+      },
+      {
+        "en": "Margaret Thatcher",
+        "fr": "Margaret Thatcher",
+        "pt": "Margaret Thatcher"
+      },
+      {
+        "en": "Queen Camilla",
+        "fr": "Camilla",
+        "pt": "Rainha Camila"
+      }
+    ],
+    "homeCountry": null,
+    "id": "elizabeth-ii",
+    "name": {
+      "en": "Elizabeth II",
+      "fr": "Élisabeth II",
+      "pt": "Isabel II"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Caesar"],
+      "fr": ["César"],
+      "pt": ["César"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Pirates kidnapped him, and he found their ransom too small.",
+          "fr": "Des pirates l’ont enlevé : il a trouvé leur rançon trop petite.",
+          "pt": "Foi raptado por piratas e achou o resgate demasiado pequeno."
+        }
+      },
+      {
+        "text": {
+          "en": "The month of July is named after him.",
+          "fr": "Le mois de juillet porte son nom.",
+          "pt": "O mês de julho tem o seu nome."
+        }
+      },
+      {
+        "text": {
+          "en": "He had a son with Cleopatra.",
+          "fr": "Il a eu un fils avec Cléopâtre.",
+          "pt": "Teve um filho com Cleópatra."
+        }
+      },
+      {
+        "text": {
+          "en": "He beat Vercingetorix at Alesia.",
+          "fr": "Il a battu Vercingétorix à Alésia.",
+          "pt": "Venceu Vercingetórix em Alésia."
+        }
+      },
+      {
+        "text": {
+          "en": "“Veni, vidi, vici”: the Roman stabbed on the Ides of March.",
+          "fr": "« Veni, vidi, vici » : ce Romain a été poignardé aux ides de mars.",
+          "pt": "«Veni, vidi, vici»: o romano apunhalado nos idos de março."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Augustus",
+        "fr": "Auguste",
+        "pt": "Augusto"
+      },
+      {
+        "en": "Nero",
+        "fr": "Néron",
+        "pt": "Nero"
+      },
+      {
+        "en": "Mark Antony",
+        "fr": "Marc Antoine",
+        "pt": "Marco António"
+      }
+    ],
+    "homeCountry": null,
+    "id": "julius-caesar",
+    "name": {
+      "en": "Julius Caesar",
+      "fr": "Jules César",
+      "pt": "Júlio César"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Louis 14", "Sun King", "The Sun King"],
+      "fr": ["Louis 14", "Le Roi-Soleil", "Roi Soleil"],
+      "pt": ["Luís 14", "Rei-Sol", "O Rei-Sol"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He was born with two teeth already.",
+          "fr": "Il est né avec deux dents.",
+          "pt": "Nasceu já com dois dentes."
+        }
+      },
+      {
+        "text": {
+          "en": "A keen dancer, he performed in ballets on stage.",
+          "fr": "Danseur passionné, il est monté sur scène dans des ballets.",
+          "pt": "Apaixonado pela dança, atuou em bailados."
+        }
+      },
+      {
+        "text": {
+          "en": "He revoked the Edict of Nantes in 1685.",
+          "fr": "Il a révoqué l’édit de Nantes en 1685.",
+          "pt": "Revogou o Édito de Nantes em 1685."
+        }
+      },
+      {
+        "text": {
+          "en": "He reigned 72 years, a European record.",
+          "fr": "Il a régné 72 ans, un record en Europe.",
+          "pt": "Reinou 72 anos, um recorde na Europa."
+        }
+      },
+      {
+        "text": {
+          "en": "The French king who built the Palace of Versailles and took the Sun as his emblem.",
+          "fr": "Le roi de France qui a fait bâtir le château de Versailles et pris le Soleil pour emblème.",
+          "pt": "O rei de França que mandou construir o Palácio de Versalhes e escolheu o Sol como emblema."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Louis XVI",
+        "fr": "Louis XVI",
+        "pt": "Luís XVI"
+      },
+      {
+        "en": "Francis I",
+        "fr": "François Ier",
+        "pt": "Francisco I"
+      },
+      {
+        "en": "Henry IV",
+        "fr": "Henri IV",
+        "pt": "Henrique IV"
+      }
+    ],
+    "homeCountry": null,
+    "id": "louis-xiv",
+    "name": {
+      "en": "Louis XIV",
+      "fr": "Louis XIV",
+      "pt": "Luís XIV"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["King Tut", "Tutankhamen", "Tut"],
+      "fr": ["Toutankhamon"],
+      "pt": ["Tutancámon", "Tutankamon"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He was buried with more than a hundred walking sticks.",
+          "fr": "Il a été enterré avec plus de cent cannes.",
+          "pt": "Foi sepultado com mais de cem bengalas."
+        }
+      },
+      {
+        "text": {
+          "en": "He owned a dagger made of meteorite iron.",
+          "fr": "Il possédait un poignard en fer de météorite.",
+          "pt": "Tinha um punhal de ferro de meteorito."
+        }
+      },
+      {
+        "text": {
+          "en": "He took the throne at about 9 and died at about 18.",
+          "fr": "Il est monté sur le trône vers 9 ans et mort vers 18 ans.",
+          "pt": "Subiu ao trono por volta dos 9 anos e morreu por volta dos 18."
+        }
+      },
+      {
+        "text": {
+          "en": "Howard Carter found his tomb almost intact in 1922.",
+          "fr": "Howard Carter a découvert sa tombe presque intacte en 1922.",
+          "pt": "Howard Carter descobriu o seu túmulo quase intacto em 1922."
+        }
+      },
+      {
+        "text": {
+          "en": "The boy pharaoh with the golden mask.",
+          "fr": "Le jeune pharaon au masque d’or.",
+          "pt": "O jovem faraó da máscara de ouro."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Ramesses II",
+        "fr": "Ramsès II",
+        "pt": "Ramsés II"
+      },
+      {
+        "en": "Khufu",
+        "fr": "Khéops",
+        "pt": "Quéops"
+      },
+      {
+        "en": "Nefertiti",
+        "fr": "Néfertiti",
+        "pt": "Nefertiti"
+      }
+    ],
+    "homeCountry": null,
+    "id": "tutankhamun",
+    "name": {
+      "en": "Tutankhamun",
+      "fr": "Toutânkhamon",
+      "pt": "Tutankhamon"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Verne"],
+      "fr": ["Verne"],
+      "pt": ["Verne", "Jules Verne"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Born in Nantes, he sat on the town council of Amiens.",
+          "fr": "Né à Nantes, il a été conseiller municipal d’Amiens.",
+          "pt": "Nascido em Nantes, foi vereador em Amiens."
+        }
+      },
+      {
+        "text": {
+          "en": "A European cargo spacecraft carried his name into orbit.",
+          "fr": "Un vaisseau-cargo européen a porté son nom dans l’espace.",
+          "pt": "Uma nave de carga europeia levou o seu nome ao espaço."
+        }
+      },
+      {
+        "text": {
+          "en": "He sent men towards the Moon a century before Apollo 11.",
+          "fr": "Il a envoyé des hommes vers la Lune un siècle avant Apollo 11.",
+          "pt": "Enviou homens para a Lua um século antes da Apollo 11."
+        }
+      },
+      {
+        "text": {
+          "en": "He created Captain Nemo and the Nautilus.",
+          "fr": "On lui doit le capitaine Nemo et le Nautilus.",
+          "pt": "Criou o capitão Nemo e o Nautilus."
+        }
+      },
+      {
+        "text": {
+          "en": "The author of Around the World in Eighty Days.",
+          "fr": "L’auteur du Tour du monde en quatre-vingts jours.",
+          "pt": "O autor de A Volta ao Mundo em Oitenta Dias."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "H. G. Wells",
+        "fr": "H. G. Wells",
+        "pt": "H. G. Wells"
+      },
+      {
+        "en": "Alexandre Dumas",
+        "fr": "Alexandre Dumas",
+        "pt": "Alexandre Dumas"
+      },
+      {
+        "en": "Victor Hugo",
+        "fr": "Victor Hugo",
+        "pt": "Victor Hugo"
+      }
+    ],
+    "homeCountry": null,
+    "id": "jules-verne",
+    "name": {
+      "en": "Jules Verne",
+      "fr": "Jules Verne",
+      "pt": "Júlio Verne"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Picasso"],
+      "fr": ["Picasso"],
+      "pt": ["Picasso"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He was questioned over the theft of the Mona Lisa in 1911.",
+          "fr": "Il a été interrogé après le vol de la Joconde en 1911.",
+          "pt": "Foi interrogado sobre o roubo da Mona Lisa em 1911."
+        }
+      },
+      {
+        "text": {
+          "en": "His dove became a worldwide symbol of peace.",
+          "fr": "Sa colombe est devenue un symbole mondial de la paix.",
+          "pt": "A sua pomba tornou-se um símbolo mundial da paz."
+        }
+      },
+      {
+        "text": {
+          "en": "He had a Blue Period, then a Rose Period.",
+          "fr": "Il a eu une période bleue, puis une période rose.",
+          "pt": "Teve um período azul e depois um período rosa."
+        }
+      },
+      {
+        "text": {
+          "en": "He invented Cubism with Georges Braque.",
+          "fr": "Il a inventé le cubisme avec Georges Braque.",
+          "pt": "Inventou o cubismo com Georges Braque."
+        }
+      },
+      {
+        "text": {
+          "en": "The Spanish painter of Guernica.",
+          "fr": "Le peintre espagnol de Guernica.",
+          "pt": "O pintor espanhol de Guernica."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Salvador Dalí",
+        "fr": "Salvador Dalí",
+        "pt": "Salvador Dalí"
+      },
+      {
+        "en": "Joan Miró",
+        "fr": "Joan Miró",
+        "pt": "Joan Miró"
+      },
+      {
+        "en": "Henri Matisse",
+        "fr": "Henri Matisse",
+        "pt": "Henri Matisse"
+      }
+    ],
+    "homeCountry": null,
+    "id": "pablo-picasso",
+    "name": {
+      "en": "Pablo Picasso",
+      "fr": "Pablo Picasso",
+      "pt": "Pablo Picasso"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Messi", "Leo Messi"],
+      "fr": ["Messi", "Leo Messi"],
+      "pt": ["Messi", "Leo Messi"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "His first contract was scribbled on a paper napkin.",
+          "fr": "Son premier contrat a été griffonné sur une serviette en papier.",
+          "pt": "O seu primeiro contrato foi rabiscado num guardanapo de papel."
+        }
+      },
+      {
+        "text": {
+          "en": "As a child he took hormone treatment to grow.",
+          "fr": "Enfant, il a suivi un traitement hormonal pour grandir.",
+          "pt": "Em criança fez um tratamento hormonal para crescer."
+        }
+      },
+      {
+        "text": {
+          "en": "He scored 91 goals in a single year, 2012.",
+          "fr": "Il a marqué 91 buts en une seule année, 2012.",
+          "pt": "Marcou 91 golos num só ano, 2012."
+        }
+      },
+      {
+        "text": {
+          "en": "He is nicknamed “la Pulga”, the flea.",
+          "fr": "On le surnomme « la Pulga », la puce.",
+          "pt": "A sua alcunha é «la Pulga», a pulga."
+        }
+      },
+      {
+        "text": {
+          "en": "Barcelona’s left-footer, world champion with Argentina in 2022.",
+          "fr": "Le gaucher de Barcelone, champion du monde avec l’Argentine en 2022.",
+          "pt": "O canhoto do Barcelona, campeão do mundo pela Argentina em 2022."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Diego Maradona",
+        "fr": "Diego Maradona",
+        "pt": "Diego Maradona"
+      },
+      {
+        "en": "Neymar",
+        "fr": "Neymar",
+        "pt": "Neymar"
+      },
+      {
+        "en": "Kylian Mbappé",
+        "fr": "Kylian Mbappé",
+        "pt": "Kylian Mbappé"
+      }
+    ],
+    "homeCountry": null,
+    "id": "lionel-messi",
+    "name": {
+      "en": "Lionel Messi",
+      "fr": "Lionel Messi",
+      "pt": "Lionel Messi"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Zidane", "Zizou"],
+      "fr": ["Zidane", "Zizou"],
+      "pt": ["Zidane", "Zizou"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He grew up in La Castellane, a Marseille estate.",
+          "fr": "Il a grandi à la Castellane, un quartier de Marseille.",
+          "pt": "Cresceu na Castellane, um bairro de Marselha."
+        }
+      },
+      {
+        "text": {
+          "en": "He started out at Cannes, then played for Bordeaux.",
+          "fr": "Il a débuté à Cannes, puis joué à Bordeaux.",
+          "pt": "Começou no Cannes e depois jogou no Bordéus."
+        }
+      },
+      {
+        "text": {
+          "en": "As a coach he won three Champions Leagues in a row with Real Madrid.",
+          "fr": "Entraîneur, il a gagné trois Ligues des champions de suite avec le Real Madrid.",
+          "pt": "Como treinador, ganhou três Ligas dos Campeões seguidas com o Real Madrid."
+        }
+      },
+      {
+        "text": {
+          "en": "His last match ended with a headbutt on Materazzi.",
+          "fr": "Son dernier match s’est fini sur un coup de tête à Materazzi.",
+          "pt": "O seu último jogo acabou com uma cabeçada a Materazzi."
+        }
+      },
+      {
+        "text": {
+          "en": "Two headed goals in the 1998 World Cup final.",
+          "fr": "Deux buts de la tête en finale de la Coupe du monde 1998.",
+          "pt": "Dois golos de cabeça na final do Mundial de 1998."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Thierry Henry",
+        "fr": "Thierry Henry",
+        "pt": "Thierry Henry"
+      },
+      {
+        "en": "Michel Platini",
+        "fr": "Michel Platini",
+        "pt": "Michel Platini"
+      },
+      {
+        "en": "Didier Deschamps",
+        "fr": "Didier Deschamps",
+        "pt": "Didier Deschamps"
+      }
+    ],
+    "homeCountry": null,
+    "id": "zinedine-zidane",
+    "name": {
+      "en": "Zinedine Zidane",
+      "fr": "Zinédine Zidane",
+      "pt": "Zinédine Zidane"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Nadal", "Rafa Nadal"],
+      "fr": ["Nadal", "Rafa Nadal"],
+      "pt": ["Nadal", "Rafa Nadal"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "His uncle Toni coached him from childhood.",
+          "fr": "Son oncle Toni l’a entraîné dès l’enfance.",
+          "pt": "O tio Toni treinou-o desde criança."
+        }
+      },
+      {
+        "text": {
+          "en": "Right-handed in life, he played left-handed.",
+          "fr": "Droitier dans la vie, il jouait de la main gauche.",
+          "pt": "Dextro no dia a dia, jogava com a mão esquerda."
+        }
+      },
+      {
+        "text": {
+          "en": "He lined up his bottles to the millimetre by his chair.",
+          "fr": "Il alignait ses bouteilles au millimètre devant sa chaise.",
+          "pt": "Alinhava as garrafas ao milímetro junto da cadeira."
+        }
+      },
+      {
+        "text": {
+          "en": "He was born in Manacor, on Mallorca.",
+          "fr": "Il est né à Manacor, sur l’île de Majorque.",
+          "pt": "Nasceu em Manacor, na ilha de Maiorca."
+        }
+      },
+      {
+        "text": {
+          "en": "Fourteen French Open titles: the King of Clay.",
+          "fr": "Quatorze fois vainqueur de Roland-Garros, le roi de la terre battue.",
+          "pt": "Catorze vezes vencedor de Roland-Garros, o rei da terra batida."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Roger Federer",
+        "fr": "Roger Federer",
+        "pt": "Roger Federer"
+      },
+      {
+        "en": "Novak Djokovic",
+        "fr": "Novak Djokovic",
+        "pt": "Novak Djokovic"
+      },
+      {
+        "en": "Carlos Alcaraz",
+        "fr": "Carlos Alcaraz",
+        "pt": "Carlos Alcaraz"
+      }
+    ],
+    "homeCountry": null,
+    "id": "rafael-nadal",
+    "name": {
+      "en": "Rafael Nadal",
+      "fr": "Rafael Nadal",
+      "pt": "Rafael Nadal"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Jordan"],
+      "fr": ["Jordan"],
+      "pt": ["Jordan"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He gave it all up for a while to play baseball.",
+          "fr": "Il a tout quitté un temps pour jouer au baseball.",
+          "pt": "Deixou tudo durante uns tempos para jogar basebol."
+        }
+      },
+      {
+        "text": {
+          "en": "He stuck his tongue out as he drove to the hoop.",
+          "fr": "Il tirait la langue en allant au panier.",
+          "pt": "Punha a língua de fora quando atacava o cesto."
+        }
+      },
+      {
+        "text": {
+          "en": "He starred beside Bugs Bunny in Space Jam.",
+          "fr": "Il a partagé l’affiche avec Bugs Bunny dans Space Jam.",
+          "pt": "Contracenou com o Bugs Bunny em Space Jam."
+        }
+      },
+      {
+        "text": {
+          "en": "Six championships, wearing number 23.",
+          "fr": "Six titres de champion avec le numéro 23.",
+          "pt": "Seis títulos de campeão com o número 23."
+        }
+      },
+      {
+        "text": {
+          "en": "The Chicago Bulls legend with Nike shoes in his name.",
+          "fr": "La légende des Chicago Bulls, avec des baskets Nike à son nom.",
+          "pt": "A lenda dos Chicago Bulls, com ténis da Nike em seu nome."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "LeBron James",
+        "fr": "LeBron James",
+        "pt": "LeBron James"
+      },
+      {
+        "en": "Kobe Bryant",
+        "fr": "Kobe Bryant",
+        "pt": "Kobe Bryant"
+      },
+      {
+        "en": "Magic Johnson",
+        "fr": "Magic Johnson",
+        "pt": "Magic Johnson"
+      }
+    ],
+    "homeCountry": null,
+    "id": "michael-jordan",
+    "name": {
+      "en": "Michael Jordan",
+      "fr": "Michael Jordan",
+      "pt": "Michael Jordan"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "She spent her early years on a Christmas tree farm.",
+          "fr": "Elle a grandi en partie dans une plantation de sapins de Noël.",
+          "pt": "Passou os primeiros anos numa quinta de árvores de Natal."
+        }
+      },
+      {
+        "text": {
+          "en": "Her lucky number is 13.",
+          "fr": "Son nombre porte-bonheur est le 13.",
+          "pt": "O seu número da sorte é o 13."
+        }
+      },
+      {
+        "text": {
+          "en": "She re-recorded her old albums to own them.",
+          "fr": "Elle a réenregistré ses anciens albums pour en être propriétaire.",
+          "pt": "Regravou os álbuns antigos para ser dona deles."
+        }
+      },
+      {
+        "text": {
+          "en": "Her fans trade beaded bracelets at her shows.",
+          "fr": "Ses fans s’échangent des bracelets de perles à ses concerts.",
+          "pt": "Os fãs trocam pulseiras de contas nos seus concertos."
+        }
+      },
+      {
+        "text": {
+          "en": "The singer of Shake It Off and the Eras Tour.",
+          "fr": "La chanteuse de Shake It Off et du Eras Tour.",
+          "pt": "A cantora de Shake It Off e da Eras Tour."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Ariana Grande",
+        "fr": "Ariana Grande",
+        "pt": "Ariana Grande"
+      },
+      {
+        "en": "Katy Perry",
+        "fr": "Katy Perry",
+        "pt": "Katy Perry"
+      },
+      {
+        "en": "Billie Eilish",
+        "fr": "Billie Eilish",
+        "pt": "Billie Eilish"
+      }
+    ],
+    "homeCountry": null,
+    "id": "taylor-swift",
+    "name": {
+      "en": "Taylor Swift",
+      "fr": "Taylor Swift",
+      "pt": "Taylor Swift"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Queen Bey", "Queen B"],
+      "fr": ["Queen B"],
+      "pt": ["Queen B"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Her first name comes from her mother’s maiden name.",
+          "fr": "Son prénom vient du nom de jeune fille de sa mère.",
+          "pt": "O seu nome próprio vem do apelido de solteira da mãe."
+        }
+      },
+      {
+        "text": {
+          "en": "In 2018 she filmed a video in the Louvre, in front of the Mona Lisa.",
+          "fr": "En 2018, elle a tourné un clip au Louvre, devant la Joconde.",
+          "pt": "Em 2018 gravou um teledisco no Louvre, diante da Mona Lisa."
+        }
+      },
+      {
+        "text": {
+          "en": "She started out in the group Destiny’s Child.",
+          "fr": "Elle a débuté dans le trio Destiny’s Child.",
+          "pt": "Começou no grupo Destiny’s Child."
+        }
+      },
+      {
+        "text": {
+          "en": "She married the rapper Jay-Z.",
+          "fr": "Elle a épousé le rappeur Jay-Z.",
+          "pt": "Casou com o rapper Jay-Z."
+        }
+      },
+      {
+        "text": {
+          "en": "The singer of Crazy in Love and Single Ladies.",
+          "fr": "La chanteuse de Crazy in Love et de Single Ladies.",
+          "pt": "A cantora de Crazy in Love e de Single Ladies."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Rihanna",
+        "fr": "Rihanna",
+        "pt": "Rihanna"
+      },
+      {
+        "en": "Alicia Keys",
+        "fr": "Alicia Keys",
+        "pt": "Alicia Keys"
+      },
+      {
+        "en": "Mariah Carey",
+        "fr": "Mariah Carey",
+        "pt": "Mariah Carey"
+      }
+    ],
+    "homeCountry": null,
+    "id": "beyonce",
+    "name": {
+      "en": "Beyoncé",
+      "fr": "Beyoncé",
+      "pt": "Beyoncé"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "She arrived in New York with 35 dollars in her pocket.",
+          "fr": "Elle a débarqué à New York avec 35 dollars en poche.",
+          "pt": "Chegou a Nova Iorque com 35 dólares no bolso."
+        }
+      },
+      {
+        "text": {
+          "en": "She lived in Lisbon for a few years, where her son played football.",
+          "fr": "Elle a vécu quelques années à Lisbonne, où son fils jouait au football.",
+          "pt": "Viveu alguns anos em Lisboa, onde o filho jogava futebol."
+        }
+      },
+      {
+        "text": {
+          "en": "She played Evita on screen.",
+          "fr": "Elle a joué Evita au cinéma.",
+          "pt": "Fez de Evita no cinema."
+        }
+      },
+      {
+        "text": {
+          "en": "Jean Paul Gaultier designed her a corset with cone cups.",
+          "fr": "Jean Paul Gaultier lui a dessiné un corset à seins coniques.",
+          "pt": "Jean Paul Gaultier desenhou-lhe um espartilho de copas cónicas."
+        }
+      },
+      {
+        "text": {
+          "en": "The Queen of Pop, with Like a Virgin and Vogue.",
+          "fr": "La reine de la pop, avec Like a Virgin et Vogue.",
+          "pt": "A rainha da pop, com Like a Virgin e Vogue."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Cyndi Lauper",
+        "fr": "Cyndi Lauper",
+        "pt": "Cyndi Lauper"
+      },
+      {
+        "en": "Cher",
+        "fr": "Cher",
+        "pt": "Cher"
+      },
+      {
+        "en": "Lady Gaga",
+        "fr": "Lady Gaga",
+        "pt": "Lady Gaga"
+      }
+    ],
+    "homeCountry": null,
+    "id": "madonna",
+    "name": {
+      "en": "Madonna",
+      "fr": "Madonna",
+      "pt": "Madonna"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Dion"],
+      "fr": ["Dion"],
+      "pt": ["Dion"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "She is the youngest of fourteen children.",
+          "fr": "Elle est la petite dernière de quatorze enfants.",
+          "pt": "É a mais nova de catorze irmãos."
+        }
+      },
+      {
+        "text": {
+          "en": "She won Eurovision 1988 for Switzerland.",
+          "fr": "Elle a gagné l’Eurovision 1988 pour la Suisse.",
+          "pt": "Ganhou a Eurovisão de 1988 pela Suíça."
+        }
+      },
+      {
+        "text": {
+          "en": "She sang from the Eiffel Tower at the opening of the Paris 2024 Games.",
+          "fr": "Elle a chanté sur la tour Eiffel à l’ouverture des Jeux de Paris 2024.",
+          "pt": "Cantou na Torre Eiffel na abertura dos Jogos de Paris 2024."
+        }
+      },
+      {
+        "text": {
+          "en": "She married her manager, René Angélil.",
+          "fr": "Elle a épousé son imprésario, René Angélil.",
+          "pt": "Casou com o seu agente, René Angélil."
+        }
+      },
+      {
+        "text": {
+          "en": "The Quebec singer of My Heart Will Go On, from Titanic.",
+          "fr": "La Québécoise qui chante My Heart Will Go On, dans Titanic.",
+          "pt": "A cantora do Quebeque de My Heart Will Go On, do Titanic."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Lara Fabian",
+        "fr": "Lara Fabian",
+        "pt": "Lara Fabian"
+      },
+      {
+        "en": "Whitney Houston",
+        "fr": "Whitney Houston",
+        "pt": "Whitney Houston"
+      },
+      {
+        "en": "Mariah Carey",
+        "fr": "Mariah Carey",
+        "pt": "Mariah Carey"
+      }
+    ],
+    "homeCountry": null,
+    "id": "celine-dion",
+    "name": {
+      "en": "Celine Dion",
+      "fr": "Céline Dion",
+      "pt": "Céline Dion"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Rowling", "JK Rowling"],
+      "fr": ["Rowling", "JK Rowling"],
+      "pt": ["Rowling", "JK Rowling"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "She taught English in Porto.",
+          "fr": "Elle a enseigné l’anglais à Porto.",
+          "pt": "Ensinou inglês no Porto."
+        }
+      },
+      {
+        "text": {
+          "en": "Her hero came to her on a delayed train.",
+          "fr": "L’idée de son héros lui est venue dans un train en retard.",
+          "pt": "A ideia do seu herói surgiu-lhe num comboio atrasado."
+        }
+      },
+      {
+        "text": {
+          "en": "Twelve publishers turned down her first novel.",
+          "fr": "Douze éditeurs ont refusé son premier roman.",
+          "pt": "Doze editoras recusaram o seu primeiro romance."
+        }
+      },
+      {
+        "text": {
+          "en": "She writes crime novels as Robert Galbraith.",
+          "fr": "Elle signe des romans policiers sous le nom de Robert Galbraith.",
+          "pt": "Assina policiais como Robert Galbraith."
+        }
+      },
+      {
+        "text": {
+          "en": "The creator of Harry Potter.",
+          "fr": "La créatrice de Harry Potter.",
+          "pt": "A criadora de Harry Potter."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Agatha Christie",
+        "fr": "Agatha Christie",
+        "pt": "Agatha Christie"
+      },
+      {
+        "en": "Suzanne Collins",
+        "fr": "Suzanne Collins",
+        "pt": "Suzanne Collins"
+      },
+      {
+        "en": "Stephenie Meyer",
+        "fr": "Stephenie Meyer",
+        "pt": "Stephenie Meyer"
+      }
+    ],
+    "homeCountry": null,
+    "id": "jk-rowling",
+    "name": {
+      "en": "J. K. Rowling",
+      "fr": "J. K. Rowling",
+      "pt": "J. K. Rowling"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": [],
+      "fr": [],
+      "pt": []
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "She dreamed of becoming a journalist and writer.",
+          "fr": "Elle rêvait de devenir journaliste et écrivaine.",
+          "pt": "Sonhava ser jornalista e escritora."
+        }
+      },
+      {
+        "text": {
+          "en": "She stuck pictures of film stars on her bedroom wall.",
+          "fr": "Elle collait des photos de vedettes de cinéma au mur de sa chambre.",
+          "pt": "Colava fotografias de estrelas de cinema na parede do quarto."
+        }
+      },
+      {
+        "text": {
+          "en": "She wrote to an imaginary friend, Kitty.",
+          "fr": "Elle écrivait à une amie imaginaire, Kitty.",
+          "pt": "Escrevia a uma amiga imaginária, a Kitty."
+        }
+      },
+      {
+        "text": {
+          "en": "She hid for two years behind a bookcase in Amsterdam.",
+          "fr": "Elle a vécu deux ans cachée derrière une bibliothèque, à Amsterdam.",
+          "pt": "Viveu dois anos escondida atrás de uma estante, em Amesterdão."
+        }
+      },
+      {
+        "text": {
+          "en": "The Jewish teenager whose diary moved the world.",
+          "fr": "L’adolescente juive dont le journal a ému le monde entier.",
+          "pt": "A adolescente judia cujo diário comoveu o mundo inteiro."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Simone Veil",
+        "fr": "Simone Veil",
+        "pt": "Simone Veil"
+      },
+      {
+        "en": "Sophie Scholl",
+        "fr": "Sophie Scholl",
+        "pt": "Sophie Scholl"
+      },
+      {
+        "en": "Edith Stein",
+        "fr": "Edith Stein",
+        "pt": "Edith Stein"
+      }
+    ],
+    "homeCountry": null,
+    "id": "anne-frank",
+    "name": {
+      "en": "Anne Frank",
+      "fr": "Anne Frank",
+      "pt": "Anne Frank"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Saint-Exupéry"],
+      "fr": ["Saint-Exupéry", "Saint-Ex"],
+      "pt": ["Saint-Exupéry"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Lyon’s airport is named after him.",
+          "fr": "L’aéroport de Lyon porte son nom.",
+          "pt": "O aeroporto de Lyon tem o seu nome."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1935 he nearly died of thirst after crashing in the desert.",
+          "fr": "En 1935, il a failli mourir de soif après un accident dans le désert.",
+          "pt": "Em 1935 quase morreu de sede depois de um acidente no deserto."
+        }
+      },
+      {
+        "text": {
+          "en": "He flew the mail for Aéropostale.",
+          "fr": "Il a transporté le courrier par avion pour l’Aéropostale.",
+          "pt": "Transportou correio de avião para a Aéropostale."
+        }
+      },
+      {
+        "text": {
+          "en": "He vanished at the controls of his plane in July 1944.",
+          "fr": "Il a disparu aux commandes de son avion en juillet 1944.",
+          "pt": "Desapareceu aos comandos do seu avião em julho de 1944."
+        }
+      },
+      {
+        "text": {
+          "en": "The airman who wrote and drew The Little Prince.",
+          "fr": "L’aviateur qui a écrit et dessiné Le Petit Prince.",
+          "pt": "O aviador que escreveu e desenhou O Principezinho."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Jean Mermoz",
+        "fr": "Jean Mermoz",
+        "pt": "Jean Mermoz"
+      },
+      {
+        "en": "Jacques Prévert",
+        "fr": "Jacques Prévert",
+        "pt": "Jacques Prévert"
+      },
+      {
+        "en": "Marcel Aymé",
+        "fr": "Marcel Aymé",
+        "pt": "Marcel Aymé"
+      }
+    ],
+    "homeCountry": null,
+    "id": "antoine-de-saint-exupery",
+    "name": {
+      "en": "Antoine de Saint-Exupéry",
+      "fr": "Antoine de Saint-Exupéry",
+      "pt": "Antoine de Saint-Exupéry"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Diana", "Lady Di", "Lady Diana", "Diana Spencer"],
+      "fr": ["Diana", "Lady Di", "Princesse Diana", "Diana Spencer"],
+      "pt": ["Diana", "Lady Di", "Lady Diana", "Diana Spencer"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "She worked at a nursery school in London.",
+          "fr": "Elle a travaillé dans un jardin d’enfants à Londres.",
+          "pt": "Trabalhou num jardim de infância em Londres."
+        }
+      },
+      {
+        "text": {
+          "en": "The train of her wedding dress was over 7 metres long.",
+          "fr": "La traîne de sa robe de mariée mesurait plus de 7 mètres.",
+          "pt": "A cauda do seu vestido de noiva media mais de 7 metros."
+        }
+      },
+      {
+        "text": {
+          "en": "In 1997 she walked through a minefield in Angola.",
+          "fr": "En 1997, elle a marché dans un champ de mines en Angola.",
+          "pt": "Em 1997 caminhou num campo de minas em Angola."
+        }
+      },
+      {
+        "text": {
+          "en": "Elton John sang Candle in the Wind at her funeral.",
+          "fr": "Elton John a chanté Candle in the Wind à ses obsèques.",
+          "pt": "Elton John cantou Candle in the Wind no seu funeral."
+        }
+      },
+      {
+        "text": {
+          "en": "The mother of William and Harry, killed in Paris in 1997.",
+          "fr": "La mère de William et Harry, morte à Paris en 1997.",
+          "pt": "A mãe de William e Harry, que morreu em Paris em 1997."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Kate Middleton",
+        "fr": "Kate Middleton",
+        "pt": "Kate Middleton"
+      },
+      {
+        "en": "Grace Kelly",
+        "fr": "Grace Kelly",
+        "pt": "Grace Kelly"
+      },
+      {
+        "en": "Sarah Ferguson",
+        "fr": "Sarah Ferguson",
+        "pt": "Sarah Ferguson"
+      }
+    ],
+    "homeCountry": null,
+    "id": "princess-diana",
+    "name": {
+      "en": "Princess Diana",
+      "fr": "Lady Diana",
+      "pt": "Princesa Diana"
+    },
+    "tier": "easy",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Eiffel"],
+      "fr": ["Eiffel"],
+      "pt": ["Eiffel"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He was born Bonickhausen, a name he had changed.",
+          "fr": "Il est né Bonickhausen, un nom qu’il a fait changer.",
+          "pt": "Nasceu Bonickhausen, apelido que mandou mudar."
+        }
+      },
+      {
+        "text": {
+          "en": "He was convicted in the Panama scandal, then cleared.",
+          "fr": "Il a été condamné dans le scandale de Panama, puis blanchi.",
+          "pt": "Foi condenado no escândalo do Panamá e depois ilibado."
+        }
+      },
+      {
+        "text": {
+          "en": "His company built the Maria Pia Bridge in Porto.",
+          "fr": "Son entreprise a construit le pont Maria Pia, à Porto.",
+          "pt": "A sua empresa construiu a Ponte Maria Pia, no Porto."
+        }
+      },
+      {
+        "text": {
+          "en": "He designed the metal frame of the Statue of Liberty.",
+          "fr": "Il a conçu l’ossature métallique de la statue de la Liberté.",
+          "pt": "Concebeu a estrutura metálica da Estátua da Liberdade."
+        }
+      },
+      {
+        "text": {
+          "en": "The engineer of the great iron tower in Paris.",
+          "fr": "L’ingénieur de la grande tour de fer de Paris.",
+          "pt": "O engenheiro da grande torre de ferro de Paris."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Georges Haussmann",
+        "fr": "Georges Haussmann",
+        "pt": "Georges Haussmann"
+      },
+      {
+        "en": "Ferdinand de Lesseps",
+        "fr": "Ferdinand de Lesseps",
+        "pt": "Ferdinand de Lesseps"
+      },
+      {
+        "en": "Le Corbusier",
+        "fr": "Le Corbusier",
+        "pt": "Le Corbusier"
+      }
+    ],
+    "homeCountry": null,
+    "id": "gustave-eiffel",
+    "name": {
+      "en": "Gustave Eiffel",
+      "fr": "Gustave Eiffel",
+      "pt": "Gustave Eiffel"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Parks"],
+      "fr": ["Parks"],
+      "pt": ["Parks"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "She was a seamstress in a department store.",
+          "fr": "Elle était couturière dans un grand magasin.",
+          "pt": "Era costureira num grande armazém."
+        }
+      },
+      {
+        "text": {
+          "en": "What she did set off a 381-day boycott.",
+          "fr": "Son geste a lancé un boycott de 381 jours.",
+          "pt": "O seu gesto deu início a um boicote de 381 dias."
+        }
+      },
+      {
+        "text": {
+          "en": "She is called the mother of the civil rights movement.",
+          "fr": "On l’appelle la mère du mouvement des droits civiques.",
+          "pt": "Chamam-lhe a mãe do movimento dos direitos civis."
+        }
+      },
+      {
+        "text": {
+          "en": "She was arrested in Montgomery on 1 December 1955.",
+          "fr": "Elle a été arrêtée à Montgomery le 1er décembre 1955.",
+          "pt": "Foi detida em Montgomery a 1 de dezembro de 1955."
+        }
+      },
+      {
+        "text": {
+          "en": "She refused to give up her bus seat to a white man.",
+          "fr": "Elle a refusé de céder sa place à un Blanc dans un bus.",
+          "pt": "Recusou ceder o lugar a um branco num autocarro."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Angela Davis",
+        "fr": "Angela Davis",
+        "pt": "Angela Davis"
+      },
+      {
+        "en": "Harriet Tubman",
+        "fr": "Harriet Tubman",
+        "pt": "Harriet Tubman"
+      },
+      {
+        "en": "Coretta Scott King",
+        "fr": "Coretta Scott King",
+        "pt": "Coretta Scott King"
+      }
+    ],
+    "homeCountry": null,
+    "id": "rosa-parks",
+    "name": {
+      "en": "Rosa Parks",
+      "fr": "Rosa Parks",
+      "pt": "Rosa Parks"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Galileo"],
+      "fr": ["Galileo", "Galileo Galilei"],
+      "pt": ["Galileu", "Galileo"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "One of his fingers is on show in a Florence museum.",
+          "fr": "Un de ses doigts est exposé dans un musée de Florence.",
+          "pt": "Um dos seus dedos está exposto num museu de Florença."
+        }
+      },
+      {
+        "text": {
+          "en": "He was born in Pisa, like a certain famous tower.",
+          "fr": "Il est né à Pise, comme une tour bien connue.",
+          "pt": "Nasceu em Pisa, tal como uma torre bem conhecida."
+        }
+      },
+      {
+        "text": {
+          "en": "He discovered four moons of Jupiter in 1610.",
+          "fr": "Il a découvert quatre lunes de Jupiter en 1610.",
+          "pt": "Descobriu quatro luas de Júpiter em 1610."
+        }
+      },
+      {
+        "text": {
+          "en": "The Inquisition forced him to recant in 1633.",
+          "fr": "L’Inquisition l’a forcé à se rétracter en 1633.",
+          "pt": "A Inquisição obrigou-o a retratar-se em 1633."
+        }
+      },
+      {
+        "text": {
+          "en": "“And yet it moves,” he is said to have said of the Earth.",
+          "fr": "« Et pourtant elle tourne », aurait-il dit de la Terre.",
+          "pt": "«E, no entanto, ela move-se», terá dito da Terra."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Nicolaus Copernicus",
+        "fr": "Nicolas Copernic",
+        "pt": "Nicolau Copérnico"
+      },
+      {
+        "en": "Johannes Kepler",
+        "fr": "Johannes Kepler",
+        "pt": "Johannes Kepler"
+      },
+      {
+        "en": "Isaac Newton",
+        "fr": "Isaac Newton",
+        "pt": "Isaac Newton"
+      }
+    ],
+    "homeCountry": null,
+    "id": "galileo",
+    "name": {
+      "en": "Galileo Galilei",
+      "fr": "Galilée",
+      "pt": "Galileu Galilei"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Dalí"],
+      "fr": ["Dalí"],
+      "pt": ["Dalí"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He walked an anteater on a leash in Paris.",
+          "fr": "Il a promené un tamanoir en laisse dans Paris.",
+          "pt": "Passeou um papa-formigas pela trela em Paris."
+        }
+      },
+      {
+        "text": {
+          "en": "He designed the Chupa Chups lollipop logo.",
+          "fr": "Il a dessiné le logo des sucettes Chupa Chups.",
+          "pt": "Desenhou o logótipo dos chupa-chupas Chupa Chups."
+        }
+      },
+      {
+        "text": {
+          "en": "He made Un Chien Andalou with Luis Buñuel.",
+          "fr": "Il a tourné Un chien andalou avec Luis Buñuel.",
+          "pt": "Fez Um Cão Andaluz com Luis Buñuel."
+        }
+      },
+      {
+        "text": {
+          "en": "His museum in Figueres is topped with giant eggs.",
+          "fr": "Son musée, à Figueres, est couronné d’œufs géants.",
+          "pt": "O seu museu, em Figueres, tem ovos gigantes no topo."
+        }
+      },
+      {
+        "text": {
+          "en": "The surrealist with the pointed moustache who painted melting watches.",
+          "fr": "Le surréaliste à la moustache pointue qui peignait des montres molles.",
+          "pt": "O surrealista de bigode pontiagudo que pintava relógios moles."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Pablo Picasso",
+        "fr": "Pablo Picasso",
+        "pt": "Pablo Picasso"
+      },
+      {
+        "en": "Joan Miró",
+        "fr": "Joan Miró",
+        "pt": "Joan Miró"
+      },
+      {
+        "en": "René Magritte",
+        "fr": "René Magritte",
+        "pt": "René Magritte"
+      }
+    ],
+    "homeCountry": null,
+    "id": "salvador-dali",
+    "name": {
+      "en": "Salvador Dalí",
+      "fr": "Salvador Dalí",
+      "pt": "Salvador Dalí"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Lennon"],
+      "fr": ["Lennon"],
+      "pt": ["Lennon"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "He sent his medal back to the Queen in 1969.",
+          "fr": "Il a rendu sa médaille à la reine en 1969.",
+          "pt": "Devolveu a sua medalha à rainha em 1969."
+        }
+      },
+      {
+        "text": {
+          "en": "Liverpool’s airport is named after him.",
+          "fr": "L’aéroport de Liverpool porte son nom.",
+          "pt": "O aeroporto de Liverpool tem o seu nome."
+        }
+      },
+      {
+        "text": {
+          "en": "He spent his honeymoon in bed, with the press, for peace.",
+          "fr": "Il a passé sa lune de miel au lit, devant la presse, pour la paix.",
+          "pt": "Passou a lua de mel na cama, com a imprensa, pela paz."
+        }
+      },
+      {
+        "text": {
+          "en": "He was shot outside his New York building in 1980.",
+          "fr": "Il a été abattu devant son immeuble de New York en 1980.",
+          "pt": "Foi morto a tiro à porta de casa, em Nova Iorque, em 1980."
+        }
+      },
+      {
+        "text": {
+          "en": "The Beatle in round glasses, Yoko Ono’s husband, who wrote Imagine.",
+          "fr": "Le Beatle aux lunettes rondes, mari de Yoko Ono, auteur d’Imagine.",
+          "pt": "O Beatle dos óculos redondos, marido de Yoko Ono, autor de Imagine."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Paul McCartney",
+        "fr": "Paul McCartney",
+        "pt": "Paul McCartney"
+      },
+      {
+        "en": "George Harrison",
+        "fr": "George Harrison",
+        "pt": "George Harrison"
+      },
+      {
+        "en": "Mick Jagger",
+        "fr": "Mick Jagger",
+        "pt": "Mick Jagger"
+      }
+    ],
+    "homeCountry": null,
+    "id": "john-lennon",
+    "name": {
+      "en": "John Lennon",
+      "fr": "John Lennon",
+      "pt": "John Lennon"
+    },
+    "tier": "medium",
+    "wikidata": null
+  },
+  {
+    "accepted": {
+      "en": ["Chinggis Khan", "Temujin"],
+      "fr": ["Gengis Kahn", "Temüjin"],
+      "pt": ["Gengis Khan", "Genghis Khan"]
+    },
+    "clues": [
+      {
+        "text": {
+          "en": "Legend says he was born clutching a clot of blood.",
+          "fr": "Selon la légende, il est né en tenant un caillot de sang.",
+          "pt": "Diz a lenda que nasceu a segurar um coágulo de sangue."
+        }
+      },
+      {
+        "text": {
+          "en": "Nobody knows where his tomb is.",
+          "fr": "Personne ne sait où se trouve sa tombe.",
+          "pt": "Ninguém sabe onde fica o seu túmulo."
+        }
+      },
+      {
+        "text": {
+          "en": "His real name means “blacksmith”.",
+          "fr": "Son vrai prénom veut dire « forgeron ».",
+          "pt": "O seu verdadeiro nome significa «ferreiro»."
+        }
+      },
+      {
+        "text": {
+          "en": "A 40-metre statue on horseback honours him near Ulaanbaatar.",
+          "fr": "Une statue équestre de 40 mètres l’honore près d’Oulan-Bator.",
+          "pt": "Uma estátua equestre de 40 metros homenageia-o perto de Ulan Bator."
+        }
+      },
+      {
+        "text": {
+          "en": "He founded the Mongol Empire in 1206.",
+          "fr": "Il a fondé l’Empire mongol en 1206.",
+          "pt": "Fundou o Império Mongol em 1206."
+        }
+      }
+    ],
+    "decoys": [
+      {
+        "en": "Attila",
+        "fr": "Attila",
+        "pt": "Átila"
+      },
+      {
+        "en": "Tamerlane",
+        "fr": "Tamerlan",
+        "pt": "Tamerlão"
+      },
+      {
+        "en": "Kublai Khan",
+        "fr": "Kubilai Khan",
+        "pt": "Kublai Khan"
+      }
+    ],
+    "homeCountry": null,
+    "id": "genghis-khan",
+    "name": {
+      "en": "Genghis Khan",
+      "fr": "Gengis Khan",
+      "pt": "Gengis Cão"
+    },
+    "tier": "hard",
+    "wikidata": null
   }
 ]

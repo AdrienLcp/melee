@@ -8,6 +8,9 @@ one part.
 
 ### Features
 
+- `[Server]` **104 more subjects in _Cinq indices_ and 51 more logic
+  questions**, the two banks that ran out first. People and places, the
+  shortest at the easy level, grow the most.
 - `[Server]` **450 more emoji rebuses**: 260 in French, 106 in English, 84 in
   Portuguese, of every difficulty.
 - `[Game]` `[Server]` **A flagged question is cleared from `/admin`**, one line

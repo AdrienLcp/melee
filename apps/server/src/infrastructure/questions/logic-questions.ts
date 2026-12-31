@@ -39,7 +39,7 @@ export const logicRowSchema = z.object({
   family: z.enum(logicFamilies),
   figure: figureFileSchema.nullable(),
   /** Opaque, since a player is sent it: it names the drawing's source and nothing it shows. */
-  id: z.string().regex(/^logic-\d{2}$/),
+  id: z.string().regex(/^logic-\d{2,3}$/),
   note: localizedTextSchema,
   prompt: localizedTextSchema,
   tier: z.enum(contentTiers)

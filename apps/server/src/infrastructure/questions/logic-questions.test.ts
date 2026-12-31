@@ -64,18 +64,18 @@ describe('the logic rubric', () => {
     expect(lopsided.map(({ id }) => id)).toEqual([])
   })
 
-  it('[logic] holds fifty-nine rows, each family its share and each tier about a third', () => {
+  it('[logic] holds a hundred and ten rows, each family its share and each tier about a third', () => {
     const families = Map.groupBy(rows, ({ family }) => family)
     const tiers = Map.groupBy(rows, ({ tier }) => tier)
 
-    expect(rows).toHaveLength(59)
-    expect(new Set(rows.map(({ id }) => id)).size).toBe(59)
+    expect(rows).toHaveLength(110)
+    expect(new Set(rows.map(({ id }) => id)).size).toBe(110)
     expect(logicFamilies.map((family) => families.get(family)?.length)).toEqual(
-      [15, 12, 10, 10, 12]
+      [21, 23, 22, 16, 28]
     )
-    expect(tiers.get('easy')).toHaveLength(20)
-    expect(tiers.get('medium')).toHaveLength(19)
-    expect(tiers.get('hard')).toHaveLength(20)
+    expect(tiers.get('easy')).toHaveLength(38)
+    expect(tiers.get('medium')).toHaveLength(37)
+    expect(tiers.get('hard')).toHaveLength(35)
   })
 
   it('[logic] deals all five families to a quiz on logic alone, in any language', () => {
