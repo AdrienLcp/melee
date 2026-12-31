@@ -1373,6 +1373,8 @@ one part.
 
 ### Internal
 
+- **`pnpm worktree finish <branch>` lands a worktree, then cleans it up** once
+  its run is green. `land` and `clean` stay for doing one alone.
 - `[Server]` **`cf` replaces Wrangler.** The Worker is described by
   `apps/server/cloudflare.config.ts`, staging and production sharing all but
   their names, domains, database and rate limits, and built by Vite, over the

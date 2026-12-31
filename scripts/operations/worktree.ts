@@ -18,9 +18,10 @@ import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
  *   pnpm worktree new <branch>     cut C:/git/wt-<branch> from origin/main, install, copy the ignored inputs
  *   pnpm worktree land             from inside a worktree: rebase on origin/main, play CI on land/<branch>, push to main once green
  *   pnpm worktree clean <branch>   from the main checkout: remove a landed worktree and its branch
+ *   pnpm worktree finish <branch>  from the main checkout: land, then clean once all is green
  *   pnpm worktree sync             fast-forward the main checkout to origin/main
  *
- * `land` lasts as long as a CI run, so run it in the background. Landings of
+ * `land` and `finish` last as long as a CI run, so run them in the background. Landings of
  * this machine take turns. Markdown alone goes straight to main, and so does
  * --now, the hotfix's way past the suite.
  *
@@ -29,7 +30,7 @@ import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
  * origin/main, or a process still running from it; --stop-servers kills
  * those processes by their tree first.
  *
- * Needs git, pnpm for `new`, gh logged in for `land`. Exits 0 when done, 1 when a step fails or
+ * Needs git, pnpm for `new`, gh logged in for `land` and `finish`. Exits 0 when done, 1 when a step fails or
  * the state is refused, 2 on a bad command or option.
  */
 
@@ -44,16 +45,18 @@ const IGNORED_INPUTS = [
   '.claude/settings.local.json'
 ]
 
-const USAGE = `Usage: pnpm worktree <new <branch> | land | clean <branch> | sync> [--dry-run] [--now] [--stop-servers]
+const USAGE = `Usage: pnpm worktree <new <branch> | land | clean <branch> | finish <branch> | sync> [--dry-run] [--now] [--stop-servers]
 
   new <branch>    cut C:/git/wt-<branch> from origin/main, pnpm install, copy the ignored inputs
   land            rebase the current worktree on origin/main, play CI on land/<branch>,
                   push to main once green, wait for staging (Markdown alone: straight to main)
   clean <branch>  remove a landed worktree, prune, delete its branch (run from the main checkout)
+  finish <branch> land the worktree, then clean it once green; a red run leaves it as it is
+                  (run from the main checkout)
   sync            fast-forward the main checkout to origin/main
   --dry-run       print what it would do, do nothing
   --now           with land: straight to main, the suite read after (a hotfix)
-  --stop-servers  with clean: kill the processes running from the worktree first
+  --stop-servers  with clean or finish: kill the processes running from the worktree first
   -h, --help      this help`
 
 const describeError = (error: unknown) =>
@@ -95,6 +98,16 @@ const mainCheckout = () =>
 
 const worktreePathOf = (branch: string) =>
   join(dirname(mainCheckout()), `wt-${branch.replaceAll('/', '-')}`)
+
+/** Whether this runs from inside `path`, a folder Windows then refuses to remove. */
+const isRunFrom = (path: string) => {
+  const cwd = resolve(process.cwd()).toLowerCase()
+
+  return (
+    samePath(cwd, path) ||
+    cwd.startsWith(join(resolve(path), '/').toLowerCase())
+  )
+}
 
 const { positionals, values } = readOptions()
 const isDryRun = values['dry-run'] === true
@@ -202,8 +215,8 @@ const isSameCode = (from: string, to: string, cwd: string) =>
   readCommand(`git diff --quiet ${from} ${to} -- . ":(exclude)*.md"`, { cwd })
     .ok
 
-const land = async () => {
-  const here = read('git rev-parse --show-toplevel')
+/** Lands the worktree at `here`, and exits on anything short of green. */
+const land = async (here: string) => {
   if (samePath(here, mainCheckout())) {
     exitWithError(SCOPE, 'this is the main checkout: land from a worktree')
   }
@@ -331,11 +344,7 @@ const removeFolder = (path: string) => {
 const clean = (branch: string) => {
   const main = mainCheckout()
   const path = worktreePathOf(branch)
-  const cwd = resolve(process.cwd()).toLowerCase()
-  if (
-    samePath(cwd, path) ||
-    cwd.startsWith(join(resolve(path), '/').toLowerCase())
-  ) {
+  if (isRunFrom(path)) {
     exitWithError(
       SCOPE,
       `run clean from the main checkout (${main}), not from ${path}`
@@ -388,6 +397,32 @@ const clean = (branch: string) => {
   if (!isDryRun) runCommand('git worktree list', { cwd: main })
 }
 
+/** `land` then `clean`, from outside the worktree since it goes at the end. */
+const finish = async (branch: string) => {
+  const path = worktreePathOf(branch)
+  if (values.now === true) {
+    usageError('finish waits for green: with --now, land, read the run, clean')
+  }
+  if (!existsSync(path)) exitWithError(SCOPE, `no worktree at ${path}`)
+  if (isRunFrom(path)) {
+    exitWithError(
+      SCOPE,
+      `run finish from the main checkout (${mainCheckout()}), not from ${path}`
+    )
+  }
+  const current = read('git branch --show-current', path)
+  if (current !== branch) {
+    exitWithError(
+      SCOPE,
+      `${path} is on ${current || 'no branch'}, not ${branch}`
+    )
+  }
+
+  await land(path)
+  if (isDryRun) printStep(SCOPE, `would clean ${branch} once green`)
+  else clean(branch)
+}
+
 const sync = () => {
   const main = mainCheckout()
   step('git fetch --quiet origin', main)
@@ -411,10 +446,13 @@ switch (command) {
     cut(checkBranchName(argument))
     break
   case 'land':
-    await land()
+    await land(read('git rev-parse --show-toplevel'))
     break
   case 'clean':
     clean(checkBranchName(argument))
+    break
+  case 'finish':
+    await finish(checkBranchName(argument))
     break
   case 'sync':
     sync()

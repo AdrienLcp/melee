@@ -47,7 +47,8 @@ built back to back and emit a byte-identical payload. See
 **A session that edits anything starts in a worktree of its own**
 (`worktrees`): `pnpm worktree new <branch>`. It ends on a commit there, its
 targeted tests green (`vitest run <file>`, `tsc` on the package), and on the
-two commands Adrien runs: `pnpm worktree land`, then `clean`. **Claude neither
+command Adrien runs: `pnpm worktree finish <branch>`, which lands then cleans up
+(`land` and `clean` do one each). **Claude neither
 runs nor follows a landing that plays the suite**; it comes back when Adrien
 says a run is red. Markdown alone plays no suite, so Claude lands it itself.
 **Never `git push origin HEAD:main` by hand**, and no `pnpm validate` nor e2e

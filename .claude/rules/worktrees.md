@@ -46,8 +46,10 @@ The branch stays local: the work lands on `main` itself, with no pull
 request.
 
 1. Claude runs the targeted tests of what changed — never `pnpm validate` or
-   e2e locally — commits, and ends its turn on the two commands below.
-2. **Adrien runs** `pnpm -C C:/git/wt-<branch> worktree land` in a terminal: it
+   e2e locally — commits, and ends its turn on the command below.
+2. **Adrien runs** `pnpm -C C:/git/melee worktree finish <branch>` in a
+   terminal: `land`, then `clean` once all is green, each still a command of
+   its own (`land` from inside the worktree). It
    lasts as long as a CI run, the slowest e2e shard. It rebases on `origin/main`, pushes to
    `land/<branch>`, waits for that run in the three engines, and only then
    puts the commit on `main` and waits for staging. It ends on
@@ -96,9 +98,9 @@ resolves — step 2 is what catches it.
 
 ## Clean up as the work ends
 
-Once the landing is green, Adrien runs
-`pnpm -C C:/git/melee worktree clean <branch>`; a session that landed Markdown
-runs it itself. The handoff in `C:/git/melee/.handoff/` is deleted by the
+`finish` ends on it. After a `land` alone it is
+`pnpm -C C:/git/melee worktree clean <branch>`; a session that lands Markdown
+runs `finish` itself. The handoff in `C:/git/melee/.handoff/` is deleted by the
 session with its last commit. `clean` refuses a
 worktree with uncommitted changes or commits not on `origin/main` (a rebased
 branch is never seen as merged, so that log is the check, and `-D` the
