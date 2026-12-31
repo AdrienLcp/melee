@@ -48,6 +48,11 @@ const round: RoundRow = {
     durationMs: 20_000,
     length: null,
     paysForSpeed: true,
+    proposals: {
+      correct: 1,
+      counts: [1, 3],
+      labels: ['Ici', 'Là']
+    },
     seats: [],
     teams: []
   },

@@ -13,6 +13,9 @@ one part.
   shortest at the easy level, grow the most.
 - `[Server]` **450 more emoji rebuses**: 260 in French, 106 in English, 84 in
   Portuguese, of every difficulty.
+- `[Game]` `[Server]` **A flagged question opens on the round it was flagged
+  in**, which now names its proposals and how many picked each, staked rounds
+  included. Rounds played before this keep their unnamed counts.
 - `[Game]` `[Server]` **A flagged question is cleared from `/admin`**, one line
   or all of them at once, and its rounds stay counted. _La ruée_ no longer
   offers the flag: it deals no question to look at again.
@@ -651,6 +654,10 @@ one part.
 
 ### Fixes
 
+- `[Game]` **A phone on Chrome 111 to 124 follows the round again.** The move
+  between two screens threw there, and the screen stayed on the round before.
+- `[Game]` **`/admin`'s reports end inside the screen**, the page scrolls whole
+  on a low one, and the red count is read again with the list.
 - `[Game]` **A press answers right up to its edge.** A button, a tile or a lid
   lifts under the pointer, and a click on the edge it had just left did
   nothing.

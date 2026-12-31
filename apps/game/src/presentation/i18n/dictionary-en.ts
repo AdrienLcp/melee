@@ -108,9 +108,11 @@ export const EN_DICTIONARY = defineDictionary({
       }),
       clearFailed: 'These flags were not deleted.',
       empty: 'No question flagged.',
+      open: 'See the round of {day}, {time}',
       rounds: defineTranslation('{count:plural}', {
         plural: { count: { one: '{?} play', other: '{?} plays' } }
       }),
+      stillOpen: 'The round’s detail opens once its table has closed.',
       success: '{share} right',
       title: 'To look at again',
       votes: defineTranslation('{count:plural}', {

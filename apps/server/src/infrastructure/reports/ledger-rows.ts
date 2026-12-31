@@ -12,6 +12,7 @@ import { liveMoves, liveRoundResult } from '@/domain/room/team-service'
 import {
   bankIdsOf,
   dealtLabelOf,
+  dealtProposalsOf,
   isDealtFromBank
 } from '@/domain/round/dealt-label'
 import { pickedIndexIn } from '@/domain/round/held-pick'
@@ -155,11 +156,10 @@ const rubricOf = (
 }
 
 /** Which candidate each attempt picked: a quiz says its index, a blind test the pick's own line. */
-const choiceCountsOf = (round: Round): RoundRow['choiceCounts'] => {
+const picksOf = (round: Round): RoundRow['choiceCounts'] => {
   const { content } = round
 
   if (
-    round.mode.kind !== 'choice' ||
     !('correctChoiceIndex' in content) ||
     content.correctChoiceIndex === null
   ) {
@@ -169,6 +169,11 @@ const choiceCountsOf = (round: Round): RoundRow['choiceCounts'] => {
   const counts = content.choices.map(() => 0)
 
   for (const attempt of round.attempts) {
+    // Typed, `2` would read as the third proposal.
+    if (round.stakes.get(attempt.playerId) === 'cash') {
+      continue
+    }
+
     const index = pickedIndexIn({ attempts: attempt, content })
 
     if (index !== null && index < counts.length) {
@@ -177,6 +182,14 @@ const choiceCountsOf = (round: Round): RoundRow['choiceCounts'] => {
   }
 
   return { correct: content.correctChoiceIndex, counts }
+}
+
+/** The proposals by name with their picks, a host's own line left out: its words are never kept. */
+const proposalsOf = (round: Round): RoundPay['proposals'] => {
+  const picks = picksOf(round)
+  const labels = isDealtFromBank(round) ? dealtProposalsOf(round.content) : []
+
+  return picks === null || labels.length === 0 ? null : { ...picks, labels }
 }
 
 /**
@@ -223,6 +236,7 @@ const roundPayOf = (room: Room, round: Round): RoundPay => {
     durationMs: round.durationMs,
     length: board.kind === 'track' ? board.length : null,
     paysForSpeed: round.paysForSpeed,
+    proposals: proposalsOf(round),
     seats: [...room.players.values()]
       .filter((seat) => playedBy.has(seat.id))
       .map((seat) => ({
@@ -266,7 +280,7 @@ export const roundRowOf = ({
     ...rubricOf(round, settings),
     answers: Math.max(answered.length, round.attempts.length),
     build,
-    choiceCounts: choiceCountsOf(round),
+    choiceCounts: round.mode.kind === 'choice' ? picksOf(round) : null,
     contentId: contentIdOf(round),
     correct: round.awards.filter((award) => isRight(round, award)).length,
     endedAt: now,

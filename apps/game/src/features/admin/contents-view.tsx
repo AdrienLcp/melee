@@ -8,6 +8,7 @@ import {
 } from '@melee/protocol/admin'
 
 import type { LedgerStats } from '@melee/core/ledger/stats'
+import type { PlayedTable } from '@melee/core/ledger/tables'
 
 import { clearAdminFlags } from '@/infrastructure/api/melee-api'
 import { Button } from '@/presentation/components/button'
@@ -32,14 +33,20 @@ type Question = LedgerStats['byQuestion'][number]
 const questionText = (question: Question): string =>
   question.caption ?? question.contentId
 
+type OpenRound = (round: { roundId: string; tableId: string }) => void
+
 /** What somebody asked to look at again, each line cleared on its own or all of them together. */
 const FlaggedSheet: React.FC<{
   adminKey: string
   format: AdminFormat
+  /** Opens a round somebody flagged, with its proposals and what each seat was paid. */
+  onOpenRound: OpenRound
   /** Their flags are cleared on the server: the reading lets them go. */
   onUnflagged: (contents: readonly FlaggedContent[]) => void
   stats: LedgerStats
-}> = ({ adminKey, format, onUnflagged, stats }) => {
+  /** The closed tables of the period, where the flagged rounds are found. */
+  tables: readonly PlayedTable[]
+}> = ({ adminKey, format, onOpenRound, onUnflagged, stats, tables }) => {
   const translate = useTranslate()
   const rubricName = useRubricName()
   const tierName = useTierName()
@@ -57,6 +64,14 @@ const FlaggedSheet: React.FC<{
   const isEmpty = flagged.length === 0
   const hasSeveral = flagged.length > 1
   const severalCount = useLastShown(hasSeveral ? flagged.length : null)
+
+  const flaggedRounds = tables.flatMap((table) =>
+    table.rounds.filter(({ flags }) => flags > 0)
+  )
+  const roundsOf = ({ contentId, game }: Question) =>
+    flaggedRounds.filter(
+      (round) => round.contentId === contentId && round.game === game
+    )
 
   const clear = async (questions: readonly Question[]) => {
     const contents = questions
@@ -116,6 +131,25 @@ const FlaggedSheet: React.FC<{
               ]
                 .filter((fact) => fact !== null)
                 .join(' · ')}
+            </span>
+            <span className='flagged-rounds'>
+              {roundsOf(question).length === 0
+                ? translate('admin.flagged.stillOpen')
+                : roundsOf(question).map(({ endedAt, roundId, tableId }) => (
+                    <Button
+                      key={roundId}
+                      onPress={() => {
+                        onOpenRound({ roundId, tableId })
+                      }}
+                      size='small'
+                      variant='underlined'
+                    >
+                      {translate('admin.flagged.open', {
+                        day: format.day(endedAt),
+                        time: format.clock(endedAt)
+                      })}
+                    </Button>
+                  ))}
             </span>
             <Button
               aria-describedby={`${listId}-${encodeURIComponent(id)}`}
@@ -415,9 +449,11 @@ const BanksSheet: React.FC<{ stats: LedgerStats }> = ({ stats }) => {
 /** What the content asks of the room: what to look at again, how hard each rubric plays, and what the banks have left. */
 export const ContentsView: React.FC<{
   adminKey: string
+  onOpenRound: OpenRound
   onUnflagged: (contents: readonly FlaggedContent[]) => void
   stats: LedgerStats
-}> = ({ adminKey, onUnflagged, stats }) => {
+  tables: readonly PlayedTable[]
+}> = ({ adminKey, onOpenRound, onUnflagged, stats, tables }) => {
   const format = useAdminFormat()
 
   return (
@@ -425,8 +461,10 @@ export const ContentsView: React.FC<{
       <FlaggedSheet
         adminKey={adminKey}
         format={format}
+        onOpenRound={onOpenRound}
         onUnflagged={onUnflagged}
         stats={stats}
+        tables={tables}
       />
       <div className='admin-pair'>
         <RubricSheet format={format} stats={stats} />

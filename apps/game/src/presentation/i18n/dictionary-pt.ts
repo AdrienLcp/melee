@@ -128,6 +128,7 @@ const PORTUGUESE = defineDictionary({
       }),
       clearFailed: 'Estas sinalizações não foram apagadas.',
       empty: 'Nenhuma pergunta assinalada.',
+      open: 'Ver a ronda de {day}, {time}',
       rounds: defineTranslation('{count:plural}', {
         plural: {
           count: {
@@ -137,6 +138,7 @@ const PORTUGUESE = defineDictionary({
           }
         }
       }),
+      stillOpen: 'O detalhe da ronda abre depois de a mesa fechar.',
       success: '{share} de acerto',
       title: 'A rever',
       votes: defineTranslation('{count:plural}', {

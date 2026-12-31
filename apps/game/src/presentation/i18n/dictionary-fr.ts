@@ -108,9 +108,11 @@ export const FR_DICTIONARY = defineDictionary({
       }),
       clearFailed: 'Ces signalements n’ont pas été supprimés.',
       empty: 'Aucune question signalée.',
+      open: 'Voir la manche du {day} à {time}',
       rounds: defineTranslation('{count:plural}', {
         plural: { count: { one: '{?} passage', other: '{?} passages' } }
       }),
+      stillOpen: 'Le détail de la manche s’ouvre une fois la table fermée.',
       success: '{share} de réussite',
       title: 'À revoir',
       votes: defineTranslation('{count:plural}', {

@@ -424,7 +424,9 @@ build. Nothing in either names a person: counts, ids, timings.
   apart by its pawn's colour and head, never its name — with its stake, its
   awards as paid (verdict measures, points, the clock's share, the time it
   took, the top step) and its pawn's case before and how far it walked, and
-  every team pawn's points and walk. `/admin` shows it on the round sheet.
+  every team pawn's points and walk. It also names the proposals of a bank or
+  catalogue round with how many took each (`proposals`), never who. `/admin`
+  shows it on the round sheet, which a flagged question opens.
   A verdict holds measures and never a typed word, which is what lets it be
   kept whole. **A new game, mode or board rule ships with its pay readable
   here**: a round kept without it cannot be checked later.

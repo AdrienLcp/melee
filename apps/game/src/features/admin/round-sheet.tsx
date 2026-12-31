@@ -92,7 +92,7 @@ export const RoundSheet: React.FC<{
   const before = table.rounds[index - 1]
   const after = table.rounds[index + 1]
   const elsewhere = elsewhereOf({ round, table, tables })
-  const picks = round.choiceCounts
+  const picks = pay?.proposals ?? round.choiceCounts
   const mostPicked = Math.max(1, ...(picks?.counts ?? []))
   const roundName = (each: Round) =>
     each.label === null
@@ -198,9 +198,10 @@ export const RoundSheet: React.FC<{
             {picks.counts.map((count, pick) => (
               <div className='choice' key={pick}>
                 <span className='choice-label'>
-                  {pick === picks.correct
-                    ? translate('admin.picks.right')
-                    : translate('admin.round.choice', { n: pick + 1 })}
+                  {pay?.proposals?.labels[pick] ??
+                    (pick === picks.correct
+                      ? translate('admin.picks.right')
+                      : translate('admin.round.choice', { n: pick + 1 }))}
                 </span>
                 <span
                   className='track'

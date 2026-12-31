@@ -114,6 +114,35 @@ describe('a staked round', () => {
     )
   }
 
+  it('[ledger] names the proposals with how many took each, a typed digit never counted as one', async () => {
+    const { host, seats } = await roundInPlay(STAKED_QUIZ, ['Zoe', 'Ada'])
+    const [zoe, ada] = [seatAt(seats, 0), seatAt(seats, 1)]
+    const roundId = roundIdOf(zoe)
+
+    await stakeAndWait(zoe, 'square')
+    await stakeAndWait(ada, 'cash')
+    zoe.send({
+      answer: { choiceIndex: 1, kind: 'choice' },
+      roundId,
+      type: 'player.answer'
+    })
+    ada.send({
+      answer: { guess: '2', kind: 'typed' },
+      roundId,
+      type: 'player.answer'
+    })
+    await waitFor(() => harness.reports.roundRows.has(roundId), 'the round row')
+
+    const row = harness.reports.roundRows.get(roundId)
+
+    expect(row?.choiceCounts).toBeNull()
+    expect(row?.pay?.proposals?.counts).toEqual([0, 1, 0, 0])
+    expect(row?.pay?.proposals?.labels).toHaveLength(4)
+    expect(row?.pay?.proposals?.labels[row.pay.proposals.correct]).toBe(
+      hostQuestion(host)?.answer.fr
+    )
+  })
+
   it('[staked] pays a right duo, square and cash answer by the table, the top step to cash alone', async () => {
     const { host, seats } = await roundInPlay(STAKED_QUIZ, [
       'Zoe',

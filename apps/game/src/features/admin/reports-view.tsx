@@ -92,9 +92,11 @@ export const ReportsView: React.FC<{
   linkedReportId: number | null
   /** Reports erased on the server, for the rail's count. */
   onDeleted: (ids: ReadonlySet<number>) => void
+  /** The list was read again, so the rail's count is too. */
+  onListed: () => void
   /** Called once the server stops accepting it. */
   onRefused: () => void
-}> = ({ adminKey, linkedReportId, onDeleted, onRefused }) => {
+}> = ({ adminKey, linkedReportId, onDeleted, onListed, onRefused }) => {
   const translate = useTranslate()
   const [filters, setFilters] = useState<Filters>({ since: 'week' })
   const [listed, setListed] = useState<Listed | null>(null)
@@ -133,6 +135,7 @@ export const ReportsView: React.FC<{
       setIsUnreachable(false)
       setListedAt(now)
       setListed(page.data)
+      onListed()
     }
 
     void load()
@@ -140,7 +143,7 @@ export const ReportsView: React.FC<{
     return () => {
       controller.abort()
     }
-  }, [adminKey, filters, onRefused])
+  }, [adminKey, filters, onListed, onRefused])
 
   useEffect(
     () => () => {

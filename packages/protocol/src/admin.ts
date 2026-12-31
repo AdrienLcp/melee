@@ -156,6 +156,15 @@ export const roundPaySchema = z.object({
   /** The track's length as the round was revealed, which a host may move mid-game; `null` on points, and on a row kept before it was. */
   length: count.nullable().default(null),
   paysForSpeed: z.boolean(),
+  /** The proposals the round showed, in the bank's French words, and how many took each; `null` with none, on a line the host wrote, and on a row kept before they were. */
+  proposals: z
+    .object({
+      correct: count,
+      counts: z.array(count),
+      labels: z.array(z.string())
+    })
+    .nullable()
+    .default(null),
   seats: z.array(
     z.object({
       /** Every award the round gave the seat, as paid; empty for a seat that answered nothing. */

@@ -92,7 +92,11 @@ export const AdminConsole: React.FC<{
   const consoleNumbers = consoleNumbersOf(
     (tables ?? []).filter((table) => table.rounds.length > 0)
   )
-  const { forget: forgetReport, recent } = useRecentReports({ adminKey })
+  const {
+    forget: forgetReport,
+    recent,
+    refresh: refreshRecent
+  } = useRecentReports({ adminKey })
   const detailRequest = useRef<AbortController | null>(null)
   const open = (next: Opened | null) => {
     detailRequest.current?.abort()
@@ -359,8 +363,13 @@ export const AdminConsole: React.FC<{
             ) : (
               <ContentsView
                 adminKey={adminKey}
+                onOpenRound={(next) => {
+                  setView('sessions')
+                  void openTable(next)
+                }}
                 onUnflagged={unflag}
                 stats={current}
+                tables={tables ?? []}
               />
             )}
           </TabPanel>
@@ -369,6 +378,7 @@ export const AdminConsole: React.FC<{
               adminKey={adminKey}
               linkedReportId={linkedReportId}
               onDeleted={forgetReport}
+              onListed={refreshRecent}
               onRefused={onRefused}
             />
           </TabPanel>

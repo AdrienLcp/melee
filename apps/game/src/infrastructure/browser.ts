@@ -479,6 +479,16 @@ export const watchViewTransitions = (): void => {
   }
 }
 
+/**
+ * Whether `startViewTransition` takes a type beside its update. Chromium 111
+ * to 124 takes the update alone and throws on the object, and the update then
+ * never runs: a player's screen stayed on the round before.
+ */
+const playsTypedTransitions = (): boolean =>
+  typeof document.startViewTransition === 'function' &&
+  typeof ViewTransition === 'function' &&
+  'types' in ViewTransition.prototype
+
 const LAYOUT_MOVED_EVENT = 'melee:layout-moved'
 
 const LAYOUT_MOVE_ATTRIBUTE = 'data-layout-move'
@@ -511,10 +521,7 @@ const markLayoutMoveEnded = (): void => {
  * new cell where every other move carries the board as one picture.
  */
 export const moveLayout = (update: () => void, type?: LayoutMoveType): void => {
-  if (
-    prefersReducedMotion() ||
-    typeof document.startViewTransition !== 'function'
-  ) {
+  if (prefersReducedMotion() || !playsTypedTransitions()) {
     update()
 
     return
@@ -549,11 +556,7 @@ export const turnFromPress = ({
   pressed: Element | null
   update: () => void
 }): void => {
-  if (
-    pressed === null ||
-    prefersReducedMotion() ||
-    typeof document.startViewTransition !== 'function'
-  ) {
+  if (pressed === null || prefersReducedMotion() || !playsTypedTransitions()) {
     update()
 
     return
@@ -599,7 +602,7 @@ export const replaceScreen = (
 ): void => {
   if (
     prefersReducedMotion() ||
-    typeof document.startViewTransition !== 'function' ||
+    !playsTypedTransitions() ||
     viewTransitionsRunning > 0
   ) {
     update()

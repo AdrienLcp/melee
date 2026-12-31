@@ -27,6 +27,21 @@ const NUMBER_GOALS = {
   smallest: 'le plus petit'
 } as const satisfies Record<MatchsticksGoal, string | null>
 
+/** The proposals a round showed, in the words `dealtLabelOf` uses and in the order shown; empty for a round with none. */
+export const dealtProposalsOf = (content: Round['content']): string[] => {
+  switch (content.kind) {
+    case 'blindtest':
+      return content.choices.map(
+        (choice) => `${whatTheRoomNames(choice)} — ${choice.artist}`
+      )
+    case 'quiz':
+    case 'fiveclues':
+      return content.choices.map((choice) => choice.fr)
+    default:
+      return []
+  }
+}
+
 /**
  * What a round was dealt, in French words a reader of the logs and of
  * `/admin` recognises: the theme, the question, the place, the pair. Bank and

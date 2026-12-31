@@ -5,6 +5,9 @@
 @use '../../presentation/styles/piece'
 @use '../../presentation/styles/typography'
 
+/// Where the reports stand in two panes that scroll by themselves.
+$reports-in-panes: '(min-width: 60rem) and (min-height: 44rem)'
+
 @layer components
   .admin-page
     @include layout.screen
@@ -246,8 +249,9 @@
         @include fold.opens-in-column(var(--space-s))
 
     // On the reports, the console is held to the screen's height so its two
-    // panes scroll and the page does not.
-    @media (min-width: 60rem)
+    // panes scroll and the page does not. A lower screen would leave them a
+    // sliver under the filters: there the whole page scrolls.
+    @media #{$reports-in-panes}
       .admin-console:has(.reports-view)
         block-size: 100dvh
 
@@ -258,7 +262,7 @@
           flex: 1
           grid-template-rows: minmax(0, 1fr)
           min-block-size: 0
-          padding-block-end: 0
+          padding-block-end: var(--space-l)
 
         .admin-panel
           min-block-size: 0
@@ -302,20 +306,24 @@
           .report-list
             animation: page-enter var(--transition-base, 0s) var(--ease-out) backwards
             grid-area: list
-            overflow: hidden auto
+            overflow: visible
             pointer-events: auto
             position: static
             transition: none
             visibility: visible
 
-        // Two panes the height of the screen, each with its own scroll, and
-        // the page under them holding still: a panel scrolling inside a page
-        // that scrolls too left the wheel guessing which one it pushed.
+      // Two panes the height of the screen, each with its own scroll, and the
+      // page under them holding still: a panel scrolling inside a page that
+      // scrolls too left the wheel guessing which one it pushed. Both close
+      // above the screen's edge: cut by it, a pane read as a page that would
+      // not scroll.
+      @media #{$reports-in-panes}
+        flex: 1
         grid-template-rows: auto minmax(0, 1fr)
         min-block-size: 0
-        flex: 1
 
         .report-list,
+        &[data-opened] .report-list,
         .report-detail
           align-self: stretch
           overflow: hidden auto
@@ -325,12 +333,7 @@
         // pane's clip would otherwise shave off.
         .report-list
           align-items: stretch
-          padding: var(--space-2xs) var(--space-s) var(--space-l) var(--space-2xs)
-
-        .report-detail
-          border-end-end-radius: 0
-          border-end-start-radius: 0
-          padding-block-end: var(--space-xl)
+          padding: var(--space-2xs) var(--space-s) var(--space-s) var(--space-2xs)
 
     .report-filters
       align-items: end
