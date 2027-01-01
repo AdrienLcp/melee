@@ -1,4 +1,4 @@
-// cspell:words chien chiens Guinée maïs Pise Puit Puits quelle sxzo trouve
+// cspell:words chien chiens Guinée maïs Pise Puit Puits quelle sxzo trouve capitaine capitao coronel docteur doutor mestre presidente princesa princesse professeur rainha reine
 
 /**
  * Bracketed segments and a trailing dashed suffix are how **a music catalogue**
@@ -226,7 +226,7 @@ const LINK_WORDS: ReadonlySet<string> = new Set(
 
 /**
  * What is left of a typed line once the leading words are dropped that the
- * question already says, or that only link: _La tour de Pise_ typed to _Dans
+ * question already says, that only link or that are a title: _La tour de Pise_ typed to _Dans
  * quelle ville se trouve la tour de Pise ?_ says _Pise_. Each remainder comes
  * with what was dropped, because a dropped word that names another answer is a
  * hedge. A word holding a digit is never dropped: `1914 1915` is two answers.
@@ -243,6 +243,7 @@ export const remaindersAfterLeadIn = ({
   const words = spacedWordsOf(given)
   const isLeadIn = (word: string): boolean =>
     LINK_WORDS.has(word) ||
+    TITLES.has(word) ||
     said.some((prompt) => spacedWordsOf(prompt).includes(word))
   const firstKept = words.findIndex(
     (word) => HOLDS_A_DIGIT.test(word) || !isLeadIn(word)
@@ -254,6 +255,16 @@ export const remaindersAfterLeadIn = ({
     remainder: words.slice(at + 1).join(' ')
   }))
 }
+
+/**
+ * A title said before a name changes nobody: _Maître Yoda_ is _Yoda_. Folded,
+ * in the three languages. Never _saint_, where _Saint Paul_ is not _Paul_.
+ */
+const TITLES: ReadonlySet<string> = new Set(
+  'captain capitaine capitao colonel coronel docteur doctor doutor dr general king lady lord madame maitre master mestre miss mister mme monsieur mr mrs ms president presidente prince princesa princess princesse principe professeur professor queen rainha rei reine roi senhor senhora sir'.split(
+    ' '
+  )
+)
 
 const WORD_BREAK = /[\s']+/u
 

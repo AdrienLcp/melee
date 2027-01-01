@@ -660,6 +660,9 @@ one part.
 
 ### Fixes
 
+- `[Server]` **A count answers without its unit, and a name with its title.**
+  _deux_ or _2_ now counts for _Deux fois_, unless the unit is the question
+  (_Deux heures_ beside _Deux jours_), and _Maître Yoda_ for _Yoda_.
 - `[Server]` **The blind test plays on when Deezer refuses our server.** On New
   Year's Eve it did for minutes at a time, and tables waited on _Deezer ne
   répond plus_. A table now gets its next tracks ready ahead, from the lobby

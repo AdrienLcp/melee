@@ -1,4 +1,4 @@
-// cspell:words neuff Bodini Buffon bufon Cori eiffel Gauff Gianluigi gogh Houten Mattia Milhouse Perin puit Zoff
+// cspell:words neuff Bodini Buffon bufon Cori eiffel Gauff Gianluigi gogh Houten Mattia Milhouse Perin puit Zoff yoda
 
 import { describe, expect, it } from 'vite-plus/test'
 
@@ -111,6 +111,70 @@ describe('gradeQuizGuess', () => {
     expect(isRight('pont neuff', count('Pont Neuf', ['Pont Mirabeau']))).toBe(
       true
     )
+  })
+
+  it('[quiz] takes a count without its unit, unless the unit is the question', () => {
+    const marriages: QuestionAnswer = {
+      accepted: [],
+      answer: 'Trois fois',
+      decoys: ['Une fois', 'Deux fois', 'Jamais'],
+      prompts: ['Combien de fois fut-elle mariée ?']
+    }
+    const giraffe: QuestionAnswer = {
+      accepted: [],
+      answer: '6 mètres',
+      decoys: ['4 mètres', '8 mètres', '3 mètres'],
+      prompts: ['Quelle taille peut atteindre une girafe ?']
+    }
+    const turtle: QuestionAnswer = {
+      accepted: [],
+      answer: 'Deux heures',
+      decoys: ['Deux minutes', 'Deux jours'],
+      prompts: ['Combien de temps dort une tortue ?']
+    }
+    const film: QuestionAnswer = {
+      accepted: [],
+      answer: '8 Mile',
+      decoys: ['Once', 'Crazy Heart'],
+      prompts: ['Dans quel film joue Eminem ?']
+    }
+
+    expect(isRight('trois', marriages)).toBe(true)
+    expect(isRight('3', marriages)).toBe(true)
+    expect(isRight('deux', marriages)).toBe(false)
+    expect(isRight('deux trois', marriages)).toBe(false)
+    expect(isRight('six', giraffe)).toBe(true)
+    expect(isRight('huit', giraffe)).toBe(false)
+    expect(isRight('deux', turtle)).toBe(false)
+    expect(isRight('18', { ...giraffe, answer: '-18 mètres' })).toBe(false)
+    expect(isRight('8', film)).toBe(false)
+    expect(
+      isRight('1', {
+        accepted: ['1 million'],
+        answer: '1 000 000',
+        decoys: ['10', '1000']
+      })
+    ).toBe(false)
+  })
+
+  it('[quiz] takes a name said with its title', () => {
+    const yoda: QuestionAnswer = {
+      accepted: [],
+      answer: 'Yoda',
+      decoys: ['Chewbacca', 'Mace Windu']
+    }
+
+    expect(isRight('Maitre Yoda', yoda)).toBe(true)
+    expect(isRight('Master Yoda', yoda)).toBe(true)
+    expect(isRight('maître Windu', yoda)).toBe(false)
+    expect(isRight('maître', yoda)).toBe(false)
+    expect(
+      isRight('Prince Charles', {
+        ...yoda,
+        answer: 'Charles',
+        decoys: ['Prince Charles']
+      })
+    ).toBe(false)
   })
 
   it('[quiz] keeps the words a decoy would answer with', () => {
