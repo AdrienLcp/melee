@@ -271,6 +271,7 @@ describe('admin routes', () => {
     await reports.keepLiveRoom(row)
     await reports.keepLiveRoom({ ...row, closedAt: 3, code: 'EFGH' })
     await reports.keepLiveRoom({ ...row, code: 'JKLM', seatCount: 0 })
+    await reports.keepLiveRoom({ ...row, code: 'FGHJ', phase: 'finished' })
     await reports.keepLiveRoom({
       ...row,
       closedAt: nowMs(),

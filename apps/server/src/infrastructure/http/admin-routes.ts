@@ -19,6 +19,7 @@ import { invalidInput } from '@/infrastructure/http/error-responses'
 import { logger } from '@/infrastructure/logging/logger'
 import {
   CLOSED_ROOM_SHOWN_MS,
+  FINISHED_ROOM_SHOWN_MS,
   type ReportStore
 } from '@/infrastructure/reports/report-store'
 
@@ -79,7 +80,8 @@ export const registerAdminRoutes = ({
     const body: AdminLiveRoomsResponse = {
       now,
       rooms: await reports.liveRooms({
-        closedSince: now - CLOSED_ROOM_SHOWN_MS
+        closedSince: now - CLOSED_ROOM_SHOWN_MS,
+        finishedSince: now - FINISHED_ROOM_SHOWN_MS
       })
     }
 

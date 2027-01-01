@@ -263,15 +263,16 @@ export const d1ReportStore = (database: D1Database): ReportStore => ({
         .run()
     )
   },
-  liveRooms: async ({ closedSince }) => {
+  liveRooms: async ({ closedSince, finishedSince }) => {
     const { results } = await database
       .prepare(
         `SELECT ${LIVE_ROOM_COLUMNS} FROM rooms_live
         WHERE seat_count > 0 AND (closed_at IS NULL OR closed_at >= ?)
+          AND (phase <> 'finished' OR updated_at >= ?)
         ORDER BY updated_at DESC
         LIMIT ?`
       )
-      .bind(closedSince, LIVE_ROOMS_LISTED_MAX)
+      .bind(closedSince, finishedSince, LIVE_ROOMS_LISTED_MAX)
       .all()
 
     return results.map((row) => storedLiveRoomRowSchema.parse(row))

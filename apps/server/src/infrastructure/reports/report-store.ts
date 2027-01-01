@@ -32,6 +32,13 @@ export const LIVE_ROOMS_LISTED_MAX = 500
 export const CLOSED_ROOM_SHOWN_MS = 15 * 60_000
 
 /**
+ * How long `/admin` keeps listing a finished table nobody touches: a tab left
+ * open holds the room itself for a day (`IDLE_ROOM_CEILING_MS`). Starting
+ * again writes its row, which lists it again.
+ */
+export const FINISHED_ROOM_SHOWN_MS = 30 * 60_000
+
+/**
  * What the server notes about its own faults. Built from what the server
  * already holds, never from a frame's payload — the clip a speaker reported is
  * its fault code, not the message that carried it.
@@ -99,9 +106,13 @@ export type ReportStore = {
   keepLiveRoom: (row: AdminLiveRoom) => Promise<void>
   /**
    * Open rooms, and the ones closed since `closedSince`, most recently moved first, `LIVE_ROOMS_LISTED_MAX` at most.
-   * A room whose last seat was freed is left out: everybody went home.
+   * A room whose last seat was freed is left out: everybody went home. So is a finished one that last moved before
+   * `finishedSince`.
    */
-  liveRooms: (input: { closedSince: number }) => Promise<AdminLiveRoom[]>
+  liveRooms: (input: {
+    closedSince: number
+    finishedSince: number
+  }) => Promise<AdminLiveRoom[]>
   purge: (input: { now: number }) => Promise<{
     liveRooms: number
     reports: number

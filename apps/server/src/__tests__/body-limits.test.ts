@@ -144,7 +144,7 @@ describe('body limits', () => {
       })
     }
 
-    const listed = await store.liveRooms({ closedSince: 0 })
+    const listed = await store.liveRooms({ closedSince: 0, finishedSince: 0 })
 
     expect(listed).toHaveLength(LIVE_ROOMS_LISTED_MAX)
     expect(listed[0]?.updatedAt).toBe(LIVE_ROOMS_LISTED_MAX)

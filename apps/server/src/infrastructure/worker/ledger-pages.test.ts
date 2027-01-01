@@ -95,6 +95,7 @@ const databaseStore = (): ReportStore => {
 
   const prepare = (sql: string) => ({
     bind: (...values: SQLInputValue[]) => ({
+      all: async () => ({ results: database.prepare(sql).all(...values) }),
       first: async (column: string) =>
         database.prepare(sql).get(...values)?.[column] ?? null,
       run: async () => ({ meta: database.prepare(sql).run(...values) })
@@ -140,6 +141,34 @@ describe.each([
       )
     ).toEqual({ pays: { r1: pay }, readyMadeSettings, settings })
     expect(await store.tableDetail('none')).toBeNull()
+  })
+
+  it('[ledger] stops listing a finished table once it is still, never one being played', async () => {
+    const store = storeOf()
+    const room = {
+      closedAt: null,
+      console: null,
+      game: 'quiz',
+      gameCount: 1,
+      openedAt: 1,
+      readyMade: null,
+      roundCount: 10,
+      roundIndex: null,
+      seatCount: 1,
+      wallCount: 0
+    }
+
+    for (const [code, phase, updatedAt] of [
+      ['ABCD', 'finished', 99],
+      ['EFGH', 'finished', 100],
+      ['GHJK', 'playing', 50]
+    ] as const) {
+      await store.keepLiveRoom({ ...room, code, phase, updatedAt })
+    }
+
+    const listed = await store.liveRooms({ closedSince: 0, finishedSince: 100 })
+
+    expect(listed.map(({ code }) => code)).toEqual(['EFGH', 'GHJK'])
   })
 
   it('[ledger] forgets a table’s city after thirty days and keeps its row', async () => {
