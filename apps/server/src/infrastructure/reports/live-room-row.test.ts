@@ -95,4 +95,19 @@ describe('liveRoomRowToWrite', () => {
       })?.updatedAt
     ).toBe(OPENED_AT + LIVE_ROOM_TOUCH_MS)
   })
+
+  it('[live-rooms] dates a finished room from its final board, whatever reconnects, until it plays again', () => {
+    const finishedAt = OPENED_AT + 10
+    const now = finishedAt + LIVE_ROOM_TOUCH_MS
+    const updatedAtIn = (phase: 'finished' | 'lobby') =>
+      liveRoomRowToWrite({
+        facts: { ...FACTS, phase },
+        last: null,
+        now,
+        room: { ...room, finishedAt, phase }
+      })?.updatedAt
+
+    expect(updatedAtIn('finished')).toBe(finishedAt)
+    expect(updatedAtIn('lobby')).toBe(now)
+  })
 })

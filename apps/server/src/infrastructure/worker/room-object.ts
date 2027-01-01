@@ -70,6 +70,7 @@ import { digestOf } from '@/infrastructure/secret-digest'
 type StoredRoom = Omit<
   Room,
   | 'decks'
+  | 'finishedAt'
   | 'guestNumbers'
   | 'guestsDealt'
   | 'hostTokenDigest'
@@ -88,6 +89,7 @@ type StoredRoom = Omit<
     Pick<
       Room,
       | 'decks'
+      | 'finishedAt'
       | 'guestNumbers'
       | 'guestsDealt'
       | 'hostTokenDigest'
@@ -256,6 +258,8 @@ export class RoomObject extends DurableObject<Env> {
         ...stored,
         ...games,
         ...secrets,
+        // A game finished before its end was kept: the opening is the one date left that a reconnection never moves.
+        finishedAt: stored.finishedAt ?? stored.createdAt,
         guestNumbers: stored.guestNumbers ?? new Map(),
         guestsDealt: stored.guestsDealt ?? 0,
         // A table opened before the ledger: its row counts from the reload on.

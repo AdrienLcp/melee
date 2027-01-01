@@ -315,6 +315,8 @@ one part.
   shape its drawing asks for, wide for the crowd of pawns, tall for the bolt
   and the globe, and the drawings stand out in a light print with an ink
   contour. An arrow stands for _Ouvrir_, and _Ta partie_ is a lid among them.
+- `[Server]` **A forgotten tab reconnecting no longer brings a finished table
+  back into `/admin`'s live list.** The table is dated from its final board.
 - `[Server]` **`/admin`'s live tables leave out a finished table nobody
   touched for half an hour.** A tab left open kept it listed for a day.
 - `[Server]` **`/admin`'s live tables leave out a table everybody left.** It

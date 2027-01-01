@@ -86,6 +86,8 @@ export const isNeverSeated = ({ ledger, players, round }: Room): boolean =>
  * The row to write, or `null` when nobody ever sat or the last one still says it all. A room
  * commits on every frame that changes it — a guess, a vote, a ready press —
  * and only a change `/admin` shows, or the touch falling due, costs a write.
+ * A finished room is dated from its final board: a forgotten tab reconnecting
+ * commits too, and would read as somebody playing.
  */
 export const liveRoomRowToWrite = ({
   facts,
@@ -108,5 +110,5 @@ export const liveRoomRowToWrite = ({
         closedAt: null,
         code: room.code,
         openedAt: room.createdAt,
-        updatedAt: now
+        updatedAt: room.phase === 'finished' ? (room.finishedAt ?? now) : now
       }

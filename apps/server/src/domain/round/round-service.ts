@@ -2900,6 +2900,7 @@ export const finishGame = (room: Room, now: number): void => {
   clearReady(room)
   room.isDuelAsked = false
   room.phase = 'finished'
+  room.finishedAt = now
   room.round = null
   touch(room, now)
 }

@@ -32,7 +32,7 @@ export const LIVE_ROOMS_LISTED_MAX = 500
 export const CLOSED_ROOM_SHOWN_MS = 15 * 60_000
 
 /**
- * How long `/admin` keeps listing a finished table nobody touches: a tab left
+ * How long `/admin` keeps listing a finished table after its final board: a tab left
  * open holds the room itself for a day (`IDLE_ROOM_CEILING_MS`). Starting
  * again writes its row, which lists it again.
  */

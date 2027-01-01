@@ -40,7 +40,7 @@ export const adminLiveRoomSchema = z.object({
   roundCount: z.number().int().nullable(),
   roundIndex: z.number().int().nullable(),
   seatCount: z.number().int().nonnegative(),
-  /** When the room last wrote its row — at least every `LIVE_ROOM_TOUCH_MS` while anything happens in it. */
+  /** When the room last wrote its row — at least every `LIVE_ROOM_TOUCH_MS` while anything happens in it — or when its game ended, while it is finished. */
   updatedAt: z.number().int(),
   wallCount: z.number().int().nonnegative()
 })

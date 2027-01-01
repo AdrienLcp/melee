@@ -189,6 +189,8 @@ export type Room = {
   decks: (RoomDeck | null)[]
   /** Duels each seat has played this evening, which is who is drawn next — see `drawDuel`. */
   duelsBySeat: Map<PlayerId, number>
+  /** When the game last reached its final board, read only while the phase is `finished`. */
+  finishedAt: number | null
   /** Spoken black-square rounds each team has guessed this evening — see `drawSpokenTurn`. */
   guessesByTeam: Map<TeamId, number>
   /**

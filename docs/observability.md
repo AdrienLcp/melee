@@ -265,8 +265,8 @@ one by one.
   code, the device that opened it (numbered as in the sessions once it has
   played a table of the period), game, phase, round, seats, walls, when it
   opened and when it was last active. A closed one stays a quarter of an hour
-  (`CLOSED_ROOM_SHOWN_MS`), a finished one nobody touches half an hour
-  (`FINISHED_ROOM_SHOWN_MS`), though a tab left open keeps the room itself a day. A room writes its row on every
+  (`CLOSED_ROOM_SHOWN_MS`), a finished one half an hour
+  from its final board (`FINISHED_ROOM_SHOWN_MS`), whatever reconnects to it, though a tab left open keeps the room itself. A room writes its row on every
   change of game, phase, round, seats or walls, and at least every five
   minutes (`LIVE_ROOM_TOUCH_MS`), through `waitUntil` so no frame waits on it.
 - **Reports** lists the reports kept, gathered by fault, filtered by kind,
