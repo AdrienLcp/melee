@@ -660,9 +660,14 @@ one part.
 
 ### Fixes
 
-- `[Server]` **A count answers without its unit, and a name with its title.**
-  _deux_ or _2_ now counts for _Deux fois_, unless the unit is the question
-  (_Deux heures_ beside _Deux jours_), and _Maître Yoda_ for _Yoda_.
+- `[Server]` **A typed number is judged by its value, however it is written.**
+  _trois millions_, _3000000_, _3 000 000_ and _3.000.000_ are one answer, and
+  _deux_, _2_ and _deux fois_ all count for _Deux fois_. The unit is needed only
+  where it is the question (_Deux heures_ beside _Deux jours_), and no typo
+  turns one number into another.
+- `[Server]` **A line that holds the whole answer counts.** _Maître Yoda_ or
+  _Yoda le Jedi_ for _Yoda_, up to two words more. Still refused: two guesses in
+  one line, another number (_Toy Story 2_) and another country (_Nigeria_).
 - `[Server]` **The blind test plays on when Deezer refuses our server.** On New
   Year's Eve it did for minutes at a time, and tables waited on _Deezer ne
   répond plus_. A table now gets its next tracks ready ahead, from the lobby

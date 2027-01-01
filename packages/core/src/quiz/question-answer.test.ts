@@ -1,4 +1,4 @@
-// cspell:words neuff Bodini Buffon bufon Cori eiffel Gauff Gianluigi gogh Houten Mattia Milhouse Perin puit Zoff yoda
+// cspell:words neuff Bodini Buffon bufon Cori eiffel Gauff Gianluigi gogh Houten Mattia Milhouse Perin puit Zoff yoda jedi Yodas Vador paul
 
 import { describe, expect, it } from 'vite-plus/test'
 
@@ -157,24 +157,155 @@ describe('gradeQuizGuess', () => {
     ).toBe(false)
   })
 
-  it('[quiz] takes a name said with its title', () => {
-    const yoda: QuestionAnswer = {
+  it('[quiz] reads a number by its value, however it is written', () => {
+    const wedding: QuestionAnswer = {
       accepted: [],
-      answer: 'Yoda',
-      decoys: ['Chewbacca', 'Mace Windu']
+      answer: '3 millions',
+      decoys: ['2 millions', '4 millions', '5 millions'],
+      prompts: ['Combien a-t-il dépensé ?']
+    }
+    const inMillions: QuestionAnswer = {
+      ...wedding,
+      prompts: ['Combien de millions a-t-il dépensés ?']
+    }
+    const written = [
+      '3 millions',
+      'trois millions',
+      '3000000',
+      '3 000 000',
+      '3.000.000',
+      '3,000,000',
+      'environ 3 millions',
+      '3 millions de dollars'
+    ]
+
+    for (const guess of written) {
+      expect(isRight(guess, wedding), guess).toBe(true)
+      expect(isRight(guess, inMillions), guess).toBe(true)
+      expect(isRight(guess, { ...wedding, answer: '3 000 000' }), guess).toBe(
+        true
+      )
     }
 
-    expect(isRight('Maitre Yoda', yoda)).toBe(true)
-    expect(isRight('Master Yoda', yoda)).toBe(true)
-    expect(isRight('maître Windu', yoda)).toBe(false)
-    expect(isRight('maître', yoda)).toBe(false)
+    expect(isRight('3', wedding)).toBe(false)
+    expect(isRight('trois', inMillions)).toBe(true)
+    expect(isRight('3 000 000', { ...inMillions, answer: '3' })).toBe(true)
+
+    for (const guess of [
+      '2',
+      '2 millions',
+      '3 milliards',
+      '30 millions',
+      '300 000',
+      '3 ou 4 millions',
+      'plus de 3 millions'
+    ]) {
+      expect(isRight(guess, wedding), guess).toBe(false)
+      expect(isRight(guess, inMillions), guess).toBe(false)
+    }
+
     expect(
-      isRight('Prince Charles', {
-        ...yoda,
-        answer: 'Charles',
-        decoys: ['Prince Charles']
+      isRight('4.5 milliards', {
+        ...wedding,
+        answer: '4,5 mil milhões de anos',
+        decoys: ['3,5 mil milhões de anos']
       })
+    ).toBe(true)
+  })
+
+  it('[quiz] takes the number with its unit, another word or none, never another measure', () => {
+    const moons: QuestionAnswer = {
+      accepted: [],
+      answer: 'Deux fois',
+      decoys: ['Trois fois', 'Une fois', 'Jamais'],
+      prompts: ['Combien de fois la Lune a-t-elle été détruite ?']
+    }
+    const hours: QuestionAnswer = {
+      accepted: [],
+      answer: '2',
+      decoys: ['1', '3'],
+      prompts: ["Combien d'heures dure le film ?"]
+    }
+
+    for (const guess of [
+      '2',
+      'Deux',
+      'deux fois',
+      '2 fois',
+      'il y en a deux'
+    ]) {
+      expect(isRight(guess, moons), guess).toBe(true)
+    }
+
+    expect(isRight('deux heures', hours)).toBe(true)
+    expect(isRight('2h', hours)).toBe(true)
+    expect(isRight('deux minutes', hours)).toBe(false)
+    expect(isRight('2 heures et demie', hours)).toBe(false)
+  })
+
+  it('[quiz] never forgives a number in words into another', () => {
+    const age: QuestionAnswer = {
+      accepted: [],
+      answer: 'Soixante-dix',
+      decoys: ['Vingt', 'Trente']
+    }
+
+    expect(isRight('soixante-six', age)).toBe(false)
+    expect(isRight('soixante dix', age)).toBe(true)
+    expect(isRight('70', age)).toBe(true)
+  })
+
+  it('[quiz] takes a line that holds the whole answer', () => {
+    const named = (answer: string, decoys: string[] = []): QuestionAnswer => ({
+      accepted: [],
+      answer,
+      decoys
+    })
+    const yoda = named('Yoda', ['Chewbacca', 'Mace Windu'])
+
+    for (const guess of [
+      'Maitre Yoda',
+      'Yoda le maître jedi',
+      'le petit Yoda',
+      "c'est Yoda"
+    ]) {
+      expect(isRight(guess, yoda), guess).toBe(true)
+    }
+
+    for (const guess of [
+      'maître Windu',
+      'maître',
+      'Yodas2',
+      'Yoda ou Luke',
+      'Yoda, Luke',
+      'pas Yoda',
+      'Yoda Chewbacca',
+      'Yoda Luke Leia Vador'
+    ]) {
+      expect(isRight(guess, yoda), guess).toBe(false)
+    }
+
+    expect(isRight('Nigeria', named('Niger'))).toBe(false)
+    expect(isRight('Guinée équatoriale', named('Guinée'))).toBe(false)
+    expect(isRight('Soudan du Sud', named('Soudan'))).toBe(false)
+    expect(isRight('Toy Story 2', named('Toy Story'))).toBe(false)
+    expect(isRight('Rocky II', named('Rocky'))).toBe(false)
+    expect(
+      isRight('Prince Charles', named('Charles', ['Prince Charles']))
     ).toBe(false)
+  })
+
+  it('[quiz] takes a saint without the word where the question says it', () => {
+    const saint: QuestionAnswer = {
+      accepted: [],
+      answer: 'Saint Paul',
+      decoys: ['Saint Jean', 'Saint Marc'],
+      prompts: ['Quel saint est tombé de cheval ?']
+    }
+
+    expect(isRight('Paul', saint)).toBe(true)
+    expect(isRight('saint paul', { ...saint, answer: 'Paul' })).toBe(true)
+    expect(isRight('Jean', saint)).toBe(false)
   })
 
   it('[quiz] keeps the words a decoy would answer with', () => {
@@ -265,7 +396,7 @@ describe('gradeQuizGuess', () => {
     expect(isRight('la tour de Pise', city)).toBe(true)
     expect(isRight('à Pise', city)).toBe(true)
     expect(isRight('la tour', city)).toBe(false)
-    expect(isRight('la statue de Pise', city)).toBe(false)
+    expect(isRight('la statue de Pise', city)).toBe(true)
     expect(isRight('Nadal Federer', winner)).toBe(false)
     expect(
       isRight('1914 1915', {

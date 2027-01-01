@@ -1,17 +1,18 @@
-// cspell:words Pise sete bilhao bilhoe combien fois heures jours milhao milhoe
+// cspell:words Pise sete
 import type { LocalizedText } from '@melee/protocol/locale'
 import type { SingleVerdict } from '@melee/protocol/scoring'
 
 import {
   answerAppearsIn,
   differsByPluralAlone,
-  foldCaseAndAccents,
   matchesAnswer,
   remaindersAfterLeadIn,
   remaindersAfterWordsSaidIn
 } from '../round/answer-matching'
 import { numbersAsDigits } from '../round/number-words'
 import { familyNamesOf, namesAfterTheFirst } from './family-names'
+import { holdsTheAnswer } from './held-answer'
+import { gradeQuantity } from './quantity'
 
 /** Everything grading a question needs, and nothing a player may hold. */
 export type QuestionAnswer = {
@@ -89,32 +90,44 @@ const lastWordFirst = (answer: string): string[] => {
  * answer — but never far enough to reach a decoy, because the row's own three
  * are the bank saying what it considers a different answer.
  *
- * Two lines say no more than the answer and count as it: one that opens on a
- * title or on words the question already says, _Maître Yoda_ for _Yoda_ and
- * _la tour de Pise_ for _Pise_, and one that is nothing but accepted
+ * Three lines say the answer and count as it: one that opens on words the
+ * question already says, _la tour de Pise_ for _Pise_, one that holds the whole
+ * answer and a word or two more, _Maître Yoda_ for _Yoda_
+ * (`holdsTheAnswer`), and one that is nothing but accepted
  * spellings in a row, _Pise la tour de Pise_. Every
  * word has to be used up, so a hedge is still refused. A person is also
- * answered by the family name alone (`familyNamesOf`), and a count by its
- * number alone (`countsWithoutTheirUnit`).
+ * answered by the family name alone (`familyNamesOf`), and a number is
+ * judged by its value (`gradeQuantity`).
  */
 export const gradeQuizGuess = ({
   guess,
+  isWholeLineOnly = false,
   question
 }: {
   guess: string
+  /** Refuses a line that only holds the answer: two names are compared, not a player's line read. */
+  isWholeLineOnly?: boolean
   question: QuestionAnswer
 }): SingleVerdict => ({
-  isCorrect: numberReadingsOf({ guess, question }).some((read) =>
-    isRightGuess({
-      guess: read(guess),
-      question: {
-        accepted: question.accepted.map(read),
-        answer: read(question.answer),
-        decoys: question.decoys.map(read),
-        prompts: question.prompts?.map(read)
-      }
-    })
-  ),
+  isCorrect:
+    gradeQuantity({
+      decoys: question.decoys,
+      expected: [question.answer, ...question.accepted],
+      guess,
+      prompts: question.prompts ?? []
+    }) ??
+    numberReadingsOf({ guess, question }).some((read) =>
+      isRightGuess({
+        guess: read(guess),
+        isWholeLineOnly,
+        question: {
+          accepted: question.accepted.map(read),
+          answer: read(question.answer),
+          decoys: question.decoys.map(read),
+          prompts: question.prompts?.map(read)
+        }
+      })
+    ),
   kind: 'single'
 })
 
@@ -147,76 +160,13 @@ const numberReadingsOf = ({
     : [asWritten, numbersAsDigits, onesAsDigits]
 }
 
-type Count = { count: string; unit: string }
-
-const COUNT = /^-?(\d{1,3}(?:\s\d{3})+|\d+)(?!\d|[.,]\d)([^\d]*)$/u
-const PLURAL_MARK = /[sx](?!\p{L})/gu
-/** Part of the number itself: _3_ is not _3 millions_. */
-const MAGNITUDE = /^(?:million|milliard|milhao|milhoe|billion|bilhao|bilhoe)/u
-const ASKS_HOW_MANY = /(?<!\p{L})(?:combien|how many|quant[ao]s)(?!\p{L})/u
-
-const countOf = (text: string): Count | null => {
-  const [, count, unit] = COUNT.exec(onesAsDigits(text).trim()) ?? []
-
-  return count === undefined || unit === undefined
-    ? null
-    : {
-        count: count.replace(/\s/gu, ''),
-        unit: foldCaseAndAccents(unit).replace(PLURAL_MARK, '').trim()
-      }
-}
-
-/**
- * _Deux_ for _Deux fois_: the number alone answers where the unit goes without
- * saying, because a how-many question names it or every decoy counts in it.
- * Never where a decoy holds the same number, _Deux heures_ beside _Deux
- * jours_: there the unit is the question.
- */
-const countsWithoutTheirUnit = ({
-  decoys,
-  expected,
-  prompts
-}: {
-  decoys: readonly string[]
-  expected: readonly string[]
-  prompts: readonly string[]
-}): string[] => {
-  const rivals = decoys.map(countOf)
-  const counts = expected
-    .filter((text) => !text.trim().startsWith('-'))
-    .map(countOf)
-    .filter((read) => read !== null)
-    .filter(({ unit }) => unit !== '' && !MAGNITUDE.test(unit))
-  const units = new Set(['', ...counts.map(({ unit }) => unit)])
-  const isSharedUnit =
-    rivals.length > 0 &&
-    rivals.every((rival) => rival !== null && units.has(rival.unit))
-  const isAskedFor = (unit: string): boolean =>
-    prompts.some((prompt) => {
-      const folded = foldCaseAndAccents(prompt)
-
-      return (
-        ASKS_HOW_MANY.test(folded) &&
-        ` ${folded.replace(PLURAL_MARK, '').replace(/[^\p{L}\p{N}]+/gu, ' ')} `.includes(
-          ` ${unit} `
-        )
-      )
-    })
-
-  return counts
-    .filter(
-      ({ count, unit }) =>
-        (isSharedUnit || isAskedFor(unit)) &&
-        !rivals.some((rival) => rival?.count === count)
-    )
-    .map(({ count }) => count)
-}
-
 const isRightGuess = ({
   guess,
+  isWholeLineOnly,
   question
 }: {
   guess: string
+  isWholeLineOnly: boolean
   question: QuestionAnswer
 }): boolean => {
   const expected = [question.answer, ...question.accepted]
@@ -246,15 +196,7 @@ const isRightGuess = ({
     ...expected.flatMap(lastWordFirst)
   ].filter((remainder) => !decoys.some((decoy) => isAnswer(remainder, decoy)))
 
-  const candidates = [
-    ...expected,
-    ...remainders,
-    ...countsWithoutTheirUnit({
-      decoys: question.decoys,
-      expected,
-      prompts: question.prompts ?? []
-    })
-  ]
+  const candidates = [...expected, ...remainders]
   const isSaidBy = (line: string): boolean =>
     candidates.some(
       (candidate) =>
@@ -280,7 +222,16 @@ const isRightGuess = ({
 
   return (
     isSaidBy(guess) ||
-    ((isSaidAfterALeadIn(guess) || isARowOf({ isRight, line: guess })) &&
+    ((isSaidAfterALeadIn(guess) ||
+      isARowOf({ isRight, line: guess }) ||
+      (!isWholeLineOnly &&
+        holdsTheAnswer({
+          decoys,
+          expected,
+          isAnswer,
+          line: guess,
+          prompts: question.prompts ?? []
+        }))) &&
       !namesADecoy(guess))
   )
 }

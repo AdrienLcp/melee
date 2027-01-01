@@ -18,6 +18,7 @@ export const spellingsNamingADecoy = (
       (candidate) =>
         gradeQuizGuess({
           guess: spelling,
+          isWholeLineOnly: true,
           question: {
             accepted: [],
             answer: candidate,
