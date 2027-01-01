@@ -2,7 +2,7 @@ import type React from 'react'
 
 import { PAWN_HEADS } from '@melee/protocol/team'
 
-import { PAWN_BOX, PawnShape } from '@/presentation/components/pawn'
+import { PAWN_BOX, PawnShape } from './pawn'
 
 import './pawn-crowd.sass'
 

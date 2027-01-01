@@ -1989,7 +1989,9 @@ export const EN_DICTIONARY = defineDictionary({
     inPlay: defineTranslation('{count:plural} of {total:number} in play', {
       plural: { count: { other: '{?}' } }
     }),
-    /** On a judged answer mode and on the box of a game judged however it is answered. */
+    /** Over the games the host judges however they are answered, last in the list to pick from. */
+    judgedGames: 'You judge these games, so you sit them out.',
+    /** On a judged answer mode. */
     judgedMark: {
       host: 'Host judges',
       you: 'You judge, sitting out'

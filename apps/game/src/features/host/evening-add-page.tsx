@@ -59,8 +59,6 @@ type EveningAddPageProps = {
   /** The round joins the draw alone, without a planned row: the shelf offers only the games a draw may land on. */
   isDrawnOnly?: boolean
   isLive: boolean
-  /** This console holds a seat, so a judged game is one it sits out. */
-  isSeated: boolean
   /** Called with the room's settings once the round is added, and where it landed in the line-up. */
   onAdded: (settings: RoomSettings, at: number) => void
   onBack: () => void
@@ -73,7 +71,6 @@ type EveningAddPageProps = {
 export const EveningAddPage: React.FC<EveningAddPageProps> = ({
   isDrawnOnly = false,
   isLive,
-  isSeated,
   onAdded,
   onBack,
   preferences,
@@ -97,7 +94,6 @@ export const EveningAddPage: React.FC<EveningAddPageProps> = ({
         aria-label={heading}
         isDisabled={!isLive}
         isDrawnOnly={isDrawnOnly}
-        isSeated={isSeated}
         onPick={plan}
         settings={settings}
       />

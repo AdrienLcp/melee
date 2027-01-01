@@ -47,7 +47,7 @@ import { EveningRounds } from './evening-rounds'
 import { GamePickList } from './game-pick-list'
 import { NumberChoice, useDurationLabels } from './number-choice'
 import { PodiumRoster } from './podium-roster'
-import { ReadyMadeNote, ReadyMadeRows } from './ready-made-line-ups'
+import { ReadyMadeNote, ReadyMadeRack } from './ready-made-line-ups'
 import { RoomScene } from './room-scene'
 import { RoomSound } from './room-sound'
 import { SavedEveningsDoor, SavedEveningsPage } from './saved-evenings-page'
@@ -301,7 +301,6 @@ export const GameTab: React.FC<SetupTabsProps> = ({
       <EveningAddPage
         isDrawnOnly={page.isDrawnOnly}
         isLive={isLive}
-        isSeated={view.youId !== null}
         onAdded={plannedFrom(page.isDrawnOnly ? 'draw' : 'list')}
         onBack={
           page.isDrawnOnly
@@ -325,13 +324,12 @@ export const GameTab: React.FC<SetupTabsProps> = ({
       {slateEditors}
       {view.settings.game === null ? (
         <>
-          <ReadyMadeRows isDisabled={!isLive} onLoad={loadReadyMade} />
+          <ReadyMadeRack isDisabled={!isLive} onLoad={loadReadyMade} />
           <h3 className='one-at-a-time'>{translate('readyMade.oneAtATime')}</h3>
           <p className='tab-summary'>{translate('host.game.prompt')}</p>
           <GamePickList
             aria-label={translate('host.game.label')}
             isDisabled={!isLive}
-            isSeated={view.youId !== null}
             onPick={plan}
             settings={view.settings}
           />

@@ -806,12 +806,14 @@ the stage, so a folded panel or another tab never hides what the room waits on.
   _Save over it_, the name kept out of the press because forty characters do
   not fit the display face.
 - **Ready-made line-ups** (_Des parties toutes prêtes_) lead the games tab
-  while nothing is chosen: the four the app ships (`readyMadeLineUpsFor`), in
-  the saved row's grammar — a line of spine ticks, the name, a caption of its
-  games and length — in one ruled box, a chevron where the ✕ would be, then
-  _One game at a time_ in the heading face over the prompt and the shelf. A
-  row runs exactly as a saved line-up is run. Once one is on the table — from
-  a row, or from a home page box on the console's first lobby frame — a ruled
+  while nothing is chosen: the home page's own lids (`PartyRack`, `PartyLid`),
+  as buttons and without the compose box, whose cell the last lid takes. The
+  games a line-up holds are listed once it is on the table, never on its lid.
+  Then _One game at a time_ in the heading face over the prompt and the shelf,
+  which ends on the games the host judges, under a line saying the host sits
+  them out. A
+  lid runs exactly as a saved line-up is run. Once one is on the table — from
+  a lid, or from a home page box on the console's first lobby frame — a ruled
   note above the planned games names it beside an underlined _Change_, which
   takes the line-up off and puts the choice back. The note goes once a game
   is added or taken out (`isOnReadyMade`); retuning one keeps it.
@@ -1312,7 +1314,7 @@ under every answer mode a verdict is owed in.
     nobody has to explain it. Six columns from a 68rem row, four from 44rem,
     and under that the first two across and the rest in two columns whose
     joints never line up; one to a row under 16rem. Each width names every
-    place, so **a new line-up is given its own** in `ready-made-row.sass`;
+    place, so **a new line-up is given its own** in `party-rack.sass`;
     until then it falls in the next free cell. Rows are a floor, never a
     height: a longer language grows its lid. The trial lid, on staging alone,
     is a band under the mosaic. The **compose box** (`ComposeLid`,

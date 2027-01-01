@@ -1,4 +1,5 @@
 import type React from 'react'
+import { useId } from 'react'
 import { Button } from 'react-aria-components'
 
 import { type GameKind, trialGames } from '@melee/protocol/game'
@@ -26,8 +27,6 @@ type GamePickListProps = {
   isDisabled: boolean
   /** Only the games a round drawn by chance may land on: those serving their own content. */
   isDrawnOnly?: boolean
-  /** This console holds a seat, so a judged game is one it sits out. */
-  isSeated: boolean
   onPick: (game: GameKind) => void
   settings: RoomSettings
 }
@@ -35,18 +34,19 @@ type GamePickListProps = {
 /**
  * Every game on the shelf as a ruled list, one press planning a round of it,
  * and the games on trial after them where the server plays them.
- * A game already planned says how many times, because a second press plans
+ * The games the host judges stand last, under a line saying the host sits them
+ * out. A game already planned says how many times, because a second press plans
  * another rather than opening the first.
  */
 export const GamePickList: React.FC<GamePickListProps> = ({
   'aria-label': label,
   isDisabled,
   isDrawnOnly = false,
-  isSeated,
   onPick,
   settings
 }) => {
   const translate = useTranslate()
+  const judgedId = useId()
   const offered: readonly GameKind[] = [
     ...shelfCards,
     ...(useOffersTrialGames() ? trialGames : [])
@@ -55,58 +55,62 @@ export const GamePickList: React.FC<GamePickListProps> = ({
     ? offered.filter((game) => capabilitiesOf(game).servesItsOwnContent)
     : offered
 
-  return (
-    <ul aria-label={label} className='game-pick-list'>
-      {games.map((game) => {
-        const playsAloud = isPlayableAloud({ game, teams: settings.teams })
-        const planned = settings.lineUp.filter(
-          (entry) => cardOf(entry.kind) === game
-        ).length
+  const judged = games.filter(isJudgedInEveryMode)
 
-        return (
-          <li
-            key={game}
-            style={{
-              '--spine': `var(--spine-${game})`,
-              '--spine-ink': `var(--on-spine-${game})`
-            }}
-          >
-            <Button
-              className='pick'
-              isDisabled={isDisabled || !playsAloud}
-              onPress={() => {
-                onPick(game)
-              }}
-            >
-              <span className='tile'>
-                <GameIcon game={game} />
-              </span>
-              <span className='name'>{translate(gameNameKey(game))}</span>
-              <span className='blurb'>
-                {!playsAloud
-                  ? translate('team.aloud.needsScreens')
-                  : isShelvedGame(game)
-                    ? translate(gameTaglineKey(game))
-                    : translate('host.onTrial')}
-              </span>
-              {planned > 0 ? (
-                <span className='mark' data-planned>
-                  {translate('host.evening.planned', { count: planned })}
-                </span>
-              ) : (
-                isJudgedInEveryMode(game) && (
-                  <span className='mark'>
-                    {translate(
-                      isSeated ? 'host.judgedMark.you' : 'host.judgedMark.host'
-                    )}
-                  </span>
-                )
-              )}
-              <PlusIcon />
-            </Button>
-          </li>
-        )
-      })}
-    </ul>
+  const rowOf = (game: GameKind) => {
+    const playsAloud = isPlayableAloud({ game, teams: settings.teams })
+    const planned = settings.lineUp.filter(
+      (entry) => cardOf(entry.kind) === game
+    ).length
+
+    return (
+      <li
+        key={game}
+        style={{
+          '--spine': `var(--spine-${game})`,
+          '--spine-ink': `var(--on-spine-${game})`
+        }}
+      >
+        <Button
+          className='pick'
+          isDisabled={isDisabled || !playsAloud}
+          onPress={() => {
+            onPick(game)
+          }}
+        >
+          <span className='tile'>
+            <GameIcon game={game} />
+          </span>
+          <span className='name'>{translate(gameNameKey(game))}</span>
+          <span className='blurb'>
+            {!playsAloud
+              ? translate('team.aloud.needsScreens')
+              : isShelvedGame(game)
+                ? translate(gameTaglineKey(game))
+                : translate('host.onTrial')}
+          </span>
+          {planned > 0 && (
+            <span className='mark'>
+              {translate('host.evening.planned', { count: planned })}
+            </span>
+          )}
+          <PlusIcon />
+        </Button>
+      </li>
+    )
+  }
+
+  return (
+    <div className='game-pick-list'>
+      <ul aria-label={label}>
+        {games.filter((game) => !isJudgedInEveryMode(game)).map(rowOf)}
+      </ul>
+      {judged.length > 0 && (
+        <div className='judged'>
+          <p id={judgedId}>{translate('host.judgedGames')}</p>
+          <ul aria-labelledby={judgedId}>{judged.map(rowOf)}</ul>
+        </div>
+      )}
+    </div>
   )
 }

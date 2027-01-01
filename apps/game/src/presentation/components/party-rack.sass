@@ -1,0 +1,191 @@
+// Side-effect module: the component's rules, in the components layer.
+
+@use '../styles/piece'
+
+// One lid's place in the mosaic and the drawing that goes with its shape: how
+// wide it is drawn, and how far past the lid's end and foot it is cut.
+@mixin place($area, $picture, $end: 0rem, $foot: 0rem)
+  --picture: #{$picture}
+  --picture-end: #{$end}
+  --picture-foot: #{$foot}
+
+  grid-area: $area
+
+@layer components
+  .party-rack
+    container: ready-made / inline-size
+    min-width: 0
+
+    // A mosaic: each width lays every lid out by name, in the order it is
+    // read. The trial lid, on staging alone, is a band under it. Rows are a
+    // floor and never a height, so a longer language or a larger text grows
+    // its lid rather than cutting it.
+    .rack
+      display: grid
+      gap: var(--space-s)
+      grid-template-columns: minmax(0, 1fr)
+      list-style: none
+      margin: 0
+      padding: 0
+
+      > li
+        --lid-order: 8
+        --picture: 5.5rem
+        --picture-end: -0.75rem
+        --picture-foot: -1rem
+        // On a phone the words keep above the drawing, whatever their length.
+        --picture-room: calc(var(--picture) + var(--picture-foot) - var(--space-xs))
+        --words: 100%
+
+        @include piece.shelved(var(--lid-order), 8)
+
+        container: lid / inline-size
+        display: grid
+        grid-template-columns: minmax(0, 1fr)
+        min-width: 0
+
+        @for $order from 0 through 7
+          &:nth-child(#{$order + 1})
+            --lid-order: #{$order}
+
+      > [data-place='trial']
+        grid-column: 1 / -1
+
+      // A phone: the first two across, then two columns whose joints never
+      // line up. One to a row under it, where half a row no longer holds a
+      // name: a phone with its text set large.
+      @container ready-made (width >= 16rem) and (width < 44rem)
+        grid-auto-rows: minmax(1.5rem, auto)
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+
+        > [data-place='trial']
+          grid-row: span 3
+
+        > [data-place='firstGame']
+          @include place(1 / 1 / span 3 / span 2, 8.5rem, -1.5rem, -2rem)
+
+          // Beside its drawing rather than over it.
+          --picture-room: 0rem
+          --words: calc(100% - 6.25rem)
+
+        > [data-place='grandMix']
+          @include place(4 / 1 / span 3 / span 2, 7.5rem, 0.5rem, 0.5rem)
+
+          --picture-room: 2.5rem
+
+        > [data-place='quick']
+          @include place(7 / 1 / span 3 / span 1, 4rem, -0.5rem, -1rem)
+
+        > [data-place='international']
+          @include place(7 / 2 / span 4 / span 1, 5.5rem, -1.5rem, -2rem)
+
+        > [data-place='bestOf']
+          @include place(10 / 1 / span 4 / span 1, 5rem, -1rem, -1.25rem)
+
+        > [data-place='music']
+          @include place(11 / 2 / span 4 / span 1, 5.5rem, -2rem, -3rem)
+
+        > [data-place='family']
+          @include place(14 / 1 / span 4 / span 1, 4rem, -0.25rem, -0.5rem)
+
+        > [data-place='generalKnowledge']
+          @include place(15 / 2 / span 3 / span 1, 4rem, -0.5rem, -1rem)
+
+        > [data-place='calm']
+          @include place(18 / 1 / span 3 / span 1, 4.5rem, -0.5rem, -1.25rem)
+
+        > [data-place='compose']
+          grid-area: 18 / 2 / span 3 / span 1
+
+        // No box to compose in: the last lid takes its cell.
+        &:not(:has(> [data-place='compose'])) > [data-place='calm']
+          grid-column: 1 / -1
+
+      @container ready-made (width >= 44rem)
+        gap: var(--space-m)
+        grid-auto-rows: minmax(11rem, auto)
+        grid-template-areas: 'first first mix mix' 'first first quick world' 'best best quick world' 'music music family family' 'music music culture calm' 'compose compose culture calm'
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+
+        > li
+          --picture-room: 0rem
+
+        > [data-place='firstGame']
+          @include place(first, 15rem, -2.5rem, -3rem)
+
+        > [data-place='grandMix']
+          @include place(mix, 9.5rem, 0.75rem, 0.75rem)
+
+          --caption: var(--measure-tagline)
+
+        > [data-place='quick']
+          @include place(quick, 11rem, -2.5rem, 0rem)
+
+        > [data-place='international']
+          @include place(world, 11rem, -5rem, -1rem)
+
+        > [data-place='bestOf']
+          @include place(best, 9.5rem, -1.5rem, -2.5rem)
+
+          --caption: var(--measure-tagline)
+
+        > [data-place='music']
+          @include place(music, 18rem, -5rem, -7rem)
+
+        > [data-place='family']
+          @include place(family, 6.5rem, 0.25rem, 0.25rem)
+
+          --caption: var(--measure-tagline)
+
+        > [data-place='generalKnowledge']
+          @include place(culture, 11rem, -3rem, -1rem)
+
+        > [data-place='calm']
+          @include place(calm, 9rem, -3rem, -1.5rem)
+
+        > [data-place='compose']
+          grid-area: compose
+
+        &:not(:has(> [data-place='compose']))
+          grid-template-areas: 'first first mix mix' 'first first quick world' 'best best quick world' 'music music family family' 'music music culture calm' 'music music culture calm'
+
+      @container ready-made (width >= 68rem)
+        grid-template-areas: 'first first mix mix mix quick' 'first first world best best quick' 'music music world family family culture' 'music music calm calm compose culture'
+        grid-template-columns: repeat(6, minmax(0, 1fr))
+
+        &:not(:has(> [data-place='compose']))
+          grid-template-areas: 'first first mix mix mix quick' 'first first world best best quick' 'music music world family family culture' 'music music calm calm calm culture'
+
+        > [data-place='firstGame']
+          --picture: 17rem
+
+        > [data-place='grandMix']
+          --caption: var(--measure-hint)
+          --picture: 21rem
+          --picture-end: var(--space-m)
+
+        > [data-place='quick']
+          --picture: 12rem
+
+        > [data-place='international']
+          --picture: 12rem
+          --picture-end: -4rem
+
+        > [data-place='bestOf']
+          --caption: var(--measure-hint)
+          --picture: 11rem
+
+        > [data-place='music']
+          --picture: 21rem
+
+        > [data-place='family']
+          --caption: var(--measure-hint)
+          --picture: 7.5rem
+
+        > [data-place='generalKnowledge']
+          --picture: 13rem
+
+        > [data-place='calm']
+          --picture: 9.5rem
+          --picture-end: 0.25rem
+          --picture-foot: -1.25rem

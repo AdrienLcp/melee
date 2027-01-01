@@ -288,6 +288,10 @@ one part.
 
 ### Improvements
 
+- `[Game]` **The console's games tab shows the home page's cards** for the
+  ready-made line-ups, in place of a list naming every game in each. Under
+  them, the games the host judges stand last, under a line saying the host
+  does not play them.
 - `[Game]` `[Server]` **`/admin` counts the tables that played.** One opened and
   left no longer pulls the medians down: it is counted apart. A table's length
   runs from its first round to its last, without the hour an empty table waits

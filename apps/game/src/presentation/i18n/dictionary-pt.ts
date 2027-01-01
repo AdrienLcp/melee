@@ -2158,7 +2158,9 @@ const PORTUGUESE = defineDictionary({
     inPlay: defineTranslation('{count:plural} de {total:number} em jogo', {
       plural: { count: { other: '{?}' } }
     }),
-    /** On a judged answer mode and on the box of a game judged however it is answered. */
+    /** Over the games the host judges however they are answered, last in the list to pick from. */
+    judgedGames: 'Estes jogos és tu que os julgas: não jogas.',
+    /** On a judged answer mode. */
     judgedMark: {
       host: 'O anfitrião decide',
       you: 'Tu decides, sem jogar'

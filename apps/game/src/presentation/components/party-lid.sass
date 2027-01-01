@@ -1,7 +1,7 @@
 // Side-effect module: the component's rules, in the components layer.
 
-@use '../../presentation/styles/piece'
-@use '../../presentation/styles/typography'
+@use '../styles/piece'
+@use '../styles/typography'
 
 @layer components
   .party-lid
@@ -30,6 +30,10 @@
     transition: transform var(--transition-fast, 0s) var(--ease-out), box-shadow var(--transition-fast, 0s) var(--ease-out)
     width: 100%
     -webkit-tap-highlight-color: transparent
+
+    &[data-disabled]
+      cursor: not-allowed
+      opacity: 0.55
 
     &[data-party='grandMix']
       --party: var(--party-grand-mix)

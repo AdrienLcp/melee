@@ -1943,6 +1943,8 @@ export const FR_DICTIONARY = defineDictionary({
     inPlay: defineTranslation('{count:plural} sur {total:number} en jeu', {
       plural: { count: { other: '{?}' } }
     }),
+    /** Over the games the host judges however they are answered, last in the list to pick from. */
+    judgedGames: 'Ces jeux, c’est toi qui les juges : tu ne joues pas.',
     judgedMark: {
       host: 'L’hôte juge',
       you: 'Tu juges sans jouer'
@@ -3442,7 +3444,7 @@ export const FR_DICTIONARY = defineDictionary({
     heading: 'Des parties toutes prêtes',
     lineUps: {
       bestOf: {
-        caption: 'Presque tous les jeux : le premier à la case 40 gagne.',
+        caption: 'Presque tous les jeux : le premier à la case 40 gagne.',
         name: 'Best-of'
       },
       calm: {
@@ -3462,7 +3464,7 @@ export const FR_DICTIONARY = defineDictionary({
         name: 'Culture générale'
       },
       grandMix: {
-        caption: 'Un peu de tout, sans juge : le premier à la case 100 gagne.',
+        caption: 'Un peu de tout, sans juge : le premier à la case 100 gagne.',
         name: 'Mêlée générale'
       },
       international: {
@@ -3471,7 +3473,7 @@ export const FR_DICTIONARY = defineDictionary({
       },
       music: {
         caption:
-          'Trois blind tests : tubes français, années 80 et musiques de films.',
+          'Trois blind tests : tubes français, années 80 et musiques de films.',
         name: 'Spéciale musique'
       },
       quick: {
