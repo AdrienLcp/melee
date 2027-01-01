@@ -130560,82 +130560,6 @@
     },
     {
       "accepted": [],
-      "answer": "6",
-      "category": "science",
-      "choiceOnly": false,
-      "decoys": [
-        "2",
-        "3",
-        "4"
-      ],
-      "id": "vikidia-triangle-2",
-      "isAdult": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Soit [AB] un segment. Combien y-a-t-il de triangles rectangles isocèles ayant [AB] comme côté ?",
-      "theme": "Triangle",
-      "isWellKnown": true,
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "5",
-      "category": "science",
-      "choiceOnly": false,
-      "decoys": [
-        "1 seul !",
-        "2",
-        "3"
-      ],
-      "id": "vikidia-triangle-3",
-      "isAdult": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Soit ABC un triangle. On trace la parallèle à (AB) passant par C, la parallèle à (BC) passant par A, la parallèle à (AC) passant par B. Combien y a-t-il de triangles ?",
-      "theme": "Triangle",
-      "isWellKnown": true,
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "8",
-      "category": "science",
-      "choiceOnly": false,
-      "decoys": [
-        "4",
-        "6",
-        "10"
-      ],
-      "id": "vikidia-triangle-4",
-      "isAdult": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Soit ABCD un rectangle. On trace les droites (AC) et (BD). Combien y-a-t-il de triangles tracés ?",
-      "theme": "Triangle",
-      "isWellKnown": true,
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "15",
-      "category": "science",
-      "choiceOnly": false,
-      "decoys": [
-        "6",
-        "9",
-        "12"
-      ],
-      "id": "vikidia-triangle-5",
-      "isAdult": false,
-      "language": "fr",
-      "note": null,
-      "prompt": "Soit ABCDEF un hexagone régulier. On trace les différentes droites joignant deux sommets. Combien y-a-t-il de droites ?",
-      "theme": "Triangle",
-      "isWellKnown": true,
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
       "answer": "15 républiques",
       "category": "history",
       "choiceOnly": false,
@@ -331572,46 +331496,6 @@
       "note": null,
       "prompt": "No final de 2026, quantos membros tem o grupo Stray Kids?",
       "theme": "Stray Kids",
-      "isAdult": false,
-      "language": "pt",
-      "homeCountry": null
-    },
-    {
-      "accepted": [],
-      "answer": "8",
-      "category": "science",
-      "choiceOnly": false,
-      "decoys": [
-        "4",
-        "6",
-        "10"
-      ],
-      "id": "pt-vikidia-triangle-4",
-      "isWellKnown": true,
-      "note": null,
-      "prompt": "Num retângulo ABCD traçam-se as diagonais AC e BD. Quantos triângulos ficam desenhados?",
-      "theme": "Triangle",
-      "isAdult": false,
-      "language": "pt",
-      "homeCountry": null
-    },
-    {
-      "accepted": [
-        "Quinze"
-      ],
-      "answer": "15",
-      "category": "science",
-      "choiceOnly": false,
-      "decoys": [
-        "6",
-        "9",
-        "12"
-      ],
-      "id": "pt-vikidia-triangle-5",
-      "isWellKnown": true,
-      "note": null,
-      "prompt": "Num hexágono regular, quantas retas distintas unem dois vértices?",
-      "theme": "Triangle",
       "isAdult": false,
       "language": "pt",
       "homeCountry": null

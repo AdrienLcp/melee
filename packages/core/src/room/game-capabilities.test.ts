@@ -181,7 +181,7 @@ describe('isEveningPaidForSpeed', () => {
 })
 
 describe('hasAQuestionToReview', () => {
-  it('[game-capabilities] asks for a review where a bank dealt the round, never on a race', () => {
+  it('[game-capabilities] asks for a review where a bank dealt the round, never on a race or a board drawn on the spot', () => {
     const asked = gameKinds.filter((game) => hasAQuestionToReview(game))
 
     expect(asked).toContain('quiz')
@@ -190,6 +190,12 @@ describe('hasAQuestionToReview', () => {
     expect(asked).not.toContain('innerclock')
     expect(asked).not.toContain('lights')
     expect(asked).not.toContain('rush')
+    expect(asked).not.toContain('longestword')
+    expect(asked).not.toContain('makenumber')
+    expect(asked).not.toContain('pairsbrawl')
+    expect(asked).not.toContain('petitbac')
+    expect(asked).not.toContain('puzzles')
+    expect(asked).not.toContain('swatch')
     expect(asked).not.toContain('buzzer')
   })
 })

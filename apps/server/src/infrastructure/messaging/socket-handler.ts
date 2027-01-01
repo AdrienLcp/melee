@@ -1744,7 +1744,7 @@ const pickTeam = (
 
 /**
  * A screen asking for the revealed question to be looked at again, or taking
- * that back. Only on the reveal of a game serving its own content, once per
+ * that back. Only on the reveal of a game dealing from a bank, once per
  * seat — the console counting as one — and nothing kept but the count.
  */
 const flagForReview = (

@@ -8071,6 +8071,22 @@
     "drop": true,
     "why": "the subject lived in the quiz page title, so the row names nobody once it is dealt alone"
   },
+  "vikidia-triangle-2": {
+    "drop": true,
+    "why": "A geometry exercise that takes a drawing to count: none of ten players found the flagged one."
+  },
+  "vikidia-triangle-3": {
+    "drop": true,
+    "why": "A geometry exercise that takes a drawing to count: none of ten players found the flagged one."
+  },
+  "vikidia-triangle-4": {
+    "drop": true,
+    "why": "A geometry exercise that takes a drawing to count: none of ten players found the flagged one."
+  },
+  "vikidia-triangle-5": {
+    "drop": true,
+    "why": "A geometry exercise that takes a drawing to count: none of ten players found the flagged one."
+  },
   "vikidia-union-europeenne-1": {
     "prompt": "En quelle année a été signé le traité de Maastricht, qui crée l'Union européenne ?",
     "why": "The EU came into being in 1993; 1992 is the year the treaty was signed."

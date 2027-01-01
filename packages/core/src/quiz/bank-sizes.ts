@@ -6,7 +6,7 @@ export const QUIZ_BANK_SIZES = [
   { game: 'quiz', rubric: 'capitals', size: 191 },
   { game: 'quiz', rubric: 'silhouettes', size: 244 },
   { game: 'quiz', rubric: 'logic', size: 110 },
-  { game: 'quiz', rubric: 'science', size: 1530 },
+  { game: 'quiz', rubric: 'science', size: 1524 },
   { game: 'quiz', rubric: 'arts', size: 2510 },
   { game: 'quiz', rubric: 'cinema', size: 2389 },
   { game: 'quiz', rubric: 'celebrities', size: 596 },

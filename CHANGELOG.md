@@ -18,7 +18,11 @@ one part.
   included. Rounds played before this keep their unnamed counts.
 - `[Game]` `[Server]` **A flagged question is cleared from `/admin`**, one line
   or all of them at once, and its rounds stay counted. _La ruée_ no longer
-  offers the flag: it deals no question to look at again.
+  offers the flag: it deals no question to look at again. Nor do _Casse-tête_,
+  _Petit Bac_, _Shades_, the longest word, the number to make and the pairs,
+  drawn on the spot.
+- `[Server]` **Four geometry exercises leave the quiz**, two of them in
+  Portuguese too: nobody could count their triangles without a drawing.
 - `[Game]` **A line-up is sent as a link from the home page and the compose
   page.** The link was only in the console's saved line-ups. Each box of _Tes
   parties_ now carries a press that copies it, and the compose page has

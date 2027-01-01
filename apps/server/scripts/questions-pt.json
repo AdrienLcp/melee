@@ -63627,42 +63627,6 @@
     "note": null
   },
   {
-    "id": "pt-vikidia-triangle-4",
-    "from": "vikidia-triangle-4",
-    "category": "science",
-    "isWellKnown": true,
-    "choiceOnly": false,
-    "theme": "Triangle",
-    "prompt": "Num retângulo ABCD traçam-se as diagonais AC e BD. Quantos triângulos ficam desenhados?",
-    "answer": "8",
-    "decoys": [
-      "4",
-      "6",
-      "10"
-    ],
-    "accepted": [],
-    "note": null
-  },
-  {
-    "id": "pt-vikidia-triangle-5",
-    "from": "vikidia-triangle-5",
-    "category": "science",
-    "isWellKnown": true,
-    "choiceOnly": false,
-    "theme": "Triangle",
-    "prompt": "Num hexágono regular, quantas retas distintas unem dois vértices?",
-    "answer": "15",
-    "decoys": [
-      "6",
-      "9",
-      "12"
-    ],
-    "accepted": [
-      "Quinze"
-    ],
-    "note": null
-  },
-  {
     "id": "pt-vikidia-union-europeenne-1",
     "from": "vikidia-union-europeenne-1",
     "category": "geography",

@@ -526,14 +526,26 @@ export const isEveningPaidForSpeed = ({
 }
 
 /**
+ * The games whose round deals no bank row: a moment, a lit cell, a climbing
+ * pot, or a board, letters and colours drawn on the spot. A flag there would
+ * name nothing anybody could find again, or clear.
+ */
+const DEALS_NO_BANK_ROW: ReadonlySet<GameKind> = new Set<GameKind>([
+  'innerclock',
+  'lights',
+  'longestword',
+  'makenumber',
+  'pairsbrawl',
+  'petitbac',
+  'puzzles',
+  'reflex',
+  'rush',
+  'swatch'
+])
+
+/**
  * Whether a revealed round of it can be flagged as a question to look at
- * again: it serves its own content and that content can be wrong. A race
- * deals a moment, a lit cell or a climbing pot, never a line a bank could
- * hold badly, so its reveal asks nothing.
+ * again: it serves its own content, from a bank that can hold it badly.
  */
 export const hasAQuestionToReview = (game: GameKind): boolean =>
-  capabilitiesOf(game).servesItsOwnContent &&
-  game !== 'innerclock' &&
-  game !== 'lights' &&
-  game !== 'reflex' &&
-  game !== 'rush'
+  capabilitiesOf(game).servesItsOwnContent && !DEALS_NO_BANK_ROW.has(game)

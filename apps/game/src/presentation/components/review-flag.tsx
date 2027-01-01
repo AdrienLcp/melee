@@ -22,7 +22,7 @@ type ReviewFlagProps = {
 
 /**
  * One tap saying the revealed question needs another look, and a second
- * taking it back: on the reveal of a game that serves its own content, on
+ * taking it back: on the reveal of a game that deals from a bank, on
  * every screen that plays and on the console, never the wall. Mounted on
  * every round and opened on the reveal, so it slides in beside the press that
  * goes on rather than appearing.

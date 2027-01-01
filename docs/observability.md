@@ -437,7 +437,7 @@ build. Nothing in either names a person: counts, ids, timings.
   kept whole. **A new game, mode or board rule ships with its pay readable
   here**: a round kept without it cannot be checked later.
 - **Flags** are the screens that tapped _Question à revoir_ on the reveal of
-  a game serving its own content (`round.flag`): rewritten whole on the row
+  a game dealing from a bank (`hasAQuestionToReview`, `round.flag`): rewritten whole on the row
   with each tap, one per seat and one for the console. Once a flagged content
   is reviewed, repaired or kept, its flags go and its rounds stay, since the
   statistics read them: _Delete_ on `/admin`'s flagged list, one content or
