@@ -100,6 +100,7 @@ import { puzzlesRoundContentSchema } from './puzzles'
 import {
   hostQuestionSchema,
   questionLanguageSchema,
+  answerPrecisionSchema,
   questionPromptSchema,
   revealedQuestionSchema
 } from './question'
@@ -880,6 +881,8 @@ export const roundContentSchema = z.discriminatedUnion('kind', [
     yourSheet: z.array(petitBacAnswerSchema).nullable()
   }),
   z.object({
+    /** What a typed number has to come with, `null` on nearly every question. */
+    answerPrecision: answerPrecisionSchema.nullable().default(null),
     /**
      * Choice mode, and shuffled per round; each candidate in every screen's
      * language. In a `staked` round, only what the reader's stake took, as the

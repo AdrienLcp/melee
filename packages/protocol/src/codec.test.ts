@@ -196,6 +196,7 @@ describe('encodeChecked', () => {
         ...runningRound,
         answerMode: 'choice' as const,
         content: {
+          answerPrecision: null,
           choices: [
             { en: 'Palau', fr: 'Palaos', pt: 'Palau' },
             japan,

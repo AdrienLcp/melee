@@ -1,3 +1,4 @@
+// cspell:words heures jours
 import { z } from 'zod'
 
 import { difficultySchema } from './difficulty'
@@ -183,6 +184,13 @@ export const questionPromptSchema = z.object({
 })
 
 /**
+ * What a number typed alone would lack: its unit, _2_ for _Deux heures_ beside
+ * _Deux jours_, or its magnitude, _3_ for _3 millions_. Said under the field
+ * while the round is open, and it names neither.
+ */
+export const answerPrecisionSchema = z.enum(['magnitude', 'unit'])
+
+/**
  * What becomes public at the reveal, and not a moment before — the mirror of
  * the blind test's `revealedTrack`. The note travels with the answer rather
  * than beside it, because it gives the answer away.
@@ -262,6 +270,7 @@ export type FlagFile = z.infer<typeof flagFileSchema>
 export type EstimatePhoto = z.infer<typeof estimatePhotoSchema>
 export type FigureFile = z.infer<typeof figureFileSchema>
 export type SilhouetteFile = z.infer<typeof silhouetteFileSchema>
+export type AnswerPrecision = z.infer<typeof answerPrecisionSchema>
 export type QuestionPrompt = z.infer<typeof questionPromptSchema>
 export type RevealedQuestion = z.infer<typeof revealedQuestionSchema>
 export type HostQuestion = z.infer<typeof hostQuestionSchema>

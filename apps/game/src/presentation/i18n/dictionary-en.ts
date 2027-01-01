@@ -3688,6 +3688,11 @@ export const EN_DICTIONARY = defineDictionary({
        * as a grade — without it a wrong guess and a dropped frame look alike.
        */
       missed: 'Not that one.',
+      precision: {
+        magnitude: 'Say whether it’s thousands, millions…',
+        magnitudeShort: 'Thousands, millions…?',
+        unit: 'Say the unit.'
+      },
       retry: 'As many goes as you like.',
       submit: 'Send it',
       waiting: defineTranslation('{count:plural}', {

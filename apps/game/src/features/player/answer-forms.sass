@@ -116,12 +116,22 @@
       .react-aria-Form
         gap: var(--space-s)
 
-      .react-aria-Text[slot='description'],
+      .text-field:not(:has(.precision)) .react-aria-Text[slot='description'],
+      .goes,
       .status
         display: none
 
       .button.large
         min-height: var(--control-height)
+
+    // What a number has to come with is the last line under the field to go,
+    // and is then read inside it.
+    @container typed-answer (height < 14rem)
+      .text-field:has(.precision) .react-aria-Text[slot='description']
+        display: none
+
+      .text-field:has(.precision) .react-aria-Input::placeholder
+        color: var(--card-muted)
 
     @container typed-answer (height < 12rem)
       // No row gap: the error's fold is a row of this grid, and a gap stays

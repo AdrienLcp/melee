@@ -18,7 +18,7 @@ type TextFieldProps = ReactAriaTextFieldProps & {
   /** Forces the on-screen keyboard's letter case. `'characters'` for a room code. */
   autoCapitalize?: 'off' | 'characters'
   /** Guidance shown under the input, folding away for `errorMessage` while the field is invalid. */
-  description?: string
+  description?: React.ReactNode
   /**
    * What the on-screen keyboard's action key says and does. `'send'` on a
    * single-field form, which already submits on Enter — that key is then the

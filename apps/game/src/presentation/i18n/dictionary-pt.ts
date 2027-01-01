@@ -3961,6 +3961,11 @@ const PORTUGUESE = defineDictionary({
        * as a grade — without it a wrong guess and a dropped frame look alike.
        */
       missed: 'Não é essa.',
+      precision: {
+        magnitude: 'Indica se são milhares, milhões…',
+        magnitudeShort: 'Milhares, milhões…?',
+        unit: 'Indica a unidade.'
+      },
       retry: 'Tenta as vezes que quiseres.',
       submit: 'Enviar',
       waiting: defineTranslation('{count:plural}', {

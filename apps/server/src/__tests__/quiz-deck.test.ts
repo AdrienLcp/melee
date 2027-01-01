@@ -1,3 +1,4 @@
+// cspell:words heures jours mois
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import type { Deck, QuizDeckItem } from '@melee/protocol/deck'
@@ -159,6 +160,31 @@ describe('a quiz deck', () => {
       'the answer to be published'
     )
   }
+
+  it('[quiz] tells a typing seat that the number needs its unit, and not which', async () => {
+    const { host, zoe } = await roomWithDeck({
+      decks: [
+        quizDeck(
+          {
+            ...DOG,
+            answer: 'Deux heures',
+            decoys: ['Deux minutes', 'Deux jours', 'Deux mois'],
+            prompt: 'How long did the wedding speech last?'
+          },
+          DOG
+        )
+      ],
+      settings: TYPED_QUIZ
+    })
+
+    await openRound({ host, zoe })
+    expect(quizRound(playerView(zoe))?.answerPrecision).toBe('unit')
+    expect(transcriptOf(zoe)).not.toContain('heures')
+    await reveal({ host, zoe })
+
+    await openRound({ host, zoe })
+    expect(quizRound(playerView(zoe))?.answerPrecision).toBeNull()
+  })
 
   it('[deck] deals its questions in order, then hands over to the bank', async () => {
     const { host, zoe } = await roomWithDeck({

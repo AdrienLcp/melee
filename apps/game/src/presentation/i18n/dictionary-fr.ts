@@ -3556,6 +3556,11 @@ export const FR_DICTIONARY = defineDictionary({
       correct: 'Tu l’as. Tranquille.',
       label: 'Ta réponse',
       missed: 'Pas celle-là.',
+      precision: {
+        magnitude: 'Précise si c’est en milliers, millions…',
+        magnitudeShort: 'Milliers, millions… ?',
+        unit: 'Précise l’unité.'
+      },
       retry: 'Autant d’essais que tu veux.',
       submit: 'Envoyer',
       waiting: defineTranslation('{count:plural}', {

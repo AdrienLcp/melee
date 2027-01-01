@@ -24,7 +24,11 @@ import {
   verdictKindFor
 } from '@melee/core/scoring/verdict'
 
-import { bankedHalves, fiveCluesContent } from '@/helpers/round-content'
+import {
+  bankedHalves,
+  fiveCluesContent,
+  quizContent
+} from '@/helpers/round-content'
 import { nowMs } from '@/infrastructure/clock'
 import { AnswerTile } from '@/presentation/components/answer-tile'
 import { Button } from '@/presentation/components/button'
@@ -281,6 +285,7 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
     return null
   }
 
+  const precision = quizContent(round)?.answerPrecision ?? null
   const judgedInHalves = verdictKindFor(round.content.kind) === 'halves'
   // The local line closes the one try at once; the server's verdict is what
   // keeps it closed after a reload, which no longer holds the line.
@@ -328,15 +333,26 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
           // The form only ever mounts on `playing`, so this opens the keyboard
           // when the round does and never over a countdown nobody can answer.
           autoFocus
-          description={translate(
-            isOneTry
-              ? 'round.stake.oneTry'
-              : judgedInHalves
-                ? asksForAFilm
-                  ? 'blindtest.answer.anyOrderFilm'
-                  : 'blindtest.answer.anyOrder'
-                : 'round.answer.retry'
-          )}
+          description={
+            <>
+              {precision !== null && (
+                <strong className='precision'>
+                  {translate(`round.answer.precision.${precision}`)}
+                </strong>
+              )}{' '}
+              <span className='goes'>
+                {translate(
+                  isOneTry
+                    ? 'round.stake.oneTry'
+                    : judgedInHalves
+                      ? asksForAFilm
+                        ? 'blindtest.answer.anyOrderFilm'
+                        : 'blindtest.answer.anyOrder'
+                      : 'round.answer.retry'
+                )}
+              </span>
+            </>
+          }
           enterKeyHint='send'
           inputRef={field}
           isDisabled={isDone}
@@ -345,8 +361,15 @@ export const TypedAnswer: React.FC<TypedAnswerProps> = ({
             setGuess(text)
             leaning.lean(typedLeanOf(text))
           }}
-          // Shown only where the label above the field has given way.
-          placeholder={translate('round.answer.label')}
+          // Shown only where the label above the field has given way, or the
+          // line under it that says what a number has to come with.
+          placeholder={translate(
+            precision === null
+              ? 'round.answer.label'
+              : precision === 'magnitude'
+                ? 'round.answer.precision.magnitudeShort'
+                : 'round.answer.precision.unit'
+          )}
           value={guess}
         />
         <Button isDisabled={isDone} size='large' type='submit'>

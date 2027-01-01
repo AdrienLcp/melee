@@ -665,6 +665,9 @@ one part.
   _deux_, _2_ and _deux fois_ all count for _Deux fois_. The unit is needed only
   where it is the question (_Deux heures_ beside _Deux jours_), and no typo
   turns one number into another.
+- `[Game]` `[Server]` **The answer field says when a number needs its unit.**
+  _Précise l’unité_, or _Précise si c’est en milliers, millions…_, stands under
+  the field on the few questions where the number alone would be refused.
 - `[Server]` **A line that holds the whole answer counts.** _Maître Yoda_ or
   _Yoda le Jedi_ for _Yoda_, up to two words more. Still refused: two guesses in
   one line, another number (_Toy Story 2_) and another country (_Nigeria_).

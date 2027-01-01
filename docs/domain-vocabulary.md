@@ -195,7 +195,10 @@ face-down cards that every seat turns at once, a pair to whoever turns it.
   board's divided by `POINT`) rather than their total. It stays a _room_ setting the
   game narrows — the bare buzzer and the reflex race offer only `buzzer`, and a
   frame setting anything else is refused
-- **Guess** — one typed line. Each half is looked for _inside_ it over runs of
+- **Answer precision** — what a typed number has to come with in a quiz, its
+  unit or its magnitude, worked out by the server (`precisionNeededFor`) where
+  the number alone would be refused. The field says it and never which one
+- **Guess** — one typed line. In the blind test, each half is looked for _inside_ it over runs of
   whole words, so "jean jacques goldman on ira" banks both and "daniel balavoine
   on ira" banks the title and still owes the artist. Whole words are the guard:
   `normalizeAnswer` drops whitespace, and `Hell` is inside `Michelle`. Typed

@@ -22,6 +22,8 @@ import type { WallScreen } from '@melee/protocol/sound'
 import type { HostTrack, TrackIdentity } from '@melee/protocol/track'
 
 import { tallyBallots } from '@melee/core/mostlikely/tally'
+import { precisionNeededFor } from '@melee/core/quiz/quantity'
+import { answerInEveryLanguage } from '@melee/core/quiz/question-answer'
 import { isBankContentId } from '@melee/core/room/evening-decks'
 import { playedPerEntry } from '@melee/core/room/next-game'
 import { playedGamesOf } from '@melee/core/room/played-games'
@@ -806,8 +808,19 @@ const toContentView = ({
       rebus,
       silhouette
     } = content.question
+    const {
+      accepted,
+      decoys,
+      prompts = [],
+      ...read
+    } = answerInEveryLanguage(content.question)
 
     return {
+      answerPrecision: precisionNeededFor({
+        decoys,
+        expected: [read.answer, ...accepted],
+        prompts
+      }),
       choices: candidatesSeenBy({
         choices: content.choices,
         round,

@@ -1,5 +1,7 @@
-// cspell:words milh heures jours sete
+// cspell:words milh heures jours sete Jamais
 // cspell:disable
+import type { AnswerPrecision } from '@melee/protocol/question'
+
 import {
   foldCaseAndAccents,
   remaindersAfterLeadIn
@@ -7,7 +9,12 @@ import {
 import { numbersAsDigits } from '../round/number-words'
 
 /** A number and what it counts: _3 millions de dollars_ is 3 000 000 and `dollar`. */
-type Quantity = { units: ReadonlySet<string>; value: number }
+type Quantity = {
+  /** Whether a word like _millions_ made the value. */
+  hasMagnitude: boolean
+  units: ReadonlySet<string>
+  value: number
+}
 
 const MAGNITUDES: readonly (readonly [word: RegExp, value: number])[] = [
   [/^mill?ions?$|^milh(?:ao|oes)$/u, 1e6],
@@ -43,12 +50,21 @@ const MEASURES: ReadonlyMap<string, string> = new Map(
     'l litre liter litro',
     'cl centilitre centiliter centilitro',
     'ml millilitre milliliter mililitro',
-    '° c celsius degre degree grau',
+    '° celsius degre degree grau',
     'f fahrenheit',
     '% percent pourcent',
     '€ euro',
     '$ dollar dolar dolare',
     'centime cent',
+    'bit bits',
+    'byte bytes octet',
+    'kb ko',
+    'mb mo',
+    'gb go',
+    'tb to',
+    'hz hertz',
+    'khz kilohertz',
+    'mhz megahertz',
     'demi demie half meia meio',
     'quart quarter quarto'
   ].flatMap((line) => {
@@ -122,6 +138,7 @@ const quantityOf = (text: string): Quantity | null => {
   )
   const isNegative = inDigits.startsWith('-')
   let rest = isNegative ? inDigits.slice(1) : inDigits
+  let hasMagnitude = false
   let value: number | null = null
 
   // _2 millions 500 000_ adds up; a number with no magnitude before it ends the count.
@@ -137,6 +154,7 @@ const quantityOf = (text: string): Quantity | null => {
     const magnitude = magnitudeOf(foldCaseAndAccents(word?.[1] ?? ''))
 
     value = (value ?? 0) + toNumber(read[1] ?? '') * (magnitude ?? 1)
+    hasMagnitude ||= magnitude !== null
     rest = magnitude === null ? after : after.slice(word?.[0].length)
 
     if (magnitude === null) {
@@ -150,7 +168,7 @@ const quantityOf = (text: string): Quantity | null => {
     /\d/u.test(rest) ||
     [...units].some((unit) => magnitudeOf(unit) !== null)
     ? null
-    : { units, value: isNegative ? -value : value }
+    : { hasMagnitude, units, value: isNegative ? -value : value }
 }
 
 const toNumber = (digits: string): number => Number(digits.replace(',', '.'))
@@ -212,6 +230,10 @@ export const gradeQuantity = ({
   }
 
   const rivals = decoys.map(quantityOf)
+  // _Jamais_ or _Marathon_ beside counts says nothing of their unit.
+  const counted = decoys.filter((decoy) =>
+    /\d/u.test(numbersAsDigits(decoy, { readsArticles: true }))
+  )
   const folded = prompts.map(foldCaseAndAccents)
   const asked = new Set(
     folded
@@ -231,13 +253,15 @@ export const gradeQuantity = ({
       (rival) => rival !== null && isSameValue(rival.value, value)
     ) &&
     (isSubset(units, asked) ||
-      (rivals.length > 0 &&
-        rivals.every(
-          (rival) =>
-            rival !== null &&
-            (rival.units.size === 0 ||
-              answers.some((answer) => isSameSet(answer.units, rival.units)))
-        )))
+      (counted.length > 0 &&
+        counted
+          .map(quantityOf)
+          .every(
+            (rival) =>
+              rival !== null &&
+              (rival.units.size === 0 ||
+                answers.some((answer) => isSameSet(answer.units, rival.units)))
+          )))
   const isMeasuredLike = (unit: string, units: ReadonlySet<string>): boolean =>
     [...units].some(
       (other) =>
@@ -281,3 +305,45 @@ export const gradeQuantity = ({
     ? true
     : null
 }
+
+/**
+ * What a player typing the number alone has to add, `null` where the number is
+ * enough or the answer is no count: a unit only where the answer and a decoy
+ * are both measured, so _8 Mile_ and _6 janvier_ ask for nothing.
+ */
+export const precisionNeededFor = ({
+  decoys,
+  expected,
+  prompts
+}: {
+  decoys: readonly string[]
+  /** The answer first, then every other spelling that counts. */
+  expected: readonly string[]
+  prompts: readonly string[]
+}): AnswerPrecision | null => {
+  const [written = ''] = expected
+  const answer = quantityOf(written)
+  const [bare = ''] =
+    /\d+(?:[.,]\d+)?/u.exec(
+      numbersAsDigits(written, { readsArticles: true })
+    ) ?? []
+  const isEnough = (guess: string): boolean =>
+    gradeQuantity({ decoys, expected, guess, prompts }) === true
+
+  if (answer === null || isEnough(bare)) {
+    return null
+  }
+
+  if (isEnough(String(answer.value))) {
+    return answer.hasMagnitude ? 'magnitude' : null
+  }
+
+  return [answer, ...decoys.map(quantityOf).filter(isPresent)].filter(
+    isMeasured
+  ).length > 1 && isMeasured(answer)
+    ? 'unit'
+    : null
+}
+
+const isMeasured = ({ units }: Quantity): boolean =>
+  units.size > 0 && [...units].every((unit) => MEASURE_NAMES.has(unit))
