@@ -2208,13 +2208,14 @@ const PORTUGUESE = defineDictionary({
           }
         }
       }),
-      remove: 'Retirar',
+      remove: 'Retirar da mesa',
       removeNamed: 'Retirar <name>{nickname}</name>'
     },
     /** The console laid out in three zones while a wall shows the game. */
     podium: {
       /** Names the roster's row menu, whose trigger is a bare glyph. */
       actions: '{nickname}, {standing}: alterar ou retirar',
+      change: '{nickname}, {standing}: alterar',
       empty:
         'Ainda ninguém. Lê {code} em voz alta, ou mostra o código QR no ecrã grande.',
       /** The roster's summary on a narrow screen, after its first three seats. */
@@ -2225,13 +2226,20 @@ const PORTUGUESE = defineDictionary({
     },
     /**
      * Points by hand, for a bonus nobody planned or a challenge played at the
-     * table. `give` and `take` name a row's + and − for whoever cannot see the
+     * table. `give` and `take` name a row's +1 and −1 for whoever cannot see the
      * name they sit beside.
      */
     points: {
-      give: 'Mais {points:number} pontos para {name}',
+      add: 'Juntar',
+      amount: 'Quantos',
+      erase: 'Apagar',
+      give: 'Mais um ponto para {name}',
       label: 'Pontos',
-      take: 'Menos {points:number} pontos para {name}'
+      oneLess: '−1',
+      oneMore: '+1',
+      remove: 'Tirar',
+      take: 'Menos um ponto para {name}',
+      unit: 'pontos'
     },
     ready: {
       everyone: 'Toda a gente cá está',

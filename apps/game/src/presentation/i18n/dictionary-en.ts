@@ -2034,13 +2034,14 @@ export const EN_DICTIONARY = defineDictionary({
       count: defineTranslation('{count:plural}', {
         plural: { count: { one: '{?} player', other: '{?} players' } }
       }),
-      remove: 'Remove',
+      remove: 'Remove from the table',
       removeNamed: 'Remove <name>{nickname}</name>'
     },
     /** The console laid out in three zones while a wall shows the game. */
     podium: {
       /** Names the roster's row menu, whose trigger is a bare glyph. */
       actions: '{nickname}, {standing}: change or remove',
+      change: '{nickname}, {standing}: change',
       empty:
         'Nobody yet. Read {code} aloud, or show the QR code on the big screen.',
       /** The roster's summary on a narrow screen, after its first three seats. */
@@ -2051,13 +2052,20 @@ export const EN_DICTIONARY = defineDictionary({
     },
     /**
      * Points by hand, for a bonus nobody planned or a challenge played at the
-     * table. `give` and `take` name a row's + and − for whoever cannot see the
+     * table. `give` and `take` name a row's +1 and −1 for whoever cannot see the
      * name they sit beside.
      */
     points: {
-      give: '{points:number} points more for {name}',
+      add: 'Add',
+      amount: 'How many',
+      erase: 'Erase',
+      give: 'One point more for {name}',
       label: 'Points',
-      take: '{points:number} points less for {name}'
+      oneLess: '−1',
+      oneMore: '+1',
+      remove: 'Take off',
+      take: 'One point less for {name}',
+      unit: 'points'
     },
     ready: {
       everyone: 'Everyone’s ready',

@@ -33,7 +33,7 @@ import { puzzleBoardIndexSchema, puzzleStepSchema } from './puzzles'
 import { MAX_PLAYERS_PER_ROOM, roomSettingsSchema, stakeSchema } from './room'
 import { sizeRatioSchema } from './scale'
 import {
-  MOST_A_ROUND_PAYS,
+  MOST_AN_ADJUSTMENT_MOVES,
   singleVerdictSchema,
   verdictSchema
 } from './scoring'
@@ -881,8 +881,8 @@ export const adjustScoreMessageSchema = z.object({
       points: z
         .number()
         .int()
-        .min(-10 * MOST_A_ROUND_PAYS)
-        .max(10 * MOST_A_ROUND_PAYS)
+        .min(-MOST_AN_ADJUSTMENT_MOVES)
+        .max(MOST_AN_ADJUSTMENT_MOVES)
     }),
     z.object({
       /** Negative walks the pawn back, never behind the start nor past the finish. */

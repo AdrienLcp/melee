@@ -63,11 +63,8 @@ export const MOST_THE_CLOCK_PAYS = 10 * POINT
  */
 export const POINTS_PER_HALF = 40 * POINT
 
-/**
- * What a hand correction moves a score by, a tenth of a round. A host fixes an
- * answer the rules got wrong in a few presses, never in a hundred.
- */
-export const SCORE_ADJUSTMENT_STEP = 10 * POINT
+/** The most one hand correction moves a score by, either way: ten whole rounds. */
+export const MOST_AN_ADJUSTMENT_MOVES = 10 * MOST_A_ROUND_PAYS
 
 /**
  * What the host granted, in the vocabulary of the game they were judging — the

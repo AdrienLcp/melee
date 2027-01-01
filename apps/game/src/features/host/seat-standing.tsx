@@ -2,15 +2,13 @@ import type React from 'react'
 import { DialogTrigger } from 'react-aria-components'
 
 import { Button } from '@/presentation/components/button'
-import {
-  ChevronIcon,
-  MinusIcon,
-  PlusIcon
-} from '@/presentation/components/icons'
+import { CaseMark } from '@/presentation/components/case-mark'
+import { ChevronIcon } from '@/presentation/components/icons'
 import { Leaflet } from '@/presentation/components/leaflet'
-import type { PointsRow } from '@/presentation/components/points-rows'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
+import { PointsPad } from './points-pad'
+import type { PointsRow } from './points-rows'
 import { RemoveSeat } from './remove-seat'
 
 import './seat-standing.sass'
@@ -18,33 +16,36 @@ import './seat-standing.sass'
 type SeatStandingProps = {
   /** Whether a press reaches the room: a closed socket greys the presses out. */
   isLive: boolean
-  nickname: string
-  /** Takes the seat off the table, `null` on this console's own seat. */
+  /** Moves the standing by a signed amount, in points or in cases on a track. */
+  onChange: (amount: number) => void
+  /** Takes the seat off the table, `null` on this console's own seat and on a team. */
   onRemove: (() => void) | null
-  onStep: (direction: 1 | -1) => void
   row: PointsRow
-  /** The score or the case, as the row prints it. */
-  standing: React.ReactNode
 }
 
 /**
- * A seat's standing as the press that changes it: the leaflet it opens holds
- * the `−` and `+` and, for anybody but this console, the seat's removal — so
- * the row keeps one control and its name the room to be read.
+ * A seat's or a team's standing as the press that changes it: the leaflet it
+ * opens holds the pad the points are typed on and, for a seat other than this
+ * console's, its removal — so the row keeps one control and its name the room
+ * to be read.
  */
 export const SeatStanding: React.FC<SeatStandingProps> = ({
   isLive,
-  nickname,
+  onChange,
   onRemove,
-  onStep,
-  row,
-  standing
+  row
 }) => {
   const translate = useTranslate()
-  const label = translate('host.podium.actions', {
-    nickname,
-    standing: row.standing
-  })
+  const label = translate(
+    onRemove === null ? 'host.podium.change' : 'host.podium.actions',
+    { nickname: row.name, standing: row.standing }
+  )
+  const standing =
+    row.pawnCase === null ? (
+      row.standing
+    ) : (
+      <CaseMark at={row.pawnCase} length={row.most} />
+    )
 
   return (
     <DialogTrigger>
@@ -64,34 +65,18 @@ export const SeatStanding: React.FC<SeatStandingProps> = ({
       >
         {({ close }) => (
           <div className='seat-standing-sheet'>
-            <p className='seat-standing-name'>{nickname}</p>
-            <div className='seat-standing-stepper'>
-              <Button
-                aria-label={row.takeLabel}
-                isDisabled={!isLive || !row.canTake}
-                onPress={() => {
-                  onStep(-1)
-                }}
-                variant='outlined'
-              >
-                <MinusIcon />
-              </Button>
-              <span className='seat-standing-figure'>{standing}</span>
-              <Button
-                aria-label={row.giveLabel}
-                isDisabled={!isLive || !row.canGive}
-                onPress={() => {
-                  onStep(1)
-                }}
-                variant='outlined'
-              >
-                <PlusIcon />
-              </Button>
-            </div>
+            <p className='seat-standing-name'>{row.name}</p>
+            <PointsPad
+              isLive={isLive}
+              onChange={onChange}
+              onDone={close}
+              row={row}
+              standing={standing}
+            />
             {onRemove !== null && (
               <RemoveSeat
                 isWorded
-                nickname={nickname}
+                nickname={row.name}
                 onRemove={() => {
                   close()
                   onRemove()

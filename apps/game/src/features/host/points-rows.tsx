@@ -1,21 +1,20 @@
 import type React from 'react'
 
 import type { BoardPosition } from '@melee/protocol/board'
-import type { ScoreChange, ScoreTarget } from '@melee/protocol/client-message'
-import { SCORE_ADJUSTMENT_STEP } from '@melee/protocol/scoring'
+import type { ScoreTarget } from '@melee/protocol/client-message'
+import { MOST_AN_ADJUSTMENT_MOVES, POINT } from '@melee/protocol/scoring'
 import type { PawnPiece } from '@melee/protocol/team'
 
 import { TEAM_PAWN_HEAD } from '@melee/core/board/pawn-piece'
 
 import { shownPoints } from '@/helpers/shown-points'
+import { Pawn } from '@/presentation/components/pawn'
 import { useConnection } from '@/presentation/connection/connection-provider'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useTeamName } from '@/presentation/i18n/use-team-name'
 import { useRoomActions } from '@/presentation/room-actions/room-actions-provider'
 
-import { Button } from './button'
-import { MinusIcon, PlusIcon } from './icons'
-import { Pawn } from './pawn'
+import { SeatStanding } from './seat-standing'
 
 import './points-rows.sass'
 
@@ -27,31 +26,21 @@ export type PointsRow = {
   canTake: boolean
   /** Whether a press more would: a pawn on the finish has nowhere to go. */
   canGive: boolean
-  /** The `+` press's accessible name. */
+  /** The `+1` press's accessible name. */
   giveLabel: string
   id: string
+  /** The most one change moves it by, in points or in cases: on a track, its length. */
+  most: number
   name: string
   /** The case its pawn stands on, `null` on a room playing for points. */
   pawnCase: number | null
   standing: string
-  /** The `−` press's accessible name. */
+  /** The `−1` press's accessible name. */
   takeLabel: string
   target: ScoreTarget
 }
 
 type Standing = { board: BoardPosition | null; score: number }
-
-/** What one press moves: a tenth of a round on points, one case on a track. */
-const stepOf = ({
-  direction,
-  isOnTrack
-}: {
-  direction: 1 | -1
-  isOnTrack: boolean
-}): ScoreChange =>
-  isOnTrack
-    ? { cases: direction, kind: 'cases' }
-    : { kind: 'points', points: direction * SCORE_ADJUSTMENT_STEP }
 
 /**
  * The rows `PointsRows` draws, for a caller that lays them out its own way —
@@ -60,7 +49,8 @@ const stepOf = ({
  */
 export const usePointsRows = (): {
   isLive: boolean
-  onStep: (row: PointsRow, direction: 1 | -1) => void
+  /** Moves a row by `amount`, signed, in points or in cases on a track. */
+  onChange: (row: PointsRow, amount: number) => void
   rows: PointsRow[]
 } | null => {
   const { adjustScore, scoredPlayers, scoredTeams, trackLength } =
@@ -74,7 +64,6 @@ export const usePointsRows = (): {
   }
 
   const isLive = connection?.status === 'open'
-  const isOnTrack = trackLength !== null
 
   const rowOf = ({
     id,
@@ -90,18 +79,17 @@ export const usePointsRows = (): {
     target: ScoreTarget
   }): PointsRow => {
     if (trackLength === null) {
-      const step = shownPoints(SCORE_ADJUSTMENT_STEP)
-
       return {
         canGive: true,
         canTake: score > 0,
-        giveLabel: translate('host.points.give', { name, points: step }),
+        giveLabel: translate('host.points.give', { name }),
         id,
+        most: shownPoints(MOST_AN_ADJUSTMENT_MOVES),
         name,
         pawnCase: null,
         piece: target.kind === 'team' ? piece : null,
         standing: translate('player.score', { points: shownPoints(score) }),
-        takeLabel: translate('host.points.take', { name, points: step }),
+        takeLabel: translate('host.points.take', { name }),
         target
       }
     }
@@ -113,6 +101,7 @@ export const usePointsRows = (): {
       canTake: pawnCase > 0,
       giveLabel: translate('board.forward', { team: name }),
       id,
+      most: trackLength,
       name,
       pawnCase,
       piece,
@@ -148,19 +137,23 @@ export const usePointsRows = (): {
 
   return {
     isLive,
-    onStep: (row, direction) => {
-      adjustScore(row.target, stepOf({ direction, isOnTrack }))
+    onChange: (row, amount) => {
+      adjustScore(
+        row.target,
+        trackLength === null
+          ? { kind: 'points', points: amount * POINT }
+          : { cases: amount, kind: 'cases' }
+      )
     },
     rows
   }
 }
 
 /**
- * Points by hand, in every phase — cases on a track, where no point is
- * printed: a bonus nobody planned, a challenge played at the table, a call to
- * put right. The teams when there are any, since a seat's
- * adjustment never reaches its team; the seats otherwise. Drawn in the menu and
- * in the console's players tab, which call for it on the same room actions.
+ * The teams' points by hand, in every phase — cases on a track, where no point
+ * is printed: a bonus nobody planned, a challenge played at the table, a call
+ * to put right. A seat's adjustment never reaches its team, so in a room of
+ * teams these stand under the seats.
  *
  * The rows keep the roster's order rather than the standings': a list that
  * re-ranks under the thumb after every press sends the next one to someone
@@ -173,7 +166,7 @@ export const PointsRows: React.FC = () => {
     return null
   }
 
-  const { isLive, onStep, rows } = points
+  const { isLive, onChange, rows } = points
 
   return (
     <ul className='points-rows'>
@@ -188,38 +181,19 @@ export const PointsRows: React.FC = () => {
           }
         >
           <p className='points-who'>
-            <span className='points-name'>
-              {row.piece !== null && (
-                <Pawn colour={row.piece.colour} head={row.piece.head} />
-              )}
-              {row.name}
-            </span>
-            <span className='points-standing'>{row.standing}</span>
+            {row.piece !== null && (
+              <Pawn colour={row.piece.colour} head={row.piece.head} />
+            )}
+            <span className='points-name'>{row.name}</span>
           </p>
-          <Button
-            aria-label={row.takeLabel}
-            className='points-press'
-            isDisabled={!isLive || !row.canTake}
-            onPress={() => {
-              onStep(row, -1)
+          <SeatStanding
+            isLive={isLive}
+            onChange={(amount) => {
+              onChange(row, amount)
             }}
-            size='small'
-            variant='outlined'
-          >
-            <MinusIcon />
-          </Button>
-          <Button
-            aria-label={row.giveLabel}
-            className='points-press'
-            isDisabled={!isLive || !row.canGive}
-            onPress={() => {
-              onStep(row, 1)
-            }}
-            size='small'
-            variant='outlined'
-          >
-            <PlusIcon />
-          </Button>
+            onRemove={null}
+            row={row}
+          />
         </li>
       ))}
     </ul>

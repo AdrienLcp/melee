@@ -288,6 +288,10 @@ one part.
 
 ### Improvements
 
+- `[Game]` **Points by hand are typed on a pad.** In the players tab, a
+  player's or a team's score opens a pad that gives or takes any amount at
+  once, up to 1,000 points, or the board's length in squares. `−1` and `+1`
+  stand either side of the score, and move it by one point rather than ten.
 - `[Game]` **The console's games tab shows the home page's cards** for the
   ready-made line-ups, in place of a list naming every game in each. Under
   them, the games the host judges stand last, under a line saying the host

@@ -778,12 +778,17 @@ and the countdown) and **Players** (the roster with its ✕).
 A seat of the Players tab is one line at every width — rank, pawn, name,
 then one control: the ✕ in the lobby, and once the game runs the seat's
 standing as an outlined pill (figure and chevron, 2.75rem) opening a
-leaflet of its name, − figure +, and _Retirer_ (never on the console's own
-seat). The two trade places on `fold.opens-in-line`'s `$trades-places`:
+leaflet of its name, the points pad and _Retirer de la table_ (never on the
+console's own seat). The pad (`PointsPad`) holds `−1` and `+1` either side of
+the standing, which stay open to be pressed again, then a field typed on its
+own keys or a computer's, sent by _Enlever_ or _Ajouter_, which close it. It
+counts in points, or in cases on a track, and never types past the track's
+length. On a phone held sideways its keys stand beside the rest. The two trade places on `fold.opens-in-line`'s `$trades-places`:
 opened and folded on the same curve, the name between them keeps its width
 (199px at 390px, 24 seats), where the ✕ fading before its room closed
 squeezed every name to an ellipsis for 200ms. A room of teams keeps a plain
-figure and the ✕, the presses being the teams'.
+figure and the ✕: the pills are the teams', on rows of their own under the
+seats, and open the same pad.
 
 The Room tab draws the room as a selector, one `ToggleButtonGroup` of three
 shapes: the room's screen on top (dashed while none is paired), the table in

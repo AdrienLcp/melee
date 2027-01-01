@@ -14,15 +14,12 @@ import {
 import { shownPoints } from '@/helpers/shown-points'
 import { CaseMark } from '@/presentation/components/case-mark'
 import { Pawn } from '@/presentation/components/pawn'
-import {
-  PointsRows,
-  usePointsRows
-} from '@/presentation/components/points-rows'
 import { ReadyMark } from '@/presentation/components/ready-mark'
 import { useLeavingRows } from '@/presentation/components/use-leaving-rows'
 import { useRowsTravel } from '@/presentation/components/use-rows-travel'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
+import { PointsRows, usePointsRows } from './points-rows'
 import { RemoveSeat } from './remove-seat'
 import { SeatStanding } from './seat-standing'
 
@@ -40,7 +37,7 @@ type PodiumRosterProps = {
 
 /**
  * Who is at the table, ranked, in one list, one line a seat: once the game
- * runs, each seat's standing is the press that opens its `−`, `+` and
+ * runs, each seat's standing is the press that opens its points pad and
  * removal; before it, the removal is the row's own cross. In a room of teams the
  * presses are the teams', drawn under the seats, because a seat's adjustment
  * never reaches its team. The console's roster, beside a wall or on its own.
@@ -123,7 +120,7 @@ export const PodiumRoster: React.FC<PodiumRosterProps> = ({
               isRanked && sharesRank(rank) && translate('host.podium.tied')
             ].filter((note) => note !== false)
             // One action is a press of its own; once the standing opens, the
-            // removal goes behind it with the − and +.
+            // removal goes behind it with the pad.
             const isStandingAPress =
               seatsStand &&
               seatPresses !== null &&
@@ -181,13 +178,11 @@ export const PodiumRoster: React.FC<PodiumRosterProps> = ({
                       {seatPresses !== null && row !== undefined ? (
                         <SeatStanding
                           isLive={seatPresses.isLive}
-                          nickname={player.nickname}
-                          onRemove={isYou ? null : removeThis}
-                          onStep={(direction) => {
-                            seatPresses.onStep(row, direction)
+                          onChange={(amount) => {
+                            seatPresses.onChange(row, amount)
                           }}
+                          onRemove={isYou ? null : removeThis}
                           row={row}
-                          standing={standing}
                         />
                       ) : (
                         <span className='podium-score'>{standing}</span>

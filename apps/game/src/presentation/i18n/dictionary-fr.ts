@@ -1979,11 +1979,12 @@ export const FR_DICTIONARY = defineDictionary({
       count: defineTranslation('{count:plural}', {
         plural: { count: { one: '{?} joueur', other: '{?} joueurs' } }
       }),
-      remove: 'Retirer',
+      remove: 'Retirer de la table',
       removeNamed: 'Retirer <name>{nickname}</name>'
     },
     podium: {
       actions: '{nickname}, {standing} : changer ou retirer',
+      change: '{nickname}, {standing}\u00a0: changer',
       empty:
         'Personne pour l’instant. Lis {code} à voix haute, ou montre le QR du grand écran.',
       more: '+{count:number}',
@@ -1992,9 +1993,16 @@ export const FR_DICTIONARY = defineDictionary({
       tied: 'à égalité'
     },
     points: {
-      give: '{points:number} points de plus pour {name}',
+      add: 'Ajouter',
+      amount: 'Combien',
+      erase: 'Effacer',
+      give: 'Un point de plus pour {name}',
       label: 'Points',
-      take: '{points:number} points de moins pour {name}'
+      oneLess: '−1',
+      oneMore: '+1',
+      remove: 'Enlever',
+      take: 'Un point de moins pour {name}',
+      unit: 'points'
     },
     ready: {
       everyone: 'Tout le monde est prêt',

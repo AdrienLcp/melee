@@ -32,6 +32,7 @@
   // One column held to the leaflet: a long name in the removal's label
   // widened it past the popover's edge and cut the `+` off.
   .seat-standing-sheet
+    container: seat-standing / inline-size
     display: grid
     gap: var(--space-s)
     grid-template-columns: minmax(0rem, 1fr)
@@ -44,23 +45,3 @@
     overflow-x: clip
     text-overflow: ellipsis
     white-space: nowrap
-
-  .seat-standing-stepper
-    align-items: center
-    display: grid
-    gap: var(--space-xs)
-    grid-template-columns: auto 1fr auto
-
-    > .button
-      padding-inline: 0
-      width: var(--control-height)
-
-  .seat-standing-figure
-    @include typography.score
-
-    font-size: var(--text-xl)
-    text-align: center
-    white-space: nowrap
-
-    &:has(.case-mark)
-      font-size: var(--text-m)
